@@ -6,7 +6,7 @@
  *     none for a thread hung too high, none for a sloth who was put there;
  *   - JUDGED against the stage's beat, to the part of a step: set off on ONE and a steady creep plays every thread TRUE, each note the
  *     same few ms off as his set-off was; set off half a beat out and every note is SOFT; the window's edges, both settings (Easy wider);
- *   - the knotted climb: a note at the grab and one at each knot, a knot a beat on both settings;
+ *   - the knotted climb: a note at the grab and one at each knot, a knot a beat on both settings; a knot caught above is a SOFT skip;
  *   - the phrase: a clean try turns its threads gold for good, a soft one does not; a new try starts as he steps off its ledge;
  *   - the score: a sloth who stands still on a listening ledge is shown the phrase's threads in order, one a beat; armed again each visit;
  *   - the events (onHum) the note's voice, the exit's replay and the tally hang off;
@@ -27,7 +27,7 @@ import {
   HUM, checkThreads, crossAt, humClimbSpeed, humWindow, judgeNote, noteBeats, noteDue, onHum, threadKnots, vineOfThread, type HumEvent, type HumGold, type HumNote, type HumPhraseEnd,
   type Thread,
 } from './thread.ts';
-import type { ThreadPiece } from './pieces/threadPiece.ts';
+import { ThreadPiece as ThreadPieceClass, type ThreadPiece } from './pieces/threadPiece.ts';
 import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, humToyNotes, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
 import { STILLNESS } from './stillness.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, HUM_SKILL, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
@@ -131,7 +131,7 @@ test('a hum thread in words: its notes, its knots a set gap over his paws, the c
   assert.match(bad({ note: undefined }), /knotGap is for a knotted hum thread/);
   // the toy's own rows lay on both settings, and the thread toy (no hum, no tempo) lays as it did
   for (const s of SETTINGS) {
-    const st = layDirect(threadFixtureLevel(HUM_FIXTURE_ID), humToyLayout(s));
+    const st = layDirect(threadFixtureLevel(HUM_FIXTURE_ID), humToyLayout(s), s);
     assert.equal(st.tempo, HUM_TEMPO);
     assert.deepEqual(st.ledges!.map((l) => [l.id, l.bars]), [['creep', HUM_TOY.bars], ['climb', HUM_TOY.climbBars]], 'its phrases are listening ledges (phrase.ts)');
     assert.equal(st.threads!.filter((t) => t.note).length, 3 + HUM_TOY.notes + 1);
@@ -451,6 +451,52 @@ test('KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both setti
       } finally {
         HUM_SKILL.rush = 0;
       }
+    }
+  });
+});
+
+test('a SKIPPED knot (the lead\'s ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phrase is told and not clean, nothing gold; the PLANT: no skip and the tally is never told', () => {
+  withToy(() => {
+    /** catch the toy's climb in the air, his paws over its lowest knot and under the next; the climb's notes and its tallies */
+    const caught = (s: Setting) => {
+      const { sim, heard, tp, threadAt } = play(s);
+      const th = threadAt(HUM_TOY.climb);
+      const [k3, k2, k1] = threadKnots(th);
+      sim.useRealInput();
+      sim.stand(HUM_TOY.climb - 8, LOW);
+      sim.frame();
+      // (in the air at the thread, his paws half way between the lowest knot and the next, rising no more: up takes it there)
+      const y = (k1 + k2) / 2 + HUM.paws;
+      Object.assign(sim.p, { y, vy: 0, grounded: false });
+      for (let i = 0; i < 3 && !sim.p.climbing; i++) sim.frame({ up: true });
+      assert.ok(sim.p.climbing, `${s}: he did not take the climb in the air`);
+      for (let i = 0; i < 400 && !(sim.p.grounded && sim.p.y < k3); i++) sim.frame({ up: true });
+      sim.frame();
+      const got = heard.filter((e): e is HumNote => e.kind === 'note' && e.thread === th.id);
+      const ends = heard.filter((e): e is HumPhraseEnd => e.kind === 'phrase' && e.phrase === 'climb');
+      return { got, ends, gold: tp.humOf(th.id)!.gold, golds: heard.filter((e) => e.kind === 'gold').length };
+    };
+    for (const s of SETTINGS) {
+      const { got, ends, gold, golds } = caught(s);
+      console.log(`hum skip (${s}): ${got.map((n) => `${n.how}${n.knot ?? ''} ${n.verdict}`).join(', ')}; told ${ends.map((e) => `${e.true}/${e.total}${e.clean ? ' clean' : ''}`).join(', ')}`);
+      assert.deepEqual(got.map((n) => [n.how, n.knot]), [['grab', undefined], ['skip', 1], ['knot', 2], ['knot', 3]], `${s}: the grab, the lowest knot skipped, then the two above`);
+      assert.equal(got[1].verdict, 'soft', `${s}: a skip is SOFT`);
+      assert.equal(got.filter((n) => n.how === 'skip').length, 1);
+      assert.ok(Math.abs(got[1].t - got[0].t) < 1e-9, `${s}: the skip is timed at the catch that left it behind`);
+      assert.equal(ends.length, 1, `${s}: the phrase was told ${ends.length} times`);
+      assert.ok(!ends[0].clean && ends[0].total === HUM_TOY.knots + 1 && ends[0].true <= HUM_TOY.knots, `${s}: the tally ${JSON.stringify(ends[0])}`);
+      assert.ok(!gold && golds === 0, `${s}: a try with a skip turned gold`);
+    }
+    // PLANT: no skip (the skipped knot left unplayed, as before the ruling): the phrase never completes and is never told
+    const proto = (ThreadPieceClass as unknown as { prototype: { play: (...a: unknown[]) => void } }).prototype;
+    const real = proto.play;
+    proto.play = function (this: unknown, ...a: unknown[]) { if (a[2] !== 'skip') real.apply(this, a); };
+    try {
+      const { got, ends } = caught('normal');
+      console.log(`PLANT (no skip): ${got.map((n) => `${n.how}${n.knot ?? ''}`).join(', ')}; told ${ends.length}`);
+      assert.equal(ends.length, 0, 'the plant: with no skip the tally should never be told');
+    } finally {
+      proto.play = real;
     }
   });
 });

@@ -71,11 +71,15 @@ export interface ThreadNote {
 }
 
 export type HumVerdict = 'true' | 'soft';
-/** how a note was played: his body met the thread ('touch'), he took it to climb ('grab'), he went by under its tail ('pass'), or his
- *  paws reached a knot of the thread he climbs ('knot') */
-export type HumHow = 'touch' | 'grab' | 'pass' | 'knot';
+/** how a note was played: his body met the thread ('touch'), he took it to climb ('grab'), he went by under its tail ('pass'), his
+ *  paws reached a knot of the thread he climbs ('knot'), or he left a knot of it behind unplayed ('skip': caught above it) */
+export type HumHow = 'touch' | 'grab' | 'pass' | 'knot' | 'skip';
 
-/** one note played. `t`: the game time of the contact, to the part of a step (crossAt); `due`: its beat's time; `off` = t - due (s) */
+/** one note played. `t`: the game time of the contact, to the part of a step (crossAt); `due`: its beat's time; `off` = t - due (s).
+ *  A SKIP (the lead's ruling, 12-07: a knot he climbs past without playing it IS a note) is SOFT whatever its timing: `t` is the moment he
+ *  left it behind (the start of the step he caught the climb above it in), `due` its beat nearest that and `off` = t - due as for any
+ *  note, so the replay can place it; only the verdict is fixed. So a phrase always completes once its last note is behind him, and a try
+ *  with a skip is told and is never clean */
 export interface HumNote {
   kind: 'note';
   thread: number;

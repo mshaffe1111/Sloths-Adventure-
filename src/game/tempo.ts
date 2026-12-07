@@ -94,7 +94,7 @@ const wheelsOf = (platforms: readonly Platform[]): Wheel[] => [...new Set(platfo
  * river.ts logKnocks) on a beat. Lianas (a swinging one, not a still or climbing vine): its swing is the bar and its phase the lock. Stage
  * clocks: a period of whole beats, its offset on a beat, and Easy's stretch the tempo's own. A piece on a clock: its stagger (a wave's stone a
  * count later, Platform.pad.shift) on a beat; a BREATHING row (a pad on a beat that sinks) is named, for every put-back turns its breath
- * to meet him (breathAim.ts), off the court's bar. Wheels (2-6's noria, wheel.ts): a bucket every whole number of beats, bucket 0 at the
+ * to meet him (breathAim.ts), off the court's bar; a pad that keeps the bar (Pad.bar, a lit cap) is held to it as a stone is. Wheels (2-6's noria, wheel.ts): a bucket every whole number of beats, bucket 0 at the
  * bottom on a beat (its `phase`). The wheel's Easy numbers, like a river's, are its own row's data.
  */
 export function tempoFaults(st: TempoStage, tempo: TempoSpec, easy: boolean): string[] {
@@ -157,8 +157,10 @@ export function tempoFaults(st: TempoStage, tempo: TempoSpec, easy: boolean): st
   const stretchOf = new Map((st.clocks ?? []).map((c) => [c.id, easy ? c.easyStretch : 1]));
   for (const p of st.platforms) {
     if (p.pad?.by !== 'beat') continue;
-    const at = `the ${p.pad.on === 'bites' ? 'snap stone' : 'breathing pad'} at x ${Math.round(p.x)} (clock '${p.pad.clock}')`;
-    if (p.pad.on !== 'bites') {
+    const at = `the ${p.pad.on === 'bites' ? 'snap stone' : p.pad.bar ? 'lit cap' : 'breathing pad'} at x ${Math.round(p.x)} (clock '${p.pad.clock}')`;
+    // (a pad that keeps the stage bar (ride.ts Pad.bar: a lit cap, ENG-34A) is never turned at a put-back (breathAim.ts), so it is held to
+    //  the bar as a snap stone is: its clock above, its stagger here)
+    if (p.pad.on !== 'bites' && !p.pad.bar) {
       out.push(`${at}: a breathing row is turned at every put-back (breathAim.ts), so it cannot keep the court's bar`);
       continue;
     }

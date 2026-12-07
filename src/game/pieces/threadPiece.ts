@@ -198,12 +198,14 @@ export class ThreadPiece implements StagePiece {
 
   /** a note of a thread is played at game time `t`: judged, shown, told, and counted in its phrase's try */
   private play(r: Run, i: number, how: HumHow, t: number, at: number, host: PieceHost) {
+    // (a skip is SOFT whatever its timing: thread.ts HumNote)
     const h = r.hum!, tempo = this.tempo!;
     const beat = h.beats[i];
     // (BAR-RELATIVE, the lead's ruling: TRUE on its beat of the stage's bar in any bar, so a missed ONE costs a bar's wait and not the
     //  phrase; the phrase's start (host.bar) only says which try a note is in)
     const due = noteDue(t, beat, tempoBeat(tempo, host.easy), tempo.beats);
-    const { off, verdict } = judgeNote(t, due, host.easy);
+    const judged = judgeNote(t, due, host.easy);
+    const off = judged.off, verdict: HumVerdict = how === 'skip' ? 'soft' : judged.verdict;
     const note: HumNote = { kind: 'note', thread: r.th.id, ...(i > 0 ? { knot: i } : {}), ...(r.th.note!.phrase !== undefined ? { phrase: r.th.note!.phrase } : {}), ...(beat !== undefined ? { beat } : {}), how, t, due, off, verdict };
     h.at = at;
     if (verdict === 'true') {
@@ -293,8 +295,12 @@ export class ThreadPiece implements StagePiece {
           h.armed = false;
           h.nextKnot = 1;
           const paws = p.y - HUM.paws;
-          while (h.nextKnot <= r.knots.length && r.knots[r.knots.length - h.nextKnot] >= paws) h.nextKnot++;
           this.play(r, 0, 'grab', t0, paws, host);
+          // (caught above a knot: it is behind him unplayed, a SKIP, SOFT, the lead's ruling: so the phrase still completes and is told)
+          while (h.nextKnot <= r.knots.length && r.knots[r.knots.length - h.nextKnot] >= paws) {
+            this.play(r, h.nextKnot, 'skip', t0, r.knots[r.knots.length - h.nextKnot], host);
+            h.nextKnot++;
+          }
         } else {
           const was = x0 - th.x;
           if (was !== 0 && (dx === 0 || was < 0 !== dx < 0)) {

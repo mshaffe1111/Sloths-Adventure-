@@ -17,12 +17,14 @@ import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../t
 import { checkGait, gaitsFaults, walkOffFaults, type GaitClosing, type GaitDef } from '../gait.ts';
 import { seatFaults } from '../gaitDraw.ts';
 import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
-import { ledgeFaults, type ListeningLedge } from '../phrase.ts';
-import type { TempoSpec } from '../tempo.ts';
 import type { EyePair } from '../eyes.ts';
 import { checkFrogLine, type FrogLine } from '../frogLine.ts';
 import { checkBeatScript, type BeatScript } from '../beatScript.ts';
 import { beatWriterFaults } from '../footBeat.ts';
+import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, type LianaRow } from '../barRows.ts';
+import type { ListeningLedge } from '../phrase.ts';
+import type { TempoSpec } from '../tempo.ts';
+import type { PodColumn } from '../podfall.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -102,15 +104,19 @@ export interface Beat {
   /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
   threads?: Array<Omit<Thread, 'id' | 'vineId'>>;
   fuses?: Fuse[];
-  /** LISTENING LEDGES (phrase.ts; ENG-34A's API): a still stretch of floor whose phrase starts on the first ONE after he steps off it,
-   *  running `bars` bars. A HUM thread's `note.phrase` names one (ENG-34B: the hum's tally and score follow its phrase) */
-  ledges?: ListeningLedge[];
   /** amber eye pairs far back (eyes.ts): scenery, no hit box */
   eyes?: Array<Omit<EyePair, 'id'>>;
   /** frog lines (frogLine.ts): small frogs that hop a walker's prints on its footfalls; scenery, no hit box */
   frogLines?: Array<Omit<FrogLine, 'id'>>;
   /** walkers with no body (beatScript.ts): a footfall beat written from a script, for what is heard and not seen */
   walkers?: BeatScript[];
+  /** ON THE STAGE BAR (barRows.ts; ENG-34A, the ONE CLOCK; the layout's `tempo` is needed for each): lianas that swing the bar, fitted
+   *  to their neighbours here as the engine fits them; drips down a column onto the floor on a stage beat (a pod with no vine); lit caps,
+   *  beat pads that keep the bar (never turned at a put-back); and listening ledges, where a phrase starts from (phrase.ts; a HUM thread's `note.phrase` names one, thread.ts) */
+  lianas?: LianaRow[];
+  drips?: DripRow[];
+  caps?: CapRow[];
+  ledges?: ListeningLedge[];
 }
 
 export interface DirectLayout {
@@ -121,22 +127,25 @@ export interface DirectLayout {
   waterY?: number;
   /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
   clocks?: import('../stageKit.types.ts').ClockDef[];
-  /** the stage's tempo (tempo.ts): the beat its hum threads are judged by (thread.ts). Unset: none */
+  /** the stage's tempo (tempo.ts; the ONE CLOCK): its bar and its ONE. With it the drum plays (engine.ts drumStep), every liana swings the
+   *  bar, every clock is held to it, and the phrases count in it (phrase.ts) and its HUM threads are judged by it (thread.ts). A layout with none plays as it always did */
   tempo?: TempoSpec;
   beats: Beat[];
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
 
-/** the engine's stage for a layout: every row turned into the engine's own record, where the file put it */
-export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage {
+/** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
+ *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
+export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
-  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [], ledges: ListeningLedge[] = [];
+  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
+  const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -155,10 +164,13 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
       threads.push(th);
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
-    for (const l of b.ledges ?? []) ledges.push({ ...l });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
     for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
     for (const w of b.walkers ?? []) walkers.push({ ...w });
+    for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
+    for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
+    for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
+    for (const l of b.ledges ?? []) ledges.push({ ...l });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -207,7 +219,6 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
   const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id), { ledges, tempo: !!L.tempo });
-  badThreads.push(...ledgeFaults(ledges, platforms, L.tempo));
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)
   // (the giants of one creature share a beat's name, a stretch each, all written by the one gait piece: ONE writer a name, 'gait'. A
@@ -216,6 +227,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const writers = [...walkers.map((w, i) => ({ beat: w.beat, by: `walker ${i + 1}` })), ...[...new Set(gaits.map((g) => g.beat))].map((beat) => ({ beat, by: 'gait' }))];
   const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript), ...gaits.flatMap(checkGait), ...gaitsFaults(gaits), ...walkOffFaults(gaits, L.exit.x), ...seatFaults(gaits, frogLines), ...beatWriterFaults(writers)];
   if (badLines.length) throw new Error(`direct level ${config.id}: ${badLines.join('; ')}`);
+  // (the stage bar last, once every floor and vine is laid: lianas fitted and locked, every clock held to the bar, each row's check)
+  if (L.tempo && !setting) throw new Error(`direct level ${config.id}: a layout with a tempo is laid for a setting (its bar is Easy's or Normal's): none given`);
+  const easy = setting === 'easy';
+  const barred = L.tempo || lianas.length || pods.length || caps.length || ledges.length ? layBar({ platforms, vines, clocks: L.clocks }, L.tempo, easy, { lianas, pods, caps, ledges }) : [];
+  if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -224,7 +240,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(threads.length ? { threads } : {}), ...(ledges.length ? { ledges } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }

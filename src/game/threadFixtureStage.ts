@@ -207,5 +207,5 @@ export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() 
 
 /** a toy as the engine's stage on a setting (the tests build it by this; the page through generateStage in a DEV build) */
 export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting): GeneratedStage {
-  return layDirect(config, (toyOf(config.id)?.layout ?? threadToyLayout)(difficulty));
+  return layDirect(config, (toyOf(config.id)?.layout ?? threadToyLayout)(difficulty), difficulty);
 }
