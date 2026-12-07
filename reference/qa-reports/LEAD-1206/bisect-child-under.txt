@@ -15,3 +15,8 @@ EXIT 0
 side CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
 up CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
 EXIT 0
+
+== E origin/t-direct-33s 149f6358a + origin/t-eng-33k 3eaf0058 (the fix), 9:50 PM ET
+side CHILD normal: 40/40 clean; 
+up CHILD normal: 40/40 clean; 
+EXIT 0

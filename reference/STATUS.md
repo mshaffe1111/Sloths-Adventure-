@@ -221,6 +221,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   into t-eng-33k, 33S takes t-eng-33k only. 33I read my 8:55 message at 9:31 (queue miss, owned); both its adds done (the mark is a
   worn hollow ringed with pebbles; moving under it is put back, no heart). CI queue deep: 33H run 47730748829 in progress 60 min;
   runs queued for t-eng-33j 02c979def, t-eng-33i 5f65a0a77, t-direct-33s 149f6358a, t-direct-33g bd9ff2776.
+  9:50 PM: MATT 9:44 PM: "at 10:30 today. Be ready to close up for tonight." Every lane's hard stop moved to 10:25 PM (push, report
+  what is CHECKED / not run / next command, stop). ENG-33I merged head pushed 9:44: t-eng-33i cb9795b77 (33H+33J+33L+33I + sayspage
+  at the nose mark; REPORTED 211/211 giant files, tsc, generality). ENG-33K CODE PUSHED 9:49: t-eng-33k 3eaf0058 = cb9795b77 + red
+  test 4d85fc5a + fix (firsttimer.ts gaitWait only; its own cause: let-go 34 px vs his stop 50, standing ON live prints, held still
+  when free; the 33J patch never arrived). REPORTED: red 6/112 on base, green; both 3-3 files 560/560, 0 knocks, shortest 165/182 s.
+  LEAD CHECKED: 33S data + t-eng-33k, FT_CHILD Normal seeds 1-40: 40/40 clean both shapes. Inherited: CHILD Normal s10/s23 one
+  spared miss each (no stamp, no knock), on the base too: the morning's first trace. DIRECT-33S told to merge t-eng-33k 3eaf0058.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
