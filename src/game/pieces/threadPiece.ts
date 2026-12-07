@@ -14,9 +14,10 @@
  * under its tail ('pass'), or when he takes it to climb ('grab'), once a pass; on a knotted hum climb each knot is played as his paws
  * reach it ('knot'), and the climb's speed is set here to a knot a beat. Each note is judged against the stage's beat (the stage's tempo
  * on game time, the one clock; thread.ts noteDue, judgeNote): TRUE wakes the thread and sends a bead up it, SOFT opens a ring. A try at
- * a phrase starts as he steps off its listening ledge (and at a respawn); when every note of it has been played the try is told
- * (onHum), and a clean try turns its threads GOLD for good. A sloth who stands still on a phrase's ledge is shown its threads in order,
- * one a beat from the next beat (the score), armed again each time he comes back to the ledge.
+ * a phrase is a RUN of its listening ledge's phrase (ENG-34A's phrase API, host.bar: a new run as he steps off the ledge; a respawn
+ * starts the tally again too); when every note of it has been played the try is told (onHum), and a clean try turns its threads GOLD for
+ * good. The judge stays BAR-RELATIVE (a note is TRUE on its beat of the bar in any bar). A sloth who stands still on a phrase's ledge
+ * (host.bar's `listening`) is shown its threads in order, one a beat from the next beat (the score), armed again for each phrase.
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -25,10 +26,11 @@ import { addDarkLight, darkZoneAt, darkZones, type DarkLight as Light } from './
 import { BeatReader, footBeat, type FootBeat } from '../footBeat.ts';
 import {
   HUM, THREAD, crossAt, emitHum, fuseDist, fuseReach, humClimbSpeed, judgeNote, newSway, noteBeats, noteDue, swayKick, swayStep, takeFuseCues, threadHang, threadKnots, threadLen,
-  threadSpan, threadWorms, type Fuse, type HumHow, type HumNote, type HumPhrase, type HumVerdict, type Sway, type Thread,
+  threadSpan, threadWorms, type Fuse, type HumHow, type HumNote, type HumVerdict, type Sway, type Thread,
 } from '../thread.ts';
 import { tempoBeat, type TempoSpec } from '../tempo.ts';
 import { STILLNESS } from '../stillness.ts';
+import type { ListeningLedge } from '../phrase.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
 
 /** his hands are this far over his feet while he climbs (px): the thread is pulled straight down to them */
@@ -37,9 +39,6 @@ const HANDS_UP = 62;
 const STILL_PX = 0.5;
 /** a thread's light in the dark opens over this long once the front has passed it (s) */
 const GLOW_IN = 0.45;
-
-/** his feet are within this of a listening ledge's top to be standing on it (px) */
-const ON_LEDGE = 6;
 
 /** a hum thread as it stands in this run */
 export interface HumRun {
@@ -65,14 +64,16 @@ export interface HumRun {
 
 /** a phrase as it stands in this run */
 export interface PhraseRun {
-  def: HumPhrase;
+  /** its listening ledge (phrase.ts: the phrase is the ledge's, host.bar) */
+  def: ListeningLedge;
   runs: Run[];
   /** its notes, and its lowest beat (the score starts there) */
   total: number;
   first: number;
-  /** he stands on its ledge now */
+  /** he is at its ledge, listening (host.bar), and the ledge's run this try is (PhraseRead.run: a new number is a new try) */
   on: boolean;
-  /** the score can play (armed as he leaves the ledge, and at a respawn) */
+  run: number;
+  /** the score can play (armed for each phrase: a new run, leaving the ledge, a respawn) */
   armed: boolean;
   /** this try: notes played, soft notes played, and whether it has been told */
   played: number;
@@ -156,7 +157,9 @@ export class ThreadPiece implements StagePiece {
     });
     for (const f of fuses) if (f.on === 'start') this.litAt.set(f.id, host.t);
     this.tempo = stage.tempo;
-    this.phrases = (stage.humPhrases ?? []).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, armed: true, played: 0, soft: 0, told: false, gold: false }));
+    // (a phrase is a listening ledge a hum thread names: ENG-34A's ledges, phrase.ts)
+    const named = new Set(threads.map((t) => t.note?.phrase));
+    this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false }));
     for (const r of this.runs) {
       const th = r.th;
       if (!th.note || !this.tempo) continue;
@@ -197,7 +200,8 @@ export class ThreadPiece implements StagePiece {
   private play(r: Run, i: number, how: HumHow, t: number, at: number, host: PieceHost) {
     const h = r.hum!, tempo = this.tempo!;
     const beat = h.beats[i];
-    // (the phrase's own start, ENG-34A's phraseStart, goes in here as noteDue's last word: until it lands the stage's bar is the judge)
+    // (BAR-RELATIVE, the lead's ruling: TRUE on its beat of the stage's bar in any bar, so a missed ONE costs a bar's wait and not the
+    //  phrase; the phrase's start (host.bar) only says which try a note is in)
     const due = noteDue(t, beat, tempoBeat(tempo, host.easy), tempo.beats);
     const { off, verdict } = judgeNote(t, due, host.easy);
     const note: HumNote = { kind: 'note', thread: r.th.id, ...(i > 0 ? { knot: i } : {}), ...(r.th.note!.phrase !== undefined ? { phrase: r.th.note!.phrase } : {}), ...(beat !== undefined ? { beat } : {}), how, t, due, off, verdict };
@@ -247,12 +251,15 @@ export class ThreadPiece implements StagePiece {
     //  between them he crossed between those two times, engine.ts update)
     const t1 = host.t - dt, t0 = t1 - dt;
     for (const q of this.phrases) {
-      const g = q.def.ledge;
-      const on = p.grounded && p.x >= g.x0 && p.x <= g.x1 && Math.abs(p.y - g.y) <= ON_LEDGE;
-      if (q.on && !on) {
+      // (the phrase API's read of its ledge: a new run is a new try; leaving the ledge arms the score again)
+      const read = host.bar?.phrase(q.def.id);
+      const on = !!read?.listening;
+      if (read && read.run !== q.run) {
+        q.run = read.run;
         this.again(q);
         q.armed = true;
       }
+      if (q.on && !on) q.armed = true;
       q.on = on;
       if (on && q.armed && this.stillFor >= STILLNESS[host.easy ? 'easy' : 'normal'].calmIn) {
         // the score: its threads go to sleep (never a gold one) and wake in order, one a beat, from the next beat

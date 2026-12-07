@@ -16,7 +16,8 @@ import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { checkGait, gaitsFaults, walkOffFaults, type GaitClosing, type GaitDef } from '../gait.ts';
 import { seatFaults } from '../gaitDraw.ts';
-import { checkThreads, vineOfThread, type Fuse, type HumPhrase, type Thread } from '../thread.ts';
+import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
+import { ledgeFaults, type ListeningLedge } from '../phrase.ts';
 import type { TempoSpec } from '../tempo.ts';
 import type { EyePair } from '../eyes.ts';
 import { checkFrogLine, type FrogLine } from '../frogLine.ts';
@@ -101,8 +102,9 @@ export interface Beat {
   /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
   threads?: Array<Omit<Thread, 'id' | 'vineId'>>;
   fuses?: Fuse[];
-  /** the phrases its HUM threads play in (thread.ts `note.phrase`), each with its listening ledge: its stretch and the floor it is */
-  hums?: Array<{ id: string; ledge: { x0: number; x1: number; floor: number } }>;
+  /** LISTENING LEDGES (phrase.ts; ENG-34A's API): a still stretch of floor whose phrase starts on the first ONE after he steps off it,
+   *  running `bars` bars. A HUM thread's `note.phrase` names one (ENG-34B: the hum's tally and score follow its phrase) */
+  ledges?: ListeningLedge[];
   /** amber eye pairs far back (eyes.ts): scenery, no hit box */
   eyes?: Array<Omit<EyePair, 'id'>>;
   /** frog lines (frogLine.ts): small frogs that hop a walker's prints on its footfalls; scenery, no hit box */
@@ -133,7 +135,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
-  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [], humPhrases: HumPhrase[] = [];
+  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [], ledges: ListeningLedge[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
@@ -153,7 +155,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
       threads.push(th);
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
-    for (const h of b.hums ?? []) humPhrases.push({ id: h.id, ledge: { x0: h.ledge.x0, x1: h.ledge.x1, y: h.ledge.floor } });
+    for (const l of b.ledges ?? []) ledges.push({ ...l });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
     for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
     for (const w of b.walkers ?? []) walkers.push({ ...w });
@@ -204,7 +206,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     }
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
-  const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id), { phrases: humPhrases, tempo: !!L.tempo });
+  const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id), { ledges, tempo: !!L.tempo });
+  badThreads.push(...ledgeFaults(ledges, platforms, L.tempo));
   if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
   // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)
   // (the giants of one creature share a beat's name, a stretch each, all written by the one gait piece: ONE writer a name, 'gait'. A
@@ -221,7 +224,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(threads.length ? { threads } : {}), ...(humPhrases.length ? { humPhrases } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(L.tempo ? { tempo: L.tempo } : {}), ...(threads.length ? { threads } : {}), ...(ledges.length ? { ledges } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }

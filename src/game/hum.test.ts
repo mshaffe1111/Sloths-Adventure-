@@ -115,26 +115,25 @@ test('a hum thread in words: its notes, its knots a set gap over his paws, the c
   assert.ok(Math.abs(humClimbSpeed(th, 0.95) * 0.95 - 62) < 1e-9);
   assert.equal(vineOfThread({ ...th, note: undefined, knotGap: undefined, climbSpeed: 90 }, 4).climbSpeed, 90, "a thread's own climb speed is its vine's");
   assert.equal(vineOfThread({ ...th, note: undefined, knotGap: undefined }, 4).climbSpeed, undefined);
-  const ph = [{ id: 'p', ledge: { x0: 0, x1: 100, y: 770 } }];
-  const bad = (t: Partial<Thread>, o: Parameters<typeof checkThreads>[3] = { phrases: ph, tempo: true }) => checkThreads([{ ...th, ...t }], [], [], o).join(' | ');
+  const ph = [{ id: 'p' }];
+  const bad = (t: Partial<Thread>, o: Parameters<typeof checkThreads>[3] = { ledges: ph, tempo: true }) => checkThreads([{ ...th, ...t }], [], [], o).join(' | ');
   assert.equal(bad({}), '');
-  assert.match(bad({}, { phrases: ph }), /no tempo to judge it by/);
-  assert.match(bad({ note: { phrase: 'q' } }), /no phrase named q/);
+  assert.match(bad({}, { ledges: ph }), /no tempo to judge it by/);
+  assert.match(bad({ note: { phrase: 'q' } }), /the listening ledge q, and the stage has no ledge of that name/);
   assert.match(bad({ note: { phrase: 'p', beat: -1 } }), /0 or more/);
   assert.match(bad({ note: { phrase: 'p', knotBeats: [1] } }), /one beat for each knot/);
   assert.match(bad({ knotGap: undefined }), /needs its knots' gap/);
   assert.match(bad({ knotGap: 80 }), /top knot hangs over its top/);
   assert.match(bad({ climbSpeed: 70 }), /set from the stage's beat/);
   assert.match(bad({ note: undefined }), /knotGap is for a knotted hum thread/);
-  assert.match(checkThreads([], [], [], { phrases: ph, tempo: true }).join(), /no thread plays in it/);
   // the toy's own rows lay on both settings, and the thread toy (no hum, no tempo) lays as it did
   for (const s of SETTINGS) {
     const st = layDirect(threadFixtureLevel(HUM_FIXTURE_ID), humToyLayout(s));
     assert.equal(st.tempo, HUM_TEMPO);
-    assert.equal(st.humPhrases!.length, 2);
+    assert.deepEqual(st.ledges!.map((l) => [l.id, l.bars]), [['creep', HUM_TOY.bars], ['climb', HUM_TOY.climbBars]], 'its phrases are listening ledges (phrase.ts)');
     assert.equal(st.threads!.filter((t) => t.note).length, 3 + HUM_TOY.notes + 1);
     const old = layDirect(threadFixtureLevel(), threadToyLayout(s));
-    assert.ok(old.tempo === undefined && old.humPhrases === undefined && old.threads!.every((t) => !t.note));
+    assert.ok(old.tempo === undefined && old.ledges === undefined && old.threads!.every((t) => !t.note));
   }
 });
 
@@ -207,8 +206,9 @@ test('JUDGED on the beat: set off on ONE and a steady creep plays every thread T
       assert.equal(on.got.length, HUM_TOY.notes, `${s}: ${on.got.length} notes for ${HUM_TOY.notes} threads`);
       assert.ok(on.got.every((n) => n.how === 'touch'), 'hanging under the root his body meets each thread');
       on.got.forEach((n, i) => {
-        assert.equal(n.beat, i + 1);
-        assert.ok(Math.abs(n.due - (on.one + (i + 1) * B)) < 1e-6, `${s}: note ${i + 1} is due on beat ${i + 1} after his ONE (due ${n.due.toFixed(3)}, ONE ${on.one.toFixed(3)})`);
+        const k = HUM_TOY.countIn + i;
+        assert.equal(n.beat, k);
+        assert.ok(Math.abs(n.due - (on.one + k * B)) < 1e-6, `${s}: note ${i + 1} is due on beat ${k} after his ONE (due ${n.due.toFixed(3)}, ONE ${on.one.toFixed(3)})`);
         assert.equal(n.verdict, 'true', `${s}: note ${i + 1} is ${n.verdict} (${ms(n.off)} off)`);
         // (the step is 33.3 ms: a note timed by the step alone would be up to a step out; this is his set-off's own error and no more)
         assert.ok(Math.abs(n.off - err) < 0.001, `${s}: note ${i + 1} is ${ms(n.off)} off, his set-off was ${ms(err)} off: the judge added ${ms(n.off - err)}`);
@@ -306,6 +306,8 @@ test('the PHRASE: a clean try is told and turns its threads GOLD for good; a sof
       assert.ok(tp.phrases[0].on, 'he stands on the listening ledge');
       root = hangAtRoot(sim);
       assert.ok(!tp.phrases[0].on && tp.phrases[0].played === 0, 'stepping off the ledge starts the try again');
+      const read = (sim.e.pieceHost as { bar: import('./phrase.ts').StageBar }).bar.phrase('creep');
+      assert.ok(read.run >= 1 && tp.phrases[0].run === read.run && !read.listening, `${s}: the try is the phrase API's run (${tp.phrases[0].run} vs ${read.run})`);
       waitForOne(sim, s);
       creepPast(sim, humToyNotes(s)[2] + 20);
       assert.ok(hums().slice(0, 3).every((h) => h.woke && !h.gold) && hums().slice(3).every((h) => !h.woke), `${s}: a true note wakes its thread, and only its own`);

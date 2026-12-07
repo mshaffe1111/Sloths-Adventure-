@@ -114,10 +114,13 @@ export function frogToyLayout(_setting: Setting): DirectLayout {
  *
  *   A 'the bump'   three lone threads on a walk: one hangs to his body (touched), one ends over his head (crept past under its end),
  *                  one hangs too high to be met (never played);
- *   B 'the creep'  a listening ledge, then a root over soft water with six threads a beat of his creep apart (85 px/s x the beat), the
- *                  first a beat from the root's end: set off on ONE and a steady creep plays all six on their beats;
+ *   B 'the creep'  a listening ledge, then a root over soft water with six threads a beat of his creep apart (85 px/s x the beat), after
+ *                  a COUNT-IN of a bar (the first thread three beats of his creep from the root's end, on the next bar's ONE): set off on
+ *                  ONE and a steady creep plays all six on their beats; a sloth who catches the root anywhere in its count-in stretch
+ *                  still has room to stop, hear the beat and go on it (the bots' KEEP THE BEAT, firsttimer.ts HUM_SKILL);
  *   C 'the climb'  a listening ledge at a wall, and a knotted hum thread up it: a note at the grab and one at each of its three knots,
  *                  climbed a knot a beat.
+ * Each phrase is a listening ledge's (phrase.ts, ENG-34A's API): `creep` runs three bars, `climb` two.
  */
 export const HUM_FIXTURE_ID = '3-93';
 /** the toy's tempo: a bar of three on the liana's bar (physics.ts TIMED.period: 2.85 s Normal, 3.3 s Easy) */
@@ -125,17 +128,18 @@ export const HUM_TEMPO: TempoSpec = { beats: 3, bar: 2.85, easyStretch: 3.3 / 2.
 export const HUM_TOY = {
   /** the lone threads (x): touched, crept past, too high */
   lone: [600, 900, 1150],
-  /** the creep: its ledge, the water, the root's ends, how many threads; the far bank */
-  ledge: [1470, 1700], water: [1700, 2320], root: [1656, 2364], notes: 6,
+  /** the creep: its ledge, the water, the root's ends, the count-in (beats from the ONE he sets off on to the first thread), how many
+   *  threads, and its phrase's length in bars */
+  ledge: [1470, 1700], water: [1700, 2500], root: [1656, 2544], countIn: 3, notes: 6, bars: 3,
   /** the climb: its ledge, the thread, the wall, its knots and their gap (px) */
-  climbLedge: [2700, 3090], climb: 3074, wall: 3100, knots: 3, knotGap: 62,
+  climbLedge: [2700, 3090], climb: 3074, wall: 3100, knots: 3, knotGap: 62, climbBars: 2,
   /** a root's height over the floor on each setting (3-2's: a held jump catches it on Normal, a tap on Easy) */
   rootUp: { normal: 190, easy: 170 },
   exit: 3700,
 } as const;
-/** the toy's beat on a setting (s) and the creep's threads (x): the first a beat of his creep from the root's end */
+/** the toy's beat on a setting (s) and the creep's threads (x): the first its count-in of beats of his creep from the root's end */
 export const humToyBeat = (setting: Setting): number => tempoBeat(HUM_TEMPO, setting === 'easy');
-export const humToyNotes = (setting: Setting): number[] => Array.from({ length: HUM_TOY.notes }, (_, i) => HUM_TOY.root[0] + (i + 1) * ROOT_SPEED * humToyBeat(setting));
+export const humToyNotes = (setting: Setting): number[] => Array.from({ length: HUM_TOY.notes }, (_, i) => HUM_TOY.root[0] + (HUM_TOY.countIn + i) * ROOT_SPEED * humToyBeat(setting));
 
 export function humToyLayout(setting: Setting): DirectLayout {
   const low = TOY_Y.low, T = HUM_TOY, high = low - 290;
@@ -159,15 +163,15 @@ export function humToyLayout(setting: Setting): DirectLayout {
         roots: [{ x0: T.root[0], x1: T.root[1], floor: low, up: T.rootUp[setting], required: true }],
         softWater: [{ x0: T.water[0], x1: T.water[1], back: { x: T.ledge[1] - 60, floor: low } }],
         dark: [{ x0: 1400, x1: 2600, floor: low, glows: [{ x: 1560, y: low - 110, awake: true }, { x: 2460, y: low - 110, awake: true }], shine: [{ x: 2010, y: low + 30, r: 160 }] }],
-        hums: [{ id: 'creep', ledge: { x0: T.ledge[0], x1: T.ledge[1], floor: low } }],
-        threads: humToyNotes(setting).map((x, i) => ({ x, top: rootY - 30, bottom: rootY + 112, look: 'dark' as const, note: { phrase: 'creep', beat: i + 1 } })),
+        ledges: [{ id: 'creep', x0: T.ledge[0], x1: T.ledge[1], floor: low, bars: T.bars }],
+        threads: humToyNotes(setting).map((x, i) => ({ x, top: rootY - 30, bottom: rootY + 112, look: 'dark' as const, note: { phrase: 'creep', beat: T.countIn + i } })),
         flags: [{ x: T.ledge[0] + 60, floor: low }],
       },
       {
         name: 'C the climb', x0: 2600, x1: 4200,
         floors: [{ x0: T.wall, x1: 4200, y: high }],
         dark: [{ x0: 2600, x1: 4200, floor: low, glows: [{ x: 2860, y: low - 110, awake: true }, { x: 3500, y: high - 110, awake: true }] }],
-        hums: [{ id: 'climb', ledge: { x0: T.climbLedge[0], x1: T.climbLedge[1], floor: low } }],
+        ledges: [{ id: 'climb', x0: T.climbLedge[0], x1: T.climbLedge[1], floor: low, bars: T.climbBars }],
         threads: [{ x: T.climb, top: high, bottom: low, look: 'dark', knots: T.knots, knotGap: T.knotGap, climb: true, note: { phrase: 'climb', beat: 0 } }],
         flags: [{ x: T.climbLedge[0] + 60, floor: low }],
       },

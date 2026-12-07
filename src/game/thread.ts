@@ -12,6 +12,9 @@
  *     pass, and the stage's beat judges the moment: TRUE inside a window of its beat, SOFT outside (HUM.window; the stage's tempo is the
  *     only clock). A knotted hum climb is a note at the grab and one at each knot, climbed a knot a beat. A phrase played all TRUE turns
  *     its threads gold; a sloth who stands still on a phrase's listening ledge is shown its threads in order, one a beat (the score).
+ *     A phrase IS a listening ledge's (phrase.ts, ENG-34A: the stage's bar, PieceHost.bar): a try is a run of it (it starts as he steps
+ *     off the ledge, on the next ONE); the judge is BAR-RELATIVE (a note is TRUE on its beat of the bar in any bar: a missed ONE costs a
+ *     bar's wait, never the phrase).
  *
  * Pure: the numbers and the arithmetic the piece (pieces/threadPiece.ts), the drawing (threadArt.ts), the lay (direct/lay.ts) and the
  * tests share. No canvas, no engine, no stage.
@@ -58,20 +61,13 @@ export interface Thread {
 
 /** a hum thread's note (3-4): which phrase it is in and the beat it is due on */
 export interface ThreadNote {
-  /** its phrase (HumPhrase.id). Unset: a lone thread: it hums and is judged, is in no phrase's tally and never turns gold */
+  /** its phrase: the id of the LISTENING LEDGE it is played from (phrase.ts ListeningLedge; ENG-34A's API: the phrase starts on the first
+   *  ONE after he steps off it). Unset: a lone thread: it hums and is judged, is in no phrase's tally and never turns gold */
   phrase?: string;
   /** its beat, counted from its phrase's ONE (0 is the ONE; 3 is the next bar's ONE on a bar of three). Unset: any beat of the stage */
   beat?: number;
   /** a knotted climb: each knot's beat, from the lowest up. Unset: a knot a beat after the grab's (`beat` + 1, + 2, ...) */
   knotBeats?: number[];
-}
-
-/** a phrase of hum threads and its LISTENING LEDGE: a sloth who stands still there is shown the phrase's threads in order, one a beat;
- *  stepping off it starts his try at the phrase (the tally starts again) */
-export interface HumPhrase {
-  id: string;
-  /** the ledge: its stretch and the y of its top */
-  ledge: { x0: number; x1: number; y: number };
 }
 
 export type HumVerdict = 'true' | 'soft';
@@ -335,10 +331,10 @@ export function vineOfThread(t: Thread, vineId: number): Vine {
 }
 
 /** what is wrong with a stage's threads and fuses, in words (none: they may be laid). The lay throws on any */
-export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[], clocks: readonly ClockId[] = [], hum: { phrases?: readonly HumPhrase[]; tempo?: boolean } = {}): string[] {
+export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[], clocks: readonly ClockId[] = [], hum: { ledges?: readonly { id: string }[]; tempo?: boolean } = {}): string[] {
   const bad: string[] = [];
   const ids = new Set(fuses.map((f) => f.id));
-  const phrases = hum.phrases ?? [], names = new Set(phrases.map((q) => q.id));
+  const names = new Set((hum.ledges ?? []).map((q) => q.id));
   for (const f of fuses) {
     if (!(f.speed > 0) || !Number.isFinite(f.speed)) bad.push(`fuse ${f.id}: speed must be above 0 (px/s)`);
     if (f.easy !== undefined && !(f.easy >= 1)) bad.push(`fuse ${f.id}: Easy's share must be 1 or more (Easy never lights the way later)`);
@@ -354,7 +350,7 @@ export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[],
     const n = t.note;
     if (!n) continue;
     if (!hum.tempo) bad.push(`thread ${t.id}: it hums, and the stage has no tempo to judge it by`);
-    if (n.phrase !== undefined && !names.has(n.phrase)) bad.push(`thread ${t.id}: no phrase named ${n.phrase}`);
+    if (n.phrase !== undefined && !names.has(n.phrase)) bad.push(`thread ${t.id}: its phrase is the listening ledge ${n.phrase}, and the stage has no ledge of that name`);
     if (n.beat !== undefined && !(n.beat >= 0 && Number.isFinite(n.beat))) bad.push(`thread ${t.id}: its beat must be 0 or more (counted from its phrase's ONE)`);
     if (n.knotBeats && !(t.climb && n.knotBeats.length === (t.knots ?? 0))) bad.push(`thread ${t.id}: knotBeats is one beat for each knot of a thread he climbs (${t.knots ?? 0} knots, ${n.knotBeats.length} beats)`);
     if (t.climb && (t.knots ?? 0) > 0) {
@@ -364,11 +360,6 @@ export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[],
       if (t.climbSpeed !== undefined) bad.push(`thread ${t.id}: a knotted hum climb's speed is set from the stage's beat (a knot a beat): write none`);
     }
   }
-  for (const ph of phrases) {
-    if (!(ph.ledge.x1 > ph.ledge.x0)) bad.push(`phrase ${ph.id}: its listening ledge has no width`);
-    if (!threads.some((t) => t.note?.phrase === ph.id)) bad.push(`phrase ${ph.id}: no thread plays in it`);
-  }
-  if (names.size !== phrases.length) bad.push('two phrases share a name');
   return bad;
 }
 
