@@ -6,7 +6,7 @@ showed either, while mid-level story lines do (stills/no-skip-tips/3-3-normal-6-
 Also seen: at beat 7's look-back upright, one of the game's own wayside asides ("Dot pats her pouch again...") covers the top of the
 screen while the giant looks back.
 A LEAD: DotGuide.tsx:201 hushReveal (while the camera shows something, only urgent lines; a story aside waits until after) and :968;
-also  (v.boss / v.chase) at :960. Is v.reveal (or danger) held through the closing, the eye pair or the giant's frame till the
+also 'danger' (v.boss / v.chase) at :960. Is v.reveal (or danger) held through the closing, the eye pair or the giant's frame till the
 exit, so the story lines wait forever? NOT CHECKED: find the cause first and send it to me in 3 lines (file:line, what holds them)
 before you change anything.
 BASE: 32bbd5a74 (t-eng-33f's frozen code). BRANCH: t-eng-33h (new). Reproduce on a SCRATCH merge of origin/t-direct-33g, never pushed.
