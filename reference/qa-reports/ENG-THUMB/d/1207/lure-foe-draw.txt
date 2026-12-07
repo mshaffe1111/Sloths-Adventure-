@@ -1,0 +1,9 @@
+== A
+foeSeen 508 drawn true t 189.57 x 12011
+call end time time 240 x 15290 rescues 0 softFalls 0 harms 11
+== B
+foeSeen 508 drawn false t 184.70 x 12266
+call end time time 240 x 13710 rescues 0 softFalls 0 harms 15
+== B-rh04
+foeSeen 508 drawn false t 169.80 x 12052
+call end time time 240 x 17575 rescues 0 softFalls 0 harms 6

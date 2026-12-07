@@ -1,0 +1,22 @@
+import json,sys
+def load(p):
+    runs={};cal={}
+    for l in open(p):
+        l=l.strip()
+        if not l.startswith('{'): continue
+        j=json.loads(l)
+        if 'tier' in j and 'variant' in j: runs[(j['tier'],j['setting'],j['variant'])]=j
+        if 'calibration' in j: c=j['calibration']; cal[(c['tier'],c['setting'])]=c
+    return runs,cal
+a,ca=load(sys.argv[1]); b,cb=load(sys.argv[2])
+moved={}
+for k in a:
+    if k in b and json.dumps(a[k],sort_keys=True)!=json.dumps(b[k],sort_keys=True): moved.setdefault(k[:2],[]).append(k[2])
+print('runs', len(a), len(b), 'moved', sum(len(v) for v in moved.values()))
+for k,v in sorted(moved.items()): print(' ', k, len(v))
+for k in sorted(ca):
+    x,y=ca[k],cb.get(k)
+    print(k, 'pass', x['pass'], '->', y and y['pass'])
+    for c1 in x['checks']:
+        c2=next(c for c in y['checks'] if c['name']==c1['name'])
+        print(f"   {c1['name']:24} {str(c1['bot']):60.60} -> {str(c2['bot']):60.60} tier {c1['tier']} {c1['pass']}->{c2['pass']}")

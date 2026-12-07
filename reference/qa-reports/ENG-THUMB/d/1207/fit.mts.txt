@@ -1,0 +1,13 @@
+// child Normal 1-1 variants 1-40 with FT_CHILD tuning overrides: argv[2] = worktree, argv[3] = JSON overrides, argv[4] = label
+const [wt, json, label] = process.argv.slice(2);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const tb = await import(`${wt}/tools/inspect/tierBots.ts`);
+const over = JSON.parse(json || '{}');
+Object.assign(ft.FT_CHILD, over);
+const setting = process.env.SETTING ?? 'normal';
+const runs = [];
+const t0 = Date.now();
+for (let v = 1; v <= 40; v++) runs.push(tb.runTier('child', setting, v));
+const c = tb.calibrate('child', setting, runs, tb.loadProfile('child', setting));
+const g = (n) => c.checks.find((q) => q.name.startsWith(n));
+console.log(JSON.stringify({ label, over, putbacks: g('putbacks').bot, pbPass: g('putbacks').pass, finish: g('finish').bot, finPass: g('finish').pass, lives: g('lives').bot, dbl: g('second').bot, dblPass: g('second').pass, top: g('top').bot, topPass: g('top').pass, rescues: c.rescues, finished: c.finished, secs: Math.round((Date.now() - t0) / 1000), pbs: runs.map((r) => r.putbacks).join('') }));

@@ -26,6 +26,8 @@ run 0.05-2.05 against the testers' 1.5-3.8): the bots stand as calibrated on 0.9
 
 **11-26, ENG-THUMB-h (t-eng-thumb-wip, code C14 1457e1daf, R-165.465, the lead's ruling A):** recommitted: 114 of 200 runs moved (finish 113, put-backs 36, second presses 111, rescues 1: child Normal v14 1 -> 0, child Normal's total 3 -> 2; no life and no end moved); the table keeps every verdict (child E, child N, middle E, middle N fail and expert N passes, as committed; no check flips). Cause: the kid-bot root fix C1-C14 (firsttimer's river, edge and log-lip path: the gap block's log read, the put-back spending the stand) moves the child, middle and expert runs on 1-1; the pin was not run on the earlier candidates. Measured by the command above on chattr-frozen 7bb313874 (code = C14), compared with reference/qa-reports/ENG-THUMB/tools/calcmp.py.txt: reference/qa-reports/ENG-THUMB/d/cal/calcmp-main-vs-c14.txt.
 
+**12-07, ENG-THUMB (t-eng-thumb, the lead's ruling 10:38 AM ET: variant B, re-record, re-fit the child):** recommitted: the BOT'S MODEL CHANGED. The late lift-off (firsttimer.ts thumbify) now presses the way he was going and its frames are counted from the let-go, through a slip or a travel (never pressed later than releaseMax); that alone moved 180 of 200 runs and took child Normal's put-backs a run 2.95 -> 1.98 against the testers' 3.4 (a miss). Re-fitted ONE tuning field: child Normal `readHold` 0.5 -> 0.4 (swept 0.5 / 0.4 / 0.3: 1.98 / 3.33 / 4.38). On the fit: 180 of 200 runs moved against the committed file (child Easy 40, child Normal 40, middle Easy 31, middle Normal 36, expert Normal 33); every check's verdict unchanged (child E, child N, middle E, middle N fail and expert N passes, as committed); child Normal finish p50 405.8 -> 404.1 s (444), put-backs 2.95 -> 3.33 (3.4), second press p50 367 (406), rescues 2 -> 3 (printed). Compared with reference/qa-reports/ENG-THUMB/d/1207/calcmp.py.txt: d/1207/calcmp-committed-vs-fit.txt.
+
 ## Mapping: every field, its value, its source
 
 | Field | child N / child E | middle N / middle E | expert N | Source |
@@ -44,7 +46,7 @@ run 0.05-2.05 against the testers' 1.5-3.8): the bots stand as calibrated on 0.9
 | look, heed, stopReact, thumb, upOnlyT, hopFoe, hesitate, swap, drift, thumbSpeed, slip, slipFrames, release, releaseMax, (hold, dblAt) | FT_KID's | FT_ADULT's | FT_ADULT's | kept: no profile measures reaction, thumb latency, drift or the lift-off; 1-1 has no animal or punch; hold/dblAt unused once holdQ/dbl2Q are set |
 
 **Tuning fields** (no profile number; each fitted on 1-1 to the tolerances, never the reverse): `gapShare` 0.5 (middle, expert; child 1):
-the share of moveGapMs spells taken on open ground (fitted to finishSeconds). `readHold` 0.5: at a gap or face he must clear, the hold is
+the share of moveGapMs spells taken on open ground (fitted to finishSeconds). `readHold` 0.5 (child Normal 0.4, ENG-THUMB 12-07): at a gap or face he must clear, the hold is
 drawn from holdQ's p50 up. `readDbl` 0.75 (child 0.5): up a step, the second press from dbl2Q's quantile ≤ this. `readGap` [0.4, 0.9]
 (child [0, 0.9]): across a gap, the second press between these quantiles. `readAim` 0.5 (expert, middle Normal; none for middle Easy and
 the child): at a gap that needs a double, a press distance past aimQ p50 is drawn again up to p50. `retryHold` unset.

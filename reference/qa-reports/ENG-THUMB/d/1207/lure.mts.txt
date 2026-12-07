@@ -1,0 +1,24 @@
+// the child on lureBots' call toy and bait toy (Normal), as lureBots.test.ts plays them; argv[2] = worktree, argv[3] = call|bait
+const [wt, which] = process.argv.slice(2);
+const G = `${wt}/src/game/gen2`;
+const { keptFoes, buildGen2Stage } = await import(`${G}/pipeline.ts`);
+const { LISTED } = await import(`${G}/listed.ts`);
+const { packPlan, plantSeedList } = await import(`${G}/seedList.ts`);
+const H = await import(`${G}/lureHarness.ts`);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const { DIRECT_LEVELS } = await import(`${wt}/src/game/direct/registry.ts`);
+delete DIRECT_LEVELS[H.DRAFT];
+const who = { ...ft.FT_CHILD, setting: 'normal', ...(process.env.OVER ? JSON.parse(process.env.OVER) : {}) };
+const { st, kit, seed } = which === 'bait' ? H.baitBuilt() : H.built(false);
+const dict: string[] = [];
+const packed = packPlan({ seed: st.gen2.seed, rerolls: st.gen2.rerolls, plan: st.gen2.plan, foes: [...keptFoes(st)] }, dict);
+const row = LISTED[H.DRAFT]; row.kit = () => kit;
+plantSeedList(H.DRAFT, { dict, seeds: [seed], plans: [packed] });
+const trace: string[] = [];
+let k = 0;
+const r = ft.firstTimer(H.DRAFT, seed, who, { cap: 240, onFrame(sim, bot) { const fs = (bot as any).foeSeen; if (fs?.has(508) && !(globalThis as any).seen) { (globalThis as any).seen = 1; console.log("foeSeen 508 drawn", fs.get(508), "t", sim.t.toFixed(2), "x", Math.round(sim.p.x)); } if (k++ % (sim.t > 170 ? 3 : 15) === 0) trace.push(`${sim.t.toFixed(1)}:${Math.round(sim.p.x)},${Math.round(sim.p.y)}${sim.p.grounded ? 'g' : ''}`); } });
+console.log(which, 'end', r.end, 'time', r.time, 'x', Math.round(r.x), 'rescues', r.rescues, 'softFalls', r.softFalls, 'harms', r.harms.length);
+console.log("stone", JSON.stringify(st.proto?.cast?.sounds?.[0]), "harms", JSON.stringify(r.harms.map((h)=>[h.kind,Math.round(h.x),h.t?.toFixed?.(1)])));
+console.log('stuck', JSON.stringify(r.stuck));
+console.log('platforms', st.platforms.map((p) => `${p.x},${p.y},${p.width}`).join(' '));
+console.log(trace.join(' '));

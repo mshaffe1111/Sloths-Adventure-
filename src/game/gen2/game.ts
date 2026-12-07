@@ -86,7 +86,9 @@ const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
 // main 73e7bed0's record exactly; the median is 5, so 5-9's Easy goal is unchanged)
 // (re-measured 11-27 by INT-R5 on the release-0.10.4 merge abdc6e4d1, after the bot root fix C14 (t-eng-thumb-wip 35d5252c2): 14, 13,
 // 17, 18, 5, 5; the kid now reaches far more than 5, so the record no longer sets the goal (Matt 11-26 7:30 PM ET, R-165.496: "Keep it at 5"))
-export const KID_RUNS_59 = [14, 13, 17, 18, 5, 5] as const;
+// (re-measured 12-07 by ENG-THUMB, the bots' late lift-off counted from the let-go through a slip (firsttimer.ts thumbify): 15, 13, 17, 18,
+// 8, 7; the bot's thumb changed, not 5-9; lower median 13, Easy's goal stays EASY_GOAL_59)
+export const KID_RUNS_59 = [15, 13, 17, 18, 8, 7] as const;
 /** 5-9's Easy goal: DATA (Matt, R-165.496: 5 of 18), never derived from a bot's runs; firstTimerBot.test.ts only checks the kid can reach it */
 export const EASY_GOAL_59 = 5;
 
