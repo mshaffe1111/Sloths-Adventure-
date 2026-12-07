@@ -29,6 +29,10 @@ export function ciTestArgs(root = ROOT): string[] {
       if (m) out.push(...m[1].split(/\s+/).filter((a) => a && !a.startsWith('-') && !a.includes('=')));
     }
   }
+  // (ENG-SPLITROLLED 12-06: gates.yml's rolled job runs its test files from the units file, split over a matrix by tools/engine/rolledplan.ts
+  // --run; they count only while a workflow really runs that command)
+  if (readdirSync(dir).some((n) => /\.ya?ml$/.test(n) && /^\s*- run: npx tsx tools\/engine\/rolledplan\.ts --run /m.test(readFileSync(path.join(dir, n), 'utf8'))))
+    out.push(...(JSON.parse(readFileSync(path.join(root, 'tools/engine/rolled.units.json'), 'utf8')).units as Array<{ test?: string }>).flatMap((u) => (u.test ? [u.test] : [])));
   return out;
 }
 
