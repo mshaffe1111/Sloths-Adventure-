@@ -96,6 +96,8 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     and bead FAINT on a dark thread: code-drawn stand-ins, for the painted pass). It had NOT seen the 11:16/11:18 messages (the merge of
     34A, the skipped-knot ruling): both re-sent 12:14 PM as work owed: merge 0855d93a1 (34A's ledges row, the stand-in deleted), the skip
     as SOFT with test + plant, re-run, push by 4:00.
+    LEAD'S MISS (12:15 PM): the 11:16/11:18 messages to 34B-2 went with priority "next", so they waited for its turn to end; the standing
+    rule says a ruling a lane works on goes "now". Cost: its bar ran once without the merge (it re-runs the touched part). Rulings: "now".
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
