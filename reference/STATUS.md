@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:29 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:30 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -56,7 +56,8 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     testers' 3.4); calibration-main.jsonl re-recorded (180/200 moved, every verdict unchanged, said in BOTS.md and the commit);
     KID_RUNS_59 re-recorded 14,13,17,18,5,5 -> 15,13,17,18,8,7 (a pin its test says to re-record when the bot changes; Matt's goal 5
     stays data, lower median 13). Both are what the 10:38 ruling allows. Not yet shown: lureBots.test (the child at the stone); the
-    lead is running lureBots + firstTimerBot on 3d6c45d03 now.
+    lead ran lureBots + firstTimerBot on 3d6c45d03 (11:30 AM CHECKED): 19/19, EXIT 0 (the lure child back at the stone). ACCEPTED as the
+    fit; 12:30 owes pin-vs-break with lines, the importers, tierBots, the lock.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
