@@ -1,0 +1,58 @@
+
+1-8 normal its default (Tips): he reached the door at 6.03 s; the stage cleared at 12.33 s of game time (6.3 s at the door); the Stage Cleared card was on the page 12.33 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.1    0.11  "PokeyDot keeps flying rings round me. Show-off."
+       0.2    0.19  "Pokey+1Dot keeps flying rings round me. Show-off."
+      2.57    2.55  "Pokey+2Dot keeps flying rings round me. Show-off."
+       3.5    3.49  "Pokey+1Dot keeps flying rings round me. Show-off."
+       5.4    5.39  (no card)
+      5.73     5.7  "DotHer mark! And those coils ahead... the boa's branches."
+     12.33   12.33  (no card)
+     12.33   12.33  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 36033): "Her mark! And those coils ahead... the boa's branches." (reads in 6.0 s) -> ON THE CARD at 5.73 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-8 | normal | Tips (default) | at the door 6.3 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-8 normal Skip tips: he reached the door at 6.03 s; the stage cleared at 12.37 s of game time (6.3 s at the door); the Stage Cleared card was on the page 12.38 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       0.1     0.1  "PokeyDot keeps flying rings round me. Show-off."
+       2.6    2.57  "Pokey+1Dot keeps flying rings round me. Show-off."
+      5.43    5.42  (no card)
+      5.77    5.74  "DotHer mark! And those coils ahead... the boa's branches."
+     12.37   12.38  (no card)
+     12.37   12.38  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 36033): "Her mark! And those coils ahead... the boa's branches." (reads in 6.0 s) -> ON THE CARD at 5.77 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-8 | normal | Skip tips | at the door 6.3 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-8 easy its default (Help): he reached the door at 6.2 s; the stage cleared at 11.63 s of game time (5.4 s at the door); the Stage Cleared card was on the page 11.64 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotOne of these plants isn't like the others. Hmm.Skip tips"
+       0.1    0.11  "Dot+1One of these plants isn't like the others. Hmm.Skip tips"
+       0.2     0.2  "Dot+2One of these plants isn't like the others. Hmm.Skip tips"
+       2.6    2.59  "Dot+3One of these plants isn't like the others. Hmm.Skip tips"
+      3.53    3.53  "Dot+2One of these plants isn't like the others. Hmm.Skip tips"
+      4.73    4.72  (no card)
+      5.03    5.02  "DotHer mark! And those coils ahead... the boa's branches."
+      5.63    5.62  "Dot+1Her mark! And those coils ahead... the boa's branches."
+       6.2    6.21  "DotHer mark! And those coils ahead... the boa's branches."
+     11.63   11.64  (no card)
+     11.63   11.64  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 36117): "Her mark! And those coils ahead... the boa's branches." (reads in 6.0 s) -> ON THE CARD at 5.03 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-8 | easy | Help (default) | at the door 5.4 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-8 easy Skip tips: he reached the door at 6.2 s; the stage cleared at 12.43 s of game time (6.2 s at the door); the Stage Cleared card was on the page 12.45 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.23    0.22  "PokeyDot keeps flying rings round me. Show-off."
+      2.57    2.56  "Pokey+1Dot keeps flying rings round me. Show-off."
+      5.53    5.51  (no card)
+      5.83    5.81  "DotHer mark! And those coils ahead... the boa's branches."
+     12.43   12.45  (no card)
+     12.43   12.45  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 36117): "Her mark! And those coils ahead... the boa's branches." (reads in 6.0 s) -> ON THE CARD at 5.83 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-8 | easy | Skip tips | at the door 6.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0

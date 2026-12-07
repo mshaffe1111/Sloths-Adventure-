@@ -1,0 +1,57 @@
+
+1-9 normal its default (Tips): he reached the door at 7 s; the stage cleared at 14.23 s of game time (7.2 s at the door); the Stage Cleared card was on the page 14.33 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.07  "DotToo small to be worth chasing. Best thing about me, honestly."
+       0.3    0.39  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+       2.6    2.67  "Dot+2Too small to be worth chasing. Best thing about me, honestly."
+      4.83    4.93  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+      6.37    6.45  "Dot+2Too small to be worth chasing. Best thing about me, honestly."
+      7.33    7.42  (no card)
+      7.63    7.71  "DotHer mark! Her trail runs down to that river."
+     14.23   14.33  (no card)
+     14.23   14.33  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 27165): "Her mark! Her trail runs down to that river." (reads in 6.0 s) -> ON THE CARD at 7.63 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-9 | normal | Tips (default) | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-9 normal Skip tips: he reached the door at 7 s; the stage cleared at 14.23 s of game time (7.2 s at the door); the Stage Cleared card was on the page 14.23 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.05  "DotToo small to be worth chasing. Best thing about me, honestly."
+       2.6    2.57  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+      7.37    7.35  (no card)
+      7.63    7.61  "DotHer mark! Her trail runs down to that river."
+     14.23   14.23  (no card)
+     14.23   14.23  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 27165): "Her mark! Her trail runs down to that river." (reads in 6.0 s) -> ON THE CARD at 7.63 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-9 | normal | Skip tips | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-9 easy its default (Help): he reached the door at 7.17 s; the stage cleared at 14.4 s of game time (7.2 s at the door); the Stage Cleared card was on the page 14.4 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotToo small to be worth chasing. Best thing about me, honestly."
+      0.43    0.42  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+      2.57    2.56  "Dot+2Too small to be worth chasing. Best thing about me, honestly."
+       4.9    4.89  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+      6.43    6.43  "Dot+2Too small to be worth chasing. Best thing about me, honestly."
+       7.5    7.49  (no card)
+       7.8    7.78  "DotHer mark! Her trail runs down to that river."
+      14.4    14.4  (no card)
+      14.4    14.4  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 27312): "Her mark! Her trail runs down to that river." (reads in 6.0 s) -> ON THE CARD at 7.8 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-9 | easy | Help (default) | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+1-9 easy Skip tips: he reached the door at 7.17 s; the stage cleared at 14.4 s of game time (7.2 s at the door); the Stage Cleared card was on the page 14.41 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotToo small to be worth chasing. Best thing about me, honestly."
+      2.57    2.57  "Dot+1Too small to be worth chasing. Best thing about me, honestly."
+       7.5    7.49  (no card)
+       7.8    7.79  "DotHer mark! Her trail runs down to that river."
+      14.4   14.41  (no card)
+      14.4   14.41  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 27312): "Her mark! Her trail runs down to that river." (reads in 6.0 s) -> ON THE CARD at 7.8 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 1-9 | easy | Skip tips | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0

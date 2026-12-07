@@ -4,6 +4,85 @@ Engine builder: ENG-33K's session. Brief: `reference/handoffs/briefs-1207/eng-33
 two messages of the same morning: build on `t-eng-33k` (the freeze lifted: 3-3's release merges the level branch by hash), and add
 THE REACH to the bar. Every line is CHECKED by me unless it says REPORTED.
 
+## ADDENDUM 2, 10:11 AM ET: ENG-33P, the two rulings (code 7b9166b7e)
+Brief `reference/handoffs/briefs-1207/eng-33p.txt` (lead's branch, d507252fa). ENG-33N's wait does not join 0.10.7; these two
+rulings go with it into the next release. Everything CHECKED by me in clean worktrees of 7b9166b7e.
+
+**(a) A REPLAY DOES NOT WAIT.** On a stage already cleared on this save, a laid story line is said as ever and is not owed: the door
+waits for nothing. `engine.ts` 10058 (`replayRun`, read once a run at its first laid line; the save is written only as the stage
+is won), `stageBest.ts` `stageClearedOnSave` (67). Whether story lines repeat on replays is NOT changed.
+**(b) AT THE OPEN DOOR HER OWN CARDS GIVE WAY.** While the door waits, every line of hers that is not a laid story line (a lesson, a
+tip, an aside), up or waiting, is taken down at once and none is said; the owed line comes up after her queue's own breath
+between two cards (0.6 s), and the door waits only for the laid lines. `dotSay.ts` `giveWay` (43) and 87; the engine tells her
+guide through `GuideView.door` (`engine.ts` 7401, `dotGuideView.ts`); `DotGuide.tsx` 982. A card cut there under her 1.5 s minimum
+was never marked heard (today's rule for any cut card: nothing new), so it is taught another time; one that had been up longer
+was already heard, as today.
+**(c) The 20 s cap stays.** No run came near it.
+
+| Item | Result | Log (`logs/33p/`) |
+|---|---|---|
+| storyDoor.test.ts on the fix (it grew by two tests) | tests 4, pass 4, fail 0 (inside the 376 below) | story-tip-exit-tests.txt |
+| Plant (a): the replay rule taken out of engine.ts | RED, its own test only: tests 4, pass 3, fail 1: "normal, Tips, a replay: the door at 3.10 s, the clear at 18.63 s" | plant-a-replay.txt |
+| Plant (b): the give-way taken out of dotSay.ts | RED, its own test only: tests 4, pass 3, fail 1: "a lesson up in front: it was taken down as the door began to wait (on the card 7.90 s after)" | plant-b-giveway.txt |
+| The story, tip, guide and exit/clear test files whole (the same list as before) | tests 376, pass 376, fail 0 | story-tip-exit-tests.txt |
+| gaitBots.test.ts whole; tsc; generalitycheck | 11/11; EXIT 0; PASS | gaitBots.txt, tsc.txt, generality.txt |
+| The lock (16 layouts x both settings) against 34c13cfa0's run | base 3264 builds, head 3264 builds; 3264 the same; stages moved: 0 | lock-head.txt, lock-compare.txt |
+| sayspage 3-3 (level 289a5417c merged, not pushed), Normal and Easy, default and Skip tips | PASS, 4 of 4: every story line the stage lays came up on the card | sayspage-3-3.txt |
+| doorpage, the seven reach stages + 3-2, both settings, default and Skip tips | 32 of 32 PASS: the last line on the card its reading time before the clear; no cap. The longest wait a stage: 1-7 8.7 s, 1-8 6.3 s, 1-9 7.2 s, 2-1 9.0 s, 2-2 7.2 s, 2-4 6.1 s, 3-3 12.3 s, 3-2 1.9 s | the table below |
+| doorpage, 2-1 REPLAY (cleared once on the same phone, played again) | 4 of 4: at the door 1.9 s (his cheer, as today): NO WAIT | doorpage-2-1-replay*.txt |
+
+| Stage | Setting | Help | At the door | The last line | Log |
+|---|---|---|---|---|---|
+| 1-7 | normal | Tips (default) | 8.7 s | on the card 8.1 s (reads in 7.5 s) | doorpage-1-7.txt |
+| 1-7 | normal | Skip tips | 8.7 s | on the card 8.1 s (reads in 7.5 s) | doorpage-1-7.txt |
+| 1-7 | easy | Help (default) | 8.6 s | on the card 8.1 s (reads in 7.5 s) | doorpage-1-7.txt |
+| 1-7 | easy | Skip tips | 8.5 s | on the card 8.1 s (reads in 7.5 s) | doorpage-1-7.txt |
+| 1-8 | normal | Tips (default) | 6.3 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-8.txt |
+| 1-8 | normal | Skip tips | 6.3 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-8.txt |
+| 1-8 | easy | Help (default) | 5.4 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-8.txt |
+| 1-8 | easy | Skip tips | 6.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-8.txt |
+| 1-9 | normal | Tips (default) | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-9.txt |
+| 1-9 | normal | Skip tips | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-9.txt |
+| 1-9 | easy | Help (default) | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-9.txt |
+| 1-9 | easy | Skip tips | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-1-9.txt |
+| 2-1 | normal | Tips (default) | 9 s | on the card 5.7 s (reads in 5.0 s) | doorpage-2-1.txt |
+| 2-1 | normal | Skip tips | 9 s | on the card 5.6 s (reads in 5.0 s) | doorpage-2-1.txt |
+| 2-1 | easy | Help (default) | 8.9 s | on the card 5.7 s (reads in 5.0 s) | doorpage-2-1.txt |
+| 2-1 | easy | Skip tips | 8.9 s | on the card 5.6 s (reads in 5.0 s) | doorpage-2-1.txt |
+| 2-2 | normal | Tips (default) | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-2-2.txt |
+| 2-2 | normal | Skip tips | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-2-2.txt |
+| 2-2 | easy | Help (default) | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-2-2.txt |
+| 2-2 | easy | Skip tips | 7.2 s | on the card 6.6 s (reads in 6.0 s) | doorpage-2-2.txt |
+| 2-4 | normal | Tips (default) | 6.1 s | on the card 5.5 s (reads in 5.5 s) | doorpage-2-4.txt |
+| 2-4 | normal | Skip tips | 5.7 s | on the card 5.5 s (reads in 5.5 s) | doorpage-2-4.txt |
+| 2-4 | easy | Help (default) | 6.1 s | on the card 5.5 s (reads in 5.5 s) | doorpage-2-4.txt |
+| 2-4 | easy | Skip tips | 6.1 s | on the card 5.6 s (reads in 5.5 s) | doorpage-2-4.txt |
+| 3-3 | normal | Tips (default) | 11.3 s | on the card 4.5 s (reads in 4.5 s) | doorpage-3-3.txt |
+| 3-3 | normal | Skip tips | 12.3 s | on the card 4.5 s (reads in 4.5 s) | doorpage-3-3.txt |
+| 3-3 | easy | Help (default) | 11 s | on the card 4.5 s (reads in 4.5 s) | doorpage-3-3.txt |
+| 3-3 | easy | Skip tips | 12.3 s | on the card 4.5 s (reads in 4.5 s) | doorpage-3-3.txt |
+| 3-2 | normal | Tips (default) | 1.9 s | on the card 18.9 s (reads in 6.0 s) | doorpage-3-2.txt |
+| 3-2 | normal | Skip tips | 1.9 s | on the card 18.9 s (reads in 6.0 s) | doorpage-3-2.txt |
+| 3-2 | easy | Help (default) | 1.9 s | on the card 18.9 s (reads in 6.0 s) | doorpage-3-2.txt |
+| 3-2 | easy | Skip tips | 1.9 s | on the card 18.9 s (reads in 6.0 s) | doorpage-3-2.txt |
+| 2-1 REPLAY | normal | Tips (default) | 1.9 s | not on the card before the clear (a replay: allowed) | doorpage-2-1-replay-normal-default-rerun.txt |
+| 2-1 REPLAY | normal | Skip tips | 1.9 s | not on the card before the clear (a replay: allowed) | doorpage-2-1-replay.txt |
+| 2-1 REPLAY | easy | Help (default) | 1.9 s | not on the card before the clear (a replay: allowed) | doorpage-2-1-replay.txt |
+| 2-1 REPLAY | easy | Skip tips | 1.9 s | not on the card before the clear (a replay: allowed) | doorpage-2-1-replay.txt |
+
+Against the first page table (the ADDENDUM below): 2-4 fell from 13.6 / 12.8 s to 6.1 s (the lesson in front now gives way), 2-2
+from 10.5 to 7.2 s, 1-8 from 8.7 to 6.3 s, 1-7 from 9.7 to 8.7 s; 2-1 (9.0 s, as before) and 3-3 (12.3 s; 12.0 before) are two laid lines read one
+after the other, which no card of hers was holding, so they did not come down. What is left at each door is the laid lines' own reading time.
+Said plainly:
+- On a REPLAY the fast player loses the line again, as before ENG-33N: on 2-1's replay "Her mark, right on the village gate!" was
+  not on the card before the clear in 4 of 4 runs. That is what ruling (a) asks for.
+- Two runs did not boot the page ("no engine": the tool's own start-up under load): none in the 32; the 2-1 replay on Normal
+  default did, and was run again alone (`doorpage-2-1-replay-normal-default-rerun.txt`).
+- The page tool changed again (tools only): on a replay it now fails a run whose door waits, and no longer counts a line the
+  clear came over there.
+NOT RUN for ENG-33P: castBots and directLevel33 (headless runs never wait and nothing they read changed), the draw check,
+clipcheck, tierBots, the full set. CI is skipped on this push at the lead's word (the release run has the runners); it is owed.
+
 ## ADDENDUM, 9:44 AM ET: THE PAGE BEYOND 3-3 (the lead's one more step; no change to the fix)
 `node tools/engine/doorpage.mjs` on the pushed code b1d4f26e8 (three clean worktrees), each stage on Normal and Easy, on its default
 help and on Skip tips: 32 runs. The fastest possible player: 150 px short of the line, then 285 px/s straight to the door,

@@ -1,0 +1,73 @@
+
+3-2 normal its default (Tips): he reached the door at 48.23 s; the stage cleared at 50.17 s of game time (1.9 s at the door); the Stage Cleared card was on the page 50.2 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      1.23    1.22  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+      1.83    1.83  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+      2.57    2.57  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+      3.37    3.36  "DotFlick up by the post to grab on."
+      4.57    4.57  "Dot+3Flick up by the post to grab on."
+      7.53    7.52  "Dot+4Flick up by the post to grab on."
+      16.5    16.5  "Dot+3Flick up by the post to grab on."
+      16.9   16.89  (no card)
+      17.2   17.19  "DotHer note! Too dark for me. You read it."
+      17.8   17.79  "Dot+2Her note! Too dark for me. You read it."
+      36.1   36.09  (no card)
+     36.43   36.42  "DotToo dark? Stand still. The glowworms will wake."
+     37.03   37.02  "Dot+1Too dark? Stand still. The glowworms will wake."
+     47.37   47.38  "DotMind the glow! In the light, they see you."
+     47.97   47.97  "Dot+2Mind the glow! In the light, they see you."
+     50.17    50.2  (no card)
+     50.17    50.2  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> ON THE CARD at 17.2 s, for 18.9 s before it was taken down or covered  [the last line: OK]
+ROW | 3-2 | normal | Tips (default) | at the door 1.9 s | the last line: on the card 18.9 s (reads in 6.0 s) | faults so far 0
+
+3-2 normal Skip tips: he reached the door at 48.23 s; the stage cleared at 50.17 s of game time (1.9 s at the door); the Stage Cleared card was on the page 50.17 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+       2.1    2.11  "DotCan't see you. Stay where I can hear you."
+       2.7    2.69  "Dot+1Can't see you. Stay where I can hear you."
+      9.03    9.02  (no card)
+      9.33    9.32  "DotHer note! Too dark for me. You read it."
+      28.2    28.2  (no card)
+     50.17   50.17  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 1 of them story lines the stage lays:
+    Dot at 2.53 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> ON THE CARD at 9.33 s, for 18.9 s before it was taken down or covered  [the last line: OK]
+ROW | 3-2 | normal | Skip tips | at the door 1.9 s | the last line: on the card 18.9 s (reads in 6.0 s) | faults so far 0
+
+3-2 easy its default (Help): he reached the door at 48.23 s; the stage cleared at 50.17 s of game time (1.9 s at the door); the Stage Cleared card was on the page 50.19 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      1.43    1.44  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+      2.03    2.04  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+       2.6     2.6  "Dot+3Too dark? Stand still. The glowworms will wake.Skip tips"
+      3.57    3.56  "DotFlick up by the post to grab on."
+      4.77    4.77  "Dot+3Flick up by the post to grab on."
+      7.73    7.73  "Dot+4Flick up by the post to grab on."
+      16.7    16.7  "Dot+3Flick up by the post to grab on."
+      17.1    17.1  (no card)
+      17.4    17.4  "DotHer note! Too dark for me. You read it."
+        18      18  "Dot+2Her note! Too dark for me. You read it."
+      36.3    36.3  (no card)
+     36.63   36.63  "DotToo dark? Stand still. The glowworms will wake."
+     37.23   37.23  "Dot+1Too dark? Stand still. The glowworms will wake."
+      47.4   47.42  "DotMind the glow! In the light, they see you."
+        48      48  "Dot+2Mind the glow! In the light, they see you."
+     50.17   50.19  (no card)
+     50.17   50.19  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> ON THE CARD at 17.4 s, for 18.9 s before it was taken down or covered  [the last line: OK]
+ROW | 3-2 | easy | Help (default) | at the door 1.9 s | the last line: on the card 18.9 s (reads in 6.0 s) | faults so far 0
+
+3-2 easy Skip tips: he reached the door at 48.23 s; the stage cleared at 50.17 s of game time (1.9 s at the door); the Stage Cleared card was on the page 50.17 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      1.13    1.15  "DotCan't see you. Stay where I can hear you."
+       2.6    2.59  "Dot+1Can't see you. Stay where I can hear you."
+       8.1    8.09  (no card)
+       8.4    8.39  "DotHer note! Too dark for me. You read it."
+      27.3   27.29  (no card)
+     50.17   50.17  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 3 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 3608): "Her note! Too dark for me. You read it." (reads in 6.0 s) -> ON THE CARD at 8.4 s, for 18.9 s before it was taken down or covered  [the last line: OK]
+ROW | 3-2 | easy | Skip tips | at the door 1.9 s | the last line: on the card 18.9 s (reads in 6.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0

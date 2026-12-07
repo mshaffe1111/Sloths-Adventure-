@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+ok 1 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 1984.492396
+  type: 'test'
+  ...
+# Subtest: over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+ok 2 - over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+  ---
+  duration_ms: 8225.908754
+  type: 'test'
+  ...
+# Subtest: standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-16
+ok 3 - standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-16
+  ---
+  duration_ms: 2189.576648
+  type: 'test'
+  ...
+# Subtest: the listening skill removed (the plant): every bot is stamped back
+ok 4 - the listening skill removed (the plant): every bot is stamped back
+  ---
+  duration_ms: 2153.519919
+  type: 'test'
+  ...
+# Subtest: keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+ok 5 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+  ---
+  duration_ms: 777.868816
+  type: 'test'
+  ...
+# Subtest: ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+ok 6 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 1401.366994
+  type: 'test'
+  ...
+# Subtest: across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 7 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+  ---
+  duration_ms: 1144.95557
+  type: 'test'
+  ...
+# Subtest: OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+ok 8 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 1745.753033
+  type: 'test'
+  ...
+# Subtest: out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+ok 9 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+  ---
+  duration_ms: 996.036451
+  type: 'test'
+  ...
+# Subtest: NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+ok 10 - NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 920.041855
+  type: 'test'
+  ...
+# Subtest: nose to nose with waiting at the mark removed (the plant): no bot gets through clean
+ok 11 - nose to nose with waiting at the mark removed (the plant): no bot gets through clean
+  ---
+  duration_ms: 456.988058
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22981.258828
+EXIT 0

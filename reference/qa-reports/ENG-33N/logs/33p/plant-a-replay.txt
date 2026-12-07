@@ -1,0 +1,51 @@
+TAP version 13
+# Subtest: the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, and the run's time is the time he reached the door (Normal and Easy, Tips and Skip tips)
+ok 1 - the last story line, triggered one second before the door and waiting behind another card: it is on the card for its reading time before the stage clears, he stands at the door meanwhile, and the run's time is the time he reached the door (Normal and Easy, Tips and Skip tips)
+  ---
+  duration_ms: 224.052375
+  type: 'test'
+  ...
+# Subtest: the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches the door
+ok 2 - the door waits for nothing it need not: with both lines long read, with the story switched off (her setting drops them), and with no card at all (RealPlay), the stage clears as he reaches the door
+  ---
+  duration_ms: 103.621315
+  type: 'test'
+  ...
+# Subtest: A REPLAY DOES NOT WAIT: on a stage already cleared on this save the lines are said as ever, and the stage clears as he reaches the door (Normal and Easy, Tips and Skip tips)
+not ok 3 - A REPLAY DOES NOT WAIT: on a stage already cleared on this save the lines are said as ever, and the stage clears as he reaches the door (Normal and Easy, Tips and Skip tips)
+  ---
+  duration_ms: 72.333837
+  type: 'test'
+  location: '<worktree>/src/game/storyDoor.test.ts:146:1'
+  failureType: 'testCodeFailure'
+  error: 'normal, Tips, a replay: the door at 3.10 s, the clear at 18.63 s'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (<worktree>/src/game/storyDoor.test.ts:150:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: AT THE OPEN DOOR HER OWN CARDS GIVE WAY: a lesson of hers up in front of the owed lines is taken down as the door begins to wait and a laid line is up at once; the door waits only for the laid lines, each its reading time, well inside its cap; a lesson said a second before the door, waiting or only just up, is gone at the door and never heard (Normal and Easy, Tips and Help)
+ok 4 - AT THE OPEN DOOR HER OWN CARDS GIVE WAY: a lesson of hers up in front of the owed lines is taken down as the door begins to wait and a laid line is up at once; the door waits only for the laid lines, each its reading time, well inside its cap; a lesson said a second before the door, waiting or only just up, is gone at the door and never heard (Normal and Easy, Tips and Help)
+  ---
+  duration_ms: 296.492431
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10162.862135
+EXIT 1

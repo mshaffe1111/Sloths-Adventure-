@@ -9,7 +9,7 @@
  * word, 4 s at least) before the clear.
  *   node tools/engine/doorpage.mjs <stage id> [port] [setting,setting] [help,help] [replay]
  * `replay`: after the first run has cleared the stage (the save is the game's own), the stage is played AGAIN on the same phone and
- * measured again: a stage's lines are said once on a device, so on a replay no story line is owed and the door must not wait.
+ * measured again: on a replay the door does not wait (ENG-33P), whatever is said; the Stage Cleared card may come over a line there.
  * Every run ends with one ROW line (the stage, setting, help, the wait at the door, the last line's time on the card) for a table.
  * Settings: normal, easy. Help: default (what a new player gets: Tips on Normal, Help on Easy), help, tips, quiet (Skip tips). By
  * default both settings, each on its default and on Skip tips. He is moved by the script (the stage's goal counts as met, nothing in
@@ -136,17 +136,19 @@ for (const setting of settings) for (const help of helps) {
         upFor = +((off ? off.wall : out.cards[out.cards.length - 1].wall + 3) - out.cards[i].wall).toFixed(1);
       }
       const isLast = s.text === out.last, ok = i >= 0 && upFor >= need - 0.15;
-      if (isLast && !ok) bad++;
-      console.log(`    ${s.story} at ${s.t} s (x ${s.x}): "${s.text.slice(0, 60)}" (reads in ${need.toFixed(1)} s) -> ${i < 0 ? 'NEVER ON THE CARD' : `ON THE CARD at ${out.cards[i].t} s, for ${upFor} s before it was taken down or covered`}${isLast ? (ok ? '  [the last line: OK]' : '  [THE LAST LINE: LOST OR CUT SHORT]') : ''}`);
+      // (on a replay the door does not wait, ENG-33P: the Stage Cleared card may come over the line; that is no fault there)
+      if (isLast && !ok && !again) bad++;
+      console.log(`    ${s.story} at ${s.t} s (x ${s.x}): "${s.text.slice(0, 60)}" (reads in ${need.toFixed(1)} s) -> ${i < 0 ? 'NEVER ON THE CARD' : `ON THE CARD at ${out.cards[i].t} s, for ${upFor} s before it was taken down or covered`}${isLast ? (ok ? '  [the last line: OK]' : '  [THE LAST LINE: LOST OR CUT SHORT]' + (again ? ' (a replay: allowed)' : '')) : ''}`);
     }
     const wait = out.doorAt >= 0 && out.clearAt >= 0 ? +(out.clearAt - out.doorAt).toFixed(1) : NaN;
     const lastSaid = laid.find((s) => s.text === out.last);
     let row = 'no story line said';
+    // (A REPLAY DOES NOT WAIT, ENG-33P: whatever was said, the door holds no longer than his cheer)
+    if (again && !(wait <= 2.5)) { console.log(`    REPLAY: the door waited ${wait} s (a replay does not wait)`); bad++; }
     if (!lastSaid) {
       // (a replay: the stage's lines were heard on this phone and are not said again; nothing is owed, so the door must not wait
       //  past his cheer. On a first run a last line the engine never said is a fault of the run)
       if (!again) { console.log('    the stage\'s last story line was never said by the engine'); bad++; }
-      else if (!(wait <= 2.5)) { console.log(`    REPLAY: no story line was said, and the door still waited ${wait} s`); bad++; }
     } else {
       const head = lastSaid.text.slice(0, 24), i = out.cards.findIndex((c) => c.text.includes(head));
       const off = i >= 0 ? out.cards.slice(i + 1).find((c) => !c.text.includes(head)) : null;

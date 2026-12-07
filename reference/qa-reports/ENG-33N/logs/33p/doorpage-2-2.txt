@@ -1,0 +1,53 @@
+
+2-2 normal its default (Tips): he reached the door at 4.3 s; the stage cleared at 11.53 s of game time (7.2 s at the door); the Stage Cleared card was on the page 11.54 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+       2.6    2.58  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+      2.83    2.83  "Dot+2A sloth said "Oh" ten minutes ago. He's still saying it."
+      4.67    4.66  (no card)
+      4.93    4.91  "DotEnough for a crown! The king will be thrilled."
+     11.53   11.54  (no card)
+     11.53   11.54  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31213): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 4.93 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | normal | Tips (default) | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 normal Skip tips: he reached the door at 4.3 s; the stage cleared at 11.53 s of game time (7.2 s at the door); the Stage Cleared card was on the page 11.55 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0       0  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+       2.6    2.59  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+      4.63    4.64  (no card)
+      4.93    4.92  "DotEnough for a crown! The king will be thrilled."
+     11.53   11.55  (no card)
+     11.53   11.55  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31213): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 4.93 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | normal | Skip tips | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 easy its default (Help): he reached the door at 4.37 s; the stage cleared at 11.6 s of game time (7.2 s at the door); the Stage Cleared card was on the page 11.62 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+         0    0.01  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+      2.57    2.56  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+       2.6    2.59  "Dot+2A sloth said "Oh" ten minutes ago. He's still saying it."
+       4.7     4.7  (no card)
+         5    4.99  "DotEnough for a crown! The king will be thrilled."
+      11.6   11.62  (no card)
+      11.6   11.62  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31816): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 5 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | easy | Help (default) | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+2-2 easy Skip tips: he reached the door at 4.37 s; the stage cleared at 11.6 s of game time (7.2 s at the door); the Stage Cleared card was on the page 11.62 s of the clock in
+  THE PAGE (game s since he was put down, clock s, the words in the bubble):
+      0.03    0.05  "DotA sloth said "Oh" ten minutes ago. He's still saying it."
+      2.57    2.56  "Dot+1A sloth said "Oh" ten minutes ago. He's still saying it."
+       4.7    4.68  (no card)
+         5    4.98  "DotEnough for a crown! The king will be thrilled."
+      11.6   11.62  (no card)
+      11.6   11.62  [THE STAGE CLEARED CARD]
+  THE ENGINE SAID 1 lines, 1 of them story lines the stage lays:
+    Dot at 2.57 s (x 31816): "Enough for a crown! The king will be thrilled." (reads in 6.0 s) -> ON THE CARD at 5 s, for 6.6 s before it was taken down or covered  [the last line: OK]
+ROW | 2-2 | easy | Skip tips | at the door 7.2 s | the last line: on the card 6.6 s (reads in 6.0 s) | faults so far 0
+
+PASS: the stage's last story line was on the card for its reading time before the Stage Cleared card, every run
+EXIT 0
