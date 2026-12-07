@@ -1,0 +1,24 @@
+3-3 normal Tips (its default): 4 story line(s) the stage lays were said; the route ends at 144.7 s
+    Dot at 9.3 s "I'm not hiding. I'm keeping you warm." -> NEVER ON THE CARD [up when said: teach: Look. When it walks, the threads swing.]
+    Dot at 31 s "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD [up when said: info: Too dark? Stand still. The glowworms will wa]
+    Dot at 72.2 s "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD [up when said: teach: It's packed solid. We'd need something reall]
+    Pokey at 72.7 s "Standing still runs in the family." -> NEVER ON THE CARD [up when said: teach: It's packed solid. We'd need something reall]
+3-3 normal Skip tips: 4 story line(s) the stage lays were said; the route ends at 144.7 s
+    Dot at 9.3 s "I'm not hiding. I'm keeping you warm." -> on the card at 9.3 s (0.0 s after)
+    Dot at 31 s "It's bigger with my eyes open. I checked." -> on the card at 32.3 s (1.3 s after)
+    Dot at 72.2 s "Pokey... it's a sloth. A really, really big sloth." -> on the card at 72.2 s (0.0 s after)
+    Pokey at 72.7 s "Standing still runs in the family." -> NEVER ON THE CARD [up when said: story: Pokey... it's a sloth. A really, really big ]
+3-3 easy Help (its default): 4 story line(s) the stage lays were said; the route ends at 144.7 s
+    Dot at 9.3 s "I'm not hiding. I'm keeping you warm." -> NEVER ON THE CARD [up when said: teach: Look. When it walks, the threads swing.]
+    Dot at 31 s "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD [up when said: info: Too dark? Stand still. The glowworms will wa]
+    Dot at 72.2 s "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD [up when said: teach: It's packed solid. We'd need something reall]
+    Pokey at 72.7 s "Standing still runs in the family." -> NEVER ON THE CARD [up when said: teach: It's packed solid. We'd need something reall]
+3-3 easy Skip tips: 4 story line(s) the stage lays were said; the route ends at 144.7 s
+    Dot at 9.3 s "I'm not hiding. I'm keeping you warm." -> on the card at 9.3 s (0.0 s after)
+    Dot at 31 s "It's bigger with my eyes open. I checked." -> on the card at 32.3 s (1.3 s after)
+    Dot at 72.2 s "Pokey... it's a sloth. A really, really big sloth." -> on the card at 72.2 s (0.0 s after)
+    Pokey at 72.7 s "Standing still runs in the family." -> NEVER ON THE CARD [up when said: story: Pokey... it's a sloth. A really, really big ]
+
+16 said, 10 never on the card
+EXIT 0
+Sun Dec  6 20:36:43 EST 2026

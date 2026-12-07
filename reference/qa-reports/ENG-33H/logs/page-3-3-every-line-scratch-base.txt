@@ -1,0 +1,81 @@
+
+3-3 normal Tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.5  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      1.1  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      8.2  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+       13  x 3050  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     22.6  x 7910  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     22.8  x 7950  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     29.6  x 8500  (no card)
+     31.7  x 8500  "DotA flag! Fall, and you start again here.Skip tips"
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy."
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy."
+     58.6  x 18227  (no card)
+     69.7  x 19140  "DotReach the shrine to finish the stage."
+     70.3  x 19140  "Dot+1Reach the shrine to finish the stage."
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456) [not marked laid]: "I'm not hiding. I'm keeping you warm." -> NEVER ON THE CARD
+    Dot at 22.6 s (x 7906) [not marked laid]: "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD
+    Dot at 59 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 59.7 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 normal Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.8  x 2460  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     22.6  x 7910  "Dot+1I'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     31.9  x 8500  (no card)
+     39.7  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+       59  x 18307  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     59.8  x 18460  "+2Dot pats her pouch again. She does that whenever it gets darker."
+     62.5  x 19013  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456) [not marked laid]: "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 22.6 s (x 7906) [not marked laid]: "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD
+    Dot at 59 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 59.7 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 easy Tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.4  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+        1  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      8.1  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+       13  x 3050  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     22.6  x 7910  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     22.9  x 7963  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     29.4  x 8500  (no card)
+     31.5  x 8500  "DotA flag! Fall, and you start again here.Skip tips"
+     39.6  x 16900  "Dot+1A flag! Fall, and you start again here.Skip tips"
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy."
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy."
+     57.6  x 18307  "Dot+2It's packed solid. We'd need something really, really heavy."
+     58.6  x 18507  (no card)
+     69.7  x 19140  "Dot pats her pouch again. She does that whenever it gets darker."
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456) [not marked laid]: "I'm not hiding. I'm keeping you warm." -> NEVER ON THE CARD
+    Dot at 22.6 s (x 7906) [not marked laid]: "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD
+    Dot at 57.6 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 58.3 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 easy Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.8  x 2460  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     22.6  x 7910  "Dot+1I'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     31.9  x 8500  (no card)
+     39.6  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+     57.6  x 18307  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     58.4  x 18460  "+2Dot pats her pouch again. She does that whenever it gets darker."
+     62.5  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456) [not marked laid]: "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 22.6 s (x 7906) [not marked laid]: "It's bigger with my eyes open. I checked." -> NEVER ON THE CARD
+    Dot at 57.6 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 58.3 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+FAIL: 14 fault(s)
+EXIT 1
+Sun Dec  6 20:44:41 EST 2026

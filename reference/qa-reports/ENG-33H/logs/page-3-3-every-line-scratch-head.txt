@@ -1,0 +1,169 @@
+
+3-3 normal Help: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.3  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      0.9  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      4.2  x 2740  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      5.9  x 3050  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+        8  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     11.4  x 3050  (no card)
+     11.7  x 3050  "DotI'm not hiding. I'm keeping you warm."
+     22.9  x 7970  (no card)
+     23.2  x 8030  "DotIt's bigger with my eyes open. I checked."
+     23.8  x 8150  "Dot+1It's bigger with my eyes open. I checked."
+     31.8  x 8500  "DotIt's bigger with my eyes open. I checked."
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Skip tips"
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Skip tips"
+     58.6  x 18227  (no card)
+       59  x 18307  "DotPokey... it's a sloth. A really, really big sloth."
+     59.6  x 18427  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+     59.8  x 18460  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+     62.2  x 18947  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+     65.9  x 19140  (no card)
+     66.3  x 19140  "Pokey+2Standing still runs in the family."
+     71.2  x 19140  "Pokey+1Standing still runs in the family."
+     80.1  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 11.7 s (8.9 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 23.2 s (0.6 s after)
+    Dot at 59 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 59 s (0.0 s after)
+    Pokey at 59.7 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 66.3 s (6.6 s after)
+
+3-3 normal Tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.5  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      1.1  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      4.2  x 2740  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      5.9  x 3050  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      8.2  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     11.6  x 3050  (no card)
+     11.9  x 3050  "DotI'm not hiding. I'm keeping you warm."
+     22.9  x 7970  (no card)
+     23.2  x 8030  "DotIt's bigger with my eyes open. I checked."
+     23.8  x 8150  "Dot+1It's bigger with my eyes open. I checked."
+     31.8  x 8500  "DotIt's bigger with my eyes open. I checked."
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Skip tips"
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Skip tips"
+     58.6  x 18227  (no card)
+       59  x 18307  "DotPokey... it's a sloth. A really, really big sloth."
+     59.6  x 18427  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+     59.8  x 18460  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+     62.2  x 18947  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+     65.9  x 19140  (no card)
+     66.3  x 19140  "Pokey+2Standing still runs in the family."
+     71.2  x 19140  "Pokey+1Standing still runs in the family."
+     80.1  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 11.9 s (9.1 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 23.2 s (0.6 s after)
+    Dot at 59 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 59 s (0.0 s after)
+    Pokey at 59.7 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 66.3 s (6.6 s after)
+
+3-3 normal Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.8  x 2460  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+      4.5  x 2800  (no card)
+     22.6  x 7917  "DotIt's bigger with my eyes open. I checked."
+     39.7  x 16900  "Dot+1It's bigger with my eyes open. I checked."
+     40.1  x 16900  (no card)
+     47.8  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+     59.3  x 18367  (no card)
+     59.6  x 18433  "DotPokey... it's a sloth. A really, really big sloth."
+     60.2  x 18553  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+     66.6  x 19140  (no card)
+     66.9  x 19140  "PokeyStanding still runs in the family."
+     80.7  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 22.6 s (0.0 s after)
+    Dot at 59 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 59.6 s (0.6 s after)
+    Pokey at 59.7 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 66.9 s (7.2 s after)
+
+3-3 easy Help: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.4  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+        1  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      5.6  x 3020  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      7.8  x 3050  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      8.2  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     11.5  x 3050  (no card)
+     11.8  x 3050  "DotI'm not hiding. I'm keeping you warm."
+     22.9  x 7977  (no card)
+     23.2  x 8030  "DotIt's bigger with my eyes open. I checked."
+     23.8  x 8150  "Dot+1It's bigger with my eyes open. I checked."
+     31.9  x 8500  "DotIt's bigger with my eyes open. I checked."
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Skip tips"
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Skip tips"
+     57.9  x 18367  (no card)
+     58.2  x 18433  "DotPokey... it's a sloth. A really, really big sloth."
+     58.8  x 18553  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+     60.7  x 18933  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+     65.2  x 19140  (no card)
+     65.5  x 19140  "Pokey+2Standing still runs in the family."
+     69.8  x 19140  "Pokey+1Standing still runs in the family."
+     79.3  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 11.8 s (9.0 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 23.2 s (0.6 s after)
+    Dot at 57.6 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 58.2 s (0.6 s after)
+    Pokey at 58.3 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 65.5 s (7.2 s after)
+
+3-3 easy Tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.4  x 2300  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+        1  x 2300  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      2.8  x 2460  "Dot+3Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      3.5  x 2593  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      5.6  x 3020  "DotLook. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      7.8  x 3050  "Dot+2Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+      8.1  x 3050  "Dot+1Look. When it walks, the threads swing.Tap here when you've read it. I'll wait!"
+     11.5  x 3050  (no card)
+     11.8  x 3050  "DotI'm not hiding. I'm keeping you warm."
+     22.9  x 7970  (no card)
+     23.2  x 8030  "DotIt's bigger with my eyes open. I checked."
+     23.8  x 8150  "Dot+1It's bigger with my eyes open. I checked."
+     31.9  x 8500  "DotIt's bigger with my eyes open. I checked."
+     39.7  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Skip tips"
+     40.3  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Skip tips"
+     57.9  x 18367  (no card)
+     58.2  x 18433  "DotPokey... it's a sloth. A really, really big sloth."
+     58.8  x 18553  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+     60.7  x 18927  "Dot+3Pokey... it's a sloth. A really, really big sloth."
+     65.2  x 19140  (no card)
+     65.5  x 19140  "Pokey+2Standing still runs in the family."
+     69.7  x 19140  "Pokey+1Standing still runs in the family."
+     79.3  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 11.8 s (9.0 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 23.2 s (0.6 s after)
+    Dot at 57.6 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 58.2 s (0.6 s after)
+    Pokey at 58.3 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 65.5 s (7.2 s after)
+
+3-3 easy Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.9  x 2467  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+      5.9  x 3050  (no card)
+     22.6  x 7910  "DotIt's bigger with my eyes open. I checked."
+       40  x 16900  (no card)
+     47.8  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+     57.9  x 18367  (no card)
+     58.2  x 18433  "DotPokey... it's a sloth. A really, really big sloth."
+     58.8  x 18553  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+     65.2  x 19140  (no card)
+     65.5  x 19140  "PokeyStanding still runs in the family."
+     79.3  x 19140  (no card)
+  THE ENGINE SAID 6 lines, 4 of them story lines the stage lays:
+    Dot at 2.8 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 2.9 s (0.1 s after)
+    Dot at 22.6 s (x 7906): "It's bigger with my eyes open. I checked." -> ON THE CARD at 22.6 s (0.0 s after)
+    Dot at 57.6 s (x 18303): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 58.2 s (0.6 s after)
+    Pokey at 58.3 s (x 18456): "Standing still runs in the family." -> ON THE CARD at 65.5 s (7.2 s after)
+
+PASS: every story line the stage lays came up on the card
+EXIT 0
+Sun Dec  6 20:48:00 EST 2026

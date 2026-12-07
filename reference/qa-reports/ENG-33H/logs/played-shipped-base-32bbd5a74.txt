@@ -1,0 +1,36 @@
+1-2 normal Tips (its default): 1 story line(s) the stage lays were said; the route ends at 134.8 s
+    Dot at 71.5 s "There's something down by the roots..." -> on the card at 71.5 s (0.0 s after)
+1-2 normal Skip tips: 1 story line(s) the stage lays were said; the route ends at 134.8 s
+    Dot at 71.5 s "There's something down by the roots..." -> on the card at 71.5 s (0.0 s after)
+1-2 easy Help (its default): 1 story line(s) the stage lays were said; the route ends at 133.7 s
+    Dot at 70.5 s "There's something down by the roots..." -> on the card at 73.1 s (2.6 s after)
+1-2 easy Skip tips: 1 story line(s) the stage lays were said; the route ends at 133.7 s
+    Dot at 70.5 s "There's something down by the roots..." -> on the card at 70.5 s (0.0 s after)
+2-7 normal Tips (its default): 3 story line(s) the stage lays were said; the route ends at 113.3 s
+    Dot at 3.6 s "He's handed us the post! One for every door!" -> NEVER ON THE CARD [up when said: teach: Flick up to hop up or over.]
+    Dot at 5.6 s "From the weir, he'll race us home by boat!" -> NEVER ON THE CARD [up when said: teach: Flick up to hop up or over.]
+    Dot at 107.6 s "You beat the post home! I never manage that!" -> on the card at 107.6 s (0.0 s after)
+2-7 normal Skip tips: 3 story line(s) the stage lays were said; the route ends at 113.3 s
+    Dot at 3.6 s "He's handed us the post! One for every door!" -> on the card at 3.6 s (0.0 s after)
+    Dot at 5.6 s "From the weir, he'll race us home by boat!" -> NEVER ON THE CARD [up when said: story: He's handed us the post! One for every door!]
+    Dot at 107.6 s "You beat the post home! I never manage that!" -> on the card at 107.6 s (0.0 s after)
+2-7 easy Help (its default): 3 story line(s) the stage lays were said; the route ends at 118.5 s
+    Dot at 3.6 s "He's handed us the post! One for every door!" -> NEVER ON THE CARD
+    Dot at 5.6 s "From the weir, he'll race us home by boat!" -> NEVER ON THE CARD [up when said: teach: Flick up to hop up or over.]
+    Dot at 112.4 s "You beat the post home! I never manage that!" -> on the card at 112.4 s (0.0 s after)
+2-7 easy Skip tips: 3 story line(s) the stage lays were said; the route ends at 118.5 s
+    Dot at 3.6 s "He's handed us the post! One for every door!" -> on the card at 3.6 s (0.0 s after)
+    Dot at 5.6 s "From the weir, he'll race us home by boat!" -> NEVER ON THE CARD [up when said: story: He's handed us the post! One for every door!]
+    Dot at 112.4 s "You beat the post home! I never manage that!" -> on the card at 112.4 s (0.0 s after)
+3-2 normal Tips (its default): 1 story line(s) the stage lays were said; the route ends at 167.9 s
+    Dot at 13.5 s "Her note! Too dark for me. You read it." -> NEVER ON THE CARD [up when said: teach: Jump up, grab a root, and creep along!]
+3-2 normal Skip tips: 1 story line(s) the stage lays were said; the route ends at 167.9 s
+    Dot at 13.5 s "Her note! Too dark for me. You read it." -> on the card at 13.5 s (0.0 s after)
+3-2 easy Help (its default): 1 story line(s) the stage lays were said; the route ends at 167.9 s
+    Dot at 13.5 s "Her note! Too dark for me. You read it." -> NEVER ON THE CARD [up when said: teach: Jump up, grab a root, and creep along!]
+3-2 easy Skip tips: 1 story line(s) the stage lays were said; the route ends at 167.9 s
+    Dot at 13.5 s "Her note! Too dark for me. You read it." -> on the card at 13.5 s (0.0 s after)
+
+20 said, 8 never on the card
+EXIT 0
+Sun Dec  6 20:36:46 EST 2026
