@@ -242,7 +242,7 @@ test("without its idea, from body 2 on (the bodies before it gone, as when he ha
   }
 });
 
-test("played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (RED until the engine line's ENG-33L: today it stays in his view and walks on)", () => {
+test("played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)", () => {
   const MOVING = ['walk', 'home'], BUSY = ['walk', 'home', 'stop', 'tell', 'stamp', 'settle', 'rise'];
   for (const setting of SETTINGS) for (const [shape, size] of Object.entries(SHAPES)) {
     setDifficulty(setting);

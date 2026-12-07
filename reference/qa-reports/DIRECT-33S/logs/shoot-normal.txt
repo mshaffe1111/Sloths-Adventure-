@@ -1,0 +1,3 @@
+shot reference/qa-reports/DIRECT-33S/stills/3-3-normal-1-circle-upright.jpg {"x":1294,"y":590,"giants":"wait@3200 wait@6896 wait@13410 wait@14364","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-normal-2-ledge-watch-upright.jpg {"x":2277,"y":590,"giants":"walk@3284 wait@6896 wait@13410 wait@14364","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-normal-3-first-follow-upright.jpg {"x":2526,"y":770,"giants":"walk@3452 wait@6896 wait@13410 wait@14364","wall":null}

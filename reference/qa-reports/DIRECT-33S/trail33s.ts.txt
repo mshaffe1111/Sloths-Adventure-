@@ -1,0 +1,29 @@
+// a player who keeps following body 1 after its rhythm stretch, a little behind its hindmost foot, at its pace (as the level taught)
+import '../../src/game/headlessDom.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import { rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { CLOSE, STRETCH } from '../../src/game/direct/level33.ts';
+const [setting = 'normal', shape = 'sideways', gapArg = '200'] = process.argv.slice(2); const gap = Number(gapArg);
+setDifficulty(setting as 'normal');
+const cfg = { ...generateAllLevels().find((l) => l.id === '3-3')!, unlocked: true };
+const sim = new RealPlay('3-3', 1, cfg);
+const e = sim.e as any; delete e.updateCamera;
+const size = shape === 'upright' ? { w: 390, h: 844 } : { w: 844, h: 390 };
+e.canvas.getBoundingClientRect = () => ({ width: size.w, height: size.h, left: 0, top: 0 }); e.resizeCanvas();
+const runs = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs;
+let was = '';
+const MOVING = ['walk', 'home'], BUSY = ['walk', 'home', 'stop', 'tell', 'stamp', 'settle', 'rise', 'up'];
+for (let f = 0; f < 30 * 400; f++) {
+  // (the giant he is with: the nearest one that is about and ahead of him or over him)
+  const near = runs.filter((r) => r.def.dir === 1 && BUSY.includes(r.s.phase)).sort((a, c) => Math.abs(rearmost(a) - sim.p.x) - Math.abs(rearmost(c) - sim.p.x))[0];
+  const right = near ? MOVING.includes(near.s.phase) && sim.p.x < rearmost(near) - gap : sim.p.x < 13000;
+  sim.frame({ right });
+  const st = runs.map((r) => r.s.phase).join(',');
+  if (st !== was || f % 300 === 0) console.log((f / 30).toFixed(1), 'x', Math.round(sim.p.x), st, 'leads', runs.map((r) => Math.round(gaitX(r.def, r.s))).join(','), 'b1 unseen', runs[1].link.unseen, 'cam', Math.round(e.camera.x), Math.round(e.camera.viewportWidth));
+  was = st;
+  if (sim.p.x > 12990) break;
+}
+console.log('wall x', CLOSE.wallX, 'body 2 phase', runs[2].s.phase, 'stamps', runs.map((r) => r.s.stamps).join(','), 'trod', runs.map((r) => r.trod).join(','));
