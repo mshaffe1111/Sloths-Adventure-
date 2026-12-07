@@ -1,5 +1,7 @@
 ENG-33K: the bots' dodge under a giant walking TOWARD him (a bot fault, found by DIRECT-33S). Written by the lead 9:22 PM ET Sun 12-06.
-WHO: the ENG-33J builder (session_01FhBbYLiDihMisxB8utP3hc), in the same session, after its FINAL (its own work is accepted).
+WHO: a fresh engine session, ENG-33K, owns t-eng-33k and pushes it. The ENG-33J builder (session_01FhBbYLiDihMisxB8utP3hc, can push
+only t-eng-33j) finds the cause and writes the red test and a proposed fix on a local branch, and sends them to ENG-33K as a patch
+(git format-patch text) within ~25 min. ENG-33K reads in the meantime, applies the patch, checks it, runs the bar and pushes.
 THE FAULT (CHECKED by the lead, tools/inspect/_childbis.ts in four clean worktrees, FT_CHILD Normal, 3-3 seeds 1-40, both shapes):
 DIRECT-33G's 3-3 file on t-eng-33f's ORIGINAL engine (d96989c75): 8/40 seeds stepped on (s7 s10 s15 s16 s22 s23 s28 s31; knocks
 1-3, all on runs[2], the UNDER body walking toward him). On + 33H: the same 8. On + 33J: 7 (s31 gone). On t-eng-33i (+ 33I): 7. So it
