@@ -1,10 +1,14 @@
-ENG-33I: the closing, nose to nose (the board's B8 script). Written by the lead 7:45 PM ET Sun 12-06. Same engine session, AFTER ENG-33H.
+ENG-33I: the closing, nose to nose (the board's B8 script). Written by the lead 7:45 PM ET Sun 12-06. A FRESH engine-fable session (Fable 5.2 high), started 8:49 PM (the 33C-H session's context was ~70% full).
 WHY: the board's climax (t-board-33 reference/design/v2/3-3.md, Pitch 2 beat 8, and Pitch 1 line 108): "The giant comes back too, stops
 at the middle of the circle and stands perfectly still. So does Pokey ... It lowers its head, sniffs him, and walks away. Its last stamp
 breaks the mud wall." / "its nose comes down right over him and sniffs." The one line: "...the two of you end up standing still nose to
 nose." DIRECT-33G (7:44 PM): this CANNOT be laid by data: the closing's stand faces the wall its last footfall breaks, so his place at its
 head is under its front feet (they land there). Today he holds behind its rump; the reveal ("it's a sloth") happens at its tail.
-BASE: t-eng-33h's code head once ENG-33H is accepted (it holds 33F/E/D). BRANCH: t-eng-33i. Read PIECES.md section 2 (the closing) first.
+BASE (8:49 PM ruling): a merge of origin/t-eng-33h's code head ba1082a1e (ENG-33H: a stage's story lines reach the bubble; PieceHost.show;
+it holds 33F/E/D) and origin/t-eng-33j 7b17ca384 (ENG-33J: fromDark / intoDark, a half-step's foot never lands short of its shadow; its
+local proof is due 9:45 PM; when the lead accepts it, merge t-eng-33j's head again if it moved). BRANCH: t-eng-33i. Read
+reference/qa-reports/ENG-33D/PIECES.md (sections 1-2, the closing; 1d on t-eng-33h; the dark section on t-eng-33j) first.
+Read RULES.md and cards/engine.md (on ccr-30301e37-pzupmq) before the brief.
 THE JOB (the piece, any giant, no stage id):
 1. A closing that comes from BEHIND him: he waits ahead of it (between it and the wall); it walks in and its last stop puts its HEAD over
    him (nose a hand above Pokey, front feet short of him, never on him); the hold (6 s Normal / 4 s Easy) is him still under its nose.
@@ -17,5 +21,5 @@ THE BAR: red first on the base (a toy row with him ahead: today a front foot lan
 lock 102/102 unchanged (no shipped stage lays a giant); drawcheck the toy rows alone, both ways; the gait files' whole tests; tsc;
 generalitycheck; plants red; upright and sideways stills of the hold (his face, its head). PIECES.md section 2 updated: how a level lays it.
 Report reference/qa-reports/ENG-33I/REPORT.md, one page, CHECKED/REPORTED, times from date, cost.
-TIMES: start when ENG-33H's local proof is accepted; code within 1 h; local proof within 1 h 45 min; hard stop 2 h 30 min from start.
+TIMES: start now; code within 1 h; local proof within 1 h 45 min; hard stop 2 h 30 min from start.
 Then DIRECT-33G (or its successor) switches 3-3's closing to it, data only.
