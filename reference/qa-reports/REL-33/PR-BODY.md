@@ -1,15 +1,17 @@
 # Release 0.10.7: a new World 3 stage, Footprints in a Circle (3-3)
 
-**Candidate:** `release-0.10.7` @ `7618745fec69aea98b027a6e6e42f370a1110199` (the frozen head). Commits after it on the branch are
-report-only (`reference/qa-reports/REL-33`). Its full candidate run, **47860755712, is success: 29 of 29 jobs**, with head_sha = that
-commit. The lead played the same game build (06e936dac, whose game bytes are identical) to the exit on Matt's test link (REPORTED by the
-lead, 11:43 AM ET 12-07).
+**Candidate:** `release-0.10.7` @ `FREEZE4` (the frozen head, freeze 4). Commits after it on the branch are report-only
+(`reference/qa-reports/REL-33`). Its full candidate run: RUN4. 0.10.7 was held at 12:59 PM: Matt could not get past the start of 3-3 on
+his phone (a new player holding right was put back every 2 s). Freeze 4 adds the fix, ENG-33Q.
 
 ## What changed, in plain words
-- **New stage 3-3, Footprints in a Circle.** Something huge walks in the dark. Pokey follows its footprints: when it walks, he walks; when
-  it stops to listen, he holds still. If it hears him it stamps, and he is put back on an earlier footprint, with no heart lost. Little cave
-  frogs live in its prints, and glowworm threads swing when it walks. At the end it comes up behind him and stands over him, and its last
-  stamp breaks the packed mud wall. Dot then says what it really was (the level's surprise, so it's left out of What's New).
+- **New stage 3-3, Footprints in a Circle.** Something huge walks in the dark. On the ledge, before the drop, Dot says the rule in Matt's
+  words, on every setting: "When it walks, we walk. When it stops, we freeze." Pokey follows its footprints. When it stops to listen, a
+  snowflake sign shows over his head. If it hears him it stamps, and he is put back on an earlier footprint, with no heart lost. After his
+  2nd put-back on a stretch, and every 3rd after, the rule is said again. It keeps to him: if it gets ahead and out of his view, it stands and
+  waits until he catches up, and it only hears him while its body is in his view. Little cave frogs live in its prints, and glowworm threads swing when it
+  walks. At the end it comes up behind him and stands over him, and its last stamp breaks the packed mud wall. Dot then says what it really
+  was (the level's surprise, so it's left out of What's New).
 - **What's New, 0.10.7, "Something huge in the dark":** "New stage: Footprints in a Circle. Something huge is walking in the dark." / "I
   follow its footprints. When it walks, I walk. When it stops to listen, I hold still." / "If it hears me, it stamps, and I land back on
   an old footprint. No hearts lost." / "Little cave frogs hop along in its footprints and freeze when it stops." / "Its last big stamp
@@ -27,6 +29,9 @@ lead, 11:43 AM ET 12-07).
   Its one conflict, gates.yml, was resolved by taking the split's file and adding `tools/inspect/gaitBots.test.ts` as one rolled unit
 - `t-direct-33s` `22a53e4ba`: one petal in 3-3 moved from 11950 to 12200. The full set caught a gap too long for petals.test.
 - Version 0.10.7 and What's New, then the drawcheck cap (30 -> 45)
+- `t-eng-33q` `29b63409f` (ENG-33Q, built on this branch at ad36ad591; no conflicts): the giant keeps to him, hears only what is on his
+  screen, shows the sign over him, and has its rule said again on put-backs; 3-3 has Dot say the rule (Matt's pick, 12:56 PM) instead of
+  the threads line; the new tests gaitKeep (src) and gaitLearn (a rolled unit, 2 min). The fix for Matt's 3-3 start
 - NOT merged: ENG-33N (a story line never lost at the exit). It changes how six shipped stages feel at the door, so it waits for Matt.
 
 ## The gate, on 7618745fe (candidate run 47860755712; local checks on 06e936dac, whose game bytes are identical)
