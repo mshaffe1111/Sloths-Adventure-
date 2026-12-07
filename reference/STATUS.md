@@ -25,7 +25,7 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
 
 ## Where the line stands (closed Sun night)
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2), APK v0.10.6-51 on Releases (CHECKED Sat).
-- LANES: 0 running after 10:17 PM. Three helpers stopped clean by 10:06 PM; ENG-33I stops its last importer runs at 10:17 PM.
+- LANES: 0 running. All four helpers stopped clean (last: ENG-33I 10:17 PM, each said: nothing left running).
 - 3-3 = t-direct-33s 3743e70b (DIRECT-33S, Opus 5.5 high, session_01FhBbYNoJNXCjGA2KTvAKBm): the finished pieces, one giant
   walking its circle (body 1 into the dark, body 2 out of it toward him and back, body 3 the closing nose to nose from behind), the
   reveal past the wall, 1,950 px of quiet floor. REPORTED on the head: directLevel33.test 16/16; castBots 1-40 both settings every
@@ -39,7 +39,8 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   - ENG-33K (Fable, session_01FhBbYNkNWSwNHWfn9cLnhd): FINAL ACCEPTED. Red 6/112 on base to green; both 3-3 files 560/560 (0 knocks,
     0 trod); 136/136; tierBots 9/9 exact; lock 3264 builds unchanged x2; bots' limits unchanged. Not run: 32 other importers.
   - ENG-33I (Fable, session_01FhBbYJn3MCF8ZRoeciwdVH): ACCEPTED. t-eng-33i 6d6f0110 (code cb9795b77): red 1/16 to green, 211/211,
-    lock x2, drawcheck PASS, sayspage 4/4 on 3-3. The mark: a worn hollow ringed with pebbles. Importers count filed at 10:17.
+    lock x2, drawcheck PASS, sayspage 4/4 on 3-3. The mark: a worn hollow ringed with pebbles. Importers 40/41 files, 413 tests
+    411 pass 0 fail (2 skip/todo); darkBots.test.ts stopped unfinished (command in its report). Last docs head 357d99121.
   - ENG-33L (the 33J builder, session_01FhBbYLiDihMisxB8utP3hc): ACCEPTED as stopped. t-eng-33j 37a091e25 (code 02c979def): a body
     he follows fades as the dark closes over it (1.8 s), gone; the lay refuses a walk off + fade past the exit. 107/107, lock x2,
     drawcheck. NOT DONE: one plant uncaught (a closing with intoDark kept in view): its test is
