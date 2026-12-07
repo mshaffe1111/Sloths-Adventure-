@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:38 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:42 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -118,6 +118,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     (barOf, beatOf, oneAfter, phraseStart(ledge), phrase(ledge), ledges); a ledge row {id,x0,x1,floor,bars}; tempo pass-through under
     34B's name. ACCEPTED. RULED 10:34 AM: on Easy a soft fall during a phrase puts him back on ITS ledge (no heart; respawn hooks run);
     outside a phrase softFall is unchanged (tests both ways + the lock).
+    10:41 34B CHECKPOINT 1 (REPORTED, t-eng-34b bbe7ee211): hum.test 9/9 (base 0/1), thread.test 18/18 (old threads unchanged), the
+    judge's plant caught by the rush test; toy 3-93: steady creep 6/6 TRUE, half a beat out 6/6 SOFT; windows Normal +-150 ms, Easy
+    +-250 ms; a knot a beat; gold on a clean phrase, kept over a respawn; the preview wakes one thread a beat. RULED 10:42 AM: the judge is
+    BAR-RELATIVE (true on its beat-of-bar in any bar: a missed ONE costs a bar's wait); 34A's phrase API serves run/re-arm, preview,
+    restart, Easy's soft fall; 34B reads host.bar.
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
