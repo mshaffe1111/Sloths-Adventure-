@@ -1,0 +1,39 @@
+ENG-33Q: 3-3 PLAYABLE BY A NEW PLAYER (engine first, then 3-3's data). Opus, high. Base: release-0.10.7 (ad36ad591; the frozen
+game is 7618745fe). Branch t-eng-33q, commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for
+anything you wait on). Every time you write in a message comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step.
+Clock: CHECKPOINT 1 (the plan + before/after stills of the cue, upright and sideways) by 2:15 PM; push by 4:30 PM; hard stop 5:15 PM.
+
+WHY (Matt, 12:51-12:56 PM, his phone): "I get to the one ledge at the beginning, and I just keep dying over and over" ... "As soon as I
+start the walk, it just keeps taking me back to the checkpoint" ... "how would you even see that thing? You can't even see it. It walks
+off the screen, and then you never see it again. I think the whole stage is broken."
+CHECKED by the lead (scratchpad play/naive33.mjs, the built 06e936dac, Normal upright, a new player holding right): after one spared
+miss he is put back to the print at x 2612 at 12.8 s and then EVERY 2.0 s for 90 s (40 put-backs, never past x ~2934). Upright the view
+is ~700 px of world: he sees the giant's hind legs, then it walks on out of view, and it still hears him and stamps from off-screen.
+Dot's ledge line ("Look. When it walks, the threads swing.") never says the rule. Every check that passed 3-3 plays BY the rule.
+
+THE BAR (all of it, both settings, UPRIGHT AND SIDEWAYS):
+1. THE RULE IS SAID. Matt's words, verbatim (his pick 12:56 PM): "When it walks, we walk. When it stops, we freeze."
+   - Dot says it on the ledge before the drop (it REPLACES the threads line at x 2150; the threads line leaves 3-3; LINES_33 and
+     directLevel33.test.ts follow). It shows on EVERY setting: Normal/Easy, Tips and Skip tips, Easy Help (a lesson he needs to pass).
+   - Dot says it AGAIN after his 2nd put-back in one stretch, then after every 3rd more (5, 8, ...). No piece says a line on a miss
+     count today: build it in the gait piece (engine), toy-proven, then use it in 3-3's data.
+2. HE CAN SEE IT. At every moment of a stretch, upright and sideways, he can tell from what is ON HIS SCREEN NEAR POKEY whether the
+   giant is walking or has stopped to listen, without its head needing to be in view. Use what exists first (the threads over him swing
+   with each footfall and stop dead when it stops; the footfall shake stops), and add one clear code-drawn listening sign near him if
+   that is not enough for a 6-year-old. No big screen change (no new camera framing or zoom) without the lead's word: stills first.
+3. IT NEVER LEAVES HIM. The giant never walks on while it is out of his view ahead: it stands (head turned back to him, NOT
+   listening) until he comes up within view, then goes on. It never walks off and is gone while he is still on its stretch.
+4. IT NEVER HEARS HIM FROM OFF-SCREEN. While no part of it is on his screen it cannot hear him (no miss, no stamp). Measure "on his
+   screen" with the engine's own camera view for the orientation he plays.
+5. A NEW-PLAYER CHECK, IN CODE: a bot that knows nothing of the rule holds RIGHT until Dot's rule card has been on screen, then follows
+   the rule reading ONLY the cue drawn near him (rule 2), never the giant's internal phase. It reaches the shrine on Normal and Easy,
+   with the upright and the sideways view, every tier, seeds 1-16; and before it knows the rule it is told the rule within 2 put-backs.
+   A plant: the cue removed, the learner fails. Also the old holder: holding right forever, Dot's card comes up after put-back 2.
+6. NOTHING ELSE MOVES: the lock (only 3-3 may move; any other stage moving = stop and tell the lead); gaitBots and every 3-3 test,
+   whole; sayspage 3-3 (the rule line on the card on every setting); tsc; generalitycheck; the existing by-the-rule bots still clean.
+7. STILLS for the lead (phone size, 2x, upright and sideways): the giant walking and listening as he follows, before and after; the
+   rule card; the giant waiting for him. CHECKPOINT 1 sends the before/after of the cue; the lead shows Matt before it ships.
+
+Engine first (gait.ts / pieces/gaitPiece.ts / the say-on-miss-count), proven on its toy (direct/gaitHarness.ts), each part red on the
+base and green after; THEN 3-3's data (direct/level33.ts) in its own commit. Fix the engine, never patch the level around it.
+Not in this job: the door wait (ENG-33N/33P), the painted giant, any other level.
