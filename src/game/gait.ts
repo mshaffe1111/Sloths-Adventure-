@@ -459,9 +459,13 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   //  the stretch: flown on the toy row, 4 stamps and out in 13.8 s)
   if (h.grounded && s.phase !== 'stop' && s.phase !== 'tell' && s.phase !== 'stamp') while (s.last + 1 < prints.length && along(def, prints[s.last + 1].x) <= a) out.push({ kind: 'print', at: prints[++s.last] });
   // (past its stretch: the script is over. A closing has no way past: its wall stands at the end until the stamp)
-  if (!def.closing && a > stretchLen(def)) {
+  // (NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD: a half-step's foot in the air, its shadow on its own print,
+  //  comes down there first; the walk on then starts with a whole step. Turned into the walk on in the air it came down a stride on,
+  //  on a print whose shadow had shown for as little as a frame: 30 of 12,748 footfalls, Normal, the pass of `to` swept)
+  const goesOn = !!(def.sleeps || link?.next || def.intoDark);
+  if (!def.closing && a > stretchLen(def) && !(goesOn && s.phase === 'walk' && !walkingIn(s) && beatOfGait(set, s)?.half)) {
     out.push({ kind: 'end' });
-    if (def.sleeps || link?.next || def.intoDark) {
+    if (goesOn) {
       // (a foot in the air comes down first; one that is not walking lifts its first foot now)
       const stepping = s.phase === 'walk';
       s.phase = 'home';

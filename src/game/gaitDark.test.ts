@@ -14,10 +14,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
-import { DARK, DARK_LEVEL, GAIT_TOY, TOY, gaitCfg } from './direct/gaitHarness.ts';
+import { DARK, DARK_LEVEL, EASY, GAIT_TOY, NORMAL, TOY, gaitCfg } from './direct/gaitHarness.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect, type DirectLayout, type Giant } from './direct/lay.ts';
-import { checkGait, gaitX, gaitsFaults, walkingIn, type GaitDef, type GaitSet } from './gait.ts';
+import { checkGait, gaitX, gaitsFaults, listening, walkingIn, type GaitDef, type GaitSet } from './gait.ts';
 import { DARK_PAD, drawFootShadow, drawGait, gaitSpan } from './gaitDraw.ts';
 import { GaitPiece, has, rearmost, type GaitRun } from './pieces/gaitPiece.ts';
 import { footBeat } from './footBeat.ts';
@@ -238,10 +238,47 @@ test('the lay refuses what cannot be: out of the dark with `after` or a `trail`;
   assert.deepEqual(st.gaits!.map((g) => [!!g.fromDark, !!g.intoDark, g.after ?? 0]), [[true, false, 0], [false, true, 1]]);
 });
 
+test('NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step\'s foot in the air comes down on its own print first', () => {
+  for (const kind of ['sleeps', 'intoDark', 'plain'] as const) for (const easy of [false, true]) {
+    const set = easy ? EASY : NORMAL, turn = Math.ceil(set.beats.reduce((n, b) => n + b.steps * set.stepS + b.stop, 0) * 30);
+    let falls = 0, short = 0, worst = Infinity, where = '';
+    for (let pass = 30; pass < 30 + turn + 30; pass++) {
+      const def: GaitDef = { id: 1, beat: 'g', x: 1400, y: 770, dir: 1, stride: 84, far: 40 * 84, from: 700, to: 3000, normal: NORMAL, easy: EASY, ...(kind === 'sleeps' ? { sleeps: true as const } : kind === 'intoDark' ? { intoDark: true as const } : {}) };
+      const { piece, player, step } = rig([def], 800, { x: -1e6, w: 2e6 });
+      (piece as unknown as { easy: boolean }).easy = easy;
+      const r = piece.runs[0];
+      r.set = set;
+      // (what the screen showed before each step: the print the foot in the air has its shadow on, and for how long it has)
+      let shownX = NaN, shownFor = 0;
+      for (let f = 0; f < pass + 30 * 6; f++) {
+        if (f === pass) player.x = 3100;
+        const feet0 = r.s.feet, was = r.s.phase, L = piece.landing(r), sx = L && L.left <= set.shadow ? L.x : NaN;
+        if (sx === shownX) shownFor += Number.isNaN(sx) ? 0 : DT;
+        else { shownX = sx; shownFor = Number.isNaN(sx) ? 0 : DT; }
+        step();
+        if (r.s.feet === feet0 || f < pass - 60) continue;
+        // (the print the foot came down on is the beat's: footBeat's x)
+        const lead = Math.abs(r.beat.x - shownX) < 1e-6 ? shownFor : 0;
+        falls++;
+        if (lead < worst) { worst = lead; where = `he passed on frame ${pass}; frame ${f}, ${was} to ${r.s.phase}: the foot came down at ${r.beat.x}, its shadow had been at ${shownX} for ${shownFor.toFixed(2)} s`; }
+        // (the shadow shows from `shadow` s before the landing: to the frame, a step either way)
+        if (lead < set.shadow - 2 * DT - 1e-9) short++;
+      }
+    }
+    assert.equal(short, 0, `${kind} ${easy ? 'easy' : 'normal'}: ${short} of ${falls} footfalls landed on a print whose shadow had shown under ${set.shadow} s (the least ${worst.toFixed(2)} s: ${where})`);
+    assert.ok(falls > (kind === 'plain' ? 500 : 2000), `${kind} ${easy ? 'easy' : 'normal'}: ${falls} footfalls timed`);
+  }
+});
+
 const UPRIGHT = { w: 390, h: 844 } as const, SIDEWAYS = { w: 844, h: 390 } as const;
 
-/** the dark row in the real engine with its own camera running (realPlay.ts turns it off), at a phone's size, an honest thumb */
-function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, beside = false) {
+/**
+ * the dark row in the real engine with its own camera running (realPlay.ts turns it off), at a phone's size, an honest thumb. Past
+ * the first one's stretch he LINGERS behind it until it has gone ('linger', and 'beside': he is then set down right beside where the
+ * second would stand), or walks straight on UNDER it and out-paces it ('pass')
+ */
+function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'linger' | 'beside' | 'pass') {
+  const beside = mode === 'beside';
   setDifficulty(setting);
   try {
     return withGaitToy(() => {
@@ -254,7 +291,7 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, be
       const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!;
       const [away, back, close] = piece.runs;
       sim.stand(760, TOY.floor);
-      const seen = { frames: 0, two: 0, most: 0, popped: [] as string[], came: [0, 0, 0], went: [0, 0, 0], inView: [0, 0, 0], backs: [0, 0, 0], waitedFor: 0, maxWide: 1, trod: 0, misses: 0, end: '' };
+      const seen = { frames: 0, two: 0, most: 0, popped: [] as string[], came: [0, 0, 0], went: [0, 0, 0], inView: [0, 0, 0], backs: [0, 0, 0], waitedFor: 0, maxWide: 1, trod: 0, misses: 0, end: '', heardUnseen: 0, shadowUnseen: 0, firstSeen: [-1, -1, -1], firstListen: [-1, -1, -1], passedUnder: 0 };
       const inView = (r: GaitRun) => {
         const S = gaitSpan(r.def, r.tall, r.hind, gaitX(r.def, r.s), { x0: 0, x1: 0 }), left = e.camera.x as number, right = left + (e.camera.viewportWidth as number);
         // (the box less its pad: what is painted)
@@ -269,14 +306,18 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, be
           if (away.s.phase === 'home' || away.s.phase === 'gone') stage = 1;
           else pad = { right: away.beat.walking && sim.p.x < rearmost(away) - 60 && (away.s.phase === 'walk') };
         }
-        if (stage === 1) { if (!has(away)) stage = 2; else seen.waitedFor++; }
+        if (stage === 1) {
+          if (!has(away)) stage = 2;
+          else if (mode === 'pass') { pad = { right: true }; if (sim.p.x > rearmost(away) && sim.p.x < gaitX(away.def, away.s)) seen.passedUnder++; } else seen.waitedFor++;
+        }
         if (stage === 2) {
           // (he walks on to the second's stretch; `beside`: he is set down deep in it, right beside where it would stand)
           if (beside && !jumped) { sim.stand(DARK.back.x - 2 * TOY.stride, TOY.floor); jumped = true; }
           if (has(back)) stage = 3; else pad = { right: true };
         }
-        // (the second is coming: he stands and watches it walk in until its lead is three strides off, then he is set down past its stretch)
-        if (stage === 3 && (gaitX(back.def, back.s) - sim.p.x < 3 * TOY.stride || back.s.phase === 'home')) { sim.stand(DARK.back.to + 80, TOY.floor); stage = 4; }
+        // (the second is coming: he stands and watches it walk in, four seconds of it in the view or until its lead is three strides
+        //  off, then he is set down past its stretch)
+        if (stage === 3 && ((seen.inView[1] >= 30 && gaitX(back.def, back.s) - sim.p.x < 3 * TOY.stride) || seen.inView[1] >= 120 || back.s.phase === 'home')) { sim.stand(DARK.back.to + 80, TOY.floor); stage = 4; }
         // (he walks on until he sees the third, standing where its closing starts, and there he stops)
         if (stage === 4) { if (close.s.phase === 'stand' && inView(close)) stage = 5; else pad = { right: true }; }
         // (the closing: he holds still; the wall broken, he watches it walk off into the dark, and walks out)
@@ -288,7 +329,14 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, be
         seen.most = Math.max(seen.most, n);
         if (n > 1) seen.two++;
         piece.runs.forEach((r, i) => {
-          if (inView(r)) seen.inView[i]++;
+          if (inView(r)) { seen.inView[i]++; if (seen.firstSeen[i] < 0) seen.firstSeen[i] = f; }
+          // (one out of the dark hears nothing, and no shadow of its foot shows, while the whole of it is out of the view)
+          if (r.dark && has(r)) {
+            const open = listening(r.set, r.s), L = piece.landing(r), left = e.camera.x as number, right = left + (e.camera.viewportWidth as number);
+            if (open && seen.firstListen[i] < 0) seen.firstListen[i] = f;
+            if (open && !inView(r) && r.link.unseen) seen.heardUnseen++;
+            if (!inView(r) && L && L.left <= r.set.shadow && L.x + 1.9 * L.half >= left && L.x - 1.9 * L.half <= right) seen.shadowUnseen++;
+          }
           if (!had[i] && has(r)) { seen.came[i]++; seen.backs[i] = -r.s.moved; if (inView(r)) seen.popped.push(`body ${i + 1} APPEARED in view, frame ${f}`); }
           // (the frame it went: where it stood on its last frame is where it would have been painted)
           if (had[i] && !has(r)) { seen.went[i]++; if (inView({ ...r, s: { ...r.s, phase: 'home' } } as GaitRun)) seen.popped.push(`body ${i + 1} WENT in view, frame ${f}`); }
@@ -304,16 +352,21 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, be
   }
 }
 
-for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) for (const beside of [false, true]) {
-  test(`THE DARK ROW PLAYED, the real engine and its camera, ${shape}, ${setting}${beside ? ', he comes to the second right beside where it would stand' : ''}: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, and each is seen in between`, () => {
-    const { seen, phases, broke } = playDark(setting, size, beside);
-    const tag = `${shape} ${setting}:`;
-    if (process.env.DARK_SAY) console.log(tag, beside ? 'beside' : '', JSON.stringify(seen), phases.join(','));
+const SAID = { linger: 'he lets the first walk off', beside: 'he comes to the second right beside where it would stand', pass: 'he walks on under the first and out-paces it' } as const;
+for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) for (const mode of ['linger', 'beside', 'pass'] as const) {
+  test(`THE DARK ROW PLAYED, the real engine and its camera, ${shape}, ${setting}, ${SAID[mode]}: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view`, () => {
+    const { seen, phases, broke } = playDark(setting, size, mode);
+    const tag = `${shape} ${setting} ${mode}:`, beside = mode === 'beside';
+    if (process.env.DARK_SAY) console.log(tag, JSON.stringify(seen), phases.join(','));
     assert.deepEqual(seen.popped, [], `${tag} bodies that appeared or went in the view`);
     assert.deepEqual([seen.most, seen.two], [1, 0], `${tag} the most giants in the view on a frame, and frames with two`);
     assert.deepEqual([seen.came, seen.went], [[0, 1, 1], [1, 1, 1]], `${tag} the second and third came out of the dark once, all three went into it once`);
     assert.ok(seen.inView.every((n) => n > 60), `${tag} each was seen: ${seen.inView} frames in the view`);
-    assert.ok(seen.waitedFor > 30, `${tag} he watched the first walk off for ${seen.waitedFor} frames`);
+    // (the first never stalls the second: lingering behind it, he watches it go; walking on under it, he leaves it behind)
+    if (mode === 'pass') assert.ok(seen.passedUnder > 30, `${tag} he walked under the first as it walked off (${seen.passedUnder} frames between its feet)`);
+    else assert.ok(seen.waitedFor > 30, `${tag} he watched the first walk off for ${seen.waitedFor} frames`);
+    assert.deepEqual([seen.heardUnseen, seen.shadowUnseen], [0, 0], `${tag} frames one out of the dark listened, and frames its foot's shadow was in the view, with the whole of it out of the view`);
+    assert.ok(seen.firstSeen[1] >= 0 && (seen.firstListen[1] < 0 || seen.firstListen[1] > seen.firstSeen[1]), `${tag} the second listened first on frame ${seen.firstListen[1]} (-1: not before he left its stretch), after it came into the view on frame ${seen.firstSeen[1]}`);
     if (beside) assert.ok(seen.backs[1] > 0 && seen.backs[1] % (4 * TOY.stride) === 0, `${tag} the second's x showed: it set off ${seen.backs[1]} px further back and walked in`);
     assert.deepEqual([phases, broke, seen.end], [['gone', 'gone', 'gone'], true, 'out'], `${tag} all three gone, the wall broken, he walked out (${seen.frames} frames, widest pull-out ${seen.maxWide.toFixed(2)}, the second set off ${seen.backs[1]} px back, feet on him ${seen.trod}, misses ${seen.misses})`);
   });
