@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:34 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:38 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -98,6 +98,13 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     lift-off pressed LEFT after a slip (firsttimer.ts thumbify; ENG-33K's find; 3-3's two spared misses). Base 06e936dac, branch
     t-eng-thumb, [skip ci]. CHECKPOINT 1 by 12:00 (how many of tierBots' 200 calibrated replays change, BEFORE any re-record); push
     2:30, hard stop 3:00.
+    10:37 CHECKPOINT 1 (REPORTED; t-eng-thumb, [skip ci]): TWO faults: the lift-off pressed the WRONG WAY and LATE (after the slip
+    ends). A (the way only) leaves 3-3's 3 spared misses; B (the way + the frames counted from the let-go) clears them: 3-3 360 runs
+    misses 3 -> 0, shrine 360/360. Toy 1,296 let-gos: base 624 pressed back -> B 0. tierBots' replay moves 180 of 200 (1-1 only; every
+    run still at the shrine, lives 0 -> 0); the CHILD Normal putbacks band goes ok -> MISS (2.95 -> 1.98 vs testers 3.4 +-30%): about a
+    third of the child's 1-1 falls were the phantom step. RULED 10:38 AM: B; re-record the replay (the bot's model changed, said in the
+    commit); NO MERGE until the child is re-fitted to its band (TUNED fields only, never a tolerance or target): in this job if it fits
+    by 2:30, else its own job.
   - 3-4's PIECES (plan reference/plans/3-4-PIECES.md, 10:23 AM): the survey (in-session, file:line) found no hum/note/phrase code; half
     the needs PARTLY exist (thread looks/knots/climb, DrumSchedule, podfall, layTempo lianas, beat pads, stems by MusicState); a direct
     level cannot place a tempo, lianas, pods or pads. RULED: ONE CLOCK, the stage tempo; a phrase is a span of bars starting on the
