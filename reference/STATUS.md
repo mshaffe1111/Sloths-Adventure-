@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -98,6 +98,12 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     as SOFT with test + plant, re-run, push by 4:00.
     LEAD'S MISS (12:15 PM): the 11:16/11:18 messages to 34B-2 went with priority "next", so they waited for its turn to end; the standing
     rule says a ruling a lane works on goes "now". Cost: its bar ran once without the merge (it re-runs the touched part). Rulings: "now".
+    12:21 ENG-34A-2 (REPORTED) pushed d37517744 [skip ci]: the splash ruling (engine.ts splashToLedge from both soft-water branches;
+    barRows 8/8; plant red). Its bots found a phrase is a span of TIME, so a fail-by-design hazard inside it loops him (4-bar phrase over
+    two lianas: kid N 24 rescues, adult N 16 per 16 seeds); the toy re-laid (1-bar phrase, hazards past a phrase's reach). Bots 144/144
+    at the exit, 0 lives; plants hold. Lock 102/102, tsc, generalitycheck, timecheck on 0855d93a. RULED 12:21 PM: accepted; the level-side
+    rule goes to ENG-34E's check (no hazard he can fail by design within a phrase's reach in time unless the data names the put-back),
+    written into plans/3-4-PIECES.md.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in

@@ -26,5 +26,8 @@ at a respawn, so tempoFaults' rule against breathing pads on a tempo stage holds
 - NEXT (after A's contract lands): ENG-34C note voices on game time (a note per thread, a bell voice, a piece's route to the audio
   clock, scheduled to the beat) + band layers per clean phrase (a MusicState field; the stems are music work, offline); ENG-34D the
   exit replay along the path + the per-phrase tally on the clear card; ENG-34E the builder's phrase check (every note reachable on
-  its beat at 85 px/s, both settings; a bot over seeds).
+  its beat at 85 px/s, both settings; a bot over seeds; and NO HAZARD HE CAN FAIL BY DESIGN (a liana catch, a cap row, a soft-water
+  gap, a fall gap) within a phrase's reach in TIME at a full run, unless the data names the ledge put-back as the intent: a fall or a
+  soft-water splash during a phrase sends him back to its ledge (rulings 12-07 10:34 and 11:16 AM), so such a hazard would loop him.
+  Found by ENG-34A-2's bots: a 4-bar phrase over two lianas looped kid/adult into 16-24 rescues per 16 seeds; ruled 12:21 PM).
 - Then 3-4 is built DIRECT, as data, by a level builder, once A-E are proven and frozen.
