@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 3 of 4 since 8:50 PM: DIRECT-33G, ENG-33J, ENG-33I (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
+- LANES 2 of 4 since 8:57 PM: ENG-33J, ENG-33I; DIRECT-33S next (each looked at every 30 min; next check-in 5:40 PM, trig_01EkvfPGpxsW7v1hdcnr77uc):
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -169,6 +169,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   Plan approved: a closing with `nose: true`: he waits at a mark one stride past where its lead stands (the circle's middle); its head
   hangs over him, the sniff lowers it to him; a move in the hold is a miss (tell, in-place stamp a stride short, back to the last print);
   walking on over him every foot lands a stride away; bots hold at the mark. Code ~9:51, proof ~10:36, hard stop 11:21 PM.
+  8:56 PM: DIRECT-33G FINAL ACCEPTED (t-direct-33g head d96989c75, code 220035490 on t-eng-33f; 3 h 05 min; REPORTED, the lead read the
+  code diff: level33.ts, registry, its test, stagePlan row, stageSheets + 6 scoped tests): castBots every tier 40/40 both settings, none
+  under 2:00 (medians 134-327 s); never two bodies on a screen; 66 files 541/542 (the one red: the after-wake foot, to ENG-33J's fix);
+  lock only 3-3; drawcheck PASS; 60 stills. Reveal spacing NOT done (Dot 17600, shrine 18500: ~900 px): into the switch brief.
+  NEXT: DIRECT-33S (brief direct33s.txt, a fresh level builder, Opus 5.5 high, tag content): merge t-eng-33i (holds 33H+33J), switch the
+  bodies to fromDark/intoDark, the nose closing, the reveal spacing; start when 33I's code is pushed (~9:51 PM); 2 h, hard stop 3.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
