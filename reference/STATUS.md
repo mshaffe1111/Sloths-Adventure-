@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:42 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:58 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -43,6 +43,14 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     start): 3-2 puts Pokey ~75% down over lit rock; 3-3 ~57% down over near-black ground (the dark, lit only round him). Not a broken
     draw; a ROUGH SPOT named to Matt for his phone; follow-up after the release: the upright framing of a giant stage.
     10:27 AM CHECKED: run 47846639307 first job started 9:51 AM; 18 success, 11 running, 0 failed. The two branch runs still running.
+    10:56 REL-33 END: 0.10.7 GREEN on 06e936dac. 10:58 AM CHECKED by the lead (gh api): run 47846639307 success, 29/29, head_sha =
+    06e936dac; 61 min wall (14:50-15:51 UTC) while sharing runners with two branch runs; longest job test (2) 41 min; release tip
+    9f4bd1370 differs only in reference/qa-reports/REL-33. REPORTED: suite 4,952 tests 0 fail; every gate PASS; seedlists max 27.7/50;
+    funcheck FAIL inherited (identical on main: PR body); Play Store 6 item 8 (real-phone kill test) NOT RUN. drawcheck 23.9 of 30 min
+    (79.7%; 16.9 at 8:54 on the same code; 6.5 on 11-01). RULED 10:58 AM: RAISE drawcheck's cap to 45 BEFORE the PR (the deploy runs the same
+    gates.yml; a timeout there = no site, no APK); a gates.yml-only RE-FREEZE + the full run. FOLLOW-UP: why drawcheck went 6.5 -> 24 min.
+    THE RETRO'S ONE CHANGE (seed lists split): longest seed shard 27.7 min (was 72-100 in one job); the run 61 min wall with contention:
+    KEPT.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
     0-2, rolledplan, seedplan, ALL 9 rolled shards (the split's first run on a merged head); sayspage 3-3 PASS both ways, all 4 story
     lines on the card on every setting; chunkcheck PASS, build:store EXIT 0; Play Store 6: no new screen, call, storage or asset.
