@@ -1,0 +1,22 @@
+// cageBot's bank-cage run (2-3, child Normal seed 2), as cageRun plays it; when he first comes within 150 px of the cage, his punches, the cage's hp
+const [wt, capS] = process.argv.slice(2);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const who = ft.FT_CHILD, seed = 2;
+ft.freshPhone(who.setting);
+const mr = Math.random; Math.random = ft.rng(seed * 7919 + 13);
+const run = new ft.FirstTimerRun('2-3', seed, who, { cap: Number(capS ?? 45) });
+const e = run.e as any;
+const cage = (e.collectibles as any[]).filter((c) => c.type === 'cage').sort((a, b) => a.x - b.x)[0];
+console.log('cage', cage.x, cage.y, 'hp', cage.cageHp);
+const marks: string[] = []; let near = -1, hp = cage.cageHp, k = 0; const path: string[] = [];
+(run as any).opts.onFrame = (sim: any) => {
+  if (near < 0 && Math.abs(sim.p.x - cage.x) < 150 && Math.abs(sim.p.y - cage.y) < 120) { near = sim.t; marks.push(`near ${sim.t.toFixed(2)} x${Math.round(sim.p.x)}`); }
+  if ((cage.cageHp ?? 0) !== hp) { hp = cage.cageHp; marks.push(`hp ${hp} at ${sim.t.toFixed(2)}`); }
+  if (sim.t > 15.3 && sim.t < 17.2) path.push(`\n${sim.t.toFixed(2)} x${Math.round(sim.p.x)} y${Math.round(sim.p.y)}${sim.p.grounded ? "g" : ""} vx${Math.round(sim.p.vx)} last${(run as any).lastSteer} pad${(run as any).padSteer ?? "?"} lift${(run as any).liftDir ?? "?"} rel${(run as any).releaseLeft} arm${(run as any).releaseArmed ? 1 : 0} trav${((run as any).travelUntil - sim.t).toFixed(2)} drift${((run as any).driftUntil - sim.t).toFixed(2)} J${(run as any).jump ? 1 : 0} P${(run as any).pending ? 1 : 0} L${(run as any).lateArmed ? 1 : 0} S${(run as any).standing ? 1 : 0} E${(run as any).edge ? 1 : 0} gap${((run as any).gapUntil - sim.t).toFixed(2)}`);
+  if (false) path.push(`${sim.t.toFixed(0)}:${Math.round(sim.p.x)},${Math.round(sim.p.y)}`);
+};
+run.play();
+Math.random = mr;
+console.log('end', run.end, 't', run.t.toFixed(1), 'freed', cage.collected, 'hp', cage.cageHp, 'harms', JSON.stringify(run.harms.map((h: any) => [h.kind, Math.round(h.x), +h.t.toFixed(1)])), 'stuck', JSON.stringify(run.stuck.map((s: any) => [Math.round(s.x), s.t, s.what])));
+console.log(marks.join(' | '));
+console.log(path.join(' '));

@@ -1,0 +1,3 @@
+cage 3032 550 hp 2
+end time t 45.0 freed true hp 0 harms [] stuck []
+near 38.37 x2890 | hp 1 at 39.13 | hp 0 at 39.50

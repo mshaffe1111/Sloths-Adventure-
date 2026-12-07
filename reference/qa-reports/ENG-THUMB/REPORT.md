@@ -60,6 +60,16 @@ Red on fit only, green on c7a1c1f2: rowWheels.test.ts:95 (trunkCatch plant).
    0.34 s later and the cap ends before the edge. With the cap at 50 (probe only, the test untouched): c7a1c1f2 **stops at that edge at
    40.27 s, waits to 42.67 s, goes on, unlit []** (base: 39.93 -> 42.37, unlit []). The behaviour the test checks holds; its window
    does not. Kind C (the toy's recorded moment), for the follow-on job with group C; no change here.
+   The lead accepted it as kind C (12:26 PM): start him nearer the moment, never widen the cap; for the follow-on job.
+2. **cageBot.test.ts:56, VERDICT: neither (a) nor (b): the toy's 45 s cap against the child's own pace.** Traced (groupA/cage.mts.txt,
+   cage3.mts.txt; the test's own run, child Normal seed 2, 2-3): on BASE he comes within 150 px of the bank cage at **38.37 s** of the
+   45 s cap, hits it at 39.13 and frees it at 39.50. On c7a1c1f2 he gets there at **45.77 s**, after the cap (probe with cap 90, the
+   test untouched: hits at 46.53, **freed at 46.90**, end 'time', no harm, no stuck). The runs are frame-identical to **16.10 s**; at
+   16.13 s, in the air on a jump, his height differs (y 408 base, 410 head): the hold of that jump was drawn with the RE-FIT's readHold
+   0.4 (0.5 on base), not with the thumb. From there the draws differ: a turn in the air at 16.20 (travel to 16.40), and on the ground
+   the child's own measured rhythm (rhythm(): steerQ 56-524 ms holds, gapQ 268-1489 ms stands, gapShare 1) gave short steers and long
+   stands (16.73-17.53 stood, 17.70-18.90 stood ...) where base drew long holds. 7.4 s later at the cage, the same skill frees it.
+   No plan leaned on the old press; the cage skill works. Kind C (the toy's window): for the follow-on job, start him nearer the cage.
 
 ## Found, not mine
 - The lure toys sat at the end of 3-2's long draft row: one life lost to the row's own foes before the toy turned them red (the

@@ -1,0 +1,21 @@
+// cageBot's bank-cage run (2-3, child Normal seed 2), as cageRun plays it; when he first comes within 150 px of the cage, his punches, the cage's hp
+const [wt, capS] = process.argv.slice(2);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const who = ft.FT_CHILD, seed = 2;
+ft.freshPhone(who.setting);
+const mr = Math.random; Math.random = ft.rng(seed * 7919 + 13);
+const run = new ft.FirstTimerRun('2-3', seed, who, { cap: Number(capS ?? 45) });
+const e = run.e as any;
+const cage = (e.collectibles as any[]).filter((c) => c.type === 'cage').sort((a, b) => a.x - b.x)[0];
+console.log('cage', cage.x, cage.y, 'hp', cage.cageHp);
+const marks: string[] = []; let near = -1, hp = cage.cageHp, k = 0; const path: string[] = [];
+(run as any).opts.onFrame = (sim: any) => {
+  if (near < 0 && Math.abs(sim.p.x - cage.x) < 150 && Math.abs(sim.p.y - cage.y) < 120) { near = sim.t; marks.push(`near ${sim.t.toFixed(2)} x${Math.round(sim.p.x)}`); }
+  if ((cage.cageHp ?? 0) !== hp) { hp = cage.cageHp; marks.push(`hp ${hp} at ${sim.t.toFixed(2)}`); }
+  if (k++ % 30 === 0) path.push(`${sim.t.toFixed(0)}:${Math.round(sim.p.x)},${Math.round(sim.p.y)}`);
+};
+run.play();
+Math.random = mr;
+console.log('end', run.end, 't', run.t.toFixed(1), 'freed', cage.collected, 'hp', cage.cageHp, 'harms', JSON.stringify(run.harms.map((h: any) => [h.kind, Math.round(h.x), +h.t.toFixed(1)])), 'stuck', JSON.stringify(run.stuck.map((s: any) => [Math.round(s.x), s.t, s.what])));
+console.log(marks.join(' | '));
+console.log(path.join(' '));
