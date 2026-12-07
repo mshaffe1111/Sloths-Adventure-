@@ -37,7 +37,7 @@ const TUNED: Record<string, Partial<FirstTimer>> = {
   'expert normal': { gapShare: 0.5, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5 },
   'middle normal': { gapShare: 0.5, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: 0.5 },
   'middle easy': { gapShare: 0.5, knowsDouble: true, readHold: 0.5, readDbl: 0.75, readGap: [0.4, 0.9], readAim: undefined },
-  'child normal': { gapShare: undefined, knowsDouble: true, readHold: 0.5, readDbl: 0.5, readGap: [0, 0.9], readAim: undefined },
+  'child normal': { gapShare: undefined, knowsDouble: true, readHold: 0.4, readDbl: 0.5, readGap: [0, 0.9], readAim: undefined },
   'child easy': { gapShare: undefined, knowsDouble: true, readHold: 0.5, readDbl: 0.5, readGap: [0, 0.9], readAim: undefined },
 };
 
