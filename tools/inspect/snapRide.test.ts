@@ -80,7 +80,7 @@ for (const row of Object.keys(TOY_SNAPS) as ToySnap[]) {
  * quiet (a wave stone bites as the one before it goes quiet): he is not bitten in the 3 s after, and he is back on #1 before #2 goes
  * quiet, the engine standing him on #1. RED on c7a1c1f2 (he walks on into it).
  */
-test('wave: put on the stone ahead just before it bites, with the stone behind just bitten, the child on Easy steps back and is not bitten (ENG-THUMB, the step back)', () => {
+test('wave: put on the stone ahead while it bites, the stone behind just gone quiet, the child on Easy steps back onto it and is not bitten (ENG-THUMB, the step back)', () => {
   const seed = fixtureSeed('wave');
   const pond = pondOf(snapStage('wave', seed));
   const out: string[] = [];
