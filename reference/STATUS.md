@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:31 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:35 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -41,7 +41,9 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     of the mark, taken walking to it before the closing sets off), gap 1,890 px; petals+levels 16/16, level test 16/16, castBots 40/40
     every tier both settings (0 hits, fastest 176.4 s), lock 3-3 only, 111-file list 1043/1043. Its Learned: petals.test and levels.test
     loop over every level and name none, so a list picked by naming 3-3 misses them. 9:31 AM the lead CHECKED the diff (one number in
-    level33.ts since 289a5417c); REL-33 told: merge it, run locally, do NOT freeze until GO-3/NO-3. The lead's replay on it running.
+    level33.ts since 289a5417c); REL-33 told: merge it, run locally, do NOT freeze until GO-3/NO-3.
+    9:35 AM THE LEAD'S REPLAY on 22a53e4ba (CHECKED, the page, Normal upright): to the exit 3:03 wall clock (2:59 on the card), 0 hits,
+    0 lives, 0 knocks, 0 trod, 0 page errors; the clear card: Flawless, 27/27 petals. petals.test "spread out" PASS in my tree.
   - ENG-33N (ENG-33K's session_01FhBbYNkNWSwNHWfn9cLnhd, Fable high; brief briefs-1207/eng-33n.txt): a stage's last story line is never
     lost at the exit (Pokey's card on Skip tips / Easy Help for fast players). First: what happens now to a queued line at the door;
     then a small engine-wide cure. On t-eng-33k from 89f81a1e3. Push by 10:30, hard stop 11:00. ~10:45 the lead rules: into 0.10.7 (a new
