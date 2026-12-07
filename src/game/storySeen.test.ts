@@ -29,7 +29,7 @@ for (const setting of ['normal', 'easy'] as const) for (const help of ['reminder
     const s = await storySeen(SAYS_LEVEL, setting, help, help === 'quiet' ? { aside: ASIDE } : {});
     const say = (text: string) => s.lines.find((l) => l.text === text)!;
     const dot = say(SAYS.dot.text), pokey = say(SAYS.pokey.text);
-    assert.ok(dot && pokey && dot.laid && pokey.laid, 'the engine said both, as lines the stage lays');
+    assert.ok(dot && pokey, 'the engine said both');
     // (the card in the way: on Tips the level's own teach line, on Skip tips the aside; up since he set off from the wall, unread)
     const before = say(help === 'reminders' ? SAYS.teach.text : ASIDE);
     assert.ok(before.shownMs !== null && before.shownMs < dot.askedMs - readMs(before.text), `a card was up (${before.text.slice(0, 30)}...) and had had its reading time when hers was said`);
@@ -41,6 +41,7 @@ for (const setting of ['normal', 'easy'] as const) for (const help of ['reminder
     assert.ok(pokey.shownMs! - dot.endedMs! <= 1000, `his came ${pokey.shownMs! - dot.endedMs!} ms after hers went`);
     assert.ok(pokey.endedMs === null || pokey.endedMs - pokey.shownMs! >= readMs(pokey.text) - 34, 'his had its reading time');
     assert.deepEqual(s.cards.filter((c) => c === SAYS.dot.text || c === SAYS.pokey.text), [SAYS.dot.text, SAYS.pokey.text], 'each once, in the order laid');
+    assert.ok(dot.laid && pokey.laid, 'and the engine handed both over as lines the stage lays');
   });
 }
 
