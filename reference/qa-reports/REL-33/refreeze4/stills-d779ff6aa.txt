@@ -1,0 +1,9 @@
+Mon Dec  7 15:29:19 EST 2026
+head d779ff6aad8e10764294328e8002bafc1ed54a4a; dist index: bce141d5bd5a
+3-3 normal upright 390x844@2x: setting read back 'normal', name "Footprints in a Circle" on the page: true, 0 problems -> ../f4/stills/3-3-normal-upright.jpg
+3-3 normal sideways 844x390@2x: setting read back 'normal', name "Footprints in a Circle" on the page: true, 0 problems -> ../f4/stills/3-3-normal-sideways.jpg
+3-3 easy upright 390x844@2x: setting read back 'easy', name "Footprints in a Circle" on the page: true, 0 problems -> ../f4/stills/3-3-easy-upright.jpg
+3-3 easy sideways 844x390@2x: setting read back 'easy', name "Footprints in a Circle" on the page: true, 0 problems -> ../f4/stills/3-3-easy-sideways.jpg
+stills: OK, 0 page errors
+EXIT 0
+Mon Dec  7 15:29:58 EST 2026
