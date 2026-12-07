@@ -130,6 +130,29 @@ test('RED ON THE BASE, a body past its end still drawn: one that goes into the d
   }
 });
 
+test('a CLOSING that goes into the dark, kept in view the whole way: after its last stamp and its `out` footfalls the dark closes over it as it walks on, in DARK_S, and it is gone; it never walks past where the lay says its walk off ends', () => {
+  for (const easy of [false, true]) {
+    const set: GaitSet = { ...SET, stepS: easy ? 0.9 : 0.8, beats: [{ steps: 2, stop: 0 }], hold: 1 };
+    const def: GaitDef = { ...BASE, dir: 1, x: 2000, from: 1500, to: 2400, far: 100, normal: { ...set, stepS: 0.8 }, easy: { ...set, stepS: 0.9 }, closing: { sniff: 0.6, steps: 2, out: 2, wall: 9 }, intoDark: true };
+    assert.deepEqual(checkGait(def), []);
+    const { piece, step, draw } = rig([def], 1600, { x: -2000, w: 9000 });
+    const r = piece.runs[0], tag = easy ? 'easy:' : 'normal:';
+    r.set = set;
+    let alphaWas = 1, fadeFrames = 0, wentAt = -1, wholeAfterOut = 0;
+    for (let f = 0; f < 30 * 60 && wentAt < 0; f++) {
+      const was = has(r);
+      step();
+      if (was && !has(r)) { wentAt = f; assert.ok(alphaWas < 0.01, `${tag} the frame before it went painted it at ${alphaWas.toFixed(4)} of itself`); break; }
+      const R = draw(), dim = darkOf(def, set, r.s);
+      if (dim > 0) { fadeFrames++; assert.ok(R.alpha <= alphaWas + 1e-9 && R.alpha < 1, `${tag} frame ${f}: painted at ${R.alpha.toFixed(3)}, the frame before ${alphaWas.toFixed(3)}`); alphaWas = R.alpha; }
+      else if (r.s.phase === 'off' && r.s.step >= 4) wholeAfterOut++;
+    }
+    assert.ok(wentAt > 0 && r.s.broke && r.s.phase === 'gone', `${tag} its stamp broke the wall and it is gone (frame ${wentAt})`);
+    assert.ok(Math.abs(fadeFrames - DARK_S * 30) <= 2 && wholeAfterOut <= 1, `${tag} the dark closed over it in ${fadeFrames} frames (${DARK_S} s), from its \`out\`th footfall on`);
+    assert.ok(gaitX(def, r.s) > def.x + def.far + 4 * def.stride && gaitX(def, r.s) <= walkOffEnd(def)!, `${tag} its lead foot stood last at x ${gaitX(def, r.s)}: past its out (x ${def.x + def.far + 4 * def.stride}), not past where the lay says its walk off ends (x ${walkOffEnd(def)})`);
+  }
+});
+
 test('it WALKS IN from past the view\'s edge: where its `x` would show as he comes to its stretch, it sets off a whole number of four strides further back, walks in to `x` with no stop, and its script starts there with the foot it would have lifted; where `x` is out of the view it sets off from `x`', () => {
   for (const dir of [1, -1] as const) for (const wide of [false, true]) {
     // (he comes to its stretch at 1000; it would stand 10 strides and its head's reach past him the way he looks at it)
