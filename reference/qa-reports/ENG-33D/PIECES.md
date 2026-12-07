@@ -2,7 +2,8 @@
 
 **This page replaces the one in reference/qa-reports/ENG-33C/REPORT.md. NEW since it: (ENG-33D) a giant may SLEEP at its path's end
 (`sleeps: true`) and ONE BODY may walk several stretches (`then: [...]`): section 1b. (ENG-33E) on an UPRIGHT screen the view leads
-toward a giant he follows: section 1c, nothing to write. Everything else is as it was; line numbers moved.**
+toward a giant he follows: section 1c, nothing to write. (ENG-33H) a story line a level lays is SEEN, and a giant's look-back is
+a moment the camera shows: section 1d, nothing to write, but read its spacing rule. Everything else is as it was; line numbers moved.**
 
 A direct level is ONE data file. Copy the shape of `src/game/direct/level32.ts`: export a `DirectLevel` (`direct/lay.ts:122`: an id and
 `layouts: [{ normal, easy }]`, each a `DirectLayout`, `lay.ts:111`) and add ONE line to `direct/registry.ts:11 DIRECT_LEVELS`. A layout is
@@ -93,6 +94,26 @@ TOWARD him, the view is as it was. What this means for your layout:
   its hind feet falling still, the frogs and the threads: keep a thread or the frog line inside that 600 px.
 - **It needs him behind its hindmost foot.** Under its belly or ahead of it the view goes back to the usual one.
 - **Vertical room is unchanged:** the view still frames its whole height (section 8, "Room").
+
+## 1d. NEW (ENG-33H): what the level SAYS is seen (`says` on a beat, `lay.ts:85 Say`; `dotGuide.ts:103 laid`)
+A `says` row with `story: 'Dot' | 'Pokey'` is the level's own words for that place. The engine now hands it to the guide marked as
+LAID (`engine.ts:3441`), and the guide sees that it is shown, on every help setting, whatever card is up. Nothing new to write. The
+rules it follows, so you can place lines that land where you mean them:
+- **It comes up at once if no card is up; otherwise when the card up has had its reading time** (not the three times that an
+  untapped card stays). Reading time is 1.5 s + 0.5 s a word, at least 4 s (`dotGuide.ts:220 readMs`); a card that carries the
+  "Tap here when you've read it" hint counts those words too (about 4 s more). A warning or the locked-exit line is never cut.
+- **Two laid one after the other are said one after the other:** the second comes up when the first has had its reading time, plus
+  a breath (0.6 s). So the second line is on the card 8 to 12 s after the first (12 when the first carries the tap hint). At a run
+  he covers about 200 px a second: **leave him the walk.** A 10-word line then another needs 1,600 to 2,400 px of quiet floor
+  after the first one's x before anything ends the stage or starts a new moment, or the second is read at a standstill or not at
+  all. (Measured on the says row, the real page: said 0.4 s apart; on the card 7.8 s apart on Tips, 11.7 s on Skip tips.)
+- **It waits up to 60 s** for its turn (as the level's teach line does), behind a warning, a lesson or a moment the camera shows.
+- **The level's own teach line still goes first** when both wait; a laid story line goes before the game's asides and reminders.
+- **A giant's look-back, its head turned to him and its stamp are moments the camera shows** (`pieces/gaitPiece.ts:268`,
+  `stagePiece.types.ts:78 PieceHost.show`): no story card comes up over one, a story card that is up steps out and comes back
+  after, and a line laid in one is said as it ends. Do not lay a story line where a look-back is the point: it will follow it.
+- **The toy:** `gaitHarness.ts SAYS_LEVEL` (the rest row with a teach line and two story lines in its closing), played by
+  `storySeen.test.ts` headless and by `node tools/engine/sayspage.mjs <a free stage id> toy` on the real page.
 
 ## 2. The wall its last stamp breaks: `closing` on a `Giant` row (`lay.ts:71`, laid at `:182-186`)
 `closing: { sniff, steps, out, wall: { x0, x1, top } }`. The giant runs its `beats` ONCE, stands; he holds still `hold` s (a move only

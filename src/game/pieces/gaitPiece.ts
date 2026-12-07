@@ -263,6 +263,9 @@ export class GaitPiece implements StagePiece {
             B.x0 = Math.min(B.x0, head - 0.25 * r.tall);
             B.x1 = Math.max(B.x1, head + 0.25 * r.tall);
           }
+          // (its look back along its path, its head turned to him and its stamp are moments to WATCH: the guide keeps its asides
+          //  off the screen until they are over. Not the closing's long stand: what a level says there is the level's)
+          if (b?.kind === 'look' || ph === 'tell' || ph === 'stamp') host.show();
           // (THE FOLLOW VIEW, on an upright screen: behind one that walks the way he goes, the usual view shows the floor ahead of
           //  him and a sliver of its rump. Watching it is the game: the box runs on from him to where its next hind foot comes
           //  down, so the view leads toward it: his feet, its hind legs and rump, and the print to keep off. Facing him, and on a

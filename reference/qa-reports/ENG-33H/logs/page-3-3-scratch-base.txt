@@ -1,0 +1,64 @@
+
+3-3 normal its default (Tips): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.6  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      2.2  x 16900  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      8.2  x 16900  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     10.7  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     18.9  x 18200  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     19.4  x 18307  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     20.2  x 18460  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     24.9  x 19140  "Dot+5It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     27.9  x 19140  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     28.4  x 19140  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     29.2  x 19140  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     32.5  x 19140  (no card)
+     32.8  x 19140  "DotReach the shrine to finish the stage.Skip tips"
+     33.4  x 19140  "Dot+1Reach the shrine to finish the stage.Skip tips"
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 19.4 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 20.2 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 normal Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.1  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+     19.4  x 18307  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     20.2  x 18460  "+2Dot pats her pouch again. She does that whenever it gets darker."
+     23.9  x 19140  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 19.4 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 20.2 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 easy its default (Help): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.1  x 16900  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      1.7  x 16900  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      7.7  x 16900  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     10.2  x 16900  "Dot+1It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     17.6  x 18220  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       18  x 18307  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     18.8  x 18460  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     23.6  x 19140  "Dot+5It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     26.6  x 19140  "Dot+4It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       27  x 19140  "Dot+3It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     27.8  x 19140  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+       32  x 19140  (no card)
+     32.3  x 19140  "DotReach the shrine to finish the stage.Skip tips"
+     32.9  x 19140  "Dot+1Reach the shrine to finish the stage.Skip tips"
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 18 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 18.8 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+3-3 easy Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.1  x 16900  "Dot pats her pouch again. She does that whenever it gets darker."
+       18  x 18307  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     18.8  x 18460  "+2Dot pats her pouch again. She does that whenever it gets darker."
+     23.9  x 19140  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 18 s (x 18303) [not marked laid]: "Pokey... it's a sloth. A really, really big sloth." -> NEVER ON THE CARD
+    Pokey at 18.8 s (x 18456) [not marked laid]: "Standing still runs in the family." -> NEVER ON THE CARD
+
+FAIL: 8 fault(s)
+EXIT 1
+Sun Dec  6 20:17:15 EST 2026

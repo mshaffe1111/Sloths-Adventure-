@@ -1,0 +1,64 @@
+
+3-3 (the says row) normal its default (Tips): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+       23  x 3970  (no card)
+     42.9  x 3997  "DotToy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+       49  x 5210  "Dot+1Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.2  x 5257  "Dot+2Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.6  x 5337  "Dot+3Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     52.9  x 5440  (no card)
+     53.2  x 5440  "DotToy row: the first story line, said past the wall."
+     53.8  x 5440  "Dot+2Toy row: the first story line, said past the wall."
+       58  x 5440  "Dot+1Toy row: the first story line, said past the wall."
+     60.6  x 5440  (no card)
+       61  x 5440  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 49.2 s (x 5253): "Toy row: the first story line, said past the wall." -> ON THE CARD at 53.2 s (4.0 s after)
+    Pokey at 49.6 s (x 5333): "Toy row: the second story line, right after it." -> ON THE CARD at 61 s (11.4 s after)
+
+3-3 (the says row) normal Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+     22.9  x 3970  (no card)
+     49.2  x 5257  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     49.8  x 5377  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     60.7  x 5440  (no card)
+       61  x 5440  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 49.2 s (x 5253): "Toy row: the first story line, said past the wall." -> ON THE CARD at 49.2 s (0.0 s after)
+    Pokey at 49.6 s (x 5333): "Toy row: the second story line, right after it." -> ON THE CARD at 61 s (11.4 s after)
+
+3-3 (the says row) easy its default (Help): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "DotStill 16 predators to defeat!Tap here when you've read it. I'll wait!"
+      0.7  x 3970  "Dot+1Still 16 predators to defeat!Tap here when you've read it. I'll wait!"
+       25  x 3970  (no card)
+     35.1  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+     45.3  x 3997  "DotToy row: the level's own teach line.Skip tips"
+     51.4  x 5210  "Dot+1Toy row: the level's own teach line.Skip tips"
+     51.9  x 5317  (no card)
+     52.3  x 5383  "DotToy row: the first story line, said past the wall."
+     52.9  x 5440  "Dot+2Toy row: the first story line, said past the wall."
+     59.7  x 5440  (no card)
+       60  x 5440  "Pokey+1Toy row: the second story line, right after it."
+     60.4  x 5440  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 51.6 s (x 5253): "Toy row: the first story line, said past the wall." -> ON THE CARD at 52.3 s (0.7 s after)
+    Pokey at 52 s (x 5333): "Toy row: the second story line, right after it." -> ON THE CARD at 60 s (8.0 s after)
+
+3-3 (the says row) easy Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+       23  x 3970  (no card)
+     51.7  x 5263  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     52.3  x 5383  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     63.1  x 5440  (no card)
+     63.4  x 5440  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 51.6 s (x 5253): "Toy row: the first story line, said past the wall." -> ON THE CARD at 51.7 s (0.1 s after)
+    Pokey at 52 s (x 5333): "Toy row: the second story line, right after it." -> ON THE CARD at 63.4 s (11.4 s after)
+
+PASS: every story line the stage lays came up on the card
+EXIT 0
+Sun Dec  6 20:33:15 EST 2026

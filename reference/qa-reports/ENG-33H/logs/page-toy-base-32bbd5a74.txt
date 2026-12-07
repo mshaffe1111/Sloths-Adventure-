@@ -1,0 +1,59 @@
+
+3-3 (the says row) normal its default (Tips): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+       23  x 3970  (no card)
+       43  x 4003  "DotToy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     48.9  x 5197  "Dot+1Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.2  x 5257  "Dot+2Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     49.6  x 5337  "Dot+3Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+       58  x 5440  "Dot+2Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     58.3  x 5440  "Dot+1Toy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     58.7  x 5440  "DotToy row: the level's own teach line.Tap here when you've read it. I'll wait!"
+     70.9  x 5440  (no card)
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 49.2 s (x 5253) [not marked laid]: "Toy row: the first story line, said past the wall." -> NEVER ON THE CARD
+    Pokey at 49.6 s (x 5333) [not marked laid]: "Toy row: the second story line, right after it." -> NEVER ON THE CARD
+
+3-3 (the says row) normal Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+     22.9  x 3970  (no card)
+     49.2  x 5257  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     49.8  x 5377  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     58.7  x 5440  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 49.2 s (x 5253) [not marked laid]: "Toy row: the first story line, said past the wall." -> ON THE CARD at 49.2 s (0.0 s after)
+    Pokey at 49.6 s (x 5333) [not marked laid]: "Toy row: the second story line, right after it." -> NEVER ON THE CARD
+
+3-3 (the says row) easy its default (Help): he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "+1Dot pats her pouch again. She does that whenever it gets darker."
+      2.4  x 3970  (no card)
+     15.1  x 3970  "DotStill 16 predators to defeat!Tap here when you've read it. I'll wait!"
+     42.3  x 3970  (no card)
+     45.4  x 4003  "DotToy row: the level's own teach line.Skip tips"
+     51.5  x 5223  "Dot+1Toy row: the level's own teach line.Skip tips"
+     51.6  x 5257  "Dot+2Toy row: the level's own teach line.Skip tips"
+       52  x 5337  "Dot+3Toy row: the level's own teach line.Skip tips"
+     60.5  x 5440  "Dot+2Toy row: the level's own teach line.Skip tips"
+     60.6  x 5440  "Dot+1Toy row: the level's own teach line.Skip tips"
+     61.3  x 5440  (no card)
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 51.6 s (x 5253) [not marked laid]: "Toy row: the first story line, said past the wall." -> NEVER ON THE CARD
+    Pokey at 52 s (x 5333) [not marked laid]: "Toy row: the second story line, right after it." -> NEVER ON THE CARD
+
+3-3 (the says row) easy Skip tips: he walked to the end
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 3970  "Dot pats her pouch again. She does that whenever it gets darker."
+     22.9  x 3970  (no card)
+     51.6  x 5257  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     52.2  x 5377  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     61.1  x 5440  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 51.6 s (x 5253) [not marked laid]: "Toy row: the first story line, said past the wall." -> ON THE CARD at 51.6 s (0.0 s after)
+    Pokey at 52 s (x 5333) [not marked laid]: "Toy row: the second story line, right after it." -> NEVER ON THE CARD
+
+FAIL: 6 fault(s)
+EXIT 1
+Sun Dec  6 20:24:07 EST 2026

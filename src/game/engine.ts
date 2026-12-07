@@ -487,13 +487,15 @@ const FAIL_WINDOW = 60;
 const FAIL_LIMIT = 20;
 
 /** what the engine hands Dot with a stage's own teach line (StageHint.teach) */
+/** s a piece's "the camera is showing this" (PieceHost.show) lasts past the step that asked it */
+const SHOW_HOLD_S = 0.15;
 const TEACH_LINE = { teach: true } as const;
 const LOCK_LINE = { lock: true } as const;
 const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true }
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -791,6 +793,11 @@ export class GameEngine {
     },
     frame: (b) => {
       e.camFrame = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1 };
+    },
+    // (the guide reads it as any reveal, guideView `reveal`: held a moment past the step that asked, so a frame between two steps
+    //  does not let an aside up)
+    show: () => {
+      e.revealUntil = Math.max(e.revealUntil, e.gameTime + SHOW_HOLD_S);
     },
     setBack: (x, y) => e.lanternSetBack(x, y),
     respawnAt: (x, y) => {
@@ -3431,7 +3438,7 @@ export class GameEngine {
         if (h.firstOf) markTipHeard(FIRST_OF_STAGE, h.firstOf);
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
-        this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : h.story ? { who: h.story } : undefined);
+        this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : h.story ? { who: h.story, laid: true } : undefined);
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first

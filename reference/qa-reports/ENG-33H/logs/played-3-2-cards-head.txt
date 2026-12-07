@@ -1,0 +1,14 @@
+      UP      2.5 s  teach: Jump up, grab a root, and creep along!
+      GONE (cut)   16.2 s  teach: Jump up, grab a root, and creep along!
+      UP     16.2 s  teach: Slide your thumb down to climb down.
+      GONE (read)   31.2 s  teach: Slide your thumb down to climb down.
+      UP     31.8 s  teach: Prowlers on the floor! Hold still, they lose you!
+      GONE (read)   37.8 s  teach: Prowlers on the floor! Hold still, they lose you!
+      UP     38.4 s  story/laid: Her note! Too dark for me. You read it.
+      GONE (cut)   43.4 s  story/laid: Her note! Too dark for me. You read it.
+      UP     43.4 s  teach: Mind the glow! In the light, they see you.
+      GONE (read)   49.5 s  teach: Mind the glow! In the light, they see you.
+      UP     50.1 s  story/laid: Her note! Too dark for me. You read it.
+      GONE (read)   68.1 s  story/laid: Her note! Too dark for me. You read it.
+3-2 normal Tips (its default): 1 story line(s) the stage lays were said; the route ends at 167.9 s
+    Dot at 13.5 s "Her note! Too dark for me. You read it." -> on the card at 38.4 s (24.9 s after) [up when said: teach: Jump up, grab a root, and creep along!]
