@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:19 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -49,6 +49,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     settings x 16 seeds; worst note 73 ms of 150); plants: skill off 4/40 clean, half a beat late 120/120 SOFT; base 0/12. Fixed: Easy's
     99-step bar skipped a moment. Its stand-in ledges row in lay.ts gives way to 34A's. RULED 11:18 AM: a knot climbed past unplayed is a
     note, SOFT (how 'skip'): the phrase always completes and is told, never clean (test + plant). Next: importers, lock, tierBots.
+    11:19 AM CHECKED by the lead on 99b5e4dd: hum + thread + phrase tests 38/38, EXIT 0; the KEEP THE BEAT line reads as reported (160/160).
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
