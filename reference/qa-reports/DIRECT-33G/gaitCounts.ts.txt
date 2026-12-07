@@ -1,0 +1,13 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY } from './firsttimer.ts';
+const BOTS = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
+const plant = process.argv[2] ?? '';
+for (const portrait of [false, true]) for (const w of BOTS) {
+  const who = plant ? { ...w, [plant]: true } : w;
+  let piece: GaitPiece | undefined;
+  const r = firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+  const g = piece!.runs.map((x) => `${x.s.phase} m${x.s.misses} sp${x.s.sparedN} st${x.s.stamps} trod${x.trod}`);
+  console.log(`${w.name} ${w.setting} ${portrait ? 'up' : 'side'}: end ${r.end} ${r.time}s rescues ${r.rescues} harms ${r.harms.length} stuck ${r.stuck.length} knocks ${piece!.knocks.length} broke ${piece!.runs[3].s.broke} | ${g.join(' | ')}`);
+}
