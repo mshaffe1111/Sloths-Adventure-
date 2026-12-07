@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:38 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:43 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -100,6 +100,13 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     gates.yml; a timeout there = no site, no APK); a gates.yml-only RE-FREEZE + the full run. FOLLOW-UP: why drawcheck went 6.5 -> 24 min.
     11:03 AM CHECKED: RE-FREEZE 3 pushed, release-0.10.7 7618745fe; its diff from 06e936dac is gates.yml (drawcheck 30 -> 45 and the
     line-6 comment) plus reference/qa-reports/REL-33 only. Run 47860755712 queued 10:59 AM.
+    11:42 REL-33 END (REPORTED): freeze 3 GREEN, 29/29; drawcheck 17.0 of 45 min (38%); the gates job 20.9 of 30 (70%, clipcheck 763 s
+    vs 585); suite 4,952 tests 0 fail (same as freeze 2); report tip c2ec77c80. 11:43 AM CHECKED by the lead (gh api): run 47860755712
+    completed success, 29 of 29, head_sha 7618745fe; the tip differs from 7618745fe only in reference/qa-reports/REL-33 (0 other
+    files); outside reference/ the only change from 06e936dac is gates.yml, so the build on Matt's link (06e936dac, published 9:56,
+    played by the lead to the exit both ways) IS 0.10.7's game: no republish needed. 0.10.7 READY FOR MATT'S "push" (told 11:43 AM).
+    RULED: t-eng-33k's owed CI is NOT a separate job (candidate.yml runs on push only, and a lane would be a 5th); the next release's
+    candidate run covers it. The lanes keep [skip ci] until the deploy after Matt's merge is done (deploy.yml needs the runners).
     THE RETRO'S ONE CHANGE (seed lists split): longest seed shard 27.7 min (was 72-100 in one job); the run 61 min wall with contention:
     KEPT.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
