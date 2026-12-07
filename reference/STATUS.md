@@ -152,6 +152,9 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   by the lead). ENG-33J found the after-wake foot is BOTH: the piece (a half-step's foot past `to` lands with 0.03-0.50 s of shadow,
   Normal's lead 0.6 s; 30 of 12,748 footfalls) and the bot (stops reading the giant past `to`): both fixes GO. ENG-33I starts now on
   fe9da87ce, merges t-eng-33j when accepted (~9:45).
+  8:40 PM check: ENG-33J pushed its fixes 7b17ca384 (no foot on a print whose shadow has not shown its full lead; the bots read a body
+  past its stretch; the linger / pass-under / no-listening-unseen proofs) ahead of 9:45. SPLITROLLED: rolled shards so far 2-8 min (cap
+  30). 33G: no code push yet (a472bda74 docs; hard stop 9:50). Runs queued on shared runners: 33J, 33H, 33G, SPLITROLLED; 33F in progress.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
