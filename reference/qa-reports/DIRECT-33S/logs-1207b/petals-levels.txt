@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: every shipped level passes the reachability validator
+ok 1 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 23591.75386
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 2 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.381727
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 3 - generation is deterministic
+  ---
+  duration_ms: 259.25861
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 4 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.6886
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 5 - ascent stages get taller by world
+  ---
+  duration_ms: 0.128494
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 6 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 14138.469908
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 7 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 13.595804
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 8 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 16.924863
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 9 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 233.176952
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 10 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 9.141476
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 11 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 46194.120315
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 12 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 55.903243
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 13 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 4079.54579
+  type: 'test'
+  ...
+# Subtest: every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 14 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+  ---
+  duration_ms: 98577.564849
+  type: 'test'
+  ...
+# Subtest: the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 15 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+  ---
+  duration_ms: 0.492575
+  type: 'test'
+  ...
+# Subtest: spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+ok 16 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+  ---
+  duration_ms: 14250.975933
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113964.033409
+EXIT 0

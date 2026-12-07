@@ -249,7 +249,7 @@ function footsteps(n: Numbers33): DirectLayout {
       //  out, about 4 s before Dot's line (its CHECKPOINT text lasts 0.8 s, engine.ts addFloatingText): the last one, under 2,000 px
       //  from the shrine (levels.test.ts). A flag past the wall is reached while Pokey's card is up (the played test))
       flags: [{ x: 11750, floor: FLOOR }, { x: LAST_FLAG, floor: FLOOR }],
-      petals: [{ x: 11950, floor: FLOOR, n: 1 }, { x: REVEAL.pokey + 500, floor: FLOOR, n: 2 }, { x: REVEAL.pokey + 1100, floor: FLOOR, n: 1 }, { x: EXIT_X - 300, floor: FLOOR, n: 1 }],
+      petals: [{ x: 12200, floor: FLOOR, n: 1 }, { x: REVEAL.pokey + 500, floor: FLOOR, n: 2 }, { x: REVEAL.pokey + 1100, floor: FLOOR, n: 1 }, { x: EXIT_X - 300, floor: FLOOR, n: 1 }],
       threads: [CLOSE.mark - 450, CLOSE.mark, CLOSE.mark + 450].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: CLOSE.mark, y: FLOOR - 520, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
