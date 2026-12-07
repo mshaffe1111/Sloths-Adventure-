@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:46 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 9:50 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -28,6 +28,10 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
     0.10.5/0.10.6 (ruled 8:56; a later release's tidy-up). Report by 1 PM; hard stop 3 PM.
+    9:50 RE-FROZEN: release-0.10.7 06e936dac (= beaeb78cd: merge of t-direct-33s 22a53e4ba, + report commits), run 47846639307.
+    9:50 AM CHECKED by the lead: holds 22a53e4ba, not ENG-33N; src vs 289a5417c (the code the lead played) = the petal number, What's New,
+    ciTests.test.ts only; package.json 0.10.7. REPORTED: lock 3-3 only (only 3-3's collectibles vs merge 2); the 8:54 run finished red
+    on petals only. Counts on the frozen head by ~10:20.
     9:13 AM REHEARSAL on 8d6bb7ddd (REPORTED): one red only, the petal gap (test (3): 861/862). Green so far: gates, drawcheck, paintcheck
     0-2, rolledplan, seedplan, ALL 9 rolled shards (the split's first run on a merged head); sayspage 3-3 PASS both ways, all 4 story
     lines on the card on every setting; chunkcheck PASS, build:store EXIT 0; Play Store 6: no new screen, call, storage or asset.
