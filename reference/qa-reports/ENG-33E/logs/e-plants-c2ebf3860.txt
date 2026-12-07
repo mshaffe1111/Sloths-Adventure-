@@ -1,0 +1,50 @@
+ENG-33E plants on c2ebf3860, each planted once in a clean worktree and put back; Sun Dec  6 18:52:50 EST 2026
+== no plant
+# tests 7
+# pass 7
+# fail 0
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT A: the piece never asks for the follow box
+not ok 5 - UPRIGHT, following on the first toy row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: |-
+    the first toy row, normal: him, its hindmost foot and the place its next hind foot lands were all in the view on 190 of 1334 frames
+not ok 6 - UPRIGHT, following on the rest-and-wake row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: |-
+    the rest-and-wake row, normal: him, its hindmost foot and the place its next hind foot lands were all in the view on 93 of 822 frames
+not ok 7 - what the piece asks for: upright and behind one that walks his way, the box runs from him to where its next hind foot lands; sideways, and upright under one that walks TOWARD him, it is him alone, as before
+  error: 'upright, following: from behind him (810, he at 880) to 950, where its next hind foot lands'
+# tests 7
+# pass 4
+# fail 3
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT B: the box cut to exactly the room (the float's last bit)
+not ok 5 - UPRIGHT, following on the first toy row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: |-
+    the first toy row, normal: him, its hindmost foot and the place its next hind foot lands were all in the view on 1292 of 1334 frames
+not ok 6 - UPRIGHT, following on the rest-and-wake row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: |-
+    the rest-and-wake row, normal: him, its hindmost foot and the place its next hind foot lands were all in the view on 807 of 822 frames
+# tests 7
+# pass 5
+# fail 2
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT C: the framed view's move across not held to a step
+not ok 5 - UPRIGHT, following on the first toy row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: 'the first toy row, normal: the view never jumped: its largest move in a frame, his own walk taken out, 25.6 px'
+not ok 6 - UPRIGHT, following on the rest-and-wake row: the view holds his feet, its hind legs and rump and the place its next hind foot lands, every frame once it has eased; he is toward the back of the screen; never a snap (Normal and Easy)
+  error: 'the rest-and-wake row, normal: the view never jumped: its largest move in a frame, his own walk taken out, 25.6 px'
+# tests 7
+# pass 5
+# fail 2
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT D: the follow box on and off at once (no ease), the step hold still in
+# tests 7
+# pass 7
+# fail 0
+0
+== PLANT D again, with the 'it comes on GENTLY' test added (the test file of the next commit): the follow box on and off at once
+not ok 4 - it comes on GENTLY: he walks up behind it from out of its frame's reach, and as the view turns toward it its move never changes by more than 4.5 px from one frame to the next (Normal and Easy)
+  error: 'it took 0 frames to turn (0.9 s is 27)'
+# tests 4
+# pass 3
+# fail 1

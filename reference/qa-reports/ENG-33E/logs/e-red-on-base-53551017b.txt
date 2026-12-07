@@ -1,0 +1,6 @@
+ENG-33E's test file on the BASE 53551017b's source (clean worktree, only the test file copied in), Sun Dec  6 18:54:25 EST 2026
+# SyntaxError: The requested module './pieces/gaitPiece.ts' does not provide an export named 'FOLLOW_PRINT'
+not ok 1 - src/game/gaitFollowCam.test.ts
+# tests 1
+# pass 0
+# fail 1

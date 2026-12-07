@@ -66,9 +66,21 @@ export interface Spot { x: number; floor: number }
  * closing names its wall by where it stands, not by an id: the packed wall is laid here, from `top` down to the giant's floor, and the
  * giant's last stamp breaks it
  */
-export interface Giant extends Omit<GaitDef, 'id' | 'y' | 'closing'> {
+export interface Giant extends Omit<GaitDef, 'id' | 'y' | 'closing' | 'after'> {
   floor: number;
   closing?: Omit<GaitClosing, 'wall'> & { wall: { x0: number; x1: number; top: number } };
+  /**
+   * ONE BODY, MORE STRETCHES: the stretches this same giant walks after its first, in order (gait.ts GaitDef.after). Each says only
+   * what is its own: HIS stretch (`from`, `to`), how far it walks (`far`), and, where they differ from the stretch before, its
+   * settings; `sleeps`, `band`, `prints`, `firmEvery` and a `closing` (the last stretch only) as on any giant. Where it starts is not
+   * written: it gets up where the stretch before left it (that one's `x` and `far`), the same way, floor, stride and beat
+   */
+  then?: GiantNext[];
+}
+export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' | 'prints' | 'firmEvery' | 'sleeps'> {
+  normal?: GaitDef['normal'];
+  easy?: GaitDef['easy'];
+  closing?: Giant['closing'];
 }
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
 
@@ -166,13 +178,22 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
-      const { floor, closing, ...row } = g;
-      let wall: number | undefined;
-      if (closing) {
-        wall = pid++;
-        platforms.push({ id: wall, x: closing.wall.x0, y: closing.wall.top, width: closing.wall.x1 - closing.wall.x0, height: floor - closing.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
+      const { floor, closing, then, ...row } = g;
+      const wallOf = (c: Giant['closing']): Pick<GaitDef, 'closing'> => {
+        if (!c) return {};
+        const wall = pid++;
+        platforms.push({ id: wall, x: c.wall.x0, y: c.wall.top, width: c.wall.x1 - c.wall.x0, height: floor - c.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
+        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall } };
+      };
+      let last: GaitDef = { ...row, id: gaits.length + 1, y: floor, ...wallOf(closing) };
+      gaits.push(last);
+      // (ONE BODY: each next stretch starts where the one before it ends, and is told whose body it is)
+      for (const n of then ?? []) {
+        const { closing: c, normal, easy, ...own } = n;
+        const { trail: _t, sleeps: _s, band: _b, prints: _p, firmEvery: _f, closing: _c, ...kept } = last;
+        last = { ...kept, ...own, normal: normal ?? last.normal, easy: easy ?? last.easy, id: gaits.length + 1, after: last.id, x: last.x + last.dir * last.far, ...wallOf(c) };
+        gaits.push(last);
       }
-      gaits.push({ ...row, id: gaits.length + 1, y: floor, ...(closing ? { closing: { sniff: closing.sniff, steps: closing.steps, out: closing.out, wall: wall! } } : {}) });
     }
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });

@@ -1,0 +1,35 @@
+ENG-33F plants on 32bbd5a74, each planted once in a clean worktree and put back; Sun Dec  6 19:20:37 EST 2026
+== no plant
+# tests 7
+# pass 7
+# fail 0
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT A: the floor taken out (gaitFloor adds nothing)
+not ok 2 - modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his pl
+not ok 3 - the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+not ok 4 - never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route ar
+not ok 5 - modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: hi
+not ok 6 - the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+not ok 7 - never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick rout
+# tests 7
+# pass 1
+# fail 6
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT B: the floor read on the wrong stretch (every giant's time set against the model's time on the FIRST giant's stretch)
+not ok 2 - modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his pl
+not ok 3 - the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+not ok 5 - modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: hi
+not ok 6 - the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+# tests 7
+# pass 3
+# fail 4
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== PLANT C: the quick route's own time read from the route's start, not from its first step onto the stretch
+not ok 3 - the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+not ok 4 - never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route ar
+not ok 6 - the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+not ok 7 - never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick rout
+# tests 7
+# pass 3
+# fail 4
+0

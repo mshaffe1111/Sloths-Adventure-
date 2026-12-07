@@ -1,0 +1,21 @@
+camera traces: the adult bot plays 60 s of 1-1 and of 3-2 (layout 1), upright and sideways, the engine's own camera running; camera x, y, zoom and the framed pull-out written every frame. Sun Dec  6 19:09:59 EST 2026
+== the base 53551017b (53551017b), run a
+1-1 upright: 1801 frames, he went from x 143 to 12829 (end 'time'), 1801 camera x values and 956 y values, sha256 b965fc10e2adbb88
+1-1 sideways: 1801 frames, he went from x 143 to 12829 (end 'time'), 1769 camera x values and 1735 y values, sha256 d695c7b4c2d935bb
+3-2 upright: 1801 frames, he went from x 143 to 9151 (end 'time'), 1801 camera x values and 87 y values, sha256 2cd821d744103073
+3-2 sideways: 1801 frames, he went from x 143 to 9151 (end 'time'), 1769 camera x values and 1412 y values, sha256 9eea8ee2a5859531
+== the base 53551017b (53551017b), run b
+1-1 upright: 1801 frames, he went from x 143 to 12829 (end 'time'), 1801 camera x values and 956 y values, sha256 b965fc10e2adbb88
+1-1 sideways: 1801 frames, he went from x 143 to 12829 (end 'time'), 1769 camera x values and 1735 y values, sha256 d695c7b4c2d935bb
+3-2 upright: 1801 frames, he went from x 143 to 9151 (end 'time'), 1801 camera x values and 87 y values, sha256 2cd821d744103073
+3-2 sideways: 1801 frames, he went from x 143 to 9151 (end 'time'), 1769 camera x values and 1412 y values, sha256 9eea8ee2a5859531
+== the head c758ecb8e (c758ecb8e)
+1-1 upright: 1801 frames, he went from x 143 to 12829 (end 'time'), 1801 camera x values and 956 y values, sha256 b965fc10e2adbb88
+1-1 sideways: 1801 frames, he went from x 143 to 12829 (end 'time'), 1769 camera x values and 1735 y values, sha256 d695c7b4c2d935bb
+3-2 upright: 1801 frames, he went from x 143 to 9151 (end 'time'), 1801 camera x values and 87 y values, sha256 2cd821d744103073
+3-2 sideways: 1801 frames, he went from x 143 to 9151 (end 'time'), 1769 camera x values and 1412 y values, sha256 9eea8ee2a5859531
+== compared, file by file (cmp): the base's run a against its run b, and against the head
+1-1-upright: 1801 frames; base a vs base b SAME; base vs head IDENTICAL
+1-1-sideways: 1801 frames; base a vs base b SAME; base vs head IDENTICAL
+3-2-upright: 1801 frames; base a vs base b SAME; base vs head IDENTICAL
+3-2-sideways: 1801 frames; base a vs base b SAME; base vs head IDENTICAL

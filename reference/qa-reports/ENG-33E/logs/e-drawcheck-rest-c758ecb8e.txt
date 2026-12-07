@@ -1,0 +1,34 @@
+the draw check, ALONE, on c758ecb8e: the REST-AND-WAKE row (lent slot 3-3 by PERF_BOOT, __GAIT_ROW rest); started Sun Dec  6 19:06:44 EST 2026
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[land 00:07:47] 3-3 land 43s 4 spots, 32 counted frames, 110 sites 
+[port 00:07:47] 3-3 port 45s 4 spots, 32 counted frames, 105 sites 
+
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.28 (limit 7.5)
+    drawImageCalls 60.75 (limit 400)
+    fillStrokeCalls 563.75 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.25/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.98 (limit 7.5)
+    drawImageCalls 83.50 (limit 400)
+    fillStrokeCalls 950.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 8.00 (limit 32)
+  note shrunkOver2_5x 8.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.41/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.50/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (64 s; raw results in /tmp/drawcheck-Jjr2U1)
+EXIT 0 Sun Dec  6 19:07:48 EST 2026
