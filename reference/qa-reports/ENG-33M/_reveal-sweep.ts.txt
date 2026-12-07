@@ -1,0 +1,26 @@
+import '../../src/game/headlessDom.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_CHILD, FT_CHILD_EASY, FT_ADULT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT, type FirstTimer } from './firsttimer.ts';
+const BOTS: Record<string, FirstTimer> = { child: FT_CHILD, childeasy: FT_CHILD_EASY, adult: FT_ADULT, kid: FT_KID, middle: FT_MIDDLE, middleeasy: FT_MIDDLE_EASY, expert: FT_EXPERT };
+const [a, b] = (process.argv[4] ?? '1-40').split('-').map(Number);
+for (const name of (process.argv[2] ?? 'child').split(',')) for (const portrait of (process.argv[3] ?? 'up,side').split(',').map((s) => s === 'up')) {
+  const gaps: number[] = [], ins: number[] = [], out: string[] = []; let seen = 0, n = 0, never = 0;
+  for (let seed = a; seed <= b; seed++) {
+    let piece: GaitPiece | undefined, done = false;
+    firstTimer('3-3', seed, BOTS[name], { cap: 900, portrait, onFrame(sim: RealPlay) {
+      if (done) return;
+      piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      if (!(sim as any).said.some((q: any) => /sloth/i.test(q.text))) return;
+      done = true;
+      const c = piece!.runs[3], cam = (sim.e as any).camera, rear = rearmost(c), lead = gaitX(c.def, c.s), p = sim.p as any;
+      const ok = has(c) && lead > cam.x && rear < cam.x + cam.viewportWidth;
+      n++; if (ok) seen++; gaps.push(Math.round(rear - p.x)); ins.push(Math.round(cam.x + cam.viewportWidth - rear));
+      if (!ok) out.push(`s${seed} ${c.s.phase}@${c.s.step} has ${has(c) ? 1 : 0} gap ${Math.round(rear - p.x)} rear past edge ${Math.round(rear - cam.x - cam.viewportWidth)} him from left ${Math.round(p.x - cam.x)} vw ${Math.round(cam.viewportWidth)}`);
+    } });
+    if (!done) never++;
+  }
+  gaps.sort((x, y) => x - y); ins.sort((x, y) => x - y);
+  console.log(`${name} ${portrait ? 'up' : 'side'}: in view ${seen}/${n} (never said ${never}); gap rear-him min ${gaps[0]} median ${gaps[gaps.length >> 1]} max ${gaps[gaps.length - 1]}; its rear inside the view's far edge by min ${ins[0]} median ${ins[ins.length >> 1]} px${out.length ? ' ; ' + out.join(' ; ') : ''}`);
+}

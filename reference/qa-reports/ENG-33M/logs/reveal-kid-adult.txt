@@ -1,0 +1,5 @@
+kid up: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
+kid side: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
+adult up: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
+adult side: in view 40/40 (never said 0); gap rear-him min 93 median 97 max 102
+EXIT 0
