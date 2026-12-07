@@ -21,16 +21,18 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const SHOTS = [
   { id: '1-circle', x: 500, after: 5.2 },
   { id: '2-ledge-watch', x: 2275, run: 0, when: 's.phase === "walk" && s.feet >= 1 && s.t > 0.5', stopAt: 2275 },
-  { id: '3-first-follow', x: 2950, run: 0, when: 's.phase === "walk" && s.t > 0.4' },
+  { id: '3-first-follow', x: 2520, run: 0, when: 's.phase === "walk" && s.t > 0.4' },
   { id: '4-frog-line', x: 4300, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
   { id: '5-read-alone', x: 5900, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
-  { id: '6-breather', x: 7900, after: 0.6 },
+  { id: '6-breather', x: 7950, after: 1.0 },
   { id: '7-look-back', x: 9600, run: 1, when: 's.phase === "stop" && b && b.kind === "look" && s.t > 1.0', cap: 60 },
   { id: '8-under-belly', x: 14400, run: 2, when: 's.phase === "stop" && s.t > 0.6', cap: 40 },
   { id: '9a-hold', x: 16790, run: 3, when: 's.phase === "stand" && s.held > 1.5', cap: 40 },
   { id: '9b-sniff', x: 16790, run: 3, when: 's.phase === "sniff" && s.t > 0.8', cap: 40 },
   { id: '9c-wall-broken', x: 16790, run: 3, when: 's.broke && s.t > 0.3', cap: 40 },
-  { id: '10-out-eyes', x: 18350, after: 1.5 },
+  { id: '9d-reveal', x: 18330, after: 3.5, stopAt: 18330 },
+  { id: '9e-family', x: 18480, after: 1.2 },
+  { id: '10-out-eyes', x: 19000, after: 1.0 },
 ];
 const browser = await chromium.launch();
 const views = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((v) => which === 'both' || v.id === which);
@@ -52,7 +54,7 @@ for (const o of views) {
   if (!ok) { console.log('NOT BUILT'); continue; }
   await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
   await sleep(1500);
-  await page.evaluate(() => { const s = [...document.querySelectorAll('button')].find((b) => /Skip tips/.test(b.textContent)); s?.click(); });
+  if (!process.env.NO_SKIP) await page.evaluate(() => { const s = [...document.querySelectorAll("button")].find((b) => /Skip tips/.test(b.textContent)); s?.click(); });
   await page.evaluate(() => {
     const e = window.__engine();
     window.__follow = { go: true, limit: Infinity };
@@ -90,7 +92,8 @@ for (const o of views) {
   });
   const START_X = Number(process.env.START_X || 0);
   if (START_X) await page.evaluate((x) => { const p = window.__engine().player; p.x = x; }, START_X);
-  for (const S0 of SHOTS.filter((q) => q.x >= START_X)) {
+  const END_X = Number(process.env.END_X || 1e9);
+  for (const S0 of SHOTS.filter((q) => q.x >= START_X && q.x < END_X)) {
     const S = { ...S0 };
     const t0 = Date.now();
     for (;;) {
@@ -103,13 +106,14 @@ for (const o of views) {
         // eslint-disable-next-line no-new-func
         return { x: p.x, reached: true, ok: !!new Function('s', 'b', `return ${S.when}`)(s, b), phase: s.phase };
       }, S);
+      if (process.env.PROBE) { const tx = await page.evaluate(() => { const t = document.body.innerText; const e = window.__engine(); return { x: Math.round(e.player.x), sloth: t.includes('really big sloth'), fam: t.includes('runs in the family'), wall: t.includes('packed solid'), q: (e.guideQueue?.length ?? e.dotQueue?.length ?? null) }; }); if (tx.sloth || tx.fam || tx.x > 18200 && tx.x % 7 === 0) console.log('PROBE', JSON.stringify(tx)); }
       if (st.reached && !S.reachedAt) S.reachedAt = Date.now();
       if (st.reached && S.run === undefined && Date.now() - S.reachedAt > (S.after ?? 0) * 1000) break;
       if (st.ok && S.run !== undefined) break;
       if (Date.now() - t0 > 400000 || (S.reachedAt && Date.now() - S.reachedAt > (S.cap ?? 30) * 1000)) { console.log(S.id, 'TIMED OUT', JSON.stringify(st)); break; }
       await sleep(60);
     }
-    await page.evaluate(() => window.__engine().clearGuide?.());
+    if (!process.env.KEEP_LINES) await page.evaluate(() => window.__engine().clearGuide?.());
     const at = await page.evaluate(() => { const e = window.__engine(), piece = e.pieces.find((q) => q.kind === 'gait'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), giants: piece.runs.map((r) => `${r.s.phase}@${Math.round(r.def.x + r.def.dir * r.s.moved)}`).join(' '), wall: e.platforms.find((q) => q.style === 'moss_stone')?.broken ?? null }; });
     const f = path.join(outDir, `3-3-${setting}-${S.id}-${o.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 72 });
