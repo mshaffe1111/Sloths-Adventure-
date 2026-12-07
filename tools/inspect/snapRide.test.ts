@@ -77,8 +77,8 @@ for (const row of Object.keys(TOY_SNAPS) as ToySnap[]) {
  * onto #2 (his middle over it), and with no safe hop from there the plan walked him its length into its four (bitten at 14.23); base's
  * clean crossing was the old lift-off pressed the WRONG way, back onto #1. The toy, as that run stood at 13.80 s: the wave pond, the
  * child on Easy put standing with his middle 8 px over #2's near end when #2 has been biting 0.1 / 0.3 / 0.5 s and #1 has just gone
- * quiet (a wave stone bites as the one before it goes quiet): he is not bitten in the 3 s after, and he is back over #1 before #2 goes
- * quiet. RED on c7a1c1f2 (he walks on into it).
+ * quiet (a wave stone bites as the one before it goes quiet): he is not bitten in the 3 s after, and he is back on #1 before #2 goes
+ * quiet, the engine standing him on #1. RED on c7a1c1f2 (he walks on into it).
  */
 test('wave: put on the stone ahead just before it bites, with the stone behind just bitten, the child on Easy steps back and is not bitten (ENG-THUMB, the step back)', () => {
   const seed = fixtureSeed('wave');
@@ -87,7 +87,7 @@ test('wave: put on the stone ahead just before it bites, with the stone behind j
   let bad = 0;
   for (const since of [0.1, 0.3, 0.5]) {
     let placed = -1, biteAt = -1, backAt = -1;
-    let s1: { x: number; width: number; y: number } | undefined;
+    let s1: { id: number; x: number; width: number; y: number } | undefined;
     const r = onSnapToy('wave', seed, 'easy', () => firstTimer(ID, 2, BOTS.child.easy!, { cap: 60, onFrame(sim, b) {
       const st = sim.stage as unknown as { clocks?: Array<{ id: string }> };
       const stones = sim.platforms.filter((q) => q.pad?.on === 'bites').sort((a, c) => a.x - c.x);
@@ -110,11 +110,11 @@ test('wave: put on the stone ahead just before it bites, with the stone behind j
         s1 = one;
         return;
       }
-      const mid = sim.p.x + sim.p.width / 2;
-      if (backAt < 0 && s1 && sim.p.grounded && mid <= s1.x + s1.width) backAt = sim.t;
+      // (back on #1: the engine stands him on it)
+      if (backAt < 0 && s1 && sim.p.grounded && sim.standingOn === (s1 as { id?: number }).id) backAt = sim.t;
     } }));
     const bites = r.harms.filter((h) => h.kind === 'hit' && h.t >= placed && h.t <= placed + 3 && h.x > pond.x0 - 10 && h.x < pond.x1 + 10).length;
-    out.push(`#2 biting ${since} s: put there ${placed.toFixed(2)}, #2 quiet at ${biteAt.toFixed(2)}, back over #1 ${backAt.toFixed(2)}, bites ${bites}`);
+    out.push(`#2 biting ${since} s: put there ${placed.toFixed(2)}, #2 quiet at ${biteAt.toFixed(2)}, back on #1 ${backAt.toFixed(2)}, bites ${bites}`);
     if (placed < 0 || bites > 0 || backAt < 0 || backAt > biteAt) bad++;
   }
   console.log(`wave step back, child Easy: ${out.join('; ')}`);
