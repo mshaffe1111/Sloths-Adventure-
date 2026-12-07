@@ -68,6 +68,22 @@ export function seatFaults(defs: readonly GaitDef[], lines: ReadonlyArray<{ id: 
   return bad;
 }
 
+/**
+ * THE DRAWN BOX of a giant whose lead foot stands at `lead` (world x: its left and right, written into `out`): everything drawGait and
+ * its falling foot's shadow can paint lies inside it, in every pose (walking, a foot reaching a stride on, its head out ahead or
+ * swung round, a stamp's dust, lying down), with DARK_PAD to spare. What "out of the view" means for one that comes out of the dark or
+ * goes into it (gait.ts GaitDef.fromDark, intoDark): gaitDark.test.ts holds every coordinate the drawer paints to it.
+ *   ahead    its head hangs up to 0.6 of its height past its lead, a stamp's dust a little less, the foot in the air a stride and its claws
+ *   behind   its hindmost foot stands up to three strides and its body's length (`hind`) back; its rump and tail end short of that
+ */
+export const DARK_PAD = 24;
+export function gaitSpan(def: Pick<GaitDef, 'dir' | 'stride'>, tall: number, hind: number, lead: number, out: { x0: number; x1: number }): { x0: number; x1: number } {
+  const fore = lead + def.dir * (0.8 * tall + DARK_PAD), aft = lead - def.dir * (hind + 3 * def.stride + 0.4 * tall + DARK_PAD);
+  out.x0 = Math.min(fore, aft);
+  out.x1 = Math.max(fore, aft);
+  return out;
+}
+
 const INK = '#1c2721', INK_FAR = '#141c18', BELLY = '#243229', RIM = 'rgba(126, 226, 196, 0.5)', CLAW = '#d8d2b6', SNOUT = '#3a4a40';
 /** how long a stamp's dust and a spared miss's rumble lines show (s) */
 const DUST_S = 0.7;

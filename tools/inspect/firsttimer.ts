@@ -5106,9 +5106,18 @@ export class FirstTimerRun {
       const ph = r.s.phase;
       // (asleep or lying down it hears nothing and no foot moves: he walks by it; getting up, it has not set off: he may move)
       if (ph === 'wait' || ph === 'rest' || ph === 'gone' || ph === 'settle' || ph === 'asleep') continue;
+      // (INTO THE DARK: one that walks off ahead of him, the way he goes, with his stretch behind him: he lets it go, and goes on
+      //  when it is gone. Its feet still fall, and under them is no place to follow it)
+      //  (he is waiting, not stuck: the stuck clock holds, as it does while he hides from a watcher)
+      if (ph === 'home' && r.def.intoDark && r.def.dir === way && (rearmost(r) - p.x) * way > 0 && p.grounded) { this.steady = true; this.hiding = true; return {}; }
       const a = gaitAlong(r.def, p.x);
-      if (a < 0 || a > stretchLen(r.def)) continue;
-      const still = ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0);
+      // (PAST ITS STRETCH while it WALKS ON, to its bed or into the dark, and he is still by it: its feet still fall, each with its
+      //  shadow first, so he goes on keeping behind its hindmost foot and off a shadowed print until it is down or he is clear of it.
+      //  Reading nothing past `to`, a bot under its belly as its stretch ended walked on into its next hind foot, DIRECT-33G)
+      const rearX = rearmost(r), byIt = ph === 'home' && p.x > Math.min(rearX, r.lead) - 200 && p.x < Math.max(rearX, r.lead) + 200;
+      if (a < 0 || (a > stretchLen(r.def) && !byIt)) continue;
+      // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
+      const still = !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
       // (the reach of a print's foot of his middle, with a step's slack)

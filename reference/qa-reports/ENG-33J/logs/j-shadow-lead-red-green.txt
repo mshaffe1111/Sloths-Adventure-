@@ -1,0 +1,10 @@
+THE SHADOW'S FULL LEAD (gaitDark.test.ts 'NO FOOT LANDS ...'), RED with the fix taken out (gait.ts: the half-step's foot not let down first; the walk home as on the base 32bbd5a74), Sun Dec  6 20:17:53 EST 2026
+not ok 1 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air comes down on its own print first
+  error: |-
+# pass 0
+# fail 1
+
+GREEN with the fix, Sun Dec  6 20:17:55 EST 2026
+ok 1 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air
+# pass 1
+# fail 0
