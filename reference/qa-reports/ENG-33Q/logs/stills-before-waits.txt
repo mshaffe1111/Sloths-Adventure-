@@ -1,0 +1,6 @@
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/before2/hush-3-3-normal-port-4a-out-of-his-view.jpg HELD {"phase":"stop","kept":false,"t":0,"feet":4,"lead":3536,"pokey":1912,"view":[1777,2241],"unseen":null,"shown":null}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/before2/hush-3-3-normal-port-4b-it-waits-for-him.jpg NOT REACHED (120 s) {"phase":"asleep","kept":false,"t":0,"feet":44,"lead":6896,"pokey":16344,"view":[15004,15444],"unseen":null,"shown":null}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/before2/hush-3-3-normal-land-4a-out-of-his-view.jpg HELD {"phase":"stop","kept":false,"t":0,"feet":4,"lead":3536,"pokey":1912,"view":[1449,2676],"unseen":null,"shown":null}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/before2/hush-3-3-normal-land-4b-it-waits-for-him.jpg NOT REACHED (120 s) {"phase":"asleep","kept":false,"t":0,"feet":44,"lead":6896,"pokey":16284,"view":[14331,15500],"unseen":null,"shown":null}
+FAIL: 2 shot(s) or build(s) wrong
+EXIT 1

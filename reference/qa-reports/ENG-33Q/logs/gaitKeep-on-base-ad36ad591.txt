@@ -1,0 +1,287 @@
+TAP version 13
+# Subtest: IT KEEPS TO HIM: ahead of him on its script with none of it in his view it begins no step: it stands, all four feet down, not listening, no sign, until KEEP_IN of it is back in his view; then it walks on
+not ok 1 - IT KEEPS TO HIM: ahead of him on its script with none of it in his view it begins no step: it stands, all four feet down, not listening, no sign, until KEEP_IN of it is back in his view; then it walks on
+  ---
+  duration_ms: 2.862603
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3 s, none of it in his view: it stands where it set off
+    + actual - expected
+    
+      [
+        'walk',
+    +   false,
+    +   150,
+    +   3
+    -   true,
+    -   0,
+    -   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'walk'
+    1: true
+    2: 0
+    3: 0
+  actual:
+    0: 'walk'
+    1: false
+    2: 150
+    3: 3
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:45:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: IT KEEPS TO HIM, and only then: not when he is ahead of it, not when it walks toward him; a foot already in the air comes down first
+not ok 2 - IT KEEPS TO HIM, and only then: not when he is ahead of it, not when it walks toward him; a foot already in the air comes down first
+  ---
+  duration_ms: 0.632362
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the foot in the air came down, then it stood
+    + actual - expected
+    
+      [
+    +   2,
+    +   100,
+    +   false
+    -   1,
+    -   50,
+    -   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 50
+    2: true
+  actual:
+    0: 2
+    1: 100
+    2: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:71:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: IT HEARS ONLY WHAT IT CAN SEE: a tell whose giant goes out of his view as its head turns lands no stamp; it stands on in its stop
+not ok 3 - IT HEARS ONLY WHAT IT CAN SEE: a tell whose giant goes out of his view as its head turns lands no stamp; it stands on in its stop
+  ---
+  duration_ms: 0.406529
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    out of his view: no stamp, it stands on in its stop
+    + actual - expected
+    
+      [
+    +   'stamp',
+    +   1
+    -   'stop',
+    -   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'stop'
+    1: 0
+  actual:
+    0: 'stamp'
+    1: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE SIGN NEAR HIM, read from its script: none while it walks; growing as its head lifts to announce a stop; whole through the stop, the tell and the stamp; none out of his view
+not ok 4 - THE SIGN NEAR HIM, read from its script: none while it walks; growing as its head lifts to announce a stop; whole through the stop, the tell and the stamp; none out of his view
+  ---
+  duration_ms: 0.353297
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:88:1'
+  failureType: 'testCodeFailure'
+  error: 'it grows in as the stop is announced'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:100:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE SIGN is drawn over his head, a disc and its flake, the size HUSH says; nothing when it is 0
+not ok 5 - THE SIGN is drawn over his head, a disc and its flake, the size HUSH says; nothing when it is 0
+  ---
+  duration_ms: 0.523814
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   [
+    -     1000,
+    -     770,
+    -     56
+    -   ]
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 1000
+      1: 770
+      2: 56
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:115:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: IT HEARS ONLY WHAT IT CAN SEE, on the piece: every giant is told what the engine's view shows of it (not only one out of the dark); a move in its window with none of it in the view is no miss; with some of it in the view, a miss
+not ok 6 - IT HEARS ONLY WHAT IT CAN SEE, on the piece: every giant is told what the engine's view shows of it (not only one out of the dark); a move in its window with none of it in the view is no miss; with some of it in the view, a miss
+  ---
+  duration_ms: 4.854341
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    none of it in the view: it hears nothing
+    + actual - expected
+    
+      [
+    +   undefined,
+    +   1
+    -   true,
+    -   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+    1: 0
+  actual:
+    1: 1
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:141:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE RULE SAID AGAIN: a giant with a line says it after his 2nd put-back on its stretch, then every 3rd more (2, 5, 8), and never otherwise; one with no line says nothing
+not ok 7 - THE RULE SAID AGAIN: a giant with a line says it after his 2nd put-back on its stretch, then every 3rd more (2, 5, 8), and never otherwise; one with no line says nothing
+  ---
+  duration_ms: 1.898718
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:145:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    said on the put-backs it is due on
+    + actual - expected
+    
+    + []
+    - [
+    -   2,
+    -   5,
+    -   8
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 5
+    2: 8
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:162:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE TOY ROW, PLAYED upright (390x844), the real engine and its camera: he stands back at its stretch's start; no step of it begins while the whole of it is out of his view; it stands for him; he walks up and it walks on; it never hears him with none of it in his view
+not ok 8 - THE TOY ROW, PLAYED upright (390x844), the real engine and its camera: he stands back at its stretch's start; no step of it begins while the whole of it is out of his view; it stands for him; he walks up and it walks on; it never hears him with none of it in his view
+  ---
+  duration_ms: 67.772454
+  type: 'test'
+  location: '/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:179:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    10 steps began with the whole of it out of his view
+    
+    10 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 10
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:207:12)
+    withFixtureConfig (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/realPlay.ts:120:16)
+    withGaitToy (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/direct/gaitPlayHarness.ts:14:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/501470358983/scratchpad/base/src/game/gaitKeep.base.test.ts:180:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 747.166811
+EXIT 1

@@ -1,0 +1,4 @@
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-port-card.jpg CARD UP pokey 2182
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-land-card.jpg CARD UP pokey 2182
+PASS: 2 stills, normal
+EXIT 0

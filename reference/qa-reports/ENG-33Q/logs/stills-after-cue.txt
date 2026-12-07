@@ -1,0 +1,8 @@
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-port-1-walking.jpg HELD {"phase":"walk","kept":false,"t":0.4,"feet":4,"lead":3536,"pokey":2853,"view":[2672,3321],"unseen":false,"shown":370}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-port-2-announce.jpg HELD {"phase":"walk","kept":false,"t":0.6,"feet":6,"lead":3704,"pokey":3021,"view":[2841,3507],"unseen":false,"shown":388}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-port-3-stopped-listening.jpg HELD {"phase":"stop","kept":false,"t":1,"feet":7,"lead":3788,"pokey":3021,"view":[2890,3542],"unseen":false,"shown":426}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-land-1-walking.jpg HELD {"phase":"walk","kept":false,"t":0.4,"feet":4,"lead":3536,"pokey":2853,"view":[2121,3948],"unseen":false,"shown":944}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-land-2-announce.jpg HELD {"phase":"walk","kept":false,"t":0.6,"feet":6,"lead":3704,"pokey":3021,"view":[2287,4114],"unseen":false,"shown":944}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after3/hush-3-3-normal-land-3-stopped-listening.jpg HELD {"phase":"stop","kept":false,"t":1,"feet":7,"lead":3788,"pokey":3021,"view":[2289,4116],"unseen":false,"shown":1000}
+PASS: 6 stills, normal
+EXIT 0
