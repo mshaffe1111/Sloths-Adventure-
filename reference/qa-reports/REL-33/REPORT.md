@@ -64,3 +64,4 @@ chase/wheel/home ones. 8 saves: no save code touched; the real-phone kill test i
 **Stills** (`stills/`, looked at by me): the dark first chamber, Pokey, Dot, a glowworm, Dot's World 3 card. Easy has its heart by the flag.
 Named for the lead's eye: upright, the lower ~40% of the screen is dark ground below the floor (3-3's upright framing, not a broken draw).
 **Owned:** two message times were typed instead of read from `date` (7:52, 8:12); both corrected to the lead the same minute.
+**Noted (the lead, 11:04 AM):** the engine lanes moved to Opus (Fable ran out); nothing on release-0.10.7 changed because of it.
