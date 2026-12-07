@@ -1,0 +1,18 @@
+// snapRide's wave run, child Easy v2, as snapRun plays it; frames on and near the pond, the bites
+const [wt] = process.argv.slice(2);
+await import(`${wt}/src/game/headlessDom.ts`);
+const T = await import(`${wt}/tools/inspect/snapToys.ts`);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const { BOTS } = await import(`${wt}/tools/inspect/tierBots.ts`);
+const seed = T.fixtureSeed('wave');
+const pond = T.pondOf(T.snapStage('wave', seed));
+const st = T.snapStage('wave', seed, 'easy');
+console.log('pond', JSON.stringify(pond), 'stones', st.platforms.filter((p: any) => p.pad?.on === 'bites').map((p: any) => `${p.x}-${p.x + p.width}@${p.y}`).join(' '));
+const rows: string[] = [];
+const r = T.onSnapToy('wave', seed, 'easy', () => ft.firstTimer(T.ID ?? 'x', 2, BOTS.child.easy, { cap: 600, onFrame(sim: any, b: any) {
+  const p = sim.p;
+  if (p.x > pond.x0 - 150 && p.x < pond.x1 + 50) rows.push(`${sim.t.toFixed(2)} x${Math.round(p.x)} y${Math.round(p.y)}${p.grounded ? 'g' : ''} on${sim.standingOn ?? '-'} vx${Math.round(p.vx)} last${b.lastSteer} pad${b.padSteer ?? '?'} lift${b.liftDir} rel${b.releaseLeft} trav${(b.travelUntil - sim.t).toFixed(2)} drift${(b.driftUntil - sim.t).toFixed(2)} pend${b.pending ? (b.pending.still ? 'S' : 1) : 0} J${b.jump ? 1 : 0} hop${b.snapHop ? 1 : 0}`);
+} }));
+const at = T.atPond(r, pond);
+console.log('end', r.end, r.time, JSON.stringify(at), 'harms', JSON.stringify(r.harms.map((h: any) => [h.kind, h.x, h.t])));
+console.log(rows.join('\n'));

@@ -1,0 +1,2 @@
+pond {"x0":1723,"x1":2083} stones 1753-1833@539 1863-1943@539 1973-2053@539
+end shrine 254.5 {"shrine":true,"bites":0,"lives":0,"end":"shrine"} harms []

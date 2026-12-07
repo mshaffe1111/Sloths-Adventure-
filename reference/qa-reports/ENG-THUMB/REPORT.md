@@ -70,6 +70,21 @@ Red on fit only, green on c7a1c1f2: rowWheels.test.ts:95 (trunkCatch plant).
    the child's own measured rhythm (rhythm(): steerQ 56-524 ms holds, gapQ 268-1489 ms stands, gapShare 1) gave short steers and long
    stands (16.73-17.53 stood, 17.70-18.90 stood ...) where base drew long holds. 7.4 s later at the cage, the same skill frees it.
    No plan leaned on the old press; the cage skill works. Kind C (the toy's window): for the follow-on job, start him nearer the cage.
+3. **snapRide.test.ts:41, VERDICT (b): the snap plan leaned on the old wrong press. FIXED** (9a8b85677, the lead's ruling 12:30 PM).
+   Traced (groupA/snap.mts.txt; wave fixture, child Easy v2; stones #5 1753-1833, #6 1863-1943, #7 1973-2053): off a landing at #5's
+   far end he slid onto #6 at 13.80 while #6 was biting (since ~13.5, groupA/beat2) and #5 had gone quiet; the plan read here #6 and
+   walked him its 94 px toward the lip (a stand of his rhythm and a slip on the way): bitten at 14.23. Base: his let-go at 13.93 armed
+   the OLD lift-off, which pressed LEFT (the bug), back onto #5; the plan waited there and hopped on the count at 14.40.
+   FIX, inside the pad plan's snap branch (firsttimer.ts ~5962) and a helper by snapGo (`snapBack`, ~6130): on a stone that bites before
+   his walk to the lip and his press could have him off it, with the floor he came from a step behind and quiet until that bite is over
+   and his press after it, he STEPS BACK onto it (`steady`: no rhythm stand in the step) and the count times the hop from there; with no
+   safe step back, as before. TOY snapRide 'wave: put on the stone ahead while it bites ...': the child Easy put standing (thumb off the
+   pad) with his middle 8 px over #2 when #2 has bitten 0.1 / 0.3 / 0.5 s and #1 is quiet: **RED on c7a1c1f2: 3 of 3 bitten, none back.
+   GREEN on 9a8b85677: 3 of 3 back on #1 0.33 s after, 0 bites.** The run itself: shrine, 0 bites (back on #5 13.97-14.10, hop 14.47).
+   snapRide + snapperBonk + snapperTaught on 9a8b85677: **38/38** (logs/snap3-9a8b85677.txt).
+   For the follow-on (the lead's ruling, NOT changed here): snapGo's flee test, firsttimer.ts ~6127 `p.x >= here.x && p.x <= here.x +
+   here.width`, reads his LEFT SIDE while its own comment says the stone holds him by his MIDDLE (padPiece.ts hurts); tried alone in
+   scratch it does not move this run, and it could move others.
 
 ## Found, not mine
 - The lure toys sat at the end of 3-2's long draft row: one life lost to the row's own foes before the toy turned them red (the

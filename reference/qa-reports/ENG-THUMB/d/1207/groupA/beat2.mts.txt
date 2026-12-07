@@ -1,0 +1,14 @@
+const [wt] = process.argv.slice(2);
+await import(`${wt}/src/game/headlessDom.ts`);
+const T = await import(`${wt}/tools/inspect/snapToys.ts`);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+const { BOTS } = await import(`${wt}/tools/inspect/tierBots.ts`);
+const { beatAt, beatOf } = await import(`${wt}/src/game/clock.ts`);
+const seed = T.fixtureSeed('wave');
+T.onSnapToy('wave', seed, 'easy', () => ft.firstTimer(T.ID, 2, BOTS.child.easy, { cap: 15, onFrame(sim: any) {
+  if (Math.abs(sim.t - 13.8) > 0.01) return;
+  const st = sim.stage; const stones = sim.platforms.filter((q: any) => q.pad?.on === 'bites').sort((a: any, c: any) => a.x - c.x);
+  const now = sim.e.clock.time();
+  console.log('clocks', (st.clocks ?? []).map((c: any) => c.id).join(','), 'pads', stones.map((q: any) => JSON.stringify(q.pad)).join(' '));
+  for (const q of stones) { const b = beatOf((st.clocks ?? []).find((c: any) => c.id === q.pad.clock), true); let row = ''; for (let f = 0; f < 60; f++) row += beatAt(b, now + f / 30, q.pad.shift ?? 0).phase === 'on' ? '#' : '.'; console.log(q.x, row); }
+} }));
