@@ -242,6 +242,31 @@ test("without its idea, from body 2 on (the bodies before it gone, as when he ha
   }
 });
 
+test("played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (RED until the engine line's ENG-33L: today it stays in his view and walks on)", () => {
+  const MOVING = ['walk', 'home'], BUSY = ['walk', 'home', 'stop', 'tell', 'stamp', 'settle', 'rise'];
+  for (const setting of SETTINGS) for (const [shape, size] of Object.entries(SHAPES)) {
+    setDifficulty(setting);
+    try {
+      const sim = new RealPlay('3-3', 1, cfg('3-3'));
+      realView(sim, size);
+      const runs = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs;
+      let goneAt = NaN, past = 0;
+      for (let f = 0; f < frames(400) && sim.p.x < STRETCH.under.from + 200; f++) {
+        // (the giant he is with: the nearest of those walking his way that is about)
+        const near = runs.filter((r) => r.def.dir === 1 && BUSY.includes(r.s.phase)).sort((a, c) => Math.abs(rearmost(a) - sim.p.x) - Math.abs(rearmost(c) - sim.p.x))[0];
+        sim.frame({ right: near ? MOVING.includes(near.s.phase) && sim.p.x < rearmost(near) - 200 : true });
+        if (Number.isNaN(goneAt) && runs[1].s.phase === 'gone') goneAt = sim.p.x;
+        past = Math.max(past, gaitX(runs[1].def, runs[1].s));
+      }
+      const tag = `${setting} ${shape}`;
+      assert.ok(goneAt < STRETCH.under.from, `${tag}: body 1 was ${Number.isNaN(goneAt) ? 'never gone' : `gone only at his x ${Math.round(goneAt)}`} (body 2's stretch starts at ${STRETCH.under.from}); its lead reached ${Math.round(past)}`);
+      assert.ok(past < CLOSE.wallX, `${tag}: body 1 walked to ${Math.round(past)}, past the closing's wall (${CLOSE.wallX})`);
+      for (let f = 0; f < frames(30) && runs[2].s.phase === 'wait'; f++) sim.frame({});
+      assert.ok(runs[2].s.phase !== 'wait' && runs[2].s.phase !== 'gone', `${tag}: body 2 never walked its stretch (${runs[2].s.phase})`);
+    } finally { setDifficulty('normal'); }
+  }
+});
+
 /**
  * beats 2-5's own stops, FLOWN through the game's own input (realPlay.ts useRealInput) on both settings: he stands ahead of the giant on
  * its stretch, moves only through the walk before stop `k` and on into it, and is still in every other stop. A thumb lifted up to grace -
