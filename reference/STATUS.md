@@ -81,7 +81,7 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
   416 of 417 files byte-identical to the build after the publish, index.html wrapped by the server as before; link107 dist-published
-  recorded). The lead played it first (CHECKED, the built files, play33b): Normal upright 3:00 and Easy sideways 3:03 on the card,
+  recorded). The lead played it first (CHECKED, the built files, play33b): Normal upright 2:56 and Easy sideways 3:03 on the card,
   both 0 hits/lives/knocks/trod/page errors, Flawless 27/27; smoke.mjs OK. My first publish call had send/remove swapped: the tool
   refused (paths not in the build), nothing changed; redone right.
 ## Monday morning, in short (the full log: archive 2026-12-07-morning.md)
@@ -143,3 +143,5 @@ went into polishing the level maker -> no polishing; new levels built direct, as
   9:24 AM. Same fix: the time comes from date in the same step, or no time in the message.
 - Mon ~9:45 AM: my NO-3 message to REL-33 said "9:47 AM", typed (date read 9:46 next). Corrected to it. From now on: no time in a
   message unless it was read from date in the step just before.
+- Mon 9:56 AM: wrote Normal upright "3:00 on the card" in STATUS before looking at the still (it reads 2:56); fixed at 9:57 AM.
+  Same fix as the times: look, then write.
