@@ -1,0 +1,20 @@
+ENG-33M: the upright follow view leads toward a closing walking off (lead, Mon 12-07, written 7:11 AM)
+Owner: ENG-33K's session (engine, Fable 5.2 high). Branch: t-eng-33k (its head 273d29160). One job.
+
+WHY. 3-3's reveal: Dot says "it's a sloth" when Pokey reaches her, and the giant that just closed the circle must still be
+in view. DIRECT-33S2 CHECKED 13/14 (directLevel33.test.ts, "reveal in view"). The red: CHILD Normal UPRIGHT, the body at
+14096..14684, the view at 13361..14087, its rear 9 px past the right edge. The child follows further back; upright, the view
+does not lead toward a closing walking off. On a stretch it does (PIECES 1c; gaitCamera.test.ts). No level lever is left
+(Dot is 10 px past the wall; a slower walk-off puts the sideways wait over the 10 s bar). Rule 3: the engine, not the level.
+
+THE JOB. The follow view (upright and sideways) leads toward a closing (closing.nose) once it walks off, the same way
+it leads toward a stretch's walking body, until it is gone. Nothing changes for levels without a closing.
+- A test in gaitCamera.test.ts (or beside it): upright and sideways, Normal and Easy, a follower standing at the mark
+  then following at the child's distance: some part of the body is in the view at every frame from its walk-off until
+  the follower reaches the reveal point. Green on the fix, red with a plant (the new lead taken out). Say both counts.
+- Run: npx tsc --noEmit -p .; gaitCamera, cameraFollow, cameraLead, chaseCamera, gaitDark, gaitBots tests whole;
+  castBots 1-40 on 3-3 both settings with t-direct-33s merged in (a scratch worktree, not pushed).
+- Do not touch tests' bars or any level data.
+
+CLOCK. Start now. Push t-eng-33k by 8:05 AM. Hard stop 8:15 AM: if it is not green by then, push nothing and tell me why.
+Report to the lead (send_message): head, counts, what is CHECKED vs REPORTED, times from TZ=America/New_York date.
