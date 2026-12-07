@@ -17,7 +17,7 @@ import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DARK_LEVEL, GAIT_TOY, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
-import { gaitX } from '../../src/game/gait.ts';
+import { darkOf, gaitX } from '../../src/game/gait.ts';
 import { DARK_PAD, gaitSpan } from '../../src/game/gaitDraw.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -120,7 +120,8 @@ test('across the rest and the wake with the listening skill removed (the plant):
 function playDark(who: FirstTimer, portrait = false) {
   return withGaitToy(() => {
     let piece: GaitPiece | undefined;
-    let most = 0, popped = 0, let1 = 0, had: boolean[] = [];
+    let most = 0, popped = 0, let1 = 0, faded = 0, had: boolean[] = [];
+    const dimWas = [0, 0, 0];
     const shown = [0, 0, 0], span = { x0: 0, x1: 0 };
     const r = firstTimer(GAIT_TOY, 1, who, { cap: 420, portrait, onFrame(sim: RealPlay) {
       piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
@@ -132,15 +133,18 @@ function playDark(who: FirstTimer, portrait = false) {
       runs.forEach((q, i) => {
         const seen = at(q, gaitX(q.def, q.s));
         if (now[i] && seen) { n++; shown[i]++; }
-        // (it appeared, or it went, on this frame with some of it in his view)
-        if (had.length && had[i] !== now[i] && seen) popped++;
+        // (it appeared, or it went, on this frame with some of it in his view. One the dark has closed over goes in his view, painted
+        //  at next to nothing the frame before: no pop)
+        if (had.length && had[i] !== now[i] && seen && !(had[i] && dimWas[i] > 0.97)) popped++;
+        if (had.length && had[i] && !now[i] && dimWas[i] > 0.97) faded++;
+        dimWas[i] = darkOf(q.def, q.set, q.s);
       });
       most = Math.max(most, n);
       had = now;
       // (he lets the first walk off: standing, his stretch behind him, while it is still there)
       if (runs[0].s.phase === 'home' && sim.p.grounded && Math.abs(sim.p.vx) < 5) let1++;
     } });
-    return { r, runs: piece!.runs, knocks: piece!.knocks.length, most, popped, shown, let1 };
+    return { r, runs: piece!.runs, knocks: piece!.knocks.length, most, popped, shown, let1, faded };
   }, DARK_LEVEL);
 }
 

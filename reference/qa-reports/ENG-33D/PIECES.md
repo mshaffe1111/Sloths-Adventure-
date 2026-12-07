@@ -72,59 +72,20 @@ whose stretch was over stood where it was. Now:
   n+1's `from` it gets up (1.4 s; he may move, nothing is heard; if it was still lying down it gets up from as far as it had got,
   and if it had only just arrived it walks straight on) and walks stretch n+1 from the stance it lay down in, on the same one line of
   prints. One giant on the screen, every frame (`pieces/gaitPiece.ts:77 has`).
-- **Refused in words** (`gaitsFaults`, `gait.ts:624`; all through the lay): stretch n's `far` is an ODD number of strides when a stretch
-  follows it (**make it even**: its feet land on every second stride's place, and the next stretch's prints must fall on the same
-  line); a stretch after one with a `closing`; a next stretch whose `from` is before the last one's `to` the way he travels; stretches
-  of one beat that overlap; `sleeps` with a `closing`.
-- **Where to put the next stretch's `from`.** Asleep, its rump is about 700 px behind its path's end (at stride 84). Put `from` BEHIND
-  its rump (the toy: its path ends at x 3248, the next `from` is 2560) and it gets up as he comes up behind it: he follows it again.
-  Put `from` further on and he walks along the sleeping giant first, but then he is AHEAD of it when it gets up: it walks behind
-  him, a bot reaches the closing's wall before it and waits there (flown: the bots then report "stuck" at the wall). The first is proven.
-- **A life lost:** asleep it stays asleep, whatever he lost. If he comes back before a later stretch's `from` (he had won no print on
-  it yet), that stretch starts over: the body is asleep (or standing) where it was, and its frogs sit behind it there.
-- **The toy:** `gaitHarness.ts:102 sleeper` (one row, `sleeps`, `then` two stretches, the last a closing), flown by every bot tier.
-
-## 1c. NEW: the follow view, upright (nothing to write; `pieces/gaitPiece.ts:91-109`, asked at `:270-278`)
-Behind a giant that walks the way he goes, on an upright phone, the view now LEADS TOWARD IT by itself: he stands toward the back of
-the screen (0.15 to 0.38 of the way across) and the view holds his feet, its hind legs and rump, and the place its next HIND foot
-comes down with its shadow, eased out to about 1.5 (cap 1.65) and eased in and out, never a snap. Sideways, and under one that walks
-TOWARD him, the view is as it was. What this means for your layout:
-- **It shows from behind him to about 600 px ahead of him** (at stride 84): its hind half. Its head and its front feet's prints are
-  NOT in an upright follower's view (they are about 760 px ahead; that would need a pull-out of 2.2). Upright he reads a stop from
-  its hind feet falling still, the frogs and the threads: keep a thread or the frog line inside that 600 px.
-- **It needs him behind its hindmost foot.** Under its belly or ahead of it the view goes back to the usual one.
-- **Vertical room is unchanged:** the view still frames its whole height (section 8, "Room").
-
-## 1d. NEW (ENG-33J): out of the dark and back into it (`gait.ts:163 fromDark`, `:167 intoDark`; the piece `pieces/gaitPiece.ts:85 has`, `:176 tellDark`)
-**Why:** a body cannot turn round (a chain is one way), so one creature walking a circle is laid as SEVERAL BODIES of one beat. Before
-this, a body waiting for its stretch stood in view from the level's start and a body past its stretch stood there for good: he saw
-several giants. Now only one of them is ever there, and none appears or goes on the screen. Two words on a `Giant` row:
-- **`fromDark: true`**: until he passes its `from` it is NOTHING: no body, no shadow, no print on the floor (its prints show only as
-  its feet lay them), nothing heard, no foot falls, the view does not frame it. Then it sets off from its `x`, IF the whole of its
-  drawn box is outside the view there (the box is its body's length and its head's reach, `gaitDraw.ts:80 gaitSpan`). If `x` would
-  show, it sets off a whole number of FOUR strides further back along its own line and WALKS IN to `x`, a footfall every step and no
-  stop; its script starts at `x` exactly as the row says (its first beat, its first foot, the same prints).
-- **`intoDark: true`**: past its `to` it walks on, on past its path's end, a footfall every step, no stop, hearing nothing; its feet
-  still fall, each with its shadow first. The step the whole of its box is out of the view it is GONE for good: nothing drawn, no
-  frame, no footfall, no sound; a life lost does not bring it back. On a `closing` row: after its `out` footfalls it walks on until
-  it is out of the view, and only then is it gone (unset, a closing's giant is gone at its `out`th footfall wherever it is).
-- **A body's `then` stretches:** only the FIRST row may say `fromDark`, only the LAST stretch `intoDark` (`lay.ts:80`, `:194`).
-- **One creature, one body** (`gaitPiece.ts:176`): a `fromDark` body does not come while ANOTHER body of its beat is still about. It
-  comes on the very step that one is gone. So the bodies never overlap on the screen, however he plays.
-- **While the whole of a dark body is out of the view** it hears nothing and a closing's hold does not count; when some of it comes
-  into the view in the middle of a stop, he has the announce and the grace again before it listens.
-- **Refused in words** (`gait.ts:629-631 checkGait`, `:683-690` and `:698 gaitsFaults`; all through the lay): `fromDark` with `after`
-  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; and a `fromDark` body
+- **Refused in words** (`gait.ts checkGait`, `gaitsFaults`, `walkOffFaults`; all through the lay): `fromDark` with `after`
+  (a `then` stretch) or with a `trail`; `intoDark` with `sleeps`; a stretch after one that says `intoDark`; a `fromDark` body
   when an EARLIER body of its beat stays where its stretch ends (it has no `intoDark`, no `closing` and no stretch after it): give
-  that earlier body `intoDark`.
+  that earlier body `intoDark`. NEW (ENG-33L): a body whose WALK OFF would end past the `from` of a later body of its beat ahead of
+  it, or past the SHRINE: where its lead foot stands at the last (`gait.ts walkOffEnd`) is its path's end plus the dark's footfalls
+  for an `intoDark` body, and `x + far` plus its `steps + out` footfalls (plus the dark's, if it says `intoDark`) for ANY closing.
+  The message gives the x. (The three older toy rows' shrines moved 150 to 800 px on to fit their closings' `out`.)
 
 **What a level must lay (flown on the dark toy row, both shapes, both settings, every bot tier):**
-1. **A body that goes into the dark THE WAY HE TRAVELS walks ahead of him at its own pace** (105 px/s Normal). If he stands and lets
-   it go, it is out of his view in 6 to 10 s (183 to 305 frames, upright to sideways). If he runs on under it, it comes on after him
-   and he leaves it behind only slowly: sideways he is about 2,900 px on before it is out of his view. The next body does not come
-   until then. **Start the next body's stretch at least 3,300 px past this one's `to`** (the toy does), or a fast player has passed
-   the next stretch before its body may come, and it is skipped: no stall, nothing pops, but no giant on that stretch either.
-   A body that goes into the dark TOWARD him (it passes him and walks on behind) is out of his view in a second or two: no rule.
+1. **A body that goes into the dark THE WAY HE TRAVELS** goes when it has walked to its path's end and the dark has closed over it
+   (about 2 s more), whether he follows it, stands or runs on under it; the next body comes on that step. Lay its `far` so its path
+   ends a little past where it is when he reaches `to` (the toy: its lead is about 3,100 as he passes `to`, its path ends at 3,248):
+   then it goes within a few seconds. A long walk to a far path's end is a long wait for the next body, and a fast player can pass
+   a near, short next stretch before its body may come (it is then skipped: no stall, nothing pops, but no giant there).
 2. **Where a `fromDark` body's `x` goes.** One that walks TOWARD him: `x` 1,500 px or more past its `from` and it sets off from `x`
    (the toy: `from` 5740, `x` 7240); nearer than a sideways view (about 1,190 px ahead of him at the widest pull-out, plus its head's
    reach 380 px) and it walks in from further back, which only delays its script by 0.8 s a stride. One that stands AHEAD FACING AWAY

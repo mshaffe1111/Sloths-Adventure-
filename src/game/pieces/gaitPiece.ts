@@ -19,7 +19,7 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FOOT_HALF, GAIT_REST, HERO_DRAWN, bodyAfter, bodyBefore, footOfStart, gaitX, lying, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, bodyAfter, bodyBefore, darkOf, footOfStart, gaitX, lying, newGait, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawFootShadow, drawGait, drawPrint, drawWall, FEET, footOffset, footStart, gaitSpan, hindOf, newLook, type GaitLook } from '../gaitDraw.ts';
@@ -87,6 +87,8 @@ export const has = (r: Pick<GaitRun, 's' | 'prev' | 'next'> & { def?: Pick<GaitD
 /** where its hindmost foot stands (world x: the rearmost of its four, the way it walks). Every print behind it is one it has left */
 export const rearmost = (r: Pick<GaitRun, 'feet' | 'def'>): number => (r.def.dir > 0 ? Math.min(r.feet[0], r.feet[1], r.feet[2], r.feet[3]) : Math.max(r.feet[0], r.feet[1], r.feet[2], r.feet[3]));
 
+/** INTO THE DARK: once the dark has closed this far over it (gait.ts darkOf), its feet tread no one (its path's end footfall still does) */
+const DIM_TREAD = 0.05;
 /** THE DARK: he was SET DOWN somewhere when he moves this far in one step (px: four times what a fall at its fastest covers in a
  *  step), and one that comes out of the dark then waits this long for the view to cut to him (s) */
 const PLACED_PX = 120, PLACED_S = 0.25;
@@ -259,12 +261,15 @@ export class GaitPiece implements StagePiece {
             //  the last firm print the foot is not on. Never a heart)
             //  (not in its closing: nothing is taken at the end of the story)
             const p = host.player, reach = FOOT_HALF * r.tall + HERO_CORE;
-            if (!r.knock && !r.def.closing && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
+            //  (nor once the dark has begun to close over it: a foot whose shadow is fading treads no one)
+            const dim = darkOf(r.def, r.set, r.s);
+            if (!r.knock && !r.def.closing && dim < DIM_TREAD && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
               r.knock = { at: host.t + KNOCK_S, to: r.safe >= 0 ? r.prints[r.safe] : r.s.entry };
               r.trod += 1;
             }
             F.x = r.feet[i];
-            if (ev.weight < 2 && this.near(ev.x, host)) { sound.playLand(ev.weight < 1 ? 0.5 : 0.9); host.shake(SHAKE.step); }
+            // (INTO THE DARK: its footfalls fade with it, the thud and the shake)
+            if (ev.weight < 2 && this.near(ev.x, host)) { sound.playLand((ev.weight < 1 ? 0.5 : 0.9) * (1 - dim)); host.shake(SHAKE.step * (1 - dim)); }
             break;
           }
           case 'spared':
@@ -388,6 +393,10 @@ export class GaitPiece implements StagePiece {
         }
       }
       if (!has(r)) continue;
+      // (INTO THE DARK: the dark closes over it as it walks on: all of it, its foot's shadow too, dims away to nothing, eased, so
+      //  the frame before it is gone shows nothing of it and nothing pops)
+      const dim = darkOf(r.def, r.set, r.s);
+      if (dim > 0) { ctx.save(); ctx.globalAlpha *= 1 - dim * dim * (3 - 2 * dim); }
       // (the foot in the air: its shadow on the print it will land on, from `shadow` s before it lands)
       if (layer === 'world') {
         const L = this.landing(r);
@@ -395,8 +404,9 @@ export class GaitPiece implements StagePiece {
       }
       const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)
-      if (x < v.x - 3 * r.tall || x > v.x + v.w / v.zoom + 3 * r.tall) continue;
+      if (x < v.x - 3 * r.tall || x > v.x + v.w / v.zoom + 3 * r.tall) { if (dim > 0) ctx.restore(); continue; }
       drawGait(ctx, layer, r, host.t, host.player.x);
+      if (dim > 0) ctx.restore();
     }
   }
 }

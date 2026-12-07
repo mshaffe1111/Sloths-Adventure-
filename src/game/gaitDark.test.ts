@@ -17,7 +17,7 @@ import { setDifficulty } from './difficulty.ts';
 import { DARK, DARK_LEVEL, EASY, GAIT_TOY, NORMAL, TOY, gaitCfg } from './direct/gaitHarness.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
 import { layDirect, type DirectLayout, type Giant } from './direct/lay.ts';
-import { checkGait, gaitX, gaitsFaults, listening, walkingIn, type GaitDef, type GaitSet } from './gait.ts';
+import { DARK_S, checkGait, darkOf, darkStrides, gaitX, gaitsFaults, listening, walkOffEnd, walkOffFaults, walkingIn, type GaitDef, type GaitSet } from './gait.ts';
 import { DARK_PAD, drawFootShadow, drawGait, gaitSpan } from './gaitDraw.ts';
 import { GaitPiece, has, rearmost, type GaitRun } from './pieces/gaitPiece.ts';
 import { footBeat } from './footBeat.ts';
@@ -30,13 +30,15 @@ const BASE: GaitDef = { id: 1, beat: 'giant', x: 2000, y: 500, dir: -1, stride: 
 /** a canvas that only remembers WHERE it was painted on: the left and right of every path filled or stroked (a stroke's own width,
  *  an ellipse's and an arc's radius and a curve's control points counted: never less than what shows) */
 function recorder() {
-  const R = { x0: Infinity, x1: -Infinity, paints: 0 };
+  const R = { x0: Infinity, x1: -Infinity, paints: 0, alpha: 1 };
   let p0 = Infinity, p1 = -Infinity;
   const see = (x: number, r = 0) => { p0 = Math.min(p0, x - r); p1 = Math.max(p1, x + r); };
-  const put = (grow: number) => { if (p0 <= p1) { R.x0 = Math.min(R.x0, p0 - grow); R.x1 = Math.max(R.x1, p1 + grow); R.paints++; } };
+  // (`alpha`: the faintest anything was painted this frame: a giant the dark is closing over; its prints are painted whole)
+  const put = (grow: number) => { if (p0 <= p1) { R.x0 = Math.min(R.x0, p0 - grow); R.x1 = Math.max(R.x1, p1 + grow); R.paints++; R.alpha = Math.min(R.alpha, ctx.globalAlpha); } };
+  const saved: number[] = [];
   const ctx = {
     lineWidth: 1, lineCap: '', lineJoin: '', fillStyle: '', strokeStyle: '', globalAlpha: 1,
-    save() {}, restore() {},
+    save() { saved.push(ctx.globalAlpha); }, restore() { ctx.globalAlpha = saved.pop() ?? 1; },
     beginPath() { p0 = Infinity; p1 = -Infinity; },
     moveTo(x: number) { see(x); }, lineTo(x: number) { see(x); },
     quadraticCurveTo(cx: number, _cy: number, x: number) { see(cx); see(x); },
@@ -45,7 +47,7 @@ function recorder() {
     arc(x: number, _y: number, r: number) { see(x, r); },
     fill() { put(0); }, stroke() { put(this.lineWidth / 2); },
   };
-  return { R, ctx: ctx as unknown as CanvasRenderingContext2D, clear() { R.x0 = Infinity; R.x1 = -Infinity; R.paints = 0; } };
+  return { R, ctx: ctx as unknown as CanvasRenderingContext2D, clear() { R.x0 = Infinity; R.x1 = -Infinity; R.paints = 0; R.alpha = 1; } };
 }
 
 /** the piece on a host the test holds: where he is, what the view shows */
@@ -73,41 +75,58 @@ test('RED ON THE BASE, a waiting body drawn early: one that comes out of the dar
   assert.deepEqual([r.s.phase, has(r), paints, r.used.length, framed.length, beat('giant').steps], ['wait', false, 0, 0, 0, 0], 'phase, has a body, paths painted in 90 frames, prints on the floor, frames asked, footfalls');
 });
 
-test('RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch and past its path\'s end with no stop, and the step the whole of its drawn box is out of the view it is GONE for good: nothing painted, no footfall, no frame, ever after', () => {
-  for (const dir of [1, -1] as const) {
-    // (it walks the way he goes, and he stands just past its stretch and lets it go; or it walks toward him and on behind him)
+test('RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it past its path\'s end. Nothing painted, no footfall, no frame, ever after', () => {
+  for (const dir of [1, -1] as const) for (const seen of [true, false]) {
+    // (it walks the way he goes, or toward him and on behind him; `seen`: the view holds its whole way, or he looks away from it)
     const def: GaitDef = dir > 0 ? { ...BASE, dir, x: 600, from: 300, to: 1200, far: 500, intoDark: true } : { ...BASE, dir, x: 1700, from: 300, to: 1200, far: 500, intoDark: true };
-    const { piece, player, v, step, draw, span, framed, beat } = rig([def], 400, { x: 300, w: 1200 });
-    const r = piece.runs[0], ph = (): string => r.s.phase;
+    const { piece, player, v, step, draw, span, framed, beat } = rig([def], 400, seen ? { x: -2000, w: 6000 } : { x: 300, w: 1200 });
+    const r = piece.runs[0], ph = (): string => r.s.phase, tag = `dir ${dir}, ${seen ? 'kept in view' : 'he looks away'}:`;
     for (let f = 0; f < 10; f++) step();
-    assert.equal(ph(), 'walk', `dir ${dir}: he is on its stretch and it walks`);
+    assert.equal(ph(), 'walk', `${tag} he is on its stretch and it walks`);
     player.x = 1300;
-    let wentAt = -1, stops = 0, shown = 0, lastPaint = -1;
+    // (he looks away: the view turns from it once it is well on its way)
+    let wentAt = -1, stops = 0, shown = 0, dimWas = 0, alphaWas = 1, fadeFrames = 0;
     for (let f = 0; f < 30 * 120 && wentAt < 0; f++) {
+      if (!seen && f === 90) v.x = dir > 0 ? -1500 : 2600;
       const was = has(r);
       step();
       if (ph() !== 'home' && ph() !== 'gone') stops++;
       const S = span(r), inView = S.x1 >= v.x && S.x0 <= v.x + v.w;
       if (inView) shown++;
-      if (was && !has(r)) { wentAt = f; assert.equal(inView, false, `dir ${dir}: on the frame it went its box ${S.x0.toFixed(0)}..${S.x1.toFixed(0)} was outside the view ${v.x}..${v.x + v.w}`); }
-      if (draw().paints && has(r)) lastPaint = f;
+      if (was && !has(r)) {
+        wentAt = f;
+        // (NO POP: on the frame it went it was out of the view, or the frame before showed it all but nothing)
+        assert.ok(!inView || alphaWas < 0.01, `${tag} on the frame it went its box ${S.x0.toFixed(0)}..${S.x1.toFixed(0)} was ${inView ? 'in' : 'outside'} the view ${v.x}..${v.x + v.w}, and the frame before painted it at ${alphaWas.toFixed(4)} of itself`);
+        assert.equal(seen, dimWas > 0.9, `${tag} the dark had closed ${dimWas.toFixed(2)} over it`);
+      }
+      const R = draw();
+      if (has(r)) {
+        const dim = darkOf(def, r.set, r.s);
+        // (the dark only ever closes: it is never painted stronger than the frame before)
+        if (inView && dim > 0) { fadeFrames++; assert.ok(R.alpha <= alphaWas + 1e-9 && R.alpha < 1, `${tag} frame ${f}: painted at ${R.alpha.toFixed(3)} of itself, the frame before ${alphaWas.toFixed(3)}`); alphaWas = R.alpha; }
+        dimWas = dim;
+      }
     }
-    assert.ok(wentAt > 0 && ph() === 'gone', `dir ${dir}: it is gone (frame ${wentAt}, phase ${ph()})`);
-    assert.equal(stops, 0, `dir ${dir}: it walked off with no stop`);
-    assert.ok(shown > 100 && lastPaint > 0, `dir ${dir}: it was seen walking off, ${shown} frames`);
-    assert.ok(r.s.moved > def.far, `dir ${dir}: it walked on past its path's end (${r.s.moved} px, its path ${def.far})`);
+    assert.ok(wentAt > 0 && ph() === 'gone', `${tag} it is gone (frame ${wentAt}, phase ${ph()})`);
+    assert.equal(stops, 0, `${tag} it walked off with no stop`);
+    if (seen) {
+      assert.ok(Math.abs(fadeFrames - DARK_S * 30) <= 2, `${tag} the dark closed over it in ${fadeFrames} frames (${DARK_S} s)`);
+      assert.ok(r.s.moved > def.far && r.s.moved <= def.far + darkStrides(def) * def.stride, `${tag} it walked on past its path's end, ${(r.s.moved - def.far) / def.stride} strides (never more than ${darkStrides(def)})`);
+      assert.ok((gaitX(def, r.s) - walkOffEnd(def)!) * dir <= 0, `${tag} and never past where the lay says its walk off ends (x ${walkOffEnd(def)})`);
+    } else assert.ok(shown > 60, `${tag} it was seen walking off, ${shown} frames`);
     // (gone for good: he walks back along the whole floor and nothing of it is there: only the prints it laid)
     const feet = beat('giant').steps, asked = framed.length;
     for (let f = 0; f < 300; f++) {
       player.x = 1300 + (dir > 0 ? f * 12 : -f * 4);
       v.x = player.x - 300;
+      v.w = 800;
       step();
       const R = draw();
       assert.equal(has(r), false);
-      // (what is painted now is prints alone: each a small mark, none the size of a body)
-      assert.ok(R.paints === 0 || R.x1 - R.x0 <= v.w + 200, 'only prints');
+      // (what is painted now is prints alone, whole: none faint, none the size of a body)
+      assert.ok(R.paints === 0 || (R.alpha === 1 && R.x1 - R.x0 <= v.w + 200), 'only prints');
     }
-    assert.deepEqual([beat('giant').steps, framed.length, r.s.phase], [feet, asked, 'gone'], `dir ${dir}: footfalls, frames asked and phase after it went`);
+    assert.deepEqual([beat('giant').steps, framed.length, r.s.phase], [feet, asked, 'gone'], `${tag} footfalls, frames asked and phase after it went`);
   }
 });
 
@@ -166,24 +185,27 @@ test('it hears nothing while the whole of it is out of the view: a move in its l
 
 test('ONE CREATURE, ONE BODY: one that comes out of the dark does not come while another body of its beat is still about; on the step that one is gone, it sets off, past the view\'s edge. Never two bodies, and no body appears or goes in the view', () => {
   const A: GaitDef = { ...BASE, id: 1, dir: 1, x: 600, from: 300, to: 500, far: 200, intoDark: true };
-  const B: GaitDef = { ...BASE, id: 2, dir: -1, x: 1500, from: 700, to: 2600, fromDark: true, intoDark: true };
+  // (the second's stretch starts past where the first's walk off ends, x 950: the lay holds that)
+  const B: GaitDef = { ...BASE, id: 2, dir: -1, x: 1500, from: 1000, to: 2600, fromDark: true, intoDark: true };
   assert.deepEqual(gaitsFaults([A, B]), []);
   const { piece, player, v, step, draw, shows } = rig([A, B], 400, { x: 500, w: 800 });
   const [a, b] = piece.runs;
   for (let f = 0; f < 5; f++) step();
   // (he is past the first one's stretch and inside the second's at once: the first walks off through the view)
-  player.x = 800;
-  let both = 0, heldFrames = 0, bAt = -1, aGone = -1;
+  player.x = 1050;
+  let both = 0, heldFrames = 0, bAt = -1, aGone = -1, dimA = 0;
   for (let f = 0; f < 30 * 90 && bAt < 0; f++) {
     const hadA = has(a), hadB = has(b);
     step();
     draw();
     if (has(a) && has(b)) both++;
     if (has(a) && b.s.phase === 'wait') heldFrames++;
-    if (hadA && !has(a)) { aGone = f; assert.equal(shows(a), false); }
+    // (the first goes in the view here, the dark closed over it: it was painted at nothing the frame before)
+    if (hadA && !has(a)) { aGone = f; assert.ok(!shows(a) || dimA > 0.97, `the first went with the dark ${dimA.toFixed(3)} closed over it`); }
+    dimA = darkOf(A, a.set, a.s);
     if (!hadB && has(b)) { bAt = f; assert.equal(shows(b), false, 'the second appeared outside the view'); }
   }
-  assert.ok(heldFrames > 200, `the second waited in the dark while the first walked off (${heldFrames} frames)`);
+  assert.ok(heldFrames > 100, `the second waited in the dark while the first walked off (${heldFrames} frames)`);
   assert.deepEqual([both, bAt - aGone], [0, 0], 'frames with two bodies; the second set off on the very step the first was gone');
   assert.ok(-b.s.moved > 0 && v.x + v.w < gaitX(B, b.s) - 0.8 * 300, 'its x (1500) showed, so it set off from further back');
 });
@@ -223,10 +245,19 @@ test('the lay refuses what cannot be: out of the dark with `after` or a `trail`;
   const one: GaitDef = { ...BASE, id: 1, dir: 1, x: 600, from: 300, to: 500, far: 200 };
   const two: GaitDef = { ...BASE, id: 2, dir: 1, x: 800, from: 600, to: 900, far: 200, after: 1 };
   has1(gaitsFaults([{ ...one, intoDark: true }, two]), 'that one goes into the dark');
-  const out: GaitDef = { ...BASE, id: 3, x: 3000, from: 1000, to: 2600, fromDark: true };
+  const out: GaitDef = { ...BASE, id: 3, x: 3000, from: 1400, to: 2600, fromDark: true };
   has1(gaitsFaults([one, out]), 'gait 3 comes out of the dark, and gait 1');
   has1(gaitsFaults([one, two, out]), 'gait 3 comes out of the dark, and gait 2');
   assert.deepEqual(gaitsFaults([one, { ...two, intoDark: true }, out]), [], 'a body whose last stretch goes into the dark is gone by then');
+  // (it never WALKS OFF into the next one's stretch, nor through the shrine: its path's end and the footfalls the dark takes to
+  //  close, 3 at Normal's 0.8 s a step; a closing's `out` footfalls the same)
+  assert.equal(walkOffEnd({ ...two, intoDark: true }), 800 + 200 + 3 * 50);
+  has1(gaitsFaults([one, { ...two, intoDark: true }, { ...out, from: 1100 }]), "gait 2 walks off to x 1150 (past its path's end, and 3 footfalls as the dark closes over it), past gait 3's `from` (1100)");
+  const shut: GaitDef = { ...BASE, id: 4, dir: 1, x: 4000, from: 3000, to: 4300, far: 100, closing: { sniff: 1, steps: 4, out: 6, wall: 9 }, normal: { ...SET, hold: 4 }, easy: { ...SET, stepS: 0.9, hold: 3 } };
+  assert.equal(walkOffEnd(shut), 4000 + 100 + 10 * 50);
+  assert.deepEqual(walkOffFaults([shut], 4600), [], 'the shrine past where its walk off ends');
+  has1(walkOffFaults([shut], 4599), "gait 4 walks off to x 4600 (its closing's 4 footfalls to the wall and 6 out), past the shrine at x 4599");
+  has1(walkOffFaults([{ ...shut, intoDark: true }], 4700), 'and 3 as the dark closes over it), past the shrine at x 4700');
   for (const setting of ['normal', 'easy'] as const) {
     const st = layDirect(gaitCfg, DARK_LEVEL.layouts[0][setting]);
     assert.deepEqual(st.gaits!.map((g) => [!!g.fromDark, !!g.intoDark, !!g.closing]), [[false, true, false], [true, true, false], [true, true, true]]);
@@ -277,7 +308,7 @@ const UPRIGHT = { w: 390, h: 844 } as const, SIDEWAYS = { w: 844, h: 390 } as co
  * the first one's stretch he LINGERS behind it until it has gone ('linger', and 'beside': he is then set down right beside where the
  * second would stand), or walks straight on UNDER it and out-paces it ('pass')
  */
-function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'linger' | 'beside' | 'pass') {
+function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'linger' | 'beside' | 'pass' | 'follow') {
   const beside = mode === 'beside';
   setDifficulty(setting);
   try {
@@ -291,13 +322,14 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
       const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!;
       const [away, back, close] = piece.runs;
       sim.stand(760, TOY.floor);
-      const seen = { frames: 0, two: 0, most: 0, popped: [] as string[], came: [0, 0, 0], went: [0, 0, 0], inView: [0, 0, 0], backs: [0, 0, 0], waitedFor: 0, maxWide: 1, trod: 0, misses: 0, end: '', heardUnseen: 0, shadowUnseen: 0, firstSeen: [-1, -1, -1], firstListen: [-1, -1, -1], passedUnder: 0 };
+      const seen = { frames: 0, two: 0, most: 0, popped: [] as string[], came: [0, 0, 0], went: [0, 0, 0], inView: [0, 0, 0], backs: [0, 0, 0], waitedFor: 0, maxWide: 1, trod: 0, misses: 0, end: '', heardUnseen: 0, shadowUnseen: 0, firstSeen: [-1, -1, -1], firstListen: [-1, -1, -1], passedUnder: 0, followed: 0, followedSeen: 0, faded: [0, 0, 0] };
       const inView = (r: GaitRun) => {
         const S = gaitSpan(r.def, r.tall, r.hind, gaitX(r.def, r.s), { x0: 0, x1: 0 }), left = e.camera.x as number, right = left + (e.camera.viewportWidth as number);
         // (the box less its pad: what is painted)
         return has(r) && S.x1 - DARK_PAD >= left && S.x0 + DARK_PAD <= right;
       };
       let stage = 0, jumped = false;
+      const dimWas = [0, 0, 0];
       for (let f = 0; f < 30 * 240; f++) {
         const had = piece.runs.map((r) => has(r));
         let pad = {};
@@ -308,7 +340,10 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
         }
         if (stage === 1) {
           if (!has(away)) stage = 2;
-          else if (mode === 'pass') { pad = { right: true }; if (sim.p.x > rearmost(away) && sim.p.x < gaitX(away.def, away.s)) seen.passedUnder++; } else seen.waitedFor++;
+          else if (mode === 'pass') { pad = { right: true }; if (sim.p.x > rearmost(away) && sim.p.x < gaitX(away.def, away.s)) seen.passedUnder++; }
+          // (the FOLLOWER, what the stage teaches: he goes on walking while it walks, 200 px behind its hindmost foot, and so keeps it in his view)
+          else if (mode === 'follow') { pad = { right: away.beat.walking && sim.p.x < rearmost(away) - 200 }; seen.followed++; if (inView(away)) seen.followedSeen++; }
+          else seen.waitedFor++;
         }
         if (stage === 2) {
           // (he walks on to the second's stretch; `beside`: he is set down deep in it, right beside where it would stand)
@@ -339,7 +374,9 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
           }
           if (!had[i] && has(r)) { seen.came[i]++; seen.backs[i] = -r.s.moved; if (inView(r)) seen.popped.push(`body ${i + 1} APPEARED in view, frame ${f}`); }
           // (the frame it went: where it stood on its last frame is where it would have been painted)
-          if (had[i] && !has(r)) { seen.went[i]++; if (inView({ ...r, s: { ...r.s, phase: 'home' } } as GaitRun)) seen.popped.push(`body ${i + 1} WENT in view, frame ${f}`); }
+          //  (in the view it may go only with the dark closed over it: the frame before painted it at next to nothing)
+          if (had[i] && !has(r)) { seen.went[i]++; if (dimWas[i] > 0.97) seen.faded[i]++; else if (inView({ ...r, s: { ...r.s, phase: 'home' } } as GaitRun)) seen.popped.push(`body ${i + 1} WENT in view, frame ${f}, the dark ${dimWas[i].toFixed(2)} over it`); }
+          dimWas[i] = darkOf(r.def, r.set, r.s);
         });
         if (e.stageComplete || sim.p.x > DARK.width - 500) { seen.end = 'out'; break; }
       }
@@ -352,8 +389,8 @@ function playDark(setting: 'normal' | 'easy', size: { w: number; h: number }, mo
   }
 }
 
-const SAID = { linger: 'he lets the first walk off', beside: 'he comes to the second right beside where it would stand', pass: 'he walks on under the first and out-paces it' } as const;
-for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) for (const mode of ['linger', 'beside', 'pass'] as const) {
+const SAID = { linger: 'he lets the first walk off', beside: 'he comes to the second right beside where it would stand', pass: 'he walks on under the first and out-paces it', follow: 'he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view' } as const;
+for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) for (const mode of ['linger', 'beside', 'pass', 'follow'] as const) {
   test(`THE DARK ROW PLAYED, the real engine and its camera, ${shape}, ${setting}, ${SAID[mode]}: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view`, () => {
     const { seen, phases, broke } = playDark(setting, size, mode);
     const tag = `${shape} ${setting} ${mode}:`, beside = mode === 'beside';
@@ -364,6 +401,10 @@ for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as co
     assert.ok(seen.inView.every((n) => n > 60), `${tag} each was seen: ${seen.inView} frames in the view`);
     // (the first never stalls the second: lingering behind it, he watches it go; walking on under it, he leaves it behind)
     if (mode === 'pass') assert.ok(seen.passedUnder > 30, `${tag} he walked under the first as it walked off (${seen.passedUnder} frames between its feet)`);
+    else if (mode === 'follow') {
+      assert.ok(seen.followed > 30 && seen.followedSeen === seen.followed, `${tag} he followed the first as it walked off, ${seen.followed} frames, it in his view on ${seen.followedSeen} of them`);
+      assert.equal(seen.faded[0], 1, `${tag} and it went in his view with the dark closed over it`);
+    }
     else assert.ok(seen.waitedFor > 30, `${tag} he watched the first walk off for ${seen.waitedFor} frames`);
     assert.deepEqual([seen.heardUnseen, seen.shadowUnseen], [0, 0], `${tag} frames one out of the dark listened, and frames its foot's shadow was in the view, with the whole of it out of the view`);
     assert.ok(seen.firstSeen[1] >= 0 && (seen.firstListen[1] < 0 || seen.firstListen[1] > seen.firstSeen[1]), `${tag} the second listened first on frame ${seen.firstListen[1]} (-1: not before he left its stretch), after it came into the view on frame ${seen.firstSeen[1]}`);
