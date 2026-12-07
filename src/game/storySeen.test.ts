@@ -2,8 +2,8 @@
  * WHAT A LEVEL SAYS REACHES THE PAGE (ENG-33H). A story line a stage's data lays at a place (StageHint.story) is the level's own words
  * for that moment: it is SEEN. Before: it waited 9 s (a race's end's wait) behind whatever card was up, and on the phone an unread
  * card stays three times its reading time, so 3-3's reveal was said by the engine and never shown. The real engine on the says row
- * (direct/gaitHarness.ts SAYS_LEVEL) and the guide's queue as the phone runs it (tools/engine/storySeen.ts), Normal and Easy, on Tips
- * (the level's teach card is up) and on Skip tips (one of the game's own story asides is up). And a giant's look-back, tell and stamp
+ * (direct/gaitHarness.ts SAYS_LEVEL) and the guide's queue as the phone runs it (tools/engine/storySeen.ts), Normal and Easy, on Help
+ * and Tips (the level's teach card is up) and on Skip tips (one of the game's own story asides is up). And a giant's look-back, tell and stamp
  * are moments the camera shows: no aside comes up over one, and what waited is said after.
  */
 import './headlessDom.ts';
@@ -24,14 +24,16 @@ test('engineGuideLine: a story line the stage\'s data lays waits as the stage\'s
   assert.equal(engineGuideLine(SAYS.dot.text, 'x', { dot: false, who: 'Dot', laid: true }), null, 'with Dot away her line is still not put in his mouth');
 });
 
-for (const setting of ['normal', 'easy'] as const) for (const help of ['reminders', 'quiet'] as const) {
-  test(`the says row, ${setting}, ${help === 'reminders' ? 'Tips' : 'Skip tips'}: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said`, async () => {
+/** the help settings by the menu's names (dotGuideHelp.ts): Help is Easy's default, Tips Normal's (LESSONS D50: test the defaults) */
+const HELPS = { teach: 'Help', reminders: 'Tips', quiet: 'Skip tips' } as const;
+for (const setting of ['normal', 'easy'] as const) for (const help of ['teach', 'reminders', 'quiet'] as const) {
+  test(`the says row, ${setting}, ${HELPS[help]}: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said`, async () => {
     const s = await storySeen(SAYS_LEVEL, setting, help, help === 'quiet' ? { aside: ASIDE } : {});
     const say = (text: string) => s.lines.find((l) => l.text === text)!;
     const dot = say(SAYS.dot.text), pokey = say(SAYS.pokey.text);
     assert.ok(dot && pokey, 'the engine said both');
-    // (the card in the way: on Tips the level's own teach line, on Skip tips the aside; up since he set off from the wall, unread)
-    const before = say(help === 'reminders' ? SAYS.teach.text : ASIDE);
+    // (the card in the way: on Help and Tips the level's own teach line, on Skip tips the aside; up since he set off from the wall, unread)
+    const before = say(help === 'quiet' ? ASIDE : SAYS.teach.text);
     assert.ok(before.shownMs !== null && before.shownMs < dot.askedMs - readMs(before.text), `a card was up (${before.text.slice(0, 30)}...) and had had its reading time when hers was said`);
     assert.ok(before.endedMs !== null && before.endedMs >= dot.askedMs - 34, 'and it was still the card then: it gave way to her line');
     assert.ok(dot.shownMs !== null && dot.shownMs - dot.askedMs <= 1500, `her line was shown ${dot.shownMs === null ? 'NEVER' : `${dot.shownMs - dot.askedMs} ms`} after it was said`);

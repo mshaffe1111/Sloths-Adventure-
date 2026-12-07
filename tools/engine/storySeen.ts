@@ -24,7 +24,7 @@ export interface Seen {
   storyUpInRevealMs: number;
 }
 
-export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', help: 'reminders' | 'quiet', opt: { aside?: string; standAt?: number; walkFrom?: 'closing'; follow?: boolean; secs?: number } = {}): Promise<Seen> {
+export async function storySeen(level: DirectLevel, setting: 'normal' | 'easy', help: 'teach' | 'reminders' | 'quiet', opt: { aside?: string; standAt?: number; walkFrom?: 'closing'; follow?: boolean; secs?: number } = {}): Promise<Seen> {
   const { RealPlay } = await import('../../src/game/realPlay.ts');
   const { GuideQueue, FADE_K, isUrgent } = await import('../../src/game/dotGuide.ts');
   const { engineGuideLine } = await import('../../src/game/dotLines.ts');

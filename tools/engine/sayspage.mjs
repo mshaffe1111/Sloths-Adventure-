@@ -6,8 +6,9 @@
  * never was.
  *   node tools/engine/sayspage.mjs <stage id> [toy] [port] [setting,setting] [help,help]
  * `toy`: the page is lent the says row under that id (tools/engine/gaitBoot.ts __GAIT_ROW 'says'; the id must be no direct level of
- * the game); without it the stage is the game's own. Settings: normal, easy. Help: tips (the default a new player has), quiet (Skip
- * tips). All four by default. No stage is named in this file: it is handed one.
+ * the game); without it the stage is the game's own. Settings: normal, easy. Help: default (nothing stored, what a new player gets:
+ * Tips on Normal, Help on Easy; LESSONS D50), help, tips, quiet (Skip tips). By default both settings, each on its default and on
+ * Skip tips. No stage is named in this file: it is handed one.
  */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -19,7 +20,9 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = process.argv.slice(2);
 const stage = args[0], toy = args[1] === 'toy', rest = args.slice(toy ? 2 : 1);
 if (!stage) { console.error('usage: node tools/engine/sayspage.mjs <stage id> [toy] [port] [normal,easy] [tips,quiet]'); process.exit(2); }
-const port = Number(rest[0] || 5271), settings = (rest[1] || 'normal,easy').split(','), helps = (rest[2] || 'tips,quiet').split(',');
+const port = Number(rest[0] || 5271), settings = (rest[1] || 'normal,easy').split(','), helps = (rest[2] || 'default,quiet').split(',');
+/** the help settings by the name the menu gives them, and as stored (dotGuideHelp.ts) */
+const HELP = { help: ['Help', 'teach'], tips: ['Tips', 'reminders'], quiet: ['Skip tips', 'quiet'] };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -29,13 +32,14 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch();
 let bad = 0;
 for (const setting of settings) for (const help of helps) {
-  const tag = `${stage}${toy ? ' (the says row)' : ''} ${setting} ${help === 'tips' ? 'Tips' : 'Skip tips'}`;
+  if (help !== 'default' && !HELP[help]) { console.log(`no help setting "${help}"`); bad++; continue; }
+  const tag = `${stage}${toy ? ' (the says row)' : ''} ${setting} ${help === 'default' ? `its default (${setting === 'easy' ? 'Help' : 'Tips'})` : HELP[help][0]}`;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript(([s, d, h, t]) => {
     if (t) { globalThis.__GAIT_SLOT = s; globalThis.__GAIT_ROW = 'says'; }
-    try { localStorage.setItem('sloth_difficulty', d); if (h !== 'tips') localStorage.setItem('sloth_dot_help', h); } catch { /* none */ }
-  }, [stage, setting, help, toy]);
+    try { localStorage.setItem('sloth_difficulty', d); if (h) localStorage.setItem('sloth_dot_help', h); } catch { /* none */ }
+  }, [stage, setting, help === 'default' ? '' : HELP[help][1], toy]);
   if (toy) await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
     const resp = await r.fetch();
     r.fulfill({ response: resp, body: `import "/tools/engine/gaitBoot.ts";\n${await resp.text()}` });
