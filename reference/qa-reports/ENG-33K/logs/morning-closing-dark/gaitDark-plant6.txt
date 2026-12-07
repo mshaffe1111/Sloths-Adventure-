@@ -1,0 +1,177 @@
+TAP version 13
+# Subtest: RED ON THE BASE, a waiting body drawn early: one that comes out of the dark is NOTHING before he comes to its stretch, with the place it will start in the middle of the view: not a path painted, no print, no frame asked, no footfall
+ok 1 - RED ON THE BASE, a waiting body drawn early: one that comes out of the dark is NOTHING before he comes to its stretch, with the place it will start in the middle of the view: not a path painted, no print, no frame asked, no footfall
+  ---
+  duration_ms: 13.836404
+  type: 'test'
+  ...
+# Subtest: RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it past its path's end. Nothing painted, no footfall, no frame, ever after
+ok 2 - RED ON THE BASE, a body past its end still drawn: one that goes into the dark walks on past his stretch with no stop, and is GONE for good: the step the whole of its drawn box is out of the view, or, kept in view, when the dark has closed over it past its path's end. Nothing painted, no footfall, no frame, ever after
+  ---
+  duration_ms: 62.954967
+  type: 'test'
+  ...
+# Subtest: a CLOSING that goes into the dark, kept in view the whole way: after its last stamp and its `out` footfalls the dark closes over it as it walks on, in DARK_S, and it is gone; it never walks past where the lay says its walk off ends
+not ok 3 - a CLOSING that goes into the dark, kept in view the whole way: after its last stamp and its `out` footfalls the dark closes over it as it walks on, in DARK_S, and it is gone; it never walks past where the lay says its walk off ends
+  ---
+  duration_ms: 74.115066
+  type: 'test'
+  location: '<worktree>/src/game/gaitDark.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: its stamp broke the wall and it is gone (frame -1)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (<worktree>/src/game/gaitDark.test.ts:150:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: it WALKS IN from past the view's edge: where its `x` would show as he comes to its stretch, it sets off a whole number of four strides further back, walks in to `x` with no stop, and its script starts there with the foot it would have lifted; where `x` is out of the view it sets off from `x`
+ok 4 - it WALKS IN from past the view's edge: where its `x` would show as he comes to its stretch, it sets off a whole number of four strides further back, walks in to `x` with no stop, and its script starts there with the foot it would have lifted; where `x` is out of the view it sets off from `x`
+  ---
+  duration_ms: 41.095508
+  type: 'test'
+  ...
+# Subtest: it hears nothing while the whole of it is out of the view: a move in its listen window is a miss only once some of it shows
+ok 5 - it hears nothing while the whole of it is out of the view: a move in its listen window is a miss only once some of it shows
+  ---
+  duration_ms: 9.92845
+  type: 'test'
+  ...
+# Subtest: ONE CREATURE, ONE BODY: one that comes out of the dark does not come while another body of its beat is still about; on the step that one is gone, it sets off, past the view's edge. Never two bodies, and no body appears or goes in the view
+ok 6 - ONE CREATURE, ONE BODY: one that comes out of the dark does not come while another body of its beat is still about; on the step that one is gone, it sets off, past the view's edge. Never two bodies, and no body appears or goes in the view
+  ---
+  duration_ms: 15.485365
+  type: 'test'
+  ...
+# Subtest: THE DRAWN BOX holds every coordinate the drawer paints, in every pose, both ways: walking, the foot in the air and its shadow, a stop's look back and sniff, the half-step, the tell and the stamp's dust, walking off, lying down and asleep
+ok 7 - THE DRAWN BOX holds every coordinate the drawer paints, in every pose, both ways: walking, the foot in the air and its shadow, a stop's look back and sniff, the half-step, the tell and the stamp's dust, walking off, lying down and asleep
+  ---
+  duration_ms: 147.051902
+  type: 'test'
+  ...
+# Subtest: the lay refuses what cannot be: out of the dark with `after` or a `trail`; into the dark with `sleeps` or a stretch after it; one out of the dark while an earlier body of its beat stays where its stretch ends. The dark row lays clean, and a body's `then` stretches keep the words to their own stretch
+ok 8 - the lay refuses what cannot be: out of the dark with `after` or a `trail`; into the dark with `sleeps` or a stretch after it; one out of the dark while an earlier body of its beat stays where its stretch ends. The dark row lays clean, and a body's `then` stretches keep the words to their own stretch
+  ---
+  duration_ms: 13.998155
+  type: 'test'
+  ...
+# Subtest: NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air comes down on its own print first
+ok 9 - NO FOOT LANDS ON A PRINT WHOSE SHADOW HAS NOT SHOWN ITS FULL LEAD, whenever he passes the end of its stretch: the pass swept over every frame of a whole turn of the script, Normal and Easy, for a body that then sleeps, one that goes into the dark and a plain one; a half-step's foot in the air comes down on its own print first
+  ---
+  duration_ms: 1063.621441
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 10 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 93.072783
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 11 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 81.000082
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 12 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 49.288368
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 13 - THE DARK ROW PLAYED, the real engine and its camera, upright, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 36.263084
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 14 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 37.931697
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 15 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 29.741078
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 16 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 50.988464
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 17 - THE DARK ROW PLAYED, the real engine and its camera, upright, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 76.325399
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 18 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 44.241526
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 19 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 51.166435
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 20 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 32.917141
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 21 - THE DARK ROW PLAYED, the real engine and its camera, sideways, normal, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 32.395084
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 22 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he lets the first walk off: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 35.572319
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 23 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he comes to the second right beside where it would stand: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 51.856664
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 24 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he walks on under the first and out-paces it: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 29.112597
+  type: 'test'
+  ...
+# Subtest: THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+ok 25 - THE DARK ROW PLAYED, the real engine and its camera, sideways, easy, he FOLLOWS the first as it walks off, 200 px behind its hindmost foot, and keeps it in his view: one giant walking its circle: never two in the view, each body appears and goes with all of its box outside the view, each is seen in between, and none hears him or shows a foot's shadow while the whole of it is out of the view
+  ---
+  duration_ms: 30.948774
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 24
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11959.935949
+EXIT 1

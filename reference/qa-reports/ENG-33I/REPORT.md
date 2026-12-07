@@ -1,6 +1,6 @@
 # ENG-33I: the closing, nose to nose (the board's B8 script)
 
-**NEXT STEP FIRST (I was stopped at the 10:25 PM hard stop, Sun 12-06; times by `date`, ET):** the code is finished and pushed;
+**NEXT STEP FIRST (stopped at 10:17 PM for the 10:25 PM hard stop, Sun 12-06; times by `date`, ET):** the code is finished and pushed;
 the engine head is `origin/t-eng-33i` **cb9795b77** (33H + 33J + 33L + 33I). What is NOT run on cb9795b77 is listed in "Not run"
 below with its command. Nothing is left running.
 
@@ -58,10 +58,15 @@ Start 8:51 PM. First message 8:55 PM. First code push 9:05 PM (0fc73eaa). Merged
   rule 6; REPORTED from the code, not flown), and on 3-3 how soon the earlier bodies are gone.
 
 ## Not run on cb9795b77 (the next command for each)
-- **The 41 other test files that import the bot** (`tools/inspect/firsttimer.ts`): not run on the merged head. Before the merge I
-  watched 20 of them pass on 3ef8154d with none failing, then stopped the run to re-run on a later head; I did not keep that log,
-  so count it as REPORTED. Command: the file list and loop are in `logs/importers.sh` (two at a time, about 25 minutes).
-- (this section is brought up to date in the last docs push)
+- **One of the 41 other test files that import the bot: `src/game/gen2/darkBots.test.ts`.** It was still running when I stopped
+  the run by PID at 10:17 PM (the hard stop); it has no result. Command: `npx tsx --test src/game/gen2/darkBots.test.ts`.
+  The other 40, CHECKED, clean worktree of cb9795b77, four at a time: 40 of 40 "EXIT 0"; summed "tests 413 pass 411 fail 0"
+  (2 are neither pass nor fail: skipped or todo, I did not look which). `logs/i-importers-cb9795b77.txt`, the loop `logs/importers.sh`.
+- **The says page on 3-3 with `all`** (the story lines laid before the closing): `node tools/engine/sayspage.mjs 3-3 5273 normal,easy default,quiet all`
+  on a tree that holds 3-3 and this engine head.
+- **The other toy rows' draw checks** on cb9795b77 (first row, rest, dark, 3-95, 3-96): as `logs/i-drawcheck-nose-cb9795b77.txt`'s
+  first line, with `__GAIT_ROW` unset, `rest` or `dark`.
+- **A nose closing on a `then` stretch** has not been flown (PIECES 2b, "Not built").
 
 ## Found, not mine
 - `src/game/directLevel33.test.ts` on 149f6358 + cb9795b77: "# tests 15 # pass 14 # fail 1": "CHILD normal sideways: misses,
@@ -74,4 +79,4 @@ Start 8:51 PM. First message 8:55 PM. First code push 9:05 PM (0fc73eaa). Merged
 - My miss: I did not read the message queue after my first checkpoint and read the lead's 8:55 PM message at 9:31 PM.
 
 ## Hours and cost
-8:51 PM to the stop ET, one session. get_session gives no cost figure for this session.
+8:51 PM to 10:18 PM ET, 1 h 27 min, one session. get_session gives no cost figure for this session.
