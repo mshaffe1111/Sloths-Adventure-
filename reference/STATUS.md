@@ -115,3 +115,5 @@ went into polishing the level maker -> no polishing; new levels built direct, as
 - Sun 5:41-6:39 PM: typed times (five); Mon 7:05 AM: two typed times. Standing fix: every time is built from date in the same step.
 - Mon 8:58 AM: told REL-33 that 33S2's list lacked petals.test BEFORE checking; checked one minute later (true: 1,043 tests, no
   "spread out"). Fix: check, then say.
+- Mon ~9:23 AM: my ENG-33N message (the page step) said "9:27 AM": typed, not read (date read 9:23 at the next step). Corrected to it at
+  9:24 AM. Same fix: the time comes from date in the same step, or no time in the message.
