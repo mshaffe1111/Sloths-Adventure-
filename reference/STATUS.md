@@ -194,6 +194,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   DIRECT-33G pushed the fallback 3-3 at 9:12 (bd9ff2776: 33H merged, reveal spacing); its list count follows. DIRECT-33S (a) in at
   9:10, accepted 9:11: body 2 from 11910, the nose closing from 14000 (mark 14700, wall 15624), Dot 15770, shrine 17720, width ~18,100;
   ruled: no merge of 33G's later push, every tier >= 2:00, the hold measured 6 s / 4 s. Next check-in 9:42 PM (trig_01ELjaAsaLFgCNSQvLTKjNdk).
+  9:22 PM: DIRECT-33S STOPPED on a bot fault at 9:19 (good stop): FT_CHILD Normal stepped on under body 2 (walking toward him), 9/40
+  side, 6/40 up on its data. Lead CHECKED the cause by bisect (reference/qa-reports/LEAD-1206/bisect-child-under.txt): DIRECT-33G's
+  file is stepped on 8/40 on t-eng-33f's ORIGINAL engine too; 8 with 33H, 7 with 33J, 7 with 33I. OLD bot fault (firsttimer.ts
+  gaitWait), hidden by seed-1-only played tests; knock-back with no heart, so castBots' "0 hits" missed it. Routed: ENG-33K (brief
+  eng-33k.txt) to the 33J builder after its FINAL, branch t-eng-33k from t-eng-33i 0fc73eaa7, code ~10:10 PM. 33S carries on with
+  its no-data checks (lock, drawcheck, stills, sayspage); its played test stays RED, not loosened. Rest of 33S (CHECKED by it):
+  every tier 40/40, none under 2:00 (adults ~204 s), MIDDLE's old red green, the hold 6.00 s / 4.00 s, never two bodies drawn.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.

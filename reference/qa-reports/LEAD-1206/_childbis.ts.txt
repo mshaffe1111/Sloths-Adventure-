@@ -1,0 +1,16 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_CHILD } from './firsttimer.ts';
+const [a, b] = (process.argv[2] ?? '1-40').split('-').map(Number);
+for (const portrait of [false, true]) {
+  const bad: string[] = []; let n = 0;
+  for (let seed = a; seed <= b; seed++) {
+    let piece: GaitPiece | undefined;
+    const r = firstTimer('3-3', seed, FT_CHILD, { cap: 900, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+    n++;
+    const trod = piece!.runs.map((x) => x.trod).join(',');
+    if (piece!.knocks.length || piece!.runs.some((x) => x.trod)) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${trod} end ${r.end}`);
+  }
+  console.log(`${portrait ? 'up' : 'side'} CHILD normal: ${n - bad.length}/${n} clean; ${bad.join(' ; ')}`);
+}

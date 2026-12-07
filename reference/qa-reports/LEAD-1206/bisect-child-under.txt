@@ -1,0 +1,17 @@
+Lead's bisect, 9:22 PM ET Sun 12-06: FT_CHILD Normal on 3-3, seeds 1-40, both shapes (tools/inspect/_childbis.ts, the .txt here).
+== D d96989c75 (33G level on t-eng-33f, the original engine)
+side CHILD normal: 32/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine ; s31 knocks 1 trod 0,0,1,0 end shrine
+up CHILD normal: 32/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine ; s31 knocks 1 trod 0,0,1,0 end shrine
+EXIT 0
+== A bd9ff2776 (33G level + 33H)
+side CHILD normal: 32/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine ; s31 knocks 1 trod 0,0,1,0 end shrine
+up CHILD normal: 32/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine ; s31 knocks 1 trod 0,0,1,0 end shrine
+EXIT 0
+== B bd9ff2776 + t-eng-33j 54f5df9a7
+side CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
+up CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
+EXIT 0
+== C bd9ff2776 + t-eng-33i 0fc73eaa7
+side CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
+up CHILD normal: 33/40 clean; s7 knocks 1 trod 0,0,1,0 end shrine ; s10 knocks 1 trod 0,0,1,0 end shrine ; s15 knocks 1 trod 0,0,1,0 end shrine ; s16 knocks 1 trod 0,0,1,0 end shrine ; s22 knocks 1 trod 0,0,1,0 end shrine ; s23 knocks 2 trod 0,0,2,0 end shrine ; s28 knocks 3 trod 0,0,3,0 end shrine
+EXIT 0
