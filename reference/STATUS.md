@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 3:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 4:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -30,7 +30,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - 0.10.7 as frozen (7618745fe, run 47860755712 green 29/29) does NOT ship. After ENG-33Q: re-freeze 4 (merge t-eng-33q --no-ff), the
   full candidate run, the lead plays it as a new player and by the rule both ways, Matt's link rebuilt, Matt plays, "push".
 
-## Lanes (3:49 PM): none working. REL-33 done (stopping). Waiting on Matt's play and "push"
+## Lanes (4:00 PM): NONE running. REL-33 done, archived 4:00 PM ($37.11). Waiting on Matt's play and "push"
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
   1:36 PM CHECKPOINT 1 pushed 2e569ce4a (early). THE SIGN: a snowflake in a ring over Pokey while it stops (grows in on the
@@ -86,21 +86,20 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - USAGE: the account's seven-day limit reads "allowed_warning" (resets Wed 12-09 2 AM ET). No new lanes beyond ENG-33Q; no advisor calls.
 
 ## Next, in order
-1. DONE 1:38 PM: ENG-33Q's checkpoint read, stills looked at, the cue pictures shown to Matt.
-2. DONE: ENG-34A-2's report read; 34A-2, 34B-2 and THUMB-2 archived.
-3. 4:30 PM: ENG-33Q's push: read the diff (engine first, then 3-3's data), run its new-player bot myself, the lock.
-4. REL-33: re-freeze 4 and the full candidate run on the new head (~1 h). The lead plays the built page as a NEW player and by the
-   rule, upright and sideways; rebuilds and republishes Matt's link (artifact 6f9a6a43...). Tell Matt by about 7 PM.
-5. Matt plays; on "push": the PR (gh api, base main, head release-0.10.7, not a draft; body from scratchpad PR-BODY-final.md updated
-   for the 3-3 fix). He merges. Then the three runs and the APK on Releases.
-6. Matt still to give: "add the Hugging Face rule"; his answer on Skip tips hiding a level's own story lines.
-7. Follow-ups: why drawcheck went 6.5 -> 24 min; a release-* run should not queue behind t-* runs; 3-3's upright framing (40% dark
-   ground); t-eng-33k's owed CI rides the next release; THUMB's follow-on (B/C groups, snapGo:6120); a NEW-PLAYER bot for every new
-   mechanic from now on (the lesson below).
+1. Matt plays 3-3 on his link (d779ff6aa since 3:18 PM). On his "push" (only then): gh api POST pulls, base main, head release-0.10.7,
+   draft false, title "Release 0.10.7: a new World 3 stage, Footprints in a Circle (3-3)", body = scratchpad PR-BODY-final4.md; check
+   mergeable_state clean; link to Matt. He merges. If he finds something wrong in 3-3: that is the next job, before any PR.
+2. After his merge, the lead: the three runs on the merge commit (deploy, pages, APK), the APK on Releases, the live title 0.10.7,
+   Matt's link rebuilt from the merge commit; every live t-* line takes the new main (release.md 8).
+3. Matt still to give: "add the Hugging Face rule" (the painted giant); his answer on Skip tips hiding a level's own story lines.
+4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce, merged together; plus a new-player bot for each new mechanic), ENG-33N (the exit
+   waits for the last story card), THUMB's follow-on (B/C groups, snapGo:6120).
+5. Follow-ups: why drawcheck went 6.5 -> 24 min (17.8 on freeze 4); a release-* run behind t-* runs (freeze 4's ran alone: 35 min);
+   3-3's upright framing (40% dark ground; only the waiting giant's hind foot shows); Dot over Pokey upright; t-eng-33k's owed CI.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2 built direct as data: ~2.2 h of builder time. 3-1: weeks.
-- Dollars: 0.10.6's release push about $213 for 3-1 + 3-2. 3-3's pieces about $131 (ENG-33A, ENG-33B, ART-33) + DIRECT-33S $31.69.
+- Dollars: 0.10.6's release push about $213 for 3-1 + 3-2. 3-3's pieces about $131 (ENG-33A, ENG-33B, ART-33) + DIRECT-33S $31.69 + ENG-33Q $25.18 + REL-33 $37.11.
 
 ## Lessons today (each one changes how we check)
 - A check that plays BY a rule cannot catch a rule nobody is told. Every new mechanic gets a new-player bot: it does not know the rule
