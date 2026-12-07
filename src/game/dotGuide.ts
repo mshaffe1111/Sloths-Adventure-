@@ -93,6 +93,14 @@ export interface GuideLine {
    *  plain information line already up its minimum time, as a first-time lesson does (1-3's trap tip waited behind the flag's card
    *  until he had passed the first trap) */
   stageTeach?: true;
+  /**
+   * a story line the STAGE'S OWN DATA lays at a place (StageHint.story; dotLines.ts engineGuideLine): the level's words for this
+   * moment, said once. It is SEEN: it waits as the stage's own teach line does, it goes before the asides and plain information
+   * waiting with it, a card up that has had its whole reading time gives way to it (on the phone an unread card stays 3x that:
+   * 3-3's reveal waited 9 s behind one and was dropped unseen, ENG-33H), and it follows the line before it after a breath, whatever
+   * the gaps between lines: two laid one after the other are said one after the other, as a scene's are
+   */
+  laid?: true;
   /** the way on from where he stands (lessons.ts WAY_ON_LESSONS: the climb down at a way-down trunk's top, the only move that takes him
    *  on from there): it may come in over the stage's own teach line once that line has been up its whole reading time, and the cut card
    *  counts as heard (R-165.664, the lead's ruling A: 3-1's start tip 'Stand still...' held the climb down about 13 s on the phone).
@@ -273,6 +281,9 @@ export const roomMaySay = (l: GuideLine): boolean => isUrgent(l) || !!l.step || 
  * so it held the screen all through the swing and the swing's own tips never came (QA, 1-6 new look, 2026-10-26). It waits in the queue
  * (until its usual wait runs out) and may come once he is off the vine.
  */
+/** a waiting line's place in the order: its kind's, a stage's own teach line ahead of the stock lines of its kind, and a story line
+ *  the stage's data lays just ahead of plain information (so of every aside too) */
+const rank = (l: GuideLine): number => (l.laid ? PRIORITY.info + 0.5 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
 const heldBack = (l: GuideLine, env?: TickEnv): boolean => !!env?.swinging && l.topic === 'gap' && l.move === 'jump';
 
 export type GuideEvent =
@@ -466,8 +477,9 @@ export class GuideQueue {
       if (heldBack(w.line, env) || env?.hush?.(w.line)) continue;
       // (a stage's own teach line outranks the stock lines of its priority waiting with it, R-165.147: 1-3's trap tip queued behind the
       // gap's and the foe's lessons and came after the first trap)
-      const pw = PRIORITY[w.line.kind] + (w.line.stageTeach ? 0.5 : 0);
-      const pb = best ? PRIORITY[best.line.kind] + (best.line.stageTeach ? 0.5 : 0) : -1;
+      // (and a story line the stage's data lays goes before the asides and the plain information waiting with it: GuideLine.laid)
+      const pw = rank(w.line);
+      const pb = best ? rank(best.line) : -1;
       if (!best || pw > pb || (pw === pb && w.seq < best.seq)) best = w;
     }
     void now;
@@ -576,6 +588,9 @@ export class GuideQueue {
           if (b && b.line.kind !== 'story' && (PRIORITY[b.line.kind] > PRIORITY[l.kind] || b.line.step === 'name' || (!!b.line.mech && !l.mech) || (!!b.line.stageTeach && !l.stageTeach && GuideQueue.lessonish(l)))) why = 'yield';
         }
       } else if (age >= this.holdFor(cur)) why = 'read';
+      // (a card that has had its whole reading time and stays only because it was not tapped gives way to a story line the stage's
+      //  data lays: it has been read, and that line is this moment's. It does not come back)
+      else if (!isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.best(now, env)?.line.laid) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
@@ -618,7 +633,7 @@ export class GuideQueue {
     const b = this.best(now, env);
     if (!b) return null;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
-    const gap = b.line.kind === 'story' && !b.line.scene ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
+    const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
     if (now - this.endedAt < gap) return null;
     if (env.hold) return null;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return null;
@@ -631,14 +646,15 @@ export class GuideQueue {
       const teach = GuideQueue.lessonish(b.line) || b.line.kind === 'teach' || !!b.line.soon;
       // (Tips: only a first-time hazard about to hit, the coach, a lesson's next step or a first move skips the long gap)
       // (and the first line about a new thing: the first appearance of a mechanic is always taught, so it may not be held back past it)
-      const tipsFirst = !!b.line.soon || !!b.line.mech || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move);
+      // (nor a story line the stage's data lays: it is said at its place, once)
+      const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move);
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
       const gap = exempt ? 0 : this.gapMs;
       if (now - this.startedAt < gap) return null;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return null;
+      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return null;
     }
     this.waiting.splice(this.waiting.indexOf(b), 1);
     this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
