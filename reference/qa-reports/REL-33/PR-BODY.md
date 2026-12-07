@@ -1,7 +1,7 @@
 # Release 0.10.7: a new World 3 stage, Footprints in a Circle (3-3)
 
-**Candidate:** `release-0.10.7` @ `FREEZE4` (the frozen head, freeze 4). Commits after it on the branch are report-only
-(`reference/qa-reports/REL-33`). Its full candidate run: RUN4. 0.10.7 was held at 12:59 PM: Matt could not get past the start of 3-3 on
+**Candidate:** `release-0.10.7` @ `d779ff6aad8e10764294328e8002bafc1ed54a4a` (the frozen head, freeze 4). Commits after it on the branch are report-only
+(`reference/qa-reports/REL-33`). Its full candidate run, **47908108529, is success: 29 of 29 jobs**, with head_sha = that commit. 0.10.7 was held at 12:59 PM: Matt could not get past the start of 3-3 on
 his phone (a new player holding right was put back every 2 s). Freeze 4 adds the fix, ENG-33Q.
 
 ## What changed, in plain words
@@ -34,32 +34,32 @@ his phone (a new player holding right was put back every 2 s). Freeze 4 adds the
   the threads line; the new tests gaitKeep (src) and gaitLearn (a rolled unit, 2 min). The fix for Matt's 3-3 start
 - NOT merged: ENG-33N (a story line never lost at the exit). It changes how six shipped stages feel at the door, so it waits for Matt.
 
-## The gate, on 7618745fe (candidate run 47860755712; local checks on 06e936dac, whose game bytes are identical)
+## The gate, on d779ff6aa (candidate run 47908108529; the local checks on d779ff6aa itself)
 | # | Gate | Result |
 |---|---|---|
 | 1 | `npx tsc --noEmit` | PASS |
-| 2 | the full suite, deploy.yml's 6 shards | PASS: 844 / 824 / 862 / 877 / 710 / 835 = 4,952 tests, 0 fail, 3 committed TODOs |
-| 3 | `BASE_PATH=/Sloths-Adventure-/ npx vite build`, no asset over 4 MiB | PASS: largest file 2,814,618 B; index 801,616 B |
+| 2 | the full suite, deploy.yml's 6 shards | PASS: 855 / 894 / 805 / 816 / 880 / 711 = 4,961 tests, 0 fail, 3 committed TODOs (4,952 before ENG-33Q + its gaitKeep's 9 = 4,961: the expected count) |
+| 3 | `BASE_PATH=/Sloths-Adventure-/ npx vite build`, no asset over 4 MiB | PASS: largest file 2,814,618 B; index 802,238 B |
 | 4 | chunkcheck | PASS: 68 JS files, 22 at the start, every one under 3,994,304 B |
 | 5 | `npm run build:store` | PASS: "no tracking, ads, collector, service worker or outside addresses" |
 | 6 | artcheck | PASS (1014 images) |
 | 7 | knowncheck | PASS |
 | 8 | clipcheck | PASS (83 known) |
-| 9 | drawcheck | PASS, 17.0 of 45 min (24 scenes incl. 3-3, upright and sideways) |
+| 9 | drawcheck | PASS, 17.8 of 45 min (24 scenes incl. 3-3, upright and sideways) |
 | 10 | roadmapcheck | PASS |
 | 11 | timecheck | PASS |
 | 12 | generalitycheck | PASS (26 literals, 26 known) |
 | 13 | coveragecheck | PASS |
 | 14 | kbdcheck | PASS |
 | 15 | paintcheck, 3 parts | PASS (2218 / 2196 / 2096 builds) |
-| 16 | the rolled tools tests and steps, 9 jobs (64 units incl. tierBots, gaitBots, libstage in 3 parts, registrycheck, tipwalk, storyTipScan, teachFirstScan, buildcheck) | PASS, 0 fail (1 committed TODO) |
-| 17 | `seedlist --check`, every proven list incl. 1-1, 7 jobs | PASS; the slowest job 26.1 of 50 min |
-| 18 | `lockall --layouts 16` vs main's lock | PASS: 101/102 identical, 3-3 only |
-| 19 | sayspage 3-3 (Normal and Easy, Tips and Skip tips; default and `all`) | PASS: every story line the stage lays came up on the card |
+| 16 | the rolled tools tests and steps, 9 jobs (65 units incl. tierBots, gaitBots, gaitLearn, libstage in 3 parts, registrycheck, tipwalk, storyTipScan, teachFirstScan, buildcheck) | PASS: 555 tests, 0 fail, 1 committed TODO (552 before + gaitLearn's 3: the expected count) |
+| 17 | `seedlist --check`, every proven list incl. 1-1, 7 jobs | PASS; the slowest job 27.1 of 50 min |
+| 18 | `lockall --layouts 16` vs main's lock | PASS: 101/102 identical, 3-3 only (on 6dfabdca6, the freeze's code); vs freeze 3, only 3-3 `gaits` and `proto.hints` |
+| 19 | sayspage 3-3 (Normal and Easy, Tips and Skip tips; default and `all`) | PASS: every story line the stage lays, and every must (Dot's rule), came up on the card; 5 of 5 on each setting in the `all` run |
 | 20 | test link build + smoke; the built page at 3-3, both settings, upright and sideways | PASS: smoke OK; 0 page errors |
-| 21 | `npx tsx tools/validate/funcheck.ts` (World 1; not in CI) | **FAIL, inherited and identical to main**: "22 worse or new, 0 to lower or delete; 77 known". main 2c2a49d65 prints the same lines (`diff`: identical). This release moves no World 1 build (the lock), so it changes nothing here. Old debt, carried since VAR-19 |
+| 21 | `npx tsx tools/validate/funcheck.ts` (World 1; not in CI) | **FAIL, inherited and identical to main**: "22 worse or new, 0 to lower or delete; 77 known". main 2c2a49d65 prints the same lines (`diff`: identical, re-run on d779ff6aa). This release moves no World 1 build (the lock), so it changes nothing here. Old debt, carried since VAR-19 |
 
-All the logs: `reference/qa-reports/REL-33/` (`REPORT.md`, `ci-47860755712/` with every job's log, `final/`, `logs/`, `stills/`).
+All the logs: `reference/qa-reports/REL-33/` (`REPORT.md`, `ci-47908108529/` with every job's log, `refreeze4/` with the local checks and stills, `logs/`).
 
 ## Google Play: PLAY-STORE-RULES §6
 | # | Item | Proof / not checked, and why |

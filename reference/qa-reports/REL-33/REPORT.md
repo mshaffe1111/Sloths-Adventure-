@@ -1,12 +1,23 @@
 # REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle"): GREEN on the frozen head 7618745fe
 
-**NEXT STEP (3:09 PM ET Mon 12-07, from `date`):** FREEZE 4 is pushed (this commit). 0.10.7 was held at 12:59 PM: Matt could
-not get past the start of 3-3. Freeze 4 = freeze 3 + ENG-33Q (`t-eng-33q` 29b63409f, merge 6dfabdca6), the fix. The full candidate run on
-this head and the local checks 33Q's game change can reach (sayspage, builds, store, test link, stills) follow in `refreeze4/`. Freeze 3
-below is SUPERSEDED.
-Before the freeze, on 6dfabdca6: tsc EXIT 0; registrycheck PASS (221 s); directLevel33 16/16; gaitKeep 9/9; gaitLearn 3/3; gaitBots 11/11;
-tierBots 9/9 (all EXIT 0). Lock vs main: 3264/3264 builds, 101/102, 3-3 only. Vs freeze 2/3 (beaeb78cd): 3-3 `gaits`, `proto.hints` only,
-the same as 33Q's own lock read. What's New unchanged: no line is wrong on the new 3-3 (the lead's ruling).
+**NEXT STEP (3:48 PM ET Mon 12-07, from `date`):** GREEN on FREEZE 4. Matt plays the test link the lead built from d779ff6aa.
+Then Matt's word "push", and the lead opens the PR from `release-0.10.7` with `PR-BODY.md` (filled for freeze 4). Commits after the
+frozen head are report-only (CHECKED with `git diff`).
+
+**FROZEN HEAD (freeze 4): `d779ff6aad8e10764294328e8002bafc1ed54a4a`.** Candidate run **47908108529: success**, 29/29 jobs, head_sha =
+this head (`ci-47908108529/summary.txt` and every job's log). Freeze 4 = freeze 3 + ENG-33Q (`t-eng-33q` 29b63409f, merge 6dfabdca6),
+the fix for Matt's 3-3 start (held at 12:59 PM). Before the freeze, on 6dfabdca6: tsc EXIT 0; registrycheck PASS (221 s); directLevel33
+16/16, gaitKeep 9/9, gaitLearn 3/3, gaitBots 11/11, tierBots 9/9 (all EXIT 0). Lock vs main 3264/3264, 101/102, 3-3 only; vs freeze 2/3,
+3-3 `gaits` and `proto.hints` only (`refreeze4/`).
+Run 47908108529: suite 855/894/805/816/880/711 = **4,961 tests** (4,952 + gaitKeep's 9: the expected count), 0 fail, 3 committed TODOs.
+Rolled 1-9 **555 tests** (552 + gaitLearn's 3: expected), 0 fail, 1 TODO. Every gates step PASS. paintcheck 0-2 PASS. Seedlists 1-7 PASS.
+Caps: drawcheck 17.8/45 (40%), gates 19.7/30 (66%), paintcheck max 12.7/25 (51%), rolled max 9.8/30, seedlists max 27.1/50 (54%).
+None within 20%.
+Local, on d779ff6aa (`refreeze4/`): sayspage 3-3 default and `all` PASS ("every story line the stage lays, and every must, came up on
+the card"; in `all`, 5 of 5 on each of the 4 settings, the rule within 0.1 s). Build + chunkcheck PASS (index 802,238 B). build:store
+EXIT 0. Test link built (not published) + smoke OK. 4 stills, 0 page errors (the start screen: the sign shows only while it listens).
+validate pair: the same 12 fails as main. funcheck: FAIL, identical to main (re-run on d779ff6aa). What's New unchanged (no line wrong).
+ENG-33Q adds no sound, network, storage or screen code: the Play Store table stands.
 
 **Freeze 3 (SUPERSEDED by freeze 4): `7618745fec69aea98b027a6e6e42f370a1110199`.** Candidate run **47860755712: success**: head_sha = this head,
 29/29 jobs success (`ci-47860755712/summary.txt` and every job's log). It is freeze 2 plus ONE change, the lead's ruling at 10:58:
