@@ -1,0 +1,42 @@
+6c49f80b1b7362c384028c7cc62fdb740a671d6e
+# Subtest: the plan is layered: a made-up graph, with a planted breach (planted)
+ok 1 - the plan is layered: a made-up graph, with a planted breach (planted)
+# Subtest: the game's own plan: no layer imports the main script or a later layer; the top of the game stays in the main script
+ok 2 - the game's own plan: no layer imports the main script or a later layer; the top of the game stays in the main script
+# Subtest: the gate's build is the deploy's build: gates.yml builds with deploy.yml's BASE_PATH before chunkcheck (D45; planted)
+ok 3 - the gate's build is the deploy's build: gates.yml builds with deploy.yml's BASE_PATH before chunkcheck (D45; planted)
+# Subtest: chunkcheck fails a build that is not the one that ships, a start file tied to the main script, and a file over budget (planted)
+ok 4 - chunkcheck fails a build that is not the one that ships, a start file tied to the main script, and a file over budget (planted)
+# Subtest: CI's commands run the four tools tests the t-int-engine merge added
+ok 5 - CI's commands run the four tools tests the t-int-engine merge added
+# Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 6 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+# Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 7 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+# Subtest: the glob reader matches bash without globstar
+ok 8 - the glob reader matches bash without globstar
+#   63 units (58 test files, 5 commands) in 65 lines over 9 shards: 1 lines 13.1 min; 5 lines 10.4 min; 5 lines 10.4 min; 5 lines 10.4 min; 9 lines 10.4 min; 10 lines 10.4 min; 10 lines 10.4 min; 9 lines 10.4 min; 11 lines 10.4 min
+#   tools/engine/libstage.test.ts: 108 + 108 + 108 = 324 of 324 rolls, in 3 parts
+# Subtest: the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+ok 9 - the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+# Subtest: planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+ok 10 - planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+# Subtest: for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+ok 11 - for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+# Subtest: --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+ok 12 - --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+# Subtest: the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+ok 13 - the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+# Subtest: a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+ok 14 - a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14119.323348
+EXIT 0
+generality check: 75 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS

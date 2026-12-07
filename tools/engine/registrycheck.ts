@@ -23,10 +23,14 @@
  *   npx tsx tools/engine/registrycheck.ts --stage 1-4     one stage's misses (addlevel.ts prints these); exit 1 if any
  *   npx tsx tools/engine/registrycheck.ts --lists         the stages with a proven list, one a line (gates.yml loops seedlist over them)
  *   npx tsx tools/engine/registrycheck.ts --shards        CI's seed-list matrix, a JSON array [1..n] (R-165.278: n = lists / SHARD_LISTS,
- *                                                         rounded up, plus one shard for each list of LONE_LIST_MINUTES or more, R-165.352);
- *                                                         with --print, each shard's lists and minutes on stderr
- *   npx tsx tools/engine/registrycheck.ts --lists --shard i/n   shard i's lists, one a line (gates.yml's seedlists matrix job i); exit 1 if
- *                                                         n is not today's shard count or the shard is empty, so a stale plan never checks nothing
+ *                                                         rounded up, plus one shard for each list of LONE_LIST_MINUTES or more, R-165.352;
+ *                                                         a list of over SHARD_MINUTES is planned as k PARTS, each a line of its own,
+ *                                                         ENG-SPLIT31: shardPlan); with --print, each shard's lines and minutes on stderr
+ *   npx tsx tools/engine/registrycheck.ts --lists --shard i/n   shard i's lines, one a line: `id` (the whole list) or `id p/k` (part p of
+ *                                                         k of its seeds: `seedlist.ts id --check --part p/k`), gates.yml's seedlists
+ *                                                         matrix job i; exit 1 if n is not today's shard count, the shard is empty, or the
+ *                                                         plan does not check every seed of every list exactly once (listParts.ts
+ *                                                         planBreaches), so a stale plan never checks nothing
  */
 import '../../src/game/headlessDom.ts';
 import fs from 'node:fs';
@@ -44,6 +48,7 @@ import { builtOnGen2 } from '../../src/game/stageGenerator.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
 import { stageAnims, stageExtras } from '../../src/game/sheetWarm.ts';
 import { buildStage, SETTINGS } from './libstage.ts';
+import { partIndexes, planBreaches, unitLine } from './listParts.ts';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const NEEDS = ['row', 'kit', 'config', 'routed', 'attempts', 'sheets', 'drawcheck', 'seeds', 'flown'] as const;
@@ -133,16 +138,19 @@ export const SHARD_LISTS = 4;
  * REL-31, the lead's ruling 12-05). Measured from the '== <id>' and 'PASS' log lines of the seedlists jobs of candidate run 47558867538
  * (release-0.10.6, 12-05, shards 2-5); 1-1, 2-1 and 2-6, which that run did not reach, from main's deploy run 46190342997 (0.10.5).
  * 3-1: 73, measured on record run 47565268323 (12-05: its list check alone 72.1 min, the job 73.0); run 47558867538 had cut it at 35.3.
+ * Checked in 4 parts on candidate run 47710567752 (ENG-SPLIT31, 12-06) they took 18.4 + 24.1 + 18.4 + 13.4 = 74.3 min: 73 stands.
+ * 1-4: 3.0 and 2-4: 11.1, from that same run's shard 6 (they were 1.8 and 6.8): 1-1 and 1-9 beside them in that job ran at the minutes
+ * here (4.0 and 3.2), so the runner was no slower; with the old two the shard held 21.3 min of lists against 15.5 planned.
  * A list not here weighs DEFAULT_LIST_MINUTES; re-measure from a run's seedlists logs when a list is added or rebuilt.
  */
 export const CI_LIST_MINUTES: Readonly<Record<string, number>> = {
-  '1-1': 3.7, '1-2': 1.0, '1-3': 0.7, '1-4': 1.8, '1-5': 2.3, '1-6': 13.9, '1-7': 4.8, '1-8': 0.6, '1-9': 3.2,
-  '2-1': 6.7, '2-2': 0.4, '2-3': 0.3, '2-4': 6.8, '2-5': 0.4, '2-6': 0.7, '2-7': 0.5, '2-9': 1.1,
+  '1-1': 3.7, '1-2': 1.0, '1-3': 0.7, '1-4': 3.0, '1-5': 2.3, '1-6': 13.9, '1-7': 4.8, '1-8': 0.6, '1-9': 3.2,
+  '2-1': 6.7, '2-2': 0.4, '2-3': 0.3, '2-4': 11.1, '2-5': 0.4, '2-6': 0.7, '2-7': 0.5, '2-9': 1.1,
   '3-1': 73,
 };
 /** a list with no measured time: the mean of a list's check measured 11-28 (methods/gates.md, gate 8) */
 export const DEFAULT_LIST_MINUTES = 2.4;
-/** a list this slow (minutes) checks in a shard of its own, so no other list waits behind it (3-1, 12-05: 35+ min alone) */
+/** a list, or a part of one, this slow (minutes) checks in a shard of its own, so no other list waits behind it (3-1, 12-05: 35+ min alone) */
 export const LONE_LIST_MINUTES = 20;
 /** a list's weight in the shard plan: its measured CI minutes */
 export const listMinutes = (id: string): number => CI_LIST_MINUTES[id] ?? DEFAULT_LIST_MINUTES;
@@ -173,6 +181,48 @@ export function shardLists(lists: Array<{ id: string; n: number }>, of: number, 
     load[best] += minutes(l.id);
   }
   return out.map((s) => s.sort());
+}
+
+/**
+ * A seed-list job's measured minutes are at most this (ENG-SPLIT31, 12-06): a list whose check takes longer is checked in PARTS, and no
+ * shard of several lines adds up to more. Why 20: the minutes here are a fast GitHub runner's, and the same code has run 38% slower
+ * on another (3-1's list: 72.1 min on run 47565268323, 99.3 on run 47573671196), so 20 measured is 27.6 on a slow one, about 29 with the
+ * job's install. That leaves room under the 40 min a seed-list job may take (the wait every release and every lane's candidate run
+ * pays) for a part whose seeds happen to be the slow ones: a part's minutes are its share of the list's, not measured seed by seed.
+ */
+export const SHARD_MINUTES = 20;
+/** how many parts a list's check runs in: the fewest whose share of its measured minutes is SHARD_MINUTES or less; never more than its seeds */
+export const listPartCount = (id: string, n: number, minutes: (id: string) => number = listMinutes): number => Math.max(1, Math.min(n, Math.ceil(minutes(id) / SHARD_MINUTES)));
+/** the plan's units: a line for each list (`id`), or for each part of a list planned in parts (`id p/k`: listParts.ts unitLine, the seeds
+ *  partIndexes gives it), each with its seed count and its share of the list's measured minutes */
+export function planUnits(lists: ReadonlyArray<{ id: string; n: number }>, minutes: (id: string) => number = listMinutes): Array<{ id: string; n: number; minutes: number }> {
+  return lists.flatMap((l) => {
+    const k = listPartCount(l.id, l.n, minutes);
+    if (k === 1) return [{ id: l.id, n: l.n, minutes: minutes(l.id) }];
+    return Array.from({ length: k }, (_, j) => ({ id: unitLine(l.id, { i: j + 1, k }), n: partIndexes(l.n, { i: j + 1, k }).length, minutes: minutes(l.id) / k }));
+  });
+}
+/**
+ * CI's seed-list plan: each shard's lines (`id`, or `id p/k` for a list checked in parts). The units (planUnits) are placed as lists
+ * always were (shardCount, shardLists: SHARD_LISTS a shard, a unit of LONE_LIST_MINUTES or more alone, the rest balanced by minutes);
+ * then, while a shard of several lines adds up to over SHARD_MINUTES, one more shard is planned. A unit alone is at most SHARD_MINUTES
+ * by its split, so the plan always ends with no shard over the line. The same plan wherever it is asked: --shards counts its shards,
+ * --lists --shard i/n prints its i-th.
+ */
+export function shardPlan(lists: ReadonlyArray<{ id: string; n: number }>, minutes: (id: string) => number = listMinutes): string[][] {
+  const units = planUnits(lists, minutes);
+  const of = new Map(units.map((u) => [u.id, u.minutes]));
+  const m = (line: string): number => of.get(line) ?? DEFAULT_LIST_MINUTES;
+  const over = (plan: string[][]) => plan.some((s) => s.length > 1 && s.reduce((t, u) => t + m(u), 0) > SHARD_MINUTES);
+  let n = shardCount(units, m);
+  let plan = shardLists(units, n, m);
+  while (over(plan) && n < units.length) plan = shardLists(units, ++n, m);
+  return plan;
+}
+/** a shard's measured minutes, as the plan weighs its lines */
+export function shardMinutes(shard: readonly string[], lists: ReadonlyArray<{ id: string; n: number }>, minutes: (id: string) => number = listMinutes): number {
+  const of = new Map(planUnits(lists, minutes).map((u) => [u.id, u.minutes]));
+  return shard.reduce((t, u) => t + (of.get(u) ?? DEFAULT_LIST_MINUTES), 0);
 }
 
 /** every miss for one stage */
@@ -212,20 +262,27 @@ export async function allMisses(I: RegistryInputs): Promise<Miss[]> {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const argv = process.argv.slice(2);
   const lists = Object.entries(PROVEN_INDEX).map(([id, v]) => ({ id, n: v.n }));
+  // (the seed-list plan, asked two ways below. A plan that does not check every seed of every list exactly once, or runs a list's
+  // whole-list checks in no line or in two, is refused here by name: a job never starts on it)
+  const planned = (): string[][] => {
+    const plan = shardPlan(lists);
+    const bad = planBreaches(plan.flat(), lists);
+    if (bad.length) { console.error(`registrycheck: the seed-list plan does not check every seed once\n  ${bad.join('\n  ')}`); process.exit(1); }
+    return plan;
+  };
   if (argv.includes('--shards')) {
-    const n = shardCount(lists);
-    console.log(JSON.stringify(Array.from({ length: n }, (_, i) => i + 1)));
-    const mins = (s: string[]) => s.reduce((t, id) => t + listMinutes(id), 0).toFixed(1);
-    if (argv.includes('--print')) shardLists(lists, n).forEach((s, i) => console.error(`shard ${i + 1}/${n}: ${s.join(' ')} (${mins(s)} min measured)`));
+    const plan = planned();
+    console.log(JSON.stringify(plan.map((_, i) => i + 1)));
+    if (argv.includes('--print')) plan.forEach((s, i) => console.error(`shard ${i + 1}/${plan.length}: ${s.join(', ')} (${shardMinutes(s, lists).toFixed(1)} min measured)`));
     process.exit(0);
   }
   if (argv.includes('--lists') && argv.includes('--shard')) {
     const [i, n] = (argv[argv.indexOf('--shard') + 1] ?? '').split('/').map(Number);
-    const want = shardCount(lists);
-    if (n !== want || !(i >= 1 && i <= n)) { console.error(`registrycheck --shard ${i}/${n}: today's lists make ${want} shards`); process.exit(1); }
-    const mine = shardLists(lists, n)[i - 1];
+    const plan = planned();
+    if (n !== plan.length || !(i >= 1 && i <= n)) { console.error(`registrycheck --shard ${i}/${n}: today's lists make ${plan.length} shards`); process.exit(1); }
+    const mine = plan[i - 1];
     if (!mine.length) { console.error(`registrycheck --shard ${i}/${n}: empty`); process.exit(1); }
-    for (const id of mine) console.log(id);
+    for (const line of mine) console.log(line);
     process.exit(0);
   }
   if (argv.includes('--lists')) { for (const id of Object.keys(PROVEN_INDEX)) console.log(id); process.exit(0); }

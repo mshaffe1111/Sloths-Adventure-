@@ -1,0 +1,8 @@
+not ok 1 - --check --part: a part that is not i/k with 1 <= i <= k exits 2 by name, and a part past the list's length FAILS (never a pass on no seed)
+  expected: 2
+  actual: 0
+not ok 2 - the whole-list lines part 1 says (listParts.ts wholeListLines) are seedList.ts seedListBreaches' own, word for word: a list too short, a seed listed twice
+# tests 2
+# pass 0
+# fail 2
+EXIT done

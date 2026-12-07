@@ -1,0 +1,143 @@
+Candidate run 47723775933 (candidate.yml on t-eng-split31, head 6c49f80b1: the rolled job as a planned matrix), read with gh api on 12-06 8:47 PM ET, when its nine rolled jobs had finished (its seed-list jobs were still running or queued).
+Jobs: name, status, conclusion, minutes
+test (4)	completed	success	20.1
+gates / paintcheck (2)	completed	success	7.3
+test (6)	completed	success	38.1
+test (3)	completed	success	20.7
+test (5)	completed	success	32.9
+test (2)	completed	success	18.8
+test (1)	completed	success	31.1
+gates / gates	completed	success	14.6
+gates / seedplan	completed	success	1
+gates / paintcheck (1)	completed	success	9.7
+gates / rolledplan	completed	success	1.7
+gates / drawcheck	completed	success	19.4
+gates / paintcheck (0)	completed	success	6.1
+gates / rolled (4)	completed	success	5.6
+gates / rolled (7)	completed	success	5.9
+gates / rolled (1)	completed	success	10.8
+gates / rolled (3)	completed	success	8.2
+gates / rolled (6)	completed	success	2.9
+gates / rolled (8)	completed	success	5.4
+gates / rolled (5)	completed	success	5.1
+gates / rolled (2)	completed	success	8.1
+gates / rolled (9)	completed	success	5.8
+gates / seedlists (6)	in_progress	-	-
+gates / seedlists (5)	in_progress	-	-
+gates / seedlists (2)	in_progress	-	-
+gates / seedlists (1)	in_progress	-	-
+gates / seedlists (4)	in_progress	-	-
+gates / seedlists (7)	queued	-	-
+gates / seedlists (3)	queued	-	-
+
+Each rolled job's own lines (from its log): what it ran, the test counts, PASS / FAIL and minutes
+rolled (1):
+  == 1 test file(s): npx tsx --test tools/engine/registrycheck.test.ts
+  # tests 15
+  # pass 15
+  # fail 0
+  # todo 0
+  == 1 test file(s): PASS, 8.7 min
+  rolledplan shard 1/9: PASS (1 lines: tools/engine/registrycheck.test.ts)
+rolled (2):
+  == 4 test file(s): npx tsx --test tools/difficulty/coveragecheck.test.ts tools/engine/library13.test.ts tools/inspect/clockRide.test.ts tools/inspect/sweeper.test.ts
+  # tests 29
+  # pass 29
+  # fail 0
+  # todo 0
+  == 4 test file(s): PASS, 0.3 min
+  == tools/engine/libstage.test.ts 1/3 (TEST_PART=1/3): npx tsx --test tools/engine/libstage.test.ts
+  # tests 5
+  # pass 5
+  # fail 0
+  # todo 0
+  == tools/engine/libstage.test.ts 1/3: PASS, 6.9 min
+  rolledplan shard 2/9: PASS (5 lines: tools/difficulty/coveragecheck.test.ts, tools/engine/library13.test.ts, tools/engine/libstage.test.ts 1/3, tools/inspect/clockRide.test.ts, tools/inspect/sweeper.test.ts)
+rolled (3):
+  == 4 test file(s): npx tsx --test tools/difficulty/darkChannel.test.ts tools/engine/paintcheck.test.ts tools/inspect/letGoBeat.test.ts tools/inspect/tempoToys.test.ts
+  # tests 18
+  # pass 18
+  # fail 0
+  # todo 0
+  == 4 test file(s): PASS, 0.3 min
+  == tools/engine/libstage.test.ts 2/3 (TEST_PART=2/3): npx tsx --test tools/engine/libstage.test.ts
+  # tests 5
+  # pass 5
+  # fail 0
+  # todo 0
+  == tools/engine/libstage.test.ts 2/3: PASS, 7.0 min
+  rolledplan shard 3/9: PASS (5 lines: tools/difficulty/darkChannel.test.ts, tools/engine/libstage.test.ts 2/3, tools/engine/paintcheck.test.ts, tools/inspect/letGoBeat.test.ts, tools/inspect/tempoToys.test.ts)
+rolled (4):
+  == 4 test file(s): npx tsx --test tools/difficulty/lianaChannel.test.ts tools/engine/paintFall.test.ts tools/inspect/pacerRespawn.test.ts tools/inspect/travelBots.test.ts
+  # tests 29
+  # pass 29
+  # fail 0
+  # todo 0
+  == 4 test file(s): PASS, 0.6 min
+  == tools/engine/libstage.test.ts 3/3 (TEST_PART=3/3): npx tsx --test tools/engine/libstage.test.ts
+  # tests 5
+  # pass 5
+  # fail 0
+  # todo 0
+  == tools/engine/libstage.test.ts 3/3: PASS, 4.0 min
+  rolledplan shard 4/9: PASS (5 lines: tools/difficulty/lianaChannel.test.ts, tools/engine/libstage.test.ts 3/3, tools/engine/paintFall.test.ts, tools/inspect/pacerRespawn.test.ts, tools/inspect/travelBots.test.ts)
+rolled (5):
+  == 7 test file(s): npx tsx --test tools/difficulty/lineChannel.test.ts tools/difficulty/rideChannel.test.ts tools/engine/finishProbe.test.ts tools/engine/sideWall.test.ts tools/inspect/pitClimb.test.ts tools/inspect/riverRide.test.ts tools/inspect/wheelStepOff.test.ts
+  # tests 71
+  # pass 71
+  # fail 0
+  # todo 0
+  == 7 test file(s): PASS, 3.5 min
+  == buildcheck: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium && node tools/perf/buildcheck.mjs
+  == buildcheck: PASS, 0.4 min
+  == storyTipScan: npx tsx tools/engine/storyTipScan.ts --check
+  == storyTipScan: PASS, 0.2 min
+  rolledplan shard 5/9: PASS (9 lines: buildcheck, storyTipScan, tools/difficulty/lineChannel.test.ts, tools/difficulty/rideChannel.test.ts, tools/engine/finishProbe.test.ts, tools/engine/sideWall.test.ts, tools/inspect/pitClimb.test.ts, tools/inspect/riverRide.test.ts, tools/inspect/wheelStepOff.test.ts)
+rolled (6):
+  == 10 test file(s): npx tsx --test tools/difficulty/snapChannel.test.ts tools/engine/seedlist.test.ts tools/engine/storyTipScan.test.ts tools/inspect/cageBot.test.ts tools/inspect/castBots.test.ts tools/inspect/padRide.test.ts tools/inspect/posted.test.ts tools/inspect/wheelRide.test.ts tools/perf/drawcheck.test.mjs tools/timecheck.test.mjs
+  # tests 110
+  # pass 110
+  # fail 0
+  # todo 0
+  == 10 test file(s): PASS, 1.9 min
+  rolledplan shard 6/9: PASS (10 lines: tools/difficulty/snapChannel.test.ts, tools/engine/seedlist.test.ts, tools/engine/storyTipScan.test.ts, tools/inspect/cageBot.test.ts, tools/inspect/castBots.test.ts, tools/inspect/padRide.test.ts, tools/inspect/posted.test.ts, tools/inspect/wheelRide.test.ts, tools/perf/drawcheck.test.mjs, tools/timecheck.test.mjs)
+rolled (7):
+  == 9 test file(s): npx tsx --test tools/difficulty/wheelChannel.test.ts tools/engine/rolledplan.test.ts tools/engine/teachFirstScan.test.ts tools/inspect/lianaRide.test.ts tools/inspect/routeFalls.test.ts tools/inspect/routeHumps.test.ts tools/inspect/snapperTaught.test.ts tools/inspect/tierBots.test.ts tools/perf/knowncheck.test.mjs
+  # tests 61
+  # pass 61
+  # fail 0
+  # todo 0
+  == 9 test file(s): PASS, 4.4 min
+  == tipwalk: npx tsx tools/engine/tipwalk.ts --layouts 4
+  == tipwalk: PASS, 0.5 min
+  rolledplan shard 7/9: PASS (10 lines: tipwalk, tools/difficulty/wheelChannel.test.ts, tools/engine/rolledplan.test.ts, tools/engine/teachFirstScan.test.ts, tools/inspect/lianaRide.test.ts, tools/inspect/routeFalls.test.ts, tools/inspect/routeHumps.test.ts, tools/inspect/snapperTaught.test.ts, tools/inspect/tierBots.test.ts, tools/perf/knowncheck.test.mjs)
+rolled (8):
+  == 8 test file(s): npx tsx --test tools/engine/yield.test.ts tools/inspect/boaBots.test.ts tools/inspect/chaseBots.test.ts tools/inspect/firsttimer.test.ts tools/inspect/lineBot.test.ts tools/inspect/snapperBonk.test.ts tools/roadmapcheck.test.mjs tools/testlink/build.test.ts
+  # tests 88
+  # pass 87
+  # fail 0
+  # todo 1
+  == 8 test file(s): PASS, 1.0 min
+  == teachFirstScan: npx tsx tools/engine/teachFirstScan.ts --check --seeds 20
+  == teachFirstScan: PASS, 3.5 min
+  rolledplan shard 8/9: PASS (9 lines: teachFirstScan, tools/engine/yield.test.ts, tools/inspect/boaBots.test.ts, tools/inspect/chaseBots.test.ts, tools/inspect/firsttimer.test.ts, tools/inspect/lineBot.test.ts, tools/inspect/snapperBonk.test.ts, tools/roadmapcheck.test.mjs, tools/testlink/build.test.ts)
+rolled (9):
+  == 10 test file(s): npx tsx --test tools/difficulty/cageChannel.test.ts tools/difficulty/score.test.ts tools/engine/library.test.ts tools/engine/tipwalk.test.ts tools/inspect/clip.test.ts tools/inspect/hopJudged.test.ts tools/inspect/rowWheels.test.ts tools/inspect/snapRide.test.ts tools/inspect/wheelBoard.test.ts tools/testlink/tapeTrack.test.ts
+  # tests 105
+  # pass 105
+  # fail 0
+  # todo 0
+  == 10 test file(s): PASS, 1.8 min
+  == registrycheck: npx tsx tools/engine/registrycheck.ts
+  == registrycheck: PASS, 3.0 min
+  rolledplan shard 9/9: PASS (11 lines: registrycheck, tools/difficulty/cageChannel.test.ts, tools/difficulty/score.test.ts, tools/engine/library.test.ts, tools/engine/tipwalk.test.ts, tools/inspect/clip.test.ts, tools/inspect/hopJudged.test.ts, tools/inspect/rowWheels.test.ts, tools/inspect/snapRide.test.ts, tools/inspect/wheelBoard.test.ts, tools/testlink/tapeTrack.test.ts)
+
+TOTALS over the 9 jobs:
+  tests 541
+  pass 540
+  fail 0
+  todo 1
+  skipped 0
+  cancelled 0
+The one job before (run 47715722105, head 50d22751b): its big test step '# tests 515 # pass 514 # fail 0 # todo 1', tierBots.test.ts '# tests 9 # pass 9'. 515 + 9 = 524; + 6 (rolledplan.test.ts, new) + 11 (libstage.test.ts: 5 tests in each of 3 parts, was 4 once) = 541.
+EXIT 0
