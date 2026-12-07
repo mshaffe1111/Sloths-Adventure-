@@ -1443,14 +1443,15 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
         th.releaseLeft = 0;
         th.armed = false;
       }
+      // (the lift-off as thumbify plays it, ENG-THUMB: counted from the let-go on every frame, the ones a slip or a travel keeps off
+      //  the pad as well, and pressed the way he held when it was armed: th.last is 0 by then where a slip ran on the let-go frame)
+      const lifting = steer === 0 && th.releaseLeft > 0;
+      if (lifting) th.releaseLeft--;
       if (age < th.travel || age < th.slip) {
         th.last = steer;
         steer = 0;
-      } else if (steer === 0 && th.releaseLeft > 0) {
-        th.releaseLeft--;
-        // (the way he held when it was armed, as thumbify presses it: th.last is 0 by now where a slip ran on the let-go frame)
-        steer = th.lift ?? th.last;
-      } else th.last = steer;
+      } else if (lifting) steer = th.lift ?? th.last;
+      else th.last = steer;
     }
     // (each press is held on every frame whose pad carries jump, the press frame included (engine.ts, the cut reads this frame's
     //  jumpHeld; the bot's jump pad: age < hold): ENG-27o, 2-7 home middle Easy 5: a one-frame tap judged cut on its press frame flew
@@ -6009,9 +6010,10 @@ export class FirstTimerRun {
     const fly = (steer: -1 | 1, n: number) => {
       const b = { x: p.x, y: p.y, vx: p.vx, vy: 0 };
       for (let i = 0; i < frames; i++) {
+        // (the lift-off's frames are counted from now on every frame, a slip's as well: thumbify, ENG-THUMB)
         const free = t + i * DT >= Math.max(this.travelUntil, this.driftUntil);
         groundStep(b, DT, free && n > 0 ? steer : 0);
-        if (free) n--;
+        n--;
       }
       return b;
     };
@@ -6545,12 +6547,15 @@ export class FirstTimerRun {
       this.releaseLeft = 0;
       this.releaseArmed = false;
     }
-    // (ENG-THUMB 12-07: the lift-off presses the way he held when it was armed (liftDir). It read lastSteer, which a slip or a turn's
-    //  travel on the let-go frame had already moved on to 0 (the drop below), so once the slip ended its frames were pressed LEFT
-    //  whatever way he was going: a step back 0.2-0.4 s after he stood, heard by a listening giant)
+    // (ENG-THUMB 12-07, two faults in one: (a) the lift-off presses the way he held when it was armed (liftDir). It read lastSteer,
+    //  which a slip or a turn's travel on the let-go frame had already moved on to 0 (the drop below), so its frames were pressed LEFT
+    //  whatever way he was going. (b) the lift-off is the thumb coming off late, so its frames are counted from the let-go on every
+    //  frame, the ones a slip, a travel or a press down keeps off the pad as well. They waited for the slip to end and were pressed
+    //  then: a step 0.2-0.4 s after he stood, heard by a listening giant whichever way it went)
+    const lifting = steer === 0 && this.releaseLeft > 0;
+    if (lifting) this.releaseLeft--;
     if (t < this.travelUntil || t < this.driftUntil) drop();
-    else if (steer === 0 && this.releaseLeft > 0 && !want.down) {
-      this.releaseLeft--;
+    else if (lifting && !want.down) {
       if (this.liftDir > 0) out.right = true;
       else out.left = true;
       return out;
