@@ -1,0 +1,13 @@
+toy KID easy side: 40/40 clean
+toy KID easy up: 40/40 clean
+toy CHILD normal side: 40/40 clean
+toy CHILD normal up: 40/40 clean
+toy EXPERT normal side: 40/40 clean
+toy EXPERT normal up: 40/40 clean
+dark KID easy side: 40/40 clean
+dark KID easy up: 40/40 clean
+dark CHILD normal side: 39/40 clean; s24 knocks 0 trod 0,0,0 miss+stamp 1 end shrine stuck 0 rescues 0
+dark CHILD normal up: 39/40 clean; s23 knocks 0 trod 0,0,0 miss+stamp 1 end shrine stuck 0 rescues 0
+dark EXPERT normal side: 40/40 clean
+dark EXPERT normal up: 40/40 clean
+EXIT 0

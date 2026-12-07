@@ -1,0 +1,7 @@
+3-3 MIDDLE normal side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 198 s
+3-3 MIDDLE normal up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 192 s
+3-3 MIDDLE easy side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 197 s
+3-3 MIDDLE easy up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 193 s
+3-3 EXPERT normal side: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 189 s
+3-3 EXPERT normal up: 40/40 clean; knocks 0 trod 0 heard(miss+stamp) 0 shrine 40/40 shortest 186 s
+EXIT 0

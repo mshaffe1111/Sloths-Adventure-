@@ -1,0 +1,26 @@
+import '../../src/game/headlessDom.ts';
+import { GAIT_TOY, DARK_LEVEL } from '../../src/game/direct/gaitHarness.ts';
+import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, type FirstTimer } from './firsttimer.ts';
+const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
+const [a, b] = (process.argv[2] ?? '1-20').split('-').map(Number);
+const rows = (process.argv[3] ?? 'toy,dark').split(',');
+const only = process.argv[4];
+for (const row of rows) for (const who of BOTS) {
+  if (only && !only.split(',').includes(`${who.name}-${who.setting}`)) continue;
+  for (const portrait of [false, true]) {
+    const bad: string[] = []; let n = 0;
+    for (let seed = a; seed <= b; seed++) {
+      withGaitToy(() => {
+        let piece: GaitPiece | undefined;
+        const r = firstTimer(GAIT_TOY, seed, who, { cap: 420, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+        n++;
+        const trod = piece!.runs.map((x) => x.trod).join(','), st = piece!.runs.reduce((s, x) => s + x.s.stamps + x.s.misses, 0);
+        if (piece!.knocks.length || piece!.runs.some((x) => x.trod) || st || r.end !== "shrine" || r.stuck.length || r.rescues) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${trod} miss+stamp ${st} end ${r.end} stuck ${r.stuck.length} rescues ${r.rescues}`);
+      }, row === 'toy' ? undefined : DARK_LEVEL);
+    }
+    console.log(`${row} ${who.name} ${who.setting} ${portrait ? 'up' : 'side'}: ${n - bad.length}/${n} clean${bad.length ? '; ' + bad.join(' ; ') : ''}`);
+  }
+}
