@@ -84,6 +84,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   the models take the giant's scripted time as a floor; every other stage's times byte-identical. 33G merges t-eng-33f before its last
   push. (B) old rolled 3-3 purge tests (w3Level.test :279/:295, qaW123.test :218): built with the old objective given explicitly, as
   DIRECT-32 did for 3-2; kept, not retired.
+  7:15 PM: 33E shot 3-3's REAL level upright (scratch merge, CHECKED by it, stills-33g/ on t-eng-33e): following, the floor at 0.84
+  (no camera fix); a thread + a frog in view at beat 3's stop; under the belly (beat 8) NO thread in view at a stop. It also saw 3-3
+  still lays FOUR giants, and "under" walks the other way (a chain is one way only). RULINGS to 33G: beat 8's threads ~400 px apart (one
+  in view at each stop); same-way stretches one body; a change of way only never seen (never two giants on screen, both shapes, held
+  by a played test), else STOP and name "a turn-round within a chain" for the engine line; its 5-line body plan to the lead first.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
