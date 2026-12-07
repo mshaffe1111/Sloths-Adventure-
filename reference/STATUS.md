@@ -228,6 +228,15 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   when free; the 33J patch never arrived). REPORTED: red 6/112 on base, green; both 3-3 files 560/560, 0 knocks, shortest 165/182 s.
   LEAD CHECKED: 33S data + t-eng-33k, FT_CHILD Normal seeds 1-40: 40/40 clean both shapes. Inherited: CHILD Normal s10/s23 one
   spared miss each (no stamp, no knock), on the base too: the morning's first trace. DIRECT-33S told to merge t-eng-33k 3eaf0058.
+  10:02 PM: THREE LANES STOPPED CLEAN. ENG-33L (t-eng-33j 37a091e25, code 02c979def) ACCEPTED as stopped: follower red 0/4 to green,
+  16 played runs clean, 107/107, bots 7/7, lock 102/102 x2, drawcheck PASS, fade stills; NOT DONE: run 47737366043 queued, one plant
+  uncaught (a closing with intoDark kept in view: its test is reference/qa-reports/ENG-33L/closing-dark-test.patch.txt, git am it),
+  43 importers not rerun. ENG-33I (t-eng-33i 6d6f0110 docs, code cb9795b77) ACCEPTED: red 1/16 to green, 211/211, lock x2, drawcheck,
+  sayspage 4/4 on 3-3; Rough: on 3-3 the closing's body came 35.3 s (Easy 39.7) after he was put on the mark: TOO LONG, morning item.
+  ENG-33K FINAL (t-eng-33k af15efc0, code 3eaf0058, holds 33I's head) ACCEPTED: 560/560 both 3-3 files, 136/136, tierBots 9/9 exact,
+  lock 3264 builds unchanged x2, limits unchanged. RULED: the 2 spared misses (CHILD Normal s10/s23, first body) are the bot's thumb
+  (firsttimer.ts thumbify 6536-6541, a phantom left press after a late lift-off): its own engine job AFTER 3-3 ships (it moves every
+  stage's thumb and the calibrated replays); 3-3 carries them named. ONE ENGINE HEAD for 3-3: t-eng-33k af15efc0.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
