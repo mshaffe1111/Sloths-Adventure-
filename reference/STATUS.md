@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:51 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:59 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -84,6 +84,13 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     re-recorded: 109 of 200 moved, every verdict unchanged, child Normal put-backs 3.13 (3.4), no re-fit; firstTimerBot 12/12; tsc;
     generalitycheck. OPEN: the fit commit showed 16 reds over the 47 importer files, not yet told inherited from caused (base run going);
     the lock; timecheck. Told 11:51 AM: the 16 first, file:line; a caused red that is not a self-declared pin stops for the lead.
+    11:59 AM CHECK-IN. OPENED ENG-34A-2's 0855d93a1 (pushed 11:23): BAR_SKILL in its own block of firsttimer.ts (dripWait: stands short of
+    a drip whose fall his run meets, returns null on any stage with no vine-less pods; inStep: a lit cap in step with the next is not
+    waited out), barBots.test in rolled.units.json, the toy's caps 34 px lower at the pond's numbers. Scoped. ENG-34B-2 RUNNING
+    (its own summary: lock 102/102 clean, 49 importer tests green, drawcheck running). ENG-THUMB-2 sorting the 16 reds.
+    LIMIT WARNING (CHECKED, get_session on this session and 34B-2): the account's SEVEN-DAY limit reads "allowed_warning", resets Wed
+    12-09 2 AM ET (the same reset Fable hit). If it runs out, every Opus session stops, the lead included. Told Matt 11:59 AM. RULED: no new
+    lanes, no advisor calls; the four run to their pushes; the release (Matt's push, the PR, the deploy check) comes first.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
