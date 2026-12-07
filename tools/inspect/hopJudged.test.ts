@@ -540,6 +540,56 @@ test('a bare stand is a stop the thumb lets go, its late lift-off kept: 2-1 kid 
   assert.ok(kept >= 0.9 * lifts, `the late lift-off is gone: ${kept} of ${lifts} let-gos into a stand held the steer ${lo} frame(s)`);
 });
 
+// ENG-THUMB (12-07; found by ENG-33K on 3-3 child Normal seeds 10 and 23, the giant's two spared misses): the late lift-off pressed
+//  the WRONG WAY after a slip. On the frame he lets go with his thumb slipped off the pad (driftUntil) or travelling in a turn
+//  (travelUntil), thumbify armed the lift-off and the drop moved lastSteer on to 0; once the slip ended the lift-off's frames were
+//  pressed by 'lastSteer > 0 ? right : left': LEFT, whatever way he was going, a 1-4 frame step back 0.1-0.3 s after he stood. The
+//  toy is the thumb alone, every cast bot on its settings: he holds a steer (either way), his thumb slips or travels for 1-6 frames,
+//  and on its first frame he lets go (a bare stand on a floor, or a {} in the air) and means nothing more for 14 frames. Every frame
+//  the thumb then presses on its own goes the way he was going; none goes back. RED on 06e936dac: of the 1296 let-gos, 624 pressed
+//  back (every one that ran right and pressed at all), 960 frames; the 624 that ran left pressed left, the right way by luck.
+test("a late lift-off behind a slip or a turn's travel presses the way he was going, never back (ENG-THUMB)", async () => {
+  const ft = await import('./firsttimer.ts');
+  const { CAST_BOTS } = await import('./castBots.ts');
+  type Pd = { left?: boolean; right?: boolean };
+  type Thumb = { lastSteer: number; driftUntil: number; travelUntil: number; thumbify: (want: Pd) => Pd; sim: { t: number; p: { grounded: boolean } } };
+  const floor = [{ id: 1, x: 0, y: 600, width: 4000, height: 100, type: 'solid' }];
+  const back: string[] = [];
+  let cases = 0, pressed = 0, frames = 0, backFrames = 0, late = 0;
+  for (const [bot, bySetting] of Object.entries(CAST_BOTS)) for (const [setting, who] of Object.entries(bySetting)) {
+    const hi = who.releaseMax[1];
+    for (const dir of [1, -1]) for (const cause of ['slip', 'travel'] as const) for (const grounded of [true, false]) for (let m = 1; m <= 6; m++) for (const seed of [1, 2, 3]) {
+      const run = new ft.FirstTimerRun('1-1', seed, who, { cap: 5 });
+      run.sim.bare(floor as never, []);
+      run.sim.stand(2000, 600);
+      const th = run as unknown as Thumb;
+      th.sim.p.grounded = grounded;
+      // (he has been holding `dir`; the slip (or the turn's travel) runs from this frame for m frames)
+      th.lastSteer = dir;
+      th[cause === 'slip' ? 'driftUntil' : 'travelUntil'] = th.sim.t + (m - 0.5) / 30;
+      const outs: number[] = [];
+      for (let i = 0; i < m + 14; i++) {
+        const o = th.thumbify({});
+        outs.push(o.right ? 1 : o.left ? -1 : 0);
+        th.sim.t += 1 / 30;
+      }
+      cases++;
+      const n = outs.filter((s) => s !== 0).length, wrong = outs.filter((s) => s === -dir).length;
+      if (n) pressed++;
+      frames += n;
+      backFrames += wrong;
+      // (inside the slip nothing reaches the pad; a bot that lets go once (a tier bot, or anyone at a bare stand) holds on at most
+      //  its latest lift-off, releaseMax[1] frames)
+      if (outs.slice(0, m).some((s) => s !== 0) || ((who.holdQ || grounded) && n > hi)) late++;
+      if (wrong) back.push(`${bot} ${setting} ran ${dir > 0 ? 'right' : 'left'}, ${cause} ${m} f, ${grounded ? 'stood' : 'in the air'}, seed ${seed}: ${outs.map((s) => (s > 0 ? 'R' : s < 0 ? 'L' : '.')).join('')}`);
+    }
+  }
+  console.log(`the thumb alone: ${cases} let-gos behind a slip or a travel; ${pressed} pressed a late lift-off (${frames} frames); pressed BACK ${back.length} let-gos (${backFrames} frames); steered inside the slip or held past releaseMax ${late}`);
+  assert.ok(cases >= 600 && pressed >= cases / 2, `the toy reads too little: ${cases} let-gos, ${pressed} with a lift-off pressed`);
+  assert.equal(late, 0, 'a steer inside the slip, or a lift-off longer than releaseMax[1]');
+  assert.deepEqual(back.slice(0, 8), [], `${back.length} of ${cases} let-gos pressed the lift-off BACK, against the way he was going (${backFrames} frames)`);
+});
+
 test('the way he keeps is the way he flew: in the air on a jump the jump steers, never the route point lagging under him: 2-1 kid Easy 25 to t 40 (R-165.465 step 1)', async () => {
   const ft = await import('./firsttimer.ts');
   const { CAST_BOTS } = await import('./castBots.ts');
