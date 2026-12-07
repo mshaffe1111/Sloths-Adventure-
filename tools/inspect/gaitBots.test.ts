@@ -115,7 +115,10 @@ function playRest(who: FirstTimer, portrait = false) {
       const [one, two, three] = piece!.runs;
       if (three.s.phase !== 'gone' && piece!.runs.filter((q) => has(q)).length !== 1) notOne++;
       if (one.s.phase === 'settle' || one.s.phase === 'asleep') lay++;
-      if (Number.isNaN(wokeX) && two.s.phase === 'rise') { wokeX = sim.p.x; wokeRear = rearmost(two); }
+      // (the step its second stretch takes the body: getting up, or, where it had only begun to lie down, walking on at once (gait.ts
+      //  GAIT_REST.rise: it gets up from as far down as it got). Read off 'rise' alone, a body that had stood for him on its first stretch
+      //  (gait.ts KEEP_IN, ENG-33Q) and so came to its bed as he came up was never seen to get up)
+      if (Number.isNaN(wokeX) && two.s.phase !== 'wait') { wokeX = sim.p.x; wokeRear = rearmost(two); }
     } });
     return { r, runs: piece!.runs, knocks: piece!.knocks.length, notOne, wokeX, wokeRear, lay };
   }, REST_LEVEL);

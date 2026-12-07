@@ -5,7 +5,7 @@
  * its player plays it: he stands ON THE MARK (gait.ts noseMark: one stride past where its lead stands), lets the earlier bodies of
  * the creature go and the closing's own come (as the bots do: he stands and waits, however long they take to walk off), holds
  * through its stand and its sniff, stays as it walks on over him, and follows it out behind its hindmost foot. Every story line the stage's data lays (the engine hands it
- * over with `who`) must come up on the card; the run prints when each was said and when it was on the card, and fails on one that
+ * over with `who`), and every MUST (a lesson he needs to pass, StageHint.warn: on every help setting; ENG-33Q), must come up on the card; the run prints when each was said and when it was on the card, and fails on one that
  * never was.
  *   node tools/engine/sayspage.mjs <stage id> [toy] [port] [setting,setting] [help,help] [all]
  * `all`: first every story line the stage lays BEFORE the closing, each in turn: he is stood 150 px short of its place for 2 s,
@@ -69,14 +69,15 @@ for (const setting of settings) for (const help of helps) {
     // (NOSE TO NOSE: his place is the mark, gait.ts noseMark; any other closing: a little way into its stretch, as before)
     const cd = close.def, nose = !!cd.closing?.nose, stand = nose ? cd.x + cd.dir * (cd.far + cd.stride) : cd.from + 100;
     // (`all`: the legs before the closing, one for each story line laid short of it: its place, and the ground under it)
-    const legs = !every ? [] : (e.proto?.hints ?? []).filter((h) => h.story && h.x < close.def.from).map((h) => h.x).sort((a, b) => a - b).map((x) => {
+    //  (and each MUST it lays, a lesson he needs to pass, StageHint.warn: on the card on every help setting, ENG-33Q)
+    const legs = !every ? [] : (e.proto?.hints ?? []).filter((h) => (h.story || h.warn) && h.x < close.def.from).map((h) => h.x).sort((a, b) => a - b).map((x) => {
       const under = e.currentStage.platforms.filter((f) => f.x <= x && x <= f.x + f.width);
       return { x, y: under.length ? Math.max(...under.map((f) => f.y)) - e.player.height : close.def.y, t: -1 };
     });
     const G = (window.__says = { nose, cameAt: -1, x: legs.length ? legs[0].x - 150 : stand, y: legs.length ? legs[0].y : close.def.y, legs, leg: 0, end, done: false, t0: e.gameTime, said: [], cards: [], bub: '' });
     const og = e.callbacks.onGuide;
     e.callbacks.onGuide = function (text, s, passed, opts) {
-      if (text && !passed) G.said.push({ t: +(e.gameTime - G.t0).toFixed(1), x: Math.round(e.player.x), text: String(text), story: opts?.who ?? null, laid: !!opts?.laid });
+      if (text && !passed) G.said.push({ t: +(e.gameTime - G.t0).toFixed(1), x: Math.round(e.player.x), text: String(text), story: opts?.who ?? null, laid: !!opts?.laid, must: !!opts?.warn });
       return og?.apply(this, arguments);
     };
     const U = Object.getPrototypeOf(e).update;
@@ -132,18 +133,18 @@ for (const setting of settings) for (const help of helps) {
   if (!out.done) bad++;
   console.log('  THE CARDS (s since he was put down, his x, the words in the bubble):');
   for (const c of out.cards) console.log(`    ${String(c.t).padStart(5)}  x ${c.x}  ${c.text ? `"${c.text.slice(0, 110)}"` : '(no card)'}`);
-  const laid = out.said.filter((s) => s.story);
-  console.log(`  THE ENGINE SAID ${out.said.length} lines, ${laid.length} of them story lines the stage lays:`);
+  const laid = out.said.filter((s) => s.story || s.must);
+  console.log(`  THE ENGINE SAID ${out.said.length} lines, ${laid.length} of them story lines the stage lays or musts:`);
   if (!laid.length) { console.log('    NONE: this stage lays no story line here'); bad++; }
   for (const s of laid) {
     const head = s.text.slice(0, 24);
     const up = out.cards.find((c) => c.t >= s.t - 0.2 && c.text.includes(head));
     if (!up) bad++;
-    console.log(`    ${s.story} at ${s.t} s (x ${s.x})${s.laid ? '' : ' [not marked laid]'}: "${s.text.slice(0, 70)}" -> ${up ? `ON THE CARD at ${up.t} s (${(up.t - s.t).toFixed(1)} s after)` : 'NEVER ON THE CARD'}`);
+    console.log(`    ${s.story ?? 'MUST'} at ${s.t} s (x ${s.x})${s.laid || s.must ? '' : ' [not marked laid]'}: "${s.text.slice(0, 70)}" -> ${up ? `ON THE CARD at ${up.t} s (${(up.t - s.t).toFixed(1)} s after)` : 'NEVER ON THE CARD'}`);
   }
   await ctx.close();
 }
 await browser.close();
 try { process.kill(-vite.pid); } catch { /* gone */ }
-console.log(`\n${bad ? `FAIL: ${bad} fault(s)` : 'PASS: every story line the stage lays came up on the card'}`);
+console.log(`\n${bad ? `FAIL: ${bad} fault(s)` : 'PASS: every story line the stage lays, and every must, came up on the card'}`);
 process.exit(bad ? 1 : 0);

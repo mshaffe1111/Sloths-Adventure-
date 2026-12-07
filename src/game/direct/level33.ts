@@ -1,7 +1,8 @@
 /**
  * 3-3 "In Its Footsteps": the whole level, hand-made (the board's page, reference/design/v2/3-3.md: Pitch 2's spine with Pitch 1's frog
  * line and rhythm break and Pitch 3's look-back; Matt's ruling 12-06: the giant's LAST STAMP BREAKS THE PACKED MUD WALL).
- * One rule, never said aloud: MOVE WHILE THE GIANT MOVES, BE STILL WHEN IT STOPS. The giant is an ancient giant ground sloth, gentle and
+ * One rule: MOVE WHILE THE GIANT MOVES, BE STILL WHEN IT STOPS. Dot says it in Matt's words on the ledge before the drop, on every
+ * setting, and again after his 2nd put-back on a stretch and every 3rd more (ENG-33Q; gait.ts REMIND, GaitDef.remind). The giant is an ancient giant ground sloth, gentle and
  * blind; it never hunts or chases. "The one where you walk under the giant step for step, and it turns out to be a sloth."
  *
  * This file IS the level: every floor, giant, thread, frog, flag, heart and the eye pair stands where it is written here, the same on every
@@ -27,18 +28,20 @@ export const BEAT_33 = 'giant';
 /** the far-off shift in the first chamber, heard and never seen (its own beat: one writer a beat) */
 const FAR = 'far';
 
-/** Matt's words for 3-3, verbatim (the board's six, Matt 6:56 PM 12-06 "U decide", the lead's ruling: all six). The third, "Its feet are
- *  loud. Ours can be loud at the same time.", is said after 3 misses in a stretch: no piece says a line on a miss count, so it is NOT laid
- *  (it is the engine line's; directLevel33.test.ts names it) */
+/** Matt's words for 3-3, verbatim (the board's six, Matt 6:56 PM 12-06 "U decide", the lead's ruling: all six; the rule in Matt's words
+ *  in place of the threads line, his pick 12:56 PM 12-07, ENG-33Q). "Its feet are loud. Ours can be loud at the same time." was to be said
+ *  after 3 misses in a stretch: the line said on his put-backs is the rule itself (GaitDef.remind), so it is NOT laid
+ *  (directLevel33.test.ts names it) */
 export const LINES_33 = {
-  threads: 'Look. When it walks, the threads swing.',
+  /** the rule, Matt's words (his pick 12:56 PM 12-07): said on the ledge and again after his put-backs (ENG-33Q) */
+  rule: 'When it walks, we walk. When it stops, we freeze.',
   warm: "I'm not hiding. I'm keeping you warm.",
   bigger: "It's bigger with my eyes open. I checked.",
   wall: "It's packed solid. We'd need something really, really heavy.",
   sloth: "Pokey... it's a sloth. A really, really big sloth.",
   family: 'Standing still runs in the family.',
 } as const;
-/** the line no piece can say yet (after 3 misses in one stretch) */
+/** the line not laid (the rule is said again on his put-backs instead) */
 export const LINE_33_UNLAID = { loud: 'Its feet are loud. Ours can be loud at the same time.' } as const;
 
 /**
@@ -139,7 +142,7 @@ export const SCATTER = { past: F.x + 30 * STRIDE, pool: { x: F.x + 26 * STRIDE, 
 /** (a giant carries BOTH settings' sets, and the piece plays the one the game is on: the layouts differ only in what is not the giant's) */
 function footsteps(n: Numbers33): DirectLayout {
   /** body 1: follow, sleep, get up, the rhythm breaks, it walks on into the dark */
-  const body1: Giant = { beat: BEAT_33, x: F.x, floor: FLOOR, dir: 1, stride: STRIDE, far: F.far, firmEvery: 2, trail: 6, from: F.from, to: F.to,
+  const body1: Giant = { beat: BEAT_33, remind: LINES_33.rule, x: F.x, floor: FLOOR, dir: 1, stride: STRIDE, far: F.far, firmEvery: 2, trail: 6, from: F.from, to: F.to,
     // (heard only with his feet on the gallery floor: the ledge over it is the safe place to watch from)
     band: [FLOOR - 70, FLOOR + 30], normal: NORMAL_33.follow, easy: EASY_33.follow,
     // (it lies down at the breather)
@@ -147,10 +150,10 @@ function footsteps(n: Numbers33): DirectLayout {
     // (past the rhythm stretch it walks on ahead of him into the dark and is gone: ENG-33J)
     then: [{ from: R.from, to: R.to, far: R.far, firmEvery: 2, normal: NORMAL_33.rhythm, easy: EASY_33.rhythm, intoDark: true }] };
   /** body 2: out of the dark toward him, and back into it behind him */
-  const body2: Giant = { beat: BEAT_33, x: U.x, floor: FLOOR, dir: -1, stride: STRIDE, far: U.far, firmEvery: 2, from: U.from, to: U.to, normal: NORMAL_33.under, easy: EASY_33.under, fromDark: true, intoDark: true };
+  const body2: Giant = { beat: BEAT_33, remind: LINES_33.rule, x: U.x, floor: FLOOR, dir: -1, stride: STRIDE, far: U.far, firmEvery: 2, from: U.from, to: U.to, normal: NORMAL_33.under, easy: EASY_33.under, fromDark: true, intoDark: true };
   /** body 3: the closing, nose to nose, out of the dark from behind him */
   const body3: Giant = {
-    beat: BEAT_33, x: CLOSE.x, floor: FLOOR, dir: 1, stride: STRIDE, far: CLOSE.far, firmEvery: 2, from: CLOSE.from, to: CLOSE.wallX, normal: NORMAL_33.close, easy: EASY_33.close,
+    beat: BEAT_33, remind: LINES_33.rule, x: CLOSE.x, floor: FLOOR, dir: 1, stride: STRIDE, far: CLOSE.far, firmEvery: 2, from: CLOSE.from, to: CLOSE.wallX, normal: NORMAL_33.close, easy: EASY_33.close,
     closing: { sniff: 1.6, steps: CLOSE.steps, out: CLOSE.out, wall: { x0: CLOSE.wallX, x1: CLOSE.wallX + CLOSE.wallW, top: FLOOR - CLOSE.wallTall }, nose: true },
     fromDark: true, intoDark: true,
   };
@@ -168,9 +171,9 @@ function footsteps(n: Numbers33): DirectLayout {
     },
     {
       name: '2 watch from the ledge', x0: 1300, x1: 2300,
-      // (it sets off as he comes to the ledge's lip; he is out of its hearing up here. Dot teaches the rule as he gets there, the threads
-      //  beside him, 100 px before it sets off and 100 before the drop: nothing on the ledge can hear him)
-      says: [{ x: 2150, text: LINES_33.threads, teach: true }],
+      // (it sets off as he comes to the ledge's lip; he is out of its hearing up here. Dot says the rule as he gets there, 100 px before
+      //  it sets off and 100 before the drop: nothing on the ledge can hear him. A lesson he needs to pass: a must on every setting)
+      says: [{ x: 2150, text: LINES_33.rule, teach: true, warn: true }],
       // (a thin shelf over the gallery floor: the giant's prints and the frogs' first seats lie on the floor under it)
       floors: [{ x0: 1300, x1: 2300, y: LEDGE, thin: 40 }, { x0: 1300, x1: 2300, y: FLOOR }],
       threads: [1650, 2050].map((x, i) => thread(x, i)),

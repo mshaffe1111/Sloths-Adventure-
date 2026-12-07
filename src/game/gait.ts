@@ -1,6 +1,6 @@
 /**
- * gait — a giant that WALKS ON A SCRIPT and listens when it stops (the rule a stage is built on, never said aloud: move while it
- * moves, be still when it stops). Gentle and blind: it never hunts and never chases (it is no predators/core.ts hunter); it walks its
+ * gait — a giant that WALKS ON A SCRIPT and listens when it stops (the rule a stage is built on: move while it moves, be still when
+ * it stops; a stage says it in its own words, and the giant's data may have it said again, GaitDef.remind). Gentle and blind: it never hunts and never chases (it is no predators/core.ts hunter); it walks its
  * own way whatever he does. What it does to him is one thing: when it hears him move in a stop, it turns its head (the tell), stamps,
  * and the quake knocks him back to the last firm print he passed. Never a heart.
  *
@@ -41,6 +41,18 @@
  * path's end, sleeps or stands there, and when he comes to the next stretch it gets up (GAIT_REST.rise s, less if it was still lying
  * down; he may move) and walks on from where it is, the foot that was next to lift lifting first, on the same one line of prints. One beat, one body on the screen.
  *
+ * IT KEEPS TO HIM (KEEP_IN; the lead's bar for 3-3, 12-07: "it never leaves him"): on its script, walking the way he goes and ahead of
+ * him, it never walks on while the whole of it is out of his view. It stands, all four feet down, its head turned back along its path
+ * to him, NOT listening (a stand, not a stop: he may move), and walks on once enough of it is back in his view. And while none of its
+ * body is in his view it hears nothing (no miss, no stamp; outOfView: GaitLink.unseen and .shown, the piece measures them with the
+ * engine's own view for every giant): a stop he comes up on has the announce and the grace again before it listens.
+ *
+ * THE SIGN NEAR HIM (hushOf): what is on HIS screen, by him, says whether it walks or has stopped to listen, its head in view or not.
+ * The drawer draws it over him; an honest bot reads the same number.
+ *
+ * THE RULE SAID AGAIN (GaitDef.remind, REMIND): after his 2nd put-back on one stretch, then every 3rd more, the guide says the
+ * stretch's line (the piece, PieceHost.say: on every help setting).
+ *
  * THE DARK (GaitDef.fromDark, intoDark): one creature walking a circle is laid as several bodies, and only one of them is ever there.
  * A body that comes OUT OF THE DARK is nothing at all until he comes to its stretch, then walks in from past the edge of the view; one
  * that goes INTO THE DARK walks on past its stretch and its path's end and is gone for good the step the whole of it is out of the
@@ -75,6 +87,14 @@ export const FOOT_HALF = 0.06;
 export const GAIT_REST = { lie: 1.6, rise: 1.4, low: 0.62 } as const;
 
 export type StopKind = 'sniff' | 'listen' | 'look';
+
+/** IT KEEPS TO HIM: it walks on again once this share of how tall it stands of its body (from its hindmost foot) is back in his view
+ *  (GaitLink.shown: its hind legs and its rump), so he sees what he follows and it does not stop and go at the view's edge */
+export const KEEP_IN = 0.45;
+/** THE RULE SAID AGAIN: the put-back on one stretch the line is said after first, and every how many more (2, 5, 8, ...) */
+export const REMIND = { first: 2, every: 3 } as const;
+/** is the line said after this put-back (counted from 1, on one stretch)? */
+export const remindsOn = (n: number): boolean => n >= REMIND.first && (n - REMIND.first) % REMIND.every === 0;
 
 /** one beat of the script: `steps` footfalls, then a stop of `stop` s (0: none, it walks straight on into the next beat) */
 export interface GaitBeat {
@@ -171,6 +191,8 @@ export interface GaitDef {
    *  FOUR strides further back along its own line (GaitLink.back: it walks in to `x` with no stop, and its script starts there). It
    *  hears nothing until some of it is in view, and it waits while another body of its beat is about. Never `after`, never a `trail` */
   fromDark?: true;
+  /** THE RULE SAID AGAIN (REMIND): the line the guide says after his 2nd put-back on this stretch, and every 3rd more. Unset: none */
+  remind?: string;
   /** INTO THE DARK: past its stretch it walks on to its path's end with no more stops (it hears nothing now), and from there THE DARK
    *  CLOSES OVER IT as it walks on: it dims away over DARK_S, then it is GONE for good (darkOf; out of the view it is gone at once).
    *  On a closing: the same after its `out` footfalls. Never with `sleeps` or a stretch after it (gaitsFaults). Unset: it stands */
@@ -224,6 +246,11 @@ export interface GaitState {
    *  down, and `fresh`: a step of its walk off has just begun (the one moment it may stand instead). Unset: it walks */
   kept?: boolean;
   fresh?: boolean;
+  /** IT KEEPS TO HIM (KEEP_IN): a step of its script's walk has just begun (`lifts`: the one moment it may stand for him instead), and
+   *  it has just walked on after standing for him (`unkept`: its head swings back from him through that step). While it stands for
+   *  him (`kept`, above) `t` counts the s it has stood */
+  lifts?: boolean;
+  unkept?: boolean;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -270,6 +297,9 @@ export interface GaitLink {
   unseen?: boolean;
   held?: boolean;
   back?: number;
+  /** IT KEEPS TO HIM (the piece says it each step, for every giant, with `unseen`): how much of its body, from its hindmost foot to
+   *  its head's reach, is in the view (px) */
+  shown?: number;
   /** NOSE TO NOSE (the piece says it each step, for that closing alone): how far behind its hindmost foot his middle will be once
    *  the step it is about to take is down (px, the way it walks; under 0: he is ahead of that foot) */
   behind?: number;
@@ -399,7 +429,7 @@ export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 's
 /** how far its head has lifted for the stop that is coming or on (0 low .. 1 up): the announce, for the drawer and an honest bot */
 export function headUp(set: GaitSet, s: GaitState): number {
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'stand') return 1;
-  if (s.phase !== 'walk' || walkingIn(s)) return 0;
+  if (s.phase !== 'walk' || walkingIn(s) || s.kept) return 0;
   const b = beatOfGait(set, s);
   if (!b || !(b.stop > 0)) return 0;
   // (s until this walk's last foot lands)
@@ -497,7 +527,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       s.phase = 'rise';
       s.t = prev.phase === 'settle' ? GAIT_REST.rise * (1 - Math.min(1, prev.t / GAIT_REST.lie)) : 0;
       out.push({ kind: 'wake' });
-    } else if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+    } else if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
   }
   // (the firm prints he has passed, standing: each is where a stamp puts him back, and a respawn point. A print is never won inside a
   //  stop: one passed there counts only once the giant walks again, so a stamp always puts him back where he stood when the stop began
@@ -529,17 +559,27 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
     case 'rise':
       if (s.t >= GAIT_REST.rise - EPS) {
         const over = s.t - GAIT_REST.rise;
-        if (set.beats.length) { s.phase = 'walk'; s.t = over; s.step = 0; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+        if (set.beats.length) { s.phase = 'walk'; s.t = over; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
       }
       break;
     case 'walk': {
+      // (IT KEEPS TO HIM: asked as a step of its script begins, and each step while it stands for him)
+      if (s.kept || s.lifts) {
+        s.lifts = false;
+        if (keeps(def, s, h, link)) {
+          if (!s.kept) { s.kept = true; s.t = 0; }
+          break;
+        }
+        if (s.kept) { s.kept = false; s.unkept = true; s.t = 0; }
+      }
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
         const b = beatOfGait(set, s)!;
         s.t -= set.stepS;
+        s.unkept = false;
         footfall(def, s, out, b.half ? 0.5 : 1, b.half ? 0 : def.stride, def.far);
-        if (s.step < b.steps) continue;
+        if (s.step < b.steps) { s.lifts = true; continue; }
         s.step = 0;
         if (b.stop > 0) {
           beginStop(set, s, b.stop, s.t);
@@ -555,7 +595,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       if (s.carried) {
         // (the jump or fall he was in when the window opened: forgiven until he lands, and then he has the grace again)
         if (!h.airborne) { s.carried = false; s.listenFrom = s.t + set.grace; }
-      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !link?.unseen) {
+      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !outOfView(link)) {
         s.misses += 1;
         if (s.spares > 0) {
           s.spares -= 1;
@@ -575,6 +615,9 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     }
     case 'tell':
+      // (the whole of it has gone out of his view as its head turned: it has lost him, and no stamp lands from off his screen. It stands
+      //  on in its stop, and he has the announce and the grace again before it listens: below)
+      if (outOfView(link) && !closingOn(def, set, s)) { beginStop(set, s, s.stopLen, 0); break; }
       if (s.t >= set.tell - EPS) {
         s.stamps += 1;
         s.phase = 'stamp';
@@ -659,7 +702,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   }
   // (THE DARK: while the whole of it is out of the view it hears nothing, and when some of it comes into the view in a stop he has
   //  what a stop he watched begin gives him, the announce and the grace, before it listens. A stop that began this step too)
-  if (link?.unseen && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
+  if (outOfView(link) && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
 }
 
 /** NOSE TO NOSE: the mark he waits at (world x): one stride past where its lead stands for the closing. Its feet land on the odd
@@ -696,6 +739,38 @@ function nextBeat(def: GaitDef, set: GaitSet, s: GaitState, t: number): void {
   if (def.closing && s.beat >= set.beats.length) { s.phase = 'stand'; s.t = 0; s.held = 0; return; }
   s.phase = 'walk';
   s.t = t;
+  s.lifts = true;
+}
+
+/**
+ * OUT OF HIS VIEW, as hearing and keeping read it: the whole of its drawn box (`unseen`), or the whole of its BODY, its hindmost foot to
+ * its head's reach (`shown` 0: what is left in view is its box's padding and at most the tip of its tail, nothing a player sees)
+ */
+export const outOfView = (link?: GaitLink): boolean => !!link?.unseen || (link?.shown !== undefined && link.shown <= 0);
+
+/**
+ * IT KEEPS TO HIM (the file's head; KEEP_IN): does it stand for him now? On its script's walk (not walking in out of the dark), the way
+ * he travels, ahead of him: once the whole of it is out of his view it stands, and it walks on once KEEP_IN of it is back in the view
+ */
+function keeps(def: GaitDef, s: GaitState, h: GaitHero, link?: GaitLink): boolean {
+  if (!link || walkingIn(s) || def.dir !== travelOf(def) || (gaitX(def, s) - h.x) * def.dir <= 0) return false;
+  return s.kept ? (link.shown ?? Infinity) < KEEP_IN * tallOf(def) : outOfView(link);
+}
+
+/**
+ * THE SIGN NEAR HIM (0 none .. 1 whole): it has stopped to listen, or is about to. It comes up as its head lifts to announce a stop
+ * (headUp), is whole through the stop, its tell and its stamp, and through a closing's stand while he must hold; none while it walks,
+ * while it stands for him (it is not listening), while the whole of it is out of his view (it hears nothing then) and in every phase
+ * that hears nothing. The drawer draws it over him (gaitDraw.ts drawHush); a bot that knows the rule reads this one number
+ */
+export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink): number {
+  if (outOfView(link) || s.kept) return 0;
+  switch (s.phase) {
+    case 'stop': case 'tell': case 'stamp': return 1;
+    case 'stand': return def.closing ? 1 : 0;
+    case 'walk': return headUp(set, s);
+    default: return 0;
+  }
 }
 
 /**
@@ -708,7 +783,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)

@@ -23,19 +23,29 @@ type Setting = 'normal' | 'easy';
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const frames = (s: number) => Math.round(s * 30);
 
+/** s before its first stop a flight's thumb is first read: enough for a full run as the stop begins; the jump sweep's, 1.6 (its earliest
+ *  press is 1.5 s before the stop) */
+const RUN_UP = 0.4, JUMP_RUN_UP = 1.6;
 /** one flight on the toy row: he stands on its stretch as it sets off; `thumb` is asked each frame (stop0: the frame its first stop began, -1 before). Ends when it walks again */
-function fly(setting: Setting, thumb: (f: number, stop0: number, s: GaitState) => Pad) {
+function fly(setting: Setting, thumb: (f: number, stop0: number, s: GaitState) => Pad, runUp = RUN_UP) {
   setDifficulty(setting);
   try {
     return withGaitToy(() => {
       const sim = new RealPlay(GAIT_TOY, 1, gaitCfg);
+      // (a phone held sideways, the wider of its two views: the engine's own camera runs on a stage with a giant, realPlay.ts)
+      sim.e.canvas.getBoundingClientRect = () => ({ width: 844, height: 390, left: 0, top: 0 });
+      sim.e.resizeCanvas();
       sim.useRealInput();
       const run = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
       // (he runs AHEAD of it: its feet come down behind him, so these flights are of the listening alone)
       sim.stand(1950, TOY.floor);
       let stop0 = -1, rest = -1, lift = -1;
+      // (he stands until RUN_UP before its first stop, then the thumb flies: a full run, its stop's start inside his view. A giant whose
+      //  whole body is out of his view hears nothing (gait.ts, ENG-33Q): run from the first frame he was 900 px ahead of it at its stop)
+      const runFrom = run.set.beats[0].steps * frames(run.set.stepS) - 1 - frames(runUp);
       for (let f = 0; f < 600; f++) {
         const pad = thumb(f, stop0, run.s);
+        if (stop0 < 0 && f < runFrom) pad.right = false;
         if (stop0 >= 0 && lift < 0 && !pad.right) lift = f;
         sim.frame(pad);
         if (stop0 < 0 && run.s.phase === 'stop') stop0 = f;
@@ -88,7 +98,7 @@ test('the jump sweep: a jump pressed on any frame before the listen window opens
       // (from 1.5 s before the stop to the last frame before the window opens; a double's second press must be before it too)
       const lastIn = open - 1 - (name === 'double' ? 9 : 0);
       for (let J = -45; J <= lastIn; J++) {
-        const t = fly(setting, (f, stop0) => ({ right: stop0 < 0, ...jump(f, s0 + J) }));
+        const t = fly(setting, (f, stop0) => ({ right: stop0 < 0, ...jump(f, s0 + J) }), JUMP_RUN_UP);
         assert.equal(t.stop0, s0);
         assert.equal(t.misses, 0, `${setting} ${name}: pressed ${J} frames from the stop's start`);
         flown++;
@@ -102,7 +112,7 @@ test('the same jumps pressed inside the open window are heard (the sweep bites)'
   for (const setting of SETTINGS) {
     const s0 = stopAt(setting), open = frames(SET[setting].grace);
     for (const [name, jump] of Object.entries(JUMPS)) {
-      const t = fly(setting, (f, stop0) => ({ right: stop0 < 0, ...jump(f, s0 + open + 2) }));
+      const t = fly(setting, (f, stop0) => ({ right: stop0 < 0, ...jump(f, s0 + open + 2) }), JUMP_RUN_UP);
       assert.ok(t.misses >= 1, `${setting} ${name}`);
     }
   }
