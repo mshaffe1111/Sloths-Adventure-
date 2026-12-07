@@ -5957,6 +5957,18 @@ export class FirstTimerRun {
       const stay = here.pad?.on !== 'bites';
       const react = stay ? (this.padSeen >= 0 ? Math.max(0, who.stopReact - (t - this.padSeen)) : who.stopReact) : 0;
       const lag = react + (stay ? Math.max(0, toEdge - 40) / PHYS.maxRun : 0) + SNAP_THUMB;
+      // (STEP BACK, ENG-THUMB 12-07, the lead's ruling: on a stone that bites before his walk to its lip and his press could have him off
+      //  it, with the floor he came from a step behind and safe, he steps back onto that floor and his count times the hop from there; a
+      //  counting person does not walk the length of a stone into its four. Only with no safe step back does he go on, as before. The
+      //  wave toy's child Easy v2: slid onto #6 off a landing at #5's far end, the walk of 94 px with his rhythm's stand and a slip was
+      //  bitten at 14.23; base's clean crossing was the old lift-off pressed the wrong way, back onto #5)
+      if (!stay && toEdge >= SNAP_PRESS) {
+        const back = this.snapBack(p, dir, here, Math.max(0, toEdge - SNAP_PRESS) / PHYS.maxRun + lag);
+        if (back) {
+          this.steady = true;
+          return dir > 0 ? { left: true } : { right: true };
+        }
+      }
       if (!this.snapGo(p, dir, here, next, lag)) { this.padSeen = -1; return approach(); }
       if (stay) {
         if (this.padSeen < 0) { this.padSeen = t; this.padSeenHop = false; }
@@ -5974,18 +5986,6 @@ export class FirstTimerRun {
         const out = this.decide(dir, 'single', false, toEdge < 12 ? {} : go);
         if (toEdge < 12 && this.pending) this.pending.still = true;
         return out;
-      }
-      // (STEP BACK, ENG-THUMB 12-07, the lead's ruling: on a stone that bites before his walk to its lip and his press could have him off
-      //  it, with the floor he came from a step behind and safe, he steps back onto that floor and his count times the hop from there; a
-      //  counting person does not walk the length of a stone into its four. Only with no safe step back does he go on, as before. The
-      //  wave toy's child Easy v2: slid onto #6 off a landing at #5's far end, the walk of 94 px with his rhythm's stand and a slip was
-      //  bitten at 14.23; base's clean crossing was the old lift-off pressed the wrong way, back onto #5)
-      if (!stay) {
-        const back = this.snapBack(p, dir, here, Math.max(0, toEdge - SNAP_PRESS) / PHYS.maxRun + lag);
-        if (back) {
-          this.steady = true;
-          return dir > 0 ? { left: true } : { right: true };
-        }
       }
       return go;
     }
