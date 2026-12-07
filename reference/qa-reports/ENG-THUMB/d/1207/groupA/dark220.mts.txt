@@ -1,0 +1,20 @@
+// darkBots :220's run (3-1 roll 1, adult Normal, cap 40) with his path near the run-off edge x 556, y 3672 and the rim at 673, 3850
+const [wt] = process.argv.slice(2);
+await import(`${wt}/src/game/headlessDom.ts`);
+const { rollByNumber } = await import(`${wt}/tools/engine/byNumber.ts`);
+const { onDarkToy } = await import(`${wt}/src/game/gen2/darkHarness.ts`);
+const ft = await import(`${wt}/tools/inspect/firsttimer.ts`);
+await onDarkToy(async () => {
+  rollByNumber('3-1');
+  const rows: string[] = []; const stops: string[] = [];
+  let lastG = '';
+  const r = ft.firstTimer('3-1', 1, { ...ft.FT_ADULT, setting: 'normal' }, { cap: 40, onFrame(sim, b: any) {
+    const p = sim.p;
+    const g = b.glowStop ? `${b.glowStop.rim.x},${b.glowStop.rim.y}${b.glowStop.rim.runOff ? 'R' : ''}` : '';
+    if (g !== lastG) { stops.push(`${sim.t.toFixed(2)} glowStop ${g || '-'} at x${Math.round(p.x)} y${Math.round(p.y)}`); lastG = g; }
+    if (p.x > 300 && p.x < 760 && p.y > 3600 && p.y < 3900) rows.push(`${sim.t.toFixed(2)} x${Math.round(p.x)} y${Math.round(p.y)}${p.grounded ? 'g' : ''} vx${Math.round(p.vx)} last${b.lastSteer} pad${b.padSteer ?? '?'} rel${b.releaseLeft} trav${(b.travelUntil - sim.t).toFixed(2)} drift${(b.driftUntil - sim.t).toFixed(2)}`);
+  } });
+  console.log('end', r.end, r.time, 'crossed', r.dark?.crossed, 'unlit', JSON.stringify(r.dark?.unlit));
+  console.log(stops.join('\n'));
+  console.log(rows.join('\n'));
+});

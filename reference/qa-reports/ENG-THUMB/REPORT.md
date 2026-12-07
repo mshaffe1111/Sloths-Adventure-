@@ -54,7 +54,12 @@ follow-on job. Earlier report of the same name (11-26, another job): REPORT-1126
 Red on fit only, green on c7a1c1f2: rowWheels.test.ts:95 (trunkCatch plant).
 
 ## Group A verdicts (filled as each lands)
-(none yet)
+1. **darkBots.test.ts:220, VERDICT: neither (a) nor (b): the toy's 40 s cap, not the bot.** Traced (d/1207/groupA/dark220.mts.txt,
+   the test's own run with his glowStop and path logged): on BASE the adult reaches the run-off stop (556, 3672) at **39.93 s of the 40 s
+   cap** (0.07 s to spare; the toy was written when it came at ~36 s, e1fa96c63). On c7a1c1f2 his lift-offs over 40 s of play put him
+   0.34 s later and the cap ends before the edge. With the cap at 50 (probe only, the test untouched): c7a1c1f2 **stops at that edge at
+   40.27 s, waits to 42.67 s, goes on, unlit []** (base: 39.93 -> 42.37, unlit []). The behaviour the test checks holds; its window
+   does not. Kind C (the toy's recorded moment), for the follow-on job with group C; no change here.
 
 ## Found, not mine
 - The lure toys sat at the end of 3-2's long draft row: one life lost to the row's own foes before the toy turned them red (the

@@ -1,0 +1,17 @@
+end time 50 crossed 13 unlit []
+4.17 glowStop 987,753R at x1075 y753
+6.53 glowStop - at x1072 y753
+8.53 glowStop 607,1121 at x679 y1121
+10.80 glowStop - at x670 y1121
+14.07 glowStop 577,1586 at x504 y1586
+16.33 glowStop - at x515 y1586
+18.43 glowStop 1031,1944 at x959 y1944
+20.70 glowStop - at x969 y1944
+23.50 glowStop 626,2401 at x702 y2401
+25.97 glowStop - at x691 y2401
+29.27 glowStop 613,2867 at x537 y2867
+31.57 glowStop - at x547 y2867
+39.93 glowStop 556,3672R at x479 y3672
+42.37 glowStop - at x499 y3672
+43.53 glowStop 890,4036 at x807 y4036
+45.77 glowStop - at x810 y4036
