@@ -7,6 +7,8 @@
  *     last stamp broke. No miss, no stamp, no foot on him, no rescue, no harm.
  *   - The listening half REMOVED (noGaitWait, the plant): every bot is stamped back.
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
+ *   - OVER THE SEEDS (ENG-33K): seeds 1-16, every bot, no foot on any (seed 1 alone hid the child's and the kid's under the one that
+ *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap, the plant): feet on the child.
  *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
  *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
  *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
@@ -74,6 +76,16 @@ test(`over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes d
     if (walk.trod || under.trod || knocks || heard || r.end !== 'shrine') bad.push(`${who.name} ${who.setting} seed ${seed}: feet on him following ${walk.trod}, under it ${under.trod}; knocks ${knocks}; heard ${heard}; end ${r.end}`);
   }
   assert.deepEqual(bad, [], `${bad.length} of ${BOTS.length * SEEDS} runs`);
+});
+
+test(`standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-${SEEDS}`, () => {
+  let feet = 0, runs = 0;
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const { under } = play({ ...FT_CHILD, noPrintGap: true }, false, seed);
+    feet += under.trod;
+    if (under.trod) runs++;
+  }
+  assert.ok(feet >= 2 && runs >= 2, `${feet} feet on ${runs} of ${SEEDS} runs`);
 });
 
 test('the listening skill removed (the plant): every bot is stamped back', () => {

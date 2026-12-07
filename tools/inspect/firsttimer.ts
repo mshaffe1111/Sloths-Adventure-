@@ -441,6 +441,10 @@ export interface FirstTimer {
   /** keeping off a shadowed print REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he ignores the shadow, does not keep
    *  behind a giant he follows, and walks into the next landing. Every bot has it (the shadow shows on the print before the foot lands): gaitWait */
   noFootDodge?: boolean;
+  /** standing clear of a print a foot may yet come down on REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): under a
+   *  giant he does not follow he comes to a stand wherever he is, on a print as well. Every bot has it (the prints are drawn on the
+   *  floor): gaitWait */
+  noPrintGap?: boolean;
   /** waiting at a nose-to-nose closing's mark REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he reads that closing as
    *  any other and never takes his place under its nose. Every bot has it (the mark is drawn on the floor): gaitWait */
   noNoseMark?: boolean;
@@ -5098,8 +5102,44 @@ export class FirstTimerRun {
    * hindmost foot, as the frogs do, and stops ON the prints it has left; passing under one he does not walk onto a shadowed print he
    * cannot be off again before the foot is down, and standing on one as its shadow shows he steps off it, his stopReact late.
    * noFootDodge removes that half (the plant: he ignores the shadow and walks into the next landing).
+   *
+   * AND UNDER ONE HE DOES NOT FOLLOW (the one that walks toward him; ENG-33K) he stands short of a shadowed print by his own stop (his
+   * thumb's latest lift-off, then the ground's braking), runs through one only with room for his thumb's slip, and never comes to
+   * rest on a print its hindmost foot has not left: he walks on to the bare floor between two prints while there is time before it
+   * listens. All of it from what is drawn (the prints, the shadow) and his own thumb's measures (releaseMax, slipFrames): his
+   * reaction is as it was. noPrintGap removes the standing clear (the plant: feet come down on the child over the seeds).
    */
   private gaitFootSince = -Infinity;
+  /** where he comes to rest if he presses `d` this frame and lets go the next: his thumb's latest lift-off (releaseMax), then the
+   *  ground's braking (world x) */
+  private gaitRest(d: -1 | 1): number {
+    const p = this.sim.p, g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
+    for (let i = 0; i <= this.who.releaseMax[1]; i++) groundStep(g, DT, d);
+    for (let n = 0; n < 30 && Math.abs(g.vx) > 1; n++) groundStep(g, DT, 0);
+    return g.x;
+  }
+  /** walking `d` to be at rest past `x`: does he still press (`go`: let go now, his thumb's soonest lift-off would leave him short of
+   *  it), the s until he is at rest there with its latest lift-off, and where that is. `k`: let go now, where its lift-off `k` frames
+   *  late leaves him. `run`: the s to be past `x` with his thumb held down, never letting go */
+  private gaitOff(x: number, d: -1 | 1, k?: number, run = false): { go: boolean; s: number; x: number } {
+    const p = this.sim.p, [lo, hi] = this.who.releaseMax, g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
+    const rest = (f: number): { x: number; n: number } => {
+      const q = { x: g.x, y: 0, vx: g.vx, vy: 0 };
+      let n = 0;
+      for (; n < f; n++) groundStep(q, DT, d);
+      for (; n < f + 30 && Math.abs(q.vx) > 1; n++) groundStep(q, DT, 0);
+      return { x: q.x, n };
+    };
+    // (`run`: the s to be PAST `x` at his run, his thumb held down)
+    if (run) { let f = 0; for (; f < 90 && (g.x - x) * d < 0; f++) groundStep(g, DT, d); return { go: f > 0, s: f * DT, x: g.x }; }
+    if (k !== undefined) return { go: false, s: rest(k).n * DT, x: rest(k).x };
+    let n = 0, go = false;
+    for (; n < 60 && (rest(lo).x - x) * d < 0; n++) { groundStep(g, DT, d); go = true; }
+    const end = rest(hi);
+    return { go, s: (n + end.n) * DT, x: end.x };
+  }
+  /** the stand he is coming to by a giant he does not follow (gaitWait): the bare floor he walks on to, and what he has decided */
+  private gaitGap: { run: object; x: number; d: -1 | 1; walks: boolean; moving: boolean; still: boolean } | null = null;
   /** the nose-to-nose closings whose giant has walked on over him and left him behind its hindmost foot (he follows it now) */
   private readonly noseLeft = new WeakSet<object>();
   private gaitWait(way: -1 | 1 = 1): Pad | null {
@@ -5146,6 +5186,7 @@ export class FirstTimerRun {
       const still = !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
+      if (!this.gaitStill) this.gaitGap = null;
       // (the reach of a print's foot of his middle, with a step's slack)
       const reach = FOOT_HALF * r.tall + HERO_CORE + 12;
       const onFloor = p.grounded && Math.abs(p.y - r.def.y) <= 40;
@@ -5168,6 +5209,35 @@ export class FirstTimerRun {
         //  still walks, or its stop's grace has room), he walks on to that print and stands on it)
         const mayMove = ph === 'walk' || (ph === 'stop' && r.s.t < r.s.listenFrom - 0.3);
         if (follows && mayMove && r.used.some((ux) => (ux - p.x) * way > 8 && (ux - p.x) * way <= 90 && (rear - ux) * way > reach)) return side(way);
+        // (NEVER AT REST ON A PRINT A FOOT MAY YET COME DOWN ON: under one he does not follow, the one that walks toward him above
+        //  all, every print its hindmost foot has not left takes a foot again: a hind foot lands on its front foot's print, and at
+        //  its path's end each foot comes down on its own. Its shadow shows `shadow` s ahead, and from a stand that is his stopReact
+        //  and no more: the child stood on such a print through a stop and was under the foot as he set off, DIRECT-33S. So coming
+        //  to a stand on one he walks on to the bare floor between two prints, the way he goes or back, whichever he can be at rest
+        //  on before it listens (its last step and the stop's grace); with no time for either he stands where he is)
+        if (dodge && !follows && !this.who.noPrintGap && p.grounded) {
+          const gap = this.gaitGap?.run === r ? this.gaitGap : (this.gaitGap = { run: r, x: 0, d: way, walks: false, moving: false, still: false });
+          const left = ph === 'walk' ? Math.max(0, r.set.stepS - r.s.t) + r.set.grace : ph === 'stop' ? r.s.listenFrom - r.s.t : 0;
+          if (gap.walks) {
+            if (left > 0.1 && this.gaitOff(gap.x, gap.d).go) return side(gap.d);
+            gap.walks = false;
+            return {};
+          }
+          // (he makes up his mind once as the stand comes, on the run: only on the way he is going; and once more at rest, either way.
+          //  Never back and forth: a steer he takes back is still pressed by his thumb's late lift-off, and that is heard)
+          const atRest = Math.abs(p.vx) < 5;
+          if (atRest ? !gap.still : !gap.moving) {
+            if (atRest) gap.still = true; else gap.moving = true;
+            // (where his thumb, let go now, leaves him: from its soonest lift-off to its latest)
+            const mv: -1 | 1 = p.vx * way >= 0 ? way : (-way as -1 | 1), [lo, hi] = this.who.releaseMax;
+            const r0 = atRest ? p.x : this.gaitOff(p.x, mv, lo).x, r1 = atRest ? p.x : this.gaitOff(p.x, mv, hi).x;
+            const on = r.used.find((ux) => (ux - rear) * r.def.dir > -reach && Math.min(r0, r1) < ux + reach && Math.max(r0, r1) > ux - reach);
+            if (on !== undefined) for (const d of (atRest ? [way, -way] : [mv]) as Array<-1 | 1>) {
+              const x = on + d * (reach + 4), off = this.gaitOff(x, d);
+              if (off.go && off.s + 0.1 <= left) { gap.x = x; gap.d = d; gap.walks = true; return side(d); }
+            }
+          }
+        }
         return {};
       }
       // (it walks, and so may he. Following, he does not come up under its hindmost foot: he waits a pace behind it)
@@ -5180,7 +5250,13 @@ export class FirstTimerRun {
       if (toNear > 0) {
         this.gaitFootSince = -Infinity;
         // (ahead of him: he walks on only if he will be through before it lands; else he stands short of it, his thumb steady)
-        if (toNear < 34 && need > land.left) { this.steady = true; return {}; }
+        // (short of it by HIS OWN stop: a step more and his thumb's latest lift-off, then the ground's braking, must still end short
+        //  of the print. A fixed 34 px held the adult family (their stop is 31) and not the kid or the child (50): let go 30 px
+        //  short, his thumb ran him on 38 px onto the shadowed print and he went on under the foot, DIRECT-33S)
+        //  (and through it only with room for HIS OWN thumb's slip: it drifts off the pad for up to slipFrames now and then, and a
+        //  run timed to a beat's spare stood him under the foot for those frames: one child run in 80 on DIRECT-33S's 3-3)
+        const through = this.gaitOff(land.x + way * reach, way, 0, true).s + 0.12 + this.who.slipFrames[1] * DT;
+        if (through > land.left && (toNear < 34 || (land.x - way * reach - this.gaitRest(way)) * way < 6)) { this.steady = true; return {}; }
         if (toNear < 120) this.steady = true;
         return null;
       }
@@ -5190,7 +5266,10 @@ export class FirstTimerRun {
       this.steady = true;
       if (Math.abs(p.vx) > 60 && need <= land.left) return side(way);
       if (this.gaitFootSince === -Infinity) this.gaitFootSince = t;
-      if (Math.abs(p.vx) <= 60 && t - this.gaitFootSince < this.who.stopReact) return {};
+      // (until he has read the shadow he does what he was doing: standing for its stop, he stands; free to walk, it walking again
+      //  and its lift read, he walks on as he would have. Held still for the shadow's own reaction as well, the child left a print
+      //  he had stood on through a stop 0.6 s into a 0.8 s step, DIRECT-33S)
+      if (Math.abs(p.vx) <= 60 && t - this.gaitFootSince < this.who.stopReact) return this.gaitStill || this.who.noPrintGap ? {} : null;
       const fwd = toFar, back = -toNear, v = p.vx * way;
       const tF = fwd / PHYS.maxRun + (v > 60 ? 0 : v < -60 ? 0.3 : 0.15), tB = back / PHYS.maxRun + (v < -60 ? 0 : v > 60 ? 0.3 : 0.15);
       return side(tF <= tB ? way : -way);
