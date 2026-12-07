@@ -103,6 +103,8 @@ test('wave: put on the stone ahead just before it bites, with the stone behind j
         if (Math.abs(ran - since) > 0.02) return;
         for (let f = 0; f <= 36; f++) if (on(one, now + f / 30)) return;
         (b as { placeAt(x: number, y: number): void }).placeAt(two.x - 14, two.y);
+        // (put STANDING: his thumb off the pad, as the run stood at 13.80 (no steer held, nothing to lift off, no turn's travel))
+        Object.assign(b as object, { lastSteer: 0, padSteer: 0, releaseLeft: 0, releaseArmed: false, travelUntil: -1, driftUntil: -1 });
         placed = sim.t;
         biteAt = sim.t + (() => { let f = 0; while (f < 90 && on(two, now + f / 30)) f++; return f / 30; })();
         s1 = one;
