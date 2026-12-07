@@ -1,0 +1,135 @@
+/**
+ * Stills of the walking giant's toy row (ENG-33B; src/game/direct/gaitHarness.ts, the row gaitRow.test.ts and the bots play): real game
+ * frames at phone size, upright 390x844 and sideways 844x390 at 2x (JPEG), of the giant WALKING, STOPPED (head up), TURNING ITS HEAD
+ * (the tell), STAMPING, LOOKING BACK, and its closing: standing, sniffing, the wall broken.
+ *   node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port] [rest]
+ * `rest`: the rest-and-wake row instead (one body: walking, settling down, asleep, getting up, walking on).
+ * `follow`: the first row again, him kept a pace BEHIND its hindmost foot as a follower is (the upright follow view: walking, stopped,
+ * a hind foot's shadow on the next print).
+ * The toy's id is no stage the page can start, so the page lends it a slot: tools/engine/gaitBoot.ts, imported before /src/main.tsx,
+ * lists the row as a direct level under <slot>. Prints what the page BUILT against what the boot laid. Pokey is pinned where the shot
+ * wants him; the world runs on the engine's own steps and is HELD on the frame a shot asks for (its update is not called while held),
+ * so every still is a frame the game drew. Lessons and the borrowed slot's own story asides off so no card covers the art. No stage is named in this file: it is handed one.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..');
+const [outDir, slot, settingArg, portArg, rowArg] = process.argv.slice(2);
+if (!outDir || !slot) { console.error('usage: node tools/engine/gaitshoot.mjs <outDir> <slot id> [normal|easy] [port]'); process.exit(2); }
+const setting = settingArg || 'normal';
+const port = Number(portArg || 5197);
+fs.mkdirSync(outDir, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+
+/**
+ * the shots, in the order the row plays: where he is pinned, whether his thumb is down (he "moves": the giant hears it in a stop),
+ * which giant (0 the walker, 1 the closing) and the frame to hold on (read in the page from that giant's state `s`)
+ */
+/** 3-3's REAL level, upright: a follower at the first follow (beat 3, giant 0), and under the belly of the one that walks toward him (beat 8, giant 2) */
+const SHOTS_NOW = [
+  { id: '3-follow-walking', behind: 95, run: 0, when: 's.phase === "walk" && s.feet >= 4 && s.t > 0.45' },
+  { id: '3-follow-stopped', behind: 95, run: 0, when: 's.phase === "stop" && s.t > 1.2' },
+  { id: '3-follow-shadow-on-next-print', behind: 95, run: 0, when: 's.phase === "walk" && s.foot % 2 === 1 && s.t > 0.45 && (piece.landing(piece.runs[0])?.left ?? 9) < 0.3' },
+  { id: '8-under-walking', under: true, run: 2, when: 's.phase === "walk" && s.feet >= 3 && s.t > 0.45' },
+  { id: '8-under-stopped', under: true, run: 2, when: 's.phase === "stop" && s.t > 1.2' },
+];
+const browser = await chromium.launch();
+const ORIENTS = [{ id: 'upright', viewport: { width: 390, height: 844 } }];
+let bad = 0;
+for (const o of ORIENTS) {
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript(([s, d, row]) => { globalThis.__GAIT_SLOT = s; if (row === 'rest') globalThis.__GAIT_ROW = row; try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, [slot, setting, rowArg ?? '']);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?layout=1&lessons=off`, { timeout: 300000 });
+  for (let t = Date.now(); Date.now() - t < 300000; ) {
+    if (await page.evaluate(() => typeof window.__play === 'function')) break;
+    await sleep(1000);
+  }
+  await sleep(3000);
+  let ok = false;
+  for (let tries = 0; tries < 6 && !ok; tries++) {
+    // (vite's first load of a new import can reload the page: every read here tolerates a page whose hooks are not up yet)
+    await page.evaluate((s) => typeof window.__play === 'function' && window.__play(s, 1), slot).catch(() => {});
+    await sleep(5000);
+    ok = await page.evaluate(() => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage && e.currentStage.direct && e.currentStage.gaits?.length && e.pieces?.some((q) => q.kind === 'gait')); }).catch(() => false);
+  }
+  if (!ok) { console.log(slot, setting, o.id, 'no engine, or no giant on the built stage'); bad++; await ctx.close(); continue; }
+  const info = await page.evaluate(() => {
+    const e = window.__engine();
+    const piece = e.pieces.find((q) => q.kind === 'gait');
+    const G = (window.__gait = { piece, pin: null, thumb: false, when: null, held: false });
+    const U = Object.getPrototypeOf(e).update;
+    e.update = function (dt) {
+      if (G.held) return;
+      const p = this.player;
+      // (`behind`: a pace behind its hindmost foot, wherever that foot stands now, the way it walks)
+      // (`under`: under its belly, midway between two of its prints, where no foot comes down)
+      const belly = () => { const r = piece.runs[G.run], d = r.def.dir, lead = r.def.x + d * r.s.moved, mid = lead - d * (1.5 * r.def.stride + r.hind / 2); return r.def.x + 2 * r.def.stride * Math.round((mid - r.def.x) / (2 * r.def.stride)); };
+      const at = () => (G.under ? belly() : G.behind ? (piece.runs[G.run].def.dir > 0 ? Math.min(...piece.runs[G.run].feet) - G.behind : Math.max(...piece.runs[G.run].feet) + G.behind) : G.pin);
+      if (G.pin !== null) {
+        p.x = at(); p.y = piece.runs[0].def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
+        if (this.lives < 5) this.lives = 9;
+      }
+      U.call(this, dt);
+      if (G.pin !== null) { p.x = at(); p.y = piece.runs[0].def.y; p.vy = 0; }
+      if (G.when && G.when(piece)) { G.held = true; G.when = null; }
+    };
+    return { laid: globalThis.__GAIT_TOY, built: { setting: e.easy ? 'easy' : 'normal', gaits: e.currentStage.gaits.map((d) => ({ x: d.x, from: d.from, to: d.to, wall: d.closing?.wall ?? null })), platforms: e.currentStage.platforms.length } };
+  });
+  console.log(`${setting} ${o.id}: BUILT ${JSON.stringify(info.built)}`);
+  // (the borrowed slot's own opening card is no part of the toy: it leaves by itself; the shots wait for it)
+  for (let t = Date.now(); Date.now() - t < 20000; ) {
+    if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break;
+    await sleep(500);
+  }
+  for (const sh of SHOTS_NOW) {
+    await page.evaluate(({ pin, thumb, run, when, behind, under }) => {
+      const G = window.__gait;
+      G.pin = pin ?? 0; G.thumb = !!thumb; G.behind = behind ?? 0; G.under = !!under; G.run = run;
+      G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
+      G.held = false;
+    }, sh);
+    let held = false;
+    for (let t = Date.now(); Date.now() - t < 120000 && !held; ) {
+      held = await page.evaluate(() => window.__gait.held);
+      if (!held) await sleep(100);
+    }
+    // (a card of the borrowed slot's own is no part of the toy: tapped away, as a player does, before the shot)
+    for (let k = 0; k < 3; k++) {
+      const card = page.getByText(/Tap here when you/);
+      if (!(await card.count().catch(() => 0))) break;
+      await card.first().click({ timeout: 3000 }).catch(() => {});
+      await sleep(600);
+    }
+    await sleep(350);
+    const at = await page.evaluate((run) => {
+      const e = window.__engine(), r = window.__gait.piece.runs[run];
+      const cam = e.camera, vw = cam.viewportWidth, vh = cam.viewportHeight, st = e.currentStage, inX = (x) => x >= cam.x && x <= cam.x + vw;
+      const frogs = (e.pieces.find((q) => q.kind === 'frog-line')?.runs ?? []).flatMap((fr) => fr.frogs.filter((f) => f.phase !== 'gone').map((f) => Math.round(fr.line.prints[f.i].x)));
+      return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), pokeyAcross: +((e.player.x - cam.x) / vw).toFixed(2), floorFromTop: +((r.def.y - cam.y) / vh).toFixed(3), view: [Math.round(cam.x), Math.round(cam.x + vw), Math.round(cam.y), Math.round(cam.y + vh)], worldH: st.config.levelHeight, zoom: +e.zoom.toFixed(3), wide: +e.frameWide.toFixed(3),
+        threadsInView: (st.threads ?? []).filter((t) => inX(t.x)).map((t) => `${t.x} (y ${t.top}..${t.bottom}${t.bottom >= cam.y && t.top <= cam.y + vh ? '' : ' OFF the view up or down'})`), threadsNear: (st.threads ?? []).filter((t) => Math.abs(t.x - e.player.x) < 900).map((t) => t.x), frogsInView: frogs.filter(inX), frogs, misses: r.s.misses, trod: r.trod, hp: e.player.hp };
+    }, sh.run);
+    const f = path.join(outDir, `3-3-${setting}-${o.id}-${sh.id}.jpg`);
+    await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
+    console.log('shot', f, held ? 'HELD' : 'NOT REACHED (120 s)', JSON.stringify(at));
+    if (!held) bad++;
+  }
+  await ctx.close();
+}
+await browser.close();
+vite.kill();
+console.log(bad ? `FAIL: ${bad} shot(s) or build(s) wrong` : `PASS: ${SHOTS_NOW.length * ORIENTS.length} stills, ${setting}`);
+process.exit(bad ? 1 : 0);
