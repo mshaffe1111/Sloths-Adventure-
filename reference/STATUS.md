@@ -165,6 +165,10 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   branch was never pushed). ENG-33I -> a FRESH session session_01FhBbYJn3MCF8ZRoeciwdVH (Fable 5.2 high, engine-fable), base = 33H
   ba1082a1e + 33J 7b17ca384. SPLIT31 session DONE ($17.38+); the lead reads its run. LANES 3 of 4: DIRECT-33G (to 9:50), ENG-33J, ENG-33I.
   Runs the lead reads: 47721662425 (33D+E+F), 47730748829 (33H), 47723775933 (SPLITROLLED).
+  8:55 PM: ENG-33I started 8:51 PM (fresh session); base merged locally: 33H ba1082a1e + 33J 7b17ca384 (two add/add conflicts, both kept).
+  Plan approved: a closing with `nose: true`: he waits at a mark one stride past where its lead stands (the circle's middle); its head
+  hangs over him, the sniff lowers it to him; a move in the hold is a miss (tell, in-place stamp a stride short, back to the last print);
+  walking on over him every foot lands a stride away; bots hold at the mark. Code ~9:51, proof ~10:36, hard stop 11:21 PM.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
