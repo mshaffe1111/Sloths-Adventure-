@@ -1,10 +1,14 @@
 # REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle"): GREEN on the frozen head 7618745fe
 
-**NEXT STEP (11:42 AM ET Mon 12-07, from `date`):** GREEN on freeze 3. The lead plays the built page to the exit, rebuilds and
-publishes Matt's test link from `7618745fe` (the game bytes equal 06e936dac's; my dist is only in my container), then Matt's word "push"
-and the PR from `release-0.10.7`. For the PR body: funcheck FAIL, inherited and identical to main; Play Store 6 item 8 NOT RUN (below).
+**NEXT STEP (3:09 PM ET Mon 12-07, from `date`):** FREEZE 4 is pushed (this commit). 0.10.7 was held at 12:59 PM: Matt could
+not get past the start of 3-3. Freeze 4 = freeze 3 + ENG-33Q (`t-eng-33q` 29b63409f, merge 6dfabdca6), the fix. The full candidate run on
+this head and the local checks 33Q's game change can reach (sayspage, builds, store, test link, stills) follow in `refreeze4/`. Freeze 3
+below is SUPERSEDED.
+Before the freeze, on 6dfabdca6: tsc EXIT 0; registrycheck PASS (221 s); directLevel33 16/16; gaitKeep 9/9; gaitLearn 3/3; gaitBots 11/11;
+tierBots 9/9 (all EXIT 0). Lock vs main: 3264/3264 builds, 101/102, 3-3 only. Vs freeze 2/3 (beaeb78cd): 3-3 `gaits`, `proto.hints` only,
+the same as 33Q's own lock read. What's New unchanged: no line is wrong on the new 3-3 (the lead's ruling).
 
-**FROZEN HEAD (freeze 3): `7618745fec69aea98b027a6e6e42f370a1110199`.** Candidate run **47860755712: success**: head_sha = this head,
+**Freeze 3 (SUPERSEDED by freeze 4): `7618745fec69aea98b027a6e6e42f370a1110199`.** Candidate run **47860755712: success**: head_sha = this head,
 29/29 jobs success (`ci-47860755712/summary.txt` and every job's log). It is freeze 2 plus ONE change, the lead's ruling at 10:58:
 gates.yml drawcheck `timeout-minutes: 30` -> 45, and the header comment with today's times. `git diff --name-only` vs 06e936dac and vs
 beaeb78cd outside this folder: only `.github/workflows/gates.yml` (CHECKED). So the lock (on beaeb78cd) and every local check on

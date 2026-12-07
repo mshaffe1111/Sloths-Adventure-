@@ -1,0 +1,3 @@
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 101/102
+  3-3: 32 builds moved (normal 16, easy 16); parts: gaits, proto.hints
