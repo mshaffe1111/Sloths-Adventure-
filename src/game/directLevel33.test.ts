@@ -28,6 +28,9 @@ const whole = (s: Setting) => JSON.stringify(generateStage(cfg('3-3'), s));
 const gaits = (s: Setting): GaitDef[] => generateStage(cfg('3-3'), s).gaits ?? [];
 const frames = (s: number) => Math.round(s * 30);
 const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
+/** the longest wait on the mark before it stands over him (s), by screen shape and setting: a body that comes from behind him sets off
+ *  outside the view behind him (pieces/gaitPiece.ts tellDark), so a sideways view's width sets the floor */
+const WAIT_MAX = { upright: { normal: 10, easy: 10 }, sideways: { normal: 10, easy: 10 } } as const;
 /** the phone's two shapes, css px */
 const SHAPES = { upright: { w: 390, h: 844 }, sideways: { w: 844, h: 390 } } as const;
 /** the game's own camera on a phone's screen (as gaitNose.test.ts runs it): a dark body comes and goes by what that view shows */
@@ -113,11 +116,12 @@ test('Easy is never harder in any number (the giant: checkGait, which the lay ru
   assert.ok(all('easy', 'hearts').length >= all('normal', 'hearts').length);
 });
 
-test("the giant's numbers are the toy's flown sets (gaitHarness.ts); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly", () => {
+test("the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly", () => {
   for (const [mine, toy] of [[NORMAL_33, TOY_NORMAL], [EASY_33, TOY_EASY]] as const) {
     for (const k of ['follow', 'rhythm', 'under', 'close'] as const) {
       const { beats: _b, ...set } = mine[k], { beats: _t, ...toySet } = toy;
-      assert.deepEqual(set, toySet, `${k}: a number that is not the toy's`);
+      // (the closing walks at the toy's flown EASY pace on both settings, 0.9 s a footfall: DIRECT-33S2, the reveal in view)
+      assert.deepEqual(set, k === 'close' ? { ...toySet, stepS: TOY_EASY.stepS } : toySet, `${k}: a number that is not the toy's`);
     }
     assert.deepEqual(mine.rhythm.beats, toy.beats);
     assert.deepEqual(mine.under.beats, toy.beats);
@@ -137,8 +141,8 @@ test("one creature: four stretches on one beat in three bodies (one per way), ea
     assert.equal(G[3].closing?.nose, true, `${s}: the closing is nose to nose`);
     assert.equal(noseMark(G[3]), CLOSE.mark, `${s}: the mark he waits at`);
     assert.ok(CLOSE.from < CLOSE.mark && CLOSE.mark < G[3].to && (CLOSE.far / STRIDE_PX) % 2 === 1 && CLOSE.steps >= 12, `${s}: the mark on his stretch, an odd stand, 12+ steps over him`);
-    // (PIECES.md 1e rule 1: body 2's stretch starts 3,300 px or more past body 1's last `to`: a runner leaves body 1 behind only slowly)
-    assert.ok(G[2].from - G[1].to >= 3300, `${s}: body 2 starts ${G[2].from - G[1].to} px past body 1's stretch`);
+    // (PIECES.md 1e rule 1, ENG-33L: body 1 goes about 2 s after its path's end; body 2's stretch starts past that end)
+    assert.ok(G[2].from > G[1].x + G[1].far, `${s}: body 2 starts at ${G[2].from}, before body 1's path's end ${G[1].x + G[1].far}`);
     assert.ok(G[1].from <= G[0].x + G[0].far - 700, `${s}: he comes up behind its sleeping rump (~700 px short of where it lies, ENG-33D 1b) to wake it`);
   }
 });
@@ -167,10 +171,20 @@ function play(who: FirstTimer, portrait = false) {
   // (NOSE TO NOSE, measured: the frames he stands still AT the mark (gait.ts atNose: under its head, which hangs over the mark through
   //  the stand, gaitDraw.ts noseHead; the pose is drawn only, so it is checked on the stills), in its stand, run unbroken up to its
   //  sniff; and how far his middle was from the mark through them)
-  const under = { held: 0, run: 0, sniffed: false, off: 0 };
+  const under = { held: 0, run: 0, sniffed: false, off: 0, arrive: -1, stand: -1, revealSeen: '' };
+  let f = 0;
   const r = firstTimer('3-3', 1, who, { cap: 900, portrait, onFrame(sim: RealPlay) {
     piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
     const c = piece!.runs[3];
+    f++;
+    // (the wait at the mark: his first frame on it to its stand, its head over him; and the reveal: in the frame Dot's line is said,
+    //  the closing's body is drawn and inside the view, walking away ahead of him)
+    if (under.arrive < 0 && atNose(c.def, sim.p)) under.arrive = f;
+    if (under.stand < 0 && c.s.phase === 'stand') under.stand = f;
+    if (!under.revealSeen && sim.said.some((q) => q.text === LINES_33.sloth)) {
+      const cam = (sim.e as unknown as { camera: { x: number; viewportWidth: number } }).camera, lead = gaitX(c.def, c.s), rear = rearmost(c);
+      under.revealSeen = has(c) && lead > cam.x && rear < cam.x + cam.viewportWidth ? 'in view' : `not in view (${c.s.phase}, body ${Math.round(rear)}..${Math.round(lead)}, view ${Math.round(cam.x)}..${Math.round(cam.x + cam.viewportWidth)})`;
+    }
     if (under.sniffed) return;
     if (c.s.phase === 'sniff') { under.sniffed = true; under.held = under.run / 30; return; }
     if (c.s.phase === 'stand' && atNose(c.def, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(sim.p.x - CLOSE.mark)); } else under.run = 0;
@@ -191,7 +205,10 @@ test('played: every bot steps when it steps through all four stretches, upright 
     // (the lead's ruling 9:11 PM: he stands under its head the hold, 6 s Normal / 4 s Easy, measured: still at the mark, its head down)
     const hold = (who.setting === 'easy' ? EASY_33 : NORMAL_33).close.hold!;
     assert.ok(p.sniffed && p.held >= hold - 0.05 && p.held <= hold + 0.5, `${name}: under its head, still at the mark, ${p.held.toFixed(2)} s before it sniffed (hold ${hold})`);
-    if (process.env.HOLD_SAY) console.log(`${name}: under its head ${p.held.toFixed(2)} s, ${p.off.toFixed(1)} px from the mark, ${p.r.time} s`);
+    assert.equal(p.revealSeen, 'in view', `${name}: when Dot said "${LINES_33.sloth}" the giant was ${p.revealSeen}`);
+    const wait = (p.stand - p.arrive) / 30;
+    assert.ok(p.arrive > 0 && wait <= WAIT_MAX[portrait ? 'upright' : 'sideways'][who.setting === 'easy' ? 'easy' : 'normal'], `${name}: he waited ${wait.toFixed(1)} s on the mark before it stood over him`);
+    if (process.env.HOLD_SAY) console.log(`${name}: waited ${wait.toFixed(1)} s on the mark; under its head ${p.held.toFixed(2)} s, ${p.off.toFixed(1)} px from the mark; reveal ${p.revealSeen}; ${p.r.time} s`);
   }
 });
 

@@ -57,9 +57,10 @@ export const STRETCH = {
    *  marked time); woken from 5800 (feet on the kid and the child). Logs: reference/qa-reports/DIRECT-33G/logs/rhythm-end-tries.txt */
   rhythm: { from: 6050, to: 8610, far: 30 * STRIDE },
   /** body 2, beat 8: it comes OUT OF THE DARK toward him and goes back into it behind him; the way on is under its belly (the toy's
-   *  UNDER shape: from x - 1500, to x + 400). Its stretch starts 3,300 px past body 1's `to` (PIECES.md 1e rule 1: body 1 walks off
-   *  the way he goes and a runner leaves it behind only slowly; it does not come while body 1 is still about) */
-  under: { x: 13410, far: 15 * STRIDE, from: 11910, to: 13810 },
+   *  UNDER shape: from x - 1500, to x + 400). Its stretch starts 1,100 px past body 1's `to`: body 1's path ends at 9416, a little
+   *  past where it is as he passes its `to`, and the dark closes over it about 2 s after it gets there (PIECES.md 1e rule 1, ENG-33L);
+   *  body 2 comes on the step body 1 is gone (DIRECT-33S2: the old 3,300 px walk, ENG-33J's rule, shrunk 2,200 px; the lead's GO) */
+  under: { x: 11210, far: 15 * STRIDE, from: 9710, to: 11610 },
 } as const;
 /** body 1's path's end, where it sleeps, and where it gets up */
 export const SLEEP_X = STRETCH.follow.x + STRETCH.follow.far;
@@ -68,16 +69,19 @@ export const SLEEP_X = STRETCH.follow.x + STRETCH.follow.far;
  *  MARK, where he waits, one stride past its lead. He holds still under its nose; it sniffs; it walks on over him 12 footfalls (its
  *  hindmost foot past him before the stamp) and the 12th, the stamp, breaks the wall; it walks on into the dark. `from` 700 px behind
  *  the mark (the toy's 616) */
-const C_X = 14364, C_FAR = 3, C_STEPS = 12;
+const C_X = 12164, C_FAR = 3, C_STEPS = 12;
 export const CLOSE = {
-  from: 14000, x: C_X, far: C_FAR * STRIDE, steps: C_STEPS,
+  from: C_X + (C_FAR + 1) * STRIDE - 20, x: C_X, far: C_FAR * STRIDE, steps: C_STEPS,
   /** where its lead stands, and the mark he waits at (gait.ts noseMark: x + far + stride) */
   stand: C_X + C_FAR * STRIDE, mark: C_X + (C_FAR + 1) * STRIDE,
   wallX: C_X + (C_FAR + C_STEPS) * STRIDE, wallW: 56, wallTall: 420,
+  /** footfalls it walks on past the wall before the dark closes over it: he follows it out and it is still walking away ahead of
+   *  him, on screen, when he passes Dot's reveal line (DIRECT-33S2) */
+  out: 18,
 } as const;
 /** the reveal past the broken wall (PIECES.md 1d: the second line is on the card ~8-12 s after the first; 1,600-2,400 px of quiet floor
  *  after the first before the shrine) */
-export const REVEAL = { dot: CLOSE.wallX + CLOSE.wallW + 90, pokey: CLOSE.wallX + CLOSE.wallW + 190 } as const;
+export const REVEAL = { dot: CLOSE.wallX + CLOSE.wallW + 10, pokey: CLOSE.wallX + CLOSE.wallW + 110 } as const;
 export const EXIT_X = REVEAL.dot + 1950;
 export const WIDTH = EXIT_X + 400;
 
@@ -104,7 +108,9 @@ export const NORMAL_33: Numbers33 = {
   follow: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 5, stop: 3.4, kind: 'listen' }, { steps: 2, stop: 1.2, kind: 'sniff' }, { steps: 4, stop: 2, kind: 'listen' }] },
   rhythm: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 4, stop: 3, kind: 'look' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] },
   under: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 4, stop: 3, kind: 'look' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] },
-  close: { ...BASE_N, beats: [{ steps: C_FAR, stop: 0 }] },
+  // (the closing at Easy's flown pace on both settings, 0.9 s a footfall: walking off it stays in view for the slowest follower when Dot
+  //  says the reveal, DIRECT-33S2; Easy is never harder: equal)
+  close: { ...BASE_N, stepS: 0.9, beats: [{ steps: C_FAR, stop: 0 }] },
   flagHearts: false,
 };
 export const EASY_33: Numbers33 = {
@@ -142,7 +148,7 @@ function footsteps(n: Numbers33): DirectLayout {
   /** body 3: the closing, nose to nose, out of the dark from behind him */
   const body3: Giant = {
     beat: BEAT_33, x: CLOSE.x, floor: FLOOR, dir: 1, stride: STRIDE, far: CLOSE.far, firmEvery: 2, from: CLOSE.from, to: CLOSE.wallX, normal: NORMAL_33.close, easy: EASY_33.close,
-    closing: { sniff: 1.6, steps: CLOSE.steps, out: 6, wall: { x0: CLOSE.wallX, x1: CLOSE.wallX + CLOSE.wallW, top: FLOOR - CLOSE.wallTall }, nose: true },
+    closing: { sniff: 1.6, steps: CLOSE.steps, out: CLOSE.out, wall: { x0: CLOSE.wallX, x1: CLOSE.wallX + CLOSE.wallW, top: FLOOR - CLOSE.wallTall }, nose: true },
     fromDark: true, intoDark: true,
   };
   const beats: Beat[] = [
@@ -211,18 +217,18 @@ function footsteps(n: Numbers33): DirectLayout {
       petals: [{ x: 6900, floor: FLOOR, n: 1 }, { x: 7400, floor: FLOOR, n: 1 }, { x: 8300, floor: FLOOR, n: 1 }, { x: 9000, floor: FLOOR, n: 2 }],
     },
     {
-      name: '8 under its belly', x0: 9600, x1: 13900,
+      name: '8 under its belly', x0: 9600, x1: 11700,
       // (the way changes, so a second body: body 1 walks off ahead into the dark and is gone; body 2 comes out of the dark toward him
-      //  only then (ENG-33J: one body about at a time). The walk between is body 1 going away, 3,300 px, the piece's own need)
-      floors: [{ x0: 9600, x1: 13900, y: FLOOR }],
+      //  only then (ENG-33J: one body about at a time). It goes about 2 s after its path's end, 9416 (ENG-33L))
+      floors: [{ x0: 9600, x1: 11700, y: FLOOR }],
       giants: [body2],
       // (a thread every 400 px over its walk toward him: one is in the upright view at each of its stops)
-      threads: [12010, 12410, 12810, 13210, 13610].map((x, i) => thread(x, i)),
-      flags: [{ x: 10000, floor: FLOOR }, { x: 12100, floor: FLOOR }],
-      petals: [{ x: 10200, floor: FLOOR, n: 1 }, { x: 10500, floor: FLOOR, n: 2 }, { x: 11100, floor: FLOOR, n: 2 }, { x: 12500, floor: FLOOR, n: 1 }, { x: 13400, floor: FLOOR, n: 1 }],
+      threads: [9810, 10210, 10610, 11010, 11410].map((x, i) => thread(x, i)),
+      flags: [{ x: 10000, floor: FLOOR }],
+      petals: [{ x: 10200, floor: FLOOR, n: 1 }, { x: 10500, floor: FLOOR, n: 2 }, { x: 10900, floor: FLOOR, n: 1 }, { x: 11300, floor: FLOOR, n: 1 }],
     },
     {
-      name: '9 the circle closes', x0: 13900, x1: WIDTH,
+      name: '9 the circle closes', x0: 11700, x1: WIDTH,
       // (the packed mud wall stands ahead; Dot explains it as he comes to the closing, before the giant comes. He waits at the mark (a ring
       //  of pebbles between two of its old prints); it comes out of the dark from behind him and stands with its head over him; the long
       //  hold; the threads round them wake while he holds still; it sniffs, walks on over him and its last stamp breaks the wall; he
@@ -233,11 +239,11 @@ function footsteps(n: Numbers33): DirectLayout {
         { x: REVEAL.dot, text: LINES_33.sloth, story: 'Dot' },
         { x: REVEAL.pokey, text: LINES_33.family, story: 'Pokey' },
       ],
-      floors: [{ x0: 13900, x1: WIDTH, y: FLOOR }],
+      floors: [{ x0: 11700, x1: WIDTH, y: FLOOR }],
       giants: [body3],
       // (the flag before the closing, and the last one past the wall: only reached once the stamp has broken it)
-      flags: [{ x: 13950, floor: FLOOR }, { x: REVEAL.dot + 30, floor: FLOOR }],
-      petals: [{ x: 14150, floor: FLOOR, n: 1 }, { x: REVEAL.pokey + 500, floor: FLOOR, n: 2 }, { x: REVEAL.pokey + 1100, floor: FLOOR, n: 1 }, { x: EXIT_X - 300, floor: FLOOR, n: 1 }],
+      flags: [{ x: 11750, floor: FLOOR }, { x: REVEAL.dot + 30, floor: FLOOR }],
+      petals: [{ x: 11950, floor: FLOOR, n: 1 }, { x: REVEAL.pokey + 500, floor: FLOOR, n: 2 }, { x: REVEAL.pokey + 1100, floor: FLOOR, n: 1 }, { x: EXIT_X - 300, floor: FLOOR, n: 1 }],
       threads: [CLOSE.mark - 450, CLOSE.mark, CLOSE.mark + 450].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: CLOSE.mark, y: FLOOR - 520, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
