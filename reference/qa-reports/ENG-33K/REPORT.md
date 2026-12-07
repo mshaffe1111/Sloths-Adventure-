@@ -5,6 +5,21 @@ Engine builder ENG-33K. Start 9:25 PM ET Sun 12-06 (TZ date). Head: `t-eng-33k` 
 The pushed branch then merges origin/t-eng-33i `d397d24e` (three docs-only commits after cb9795b77: `git diff cb9795b77 d397d24e --
 src tools package.json` is empty, CHECKED), so the code the proof ran on (3eaf0058) is the code of the branch's head.
 
+## MORNING JOB, 7:08 AM ET Mon 12-07: ENG-33L's closing-dark test onto t-eng-33k (test only)
+All CHECKED by me, two clean worktrees of `6179388a` (4197b812 + the test, applied with `git am` from
+origin/t-eng-33j `reference/qa-reports/ENG-33L/closing-dark-test.patch.txt`; it adds one test to src/game/gaitDark.test.ts, nothing else).
+| Item | Result | Log (`logs/morning-closing-dark/`) |
+|---|---|---|
+| gaitDark.test.ts whole, no plant | tests 25, pass 25, fail 0 | gaitDark-green.txt |
+| The plant ENG-33L names (plant 6: gait.ts `advance`, the closing's dark line taken out), same file | tests 25, pass 24, fail 1: the new test `a CLOSING that goes into the dark, kept in view the whole way` is the one red. Its count matches ENG-33L's | gaitDark-plant6.txt |
+| gaitBots.test.ts whole | tests 11, pass 11, fail 0 | gaitBots.txt |
+| tsc | EXIT 0 | tsc.txt |
+| `node tools/timecheck.mjs` on the pushed head | PASS, exit 0 (before this report was committed: 96 commits, 90 stamps; with it: 97 commits, 93 stamps) | run in the main tree after a full-history fetch |
+The time check's red on 0c841e96 (ENG-33I/REPORT.md line 3, "10:25 PM" typed at 9:56 PM): I did NOT hand-edit that line. ENG-33I
+had already corrected it in its own last commit, 357d9912 ("stopped at 10:17 PM for the 10:25 PM hard stop"), which was not on
+this branch. I merged origin/t-eng-33i 357d9912 (docs only since d397d24e: `git diff d397d24e 357d9912 -- src tools package.json`
+is empty), so the proof above, run on 6179388a, is on the head's code. The check itself is untouched.
+
 ## ADDENDUM, 10:16 PM ET: the ENG-33J builder's patch, and the head is now `0c841e96`'s code
 **A correction first.** I told the lead that 33J's patch never arrived. It had: it was in my message queue from 9:36 PM ET and I did
 not read the queue until 10:02 PM, after my final message. My miss. I then compared it (the lead's rule: five minutes, take what
