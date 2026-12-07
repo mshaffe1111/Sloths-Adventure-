@@ -1,0 +1,23 @@
+ENG-33F: the time models read a giant's pace. Written by the lead 7:13 PM ET Sun 12-06. Same session as ENG-33C/D/E (Fable 5.2 high).
+WHY: DIRECT-33G's 3-3 (t-direct-33g 5cf682a3d) is long in the real game (castBots: every tier 161-335 s; a rusher is stamped back to
+the last print), but the two time MODELS walk its floor and ignore the giant: stageQuality.test.ts:39 "3-3@null: typical 99 s"
+(needs 125) and rollGuard.test.ts:42 "?layout=0: 65 s for a quick player (needs 120)". Scoping 3-3 out of those checks would loosen
+a check (RULES: never). Padding the level to fool the model would be a rule-around. The fault is the models': a stretch behind a
+walking giant cannot be crossed faster than the giant walks it (its script: strides, stops, rests), so that time is a FLOOR there.
+BASE: c758ecb8e (t-eng-33e's frozen code head). BRANCH: t-eng-33f (new). Never force-push.
+THE JOB: stageTime.ts modelStage (every ModelParams) and tools/inspect/eraRoll.ts's quick route (variantRoute / guardRoll) take, over
+each gait stretch a stage lays, max(their own time there, the giant's own time over that stretch from its script, gait.ts). One
+definition both read (no copy), any giant, no stage id (generalitycheck). Read the gait script, file:line, before writing.
+THE BAR:
+1. RED first on the base: a stage that lays a giant (the toy row lent a slot, or 3-3 from origin/t-direct-33g merged in a SCRATCH
+   worktree, never pushed) reads under the floor on the base; after: the model's typical and fast times for 3-3 both clear the floors,
+   and land near the bots' fastest tier (say both numbers; the model must not claim more than the bots measure).
+2. EVERY OTHER STAGE'S MODEL TIME UNCHANGED: modelStage typical/fast for all stages x stageQuality's 3 variants, and guardRoll's quick
+   for every rollGuard roll, dumped on the base and the head: byte-identical (cmp, sha256). No shipped stage lays a giant.
+3. lock vs 34c13cfa0: 102/102 unchanged (the models build nothing). tsc. generalitycheck. The whole test file of every file you change
+   and its importers (stageQuality.test, rollGuard.test, the stageTime and eraRoll tests).
+4. Plants: the floor taken out (red), the floor read on the wrong stretch (red).
+TIMES: code pushed by 8:15 PM ET; local proof by 8:45; GitHub's full set then; hard stop 9:30 PM. Report:
+reference/qa-reports/ENG-33F/REPORT.md, one page, CHECKED/REPORTED on every line, start/end from TZ=America/New_York date, cost.
+After its run: DIRECT-33G merges t-eng-33f (which holds t-eng-33e) before its last push. Keep waiting on run 47718974254 meanwhile and
+send its FINAL as promised.
