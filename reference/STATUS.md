@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 2:34 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 2:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -30,7 +30,7 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - 0.10.7 as frozen (7618745fe, run 47860755712 green 29/29) does NOT ship. After ENG-33Q: re-freeze 4 (merge t-eng-33q --no-ff), the
   full candidate run, the lead plays it as a new player and by the rule both ways, Matt's link rebuilt, Matt plays, "push".
 
-## Lanes (2:01 PM): ENG-33Q working; REL-33 on hold; nothing else running
+## Lanes (2:54 PM): REL-33 re-freeze 4; ENG-33Q finishing its unit suite, then stops
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
   1:36 PM CHECKPOINT 1 pushed 2e569ce4a (early). THE SIGN: a snowflake in a ring over Pokey while it stops (grows in on the
@@ -49,7 +49,13 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
   (the ledge, before any put-back); Normal upright cleared 2:59, 27/27 petals. The holder who never stops (naive33, 120 s): still put
   back every 2.0 s (55), by design (the rule is the game); Dot shows the rule on the ledge and again on his put-backs; 0 page errors.
   2:30 PM: ENG-33Q running the whole src unit suite (its log); no push since 115442d61.
-- REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
+  2:53 PM FINAL pushed 29b63409f (REPORT.md). REPORTED: lock 101/102, 3-3 only (gaits, proto.hints); realPlay's camera only on
+  3-3 (1 of 102 stages has a giant); sayspage 3-3 four settings PASS incl. every must; drawcheck PASS 48/48; gait files 151/151;
+  gaitLearn 224/224; tierBots 9/9; tsc; generalitycheck. The whole unit suite still running (2,828 ok, 0 fail so far).
+  2:54 PM CHECKED by the lead: since 2e569ce4a only gaitKeep.test.ts + the report changed (game code = what I rehearsed);
+  gaitKeep + gaitBots 20/20 on 29b63409f. ACCEPTED. 33Q finishes the unit suite, reports, stops.
+  2:54 PM REL-33 told: RE-FREEZE 4, merge 29b63409f --no-ff, its checks, the freeze push without [skip ci], the full run.
+- REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): 2:54 PM RE-FREEZE 4 started (merge t-eng-33q 29b63409f; checks; full run).
 - ENG-34A-2: DONE, archived 2:01 PM ($20.99). Final report t-eng-34a b4a3ae168 (REPORTED: on c25492ded the lock 102/102, inspect
   349/350 + 1 todo, 154/154 src importers; padRide 27/27 CHECKED by the lead 1:04 PM). 3-4's pieces; waits for 3-4's merge.
 - ENG-THUMB-2: STOPPED 1:05 PM and archived 1:05 PM ($22.24, ~2.0 h). Final push t-eng-thumb 0f87fe6ca (CHECKED ls-remote; code head
