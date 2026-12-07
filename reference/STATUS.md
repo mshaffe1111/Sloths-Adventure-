@@ -113,6 +113,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   laid by data (the closing's front feet land at its head) -> ENG-33I (brief eng-33i.txt, after 33H: a closing from behind him, its head
   over him in the hold, it walks on over him, feet never on him, last stamp breaks the wall). 33G lays the closing behind the rump now and
   switches when 33I lands.
+  7:48 PM: 33G STOPPED on body 1's end, as told (CHECKED by it in a played debug run): a body past its last stretch stays drawn
+  standing for good, and a WAITING body is drawn from the level's start; no data removes either. -> ENG-33J "a giant comes out of the
+  dark and goes back into it" (brief eng-33j.txt), given to the SPLIT31 session (idle on CI; lanes stay 3): base 32bbd5a74, branch
+  t-eng-33j; plan 8:15, code 9:00, proof 9:45, hard stop 10:30 PM. 33G lays the FALLBACK now: body 1's rhythm stretch `sleeps` (he
+  passes a sleeping giant, never a standing one), body 3 +1,070 px; push + FINAL by its 9:50 PM hard stop; the switch to 33J/33I is a
+  later data job. Engine queue: 33H (bubble) -> 33I (nose to nose) on the 33C-F session; 33J on the SPLIT31 session.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
