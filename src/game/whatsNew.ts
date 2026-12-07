@@ -20,6 +20,18 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.7',
+    date: '2026-12-07',
+    title: 'Something huge in the dark',
+    items: [
+      'New stage: Footprints in a Circle. Something huge is walking in the dark.',
+      'I follow its footprints. When it walks, I walk. When it stops to listen, I hold still.',
+      'If it hears me, it stamps, and I land back on an old footprint. No hearts lost.',
+      'Little cave frogs hop along in its footprints and freeze when it stops.',
+      'Its last big stamp breaks the mud wall, and the way out opens.',
+    ],
+  },
+  {
     version: '0.10.6',
     date: '2026-12-05',
     title: 'Down into the dark',
