@@ -70,7 +70,8 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   stagePlan row only. SPLIT31 run 2 (47715722105) queued since 6:21 PM behind the other runs. Next check-in ~7:14 PM.
   7:10 PM check: ENG-33E local proof ACCEPTED (t-eng-33e code c758ecb8e: lock 102/102 x2, drawcheck alone both ways PASS, 316 tests
   0 fail, REPORTED by it; the lead looked at the upright follow stills f1/f3 and grepped: host.frame only at gaitPiece.ts:279, camFrame
-  only engine.ts:793, so the camera's new holds touch only giant levels; the 1-1/3-2 trace dropped). Trades logged: Pokey ~53 px while
+  only engine.ts:793, so the camera's new holds touch only giant levels; and its 1-1/3-2 trace, 60 s each upright and sideways by the bot, 7204
+  frames byte-identical base vs head, REPORTED, log e-camera-trace.txt). Trades logged: Pokey ~53 px while
   following; its head never seen from behind. 33G pushed 2658abd94: five lines verbatim + the blurb; line 3 (after 3 misses) has no
   piece -> engine follow-up. RULING 7:10 PM: 33G merges t-eng-33e NOW (not after its run) and switches to one body + lying rest, then
   bots, list, lock, drawcheck, reshoot. 33E meanwhile shoots 3-3's real level upright (floor place while following; the toy's floor sat
