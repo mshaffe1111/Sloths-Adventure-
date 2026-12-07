@@ -25,8 +25,7 @@ cost: see the end. CHECKED = I ran it and the line is copied from the named log 
   3. The affected list (111 files, `logs/affected-files.txt`; DIRECT-33G's exact 66 are not written anywhere, so this is every test
      file naming 3-3, the direct levels or the giant's pieces): NOT RUN (stopped when the engine head moved).
      `npx tsx --test --test-concurrency=2 $(cat reference/qa-reports/DIRECT-33S/logs/affected-files.txt)`.
-  4. Stills: whatever the stills section below says was not shot: `node tools/inspect/_follow33s.mjs <outDir> normal|easy <port> upright|sideways`.
-  5. The lead plays it to the exit.
+  4. The lead plays it to the exit; the corridor proposal below needs a GO or a no.
 - **One data change I propose, NOT made (the lead's rule: say so first):** with ENG-33L a body walking off his way is gone ~2 s after
   its path's end, whatever he does (PIECES.md 1e rule 1, new). The 3,300 px corridor before body 2 (8,610 -> 11,910) was ENG-33J's
   old rule and is no longer needed: body 2's `from` could come to ~9,700 (x ~11,200) and the level ~2,200 px shorter. Every tier is
@@ -62,15 +61,23 @@ same form as its rhythm line (the rescue carries the plant past body 2 before it
 | Lock vs 34c13cfa0's record (3264 builds) | CHECKED on 0fc73eaa7 + my data: "lock: 101/102 stages unchanged", only 3-3 moved | lock-base-record.txt, lock-check-head.txt |
 | Drawcheck 3-3 alone, both ways (on 0fc73eaa7; NOT rerun on the head) | CHECKED: "played 2 of 2 asked", ✓ port ✓ land, PASS (61 s) | drawcheck-3-3.txt |
 | sayspage 3-3, every setting (on cb9795b77 + my data: the game code of the head; 33K changed only the bots) | CHECKED, EXIT 0: he walked to the end on all four (Normal Tips, Normal Skip tips, Easy Help, Easy Skip tips): stood on the mark, the wall broke. Dot's "Pokey... it's a sloth..." ON THE CARD at once; Pokey's "Standing still runs in the family." 6.8 s after (Tips/Help) and 10.8 s after (Skip tips). Before the tool fix (0fc73eaa7) it never reached the end (reported 9:35 PM) | sayspage-3-3.txt |
-| Stills, every beat, 390x844 and 844x390, both settings | see below | stills/, shoot-*.txt |
+| Stills, every beat, 390x844 and 844x390, both settings, from the real game on the merged head | CHECKED: 76 stills (19 beats x 2 shapes x 2 settings), no shot timed out, looked at by me (7, 7b, 7c, 8a, 8b, 9b both shapes, 9e, 9f, 9g). Shot by an in-page follower that moves only while the giant ahead walks, stands and lets a body walking into the dark go, and waits at the mark until the wall breaks (`follow33s.mjs.txt`). Earlier rounds' mis-timed stills were deleted, not kept | stills/, shoot-{normal,easy}-{upright,sideways}.txt |
 
 ## Rough spots, plainly
+0. The reveal: when Dot says "Pokey... it's a sloth. A really, really big sloth." the giant has already walked on into the dark and is
+   NOT on screen upright (9f, 9g). Sideways (9e) it is still walking off as he passes the wall. It reads as said to an empty path.
+   A level-side fix would move the reveal nearer the wall or slow the walk off; both change data and need the lead's GO.
+0b. With ENG-33L the dark closes over body 1 in the open middle of a sideways screen (7b): the body fades where nothing looks dark.
 1. The giant, its prints, the mark, the wall and the rubble are the CODE-DRAWN stand-ins.
 2. Upright, body 2's first stops show its prints and a thread but not its body (~680 px ahead): the piece's view for a body walking
    toward him (PIECES 1c), not the level's.
 3. The closing's walk-in from behind him takes ~15 s of footfalls before it stands (the piece sets off out of view, 16 strides back
    sideways). It reads as the moment, but it is long; and he must find the mark (a pale ring) himself: Dot's wall line is said before it.
 4. The 3,300 px walk before body 2 (proposal above). Child Normal is slow (median 340 s), no miss.
+
+## Hours and cost
+Start 9:08 PM ET; this report 10:06 PM ET (`date`): about 58 min, inside the 2 h budget. get_session returns no cost field for
+this session: not known.
 
 ## Learned
 - A follower that does what the level TEACHES (walk while it walks) is a test the bots are not: it found ENG-33L's fault in one run.
