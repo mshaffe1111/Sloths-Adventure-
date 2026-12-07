@@ -1,10 +1,10 @@
 # ENG-SPLIT31: a slow seed list's check runs in parts, no seed-list job over 40 min
 
-**EXACT NEXT STEP (written 8:48 PM ET, Sun 12-06):** read the end of candidate run 47723775933 on head 6c49f80b1: its nine `rolled` jobs
-and every job but the seed lists are green (below); its seven seed-list jobs, unchanged code since the proven run 47715722105, were
-still running or waiting for a runner when this was written. All green: both jobs are done and the release session takes
-t-eng-split31 in (the lead: no PR from this lane). A seed-list job red: it is not from the rolled change (no line of seedlist.ts,
-registrycheck.ts or the seedlists job differs from 50d22751b); read its log first.
+**EXACT NEXT STEP (written 8:50 PM ET, Sun 12-06):** the lead reads the end of candidate run 47723775933 (head 6c49f80b1) himself (his word,
+8:50 PM): its nine `rolled` jobs and every job but the seed lists were green at 8:47 PM (below); its seven seed-list jobs, the same code
+as the proven run 47715722105, were still running or waiting for a runner, and I did NOT see them end. All green: both jobs are done
+and the release session takes t-eng-split31 in (no PR from this lane). A seed-list job red: it is not from the rolled change (no line
+of seedlist.ts, registrycheck.ts or the seedlists job differs from 50d22751b); read its log first. This session stopped here.
 Every claim is CHECKED (by ENG-SPLIT31, how) or REPORTED. Base: main 2c2a49d65. Branch: t-eng-split31. No game file touched, no
 list re-recorded, nothing a seed must pass changed.
 
@@ -87,7 +87,7 @@ big test step was 20.3 / 30.8 min, and ONE file, `libstage.test.ts`, was 19.7 / 
   18 min; it is not a fail and not a pass (it imports nothing I changed). Run 1's `rolled` job ran it on GitHub: green.
 - I did not open a pull request: the lead's word (5:52 PM), the release session takes the branch in.
 - `rolled` took 45.6 min on run 2 (30.5 on run 1) against its 60-min cap: now split (ENG-SPLITROLLED above).
-- The six `test` shards ran 18.8-38.1 min on the three runs and have NO time cap (deploy.yml and candidate.yml): the slowest wait of a
+- The six `test` shards ran 17.3-38.1 min on the three runs and have NO time cap (deploy.yml and candidate.yml): the slowest wait of a
   run is now a test shard, and a hung one would run to GitHub's 6 hours.
 - Runners: the last run waited about an hour for runners with other lanes' runs (29 jobs a run now, was 20). The split shortens
   each job, not the queue; fewer, larger rolled shards (`ROLLED_SHARD_MINUTES`) is one number if the queue matters more.
