@@ -4,7 +4,30 @@ Branch t-eng-34b, base 06e936dac. Checkpoint 1 (bbe7ee211) was the first builder
 ENG-34A's phrase API (50b25b735), the hum rewired onto it, the bots' KEEP THE BEAT, the pictures and the bar. Head: see the last commit
 (this report is in it). NEXT STEP if I stop: nothing open in the brief; the lead's calls are under "For the lead".
 
-## What changed (this session)
+## Round 2 (after the lead's 11:16/11:18 AM messages, which reached me at 12:14 PM): the merge of 34A's accepted head and the skip ruling
+- **Merge 0855d93a1** (34A's 8a215f1a2 + its BAR_SKILL), on head 6163e4bb. Conflicts: lay.ts (34A's lines taken, my hum line kept in the
+  tempo comment) and firsttimer.ts (both skill blocks kept, side by side). **My stand-in ledges row is DELETED** (its import, Beat row,
+  list, push and ledgeFaults call): there is one `ledges` row, 34A's, checked by layBar. lay.ts keeps one change of mine over 34A's:
+  checkThreads is handed `{ ledges, tempo }`. The toy lays with its setting (threadFixtureStage.ts buildThreadFixtureStage; hum.test).
+- **A SKIPPED KNOT IS A NOTE** (the lead's ruling): thread.ts `HumHow` gains 'skip'; HumNote's comment says the choice: `t` is the
+  moment he left it behind (the start of the step he caught the climb above it in), `due` its beat nearest that, `off` = t - due as for any
+  note; the verdict is SOFT whatever the timing. pieces/threadPiece.ts: at a grab, each knot at or under his paws is played as a skip (after
+  the grab). So a phrase always completes once its last note is behind him, the tally is told, never clean, no gold.
+- Test (hum.test 'a SKIPPED knot'): caught in the air with his paws between the lowest knot and the next: `hum skip (normal): grab true,
+  skip1 soft, knot2 soft, knot3 soft; told 1/4` (Easy the same); exactly one skip, timed at the catch; told once, not clean, no gold.
+  PLANT (the piece's play() drops skips): `PLANT (no skip): grab, knot2, knot3; told 0`.
+- **Round 2's checks** (CHECKED, clean worktree on 6163e4bb; logs/round2/): tsc clean; generalitycheck PASS (26 literals, 26 known);
+  hum.test `pass 11 fail 0` (the bot proof unchanged: `KEEP THE BEAT: 160/160 ... worst 73.1 ms`, the same plants); thread 18/18; phrase
+  10/10; barRows 7/7; barBots 3/3; every importer of firsttimer.ts, lay.ts, thread/threadPiece/toy/phrase, plus barRows: **51 files,
+  `pass 596 fail 1`**; the lock vs base 06e936dac: `lock: 102/102 stages unchanged`, EXIT 0. drawcheck and the stills were not re-run (no
+  drawing changed in round 2; the stills are of 99b5e4dd).
+- **The 1 fail is INHERITED from 34A's 0855d93a1, not mine:** tools/inspect/padRide.test.ts #24 `planted: with waitRise off, 2-2 costs the
+  child on Normal more lives...`: `on child normal seed 1: shrine, rescues 0, lives 6; off ... lives 6` (the plant no longer bites). Run
+  alone: on 0855d93a1 by itself `# fail 1` (same numbers); on 8a215f1a2 `# pass 1`; on my round-1 head (before the merge) the whole file
+  was 27/27. So 0855d93a1 (BAR_SKILL; likely `inStep` in the pad read, since the plant turns waitRise off) made the waitRise plant
+  stop biting on 2-2. 34A's to fix; I did not touch it.
+
+## What changed (round 1)
 - **Merge** 50b25b735 (ENG-34A checkpoint 1: phrase.ts StageBar on PieceHost.bar, GeneratedStage.ledges), clean, nothing newer.
 - **The hum's phrases ARE 34A's listening ledges.** thread.ts: `HumPhrase` deleted; `note.phrase` names a ledge id; checkThreads takes
   `{ ledges, tempo }` and names a missing ledge. pieces/threadPiece.ts `stepHum`: a try is the ledge's `PhraseRead.run` (host.bar): a new
