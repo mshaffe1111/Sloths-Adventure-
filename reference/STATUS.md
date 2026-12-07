@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -119,6 +119,9 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     12:27 group A 2/4 (REPORTED, a634a5ff1, report + probes): cageBot:56 = kind C too: base reaches the cage at 38.4 s of a 45 s cap; the
     head at 45.8 s (the re-fit's readHold draw at 16.13 s re-draws the child's own rhythm after it); freed with no harm on a 90 s probe.
     Accepted 12:27 PM: kind C, follow-on.
+    12:29 PM CHECK-IN. OPENED ENG-34A-2's d37517744 (+ report 824eb55aa): splashToLedge, called after both soft-water splashes, returns at
+    once when bar is null (every shipped stage) or no phrase plays; the camera cuts; putBack + respawnPieces. barRows.test.ts 8/8 on
+    824eb55aa (CHECKED). 0.10.7 still waits on Matt's "push".
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
