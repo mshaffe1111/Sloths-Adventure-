@@ -67,12 +67,14 @@ const FOLLOW_SHOTS = [
   { id: 'f3-follow-shadow-on-next-print', behind: 95, run: 0, when: 's.phase === "walk" && s.foot % 2 === 1 && s.t > 0.45 && (piece.landing(piece.runs[0])?.left ?? 9) < 0.3' },
 ];
 /** the dark row's shots (ENG-33J: three bodies of one creature, run 0 the one he follows, 1 the one that comes back, 2 the closing).
- *  Pinned past the first one's stretch he lets it walk off: walking away, its rump at the view's edge, then gone (its prints alone);
+ *  He follows the first to the end of its stretch and there lets it walk off: walking away, its rump at the view's edge, then gone
+ *  (its prints alone);
  *  pinned on the second's stretch it walks in from past the view's edge; pinned by the wall the third comes for the closing */
 const VIEW = 'window.__engine().camera.x + window.__engine().camera.viewportWidth';
 const DARK_SHOTS = [
   { id: 'd1-following', pin: 1230, run: 0, when: 's.phase === "walk" && s.feet >= 2 && s.t > 0.38' },
-  { id: 'd2-it-walks-off', pin: 2470, run: 0, when: 's.phase === "home" && Math.min(...piece.runs[0].feet) > 2470 + 170 && s.t > 0.38' },
+  // (he follows it, a pace behind its hindmost foot, to the end of its stretch: there it walks on; then he stands and lets it go)
+  { id: 'd2-it-walks-off', behind: 95, run: 0, when: 's.phase === "home" && s.t > 0.38' },
   { id: 'd3-into-the-dark', pin: 2470, run: 0, when: `s.phase === "home" && Math.min(...piece.runs[0].feet) > ${VIEW} - 150 && s.t > 0.38` },
   { id: 'd4-gone', pin: 2470, run: 0, when: 's.phase === "gone" && (window.__goneAt ??= window.__engine().gameTime) + 0.6 < window.__engine().gameTime' },
   { id: 'd5-nothing-ahead-yet', pin: 5600, run: 1, when: 's.phase === "wait" && (window.__waitAt ??= window.__engine().gameTime) + 1.2 < window.__engine().gameTime' },
