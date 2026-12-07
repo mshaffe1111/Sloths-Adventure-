@@ -1,5 +1,6 @@
 ENG-33N: a stage's last story line is never lost at the exit (lead, Mon 12-07, written 8:53 AM)
-Owner: ENG-33K's session (engine, Fable 5.2 high). NEW branch t-eng-33n from origin/t-eng-33k 89f81a1e3. t-eng-33k stays frozen.
+Owner: ENG-33K's session (engine, Fable 5.2 high). Branch: t-eng-33k on top of 89f81a1e3 (its one push branch; corrected 8:54 AM: 0.10.7 merges
+ t-direct-33s 289a5417c by hash, so t-eng-33k moving touches nothing in it).
 
 WHY (REPORTED by DIRECT-33S2, 289a5417c, its REPORT.md "Pokey's card" table): 3-3's reveal lines are positional story hints (level33.ts
 :239-240: Dot's at REVEAL.dot, Pokey's at REVEAL.pokey); Pokey's is queued behind Dot's card and its calm gap. A fast player reaches
