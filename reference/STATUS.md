@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 1:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (morning: 2026-12-07-morning.md; earlier days beside it).
@@ -34,8 +34,8 @@ Today's full log to 12:59 PM: `reference/archive/status/2026-12-07-midday.md` (m
 - ENG-33Q session_01FhBbYNVtcf4xLAgeN3qyqy (Opus high, tags engine), base release-0.10.7 ad36ad591, branch t-eng-33q [skip ci].
   CHECKPOINT 1 (plan + before/after stills of the cue) by 2:15 PM; push 4:30 PM; hard stop 5:15 PM. Started 12:59 PM.
 - REL-33 session_01FhBbYNsnVYeNjsit3kqNV4 (Opus xhigh): told 12:59 PM: on hold, no pushes, no PR; waits for re-freeze 4.
-- ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD: fixing BAR_SKILL.inStep's reach (padRide.test #24, waitRise's plant on 2-2): inStep
-  only for Pad.bar pads; padRide whole green; the lock. Push by 4:00 PM; stop 5:00. (3-4's pieces; not in 0.10.7.)
+- ENG-34A-2 session_01FhBbYMbJGg96fMW6QeE9bD: inStep's reach FIXED c25492ded (bar pads only); 1:04 PM CHECKED by the lead: padRide.test
+  27/27 on it. ACCEPTED. Running inspect + lock + importers; report by 4:00 PM; stop 5:00. (3-4's pieces; not in 0.10.7.)
 - ENG-THUMB-2 session_01FhBbYMng8eDF3JBVQF65Jr: told 12:59 PM to STOP after its re-run on 1945cc193 (usage goes to 3-3): one report
   to t-eng-thumb naming green, red and the follow-on work (groups B/C, snapGo:6120), by 2:00 PM. NOT mergeable until a follow-on job.
 - ENG-34B-2: DONE and stopped 12:51 PM (8d8937ce).
