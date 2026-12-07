@@ -106,6 +106,13 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   but NEVER shown in the bubble on the page; a wayside aside covers the top at beat 7's look-back upright. -> ENG-33H (engine session,
   brief eng-33h.txt, base 32bbd5a74, branch t-eng-33h): cause by 8:05 PM, code 8:40, proof 9:10, hard stop 10:00 PM. SPLITROLLED code
   pushed 7:38 (6c49f80b1, run 47723775933; rolled in 9 shards, cap 60 -> 30, REPORTED). Runs waiting: 33E, 33F, SPLITROLLED, 33G x2.
+  7:46 PM: 33G read its queue (its miss: unread since 5:58) and sent its body plan: 3 bodies (1: follow + lying rest + rhythm, dir +1;
+  2: under, dir -1; 3: the closing, dir +1), >= 2,050 px between bodies (sideways view ~1,970), a ~3,000 px corridor for the change of
+  way. RULING: approved, but he never walks past/under a giant standing in the open (body 1 must end out of his way and view: his route
+  climbs over it, the board's "over its head"; else STOP and name "a giant walks on into the dark and is gone"). "Nose to nose" cannot be
+  laid by data (the closing's front feet land at its head) -> ENG-33I (brief eng-33i.txt, after 33H: a closing from behind him, its head
+  over him in the hold, it walks on over him, feet never on him, last stamp breaks the wall). 33G lays the closing behind the rump now and
+  switches when 33I lands.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
