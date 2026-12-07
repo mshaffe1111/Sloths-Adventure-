@@ -1,11 +1,11 @@
 # REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle"): GREEN on the frozen head
 
-**NEXT STEP (10:56 AM ET Mon 12-07, from `date`):** the lead plays the built page to the exit and rebuilds and publishes Matt's test link
-from 06e936dac. The dist I built is in my container only. The lead also rules on drawcheck's time (23.9 of its 30-min cap, below) before
-the PR. Then Matt's word "push", and the lead opens the PR from `release-0.10.7`. Its tip holds report-only commits after the freeze:
-`git diff 06e936dac <tip>` outside `reference/qa-reports/REL-33` is empty (CHECKED).
+**NEXT STEP (10:59 AM ET Mon 12-07, from `date`):** RE-FREEZE 3, for the lead's drawcheck ruling. The only change since 06e936dac:
+gates.yml drawcheck `timeout-minutes: 30` -> 45, plus its header comment with today's times. The full candidate run on the new head is
+what the PR waits on (`refreeze2/`, below). No game byte changes, so the local checks on 06e936dac stand (sayspage, builds, store, test
+link, stills, lock). Then the lead plays the built page, publishes the test link, and waits for Matt's "push".
 
-**Frozen head: `06e936dac3bd7f12ff45756a4d424981346e78f0`.** Candidate run **47846639307: success**: head_sha = the frozen head, all 29 jobs
+**Freeze 2: `06e936dac3bd7f12ff45756a4d424981346e78f0`.** Candidate run **47846639307: success**: head_sha = the frozen head, all 29 jobs
 success (`ci-47846639307/summary.txt`, every job's log beside it). Cut from main 2c2a49d65 (PR #82, 0.10.6). Brief:
 `reference/handoffs/briefs-1207/rel-33.txt`.
 

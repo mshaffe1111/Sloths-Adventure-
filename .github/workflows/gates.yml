@@ -3,7 +3,8 @@ name: Gates (art, known lists, clip, draw)
 # The gates that are not unit tests (reference/methods/gates.md, LAWS.md law 5). deploy.yml calls this before it publishes, so a
 # failing gate blocks the live site. The unit tests (playerText.test.ts among them) run in deploy.yml's own test shards.
 #   gates      artcheck (1 s) + build and chunkcheck (about 30 s) + knowncheck (1 s) + roadmapcheck (1 s) + clipcheck (about 3 min): about 4.5 min with setup (measured 2026-11-01)
-#   drawcheck  its own runner, side by side: about 6.5 min with setup (measured 2026-11-01)
+#   drawcheck  its own runner, side by side: about 6.5 min with setup (measured 2026-11-01); 16.9 and 23.9 min on the same code on
+#              2026-12-07 (candidate runs 47835689309, 47846639307); 23.9 is 80% of the old 30-min cap, so the cap is 45 (REL-33, the lead)
 #   rolledplan + rolled   the engine tools' tests, the tip walk, the registry, the tier bots and the stage-start build time (buildcheck:
 #              p95 <= 150 ms at CPU x4), split over parallel jobs by measured minutes (ENG-SPLITROLLED 12-06: tools/engine/rolledplan.ts)
 #   seedplan + seedlists   the rolled stages' proven-seed lists (seedlist --check: every listed seed clean on both settings, its replay
@@ -93,7 +94,7 @@ jobs:
 
   drawcheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
