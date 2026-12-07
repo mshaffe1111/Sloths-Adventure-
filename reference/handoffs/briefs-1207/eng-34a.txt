@@ -1,0 +1,24 @@
+ENG-34A THE BEAT IN A DIRECT LEVEL (a fresh engine builder, Fable 5.2 high, tag engine-fable). Sent 10:22 AM ET Mon 12-07 by the lead.
+Read reference/RULES.md, reference/cards/engine.md, reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK), then this brief.
+Base 06e936dac (the 0.10.7 code). Push ONLY to t-eng-34a, with [skip ci] until the lead says the release run is done.
+Clock: CHECKPOINT 1 (the contract below, as code or as a written API) by 12:30 PM; push by 4:00 PM; hard stop 5:00 PM.
+
+WHAT 3-4 NEEDS FROM YOU (the level is data only, src/game/direct/; lay.ts is how a direct level is laid):
+ 1. A STAGE TEMPO IN A DIRECT LEVEL: DirectLayout gets a tempo (today lay.ts never passes one, so the drum and layTempo never run on
+    a direct level; the survey: lay.ts:111-120, 214-220; stageGenerator.ts:83). The drum and lianas then run as on generated stages.
+ 2. LAY ROWS, each with its own check in lay.ts's style (lay.ts throws on a bad row): lianas on the bar (tempo.ts layTempo, physics
+    TIMED); drips = pods on a beat (podfall.ts; a drip look can be a stand-in); lit caps = beat pads on the STAGE BAR (ride.ts Pad,
+    beatBrick.ts), never re-aligned at a respawn, so tempoFaults' refusal of breathing pads on a tempo stage (tempo.ts:161-162) holds
+    and a bar-locked cap passes it (prove both: a breathing pad is still refused, a bar-locked cap is accepted).
+ 3. THE PHRASE START (the one-clock ruling): a listening ledge in the data; a phrase is a span of bars that starts on the first ONE
+    after he steps off that ledge; on a respawn he is back at the ledge and the phrase starts again on the next ONE. Expose it to
+    pieces (PieceHost or the stage's piece types: the survey names stagePiece.types.ts:84-85 respawnAt, 124-125 the respawn hook) as
+    one small API: phraseStart(ledge) -> the game time of its ONE; barOf(t), beatOf(t). ENG-34B (the hum thread, a parallel job on
+    t-eng-34b) will read it; CHECKPOINT 1 is that API, sent to the lead, who passes it to 34B.
+ 4. Bot skills: the bots already swing lianas on ONE, wait for pods and read pads (firsttimer.ts; the survey lists them). Prove each
+    on your new rows in a toy direct level, both settings, seeds 1-16 (never seed 1 alone). A skill that fails is your job to fix.
+
+THE BAR: each new thing red on the base and green after (a toy direct level with each row; the phrase restart on a respawn lands on
+the next ONE; no drift between the phrase and a liana over 3 minutes of game time); tsc; the whole test files of what you touch and
+of their importers; the lock (no stage moves: 3-2 and 3-3 have no tempo, so they must not change); generalitycheck; timecheck;
+drawcheck if anything draws. Report: reference/qa-reports/ENG-34A/REPORT.md, the engine card's format, with cost.

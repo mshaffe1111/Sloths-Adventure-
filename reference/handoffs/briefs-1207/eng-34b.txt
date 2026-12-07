@@ -1,0 +1,26 @@
+ENG-34B THE HUM THREAD (a fresh engine builder, Fable 5.2 high, tag engine-fable). Sent 10:22 AM ET Mon 12-07 by the lead.
+Read reference/RULES.md, reference/cards/engine.md, reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK), then this brief.
+Also read section 6 and Pitch 3 of the board's page: git show origin/t-board-34:reference/design/v2/3-4.md (the level's idea).
+Base 06e936dac (the 0.10.7 code). Push ONLY to t-eng-34b, with [skip ci] until the lead says the release run is done.
+Clock: CHECKPOINT 1 (the thread judged on a beat in a toy, with its test red/green) by 1:00 PM; push by 4:00 PM; hard stop 5:00 PM.
+
+THE PIECE: a glowworm thread that HUMS when he plays it on the beat. Build on thread.ts / pieces/threadPiece.ts / threadArt.ts (the
+survey: thread.ts:18,23-45,95; threadPiece.ts:105-150: dark/lit/gold looks, knots, climb, fuse lighting exist; no contact, no
+judging, no bead, no ring, no gold while playing).
+ 1. CONTACT: touched (he bumps it), grabbed (he climbs it) or crept past (he walks under its end), each one event per pass.
+ 2. JUDGED against the stage beat (one clock: until ENG-34A's API lands, read the stage tempo directly, as tempo.ts and drum.ts do;
+    switch to 34A's phraseStart/beatOf when the lead sends it): TRUE inside a window of its beat, SOFT outside; the window is a
+    number you prove fair on a phone at his creep (85 px/s, rope.ts:11), both settings (Easy wider).
+ 3. LOOKS (stand-ins until painted art): a bead that runs up the thread on a true note, a ring on soft, the thread turning GOLD when
+    its phrase is played clean; a knotted thread climbed ONE KNOT PER BEAT (a climbSpeed on Thread, set by vineOfThread; the survey:
+    thread.ts has none today, types.ts:499-500).
+ 4. THE SCORE PREVIEW: standing still on a listening ledge lights the coming phrase's threads IN ORDER, one per beat (today a fuse
+    lights them by distance once and they stay lit, thread.ts:53-55); re-armed for each phrase.
+ 5. Its bot skill (engine card rule 5): the bot sets off on ONE from the ledge and a steady creep plays the phrase TRUE, proven on a
+    toy over seeds 1-16, both settings; and the same bot rushing plays it SOFT (the test that the judge bites).
+ NOT yours: the note's sound (ENG-34C), the exit replay/tally (34D), the builder's phrase check (34E). Expose the events
+ (true/soft/gold per thread and per phrase) so they can hang off them. You own the thread rows in lay.ts; 34A owns the new rows.
+
+THE BAR: each part red on the base and green after, with a plant for the judge; tsc; the whole test files of what you touch and their
+importers; the lock (no stage moves: existing threads in 3-2/3-3 must look and play the same: prove it); generalitycheck;
+drawcheck; pictures at phone size, upright and sideways (asleep, lit, bead, ring, gold). Report: reference/qa-reports/ENG-34B/REPORT.md.
