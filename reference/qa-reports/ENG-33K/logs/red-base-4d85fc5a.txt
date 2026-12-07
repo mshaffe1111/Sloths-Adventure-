@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+not ok 1 - over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+  ---
+  duration_ms: 9519.84211
+  type: 'test'
+  location: '<worktree>/tools/inspect/gaitBots.test.ts:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    6 of 112 runs
+    + actual - expected
+    
+    + [
+    +   'KID easy seed 15: feet on him following 0, under it 1; knocks 1; heard 0; end shrine',
+    +   'CHILD normal seed 3: feet on him following 0, under it 1; knocks 1; heard 0; end shrine',
+    +   'CHILD normal seed 4: feet on him following 0, under it 1; knocks 1; heard 0; end shrine',
+    +   'CHILD normal seed 10: feet on him following 0, under it 2; knocks 2; heard 0; end shrine',
+    +   'CHILD normal seed 12: feet on him following 0, under it 1; knocks 1; heard 0; end shrine',
+    +   'CHILD normal seed 15: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'KID easy seed 15: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+    1: 'CHILD normal seed 3: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+    2: 'CHILD normal seed 4: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+    3: 'CHILD normal seed 10: feet on him following 0, under it 2; knocks 2; heard 0; end shrine'
+    4: 'CHILD normal seed 12: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+    5: 'CHILD normal seed 15: feet on him following 0, under it 1; knocks 1; heard 0; end shrine'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<worktree>/tools/inspect/gaitBots.test.ts:76:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13778.538181
+EXIT 1

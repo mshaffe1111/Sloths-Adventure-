@@ -1,0 +1,93 @@
+ok 1 - open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+ok 2 - it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+ok 3 - on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+ok 4 - NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+ok 5 - in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+ok 6 - sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+ok 7 - on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+ok 8 - the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+ok 9 - ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+ok 10 - a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+ok 11 - sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+ok 12 - ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+ok 13 - a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+ok 14 - the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+ok 15 - a beat that starts over is a re-sync: at its next footfall the line is back in its places behind the walker (the scattered frogs too)
+ok 16 - NO HIT BOX, measured: a bot's run over the toy with the line and its walker laid is the same run, frame for frame, as with neither
+ok 17 - the toy is a DEV fixture only, and no stage of the game lays a frog line or a walker
+ok 18 - the walk and the stop, counted: 3 footfalls 24 frames apart, a 60-frame stop, 2 footfalls, a 36-frame stop, and round again
+ok 19 - Easy is the same script slower: 27 frames a step, never fewer than Normal
+ok 20 - the listen window, counted: shut for the grace, open, and shut again before the stop ends
+ok 21 - a miss: the head turns for 15 frames (0.5 s), then the stamp; the stop holds for both and is never ended by a walk first
+ok 22 - a stop that held for a stamp always listens again: a thumb held down is stamped again and again, on both settings, and it never walks on
+ok 23 - every tell is at least 0.5 s on both settings, whenever in the window the miss comes (swept over every frame of a stop)
+ok 24 - a move that began before the listen window opened is never punished: a walk that comes to rest inside the grace, on every frame of it
+ok 25 - a jump or fall in the air when the window opens is forgiven until he lands, and then he has the grace again
+ok 26 - a stop that is ending never punishes: a move in its last 0.2 s (0.3 s Easy), jumping the walk, is not heard
+ok 27 - it is deaf while it walks, and to him off its stretch or out of its band
+ok 28 - the first miss of a stretch is spared: no tell, no stamp, and he has the grace again before the next is heard
+ok 29 - the stamp knocks him back to the last firm print he passed while it walked; a print passed inside a stop is not won
+ok 30 - the half-step breaks the rhythm: one footfall of half a stride, half as hard, and a stop where a walk was due
+ok 31 - past `far` it marks time: its feet still fall and it still listens, in place
+ok 32 - past its stretch the script is over: it rests and hears nothing
+ok 33 - the head lifts before a stop: 0 through the walk, rising over the announce, 1 as the last foot lands
+ok 34 - the closing, counted: it walks in and stands; he holds still 6 s (4 s Easy); it sniffs, walks off, and its last footfall breaks the wall
+ok 35 - the closing takes nothing: a move while it stands only starts his hold again
+ok 36 - a respawn: before its stretch it starts over (a spare already used stays used); on it, nothing is heard before he has had the grace again
+ok 37 - walking() and along(): the beat's reads
+ok 38 - checkGait: the toy defs are clean, and each fairness fault planted once is named
+ok 39 - gaitsFaults: giants of one name are one creature, a stretch each; two of one name at once are refused, whichever way each is travelled
+ok 40 - a hind foot lands a whole number of strides behind the lead print: about its body's length
+ok 41 - every foot comes down on the one line of prints, a hind foot where a front foot stood; the foot in the air only moves forward
+ok 42 - its hips and shoulders ride at its own steady pace and never jump: under 3 px a frame, and every foot stays within a leg's reach of its joint
+ok 43 - its head: low on the walk, lifting for the stop, up through it; back along its path for a look; down for a sniff
+ok 44 - the tell swings its head to HIM, whichever side he is on, and its leading front foot is raised for the stamp
+ok 45 - the pose is one record a giant, written in place: the same object and the same arrays every frame
+ok 46 - he comes to rest within SETTLE (0.2 s) of lifting his thumb at a full run, both settings
+ok 47 - the release sweep: a thumb lifted up to grace - 3 frames after the stop begins is never heard; one frame later it is
+ok 48 - the jump sweep: a jump pressed on any frame before the listen window opens is never heard (flick, held, double), thumb lifted as the stop begins
+ok 49 - the same jumps pressed inside the open window are heard (the sweep bites)
+ok 50 - a stop that is ending never punishes: a thumb put down again in its last `shut` s is never heard; a frame earlier it is
+ok 51 - the toy row lays two giants and the wall, and both pass checkGait
+ok 52 - the lay refuses what would break a beat, each planted once: two giants on one name whose stretches overlap; a giant and a script on one name; and the piece's claim throws on a beat another writer holds
+ok 53 - the walk and the stop on the engine's frames, and the beat the other pieces read: Normal a footfall every 24 frames, Easy every 27
+ok 54 - a miss: the first of the stretch is spared (the beat flashes, nothing taken); the next turns its head 0.5 s (0.8 s Easy), then the stamp sets him back on the last firm print, no heart, no life
+ok 55 - a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop's run
+ok 56 - an honest thumb (down while it walks, up when it stops) follows it to the end of its stretch with no miss; then the closing: he holds still, it sniffs, walks off, its last stamp breaks the wall, and he walks out
+ok 57 - the closing's last footfall is the beat's stamp (weight 2) at the wall; the two giants are one creature on ONE beat, its count running on
+ok 58 - a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
+ok 59 - a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace
+ok 60 - piece hook on 1-2: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 61 - piece hook on 2-1: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 62 - piece hook on 3-3: a registered piece starts, steps, hurts and respawns through the engine's one loop
+ok 63 - piece hook: render() draws every layer once, in the frame's order: 'back' behind the platforms, 'world' behind him, 'front' over him, 'screen' after the world
+ok 64 - piece hook: the registry asks a piece to draw only on the layers it names
+ok 65 - piece hook: a stage that lays none of a kind starts none of it (no ride, no ride piece)
+ok 66 - RIDE on the hook (1-2): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+ok 67 - RIDE on the hook (2-1): a ride keeps its beat, carries him, and the old moving-platform loop leaves it be
+ok 68 - the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+ok 69 - the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+ok 70 - a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+ok 71 - its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+ok 72 - the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+ok 73 - the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+ok 74 - the lay refuses a thread or a fuse that could never work, in words
+ok 75 - laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+ok 76 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+ok 77 - on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+ok 78 - on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+ok 79 - the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+ok 80 - he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+ok 81 - the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+ok 82 - a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+ok 83 - in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+ok 84 - the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+ok 85 - the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+ok 86 - with the skill every bot steps when it steps: no miss, no stamp, no rescue, and out through the broken wall (Easy and Normal, sideways and upright)
+ok 87 - the skill removed (the plant): every bot is stamped back
+# tests 87
+# pass 87
+# fail 0
+# todo 0
+EXIT 0
+head 149b37bc0 (the merge): eyes, frogLine, gait, gaitDraw, gaitFlight, gaitRow, pieceHook, thread, gaitBots

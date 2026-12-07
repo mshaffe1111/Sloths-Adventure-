@@ -1,0 +1,16 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_CHILD, FT_ADULT } from './firsttimer.ts';
+for (const who of [FT_CHILD, FT_ADULT]) {
+  let piece: GaitPiece | undefined; let f = 0; const marks: string[] = []; let was = '';
+  firstTimer('3-3', 1, who, { cap: 900, onFrame(sim: RealPlay) {
+    piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    const ph = piece!.runs.map((r) => r.s.phase).join(',');
+    if (ph !== was && /rest|stand|gone/.test(ph) ) { if (ph.split(',').filter((p) => p !== 'wait' && p !== 'walk' && p !== 'stop').length !== was.split(',').filter((p) => p !== 'wait' && p !== 'walk' && p !== 'stop').length) marks.push(`${(f / 30).toFixed(0)}s x${Math.round(sim.p.x)} ${ph}`); }
+    was = ph;
+    if (f % 600 === 0) marks.push(`  t${f / 30} x${Math.round(sim.p.x)}`);
+    f++;
+  } });
+  console.log(who.name, who.setting, marks.join(' | '));
+}

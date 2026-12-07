@@ -1,0 +1,6 @@
+import '../../src/game/headlessDom.ts';
+import { castRun } from './castBots.ts';
+const [bot, setting, seed] = process.argv.slice(2);
+const t0 = Date.now();
+const r = castRun(bot, setting as 'normal', '3-3', Number(seed ?? 1));
+console.log(JSON.stringify({ ...r, cast: undefined }), ((Date.now() - t0) / 1000).toFixed(0) + 's wall');

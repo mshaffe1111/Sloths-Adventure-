@@ -1,0 +1,1 @@
+child side: in view 38/40 (never said 0); gap rear-him min 95 median 432 max 771 ; s26 off@30 has 1 gap 771 rear past edge 22 him from left 462 vw 1211 ; s33 off@30 has 1 gap 769 rear past edge 64 him from left 464 vw 1169

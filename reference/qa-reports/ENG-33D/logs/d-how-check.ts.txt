@@ -1,0 +1,92 @@
+// the HOW page's recipe, laid from the page alone, and each limit it names planted once (not committed: a proof of the page)
+import './src/game/headlessDom.ts';
+import { layDirect, type DirectLayout, type Giant } from './src/game/direct/lay.ts';
+import { usedPrints, type GaitSet } from './src/game/gait.ts';
+import { gaitCfg } from './src/game/direct/gaitHarness.ts';
+
+const N: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 1, after: 1, hold: 6, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] };
+const E: GaitSet = { stepS: 0.9, announce: 0.8, grace: 1, tell: 0.8, shut: 0.3, shadow: 0.9, spare: 1, after: 1.2, hold: 4, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }] };
+const F = 770, ST = 84;
+// a giant that walks LEFT (dir -1: the toy's follow is dir 1), so the page's formulas are tried the other way round
+const g: Giant = { beat: 'big', x: 3000, floor: F, dir: -1, stride: ST, far: 20 * ST, firmEvery: 2, trail: 6, from: 3600, to: 900, normal: N, easy: E };
+const seats = usedPrints({ x: g.x, dir: g.dir, stride: ST, far: g.far }, 15 * ST);
+const prints = seats.map((x) => ({ x, y: F }));
+const from = seats.indexOf(g.x - g.dir * ST);
+const closer: Giant = { beat: 'big', x: 800, floor: F, dir: -1, stride: ST, far: 2 * ST, from: 880, to: 100, normal: { ...N, beats: [{ steps: 2, stop: 0 }] }, easy: { ...E, beats: [{ steps: 2, stop: 0 }] }, closing: { sniff: 1.6, steps: 4, out: 6, wall: { x0: 800 - 6 * ST - 56, x1: 800 - 6 * ST, top: F - 420 } } };
+const base = (): DirectLayout => ({
+  width: 4000, height: 1400, spawn: { x: 3800, floor: F }, exit: { x: 120, floor: F },
+  beats: [{
+    name: 'all', x0: 0, x1: 4000, floors: [{ x0: 0, x1: 4000, y: F }], giants: [{ ...g }, { ...closer }],
+    frogLines: [{ beat: 'big', prints, slots: [5, 7], from, scatter: { on: { past: 1500 }, pool: { x: 1400, y: F }, stay: 0 } }],
+    threads: [{ x: 2500, top: F - 620, bottom: F - 470, look: 'lit', beat: { foot: 'big' } }, { x: 3500, top: F - 300, bottom: F, look: 'dark', climb: true, fuse: 'f', needsLight: true, knots: 2 }],
+    fuses: [{ id: 'f', x: 3700, y: F - 150, speed: 150, easy: 1.25, on: { near: 130, still: 1 } }],
+    eyes: [{ x: 300, y: F - 200, appear: 440, leave: { near: 210, dx: -150 } }],
+    walkers: [{ beat: 'far-off', prints: [3900, 3950], every: 0.8, moves: [{ stop: 1 }, { steps: 1 }] }],
+  }],
+});
+const tryLay = (name: string, edit: (L: DirectLayout) => void, expect: RegExp | null) => {
+  const L = base(); edit(L);
+  let msg = 'LAID';
+  try { layDirect(gaitCfg, L); } catch (e) { msg = String((e as Error).message); }
+  const ok = expect ? expect.test(msg) : msg === 'LAID';
+  console.log(`${ok ? 'ok    ' : 'NOT OK'} ${name}: ${msg.slice(0, 210)}`);
+  if (!ok) process.exitCode = 1;
+};
+const G = (L: DirectLayout) => L.beats[0].giants![0], B = (L: DirectLayout) => L.beats[0];
+tryLay('the page\'s recipe, a giant walking left, as written', () => {}, null);
+tryLay('stride over a quarter of its height', (L) => { G(L).stride = 120; G(L).far = 20 * 120; B(L).frogLines = []; }, /foot's own step/);
+tryLay('far not whole strides', (L) => { G(L).far = 20 * ST + 10; }, /not a whole number of strides/);
+tryLay('stepS under 0.6', (L) => { G(L).normal = { ...N, stepS: 0.5, shadow: 0.5, announce: 0.4 }; }, /a step takes 0.5 s/);
+tryLay('tell under 0.5', (L) => { G(L).normal = { ...N, tell: 0.4 }; }, /the tell is 0.4 s/);
+tryLay('shadow under 0.6', (L) => { G(L).normal = { ...N, shadow: 0.5 }; }, /shadow shows 0.5 s/);
+tryLay('a stop with no listen window', (L) => { G(L).normal = { ...N, beats: [{ steps: 4, stop: 0.75 }] }; }, /no listen window/);
+tryLay('Easy harder: less grace', (L) => { G(L).easy = { ...E, grace: 0.4 }; }, /Easy has less grace/);
+tryLay('Easy with a half-step', (L) => { G(L).easy = { ...E, beats: [{ steps: 1, stop: 1.8, half: true }] }; }, /Easy has a half-step/);
+tryLay('a closing with no hold', (L) => { const c = L.beats[0].giants![1]; c.normal = { ...c.normal, hold: undefined }; }, /a closing needs its hold/);
+tryLay('two giants on one name, stretches overlapping', (L) => { L.beats[0].giants![1].from = 1200; }, /stretches overlap/);
+tryLay('a walker on the giant\'s beat name', (L) => { B(L).walkers![0].beat = 'big'; }, /two writers/);
+tryLay('a frog seat between two prints', (L) => { B(L).frogLines![0].prints = prints.map((p) => ({ x: p.x + ST, y: F })); }, /not a print of a giant|no foot of a giant/);
+tryLay('a frog seat off its floor', (L) => { B(L).frogLines![0].prints = prints.map((p) => ({ x: p.x, y: F - 10 })); }, /not a print of a giant/);
+tryLay('a seat further back than its trail', (L) => { G(L).trail = 0; }, /longer `trail`/);
+tryLay('a seat skipped', (L) => { B(L).frogLines![0].prints = prints.filter((_, i) => i !== 3); }, /none skipped/);
+tryLay('a frog under its hind feet (slot 4)', (L) => { B(L).frogLines![0].slots = [4, 7]; }, /sits under its hind feet/);
+tryLay('two frogs on one slot', (L) => { B(L).frogLines![0].slots = [5, 5]; }, /two frogs on one slot/);
+tryLay('a thread tail under 40 px', (L) => { B(L).threads![0].bottom = B(L).threads![0].top + 30; }, /40 px or more/);
+tryLay('a thread on a fuse that is not there', (L) => { B(L).threads![1].fuse = 'nope'; }, /no fuse named nope/);
+tryLay('a thread on a clock the layout has not', (L) => { B(L).threads![0].beat = { clock: 'none' as never }; }, /no clock of that name/);
+tryLay('needsLight on a lit thread', (L) => { B(L).threads![1].look = 'lit'; }, /needsLight is for a dark thread/);
+tryLay('a fuse slower on Easy', (L) => { B(L).fuses![0].easy = 0.8; }, /Easy's share must be 1 or more/);
+tryLay('a walker that walks off its prints', (L) => { B(L).walkers![0].moves = [{ steps: 3 }]; }, /its moves walk 3 prints/);
+// ---- ENG-33D, section 1b of the page: `sleeps` and `then`, written from the page alone (a body walking LEFT) ----
+const chain = (): DirectLayout => {
+  const L = base();
+  // one body: follow (20 strides, even), it sleeps; it gets up as he comes up behind its rump; 14 strides on; the closing
+  const one: Giant = { beat: 'big', x: 3000, floor: F, dir: -1, stride: ST, far: 20 * ST, firmEvery: 2, trail: 6, from: 3600, to: 2100, normal: N, easy: E, sleeps: true,
+    then: [
+      { from: 2000, to: 800, far: 14 * ST },
+      { from: 700, to: 100, far: 2 * ST, normal: { ...N, beats: [{ steps: 2, stop: 0 }] }, easy: { ...E, beats: [{ steps: 2, stop: 0 }] }, closing: { sniff: 1.6, steps: 4, out: 6, wall: { x0: 3000 - 40 * ST - 56, x1: 3000 - 40 * ST, top: F - 420 } } },
+    ] };
+  // one frog line over both stretches: far is the SUM, x the first stretch's
+  const seats2 = usedPrints({ x: 3000, dir: -1, stride: ST, far: 34 * ST }, 15 * ST);
+  L.width = 4200;
+  L.beats[0].giants = [one];
+  L.beats[0].frogLines = [{ beat: 'big', prints: seats2.map((x) => ({ x, y: F })), slots: [5, 7], from: seats2.indexOf(3000 + ST) }];
+  return L;
+};
+const tryChain = (name: string, edit: (L: DirectLayout) => void, expect: RegExp | null) => {
+  const L = chain(); edit(L);
+  let msg = 'LAID';
+  try { const st = layDirect(gaitCfg, L); if (!expect) msg = `LAID ${st.gaits!.map((d) => `gait ${d.id}${d.after ? ` after ${d.after}` : ''} x ${d.x}${d.sleeps ? ' sleeps' : ''}${d.closing ? ' closing' : ''}`).join('; ')}`; } catch (e) { msg = String((e as Error).message); }
+  const ok = expect ? expect.test(msg) : msg.startsWith('LAID');
+  console.log(`${ok ? 'ok    ' : 'NOT OK'} ${name}: ${msg.slice(0, 230)}`);
+  if (!ok) process.exitCode = 1;
+};
+const C = (L: DirectLayout) => L.beats[0].giants![0];
+tryChain('1b: one body, three stretches, it sleeps after the first, one frog line over two of them', () => {}, null);
+tryChain('1b: a path of an odd number of strides with a stretch after it', (L) => { C(L).far = 21 * ST; L.beats[0].frogLines = []; }, /walks 21 strides: an even number/);
+tryChain('1b: sleeps with a closing', (L) => { C(L).then![1].sleeps = true; }, /it sleeps and it has a closing/);
+tryChain('1b: a stretch after the closing', (L) => { C(L).then!.push({ from: 90, to: 10, far: 2 * ST }); }, /that one has a closing/);
+tryChain('1b: the next stretch starts before the last one ends, the way he travels', (L) => { C(L).then![0].from = 2200; }, /its stretch starts \(2200\) before that one's ends \(2100\)/);
+tryChain('1b: a frog seat past the end of the body\'s whole path', (L) => { const f = L.beats[0].frogLines![0]; f.prints = [...f.prints, { x: f.prints[f.prints.length - 1].x - 2 * ST * 8, y: F }]; }, /no foot of a giant|none skipped/);
+// what the page says the lay does NOT check: a wall away from its last footfall is laid without a word
+tryLay('NOT CHECKED (as the page says): the wall 300 px from its last footfall is laid', (L) => { const c = L.beats[0].giants![1].closing!; c.wall = { ...c.wall, x0: c.wall.x0 - 300, x1: c.wall.x1 - 300 }; }, null);

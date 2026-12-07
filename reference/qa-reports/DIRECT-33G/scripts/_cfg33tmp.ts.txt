@@ -1,0 +1,3 @@
+import '../../src/game/headlessDom.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+for (const id of ['3-2','3-3']) { const c = generateAllLevels().find((l) => l.id === id)!; console.log(id, c.objectiveType, c.targetCount, c.timeLimit, c.name); }

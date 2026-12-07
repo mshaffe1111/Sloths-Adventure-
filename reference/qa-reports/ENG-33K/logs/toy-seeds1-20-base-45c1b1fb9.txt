@@ -1,0 +1,32 @@
+toy ADULT normal side: 20/20 clean
+toy ADULT normal up: 20/20 clean
+toy KID easy side: 19/20 clean; s15 knocks 1 trod 0,1,0 miss+stamp 0 end shrine
+toy KID easy up: 19/20 clean; s15 knocks 1 trod 0,1,0 miss+stamp 0 end shrine
+toy CHILD normal side: 14/20 clean; s3 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s4 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s10 knocks 2 trod 0,2,0 miss+stamp 0 end shrine ; s12 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s15 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s17 knocks 1 trod 0,1,0 miss+stamp 0 end shrine
+toy CHILD normal up: 14/20 clean; s3 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s4 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s10 knocks 2 trod 0,2,0 miss+stamp 0 end shrine ; s12 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s15 knocks 1 trod 0,1,0 miss+stamp 0 end shrine ; s17 knocks 1 trod 0,1,0 miss+stamp 0 end shrine
+toy CHILD easy side: 20/20 clean
+toy CHILD easy up: 20/20 clean
+toy MIDDLE normal side: 20/20 clean
+toy MIDDLE normal up: 20/20 clean
+toy MIDDLE easy side: 20/20 clean
+toy MIDDLE easy up: 20/20 clean
+toy EXPERT normal side: 20/20 clean
+toy EXPERT normal up: 20/20 clean
+<repo>/src/game/realPlay.ts:125
+  if (!c) throw new Error(`no stage ${id}`);
+                ^
+
+Error: no stage [object Object]
+    at levelConfig (<repo>/src/game/realPlay.ts:125:17)
+    at new RealPlay (<repo>/src/game/realPlay.ts:153:78)
+    at holdOnHere (<repo>/tools/inspect/firsttimer.ts:7160:15)
+    at holdOn (<repo>/tools/inspect/firsttimer.ts:7130:12)
+    at firstTimer (<repo>/tools/inspect/firsttimer.ts:7182:16)
+    at <anonymous> (<repo>/tools/inspect/_toysweep.ts:18:19)
+    at withFixtureConfig (<repo>/src/game/realPlay.ts:120:16)
+    at withGaitToy (<repo>/src/game/direct/gaitPlayHarness.ts:14:16)
+    at <anonymous> (<repo>/tools/inspect/_toysweep.ts:16:7)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+
+Node.js v22.23.5
+EXIT 1

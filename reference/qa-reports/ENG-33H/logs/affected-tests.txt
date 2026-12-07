@@ -1,0 +1,15 @@
+the files:
+src/components/hud/seeThrough.test.ts src/game/castMoments.test.ts src/game/climbDownWait.test.ts src/game/directLevel32.test.ts src/game/dotBox.test.ts src/game/dotCalm.test.ts src/game/dotCoachMarked.test.ts src/game/dotGuide.test.ts src/game/dotGuideDown.test.ts src/game/dotGuidePlace.test.ts src/game/dotLines.test.ts src/game/dotSaidHistory.test.ts src/game/dotStuckHelp.test.ts src/game/dotTapClear.test.ts src/game/dotTeach.test.ts src/game/dotTeachRank.test.ts src/game/dotTips.test.ts src/game/drumEngine.test.ts src/game/frogLine.test.ts src/game/gait.test.ts src/game/gaitCamera.test.ts src/game/gaitDraw.test.ts src/game/gaitFlight.test.ts src/game/gaitFollowCam.test.ts src/game/gaitRest.test.ts src/game/gaitRow.test.ts src/game/gaitTime.test.ts src/game/gen2/teachSpoken.test.ts src/game/gen2/tips.test.ts src/game/gen2/worlds/w1Arc15.test.ts src/game/goalLine.test.ts src/game/guideInsets.test.ts src/game/helpLadder11.test.ts src/game/helpLadderCadence.test.ts src/game/helpLadderGuide.test.ts src/game/modeSwitchMidRun.test.ts src/game/qaW123.test.ts src/game/raceEnd.test.ts src/game/sealedLine.test.ts src/game/sovereignEngine.test.ts src/game/stageStart.test.ts src/game/storageKeys.test.ts src/game/storySeen.test.ts src/game/storyTip.test.ts src/game/tempoResume.test.ts src/game/thread.test.ts src/game/vineFollowUps.test.ts src/game/w5Fair.test.ts src/game/w5Order.test.ts src/game/w5QA5.test.ts src/game/w5QA6.test.ts src/game/w5Stage54.test.ts src/game/w5Stage55.test.ts src/game/w5Teach.test.ts src/game/writtenKeys.test.ts tools/engine/storyTipScan.test.ts tools/engine/teachFirstScan.test.ts tools/inspect/clip.test.ts 
+
+HEAD fe9da87ce:
+# tests 494
+# pass 494
+# fail 0
+EXIT 0
+Sun Dec  6 20:23:29 EST 2026
+BASE 32bbd5a74 (clean checkout, the same files less storySeen.test.ts):
+# tests 481
+# pass 481
+# fail 0
+EXIT 0
+Sun Dec  6 20:23:43 EST 2026

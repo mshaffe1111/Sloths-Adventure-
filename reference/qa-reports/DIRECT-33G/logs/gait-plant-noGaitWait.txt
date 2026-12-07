@@ -1,0 +1,14 @@
+ADULT normal side: end shrine 123.1s rescues 15 harms 0 stuck 3 knocks 31 broke false | asleep m29 sp1 st27 trod1 | settle m0 sp0 st0 trod0 | rest m5 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+KID easy side: end shrine 117.8s rescues 9 harms 0 stuck 3 knocks 18 broke false | asleep m17 sp1 st15 trod0 | home m0 sp0 st0 trod0 | rest m4 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+CHILD normal side: end shrine 502.1s rescues 32 harms 0 stuck 7 knocks 128 broke false | asleep m66 sp1 st65 trod1 | asleep m33 sp1 st32 trod1 | rest m29 sp1 st28 trod1 | stand m0 sp0 st0 trod0
+CHILD easy side: end shrine 293.8s rescues 6 harms 0 stuck 5 knocks 42 broke true | asleep m37 sp1 st36 trod0 | asleep m0 sp0 st0 trod0 | rest m7 sp1 st6 trod0 | gone m0 sp0 st0 trod0
+MIDDLE normal side: end shrine 228.8s rescues 16 harms 0 stuck 4 knocks 64 broke false | asleep m44 sp1 st43 trod0 | asleep m0 sp0 st0 trod0 | rest m22 sp1 st21 trod0 | stand m0 sp0 st0 trod0
+MIDDLE easy side: end shrine 225.7s rescues 9 harms 0 stuck 5 knocks 45 broke false | asleep m30 sp1 st28 trod1 | asleep m0 sp0 st0 trod0 | rest m17 sp1 st16 trod0 | stand m0 sp0 st0 trod0
+EXPERT normal side: end shrine 193.1s rescues 14 harms 0 stuck 4 knocks 57 broke false | asleep m43 sp1 st41 trod0 | asleep m0 sp0 st0 trod0 | rest m17 sp1 st16 trod0 | stand m0 sp0 st0 trod0
+ADULT normal up: end shrine 123.1s rescues 15 harms 0 stuck 3 knocks 31 broke false | asleep m29 sp1 st27 trod1 | settle m0 sp0 st0 trod0 | rest m5 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+KID easy up: end shrine 117.8s rescues 9 harms 0 stuck 3 knocks 18 broke false | asleep m17 sp1 st15 trod0 | home m0 sp0 st0 trod0 | rest m4 sp1 st3 trod0 | stand m0 sp0 st0 trod0
+CHILD normal up: end shrine 502.1s rescues 32 harms 0 stuck 7 knocks 128 broke false | asleep m66 sp1 st65 trod1 | asleep m33 sp1 st32 trod1 | rest m29 sp1 st28 trod1 | stand m0 sp0 st0 trod0
+CHILD easy up: end shrine 293.8s rescues 6 harms 0 stuck 5 knocks 42 broke true | asleep m37 sp1 st36 trod0 | asleep m0 sp0 st0 trod0 | rest m7 sp1 st6 trod0 | gone m0 sp0 st0 trod0
+MIDDLE normal up: end shrine 228.8s rescues 16 harms 0 stuck 4 knocks 64 broke false | asleep m44 sp1 st43 trod0 | asleep m0 sp0 st0 trod0 | rest m22 sp1 st21 trod0 | stand m0 sp0 st0 trod0
+MIDDLE easy up: end shrine 225.7s rescues 9 harms 0 stuck 5 knocks 45 broke false | asleep m30 sp1 st28 trod1 | asleep m0 sp0 st0 trod0 | rest m17 sp1 st16 trod0 | stand m0 sp0 st0 trod0
+EXPERT normal up: end shrine 193.1s rescues 14 harms 0 stuck 4 knocks 57 broke false | asleep m43 sp1 st41 trod0 | asleep m0 sp0 st0 trod0 | rest m17 sp1 st16 trod0 | stand m0 sp0 st0 trod0

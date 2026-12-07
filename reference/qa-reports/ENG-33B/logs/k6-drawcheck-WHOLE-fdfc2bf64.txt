@@ -1,0 +1,879 @@
+Sat Dec  5 13:20:19 EST 2026
+draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways, 4 spots each
+[port 18:21:40] ctest-mix14 port 57s 4 spots, 32 counted frames, 101 sites 
+[port 18:22:25] 1-1 port 44s 4 spots, 32 counted frames, 124 sites 
+[port 18:23:05] 1-3 port 41s 4 spots, 32 counted frames, 103 sites 
+[port 18:23:50] 2-1 port 45s 4 spots, 32 counted frames, 88 sites 
+[port 18:24:34] 4-1 port 45s 4 spots, 32 counted frames, 130 sites 
+[port 18:25:19] 1-4 port 44s 4 spots, 32 counted frames, 118 sites 
+[port 18:25:58] 2-6 port 39s 4 spots, 32 counted frames, 132 sites 
+[land 18:26:32] ctest-mix14 land 47s 4 spots, 32 counted frames, 107 sites 
+[port 18:26:45] 3-3 port 47s 4 spots, 34 counted frames, 113 sites 
+[land 18:27:17] 1-1 land 45s 4 spots, 32 counted frames, 114 sites 
+[port 18:27:33] 7-3 port 48s 4 spots, 32 counted frames, 85 sites 
+[land 18:28:01] 1-3 land 44s 4 spots, 32 counted frames, 116 sites 
+[port 18:28:22] 8-4 port 49s 4 spots, 31 counted frames, 111 sites 
+[land 18:28:46] 2-1 land 45s 4 spots, 32 counted frames, 146 sites 
+[port 18:29:08] 1-2 port 46s 4 spots, 33 counted frames, 101 sites 
+[land 18:29:36] 4-1 land 50s 4 spots, 32 counted frames, 135 sites 
+[port 18:29:56] 1-5 port 47s 4 spots, 32 counted frames, 112 sites 
+[land 18:30:22] 1-4 land 46s 4 spots, 32 counted frames, 126 sites 
+[port 18:30:43] 1-6 port 47s 4 spots, 33 counted frames, 134 sites 
+[land 18:31:05] 2-6 land 43s 4 spots, 32 counted frames, 132 sites 
+[port 18:31:29] 1-7 port 46s 4 spots, 32 counted frames, 95 sites 
+[land 18:31:54] 3-3 land 49s 4 spots, 32 counted frames, 131 sites 
+[port 18:32:14] 1-8 port 45s 4 spots, 32 counted frames, 76 sites 
+[land 18:32:41] 7-3 land 48s 4 spots, 32 counted frames, 94 sites 
+[port 18:32:57] 1-9 port 43s 4 spots, 32 counted frames, 85 sites 
+[land 18:33:29] 8-4 land 48s 4 spots, 33 counted frames, 134 sites 
+[port 18:33:41] 2-2 port 44s 4 spots, 32 counted frames, 126 sites 
+[land 18:34:13] 1-2 land 44s 4 spots, 32 counted frames, 107 sites 
+[port 18:34:24] 2-3 port 43s 4 spots, 32 counted frames, 84 sites 
+[land 18:35:02] 1-5 land 48s 4 spots, 32 counted frames, 130 sites 
+[port 18:35:12] 2-4 port 48s 4 spots, 32 counted frames, 92 sites 
+[land 18:35:52] 1-6 land 50s 4 spots, 32 counted frames, 93 sites 
+[port 18:36:01] 2-5 port 49s 4 spots, 32 counted frames, 91 sites 
+[land 18:36:39] 1-7 land 47s 4 spots, 32 counted frames, 100 sites 
+[port 18:36:48] 2-7 port 47s 4 spots, 34 counted frames, 107 sites 
+[land 18:37:23] 1-8 land 44s 4 spots, 31 counted frames, 83 sites 
+[port 18:37:35] 2-9 port 47s 4 spots, 33 counted frames, 96 sites 
+[land 18:38:09] 1-9 land 46s 4 spots, 32 counted frames, 90 sites 
+[land 18:38:54] 2-2 land 45s 4 spots, 32 counted frames, 146 sites 
+[port 18:39:07] 3-1 port 92s 4 spots, 33 counted frames, 143 sites 
+[land 18:39:38] 2-3 land 44s 4 spots, 32 counted frames, 89 sites 
+[land 18:40:21] 2-4 land 43s 4 spots, 32 counted frames, 145 sites 
+[port 18:40:41] 3-1-sky port 93s 4 spots, 32 counted frames, 175 sites 
+[land 18:41:03] 2-5 land 43s 4 spots, 33 counted frames, 113 sites 
+[land 18:41:41] 2-7 land 37s 4 spots, 33 counted frames, 115 sites 
+[land 18:42:17] 2-9 land 36s 4 spots, 32 counted frames, 124 sites 
+[land 18:43:44] 3-1 land 87s 4 spots, 32 counted frames, 158 sites 
+[land 18:45:06] 3-1-sky land 82s 4 spots, 32 counted frames, 138 sites 
+
+✓ ctest-mix14 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.25/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-1 port
+  note shrunkOver2_5x 2.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 1-3 port
+✓ 2-1 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 4-1 port
+  note shrunkOver2_5x 7.13 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:56 (piece) 1.56/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.47/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+✓ 1-4 port
+  note shrunkOver2_5x 4.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/vineFieldArt.ts:408 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-6 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/storyCels.ts:252 (drawCel) 0.25/frame  | ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
+✓ 3-3 port
+✓ 7-3 port
+✓ 8-4 port
+  note shrunkOver2_5x 3.00 at spot 3 (x 34963) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 1.23/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+✓ 1-2 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.27/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-5 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.78/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-6 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-7 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-8 port
+✓ 1-9 port
+✓ 2-2 port
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-3 port
+✓ 2-4 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-5 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-7 port
+  note shrunkOver2_5x 1.00 at spot 1 (x 7004) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-9 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 3-1 port
+  note shrunkOver2_5x 14.00 at spot 2 (x 353) (reported; fails over 32)
+      src/game/zoneArt.ts:205 (drawCloud) 2.91/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 1.30/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1-sky port
+  note shrunkOver2_5x 11.00 at spot 1 (x 545) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.88/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ ctest-mix14 land
+  note shrunkOver2_5x 12.38 at spot 2 (x 20393) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.91/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-1 land
+  note shrunkOver2_5x 8.75 at spot 2 (x 21502) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.97/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 1-3 land
+  note shrunkOver2_5x 9.88 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 2.22/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 2-1 land
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.59/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.19/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.16/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-1 land
+  note shrunkOver2_5x 18.13 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:56 (piece) 5.31/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.59/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.06/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-4 land
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/vineFieldArt.ts:408 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+✓ 2-6 land
+  note shrunkOver2_5x 8.50 at spot 3 (x 610) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:156 (blit) 1.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.88/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-3 land
+  note shrunkOver2_5x 4.00 at spot 2 (x 21427) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 1.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 7-3 land
+  note shrunkOver2_5x 6.00 at spot 2 (x 22359) (reported; fails over 32)
+      src/game/sheetBake.ts:124 (drawSheet) 2.50/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 8-4 land
+  note shrunkOver2_5x 6.88 at spot 2 (x 23450) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 3.45/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.76/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.21/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-2 land
+  note shrunkOver2_5x 12.00 at spot 2 (x 20393) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.34/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-5 land
+  note shrunkOver2_5x 11.63 at spot 2 (x 21488) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.16/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 1-6 land
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.84/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+✓ 1-7 land
+  note shrunkOver2_5x 7.38 at spot 1 (x 11908) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.50/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/creatureAnim.ts:170 (draw) 0.25/frame  | ctx.drawImage(baked, f.x * r + e, f.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax * s
+      src/game/stageArt.ts:96 (blitAt) 0.19/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-8 land
+  note shrunkOver2_5x 2.88 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:124 (drawSheet) 2.10/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/pieces/rollingPiece.ts:315 (draw) 0.03/frame  | ctx.drawImage(sh, h.x - w / 2, h.ground - w * 0.125, w, w * 0.25);
+✓ 1-9 land
+  note shrunkOver2_5x 7.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 2-2 land
+  note shrunkOver2_5x 11.13 at spot 3 (x 31719) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.13/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/riverArt.ts:499 (blitPond) 0.25/frame  | ctx.drawImage(im, 0, 0, b.w, b.h);
+✓ 2-3 land
+  note shrunkOver2_5x 9.50 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:156 (blit) 0.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 2-4 land
+  note shrunkOver2_5x 9.50 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 2-5 land
+  note shrunkOver2_5x 9.50 at spot 3 (x 28437) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.45/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.18/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 2-7 land
+  note shrunkOver2_5x 11.00 at spot 0 (x 280) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.48/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.73/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.55/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 2-9 land
+  note shrunkOver2_5x 13.50 at spot 3 (x 29032) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:163 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+      src/game/riverArt.ts:156 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-1 land
+  note shrunkOver2_5x 10.00 at spot 2 (x 353) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 3-1-sky land
+  note shrunkOver2_5x 10.00 at spot 1 (x 545) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 6.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.16/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 48 of 48 asked (scenario x orientation)
+
+PASS (1488 s; raw results in /tmp/drawcheck-IsDScL)
+EXIT 0
+Sat Dec  5 13:45:07 EST 2026
+
+the same results judged again with DRAWCHECK_VERBOSE=1 (every worst-spot number):
+draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways, 4 spots each
+
+✓ ctest-mix14 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.67 (limit 7.5)
+    drawImageCalls 76.00 (limit 400)
+    fillStrokeCalls 88.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.25/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-1 port
+    gradients 0.38 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.38 (limit 7.5)
+    drawImageCalls 52.00 (limit 400)
+    fillStrokeCalls 105.00 (limit 1800)
+    clips 0.88 (limit 19)
+    shrunkOver2_5x 2.00 (limit 32)
+  note shrunkOver2_5x 2.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 1-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.57 (limit 7.5)
+    drawImageCalls 51.00 (limit 400)
+    fillStrokeCalls 105.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 2-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.69 (limit 7.5)
+    drawImageCalls 61.00 (limit 400)
+    fillStrokeCalls 66.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 4-1 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.96 (limit 7.5)
+    drawImageCalls 332.50 (limit 400)
+    fillStrokeCalls 725.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 7.13 (limit 32)
+  note shrunkOver2_5x 7.13 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:56 (piece) 1.56/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.47/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+✓ 1-4 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.43 (limit 7.5)
+    drawImageCalls 152.13 (limit 400)
+    fillStrokeCalls 86.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/vineFieldArt.ts:408 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-6 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.22 (limit 7.5)
+    drawImageCalls 155.00 (limit 400)
+    fillStrokeCalls 43.00 (limit 1800)
+    clips 14.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/storyCels.ts:252 (drawCel) 0.25/frame  | ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.79 (limit 7.5)
+    drawImageCalls 72.50 (limit 400)
+    fillStrokeCalls 610.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 7-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.97 (limit 7.5)
+    drawImageCalls 83.00 (limit 400)
+    fillStrokeCalls 760.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 8-4 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.03 (limit 7.5)
+    drawImageCalls 190.56 (limit 400)
+    fillStrokeCalls 737.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 3 (x 34963) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 1.23/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+✓ 1-2 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.67 (limit 7.5)
+    drawImageCalls 76.00 (limit 400)
+    fillStrokeCalls 88.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.27/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-5 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 69.00 (limit 400)
+    fillStrokeCalls 97.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.78/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-6 port
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.96 (limit 7.5)
+    drawImageCalls 47.88 (limit 400)
+    fillStrokeCalls 97.00 (limit 1800)
+    clips 0.63 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-7 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.63 (limit 7.5)
+    drawImageCalls 71.00 (limit 400)
+    fillStrokeCalls 86.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 1-8 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.85 (limit 7.5)
+    drawImageCalls 115.50 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 1-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.65 (limit 7.5)
+    drawImageCalls 46.00 (limit 400)
+    fillStrokeCalls 123.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 2-2 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.94 (limit 7.5)
+    drawImageCalls 117.00 (limit 400)
+    fillStrokeCalls 57.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.65 (limit 7.5)
+    drawImageCalls 72.00 (limit 400)
+    fillStrokeCalls 49.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 2-4 port
+    gradients 0.63 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.68 (limit 7.5)
+    drawImageCalls 45.00 (limit 400)
+    fillStrokeCalls 66.88 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-5 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.03 (limit 7.5)
+    drawImageCalls 52.00 (limit 400)
+    fillStrokeCalls 82.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-7 port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.73 (limit 7.5)
+    drawImageCalls 83.56 (limit 400)
+    fillStrokeCalls 131.00 (limit 1800)
+    clips 6.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 7004) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 2-9 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.82 (limit 7.5)
+    drawImageCalls 53.00 (limit 400)
+    fillStrokeCalls 84.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 3-1 port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.21 (limit 7.5)
+    drawImageCalls 170.88 (limit 400)
+    fillStrokeCalls 844.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 14.00 (limit 32)
+  note shrunkOver2_5x 14.00 at spot 2 (x 353) (reported; fails over 32)
+      src/game/zoneArt.ts:205 (drawCloud) 2.91/frame  | ctx.drawImage(pic, x - r, y - r, r * 2, r * 2);
+      src/game/protoArt.ts:979 (drawBranchArt) 1.30/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-1-sky port
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.10 (limit 7.5)
+    drawImageCalls 256.13 (limit 400)
+    fillStrokeCalls 1435.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 11.00 (limit 32)
+  note shrunkOver2_5x 11.00 at spot 1 (x 545) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 4.88/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.50/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ ctest-mix14 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.18 (limit 7.5)
+    drawImageCalls 133.00 (limit 400)
+    fillStrokeCalls 173.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 12.38 (limit 32)
+  note shrunkOver2_5x 12.38 at spot 2 (x 20393) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.91/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-1 land
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.19 (limit 7.5)
+    drawImageCalls 83.00 (limit 400)
+    fillStrokeCalls 155.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 8.75 (limit 32)
+  note shrunkOver2_5x 8.75 at spot 2 (x 21502) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.97/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 1-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.12 (limit 7.5)
+    drawImageCalls 110.00 (limit 400)
+    fillStrokeCalls 197.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 9.88 (limit 32)
+  note shrunkOver2_5x 9.88 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 2.22/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 2-1 land
+    gradients 0.88 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.75 (limit 7.5)
+    drawImageCalls 94.88 (limit 400)
+    fillStrokeCalls 136.00 (limit 1800)
+    clips 1.50 (limit 19)
+    shrunkOver2_5x 9.38 (limit 32)
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.59/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.19/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.16/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-1 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.29 (limit 7.5)
+    drawImageCalls 381.88 (limit 400)
+    fillStrokeCalls 1155.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 18.13 (limit 32)
+  note shrunkOver2_5x 18.13 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:56 (piece) 5.31/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.59/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.06/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-4 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.68 (limit 7.5)
+    drawImageCalls 286.50 (limit 400)
+    fillStrokeCalls 109.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 9.38 (limit 32)
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/vineFieldArt.ts:408 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+✓ 2-6 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.15 (limit 7.5)
+    drawImageCalls 208.00 (limit 400)
+    fillStrokeCalls 59.00 (limit 1800)
+    clips 14.00 (limit 19)
+    shrunkOver2_5x 8.50 (limit 32)
+  note shrunkOver2_5x 8.50 at spot 3 (x 610) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:156 (blit) 1.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.88/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.74 (limit 7.5)
+    drawImageCalls 129.00 (limit 400)
+    fillStrokeCalls 862.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 2 (x 21427) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 1.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 7-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.27 (limit 7.5)
+    drawImageCalls 97.00 (limit 400)
+    fillStrokeCalls 1273.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 6.00 (limit 32)
+  note shrunkOver2_5x 6.00 at spot 2 (x 22359) (reported; fails over 32)
+      src/game/sheetBake.ts:124 (drawSheet) 2.50/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 8-4 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.59 (limit 7.5)
+    drawImageCalls 216.00 (limit 400)
+    fillStrokeCalls 876.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.88 (limit 32)
+  note shrunkOver2_5x 6.88 at spot 2 (x 23450) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 3.45/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.76/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.21/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-2 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.18 (limit 7.5)
+    drawImageCalls 133.00 (limit 400)
+    fillStrokeCalls 173.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 12.00 (limit 32)
+  note shrunkOver2_5x 12.00 at spot 2 (x 20393) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.34/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+      src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+✓ 1-5 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.44 (limit 7.5)
+    drawImageCalls 104.00 (limit 400)
+    fillStrokeCalls 144.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 11.63 (limit 32)
+  note shrunkOver2_5x 11.63 at spot 2 (x 21488) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.16/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 1-6 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.17 (limit 7.5)
+    drawImageCalls 84.00 (limit 400)
+    fillStrokeCalls 164.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 9.38 (limit 32)
+  note shrunkOver2_5x 9.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.84/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+✓ 1-7 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.22 (limit 7.5)
+    drawImageCalls 103.00 (limit 400)
+    fillStrokeCalls 137.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 7.38 (limit 32)
+  note shrunkOver2_5x 7.38 at spot 1 (x 11908) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.50/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/creatureAnim.ts:170 (draw) 0.25/frame  | ctx.drawImage(baked, f.x * r + e, f.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax * s
+      src/game/stageArt.ts:96 (blitAt) 0.19/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 1-8 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 165.43 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 2.88 (limit 32)
+  note shrunkOver2_5x 2.88 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:124 (drawSheet) 2.10/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/pieces/rollingPiece.ts:315 (draw) 0.03/frame  | ctx.drawImage(sh, h.x - w / 2, h.ground - w * 0.125, w, w * 0.25);
+✓ 1-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.11 (limit 7.5)
+    drawImageCalls 90.00 (limit 400)
+    fillStrokeCalls 196.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 7.38 (limit 32)
+  note shrunkOver2_5x 7.38 at spot 0 (x 320) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 2-2 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.86 (limit 7.5)
+    drawImageCalls 219.00 (limit 400)
+    fillStrokeCalls 78.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 11.13 (limit 32)
+  note shrunkOver2_5x 11.13 at spot 3 (x 31719) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.13/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/riverArt.ts:499 (blitPond) 0.25/frame  | ctx.drawImage(im, 0, 0, b.w, b.h);
+✓ 2-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.43 (limit 7.5)
+    drawImageCalls 107.00 (limit 400)
+    fillStrokeCalls 99.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 9.50 (limit 32)
+  note shrunkOver2_5x 9.50 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:156 (blit) 0.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 2-4 land
+    gradients 0.13 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.32 (limit 7.5)
+    drawImageCalls 127.50 (limit 400)
+    fillStrokeCalls 121.13 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 9.50 (limit 32)
+  note shrunkOver2_5x 9.50 at spot 0 (x 320) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 2-5 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.79 (limit 7.5)
+    drawImageCalls 112.00 (limit 400)
+    fillStrokeCalls 110.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 9.50 (limit 32)
+  note shrunkOver2_5x 9.50 at spot 3 (x 28437) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.45/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.18/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 2-7 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.25 (limit 7.5)
+    drawImageCalls 127.33 (limit 400)
+    fillStrokeCalls 119.00 (limit 1800)
+    clips 9.00 (limit 19)
+    shrunkOver2_5x 11.00 (limit 32)
+  note shrunkOver2_5x 11.00 at spot 0 (x 280) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.48/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.73/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.55/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 2-9 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.47 (limit 7.5)
+    drawImageCalls 121.00 (limit 400)
+    fillStrokeCalls 126.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 13.50 (limit 32)
+  note shrunkOver2_5x 13.50 at spot 3 (x 29032) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/riverArt.ts:163 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+      src/game/riverArt.ts:156 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-1 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.67 (limit 7.5)
+    drawImageCalls 212.25 (limit 400)
+    fillStrokeCalls 920.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 10.00 (limit 32)
+  note shrunkOver2_5x 10.00 at spot 2 (x 353) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 5.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 3-1-sky land
+    gradients 2.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.74 (limit 7.5)
+    drawImageCalls 212.75 (limit 400)
+    fillStrokeCalls 1007.00 (limit 1800)
+    clips 4.00 (limit 19)
+    shrunkOver2_5x 10.00 (limit 32)
+  note shrunkOver2_5x 10.00 at spot 1 (x 545) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 6.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/stageArt.ts:96 (blitAt) 0.16/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 48 of 48 asked (scenario x orientation)
+
+PASS (0 s; raw results in /tmp/drawcheck-IsDScL)

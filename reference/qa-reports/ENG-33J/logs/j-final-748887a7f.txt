@@ -1,0 +1,23 @@
+THE FINAL CODE HEAD 748887a7f, clean worktree, Sun Dec  6 20:46:55 EST 2026
+--- npx tsc --noEmit -p .
+tsc EXIT 0
+--- npx tsx tools/engine/generalitycheck.ts
+generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+--- the giant's nine test files, whole (gait, gaitRow, gaitRest, gaitDraw, gaitFollowCam, gaitCamera, gaitTime, gaitFlight, gaitDark) + ciTests
+# tests 103
+# pass 103
+# fail 0
+EXIT 0
+--- tools/inspect/gaitBots.test.ts, whole
+ok 1 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out t
+ok 2 - the listening skill removed (the plant): every bot is stamped back
+ok 3 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+ok 4 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, 
+ok 5 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 6 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appe
+ok 7 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+# tests 7
+# pass 7
+# fail 0
+EXIT 0 Sun Dec  6 20:47:27 EST 2026

@@ -1,0 +1,35 @@
+d5e74446024a87d4dbf2674f38b8d6b56d603f11
+draw check: 3-96 at q0, upright and sideways, 4 spots each
+[land 14:53:03] 3-96 land 42s 4 spots, 33 counted frames, 123 sites 
+[port 14:53:04] 3-96 port 44s 4 spots, 32 counted frames, 116 sites 
+
+✓ 3-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.18 (limit 7.5)
+    drawImageCalls 67.50 (limit 400)
+    fillStrokeCalls 354.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 750) (reported; fails over 32)
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.28 (limit 7.5)
+    drawImageCalls 100.88 (limit 400)
+    fillStrokeCalls 739.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.56 (limit 32)
+  note shrunkOver2_5x 6.56 at spot 0 (x 750) (reported; fails over 32)
+      src/game/envPlants.ts:70 (glowDot) 3.03/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/w3Art.ts:68 (blit) 0.52/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.52/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/scenery.ts:2625 (renderWeather) 0.24/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (66 s; raw results in /tmp/drawcheck-jtUWt9)
+EXIT 0

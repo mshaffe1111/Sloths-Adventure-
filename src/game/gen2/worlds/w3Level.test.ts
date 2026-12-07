@@ -223,6 +223,8 @@ test("3-2's dark C beat ('Cg1&>:#dark:&ocelot*2'): laid from the ocelot's ground
   assert.ok(r.errors.some((e) => new RegExp(`node ${r.node} ".*#dark`).test(e) || /lays #dark/.test(e)), `no dark refusal: ${r.errors.slice(0, 3).join(' | ')}`);
 });
 
+/** the old rolled 3-3's purge count (its plan row before DIRECT-33G) */
+const OLD_PURGE_33 = 16;
 /** 3-3's trimmed code as the audit rolls it (KIT-W3b codes-trim-rolled.txt): a PURGE (targetCount 16) whose ground nodes name their threat */
 const CODE_33 = 'A Tl1&<:&ocelot*1 Pf1> Pg1&<:&ocelot*1 Xl1&>:&ocelot*2 R Pc1^< Wg1&>:&ocelot*1 R Pf1< Cg1&>:&ocelot*2 R Sl1&<:&ocelot*3 E';
 /** a node's token in the code names its threat count (nodeAsks.ts dials.threat: ':&kind*n') */
@@ -230,7 +232,11 @@ const DIALLED = /:&[a-z]*\*\d/;
 /** one roll (the audit's wide pool, as roll() lays it): the purge's top-up animals ('topup' fills) by node, and every dialled node's
  *  animals against its count ('over': how many past the count its code names, summed over the stage) */
 function topUps(stage: string, code: string, seed: number, d: (typeof BOTH)[number]): { over: number; undialled: number; lines: string[]; laid: number; lay: number; short: string[] } | null {
-  const config = generateAllLevels().find((c) => c.id === stage && !c.secret)!;
+  // (3-3 is now the direct level direct/level33.ts and its plan row 'stealth' (DIRECT-33G, the lead's ruling 12-06). These tests keep the
+  //  OLD rolled 3-3's purge tested, so its config is given here with its old objective, explicitly: purge, 16 (the plan row's count before
+  //  the change, CHECKED: the first bot run on the new level read "goal 0 / need 16"). They go when the rolled 3-3 is deleted)
+  const found = generateAllLevels().find((c) => c.id === stage && !c.secret)!;
+  const config = stage === '3-3' ? { ...found, objectiveType: 'purge' as const, targetCount: OLD_PURGE_33 } : found;
   const out = new Set<string>();
   for (let tries = 0; tries < 60; tries++) {
     try {

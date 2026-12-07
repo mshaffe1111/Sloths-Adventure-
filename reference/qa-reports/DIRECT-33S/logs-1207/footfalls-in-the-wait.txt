@@ -1,0 +1,2 @@
+ADULT normal sideways: on the mark to its stand 10.00 s; 11 footfalls in that wait: +0.1s seen, +1.0s unseen, +1.9s seen, +2.8s seen, +3.7s seen, +4.6s seen, +5.5s seen, +6.4s seen, +7.3s seen, +8.2s seen, +9.1s seen
+KID easy sideways: on the mark to its stand 10.00 s; 11 footfalls in that wait: +0.1s seen, +1.0s unseen, +1.9s unseen, +2.8s unseen, +3.7s seen, +4.6s seen, +5.5s seen, +6.4s seen, +7.3s seen, +8.2s seen, +9.1s seen

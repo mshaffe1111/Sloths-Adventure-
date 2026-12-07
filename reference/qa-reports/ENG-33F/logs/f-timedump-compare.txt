@@ -1,0 +1,9 @@
+every stage's model times, dumped on the base c758ecb8e and on ENG-33F's code (d359d8538 = 32bbd5a74 less its test file); Sun Dec  6 19:21:27 EST 2026
+modelStage typical / fast / slow (total and each part, full precision), all stages x stageQuality's 3 variants: 918 lines base, 918 head; stages 102; lines with a giant: 0; ERROR lines: 0
+  cmp: IDENTICAL
+  sha256 c1be3109b1feb199b0bbaed734beaa9a41f7a2a42d9e2f656dc871ab7833b03c
+  sha256 c1be3109b1feb199b0bbaed734beaa9a41f7a2a42d9e2f656dc871ab7833b03c
+guardRoll quick / floor / ok for every rollGuard roll (Worlds 1-4, no lair, no 4-D; rollVariants(10, 1028)): 360 lines base, 360 head; stages 36
+  cmp: IDENTICAL
+  sha256 6c08ec1f16f8d9af838d3a9a19b6ffa0983c7c1713a8356a9ab06f4434f00df0
+  sha256 6c08ec1f16f8d9af838d3a9a19b6ffa0983c7c1713a8356a9ab06f4434f00df0

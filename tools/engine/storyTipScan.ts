@@ -22,7 +22,7 @@ export function droppedOnTips(stageId: string, hints: readonly StageHint[]): Arr
   for (const h of hints) {
     // (the engine marks it heard as the stage starts: it is never said, on any setting)
     if (h.shown) continue;
-    const l = engineGuideLine(h.text, stageId, { dot: true, teach: h.teach, who: h.story, warn: h.warn });
+    const l = engineGuideLine(h.text, stageId, { dot: true, teach: h.teach, who: h.story, laid: !!h.story, warn: h.warn });
     if (!l || helpAllows(l, 'reminders', new Set(), true)) continue;
     out.push({ kind: l.kind, ...(l.move ? { move: l.move } : {}), text: h.text });
   }

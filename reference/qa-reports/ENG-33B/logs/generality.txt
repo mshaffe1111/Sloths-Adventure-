@@ -1,0 +1,3 @@
+generality check: 79 engine files (307 exempt under the engine folders), 26 literals, 26 known
+PASS
+head e8dab7e18

@@ -1,0 +1,39 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-1-circle-upright.jpg {"x":1299,"y":590,"giants":"wait@3200 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-2-ledge-watch-upright.jpg {"x":2278,"y":590,"giants":"walk@3284 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-3-first-follow-upright.jpg {"x":2585,"y":770,"giants":"walk@3536 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-4-frog-line-upright.jpg {"x":4441,"y":770,"giants":"stop@5300 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-5-read-alone-upright.jpg {"x":5365,"y":770,"giants":"stop@6224 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-6-breather-upright.jpg {"x":5968,"y":770,"giants":"asleep@6896 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7-look-back-upright.jpg {"x":6963,"y":770,"giants":"asleep@6896 stop@7820 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7b-asleep-again-upright.jpg {"x":9110,"y":770,"giants":"asleep@6896 asleep@9416 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-b8-under-belly TIMED OUT {"x":8560.690000001057,"reached":false}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-upright.jpg {"x":8561,"y":770,"giants":"asleep@6896 stop@9416 wait@13200 wait@16900","wall":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/claude-0/s/327695890237/scratchpad/follow33.mjs:102:29 {
+  log: []
+}
+
+Node.js v22.23.5
+RECT-33G/stills/3-3-normal-9c-wall-broken-upright.jpg {"x":16611,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9d-reveal-upright.jpg {"x":17635,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9e-family-upright.jpg {"x":17789,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-upright.jpg {"x":18456,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-1-circle-sideways.jpg {"x":1265,"y":590,"giants":"wait@3200 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-2-ledge-watch-sideways.jpg {"x":2285,"y":590,"giants":"walk@3284 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-3-first-follow-sideways.jpg {"x":2594,"y":770,"giants":"walk@3536 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-4-frog-line-sideways.jpg {"x":4446,"y":770,"giants":"stop@5300 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-5-read-alone-sideways.jpg {"x":5367,"y":770,"giants":"stop@6224 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-6-breather-sideways.jpg {"x":5966,"y":770,"giants":"asleep@6896 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7-look-back-sideways.jpg {"x":6962,"y":770,"giants":"asleep@6896 stop@7820 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-7b-asleep-again-sideways.jpg {"x":9107,"y":770,"giants":"asleep@6896 asleep@9416 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-sideways.jpg {"x":12538,"y":770,"giants":"asleep@6896 asleep@9416 stop@12612 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-sideways.jpg {"x":16213,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 stand@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-sideways.jpg {"x":16213,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 sniff@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-sideways.jpg {"x":16604,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9d-reveal-sideways.jpg {"x":17634,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9e-family-sideways.jpg {"x":17789,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-10-out-eyes-sideways.jpg {"x":18463,"y":770,"giants":"asleep@6896 asleep@9416 rest@12024 gone@17908","wall":true}

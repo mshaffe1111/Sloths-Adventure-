@@ -1,0 +1,26 @@
+// the wait at the mark: from his first arrival on it (gait.ts atNose) to its stand (its head over him), every tier, both shapes;
+// and, at the frame Dot's reveal line is said, is the closing's body drawn and inside the view
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { atNose, gaitX } from '../../src/game/gait.ts';
+import { has, rearmost } from '../../src/game/pieces/gaitPiece.ts';
+import { LINES_33 } from '../../src/game/direct/level33.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY } from './firsttimer.ts';
+for (const portrait of [false, true]) for (const w of (process.env.ONLY === 'child' ? [FT_CHILD] : [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT])) {
+  let piece: GaitPiece | undefined, f = 0, arrive = -1, stand = -1, saidAt = -1, seen = '';
+  const r = firstTimer('3-3', 1, w, { cap: 900, portrait, onFrame(sim: RealPlay) {
+    f++;
+    piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    const c = piece!.runs[3];
+    if (arrive < 0 && atNose(c.def, sim.p)) arrive = f;
+    if (stand < 0 && c.s.phase === 'stand') stand = f;
+    if (saidAt < 0 && sim.said.some((q) => q.text === LINES_33.sloth)) {
+      saidAt = f;
+      const cam = (sim.e as any).camera, L = cam.x, R = cam.x + cam.viewportWidth;
+      const lead = gaitX(c.def, c.s), rear = rearmost(c);
+      seen = `${has(c) ? 'drawn' : 'NOT drawn'} ${c.s.phase} body ${Math.round(rear)}..${Math.round(lead)} view ${Math.round(L)}..${Math.round(R)} ${lead > L && rear < R ? 'IN VIEW' : 'OUT OF VIEW'}`;
+    }
+  } });
+  console.log(`${w.name} ${w.setting} ${portrait ? 'up' : 'side'}: on the mark ${(arrive / 30).toFixed(1)} s, its stand ${(stand / 30).toFixed(1)} s: WAIT ${((stand - arrive) / 30).toFixed(2)} s (${stand - arrive} frames); reveal said ${(saidAt / 30).toFixed(1)} s: ${seen}; end ${r.end} ${r.time} s`);
+}

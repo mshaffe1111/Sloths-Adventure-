@@ -1,5 +1,5 @@
 {
-  "about": "The rolled job's work (gates.yml rolled, ENG-SPLITROLLED 12-06), one unit each: a test file ('test': run with tsx --test; 'parts': true when the file reads TEST_PART=p/k and checks only that part of its stages) or a command ('id', 'run'). 'minutes': its time on a GitHub runner, the larger of candidate runs 47710567752 and 47715722105 (12-06; a test file's is the sum of its tests' duration_ms in the rolled job's log). tools/engine/rolledplan.ts splits the units over the rolled matrix; a new test file or step is a new line here, and src/game/ciTests.test.ts fails on a test file no workflow or unit runs.",
+  "about": "The rolled job's work (gates.yml rolled, ENG-SPLITROLLED 12-06), one unit each: a test file ('test': run with tsx --test; 'parts': true when the file reads TEST_PART=p/k and checks only that part of its stages) or a command ('id', 'run'). 'minutes': its time on a GitHub runner, the larger of candidate runs 47710567752 and 47715722105 (12-06; a test file's is the sum of its tests' duration_ms in the rolled job's log); tools/inspect/gaitBots.test.ts's, REL-33 12-07, from the rolled job of candidate run 47820904473 on t-eng-33k 89f81a1e3). tools/engine/rolledplan.ts splits the units over the rolled matrix; a new test file or step is a new line here, and src/game/ciTests.test.ts fails on a test file no workflow or unit runs.",
   "units": [
     {"test": "tools/engine/library.test.ts", "minutes": 0.1},
     {"test": "tools/engine/seedlist.test.ts", "minutes": 2.4},
@@ -57,6 +57,7 @@
     {"test": "tools/difficulty/cageChannel.test.ts", "minutes": 0.1},
     {"test": "tools/engine/sideWall.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/tempoToys.test.ts", "minutes": 0.1},
+    {"test": "tools/inspect/gaitBots.test.ts", "minutes": 0.5},
     {"test": "tools/inspect/tierBots.test.ts", "minutes": 4.8},
     {"test": "tools/engine/rolledplan.test.ts", "minutes": 0.5},
     {"id": "tipwalk", "run": "npx tsx tools/engine/tipwalk.ts --layouts 4", "minutes": 0.6},

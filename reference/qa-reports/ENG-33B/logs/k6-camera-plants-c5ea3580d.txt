@@ -1,0 +1,17 @@
+== head c5ea3580d: PLANT the ease out (frameWideEase returns its target: a snap) ==
+ok 1 - frameWide: 1 while the box fits; as wide as its width or its height under the HUD band asks; never past the cap
+not ok 2 - frameWideEase: out and back with no overshoot and no snap, and it arrives
+not ok 3 - upright 390x844: under the walking giant the view holds its whole height under the HUD band and him above its foot; it eases, never snaps; on the look-back its head is in the view; away fro
+not ok 4 - sideways 844x390: under the walking giant the view holds its whole height under the HUD band and him above its foot; it eases, never snaps; on the look-back its head is in the view; away fr
+# tests 4
+# pass 1
+# fail 3
+== PLANT the giant asks for no frame (host.frame out of gaitPiece) ==
+ok 1 - frameWide: 1 while the box fits; as wide as its width or its height under the HUD band asks; never past the cap
+ok 2 - frameWideEase: out and back with no overshoot and no snap, and it arrives
+not ok 3 - upright 390x844: under the walking giant the view holds its whole height under the HUD band and him above its foot; it eases, never snaps; on the look-back its head is in the view; away fro
+not ok 4 - sideways 844x390: under the walking giant the view holds its whole height under the HUD band and him above its foot; it eases, never snaps; on the look-back its head is in the view; away fr
+# tests 4
+# pass 2
+# fail 2
+== restored: 0 files changed ==

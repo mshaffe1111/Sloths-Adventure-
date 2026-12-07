@@ -1,0 +1,4 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-8-under-belly-upright.jpg {"x":12541,"y":770,"giants":"home@4544 wait@6896 stop@12612 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9a-hold-upright.jpg {"x":16214,"y":770,"giants":"asleep@6896 home@7988 rest@12024 stand@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9b-sniff-upright.jpg {"x":16214,"y":770,"giants":"asleep@6896 home@8576 rest@12024 sniff@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-normal-9c-wall-broken-upright.jpg {"x":16613,"y":770,"giants":"asleep@6896 home@8996 rest@12024 off@17404","wall":true}

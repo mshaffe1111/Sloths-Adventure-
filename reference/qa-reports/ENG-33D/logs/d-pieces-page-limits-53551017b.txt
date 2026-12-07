@@ -1,0 +1,33 @@
+the pieces page (ENG-33D/PIECES.md): its recipe laid from the page alone and each limit it names planted once, on 53551017b, Sun Dec  6 18:30:33 EST 2026
+ok     the page's recipe, a giant walking left, as written: LAID
+ok     stride over a quarter of its height: direct level 3-94: gait 1: a foot's own step is 480 px (four strides), over how tall it stands (445.5 px): a shorter stride, quicker steps or a taller giant
+ok     far not whole strides: direct level 3-94: gait 1: far (1690) is not a whole number of strides (84): its last foot would land off its line of prints
+ok     stepS under 0.6: direct level 3-94: gait 1: normal: a step takes 0.5 s, under 0.6 (its foot's shadow shows that long before it lands); gait 1: normal: a foot's shadow shows 0.5 s, outside 0.6..one step (0.5 s)
+ok     tell under 0.5: direct level 3-94: gait 1: normal: the tell is 0.4 s, under 0.5
+ok     shadow under 0.6: direct level 3-94: gait 1: normal: a foot's shadow shows 0.5 s, outside 0.6..one step (0.8 s)
+ok     a stop with no listen window: direct level 3-94: gait 1: normal: beat 0's stop of 0.75 s has no listen window (grace 0.5 + shut 0.2)
+ok     Easy harder: less grace: direct level 3-94: gait 1: Easy has less grace than Normal
+ok     Easy with a half-step: direct level 3-94: gait 1: Easy has a half-step (its rhythm is steady)
+ok     a closing with no hold: direct level 3-94: gait 2: normal: a closing needs its hold; gait 2: Easy holds longer than Normal
+ok     two giants on one name, stretches overlapping: direct level 3-94: gaits 1 and 2 share the beat "big" and their stretches overlap (900..3600 and 100..1200): one creature walks one stretch at a time; end one before the other begins, or give one its own beat
+ok     a walker on the giant's beat name: direct level 3-94: footfall beat "big" has two writers: walker 1 and gait (a beat has one walker; give one of them its own name)
+ok     a frog seat between two prints: direct level 3-94: frog line 1: its seat at x 4344 is not a print of a giant on its beat "big" (gait 1 lands on every second stride's place from x 3000, on the floor y 770): the frogs live in the prints, never 
+ok     a frog seat off its floor: direct level 3-94: frog line 1: its seat at x 4260 is not a print of a giant on its beat "big" (gait 1 lands on every second stride's place from x 3000, on the floor y 770): the frogs live in the prints, never 
+ok     a seat further back than its trail: direct level 3-94: frog line 1: its seat at x 4260 is floor no foot of a giant on its beat "big" has marked (gait 1's prints run from 9 strides behind x 3000 to 20 past it): give it a longer `trail`, or start t
+ok     a seat skipped: direct level 3-94: frog line 1: seat 3 (x 3588) is not the next print after seat 2 (x 3924) the way gait 1 walks: the seats are its prints in the order it lays them, none skipped
+ok     a frog under its hind feet (slot 4): direct level 3-94: frog line 1: a frog 4 prints behind gait 1's newest print sits under its hind feet (they stand 4 prints back as a print is laid): keep 5 or more
+ok     two frogs on one slot: direct level 3-94: frog line 1: two frogs on one slot
+ok     a thread tail under 40 px: direct level 3-94: thread 1: its tail must hang 40 px or more under its top
+ok     a thread on a fuse that is not there: direct level 3-94: thread 2: no fuse named nope
+ok     a thread on a clock the layout has not: direct level 3-94: thread 1: it swings on clock none, and the stage has no clock of that name
+ok     needsLight on a lit thread: direct level 3-94: thread 2: needsLight is for a dark thread on a fuse (nothing else would ever light it)
+ok     a fuse slower on Easy: direct level 3-94: fuse f: Easy's share must be 1 or more (Easy never lights the way later)
+ok     a walker that walks off its prints: direct level 3-94: walker far-off: its moves walk 3 prints from print 0, and it has 2
+ok     1b: one body, three stretches, it sleeps after the first, one frog line over two of them: LAID gait 1 x 3000 sleeps; gait 2 after 1 x 1320; gait 3 after 2 x 144 closing
+ok     1b: a path of an odd number of strides with a stretch after it: direct level 3-94: gait 2 after gait 1: that one walks 21 strides: an even number, so this stretch's prints fall on the same line (its feet land on every second stride's place)
+ok     1b: sleeps with a closing: direct level 3-94: gait 3: it sleeps and it has a closing: a closing's giant walks off and is gone, it never lies down
+ok     1b: a stretch after the closing: direct level 3-94: gait 4 after gait 3: that one has a closing: it walks off and is gone, no stretch follows it
+ok     1b: the next stretch starts before the last one ends, the way he travels: direct level 3-94: gaits 1 and 2 share the beat "big" and their stretches overlap (2100..3600 and 800..2200): one creature walks one stretch at a time; end one before the other begins, or give one its own beat; gait 2 after gait 1
+ok     1b: a frog seat past the end of the body's whole path: direct level 3-94: frog line 1: its seat at x -1116 is floor no foot of a giant on its beat "big" has marked (gait 1's prints run from 15 strides behind x 3000 to 46 past it): give it a longer `trail`, or start the line nearer
+ok     NOT CHECKED (as the page says): the wall 300 px from its last footfall is laid: LAID
+EXIT 0

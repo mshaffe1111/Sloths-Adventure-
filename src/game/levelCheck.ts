@@ -621,7 +621,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   };
   // (a puzzle piece's climb, a kit vine, is the kit's: a room's own check puts an unrolled ladder in, puzzleCheck.ts; a sapling and a
   // silk line never are a plain climb; a FALSE liana is a snake that drops him the step he takes it, never a way on, vineSnake.ts)
-  const vines = stage.vines.filter((v) => v.x >= stripLo && v.x <= stripHi && !v.kit && !v.off && !isFalseLiana(v));
+  // (a climb that `wakes` is off only until its own piece lights it, a dark glowworm thread on a fuse: it is a way on, thread.ts)
+  const vines = stage.vines.filter((v) => v.x >= stripLo && v.x <= stripHi && !v.kit && (!v.off || v.wakes) && !isFalseLiana(v));
   const waterY = stage.waterY ?? cfg.levelHeight + 100;
   let maxGapUsed = 0;
   let swingEdges = 0;

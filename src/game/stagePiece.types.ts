@@ -23,9 +23,11 @@ import type { Platform, PlayerState } from './types.ts';
  *   'world'  in the world, after the platforms and the cast's traps, BEHIND him (a rolling nut, a shadow on the ground)
  *   'front'  in the world, OVER him, with the bushes (cover he stands in, a sweeper's shadow passing over)
  *   'screen' after the world transform, in screen pixels, with the chase and watch edges (a calm tint, an edge warning)
+ *   'glow'   after the DARK veil (zoneArt.ts drawDarkness), in view px (world px less the view's left and top): what glows in the dark
+ *            and lights nothing (an eye pair far back, eyes.ts). Everything drawn before it is under the dark; this is over it
  */
-export type PieceLayer = 'under' | 'back' | 'world' | 'front' | 'screen';
-export const PIECE_LAYERS: readonly PieceLayer[] = ['under', 'back', 'world', 'front', 'screen'];
+export type PieceLayer = 'under' | 'back' | 'world' | 'front' | 'screen' | 'glow';
+export const PIECE_LAYERS: readonly PieceLayer[] = ['under', 'back', 'world', 'front', 'screen', 'glow'];
 
 /** what a piece may read of the engine: live, each read the engine's own value now */
 export interface PieceHost {
@@ -61,6 +63,28 @@ export interface PieceHost {
    * HE stays whole and the side it reaches further from him shows as much as fits. World px; it should hold his body.
    */
   focus(box: FocusBox): void;
+  /**
+   * FRAME this box for this step (world px; it should hold his body): the view eases WIDER, as far as a readable Pokey allows
+   * (bossCamera.ts GIANT_FRAME.max), until the box fits across it and between the HUD band and its foot, and eases back when no piece asks.
+   * A walking giant five times his height asks it: its whole height under the HUD, and on its look-back its head as well as him.
+   * Asked again every step it is wanted, as `focus` is
+   */
+  frame(box: FocusBox): void;
+  /**
+   * THE CAMERA IS SHOWING SOMETHING this step (a giant's look back along its path, its head turned to him, its stamp): a moment to
+   * watch. The guide keeps its asides and its chatter off the screen until it is over, as at any reveal, and says them after
+   * (DotGuide.tsx hushReveal); a warning still comes. Asked again every step it lasts, as `focus` is
+   */
+  show(): void;
+  /**
+   * set him down at (x, feet y) with nothing lost, as a soft fall does (a short safe time, the view cut to him, every crumbled platform
+   * whole): a giant's stamp knocks him back to its last firm print (gait.ts). Never a heart
+   */
+  setBack(x: number, y: number): void;
+  /** from now a lost heart or life puts him back here, when it is further on than the place he would have come back to (a firm print) */
+  respawnAt(x: number, y: number): void;
+  /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
+  shake(n: number): void;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

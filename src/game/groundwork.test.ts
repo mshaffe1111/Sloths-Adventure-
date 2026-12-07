@@ -89,8 +89,9 @@ test('goals: every hand-built stage of Worlds 1-4 with a count lands in Matt\'s 
   }
   // (5, not 6, since BUILD-29-o: the hand-built 2-9 left W2_STAGES for gen2 (2cb7b0a4a, BUILD-29-f), so its goal is judged where its stage
   //  is built now: w2Arc29.test.ts "2-9's Normal goal lands in Matt's band", on every listed seed, with plants. The hand path holds 2-8,
-  //  3-3, 3-9, 4-8 and 4-9, the same counts as on main 49fdc8cb6)
-  assert.ok(checked >= 5, `${checked} stages checked`);
+  //  3-3, 3-9, 4-8 and 4-9, the same counts as on main 49fdc8cb6. 4, not 5, since DIRECT-33G: 3-3 is the direct level direct/level33.ts,
+  //  its plan row 'stealth' with no count (the lead's ruling 12-06), so its old hand build has nothing to judge here)
+  assert.ok(checked >= 4, `${checked} stages checked`);
 });
 
 // ───────────────────────────── crumbling platforms ─────────────────────────────

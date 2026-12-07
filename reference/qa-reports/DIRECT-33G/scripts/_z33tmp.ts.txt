@@ -1,0 +1,5 @@
+import '../../src/game/headlessDom.ts';
+import { zoneRecipes } from '../../src/game/zones.ts';
+import { stageSheets } from '../../src/game/stageSheets.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+console.log('recipes', zoneRecipes(3, 3).length, JSON.stringify(zoneRecipes(3,3)).slice(0,200));

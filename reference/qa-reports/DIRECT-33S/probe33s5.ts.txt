@@ -1,0 +1,16 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import * as FT from './firsttimer.ts';
+const who = (FT as any)[process.argv[2]] as FT.FirstTimer;
+let piece: GaitPiece | undefined; let f = 0; let was = '';
+const r = FT.firstTimer('3-3', 1, who, { cap: 900, portrait: process.argv[3] === 'up', onFrame(sim: RealPlay) {
+  f++;
+  piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+  const q = piece!.runs[2], k = piece!.runs[1];
+  const st = `${k.s.phase} ${q.s.phase} moved${Math.round(q.s.moved)}`;
+  if (sim.p.x > 8500 && sim.p.x < 14000 && (st !== was || f % 90 === 0)) console.log((f / 30).toFixed(1), 'x', Math.round(sim.p.x), 'b1', k.s.phase, Math.round(gaitX(k.def, k.s)), 'b2', q.s.phase, Math.round(gaitX(q.def, q.s)), 'stops', q.s.beat, 'trod', q.trod);
+  was = st;
+} });
+console.log(r.end, r.time);

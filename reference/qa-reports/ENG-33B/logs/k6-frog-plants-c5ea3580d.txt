@@ -1,0 +1,28 @@
+== head: c5ea3580d, no plant ==
+# tests 24
+# pass 24
+# fail 0
+== PLANT 1: his respawn re-seats the line on its first prints (the old respawn) ==
+not ok 7 - the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+not ok 23 - a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
+# tests 24
+# pass 22
+# fail 2
+== PLANT 2: a landing that gains no ground is a hop again (the new-print gate out) ==
+not ok 9 - THE FROGS LIVE IN THE PRINTS: a frog hops only when a NEW print is laid; a landing on a print already made (a hind foot's, a half-step's, one marking time) is no hop, even for a frog short 
+not ok 22 - THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-ste
+# tests 24
+# pass 22
+# fail 2
+== PLANT 3: the lay does not check the seats (seatFaults out of direct/lay.ts) ==
+not ok 11 - THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-ste
+# tests 13
+# pass 12
+# fail 1
+== PLANT 4: with the check out, the old row's seats, a place every stride (slots 12, 13, 15, 16 strides back) ==
+not ok 11 - THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-ste
+# tests 13
+# pass 12
+# fail 1
+  error: 'normal: 1946 of 3892 frames a frog sat off a print'
+== restored: 0 files changed ==

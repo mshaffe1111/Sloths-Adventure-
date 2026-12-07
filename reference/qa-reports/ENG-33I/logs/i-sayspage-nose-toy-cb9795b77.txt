@@ -1,0 +1,63 @@
+GREEN: tools/engine/sayspage.mjs, the nose row with words lent slot 3-3 (toy=nose), both settings, each on its default help and on Skip tips; clean worktree of cb9795b77; started Sun Dec  6 21:44:44 EST 2026
+
+3-3 (the nose row with words) normal its default (Tips): he walked to the end (a closing nose to nose: he stood on the mark; its body came 0.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 1916  "DotToy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+      0.7  x 1916  "Dot+1Toy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+     31.4  x 3057  (no card)
+     31.7  x 3117  "DotToy row: the first story line, said past the wall."
+     32.3  x 3237  "Dot+2Toy row: the first story line, said past the wall."
+     32.7  x 3323  "Dot+3Toy row: the first story line, said past the wall."
+     39.1  x 3540  (no card)
+     39.4  x 3540  "Pokey+2Toy row: the second story line, right after it."
+     41.7  x 3540  "Pokey+1Toy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 31 s (x 2986): "Toy row: the first story line, said past the wall." -> ON THE CARD at 31.7 s (0.7 s after)
+    Pokey at 31.5 s (x 3086): "Toy row: the second story line, right after it." -> ON THE CARD at 39.4 s (7.9 s after)
+
+3-3 (the nose row with words) normal Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 0.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 1916  "Dot pats her pouch again. She does that whenever it gets darker."
+       23  x 1916  (no card)
+       31  x 2990  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     31.6  x 3110  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     42.5  x 3540  (no card)
+     42.8  x 3540  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 31 s (x 2986): "Toy row: the first story line, said past the wall." -> ON THE CARD at 31 s (0.0 s after)
+    Pokey at 31.5 s (x 3086): "Toy row: the second story line, right after it." -> ON THE CARD at 42.8 s (11.3 s after)
+
+3-3 (the nose row with words) easy its default (Help): he walked to the end (a closing nose to nose: he stood on the mark; its body came 0.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.1  x 1916  "DotToy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+      0.7  x 1916  "Dot+1Toy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+     28.1  x 2527  "Dot+2Toy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+     31.5  x 2990  "Dot+3Toy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+       32  x 3090  "Dot+4Toy row: the level's own teach line, before the mark.Tap here when you've read it. I'll wait!"
+     32.5  x 3183  (no card)
+     32.8  x 3250  "DotStill 16 predators to defeat!Skip tips"
+     33.4  x 3370  "Dot+4Still 16 predators to defeat!Skip tips"
+     37.8  x 3540  (no card)
+     38.1  x 3540  "DotToy row: the first story line, said past the wall."
+     38.7  x 3540  "Dot+3Toy row: the first story line, said past the wall."
+     42.3  x 3540  "Dot+2Toy row: the first story line, said past the wall."
+     45.5  x 3540  (no card)
+     45.9  x 3540  "Pokey+1Toy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 31.5 s (x 2986): "Toy row: the first story line, said past the wall." -> ON THE CARD at 38.1 s (6.6 s after)
+    Pokey at 32 s (x 3086): "Toy row: the second story line, right after it." -> ON THE CARD at 45.9 s (13.9 s after)
+
+3-3 (the nose row with words) easy Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 0.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 1916  "Dot pats her pouch again. She does that whenever it gets darker."
+       23  x 1923  (no card)
+     31.5  x 2990  "DotToy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+     32.1  x 3110  "Dot+1Toy row: the first story line, said past the wall.Tap here when you've read it. I'll wait!"
+       43  x 3540  (no card)
+     43.3  x 3540  "PokeyToy row: the second story line, right after it."
+  THE ENGINE SAID 4 lines, 2 of them story lines the stage lays:
+    Dot at 31.5 s (x 2986): "Toy row: the first story line, said past the wall." -> ON THE CARD at 31.5 s (0.0 s after)
+    Pokey at 32 s (x 3086): "Toy row: the second story line, right after it." -> ON THE CARD at 43.3 s (11.3 s after)
+
+PASS: every story line the stage lays came up on the card
+EXIT 0 Sun Dec  6 21:49:48 EST 2026

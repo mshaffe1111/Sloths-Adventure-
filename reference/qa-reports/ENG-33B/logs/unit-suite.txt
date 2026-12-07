@@ -1,0 +1,30 @@
+the whole unit suite (the CLAUDE.md globs, 744 files), run in a clean worktree on the switched code as it stood at 9:33 AM ET, before ENG-33A's 8-field footBeat.ts landed: src and tools line for line the final code head e8dab7e18 EXCEPT src/game/footBeat.ts (there: the 3-field file plus the same five fields, defaults and reset). The lead took this as the whole-suite line (10:00 AM ET).
+# tests 4772
+# suites 0
+# pass 4753
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 3
+# duration_ms 6965884.916037
+EXIT 1
+
+every not ok:
+not ok 1439 - the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walle
+not ok 1442 - a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted:
+not ok 1443 - going down, a ledge over him is a step up only where the way rises: at Normal roll 19's dip, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLeve
+not ok 1736 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+not ok 1737 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+not ok 1738 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, th
+not ok 1739 - THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bring
+not ok 1740 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear
+not ok 1741 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear t
+not ok 2173 - going down, an end no catch fits under, 146 px from the right side, runs on into that wall (R-165.668, the kit's 3-1 Easy 2)
+not ok 2174 - going down, an end no catch fits under, 146 px from the left (mirrored) side, runs on into that wall (R-165.668, the kit's 3-1 Easy 2)
+not ok 2463 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 2470 - built: World 1's chain row over a PAINTED thorn hollow on Normal (banks reach down to its floor, w1Pits finds it lip to lip), Easy's soft moss pit
+not ok 2681 - every c and b beat of 3-1 is laid by the tower bricks of its kind, and every brick is laid and counted (4 seeds x both)
+not ok 2682 - PLANTED: a brick taken out of the pool is counted by no roll, and the beat is laid by its other shape
+not ok 3934 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 3941 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 4411 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking th

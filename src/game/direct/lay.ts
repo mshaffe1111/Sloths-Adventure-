@@ -14,6 +14,13 @@ import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
+import { checkGait, gaitsFaults, walkOffFaults, type GaitClosing, type GaitDef } from '../gait.ts';
+import { seatFaults } from '../gaitDraw.ts';
+import { checkThreads, vineOfThread, type Fuse, type Thread } from '../thread.ts';
+import type { EyePair } from '../eyes.ts';
+import { checkFrogLine, type FrogLine } from '../frogLine.ts';
+import { checkBeatScript, type BeatScript } from '../beatScript.ts';
+import { beatWriterFaults } from '../footBeat.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -54,6 +61,27 @@ export interface Dark {
 }
 export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
 export interface Spot { x: number; floor: number }
+/**
+ * a giant that walks this beat on its script (gait.ts GaitDef, its rows as written there; `floor` is the y of the floor it walks). A
+ * closing names its wall by where it stands, not by an id: the packed wall is laid here, from `top` down to the giant's floor, and the
+ * giant's last stamp breaks it
+ */
+export interface Giant extends Omit<GaitDef, 'id' | 'y' | 'closing' | 'after'> {
+  floor: number;
+  closing?: Omit<GaitClosing, 'wall'> & { wall: { x0: number; x1: number; top: number } };
+  /**
+   * ONE BODY, MORE STRETCHES: the stretches this same giant walks after its first, in order (gait.ts GaitDef.after). Each says only
+   * what is its own: HIS stretch (`from`, `to`), how far it walks (`far`), and, where they differ from the stretch before, its
+   * settings; `sleeps`, `band`, `prints`, `firmEvery`, and a `closing` or `intoDark` (the last stretch only) as on any giant. Where it starts is not
+   * written: it gets up where the stretch before left it (that one's `x` and `far`), the same way, floor, stride and beat
+   */
+  then?: GiantNext[];
+}
+export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' | 'prints' | 'firmEvery' | 'sleeps' | 'intoDark'> {
+  normal?: GaitDef['normal'];
+  easy?: GaitDef['easy'];
+  closing?: Giant['closing'];
+}
 export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
@@ -67,6 +95,17 @@ export interface Beat {
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
   /** a story find laid in plain sight (finds.ts id) */
   finds?: Array<Spot & { id: string }>;
+  /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
+  giants?: Giant[];
+  /** glowworm threads (thread.ts: a row's `climb` makes it a climb he takes like any vine) and the fuses that light them */
+  threads?: Array<Omit<Thread, 'id' | 'vineId'>>;
+  fuses?: Fuse[];
+  /** amber eye pairs far back (eyes.ts): scenery, no hit box */
+  eyes?: Array<Omit<EyePair, 'id'>>;
+  /** frog lines (frogLine.ts): small frogs that hop a walker's prints on its footfalls; scenery, no hit box */
+  frogLines?: Array<Omit<FrogLine, 'id'>>;
+  /** walkers with no body (beatScript.ts): a footfall beat written from a script, for what is heard and not seen */
+  walkers?: BeatScript[];
 }
 
 export interface DirectLayout {
@@ -75,6 +114,8 @@ export interface DirectLayout {
   width: number; height: number; spawn: Spot; exit: Spot;
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
+  /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
+  clocks?: import('../stageKit.types.ts').ClockDef[];
   beats: Beat[];
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
@@ -85,7 +126,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
+  const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
+  const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
+  const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -98,6 +142,15 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
     }
     for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb' } as Vine);
+    for (const t of b.threads ?? []) {
+      const th: Thread = { ...t, id: threads.length + 1 };
+      if (th.climb) vines.push(vineOfThread(th, (th.vineId = vines.length + 1)));
+      threads.push(th);
+    }
+    for (const f of b.fuses ?? []) fuses.push({ ...f });
+    for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
+    for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
+    for (const w of b.walkers ?? []) walkers.push({ ...w });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -124,8 +177,36 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
+    for (const g of b.giants ?? []) {
+      const { floor, closing, then, ...row } = g;
+      const wallOf = (c: Giant['closing']): Pick<GaitDef, 'closing'> => {
+        if (!c) return {};
+        const wall = pid++;
+        platforms.push({ id: wall, x: c.wall.x0, y: c.wall.top, width: c.wall.x1 - c.wall.x0, height: floor - c.wall.top, type: 'solid', style: 'moss_stone' } as Platform);
+        return { closing: { sniff: c.sniff, steps: c.steps, out: c.out, wall, ...(c.nose ? { nose: true as const } : {}) } };
+      };
+      let last: GaitDef = { ...row, id: gaits.length + 1, y: floor, ...wallOf(closing) };
+      gaits.push(last);
+      // (ONE BODY: each next stretch starts where the one before it ends, and is told whose body it is)
+      for (const n of then ?? []) {
+        const { closing: c, normal, easy, ...own } = n;
+        // (the dark is each stretch's own word too: only a body's FIRST stretch comes out of it, only its last goes into it)
+        const { trail: _t, sleeps: _s, band: _b, prints: _p, firmEvery: _f, closing: _c, fromDark: _d, intoDark: _i, ...kept } = last;
+        last = { ...kept, ...own, normal: normal ?? last.normal, easy: easy ?? last.easy, id: gaits.length + 1, after: last.id, x: last.x + last.dir * last.far, ...wallOf(c) };
+        gaits.push(last);
+      }
+    }
   }
   pick({ type: 'exit_totem', x: L.exit.x, y: L.exit.floor - SHRINE_UP });
+  const badThreads = checkThreads(threads, fuses, (L.clocks ?? []).map((c) => c.id));
+  if (badThreads.length) throw new Error(`direct level ${config.id}: ${badThreads.join('; ')}`);
+  // (every writer of a footfall beat the level lays goes into this list: one writer a beat, footBeat.ts)
+  // (the giants of one creature share a beat's name, a stretch each, all written by the one gait piece: ONE writer a name, 'gait'. A
+  //  giant and a script on one name are two writers and are refused; two giants on one name whose stretches overlap are refused by
+  //  gaitsFaults, one creature walking one stretch at a time)
+  const writers = [...walkers.map((w, i) => ({ beat: w.beat, by: `walker ${i + 1}` })), ...[...new Set(gaits.map((g) => g.beat))].map((beat) => ({ beat, by: 'gait' }))];
+  const badLines = [...frogLines.flatMap(checkFrogLine), ...walkers.flatMap(checkBeatScript), ...gaits.flatMap(checkGait), ...gaitsFaults(gaits), ...walkOffFaults(gaits, L.exit.x), ...seatFaults(gaits, frogLines), ...beatWriterFaults(writers)];
+  if (badLines.length) throw new Error(`direct level ${config.id}: ${badLines.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -133,7 +214,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout): GeneratedStage 
   return {
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }

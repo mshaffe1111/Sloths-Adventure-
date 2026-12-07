@@ -1,0 +1,20 @@
+== head fdfc2bf64 with THE PLANT: pickGlow never steps down (every glow from its largest copy: the old drawers) ==
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[land 18:21:57] 3-3 land 52s 4 spots, 32 counted frames, 139 sites 
+[port 18:21:58] 3-3 port 54s 4 spots, 32 counted frames, 107 sites 
+
+✓ 3-3 port
+✗ 3-3 land
+  ✗ shrunkOver2_5x 45.75 at spot 3 (x 6750) > limit 32
+      src/game/envPlants.ts:52 (glowDot) 19.75/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/scenery.ts:2635 (renderWeather) 3.28/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.50/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (89 s; raw results in /tmp/drawcheck-RyeTs1)
+EXIT 1
+== restored: 0 files changed ==
+Sat Dec  5 13:21:59 EST 2026

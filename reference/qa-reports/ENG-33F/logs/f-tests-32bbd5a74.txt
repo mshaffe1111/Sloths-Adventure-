@@ -1,0 +1,6 @@
+the whole test file of every file changed and of every test that imports stageTime.ts, eraRoll.ts or gaitTime.ts, and the giant's own files, on 32bbd5a74 (clean worktree), started Sun Dec  6 19:21:38 EST 2026
+# tests 366
+# pass 366
+# fail 0
+# todo 0
+EXIT 0 Sun Dec  6 19:32:31 EST 2026
