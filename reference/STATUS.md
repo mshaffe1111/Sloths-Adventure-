@@ -26,7 +26,7 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
 - LIVE: 0.10.6 "Down into the dark" (3-1 + 3-2). PR #82 merged by Matt 8:36 PM Sat, merge 2c2a49d65; publish run 47594012523 SUCCESS
   9:56 PM; gh-pages be2d7334c; APK v0.10.6-51 on Releases (all CHECKED by gh api). NOT CHECKED: the live page (no github.io from here).
   Matt's handoff doc ticked 5:09 PM Sun (live version, the 0.10.6 line, next = 3-3, Mon 6 PM).
-- LANES 4 of 4 since 9:24 PM: ENG-33J (FINAL + the patch), ENG-33I (proof to 10:36), DIRECT-33S (to ~11:07), ENG-33K (fix ~10:25)
+- LANES 4 of 4 since 9:28 PM: ENG-33J (33K patch, then ENG-33L), ENG-33I (proof to 10:36), DIRECT-33S (to 11:45), ENG-33K (fix ~10:25)
   1. ENG-33C session_01FhBbYJpdNyuQHWv4gSem1g (Fable 5.2 high), t-eng-33c from t-eng-33b cd75daf6d: main 2c2a49d65 merged in (4
      known conflicts: glow x3 = main's shipped fix; gates.yml = both), the full set on GitHub (candidate.yml), "HOW 3-3 USES THE
      PIECES" page, frozen. Merge pushed by 6:30; checkpoint (all but seedlists green) ~7:15; final ~8:30; hard stop 9:00 PM.
@@ -206,6 +206,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   0fc73eaa7; the 33J builder sends it the cause, red test and fix as a patch (~9:50). 33J importers 541/540 (+1 standing todo).
   DIRECT-33S pushed data t-direct-33s 149f6358 (level test 14/15, the named child red). It flags a likely tool gap: sayspage.mjs
   stands him at a closing's from+100, not the nose mark, so a nose closing never ends; it confirms by running it.
+  9:27 PM: DIRECT-33S found a SECOND piece fault (REPORTED, two runs, headless + the real page): a player who FOLLOWS a body walking
+  into the dark his way keeps it in view, so it never goes; the next body never comes and it walks through the closing's wall.
+  Ruled: the engine's (ENG-33J's intoDark). ENG-33L (brief eng-33l.txt) to the 33J builder on t-eng-33j after the 33K patch: past
+  its path's end the dark closes over it (dims to black 1.5-2 s, footfalls fading), gone; never crosses the next from/wall/shrine;
+  the lay refuses a row where the fade cannot finish. 33S: follower run added as a RED played test; budget to 11:45 PM, hard stop
+  12:30 AM. Plan: 33K + 33L push ~10:30, 33S merges both, proves; the lead plays 3-3 ~12:30 AM; test link before 10 AM holds.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
