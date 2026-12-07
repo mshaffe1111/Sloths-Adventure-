@@ -1,0 +1,22 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MIDDLE, FT_MIDDLE_EASY, type FirstTimer } from './firsttimer.ts';
+// 3-3, every bot (or those named), seeds a-b, both shapes: knocks, feet on him, misses and stamps, the end, the shortest run
+const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
+const [a, b] = (process.argv[2] ?? '1-40').split('-').map(Number), only = process.argv[3];
+for (const who of BOTS) {
+  if (only && !only.split(',').includes(`${who.name}-${who.setting}`)) continue;
+  for (const portrait of [false, true]) {
+    const bad: string[] = []; let n = 0, min = Infinity, knocks = 0, trodN = 0, shrine = 0, heard = 0;
+    for (let seed = a; seed <= b; seed++) {
+      let piece: GaitPiece | undefined;
+      const r = firstTimer('3-3', seed, who, { cap: 900, portrait, onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+      n++;
+      const trod = piece!.runs.reduce((s, x) => s + x.trod, 0), st = piece!.runs.reduce((s, x) => s + x.s.stamps + x.s.misses, 0);
+      knocks += piece!.knocks.length; trodN += trod; heard += st; if (r.end === 'shrine') shrine++; min = Math.min(min, r.time);
+      if (piece!.knocks.length || trod || st || r.end !== "shrine" || r.time < 120) bad.push(`s${seed} knocks ${piece!.knocks.length} trod ${piece!.runs.map((x) => x.trod).join(',')} heard ${st} end ${r.end} ${r.time.toFixed(0)}s`);
+    }
+    console.log(`3-3 ${who.name} ${who.setting} ${portrait ? 'up' : 'side'}: ${n - bad.length}/${n} clean; knocks ${knocks} trod ${trodN} heard(miss+stamp) ${heard} shrine ${shrine}/${n} shortest ${min.toFixed(0)} s${bad.length ? ' ; ' + bad.join(' ; ') : ''}`);
+  }
+}

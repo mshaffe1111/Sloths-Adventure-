@@ -1,0 +1,15 @@
+toy ADULT normal side: 20/20 clean
+toy ADULT normal up: 20/20 clean
+toy KID easy side: 20/20 clean
+toy KID easy up: 20/20 clean
+toy CHILD normal side: 20/20 clean
+toy CHILD normal up: 20/20 clean
+toy CHILD easy side: 20/20 clean
+toy CHILD easy up: 20/20 clean
+toy MIDDLE normal side: 20/20 clean
+toy MIDDLE normal up: 20/20 clean
+toy MIDDLE easy side: 20/20 clean
+toy MIDDLE easy up: 20/20 clean
+toy EXPERT normal side: 20/20 clean
+toy EXPERT normal up: 20/20 clean
+EXIT 0
