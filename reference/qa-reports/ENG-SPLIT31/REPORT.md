@@ -1,9 +1,10 @@
 # ENG-SPLIT31: a slow seed list's check runs in parts, no seed-list job over 40 min
 
-**EXACT NEXT STEP (written 7:41 PM ET, Sun 12-06):** read candidate run 47723775933 on head 6c49f80b1 (the second job below, ENG-SPLITROLLED:
-the rolled job as a planned matrix). Green, and the slowest `rolled` job at most 17.4 min (x1.38 = 24 = 80% of its 30-min cap): done.
-Slower: the cap is wrong by the bar; set it from that run's slowest and run once more. The first job (the seed lists) is finished:
-proven head 50d22751b, run 47715722105 green, 20 of 20 jobs. The release session takes t-eng-split31 in (the lead: no PR from this lane).
+**EXACT NEXT STEP (written 8:48 PM ET, Sun 12-06):** read the end of candidate run 47723775933 on head 6c49f80b1: its nine `rolled` jobs
+and every job but the seed lists are green (below); its seven seed-list jobs, unchanged code since the proven run 47715722105, were
+still running or waiting for a runner when this was written. All green: both jobs are done and the release session takes
+t-eng-split31 in (the lead: no PR from this lane). A seed-list job red: it is not from the rolled change (no line of seedlist.ts,
+registrycheck.ts or the seedlists job differs from 50d22751b); read its log first.
 Every claim is CHECKED (by ENG-SPLIT31, how) or REPORTED. Base: main 2c2a49d65. Branch: t-eng-split31. No game file touched, no
 list re-recorded, nothing a seed must pass changed.
 
@@ -73,7 +74,10 @@ big test step was 20.3 / 30.8 min, and ONE file, `libstage.test.ts`, was 19.7 / 
 | PLANT: a dropped unit or part is red once | CHECKED | rolledplan.test.ts :41: `<unit>: no line checks it`; a part dropped, a line twice, an empty shard, a bad units file each by name |
 | `--run` runs everything after a failure | CHECKED | rolledplan.test.ts :72, and by hand on a scratch units file: a failing command, then `late ran`, then `rolledplan shard 1/1: FAIL`, exit 1 |
 | libstage.test.ts, the whole file, in its 3 parts | CHECKED | here at 6c49f80b1: each part `# pass 5 # fail 0`, EXIT 0, after 357, 361 and 327 s (`logs/libstage-part*-of-3-6c49f80b1.txt`); `108 + 108 + 108 = 324 of 324 rolls, in 3 parts` (rolledplan.test.ts :101) |
-| Candidate run 47723775933 on 6c49f80b1 | PENDING | each rolled job's minutes and the cap by the bar go here |
+| Candidate run 47723775933 on 6c49f80b1: the rolled jobs | CHECKED (gh api, each job's log) | rolledplan PASS 1.7 min; rolled (1)-(9): 10.8, 8.1, 8.2, 5.6, 5.1, 2.9, 5.9, 5.4, 5.8 min, each `rolledplan shard i/9: PASS`. SLOWEST 10.8 (the one job was 30.5 and 45.6). libstage's parts 6.9, 7.0 and 4.0 min (`logs/run3-47723775933.txt`) |
+| Nothing dropped | CHECKED | the nine jobs' lines: 1 + 5 + 5 + 5 + 9 + 10 + 10 + 9 + 11 = 65 of 65. Tests: `# tests 541 # pass 540 # fail 0 # todo 1`; the one job on run 47715722105 ran 515 + 9 = 524 (pass 523, the same 1 todo), + 6 (rolledplan.test.ts) + 11 (libstage: 5 tests in each of 3 parts, was 4 once) = 541 |
+| The cap | CHECKED | `timeout-minutes: 30` CONFIRMED by the bar: 10.8 x 1.38 = 14.9 min = 50% of 30 (at most 80%). 20 would pass too (75%); one run is not enough to cut it that close |
+| The rest of that run | CHECKED at 8:47 PM | green: gates 14.6, drawcheck 19.4, paintcheck x3, seedplan, test shards 20.1-38.1 min. Seed-list jobs: 5 running, 2 queued (the lead gets the end by message) |
 
 ## Found, not mine
 - `CI_LIST_MINUTES` carries each list's time from whichever runner its shard got, so entries are off by the runner's speed (run 1:
@@ -82,15 +86,21 @@ big test step was 20.3 / 30.8 min, and ONE file, `libstage.test.ts`, was 19.7 / 
 - `tools/engine/libstage.test.ts`: NOT RUN to its end. I started it by mistake beside the four files in scope and STOPPED it by PID after
   18 min; it is not a fail and not a pass (it imports nothing I changed). Run 1's `rolled` job ran it on GitHub: green.
 - I did not open a pull request: the lead's word (5:52 PM), the release session takes the branch in.
-- `rolled` took 45.6 min on run 2 (30.5 on run 1) against its 60-min cap: 76%, and at +38% it would be cut. My tests add about 1 min to
-  it (seedlist.test.ts's real check in thirds). It needs the same cap review as seedlists, or a split; test shards ran 22-37 min with no cap.
+- `rolled` took 45.6 min on run 2 (30.5 on run 1) against its 60-min cap: now split (ENG-SPLITROLLED above).
+- The six `test` shards ran 18.8-38.1 min on the three runs and have NO time cap (deploy.yml and candidate.yml): the slowest wait of a
+  run is now a test shard, and a hung one would run to GitHub's 6 hours.
+- Runners: the last run waited about an hour for runners with other lanes' runs (29 jobs a run now, was 20). The split shortens
+  each job, not the queue; fewer, larger rolled shards (`ROLLED_SHARD_MINUTES`) is one number if the queue matters more.
 - methods/release.md step 4b on the lead's branch sums a shard from `--lists --shard i/n`: its lines may now be `id p/k`. `--shards --print`
   prints each shard's lines and minutes.
 
 ## Learned
 - candidate.yml cancels the running run on every push to the branch: hold words-only commits until the run you need has finished.
 - A loop over lines that runs `npx` inside must not feed the lines on stdin: the child can swallow the rest and the job stays green.
+- Measure inside the slow step before splitting it: the rolled job's 30 min was one test file, and that file's was one stage's rolls.
+  Splitting by file, then by stage, would each have left a 20-min job.
 
 ## Hours and cost
-Session started 5:09 PM ET (get_session created_at); code and tests pushed 5:31 PM; run 1 green 6:04 PM; run 2 green 7:21 PM (it waited
-about 25 min for runners). About 2 h 15 min on the clock, most of it the two runs. get_session shows no cost figure: REPORTED as unknown.
+Session started 5:09 PM ET (get_session created_at). Seed lists: code pushed 5:31 PM, run 1 green 6:04 PM, run 2 green 7:21 PM.
+Rolled: asked 7:23 PM, code pushed 7:38 PM, its nine jobs green by 8:47 PM (the run waited about an hour for runners). About 3 h 40 min
+on the clock, over half of it waiting on three runs. get_session shows no cost figure: REPORTED as unknown.
