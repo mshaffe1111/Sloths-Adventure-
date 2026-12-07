@@ -126,6 +126,11 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   must LIST every shipped stage whose own story lines now show where dropped before. ENG-33J: the SPLIT31 session may push only its own
   branch (it said so and stopped: right) -> NEW session session_01FhBbYLiDihMisxB8utP3hc (Fable 5.2 high, engine-fable), branch
   t-eng-33j from 32bbd5a74. LANES NOW 4 of 4: engine (33H -> 33I), DIRECT-33G, SPLIT31 (SPLITROLLED only), ENG-33J.
+  8:01 PM: ENG-33J's plan approved 7:56 (fromDark / intoDark flags; position-based, never pops in view; lay refuses a stall). 33G
+  (REPORTED, 8:01): three bodies laid, sleeps at the breather and at body 1's end (fallback), beat 8 threads 400 px, purge tests rebuilt
+  green, model reds green untouched, played "never two bodies within 2,000 px" green on 7 tiers both shapes. ONE red kept: after body 1
+  wakes, the middle Normal bot follows under its belly and a hind foot of the walk home past `to` knocks it (1 knock, no heart; 12/14
+  runs clean). -> ENG-33J (same code path): piece (foot without its shadow's full warning) or bot (follower skill), with numbers, then fix.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
