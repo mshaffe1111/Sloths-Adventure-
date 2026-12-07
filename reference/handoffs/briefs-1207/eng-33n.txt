@@ -1,0 +1,20 @@
+ENG-33N: a stage's last story line is never lost at the exit (lead, Mon 12-07, written 8:53 AM)
+Owner: ENG-33K's session (engine, Fable 5.2 high). NEW branch t-eng-33n from origin/t-eng-33k 89f81a1e3. t-eng-33k stays frozen.
+
+WHY (REPORTED by DIRECT-33S2, 289a5417c, its REPORT.md "Pokey's card" table): 3-3's reveal lines are positional story hints (level33.ts
+:239-240: Dot's at REVEAL.dot, Pokey's at REVEAL.pokey); Pokey's is queued behind Dot's card and its calm gap. A fast player reaches
+the shrine (Dot + 1,610 px) before Pokey's card is up on Skip tips (-0.6 s) and Easy Help (-0.8 to -2.1 s). Default Tips: +3.4 s or
+more (the lead's page plays: Pokey's card ~7 s after Dot's, the door ~13 s). The level has no lever left (PIECES 1d's floor, the gap
+rules). Rule 3: the engine.
+
+THE JOB. First CHECK what happens now to a story line queued but not yet shown when the exit door is touched (dropped? shown on the
+clear screen? half-shown?), on the built page or the dev server, and say it. Then the cure, engine-wide and small: a story line the
+stage has already triggered is never lost at the exit: it is on the card, for its full read time, before the stage-clear card covers
+the screen (e.g. the door's clear waits for it, Pokey standing at the door; or the queue's last line is shown at once at the door).
+Your call which, with why. Nothing else changes: no line text, no timing for lines before the door, no data.
+- A test: a stage whose last line is triggered 1 s before the door and queued behind another: the line is on the card for its read
+  time before the clear, Normal and Easy, Tips and Skip tips; green on the fix, red with a plant. Say both counts.
+- Run: tsc; the story/tip test files and the exit/clear tests whole; sayspage on 3-3 (Tips and quiet, Normal and Easy) with
+  t-direct-33s 289a5417c merged in a scratch worktree (not pushed); castBots 3-3 1-40 both settings; the lock (expect 0 stages moved).
+CLOCK. Start now. Push t-eng-33n by 10:30 AM, hard stop 11:00. Report to the lead with times from TZ=America/New_York date. Whether it
+joins 3-3's release (0.10.7, freezing now) or the next one is the lead's call after your report.

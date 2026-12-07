@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:17 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 8:53 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -19,7 +19,7 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
 - Sun 9:44 PM: "at 10:30 today. Be ready to close up for tonight." Closed 10:08 PM: every lane stopped, all work pushed.
 
 ## Promised to Matt
-- MON 12-07 BY 10 AM ET: 3-3 ON MATT'S TEST LINK, the lead plays it to the exit first (Normal and Easy, upright and sideways).
+- MON 12-07 BY 10 AM ET: 3-3 ON MATT'S TEST LINK, the lead plays it to the exit first. MET 8:52 AM (played 4 shapes + 2 on the built files).
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
 - The lead starts again at 7:00 AM ET Mon (scheduled wake); told Matt 9:46 PM: a later start puts 10 AM at risk.
 
@@ -72,6 +72,19 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
 - REL-33's What's New (5 lines, title "Something huge in the dark") APPROVED 8:09 with lines 2+3 merged; claims re-checked on GO-2.
 - 8:13: the lead's dev server had died; the first two final plays crashed at the start (nothing played). Server now a tracked job;
   final plays rerunning on 99ba833f7's code, then again on the flag head.
+- 8:37 DIRECT-33S2 FINAL t-direct-33s 289a5417c (CHECKED: holds 89f81a1e3; pushed without [skip ci]: CI 47832506735). REPORTED:
+  level test 16/16, castBots 40/40 every tier both settings, giant counts 0, lock 3-3 only, drawcheck, sayspage x4, 80 stills; the
+  Pokey's-card table: Tips yes (+3.4 s+), Skip tips and Easy Help NO for fast tiers. Lane done. GO-2 to REL-33 8:38.
+- THE LEAD'S PLAY OF 3-3 TO THE EXIT (CHECKED) on 289a5417c's code (dev server; 0 diff lines to the link's game code): Normal upright
+  3:03, Easy sideways 3:09, Easy upright 3:06, Normal sideways 3:07, + Normal upright dawdling 8 s after the wall: ALL 0 hits, 0 lives,
+  0 knocks, 0 page errors; at the mark ~6 s walk-in, hold, sniff, walk-off over him; the giant in view at "it's a sloth"; Pokey's line
+  ~7.2 s after Dot's; the door ~13 s after; NO checkpoint pop at either line (stills); Flawless, 27/27 petals. ON THE BUILT LINK FILES
+  (scratchpad play/play33b.mjs, the engine found through React's tree): Normal upright and Easy sideways, both 0 hits/knocks/errors.
+  smoke.mjs OK. The test link: link33 = main + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c (gates.yml: the split's).
+- 8:53 AM: 3-3 PUBLISHED on Matt's test link at 8:52 AM (artifact version 1796651525-8a88; 10 files sent, 9 removed; dist-published
+  recorded). PROMISE MET (10 AM). Matt told (picture + phone notice).
+- 8:53 AM: ENG-33N to ENG-33K (brief briefs-1207/eng-33n.txt): a stage's last story line is never lost at the exit; t-eng-33n from
+  89f81a1e3; push by 10:30, hard stop 11:00; joins 0.10.7 or the next release: the lead's call after its report.
 - ENG-33M's run 47820904473 (89f81a1e3): 16 success, 3 running (8:06 AM). Check-in re-armed 8:36.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
