@@ -100,6 +100,12 @@ Saturday night's copy: `reference/archive/status/2026-12-05-night.md` (and -even
   lines byte-identical (918 + 360 lines); lock 102/102 x2; 366/366 tests in 31 files; chunkcheck PASS. Rulings: no floor for a giant
   walking toward him (under-counts, the safe side); typical over the 2 quickest tiers accepted. Run 47721662425 (queued 7:19) is the one
   FINAL for 33D+33E+33F. 33G told to merge t-eng-33f instead (holds 33E).
+  7:42 PM check: 33G pushed its report 433799baf (+aa80af298; both without [skip ci], each a 19-job run): bots 164-343 s, lock 101/102
+  (only 3-3 moved), drawcheck 3-3 PASS (REPORTED); 1 h 50 min to its report. It had NOT read the lead's 7:10-7:38 rulings: told with
+  priority now. NEW from it: 3-3's reveal lines (Dot "it's a sloth", Pokey "Standing still runs in the family") are said by the engine
+  but NEVER shown in the bubble on the page; a wayside aside covers the top at beat 7's look-back upright. -> ENG-33H (engine session,
+  brief eng-33h.txt, base 32bbd5a74, branch t-eng-33h): cause by 8:05 PM, code 8:40, proof 9:10, hard stop 10:00 PM. SPLITROLLED code
+  pushed 7:38 (6c49f80b1, run 47723775933; rolled in 9 shards, cap 60 -> 30, REPORTED). Runs waiting: 33E, 33F, SPLITROLLED, 33G x2.
   Briefs: `reference/handoffs/briefs-1206/`. NEXT LANE: the 3-3 level builder (Opus 5.5 high, cards/level.md) on ENG-33C's checkpoint
   (the lead's ruling 5:05 PM: it may start when the six test shards, every gates job but seedlists, and the lock are green on the
   pieces' head; seedlists must be green before 3-3 ships). Art lane (the giant) on Matt's HF words.
