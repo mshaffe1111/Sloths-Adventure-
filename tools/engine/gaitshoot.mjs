@@ -87,7 +87,8 @@ const DARK_SHOTS = [
  *  over him, he holds; then a move in the hold (his thumb down once it listens: the first is spared, the next turns its head and it
  *  stamps); then the whole hold, its sniff, and it walks on over him to the wall */
 const MARK = 'piece.runs[0].def.x + piece.runs[0].def.far + piece.runs[0].def.stride';
-const TAP = 'window.__gait.thumb = s.phase === "stand" && s.held > 0.7';
+// (his thumb goes down once it listens: a little after the setting's grace)
+const TAP = 'window.__gait.thumb = s.phase === "stand" && s.held > piece.runs[0].set.grace + 0.2';
 const NOSE_SHOTS = [
   { id: 'n1-it-comes-from-behind', pinAt: MARK, run: 0, when: `s.phase === "walk" && s.t > 0.38 && piece.runs[0].def.x + s.moved > ${MARK} - 300` },
   { id: 'n2-the-hold-nose-to-nose', pinAt: MARK, run: 0, when: 's.phase === "stand" && s.held > 2' },

@@ -248,6 +248,19 @@ test('a JUMP at the mark, once it listens, is a miss like any move (in the air o
   assert.deepEqual([s.phase, s.misses], ['tell', 1], 'after the grace: heard');
 });
 
+test('a stamp in its stand goes back to its STAND, not into a stop of its walk in: with a listening stop as its script\'s last beat, the frame the stamp is over it stands and nothing is heard until he has held still for the grace again', () => {
+  const base = NOSE_DEF(), set = { ...base.normal, spare: 0, beats: [{ steps: 3, stop: 2.4 }] }, def = { ...base, normal: set }, prints = G.printsOf(def), out: G.GaitEvent[] = [];
+  const s = G.newGait(def, false), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
+  const run = (secs: number, moving = false) => { h.moving = moving; for (let i = 0; i < Math.round(secs * 30); i++) G.stepGait(def, set, s, h, 1 / 30, prints, out); };
+  run(3 * set.stepS + 2.4 + 0.1);
+  assert.equal(s.phase, 'stand', 'its walk in and its stop are over: it stands');
+  run(set.grace + 0.2); run(0.1, true); run(set.tell);
+  assert.equal(s.phase, 'stamp');
+  // (he shuffles through what is left of the stamp and on: in its stand that is not heard until he has been still for the grace)
+  run(set.after + 0.4, true);
+  assert.deepEqual([s.phase, s.stamps, s.misses], ['stand', 1, 1], 'it stands, and his shuffle as he comes back was not a second miss');
+});
+
 test('the closing as it was is untouched: with no `nose` a move in its stand only starts the count again, nothing heard', () => {
   const def: GaitDef = { ...NOSE_DEF(), closing: { ...NOSE_DEF().closing!, nose: undefined } }, set = def.normal, prints = G.printsOf(def), out: G.GaitEvent[] = [];
   const s = G.newGait(def, false), h = { x: NOSE.mark + 300, y: def.y, grounded: true, airborne: false, moving: false };
