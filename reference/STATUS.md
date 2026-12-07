@@ -63,6 +63,8 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     0.55) says walk on, he loses a life at t 185 and the 240 s cap runs out. Green on the fit by the draws alone. FOUND: those toys
     sit at the end of 3-2's draft row with only 30-50 s of slack. RULED 11:31 AM: fix the TOY (lay it so the child does not cross the
     draft row's foes), keep the 240 s cap and every assertion, plant red; after THE BAR's push, only if proven by 3:00, else its own job.
+    LEAD'S MISS (11:31 AM): my lure-toy message to ENG-THUMB-2 was headed "11:32 AM", a TYPED time (date read 11:31 after it). Corrected to
+    the helper. The rule stands: no time in a message unless read from date in the step just before.
   - REL-33 (session_01FhBbYNsnVYeNjsit3kqNV4, Opus xhigh, brief briefs-1207/rel-33.txt): release-0.10.7 FROZEN 8:54 AM at 8d6bb7ddd
     (main 2c2a49d65 + t-eng-split31 ab163dea3 + t-direct-33s 289a5417c; gates.yml = the split's + gaitBots as a rolled unit; lock 3-3
     only, 32 builds; What's New 0.10.7 in). Run 47835689309 WILL GO RED (below). package-lock.json's own version stays 0.10.4, as in
