@@ -1,0 +1,23 @@
+ENG-33H: what the giant says reaches the page. Written by the lead 7:41 PM ET Sun 12-06. Same engine session (Fable 5.2 high).
+WHY (DIRECT-33G REPORT.md "Rough 0", t-direct-33g 433799baf): 3-3's reveal lines, level33.ts:201-202 (story Dot at x 18300 "Pokey...
+it's a sloth. A really, really big sloth." and story Pokey at 18450 "Standing still runs in the family."), are SAID by the engine (its
+played test: each once at its x) but in three page runs (Tips and Skip tips; walking, and standing 3.5 s at 18330) the bubble never
+showed either, while mid-level story lines do (stills/no-skip-tips/3-3-normal-6-breather-upright.jpg). This is the level's payoff.
+Also seen: at beat 7's look-back upright, one of the game's own wayside asides ("Dot pats her pouch again...") covers the top of the
+screen while the giant looks back.
+A LEAD: DotGuide.tsx:201 hushReveal (while the camera shows something, only urgent lines; a story aside waits until after) and :968;
+also  (v.boss / v.chase) at :960. Is v.reveal (or danger) held through the closing, the eye pair or the giant's frame till the
+exit, so the story lines wait forever? NOT CHECKED: find the cause first and send it to me in 3 lines (file:line, what holds them)
+before you change anything.
+BASE: 32bbd5a74 (t-eng-33f's frozen code). BRANCH: t-eng-33h (new). Reproduce on a SCRATCH merge of origin/t-direct-33g, never pushed.
+THE JOB (engine/UI only, never the level's data; if the cause is the level's data, say so and stop):
+1. A story line a level lays is SEEN: the bubble shows it for its time, during or right after the giant's closing, the eye pair, or any
+   framed moment; a line that waited for a reveal is shown when it ends, and every such hold ends.
+2. A giant's look-back is a moment the camera shows: no wayside aside goes up over it (it waits, as at any reveal).
+3. Any stage, any giant, no stage id.
+THE BAR: red first on the base (a page test, the real DotGuide on the real engine, e.g. the game's own page harness or Playwright: the
+bubble's text read off the DOM at each of 3-3's says, both settings); green after; every other stage's guide lines unchanged (the guide's
+own tests whole, the affected test files whole); lock 102/102 unchanged; tsc; generalitycheck; plants red. Report:
+reference/qa-reports/ENG-33H/REPORT.md, one page, CHECKED/REPORTED, times from date, cost.
+TIMES: cause to the lead by 8:05 PM; code by 8:40; local proof 9:10; hard stop 10:00 PM. DIRECT-33G merges t-eng-33h (it holds 33F)
+before its last push.
