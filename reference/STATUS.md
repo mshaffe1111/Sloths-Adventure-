@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:27 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:34 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -106,6 +106,11 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
     CHECKPOINT 12:30, push 4:00, stop 5:00); ENG-34B session_01FhBbYJssb4ynBoYWmSbCgo, the hum thread (contact, true/soft on the beat,
     bead/ring/gold, a knot a beat, the preview in order, its bot skill; CHECKPOINT 1:00, push 4:00, stop 5:00). Next: 34C note voices +
     band layers, 34D the exit replay + tally, 34E the builder's phrase check. Painted art waits on Matt's HF words.
+    10:32 34B's contract (REPORTED): thread note {phrase, beat, knotBeats}, knotGap/climbSpeed, sub-frame contact, onHum events
+    (note/phrase/gold, the played list). 10:34 34A CHECKPOINT 1 (REPORTED, pushed t-eng-34a 50b25b735, phrase.test 10/10): host.bar
+    (barOf, beatOf, oneAfter, phraseStart(ledge), phrase(ledge), ledges); a ledge row {id,x0,x1,floor,bars}; tempo pass-through under
+    34B's name. ACCEPTED. RULED 10:34 AM: on Easy a soft fall during a phrase puts him back on ITS ledge (no heart; respawn hooks run);
+    outside a phrase softFall is unchanged (tests both ways + the lock).
 - CI CHECKED 8:57: ENG-33M 47820904473 (t-eng-33k 89f81a1e3) SUCCESS 19/19. t-direct-33s 47832506735: 10 ok, test (3) FAILED (the
   petal gap; 861 pass, 1 fail), 8 still running. release-0.10.7 47835689309: started 8:54.
 - Matt's test link: REPUBLISHED 9:56 AM from the frozen 0.10.7 head 06e936dac (artifact version 1796655381-dc9e; 10 files sent, 9 removed;
