@@ -18,5 +18,5 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
 export function directStage(config: LevelConfig, setting: Setting, levels: Record<string, DirectLevel> = DIRECT_LEVELS): GeneratedStage | undefined {
   const level = config.secret ? undefined : levels[config.id];
   // (one layout today; whether a level gets more is Matt's open decision, and nothing here picks between them yet)
-  return level ? layDirect(config, level.layouts[0][setting]) : undefined;
+  return level ? layDirect(config, level.layouts[0][setting], setting) : undefined;
 }

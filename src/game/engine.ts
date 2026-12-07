@@ -6189,9 +6189,14 @@ export class GameEngine {
 
   /** Easy's soft fall on land (softOn): back on the last still ground he stood on, nothing lost. False when it does not apply */
   private softFall(): boolean {
-    const at = this.softAt;
-    if (!this.softOn || !at) return false;
+    const softAt = this.softAt;
+    if (!this.softOn || !softAt) return false;
     const p = this.player;
+    // (a soft fall while a phrase counts in or plays puts him back on ITS listening ledge, its middle, and the put-back hooks run: the
+    //  phrase starts again on the first ONE after he steps off it, and the pieces put back what his try changed. The lead's ruling,
+    //  ENG-34A (phrase.ts). Outside a phrase it is the soft fall it always was)
+    const ledge = this.bar?.during(this.gameTime) ?? null;
+    const at = ledge ? { x: (ledge.x0 + ledge.x1) / 2, y: ledge.floor } as typeof softAt : softAt;
     recorder.event('softFall', Math.round(p.x));
     // (the x he fell at: the piece he was trying to reach, for the help ladder once he is back on his ledge)
     const fellX = p.x;
@@ -6227,6 +6232,10 @@ export class GameEngine {
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
     if (this.help) this.helpPutBack(fellX);
+    if (ledge) {
+      this.bar!.putBack(p.x, p.y, this.gameTime);
+      if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+    }
     return true;
   }
 

@@ -120,6 +120,13 @@ export class BarRun implements StageBar {
     return { listening: r.at, start: r.start, end: r.start === null ? null : r.start + r.ledge.bars * this.bar, run: r.run, bars: r.ledge.bars };
   }
 
+  /** the ledge whose phrase is counting in or playing at game time `t` (he stepped off it, and its last bar has not ended), or null: what
+   *  a soft fall puts him back on (engine.ts softFall; the lead's ruling, ENG-34A) */
+  during(t: number): ListeningLedge | null {
+    const r = this.runs.find((q) => !q.at && q.start !== null && t < q.start + q.ledge.bars * this.bar - EPS);
+    return r ? r.ledge : null;
+  }
+
   /**
    * One fixed step at game time `t`. Returns the ledge he has just come to stand on (the engine makes it his put-back place), or null.
    * He comes ONTO a ledge by standing on it; he is still at it through a hop on the spot (LEDGE.over); he steps OFF it when his middle
