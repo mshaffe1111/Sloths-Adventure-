@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:23 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 7:36 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -38,7 +38,17 @@ Sunday night's full log: `reference/archive/status/2026-12-06-night.md`. Saturda
   giant; tapeplay cannot play a direct level). Sun's data, N upright: exit, 0 hits/knocks/trod, 3:04; the giant NOT in view at "it's a
   sloth" (the rough spot). 33S2's data (9e4cbb3f + t-eng-33k 273d29160): N sideways 3:05 and E upright 3:04, both 0 hits, 0 knocks,
   0 trod, 0 page errors, petals 27/27; at the mark ~12 s from its walk-in to its walk-off over him; the giant IN VIEW at "it's a sloth"
-  (at my pace); Pokey's line 7 s later. N upright + E sideways running.
+  (at my pace); Pokey's line 7 s later. N upright 3:06 + E sideways 3:12: both 0 hits/knocks/trod/page errors (4 of 4 shapes).
+- 7:31 ENG-33M PUSHED (REPORTED): t-eng-33k 89f81a1e3, NOSE_KEEP 400 (gait.ts, gaitPiece.ts rearNext; gaitNose.test.ts 23/23, red 22/23
+  with the plant). Reveal "in view at it's a sloth" seeds 1-40: every tier and shape 40/40 (CHILD N upright was 29/40; rear 311+ px
+  inside the view). 164/164 gait+camera tests, gaitBots 11/11, 3-3 level test 16/16, castBots 360/360, lock 3264 unchanged. Camera part
+  dropped (not needed). ACCEPTED 7:38; the diff CHECKED by the lead (scoped to nose closings). t-eng-33k FROZEN at 89f81a1e3 for 3-3;
+  ENG-33K on call until the link is up, then the thumb job (t-eng-33n). CI 47820904473 running.
+- 7:36 AM: THE LEAD'S PAGE PLAY of the pace rule (CHECKED, LAG=8: he stands 8 s once the wall breaks), N upright and sideways: the giant
+  stops ~400 px ahead and waits (sideways whole in view, upright its rear half at the edge), walks on as he comes, in view at "it's a
+  sloth"; 0 hits/knocks. Reads as waiting for him (a held step; the flat stand-in until the painted giant).
+- 33S2's data had no CI run (its head was a [skip ci] logs commit): told to push its 89f81a1e3 merge WITHOUT [skip ci]. Its 5 paint ids
+  CHECKED off paintcheck.known.json; its level33.ts diff CHECKED data only. Check-in re-armed for 8:05.
 - Started 7:01 AM. LANES 2 of 4: DIRECT-33S2 (brief direct33s2.txt; FINAL 8:45, hard stop 9:15) and ENG-33K (ENG-33L's closing-dark
   test + a timecheck fix, push ~7:25). Next check-in 7:35 AM (send_later).
 - Overnight CI, CHECKED by the lead (gh api): 33H ba1082a1e SUCCESS; 33J/33L 02c979def SUCCESS; 33I cb9795b77 SUCCESS. 33K 0c841e96
