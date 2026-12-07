@@ -7,6 +7,8 @@
  *     last stamp broke. No miss, no stamp, no foot on him, no rescue, no harm.
  *   - The listening half REMOVED (noGaitWait, the plant): every bot is stamped back.
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
+ *   - OVER THE SEEDS (ENG-33K): seeds 1-16, every bot, no foot on any (seed 1 alone hid the child's and the kid's under the one that
+ *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap, the plant): feet on the child.
  *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
  *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
  *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
@@ -29,11 +31,11 @@ import { firstTimer, FT_ADULT, FT_CHILD, FT_CHILD_EASY, FT_EXPERT, FT_KID, FT_MI
 
 const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_CHILD_EASY, FT_MIDDLE, FT_MIDDLE_EASY, FT_EXPERT];
 
-function play(who: FirstTimer, portrait = false) {
+function play(who: FirstTimer, portrait = false, seed = 1) {
   return withGaitToy(() => {
     let piece: GaitPiece | undefined;
     let moved = 0, stood = 0, onPrint = 0;
-    const r = firstTimer(GAIT_TOY, 1, who, { cap: 360, portrait, onFrame(sim: RealPlay) {
+    const r = firstTimer(GAIT_TOY, seed, who, { cap: 360, portrait, onFrame(sim: RealPlay) {
       piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
       const walk = piece!.runs[0];
       if (walk.s.phase === 'walk' && sim.p.grounded && Math.abs(sim.p.vx) > 25) moved++;
@@ -59,6 +61,31 @@ test('with the skill every bot steps when it steps, follows behind it and stops 
     assert.equal(close.broke, true, `${name}: he held still through the closing and its stamp broke the wall`);
     assert.deepEqual([r.end, r.rescues, r.harms.length, r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
   }
+});
+
+/** THE SEEDS (ENG-33K): every test of this file played seed 1, and on seed 1 no foot came down on any bot. On seeds 1-16 feet came
+ *  down on the child (Normal: seeds 3, 4, 10 twice, 12, 15) and the kid (Easy: seed 15), all under the one that walks toward him:
+ *  his thumb's late lift-off ran him onto a shadowed print he meant to stand short of, and he stood through its stops on prints a
+ *  hind foot lands on again. The bot's draws differ by seed (his thumb, his pauses): a skill is proven over the seeds */
+const SEEDS = 16;
+test(`over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine`, () => {
+  const bad: string[] = [];
+  for (const who of BOTS) for (let seed = 1; seed <= SEEDS; seed++) {
+    const { r, walk, under, knocks } = play(who, false, seed);
+    const heard = walk.s.misses + under.s.misses + walk.s.stamps + under.s.stamps;
+    if (walk.trod || under.trod || knocks || heard || r.end !== 'shrine') bad.push(`${who.name} ${who.setting} seed ${seed}: feet on him following ${walk.trod}, under it ${under.trod}; knocks ${knocks}; heard ${heard}; end ${r.end}`);
+  }
+  assert.deepEqual(bad, [], `${bad.length} of ${BOTS.length * SEEDS} runs`);
+});
+
+test(`standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-${SEEDS}`, () => {
+  let feet = 0, runs = 0;
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const { under } = play({ ...FT_CHILD, noPrintGap: true }, false, seed);
+    feet += under.trod;
+    if (under.trod) runs++;
+  }
+  assert.ok(feet >= 2 && runs >= 2, `${feet} feet on ${runs} of ${SEEDS} runs`);
 });
 
 test('the listening skill removed (the plant): every bot is stamped back', () => {
