@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 12:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-morning.md`. Sunday night: 2026-12-06-night.md. Saturday: 2026-12-05-*. Friday: 2026-12-04-*.
@@ -25,6 +25,16 @@ Monday morning's full log (to 8:56 AM): `reference/archive/status/2026-12-07-mor
 ## Promised to Matt
 - MON 12-07 BY 10 AM ET: 3-3 ON MATT'S TEST LINK, the lead plays it to the exit first. MET 8:52 AM (played 4 shapes + 2 on the built files).
 - MON 6 PM ET: the decision point, 3-3 ready for his "push".
+
+## 0.10.7 IS ON HOLD (12:55 PM): MATT CANNOT GET PAST 3-3's START
+- Matt 12:51 PM: "I have no idea how to play through 3. I get to the one ledge at the beginning, and I just keep dying over and over."
+- CHECKED by the lead (12:55 PM, play/naive33.mjs on the published build 06e936dac, Normal upright, a new player holding RIGHT): he drops
+  off the ledge, follows the giant, is put back (iris to black, back to the print at x 2612) at 12.8 s and then EVERY 2.0 s for 90 s:
+  40 put-backs, never past x ~2934, 0 lives lost. To a player that is dying over and over. Dot's teach line on the ledge is "Look. When it
+  walks, the threads swing.": it never says the rule (STAND STILL WHEN IT STOPS); the board's design kept the rule "never said aloud".
+- THE WHY: every check that passed 3-3 (the lead's play33, the tier bots, the played tests) plays BY the rule; none plays as a new player
+  who does not know it. STAGE-RULES: the first appearance of a mechanic is taught. It was not.
+- 0.10.7 does NOT go out until a new player gets through. Matt told 12:55 PM; his word asked for Dot's line.
 
 ## Now (8:59 AM)
 - LANES 4 of 4 working (REL-33; ENG-THUMB-2; ENG-34A-2; ENG-34B-2; all on Opus. DIRECT-33S DONE and archived 9:32, $31.69):
