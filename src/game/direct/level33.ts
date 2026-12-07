@@ -64,8 +64,8 @@ export const SLEEP_X = STRETCH.follow.x + STRETCH.follow.far;
 /** body 3, beat 9: it walks in two strides and stands; he holds still; it sniffs; four footfalls to the wall, the fourth the stamp (the
  *  toy's). A WAITING body is drawn too: its back edge (16010) stays 2,050 px or more from body 2's rump as it waits (13922) */
 export const CLOSE = { from: 16104, start: 16900, wallX: 16900 + 6 * STRIDE, wallW: 56, wallTall: 420 } as const;
-export const WIDTH = 18900;
-export const EXIT_X = 18500;
+export const WIDTH = 19900;
+export const EXIT_X = 19500;
 
 /** the giant's numbers, one setting each (the toy's proven sets, gaitHarness.ts:35/:39: grace 0.5 / 1.0 s, a stop announced 0.5 / 0.8 s
  *  ahead, the tell 0.5 / 0.8 s, Easy's rhythm steady with no half-step, the closing's hold 6 s Normal, 4 s Easy) */
@@ -210,22 +210,23 @@ function footsteps(n: Numbers33): DirectLayout {
       name: '9 the circle closes', x0: 14900, x1: WIDTH,
       // (the packed mud wall stands at its last footfall; the long hold; the threads round them wake while he holds still; its last
       //  stamp breaks the wall and he follows its prints out. Dot explains the locked wall as he comes to the closing, before the hold;
-      //  the reveal is said past the wall, so only after the hold, the threads waking and the stamp; 750 px of walk before the shrine.
+      //  the reveal is said just past the wall, so only after the hold, the threads waking and the stamp; Pokey's reply comes up 8-12 s
+      //  after Dot's (ENG-33H, PIECES.md 1d), so 1,950 px of quiet floor follow to the shrine: he follows its prints out.
       //  Its waiting body stands 2,050 px past body 2's: the stretch 14900-16100 before it is a walk with petals)
       says: [
         { x: 16050, text: LINES_33.wall, teach: true },
-        { x: 17600, text: LINES_33.sloth, story: 'Dot' },
-        { x: 17750, text: LINES_33.family, story: 'Pokey' },
+        { x: 17550, text: LINES_33.sloth, story: 'Dot' },
+        { x: 17650, text: LINES_33.family, story: 'Pokey' },
       ],
       floors: [{ x0: 14900, x1: WIDTH, y: FLOOR }],
       giants: [body3],
       // (the last flag past the wall: only reached once the stamp has broken it)
-      flags: [{ x: 16000, floor: FLOOR }, { x: 17550, floor: FLOOR }],
-      petals: [{ x: 15300, floor: FLOOR, n: 1 }, { x: 15800, floor: FLOOR, n: 1 }, { x: 16500, floor: FLOOR, n: 1 }, { x: 17850, floor: FLOOR, n: 2 }, { x: 18300, floor: FLOOR, n: 1 }],
+      flags: [{ x: 16000, floor: FLOOR }, { x: 17520, floor: FLOOR }],
+      petals: [{ x: 15300, floor: FLOOR, n: 1 }, { x: 15800, floor: FLOOR, n: 1 }, { x: 16500, floor: FLOOR, n: 1 }, { x: 18200, floor: FLOOR, n: 1 }, { x: 18900, floor: FLOOR, n: 1 }],
       threads: [16450, 16900, 17350].map((x, i) => ({ ...thread(x, i), look: 'dark' as const, fuse: 'wake', to: 'lit' as const })),
       fuses: [{ id: 'wake', x: 16900, y: FLOOR - 520, speed: 260, easy: 1.5, on: { near: 900, still: 1.5 } }],
       // (far back over the way out: two amber eyes open as he comes, and blink)
-      eyes: [{ x: 18600, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
+      eyes: [{ x: 19600, y: FLOOR - 330, pose: 'half', every: 3.4, appear: 1400 }],
     },
   ];
   // (flags by the hand-built rule, levels.test.ts: under 2,300 px apart from the start, the last under 2,000 from the shrine. On a giant's

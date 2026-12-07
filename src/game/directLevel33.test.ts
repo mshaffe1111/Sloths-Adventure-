@@ -59,7 +59,11 @@ test("Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the bo
     assert.ok(at(LINES_33.threads).teach && at(LINES_33.threads).x < STRETCH.follow.from && at(LINES_33.threads).x > 1300, 'the rule, taught on the ledge');
     assert.ok(at(LINES_33.wall).teach && at(LINES_33.wall).x < CLOSE.from, 'the wall, before the closing');
     assert.deepEqual([at(LINES_33.warm).story, at(LINES_33.bigger).story, at(LINES_33.sloth).story, at(LINES_33.family).story], ['Dot', 'Dot', 'Dot', 'Pokey']);
-    assert.ok(at(LINES_33.sloth).x > CLOSE.wallX + CLOSE.wallW && at(LINES_33.family).x > at(LINES_33.sloth).x && EXIT_X - at(LINES_33.family).x >= 700, 'the reveal past the wall (only after the stamp), with room to read before the shrine');
+    assert.ok(at(LINES_33.sloth).x > CLOSE.wallX + CLOSE.wallW && at(LINES_33.family).x > at(LINES_33.sloth).x, 'the reveal past the wall (only after the stamp)');
+    // (Pokey's reply is on the card 8-12 s after Dot's: 1,600-2,400 px of quiet floor after the first, no line or flag between, ENG-33H 1d)
+    const quiet = EXIT_X - at(LINES_33.sloth).x;
+    assert.ok(quiet >= 1600 && quiet <= 2400, `${s}: ${quiet} px from the reveal to the shrine`);
+    assert.ok(!all(s, 'flags').some((f) => f.x > at(LINES_33.sloth).x) && said.filter((x) => x.x > at(LINES_33.sloth).x).length === 1, `${s}: nothing new after the reveal but Pokey's reply`);
     assert.ok(!said.some((x) => x.text === LINE_33_UNLAID.loud), `${s}: the miss line is laid by x`);
   }
 });
