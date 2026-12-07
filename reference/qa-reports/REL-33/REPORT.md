@@ -1,11 +1,22 @@
-# REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle"): GREEN on the frozen head
+# REL-33: release 0.10.7 candidate (3-3 "Footprints in a Circle"): GREEN on the frozen head 7618745fe
 
-**NEXT STEP (10:59 AM ET Mon 12-07, from `date`):** RE-FREEZE 3, for the lead's drawcheck ruling. The only change since 06e936dac:
-gates.yml drawcheck `timeout-minutes: 30` -> 45, plus its header comment with today's times. The full candidate run on the new head is
-what the PR waits on (`refreeze2/`, below). No game byte changes, so the local checks on 06e936dac stand (sayspage, builds, store, test
-link, stills, lock). Then the lead plays the built page, publishes the test link, and waits for Matt's "push".
+**NEXT STEP (11:42 AM ET Mon 12-07, from `date`):** GREEN on freeze 3. The lead plays the built page to the exit, rebuilds and
+publishes Matt's test link from `7618745fe` (the game bytes equal 06e936dac's; my dist is only in my container), then Matt's word "push"
+and the PR from `release-0.10.7`. For the PR body: funcheck FAIL, inherited and identical to main; Play Store 6 item 8 NOT RUN (below).
 
-**Freeze 2: `06e936dac3bd7f12ff45756a4d424981346e78f0`.** Candidate run **47846639307: success**: head_sha = the frozen head, all 29 jobs
+**FROZEN HEAD (freeze 3): `7618745fec69aea98b027a6e6e42f370a1110199`.** Candidate run **47860755712: success**: head_sha = this head,
+29/29 jobs success (`ci-47860755712/summary.txt` and every job's log). It is freeze 2 plus ONE change, the lead's ruling at 10:58:
+gates.yml drawcheck `timeout-minutes: 30` -> 45, and the header comment with today's times. `git diff --name-only` vs 06e936dac and vs
+beaeb78cd outside this folder: only `.github/workflows/gates.yml` (CHECKED). So the lock (on beaeb78cd) and every local check on
+06e936dac stand: no game byte changed. Checks the change can reach, run before the commit: YAML parse (drawcheck 45), ciTests +
+rolledplan.test 10/10 (expected 10), rolledplan --shards --print EXIT 0, tsc EXIT 0 (`refreeze2/checks.txt`).
+Run 47860755712: suite 844/824/862/877/710/835 = 4,952 tests, 0 fail, todo 1/1/0/0/0/1, the same totals as freeze 2. Every gates step
+PASS. paintcheck 0-2 PASS. Rolled 1-9 PASS (tests 15, 32+5, 19+5, 37+5, 93, 94, 77, 96 with 1 todo, 74). Seedlists 1-7 PASS.
+**Time caps on it:** drawcheck **17.0 of 45 min (38%)**: not within 20%. Gates job 20.9 of 30 (70%, clipcheck 763 s against 585 on
+freeze 2), now the closest to its cap; under the 80% line. Paintcheck max 12.5 of 25 (50%). Rolled max 12.9 of 30 (43%). Seedlists max
+26.1 of 50 (52%; per list in `ci-47860755712/summary.txt`). Rolledplan and seedplan 1.4 and 1.5 of 10. None within 20%.
+
+**Freeze 2 (superseded only by the cap change): `06e936dac3bd7f12ff45756a4d424981346e78f0`.** Candidate run **47846639307: success**: head_sha = the frozen head, all 29 jobs
 success (`ci-47846639307/summary.txt`, every job's log beside it). Cut from main 2c2a49d65 (PR #82, 0.10.6). Brief:
 `reference/handoffs/briefs-1207/rel-33.txt`.
 
@@ -23,12 +34,12 @@ to merge 2's (`logs/eng-33n-trial/`).
 '3-3: 2140 px from 11950' (862 tests, 861 pass, 1 fail; reproduced here, `logs/petals-8d6bb7ddd.txt`). DIRECT-33S2's 111-file list did
 not include petals.test; the full set caught it (the lead's note). Fixed by 2b and re-frozen at 9:50.
 
-## The check table (06e936dac unless named)
+## The check table (freeze 2, 06e936dac, unless named; the game bytes of freeze 3 are the same)
 | Check | Counts line | Result |
 |---|---|---|
 | candidate.yml test (1)-(6), deploy.yml's suite | tests 844/824/862/877/710/835 = 4,952; fail 0 each; todo 1/1/0/0/0/1 (R-165.312, 4-3 wall check: committed TODOs) | 6 x success |
 | gates / gates | tsc; artcheck PASS (1014 images); vite build; chunkcheck PASS (68 JS, 22 at start); knowncheck PASS; generalitycheck PASS (26 literals, 26 known); coveragecheck PASS; roadmapcheck PASS; timecheck PASS; clipcheck PASS (83 known, 585 s); kbdcheck PASS | success, 15.8 of 30 min |
-| gates / drawcheck | PASS (1359 s; 24 scenes incl. 3-3, upright and sideways) | success, **23.9 of 30 min = 79.7%**: 0.1 min under release.md 4b's 80% line. The 8:54 run took 16.9 on the same code |
+| gates / drawcheck | PASS (1359 s; 24 scenes incl. 3-3, upright and sideways) | success, **23.9 of 30 min = 79.7%**: on the 80% line (the 8:54 run took 16.9 on the same code). The lead raised the cap to 45 (freeze 3: 17.0 of 45) |
 | gates / paintcheck 0-2 | PASS each (2218 / 2196 / 2096 builds of 34 stages) | success, 7.3 / 8.2 / 8.9 of 25 min |
 | gates / rolledplan + rolled (1)-(9) | 9 shards, each names its units; tests 15, 32+5, 19+5, 37+5, 93, 94, 77, 96 (1 todo), 74; fail 0; buildcheck, storyTipScan, tipwalk, teachFirstScan, registrycheck PASS | 10 x success; longest 9.7 of 30 min |
 | gates / seedplan + seedlists (1)-(7) | every list PASS. Per list (min): 1-8 0.6, 3-1 parts 9.9 / 18.6 / 25.5 / 18.0, 2-7 0.5, 2-2 0.5, 2-3 0.3, 2-5 0.3, 1-3 0.7, 1-4 3.0, 1-6 17.9, 2-6 0.7, 1-1 4.0, 1-2 1.2, 2-4 10.9, 2-9 1.2, 1-5 1.5, 1-7 2.7, 1-9 2.0, 2-1 3.8 | 8 x success; longest shard 27.7 of 50 min (55%); none within 20% (`probes/seedtimes.py`) |
