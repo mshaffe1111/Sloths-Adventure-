@@ -91,3 +91,9 @@ ART-W2 total: ~11 GPU-min, **~$0.50** of its $5 cap (minutes x $2.75/60). Balanc
 
 ## 2026-11-20 balance check (Matt, 2:39 PM ET)
 Matt: "Still have 50.25 credit at hugging face." Actual balance **$50.25** (Matt's figure, after ENG-ROCK's ~$0.32 job, sandbox 6b0089504fdc5ab3c55bb2ae, logged on t-eng-rock). The running figure here was about $49.9: the estimates ran a little high. Start from $50.25 for the next job. R-165.342: make sure we are getting what we need (art-needs pass for the next levels).
+
+## 2026-12-07/08 (the giant for 3-3, painted by the LEAD in its own session: Matt 11:09 PM "Use Hugging Face. And if the painter doesn't want to use it, then fire it."; ART-33P archived, $0)
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 11:11 PM-12:05 AM | sandbox 6b178361d4e4160c76202571 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token), created 04:11:25 UTC, terminated 05:05 UTC by `date` (~54 min; ~12 min of it idle while this session's worker restarted). /w is read-only in today's sandboxes: run under /sbx/home/w. (1) Qwen-Image-Edit from the paste-up start, spec-33g at 28af9a5b5: 3 lit takes, 176 s each; REJECTED (they kept the start's geometric discs and stick legs); the 2 dark relights killed unrun. (2) Qwen-Image + style LoRA 0.8, text to image, spec reference/art/hf33g/spec-g2.json at 9d2fe1c78: 6 takes, ~32 s each (5 grew tusks, 3 a little house). (3) the same with tusks/horns/house in the negative (spec-g3, written in the sandbox): 6 takes; 4 clean. | the lead | ~$2.48 (54 min x $2.75/60) | 15 takes kept in reference/art/hf33g/takes/; the picks sheet + C beside Pokey (reference/art/hf33g/). The lead's pick: C = gC-79. Still to buy: its dark relight, the prints, the ring, the wall whole/broken, the cut. |
+Running total for the giant job: ~$2.48 of the $9 cap. Balance ~$33.1 (from ~$35.6, ART-33's opening line on t-art-33). Logged Tue 12/8 12:06 AM ET.

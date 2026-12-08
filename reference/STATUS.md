@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:07 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -11,10 +11,14 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - Dot's 3-3 rule line (his pick, 12:56 PM): "When it walks, we walk. When it stops, we freeze."
 - 10:11 PM: "We don't draw art." Painted art only (HF first); a code-drawn stand-in for a major look never ships.
 - 10:24 PM: HE GAVE THE HF RULE ("Add the Hugging Face rule"). In project settings at 58f06af2b (hf_sandbox, hf_sandbox_exec).
+  11:09 PM: "Use Hugging Face. And if the painter doesn't want to use it, then fire it." (The HF server's own policy asks a person
+  to approve its sandbox calls: no project rule answers it. A helper's HF calls wait for Matt's tap; the lead's come to Matt here.)
+- 11:44 PM: "After this call it a night." No more painting tonight; no pings to Matt overnight.
 
 ## Promised to Matt
 - 0.10.7 ships only when 3-3's ending works for a player who knows nothing AND the giant, its prints, the ring and the wall are
-  painted (told 10:2x PM). The giant's first painted pictures to him after the lead looks, ~12:00 AM if the painter is on time.
+  painted (told him before the HF question at 10:24 PM). MET 12:06 AM: the giant's first painted pictures sent (four picks A-D +
+  C beside Pokey at phone size, reference/art/hf33g/). The lead's pick C (gC-79); Matt may change it in the morning.
 
 ## 0.10.7 IS ON HOLD AGAIN (10:11 PM, Matt's phone)
 - 1. "I can't finish the level. I'm stuck on a wall." CHECKED 10:20 PM (built d779ff6aa): past the closing's ring he walks to the wall
@@ -27,14 +31,13 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (11:26 PM): ENG-33R running; the lead paints
-- THE GIANT'S PAINTING: the LEAD runs it in this session (Matt 11:09 PM: "Use Hugging Face. And if the painter doesn't want to
-  use it, then fire it."). ART-33P archived 11:09 PM, $0 spent: blocked 10:33-11:09 PM on an HF approval that the HF server's own
-  policy asks for (decision source mcpServerPolicy: no project rule can answer it). Matt's Allow landed 11:09:43, the archive 11:09:45;
-  CHECKED hf_jobs ps 11:10 PM: nothing running from it. Sandbox 6b178361d4e4160c76202571 (rtx-pro-6000) created 11:11 PM; /w is
-  read-only in today's sandbox, so run.sh at 28af9a5b5 runs with /w -> /sbx/home/w (sed, in the sandbox only). spec-33g: giantA
-  s11/s23/s37 + dark relights of s11/s23. Model loaded ~11:25 PM. Worktree scratchpad/art33 on t-art-33. Then: contact sheet beside
-  Pokey, look, show Matt, then the rest (prints, ring, wall, the cut) the same way.
+## Lanes (12:07 AM): ENG-33R running
+- THE GIANT'S PAINTING (the LEAD, this session, Matt 11:09 PM). ART-33P archived 11:09 PM, $0. Sandbox 6b178361d4e4160c76202571
+  11:11 PM-12:05 AM, ~$2.48 (HF-SPEND). CHECKED by the lead, every take looked at: the edit model from the paste-up start kept its
+  geometric discs and stick legs (rejected); text to image with the style model gave real painted giant sloths (tusks and a little
+  house in some: negatives fixed it). 15 takes in reference/art/hf33g/takes/. Pick C = gC-79 (clean side view, sleepy sloth face,
+  moss and ferns, long claws, thick tail). NEXT (tomorrow, one sandbox): its dark relight (edit model, 2 seeds), the prints, the ring,
+  the wall whole and broken; then the cut (legs apart for the walk) and an engine job to draw it (gaitDraw.ts).
 - ENG-33R session_01FhBbYKB5BtExNpP8Y6p7oP (Opus xhigh, tags engine), base 115ed27b1, branch t-eng-33r [skip ci]. Brief
   briefs-1207/eng-33r.txt (6e2c2d7b3) + evidence eng-33r-evidence/: THE CLOSING COMES TO HIM wherever he stops (from `from` to the
   wall's face), the sign shows, the wall breaks, no foot on him; the ring moves or goes; a true new-player bot (every tier, both
@@ -46,6 +49,10 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
   CHILD (4 runs, put back 8 times, x ~10600). 11:14 PM RULED: plan accepted; (a) engine fix for the foot marking time; after the
   wall's stamp its feet tread no one. By 11:26 PM CHECKED by the lead: its stills (before: nothing comes at the wall; after: it over
   him with the sign; the wall broken, him under it). Pushed since: d52a786e9, 8f2c0c62e, 74ebcd3b8.
+  11:44 PM (REPORTED, head 9322f6e0): bare bot 3-3 320/320, stoppers 40/40, toy 80/80 + 252/252, plant 0/20; the body-2 dead end
+  fixed (toy red->green); gaitLearn 224/224, gaitBots 11/11, gait + 3-3 158/158, tsc, generalitycheck. Still 92 put-backs in 320
+  runs, all while WALKING as it walks off over him before its stamp. 11:44 PM RULED: fix it; from its sniff on its feet tread no
+  one (the rule says walk when it walks). Then lock, the firsttimer importers, stills, drawcheck, sayspage, report; push by 2:30 AM.
 - Archived today: ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
 
 ## Next, in order
