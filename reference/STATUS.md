@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -36,7 +36,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - REL-33C (Opus xhigh, integration) session_01FhBbYLy2TDnLaRbNgq16Hn, created 4:18 PM. Brief 5d5402056: RE-FREEZE 6 = release-0.10.7
   a4c7b96f9 + ONE merge of t-eng-33u 9c9594092; the full set; play33b x4 on its built page; PR-BODY. FROZEN 4:34 PM: 4550e917d (lock: 3-3 only vs main; byte-identical to freeze 5 in 3-3). candidate.yml 48166726158.
   CHECKED by the lead (4:42 PM) on the test page built from 4550e917d (smoke OK): play33b x4 and bare33 x4 all to the exit, 0 deaths,
-  0 page errors; frames: one head, him seen on the ring under the sign.
+  0 page errors; frames: one head, him seen on the ring under the sign. MATT'S LINK REPUBLISHED 4:43 PM from it (version
+  1796766189-8740); freeze 5's link (1796758036-930f) is replaced. "push" waits for the full set (REL-33C).
 - ENG-33U ACCEPTED 4:24 PM and archived ($37.66), t-eng-33u 9c9594092, engine head 2d61079d6 (after it, report only: CHECKED).
   CHECKED by the lead on 2d61079d6: tsc EXIT 0; gaitKeep+gaitNose+gaitDraw 56/56; gaitBots 12/12 (careful player 64/64, guard 7.4 s);
   its built page: play33b x4 and bare33 x4 all to the exit, 0 deaths, 0 page errors (Normal upright at its heel x 7131: head up at
