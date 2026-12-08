@@ -1,0 +1,67 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.35
+  ]
+ },
+ "items": [
+  {
+   "name": "wall2-11",
+   "prompt": "slothadv style, painted storybook illustration, a single game prop seen exactly side-on: a tall narrow lumpy plug of packed dark brown mud, wet clay and stones standing on its own, much taller than wide, a rough uneven surface packed in horizontal layers, small pebbles and pale root threads stuck in it, one long crack down its middle, dark earthy brown with cool shadows, a faint cold teal light on its left edge, the whole thing in frame top to bottom, alone and centred on a flat plain mid grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1536,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, cave, cave walls, rock arch, hole, doorway, tunnel, door, gate, bricks, tower, column, tree trunk, stump, pipe, bucket, wood"
+  },
+  {
+   "name": "wall2-23",
+   "prompt": "slothadv style, painted storybook illustration, a single game prop seen exactly side-on: a tall narrow lumpy plug of packed dark brown mud, wet clay and stones standing on its own, much taller than wide, a rough uneven surface packed in horizontal layers, small pebbles and pale root threads stuck in it, one long crack down its middle, dark earthy brown with cool shadows, a faint cold teal light on its left edge, the whole thing in frame top to bottom, alone and centred on a flat plain mid grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1536,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, cave, cave walls, rock arch, hole, doorway, tunnel, door, gate, bricks, tower, column, tree trunk, stump, pipe, bucket, wood"
+  },
+  {
+   "name": "wall2-37",
+   "prompt": "slothadv style, painted storybook illustration, a single game prop seen exactly side-on: a tall narrow lumpy plug of packed dark brown mud, wet clay and stones standing on its own, much taller than wide, a rough uneven surface packed in horizontal layers, small pebbles and pale root threads stuck in it, one long crack down its middle, dark earthy brown with cool shadows, a faint cold teal light on its left edge, the whole thing in frame top to bottom, alone and centred on a flat plain mid grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1536,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, cave, cave walls, rock arch, hole, doorway, tunnel, door, gate, bricks, tower, column, tree trunk, stump, pipe, bucket, wood"
+  },
+  {
+   "name": "wall2-53",
+   "prompt": "slothadv style, painted storybook illustration, a single game prop seen exactly side-on: a tall narrow lumpy plug of packed dark brown mud, wet clay and stones standing on its own, much taller than wide, a rough uneven surface packed in horizontal layers, small pebbles and pale root threads stuck in it, one long crack down its middle, dark earthy brown with cool shadows, a faint cold teal light on its left edge, the whole thing in frame top to bottom, alone and centred on a flat plain mid grey background",
+   "seed": 53,
+   "w": 1024,
+   "h": 1536,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, cave, cave walls, rock arch, hole, doorway, tunnel, door, gate, bricks, tower, column, tree trunk, stump, pipe, bucket, wood"
+  },
+  {
+   "name": "print2-11",
+   "prompt": "slothadv style, painted storybook illustration, a single footprint of a giant ground sloth pressed into soft dark wet mud, seen from straight above: a long narrow oval sole mark with three long deep curved claw grooves at its front pointing right, no toes and no toe pads, a raised rim of squeezed mud round it, alone and centred on a flat plain mid grey background",
+   "seed": 11,
+   "w": 1536,
+   "h": 1024,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, toes, toe pads, paw pads, paw print, five toes, human footprint, bear paw, dog paw, shoe, boot"
+  },
+  {
+   "name": "print2-23",
+   "prompt": "slothadv style, painted storybook illustration, a single footprint of a giant ground sloth pressed into soft dark wet mud, seen from straight above: a long narrow oval sole mark with three long deep curved claw grooves at its front pointing right, no toes and no toe pads, a raised rim of squeezed mud round it, alone and centred on a flat plain mid grey background",
+   "seed": 23,
+   "w": 1536,
+   "h": 1024,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, toes, toe pads, paw pads, paw print, five toes, human footprint, bear paw, dog paw, shoe, boot"
+  },
+  {
+   "name": "print2-37",
+   "prompt": "slothadv style, painted storybook illustration, a single footprint of a giant ground sloth pressed into soft dark wet mud, seen from straight above: a long narrow oval sole mark with three long deep curved claw grooves at its front pointing right, no toes and no toe pads, a raised rim of squeezed mud round it, alone and centred on a flat plain mid grey background",
+   "seed": 37,
+   "w": 1536,
+   "h": 1024,
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, sky, trees, grass, people, animals, creatures, cast shadow, geometric shapes, clip art, flat vector, sloth, face, eyes, mouth, smile, character, animal, creature, toes, toe pads, paw pads, paw print, five toes, human footprint, bear paw, dog paw, shoe, boot"
+  }
+ ]
+}
