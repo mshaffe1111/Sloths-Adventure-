@@ -1,7 +1,7 @@
 """The lead's export of the painted 3-3 giant (2026-12-08): every frame on ONE shared canvas in gC-79's coordinates (so the engine swaps
 frames with no jump), the body of each frame with its lower legs cut away, the four lower legs as hinged pieces (from gC-79), all with
 the same cave grade, scaled by SCALE. Writes <out>/giant-<frame>.webp, giant-leg-<name>.webp, giant.json (anchors in output px).
-    python3 export.py <out dir> walk=<take> up=<take> sniff=<take> [back=<take>] lie=<take>"""
+    python3 export.py <out dir> walk=<take> up=<take> sniff=<take> [turn=<take>] lie=<take>"""
 import json, sys
 import numpy as np
 from PIL import Image
@@ -11,6 +11,9 @@ from register import fit, warp
 from legs import LEGS, split
 
 SCALE = 0.6
+# the tip of its nose in each frame (canvas px, read by the lead off the exported frames at this scale; `turn` is its face seen
+# front-on, so its nose's middle). The engine places a frame by these when its head must be somewhere (nose to nose over him)
+NOSE = {'walk': [800, 190], 'up': [725, 25], 'sniff': [750, 502], 'turn': [636, 128]}
 out = sys.argv[1]
 takes = dict(a.split('=', 1) for a in sys.argv[2:])
 bi, ba = key(takes['walk'])
@@ -46,7 +49,7 @@ meta = {'scale_from_take': SCALE, 'canvas': [cw, ch], 'facing': 'right',
         'frames': {}, 'legs': {}, 'notes': {}}
 for name, f in frames.items():
     Image.fromarray(f).crop((X0, Y0, X1, Y1)).resize((cw, ch), Image.LANCZOS).save(f'{out}/giant-{name}.webp', lossless=False, quality=92, method=6)
-    meta['frames'][name] = dict(info[name], file=f'giant-{name}.webp')
+    meta['frames'][name] = dict(info[name], file=f'giant-{name}.webp', nose=NOSE.get(name))
 for leg, (rgba, box, piv, foot) in leg_pieces.items():
     x0, y0, x1, y1 = box
     piece = Image.fromarray(rgba).crop(box)
@@ -66,8 +69,11 @@ if 'lie' in takes:
                              'note': 'lying asleep, its own canvas; its belly and tail on the floor at the bottom edge; no leg pieces'}
 meta['notes'] = {
     'frames': 'walk = head low and forward (walking); up = head raised (lifting before a stop, listening); sniff = nose to the floor '
-              '(the closing sniff; its far front leg is left in the body, the frontFar piece is not drawn); lie = asleep. Same canvas '
-              'for walk/up/sniff: draw at the same place, swap by head state.',
+              '(the closing sniff; its far front leg is left in the body, the frontFar piece is not drawn); turn = its face turned to '
+              'the camera, body unchanged (the tell toward him, and a look stop: the painter could not turn its head back along its '
+              'own back without mirroring the whole animal, twice); lie = asleep. Same canvas for walk/up/sniff/turn: draw at the '
+              'same place, swap by head state (a swap is a cut, or a short cross-fade; the bodies match to 98%). `nose`: its nose '
+              'tip in canvas px.',
     'legs': 'Draw hindFar and frontFar BEHIND the body, hindNear and frontNear IN FRONT (of the body and of Pokey). Each turns about '
             'its pivot (top middle, at its fur line) so its foot lands on its print; the body above hides the join. A lifted foot: '
             'raise the piece and turn it a little toes-down.',

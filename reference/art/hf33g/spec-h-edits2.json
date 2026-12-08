@@ -1,0 +1,41 @@
+{
+ "tag": "33h2",
+ "edits": [
+  {
+   "name": "broke",
+   "src": "b:h2/stills/wall2-23.png",
+   "w": 1024,
+   "h": 1536,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "The same packed mud wall, now smashed open by a huge stamp: it has collapsed into a low wide heap of broken mud lumps, clods and stones lying on the ground, only two short jagged broken stumps of it left standing at the left and right edges of the heap, some chunks thrown out to the right, a little dust, the pale roots broken and sticking out. Nothing tall is left standing in the middle. Keep the same hand-painted storybook style, colours and fine linework, and the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, sky, people, animals, face, eyes, tall pillar, standing wall, intact column"
+  },
+  {
+   "name": "claw",
+   "src": "b:h2/stills/print2-11.png",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Change only the front of this footprint in the mud: remove the round toe marks completely; instead, three long, deep, curved claw grooves run forward from the front of the long oval sole, side by side, like the marks of three huge curved claws dragged into the mud, pointing right. Keep the long oval sole, the squeezed mud rim, the wet dark mud, the style and the flat plain grey background exactly the same.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, sky, people, animals, face, eyes, toes, toe pads, round pads, paw print, five toes, human foot"
+  },
+  {
+   "name": "look",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Keep the giant sloth exactly as it is, its body still facing right and walking right, every leg, claw, the tail and the moss on its back unchanged and in the same place. Change only its head: the head is twisted round over its left shoulder to look backwards along its own back, so the face is now seen looking to the left, toward its own tail, while the body still faces right. Eyes gently closed, calm. Keep the same style and the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, sky, people, animals, face, eyes, body facing left, mirrored, flipped, turned around, cropped"
+  }
+ ]
+}

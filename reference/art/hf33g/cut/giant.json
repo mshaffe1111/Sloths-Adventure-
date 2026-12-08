@@ -14,7 +14,11 @@
     0,
     0
    ],
-   "file": "giant-walk.webp"
+   "file": "giant-walk.webp",
+   "nose": [
+    800,
+    190
+   ]
   },
   "up": {
    "iou_to_walk": 0.982,
@@ -23,7 +27,11 @@
     -16,
     -8
    ],
-   "file": "giant-up.webp"
+   "file": "giant-up.webp",
+   "nose": [
+    725,
+    25
+   ]
   },
   "sniff": {
    "iou_to_walk": 0.985,
@@ -32,7 +40,24 @@
     0,
     -12
    ],
-   "file": "giant-sniff.webp"
+   "file": "giant-sniff.webp",
+   "nose": [
+    750,
+    502
+   ]
+  },
+  "turn": {
+   "iou_to_walk": 0.986,
+   "scale": 1.02,
+   "shift": [
+    -20,
+    -8
+   ],
+   "file": "giant-turn.webp",
+   "nose": [
+    636,
+    128
+   ]
   },
   "lie": {
    "file": "giant-lie.webp",
@@ -49,7 +74,7 @@
   "hindNear": {
    "file": "giant-leg-hindNear.webp",
    "at_on_canvas": [
-    77.4,
+    78.0,
     387.6
    ],
    "size": [
@@ -65,18 +90,18 @@
     134.4
    ],
    "pivot_on_canvas": [
-    140.4,
+    141.0,
     405.0
    ],
    "foot_on_canvas": [
-    153.0,
+    153.6,
     522.0
    ]
   },
   "hindFar": {
    "file": "giant-leg-hindFar.webp",
    "at_on_canvas": [
-    244.2,
+    244.8,
     387.6
    ],
    "size": [
@@ -92,18 +117,18 @@
     124.2
    ],
    "pivot_on_canvas": [
-    292.5,
+    293.1,
     405.0
    ],
    "foot_on_canvas": [
-    333.4,
+    334.0,
     511.8
    ]
   },
   "frontNear": {
    "file": "giant-leg-frontNear.webp",
    "at_on_canvas": [
-    424.2,
+    424.8,
     402.6
    ],
    "size": [
@@ -119,18 +144,18 @@
     126.0
    ],
    "pivot_on_canvas": [
-    486.6,
+    487.2,
     420.0
    ],
    "foot_on_canvas": [
-    565.1,
+    565.7,
     528.6
    ]
   },
   "frontFar": {
    "file": "giant-leg-frontFar.webp",
    "at_on_canvas": [
-    550.2,
+    550.8,
     360.6
    ],
    "size": [
@@ -146,17 +171,17 @@
     147.6
    ],
    "pivot_on_canvas": [
-    600.9,
+    601.5,
     378.0
    ],
    "foot_on_canvas": [
-    665.1,
+    665.7,
     508.2
    ]
   }
  },
  "notes": {
-  "frames": "walk = head low and forward (walking); up = head raised (lifting before a stop, listening); sniff = nose to the floor (the closing sniff; its far front leg is left in the body, the frontFar piece is not drawn); lie = asleep. Same canvas for walk/up/sniff: draw at the same place, swap by head state.",
+  "frames": "walk = head low and forward (walking); up = head raised (lifting before a stop, listening); sniff = nose to the floor (the closing sniff; its far front leg is left in the body, the frontFar piece is not drawn); turn = its face turned to the camera, body unchanged (the tell toward him, and a look stop: the painter could not turn its head back along its own back without mirroring the whole animal, twice); lie = asleep. Same canvas for walk/up/sniff/turn: draw at the same place, swap by head state (a swap is a cut, or a short cross-fade; the bodies match to 98%). `nose`: its nose tip in canvas px.",
   "legs": "Draw hindFar and frontFar BEHIND the body, hindNear and frontNear IN FRONT (of the body and of Pokey). Each turns about its pivot (top middle, at its fur line) so its foot lands on its print; the body above hides the join. A lifted foot: raise the piece and turn it a little toes-down.",
   "grade": "cave relight baked in (cut/giantcut.py grade): dark cool fur, pale teal rim along its back, face kept readable."
  }

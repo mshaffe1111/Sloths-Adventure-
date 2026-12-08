@@ -1,0 +1,63 @@
+{
+ "pieces": {
+  "wallWhole": {
+   "file": "wall-whole.webp",
+   "size": [
+    440,
+    442
+   ],
+   "base": [
+    156.3,
+    442.0
+   ],
+   "note": "the mud wall, whole: a column of packed mud (`column`: its sides at mid height, px in the piece); its top is cut flat to meet the cave roof; its foot spills on the floor line (the bottom edge). Size it so the column is the stage's wall",
+   "column": {
+    "x0": 89,
+    "x1": 278,
+    "mid": 183.5
+   }
+  },
+  "wallBroken": {
+   "file": "wall-broken.webp",
+   "size": [
+    505,
+    352
+   ],
+   "base": [
+    423.7,
+    352.0
+   ],
+   "note": "the same wall after the stamp: a low heap of lumps, two stumps (`column`: the stumps' outer sides), chunks thrown right. Draw it at the whole wall's scale with its `column.mid` on the whole wall's `column.mid`, its bottom on the floor line",
+   "column": {
+    "x0": 84,
+    "x1": 429,
+    "mid": 256.5
+   }
+  },
+  "ring": {
+   "file": "ring.webp",
+   "size": [
+    654,
+    323
+   ],
+   "base": [
+    315.7,
+    323.0
+   ],
+   "note": "the ring of pale pebbles round a worn hollow, seen low: lay it on the floor, its bottom edge a little below the floor line"
+  },
+  "print": {
+   "file": "print.webp",
+   "size": [
+    232,
+    125
+   ],
+   "base": [
+    49.2,
+    125.0
+   ],
+   "note": "a footprint in the mud seen from above, heel left, claw scrapes pointing right: lay it flat (squash its height) on the floor at a print"
+  }
+ },
+ "scale_from_take": 0.5
+}
