@@ -35,6 +35,8 @@ import { protoStageEnabled } from './protoStage.ts';
 import { RIVER_LOOK, W2_PROPS_URL, riverArtReady, safeRiverArtReady } from './riverArt.ts';
 import { W2_NEXT_URL, w2NextReady } from './w2NextArt.ts';
 import { W3_PROPS_URL, w3ArtReady } from './w3Art.ts';
+import { giantArtReady } from './giantArt.ts';
+import { GIANT_URLS } from './giantArtData.ts';
 import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
@@ -134,6 +136,9 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'faces810') {
       w810FaceReady();
       urls.push(FACE810_URL);
+    } else if (k === 'giant') {
+      giantArtReady();
+      urls.push(...GIANT_URLS);
     } else if (k === 'w3-caps') {
       w3CapsReady();
       urls.push(W3CAPS_URL);

@@ -22,28 +22,38 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import * as G from './gait.ts';
 import { FOOT_HALF, HERO_DRAWN, gaitX, type GaitDef } from './gait.ts';
 import * as D from './gaitDraw.ts';
-import { FEET, drawGait } from './gaitDraw.ts';
+import { FEET, NOSE_PAINT, drawGait } from './gaitDraw.ts';
+import { paintGiantInTests, paintRecorder } from './gaitPaintRecorder.ts';
+import { GIANT_BODY } from './giantArtData.ts';
 import { HERO_CORE, has, rearmost, type GaitPiece, type GaitRun } from './pieces/gaitPiece.ts';
 
 const { GAIT_TOY, TOY, gaitCfg } = H;
 const NOSE = H.NOSE, NOSE_LEVEL = H.NOSE_LEVEL;
 const UPRIGHT = { w: 390, h: 844 } as const, SIDEWAYS = { w: 844, h: 390 } as const;
-/** its nose through the hold, over his measured height (gaitDraw.ts NOSE_HAND: seen, a hand over his drawn head), and in its sniff */
-const HAND = 0.1 * HERO_DRAWN, TOUCH = -6;
+/** its painted nose through the hold: at least this far over his measured height (its head low over him, never on him); in its sniff
+ *  no higher than this over the floor (nose to the floor) */
+const HOLD_CLEAR = 150, SNIFF_UP = 40;
 /** the room he has at the mark, worked out here as the base could: a stride less a sole's half width, the piece's core and 2 px */
 const ROOM = TOY.stride - FOOT_HALF * G.TALL_UNSET - HERO_CORE - 2;
 
-/** where the drawer paints its head and its snout this frame (the body's layer, onto a canvas that only remembers ellipses) */
-function headOf(r: GaitRun, t: number, heroX: number) {
-  const hr = 0.15 * r.tall, seen: Array<{ x: number; y: number; rx: number; ry: number }> = [];
-  const ctx = new Proxy({}, { get: (_o, k) => (k === 'ellipse' ? (x: number, y: number, rx: number, ry: number) => { seen.push({ x, y, rx, ry }); } : typeof k === 'string' && /^(fillStyle|strokeStyle|lineWidth|lineCap|lineJoin|globalAlpha)$/.test(k) ? 0 : () => {}), set: () => true }) as unknown as CanvasRenderingContext2D;
+/** where the drawer PAINTS its nose tip this frame (gaitPaintRecorder.ts: the body's layer measured through the drawer's own
+ *  transforms; the strongest body picture drawn, and its nose's pixel on it): world x, and y down as the screen has it */
+const FRAME_OF = new Map<string, readonly [number, number]>(Object.values(GIANT_BODY.frames).map((f) => [f.url, f.nose] as const));
+const rec = paintRecorder();
+paintGiantInTests();
+function noseOf(r: GaitRun, t: number, heroX: number) {
+  rec.clear();
   r.look.at = NaN;
-  drawGait(ctx, 'world', r, t, heroX);
+  drawGait(rec.ctx, 'world', r, t, heroX);
   r.look.at = NaN;
-  const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
-  const head = seen.find((q) => near(q.rx, hr * 1.1) && near(q.ry, hr * 0.92))!, snout = seen.find((q) => near(q.rx, hr * 0.62) && near(q.ry, hr * 0.44))!;
-  return { head, snout, under: snout.y + snout.ry, hr };
+  // (in a short cross-fade two body pictures are drawn, the one coming over the one going: the one that shows more is measured)
+  const bodies = rec.R.pics.filter((q) => FRAME_OF.has(q.url)), last = bodies[bodies.length - 1];
+  const body = last.alpha >= 0.5 * bodies[0].alpha ? last : bodies[0];
+  const n = FRAME_OF.get(body.url)!;
+  return { ...body.at(n[0], n[1]), alone: bodies.length === 1 };
 }
+/** his drawn half width, as the stills show him: a nose past this from his middle is not on him */
+const HERO_HALF = 24;
 
 type Mode = 'hold' | 'miss' | 'onPrint' | 'under' | 'chase';
 function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: Mode) {
@@ -64,8 +74,9 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         nearest: Infinity, onHim: 0, lands: 0,
         /** its walk on over him, while he stays on the mark: the feet that came down, and the nearest to THE MARK (px) */
         onLands: 0, onNearestMark: Infinity, missesAtSniff: -1,
-        /** the hold: where its nose was against him (its snout's middle off his x; its underside over the top of his head), worst */
-        snoutOff: 0, gapMin: Infinity, gapMax: -Infinity, holdFrames: 0, sniffGap: Infinity,
+        /** the hold: where its PAINTED nose tip was against its place (NOSE_PAINT.hold past the mark) and over the top of his head, worst;
+         *  its sniff: its nose tip over the floor, and behind his middle the way it faces */
+        snoutOff: 0, holdAlone: 0, gapMin: Infinity, gapMax: -Infinity, holdFrames: 0, sniffUp: -Infinity, sniffBehind: Infinity, sniffFrames: 0,
         /** upright and sideways: frames of the hold its head or he was out of the view */
         outOfView: 0, viewed: 0, maxStep: 0,
         knocksAtBreak: -1, frontShort: NaN, rearPastAtBreak: NaN, tellFootOff: NaN, shadowLead: NaN, knockTo: [] as number[], rearAtKnock: [] as number[],
@@ -125,19 +136,24 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         }
         // (THE HOLD, once its head has had its swing: its nose against him, and the view)
         if ((now === 'stand' && r.s.t > 0.8 && Math.abs(p.x - NOSE.mark) <= 20) || now === 'sniff') {
-          const k = headOf(r, e.gameTime as number, p.x), top = TOY.floor - HERO_DRAWN, gap = top - k.under;
+          const k = noseOf(r, e.gameTime as number, p.x), top = TOY.floor - HERO_DRAWN, gap = top - k.y;
           if (now === 'stand') {
             seen.holdFrames++;
-            seen.snoutOff = Math.max(seen.snoutOff, Math.abs(k.snout.x - p.x));
+            // (where one body picture shows alone: through a head's short cross-fade its nose moves between the two frames' places)
+            if (k.alone) { seen.holdAlone++; seen.snoutOff = Math.max(seen.snoutOff, Math.abs(k.x - (G.markOf(r.def, r.s) + r.def.dir * NOSE_PAINT.hold))); }
             seen.gapMin = Math.min(seen.gapMin, gap);
             seen.gapMax = Math.max(seen.gapMax, gap);
             const cam = e.camera as { x: number; y: number; viewportWidth: number; viewportHeight: number };
             const inX = (x: number) => x > cam.x + 4 && x < cam.x + cam.viewportWidth - 4, inY = (y: number) => y > cam.y && y < cam.y + cam.viewportHeight;
             if (r.s.t > 2.5) {
               seen.viewed++;
-              if (!(inX(k.head.x - k.head.rx) && inX(k.snout.x + k.snout.rx) && inY(k.head.y - k.head.ry) && inX(p.x - 24) && inX(p.x + 24) && inY(top) && inY(TOY.floor))) seen.outOfView++;
+              if (!(inX(k.x) && inY(k.y) && inX(p.x - HERO_HALF) && inX(p.x + HERO_HALF) && inY(top) && inY(TOY.floor))) seen.outOfView++;
             }
-          } else if (r.s.t > 0.6) seen.sniffGap = Math.min(seen.sniffGap, gap);
+          } else if (r.s.t > 0.6) {
+            seen.sniffFrames++;
+            seen.sniffUp = Math.max(seen.sniffUp, TOY.floor - k.y);
+            seen.sniffBehind = Math.min(seen.sniffBehind, (p.x - k.x) * r.def.dir);
+          }
         }
         if (e.stageComplete || p.x > NOSE.width - 500) { seen.end = 'out'; break; }
         // (under it: the story is told once the foot has come down and he has been put back)
@@ -166,9 +182,11 @@ for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as co
     if (process.env.NOSE_SAY) console.log(tag, JSON.stringify(seen));
     assert.ok(Math.abs(seen.restOff) <= ROOM, `${tag} from a run he came to rest ${seen.restOff.toFixed(1)} px off the mark, inside its room (${ROOM.toFixed(1)})`);
     assert.ok(seen.frontShort >= TOY.stride - 20 && seen.frontShort <= TOY.stride + 20, `${tag} its leading front foot stands ${seen.frontShort.toFixed(0)} px short of him: a stride`);
-    assert.ok(seen.holdFrames > 60 && seen.snoutOff <= 20, `${tag} through the hold its snout's middle was never more than ${seen.snoutOff.toFixed(1)} px off him (${seen.holdFrames} frames)`);
-    assert.ok(seen.gapMin >= HAND - 1 && seen.gapMax <= HAND + 1, `${tag} its nose was ${seen.gapMin.toFixed(1)}..${seen.gapMax.toFixed(1)} px over his measured height through the hold (${HAND.toFixed(1)}: a hand over his drawn head)`);
-    assert.ok(Math.abs(seen.sniffGap - TOUCH) <= 1, `${tag} in its sniff its nose came down to ${seen.sniffGap.toFixed(1)} px against the top of his measured height (${TOUCH}: a touch on his drawn head, which is lower)`);
+    // (THE PAINTED TRUTH, ENG-33T: its head is part of its painted body. Through the hold its painted nose tip hangs at its place over
+    //  him, a little past the mark, high over his head; in its sniff its nose comes down to the floor behind him, never on him)
+    assert.ok(seen.holdAlone > 60 && seen.snoutOff <= 1, `${tag} through the hold its painted nose tip was never more than ${seen.snoutOff.toFixed(1)} px off its place, ${NOSE_PAINT.hold} px past the mark (right over it) (${seen.holdAlone} of ${seen.holdFrames} frames one body picture alone)`);
+    assert.ok(seen.gapMin >= HOLD_CLEAR, `${tag} its painted nose was ${seen.gapMin.toFixed(1)}..${seen.gapMax.toFixed(1)} px over his measured height through the hold (never under ${HOLD_CLEAR}: clear of his head)`);
+    assert.ok(seen.sniffFrames > 10 && seen.sniffUp <= SNIFF_UP && seen.sniffBehind >= HERO_HALF + 6, `${tag} in its sniff its painted nose came down to ${seen.sniffUp.toFixed(1)} px over the floor (${SNIFF_UP} or less: nose to the floor), ${seen.sniffBehind.toFixed(1)} px behind his middle (${HERO_HALF + 6} or more: never on him; ${seen.sniffFrames} frames)`);
     // (the hold: he was still that long, and no sooner)
     assert.ok(seen.sniffAt > 0 && seen.stillBeforeSniff >= Math.round(set.hold! * 30) - 1, `${tag} it sniffed after he had been still ${seen.stillBeforeSniff} frames (the hold is ${set.hold} s)`);
     assert.ok(seen.lands >= NOSE.steps && seen.onHim === 0 && seen.nearest >= reach + 30, `${tag} ${seen.lands} feet came down, the nearest ${seen.nearest.toFixed(0)} px from his middle (a sole reaches ${reach.toFixed(0)}), ${seen.onHim} on him`);

@@ -1,0 +1,126 @@
+/**
+ * SHOOT33T (ENG-33T): stills of 3-3's PAINTED giant on the real page (vite dev server), each a frame the game drew, HELD on the moment
+ * a shot asks for (the engine's update is not called while held; tools/engine/gaitshoot.mjs's way, on the real stage instead of the
+ * toy row). Pokey is pinned where the shot wants him: `pin` a world x, `under` the middle of that giant's four feet (under its belly),
+ * `behind` px behind its hindmost foot. `thumb`: his thumb is down (he moves: a stop hears it). Phone size, 2x, upright 390x844 and
+ * sideways 844x390.
+ *   node reference/qa-reports/ENG-33T/shoot33t.mjs <outDir> <normal|easy> <port> [shot ids, comma-separated]
+ * Prints what the page BUILT (the stage id, the setting, the giants' x) with each shot, and where the giant was when held.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..', '..');
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const [outDir, setting = 'normal', portArg = '5311', only = '', orientArg = ''] = process.argv.slice(2);
+const port = Number(portArg);
+fs.mkdirSync(outDir, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const MEAN = (run) => `piece.runs[${run}].feet.reduce((a, b) => a + b, 0) / 4`;
+/** the shots: run 0 body 1 walking (it lies down at its end), 1 body 1 waking, 2 body 2 (out of the dark, walking left), 3 the closing */
+const SHOTS = [
+  { id: '1-walking-him-under-it', under: 0, run: 0, when: 's.phase === "walk" && s.feet >= 8 && s.t > 0.45' },
+  { id: '2-it-lifts-its-head', under: 0, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
+  { id: '3-the-turn-to-him-the-sign', under: 0, run: 0, thumbAfter: 'stop', when: 's.phase === "tell" && s.t > 0.35' },
+  { id: '4-its-stamp', under: 0, run: 0, when: '(window.__G.thumb = false, s.phase === "stamp" && s.t > 0.12)' },
+  { id: '5-lying-asleep', pin: 6000, run: 0, when: 's.phase === "asleep" && (window.__asleepAt ??= window.__engine().gameTime) + 1.4 < window.__engine().gameTime' },
+  { id: '6-getting-up', pin: 6150, run: 1, when: 's.phase === "rise" && s.t > 0.6' },
+  { id: '7-out-of-the-dark', pin: 10900, run: 2, when: 's.phase === "walk" && s.feet >= 3 && s.t > 0.4' },
+  { id: '8-the-hold-over-him-the-ring', pin: 13000, run: 3, when: 's.phase === "stand" && s.held > 2' },
+  { id: '9-its-sniff', pin: 13000, run: 3, when: 's.phase === "sniff" && s.t > 0.8' },
+  { id: '10-it-walks-over-him', pin: 13000, run: 3, when: 's.phase === "off" && s.step === 3 && s.t > 0.4' },
+  { id: '11-the-stamp-the-wall-breaks-him-under-it', pin: 13360, run: 3, when: 's.broke && piece.runs[3].s.phase !== "stand" && s.t >= 0.05' },
+  { id: '12-the-broken-wall-after', pin: 13360, run: 3, when: 's.broke && s.t > 0.6' },
+  { id: '13-prints-on-the-floor', pin: 13360, run: 3, when: 's.broke && s.t > 0.6 && (window.__G.pin = 12950, true)' },
+];
+const want = only ? new Set(only.split(',')) : null;
+const SHOTS_NOW = SHOTS.filter((s) => !want || want.has(s.id.split('-')[0]) || want.has(s.id));
+
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+vite.stderr.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+
+const browser = await chromium.launch();
+const ORIENTS = [
+  { id: 'upright', viewport: { width: 390, height: 844 } },
+  { id: 'sideways', viewport: { width: 844, height: 390 } },
+].filter((o) => !orientArg || o.id === orientArg);
+let bad = 0;
+for (const o of ORIENTS) {
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, setting);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?autostart=1&level=3-3&layout=1&lessons=off`, { timeout: 300000 });
+  let ok = false;
+  for (let t = Date.now(); Date.now() - t < 300000 && !ok; ) {
+    await sleep(1000);
+    ok = await page.evaluate(() => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage?.config?.id === '3-3' && e.pieces?.some((q) => q.kind === 'gait')); }).catch(() => false);
+  }
+  if (!ok) { console.log(setting, o.id, 'no engine on 3-3'); bad++; await ctx.close(); continue; }
+  const info = await page.evaluate(() => {
+    const e = window.__engine();
+    const piece = e.pieces.find((q) => q.kind === 'gait');
+    const G = (window.__G = { piece, pin: null, under: -1, behind: 0, run: 0, thumb: false, thumbAfter: '', when: null, held: false });
+    const U = Object.getPrototypeOf(e).update;
+    e.update = function (dt) {
+      if (G.held) return;
+      const p = this.player;
+      const R = piece.runs[G.run];
+      const at = () => (G.under >= 0 ? piece.runs[G.under].feet.reduce((a, b) => a + b, 0) / 4 : G.behind ? (R.def.dir > 0 ? Math.min(...R.feet) - G.behind : Math.max(...R.feet) + G.behind) : G.pin);
+      if (G.pin !== null || G.under >= 0) {
+        if (G.thumbAfter && R.s.phase === G.thumbAfter && R.s.t > R.set.grace + 0.25) G.thumb = true;
+        p.x = at(); p.y = R.def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
+        if (this.lives < 5) this.lives = 9;
+      }
+      U.call(this, dt);
+      if (G.pin !== null || G.under >= 0) { p.x = at(); p.y = R.def.y; p.vy = 0; }
+      if (G.when && G.when(piece)) { G.held = true; G.when = null; }
+    };
+    return { id: e.currentStage.config.id, setting: e.easy ? 'easy' : 'normal', gaits: e.currentStage.gaits.map((d) => d.x) };
+  });
+  console.log(`${setting} ${o.id}: BUILT ${JSON.stringify(info)}`);
+  for (let t = Date.now(); Date.now() - t < 20000; ) {
+    if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break;
+    await sleep(500);
+  }
+  for (const sh of SHOTS_NOW) {
+    await page.evaluate(({ pin, under, behind, run, when, thumbAfter }) => {
+      const G = window.__G;
+      G.pin = pin ?? null; G.under = under ?? -1; G.behind = behind ?? 0; G.run = run; G.thumb = false; G.thumbAfter = thumbAfter ?? '';
+      G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
+      G.held = false;
+    }, sh);
+    let held = false;
+    for (let t = Date.now(); Date.now() - t < 150000 && !held; ) {
+      held = await page.evaluate(() => window.__G.held);
+      if (!held) {
+        // (a card is tapped away, as a player does)
+        const card = page.getByText(/Tap here when you|Tap to go on|Tap to continue/);
+        if (await card.count().catch(() => 0)) await card.first().click({ timeout: 2000 }).catch(() => {});
+        await sleep(150);
+      }
+    }
+    await sleep(350);
+    const at = await page.evaluate((run) => {
+      const e = window.__engine(), r = window.__G.piece.runs[run];
+      return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), broke: r.s.broke, zoom: +e.zoom.toFixed(3) };
+    }, sh.run);
+    const f = path.join(outDir, `33-${setting}-${o.id}-${sh.id}.jpg`);
+    await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
+    console.log('shot', path.basename(f), held ? 'HELD' : 'NOT REACHED', JSON.stringify(at));
+    if (!held) bad++;
+  }
+  await ctx.close();
+}
+await browser.close();
+vite.kill();
+console.log(`EXIT ${bad ? 1 : 0} (${bad} not reached)`);
+process.exit(bad ? 1 : 0);

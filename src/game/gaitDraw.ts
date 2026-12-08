@@ -16,6 +16,8 @@
 import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
+import { giantPic, type GiantPic } from './giantArt.ts';
+import { GIANT_BODY, GIANT_LEGS, GIANT_LIE, GIANT_TALL_PX, PRINT_ART, RING_ART, WALL_ART, type GiantFrame } from './giantArtData.ts';
 
 /** its feet in the order they land, one a footfall: near front, far hind, far front, near hind */
 export const FEET = ['frontNear', 'hindFar', 'frontFar', 'hindNear'] as const;
@@ -84,11 +86,10 @@ export function gaitSpan(def: Pick<GaitDef, 'dir' | 'stride'>, tall: number, hin
   return out;
 }
 
-const INK = '#1c2721', INK_FAR = '#141c18', BELLY = '#243229', RIM = 'rgba(126, 226, 196, 0.5)', CLAW = '#d8d2b6', SNOUT = '#3a4a40';
 /** how long a stamp's dust and a spared miss's rumble lines show (s) */
 const DUST_S = 0.7;
-/** the parts' sizes as shares of how tall it stands */
-const S = { leg: 0.5, legW: 0.12, head: 0.15, lift: 0.09, tail: 0.18, rump: 0.2, chest: 0.14 } as const;
+/** the pose's sizes as shares of how tall it stands: how high a foot is lifted, its head's size (noseHead) and a leg's width (the dust) */
+const S = { head: 0.15, lift: 0.09, legW: 0.12 } as const;
 
 /** a giant's pose on a frame (GaitRun.look: one record a giant, written each frame it is drawn; nothing is made per frame) */
 export interface GaitLook {
@@ -200,258 +201,222 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   return L;
 }
 
-function leg(ctx: CanvasRenderingContext2D, topX: number, topY: number, footX: number, footY: number, w: number, d: number, far: boolean) {
-  ctx.strokeStyle = far ? INK_FAR : INK;
-  ctx.lineWidth = w;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  // (a knee, bent back a little: thigh, then shin down to the foot)
-  const kx = (topX + footX) / 2 - d * w * 0.55, ky = (topY + footY) / 2 - w * 0.2;
-  ctx.beginPath();
-  ctx.moveTo(topX, topY);
-  ctx.lineTo(kx, ky);
-  ctx.lineTo(footX, footY - w * 0.42);
-  ctx.stroke();
-  // three long claws, curled forward
-  ctx.strokeStyle = far ? '#a9a48e' : CLAW;
-  ctx.lineWidth = Math.max(2, w * 0.16);
-  ctx.beginPath();
-  for (let k = 0; k < 3; k++) {
-    const cx = footX + d * w * (0.02 + k * 0.24);
-    ctx.moveTo(cx, footY - w * 0.5);
-    ctx.quadraticCurveTo(cx + d * w * 0.34, footY - w * 0.42, cx + d * w * 0.4, footY - 1);
-  }
-  ctx.stroke();
+/** how far a painted lower leg leans from how it is painted (radians, about 20 degrees): past it, its top slides along the body's
+ *  underside (the body's soft cut hides the join) and the leg stretches or squeezes a little along itself to stand its sole on the floor */
+export const LEG_LEAN = 0.35;
+const LEG_STRETCH = { lo: 0.9, hi: 1.16 } as const;
+/** a lifted foot's toes turn down this far at the top of its lift (radians) */
+const TOE_DOWN = 0.28;
+
+/** the body frame for each head state, and how much of it shows (0..1): the strongest is drawn over the next (a short cross-fade) */
+function frameWeights(L: GaitLook): { top: GiantFrame; w: number; under: GiantFrame } {
+  const up = L.up, turn = Math.max(L.turn, L.back), sniff = Math.min(1, L.sniff / 0.45);
+  // (on a tie the turn wins, then the sniff: the tell turns its face to him with its head up)
+  const all: Array<[GiantFrame, number]> = [['turn', turn], ['sniff', sniff], ['up', up]];
+  all.sort((a, b) => b[1] - a[1]);
+  const [top, w] = all[0];
+  return { top: w > 0 ? top : 'walk', w: w > 0 ? Math.min(1, w) : 1, under: all[1][1] >= 0.5 ? all[1][0] : 'walk' };
 }
 
-/** draw one giant's parts for a layer (world px): 'world' its body, head and tail and its two far legs; 'front' its two near legs */
+/**
+ * one hinged lower leg, in the giant's own frame (x along the way it faces, y down from its floor, world px): turned about its pivot
+ * so its sole lands on (tx, ty); leaning no more than LEG_LEAN from how it is painted, the rest taken by its top sliding along the body's
+ * underside and a little give along the leg. `lift`: 0 on the floor .. 1 at the top of its lift (its toes turn down)
+ */
+function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_LEGS)[number], k: number, tx: number, ty: number, lift: number) {
+  const px = (g.at[0] - GIANT_BODY.mid) * k, py = (g.at[1] - GIANT_BODY.floor) * k;
+  const vx = (g.foot[0] - g.pivot[0]) * k, vy = (g.foot[1] - g.pivot[1]) * k;
+  const want = Math.atan2(tx - px, ty - py) - Math.atan2(vx, vy);
+  const lean = Math.max(-LEG_LEAN, Math.min(LEG_LEAN, want)) - TOE_DOWN * lift;
+  const c = Math.cos(lean), sn = Math.sin(lean);
+  const sY = Math.max(LEG_STRETCH.lo, Math.min(LEG_STRETCH.hi, (ty - py + vx * sn) / (vy * c)));
+  // (where its pivot goes so the sole is on its place: along the underside, and up into the body for a lifted foot)
+  const ox = tx - (vx * c + vy * sY * sn), oy = ty - (-vx * sn + vy * sY * c);
+  ctx.save();
+  ctx.translate(ox, Math.max(py - 0.6 * vy, oy));
+  ctx.rotate(-lean);
+  ctx.scale(k, k * sY);
+  ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+  ctx.restore();
+}
+
+/**
+ * NOSE TO NOSE, PAINTED: through the hold its head hangs over him, its nose tip right over its mark (gait.ts markOf; NOSE_PAINT.hold past it), high
+ * over his head; in its sniff its nose comes down to the floor NOSE_PAINT.sniff px short of its mark, behind wherever he stands in its
+ * room (noseRoom), so it never sits on him. Its head is part of its painted body, so its body leans on over its planted feet (or back)
+ * to put it there: eased in as its last foot to him lands and out on its first step on (GaitLook.nose), never more than
+ * NOSE_PAINT.lean. Read from its mark, never from him: he can move in the hold and its body does not follow him
+ */
+export const NOSE_PAINT = { hold: 0, sniff: 76, lean: 130 } as const;
+function noseLean(r: GaitRun, L: GaitLook, F: { top: GiantFrame; w: number; under: GiantFrame }, k: number): number {
+  if (!r.def.closing?.nose || L.nose <= 0) return 0;
+  const to = r.def.dir * (markOf(r.def, r.s) - (L.shoulder + L.hip) / 2);
+  // (each frame drawn puts its own nose at its place: the two in a cross-fade weighed as they show)
+  const lean = (f: GiantFrame) => to + (f === 'sniff' ? -NOSE_PAINT.sniff : NOSE_PAINT.hold) - (GIANT_BODY.frames[f].nose[0] - GIANT_BODY.mid) * k;
+  const want = lean(F.top) * F.w + lean(F.under) * (1 - F.w);
+  return Math.max(-NOSE_PAINT.lean, Math.min(NOSE_PAINT.lean, L.nose * want));
+}
+
+/** where its painted nose tip is this frame (world px: `y` up from its floor), read the way drawGait places its body: the tests and
+ *  the stills measure the painted truth here */
+export function paintedNose(r: GaitRun, t: number, heroX: number): { x: number; up: number; frame: GiantFrame } {
+  const L = gaitLook(r, t, heroX), k = r.tall / GIANT_TALL_PX, F = frameWeights(L), d = r.def.dir;
+  const ax = (L.shoulder + L.hip) / 2 + d * noseLean(r, L, F, k);
+  const f = F.w >= 0.5 ? F.top : F.under, n = GIANT_BODY.frames[f].nose;
+  return { x: ax + d * (n[0] - GIANT_BODY.mid) * k, up: (GIANT_BODY.floor - n[1]) * k, frame: f };
+}
+
+/** draw one giant's parts for a layer (world px): 'world' its far legs, its body and head (or, asleep, the lying picture); 'front' its
+ *  near legs (over him: he walks in under it) and a stamp's dust. All painted (giantArt.ts); nothing until its pictures have loaded */
 export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: GaitRun, t: number, heroX: number): void {
   if (layer !== 'world' && layer !== 'front') return;
   const L = gaitLook(r, t, heroX);
   const tall = r.tall, y = r.def.y, d = r.def.dir;
-  const legLen = S.leg * tall, legW = S.legW * tall;
-  // (lying, its belly is on the floor: its joints come down to a leg's thickness over it, its back to GAIT_REST.low of its height, and
-  //  its back rises and falls a little with its breath)
-  const jointY = y - legLen + L.down * (legLen - legW * 0.8);
-  const top = y - tall * (1 - (1 - GAIT_REST.low) * L.down) - L.breath * 0.012 * tall;
-  // (the body, rump to chest)
-  const x0 = L.hip - d * S.rump * tall, x1 = L.shoulder + d * S.chest * tall;
+  const k = tall / GIANT_TALL_PX;
+  const F = frameWeights(L);
+  // (its body's middle rides midway between its shoulders and its hips; drawn in its own frame: facing the way it walks, its floor at 0.
+  //  NOSE TO NOSE: over its mark it leans its body on, or back, so its painted nose is where noseAt says)
+  const ax = (L.shoulder + L.hip) / 2 + d * noseLean(r, L, F, k);
+  const base = ctx.globalAlpha;
+  // (lying down: the standing giant sinks and gives way to the lying picture; getting up the other way)
+  const lie = smooth(Math.max(0, Math.min(1, (L.down - 0.25) / 0.6)));
+  const sink = L.down * 0.55 * (GIANT_BODY.floor - GIANT_LEGS[0].at[1]) * k;
   ctx.save();
+  ctx.transform(d, 0, 0, 1, ax, y);
+  const legAt = (i: number) => { const g = GIANT_LEGS[i], pic = giantPic(g.url); if (pic) drawLeg(ctx, pic, g, k, d * (L.feet[i] - ax), -L.lift[i], Math.min(1, L.lift[i] / (S.lift * tall))); };
   if (layer === 'front') {
-    leg(ctx, L.shoulder, jointY, L.feet[0], y - L.lift[0], legW, d, false);
-    leg(ctx, L.hip, jointY, L.feet[3], y - L.lift[3], legW, d, false);
-    // (a stamp's dust at its front feet, and a spared miss's rumble: a few short strokes off the ground)
-    const dust = L.dust >= 0 && L.dust < DUST_S ? 1 - L.dust / DUST_S : 0;
-    const rum = L.rumble >= 0 && L.rumble < DUST_S ? 1 - L.rumble / DUST_S : 0;
-    if (dust > 0 || rum > 0) {
-      const a = Math.max(dust, rum * 0.6), spread = (1 - a) * tall * 0.45 + legW, fx = Math.max(L.feet[0] * d, L.feet[2] * d) * d;
-      ctx.strokeStyle = `rgba(222, 214, 184, ${(0.8 * a).toFixed(3)})`;
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (let q = 0; q < 6; q++) {
-        const side = q < 3 ? -1 : 1, k = (q % 3) + 1;
-        const bx = fx + (side * spread * k) / 3;
-        ctx.moveTo(bx, y - 3);
-        ctx.lineTo(bx + side * 9, y - 8 - a * 9 * k);
-      }
-      ctx.stroke();
+    if (lie < 1) {
+      ctx.globalAlpha = base * (1 - lie);
+      ctx.translate(0, sink);
+      legAt(0);
+      legAt(3);
+      ctx.translate(0, -sink);
     }
     ctx.restore();
+    drawDust(ctx, L, tall, y, d);
     return;
   }
-  leg(ctx, L.hip + d * legW * 0.5, jointY, L.feet[1], y - L.lift[1], legW * 0.9, d, true);
-  leg(ctx, L.shoulder + d * legW * 0.5, jointY, L.feet[2], y - L.lift[2], legW * 0.9, d, true);
-  // the tail: short and thick, behind the rump
-  ctx.fillStyle = INK;
-  ctx.beginPath();
-  ctx.moveTo(x0 + d * 0.05 * tall, top + tall * 0.2);
-  ctx.quadraticCurveTo(x0 - d * S.tail * tall, top + tall * 0.3, x0 - d * S.tail * 0.75 * tall, jointY + legW * 0.2);
-  ctx.quadraticCurveTo(x0, jointY, x0 + d * 0.12 * tall, jointY - legW * 0.2);
-  ctx.fill();
-  // the body: a long back, humped over the hips and the shoulders, a belly slung a little under the joints
-  const len = x1 - x0;
-  ctx.beginPath();
-  ctx.moveTo(x0, jointY - legW * 0.3);
-  ctx.bezierCurveTo(x0 - d * 0.06 * tall, top + tall * 0.12, x0 + len * 0.22, top - tall * 0.01, x0 + len * 0.5, top + tall * 0.03);
-  ctx.bezierCurveTo(x0 + len * 0.78, top + tall * 0.0, x1 + d * 0.05 * tall, top + tall * 0.14, x1, jointY - legW * 0.5);
-  ctx.bezierCurveTo(x0 + len * 0.72, jointY + legW * 0.75, x0 + len * 0.28, jointY + legW * 0.75, x0, jointY - legW * 0.3);
-  ctx.fill();
-  // (its belly's shade, and the cave's light along its back)
-  ctx.fillStyle = BELLY;
-  ctx.beginPath();
-  ctx.ellipse(x0 + len * 0.5, jointY - legW * 0.1, Math.abs(len) * 0.34, legW * 0.55, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = RIM;
+  if (lie < 1) {
+    ctx.globalAlpha = base * (1 - lie);
+    ctx.translate(0, sink);
+    legAt(1);
+    // (the sniff frame paints its far front leg in the body: that piece fades as it comes)
+    const ff = F.top === 'sniff' ? 1 - F.w : F.under === 'sniff' ? 0 : 1;
+    if (ff > 0) { ctx.globalAlpha = base * (1 - lie) * ff; legAt(2); ctx.globalAlpha = base * (1 - lie); }
+    const B = GIANT_BODY, bx = -B.mid * k, by = -B.floor * k;
+    if (F.w < 1) { const u = giantPic(B.frames[F.under].url); if (u) ctx.drawImage(u, bx, by, B.w * k, B.h * k); }
+    const p = giantPic(B.frames[F.top].url);
+    if (p) { ctx.globalAlpha = base * (1 - lie) * F.w; ctx.drawImage(p, bx, by, B.w * k, B.h * k); }
+    ctx.translate(0, -sink);
+  }
+  if (lie > 0) {
+    const pic = giantPic(GIANT_LIE.url);
+    if (pic) {
+      // (its breath: its back rises and falls a little over its belly on the floor)
+      const sy = k * (1 + 0.012 * L.breath);
+      ctx.globalAlpha = base * lie;
+      ctx.drawImage(pic, -GIANT_LIE.mid * k, -GIANT_LIE.floor * sy, GIANT_LIE.w * k, GIANT_LIE.h * sy);
+    }
+  }
+  ctx.restore();
+}
+const smooth = (u: number): number => u * u * (3 - 2 * u);
+
+/** a stamp's dust at its front feet, and a spared miss's rumble: a few short strokes off the ground (code-drawn touches) */
+function drawDust(ctx: CanvasRenderingContext2D, L: GaitLook, tall: number, y: number, d: number) {
+  const dust = L.dust >= 0 && L.dust < DUST_S ? 1 - L.dust / DUST_S : 0;
+  const rum = L.rumble >= 0 && L.rumble < DUST_S ? 1 - L.rumble / DUST_S : 0;
+  if (dust <= 0 && rum <= 0) return;
+  const legW = S.legW * tall;
+  const a = Math.max(dust, rum * 0.6), spread = (1 - a) * tall * 0.45 + legW, fx = Math.max(L.feet[0] * d, L.feet[2] * d) * d;
+  ctx.save();
+  ctx.strokeStyle = `rgba(222, 214, 184, ${(0.8 * a).toFixed(3)})`;
   ctx.lineWidth = 3;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(x0 + len * 0.08, top + tall * 0.13);
-  ctx.bezierCurveTo(x0 + len * 0.26, top + tall * 0.005, x0 + len * 0.7, top + tall * 0.035, x0 + len * 0.95, top + tall * 0.13);
-  ctx.stroke();
-  // the head on its neck: low as it walks, up as it listens, swung round toward him for the tell, down at the ground for the sniff
-  const hr = S.head * tall;
-  const neckX = x1 - d * 0.03 * tall, neckY = top + tall * 0.2;
-  // (where the head hangs: forward and low; lifted; or round toward him and level with its shoulder; asleep, down on its forepaws)
-  const fwdX = neckX + d * 0.24 * tall, fwdY = neckY + (0.2 - 0.26 * L.up) * tall + L.down * (y - hr * 0.95 - (neckY + 0.2 * tall));
-  const himX = neckX + L.toHim * 0.2 * tall * (L.toHim === d ? 1.2 : 0.55), himY = neckY + 0.06 * tall;
-  // (a look back: its head swung right round over its shoulder, level, the way it came)
-  const backX = neckX - d * 0.12 * tall, backY = neckY - 0.02 * tall;
-  let hx = fwdX + (backX - fwdX) * L.back, hy = fwdY + (backY - fwdY) * L.back;
-  // (NOSE TO NOSE: down over its mark, over him, its nose a hand above his head; its sniff brings it down to him, a touch)
-  if (L.nose > 0) {
-    const H = noseHead(r.def, tall, markOf(r.def, r.s));
-    hx += (H.x - hx) * L.nose;
-    hy += (y - H.up - hy) * L.nose;
+  for (let q = 0; q < 6; q++) {
+    const side = q < 3 ? -1 : 1, k = (q % 3) + 1;
+    const bx = fx + (side * spread * k) / 3;
+    ctx.moveTo(bx, y - 3);
+    ctx.lineTo(bx + side * 9, y - 8 - a * 9 * k);
   }
-  hx += (himX - hx) * L.turn;
-  hy += (himY - hy) * L.turn;
-  if (r.def.closing?.nose) hy += L.sniff * (NOSE_HAND - NOSE_TOUCH);
-  else {
-    hy += L.sniff * (y - hr * 0.75 - hy);
-    hx += L.sniff * d * 0.04 * tall;
-  }
-  const face = L.turn > 0.5 ? L.toHim : L.back > 0.5 ? -d : d;
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = hr * 1.45;
-  ctx.beginPath();
-  ctx.moveTo(neckX, neckY);
-  ctx.lineTo(hx, hy);
   ctx.stroke();
-  ctx.fillStyle = INK;
-  ctx.beginPath();
-  ctx.ellipse(hx, hy, hr * 1.1, hr * 0.92, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // (its long pale snout shows which way its head points; blind: no eye, only the ear its listening shows on)
-  ctx.fillStyle = SNOUT;
-  ctx.beginPath();
-  ctx.ellipse(hx + face * hr * 1.0, hy + hr * 0.3, hr * 0.62, hr * 0.44, face * 0.25, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = CLAW;
-  ctx.beginPath();
-  ctx.ellipse(hx + face * hr * 1.48, hy + hr * 0.28, hr * 0.13, hr * 0.1, 0, 0, Math.PI * 2);
-  ctx.fill();
-  const hear = Math.max(L.up, L.turn, L.back);
-  ctx.fillStyle = `rgba(126, 226, 196, ${(0.22 + 0.6 * hear).toFixed(3)})`;
-  ctx.beginPath();
-  ctx.ellipse(hx - face * hr * 0.45, hy - hr * 0.82, hr * 0.2, hr * 0.36, face * 0.45, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = RIM;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.ellipse(hx, hy, hr * 1.1, hr * 0.92, 0, Math.PI * 1.05, Math.PI * 1.9);
-  ctx.stroke();
-  // (the tell: it has heard him. Two short arcs off its ear, toward him)
-  if (L.turn > 0) {
-    ctx.strokeStyle = `rgba(190, 245, 225, ${(0.85 * L.turn).toFixed(3)})`;
-    ctx.lineWidth = 3;
-    const ex = hx - face * hr * 0.45, ey = hy - hr * 0.95;
-    ctx.beginPath();
-    for (let k = 1; k <= 2; k++) {
-      ctx.moveTo(ex + Math.cos(face > 0 ? -Math.PI * 0.42 : Math.PI * 1.08) * hr * (0.45 + 0.32 * k), ey + Math.sin(face > 0 ? -Math.PI * 0.42 : Math.PI * 1.08) * hr * (0.45 + 0.32 * k));
-      ctx.arc(ex, ey, hr * (0.45 + 0.32 * k), face > 0 ? -Math.PI * 0.42 : Math.PI * 1.08, face > 0 ? -Math.PI * 0.08 : Math.PI * 1.42);
-    }
-    ctx.stroke();
-  }
   ctx.restore();
 }
 
 /**
- * THE MARK a nose-to-nose closing's giant comes to (gait.ts noseMark; a STAND-IN for its painted art): the middle of the circle its
- * prints make, read as part of the cave floor and not as a sign: a worn hollow of pressed mud, the prints' own colour, midway between
- * two of them, with a ring of pale river pebbles round its rim, as wide as the room he has there. Laid out by number alone: the
- * same every frame, nothing rolled. `lit`: he stands on it and his hold counts: it shows a little of the cave's light, as the
+ * THE MARK a nose-to-nose closing's giant comes to (gait.ts markOf): the painted ring of pale pebbles round a worn hollow (giantArtData.ts
+ * RING_ART), laid on the floor under its head, as wide as the room he has there (`room`: gait.ts noseRoom), its bottom edge a little
+ * below the floor line. `lit`: he stands on it and his hold counts: it shows a little of the cave's light (a code-drawn glow), as the
  * firm print he holds does (drawPrint)
  */
+export const RING_DRAW = { wide: 2.3, flat: 0.36, sink: 6 } as const;
 export function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, room: number, lit: boolean): void {
+  const pic = giantPic(RING_ART.url);
+  if (!pic) return;
+  const w = RING_DRAW.wide * room, h = w * RING_DRAW.flat, sx = w / RING_ART.w, sy = h / RING_ART.h;
   ctx.save();
-  ctx.fillStyle = lit ? 'rgba(150, 226, 200, 0.3)' : 'rgba(122, 102, 78, 0.5)';
-  ctx.beginPath();
-  ctx.ellipse(x, y - 4, room * 0.82, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = lit ? 'rgba(170, 240, 215, 0.9)' : 'rgba(196, 190, 166, 0.8)';
-  ctx.beginPath();
-  for (let k = 0; k < 9; k++) {
-    const a = (k / 9) * Math.PI * 2 + 0.35, px = x + Math.cos(a) * room, py = y - 4 + Math.sin(a) * 6, r = 3 + (k % 3);
-    ctx.moveTo(px + r, py);
-    ctx.ellipse(px, py, r, r * 0.62, 0, 0, Math.PI * 2);
-  }
-  ctx.fill();
+  ctx.drawImage(pic, x - RING_ART.base[0] * sx, y + RING_DRAW.sink - RING_ART.base[1] * sy, w, h);
+  if (lit) glow(ctx, x, y + RING_DRAW.sink - h * 0.5, w * 0.48, h * 0.42);
   ctx.restore();
 }
 
-const MUD = ['#5a4733', '#4a3a2a', '#3c2f22'] as const;
+/** the cave's light on a piece he holds (a code-drawn touch): a soft teal wash over it */
+function glow(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number) {
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = 'rgba(90, 190, 160, 0.32)';
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 /**
- * the wall piece a closing's stamp breaks, a STAND-IN for its painted art: standing, a packed column of mud from its top to the floor,
- * cracked; broken, a low heap of its lumps where it stood, more of them thrown the way the giant was walking, so the way out reads as
- * broken open and not as a wall that was never there. Laid out by number alone: the same every frame, nothing rolled
+ * the mud wall a closing's stamp breaks (giantArtData.ts WALL_ART), painted. WHOLE: its packed column drawn a little wider than the
+ * wall piece (WALL_DRAW.over a side), at one scale: its flat top under the roof, its spilled foot on the floor, and between them its
+ * mud bands repeated (the band rows of the painting, squeezed a little to fit a whole number), so a wall of any height stands whole
+ * without stretching. BROKEN: the low heap and its two stumps at the same scale, its middle on the column's, its bottom on the floor,
+ * its chunks thrown the way the giant walks. Mirrored for one walking left
  */
+export const WALL_DRAW = { over: 8, top: 209, band: 18 } as const;
 export function drawWall(ctx: CanvasRenderingContext2D, wall: { x: number; y: number; w: number; h: number }, dir: 1 | -1, broken: boolean): void {
-  const foot = wall.y + wall.h, cx = wall.x + wall.w / 2, half = wall.w / 2 + 10;
+  const A = broken ? WALL_ART.broken : WALL_ART.whole, pic = giantPic(A.url);
+  if (!pic) return;
+  const C = WALL_ART.whole.column, s = (wall.w + 2 * WALL_DRAW.over) / (C.x1 - C.x0);
+  const foot = wall.y + wall.h, mid = wall.x + wall.w / 2;
   ctx.save();
-  if (!broken) {
-    ctx.fillStyle = MUD[1];
-    ctx.beginPath();
-    ctx.moveTo(cx - half - 8, foot);
-    ctx.bezierCurveTo(cx - half - 2, foot - wall.h * 0.4, cx - half + 6, wall.y + wall.h * 0.2, cx - half + 2, wall.y - 6);
-    ctx.lineTo(cx + half - 2, wall.y - 6);
-    ctx.bezierCurveTo(cx + half - 6, wall.y + wall.h * 0.2, cx + half + 2, foot - wall.h * 0.4, cx + half + 8, foot);
-    ctx.fill();
-    // (packed in layers: darker bands, and one long crack)
-    ctx.strokeStyle = MUD[2];
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let k = 1; k < 6; k++) {
-      const by = wall.y + (wall.h * k) / 6;
-      ctx.moveTo(cx - half + 4, by);
-      ctx.quadraticCurveTo(cx, by + (k % 2 ? 7 : -6), cx + half - 4, by + 2);
-    }
-    ctx.moveTo(cx - 6, wall.y + wall.h * 0.12);
-    ctx.lineTo(cx + 8, wall.y + wall.h * 0.34);
-    ctx.lineTo(cx - 4, wall.y + wall.h * 0.55);
-    ctx.lineTo(cx + 6, wall.y + wall.h * 0.8);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(126, 226, 196, 0.3)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx - dir * (half - 1), wall.y + 4);
-    ctx.lineTo(cx - dir * (half + 4), foot - 8);
-    ctx.stroke();
+  ctx.translate(mid, foot);
+  ctx.scale(dir, 1);
+  if (broken) {
+    ctx.drawImage(pic, -A.column.mid * s, -A.h * s, A.w * s, A.h * s);
     ctx.restore();
     return;
   }
-  // (the two stumps left at its sides, then the heap)
-  for (let k = 0; k < 9; k++) {
-    const side = k < 3 ? (k - 1) * 0.7 : (k - 2) * 0.55 * dir;
-    const r = Math.max(9, wall.w * (0.5 - 0.04 * k));
-    ctx.fillStyle = MUD[k % 3];
-    ctx.beginPath();
-    ctx.ellipse(cx + side * wall.w * 1.1, foot - r * 0.5 - (k < 3 ? r * 0.5 * (1 - Math.abs(k - 1)) : 0), r, r * 0.66, (k * 0.7) % 1.1, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  // (its foot: the painting's rows from the last band down, on the floor; its top: the rows down to there, under the roof; between:
+  //  the band rows from the first crease down, as many whole times as fit)
+  const W = A.w * s, x0 = -C.mid * s, T = WALL_DRAW.top, footH = (A.h - T) * s, topH = T * s;
+  const room = wall.h - footH - topH, unit = (T - WALL_DRAW.band) * s, n = Math.max(0, Math.round(room / unit)), each = n ? room / n : 0;
+  for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.band, x0, -wall.h + topH + i * each, W, each + 0.5);
+  ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);
+  ctx.drawImage(pic, 0, T, A.w, A.h - T, x0, -footH, W, footH);
   ctx.restore();
 }
 
 /**
- * a firm print on the floor (a STAND-IN for the painted three-claw mud print): a pressed oval and three long toes, the way the giant
- * walks. `held`: it is the print a stamp would put him back on now, and shows a little of the cave's light
+ * a firm print on the floor: the painted sole with its three claw scrapes (giantArtData.ts PRINT_ART), seen from above, laid flat on
+ * the floor at the print (`size`: about the sole's length), its claws the way the giant walks. `held`: it is the print a stamp would put
+ * him back on now, and shows a little of the cave's light (a code-drawn glow)
  */
+export const PRINT_DRAW = { long: 1.15, flat: 0.24, sink: 4 } as const;
 export function drawPrint(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, dir: 1 | -1, held: boolean): void {
+  const pic = giantPic(PRINT_ART.url);
+  if (!pic) return;
+  const w = PRINT_DRAW.long * size, h = w * PRINT_DRAW.flat;
   ctx.save();
-  // (pressed mud, paler than the floor's moss so it reads in the dark; its heel, then three toes ahead of it)
-  ctx.fillStyle = held ? 'rgba(150, 226, 200, 0.5)' : 'rgba(122, 102, 78, 0.8)';
-  ctx.beginPath();
-  ctx.ellipse(x - dir * size * 0.14, y - 5, size * 0.3, 6, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = held ? 'rgba(170, 240, 215, 0.9)' : 'rgba(122, 102, 78, 0.9)';
-  ctx.lineWidth = 5;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  for (let k = -1; k <= 1; k++) {
-    ctx.moveTo(x + dir * size * 0.2, y - 5 + k * 3);
-    ctx.lineTo(x + dir * size * 0.5, y - 5 + k * 5);
-  }
-  ctx.stroke();
+  ctx.translate(x, y + PRINT_DRAW.sink);
+  ctx.scale(dir, 1);
+  ctx.drawImage(pic, -w / 2, -h, w, h);
+  if (held) glow(ctx, 0, -h / 2, w * 0.52, h * 0.6);
   ctx.restore();
 }
 
