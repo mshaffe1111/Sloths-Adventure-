@@ -11,8 +11,8 @@
  *   the closing's last stamp: the wall piece it is pointed at breaks (Platform.broken), and stays broken
  *   NOSE TO NOSE (GaitClosing.nose): it comes to him wherever he is (gait.ts comeOn); its mark, the ring, is drawn under its head
  *                  while it stands over him (lit while his hold counts); its prints show as its feet lay them; a falling foot counts as
- *                  on any stretch; and from its setting off to its sniff the view holds the floor behind him it comes by, then its head
- *                  and him together
+ *                  on any stretch only as it comes to him, and from its sniff on none treads him (ENG-33R); and from its setting off to
+ *                  its sniff the view holds the floor behind him it comes by, then its head and him together
  *   ONE BODY (GaitDef.after): the stretches of one body are one giant on the screen: the stretch that has it now is the one drawn and
  *                  framed (`has`); a stretch still waiting for its body shows nothing, its body lies or stands where the one before left it
  *   THE DARK (GaitDef.fromDark, intoDark): one that comes out of the dark is not there until he comes to its stretch (`has` is false:
