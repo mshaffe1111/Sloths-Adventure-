@@ -1,0 +1,62 @@
+ENG-33T: THE PAINTED GIANT GOES INTO 3-3 (the giant, its prints, the ring, the wall whole and broken). Opus, xhigh (the boss of
+the level, drawn from pieces). Base: t-eng-33r head a9eba451b (ENG-33R, accepted). Branch t-eng-33t, commits [skip ci]. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you write in a message comes
+from `TZ=America/New_York date '+%-I:%M %p'` in the same step.
+Clock: start now. CHECKPOINT 1 (the plan in 10 lines + the first stills: the giant walking with him under it, upright and
+sideways) 1 h from your start; push the finished work 3 h from your start; hard stop 4 h. Cost: say it at each checkpoint.
+
+WHY (Matt, 10:11 PM 12-07): "why are we drawing such ugly art? ... It a bear?" and "We don't draw art." The giant, its prints, the
+ring and the wall in 3-3 are code-drawn STAND-INS (gaitDraw.ts drawGait, drawPrint, drawMark, drawWall). 0.10.7 does not ship until
+they are painted. The paint is DONE (the lead, on Hugging Face, today): you put it in. A code-drawn stand-in never ships.
+
+THE ART (the lead's commit f33672b46 on branch ccr-30301e37-pzupmq: `git fetch origin ccr-30301e37-pzupmq` and take
+reference/art/hf33g/cut/ from f33672b46). Read giant.json and pieces.json first; giant-set.jpg (reference/art/hf33g/) shows every
+pose and prop beside Pokey. All of it faces RIGHT: a giant walking left (dir -1) is drawn mirrored.
+- giant-walk/up/turn/sniff.webp: whole-body frames on ONE shared 811x532 canvas (the same place on the canvas, bodies match to 98%),
+  the lower legs cut away. walk = head low (walking); up = head raised (lifting before a stop, listening); turn = its face turned to
+  the camera (the tell toward him; a 'look' stop; standing for him, gait KEEP_IN); sniff = nose to the floor (the closing's sniff;
+  the frontFar leg stays in this frame: do not draw that piece in it). `nose` = its nose tip on the canvas. Swap by head state (a cut
+  or a short cross-fade: your call, seen at 30 fps).
+- giant-leg-{hindNear,hindFar,frontNear,frontFar}.webp: hinged lower legs. Each turns about `pivot_in_piece` (its fur line, hidden
+  by the body) so its foot lands where the gait puts that foot (GaitLook.feet / lift). Far legs BEHIND the body, near legs IN FRONT
+  of the body and of him (as now: layers 'world' and 'front'). A lifted foot: the piece raised, its toes turned down a little.
+- giant-lie.webp: asleep, its own canvas, its belly on the floor at the bottom edge, no leg pieces (gait.ts lying; its breath a
+  slow rise and fall).
+- wall-whole.webp / wall-broken.webp + pieces.json `column`: size the whole wall so its column is the stage's wall (wall.w), its flat
+  top at the roof; the broken one at the SAME scale, its column.mid on the whole one's, bottom on the floor line.
+- ring.webp (the mark: drawMark's place and width), print.webp (a sole with three claw scrapes, seen from above: lay it flat,
+  squashed, on the floor at a print; `held` keeps its little cave light, code-drawn).
+- Small code-drawn touches stay (Matt's rule): the stamp's dust, the rumble lines, the falling foot's shadow, the sign (drawHush).
+
+SIZE (measured by the lead on the canvas): its back's top is at y ~36-55, the fern tips above; the floor at 528.6; the belly's
+underside at y ~397 (131 canvas px clear of the floor); the near feet 412 canvas px apart (hindNear 153 -> frontNear 565), the far
+feet 332. At a scale of ~0.91 its back stands at 3-3's tall (445 = five of him) and he fits under the belly with room. The gait puts
+its front and hind feet `hind` apart (hindOf: 5 strides = 420 in 3-3), wider than the painted 375 at that scale: the legs lean to
+reach (keep it under ~20 degrees from how they are painted; a far leg's pivot may slide along the body's underside where the body
+hides its top). If the numbers do not close, say so at CHECKPOINT 1 with the numbers. Do NOT change hindOf or 3-3's strides
+without the lead's ruling.
+
+THE BAR (both settings, UPRIGHT AND SIDEWAYS, phone size):
+1. Every stand-in shape for the giant, the prints, the ring and the wall is gone from the draw path (no on/off switch, no fallback
+   to the old shapes). The painted pieces are in src/assets/ (a folder of their own, e.g. src/assets/w3-33/) and in the catalog
+   (reference/art/CATALOG-MASTER.csv + `python3 tools/art/catalog_master.py --emit`), sized against Pokey (pokey_scale).
+2. It reads as ONE animal at every moment of 3-3: walking (the legs swing and land on its prints, no foot sliding, no seam showing
+   at a leg's join), lifting its head, turning to him, the look stop, standing for him, the closing's walk-in, the hold over him,
+   the sniff, the walk over him, the stamp, the wall breaking, lying down and getting up, walking out of and into the dark.
+3. HIM UNDER IT: he is readable at every moment he is under it, above all under the near front leg at the wall break (the stamp)
+   and through the hold and the sniff. The near legs draw in front of him; where one crosses him he must still read (your call:
+   say it in the plan, with stills). The nose never sits on him.
+4. NOTHING ELSE MOVES: the gait's logic is not touched (feet, prints, hits, timing: only where things are DRAWN). The lock: only
+   3-3 may move, and only in what is drawn; any other stage moving = stop and tell the lead. Whole test files: gaitDraw.test.ts,
+   gaitDark.test.ts (the drawn box, gaitSpan, holds what the painted frames paint), gaitNose.test.ts, every gait*.test.ts,
+   giantBoss.test.ts, directLevel33.test.ts, inventory.test.ts; tsc; generalitycheck; `node tools/perf/drawcheck.mjs` alone (the
+   painted giant must not cost the frame: PERFORMANCE-RULES.md). A test that held the stand-in's geometry is rewritten to hold the
+   painted truth (what the player sees), never deleted or loosened; say each one in the report.
+5. STILLS for the lead (phone size, 2x, upright and sideways, before and after): walking with him under it; the turn to him with
+   the sign; the hold and the sniff; the stamp with the wall breaking and him under the near front leg; the broken wall after;
+   lying asleep; the prints and the ring on the floor. CHECKPOINT 1 sends the walking one.
+
+Engine only: gaitDraw.ts (and the image loading it needs, the way other painted pieces load), the catalog, src/assets. No change to
+gait.ts's logic, no stage data unless the size needs a ruling first. No new Dot or Pokey line. Not in this job: the door wait
+(ENG-33N/33P), any other level, the release.
+REPORT: reference/qa-reports/ENG-33T/REPORT.md, logs and stills under it. CHECKED vs REPORTED on every claim.
