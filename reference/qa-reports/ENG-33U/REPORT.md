@@ -4,7 +4,7 @@
 then the release's full set of checks once on the merged head. Everything this job's bar asks is CHECKED below; nothing is open but
 what "Found, not mine" names.
 
-Base e7924ecf8 (release-0.10.7, freeze 5). Engine head **2d61079d6**. Start 2:29 PM ET, TODO_END. Every claim below is CHECKED (by me,
+Base e7924ecf8 (release-0.10.7, freeze 5). Engine head **2d61079d6**. Start 2:29 PM ET, report 4:16 PM ET. Every claim below is CHECKED (by me,
 how) or NOT RUN. Logs: `/tmp/claude-0/s/198860133937/scratchpad/` (container; copies of the counts lines are here).
 
 ## The cause (CHECKED: a headless port of play33b.mjs lines 54-100, the giant's state dumped frame by frame, Normal sideways seed 8)
@@ -115,27 +115,25 @@ re-check, `python3 tools/testlink/build.py` at 2d61079d6 (or this branch's head:
 The same four were all done and all zeros on the earlier builds too (29eba1b3d and fa36d52ec). NOT RUN: the bare bot's page run (I have
 no page driver for it; it is proven headless, 320/320 below).
 
-## Stills of the stall's cases (Normal, upright and sideways, on the built page of fa36d52ec; each case STAGED: he is set where the case puts him and stands)
-`stills/sideways/` and `stills/upright/`, 13 each, shot by `shoot33u.mjs` (here) on the same built page at a phone's size (390 x 844,
-844 x 390, 2x). It plays play33b's player verbatim and stages each case; its log names each moment's phase, head and sign
-(`logs/shoot-normal-*.txt`). I looked at every one. They were drawn by the old drawer (two heads mid-lift, him hidden at its heel):
-the drawer's fix and its own before/after stills are in the section above.
-- **The half-step at its heel** (`00`-`05`; set 12 px behind its hindmost foot in the look stop, where the careful player stood on the
-  base): `00` the look stop, sign up; `01` the STILL STEP: all four feet down, head low, no sign (head 0.00, sign 0.00, no foot in the
-  air); `02` its head coming up through the still step, the sign growing (0.67 upright, 0.69 sideways); `03` the stop, sign whole;
-  `04` the walk on: the foot by him lifts (foot in the air) and `05` lands a stride on. No foot on him (trod 0).
-- **Behind the closing's nose** (`06`-`09`; as it stood at its mark he was set a stride behind its lead, under its chest): `06` it stands,
-  its head up, no sign (sign 0.00, held 1.1 s); `07` held 3.6 s; `08` it sniffs at 6.0 s (the hold); `09` it walks on over him (trod 0).
-  The wall's break itself is not in this set (the case's 16 s window closed a step before the stamp); the next case starts on the
-  broken wall.
-- **After the stamp, he stands** (`10`-`12`): `10` it stands for him (NOSE_KEEP; its hind legs and rump in view, 255 px ahead of him),
-  `11` 3 s on, `12` it walks on once it has stood the hold (about 6 s by the shooter's own clock: 6.1 s upright, 5.9 s sideways; the engine test holds it to the hold exactly). The player then
-  followed it out as play33b does.
+## Stills of the stall's cases (Normal, upright and sideways, built page of fa36d52ec, the old drawer; each case STAGED)
+`stills/sideways/` and `stills/upright/`, 13 each, by `shoot33u.mjs` (here: play33b's player verbatim, each case staged, its log
+`logs/shoot-normal-*.txt` names each moment's phase, head and sign), at a phone's size, 2x. I looked at every one.
+- **The half-step at its heel** (`00`-`05`, set 12 px behind its hindmost foot in the look stop): the look stop; the STILL STEP (all four
+  feet down, head low, no sign, no foot in the air); its head coming up, the sign growing; the stop; the walk on, the foot by him lands a
+  stride on. trod 0.
+- **Behind the closing's nose** (`06`-`09`, set a stride behind its lead as it stood): it stands, head up, no sign; held 3.6 s; it sniffs
+  at 6.0 s (the hold); it walks on over him. trod 0. (The wall's break is not in this set: the window closed a step before it.)
+- **After the stamp, he stands** (`10`-`12`): it stands for him, its rump in view 255 px ahead; 3 s on; it walks on once it has stood the
+  hold (about 6 s by the shooter's clock; the engine test holds it to the hold exactly).
 
 ## Nothing else moved
 - `node tools/perf/drawcheck.mjs`, alone, on 2d61079d6: `played 48 of 48 asked (scenario x orientation)` `PASS (1073 s)`, 3-3 upright
   and sideways among them (`logs/drawcheck-final.txt` in the scratchpad).
-TODO_LOCK
+- The lock, once, last (`npx tsx tools/engine/lockall.ts --layouts 16`): recorded on the base's engine (a worktree at 0e44129d9: e7924ecf8
+  and the new test files only) `lock: wrote 3264 builds of 102 stages`; checked on 2d61079d6 (worktree at 13ebd260a):
+  `lock: 102/102 stages unchanged`, EXIT 0. No stage moved, 3-3 included: the change is the giant's runtime and its drawing only (the
+  build-time model, gaitTime.ts, steps the giant with no link, so the still and whole steps never fire there). Its "gen2 gained verdicts
+  and drops (not hashed)" line is the lock's standing note, not a change.
 
 ## Tests rewritten to the new truth (never loosened)
 - `gaitNose.test.ts` "the hold, step by step": it held "under its belly, behind its nose, the hold never counts ... and it waits for
@@ -143,8 +141,9 @@ TODO_LOCK
   stillness counts as the hold (`held` >= hold - 1 s after hold - 1 s still there), and a move there starts it again (`held` 0, no miss).
   More is checked, not less; the test's rest (ahead of its nose it comes on, the full hold, the sniff, the wall) is unchanged.
 - `gaitKeep.test.ts` "A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM": title says the new mechanism (it does not lift where he
-  could come under it; it never waits). The old checks stay strict (`moved` 250 at its path's end, no foot on him, no put-back) and
-  two are added: its step's clock never stands still while it walks (0 frames), and a foot of it comes down within 3 steps.
+  could come under it; it never waits). Still strict: it marks time at its path's end (`moved` 250, or 250 + a stride exactly when he
+  was set down on the print of the foot then in the air: a whole step, foot 1), no foot on him, no put-back. Added: its step's clock
+  never stands still while it walks (0 frames), a foot of it comes down within 3 steps, and every foot lands where its shadow showed.
 - `gaitBots.test.ts` noPrintGap test: its title named `GaitState.stay`; it now names `GaitState.still`. Same assertion (0 feet).
 
 ## Found, not mine
@@ -158,10 +157,10 @@ TODO_LOCK
   is seen; but `piece.landing()` reports a foot due for that one frame. My page shooter misread it once as "a foot up". Left as is.
 - **Dot's wall card** sits over the closing while he stands behind its nose, sideways (stills `06`-`09`): named in the brief as not
   this job.
-- **A whole step at a path's end it must keep** (a giant that sleeps there or hands its body on): only reachable when he is SET DOWN
-  under a raised marking-time foot; it moves the lead a stride past `far`, and a later stretch of that body would start a stride back
-  from it. No bot or test reaches it (the marking-time test: 0 whole steps); named, not built around.
-- `tools/engine/lockall.ts --layouts 16` takes about 40 minutes a record on this container.
+- **A whole step at a path's end it must keep** (a giant that sleeps there or hands its body on to a later stretch): reachable only when
+  he is SET DOWN under a raised marking-time foot (the marking-time test does it, foot 1: it lands a stride on, on its shadow, and marks
+  time there). Its lead is then a stride past `far`, so a later stretch of that body would start a stride back from where it lay. No
+  stage or bot reaches that; named, not built around.
 
 ## Learned
 - A giant that waits on him must be read as a player reads it: if it LOOKS stopped, a player who keeps Dot's rule stops too, and a wait
@@ -171,4 +170,7 @@ TODO_LOCK
   stand where the rule leaves him. Port the lead's own player into the suite (gaitCareful.ts) whenever the lead finds a stall.
 
 ## Hours and cost
-TODO_COST
+Start 2:29 PM, report at the time above: about 1 h 55 min (checkpoint 1 at 2:45 PM; the lead's added drawing jobs from 3:17 PM).
+`get_session`: `cost_usd` 36.25 at 4:16 PM (output 251k tokens, cache reads 133M). Most of the time went to proof, not code: the page runs and
+still shoots run in real time (about 3 minutes each; a few repeats when four browsers starved the shots), and the lock takes about
+11 minutes a record.
