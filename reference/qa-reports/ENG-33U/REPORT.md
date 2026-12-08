@@ -44,11 +44,36 @@ TODO_TESTS
 ## The never-stuck guard
 TODO_GUARD
 
-## On the page (built page of TODO_HEAD, tools/testlink/build.py; dist at `TODO_DIST`)
-TODO_PAGE
+## On the page (built page of TODO_HEAD, tools/testlink/build.py; dist at `/tmp/claude-0/s/198860133937/scratchpad/page/dist-fa36d52ec`)
+CHECKED (me): the lead's own `play33b.mjs`, unchanged, served from that dist, all four shapes. Logs: `logs/play33b-*.txt` here (and
+`/tmp/claude-0/s/198860133937/scratchpad/page/final-play33b-*.txt`). The container is temporary: to re-check, run
+`python3 tools/testlink/build.py` at fa36d52ec (the engine of this head) and `node play33b.mjs <setting> <view> <out> <dist>`.
+
+| shape | END line (play33b's own) |
+|---|---|
+| Normal sideways | done true, x 15055, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 183.9 s |
+| Normal upright | done true, x 15059, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 180.2 s |
+| Easy sideways | done true, x 15053, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 189.1 s |
+| Easy upright | done true, x 15051, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 185.1 s |
+
+The same four on the earlier build (29eba1b3d, before the NOSE_KEEP clock fix) were the same: all done, all zeros. NOT RUN: the bare
+bot's page run (I have no page driver for it; the bare bot is proven headless, 320/320 below).
 
 ## Stills (Normal, upright and sideways, on the built page; each case STAGED: he is set where the case puts him and stands)
-TODO_STILLS
+`stills/sideways/` and `stills/upright/`, 13 each, shot by `shoot33u.mjs` (here) on the same built page at a phone's size (390 x 844,
+844 x 390, 2x). It plays play33b's player verbatim and stages each case; its log names each moment's phase, head and sign
+(`logs/shoot-normal-*.txt`). I looked at every one.
+- **The half-step at its heel** (`00`-`05`; set 12 px behind its hindmost foot in the look stop, where the careful player stood on the
+  base): `00` the look stop, sign up; `01` the STILL STEP: all four feet down, head low, no sign (head 0.00, sign 0.00, no foot in the
+  air); `02` its head coming up through the still step, the sign growing (0.67 upright, 0.69 sideways); `03` the stop, sign whole;
+  `04` the walk on: the foot by him lifts (foot in the air) and `05` lands a stride on. No foot on him (trod 0).
+- **Behind the closing's nose** (`06`-`09`; as it stood at its mark he was set a stride behind its lead, under its chest): `06` it stands,
+  its head up, no sign (sign 0.00, held 1.1 s); `07` held 3.6 s; `08` it sniffs at 6.0 s (the hold); `09` it walks on over him (trod 0).
+  The wall's break itself is not in this set (the case's 16 s window closed a step before the stamp); the next case starts on the
+  broken wall.
+- **After the stamp, he stands** (`10`-`12`): `10` it stands for him (NOSE_KEEP; its hind legs and rump in view, 255 px ahead of him),
+  `11` 3 s on, `12` it walks on once it has stood the hold (about 6 s by the shooter's own clock: 6.1 s upright, 5.9 s sideways; the engine test holds it to the hold exactly). The player then
+  followed it out as play33b does.
 
 ## Nothing else moved
 TODO_LOCK
