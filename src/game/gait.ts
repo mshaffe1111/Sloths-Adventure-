@@ -501,9 +501,11 @@ function beginStop(set: GaitSet, s: GaitState, len: number, t: number): void {
   s.carried = null;
 }
 
-/** a foot lands: its place moves a stride on (none on a half-step, none once it marks time), and the beat is told */
+/** a foot lands: its place moves a stride on (none on a half-step, none once it marks time), and the beat is told. It never takes ground
+ *  back: a whole step taken past its path's end (GaitState.whole) stays taken, and it marks time there (capped back to `far`, its body
+ *  jumped a stride back and its next foot came down two strides from where its shadow showed, ENG-33U) */
 function footfall(def: GaitDef, s: GaitState, out: GaitEvent[], weight: number, stride: number, cap: number): void {
-  s.moved = Math.min(cap, s.moved + stride);
+  s.moved = Math.max(s.moved, Math.min(cap, s.moved + stride));
   s.step += 1;
   s.feet += 1;
   if (weight !== 0.5) s.foot += 1;

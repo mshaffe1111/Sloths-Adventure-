@@ -252,11 +252,14 @@ function markTime(stand: boolean, foot: number) {
   player.x = run.feet[foot];
   const feet0 = run.s.feet, under = { frames: 0 };
   // (ENG-33U: the longest it went, walking, with no footfall, and the frames its step's clock stood still while it walked)
-  let quiet = 0, quietMost = 0, frozen = 0, feetWas = run.s.feet, tWas = run.s.t, whole = 0;
+  let quiet = 0, quietMost = 0, frozen = 0, feetWas = run.s.feet, tWas = run.s.t, whole = 0, offShadow = 0;
   for (let f = 0; f < 30 * 14; f++) {
     // (the slow walker keeps the rule: he moves, 36 px a second, only while no sign shows over him)
     if (!stand) { const go = piece.hush(player.x).n === 0; player.vx = go ? 36 : 0; if (go) player.x += 1.2; }
+    // (where the foot in the air will come down, as its shadow shows it, the frame before it lands)
+    const L = piece.landing(run), at = L ? L.x : NaN, inAir = run.s.foot % 4;
     step();
+    if (run.s.feet !== feetWas && !Number.isNaN(at) && Math.abs(run.feet[inAir] - at) > 0.5) offShadow++;
     if (Math.abs(player.x - run.feet[run.s.foot % 4]) < 40) under.frames++;
     if (run.s.whole) whole++;
     quiet = run.s.phase === 'walk' && run.s.feet === feetWas ? quiet + 1 : 0;
@@ -265,14 +268,17 @@ function markTime(stand: boolean, foot: number) {
     feetWas = run.s.feet;
     tWas = run.s.t;
   }
-  return { end, trod: run.trod, knocks: piece.knocks.length, footfalls: run.s.feet - feet0, phase: run.s.phase, moved: run.s.moved, quietMost, frozen, whole };
+  return { end, trod: run.trod, knocks: piece.knocks.length, footfalls: run.s.feet - feet0, phase: run.s.phase, moved: run.s.moved, quietMost, frozen, whole, offShadow };
 }
 
 test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM (ENG-33R; ENG-33U): one that walks toward him marks time at its path\'s end; he stands still on the print of each of its four feet in turn: the foot by him does not lift (a still step: it would come down on its own print, and he is in its reach), the others go on marking time, its clock never stands still and a foot of it comes down within 3 steps; none lands on him; a child\'s slow walk through under it, moving only while no sign shows, is never put back', () => {
   for (let foot = 0; foot < 4; foot++) {
     const q = markTime(true, foot);
-    assert.equal(q.end, 2000 - 250, `foot ${foot}: it had reached its path's end`);
-    assert.deepEqual([q.moved, q.whole], [250, 0], `foot ${foot}: it marks time at its path's end (moved, whole steps)`);
+    assert.equal(q.end, 2000 - 250, `foot ${foot}: it had reached its path's end and marks time`);
+    // (set down on the print of the foot that was in the air, that foot takes a whole step a stride on, and it marks time there: it
+    //  never takes the ground back. Any other foot: it marks time where it is)
+    assert.equal(q.moved, q.whole > 0 ? 250 + DEF.stride : 250, `foot ${foot}: where it marks time (moved ${q.moved}, ${q.whole} frames of a whole step)`);
+    assert.equal(q.offShadow, 0, `foot ${foot}: feet that came down anywhere but where their shadow showed`);
     assert.deepEqual([q.trod, q.knocks], [0, 0], `foot ${foot}: standing still on its print: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
     // (ENG-33U: ENG-33R kept that foot and held the step's clock while he stood there: it waited for him for good)
     assert.equal(q.frozen, 0, `foot ${foot}: frames its step's clock stood still while it walked`);
@@ -302,12 +308,16 @@ function halfStep(at: 'heel' | 'far' | 'set under') {
   const i = run.s.foot % 4, print = run.feet[i];
   player.x = at === 'heel' ? print - def.dir * 10 : rearmost(run) - def.dir * 400;
   const feet0 = run.s.feet, beat0 = run.s.beat;
-  let stillFrames = 0, inAir = 0, frozen = 0, tWas = NaN, convertedLeft = NaN, headTop = 0;
+  let stillFrames = 0, inAir = 0, frozen = 0, tWas = NaN, convertedLeft = NaN, headTop = 0, offShadow = 0, feetWas = run.s.feet;
   const seen: string[] = [];
   for (let f = 0; f < 30 * 8; f++) {
     // (set under it: once the foot has lifted, far from him, he is set down on its print: a put-back's or a respawn's place)
     if (at === 'set under' && run.s.phase === 'walk' && run.s.beat === beat0 + 1 && run.s.t > 0.3 && !run.s.whole && Number.isNaN(convertedLeft)) player.x = print - def.dir * 10;
+    // (where the foot in the air will come down, as its shadow shows it, the frame before it lands)
+    const L = piece.landing(run), land = L ? L.x : NaN, air = run.s.foot % 4;
     step();
+    if (run.s.feet !== feetWas && !Number.isNaN(land) && Math.abs(run.feet[air] - land) > 0.5) offShadow++;
+    feetWas = run.s.feet;
     if (run.s.phase === 'walk' && run.s.beat === beat0 + 1) {
       if (run.s.still) stillFrames++;
       if (piece.landing(run)) inAir++;
@@ -318,7 +328,7 @@ function halfStep(at: 'heel' | 'far' | 'set under') {
     tWas = run.s.t;
     if (!seen.length || seen[seen.length - 1] !== run.s.phase) seen.push(run.s.phase);
   }
-  return { run, piece, print, foot: i, stillFrames, inAir, frozen, headTop, seen, footfalls: run.s.feet - feet0, convertedLeft, trod: run.trod, knocks: piece.knocks.length };
+  return { run, piece, print, foot: i, stillFrames, inAir, frozen, headTop, seen, footfalls: run.s.feet - feet0, convertedLeft, trod: run.trod, knocks: piece.knocks.length, offShadow };
 }
 
 test('A STILL STEP AT THE HALF-STEP (ENG-33U): he stands at the heel of the foot its half-step is due on: that foot does not lift (no foot in the air, no shadow), the step passes on its own clock with its head coming up for the stop, the stop comes on time, and the walk on after it lifts that same foot and lands it a stride on, clear of him. Far from him the half-step lifts as it always did. Nothing lands on him', () => {
@@ -342,5 +352,5 @@ test('SET DOWN UNDER A FOOT THAT GAINS NO GROUND (ENG-33U): its half-step\'s foo
   assert.ok(q.convertedLeft >= SET.shadow - 1e-9, `the new print's shadow had its full lead (${q.convertedLeft.toFixed(2)} s, shadow ${SET.shadow} s)`);
   assert.equal(q.frozen, 0, 'its step\'s clock never stood still');
   assert.ok(Math.abs(q.run.feet[q.foot] - q.print) >= 3 * DEF.stride, `that foot came down a stride on (${q.print} to ${q.run.feet[q.foot]})`);
-  assert.deepEqual([q.trod, q.knocks], [0, 0], 'feet on him, put back');
+  assert.deepEqual([q.trod, q.knocks, q.offShadow], [0, 0, 0], 'feet on him, put back, feet that came down anywhere but where their shadow showed');
 });
