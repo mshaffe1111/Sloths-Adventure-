@@ -23,12 +23,12 @@ test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle 
   assert.deepEqual(stageSheets(lvl('4-3'), on).slice(0, 4), ['kit:1', 'kit:4', 'w4-props', 'w4-falls']);
 });
 
-test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) no creature sheet: its giant, frogs and threads are drawn in code', () => {
+test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and no creature sheet: its frogs and threads are drawn in code', () => {
   for (let m = 1; m <= 9; m++) {
     const s = stageSheets(lvl(`3-${m}`), on);
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
@@ -100,7 +100,8 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           if (l.worldIndex === 1 && !l.secret && (st.kit?.rooms.length || (st as { proto?: { kitDecor?: unknown[] } }).proto?.kitDecor?.length)) w1Rooms.add(l.id);
           // (and World 2's new sheet where its dressing lays a piece from it: riverArt.ts drawW2Decor `nw`, w2NewArt.ts; 2-3's post, BUILD-23b)
           const w2New = ((st as { proto?: { decor?: Array<{ nw?: string }> } }).proto?.decor ?? []).some((q) => !!q.nw);
-          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : [])];
+          // (and a walking giant: its painted pictures, giantArt.ts, ENG-33T)
+          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : [])];
           for (const k of keys) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k}`);
           // the painted hazards (zoneArt.ts, w4Play.ts): spore mushrooms on World 3's sheet, web bridges on World 5's and web patches on Dot's, 4-3's pool log on the kit, World 4's falls on its sheet
           const hazards = new Set<string>();

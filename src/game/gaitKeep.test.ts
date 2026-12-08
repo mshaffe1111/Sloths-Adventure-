@@ -236,3 +236,38 @@ test('THE RULE SAID AGAIN on the toy row, PLAYED in the real engine (the walker 
 function withLine(l: DirectLayout, line: string): DirectLayout {
   return { ...l, beats: l.beats.map((b) => ({ ...b, giants: b.giants?.map((g) => (g.x === WALK.x ? { ...g, remind: line } : g)) })) };
 }
+
+/**
+ * A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (ENG-33R, the bare new player's second dead end: a slow child under 3-3's body 2,
+ * which had reached its path's end and marked time over him, walked into that foot coming down in place 8 times on one print and the
+ * harness took him on). On the piece with a host the test holds: one that walks toward him reaches its path's end and marks time; he
+ * stands still on the print of each of its feet in turn, then a child's slow walk takes him through under it. RED on the base (115ed27b1).
+ */
+function markTime(stand: boolean, foot: number) {
+  const def: GaitDef = { ...DEF, dir: -1, x: 2000, far: 250, from: 400, to: 3000 };
+  const { piece, player, step, run } = rig(def, 1200, { x: 1000, w: 2000 });
+  // (it walks its 5 strides toward him and stops; he waits well short of it)
+  step(Math.round((5 * SET.stepS + 2.5) / DT));
+  const end = gaitX(run.def, run.s);
+  player.x = run.feet[foot];
+  const feet0 = run.s.feet, under = { frames: 0 };
+  for (let f = 0; f < 30 * 14; f++) {
+    // (the slow walker keeps the rule: he moves, 36 px a second, only while no sign shows over him)
+    if (!stand) { const go = piece.hush(player.x).n === 0; player.vx = go ? 36 : 0; if (go) player.x += 1.2; }
+    step();
+    if (Math.abs(player.x - run.feet[run.s.foot % 4]) < 40) under.frames++;
+  }
+  return { end, trod: run.trod, knocks: piece.knocks.length, footfalls: run.s.feet - feet0, phase: run.s.phase, moved: run.s.moved };
+}
+
+test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: one that walks toward him marks time at its path\'s end; he stands still on the print of each of its four feet in turn: that foot is kept down (or up) while he is in its reach, never lands on him, and the others go on; a child\'s slow walk through under it, moving only while no sign shows, is never put back', () => {
+  for (let foot = 0; foot < 4; foot++) {
+    const q = markTime(true, foot);
+    assert.equal(q.moved, 250, `foot ${foot}: it had reached its path's end and marks time`);
+    assert.deepEqual([q.trod, q.knocks], [0, 0], `foot ${foot}: standing still on its print: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
+  }
+  for (let foot = 0; foot < 4; foot++) {
+    const q = markTime(false, foot);
+    assert.deepEqual([q.trod, q.knocks], [0, 0], `slow walk from foot ${foot}'s print, moving only while no sign shows: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
+  }
+});

@@ -12,7 +12,7 @@ import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BEAT_33, CLOSE, STRIDE as STRIDE_PX, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
 import { EASY as TOY_EASY, NORMAL as TOY_NORMAL } from './direct/gaitHarness.ts';
-import { atNose, gaitX, noseMark, tallOf, type GaitDef, type GaitState } from './gait.ts';
+import { aheadOf, atNose, gaitX, noseMark, tallOf, wallLead, type GaitDef, type GaitState } from './gait.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay, type Pad } from './realPlay.ts';
@@ -141,8 +141,11 @@ test("one creature: four stretches on one beat in three bodies (one per way), ea
     assert.deepEqual(G.map((g) => !!g.sleeps), [true, false, false, false], `${s}: it sleeps at the breather only`);
     assert.deepEqual(G.map((g) => [!!g.fromDark, !!g.intoDark]), [[false, false], [false, true], [true, true], [true, true]], `${s}: out of the dark, into the dark`);
     assert.equal(G[3].closing?.nose, true, `${s}: the closing is nose to nose`);
-    assert.equal(noseMark(G[3]), CLOSE.mark, `${s}: the mark he waits at`);
-    assert.ok(CLOSE.from < CLOSE.mark && CLOSE.mark < G[3].to && (CLOSE.far / STRIDE_PX) % 2 === 1 && CLOSE.steps >= 12, `${s}: the mark on his stretch, an odd stand, 12+ steps over him`);
+    // (ENG-33R: it walks no script and has no fixed place: it comes to him anywhere from `from` to the wall, whose stamp lands at the
+    //  wall; 12 strides from where its old fixed mark was, so one who waits there has the whole walk over him)
+    assert.deepEqual([G[3].normal.beats.length, G[3].easy.beats.length], [0, 0], `${s}: the closing walks no script, it comes to him`);
+    assert.equal(wallLead(G[3]), CLOSE.wallX, `${s}: its stamp lands at the wall`);
+    assert.ok(CLOSE.from < CLOSE.mark && noseMark(G[3]) === CLOSE.mark && CLOSE.steps >= 12, `${s}: from the old fixed mark (${CLOSE.mark}), 12+ steps over him to the wall`);
     // (PIECES.md 1e rule 1, ENG-33L: body 1 goes about 2 s after its path's end; body 2's stretch starts past that end)
     assert.ok(G[2].from > G[1].x + G[1].far, `${s}: body 2 starts at ${G[2].from}, before body 1's path's end ${G[1].x + G[1].far}`);
     assert.ok(G[1].from <= G[0].x + G[0].far - 700, `${s}: he comes up behind its sleeping rump (~700 px short of where it lies, ENG-33D 1b) to wake it`);
@@ -185,7 +188,8 @@ function play(who: FirstTimer, portrait = false) {
     f++;
     // (the wait at the mark: his first frame on it to its stand, its head over him; and the reveal: in the frame Dot's line is said,
     //  the closing's body is drawn and inside the view, walking away ahead of him)
-    if (under.arrive < 0 && atNose(c.def, sim.p)) under.arrive = f;
+    // (ENG-33R: it comes to him wherever he waits; his wait runs from the frame it sets off for him)
+    if (under.arrive < 0 && c.s.phase === 'walk') under.arrive = f;
     if (under.stand < 0 && c.s.phase === 'stand') under.stand = f;
     if (under.saidAt < 0 && sim.said.some((q) => q.text === LINES_33.sloth)) under.saidAt = f;
     if (under.saidAt >= 0 && f - under.saidAt <= frames(21) && !under.inView) {
@@ -198,7 +202,7 @@ function play(who: FirstTimer, portrait = false) {
     }
     if (under.sniffed) return;
     if (c.s.phase === 'sniff') { under.sniffed = true; under.held = under.run / 30; return; }
-    if (c.s.phase === 'stand' && atNose(c.def, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(sim.p.x - CLOSE.mark)); } else under.run = 0;
+    if (c.s.phase === 'stand' && atNose(c.def, c.s, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(aheadOf(c.def, c.s, sim.p.x))); } else under.run = 0;
   } });
   const runs = piece!.runs;
   const sum = (f: (s: GaitState, trod: number) => number) => runs.reduce((n, x) => n + f(x.s, x.trod), 0);
@@ -220,8 +224,8 @@ test('played: every bot steps when it steps through all four stretches, upright 
     assert.equal(p.inView, '', `${name}: a checkpoint pop while a reveal card is up: ${p.inView}`);
     assert.equal(p.revealSeen, 'in view', `${name}: when Dot said "${LINES_33.sloth}" the giant was ${p.revealSeen}`);
     const wait = (p.stand - p.arrive) / 30;
-    assert.ok(p.arrive > 0 && wait <= WAIT_MAX[portrait ? 'upright' : 'sideways'][who.setting === 'easy' ? 'easy' : 'normal'], `${name}: he waited ${wait.toFixed(1)} s on the mark before it stood over him`);
-    if (process.env.HOLD_SAY) console.log(`${name}: waited ${wait.toFixed(1)} s on the mark; under its head ${p.held.toFixed(2)} s, ${p.off.toFixed(1)} px from the mark; reveal ${p.revealSeen}; ${p.r.time} s`);
+    assert.ok(p.arrive > 0 && wait <= WAIT_MAX[portrait ? 'upright' : 'sideways'][who.setting === 'easy' ? 'easy' : 'normal'], `${name}: he waited ${wait.toFixed(1)} s from its setting off for him to its standing over him`);
+    if (process.env.HOLD_SAY) console.log(`${name}: waited ${wait.toFixed(1)} s for it to come to him; under its head ${p.held.toFixed(2)} s, ${p.off.toFixed(1)} px from its mark; reveal ${p.revealSeen}; ${p.r.time} s`);
   }
 });
 
@@ -252,7 +256,7 @@ test("can 3-3 be finished without its idea? NO: with the listening skill taken o
   }
 });
 
-test("without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back, and one who runs on past the closing's mark never has the wall broken, both settings, both shapes", () => {
+test("without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes", () => {
   for (const setting of SETTINGS) for (const [shape, size] of Object.entries(SHAPES)) {
     setDifficulty(setting);
     try {
@@ -264,10 +268,22 @@ test("without its idea, from body 2 on (the bodies before it gone, as when he ha
       for (let f = 0; f < 900; f++) sim.frame({ right: true });
       if (process.env.HOLD_SAY) console.log(`${setting} ${shape} running under its belly: misses ${runs[2].s.misses} spared ${runs[2].s.sparedN} stamps ${runs[2].s.stamps} feet ${runs[2].trod}`);
       assert.ok(runs[2].s.stamps >= 1, `${setting} ${shape}: under its belly, running on: stamps ${runs[2].s.stamps}`);
-      runs[2].s.phase = 'gone';
-      sim.stand(CLOSE.from + 50, 770);
-      for (let f = 0; f < 1800; f++) sim.frame({ right: true });
-      assert.ok(!runs[3].s.broke && sim.p.x < CLOSE.wallX, `${setting} ${shape}: running on past the mark, the wall ${runs[3].s.broke ? 'broke' : 'stands'}, he is at x ${Math.round(sim.p.x)}`);
+      // (a fresh run for the closing: the bodies before it gone, as when he has come through them)
+      const sim2 = new RealPlay('3-3', 1, cfg('3-3'));
+      realView(sim2, size);
+      const runs2 = (sim2.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs;
+      for (const r of runs2.slice(0, 3)) r.s.phase = 'gone';
+      sim2.stand(CLOSE.from + 50, 770);
+      // (he runs on to the wall's face and stands there, his thumb off, until the wall is broken; then on)
+      let atWall = -1, standAt = -1, x = 0, off = NaN;
+      for (let f = 0; f < 1800 && sim2.p.x < CLOSE.wallX + 400; f++) {
+        if (atWall < 0 && sim2.p.x > CLOSE.wallX - 60 && Math.abs(sim2.p.vx) < 1) { atWall = f; x = sim2.p.x; }
+        if (standAt < 0 && runs2[3].s.phase === 'stand') { standAt = f; off = aheadOf(runs2[3].def, runs2[3].s, sim2.p.x); }
+        sim2.frame({ right: atWall < 0 || runs2[3].s.broke });
+      }
+      if (process.env.HOLD_SAY) console.log(`${setting} ${shape} at the wall: from x ${Math.round(x)} it stood over him ${((standAt - atWall) / 30).toFixed(1)} s after he got there`);
+      assert.ok(atWall >= 0 && standAt > atWall && Math.abs(off) <= 45.5, `${setting} ${shape}: at the wall (x ${Math.round(x)}) it came and stood its head over him (${off.toFixed(1)} px off its mark)`);
+      assert.deepEqual([runs2[3].s.broke, runs2[3].trod, runs2[3].s.misses, sim2.p.x > CLOSE.wallX + CLOSE.wallW], [true, 0, 0, true], `${setting} ${shape}: the wall broken, feet on him, misses, he walked out`);
     } finally { setDifficulty('normal'); }
   }
 });
@@ -368,7 +384,8 @@ test("flown: the closing nose to nose, both settings: he waits at the mark; it c
           if (run.s.phase === 'stand' && standAt < 0) standAt = f;
           const pad: Pad = { right: twitch && standAt >= 0 && f >= standAt + frames(hold - 1) && f < standAt + frames(hold - 1) + 2 };
           sim.frame(pad);
-          if (sniffAt < 0 && !atNose(run.def, sim.p)) atMark = false;
+          // (from its stand to its sniff he is at its mark, under its nose: it came to him, ENG-33R)
+          if (sniffAt < 0 && run.s.phase === 'stand' && !atNose(run.def, run.s, sim.p)) atMark = false;
           if (run.s.phase === 'sniff' && sniffAt < 0) sniffAt = f;
           if (run.s.broke && brokeAt < 0) brokeAt = f;
         }

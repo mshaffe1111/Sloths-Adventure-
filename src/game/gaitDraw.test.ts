@@ -7,7 +7,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GaitPiece, rearmost } from './pieces/gaitPiece.ts';
-import { FEET, footStart, gaitLook, hindOf, seatFaults } from './gaitDraw.ts';
+import { FEET, drawGait, drawMark, drawPrint, drawWall, footStart, gaitLook, hindOf, seatFaults } from './gaitDraw.ts';
+import { paintGiantInTests, paintRecorder } from './gaitPaintRecorder.ts';
+import { GIANT_BODY, GIANT_LEGS, GIANT_LIE, PRINT_ART, RING_ART, WALL_ART } from './giantArtData.ts';
 import { footBeat } from './footBeat.ts';
 import { HERO_DRAWN, TALL_UNSET, tallOf, type GaitDef, type GaitSet } from './gait.ts';
 import { HERO_SPRITE_SCALE, HERO_UNITS } from './heroSprite.ts';
@@ -186,4 +188,78 @@ test('seatFaults, one body: a frog line may sit on any print the body has marked
   assert.deepEqual(seatFaults([a, b], [line]), [], 'the floor behind its second stretch is floor its first stretch marked');
   assert.ok(seatFaults([a, { ...b, after: undefined }], [line]).some((m) => /floor no foot of a giant on its beat "giant" has marked/.test(m)), 'two bodies: refused, as before');
   assert.ok(seatFaults([a, b], [{ ...line, prints: prints.map((p) => ({ x: p.x + b.stride, y: p.y })) }]).some((m) => /not a print of a giant/.test(m)), 'between two prints: refused');
+});
+
+// ---- THE PAINTED GIANT (ENG-33T): what the drawer paints is its pictures, measured where they land (gaitPaintRecorder.ts) ----
+paintGiantInTests();
+/** 3-3's giant: its stride, and five of him tall (gait.ts TALL_UNSET) */
+const DEF33: GaitDef = { ...DEF, stride: 84, tall: undefined, far: 6000, to: 12000 };
+const LEG_URL = new Map(GIANT_LEGS.map((g, i) => [g.url, i] as const));
+const BODY_URL = new Set<string>([...Object.values(GIANT_BODY.frames).map((f) => f.url), GIANT_LIE.url]);
+
+test('RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp\'s dust and a spared miss\'s rumble lines (code-drawn touches); every planted sole stands on its print', () => {
+  for (const dir of [1, -1] as const) {
+    const def: GaitDef = { ...DEF33, dir, x: dir > 0 ? 2000 : 10000, from: dir > 0 ? 400 : 11600, to: dir > 0 ? 11600 : 400 };
+    const { step, run, player } = rig(def, dir > 0 ? 900 : 11000);
+    const rec = paintRecorder();
+    let frames = 0, planted = 0, worst = 0, worstFar = 0, legs = 0;
+    for (let f = 0; f < 30 * 40; f++) {
+      // (his thumb down in every second stop: the tell, the stamp and its dust)
+      player.vx = run.s.phase === 'stop' && run.s.beat % 2 === 1 ? 200 : 0;
+      const L = step();
+      rec.clear();
+      drawGait(rec.ctx, 'world', run, L.at, player.x);
+      assert.equal(rec.R.paths, 0, `dir ${dir} frame ${f} (${run.s.phase}): the body's layer painted ${rec.R.paths} paths`);
+      assert.ok(rec.R.pics.some((q) => BODY_URL.has(q.url)), `dir ${dir} frame ${f}: its painted body was drawn`);
+      const pics = [...rec.R.pics];
+      rec.clear();
+      drawGait(rec.ctx, 'front', run, L.at, player.x);
+      const touch = (L.dust >= 0 && L.dust < 0.7) || (L.rumble >= 0 && L.rumble < 0.7);
+      if (!touch) assert.equal(rec.R.paths, 0, `dir ${dir} frame ${f} (${run.s.phase}): the front layer painted ${rec.R.paths} paths with no dust or rumble`);
+      frames++;
+      if (L.down > 0) continue;
+      for (const q of [...pics, ...rec.R.pics]) {
+        const i = LEG_URL.get(q.url);
+        if (i === undefined) continue;
+        legs++;
+        if (L.lift[i] > 0) continue;
+        const g = GIANT_LEGS[i], sole = q.at(g.foot[0], g.foot[1]), off = Math.max(Math.abs(sole.x - L.feet[i]), Math.abs(sole.y - def.y));
+        planted++;
+        if (process.env.SOLE_SAY && off > 2) console.log('SOLE', dir, g.name, run.s.phase, run.s.foot % 4, (sole.x - L.feet[i]).toFixed(1), (sole.y - def.y).toFixed(1));
+        if (g.far && i % 2) worstFar = Math.max(worstFar, off); else worst = Math.max(worst, off);
+      }
+    }
+    assert.ok(frames === 30 * 40 && legs > 30 * 40 * 3, `dir ${dir}: ${frames} frames, ${legs} legs painted`);
+    assert.ok(planted > 30 * 40 * 2 && worst <= 3 && worstFar <= 8, `dir ${dir}: ${planted} planted soles, the furthest ${worst.toFixed(1)} px off its print (3 or less), a far hind one ${worstFar.toFixed(1)} (8 or less: behind the body)`);
+  }
+});
+
+test('RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall\'s painted face stands exactly on the face he walks up to, its top under the roof, its foot on the floor; the broken heap at its scale on the floor', () => {
+  const rec = paintRecorder();
+  for (const held of [false, true]) {
+    rec.clear();
+    drawPrint(rec.ctx, 500, 400, 89, 1, held);
+    assert.deepEqual([rec.R.pics.map((q) => q.url), rec.R.paths > 0], [[PRINT_ART.url], held], `a print, held ${held}`);
+    assert.ok(Math.abs(rec.R.pics[0].y1 - 404) < 0.5 && Math.abs((rec.R.pics[0].x0 + rec.R.pics[0].x1) / 2 - 500) < 0.5, 'laid flat at its print, a little into the floor');
+    rec.clear();
+    drawMark(rec.ctx, 500, 400, 45, held);
+    assert.deepEqual([rec.R.pics.map((q) => q.url), rec.R.paths > 0], [[RING_ART.url], held], `the ring, lit ${held}`);
+  }
+  for (const dir of [1, -1] as const) {
+    const wall = { x: 1000, y: 350, w: 56, h: 420 }, face = dir > 0 ? wall.x : wall.x + wall.w;
+    rec.clear();
+    drawWall(rec.ctx, wall, dir, false);
+    assert.ok(rec.R.pics.length >= 3 && rec.R.pics.every((q) => q.url === WALL_ART.whole.url) && rec.R.paths === 0, `dir ${dir}: the whole wall is its picture (${rec.R.pics.length} pieces of it)`);
+    // (its column's painted face, on every band drawn: where he stops)
+    for (const q of rec.R.pics) {
+      const at = q.at(WALL_ART.whole.face, 100);
+      if (at.y >= wall.y && at.y <= wall.y + wall.h - 40) assert.ok(Math.abs(at.x - face) < 0.5, `dir ${dir}: its face at ${at.x.toFixed(1)}, the wall piece's at ${face}`);
+    }
+    assert.ok(Math.abs(rec.R.y0 - wall.y) < 0.5 && Math.abs(rec.R.y1 - (wall.y + wall.h)) < 0.5, `dir ${dir}: from ${rec.R.y0.toFixed(1)} to ${rec.R.y1.toFixed(1)}, the wall piece ${wall.y} to ${wall.y + wall.h}`);
+    const mid = rec.R.pics[rec.R.pics.length - 1].at(WALL_ART.whole.column.mid, 300).x;
+    rec.clear();
+    drawWall(rec.ctx, wall, dir, true);
+    assert.ok(rec.R.pics.length === 1 && rec.R.pics[0].url === WALL_ART.broken.url && rec.R.paths === 0, `dir ${dir}: broken, the heap`);
+    assert.ok(Math.abs(rec.R.y1 - (wall.y + wall.h)) < 0.5 && Math.abs(rec.R.pics[0].at(WALL_ART.broken.column.mid, 300).x - mid) < 0.5, `dir ${dir}: the heap on the floor, its middle on the whole column's`);
+  }
 });

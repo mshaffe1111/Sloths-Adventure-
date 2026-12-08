@@ -26,12 +26,18 @@
  * is taken at the end of the story), it lowers its head and sniffs, walks off, and its last footfall is a stamp that breaks the wall
  * piece it is pointed at; it walks on out and is gone.
  *
- * NOSE TO NOSE (GaitClosing.nose): the closing where it comes from BEHIND him. He waits AHEAD of it at THE MARK (noseMark: one stride
- * past where its lead stands, midway between two of its prints, where no foot ever comes down); it walks in and stands with a front
- * foot a stride short of him and its head over him. The hold counts only while he is still AT the mark, and once he has been still
- * there for the grace it LISTENS: a move is a miss as in any stop (the stretch's first spared; then the tell, the stamp in place and
- * back to the last firm print). Held, it lowers its nose to him, then walks on OVER him, every foot on its own line of prints, and
- * its last stamp breaks the wall beyond. A falling foot counts in this closing as on any stretch (the piece: its shadow first).
+ * NOSE TO NOSE (GaitClosing.nose): the closing where it comes from BEHIND him, and IT COMES TO HIM (ENG-33R; Matt, 12-07, stuck
+ * against the wall: a new player knows no place to wait). It walks no script: from where it sets off it walks on toward him, and
+ * wherever he is, from its `from` to the wall's face, it stands with a front foot a stride short of him and its head over him (its
+ * MARK, markOf: one stride past its lead, midway between the front foot down and the next place a front foot lands; its last one or two
+ * steps are cut to fit him, comeOn). The sign shows as its head comes up over him. The hold counts only while he is still AT its mark,
+ * and once he has been still there for the grace it LISTENS: a move is a miss as in any stop (the stretch's first spared; then the
+ * tell, the stamp in place and back to the last firm print). If he goes on ahead of its nose it comes on to him again, its head up;
+ * behind its nose (it does not walk back) nothing counts and no sign shows until he comes forward under it. Held, it lowers its nose
+ * to him, then walks on OVER him, every foot on the one line of prints its stand set (none comes down within its reach of him), and
+ * the front foot that comes down within a stride of its wall is its stamp: as near the wall's face as leaves him clear (offPace), so
+ * by the wall it may stamp with him under its belly. A falling foot counts as on any stretch only as it comes to him (the piece:
+ * its shadow first); from its sniff on its feet tread no one: he walks as it walks on over him and out (the lead's ruling, ENG-33R).
  *
  * THE REST (GaitDef.sleeps): a stretch that ends in sleep. When he is past it, it walks on to its path's end with no more stops (it
  * hears nothing now), settles down over GAIT_REST.lie s and sleeps there: scenery he may pass, it does nothing to him. Unset, a giant
@@ -137,7 +143,8 @@ export interface GaitPrint { x: number; y: number }
 export interface GaitClosing {
   /** s its head is down, sniffing, after his hold */
   sniff: number;
-  /** footfalls from where it stands to the wall: the last one is the stamp that breaks it */
+  /** footfalls from where it stands at its path's end to the wall: the last one is the stamp that breaks it. NOSE TO NOSE: with its
+   *  `x` and `far` it only says where the wall's stamp lands (wallLead); the footfalls are as many as its stand over him leaves */
   steps: number;
   /** the wall piece its last stamp breaks: that platform's id */
   wall: number;
@@ -251,6 +258,20 @@ export interface GaitState {
    *  him (`kept`, above) `t` counts the s it has stood */
   lifts?: boolean;
   unkept?: boolean;
+  /** NOSE TO NOSE, IT COMES TO HIM (comeOn, offPace): the stride of the step in the air (px; its last steps to him and its stamp at the
+   *  wall may be shorter or longer than a stride), the footfalls it means to take to stand over him (0: none planned), whether it has
+   *  stood for him (from then its head stays up as it comes on to him), and the footfall of its walk off that is its stamp at the wall
+   *  (every closing: unset until it is known) */
+  pace?: number;
+  come?: number;
+  over?: boolean;
+  wallAt?: number;
+  /** NOSE TO NOSE: s it has been in his view coming to him (its head lifts over the announce as it comes into view: comeUp); in its
+   *  walk off before its stamp, how far its head has come up for him gone on ahead of its nose, in s (up and down over the announce) */
+  eye?: number;
+  /** its foot that gains no ground is kept where it is this step, down or up, because he is under it (GaitLink.under): its step's
+   *  clock waits for him */
+  stay?: boolean;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -284,7 +305,9 @@ export type GaitEvent =
   /** its script is over (he is past its stretch); it begins to lie down; the body it takes over begins to get up */
   | { kind: 'end' }
   | { kind: 'lie' }
-  | { kind: 'wake' };
+  | { kind: 'wake' }
+  /** NOSE TO NOSE, unseen: it has kept up with him, `by` px further on along its way, every foot with it (comeOn) */
+  | { kind: 'catch'; by: number };
 
 /** what a stretch is told of the stretches its body shares (ONE BODY; the piece makes one a giant, once): the state of the stretch
  *  before it, and whether another follows it */
@@ -303,6 +326,12 @@ export interface GaitLink {
   /** NOSE TO NOSE (the piece says it each step, for that closing alone): how far behind its hindmost foot his middle will be once
    *  the step it is about to take is down (px, the way it walks; under 0: he is ahead of that foot) */
   behind?: number;
+  /** NOSE TO NOSE (the piece, each step, that closing alone): how far on it could stand and the whole of its drawn box still be out
+   *  of the view behind him (px, the way it walks; under 0: some of it is in the view, or it is ahead) */
+  ahead?: number;
+  /** A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (the piece says it each step, every giant): the foot due to move this step
+   *  comes down on its own print (it marks time, or a half-step) and he is within its reach of that print, on its floor */
+  under?: boolean;
 }
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
@@ -328,9 +357,10 @@ export const gaitX = (def: GaitDef, s: GaitState): number => def.x + def.dir * s
 /** the stride the foot in the air is taking (px): none on a half-step and once it marks time (it comes down on its own print),
  *  0 when no foot is in the air */
 export function strideNow(def: GaitDef, set: GaitSet, s: GaitState): number {
-  if (s.phase === 'off') return def.stride;
+  if (s.phase === 'off') return s.pace ?? def.stride;
   if (s.phase === 'home') return def.intoDark ? def.stride : Math.min(def.stride, Math.max(0, def.far - s.moved));
   if (s.phase !== 'walk') return 0;
+  if (def.closing?.nose) return s.pace ?? def.stride;
   if (walkingIn(s)) return def.stride;
   const b = set.beats.length ? set.beats[s.beat % set.beats.length] : undefined;
   return b?.half ? 0 : Math.min(def.stride, Math.max(0, def.far - s.moved));
@@ -351,11 +381,11 @@ export const darkStrides = (def: Pick<GaitDef, 'normal' | 'easy'>): number => Ma
  * how far the dark has closed over it (0: whole .. 1: gone): for one that goes INTO THE DARK, from its path's end as it walks on
  * past its stretch, or from a closing's `out`th footfall as it walks off; DARK_S from start to end. 0 for every other giant
  */
-export function darkOf(def: GaitDef, set: GaitSet, s: Pick<GaitState, 'phase' | 't' | 'moved' | 'step'>): number {
+export function darkOf(def: GaitDef, set: GaitSet, s: Pick<GaitState, 'phase' | 't' | 'moved' | 'step' | 'wallAt'>): number {
   if (!def.intoDark) return 0;
   if (s.phase === 'gone') return 1;
   const on = s.phase === 'home' ? ((s.moved - def.far) / def.stride) * set.stepS + s.t
-    : s.phase === 'off' && def.closing ? (s.step - def.closing.steps - def.closing.out) * set.stepS + s.t : 0;
+    : s.phase === 'off' && def.closing && s.wallAt !== undefined ? (s.step - s.wallAt - def.closing.out) * set.stepS + s.t : 0;
   return Math.min(1, Math.max(0, on / DARK_S));
 }
 /**
@@ -365,7 +395,8 @@ export function darkOf(def: GaitDef, set: GaitSet, s: Pick<GaitState, 'phase' | 
 export function walkOffEnd(def: GaitDef): number | undefined {
   if (!def.closing && !def.intoDark) return undefined;
   const n = (def.closing ? def.closing.steps + def.closing.out : 0) + (def.intoDark ? darkStrides(def) : 0);
-  return def.x + def.dir * (def.far + n * def.stride);
+  // (NOSE TO NOSE: its stamp's foot comes down within a stride and a half past the wall's place, offPace)
+  return def.x + def.dir * (def.far + n * def.stride + (def.closing?.nose ? 1.5 * def.stride : 0));
 }
 
 /** is it walking (a foot in the air)? */
@@ -429,7 +460,8 @@ export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 's
 /** how far its head has lifted for the stop that is coming or on (0 low .. 1 up): the announce, for the drawer and an honest bot */
 export function headUp(set: GaitSet, s: GaitState): number {
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'stand') return 1;
-  if (s.phase !== 'walk' || walkingIn(s) || s.kept) return 0;
+  // (waiting for him with a foot that gains no ground, GaitState.stay: it is not about to stop; he is to move on from under it)
+  if (s.phase !== 'walk' || walkingIn(s) || s.kept || s.stay) return 0;
   const b = beatOfGait(set, s);
   if (!b || !(b.stop > 0)) return 0;
   // (s until this walk's last foot lands)
@@ -504,6 +536,7 @@ function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEven
 }
 
 function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[], link?: GaitLink): void {
+  s.stay = false;
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'asleep') return;
   // (INTO THE DARK, a closing's walk off: gone when the dark has closed over it)
   if (s.phase === 'off' && def.intoDark && darkOf(def, set, s) >= 1) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); return; }
@@ -527,7 +560,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       s.phase = 'rise';
       s.t = prev.phase === 'settle' ? GAIT_REST.rise * (1 - Math.min(1, prev.t / GAIT_REST.lie)) : 0;
       out.push({ kind: 'wake' });
-    } else if (set.beats.length) { s.phase = 'walk'; s.t = 0; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+    } else if (set.beats.length || def.closing?.nose) { s.phase = 'walk'; s.t = 0; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
   }
   // (the firm prints he has passed, standing: each is where a stamp puts him back, and a respawn point. A print is never won inside a
   //  stop: one passed there counts only once the giant walks again, so a stamp always puts him back where he stood when the stop began
@@ -559,10 +592,12 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
     case 'rise':
       if (s.t >= GAIT_REST.rise - EPS) {
         const over = s.t - GAIT_REST.rise;
-        if (set.beats.length) { s.phase = 'walk'; s.t = over; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
+        if (set.beats.length || def.closing?.nose) { s.phase = 'walk'; s.t = over; s.step = 0; s.lifts = true; } else { s.phase = 'stand'; s.t = 0; s.held = 0; }
       }
       break;
     case 'walk': {
+      // (NOSE TO NOSE: no script, it comes to him)
+      if (def.closing?.nose) { comeOn(def, set, s, h, out, dt, link); break; }
       // (IT KEEPS TO HIM: asked as a step of its script begins, and each step while it stands for him)
       if (s.kept || s.lifts) {
         s.lifts = false;
@@ -572,6 +607,12 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         }
         if (s.kept) { s.kept = false; s.unkept = true; s.t = 0; }
       }
+      // (A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: marking time at its path's end, or a half-step, the foot due comes down on
+      //  its own print; while he is within its reach of it, it keeps it where it is, down or up, and its step waits for him. A slow
+      //  child under one that marked time at its path's end walked into that foot coming down 8 times on one print, and the harness
+      //  took him on: the second dead end of the bare new player, ENG-33R)
+      s.stay = !!link?.under && !walkingIn(s) && strideNow(def, set, s) === 0;
+      if (s.stay) { s.t -= dt; break; }
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
@@ -632,14 +673,18 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     case 'stand': {
       if (def.closing!.nose) {
-        // (NOSE TO NOSE: the hold counts only while he is still AT the mark, with some of it in the view. Coming to the mark he is
+        // (NOSE TO NOSE: the hold counts only while he is still AT its mark, with some of it in the view. Coming to the mark he is
         //  not heard: the count has not begun. Once he has been still there for the grace it listens, and a move is a miss)
         //  (a jump at the mark is a move too: in the air over it he is still "at" it, and heard)
-        const over = !h.grounded && Math.abs(h.x - noseMark(def)) <= noseRoom(def);
-        if (!(atNose(def, h) || over) || link?.unseen) {
+        const ahead = aheadOf(def, s, h.x), onFloor = h.grounded && Math.abs(h.y - def.y) <= 40;
+        const over = !h.grounded && frontDown(s) && Math.abs(ahead) <= noseRoom(def);
+        if (!(atNose(def, s, h) || over) || link?.unseen) {
           // (a step off the mark is a move: it was heard on the step he began it, below)
           if (s.held > 0) out.push({ kind: 'stir' });
           s.held = 0;
+          // (IT COMES TO HIM: he is on ahead of its nose, or its last foot down was a hind foot's: it comes on over him again, its head
+          //  up. Behind its nose it waits: it does not walk back)
+          if (onFloor && !outOfView(link) && !GAIT_PLANT.fixedNose && ahead > (frontDown(s) ? noseRoom(def) : 0)) { s.phase = 'walk'; s.t = 0; s.step = 0; s.lifts = true; }
         } else if (!h.moving && h.grounded) s.held += dt;
         else if (s.held < set.grace - EPS) {
           if (s.held > 0) out.push({ kind: 'stir' });
@@ -658,7 +703,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
             break;
           }
         }
-        if (s.held >= (set.hold ?? 0) - EPS) { s.phase = 'sniff'; s.t = 0; out.push({ kind: 'sniff' }); }
+        if (s.phase === 'stand' && s.held >= (set.hold ?? 0) - EPS) { s.phase = 'sniff'; s.t = 0; out.push({ kind: 'sniff' }); }
         break;
       }
       // (the closing's hold: he is still while it stands. A move takes nothing: the count starts again. Out of the dark, it counts
@@ -675,27 +720,36 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     }
     case 'sniff':
-      if (s.t >= def.closing!.sniff - EPS) { s.phase = 'off'; s.t = 0; s.step = 0; }
+      if (s.t >= def.closing!.sniff - EPS) { s.phase = 'off'; s.t = 0; s.step = 0; s.wallAt = undefined; s.eye = 0; offPace(def, s, h); }
       break;
     case 'off': {
       const c = def.closing!;
-      // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him)
-      if (c.nose && (s.kept || s.fresh)) {
+      // (NOSE TO NOSE, before its stamp: he has gone on ahead of its nose and stands there, still (at the wall it has still to break,
+      //  most often): its head comes up for him, eased, and down again once he moves or its nose is past him; THE SIGN with it, hushOf.
+      //  Only for one standing: up for one walking on, it stopped a child under its legs and its feet came down on him)
+      if (c.nose && !s.broke) s.eye = Math.max(0, Math.min(set.announce, (s.eye ?? 0) + (aheadOf(def, s, h.x) > noseRoom(def) && !h.moving && h.grounded ? dt : -dt)));
+      // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him. From its
+      //  stamp on: before it, it walks on to its wall whatever he does. It comes to him wherever he waits, and one who waited further
+      //  back than its old mark, still where he was, had it stand for him short of the wall for good, the wall unbroken, ENG-33R)
+      if (c.nose && s.broke && (s.kept || s.fresh)) {
         s.fresh = false;
-        if (s.step < c.steps + c.out && (link?.behind ?? -Infinity) > NOSE_KEEP) { s.kept = true; s.t = 0; break; }
+        if ((s.wallAt === undefined || s.step < s.wallAt + c.out) && (link?.behind ?? -Infinity) > NOSE_KEEP) { s.kept = true; s.t = 0; break; }
         if (s.kept) { s.kept = false; s.t = 0; }
       }
       while (s.phase === 'off' && s.t >= set.stepS - EPS) {
         s.t -= set.stepS;
         s.fresh = true;
-        const last = s.step + 1 === c.steps;
-        footfall(def, s, out, last ? 2 : 1, def.stride, Infinity);
+        // (its stamp: the footfall offPace named for a nose closing; any other, its `steps`th)
+        const last = !s.broke && (c.nose ? s.step + 1 === s.wallAt : s.step + 1 === c.steps);
+        footfall(def, s, out, last ? 2 : 1, s.pace ?? def.stride, Infinity);
         if (last) {
           s.broke = true;
+          s.wallAt = s.step;
           out.push({ kind: 'break', wall: c.wall, x: gaitX(def, s) });
         }
+        offPace(def, s, h);
         // (INTO THE DARK: past its `out` footfalls it walks on as the dark closes over it (above), or until it is out of the view)
-        if (s.step >= c.steps + c.out && !(def.intoDark && !link?.unseen)) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); }
+        if (s.wallAt !== undefined && s.broke && s.step >= s.wallAt + c.out && !(def.intoDark && !link?.unseen)) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); }
       }
       break;
     }
@@ -705,15 +759,30 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
   if (outOfView(link) && s.phase === 'stop') s.listenFrom = Math.max(s.listenFrom, s.t + set.announce + set.grace);
 }
 
-/** NOSE TO NOSE: the mark he waits at (world x): one stride past where its lead stands for the closing. Its feet land on the odd
- *  strides' places (usedPrints) and its stand's lead is one of them (checkGait), so the mark is midway between two prints */
+/** NOSE TO NOSE, THE OLD FIXED MARK (world x): one stride past where its lead stood when it walked its script to its path's end.
+ *  IT COMES TO HIM now, so this place means nothing in the game: the plant alone (GAIT_PLANT.fixedNose) stands it there */
 export const noseMark = (def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride'>): number => def.x + def.dir * (def.far + def.stride);
+/** (the test's plant only, never set by the game: tools/inspect/gaitBare.test.ts) the closing as it was before ENG-33R: a nose closing
+ *  walks to its old fixed stand (noseMark) whatever he does, and never comes on to him */
+export const GAIT_PLANT = { fixedNose: false };
+/** NOSE TO NOSE: where its lead comes down for the stamp that breaks its wall (world x): `steps` strides past its path's end, as the
+ *  level laid it */
+export const wallLead = (def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride' | 'closing'>): number => def.x + def.dir * (def.far + (def.closing?.steps ?? 0) * def.stride);
+/** was its last foot down a FRONT foot's (gaitDraw.ts FEET: the even ones)? Only then is the place a stride past its lead midway
+ *  between the front foot down and where the next front foot comes down: its mark */
+export const frontDown = (s: Pick<GaitState, 'foot'>): boolean => ((s.foot % 4) + 4) % 4 % 2 === 1;
+/** NOSE TO NOSE: its MARK (world x), where its head hangs: a stride past its lead, or, as its last step to him is in the air, a stride
+ *  past where that foot comes down */
+export const markOf = (def: Pick<GaitDef, 'x' | 'dir' | 'stride' | 'closing'>, s: Pick<GaitState, 'phase' | 'moved' | 'pace'>): number =>
+  def.x + def.dir * (s.moved + (s.phase === 'walk' ? s.pace ?? 0 : 0) + def.stride);
+/** how far ahead of its mark he is, the way it walks (px; under 0: behind it) */
+export const aheadOf = (def: GaitDef, s: GaitState, x: number): number => (x - (gaitX(def, s) + def.dir * def.stride)) * def.dir;
 /** how far from the mark his middle may be and still be under its nose (px): clear of the print either side by a sole's half width,
  *  the piece's HERO_CORE and 2 px to spare (gaitNose.test.ts holds this to the piece's own reach) */
 export const noseRoom = (def: Pick<GaitDef, 'stride' | 'tall'>): number => def.stride - FOOT_HALF * tallOf(def) - 12;
 /**
  * NOSE TO NOSE, IT KEEPS TO ITS FOLLOWER (the lead's ruling, 12-07): its walk off is the end of the story and he follows it out, so
- * it does not out-walk him. Where its next step would leave its hindmost foot more than this far ahead of his middle (px), it does
+ * it does not out-walk him, once its stamp has broken the wall (ENG-33R: before that it walks on to the wall, wherever he waited). Where its next step would leave its hindmost foot more than this far ahead of his middle (px), it does
  * not take the step: it stands, all four feet down, its head forward, hearing nothing (a walk off never listens, so nothing can
  * stamp), and walks on when he has closed the gap. Only the timing changes: every footfall, its stamp at the wall, its `out` and
  * the dark are where the level laid them; once the dark has begun to close over it (its `out`th footfall) it walks on whatever he
@@ -724,10 +793,123 @@ export const noseRoom = (def: Pick<GaitDef, 'stride' | 'tall'>): number => def.s
 export const NOSE_KEEP = 400;
 /** the least room a mark may have (px): he comes to rest within it from a run (flown, gaitNose.test.ts) */
 export const NOSE_ROOM_MIN = 24;
-/** is he at the mark: his feet on its floor, his middle within the room */
-export const atNose = (def: GaitDef, h: Pick<GaitHero, 'x' | 'y' | 'grounded'>): boolean => h.grounded && Math.abs(h.y - def.y) <= 40 && Math.abs(h.x - noseMark(def)) <= noseRoom(def);
-/** its script is over: it is in its closing (the stand, and a tell and a stamp that began there) */
-const closingOn = (def: GaitDef, set: GaitSet, s: GaitState): boolean => !!def.closing && s.beat >= set.beats.length;
+/** is he at its mark as it stands: its last foot down a front foot's, his feet on its floor, his middle within the room */
+export const atNose = (def: GaitDef, s: GaitState, h: Pick<GaitHero, 'x' | 'y' | 'grounded'>): boolean =>
+  h.grounded && frontDown(s) && Math.abs(h.y - def.y) <= 40 && Math.abs(aheadOf(def, s, h.x)) <= noseRoom(def);
+/** its script is over: it is in its closing (the stand, and a tell and a stamp that began there). A nose closing has no script */
+const closingOn = (def: GaitDef, set: GaitSet, s: GaitState): boolean => !!def.closing && (!!def.closing.nose || s.beat >= set.beats.length);
+/** IT COMES TO HIM: a step a front foot lifts for may be no longer than this many strides (its last step to him) */
+export const COME_LONG = 1.25;
+
+/**
+ * NOSE TO NOSE, IT COMES TO HIM: its walk toward him, a footfall every step and no stop, from wherever it set off. As each step
+ * begins it plans the rest from where he is now (comePlan); it stands when its head is over him
+ */
+function comeOn(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, out: GaitEvent[], dt: number, link?: GaitLink): void {
+  if (!outOfView(link)) s.eye = (s.eye ?? 0) + dt;
+  if (s.lifts) {
+    s.lifts = false;
+    keepUp(def, s, out, link);
+    if (comePlan(def, s, h)) return;
+  }
+  while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
+    s.t -= set.stepS;
+    footfall(def, s, out, 1, s.pace ?? def.stride, Infinity);
+    keepUp(def, s, out, link);
+    if (comePlan(def, s, h)) return;
+  }
+}
+
+/**
+ * NOSE TO NOSE, IT KEEPS UP WITH HIM UNSEEN: coming to him, as a step begins it is never further behind than the edge of the view he
+ * is in now: as far on as the whole of its drawn box can stand and still be out of the view, it is there (every foot with it: the line
+ * its feet come down on is set by its stand over him, comePlan). Nothing appears or goes on the screen: it is never in view as it
+ * moves on. He runs on at three times its walk: it walked in 13 s behind him to the wall, and the bare player stood there till the
+ * harness took him on, ENG-33R
+ */
+function keepUp(def: GaitDef, s: GaitState, out: GaitEvent[], link?: GaitLink): void {
+  if (!link?.unseen || GAIT_PLANT.fixedNose) return;
+  const by = Math.floor(link.ahead ?? 0);
+  if (by < 1) return;
+  s.moved += by;
+  out.push({ kind: 'catch', by });
+}
+
+/**
+ * the step it is about to take toward him (s.pace) and how many it means to take (s.come); true: it stands now. It stands when its
+ * last foot down is a front foot's and he is within its mark's room (its head over him), or when he is behind where its head can come
+ * to (it never walks back: he comes forward under it). Else the fewest footfalls, the last a front foot's, of no more than COME_LONG
+ * strides each: full strides until the last two, which share what is left, so its front foot comes down exactly a stride short of him
+ */
+function comePlan(def: GaitDef, s: GaitState, h: GaitHero): boolean {
+  const d = def.dir, st = def.stride, room = noseRoom(def), front = frontDown(s);
+  const T = GAIT_PLANT.fixedNose ? def.x + d * def.far : h.x - d * st;
+  const D = (T - gaitX(def, s)) * d;
+  if ((front && Math.abs(D) <= room) || (front ? D < -room : D <= EPS)) {
+    s.phase = 'stand';
+    s.t = 0;
+    s.held = 0;
+    s.over = true;
+    s.come = 0;
+    s.pace = undefined;
+    return true;
+  }
+  // (the fewest footfalls with a front foot's last: the 1st, 3rd, ... when a front foot lifts next)
+  let m = front ? 2 : 1;
+  while (D / m > COME_LONG * st + EPS) m += 2;
+  s.come = m;
+  s.pace = m <= 2 ? D / m : st;
+  return false;
+}
+
+/**
+ * NOSE TO NOSE, its walk off until its stamp: each step a stride, taken up to half a stride shorter or longer only as it must be.
+ * Every foot comes down on the one line of prints its steps set, and wherever he is, still, from its tail's end to past its next foot,
+ * that line keeps him within its mark's room of the middle between two of its prints (no foot within its reach of him: he may have
+ * gone on ahead of its nose and stopped anywhere). The front foot that comes down within a stride of its wall is its STAMP (s.wallAt),
+ * as near the wall's face (wallLead) as that lets it. From its stamp on, and any other closing: a stride, its `steps`th the stamp
+ */
+function offPace(def: GaitDef, s: GaitState, h: GaitHero): void {
+  s.pace = def.stride;
+  if (!def.closing?.nose || s.broke) return;
+  const d = def.dir, st = def.stride, lead = gaitX(def, s), room = noseRoom(def), front = !frontDown(s);
+  // (the line of prints its next foot sets: the place the next FRONT foot comes down; middles a stride past each, every 2 strides)
+  const base = lead + d * (front ? st : 2 * st);
+  const rel = (h.x - (base + d * st)) * d, e = rel - 2 * st * Math.round(rel / (2 * st));
+  let lo = -st / 2, hi = st / 2, want = 0;
+  // (only where a foot of its may yet come down near him: from its tail's end to a stride past its next foot. There the line is set
+  //  with him midway between two of its prints, a stride from each, as near as half a stride's change lets it: set only just clear
+  //  of him, a foot came down 39 px from a child who then took a step and was under it)
+  // (its hindmost foot stands at most a body's length (gaitDraw.ts hindOf: an odd number of strides near 1.1 of how tall it stands) and
+  //  two strides behind its lead; no foot ever comes down behind it again)
+  const tall = tallOf(def), hind = (2 * Math.max(0, Math.round(((1.1 * tall) / st - 1) / 2)) + 1) * st;
+  const reach = (h.x - lead) * d, near = reach > -(hind + 2 * st + FOOT_HALF * tall + 12) && reach < st * 2 + room;
+  if (near) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); want = Math.min(st / 2, Math.max(-st / 2, e)); }
+  // (its stamp: a front foot that comes down within a stride of the wall: at the wall's face, unless he is under it, by the wall: then
+  //  where it keeps him midway, a stride from him, just past the face. Nudged to the face, it came down 42 px from him and on the
+  //  phone its claws were over his toes, ENG-33R's stills)
+  if (s.wallAt === undefined && front && (lead + d * st - wallLead(def)) * d >= -st - EPS) {
+    s.wallAt = s.step + 1;
+    if (!near || (wallLead(def) - h.x) * d > 2 * st) want = (wallLead(def) - (lead + d * st)) * d;
+  }
+  s.pace = st + (lo <= hi ? Math.min(hi, Math.max(lo, want)) : Math.min(st / 2, Math.max(-st / 2, e)));
+}
+
+/** NOSE TO NOSE: how far its head has come up (0 .. 1): it comes to stand over him and listen, so its head lifts over the announce as
+ *  it comes into his view, and stays up (THE SIGN: he is still from the moment he sees it coming, wherever he is, and it comes to him
+ *  there; at the wall the bare player had waited 9 s with no sign, sideways, for it to walk in from the view's edge, ENG-33R). 0 while
+ *  the whole of it is out of his view (hushOf) */
+function comeUp(set: GaitSet, s: GaitState): number {
+  if (s.over) return 1;
+  return set.announce > 0 ? Math.min(1, (s.eye ?? 0) / set.announce) : (s.eye ?? 0) > 0 ? 1 : 0;
+}
+/** how far its head has lifted (0 low .. 1 up), the drawer's pose and THE SIGN's: a stop announced (headUp), or a nose closing coming
+ *  up over him (comeUp) */
+export const headOf = (def: GaitDef, set: GaitSet, s: GaitState): number =>
+  !def.closing?.nose ? headUp(set, s)
+    : s.phase === 'walk' ? comeUp(set, s)
+    : s.phase === 'off' && !s.broke ? (set.announce > 0 ? Math.min(1, (s.eye ?? 0) / set.announce) : 0)
+    : headUp(set, s);
 /** NOSE TO NOSE: is it listening now (he has been still at the mark for the grace: a move from here is a miss)? */
 export const noseHears = (def: GaitDef, set: GaitSet, s: GaitState): boolean => !!def.closing?.nose && s.phase === 'stand' && s.held >= set.grace - EPS;
 
@@ -759,16 +941,24 @@ function keeps(def: GaitDef, s: GaitState, h: GaitHero, link?: GaitLink): boolea
 
 /**
  * THE SIGN NEAR HIM (0 none .. 1 whole): it has stopped to listen, or is about to. It comes up as its head lifts to announce a stop
- * (headUp), is whole through the stop, its tell and its stamp, and through a closing's stand while he must hold; none while it walks,
+ * (headUp; a nose closing's as it comes up over him, comeUp), is whole through the stop, its tell and its stamp, and through a
+ * closing's stand while he must hold (a nose closing's: `x`, where he is, under its nose); none while it walks,
  * while it stands for him (it is not listening), while the whole of it is out of his view (it hears nothing then) and in every phase
  * that hears nothing. The drawer draws it over him (gaitDraw.ts drawHush); a bot that knows the rule reads this one number
  */
-export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink): number {
+export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink, x?: number): number {
   if (outOfView(link) || s.kept) return 0;
   switch (s.phase) {
     case 'stop': case 'tell': case 'stamp': return 1;
-    case 'stand': return def.closing ? 1 : 0;
-    case 'walk': return headUp(set, s);
+    // (NOSE TO NOSE: only where the hold counts, under its nose: behind it, under its belly, it hears nothing and waits for him)
+    case 'stand': return !def.closing ? 0 : def.closing.nose && x !== undefined && !(frontDown(s) && Math.abs(aheadOf(def, s, x)) <= noseRoom(def)) ? 0 : 1;
+    // (NOSE TO NOSE: it still stands over him as it sniffs him: the sign goes as its first foot lifts to walk on)
+    case 'sniff': return def.closing?.nose ? 1 : 0;
+    // (NOSE TO NOSE, its walk on before its stamp: if he has gone on ahead of its nose and stands there it comes on to him, and over
+    //  him (offPace): the sign shows until he moves or its nose is past him. He had run on ahead to the wall it had still to break and
+    //  waited there with none)
+    case 'off': return def.closing?.nose ? headOf(def, set, s) : 0;
+    case 'walk': return headOf(def, set, s);
     default: return 0;
   }
 }
@@ -783,7 +973,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, stay: false }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
@@ -851,18 +1041,17 @@ export function checkGait(def: GaitDef): string[] {
     if (!Number.isInteger(c.out) || c.out < 0) say('closing: out must be a whole number, 0 or more');
     if (!(c.sniff > 0)) say('closing: sniff must be above 0');
     if (c.nose) {
-      // (NOSE TO NOSE: the mark is midway between two prints only where its stand's lead is on a print, a front foot's: an odd number
-      //  of strides from its `x`, walked by its script on both settings; and his body needs the room between the two prints)
-      const n = def.stride > 0 ? def.far / def.stride : 0;
-      if (Math.abs(n % 2) !== 1) say(`closing, nose: it stands ${n} strides from its x: an ODD number, so a front foot stands a stride short of the mark and every foot after it lands a stride or more from him (its feet land on every second stride's place)`);
-      for (const name of ['normal', 'easy'] as const) {
-        const walked = def[name].beats.reduce((k, b) => k + (b.half ? 0 : b.steps), 0);
-        if (walked !== n) say(`closing, nose, ${name}: its beats walk ${walked} strides and its path is ${n}: it must stand at its path's end, where the mark is (make the beats' steps add up to far / stride)`);
-      }
+      // (NOSE TO NOSE: it comes to him wherever he is on his stretch, so his body needs the room between two prints; and the wall its
+      //  stamp breaks is at his stretch's far end, past where it sets off)
       if (travelOf(def) !== def.dir) say('closing, nose: it walks the way he travels (it comes from behind him and walks on over him)');
-      const room = noseRoom(def), a = along(def, noseMark(def));
-      if (!(room >= NOSE_ROOM_MIN)) say(`closing, nose: its stride leaves him ${room.toFixed(1)} px either side of the mark between two prints, under ${NOSE_ROOM_MIN}: a longer stride or a smaller giant`);
-      if (!(a >= 0 && a <= stretchLen(def))) say(`closing, nose: the mark (x ${noseMark(def)}) is not on his stretch (${def.from}..${def.to}): he is heard only there`);
+      const room = noseRoom(def), w = along(def, wallLead(def));
+      if (!(room >= NOSE_ROOM_MIN)) say(`closing, nose: its stride leaves him ${room.toFixed(1)} px either side of its mark between two prints, under ${NOSE_ROOM_MIN}: a longer stride or a smaller giant`);
+      if (!(w > 0 && w <= stretchLen(def) + 1e-6)) say(`closing, nose: its stamp's place at the wall (x ${wallLead(def)}) is not at his stretch's far end (${def.from}..${def.to})`);
+      // (it walks no script: its beats would never be walked)
+      for (const name of ['normal', 'easy'] as const) if (def[name].beats.length) say(`closing, nose, ${name}: it walks no script, it comes to him: its beats are [] (${def[name].beats.length} given)`);
+      // (it never walks back: one that does not come out of the dark starts in view at its x, so his stretch starts where its head can
+      //  already come to: a stride past its lead, less its mark's room)
+      if (!def.fromDark && along(def, def.x + def.dir * (def.stride - room)) > 1e-6) say(`closing, nose: it starts in view at x ${def.x} and his stretch starts at ${def.from}, behind where its head can come to (x ${def.x + def.dir * (def.stride - room)}): it never walks back. Bring it out of the dark (\`fromDark\`), or start his stretch further on`);
     }
   }
   return bad;

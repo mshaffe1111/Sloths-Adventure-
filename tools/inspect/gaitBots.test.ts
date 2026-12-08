@@ -8,21 +8,22 @@
  *   - The listening half REMOVED (noGaitWait, the plant): every bot is stamped back.
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
  *   - OVER THE SEEDS (ENG-33K): seeds 1-16, every bot, no foot on any (seed 1 alone hid the child's and the kid's under the one that
- *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap, the plant): feet on the child.
+ *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap): on the base feet came down on the
+ *     child; since ENG-33R a foot that gains no ground waits for him, and none does.
  *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
  *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
  *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
  *     off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two
  *     giants in his view, none that appears or goes in it. The listening half removed: stamped.
- *   - NOSE TO NOSE (ENG-33I, the nose row: the closing that comes from behind him): every bot walks to the mark and waits there, holds
- *     still under its nose, stays as it walks on over him and follows its prints out. Waiting at the mark removed (noNoseMark, the
- *     plant): no bot gets through clean.
+ *   - NOSE TO NOSE (ENG-33I, the nose row: the closing that comes from behind him; ENG-33R: it comes TO HIM): every bot stands where
+ *     he is once it is on its way, holds still under its nose when it stands over him, stays as it walks on over him and follows its
+ *     prints out. Waiting for it removed (noNoseWait: he runs on to its wall): every bot still gets through clean, it comes to him there.
  */
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DARK_LEVEL, GAIT_TOY, NOSE, NOSE_LEVEL, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
-import { darkOf, gaitX, noseRoom } from '../../src/game/gait.ts';
+import { DARK_LEVEL, GAIT_TOY, NOSE_LEVEL, REST, REST_LEVEL } from '../../src/game/direct/gaitHarness.ts';
+import { aheadOf, darkOf, gaitX, noseRoom } from '../../src/game/gait.ts';
 import { DARK_PAD, gaitSpan } from '../../src/game/gaitDraw.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { has, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -78,14 +79,14 @@ test(`over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes d
   assert.deepEqual(bad, [], `${bad.length} of ${BOTS.length * SEEDS} runs`);
 });
 
-test(`standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-${SEEDS}`, () => {
+test(`standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (gait.ts GaitState.stay; gaitKeep.test.ts, red on the base), so with the skill removed none does, on Normal over seeds 1-${SEEDS}`, () => {
   let feet = 0, runs = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
     const { under } = play({ ...FT_CHILD, noPrintGap: true }, false, seed);
     feet += under.trod;
     if (under.trod) runs++;
   }
-  assert.ok(feet >= 2 && runs >= 2, `${feet} feet on ${runs} of ${SEEDS} runs`);
+  assert.equal(feet, 0, `${feet} feet on ${runs} of ${SEEDS} runs`);
 });
 
 test('the listening skill removed (the plant): every bot is stamped back', () => {
@@ -211,9 +212,10 @@ function playNose(who: FirstTimer, portrait = false) {
     const r = firstTimer(GAIT_TOY, 1, who, { cap: 240, portrait, onFrame(sim: RealPlay) {
       piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
       const g = piece!.runs[0], ph = g.s.phase, room = noseRoom(g.def);
-      // (he is at the mark before it stands; through its stand and its sniff he is inside the mark's room; and it walks on over him)
-      if (ph === 'walk' && sim.p.grounded && Math.abs(sim.p.vx) < 5 && Math.abs(sim.p.x - NOSE.mark) <= room) waited++;
-      if (ph === 'stand' || ph === 'sniff') { held++; if (Math.abs(sim.p.x - NOSE.mark) > room) offMark++; }
+      // (he is still, where he stopped, while it comes to him; through its stand and its sniff he is inside its mark's room; and it
+      //  walks on over him)
+      if (ph === 'walk' && sim.p.grounded && Math.abs(sim.p.vx) < 5) waited++;
+      if (ph === 'stand' || ph === 'sniff') { held++; if (Math.abs(aheadOf(g.def, g.s, sim.p.x)) > room) offMark++; }
       if (ph === 'off' && sim.p.x > rearmost(g) && sim.p.x < gaitX(g.def, g.s)) under++;
     } });
     const g = piece!.runs[0];
@@ -221,23 +223,23 @@ function playNose(who: FirstTimer, portrait = false) {
   }, NOSE_LEVEL);
 }
 
-test('NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)', () => {
+test('NOSE TO NOSE: every bot stands where he is once it is on its way, and it comes to him; he holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)', () => {
   for (const portrait of [false, true]) for (const who of BOTS) {
     const { r, g, knocks, held, offMark, under, waited } = playNose(who, portrait);
     const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
     assert.deepEqual([g.s.misses, g.s.sparedN, g.s.stamps, g.trod, knocks], [0, 0, 0, 0, 0], `${name}: misses, spared, stamps, feet on him, knocks`);
-    assert.ok(waited > 60, `${name}: he was at the mark, still, before it stood (${waited} frames)`);
-    assert.ok(held > 100 && offMark === 0, `${name}: through its stand and its sniff he was inside the mark's room (${held} frames, ${offMark} off it)`);
+    assert.ok(waited > 60, `${name}: he was still while it came to him (${waited} frames)`);
+    assert.ok(held > 100 && offMark === 0, `${name}: through its stand and its sniff he was inside its mark's room (${held} frames, ${offMark} off it)`);
     assert.ok(under > 100, `${name}: it walked on over him (${under} frames between its feet)`);
     assert.equal(g.s.broke, true, `${name}: its last stamp broke the wall`);
     assert.deepEqual([r.end, r.rescues, r.harms.length, r.stuck.length], ['shrine', 0, 0, 0], `${name}: end, rescues, harms, stuck`);
   }
 });
 
-test('nose to nose with waiting at the mark removed (the plant): no bot gets through clean', () => {
-  for (const who of BOTS) {
-    const { r, g, knocks } = playNose({ ...who, noNoseMark: true });
-    const clean = r.end === 'shrine' && r.rescues === 0 && r.stuck.length === 0 && g.trod === 0 && knocks === 0;
-    assert.ok(!clean, `${who.name} ${who.setting}: end ${r.end}, rescues ${r.rescues}, stuck ${r.stuck.length}, feet on him ${g.trod}, wall broken ${g.s.broke}`);
+test('nose to nose with waiting for it removed (noNoseWait; ENG-33R, on the base the plant: no bot got through clean): he runs on to its wall and is still only where its sign shows, and it comes to him there: every bot gets through clean', () => {
+  for (const who of BOTS) for (const portrait of [false, true]) {
+    const { r, g, knocks } = playNose({ ...who, noNoseWait: true }, portrait);
+    const name = `${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'}`;
+    assert.deepEqual([r.end, r.rescues, r.stuck.length, g.trod, knocks, g.s.broke], ['shrine', 0, 0, 0, 0, true], `${name}: end, rescues, stuck, feet on him, knocks, wall broken`);
   }
 });

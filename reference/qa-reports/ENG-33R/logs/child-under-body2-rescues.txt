@@ -1,0 +1,6 @@
+RESCUE at t 293.4 -> x 10698 phases asleep,gone,walk,wait
+END shrine rescues 1 time 386 knocks by giant {"3":10,"4":1} stuck [[10602,293.4,0,"set down here 8 times",false]]
+RESCUE at t 282.9 -> x 10698 phases asleep,gone,stop,wait
+END shrine rescues 1 time 379 knocks by giant {"3":8} stuck [[10602,282.9,0,"set down here 8 times",false]]
+RESCUE at t 272.3 -> x 10364 phases asleep,gone,walk,wait
+END shrine rescues 1 time 348 knocks by giant {"3":8,"4":2} stuck [[10268,272.2,0,"set down here 8 times",false]]

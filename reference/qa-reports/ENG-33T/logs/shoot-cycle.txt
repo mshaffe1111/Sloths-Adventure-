@@ -1,0 +1,35 @@
+normal sideways: BUILT {"id":"3-3","setting":"normal","gaits":[3200,6896,11210,12164]}
+shot 33-normal-sideways-C-four-steps.jpg HELD {"phase":"walk","t":0,"feet":9,"lead":3956,"pokey":3620,"broke":false,"zoom":0.462}
+strip 33-normal-sideways-C-four-steps-01.jpg {"phase":"walk","t":0.1,"feet":9,"lean":[6,-48,-20,0],"lift":[0,15,0,0]}
+strip 33-normal-sideways-C-four-steps-02.jpg {"phase":"walk","t":0.2,"feet":9,"lean":[6,-51,-21,-1],"lift":[0,28,0,0]}
+strip 33-normal-sideways-C-four-steps-03.jpg {"phase":"walk","t":0.3,"feet":9,"lean":[6,-52,-23,-3],"lift":[0,37,0,0]}
+strip 33-normal-sideways-C-four-steps-04.jpg {"phase":"walk","t":0.4,"feet":9,"lean":[5,-55,-24,-4],"lift":[0,40,0,0]}
+strip 33-normal-sideways-C-four-steps-05.jpg {"phase":"walk","t":0.5,"feet":9,"lean":[9,-43,-25,-5],"lift":[0,37,0,0]}
+strip 33-normal-sideways-C-four-steps-06.jpg {"phase":"walk","t":0.6,"feet":9,"lean":[7,-31,-26,-6],"lift":[0,28,0,0]}
+strip 33-normal-sideways-C-four-steps-07.jpg {"phase":"walk","t":0.7,"feet":9,"lean":[6,-20,-28,-7],"lift":[0,15,0,0]}
+strip 33-normal-sideways-C-four-steps-08.jpg {"phase":"walk","t":0,"feet":10,"lean":[4,-12,-29,-8],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-09.jpg {"phase":"walk","t":0.1,"feet":10,"lean":[2,-13,-38,-9],"lift":[0,0,15,0]}
+strip 33-normal-sideways-C-four-steps-10.jpg {"phase":"walk","t":0.2,"feet":10,"lean":[1,-15,-41,-11],"lift":[0,0,28,0]}
+strip 33-normal-sideways-C-four-steps-11.jpg {"phase":"walk","t":0.3,"feet":10,"lean":[-1,-16,-38,-12],"lift":[0,0,37,0]}
+strip 33-normal-sideways-C-four-steps-12.jpg {"phase":"walk","t":0.4,"feet":10,"lean":[-3,-18,-31,-14],"lift":[0,0,40,0]}
+strip 33-normal-sideways-C-four-steps-13.jpg {"phase":"walk","t":0.5,"feet":10,"lean":[-4,-19,-23,-18],"lift":[0,0,37,0]}
+strip 33-normal-sideways-C-four-steps-14.jpg {"phase":"walk","t":0.6,"feet":10,"lean":[-6,-21,-14,-22],"lift":[0,0,28,0]}
+strip 33-normal-sideways-C-four-steps-15.jpg {"phase":"walk","t":0.7,"feet":10,"lean":[-8,-22,-5,-25],"lift":[0,0,15,0]}
+strip 33-normal-sideways-C-four-steps-16.jpg {"phase":"walk","t":0,"feet":11,"lean":[-10,-24,1,-29],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-17.jpg {"phase":"walk","t":0.1,"feet":11,"lean":[-11,-25,0,-37],"lift":[0,0,0,15]}
+strip 33-normal-sideways-C-four-steps-18.jpg {"phase":"walk","t":0.2,"feet":11,"lean":[-12,-27,-1,-35],"lift":[0,0,0,28]}
+strip 33-normal-sideways-C-four-steps-19.jpg {"phase":"walk","t":0.3,"feet":11,"lean":[-14,-28,-2,-27],"lift":[0,0,0,37]}
+strip 33-normal-sideways-C-four-steps-20.jpg {"phase":"walk","t":0.4,"feet":11,"lean":[-15,-29,-4,-21],"lift":[0,0,0,40]}
+strip 33-normal-sideways-C-four-steps-21.jpg {"phase":"walk","t":0.5,"feet":11,"lean":[-17,-31,-5,-9],"lift":[0,0,0,37]}
+strip 33-normal-sideways-C-four-steps-22.jpg {"phase":"walk","t":0.6,"feet":11,"lean":[-19,-32,-6,1],"lift":[0,0,0,28]}
+strip 33-normal-sideways-C-four-steps-23.jpg {"phase":"walk","t":0.7,"feet":11,"lean":[-20,-33,-7,8],"lift":[0,0,0,15]}
+strip 33-normal-sideways-C-four-steps-24.jpg {"phase":"stop","t":0,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-25.jpg {"phase":"stop","t":0.1,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-26.jpg {"phase":"stop","t":0.2,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-27.jpg {"phase":"stop","t":0.3,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-28.jpg {"phase":"stop","t":0.4,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-29.jpg {"phase":"stop","t":0.5,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-30.jpg {"phase":"stop","t":0.6,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-31.jpg {"phase":"stop","t":0.7,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+strip 33-normal-sideways-C-four-steps-32.jpg {"phase":"stop","t":0.8,"feet":12,"lean":[-22,-25,-9,13],"lift":[0,0,0,0]}
+EXIT 0 (0 not reached)

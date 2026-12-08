@@ -9,6 +9,10 @@
  *     Easy: never two giants in view, and no body appears or goes with any of its box in the view.
  * Rows that say neither word are today's rows: gaitRow, gaitRest, gaitDraw, gaitFollowCam, gaitCamera and gaitTime's tests, unchanged.
  */
+import { paintGiantInTests, paintRecorder } from './gaitPaintRecorder.ts';
+import { GIANT_BODY, GIANT_LIE } from './giantArtData.ts';
+
+const BODY_URLS = new Set<string>([...Object.values(GIANT_BODY.frames).map((f) => f.url), GIANT_LIE.url]);
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,28 +31,10 @@ const DT = 1 / 30;
 const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }, { steps: 3, stop: 2, kind: 'look' }, { steps: 2, stop: 1.4, kind: 'sniff' }, { steps: 1, stop: 1.6, half: true }] };
 const BASE: GaitDef = { id: 1, beat: 'giant', x: 2000, y: 500, dir: -1, stride: 50, far: 1500, tall: 300, from: 1000, to: 3000, normal: SET, easy: { ...SET, stepS: 0.9, beats: SET.beats.slice(0, 3) } };
 
-/** a canvas that only remembers WHERE it was painted on: the left and right of every path filled or stroked (a stroke's own width,
- *  an ellipse's and an arc's radius and a curve's control points counted: never less than what shows) */
-function recorder() {
-  const R = { x0: Infinity, x1: -Infinity, paints: 0, alpha: 1 };
-  let p0 = Infinity, p1 = -Infinity;
-  const see = (x: number, r = 0) => { p0 = Math.min(p0, x - r); p1 = Math.max(p1, x + r); };
-  // (`alpha`: the faintest anything was painted this frame: a giant the dark is closing over; its prints are painted whole)
-  const put = (grow: number) => { if (p0 <= p1) { R.x0 = Math.min(R.x0, p0 - grow); R.x1 = Math.max(R.x1, p1 + grow); R.paints++; R.alpha = Math.min(R.alpha, ctx.globalAlpha); } };
-  const saved: number[] = [];
-  const ctx = {
-    lineWidth: 1, lineCap: '', lineJoin: '', fillStyle: '', strokeStyle: '', globalAlpha: 1,
-    save() { saved.push(ctx.globalAlpha); }, restore() { ctx.globalAlpha = saved.pop() ?? 1; },
-    beginPath() { p0 = Infinity; p1 = -Infinity; },
-    moveTo(x: number) { see(x); }, lineTo(x: number) { see(x); },
-    quadraticCurveTo(cx: number, _cy: number, x: number) { see(cx); see(x); },
-    bezierCurveTo(ax: number, _ay: number, bx: number, _by: number, x: number) { see(ax); see(bx); see(x); },
-    ellipse(x: number, _y: number, rx: number, ry: number) { see(x, Math.max(rx, ry)); },
-    arc(x: number, _y: number, r: number) { see(x, r); },
-    fill() { put(0); }, stroke() { put(this.lineWidth / 2); },
-  };
-  return { R, ctx: ctx as unknown as CanvasRenderingContext2D, clear() { R.x0 = Infinity; R.x1 = -Infinity; R.paints = 0; R.alpha = 1; } };
-}
+/** a canvas that only remembers WHERE it was painted on (gaitPaintRecorder.ts): the left and right of every path and of every painted
+ *  picture, through the drawer's own transforms. The painted giant draws with stand-ins of its pictures' real sizes */
+const recorder = paintRecorder;
+paintGiantInTests();
 
 /** the piece on a host the test holds: where he is, what the view shows */
 function rig(defs: GaitDef[], heroX: number, view: { x: number; w: number }) {
@@ -238,7 +224,7 @@ test('THE DRAWN BOX holds every coordinate the drawer paints, in every pose, bot
     const def: GaitDef = { ...BASE, dir, x: dir > 0 ? 2000 : 8000, from: dir > 0 ? 400 : 9600, to: dir > 0 ? 6000 : 4000, far: 1500, ...(kind === 'sleeps' ? { sleeps: true as const } : kind === 'intoDark' ? { intoDark: true as const } : {}) };
     const { piece, player, host, step } = rig([def], dir > 0 ? 900 : 9000, { x: -1e6, w: 2e6 });
     const r = piece.runs[0], rec = recorder(), seen = new Set<string>();
-    let worst = Infinity;
+    let worst = Infinity, bodies = 0;
     for (let f = 0; f < 30 * 70; f++) {
       // (his thumb goes down in every second stop: the tell, the stamp and its dust; and past its stretch for the last third)
       player.vx = r.s.phase === 'stop' && r.s.beat % 2 === 1 ? 200 : 0;
@@ -253,7 +239,10 @@ test('THE DRAWN BOX holds every coordinate the drawer paints, in every pose, bot
       const S = gaitSpan(def, r.tall, r.hind, gaitX(def, r.s), { x0: 0, x1: 0 });
       assert.ok(rec.R.x0 >= S.x0 && rec.R.x1 <= S.x1, `dir ${dir} ${kind} frame ${f} (${r.s.phase}): painted ${rec.R.x0.toFixed(1)}..${rec.R.x1.toFixed(1)}, its box ${S.x0.toFixed(1)}..${S.x1.toFixed(1)}`);
       worst = Math.min(worst, rec.R.x0 - S.x0, S.x1 - rec.R.x1);
+      // (the painted pictures themselves were measured: its body, or asleep the lying picture, on every frame)
+      if (rec.R.pics.some((q) => BODY_URLS.has(q.url))) bodies++;
     }
+    assert.equal(bodies, 30 * 70, `dir ${dir} ${kind}: its painted body was drawn on ${bodies} of ${30 * 70} frames`);
     for (const ph of kind === 'sleeps' ? ['walk', 'stop', 'tell', 'stamp', 'home', 'settle', 'asleep'] : kind === 'intoDark' ? ['walk', 'stop', 'tell', 'stamp', 'home'] : ['walk', 'stop', 'tell', 'stamp', 'rest']) assert.ok(seen.has(ph), `dir ${dir} ${kind}: the run showed its ${ph} (${[...seen]})`);
     assert.ok(worst >= DARK_PAD - 1e-6, `dir ${dir} ${kind}: with ${worst.toFixed(1)} px to spare (the pad is ${DARK_PAD})`);
   }
