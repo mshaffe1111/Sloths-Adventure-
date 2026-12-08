@@ -724,9 +724,10 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     case 'off': {
       const c = def.closing!;
-      // (NOSE TO NOSE, before its stamp: he has gone on ahead of its nose: its head comes up for him, eased, and down again once its
-      //  nose is past him; THE SIGN with it, hushOf)
-      if (c.nose && !s.broke) s.eye = Math.max(0, Math.min(set.announce, (s.eye ?? 0) + (aheadOf(def, s, h.x) > noseRoom(def) ? dt : -dt)));
+      // (NOSE TO NOSE, before its stamp: he has gone on ahead of its nose and stands there, still (at the wall it has still to break,
+      //  most often): its head comes up for him, eased, and down again once he moves or its nose is past him; THE SIGN with it, hushOf.
+      //  Only for one standing: up for one walking on, it stopped a child under its legs and its feet came down on him)
+      if (c.nose && !s.broke) s.eye = Math.max(0, Math.min(set.announce, (s.eye ?? 0) + (aheadOf(def, s, h.x) > noseRoom(def) && !h.moving && h.grounded ? dt : -dt)));
       // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him. From its
       //  stamp on: before it, it walks on to its wall whatever he does. It comes to him wherever he waits, and one who waited further
       //  back than its old mark, still where he was, had it stand for him short of the wall for good, the wall unbroken, ENG-33R)
@@ -876,11 +877,14 @@ function offPace(def: GaitDef, s: GaitState, h: GaitHero): void {
   const base = lead + d * (front ? st : 2 * st);
   const rel = (h.x - (base + d * st)) * d, e = rel - 2 * st * Math.round(rel / (2 * st));
   let lo = -st / 2, hi = st / 2, want = 0;
-  // (only where a foot of its may yet come down near him: from its tail's end to a stride past its next foot)
+  // (only where a foot of its may yet come down near him: from its tail's end to a stride past its next foot. There the line is set
+  //  with him midway between two of its prints, a stride from each, as near as half a stride's change lets it: set only just clear
+  //  of him, a foot came down 39 px from a child who then took a step and was under it)
   const reach = (h.x - lead) * d;
-  if (reach > -tallOf(def) * 2 && reach < st * 2 + room) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); }
+  if (reach > -tallOf(def) * 2 && reach < st * 2 + room) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); want = e; }
   // (its stamp: a front foot that comes down within a stride of the wall)
   if (s.wallAt === undefined && front && (lead + d * st - wallLead(def)) * d >= -st - EPS) { s.wallAt = s.step + 1; want = (wallLead(def) - (lead + d * st)) * d; }
+  else if (lo <= hi) want = Math.min(st / 2, Math.max(-st / 2, want));
   s.pace = st + (lo <= hi ? Math.min(hi, Math.max(lo, want)) : Math.min(st / 2, Math.max(-st / 2, e)));
 }
 
@@ -943,8 +947,9 @@ export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink
     case 'stand': return !def.closing ? 0 : def.closing.nose && x !== undefined && !(frontDown(s) && Math.abs(aheadOf(def, s, x)) <= noseRoom(def)) ? 0 : 1;
     // (NOSE TO NOSE: it still stands over him as it sniffs him: the sign goes as its first foot lifts to walk on)
     case 'sniff': return def.closing?.nose ? 1 : 0;
-    // (NOSE TO NOSE, its walk on before its stamp: if he has gone on ahead of its nose it comes on to him, and over him (offPace): the
-    //  sign shows until its nose is past him again. He had run on ahead to the wall it had still to break and waited there with none)
+    // (NOSE TO NOSE, its walk on before its stamp: if he has gone on ahead of its nose and stands there it comes on to him, and over
+    //  him (offPace): the sign shows until he moves or its nose is past him. He had run on ahead to the wall it had still to break and
+    //  waited there with none)
     case 'off': return def.closing?.nose ? headOf(def, set, s) : 0;
     case 'walk': return headOf(def, set, s);
     default: return 0;
