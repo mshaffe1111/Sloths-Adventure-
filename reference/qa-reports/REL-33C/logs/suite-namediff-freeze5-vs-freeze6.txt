@@ -1,0 +1,23 @@
+old 4969 tests, new 4975 tests
+  + A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM (ENG-33R; ENG-33U): one that walks toward him marks time at its path's end; he stands still on the print of each of its fou
+  + A STILL STEP AT THE HALF-STEP (ENG-33U): he stands at the heel of the foot its half-step is due on: that foot does not lift (no foot in the air, no shadow), the step passes on its own clock with its h
+  + BEHIND ITS NOSE IT NEVER WAITS FOR HIM FOR GOOD (ENG-33U; the careful player who came back under its belly and stood, as Dot's rule asks, waited with it 356 s on 3-3): wherever he stands still behind 
+  + HE READS AT ITS FEET: a near leg he stands at (12 px behind its sole, or on it) is see-through (LEG_SEE); 200 px off it is whole; walked past it 2 px at a time its strength never jumps more than 0.06 
+  + IT NEVER STANDS FOR HIM FOR GOOD (ENG-33U): one who stands still where its walk off left him, NOSE_KEEP and more behind its hindmost foot, as Dot's rule asks of one that has stopped, is stood for no l
+  + ONE HEAD AT A TIME: through every head-lift, look, sniff, tell and stamp (both ways, 40 s each), no frame paints two body frames both over 15% strong; the head states all came
+  + SET DOWN UNDER A FOOT THAT GAINS NO GROUND (ENG-33U): its half-step's foot is in the air when he is set down on its print (a put-back's or a respawn's place): it never comes down on him and never wait
+  + the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after th
+  - A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: one that walks toward him marks time at its path's end; he stands still on the print of each of its four feet in turn: that foot is kept down (or u
+  - the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after th
+
+Each added/removed name, the file that holds it (git grep on 4550e917d for added, on e7924ecf8 for removed; ENG-33U's changed test files: gaitDraw, gaitKeep, gaitNose):
+  + A FOOT THAT GAINS NO GROUND NEVER COMES ... -> src/game/gaitKeep.test.ts 
+  + A STILL STEP AT THE HALF-STEP (ENG-33U):... -> src/game/gaitKeep.test.ts 
+  + BEHIND ITS NOSE IT NEVER WAITS FOR HIM F... -> src/game/gaitNose.test.ts 
+  + HE READS AT ITS FEET: a near leg he stan... -> src/game/gaitDraw.test.ts 
+  + IT NEVER STANDS FOR HIM FOR GOOD (ENG-33... -> src/game/gaitNose.test.ts 
+  + ONE HEAD AT A TIME: through every head-l... -> src/game/gaitDraw.test.ts 
+  + SET DOWN UNDER A FOOT THAT GAINS NO GROU... -> src/game/gaitKeep.test.ts 
+  + the hold, step by step (the script alone... -> src/game/gaitNose.test.ts 
+  - A FOOT THAT GAINS NO GROUND NEVER COMES ... -> src/game/gaitKeep.test.ts 
+  - the hold, step by step (the script alone... -> src/game/gaitNose.test.ts 
