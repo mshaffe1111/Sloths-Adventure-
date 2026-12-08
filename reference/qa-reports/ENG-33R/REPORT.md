@@ -60,6 +60,7 @@ did; `pieces/gaitPiece.ts:455-458` drew the ring there. Past the ring: no hold, 
 - A pure-script test of a giant out of the dark must hand it the set-off link (`back`), or it starts ahead of him.
 
 ## Status
-DONE, pushed on `t-eng-33r` (engine proven at 106866b7; head 13624acb adds only a comment and this report). All of THE BAR 1-6 met as
-counted above. Not run by me: the full release gate set (the release runs it once). Hours: 10:36 PM to 12:50 AM ET, about 2.25 h.
+DONE, pushed on `t-eng-33r` (engine proven at 106866b7; the commits after it, 13624acb and this report's, add only a comment, the
+report and its evidence). All of THE BAR 1-6 met as counted above. Not run by me: the full release gate set (the release runs it once).
+Hours: 10:36 PM to 12:48 AM ET, about 2.2 h.
 Cost: get_session shows no dollar figure for this session.
