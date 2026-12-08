@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -27,21 +27,25 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (10:35 PM): 2 running
-- ART-33P session_01FhBbYK49EN9i3awnCRMA9y (Opus high, tags art), branch t-art-33 (from 54f63c354). Brief briefs-1207/art-33p.txt
-  (0e966066e): the giant first (a huge, gentle, old SLOTH, not a bear; lit + dark), contact sheet beside Pokey ~12:00 AM, then STOP
-  for the lead's word; then prints, ring, wall whole/broken, the cut. Cap $9 (giant $7). Started 10:30 PM.
-  10:33 PM (REPORTED): its settings-file step was refused by its own permission check (a helper editing its permissions); the rule
-  also names tools under another server name there. $0 spent. 10:33 PM the lead: call hf_sandbox once on Matt's 10:24 PM word; if
-  refused, stop and send the exact refusal.
-  11:06 PM CHECKED (get_session): BLOCKED since 10:33 PM on a permission prompt for hf_sandbox create, $0 spent. The rule in project
-  settings names mcp__Hugging_Face__*; that session's tools are mcp__ccefee7b-0404-4532-a055-08db5ae8a1d0__*, so it does not match.
-  11:07 PM the lead's edit to add those names was refused by its own permission check (not retried). 11:07 PM Matt asked (push +
-  chat) to tap Allow in the ART-33P session. The giant sheet waits on that; ~12:00 AM will slip.
+## Lanes (11:26 PM): ENG-33R running; the lead paints
+- THE GIANT'S PAINTING: the LEAD runs it in this session (Matt 11:09 PM: "Use Hugging Face. And if the painter doesn't want to
+  use it, then fire it."). ART-33P archived 11:09 PM, $0 spent: blocked 10:33-11:09 PM on an HF approval that the HF server's own
+  policy asks for (decision source mcpServerPolicy: no project rule can answer it). Matt's Allow landed 11:09:43, the archive 11:09:45;
+  CHECKED hf_jobs ps 11:10 PM: nothing running from it. Sandbox 6b178361d4e4160c76202571 (rtx-pro-6000) created 11:11 PM; /w is
+  read-only in today's sandbox, so run.sh at 28af9a5b5 runs with /w -> /sbx/home/w (sed, in the sandbox only). spec-33g: giantA
+  s11/s23/s37 + dark relights of s11/s23. Model loaded ~11:25 PM. Worktree scratchpad/art33 on t-art-33. Then: contact sheet beside
+  Pokey, look, show Matt, then the rest (prints, ring, wall, the cut) the same way.
 - ENG-33R session_01FhBbYKB5BtExNpP8Y6p7oP (Opus xhigh, tags engine), base 115ed27b1, branch t-eng-33r [skip ci]. Brief
   briefs-1207/eng-33r.txt (6e2c2d7b3) + evidence eng-33r-evidence/: THE CLOSING COMES TO HIM wherever he stops (from `from` to the
   wall's face), the sign shows, the wall breaks, no foot on him; the ring moves or goes; a true new-player bot (every tier, both
   settings, both views, seeds 1-16) with a plant; then the bot over ALL of 3-3. CHECKPOINT 1 12:30 AM; push 2:30 AM; stop 3:30 AM.
+  11:13 PM CHECKPOINT 1 (d8c6b3e9, early): the fault at gait.ts:634-662 (hold only at the fixed noseMark) + :565-588 (the script).
+  Plan: the nose closing walks NO script, it walks to HIM and stands over him wherever he is; the sign as it comes into view; ring
+  drawn only under its head. REPORTED: bare bot on base 0/320 clean (every run rescued at the wall); new 316/320, plant 0/20; toy
+  sweep base 32/508 vs new 508/508 (nearest foot 39 px). FOUND a 2nd knowledge-only dead end: body 2 marking time over a slow
+  CHILD (4 runs, put back 8 times, x ~10600). 11:14 PM RULED: plan accepted; (a) engine fix for the foot marking time; after the
+  wall's stamp its feet tread no one. By 11:26 PM CHECKED by the lead: its stills (before: nothing comes at the wall; after: it over
+  him with the sign; the wall broken, him under it). Pushed since: d52a786e9, 8f2c0c62e, 74ebcd3b8.
 - Archived today: ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
 
 ## Next, in order
