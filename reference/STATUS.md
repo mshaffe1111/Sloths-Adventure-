@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 1:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -31,16 +31,20 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (12:05 PM): ONE. ENG-33T (Opus xhigh, engine) session_01FhBbYLmc7vnnbQJHbrtR3G, created 12:05 PM, base a9eba451b
-  (t-eng-33r head), branch t-eng-33t [skip ci]. Brief 67ece484f (reference/handoffs/briefs-1208/eng-33t.txt): the painted giant,
-  prints, ring and wall go into 3-3 in place of the code-drawn stand-ins; him readable under the near front leg at the wall break;
-  the gait's logic untouched. CHECKPOINT 1 ~1:05 PM (plan + the walking still); push ~3:05 PM; hard stop ~4:05 PM.
-  12:28 PM CHECKPOINT 1 (a817dd1a1, early). CHECKED by the lead 12:30 PM: its stills (walking under it upright/sideways, head lift, the
-  turn with the sign, a stamp, the toy row): one painted animal, him readable; gait.ts untouched (diff). RULED 12:30 PM: legs (feet
-  planted 252 px, lower legs ~110 px: lean <=20 deg + the pivot slides under the belly) ACCEPTED if a one-step frame strip reads as
-  walking, not skating; nose (the painted head cannot hang "a hand over him": over the mark with its head raised in the hold, its
-  sniff on the floor 76 px from the mark, never on him) ACCEPTED; wall (3-3's is 56x420, the paint 189x442: column 72 wide, bands
-  repeated, no stretch, no stage data) ACCEPTED if no seam shows.
+## Lanes (1:34 PM): ONE. REL-33B (Opus xhigh, integration) session_01FhBbYMNy7q5jikd9JZpZsR, created 1:34 PM, on release-0.10.7
+  115ed27b1. Brief 78d566ac1 (reference/handoffs/briefs-1208/rel-33b.txt): RE-FREEZE 5 = ONE merge, t-eng-33t a460fa682 (holds
+  ENG-33R); registry, tsc, lock vs main (3-3 only), What's New lines (wait for the lead), freeze, candidate.yml's full set, gaitBare/
+  Learn/Bots, sayspage 3-3, drawcheck alone, build + store build, test page + smoke + 4 stills, PR-BODY. Frozen head by ~2:20 PM.
+## ENG-33T ACCEPTED 1:34 PM and archived ($49.47, 12:05-1:30 PM). t-eng-33t a460fa682 (code head dc8c9ec6).
+- The painted giant, prints, ring and wall drawn in 3-3; no stand-in shape left; gait.ts/gaitTime/pieces/direct untouched (diff).
+  CHECKED by the lead: tsc EXIT 0 and gaitNose + gaitDark + gaitDraw 65/65 on a460fa682 (clean worktree); every still looked at
+  (walk, one-step strip, widest leans, the wall walk-up, the wall's stamp with him under the near front leg, the hold on the ring,
+  the sniff beside him, the broken heap, lying in the dark). REPORTED: affected tests 298 (1 own assertion fixed, stageSheets 8/8),
+  gaitBare/Bots/Learn 19/19, new tests RED on a9eba451b, drawcheck alone 48/48 PASS, lock 102/102 unchanged, generalitycheck PASS.
+- Rulings: legs (lean + pivot slide; the strip reads as walking); nose (over the mark, head raised in the hold; the sniff beside him,
+  never on him); wall (column 72 over the 56 collision, bands repeated); SIZE 5.0 -> 5.4 of him (drawn 1.08x so every planted sole
+  sits on its print). Found, not this job's: the pale lit block behind the wall top is World 3's backdrop (scenery.ts:2288-2297);
+  Dot's wall card hangs through the closing when nobody taps it; gaitshoot.mjs leaves vite running.
 ## Today: THE GIANT IS PAINTED (ART-33H, the LEAD; f33672b46). CHECKED by the lead, every take looked at.
 - Sandbox 6b182175126924c4c8507884 10:25 AM to its 90 min limit: ~$4.13 (HF-SPEND). Giant job total ~$6.61 of its $9 cap; HF
   balance ~$29.0. The painting was done by 11:03 AM; this session's worker restarted and the sandbox sat idle ~53 min until its
@@ -59,8 +63,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Archived 12-07/08: ENG-33R $41.46, ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
 
 ## Next, in order
-1. ENG-33T (running): the lead opens its work every 30 min; CHECKPOINT 1 ~1:05 PM; accept on the lead's own look + counts.
-2. RE-FREEZE 5 of release-0.10.7 (ENG-33R + ENG-33T); the full run; the lead plays bare33 (all 4 shapes) + learn33 + by the rule;
+1. REL-33B (running): RE-FREEZE 5 of release-0.10.7 (ENG-33R + ENG-33T); the full run; the lead plays bare33 (all 4 shapes) + learn33 + by the rule;
    Matt's link rebuilt; Matt plays; "push"; PR (PR-BODY-final4.md is OUTDATED: rewrite for the ending fix and the painted art).
 3. Matt still to give: Skip tips hiding a level's own story lines.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
@@ -70,7 +73,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2 built direct as data: ~2.2 h of builder time. 3-1: weeks.
 - Dollars: 0.10.6's release push about $213 for 3-1 + 3-2. 3-3 so far: pieces ~$131 + DIRECT-33S $31.69 + ENG-33Q $25.18 + REL-33
-  $37.11 + ENG-33R $41.46 + HF ~$6.61 = ~$273, and it is not done (ENG-33T running).
+  $37.11 + ENG-33R $41.46 + HF ~$6.61 + ENG-33T $49.47 = ~$323, and it is not done (REL-33B running).
 
 ## Lessons (each one changes how we check)
 - A new-player bot knows NOTHING the screen does not show or say: hold right, the sign, jump when blocked. No mark, shadow or prints
