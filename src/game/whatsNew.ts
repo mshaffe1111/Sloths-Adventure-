@@ -21,7 +21,7 @@ export interface Release {
 export const WHATS_NEW: Release[] = [
   {
     version: '0.10.7',
-    date: '2026-12-07',
+    date: '2026-12-08',
     title: 'Something huge in the dark',
     items: [
       'New stage: Footprints in a Circle. Something huge is walking in the dark.',
