@@ -51,7 +51,9 @@ const want = only ? new Set(only.split(',')) : null;
 // (an id's number, '6b', or its first part, '6': a list of '6' takes 6 and 6b)
 const SHOTS_NOW = SHOTS.filter((s) => !want || want.has(s.id.split('-')[0]) || want.has(s.id.split('-')[0].replace(/b$/, '')) || want.has(s.id));
 
-const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+// (its own process group, so the whole server goes when the shoot ends: killing npx alone left vite running and eating memory)
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const stopVite = () => { try { process.kill(-vite.pid, 'SIGTERM'); } catch { /* gone */ } };
 let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 vite.stderr.on('data', (d) => (vout += d));
@@ -153,6 +155,6 @@ for (const o of ORIENTS) {
   await ctx.close();
 }
 await browser.close();
-vite.kill();
+stopVite();
 console.log(`EXIT ${bad ? 1 : 0} (${bad} not reached)`);
 process.exit(bad ? 1 : 0);

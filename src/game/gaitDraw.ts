@@ -310,7 +310,7 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   const k = giantScale(r.def.stride, tall, r.hind);
   const F = frameWeights(L);
   // (its body's middle rides midway between its shoulders and its hips; drawn in its own frame: facing the way it walks, its floor at 0.
-  //  NOSE TO NOSE: over its mark it leans its body on, or back, so its painted nose is where noseAt says)
+  //  NOSE TO NOSE: over its mark it leans its body on, or back, so its painted nose is where NOSE_PAINT says)
   const ax = (L.shoulder + L.hip) / 2 + d * (GIANT_DRAW.on * tall + noseLean(r, L, F, k));
   const base = ctx.globalAlpha;
   // (lying down: the standing giant sinks and gives way to the lying picture; getting up the other way)
