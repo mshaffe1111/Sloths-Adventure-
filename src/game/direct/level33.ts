@@ -67,16 +67,17 @@ export const STRETCH = {
 } as const;
 /** body 1's path's end, where it sleeps, and where it gets up */
 export const SLEEP_X = STRETCH.follow.x + STRETCH.follow.far;
-/** body 3, beat 9, the closing NOSE TO NOSE (ENG-33I `nose`; the toy's NOSE row): it comes out of the dark from BEHIND him as he passes
- *  `from`, walks in its 3 strides (an ODD number: a front foot stands a stride short of the mark) and stands with its head over THE
- *  MARK, where he waits, one stride past its lead. He holds still under its nose; it sniffs; it walks on over him 12 footfalls (its
- *  hindmost foot past him before the stamp) and the 12th, the stamp, breaks the wall; it walks on into the dark. `from` 700 px behind
- *  the mark (the toy's 616) */
+/** body 3, beat 9, the closing NOSE TO NOSE (ENG-33I `nose`; the toy's NOSE row), and IT COMES TO HIM (ENG-33R; Matt, 10:11 PM 12-07:
+ *  "I can't finish the level. I'm stuck on a wall."): it comes out of the dark from BEHIND him as he passes `from` and walks no script:
+ *  it comes to him wherever he is, from `from` to the wall's face, and stands with its head over him (gait.ts comeOn). He holds still
+ *  under its nose; it sniffs; it walks on over him and its stamp breaks the wall (with him under its belly, if he waited at the wall);
+ *  it walks on into the dark. Its `x`, `far` and `steps` say only where the stamp at the wall lands (gait.ts wallLead: 12 strides past
+ *  where it stood when it walked to the old fixed mark) */
 const C_X = 12164, C_FAR = 3, C_STEPS = 12;
 export const CLOSE = {
   from: C_X + (C_FAR + 1) * STRIDE - 20, x: C_X, far: C_FAR * STRIDE, steps: C_STEPS,
-  /** where its lead stands, and the mark he waits at (gait.ts noseMark: x + far + stride) */
-  stand: C_X + C_FAR * STRIDE, mark: C_X + (C_FAR + 1) * STRIDE,
+  /** the middle of the closing's floor, where the old fixed mark was: the threads and their fuse hang there (it comes to him anywhere) */
+  mark: C_X + (C_FAR + 1) * STRIDE,
   wallX: C_X + (C_FAR + C_STEPS) * STRIDE, wallW: 56, wallTall: 420,
   /** footfalls it walks on past the wall before the dark closes over it: he follows it out and it is still walking away ahead of
    *  him, on screen, when he passes Dot's reveal line (DIRECT-33S2) */
@@ -104,7 +105,7 @@ export interface Numbers33 {
   rhythm: GaitSet;
   /** beat 8's: walking toward him */
   under: GaitSet;
-  /** beat 9's set: its two strides in, then the closing */
+  /** beat 9's set: the closing, nose to nose; no beats (it walks no script: it comes to him, ENG-33R) */
   close: GaitSet;
   /** a heart by every flag (Easy's rule in this game) */
   flagHearts: boolean;
@@ -116,14 +117,14 @@ export const NORMAL_33: Numbers33 = {
   under: { ...BASE_N, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.4, kind: 'sniff' }, { steps: 4, stop: 3, kind: 'look' }, { steps: 1, stop: 1.8, kind: 'listen', half: true }] },
   // (the closing at Easy's flown pace on both settings, 0.9 s a footfall: walking off it stays in view for the slowest follower when Dot
   //  says the reveal, DIRECT-33S2; Easy is never harder: equal)
-  close: { ...BASE_N, stepS: 0.9, beats: [{ steps: C_FAR, stop: 0 }] },
+  close: { ...BASE_N, stepS: 0.9, beats: [] },
   flagHearts: false,
 };
 export const EASY_33: Numbers33 = {
   follow: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 5, stop: 2.8, kind: 'listen' }, { steps: 2, stop: 1.6, kind: 'sniff' }, { steps: 4, stop: 2, kind: 'listen' }] },
   rhythm: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 4, stop: 2.8, kind: 'look' }] },
   under: { ...BASE_E, beats: [{ steps: 4, stop: 2.4, kind: 'listen' }, { steps: 3, stop: 1.8, kind: 'sniff' }, { steps: 4, stop: 2.8, kind: 'look' }] },
-  close: { ...BASE_E, beats: [{ steps: C_FAR, stop: 0 }] },
+  close: { ...BASE_E, beats: [] },
   flagHearts: true,
 };
 
@@ -235,10 +236,10 @@ function footsteps(n: Numbers33): DirectLayout {
     },
     {
       name: '9 the circle closes', x0: 11700, x1: WIDTH,
-      // (the packed mud wall stands ahead; Dot explains it as he comes to the closing, before the giant comes. He waits at the mark (a ring
-      //  of pebbles between two of its old prints); it comes out of the dark from behind him and stands with its head over him; the long
-      //  hold; the threads round them wake while he holds still; it sniffs, walks on over him and its last stamp breaks the wall; he
-      //  follows its prints out. The reveal is said past the wall, so only after the hold and the stamp, with 1,950 px of quiet floor
+      // (the packed mud wall stands ahead; Dot explains it as he comes to the closing, before the giant comes. It comes out of the dark
+      //  from behind him, to him, wherever he is, and stands with its head over him (ENG-33R: no fixed place to wait); the long hold; the
+      //  threads round the middle of the floor wake while he holds still; it sniffs, walks on over him and its stamp breaks the wall; he
+      //  follows it out. The reveal is said past the wall, so only after the hold and the stamp, with 1,950 px of quiet floor
       //  after Dot's line before the shrine)
       says: [
         { x: CLOSE.from - 50, text: LINES_33.wall, teach: true },

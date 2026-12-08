@@ -12,7 +12,7 @@ import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BEAT_33, CLOSE, STRIDE as STRIDE_PX, EASY_33, EXIT_X, LEVEL_33, LINE_33_UNLAID, LINES_33, NORMAL_33, STRETCH, WIDTH } from './direct/level33.ts';
 import { EASY as TOY_EASY, NORMAL as TOY_NORMAL } from './direct/gaitHarness.ts';
-import { aheadOf, atNose, gaitX, noseMark, tallOf, type GaitDef, type GaitState } from './gait.ts';
+import { aheadOf, atNose, gaitX, noseMark, tallOf, wallLead, type GaitDef, type GaitState } from './gait.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay, type Pad } from './realPlay.ts';
@@ -141,8 +141,11 @@ test("one creature: four stretches on one beat in three bodies (one per way), ea
     assert.deepEqual(G.map((g) => !!g.sleeps), [true, false, false, false], `${s}: it sleeps at the breather only`);
     assert.deepEqual(G.map((g) => [!!g.fromDark, !!g.intoDark]), [[false, false], [false, true], [true, true], [true, true]], `${s}: out of the dark, into the dark`);
     assert.equal(G[3].closing?.nose, true, `${s}: the closing is nose to nose`);
-    assert.equal(noseMark(G[3]), CLOSE.mark, `${s}: the mark he waits at`);
-    assert.ok(CLOSE.from < CLOSE.mark && CLOSE.mark < G[3].to && (CLOSE.far / STRIDE_PX) % 2 === 1 && CLOSE.steps >= 12, `${s}: the mark on his stretch, an odd stand, 12+ steps over him`);
+    // (ENG-33R: it walks no script and has no fixed place: it comes to him anywhere from `from` to the wall, whose stamp lands at the
+    //  wall; 12 strides from where its old fixed mark was, so one who waits there has the whole walk over him)
+    assert.deepEqual([G[3].normal.beats.length, G[3].easy.beats.length], [0, 0], `${s}: the closing walks no script, it comes to him`);
+    assert.equal(wallLead(G[3]), CLOSE.wallX, `${s}: its stamp lands at the wall`);
+    assert.ok(CLOSE.from < CLOSE.mark && noseMark(G[3]) === CLOSE.mark && CLOSE.steps >= 12, `${s}: from the old fixed mark (${CLOSE.mark}), 12+ steps over him to the wall`);
     // (PIECES.md 1e rule 1, ENG-33L: body 1 goes about 2 s after its path's end; body 2's stretch starts past that end)
     assert.ok(G[2].from > G[1].x + G[1].far, `${s}: body 2 starts at ${G[2].from}, before body 1's path's end ${G[1].x + G[1].far}`);
     assert.ok(G[1].from <= G[0].x + G[0].far - 700, `${s}: he comes up behind its sleeping rump (~700 px short of where it lies, ENG-33D 1b) to wake it`);
