@@ -271,9 +271,8 @@ function markTime(stand: boolean, foot: number) {
 test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM (ENG-33R; ENG-33U): one that walks toward him marks time at its path\'s end; he stands still on the print of each of its four feet in turn: the foot by him does not lift (a still step: it would come down on its own print, and he is in its reach), the others go on marking time, its clock never stands still and a foot of it comes down within 3 steps; none lands on him; a child\'s slow walk through under it, moving only while no sign shows, is never put back', () => {
   for (let foot = 0; foot < 4; foot++) {
     const q = markTime(true, foot);
-    assert.equal(q.end, 2000 - 250, `foot ${foot}: it had reached its path's end and marks time`);
-    // (set down on a print whose foot was in the air, that foot takes a whole step on instead of waiting: a stride past its path's end)
-    assert.ok(q.moved === 250 || (q.whole > 0 && q.moved === 250 + DEF.stride), `foot ${foot}: it marks time at its path's end (moved ${q.moved}, whole steps ${q.whole})`);
+    assert.equal(q.end, 2000 - 250, `foot ${foot}: it had reached its path's end`);
+    assert.deepEqual([q.moved, q.whole], [250, 0], `foot ${foot}: it marks time at its path's end (moved, whole steps)`);
     assert.deepEqual([q.trod, q.knocks], [0, 0], `foot ${foot}: standing still on its print: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
     // (ENG-33U: ENG-33R kept that foot and held the step's clock while he stood there: it waited for him for good)
     assert.equal(q.frozen, 0, `foot ${foot}: frames its step's clock stood still while it walked`);
