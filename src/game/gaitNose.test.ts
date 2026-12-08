@@ -6,7 +6,7 @@
  *     he holds; it lowers its nose to him and walks on OVER him, no foot within reach of him; its last stamp breaks the wall once its
  *     hindmost foot has passed him; he follows its prints out
  *   - a move in the hold is a miss as anywhere: the first spared, the next the tell, the stamp in place and back to a print, no heart
- *   - he moves under it as it walks on: the falling foot does what it does on any stretch: its shadow first, back to a print
+ *   - he moves under it as it walks on: from its sniff on its feet tread no one (ENG-33R, the lead's ruling): never put back
  *   - IT COMES TO HIM (ENG-33R): he waits on the print its front foot came down on when it walked to its old fixed stand: it comes to
  *     him there instead, and no foot comes down on him
  * The played tests read only what the base had (the piece's runs, the drawer), so they run on the base too: RED there.
@@ -90,7 +90,7 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         const L = piece.landing(r);
         // (UNDER IT AS IT WALKS ON: once three of its feet have come down round him he leaves the mark for the print its next FRONT
         //  foot will land on, a stride or more ahead of him, and stands there)
-        if (mode === 'under' && ph === 'off' && !seen.knockTo.length) {
+        if (mode === 'under' && ph === 'off' && !seen.knockTo.length && !r.s.broke) {
           // (ENG-33R: he steps under it while it is in the air, its shadow on that print, and is on the print before it lands: one who
           //  STANDS still on a print as it walks on is never landed on, offPace keeps every foot after clear of him)
           if (Number.isNaN(target) && r.s.step >= 3 && L && L.x - p.x > 40 && L.x - p.x < 260 && L.left > (L.x - p.x) / 285 + 0.25) target = L.x;
@@ -152,14 +152,13 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
 
 for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) {
   const tag = `${shape} ${setting}:`;
-  test(`RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, ${shape}, ${setting}: he may move (it walks: nothing is heard), and stepping under its next front foot as it is in the air, onto its shadowed print, he is treated as on any stretch: its shadow first, put back on a print or where he came in, no heart`, () => {
-    const { seen, s, trod, knocks, hp, lives, lost, set } = play(setting, size, 'under');
+  test(`RED ON THE BASE (its walk on over him put him back): HE MOVES UNDER IT AS IT WALKS ON, ${shape}, ${setting} (ENG-33R, the lead's ruling: "when it walks, we walk"): he steps under its next front foot as it is in the air, onto its shadowed print, and the foot comes down there: from its sniff on its feet tread no one, as any closing's walk off: never put back, no heart, and he walks out`, () => {
+    const { seen, s, trod, knocks, hp, lives, lost } = play(setting, size, 'under');
     if (process.env.NOSE_SAY) console.log(tag, JSON.stringify(seen));
     assert.ok(seen.onHim >= 1, `${tag} a foot came down on the print he walked to (${seen.onHim})`);
-    assert.deepEqual([trod, knocks], [seen.onHim, seen.onHim], `${tag} every foot that came down on him put him back: feet on him ${seen.onHim}, counted ${trod}, put back ${knocks}`);
-    assert.ok(seen.shadowLead >= set.shadow - 0.07, `${tag} its shadow showed on that print ${seen.shadowLead.toFixed(2)} s before it landed (${set.shadow} s)`);
-    assert.ok(seen.knockTo[0] < seen.rearAtKnock[0] || Math.abs(seen.knockTo[0] - NOSE.from) < 40, `${tag} he was set back at x ${seen.knockTo[0]}, behind its hindmost foot (${seen.rearAtKnock[0]}) or where he came in (${NOSE.from})`);
+    assert.deepEqual([trod, knocks], [0, 0], `${tag} feet on him counted, put back`);
     assert.deepEqual([s.misses - seen.missesAtSniff, s.stamps, hp[0], lives[0], lost], [0, 0, hp[1], lives[1], 0], `${tag} misses heard as he moved under it, stamps, hearts, lives, hearts lost`);
+    assert.deepEqual([s.broke, seen.end], [true, 'out'], `${tag} the wall broken, he walked out`);
   });
 
   test(`RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, ${shape}, ${setting}: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out`, () => {

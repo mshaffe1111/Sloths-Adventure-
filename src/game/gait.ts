@@ -36,8 +36,8 @@
  * behind its nose (it does not walk back) nothing counts and no sign shows until he comes forward under it. Held, it lowers its nose
  * to him, then walks on OVER him, every foot on the one line of prints its stand set (none comes down within its reach of him), and
  * the front foot that comes down within a stride of its wall is its stamp: as near the wall's face as leaves him clear (offPace), so
- * by the wall it may stamp with him under its belly. A falling foot counts in this closing as on any stretch (the piece: its shadow
- * first): only one who MOVES is ever under one.
+ * by the wall it may stamp with him under its belly. A falling foot counts as on any stretch only as it comes to him (the piece:
+ * its shadow first); from its sniff on its feet tread no one: he walks as it walks on over him and out (the lead's ruling, ENG-33R).
  *
  * THE REST (GaitDef.sleeps): a stretch that ends in sleep. When he is past it, it walks on to its path's end with no more stops (it
  * hears nothing now), settles down over GAIT_REST.lie s and sleeps there: scenery he may pass, it does nothing to him. Unset, a giant

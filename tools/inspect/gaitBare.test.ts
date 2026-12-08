@@ -3,7 +3,8 @@
  * I'm stuck on a wall."). Played in the real engine by every tier bot (firsttimer.ts), Normal and Easy, upright and sideways:
  *   - THE BARE NEW PLAYER (FirstTimer.gaitBare): he holds his way on, and once Dot's card with the rule has been on his screen he stands
  *     ONLY while THE SIGN shows over him (GaitPiece.hush), his stopReact late. No mark, no shadow, no prints, no pace behind a giant,
- *     never its phase. Blocked, he jumps. He reaches the shrine on his own feet: no rescue, no harm, no stuck spot over 15 s.
+ *     never its phase. Blocked, he jumps. He reaches the shrine on his own feet: no rescue, no harm, no stuck spot over 15 s, and the
+ *     closing never puts him back (the lead's ruling: from its sniff on its feet tread no one; a still player is never trod).
  *   - ONE WHO STOPS (FirstTimer.gaitStopAt): early on the closing's floor, anywhere along it, and against the wall: he stands where he
  *     stopped until he sees the wall broken. The closing comes to him there; no foot comes down on him; he finishes.
  *   - THE PLANT (gait.ts GAIT_PLANT.fixedNose, this file only): the old closing, its stand fixed at its mark. The bare player runs on to
@@ -54,7 +55,7 @@ function run(id: string, who: FirstTimer, portrait: boolean, seed: number, cap: 
 const toy = (who: FirstTimer, portrait: boolean, seed = 1): Played => withGaitToy(() => run(GAIT_TOY, who, portrait, seed, 240), NOSE_LEVEL);
 const l33 = (who: FirstTimer, portrait: boolean, seed = 1): Played => run('3-3', who, portrait, seed, 900);
 const fails = (q: Played, still = false): boolean =>
-  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || q.still > 0;
+  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || q.still > 0 || q.knocks > 0;
 const line = (name: string, q: Played): string =>
   `${name}: end ${q.end}, rescues ${q.rescues}, harms ${q.harms}, longest stuck ${q.stuck.toFixed(1)} s, wall broken ${q.broke}, feet or a stamp on him standing still ${q.still}, feet on him in all ${q.trod}, put back ${q.knocks}, ${q.t.toFixed(0)} s`;
 

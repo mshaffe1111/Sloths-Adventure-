@@ -321,9 +321,10 @@ export class GaitPiece implements StagePiece {
             const p = host.player, reach = FOOT_HALF * r.tall + HERO_CORE;
             //  (nor once the dark has begun to close over it: a foot whose shadow is fading treads no one)
             const dim = darkOf(r.def, r.set, r.s);
-            // (and once a nose closing's stamp has broken its wall the story is over: as any closing's walk off, its feet tread no one;
-            //  the stamp's own foot neither: it lands as the wall breaks. A new player ran on after it and was put back behind the wall)
-            if (!r.knock && (!r.def.closing || (r.def.closing.nose && !r.s.broke)) && dim < DIM_TREAD && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
+            // (NOSE TO NOSE: its feet tread him only as it comes to him. From its sniff on, its walk on over him and out, its stamp too,
+            //  they tread no one, as any closing's walk off: the rule is "when it walks, we walk", and a new player who walked as it
+            //  walked on over him was put back for it, 92 times in 320 runs: the lead's ruling, ENG-33R)
+            if (!r.knock && (!r.def.closing || (r.def.closing.nose && r.s.phase === 'walk')) && dim < DIM_TREAD && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
               r.knock = { at: host.t + KNOCK_S, to: r.safe >= 0 ? r.prints[r.safe] : r.s.entry };
               r.trod += 1;
             }
