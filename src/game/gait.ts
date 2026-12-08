@@ -880,11 +880,18 @@ function offPace(def: GaitDef, s: GaitState, h: GaitHero): void {
   // (only where a foot of its may yet come down near him: from its tail's end to a stride past its next foot. There the line is set
   //  with him midway between two of its prints, a stride from each, as near as half a stride's change lets it: set only just clear
   //  of him, a foot came down 39 px from a child who then took a step and was under it)
-  const reach = (h.x - lead) * d;
-  if (reach > -tallOf(def) * 2 && reach < st * 2 + room) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); want = e; }
-  // (its stamp: a front foot that comes down within a stride of the wall)
-  if (s.wallAt === undefined && front && (lead + d * st - wallLead(def)) * d >= -st - EPS) { s.wallAt = s.step + 1; want = (wallLead(def) - (lead + d * st)) * d; }
-  else if (lo <= hi) want = Math.min(st / 2, Math.max(-st / 2, want));
+  // (its hindmost foot stands at most a body's length (gaitDraw.ts hindOf: an odd number of strides near 1.1 of how tall it stands) and
+  //  two strides behind its lead; no foot ever comes down behind it again)
+  const tall = tallOf(def), hind = (2 * Math.max(0, Math.round(((1.1 * tall) / st - 1) / 2)) + 1) * st;
+  const reach = (h.x - lead) * d, near = reach > -(hind + 2 * st + FOOT_HALF * tall + 12) && reach < st * 2 + room;
+  if (near) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); want = Math.min(st / 2, Math.max(-st / 2, e)); }
+  // (its stamp: a front foot that comes down within a stride of the wall: at the wall's face, unless he is under it, by the wall: then
+  //  where it keeps him midway, a stride from him, just past the face. Nudged to the face, it came down 42 px from him and on the
+  //  phone its claws were over his toes, ENG-33R's stills)
+  if (s.wallAt === undefined && front && (lead + d * st - wallLead(def)) * d >= -st - EPS) {
+    s.wallAt = s.step + 1;
+    if (!near || (wallLead(def) - h.x) * d > 2 * st) want = (wallLead(def) - (lead + d * st)) * d;
+  }
   s.pace = st + (lo <= hi ? Math.min(hi, Math.max(lo, want)) : Math.min(st / 2, Math.max(-st / 2, e)));
 }
 

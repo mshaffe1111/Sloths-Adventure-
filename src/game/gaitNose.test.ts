@@ -416,7 +416,7 @@ function stillAt(x: number, easy: boolean) {
   return { s, nearest, reach, stood, frontShort, stamp, wall: def.x + def.far + def.closing!.steps * def.stride, room: G.noseRoom(def), t: f / 30 };
 }
 
-test('IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall\'s face (every 6 px, both settings) it stands with its head over him (his middle within its mark\'s room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall\'s place: no foot, the stamp\'s too, ever within its reach of him', () => {
+test('IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall\'s face (every 6 px, both settings) it stands with its head over him (his middle within its mark\'s room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall\'s place (a stride, he by the wall under it): no foot, the stamp\'s too, ever within its reach of him', () => {
   const bad: string[] = [];
   let n = 0, worst = Infinity, stampOff = 0;
   for (const easy of [false, true]) for (let x = NOSE.from + 1; x <= NOSE.wall.x0 - 20; x += 6) {
@@ -424,7 +424,8 @@ test('IT COMES TO HIM, the script: wherever he stands still from its `from` to t
     n++;
     worst = Math.min(worst, q.nearest);
     if (q.s.broke) stampOff = Math.max(stampOff, Math.abs(q.stamp - q.wall));
-    if (!(Math.abs(q.stood) <= q.room) || !(Math.abs(q.frontShort - TOY.stride) <= q.room + 1) || !q.s.broke || q.nearest <= q.reach || Math.abs(q.stamp - q.wall) > TOY.stride / 2 + 1e-6)
+    // (the stamp within half a stride of the wall's place, or, with him by the wall under it, within a stride: where it keeps him midway)
+    if (!(Math.abs(q.stood) <= q.room) || !(Math.abs(q.frontShort - TOY.stride) <= q.room + 1) || !q.s.broke || q.nearest <= q.reach || Math.abs(q.stamp - q.wall) > (q.wall - x < 3 * TOY.stride ? TOY.stride : TOY.stride / 2) + 1e-6)
       bad.push(`${easy ? 'easy' : 'normal'} x ${x}: stood ${q.stood.toFixed(1)} px off its mark (room ${q.room.toFixed(1)}), front foot ${q.frontShort.toFixed(0)} short, broke ${q.s.broke}, nearest foot ${q.nearest.toFixed(1)} (reach ${q.reach.toFixed(1)}), stamp at ${q.stamp.toFixed(0)} (wall ${q.wall}), ${q.s.phase} at ${q.t.toFixed(1)} s`);
   }
   console.log(`it comes to him: ${n} places, ${n - bad.length} clean; the nearest foot to him ${worst.toFixed(1)} px; the stamp at most ${stampOff.toFixed(1)} px from the wall's place`);
