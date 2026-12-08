@@ -28,16 +28,18 @@ const BOTH = (who: FirstTimer): FirstTimer[] => [{ ...who, setting: 'normal' }, 
 /** the longest he may stand stuck anywhere (s): the lead's bar */
 const STUCK_MAX = 15;
 
-/** `still`: feet that came down on him at the closing while he stood still (at rest on the floor, its wall not yet broken): the bar's
- *  "never trod on or stamped in this closing for standing still"; `knocks`: every put-back at the closing, walking ones too */
+/** `still`: feet or a stamp that came down on him at the closing while he STOOD STILL (the bot standing for the sign or at its stop,
+ *  at rest on the floor, half a second or more): the bar's "never trod on or stamped in this closing for standing still"; `knocks`:
+ *  every put-back at the closing, those of one who walked under its falling feet too */
 interface Played { end: string; rescues: number; harms: number; stuck: number; trod: number; still: number; knocks: number; broke: boolean; t: number }
 
 function run(id: string, who: FirstTimer, portrait: boolean, seed: number, cap: number): Played {
-  let piece: GaitPiece | undefined, trodWas = 0, still = 0, stamps = 0;
-  const r = firstTimer(id, seed, who, { cap, portrait, onFrame(s: RealPlay) {
+  let piece: GaitPiece | undefined, trodWas = 0, still = 0, stamps = 0, restFor = 0;
+  const r = firstTimer(id, seed, who, { cap, portrait, onFrame(s: RealPlay, bot: object) {
     piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
     const c = piece!.runs.find((q) => !!q.def.closing?.nose)!;
-    const rest = s.p.grounded && Math.abs(s.p.vx) < 5 && !c.s.broke;
+    restFor = (bot as { hiding?: boolean }).hiding && s.p.grounded && Math.abs(s.p.vx) < 5 ? restFor + 1 : 0;
+    const rest = restFor >= 15;
     if (c.trod > trodWas && rest) still++;
     if (c.s.stamps > stamps && rest) still++;
     trodWas = c.trod;
@@ -52,7 +54,7 @@ function run(id: string, who: FirstTimer, portrait: boolean, seed: number, cap: 
 const toy = (who: FirstTimer, portrait: boolean, seed = 1): Played => withGaitToy(() => run(GAIT_TOY, who, portrait, seed, 240), NOSE_LEVEL);
 const l33 = (who: FirstTimer, portrait: boolean, seed = 1): Played => run('3-3', who, portrait, seed, 900);
 const fails = (q: Played, still = false): boolean =>
-  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || (still && q.still > 0);
+  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || q.still > 0;
 const line = (name: string, q: Played): string =>
   `${name}: end ${q.end}, rescues ${q.rescues}, harms ${q.harms}, longest stuck ${q.stuck.toFixed(1)} s, wall broken ${q.broke}, feet or a stamp on him standing still ${q.still}, feet on him in all ${q.trod}, put back ${q.knocks}, ${q.t.toFixed(0)} s`;
 
@@ -72,7 +74,8 @@ test('THE NOSE TOY ROW, one who STOPS anywhere on the closing\'s floor (from its
   const bad: string[] = [];
   let n = 0;
   for (const who of [{ ...FT_ADULT, setting: 'normal' as const }, { ...FT_CHILD, setting: 'easy' as const }]) for (const portrait of [true, false]) {
-    for (let x = NOSE.from + 10; x <= NOSE.wall.x0; x += 24) {
+    // (to the wall's face: his middle stands half his width short of it, ~19 px)
+    for (let x = NOSE.from + 10; x <= NOSE.wall.x0 - 22; x += 24) {
       const q = toy({ ...who, gaitBare: true, gaitStopAt: x }, portrait);
       n++;
       if (fails(q, true)) bad.push(line(`${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'} stops at ${x}`, q));

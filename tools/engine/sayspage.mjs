@@ -2,7 +2,7 @@
  * WHAT A LEVEL SAYS REACHES THE PAGE (ENG-33H): the real game page at phone size, the real DotGuide, the words read off the bubble in
  * the DOM. A stage whose last giant is a CLOSING is played the way a player plays its end: Pokey stands at the closing until the stamp
  * has broken the wall, walks on at a run and stands short of the exit. A closing NOSE TO NOSE (gait.ts GaitClosing.nose) is played as
- * its player plays it: he stands ON THE MARK (gait.ts noseMark: one stride past where its lead stands), lets the earlier bodies of
+ * its player plays it: he stands where its old fixed mark was (gait.ts noseMark; since ENG-33R it comes to him wherever he waits), lets the earlier bodies of
  * the creature go and the closing's own come (as the bots do: he stands and waits, however long they take to walk off), holds
  * through its stand and its sniff, stays as it walks on over him, and follows it out behind its hindmost foot. Every story line the stage's data lays (the engine hands it
  * over with `who`), and every MUST (a lesson he needs to pass, StageHint.warn: on every help setting; ENG-33Q), must come up on the card; the run prints when each was said and when it was on the card, and fails on one that
@@ -66,7 +66,8 @@ for (const setting of settings) for (const help of helps) {
   await page.evaluate((every) => {
     const e = window.__engine(), piece = e.pieces.find((q) => q.kind === 'gait'), close = piece.runs[piece.runs.length - 1];
     const end = e.currentStage.exitTotemX - 60;
-    // (NOSE TO NOSE: his place is the mark, gait.ts noseMark; any other closing: a little way into its stretch, as before)
+    // (NOSE TO NOSE: his place is where its old fixed mark was, gait.ts noseMark: it comes to him there, ENG-33R; any other closing: a
+    //  little way into its stretch, as before)
     const cd = close.def, nose = !!cd.closing?.nose, stand = nose ? cd.x + cd.dir * (cd.far + cd.stride) : cd.from + 100;
     // (`all`: the legs before the closing, one for each story line laid short of it: its place, and the ground under it)
     //  (and each MUST it lays, a lesson he needs to pass, StageHint.warn: on the card on every help setting, ENG-33Q)

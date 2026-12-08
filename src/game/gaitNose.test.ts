@@ -91,7 +91,9 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         // (UNDER IT AS IT WALKS ON: once three of its feet have come down round him he leaves the mark for the print its next FRONT
         //  foot will land on, a stride or more ahead of him, and stands there)
         if (mode === 'under' && ph === 'off' && !seen.knockTo.length) {
-          if (Number.isNaN(target) && r.s.step >= 3 && L && L.x - p.x > 40 && L.x - p.x < 260 && L.left > 0.5) target = L.x;
+          // (ENG-33R: he steps under it while it is in the air, its shadow on that print, and is on the print before it lands: one who
+          //  STANDS still on a print as it walks on is never landed on, offPace keeps every foot after clear of him)
+          if (Number.isNaN(target) && r.s.step >= 3 && L && L.x - p.x > 40 && L.x - p.x < 260 && L.left > (L.x - p.x) / 285 + 0.25) target = L.x;
           if (!Number.isNaN(target)) pad = Math.abs(p.x - target) <= 12 ? {} : p.x < target ? { right: true } : { left: true };
         }
         // (the foot in the air: how long its shadow has shown on the print it will land on)
@@ -150,7 +152,7 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
 
 for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as const) for (const setting of ['normal', 'easy'] as const) {
   const tag = `${shape} ${setting}:`;
-  test(`RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, ${shape}, ${setting}: he may move (it walks: nothing is heard), and on the print its next front foot lands on he is treated as on any stretch: its shadow first, put back on a print or where he came in, no heart`, () => {
+  test(`RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, ${shape}, ${setting}: he may move (it walks: nothing is heard), and stepping under its next front foot as it is in the air, onto its shadowed print, he is treated as on any stretch: its shadow first, put back on a print or where he came in, no heart`, () => {
     const { seen, s, trod, knocks, hp, lives, lost, set } = play(setting, size, 'under');
     if (process.env.NOSE_SAY) console.log(tag, JSON.stringify(seen));
     assert.ok(seen.onHim >= 1, `${tag} a foot came down on the print he walked to (${seen.onHim})`);
