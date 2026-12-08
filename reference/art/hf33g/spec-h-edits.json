@@ -1,0 +1,65 @@
+{
+ "tag": "33h",
+ "edits": [
+  {
+   "name": "dark",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Relight this painting as if the giant sloth stands deep inside a dark underground cave at night: its fur dark, muted and cool, in deep shadow, lit only by a faint cold teal-green glow, with a thin soft pale cyan rim light along the top edge of its back, its moss, its head and its tail, its cream face mask dimmer but still readable. Do not change the drawing at all: the same animal, the same pose, the same outline, every leg, claw, fern and moss strand in exactly the same place, the same size and position, the same painted storybook style and linework. Keep the background a flat plain mid grey.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass, sky, background objects, cast shadow, extra animals, extra legs, extra heads, people, cropped, cut off, open eyes, teeth, fangs, tusks, horns, angry, scary, glowing eyes, mushrooms, lanterns, light rays, fog"
+  },
+  {
+   "name": "up",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Change only the head: the giant sloth lifts its head up high, its chin raised and its nose pointing up and forward, as if it has stopped and is listening carefully, eyes still gently closed, calm. Keep everything else exactly the same: the same giant sloth, the same body, the same four legs and feet in exactly the same places, the same moss and ferns on its back, the same tail, the same fur colours, the same hand-painted storybook style and fine linework, the same size and position in the picture, and the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass, sky, background objects, cast shadow, extra animals, extra legs, extra heads, people, cropped, cut off, open eyes, teeth, fangs, tusks, horns, angry, scary"
+  },
+  {
+   "name": "sniff",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Change only the head and neck: the giant sloth lowers its head right down in front of its front feet until its nose touches the ground, sniffing the ground, eyes gently closed, calm. Keep everything else exactly the same: the same giant sloth, the same body, the same four legs and feet in exactly the same places, the same moss and ferns on its back, the same tail, the same fur colours, the same hand-painted storybook style and fine linework, the same size and position in the picture, and the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass, sky, background objects, cast shadow, extra animals, extra legs, extra heads, people, cropped, cut off, open eyes, teeth, fangs, tusks, horns, angry, scary"
+  },
+  {
+   "name": "back",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "Change only the head: the giant sloth turns its head round over its shoulder to look back behind it, toward its tail, its face now seen facing left, eyes gently closed, calm. Keep everything else exactly the same: the same giant sloth, the same body, the same four legs and feet in exactly the same places, the same moss and ferns on its back, the same tail, the same fur colours, the same hand-painted storybook style and fine linework, the same size and position in the picture, and the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass, sky, background objects, cast shadow, extra animals, extra legs, extra heads, people, cropped, cut off, open eyes, teeth, fangs, tusks, horns, angry, scary"
+  },
+  {
+   "name": "lie",
+   "src": "gh:9a65543283dbe4791a42fff1249d9bbb59cc7e77:reference/art/hf33g/takes/gC-79.webp",
+   "w": 1536,
+   "h": 1024,
+   "seeds": [
+    11,
+    23
+   ],
+   "prompt": "The same giant sloth now lies down asleep on its belly, its legs folded under its body, its chin resting on its front paws, eyes closed, peaceful and still, facing right, seen exactly side-on. The same animal, the same moss and ferns on its back, the same tail, the same fur colours, the same hand-painted storybook style and fine linework, about the same size, centred, on the same flat plain grey background.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, cave, ground plane, grass, sky, background objects, cast shadow, extra animals, extra legs, extra heads, people, cropped, cut off, open eyes, teeth, fangs, tusks, horns, angry, scary"
+  }
+ ]
+}
