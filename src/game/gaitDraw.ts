@@ -372,29 +372,32 @@ function glow(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, r
 }
 
 /**
- * the mud wall a closing's stamp breaks (giantArtData.ts WALL_ART), painted. WHOLE: its packed column drawn a little wider than the
- * wall piece (WALL_DRAW.over a side), at one scale: its flat top under the roof, its spilled foot on the floor, and between them its
- * mud bands repeated (the band rows of the painting, squeezed a little to fit a whole number), so a wall of any height stands whole
- * without stretching. BROKEN: the low heap and its two stumps at the same scale, its middle on the column's, its bottom on the floor,
- * its chunks thrown the way the giant walks. Mirrored for one walking left
+ * the mud wall a closing's stamp breaks (giantArtData.ts WALL_ART), painted. WHOLE: its packed column drawn at one scale, its column
+ * WALL_DRAW.over px a side wider than the wall piece; the side he walks up to (the one the giant comes from) stands exactly on the
+ * piece's face, so he stops where the paint stops and never walks into it, and the rest goes past the far side. Its flat top under the
+ * roof, its spilled foot on the floor, and between them its mud bands repeated (the band rows of the painting, squeezed a little to
+ * fit a whole number), so a wall of any height stands whole without stretching. BROKEN: the low heap and its two stumps at the same
+ * scale, its middle on the column's, its bottom on the floor, its chunks thrown the way the giant walks. Mirrored for one walking left
  */
 export const WALL_DRAW = { over: 8, top: 209, band: 18 } as const;
 export function drawWall(ctx: CanvasRenderingContext2D, wall: { x: number; y: number; w: number; h: number }, dir: 1 | -1, broken: boolean): void {
   const A = broken ? WALL_ART.broken : WALL_ART.whole, pic = giantPic(A.url);
   if (!pic) return;
   const C = WALL_ART.whole.column, s = (wall.w + 2 * WALL_DRAW.over) / (C.x1 - C.x0);
-  const foot = wall.y + wall.h, mid = wall.x + wall.w / 2;
+  const foot = wall.y + wall.h, face = dir > 0 ? wall.x : wall.x + wall.w;
   ctx.save();
-  ctx.translate(mid, foot);
+  ctx.translate(face, foot);
   ctx.scale(dir, 1);
+  // (in its own frame: x 0 the face he walks up to, x on the way the giant walks)
+  const mid = (C.mid - WALL_ART.whole.face) * s;
   if (broken) {
-    ctx.drawImage(pic, -A.column.mid * s, -A.h * s, A.w * s, A.h * s);
+    ctx.drawImage(pic, mid - A.column.mid * s, -A.h * s, A.w * s, A.h * s);
     ctx.restore();
     return;
   }
   // (its foot: the painting's rows from the last band down, on the floor; its top: the rows down to there, under the roof; between:
   //  the band rows from the first crease down, as many whole times as fit)
-  const W = A.w * s, x0 = -C.mid * s, T = WALL_DRAW.top, footH = (A.h - T) * s, topH = T * s;
+  const W = A.w * s, x0 = -WALL_ART.whole.face * s, T = WALL_DRAW.top, footH = (A.h - T) * s, topH = T * s;
   const room = wall.h - footH - topH, unit = (T - WALL_DRAW.band) * s, n = Math.max(0, Math.round(room / unit)), each = n ? room / n : 0;
   for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.band, x0, -wall.h + topH + i * each, W, each + 0.5);
   ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);

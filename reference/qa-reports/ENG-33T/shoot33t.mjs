@@ -4,7 +4,9 @@
  * toy row). Pokey is pinned where the shot wants him: `pin` a world x, `under` the middle of that giant's four feet (under its belly),
  * `behind` px behind its hindmost foot. `thumb`: his thumb is down (he moves: a stop hears it). Phone size, 2x, upright 390x844 and
  * sideways 844x390.
- *   node reference/qa-reports/ENG-33T/shoot33t.mjs <outDir> <normal|easy> <port> [shot ids, comma-separated]
+ *   node reference/qa-reports/ENG-33T/shoot33t.mjs <outDir> <normal|easy> <port> [shot ids, comma-separated] [upright|sideways]
+ * `walk`: no pin, his thumb holds right (he walks up to the wall and stops where it stops him). `strip`: after the held frame the
+ * game runs two frames at a time, a still after each (one step of its legs, the lead's proof that they walk, not skate).
  * Prints what the page BUILT (the stage id, the setting, the giants' x) with each shot, and where the giant was when held.
  */
 import { spawn } from 'node:child_process';
@@ -23,6 +25,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MEAN = (run) => `piece.runs[${run}].feet.reduce((a, b) => a + b, 0) / 4`;
 /** the shots: run 0 body 1 walking (it lies down at its end), 1 body 1 waking, 2 body 2 (out of the dark, walking left), 3 the closing */
 const SHOTS = [
+  // (he WALKS up to the whole wall, thumb on right, and stops where it stops him: the closing is still far behind him in the dark)
+  { id: '0-he-walks-up-to-the-whole-wall', walk: true, run: 3, when: 'window.__engine().player.x > 13250 && Math.abs(window.__engine().player.vx) < 1 && (window.__stopAt ??= window.__engine().gameTime) + 0.8 < window.__engine().gameTime' },
+  // (THE STRIP: one step of body 1, every 2nd frame from a foot's lift to its landing, him under it)
+  { id: 'S-one-step', under: 0, run: 0, strip: 14, when: 's.phase === "walk" && s.feet >= 9 && s.t < 0.04' },
   { id: '1-walking-him-under-it', under: 0, run: 0, when: 's.phase === "walk" && s.feet >= 8 && s.t > 0.45' },
   { id: '2-it-lifts-its-head', under: 0, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
   { id: '3-the-turn-to-him-the-sign', under: 0, run: 0, thumbAfter: 'stop', when: 's.phase === "tell" && s.t > 0.35' },
@@ -68,10 +74,11 @@ for (const o of ORIENTS) {
   const info = await page.evaluate(() => {
     const e = window.__engine();
     const piece = e.pieces.find((q) => q.kind === 'gait');
-    const G = (window.__G = { piece, pin: null, under: -1, behind: 0, run: 0, thumb: false, thumbAfter: '', when: null, held: false });
+    const G = (window.__G = { piece, pin: null, under: -1, behind: 0, run: 0, thumb: false, thumbAfter: '', when: null, held: false, steps: 0 });
     const U = Object.getPrototypeOf(e).update;
     e.update = function (dt) {
-      if (G.held) return;
+      if (G.held && !(G.steps > 0)) return;
+      if (G.held) G.steps--;
       const p = this.player;
       const R = piece.runs[G.run];
       const at = () => (G.under >= 0 ? piece.runs[G.under].feet.reduce((a, b) => a + b, 0) / 4 : G.behind ? (R.def.dir > 0 ? Math.min(...R.feet) - G.behind : Math.max(...R.feet) + G.behind) : G.pin);
@@ -98,6 +105,7 @@ for (const o of ORIENTS) {
       G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
       G.held = false;
     }, sh);
+    if (sh.walk) await page.keyboard.down('ArrowRight');
     let held = false;
     for (let t = Date.now(); Date.now() - t < 150000 && !held; ) {
       held = await page.evaluate(() => window.__G.held);
@@ -113,10 +121,21 @@ for (const o of ORIENTS) {
       const e = window.__engine(), r = window.__G.piece.runs[run];
       return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lead: Math.round(r.def.x + r.def.dir * r.s.moved), pokey: Math.round(e.player.x), broke: r.s.broke, zoom: +e.zoom.toFixed(3) };
     }, sh.run);
+    if (sh.walk) await page.keyboard.up('ArrowRight');
     const f = path.join(outDir, `33-${setting}-${o.id}-${sh.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
     console.log('shot', path.basename(f), held ? 'HELD' : 'NOT REACHED', JSON.stringify(at));
     if (!held) bad++;
+    // (the strip: let the game run two frames at a time, a still after each)
+    for (let k = 1; held && k <= (sh.strip ?? 0); k++) {
+      await page.evaluate(() => { window.__G.steps = 2; });
+      for (let w = 0; w < 50 && (await page.evaluate(() => window.__G.steps)) > 0; w++) await sleep(60);
+      await sleep(200);
+      const a2 = await page.evaluate((run) => { const r = window.__G.piece.runs[run]; return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet }; }, sh.run);
+      const f2 = path.join(outDir, `33-${setting}-${o.id}-${sh.id}-${String(k).padStart(2, '0')}.jpg`);
+      await page.screenshot({ path: f2, type: 'jpeg', quality: 86 });
+      console.log('strip', path.basename(f2), JSON.stringify(a2));
+    }
   }
   await ctx.close();
 }

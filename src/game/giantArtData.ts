@@ -10,7 +10,8 @@
  *   the legs   four hinged lower legs, each turned about its `pivot` (its fur line, hidden by the body's own soft cut) so its foot lands
  *              where the gait puts that foot; `at` is where that pivot sits on the body's canvas, `foot` the sole's tip in the piece
  *   lie        asleep, its own canvas, its belly on the floor at the bottom edge, no leg pieces
- *   wall       whole / broken at one scale: `column` is the packed mud column (whole) or its two stumps (broken), `mid` its middle
+ *   wall       whole / broken at one scale: `column` is the packed mud column (whole) or its two stumps (broken), `mid` its middle;
+ *              `face` the whole column's outermost paint above its foot's root flare (the side he walks up to stands there)
  *   ring, print  laid on the floor: `base` the point on the piece that sits on the floor line
  */
 const U = (n: string) => new URL(`../assets/w3-33/${n}`, import.meta.url).href;
@@ -44,7 +45,7 @@ export const GIANT_LEGS = [
 ] as const;
 
 export const WALL_ART = {
-  whole: { url: U('wall-whole.webp'), w: 440, h: 442, column: { x0: 89, x1: 278, mid: 183.5 } },
+  whole: { url: U('wall-whole.webp'), w: 440, h: 442, column: { x0: 89, x1: 278, mid: 183.5 }, face: 73 },
   broken: { url: U('wall-broken.webp'), w: 505, h: 352, column: { x0: 84, x1: 429, mid: 256.5 } },
 } as const;
 export const RING_ART = { url: U('ring.webp'), w: 654, h: 323, base: [315.7, 323.0] } as const;
