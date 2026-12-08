@@ -1,19 +1,23 @@
 /**
- * gaitDraw — a walking giant's body, drawn in parts (gait.ts walks it; pieces/gaitPiece.ts runs it): body, head, tail and its two far
- * legs BEHIND him (the piece's 'world' layer), its two near legs IN FRONT of him ('front'), so he can walk in under it. STAND-IN
- * SHAPES, sized from how tall the stage says it stands (GaitDef.tall; unset, five times his height), until the painted giant lands:
- * a dark, long, low-slung body with the cave's light along its back, a heavy head with a pale snout, three long claws a foot.
+ * gaitDraw — a walking giant, PAINTED (the lead's set on Hugging Face, giantArtData.ts; loaded by giantArt.ts with the stage): its body
+ * frame for what its head is doing (walk: head low; up: lifting before a stop, listening; turn: its face to the camera for the tell, a
+ * look stop, standing for him; sniff: nose to the floor), its four hinged lower legs, and lying asleep its own picture. Far legs and
+ * its body BEHIND him (the piece's 'world' layer), its near legs IN FRONT of him ('front'), so he can walk in under it. Its prints,
+ * its ring and the wall its stamp breaks are their painted pictures too. The code draws only small touches: a stamp's dust, a spared
+ * miss's rumble lines, a falling foot's shadow, the cave light on a held print and a lit ring, and the sign over him (drawHush).
+ * Nothing is drawn until its pictures have loaded (no stand-in shapes).
  *
  * Its feet stand where its footfalls put them (GaitRun.feet): a front foot lands on the lead print, a hind foot one body's length
  * behind it (hindOf: a whole number of strides, so it comes down on a print a front foot has left). Its shoulders ride over its front
- * feet's reach and its hips a body's length behind them, at its own steady pace. What it is doing shows on its head: low as it walks, lifting before a stop (gait.ts headUp),
- * up while it listens, swung round toward him for the tell, down at the ground for the closing's sniff.
+ * feet's reach and its hips a body's length behind them, at its own steady pace. What it is doing shows on its head (its frame):
+ * low as it walks, lifting before a stop (gait.ts headUp), up while it listens, its face to him for the tell, down to the floor for
+ * the closing's sniff.
  *
  * A stride reads as a walk when four of them (one foot's own step) are about three quarters of how tall it stands; a stage that
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
+import { FOOT_HALF, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 import { giantPic, type GiantPic } from './giantArt.ts';
@@ -130,12 +134,10 @@ export const BREATH_S = 4.4;
  *  chin, the hind paws folded in beside its belly */
 const TUCK = { front: 0.2, hind: 0.13 } as const;
 
-/** NOSE TO NOSE: how far over his height (HERO_DRAWN) its nose's underside hangs through the hold, and in its sniff (px). His drawn
- *  head, standing, is about 10 px under that measure (the first stills, upright and sideways): seen, the hold's gap is "a hand" of
- *  his, about 19 px, and the sniff's a touch, about 4 px, never into his head */
-export const NOSE_HAND = 0.1 * HERO_DRAWN, NOSE_TOUCH = -6;
-/** where its head hangs over its mark through the hold (world px; `y` up from its floor; `r` the head's size): its snout over the
- *  mark (`mark`: gait.ts markOf), its underside a hand above his head. The drawer's pose, the view's frame and the tests read this one place */
+/** NOSE TO NOSE, THE VIEW'S FRAME (gaitPiece.ts): the place the view holds for its head through the hold, over its mark, its
+ *  underside a hand (NOSE_HAND) over his height; `r` the head's size. (The painted head's own place is NOSE_PAINT: it hangs over
+ *  the mark, raised and listening, and the box this gives holds it.) */
+export const NOSE_HAND = 0.1 * HERO_DRAWN;
 export function noseHead(def: Pick<GaitDef, 'dir'>, tall: number, mark: number): { x: number; up: number; r: number } {
   const r = S.head * tall;
   return { x: mark - def.dir * r, up: HERO_DRAWN + NOSE_HAND + 0.74 * r, r };
@@ -312,7 +314,7 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   const ax = (L.shoulder + L.hip) / 2 + d * (GIANT_DRAW.on * tall + noseLean(r, L, F, k));
   const base = ctx.globalAlpha;
   // (lying down: the standing giant sinks and gives way to the lying picture; getting up the other way)
-  const lie = smooth(Math.max(0, Math.min(1, (L.down - 0.25) / 0.6)));
+  const lie = smooth(Math.max(0, Math.min(1, (L.down - LIE_SWAP.at) / LIE_SWAP.over)));
   const sink = L.down * 0.55 * (GIANT_BODY.floor - GIANT_LEGS[0].at[1]) * k;
   ctx.save();
   ctx.transform(d, 0, 0, 1, ax, y);
@@ -350,6 +352,9 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   ctx.restore();
 }
 const smooth = (u: number): number => u * u * (3 - 2 * u);
+/** lying down, the standing giant sinks, and at `at` of the way down gives way to the lying picture over `over` of it (a quick swap:
+ *  a long cross-fade showed two animals at once, the stills of ENG-33T); getting up the other way */
+const LIE_SWAP = { at: 0.45, over: 0.2 } as const;
 
 /** a stamp's dust at its front feet, and a spared miss's rumble: a few short strokes off the ground (code-drawn touches) */
 function drawDust(ctx: CanvasRenderingContext2D, L: GaitLook, tall: number, y: number, d: number) {

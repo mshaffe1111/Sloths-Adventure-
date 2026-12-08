@@ -1,0 +1,63 @@
+# ENG-33T: the painted giant goes into 3-3 (REPORT)
+
+Branch t-eng-33t, base a9eba451b (ENG-33R). Started 12:07 PM ET. FINAL HEAD and the gate table are filled in at the end (see "Status").
+
+## What changed (file:line at the final head)
+- `src/assets/w3-33/` (13 webp, 0.5 MB): the lead's cut set (reference/art/hf33g/cut at f33672b46), unchanged.
+- `src/game/giantArtData.ts`: where each picture is and the places on it (canvas px): body frames + noses, the four hinged legs
+  (pivot, sole, join on the body), the lying picture, wall whole/broken (`column`, `face`), ring, print; `GIANT_UNDER`/`underAt`
+  (the body's real underside, every 10 px) and `GIANT_COVER` (where the body covers a leg's join).
+- `src/game/giantArt.ts`: loads them with trackAtlas (decoded first, retried, let go with the world); nothing is drawn until loaded.
+- `src/game/gaitDraw.ts`: the stand-in shapes are GONE (`leg()`, every ellipse/bezier body, head, snout, ear, tell arcs, the
+  stand-in wall, ring and print). `drawGait` draws the body frame by head state (`frameWeights`: walk / up / turn / sniff, a tie
+  goes to the turn, a short cross-fade), the four legs (`drawLeg`), lying (`GIANT_LIE`, breath). `drawMark`, `drawWall`,
+  `drawPrint` draw their pictures. Kept code-drawn touches (Matt's rule): the stamp's dust, the rumble lines, the falling foot's
+  shadow, the cave light on a held print and a lit ring, drawHush. `GaitLook.lean` records each leg's drawn lean.
+  gaitLook (the pose) and everything in gait.ts are UNTOUCHED (git diff a9eba451b -- src/game/gait.ts: empty).
+- `src/game/stageSheets.ts` ('3-3': ['giant'], the key documented), `stagePreload.ts` (the 'giant' key loads them),
+  `sheetWarm.ts` (any built stage with a giant warms them: the toy rows too).
+- Catalog: 13 rows, part ENG-33T, in `reference/art/CATALOG-MASTER.csv`; `python3 tools/art/catalog_master.py --emit`
+  (src/game/art/inventory/w3.json, cast.json).
+
+## Decisions (with the lead's rulings)
+1. SIZE 5.0 -> 5.4 of him (the lead's OK, 12:44 PM ET). The gait stands its feet from a stride and a half behind its hips to a
+   stride and a half ahead of its shoulders (672 px in 3-3); at the briefed 0.912 (back at 445 = 5.0 of him) the painted body
+   covers leg joins only from rump to chest, so planted soles came 50-90 px off the floor at the ends of a stride (front feet at
+   LANDING: the thud before the paw). `giantScale` (gaitDraw.ts): 1.08 x its height at 3-3's spread of feet for its height,
+   bigger for a wider spread, never smaller; its body rides 0.1 x tall ahead of mid shoulders-hips. 3-3: back at 481.
+2. LEGS (ruling 4): the join follows its sole 70% (`LEG_FOLLOW`) along the underside, inside the body's cover, always tucked up
+   under the real underside (no gap), and the leg turns and gives along itself (0.86-1.42) to stand its sole exactly on its print.
+3. NOSE (ruling 5): through the hold its painted nose tip is right over the mark (head raised, listening); in its sniff its nose
+   comes to the floor 76 px short of the mark, never on him (`NOSE_PAINT`); the lean is its body over planted feet only.
+4. WALL (ruling 6): column 72 px over the 56 piece, its painted edge (canvas x 73) ON the face he walks up to, the rest past the
+   far side; flat top under the roof; its mud bands repeated between (whole rows, squeezed <= 15% to fit), no stretch.
+
+## Proof table (CHECKED by me; counts lines copied from the logs in logs/)
+(filled in at the end)
+
+## Tests rewritten to the painted truth (old -> new, why)
+- gaitNose.test.ts `headOf` (the stand-in's head/snout ellipses) -> `noseOf`: the painted nose tip, measured through the drawer's
+  transforms (gaitPaintRecorder.ts). Hold: "snout's middle <= 20 px off him" -> "painted nose tip within 1 px of its place, right
+  over the mark, on every frame one body picture shows alone (>60)"; "nose a hand (19 +-1 px) over his height" -> "painted nose
+  >= 150 px over his measured height (never on him)"; sniff "a touch (-6 +-1)" -> "nose <= 40 px over the floor and >= 30 px
+  behind his middle (never on him)"; view check: head ellipse extents -> the painted nose tip in view. Why: the head is part of
+  the painted body; the lead's ruling 5.
+- gaitDark.test.ts: its path-only recorder -> the shared transform-aware recorder (paths AND pictures); added: the painted body
+  is drawn on every frame (so the box test can't pass by painting nothing). Assertions otherwise unchanged.
+- stageSheets.test.ts: 3-3's list now has 'giant' (was: "no creature sheet: its giant ... drawn in code"); the preload test counts
+  'giant' for any stage that lays a giant.
+- New, RED on a9eba451b and GREEN here (logs/red-on-base-a9eba451b.txt): gaitDraw.test.ts "the giant is ITS PAINTED PICTURES ...
+  every planted sole stands on its print" and "its prints, its ring and its wall are their painted pictures ... the face he walks
+  up to".
+
+## Found, not mine
+- Pokey is drawn see-through on some frames while held under it (his own stillness look, not gaitDraw: stills/strip).
+- The level's dark hollow hides the sleeping giant in the upright view (level lighting).
+
+## Learned
+- Measure the art against the gait BEFORE drawing: the stride's foot spread vs the body's leg cover decides the size, not the
+  height. A probe through a transform-aware recorder (gaitPaintRecorder.ts) answers it in seconds.
+- Shoot from a snapshot worktree: editing files under a running vite reloads the page and kills the shooter.
+
+## Hours and cost
+(filled in at the end)

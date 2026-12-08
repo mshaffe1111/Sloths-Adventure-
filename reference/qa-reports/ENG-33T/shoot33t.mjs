@@ -37,7 +37,9 @@ const SHOTS = [
   { id: '4-its-stamp', under: 0, run: 0, when: '(window.__G.thumb = false, s.phase === "stamp" && s.t > 0.12)' },
   { id: '5-lying-asleep', pin: 6000, run: 0, when: 's.phase === "asleep" && (window.__asleepAt ??= window.__engine().gameTime) + 1.4 < window.__engine().gameTime' },
   { id: '6-getting-up', pin: 6150, run: 1, when: 's.phase === "rise" && s.t > 0.6' },
+  { id: '6b-up-and-walking-on', pin: 6150, run: 1, when: 's.phase === "walk" && s.feet >= 1 && s.t > 0.3' },
   { id: '7-out-of-the-dark', pin: 10900, run: 2, when: 's.phase === "walk" && s.feet >= 3 && s.t > 0.4' },
+  { id: '7b-it-comes-on-to-him', pin: 10900, run: 2, when: 's.phase === "walk" && s.t > 0.4 && piece.runs[2].def.x - s.moved - 10900 < 520' },
   { id: '8-the-hold-over-him-the-ring', pin: 13000, run: 3, when: 's.phase === "stand" && s.held > 2' },
   { id: '9-its-sniff', pin: 13000, run: 3, when: 's.phase === "sniff" && s.t > 0.8' },
   { id: '10-it-walks-over-him', pin: 13000, run: 3, when: 's.phase === "off" && s.step === 3 && s.t > 0.4' },
@@ -46,7 +48,8 @@ const SHOTS = [
   { id: '13-prints-on-the-floor', pin: 13360, run: 3, when: 's.broke && s.t > 0.6 && (window.__G.pin = 12950, true)' },
 ];
 const want = only ? new Set(only.split(',')) : null;
-const SHOTS_NOW = SHOTS.filter((s) => !want || want.has(s.id.split('-')[0]) || want.has(s.id));
+// (an id's number, '6b', or its first part, '6': a list of '6' takes 6 and 6b)
+const SHOTS_NOW = SHOTS.filter((s) => !want || want.has(s.id.split('-')[0]) || want.has(s.id.split('-')[0].replace(/b$/, '')) || want.has(s.id));
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
 let vout = '';
