@@ -1,0 +1,50 @@
+0.0 START {"act":"R","why":"new: does not know the rule yet","t":0.67,"x":250,"vx":0,"g":true,"hp":5,"lives":3,"id":"3-3","exitX":15100,"knocks":0,"trod":0,"misses":0,"ph":"wait,wait,wait,wait","card":false,"nsaid":0,"cph":"wait","broke":false,"kept":false}
+0.1 t 0.77 x 250 vx 0 R new: does not know the rule yet [run -] wait,wait,wait,wait
+7.1 t 7.8 x 2156 vx 285 R free [run -] wait,wait,wait,wait
+7.5 t 8.2 x 2266 vx 285 R it walks: go [run 1] walk,wait,wait,wait
+10.2 t 10.9 x 3012 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+10.5 t 11.17 x 3086 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+10.7 TROD ON at x 3092 t 11.37 phases stop,wait,wait,wait
+11.0 KNOCK (heard) at x 2612 t 11.67 phases stop,wait,wait,wait
+11.1 t 11.8 x 2612 vx 0 R it walks: go [run 1] stop,wait,wait,wait
+11.3 t 11.93 x 2639 vx 285 R its head is up (reading) [run 1] stop,wait,wait,wait
+11.5 t 12.2 x 2713 vx 285 S it listens: stand [run 1] stop,wait,wait,wait
+13.1 t 13.77 x 2720 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+15.0 t 15.67 x 3235 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+15.3 t 15.93 x 3309 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+16.9 t 17.57 x 3315 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+20.4 t 21.07 x 4272 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+20.7 t 21.33 x 4346 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+24.3 t 24.97 x 4352 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+25.4 t 26.1 x 4655 vx 285 R its head is up (reading) [run 1] walk,wait,wait,wait
+25.7 t 26.37 x 4729 vx 285 S it listens: stand [run 1] walk,wait,wait,wait
+27.1 t 27.77 x 4737 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+31.5 t 32.2 x 5951 vx 268 R free [run -] stop,wait,wait,wait
+55.3 t 55.93 x 12510 vx 268 R it walks: go [run 4] asleep,gone,gone,walk
+55.3 CLOSING wait -> walk at x 12510 t 55.93
+61.5 CLOSING walk -> stand at x 13405 t 62.13
+73.5 STUCK going right at x 13405 - a jump
+88.8 STUCK going right at x 13405 - a jump
+89.2 STUCK AT x 13405 for 25 s: now he GOES BACK TO THE MARK
+89.2 t 89.9 x 13405 vx 0 L to the mark [run 4] asleep,gone,gone,stand
+92.4 t 93.1 x 12548 vx -268 S sliding onto the mark [run 4] asleep,gone,gone,stand
+92.5 t 93.13 x 12543 vx -154 L to the mark [run 4] asleep,gone,gone,stand
+92.5 t 93.17 x 12534 vx -241 S sliding onto the mark [run 4] asleep,gone,gone,stand
+92.5 t 93.2 x 12530 vx -128 L to the mark [run 4] asleep,gone,gone,stand
+92.6 t 93.23 x 12523 vx -214 S sliding onto the mark [run 4] asleep,gone,gone,stand
+92.6 t 93.3 x 12520 vx 0 L to the mark [run 4] asleep,gone,gone,stand
+92.7 t 93.33 x 12517 vx -87 S sliding onto the mark [run 4] asleep,gone,gone,stand
+92.8 t 93.43 x 12509 vx 0 S on the mark, under its nose [run 4] asleep,gone,gone,stand
+98.8 CLOSING stand -> sniff at x 12509 t 99.43
+100.5 CLOSING sniff -> off at x 12509 t 101.03
+110.3 t 110.93 x 12509 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+114.8 TROD ON at x 13742 t 115.43 phases asleep,gone,gone,off
+115.1 KNOCK (heard) at x 12482 t 115.73 phases asleep,gone,gone,off
+122.9 t 123.57 x 14554 vx 285 R free [run -] asleep,gone,gone,off
+123.1 t 123.77 x 14609 vx 285 R it walks: go [run 4] asleep,gone,gone,off
+123.2 t 123.87 x 14637 vx 268 R free [run -] asleep,gone,gone,off
+128.8 AT THE EXIT x 15060
+SAID [{"t":2.5,"x":691,"line":"DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"},{"t":3.4,"x":940,"line":"Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"},{"t":7.8,"x":2156,"line":"DotWhen it walks, we walk. When it stops, we freeze."},{"t":8.4,"x":2331,"line":"Dot+2When it walks, we walk. When it stops, we freeze."},{"t":8.9,"x":2460,"line":"Dot+3When it walks, we walk. When it stops, we freeze."},{"t":13.5,"x":2720,"line":"Dot+2When it walks, we walk. When it stops, we freeze."},{"t":29.7,"x":5251,"line":"DotI'm not hiding. I'm keeping you warm."},{"t":30.3,"x":5427,"line":"Dot+1I'm not hiding. I'm keeping you warm."},{"t":32.2,"x":5961,"line":"Dot+2I'm not hiding. I'm keeping you warm."},{"t":35.9,"x":6983,"line":"DotIt's bigger with my eyes open. I checked."},{"t":36.6,"x":7158,"line":"Dot+1It's bigger with my eyes open. I checked."},{"t":38.3,"x":7628,"line":"Dot+2It's bigger with my eyes open. I checked."},{"t":53.7,"x":11902,"line":"DotToo dark? Stand still. The glowworms will wake.Skip tips"},{"t":54.3,"x":12068,"line":"Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"},{"t":55.7,"x":12436,"line":"Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"},{"t":55.8,"x":12482,"line":"DotIt's packed solid. We'd need something really, really heavy."},{"t":56.5,"x":12657,"line":"Dot+2It's packed solid. We'd need something really, really heavy."},{"t":75.1,"x":13405,"line":"DotToo dark? Stand still. The glowworms will wake."},{"t":75.7,"x":13405,"line":"Dot+1Too dark? Stand still. The glowworms will wake."},{"t":114.5,"x":13494,"line":"DotPokey... it's a sloth. A really, really big sloth."},{"t":115.2,"x":13669,"line":"Dot+1Pokey... it's a sloth. A really, really big sloth."},{"t":123,"x":14388,"line":"PokeyStanding still runs in the family."},{"t":124.6,"x":14839,"line":"Pokey+1Standing still runs in the family."}]
+KNEW {"t":7.8,"x":2156,"knocks":0}
+130.9 END {"setting":"normal","orient":"upright","done":true,"x":15052,"hp":5,"lives":3,"hits":0,"deaths":0,"knocks":2,"trod":2,"misses":0,"pageErrors":0,"frames":48,"wallS":130.9}
+EXIT 0

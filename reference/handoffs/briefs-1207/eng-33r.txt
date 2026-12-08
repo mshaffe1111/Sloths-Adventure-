@@ -1,0 +1,53 @@
+ENG-33R: 3-3'S ENDING WORKS FOR A PLAYER WHO KNOWS NOTHING (engine first, then 3-3's data). Opus, xhigh (the hardest kind of
+engine fix: the closing's core). Base: release-0.10.7 tip 115ed27b1 (the frozen game is d779ff6aa). Branch t-eng-33r, commits
+[skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you write
+in a message comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step.
+Clock: start now. CHECKPOINT 1 (the plan in 10 lines, the bare new-player bot RED on the base, the toy proof of the engine change)
+by 12:30 AM; push the finished work by 2:30 AM; hard stop 3:30 AM. Cost: say it at each checkpoint.
+
+WHY (Matt, 10:11 PM 12-07, his phone, a screenshot of Pokey against the mud wall): "I can't finish the level. I'm stuck on a wall."
+CHECKED by the lead on the built freeze (d779ff6aa), a bot that knows nothing (evidence: reference/handoffs/briefs-1207/
+eng-33r-evidence/, bare33.mjs and its two runs; Normal upright and Easy sideways). He holds right; he stands only while THE SIGN
+(gaitPiece hush) shows; he jumps when blocked. Every stretch before the closing he passes (0 hits, 0 deaths). Then: he passes
+the closing's `from`, keeps walking (no sign shows while it walks in), and is against the wall at x 13405 when it stands at x ~12514.
+It stands there for good: it never listens to him (he is not AT THE MARK), so no sign, no sniff, no stamp, no wall break. He is
+stuck until the lead's probe walks him back ~890 px to the ring; there it works (sniff, walk over, the wall breaks, the exit at
+~130 s). Nothing on the screen or in Dot's lines says "go back to the ring". directLevel33.test.ts:255 even asserts the dead end
+("one who runs on past the closing's mark never has the wall broken").
+WHY THE CHECKS MISSED IT: the learner bot (firsttimer.ts gaitLearn, tools/inspect/gaitLearn.test.ts) was given the mark, shadow
+and prints skills. A new player has none of them.
+
+THE BAR (all of it, both settings, UPRIGHT AND SIDEWAYS):
+1. THE CLOSING COMES TO HIM. Wherever he is when it comes, from its `from` up to the wall's face, it walks in and stands with its
+   head over HIM. It listens there and THE SIGN shows. He freezes (the rule he was told). It sniffs, walks on over him, and its
+   stamp breaks the wall. He is never trod on or stamped in this closing for standing still anywhere on that floor, against the
+   wall included. If he moves, it follows him and stands over him again. No place on that floor is a dead end.
+   - The 12-footfall "walks over him, then stamps" story may shorten when he is near the wall. The stamp may break the wall
+     while he is under its belly, as long as no foot lands on him and the stamp never counts as a hit. Your design. Say it in
+     the plan, with stills, before you build it.
+2. THE RING. Today the ring sits at a fixed mark ~890 px before the wall. The ring is drawn where the hold now counts (under him,
+   where it will stand), or it leaves 3-3 if it no longer means anything. Your call, said in the plan. No new art: the painted
+   ring (job ART-33P) is placed by a later job.
+3. A TRUE NEW-PLAYER BOT, IN CODE (tools/inspect, beside gaitLearn): it holds RIGHT, stands ONLY while THE SIGN shows (after
+   Dot's rule card), and jumps when blocked. It has NO mark, NO shadow, NO prints, NO follow-pace skill, and it never reads a
+   giant's phase. Every tier (firsttimer.ts), Normal and Easy, upright and sideways, seeds 1-16: it reaches the shrine on its
+   own feet. No rescue, no harm, never stuck more than ~15 s anywhere. Also: one who stops EARLY (between `from` and the old mark)
+   and one who stops AGAINST THE WALL both finish.
+   - A PLANT: the old fixed-mark closing (yours switched off in the test only) fails this bot at the wall.
+   - Then run it over ALL of 3-3. Any other knowledge-only dead end it finds is yours too, fixed the same way (engine first).
+     Tell the lead the same hour you find one.
+4. THE OLD BOTS STILL PASS: gaitLearn, gaitBots and every by-the-rule bot, clean, with the same or fewer put-backs. Strip the
+   mark skill from gaitLearn's closing (it is a skill a new player does not have), or say why not.
+5. NOTHING ELSE MOVES: the lock (only 3-3 may move; any other stage moving = stop and tell the lead). Every gait test and every
+   3-3 test, whole: gait*.test.ts, directLevel33.test.ts (its :255 dead-end test is replaced by the new truth, not deleted),
+   gaitKeep, gaitNose, gaitDark, gaitBots, gaitLearn, sayspage 3-3, tsc, generalitycheck.
+6. STILLS for the lead (phone size, 2x, upright and sideways): him against the wall with the giant come up over him; the sign
+   showing there; the wall breaking with him under it; him stopped early and the giant over him there. CHECKPOINT 1 sends the
+   wall one, before and after.
+
+Engine first: gait.ts (the nose closing's stand and walk-in; noseMark/noseRoom/atNose and what calls them), pieces/gaitPiece.ts,
+gaitDraw.ts (the ring's place only). Prove it on its toy (direct/gaitHarness.ts): RED on the base, GREEN after. THEN 3-3's data
+(direct/level33.ts) in its own commit. Fix the engine, never patch the level around it (no invisible walls, no extra floor tricks).
+No new Dot or Pokey line (a new line needs Matt's word; ask the lead). Dot's wall line stays as it is.
+Not in this job: the giant's look (ART-33P paints it; a later engine job puts it in), the door wait (ENG-33N/33P), any other level.
+REPORT: reference/qa-reports/ENG-33R/REPORT.md, logs under it. CHECKED vs REPORTED on every claim.
