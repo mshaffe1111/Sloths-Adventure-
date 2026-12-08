@@ -16,7 +16,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { KEEP_IN, REMIND, gaitX, headUp, hushOf, newGait, printsOf, remindsOn, stepGait, tallOf, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitSet } from './gait.ts';
 import { HUSH, drawHush, gaitSpan, hushAt } from './gaitDraw.ts';
-import { GaitPiece } from './pieces/gaitPiece.ts';
+import { GaitPiece, rearmost } from './pieces/gaitPiece.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 import { RealPlay } from './realPlay.ts';
 import { GAIT_LEVEL, GAIT_TOY, TOY, WALK, gaitCfg } from './direct/gaitHarness.ts';
@@ -251,23 +251,94 @@ function markTime(stand: boolean, foot: number) {
   const end = gaitX(run.def, run.s);
   player.x = run.feet[foot];
   const feet0 = run.s.feet, under = { frames: 0 };
+  // (ENG-33U: the longest it went, walking, with no footfall, and the frames its step's clock stood still while it walked)
+  let quiet = 0, quietMost = 0, frozen = 0, feetWas = run.s.feet, tWas = run.s.t, whole = 0;
   for (let f = 0; f < 30 * 14; f++) {
     // (the slow walker keeps the rule: he moves, 36 px a second, only while no sign shows over him)
     if (!stand) { const go = piece.hush(player.x).n === 0; player.vx = go ? 36 : 0; if (go) player.x += 1.2; }
     step();
     if (Math.abs(player.x - run.feet[run.s.foot % 4]) < 40) under.frames++;
+    if (run.s.whole) whole++;
+    quiet = run.s.phase === 'walk' && run.s.feet === feetWas ? quiet + 1 : 0;
+    quietMost = Math.max(quietMost, quiet);
+    if (run.s.phase === 'walk' && run.s.t === tWas) frozen++;
+    feetWas = run.s.feet;
+    tWas = run.s.t;
   }
-  return { end, trod: run.trod, knocks: piece.knocks.length, footfalls: run.s.feet - feet0, phase: run.s.phase, moved: run.s.moved };
+  return { end, trod: run.trod, knocks: piece.knocks.length, footfalls: run.s.feet - feet0, phase: run.s.phase, moved: run.s.moved, quietMost, frozen, whole };
 }
 
-test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: one that walks toward him marks time at its path\'s end; he stands still on the print of each of its four feet in turn: that foot is kept down (or up) while he is in its reach, never lands on him, and the others go on; a child\'s slow walk through under it, moving only while no sign shows, is never put back', () => {
+test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM (ENG-33R; ENG-33U): one that walks toward him marks time at its path\'s end; he stands still on the print of each of its four feet in turn: the foot by him does not lift (a still step: it would come down on its own print, and he is in its reach), the others go on marking time, its clock never stands still and a foot of it comes down within 3 steps; none lands on him; a child\'s slow walk through under it, moving only while no sign shows, is never put back', () => {
   for (let foot = 0; foot < 4; foot++) {
     const q = markTime(true, foot);
-    assert.equal(q.moved, 250, `foot ${foot}: it had reached its path's end and marks time`);
+    assert.equal(q.end, 2000 - 250, `foot ${foot}: it had reached its path's end and marks time`);
+    // (set down on a print whose foot was in the air, that foot takes a whole step on instead of waiting: a stride past its path's end)
+    assert.ok(q.moved === 250 || (q.whole > 0 && q.moved === 250 + DEF.stride), `foot ${foot}: it marks time at its path's end (moved ${q.moved}, whole steps ${q.whole})`);
     assert.deepEqual([q.trod, q.knocks], [0, 0], `foot ${foot}: standing still on its print: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
+    // (ENG-33U: ENG-33R kept that foot and held the step's clock while he stood there: it waited for him for good)
+    assert.equal(q.frozen, 0, `foot ${foot}: frames its step's clock stood still while it walked`);
+    assert.ok(q.footfalls >= 4 && q.quietMost <= Math.round((3 * SET.stepS) / DT) + 1, `foot ${foot}: ${q.footfalls} footfalls in 14 s; the longest it walked with none was ${(q.quietMost * DT).toFixed(2)} s (3 steps: ${(3 * SET.stepS).toFixed(1)} s)`);
   }
   for (let foot = 0; foot < 4; foot++) {
     const q = markTime(false, foot);
     assert.deepEqual([q.trod, q.knocks], [0, 0], `slow walk from foot ${foot}'s print, moving only while no sign shows: feet on him, put back (footfalls meanwhile ${q.footfalls})`);
   }
+});
+
+/**
+ * A STILL STEP AT THE HALF-STEP (ENG-33U; the lead's careful player on 3-3, Normal: he stood a pace behind its hind foot through its look
+ * back, its half-step's foot was that foot, ENG-33R's hold kept it and held the step's clock, it stood frozen with its head low and he
+ * stood with it, 338 s). On the piece with a host the test holds: one that walks his way with a half-step in its script; as the half-step
+ * begins he stands at the heel of the foot due. RED on the base (e7924ecf8): its clock stood still and the stop never came.
+ */
+const HALF: GaitSet = { ...SET, beats: [{ steps: 4, stop: 2 }, { steps: 1, stop: 1.8, half: true }] };
+function halfStep(at: 'heel' | 'far' | 'set under') {
+  const def: GaitDef = { ...DEF, normal: HALF, easy: { ...HALF, stepS: 0.9 } };
+  const { piece, player, step, run } = rig(def, 450, { x: 0, w: 4000 });
+  // (he walks up behind it and stands, far back, until its half-step's walk is about to begin)
+  for (let f = 0; f < 30 * 30 && !(run.s.phase === 'stop' && run.s.beat % 2 === 0 && run.s.t >= run.s.stopLen - 2 * DT); f++) step();
+  const i = run.s.foot % 4, print = run.feet[i];
+  player.x = at === 'heel' ? print - def.dir * 10 : rearmost(run) - def.dir * 400;
+  const feet0 = run.s.feet, beat0 = run.s.beat;
+  let stillFrames = 0, inAir = 0, frozen = 0, tWas = NaN, convertedLeft = NaN, headTop = 0;
+  const seen: string[] = [];
+  for (let f = 0; f < 30 * 8; f++) {
+    // (set under it: once the foot has lifted, far from him, he is set down on its print: a put-back's or a respawn's place)
+    if (at === 'set under' && run.s.phase === 'walk' && run.s.beat === beat0 + 1 && run.s.t > 0.3 && !run.s.whole && Number.isNaN(convertedLeft)) player.x = print - def.dir * 10;
+    step();
+    if (run.s.phase === 'walk' && run.s.beat === beat0 + 1) {
+      if (run.s.still) stillFrames++;
+      if (piece.landing(run)) inAir++;
+      if (run.s.t === tWas) frozen++;
+      headTop = Math.max(headTop, headUp(run.set, run.s));
+      if (run.s.whole && Number.isNaN(convertedLeft)) convertedLeft = piece.landing(run)!.left;
+    }
+    tWas = run.s.t;
+    if (!seen.length || seen[seen.length - 1] !== run.s.phase) seen.push(run.s.phase);
+  }
+  return { run, piece, print, foot: i, stillFrames, inAir, frozen, headTop, seen, footfalls: run.s.feet - feet0, convertedLeft, trod: run.trod, knocks: piece.knocks.length };
+}
+
+test('A STILL STEP AT THE HALF-STEP (ENG-33U): he stands at the heel of the foot its half-step is due on: that foot does not lift (no foot in the air, no shadow), the step passes on its own clock with its head coming up for the stop, the stop comes on time, and the walk on after it lifts that same foot and lands it a stride on, clear of him. Far from him the half-step lifts as it always did. Nothing lands on him', () => {
+  const heel = halfStep('heel');
+  assert.ok(heel.stillFrames >= Math.round(SET.stepS / DT) - 2, `at its heel: a still step (${heel.stillFrames} frames)`);
+  assert.equal(heel.frozen, 0, 'its step\'s clock never stood still (ENG-33R held it for as long as he stood there)');
+  assert.ok(heel.headTop > 0.9, `its head came up for the stop through the still step (${heel.headTop.toFixed(2)})`);
+  assert.deepEqual(heel.seen.slice(0, 4), ['stop', 'walk', 'stop', 'walk'], 'the still step, then the stop, then the walk on');
+  assert.ok(heel.footfalls >= 2, `the walk on: ${heel.footfalls} footfalls after the still step`);
+  assert.ok(Math.abs(heel.run.feet[heel.foot] - heel.print) >= 3 * DEF.stride, `that foot came down a stride on (${heel.print} to ${heel.run.feet[heel.foot]})`);
+  assert.deepEqual([heel.trod, heel.knocks], [0, 0], 'feet on him, put back');
+  const far = halfStep('far');
+  assert.equal(far.stillFrames, 0, 'far from him: no still step');
+  assert.ok(far.inAir >= Math.round(SET.stepS / DT) - 2, `far from him: its half-step's foot lifted (${far.inAir} frames in the air)`);
+  assert.equal(far.run.feet[far.foot] === far.print || far.footfalls > 1, true, 'its half-step came back down on its own print');
+});
+
+test('SET DOWN UNDER A FOOT THAT GAINS NO GROUND (ENG-33U): its half-step\'s foot is in the air when he is set down on its print (a put-back\'s or a respawn\'s place): it never comes down on him and never waits: it takes a whole step, a stride on, its shadow showing its full lead on that print first', () => {
+  const q = halfStep('set under');
+  assert.ok(!Number.isNaN(q.convertedLeft), 'it took a whole step');
+  assert.ok(q.convertedLeft >= SET.shadow - 1e-9, `the new print's shadow had its full lead (${q.convertedLeft.toFixed(2)} s, shadow ${SET.shadow} s)`);
+  assert.equal(q.frozen, 0, 'its step\'s clock never stood still');
+  assert.ok(Math.abs(q.run.feet[q.foot] - q.print) >= 3 * DEF.stride, `that foot came down a stride on (${q.print} to ${q.run.feet[q.foot]})`);
+  assert.deepEqual([q.trod, q.knocks], [0, 0], 'feet on him, put back');
 });
