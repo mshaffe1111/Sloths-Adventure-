@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 10:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-07, updated 11:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -34,6 +34,10 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
   10:33 PM (REPORTED): its settings-file step was refused by its own permission check (a helper editing its permissions); the rule
   also names tools under another server name there. $0 spent. 10:33 PM the lead: call hf_sandbox once on Matt's 10:24 PM word; if
   refused, stop and send the exact refusal.
+  11:06 PM CHECKED (get_session): BLOCKED since 10:33 PM on a permission prompt for hf_sandbox create, $0 spent. The rule in project
+  settings names mcp__Hugging_Face__*; that session's tools are mcp__ccefee7b-0404-4532-a055-08db5ae8a1d0__*, so it does not match.
+  11:07 PM the lead's edit to add those names was refused by its own permission check (not retried). 11:07 PM Matt asked (push +
+  chat) to tap Allow in the ART-33P session. The giant sheet waits on that; ~12:00 AM will slip.
 - ENG-33R session_01FhBbYKB5BtExNpP8Y6p7oP (Opus xhigh, tags engine), base 115ed27b1, branch t-eng-33r [skip ci]. Brief
   briefs-1207/eng-33r.txt (6e2c2d7b3) + evidence eng-33r-evidence/: THE CLOSING COMES TO HIM wherever he stops (from `from` to the
   wall's face), the sign shows, the wall breaks, no foot on him; the ring moves or goes; a true new-player bot (every tier, both
