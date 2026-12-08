@@ -1023,6 +1023,11 @@ export function checkGait(def: GaitDef): string[] {
       const room = noseRoom(def), w = along(def, wallLead(def));
       if (!(room >= NOSE_ROOM_MIN)) say(`closing, nose: its stride leaves him ${room.toFixed(1)} px either side of its mark between two prints, under ${NOSE_ROOM_MIN}: a longer stride or a smaller giant`);
       if (!(w > 0 && w <= stretchLen(def) + 1e-6)) say(`closing, nose: its stamp's place at the wall (x ${wallLead(def)}) is not at his stretch's far end (${def.from}..${def.to})`);
+      // (it walks no script: its beats would never be walked)
+      for (const name of ['normal', 'easy'] as const) if (def[name].beats.length) say(`closing, nose, ${name}: it walks no script, it comes to him: its beats are [] (${def[name].beats.length} given)`);
+      // (it never walks back: one that does not come out of the dark starts in view at its x, so his stretch starts where its head can
+      //  already come to: a stride past its lead, less its mark's room)
+      if (!def.fromDark && along(def, def.x + def.dir * (def.stride - room)) > 1e-6) say(`closing, nose: it starts in view at x ${def.x} and his stretch starts at ${def.from}, behind where its head can come to (x ${def.x + def.dir * (def.stride - room)}): it never walks back. Bring it out of the dark (\`fromDark\`), or start his stretch further on`);
     }
   }
   return bad;

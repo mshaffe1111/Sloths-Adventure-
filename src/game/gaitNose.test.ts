@@ -233,11 +233,14 @@ test('the nose row lays clean; its mark, where it comes to stand over him, is a 
   assert.ok(Math.abs(H0.x + def.dir * H0.r - NOSE.mark) < 1e-6, 'its snout hangs over its mark');
 });
 
-test('the lay refuses, in words, a nose closing that cannot be: one that walks toward him; a stride with no room for him between two prints; a wall\'s stamp off his stretch (ENG-33R: its stand and its beats no longer fix where he waits: it comes to him)', () => {
+test('the lay refuses, in words, a nose closing that cannot be: one that walks toward him; a stride with no room for him between two prints; a wall\'s stamp off his stretch; a script given (it walks none); one in view from the start whose head could never come back to the start of his stretch (ENG-33R: its stand and its beats no longer fix where he waits: it comes to him)', () => {
   assert.match(lays(() => ({ from: NOSE.to, to: NOSE.from })), /nose: it walks the way he travels/);
   assert.match(lays(() => ({ tall: 900 })), /nose: its stride leaves him .* px either side of its mark/);
   assert.match(lays(() => ({ to: NOSE.wall.x0 - 10 })), /nose: its stamp's place at the wall \(x \d+\) is not at his stretch's far end/);
-  assert.equal(lays((g) => ({ far: 4 * TOY.stride, normal: { ...g.normal, beats: [{ steps: 4, stop: 0 }] }, easy: { ...g.easy, beats: [{ steps: 4, stop: 0 }] }, closing: { ...g.closing!, steps: 11 } })), '', 'an even stand is no fault now');
+  assert.equal(lays((g) => ({ far: 4 * TOY.stride, closing: { ...g.closing!, steps: 11 } })), '', 'an even stand is no fault now');
+  assert.match(lays((g) => ({ normal: { ...g.normal, beats: [{ steps: 3, stop: 0 }] } })), /nose, normal: it walks no script, it comes to him: its beats are \[\] \(1 given\)/);
+  assert.match(lays(() => ({ fromDark: undefined, intoDark: undefined })), /nose: it starts in view at x \d+ and his stretch starts at \d+, behind where its head can come to/);
+  assert.equal(lays(() => ({ fromDark: undefined, intoDark: undefined, from: NOSE.x + 60 })), '', 'not out of the dark, his stretch starting under its nose: no fault');
   assert.equal(lays(() => ({})), '');
 });
 

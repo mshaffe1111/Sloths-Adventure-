@@ -192,10 +192,10 @@ const darkLayout = (): DirectLayout => ({
 export const DARK_LEVEL: DirectLevel = { id: GAIT_TOY, layouts: [{ normal: darkLayout(), easy: darkLayout() }] };
 
 /**
- * THE NOSE ROW (ENG-33I): the closing NOSE TO NOSE (gait.ts GaitClosing.nose), alone on one flat floor. He comes to THE MARK on the
- * floor (NOSE.mark: one stride past where its lead will stand, midway between two of its prints) and waits there; the giant comes OUT
- * OF THE DARK from BEHIND him, walks in on its own old prints and stands with a front foot a stride short of him and its head over
- * him. He holds still under its nose; it lowers its nose to him, walks on OVER him (no foot comes down within a stride of the mark),
+ * THE NOSE ROW (ENG-33I): the closing NOSE TO NOSE (gait.ts GaitClosing.nose), alone on one flat floor. The giant comes OUT OF THE
+ * DARK from BEHIND him and, walking no script, comes TO HIM wherever he waits (ENG-33R) and stands with a front foot a stride short of
+ * him and its head over him. NOSE.mark is the old fixed mark (one stride past where it stood when it walked a script to its path's end):
+ * the tests' honest thumb still waits there, so that place has the whole walk over him. He holds still under its nose; it lowers its nose to him, walks on OVER him (no foot comes down within a stride of the mark),
  * and when its hindmost foot has passed him its last stamp breaks the wall beyond; he follows its prints out, and it goes into the dark.
  * Its path is 3 strides: it stands with its FAR front foot leading, so its near front leg stands back from its head.
  * Played under the toy's own id (gaitPlayHarness.ts withGaitToy(fn, NOSE_LEVEL)); the page is lent it by tools/engine/gaitBoot.ts.
@@ -212,7 +212,7 @@ export const NOSE = {
 } as const;
 const noser: Giant = {
   beat: TOY_BEAT, x: NOSE.x, floor: TOY.floor, dir: 1, stride: TOY.stride, far: NOSE.far, firmEvery: TOY.firmEvery, from: NOSE.from, to: NOSE.to,
-  normal: { ...NORMAL, beats: [{ steps: 3, stop: 0 }] }, easy: { ...EASY, beats: [{ steps: 3, stop: 0 }] },
+  normal: { ...NORMAL, beats: [] }, easy: { ...EASY, beats: [] },
   closing: { sniff: 1.6, steps: NOSE.steps, out: 6, wall: NOSE.wall, nose: true }, fromDark: true, intoDark: true,
 };
 const noseLayout = (): DirectLayout => ({
