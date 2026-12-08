@@ -1,0 +1,38 @@
+ART-33P: PAINT 3-3's GIANT, ITS PRINTS, THE RING AND THE MUD WALL ON HUGGING FACE (ART-33 restarted; the spec has been ready since
+Sat 12-05). Art lane, Opus high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on).
+Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step, never typed.
+
+WHY (Matt, 10:11 PM 12-07, on his phone, looking at the code-drawn giant): "why are we drawing such ugly art? This was decided a long,
+long time ago. We don't draw art. I don't even know what this is. It a bear? What is it?" It is the ANCIENT GIANT GROUND SLOTH (3-3's
+reveal: "it's a sloth"). 10:24 PM Matt chose "Add the Hugging Face rule": the two HF sandbox tools (hf_sandbox, hf_sandbox_exec) are
+now allowed in .claude/settings.json (lead commit 58f06af2b on ccr-30301e37-pzupmq). Nothing else blocked ART-33.
+
+READ: reference/RULES.md; your old brief `git show origin/ccr-30301e37-pzupmq:reference/handoffs/briefs-1205/art-33.txt` (its
+pictures, its money rules, its NOT YOURS); and origin/t-art-33's reference/qa-reports/ART-33/REPORT.md (the exact next step, the
+starts, spec-33a, the cut, the contact sheet). Nothing else unless those name it.
+
+FIRST STEP: you are on origin/t-art-33 (54f63c354). Bring in the allow rule before any HF call:
+`git fetch origin ccr-30301e37-pzupmq && git checkout FETCH_HEAD -- .claude/settings.json` and commit it on t-art-33 ([skip ci]).
+If an HF call is still refused after that: stop and tell the lead the exact refusal (never work around it, never retry in a loop).
+
+THE JOB, in this order (ART-33's spec-33a, re-checked against today's game):
+1. THE GIANT first: lit x3 then dark relit x2, as spec-33a has it. STOP AFTER ITS FIRST TAKES: contact sheet at phone size beside
+   Pokey (tools/art/hf33/contact.py), pushed, paths sent to the lead. The lead looks and shows Matt BEFORE you cut. Matt's question
+   is "what is it?": a player must read it as a huge, gentle, old SLOTH (long claws, shaggy, sloth face), not a bear.
+   Size: today's 3-3 giant (src/game/gaitDraw.ts on release-0.10.7) is the size the engine moves; match it, or say what differs.
+2. On the lead's word: the prints (3 claws), THE RING (the mark he waits at, origin/release-0.10.7 gaitDraw.ts drawMark: match its
+   size), the packed mud wall whole and broken, then the cut (body, head, four legs, tail, pivots, layers) as ART-33's REPORT has it.
+3. The thread, the eye blink and the pale cave frog only after 1 and 2 are pushed, and only inside the cap.
+For each piece: catalog rows (CATALOG-MASTER + the emitted inventory + the inventory test's count) and stills at phone size, upright and
+sideways, beside Pokey. A take that fails the look is named and not used; never thinned to save money.
+NOT YOURS: engine code (putting the painted giant into gaitDraw.ts is the next engine job, from your cut and pivots), 3-3's level,
+Dot and Pokey's lines.
+
+THE MONEY: cap $9 (giant $7). ONE sandbox at a time, terminated the minute a batch is back. HF-SPEND.md: the job's header row before
+the first sandbox (read the running balance from the file; $10 stays in reserve), a row after each sandbox (start and end from date,
+minutes, cost) and the running balance. THE HUGGING FACE TOKEN IS NEVER WRITTEN ANYWHERE: not in code, files, commits, messages or
+logs; the sandbox gets it only through --forward-hf-token.
+
+CLOCK: start now. The giant's first contact sheet to the lead by about 12:00 AM. Push after every checkpoint. Hard stop 3 h after you
+start: terminate any sandbox, push, the exact next step at the top of REPORT.md. Wake every 8 minutes while a sandbox runs.
+REPORT: reference/qa-reports/ART-33/REPORT.md, one page, exact next step at the top, CHECKED or REPORTED on every claim, money vs cap.
