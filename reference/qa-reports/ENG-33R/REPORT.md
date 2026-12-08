@@ -45,7 +45,7 @@ did; `pieces/gaitPiece.ts:455-458` drew the ring there. Past the ring: no hold, 
 | 3 second dead end | Under body 2's belly (marking time at its path's end over a slow child): bare CHILD put back 8x on one print and rescued, 4 of 64 CHILD runs (`child-under-body2-rescues.txt`). Engine fix, a foot that gains no ground waits for him: toy RED on base -> GREEN (`toy-marktime-*`); 3-3 bare 320/320. |
 | 3 the walk on over him | From its sniff on its feet tread no one: toy "he moves under it as it walks on", base **4/4 RED** -> GREEN (`toy-mover-on-base-115ed27b1.txt`, `gaitNose-106866b7.txt`); toy chaser after the stamp RED on base (Easy) -> GREEN (`toy-chase-*`). |
 | 4 old bots | gaitLearn **224/224 clean, 0 put-backs** (base 0), mark skill stripped (`gaitLearn-106866b7.txt`); gaitBots **11/11** (`gaitBots-106866b7.txt`); directLevel33 by-the-rule bots, every tier, both views: 0 misses, stamps, feet, knocks (in `gait-and-3-3-tests-106866b7.txt`). |
-| 5 nothing else moves | LOCK: "lock: 101/102 stages unchanged", the one moved "3-3: gaits" (`lock-check-96fd4a8d-vs-base.txt`; stage data identical from d52a786e to 106866b7). Gait + 3-3 tests **158/158**; nose tests 28/28; firsttimer tests 18/18; tsc clean; generalitycheck PASS (26 literals, 26 known); ciTests 4/4; rolledplan 6/6. SAYSPAGE, DRAWCHECK, firsttimer importers: see status. |
+| 5 nothing else moves | LOCK: "lock: 101/102 stages unchanged", the one moved "3-3: gaits" (`lock-check-96fd4a8d-vs-base.txt`; stage data identical from d52a786e to 106866b7). Gait + 3-3 tests **158/158**; nose tests 28/28; firsttimer tests 18/18; tsc clean; generalitycheck PASS (26 literals, 26 known); ciTests 4/4; rolledplan 6/6. Every test file that imports firsttimer.ts (my bot change only runs where a giant walks): src batch **190/190**, tools batch **249 pass, 0 fail** (`firsttimer-importers-*-9322f6e0.txt`; the later commits touch only gait code and gait tests). SAYSPAGE 3-3, both settings x default and Skip tips: **PASS**, wall broken, 0 misses, 0 feet on him, both story lines on the card (`sayspage-3-3-13624acb.txt`; a first run crashed on the Easy page load, engine null at sayspage.mjs:132, with three test batches running; Easy alone and then the whole run, alone, passed). DRAWCHECK, alone: **PASS**, 48 of 48 played, 3-3 upright and sideways included (`drawcheck-13624acb.txt`). |
 | 6 stills | `stills/`, 2x, phone size. BEFORE (base): upright and sideways, 22 s at the wall, nothing comes. AFTER (9322f6e0; the later commits change no pixel of these frames): at the wall as it comes (sign as soon as its head is in view), it over him with the sign, the wall breaking with him under it, through the wall; Normal and Easy; upright and sideways; stopped early with it over him. |
 
 ## Found, not mine (named, not fixed)
@@ -58,3 +58,8 @@ did; `pieces/gaitPiece.ts:455-458` drew the ring there. Past the ring: no hold, 
 ## Learned
 - A bot that holds a skill a new player lacks hides dead ends: run a bare bot (the sign only) over the whole level, not one piece.
 - A pure-script test of a giant out of the dark must hand it the set-off link (`back`), or it starts ahead of him.
+
+## Status
+DONE, pushed on `t-eng-33r` (engine proven at 106866b7; head 13624acb adds only a comment and this report). All of THE BAR 1-6 met as
+counted above. Not run by me: the full release gate set (the release runs it once). Hours: 10:36 PM to 12:50 AM ET, about 2.25 h.
+Cost: get_session shows no dollar figure for this session.
