@@ -5247,7 +5247,7 @@ export class FirstTimerRun {
       const sign = learn ? (this.who.noHush ? 0 : piece.hush(p.x).n) : 0;
       // (its head as the drawer draws it, gait.ts headOf: a nose closing's is up as it comes to him, ENG-33R)
       //  (and a nose closing standing with its head over another place, he behind its nose: it waits for him, so he walks on under it)
-      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || (ph === 'stand' && (!r.def.closing?.nose || piece.hush(p.x).n > 0)) || (ph === 'walk' && headOf(r.def, r.set, r.s) > 0));
+      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || (ph === 'stand' && (!r.def.closing?.nose || piece.hush(p.x).n > 0)) || ((ph === 'walk' || ph === 'off') && headOf(r.def, r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
       if (!this.gaitStill) this.gaitGap = null;

@@ -266,7 +266,8 @@ export interface GaitState {
   come?: number;
   over?: boolean;
   wallAt?: number;
-  /** NOSE TO NOSE: s it has been in his view coming to him (its head lifts over the announce as it comes into view: comeUp) */
+  /** NOSE TO NOSE: s it has been in his view coming to him (its head lifts over the announce as it comes into view: comeUp); in its
+   *  walk off before its stamp, how far its head has come up for him gone on ahead of its nose, in s (up and down over the announce) */
   eye?: number;
   /** its foot that gains no ground is kept where it is this step, down or up, because he is under it (GaitLink.under): its step's
    *  clock waits for him */
@@ -719,10 +720,13 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     }
     case 'sniff':
-      if (s.t >= def.closing!.sniff - EPS) { s.phase = 'off'; s.t = 0; s.step = 0; s.wallAt = undefined; offPace(def, s, h); }
+      if (s.t >= def.closing!.sniff - EPS) { s.phase = 'off'; s.t = 0; s.step = 0; s.wallAt = undefined; s.eye = 0; offPace(def, s, h); }
       break;
     case 'off': {
       const c = def.closing!;
+      // (NOSE TO NOSE, before its stamp: he has gone on ahead of its nose: its head comes up for him, eased, and down again once its
+      //  nose is past him; THE SIGN with it, hushOf)
+      if (c.nose && !s.broke) s.eye = Math.max(0, Math.min(set.announce, (s.eye ?? 0) + (aheadOf(def, s, h.x) > noseRoom(def) ? dt : -dt)));
       // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him. From its
       //  stamp on: before it, it walks on to its wall whatever he does. It comes to him wherever he waits, and one who waited further
       //  back than its old mark, still where he was, had it stand for him short of the wall for good, the wall unbroken, ENG-33R)
@@ -890,7 +894,11 @@ function comeUp(set: GaitSet, s: GaitState): number {
 }
 /** how far its head has lifted (0 low .. 1 up), the drawer's pose and THE SIGN's: a stop announced (headUp), or a nose closing coming
  *  up over him (comeUp) */
-export const headOf = (def: GaitDef, set: GaitSet, s: GaitState): number => (def.closing?.nose && s.phase === 'walk' ? comeUp(set, s) : headUp(set, s));
+export const headOf = (def: GaitDef, set: GaitSet, s: GaitState): number =>
+  !def.closing?.nose ? headUp(set, s)
+    : s.phase === 'walk' ? comeUp(set, s)
+    : s.phase === 'off' && !s.broke ? (set.announce > 0 ? Math.min(1, (s.eye ?? 0) / set.announce) : 0)
+    : headUp(set, s);
 /** NOSE TO NOSE: is it listening now (he has been still at the mark for the grace: a move from here is a miss)? */
 export const noseHears = (def: GaitDef, set: GaitSet, s: GaitState): boolean => !!def.closing?.nose && s.phase === 'stand' && s.held >= set.grace - EPS;
 
@@ -937,7 +945,7 @@ export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink
     case 'sniff': return def.closing?.nose ? 1 : 0;
     // (NOSE TO NOSE, its walk on before its stamp: if he has gone on ahead of its nose it comes on to him, and over him (offPace): the
     //  sign shows until its nose is past him again. He had run on ahead to the wall it had still to break and waited there with none)
-    case 'off': return def.closing?.nose && !s.broke && x !== undefined && aheadOf(def, s, x) > noseRoom(def) ? 1 : 0;
+    case 'off': return def.closing?.nose ? headOf(def, set, s) : 0;
     case 'walk': return headOf(def, set, s);
     default: return 0;
   }
