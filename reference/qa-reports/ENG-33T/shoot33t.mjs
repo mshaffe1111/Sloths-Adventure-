@@ -88,7 +88,11 @@ for (const o of ORIENTS) {
       if (G.held) G.steps--;
       const p = this.player;
       const R = piece.runs[G.run];
-      const at = () => (G.under >= 0 ? piece.runs[G.under].feet.reduce((a, b) => a + b, 0) / 4 : G.behind ? (R.def.dir > 0 ? Math.min(...R.feet) - G.behind : Math.max(...R.feet) + G.behind) : G.pin);
+      // (`under`: under its belly, MIDWAY BETWEEN TWO PRINTS (its feet land on every second stride's place, def.x + an odd number of
+      //  strides): the middle of its feet is where a hind foot lands, and a foot coming down on him puts him back and blinks him
+      //  (heroBlink.ts). Held still where he was once the shot holds, so a strip's frames do not move him)
+      const mid = (U) => { const q = piece.runs[U], m = q.feet.reduce((a, b) => a + b, 0) / 4, s2 = 2 * q.def.stride; return q.def.x + Math.round((m - q.def.x) / s2) * s2; };
+      const at = () => (G.heldX != null ? G.heldX : G.under >= 0 ? mid(G.under) : G.behind ? (R.def.dir > 0 ? Math.min(...R.feet) - G.behind : Math.max(...R.feet) + G.behind) : G.pin);
       if (G.pin !== null || G.under >= 0) {
         if (G.thumbAfter && R.s.phase === G.thumbAfter && R.s.t > R.set.grace + 0.25) G.thumb = true;
         p.x = at(); p.y = R.def.y; p.vy = 0; p.grounded = true; p.vx = G.thumb ? 120 : 0;
@@ -96,7 +100,7 @@ for (const o of ORIENTS) {
       }
       U.call(this, dt);
       if (G.pin !== null || G.under >= 0) { p.x = at(); p.y = R.def.y; p.vy = 0; }
-      if (G.when && G.when(piece)) { G.held = true; G.when = null; }
+      if (G.when && G.when(piece)) { G.held = true; G.when = null; G.heldX = p.x; }
     };
     return { id: e.currentStage.config.id, setting: e.easy ? 'easy' : 'normal', gaits: e.currentStage.gaits.map((d) => d.x) };
   });
@@ -109,6 +113,7 @@ for (const o of ORIENTS) {
     await page.evaluate(({ pin, under, behind, run, when, thumbAfter, walkFrom }) => {
       const G = window.__G;
       G.walkFrom = walkFrom ?? null;
+      G.heldX = null;
       G.pin = pin ?? null; G.under = under ?? -1; G.behind = behind ?? 0; G.run = run; G.thumb = false; G.thumbAfter = thumbAfter ?? '';
       G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
       G.held = false;
@@ -139,7 +144,7 @@ for (const o of ORIENTS) {
       await page.evaluate((n) => { window.__G.steps = n; }, sh.every ?? 2);
       for (let w = 0; w < 50 && (await page.evaluate(() => window.__G.steps)) > 0; w++) await sleep(60);
       await sleep(200);
-      const a2 = await page.evaluate((run) => { const r = window.__G.piece.runs[run]; return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lean: r.look.lean.map((x) => Math.round((x * 180) / Math.PI)), lift: r.look.lift.map((x) => Math.round(x)) }; }, sh.run);
+      const a2 = await page.evaluate((run) => { const r = window.__G.piece.runs[run], p = window.__engine().player; return { blink: +(p.invincibleTimer > 0), trod: r.trod, knocks: window.__G.piece.knocks.length, phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lean: r.look.lean.map((x) => Math.round((x * 180) / Math.PI)), lift: r.look.lift.map((x) => Math.round(x)) }; }, sh.run);
       const f2 = path.join(outDir, `33-${setting}-${o.id}-${sh.id}-${String(k).padStart(2, '0')}.jpg`);
       await page.screenshot({ path: f2, type: 'jpeg', quality: 86 });
       console.log('strip', path.basename(f2), JSON.stringify(a2));
