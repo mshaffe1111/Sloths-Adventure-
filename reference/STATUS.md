@@ -37,7 +37,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   GaitState.stay held the step clock; a SECOND freeze behind the closing's nose; NOSE_KEEP stood for good). Fix: a STILL step (no
   foot lifts where he is or could be in reach), a whole step if set down under one, behind its nose his stillness is the hold,
   NOSE_KEEP capped at the hold. RED on the base 7/64 careful runs; at 3254a3248 REPORTED 64/64, bare 320/320, gait files 217/217.
-  3:17 PM ADDED (the lead's look at its stills): page runs on the final engine; TWO HEADS drawn at once in the walk->up cross-fade
+  ~3:15 PM ADDED (the lead's look at its stills; the message to it says "3:17 PM": a typed time, wrong): page runs on the final engine; TWO HEADS drawn at once in the walk->up cross-fade
   (ENG-33T's, on every announce, also on Matt's link now); him hidden by the near hind claws at its heel. Push by 5:00 PM.
 - REL-33B ENDED 2:42 PM, archived (~$4.41 reported): GREEN on freeze 5, every check (CI 48135360811 29/29, 4,969 tests 0 fail, the
   name diff vs freeze 4 accounts for every test; gaitBare 5/5, gaitLearn 3/3, gaitBots 11/11, sayspage 3-3 all PASS, drawcheck alone
