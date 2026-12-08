@@ -96,25 +96,27 @@ for a still player, plus one step. 3-3: max(the longest stop 3.4 s, the least st
 the closing's hold and grace 6 + 0.5 = 6.5 s, its sniff 1.6 s) + the closing's 0.9 s step = **7.4 s** (Easy: 4 + 1 + 0.9 = 5.9 s). The
 toy rows: 6.5 + 0.8 = 7.3 s. On the base it named all 7 stalls (338-356 s) and no toy-row run.
 
-## On the page (built page of TODO_HEAD, tools/testlink/build.py; dist at `/tmp/claude-0/s/198860133937/scratchpad/page/dist-fa36d52ec`)
-CHECKED (me): the lead's own `play33b.mjs`, unchanged, served from that dist, all four shapes. Logs: `logs/play33b-*.txt` here (and
-`/tmp/claude-0/s/198860133937/scratchpad/page/final-play33b-*.txt`). The container is temporary: to re-check, run
-`python3 tools/testlink/build.py` at fa36d52ec (the engine of this head) and `node play33b.mjs <setting> <view> <out> <dist>`.
+## On the page (the built page of the final engine 2d61079d6, tools/testlink/build.py; dist at `/tmp/claude-0/s/198860133937/scratchpad/page/dist-2d61079d6`)
+CHECKED (me): the lead's own `play33b.mjs`, unchanged, served from that dist, all four shapes, nothing else running. Logs:
+`logs/play33b-*.txt` here (and `/tmp/claude-0/s/198860133937/scratchpad/page/final3-play33b-*.txt`). The container is temporary: to
+re-check, `python3 tools/testlink/build.py` at 2d61079d6 (or this branch's head: nothing after it touches src) and
+`node play33b.mjs <setting> <view> <out> <dist>`.
 
-| shape | END line (play33b's own) |
+| shape | END line (play33b's own), on 2d61079d6 |
 |---|---|
-| Normal sideways | done true, x 15055, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 183.9 s |
-| Normal upright | done true, x 15059, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 180.2 s |
-| Easy sideways | done true, x 15053, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 189.1 s |
-| Easy upright | done true, x 15051, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 185.1 s |
+| Normal sideways | done true, x 15058, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 183.5 s |
+| Normal upright | done true, x 15055, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 179.8 s |
+| Easy sideways | done true, x 15055, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 186.8 s |
+| Easy upright | done true, x 15055, hits 0, deaths 0, knocks 0, trod 0, misses 0, pageErrors 0, 183.2 s |
 
-The same four on the earlier build (29eba1b3d, before the NOSE_KEEP clock fix) were the same: all done, all zeros. NOT RUN: the bare
-bot's page run (I have no page driver for it; the bare bot is proven headless, 320/320 below).
+The same four were all done and all zeros on the earlier builds too (29eba1b3d and fa36d52ec). NOT RUN: the bare bot's page run (I have
+no page driver for it; it is proven headless, 320/320 below).
 
-## Stills (Normal, upright and sideways, on the built page; each case STAGED: he is set where the case puts him and stands)
+## Stills of the stall's cases (Normal, upright and sideways, on the built page of fa36d52ec; each case STAGED: he is set where the case puts him and stands)
 `stills/sideways/` and `stills/upright/`, 13 each, shot by `shoot33u.mjs` (here) on the same built page at a phone's size (390 x 844,
 844 x 390, 2x). It plays play33b's player verbatim and stages each case; its log names each moment's phase, head and sign
-(`logs/shoot-normal-*.txt`). I looked at every one.
+(`logs/shoot-normal-*.txt`). I looked at every one. They were drawn by the old drawer (two heads mid-lift, him hidden at its heel):
+the drawer's fix and its own before/after stills are in the section above.
 - **The half-step at its heel** (`00`-`05`; set 12 px behind its hindmost foot in the look stop, where the careful player stood on the
   base): `00` the look stop, sign up; `01` the STILL STEP: all four feet down, head low, no sign (head 0.00, sign 0.00, no foot in the
   air); `02` its head coming up through the still step, the sign growing (0.67 upright, 0.69 sideways); `03` the stop, sign whole;
