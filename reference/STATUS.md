@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 5:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -32,12 +32,14 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (4:18 PM): TWO.
-- REL-33C (Opus xhigh, integration) session_01FhBbYLy2TDnLaRbNgq16Hn, created 4:18 PM. Brief 5d5402056: RE-FREEZE 6 = release-0.10.7
-  a4c7b96f9 + ONE merge of t-eng-33u 9c9594092; the full set; play33b x4 on its built page; PR-BODY. FROZEN 4:34 PM: 4550e917d (lock: 3-3 only vs main; byte-identical to freeze 5 in 3-3). candidate.yml 48166726158.
-  CHECKED by the lead (4:42 PM) on the test page built from 4550e917d (smoke OK): play33b x4 and bare33 x4 all to the exit, 0 deaths,
-  0 page errors; frames: one head, him seen on the ring under the sign. MATT'S LINK REPUBLISHED 4:43 PM from it (version
-  1796766189-8740); freeze 5's link (1796758036-930f) is replaced. "push" waits for the full set (REL-33C).
+## Lanes (5:13 PM): NONE. 0.10.7 FREEZE 6 IS GREEN AND WAITS FOR MATT'S "push".
+- REL-33C ENDED 5:13 PM, archived ($10.04): freeze 6 = 4550e917d GREEN. CHECKED by the lead: CI 48166726158 success 29/29, head_sha
+  4550e917d; release-0.10.7 at 5cc4bd3e1 changes only reference/qa-reports/ after it. REPORTED: 4,975 tests 0 fail (4,969 + 8 - 2,
+  all ENG-33U's, by name); lock 3-3 only vs main; gaitBots 15/15, gaitBare 5/5, sayspage 3-3 all 30/30, drawcheck alone 48/48,
+  builds PASS, play33b x4 clean. Report reference/qa-reports/REL-33C/REPORT.md; PR body reference/qa-reports/REL-33/PR-BODY.md.
+  WATCH: gates/gates took 23.8 of its 30 min (a 5.8 min checkout); the deploy runs the same job: check it after the merge.
+  CHECKED by the lead on the page built from 4550e917d: play33b x4 + bare33 x4 to the exit, 0 deaths, 0 page errors. MATT'S LINK
+  holds it (1796766189-8740, 4:43 PM).
 - ENG-33U ACCEPTED 4:24 PM and archived ($37.66), t-eng-33u 9c9594092, engine head 2d61079d6 (after it, report only: CHECKED).
   CHECKED by the lead on 2d61079d6: tsc EXIT 0; gaitKeep+gaitNose+gaitDraw 56/56; gaitBots 12/12 (careful player 64/64, guard 7.4 s);
   its built page: play33b x4 and bare33 x4 all to the exit, 0 deaths, 0 page errors (Normal upright at its heel x 7131: head up at
@@ -64,8 +66,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   limit). Giant job ~$6.61 of $9; HF balance ~$29.0. 12:04 PM the set sent to Matt as news.
 - ENG-33R ACCEPTED 12:49 AM ($41.46): the closing comes to him wherever he stops; bare bot 320/320 (CHECKED).
 ## Next, in order
-1. ENG-33U: the lead opens its work at checkpoint 1 and accepts it on his own plays (play33b + bare33, 4 shapes each).
-2. RE-FREEZE 6 = release-0.10.7 + t-eng-33u, a new release job; the full set; the lead plays; Matt's link; Matt plays; "push"; PR.
+1. On Matt's "push": the PR from release-0.10.7 (NOT a draft) with PR-BODY.md; Matt merges; check the deploy and the APK.
 3. Matt still to give: Skip tips hiding a level's own story lines. ASKED 2:42 PM: the painted giant reads as a sloth when first lit,
    so Dot's end line "it's a sloth" is no surprise: A keep (the lead's pick) / B hide it longer (engine) / C new end line.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
