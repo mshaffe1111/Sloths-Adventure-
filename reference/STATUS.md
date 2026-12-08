@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:07 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:48 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -31,7 +31,7 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (12:07 AM): ENG-33R running
+## Lanes (12:48 AM): ENG-33R finishing (drawcheck, then its last report push)
 - THE GIANT'S PAINTING (the LEAD, this session, Matt 11:09 PM). ART-33P archived 11:09 PM, $0. Sandbox 6b178361d4e4160c76202571
   11:11 PM-12:05 AM, ~$2.48 (HF-SPEND). CHECKED by the lead, every take looked at: the edit model from the paste-up start kept its
   geometric discs and stick legs (rejected); text to image with the style model gave real painted giant sloths (tusks and a little
@@ -53,6 +53,14 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
   fixed (toy red->green); gaitLearn 224/224, gaitBots 11/11, gait + 3-3 158/158, tsc, generalitycheck. Still 92 put-backs in 320
   runs, all while WALKING as it walks off over him before its stamp. 11:44 PM RULED: fix it; from its sniff on its feet tread no
   one (the rule says walk when it walks). Then lock, the firsttimer importers, stills, drawcheck, sayspage, report; push by 2:30 AM.
+  12:48 AM CHECKED by the lead on its head 13624acbb (worktree, my own runs): gaitBare 5/5 (toy bare 80/80, toy stoppers 252/252;
+  3-3 bare every tier x Normal/Easy x upright/sideways x seeds 1-16 320/320, put back at the closing 0, longest stuck 0.0 s;
+  3-3 stoppers early + against the wall 40/40; THE PLANT, the old fixed stand: every tier rescued, wall never broken, as it must);
+  directLevel33 + gaitKeep 26/26 (test 13, the old :255 dead end, now: at the wall knowing nothing, it comes, the stamp breaks the
+  wall, no foot on him). Every final still looked at: it over him with the sign at the wall and stopped early, the wall breaking,
+  through, upright and sideways, Normal and Easy. REPORTED: sayspage 3-3 PASS (4 runs), firsttimer importers 190/190 + 249/0,
+  lock 101/102 (3-3 gaits only). Named for later, not this lane: at the wall-break frame its near front leg covers Pokey (the
+  painted giant's cut must keep him readable); Dot's wall card stays up through the hold; a bare CHILD takes 280-480 s on 3-3.
 - Archived today: ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
 
 ## Next, in order
