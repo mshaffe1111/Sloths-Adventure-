@@ -54,13 +54,38 @@ TODO_STILLS
 TODO_LOCK
 
 ## Tests rewritten to the new truth (never loosened)
-TODO_REWRITE
+- `gaitNose.test.ts` "the hold, step by step": it held "under its belly, behind its nose, the hold never counts ... and it waits for
+  him" (`held` 0 after hold + 1 s). Now: behind its nose it hears nothing (misses stay 2), no sign (hush 0), it is not listening, his
+  stillness counts as the hold (`held` >= hold - 1 s after hold - 1 s still there), and a move there starts it again (`held` 0, no miss).
+  More is checked, not less; the test's rest (ahead of its nose it comes on, the full hold, the sniff, the wall) is unchanged.
+- `gaitKeep.test.ts` "A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM": title says the new mechanism (it does not lift where he
+  could come under it; it never waits). The old checks stay strict (`moved` 250 at its path's end, no foot on him, no put-back) and
+  two are added: its step's clock never stands still while it walks (0 frames), and a foot of it comes down within 3 steps.
+- `gaitBots.test.ts` noPrintGap test: its title named `GaitState.stay`; it now names `GaitState.still`. Same assertion (0 feet).
 
 ## Found, not mine
-TODO_FOUND
+- **play33b.mjs goes to the OLD fixed mark** (`G.noseMark`, line 51; since ENG-33R the closing comes to him and that place "means
+  nothing in the game", gait.ts noseMark). That is how the careful player ran ahead and came back under its belly (seed 3). Harmless
+  now (it waits behind its nose at most the hold), but the lead's player is not reading the game there. `G.headUp` is 0 too (line 51):
+  it never reads the head, only phases.
+- **Two heads in the cross-fade**: halfway through the head lifting (any announced stop, the still step's too), gaitDraw.ts
+  frameWeights draws the 'up' frame over the 'walk' frame and the still shows two heads (sideways still `02-half-c`). Not mine; seen
+  on every announce.
+- **At 12 px behind its hind foot he is half hidden by its claws** (stills `01`, upright and sideways): its legs are drawn over him.
+  As on the base (the lead's still at 82 s).
+- **Dot's wall card** sits over the closing while he stands behind its nose, sideways (stills `06`-`09`): named in the brief as not
+  this job.
+- **A whole step at a path's end it must keep** (a giant that sleeps there or hands its body on): only reachable when he is SET DOWN
+  under a raised marking-time foot; it moves the lead a stride past `far`, and a later stretch of that body would start a stride back
+  from it. No bot or test reaches it (the marking-time test: 0 whole steps); named, not built around.
+- `tools/engine/lockall.ts --layouts 16` takes about 40 minutes a record on this container.
 
 ## Learned
-TODO_LEARNED
+- A giant that waits on him must be read as a player reads it: if it LOOKS stopped, a player who keeps Dot's rule stops too, and a wait
+  that only his moving ends lasts for ever. Every "wait for him" needs a bound or must not show as a stop. The never-stuck guard in
+  gaitBots and gaitBare now catches any such wait (no change for longer than the gait's own longest phase plus a step).
+- A careful bot that keeps Dot's rule exactly finds what the new-player and tier bots never do: they creep or walk on, so they never
+  stand where the rule leaves him. Port the lead's own player into the suite (gaitCareful.ts) whenever the lead finds a stall.
 
 ## Hours and cost
 TODO_COST
