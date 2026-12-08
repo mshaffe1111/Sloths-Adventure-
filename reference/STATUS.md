@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 2:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 3:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -33,9 +33,12 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
 ## Lanes (2:42 PM): ONE.
-- ENG-33U (Opus xhigh, engine) session_01FhBbYKfYi6wezo8QTHdoHZ, created 2:26 PM, branch t-eng-33u from e7924ecf8. Brief 647fd7d62
-  (reference/handoffs/briefs-1208/eng-33u/): a giant never waits for ever; the careful bot in gaitBots; a never-stuck guard in
-  gaitBots + gaitBare; play33b on the page, 4 shapes. Checkpoint 1 ~3:10 PM; push ~4:25 PM; hard stop ~5:25 PM.
+- ENG-33U (Opus xhigh, engine) session_01FhBbYKfYi6wezo8QTHdoHZ, from e7924ecf8. Checkpoint 1 ACCEPTED 2:47 PM (cause proven:
+  GaitState.stay held the step clock; a SECOND freeze behind the closing's nose; NOSE_KEEP stood for good). Fix: a STILL step (no
+  foot lifts where he is or could be in reach), a whole step if set down under one, behind its nose his stillness is the hold,
+  NOSE_KEEP capped at the hold. RED on the base 7/64 careful runs; at 3254a3248 REPORTED 64/64, bare 320/320, gait files 217/217.
+  3:17 PM ADDED (the lead's look at its stills): page runs on the final engine; TWO HEADS drawn at once in the walk->up cross-fade
+  (ENG-33T's, on every announce, also on Matt's link now); him hidden by the near hind claws at its heel. Push by 5:00 PM.
 - REL-33B ENDED 2:42 PM, archived (~$4.41 reported): GREEN on freeze 5, every check (CI 48135360811 29/29, 4,969 tests 0 fail, the
   name diff vs freeze 4 accounts for every test; gaitBare 5/5, gaitLearn 3/3, gaitBots 11/11, sayspage 3-3 all PASS, drawcheck alone
   48/48, builds PASS). REPORT on release-0.10.7 a4c7b96f9 marked SUPERSEDED (CHECKED: only reports changed after e7924ecf8). My 2:26
