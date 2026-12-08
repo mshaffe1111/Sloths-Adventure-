@@ -43,6 +43,29 @@ stops for him. A still step is one step (0.8 s Normal, 0.9 s Easy); marking time
 fit inside 2 x 267 px); the closing waits behind its nose at most the hold (6 s Normal, 4 s Easy), NOSE_KEEP at most the hold per stand.
 Not changed (the lead's ruling 2:47 PM): KEEP_IN, out of his view.
 
+## Added by the lead at 3:17 PM (gaitDraw.ts only, no gait logic)
+- **ONE HEAD AT A TIME** (gaitDraw.ts `shownFrame`, used by drawGait and paintedNose): the body frames are whole bodies whose heads stand
+  in different places, so the old cross-fade (the next frame at full strength, this one over it at its weight) painted two heads through
+  every head-lift, turn, look and sniff. Now a CUT at half way, as the lying picture's quick swap (LIE_SWAP); the sniff frame's far front
+  leg piece goes with its frame. No blend can show only one of two whole bodies, so a cut is the only way to never show two heads.
+  At 30 fps the head goes from low to up in one frame, at the half-way point of its 0.5 s lift (0.8 s Easy).
+  Test `gaitDraw.test.ts` "ONE HEAD AT A TIME" (both ways, 40 s each, every head state): no frame paints two body frames both over 15%.
+- **HE READS AT ITS FEET** (gaitDraw.ts `legSee`, `LEG_SEE` 0.45, `SEE_PAD` 46 px; drawLeg; gaitPiece.ts passes his y): a near leg he
+  is behind is painted see-through, eased by how near his middle is to the leg's span from its join to its sole, so nothing pops as he
+  walks by. Only while his feet are below its middle; its far legs and body are untouched. Test "HE READS AT ITS FEET": at its heel
+  (12 px behind its sole) and on its sole the near leg is at 0.45; 200 px off it is whole; walked past 2 px at a time its strength never
+  changes more than 0.06 a step; up over its middle, whole.
+- Both tests RED on the old drawer (072743496's; `LEG_SEE` given as 0.45 in that copy only, since the old drawer has no such export):
+  `# tests 14 # pass 12 # fail 2` ("dir 1 near leg 0: at its heel, 1.00 strong"). GREEN on 2d61079d6: 14/14.
+- **Stills** `stills/heads-and-heel/{before,after}/` (before: built pages of fa36d52ec / 072743496, the old drawer; after: 2d61079d6),
+  upright and sideways, each looked at:
+  - at its heel: before, he is all but hidden under its near hind claws; after, he stands clear in front of the see-through leg.
+  - the head lifting mid-way: before, two heads (sideways 0.38 and 0.69); after, one head (sideways 0.38 the low head, 0.78 the raised
+    one; upright 0.33 and 0.67: upright its head is off the top of the view, as on the base).
+  - the stamp at the wall (staged: as the closing sets off he is set 60 px short of its wall and stands; it comes to him, stands over him,
+    walks on over him and stamps): he stands under its chest and reads, before and after (its near front foot stamps a stride behind him).
+  - NOT SHOT: the near front leg in the air over him mid-step (the shot's trigger never fired); the drawer test covers that place.
+
 ## The tests (counts lines; the whole files)
 CHECKED (me), on the final head **072743496** in a clean worktree (logs `scratchpad/logs/final3-*.txt`), whole files:
 
@@ -122,11 +145,10 @@ TODO_LOCK
   nothing in the game", gait.ts noseMark). That is how the careful player ran ahead and came back under its belly (seed 3). Harmless
   now (it waits behind its nose at most the hold), but the lead's player is not reading the game there. `G.headUp` is 0 too (line 51):
   it never reads the head, only phases.
-- **Two heads in the cross-fade**: halfway through the head lifting (any announced stop, the still step's too), gaitDraw.ts
-  frameWeights draws the 'up' frame over the 'walk' frame and the still shows two heads (sideways still `02-half-c`). Not mine; seen
-  on every announce.
-- **At 12 px behind its hind foot he is half hidden by its claws** (stills `01`, upright and sideways): its legs are drawn over him.
-  As on the base (the lead's still at 82 s).
+- (The two heads in the cross-fade and him hidden at its heel, found here first, were added to this job by the lead: above.)
+- **One frame as a stop ends**: the phase reads `walk` the frame before the next step's still decision is made (the decision is made as the
+  step begins, on the next frame). That frame the foot's lift is 0 and no shadow shows (a shadow shows only its last 0.6 s), so nothing
+  is seen; but `piece.landing()` reports a foot due for that one frame. My page shooter misread it once as "a foot up". Left as is.
 - **Dot's wall card** sits over the closing while he stands behind its nose, sideways (stills `06`-`09`): named in the brief as not
   this job.
 - **A whole step at a path's end it must keep** (a giant that sleeps there or hands its body on): only reachable when he is SET DOWN
