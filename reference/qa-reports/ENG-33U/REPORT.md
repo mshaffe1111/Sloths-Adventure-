@@ -19,17 +19,22 @@ how) or NOT RUN. Logs: `/tmp/claude-0/s/198860133937/scratchpad/` (container; co
    good (356 s). Same family: NOSE_KEEP (gait.ts:736, base) stood for a follower 400 px back for good, too.
 
 ## The fix (engine only)
-- **A STILL STEP** (gait.ts:625, `s.still`): as a step begins, where the foot due would come down on its own print (a half-step, or
+- **A STILL STEP** (gait.ts:629, `s.still`): as a step begins, where the foot due would come down on its own print (a half-step, or
   marking time) and he is, or could be at his top speed (PHYS.maxRun 285 px/s x one step, gaitPiece.ts:294 `link.nearing`), within its
   reach of that print before the step is out, **it does not lift**: all four feet stay down and the step passes on its own clock
-  (gait.ts:641). The script never waits. Half-step: the same foot lifts for the walk on and lands a stride on. Marking time: the next
-  foot takes the next step. `walking()` is false through a still step (gait.ts:414), so no shadow, no foot in the air
+  (gait.ts:645). The script never waits. Half-step: the same foot lifts for the walk on and lands a stride on. Marking time: the next
+  foot takes the next step. `walking()` is false through a still step (gait.ts:416), so no shadow, no foot in the air
   (gaitPiece.ts:230, gaitDraw.ts:157).
-- **A WHOLE STEP** (gait.ts:630, `s.whole`): a no-ground foot already up that finds him under it (only by a put-back or a respawn: he
+- **A WHOLE STEP** (gait.ts:634, `s.whole`): a no-ground foot already up that finds him under it (only by a put-back or a respawn: he
   cannot outrun the bound) takes a whole step a stride on, its shadow given its full lead there first. It never waits, never lands on him.
-- **BEHIND ITS NOSE** (gait.ts:709): still on its floor behind the closing's nose, with some of it in view, his stillness counts as the
+  A footfall never takes ground back (gait.ts:508): at a path's end a whole step stays taken and it marks time there (capped back, its
+  body jumped a stride back and its next foot came down two strides from its shadow: my bug, caught by the strict marking-time test
+  at 3:08 PM and fixed in 072743496; the tests now hold every landing to where its shadow showed).
+- **BEHIND ITS NOSE** (gait.ts:713): still on its floor behind the closing's nose, with some of it in view, his stillness counts as the
   hold. It hears nothing there (no miss) and shows no sign; held, it sniffs and walks on over him.
-- **NOSE_KEEP** (gait.ts:768): each stand for a follower lasts the hold at most (`s.stood`), then it takes the step.
+- **NOSE_KEEP** (gait.ts:774): each stand for a follower lasts the hold at most (`s.stood`, its own count: the step's clock stays at
+  the step's start while it stands, as the dark reads it; counted in the step's clock, it would have faded away while standing near
+  its last footfalls, caught in my own review and fixed in fa36d52ec), then it takes the step.
 - ENG-33R's `s.stay` and the clock hold are deleted (new replaces old).
 
 **How it reads (Dot's rule).** When it waits, nothing of it moves and no foot is in the air: it never shows a frozen mid-step. At its
