@@ -858,24 +858,25 @@ function comePlan(def: GaitDef, s: GaitState, h: GaitHero): boolean {
 }
 
 /**
- * NOSE TO NOSE, its walk off: each step a stride, but the front foot that comes down within a stride of its wall is its STAMP
- * (s.wallAt) and lands as near the wall's face (wallLead) as half a stride lets it, and as he lets it: every foot after it comes down
- * on the one line of prints it sets, and he, still where he stood, stays within its mark's room of the middle between two of them (no
- * foot within its reach of him). Any other closing: a stride, its `steps`th the stamp
+ * NOSE TO NOSE, its walk off until its stamp: each step a stride, taken up to half a stride shorter or longer only as it must be.
+ * Every foot comes down on the one line of prints its steps set, and wherever he is, still, from its tail's end to past its next foot,
+ * that line keeps him within its mark's room of the middle between two of its prints (no foot within its reach of him: he may have
+ * gone on ahead of its nose and stopped anywhere). The front foot that comes down within a stride of its wall is its STAMP (s.wallAt),
+ * as near the wall's face (wallLead) as that lets it. From its stamp on, and any other closing: a stride, its `steps`th the stamp
  */
 function offPace(def: GaitDef, s: GaitState, h: GaitHero): void {
   s.pace = def.stride;
-  if (!def.closing?.nose || s.broke || s.wallAt !== undefined || frontDown(s)) return;
-  const d = def.dir, st = def.stride, lead = gaitX(def, s), land = lead + d * st;
-  if ((land - wallLead(def)) * d < -st - EPS) return;
-  s.wallAt = s.step + 1;
-  const room = noseRoom(def), want = (wallLead(def) - land) * d;
-  // (where he is from the middle between two prints of the line as it is: midway is a stride past a print, the line every 2 strides)
-  const rel = (h.x - (land + d * st)) * d, e = rel - 2 * st * Math.round(rel / (2 * st));
-  let lo = -st / 2, hi = st / 2;
-  // (only where a foot of its may yet come down near him: anywhere from its tail's end to the stamp's place)
+  if (!def.closing?.nose || s.broke) return;
+  const d = def.dir, st = def.stride, lead = gaitX(def, s), room = noseRoom(def), front = !frontDown(s);
+  // (the line of prints its next foot sets: the place the next FRONT foot comes down; middles a stride past each, every 2 strides)
+  const base = lead + d * (front ? st : 2 * st);
+  const rel = (h.x - (base + d * st)) * d, e = rel - 2 * st * Math.round(rel / (2 * st));
+  let lo = -st / 2, hi = st / 2, want = 0;
+  // (only where a foot of its may yet come down near him: from its tail's end to a stride past its next foot)
   const reach = (h.x - lead) * d;
-  if (reach > -tallOf(def) * 2 && reach < st * 2) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); }
+  if (reach > -tallOf(def) * 2 && reach < st * 2 + room) { lo = Math.max(lo, e - room); hi = Math.min(hi, e + room); }
+  // (its stamp: a front foot that comes down within a stride of the wall)
+  if (s.wallAt === undefined && front && (lead + d * st - wallLead(def)) * d >= -st - EPS) { s.wallAt = s.step + 1; want = (wallLead(def) - (lead + d * st)) * d; }
   s.pace = st + (lo <= hi ? Math.min(hi, Math.max(lo, want)) : Math.min(st / 2, Math.max(-st / 2, e)));
 }
 
@@ -934,6 +935,9 @@ export function hushOf(def: GaitDef, set: GaitSet, s: GaitState, link?: GaitLink
     case 'stand': return !def.closing ? 0 : def.closing.nose && x !== undefined && !(frontDown(s) && Math.abs(aheadOf(def, s, x)) <= noseRoom(def)) ? 0 : 1;
     // (NOSE TO NOSE: it still stands over him as it sniffs him: the sign goes as its first foot lifts to walk on)
     case 'sniff': return def.closing?.nose ? 1 : 0;
+    // (NOSE TO NOSE, its walk on before its stamp: if he has gone on ahead of its nose it comes on to him, and over him (offPace): the
+    //  sign shows until its nose is past him again. He had run on ahead to the wall it had still to break and waited there with none)
+    case 'off': return def.closing?.nose && !s.broke && x !== undefined && aheadOf(def, s, x) > noseRoom(def) ? 1 : 0;
     case 'walk': return headOf(def, set, s);
     default: return 0;
   }

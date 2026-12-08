@@ -8,7 +8,8 @@
  *   - The listening half REMOVED (noGaitWait, the plant): every bot is stamped back.
  *   - Keeping off a shadowed print REMOVED (noFootDodge, the plant): feet come down on the bots.
  *   - OVER THE SEEDS (ENG-33K): seeds 1-16, every bot, no foot on any (seed 1 alone hid the child's and the kid's under the one that
- *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap, the plant): feet on the child.
+ *     walks toward him). Standing clear of a print a foot may yet come down on REMOVED (noPrintGap): on the base feet came down on the
+ *     child; since ENG-33R a foot that gains no ground waits for him, and none does.
  *   - ACROSS A REST AND A WAKE (ENG-33D, the rest-and-wake row: one body over three stretches): every bot follows it, comes on as it
  *     lies down, waits behind it as it gets up, follows it again and holds still through its closing. The listening half removed: stamped.
  *   - OUT OF THE DARK AND INTO IT (ENG-33J, the dark row: three bodies of one creature): every bot follows the first and lets it walk
@@ -78,14 +79,14 @@ test(`over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes d
   assert.deepEqual(bad, [], `${bad.length} of ${BOTS.length * SEEDS} runs`);
 });
 
-test(`standing clear of a print a foot may yet come down on removed (noPrintGap, the plant: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): feet come down on the child on Normal over seeds 1-${SEEDS}`, () => {
+test(`standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (gait.ts GaitState.stay; gaitKeep.test.ts, red on the base), so with the skill removed none does, on Normal over seeds 1-${SEEDS}`, () => {
   let feet = 0, runs = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
     const { under } = play({ ...FT_CHILD, noPrintGap: true }, false, seed);
     feet += under.trod;
     if (under.trod) runs++;
   }
-  assert.ok(feet >= 2 && runs >= 2, `${feet} feet on ${runs} of ${SEEDS} runs`);
+  assert.equal(feet, 0, `${feet} feet on ${runs} of ${SEEDS} runs`);
 });
 
 test('the listening skill removed (the plant): every bot is stamped back', () => {

@@ -60,7 +60,7 @@ import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import { FOOT_HALF } from '../../src/game/gait.ts';
-import { aheadOf, along as gaitAlong, frontDown, headUp, noseRoom, stretchLen } from '../../src/game/gait.ts';
+import { aheadOf, along as gaitAlong, frontDown, headOf, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
@@ -5116,7 +5116,7 @@ export class FirstTimerRun {
   private gaitStill = false;
   /**
    * STEP WHEN IT STEPS (gait.ts; pieces/gaitPiece.ts): on a walking giant's stretch he moves only while it walks. He reads what the
-   * screen shows, each change his stopReact late: its head lifting before a stop (the announce, gait.ts headUp) and up through it, he
+   * screen shows, each change his stopReact late: its head lifting before a stop (the announce, gait.ts headUp; headOf, a nose closing's as it comes to him) and up through it, he
    * stands; its first foot lifting, he goes on. While it stands for its closing he stands too, and goes on once its head is down to
    * sniff. In the air he finishes the jump he is in (it is forgiven until he lands). Off every stretch: nothing. noGaitWait removes it.
    *
@@ -5180,12 +5180,14 @@ export class FirstTimerRun {
     // (one who stops: he holds on to his place whatever is shown, and stands there until its sign has come over him and gone)
     const stop = this.who.gaitStopAt;
     if (stop !== undefined && !this.gaitStopDone) {
-      if (!this.gaitStopped && p.x >= stop && piece.runs.some((r) => gaitAlong(r.def, p.x) >= 0 && gaitAlong(r.def, p.x) <= stretchLen(r.def))) this.gaitStopped = true;
-      if (!this.gaitStopped) return { right: true };
+      // (only on a nose closing's stretch: before it he is the bare player)
+      const onClose = piece.runs.some((r) => !!r.def.closing?.nose && gaitAlong(r.def, p.x) >= 0 && gaitAlong(r.def, p.x) <= stretchLen(r.def));
+      if (!this.gaitStopped && p.x >= stop && onClose) this.gaitStopped = true;
+      if (!this.gaitStopped && onClose) return { right: true };
       const sign = piece.hush(p.x).n > 0;
       if (sign) this.gaitStopSign = true;
       else if (this.gaitStopSign) this.gaitStopDone = true;
-      if (!this.gaitStopDone) {
+      if (this.gaitStopped && !this.gaitStopDone) {
         if (!footing) return null;
         this.hiding = true;
         return {};
@@ -5243,7 +5245,9 @@ export class FirstTimerRun {
       // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
       // (A NEW PLAYER: the sign over him and nothing else, GaitPiece.hush: as soon as it shows he stands, his stopReact late)
       const sign = learn ? (this.who.noHush ? 0 : piece.hush(p.x).n) : 0;
-      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || ph === 'stand' || (ph === 'walk' && headUp(r.set, r.s) > 0));
+      // (its head as the drawer draws it, gait.ts headOf: a nose closing's is up as it comes to him, ENG-33R)
+      //  (and a nose closing standing with its head over another place, he behind its nose: it waits for him, so he walks on under it)
+      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || (ph === 'stand' && (!r.def.closing?.nose || piece.hush(p.x).n > 0)) || (ph === 'walk' && headOf(r.def, r.set, r.s) > 0));
       if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
       if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
       if (!this.gaitStill) this.gaitGap = null;
