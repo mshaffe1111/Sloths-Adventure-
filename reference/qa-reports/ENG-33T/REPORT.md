@@ -50,14 +50,25 @@ Branch t-eng-33t, base a9eba451b (ENG-33R). Started 12:07 PM ET. FINAL HEAD and 
   every planted sole stands on its print" and "its prints, its ring and its wall are their painted pictures ... the face he walks
   up to".
 
+## Answers to the lead (12:58 PM ET)
+- THE BLINK in the first strip: Pokey's hurt-grace flicker (heroBlink.ts:15-18, alpha off every 2nd frame while invincibleTimer > 0),
+  caused by MY SHOOTER: its under-belly pin was the middle of the four feet, exactly where a hind foot lands every other step, so feet
+  came down on him and put him back. Fixed in shoot33t.mjs (the pin sits midway between two prints and holds still through a strip;
+  each strip frame logs blink/trod/knocks); the strip was re-shot clean.
+- THE PALE RECTANGLE behind the wall's top: World 3's painted parallax backdrop (scenery.ts drawStrip :1853 -> drawFitted :2035,
+  the strips at :2288/:2296/:2297), traced on the real page at the held wall frame; the same on the base. Not the wall piece; not touched.
+
 ## Found, not mine
-- Pokey is drawn see-through on some frames while held under it (his own stillness look, not gaitDraw: stills/strip).
-- The level's dark hollow hides the sleeping giant in the upright view (level lighting).
+- tools/engine/gaitshoot.mjs (and the old shoot33.mjs) end with `vite.kill()`, which kills npx and leaves vite running: a few shoots
+  in one session ran the container out of memory here (a test run was killed). Mine spawns vite in its own process group and kills
+  the group (shoot33t.mjs stopVite).
+- The level's dark hollow (5550-6250) hides most of the sleeping giant in the upright view (level lighting; sideways shows it).
 
 ## Learned
-- Measure the art against the gait BEFORE drawing: the stride's foot spread vs the body's leg cover decides the size, not the
+- Measure painted art against the gait BEFORE drawing: the stride's foot spread vs the body's leg cover decides the size, not the
   height. A probe through a transform-aware recorder (gaitPaintRecorder.ts) answers it in seconds.
-- Shoot from a snapshot worktree: editing files under a running vite reloads the page and kills the shooter.
+- Shoot from a snapshot worktree (an edit under a running vite reloads the page), one or two browsers at a time, and kill vite's
+  whole process group when done.
 
 ## Hours and cost
 (filled in at the end)
