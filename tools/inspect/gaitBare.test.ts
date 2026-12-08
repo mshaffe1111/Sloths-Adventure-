@@ -9,6 +9,8 @@
  *     stopped until he sees the wall broken. The closing comes to him there; no foot comes down on him; he finishes.
  *   - THE PLANT (gait.ts GAIT_PLANT.fixedNose, this file only): the old closing, its stand fixed at its mark. The bare player runs on to
  *     the wall and it never comes to him: he does not finish.
+ *   - NEVER STUCK (ENG-33U, every run of this file): no span longer than the guard's bound (gaitCareful.ts stillBound, from the gait's own
+ *     numbers: 3-3's closing hold 6 s, its grace 0.5 s and a 0.9 s step, 7.4 s) in which neither he nor any giant near him changed.
  * On the nose toy row (direct/gaitHarness.ts NOSE_LEVEL: no line, so he knows the rule from the start) and on 3-3 itself. The stage is
  * named here (a test of its own level's play); the engine reads none of it.
  */
@@ -21,6 +23,7 @@ import { GAIT_TOY, NOSE, NOSE_LEVEL } from '../../src/game/direct/gaitHarness.ts
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { CLOSE } from '../../src/game/direct/level33.ts';
 import { GAIT_PLANT } from '../../src/game/gait.ts';
+import { spanLine, stillGuard } from './gaitCareful.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, type FirstTimer } from './firsttimer.ts';
 
 /** every tier, on each setting */
@@ -32,12 +35,14 @@ const STUCK_MAX = 15;
 /** `still`: feet or a stamp that came down on him at the closing while he STOOD STILL (the bot standing for the sign or at its stop,
  *  at rest on the floor, half a second or more): the bar's "never trod on or stamped in this closing for standing still"; `knocks`:
  *  every put-back at the closing, those of one who walked under its falling feet too */
-interface Played { end: string; rescues: number; harms: number; stuck: number; trod: number; still: number; knocks: number; broke: boolean; t: number }
+interface Played { end: string; rescues: number; harms: number; stuck: number; trod: number; still: number; knocks: number; broke: boolean; t: number; waited: string[] }
 
 function run(id: string, who: FirstTimer, portrait: boolean, seed: number, cap: number): Played {
   let piece: GaitPiece | undefined, trodWas = 0, still = 0, stamps = 0, restFor = 0;
+  const guard = stillGuard(id);
   const r = firstTimer(id, seed, who, { cap, portrait, onFrame(s: RealPlay, bot: object) {
     piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    guard.frame(s, piece);
     const c = piece!.runs.find((q) => !!q.def.closing?.nose)!;
     restFor = (bot as { hiding?: boolean }).hiding && s.p.grounded && Math.abs(s.p.vx) < 5 ? restFor + 1 : 0;
     const rest = restFor >= 15;
@@ -49,15 +54,15 @@ function run(id: string, who: FirstTimer, portrait: boolean, seed: number, cap: 
   const close = piece!.runs.find((q) => !!q.def.closing?.nose)!;
   return {
     end: r.end, rescues: r.rescues, harms: r.harms.length, stuck: Math.max(0, ...r.stuck.map((q) => q.dur)), trod: close.trod, still,
-    knocks: piece!.knocks.filter((k) => k.id === close.def.id).length, broke: close.s.broke, t: r.time,
+    knocks: piece!.knocks.filter((k) => k.id === close.def.id).length, broke: close.s.broke, t: r.time, waited: guard.spans().map(spanLine),
   };
 }
 const toy = (who: FirstTimer, portrait: boolean, seed = 1): Played => withGaitToy(() => run(GAIT_TOY, who, portrait, seed, 240), NOSE_LEVEL);
 const l33 = (who: FirstTimer, portrait: boolean, seed = 1): Played => run('3-3', who, portrait, seed, 900);
 const fails = (q: Played, still = false): boolean =>
-  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || q.still > 0 || q.knocks > 0;
+  q.end !== 'shrine' || q.rescues > 0 || q.harms > 0 || q.stuck > STUCK_MAX || !q.broke || q.still > 0 || q.knocks > 0 || q.waited.length > 0;
 const line = (name: string, q: Played): string =>
-  `${name}: end ${q.end}, rescues ${q.rescues}, harms ${q.harms}, longest stuck ${q.stuck.toFixed(1)} s, wall broken ${q.broke}, feet or a stamp on him standing still ${q.still}, feet on him in all ${q.trod}, put back ${q.knocks}, ${q.t.toFixed(0)} s`;
+  `${name}: end ${q.end}, rescues ${q.rescues}, harms ${q.harms}, longest stuck ${q.stuck.toFixed(1)} s, wall broken ${q.broke}, feet or a stamp on him standing still ${q.still}, feet on him in all ${q.trod}, put back ${q.knocks}, ${q.t.toFixed(0)} s, never stuck: ${q.waited.join('; ') || 'yes'}`;
 
 test('THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)', () => {
   const bad: string[] = [];

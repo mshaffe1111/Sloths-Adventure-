@@ -1,0 +1,24 @@
+79.5 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/00-half-a-look-stop.jpg
+79.7   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/01-half-b-still-step-head-low.jpg
+82.1   b-still-step-head-low: phase walk still true head 0.00 sign 0.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/02-half-c1-head-lifting-before-half.jpg
+82.6   c1-head-lifting-before-half: phase walk still true head 0.38 sign 0.38 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/03-half-c-still-step-head-up-sign.jpg
+82.8   c-still-step-head-up-sign: phase walk still true head 0.85 sign 0.85 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/04-half-d-the-stop-sign.jpg
+83.0   d-the-stop-sign: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/05-half-e-walk-on-foot-up.jpg
+84.7   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/06-half-f-walk-on-landed.jpg
+131.6 CASE at the wall: set at 13364
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/07-wall-a-stands-over-him-at-the-wall.jpg
+139.8   stands-over-him-at-the-wall: phase stand near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/08-wall-c-the-stamp-breaks-the-wall.jpg
+149.5   the-stamp-breaks-the-wall: phase off near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-sideways/09-wall-d-after-the-stamp.jpg
+150.2   after-the-stamp: phase off near front foot 13280 him 13364 (84 px) trod 0
+168.5 END at x 15062
+END {"setting":"normal","orient":"sideways","done":{"half":true,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":10}
+EXIT 0

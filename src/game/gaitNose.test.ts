@@ -263,7 +263,7 @@ test('the lay refuses, in words, a nose closing that cannot be: one that walks t
   assert.equal(lays(() => ({})), '');
 });
 
-test('the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; under its belly, behind its nose, the hold never counts and no sign shows; a stride ahead of its nose it comes on over him again, and the hold counts there', () => {
+test('the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; under its belly, behind its nose, it hears nothing and no sign shows, and it does not wait for him for good: his stillness there counts as the hold, a move starts it again (ENG-33U); a stride ahead of its nose it comes on over him again, and the hold counts there', () => {
   const def = NOSE_DEF(), set = def.normal, prints = G.printsOf(def), out: G.GaitEvent[] = [], DT = 1 / 30;
   const s = G.newGait(def, false), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
   const kinds: string[] = [];
@@ -283,9 +283,13 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   assert.deepEqual([s.stamps, s.phase], [1, 'stamp']);
   run(set.after + 0.05);
   assert.ok(s.phase === 'stand' && s.held < set.grace / 2, `it stands again and his hold starts over (${s.phase}, held ${s.held.toFixed(2)} s)`);
-  // (under its belly, a stride behind its nose: still as a stone, the hold never counts, no sign, and it waits for him)
-  run(set.hold! + 1, false, NOSE.mark - def.stride);
-  assert.deepEqual([s.phase, s.held, G.hushOf(def, set, s, undefined, NOSE.mark - def.stride)], ['stand', 0, 0]);
+  // (under its belly, a stride behind its nose, still as a stone: it hears nothing and shows no sign, and it does not wait for him for
+  //  good: his stillness counts as the hold (ENG-33U; ENG-33R had it wait there for ever). A move there takes nothing and starts it again)
+  run(set.hold! - 1, false, NOSE.mark - def.stride);
+  assert.deepEqual([s.phase, s.misses, G.hushOf(def, set, s, undefined, NOSE.mark - def.stride), G.noseHears(def, set, s) && G.atNose(def, s, { x: NOSE.mark - def.stride, y: def.y, grounded: true })], ['stand', 2, 0, false]);
+  assert.ok(s.held >= set.hold! - 1 - 0.05 && s.held < set.hold!, `behind its nose, still, the hold counts (${s.held.toFixed(2)} s, the ${(set.hold! - 1).toFixed(0)} s he stood there and what he held as it stood again)`);
+  run(0.1, true, NOSE.mark - def.stride);
+  assert.deepEqual([s.phase, s.held, s.misses], ['stand', 0, 2], 'a move behind its nose is no miss and starts the hold again');
   // (a stride AHEAD of its nose: it comes on over him again, its head up, and stands with him under its nose)
   run(4 * set.stepS, false, NOSE.mark + def.stride);
   assert.ok(s.phase === 'stand' && Math.abs(G.aheadOf(def, s, NOSE.mark + def.stride)) <= G.noseRoom(def) && G.frontDown(s), `it came on to him (${s.phase}, ${G.aheadOf(def, s, NOSE.mark + def.stride).toFixed(1)} px off its mark)`);
@@ -294,6 +298,27 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   run(def.closing!.sniff + def.closing!.steps * set.stepS + 0.1, false, NOSE.mark + def.stride);
   assert.equal(s.broke, true);
   assert.deepEqual(kinds.filter((k) => k !== 'stir'), ['start', 'spared', 'tell', 'stamp', 'sniff', 'break']);
+});
+
+test('BEHIND ITS NOSE IT NEVER WAITS FOR HIM FOR GOOD (ENG-33U; the careful player who came back under its belly and stood, as Dot\'s rule asks, waited with it 356 s on 3-3): wherever he stands still behind its nose, on its floor and in its view (at its front foot, under its belly, at its hind feet, behind its tail), both settings, it sniffs within the hold and walks on: its stamp breaks the wall. On the base it stood for good', () => {
+  for (const easy of [false, true]) {
+    const def = NOSE_DEF(), set = easy ? def.easy : def.normal, prints = G.printsOf(def), out: G.GaitEvent[] = [], DT = 1 / 30;
+    for (const back of [0.6, 1, 3, 6, 10]) {
+      const s = G.newGait(def, easy), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
+      const run = (secs: number) => { for (let i = 0; i < Math.round(secs * 30); i++) G.stepGait(def, set, s, h, DT, prints, out); };
+      for (let i = 0; i < 30 * 20 && s.phase !== 'stand'; i++) run(DT);
+      assert.equal(s.phase, 'stand', `${easy ? 'Easy' : 'Normal'}: it came to him at the mark`);
+      // (he steps back behind its nose, `back` strides behind its mark, and stands there still)
+      h.x = G.markOf(def, s) - def.dir * back * def.stride;
+      let stood = 0;
+      for (let i = 0; i < 30 * 60 && s.phase === 'stand'; i++) { run(DT); stood += DT; }
+      const name = `${easy ? 'Easy' : 'Normal'}, ${back} strides behind its mark (x ${Math.round(h.x)}, its lead at ${Math.round(gaitX(def, s))})`;
+      assert.equal(s.phase, 'sniff', `${name}: it sniffed (stood ${stood.toFixed(1)} s)`);
+      assert.ok(stood <= set.hold! + 2 * DT, `${name}: it stood ${stood.toFixed(2)} s, no longer than the hold (${set.hold} s)`);
+      run(def.closing!.sniff + (def.closing!.steps + 4) * set.stepS);
+      assert.equal(s.broke, true, `${name}: it walked on and its stamp broke the wall`);
+    }
+  }
 });
 
 test('a JUMP at the mark, once it listens, is a miss like any move (in the air over the mark he is heard); a jump before the grace is not', () => {
@@ -337,7 +362,7 @@ test('the closing as it was is untouched: with no `nose` a move in its stand onl
  * all the way. What is measured through its walk off, until the dark begins to close over it (its `out`th footfall): the furthest
  * his middle was behind its hindmost foot, and the frames it stood for him.
  */
-function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'stand' | 'child' | 'keeps up') {
+function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 'stand' | 'child' | 'keeps up' | 'still') {
   setDifficulty(setting);
   try {
     return withGaitToy(() => {
@@ -349,8 +374,8 @@ function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode
       e.resizeCanvas();
       const piece = (e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!, r = piece.runs[0], c = r.def.closing!;
       const reach = FOOT_HALF * r.tall + HERO_CORE;
-      const seen = { gapMax: -Infinity, kept: 0, keptMoving: 0, offFrames: 0, brokeLead: NaN, stepsAtGone: -1, footInAir: 0, shadows: 0 };
-      let f = 0, feetWas = r.s.feet, keptFor = 0;
+      const seen = { gapMax: -Infinity, kept: 0, keptMoving: 0, offFrames: 0, brokeLead: NaN, stepsAtGone: -1, footInAir: 0, shadows: 0, keptLongest: 0 };
+      let f = 0, feetWas = r.s.feet, keptFor = 0, keptNow = 0;
       for (; f < 30 * 240 && r.s.phase !== 'gone'; f++) {
         const ph = r.s.phase, p = sim.p;
         let pad: { right?: boolean; left?: boolean } = {};
@@ -359,6 +384,8 @@ function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode
           const behind = rearmost(r) - p.x > reach + 60;
           if (mode === 'keeps up') pad = behind ? { right: true } : {};
           else if (mode === 'child') pad = behind && f % 30 < 8 ? { right: true } : {};
+          // (ENG-33U: one who stands still where he is, as Dot's rule asks of one that has stopped, and never comes on)
+          else if (mode === 'still') pad = {};
           else pad = behind && keptFor >= 150 ? { right: true } : {};
         }
         sim.frame(pad);
@@ -367,6 +394,8 @@ function keepTo(setting: 'normal' | 'easy', size: { w: number; h: number }, mode
         if (r.s.step >= c.steps + c.out) continue;
         seen.offFrames++;
         seen.gapMax = Math.max(seen.gapMax, rearmost(r) - p.x);
+        keptNow = r.s.kept ? keptNow + 1 : 0;
+        seen.keptLongest = Math.max(seen.keptLongest, keptNow);
         if (r.s.kept) {
           seen.kept++;
           keptFor++;
@@ -398,6 +427,20 @@ test('IT KEEPS TO ITS FOLLOWER: a nose closing\'s walk off does not out-walk him
     }
     const up = keepTo(setting, size, 'keeps up');
     assert.deepEqual([up.seen.kept, up.r.s.phase, up.r.s.broke], [0, 'gone', true], `${at}, keeps up: frames it stood for him, its end`);
+  }
+});
+
+test('IT NEVER STANDS FOR HIM FOR GOOD (ENG-33U): one who stands still where its walk off left him, NOSE_KEEP and more behind its hindmost foot, as Dot\'s rule asks of one that has stopped, is stood for no longer than the closing\'s hold at a time; it walks on, its stamp having broken the wall, and is gone. No foot on him, nothing heard. On the base it stood for him for good', () => {
+  for (const setting of ['normal', 'easy'] as const) for (const size of [UPRIGHT, SIDEWAYS]) {
+    const name = `${setting} ${size === UPRIGHT ? 'upright' : 'sideways'}, still`;
+    const { seen, r, knocks, c } = keepTo(setting, size, 'still');
+    const hold = r.set.hold!;
+    assert.ok(seen.kept > 0, `${name}: it stood for him (${seen.kept} frames)`);
+    assert.ok(seen.keptLongest <= Math.round(hold * 30) + 2, `${name}: its longest stand for him was ${(seen.keptLongest / 30).toFixed(2)} s, no longer than the hold (${hold} s)`);
+    assert.deepEqual([r.s.phase, r.s.broke], ['gone', true], `${name}: it walked on and is gone`);
+    // (it walked off, every footfall of its `out`: never gone in the dark while it stood for him)
+    assert.ok(seen.stepsAtGone >= c.steps + c.out && seen.stepsAtGone <= c.steps + c.out + G.darkStrides(r.def), `${name}: gone at its footfall ${seen.stepsAtGone} (its out is ${c.steps + c.out}, the dark ${G.darkStrides(r.def)} more at most)`);
+    assert.deepEqual([r.s.misses, r.s.stamps, r.trod, knocks], [0, 0, 0, 0], `${name}: misses, stamps, feet on him, knocks`);
   }
 });
 

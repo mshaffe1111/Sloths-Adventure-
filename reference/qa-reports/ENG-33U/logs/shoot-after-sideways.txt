@@ -1,0 +1,10 @@
+78.5 CASE at the wall: set at 13364
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/00-wall-a-stands-over-him-at-the-wall.jpg
+86.6   stands-over-him-at-the-wall: phase stand near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/01-wall-c-the-stamp-breaks-the-wall.jpg
+96.0   the-stamp-breaks-the-wall: phase off near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/02-wall-d-after-the-stamp.jpg
+96.9   after-the-stamp: phase off near front foot 13280 him 13364 (84 px) trod 0
+115.3 END at x 15063
+END {"setting":"normal","orient":"sideways","done":{"half":false,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":3}
+EXIT 0

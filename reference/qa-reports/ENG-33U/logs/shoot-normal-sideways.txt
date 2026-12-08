@@ -1,0 +1,31 @@
+81.7 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/00-half-a-look-stop.jpg
+82.0   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/01-half-b-still-step-head-low.jpg
+84.3   b-still-step-head-low: phase walk still true head 0.00 sign 0.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/02-half-c-still-step-head-up-sign.jpg
+84.9   c-still-step-head-up-sign: phase walk still true head 0.69 sign 0.69 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/03-half-d-the-stop-sign.jpg
+85.2   d-the-stop-sign: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/04-half-e-walk-on-foot-up.jpg
+87.0   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/05-half-f-walk-on-landed.jpg
+142.3 CASE behind its nose: set at 12329.799999999846 its lead at 12413.799999999846
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/06-nose-a-stands-he-is-behind-its-nose-no-sign.jpg
+143.3   stands-he-is-behind-its-nose-no-sign: phase stand held 1.3 sign 0.00 trod 0 x 12330
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/07-nose-b-held-3-5s-behind-its-nose.jpg
+145.7   held-3-5s-behind-its-nose: phase stand held 3.6 sign 0.00 trod 0 x 12330
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/08-nose-c-sniffs.jpg
+148.0   sniffs: phase sniff held 6.0 sign 0.00 trod 0 x 12330
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/09-nose-d-walks-on-over-him.jpg
+149.6   walks-on-over-him: phase off held 6.0 sign 0.00 trod 0 x 12330
+160.3 CASE he stands after the stamp at 12659
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/10-keep-a-it-stands-for-him.jpg
+162.3   it-stands-for-him: phase off kept true gap 259 x 12659
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/11-keep-b-stood-3s.jpg
+165.4   stood-3s: phase off kept true gap 259 x 12659
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-normal-sideways/12-keep-c-walks-on-after-the-hold.jpg
+168.2   walks-on-after-the-hold: phase off kept false gap 259 x 12659
+185.9 END at x 15061
+END {"setting":"normal","orient":"sideways","done":{"half":true,"nose":true,"keep":true},"pageErrors":0,"shots":13}
+EXIT 0
