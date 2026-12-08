@@ -225,7 +225,8 @@ export class GaitPiece implements StagePiece {
   }
   /** the foot `r` has in the air now, or null when all four are down (one record, written in place: read it before the next ask) */
   landing(r: GaitRun): GaitLanding | null {
-    if (!walking(r.s)) return null;
+    // (a foot kept where it is for him, gait.ts GaitState.stay: none is coming down)
+    if (!walking(r.s) || r.s.stay) return null;
     const i = r.s.foot % FEET.length, L = this.landed, stride = strideNow(r.def, r.set, r.s);
     // (a foot taking no stride, a half-step's or one marking time, comes down on its own print)
     L.x = stride > 0 ? gaitX(r.def, r.s) + r.def.dir * stride + footOffset(r.def, i, r.hind) : r.feet[i];
@@ -283,6 +284,10 @@ export class GaitPiece implements StagePiece {
       // (NOSE TO NOSE, it keeps to its follower, gait.ts NOSE_KEEP: its script is told how far behind its hindmost foot he will be
       //  once the step it is about to take is down)
       if (r.def.closing?.nose) r.link.behind = (rearNext(r) - h.x) * r.def.dir;
+      // (A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, gait.ts GaitLink.under: is he within its reach of the print of the foot
+      //  due, where that foot comes down on its own print)
+      r.link.under = r.s.phase === 'walk' && walking(r.s) && strideNow(r.def, r.set, r.s) === 0 && Math.abs(host.player.y - r.def.y) <= 40
+        && Math.abs(host.player.x - r.feet[r.s.foot % FEET.length]) <= FOOT_HALF * r.tall + HERO_CORE + 2;
       stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out, r.link);
       for (const ev of this.out) {
         switch (ev.kind) {
@@ -316,7 +321,9 @@ export class GaitPiece implements StagePiece {
             const p = host.player, reach = FOOT_HALF * r.tall + HERO_CORE;
             //  (nor once the dark has begun to close over it: a foot whose shadow is fading treads no one)
             const dim = darkOf(r.def, r.set, r.s);
-            if (!r.knock && (!r.def.closing || r.def.closing.nose) && dim < DIM_TREAD && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
+            // (and once a nose closing's stamp has broken its wall the story is over: as any closing's walk off, its feet tread no one;
+            //  the stamp's own foot neither: it lands as the wall breaks. A new player ran on after it and was put back behind the wall)
+            if (!r.knock && (!r.def.closing || (r.def.closing.nose && !r.s.broke)) && dim < DIM_TREAD && Math.abs(p.x - r.feet[i]) <= reach && Math.abs(p.y - r.def.y) <= 40) {
               r.knock = { at: host.t + KNOCK_S, to: r.safe >= 0 ? r.prints[r.safe] : r.s.entry };
               r.trod += 1;
             }

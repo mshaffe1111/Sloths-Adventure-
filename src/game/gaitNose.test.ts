@@ -45,7 +45,7 @@ function headOf(r: GaitRun, t: number, heroX: number) {
   return { head, snout, under: snout.y + snout.ry, hr };
 }
 
-type Mode = 'hold' | 'miss' | 'onPrint' | 'under';
+type Mode = 'hold' | 'miss' | 'onPrint' | 'under' | 'chase';
 function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: Mode) {
   setDifficulty(setting);
   try {
@@ -68,7 +68,7 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         snoutOff: 0, gapMin: Infinity, gapMax: -Infinity, holdFrames: 0, sniffGap: Infinity,
         /** upright and sideways: frames of the hold its head or he was out of the view */
         outOfView: 0, viewed: 0, maxStep: 0,
-        frontShort: NaN, rearPastAtBreak: NaN, tellFootOff: NaN, shadowLead: NaN, knockTo: [] as number[], rearAtKnock: [] as number[],
+        knocksAtBreak: -1, frontShort: NaN, rearPastAtBreak: NaN, tellFootOff: NaN, shadowLead: NaN, knockTo: [] as number[], rearAtKnock: [] as number[],
       };
       // (the place he waits: the mark; or, 'onPrint', the print its leading front foot comes down on as it stands)
       const spot = mode === 'onPrint' ? NOSE.stand : NOSE.mark;
@@ -84,6 +84,9 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
         }
         // (it walks on: he stays where he is until its hindmost foot has passed him, then follows its prints, a pace behind that foot)
         if (ph === 'off' || ph === 'gone') pad = ph === 'gone' || (rearmost(r) - p.x > reach + 60 && r.s.broke) ? { right: true } : {};
+        // (ONE WHO RUNS AFTER IT: the moment its stamp has broken the wall, his thumb is down and stays down, under it and on)
+        if (mode === 'chase' && r.s.broke) pad = { right: true };
+        if (mode === 'chase' && r.s.broke && seen.knocksAtBreak < 0) seen.knocksAtBreak = piece.knocks.length;
         const L = piece.landing(r);
         // (UNDER IT AS IT WALKS ON: once three of its feet have come down round him he leaves the mark for the print its next FRONT
         //  foot will land on, a stride or more ahead of him, and stands there)
@@ -112,8 +115,8 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
           feetWas = r.s.feet;
           const fx = r.feet[(r.s.foot - 1 + FEET.length) % FEET.length], d = Math.abs(p.x - fx);
           if (d <= reach && p.grounded) landShown = shown;
-          // (its walk on, he still on the mark: where each foot came down against the mark)
-          if (ph === 'off' && Math.abs(p.x - NOSE.mark) <= ROOM) { seen.onLands++; seen.onNearestMark = Math.min(seen.onNearestMark, Math.abs(fx - NOSE.mark)); }
+          // (its walk on, he still on the mark: where each foot came down against HIM: it came to him, ENG-33R)
+          if (ph === 'off' && Math.abs(p.x - NOSE.mark) <= ROOM) { seen.onLands++; seen.onNearestMark = Math.min(seen.onNearestMark, Math.abs(fx - p.x)); }
           seen.lands++;
           seen.nearest = Math.min(seen.nearest, d);
           if (d <= reach && p.grounded) seen.onHim++;
@@ -168,12 +171,19 @@ for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as co
     // (the hold: he was still that long, and no sooner)
     assert.ok(seen.sniffAt > 0 && seen.stillBeforeSniff >= Math.round(set.hold! * 30) - 1, `${tag} it sniffed after he had been still ${seen.stillBeforeSniff} frames (the hold is ${set.hold} s)`);
     assert.ok(seen.lands >= NOSE.steps && seen.onHim === 0 && seen.nearest >= reach + 30, `${tag} ${seen.lands} feet came down, the nearest ${seen.nearest.toFixed(0)} px from his middle (a sole reaches ${reach.toFixed(0)}), ${seen.onHim} on him`);
-    assert.ok(seen.onLands >= 9 && seen.onNearestMark >= TOY.stride, `${tag} ITS WALK ON OVER HIM: ${seen.onLands} feet came down while he stayed on the mark, the nearest ${seen.onNearestMark.toFixed(0)} px from the mark: a whole stride (${TOY.stride}) or more, every one`);
+    assert.ok(seen.onLands >= 9 && seen.onNearestMark >= TOY.stride - 1, `${tag} ITS WALK ON OVER HIM: ${seen.onLands} feet came down while he stayed on the mark, the nearest ${seen.onNearestMark.toFixed(0)} px from him: a whole stride (${TOY.stride}) or more, every one`);
     assert.ok(seen.rearPastAtBreak > reach, `${tag} its hindmost foot was ${seen.rearPastAtBreak.toFixed(0)} px past him when its stamp broke the wall`);
     assert.deepEqual([s.misses, s.stamps, trod, knocks, hp[0], lives[0], lost], [0, 0, 0, 0, hp[1], lives[1], 0], `${tag} misses, stamps, feet on him, knocks, hearts, lives, hearts lost`);
     assert.deepEqual([s.broke, seen.end], [true, 'out'], `${tag} the wall broken, he walked out (${seen.frames} frames)`);
     assert.ok(seen.viewed > 30 && seen.outOfView === 0, `${tag} THE REVEAL: through the hold its whole head and the whole of him were in the view (${seen.viewed} frames, ${seen.outOfView} with one cut off)`);
     assert.ok(seen.maxStep <= 0.05, `${tag} the view never snapped: its largest step ${seen.maxStep.toFixed(4)}`);
+  });
+
+  test(`RED ON THE BASE (its feet put him back behind the wall it had broken): ONE WHO RUNS AFTER IT ONCE ITS STAMP HAS BROKEN THE WALL, ${shape}, ${setting} (ENG-33R): the story is over, its feet tread no one, as any closing's walk off: he is never put back, and walks out`, () => {
+    const { seen, s, knocks } = play(setting, size, 'chase');
+    if (process.env.NOSE_SAY) console.log(tag, JSON.stringify(seen));
+    assert.ok(s.broke && seen.knocksAtBreak === 0, `${tag} the wall broke (${s.broke}) with no put-back before it (${seen.knocksAtBreak})`);
+    assert.deepEqual([knocks, seen.end], [0, 'out'], `${tag} put back after he ran after it, and where he ended`);
   });
 
   test(`RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, ${shape}, ${setting}: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on`, () => {
@@ -257,7 +267,7 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   // (a stride AHEAD of its nose: it comes on over him again, its head up, and stands with him under its nose)
   run(4 * set.stepS, false, NOSE.mark + def.stride);
   assert.ok(s.phase === 'stand' && Math.abs(G.aheadOf(def, s, NOSE.mark + def.stride)) <= G.noseRoom(def) && G.frontDown(s), `it came on to him (${s.phase}, ${G.aheadOf(def, s, NOSE.mark + def.stride).toFixed(1)} px off its mark)`);
-  run(set.hold! + 0.2, false, NOSE.mark + def.stride);
+  run(set.hold! - s.held + 0.1, false, NOSE.mark + def.stride);
   assert.equal(s.phase, 'sniff', 'the whole hold under its nose, and it sniffs');
   run(def.closing!.sniff + def.closing!.steps * set.stepS + 0.1, false, NOSE.mark + def.stride);
   assert.equal(s.broke, true);

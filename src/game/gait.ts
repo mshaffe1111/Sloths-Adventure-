@@ -268,6 +268,9 @@ export interface GaitState {
   wallAt?: number;
   /** NOSE TO NOSE: s it has been in his view coming to him (its head lifts over the announce as it comes into view: comeUp) */
   eye?: number;
+  /** its foot that gains no ground is kept where it is this step, down or up, because he is under it (GaitLink.under): its step's
+   *  clock waits for him */
+  stay?: boolean;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -325,6 +328,9 @@ export interface GaitLink {
   /** NOSE TO NOSE (the piece, each step, that closing alone): how far on it could stand and the whole of its drawn box still be out
    *  of the view behind him (px, the way it walks; under 0: some of it is in the view, or it is ahead) */
   ahead?: number;
+  /** A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (the piece says it each step, every giant): the foot due to move this step
+   *  comes down on its own print (it marks time, or a half-step) and he is within its reach of that print, on its floor */
+  under?: boolean;
 }
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
@@ -453,7 +459,8 @@ export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 's
 /** how far its head has lifted for the stop that is coming or on (0 low .. 1 up): the announce, for the drawer and an honest bot */
 export function headUp(set: GaitSet, s: GaitState): number {
   if (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'stand') return 1;
-  if (s.phase !== 'walk' || walkingIn(s) || s.kept) return 0;
+  // (waiting for him with a foot that gains no ground, GaitState.stay: it is not about to stop; he is to move on from under it)
+  if (s.phase !== 'walk' || walkingIn(s) || s.kept || s.stay) return 0;
   const b = beatOfGait(set, s);
   if (!b || !(b.stop > 0)) return 0;
   // (s until this walk's last foot lands)
@@ -528,6 +535,7 @@ function bed(def: GaitDef, set: GaitSet, s: GaitState, dt: number, out: GaitEven
 }
 
 function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: number, prints: readonly GaitPrint[], out: GaitEvent[], link?: GaitLink): void {
+  s.stay = false;
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'asleep') return;
   // (INTO THE DARK, a closing's walk off: gone when the dark has closed over it)
   if (s.phase === 'off' && def.intoDark && darkOf(def, set, s) >= 1) { s.phase = 'gone'; s.t = 0; out.push({ kind: 'end' }); return; }
@@ -598,6 +606,12 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         }
         if (s.kept) { s.kept = false; s.unkept = true; s.t = 0; }
       }
+      // (A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: marking time at its path's end, or a half-step, the foot due comes down on
+      //  its own print; while he is within its reach of it, it keeps it where it is, down or up, and its step waits for him. A slow
+      //  child under one that marked time at its path's end walked into that foot coming down 8 times on one print, and the harness
+      //  took him on: the second dead end of the bare new player, ENG-33R)
+      s.stay = !!link?.under && !walkingIn(s) && strideNow(def, set, s) === 0;
+      if (s.stay) { s.t -= dt; break; }
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
@@ -709,8 +723,10 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       break;
     case 'off': {
       const c = def.closing!;
-      // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him)
-      if (c.nose && (s.kept || s.fresh)) {
+      // (NOSE TO NOSE, it keeps to its follower: NOSE_KEEP. Asked as a step begins, and each step while it stands for him. From its
+      //  stamp on: before it, it walks on to its wall whatever he does. It comes to him wherever he waits, and one who waited further
+      //  back than its old mark, still where he was, had it stand for him short of the wall for good, the wall unbroken, ENG-33R)
+      if (c.nose && s.broke && (s.kept || s.fresh)) {
         s.fresh = false;
         if ((s.wallAt === undefined || s.step < s.wallAt + c.out) && (link?.behind ?? -Infinity) > NOSE_KEEP) { s.kept = true; s.t = 0; break; }
         if (s.kept) { s.kept = false; s.t = 0; }
@@ -761,7 +777,7 @@ export const aheadOf = (def: GaitDef, s: GaitState, x: number): number => (x - (
 export const noseRoom = (def: Pick<GaitDef, 'stride' | 'tall'>): number => def.stride - FOOT_HALF * tallOf(def) - 12;
 /**
  * NOSE TO NOSE, IT KEEPS TO ITS FOLLOWER (the lead's ruling, 12-07): its walk off is the end of the story and he follows it out, so
- * it does not out-walk him. Where its next step would leave its hindmost foot more than this far ahead of his middle (px), it does
+ * it does not out-walk him, once its stamp has broken the wall (ENG-33R: before that it walks on to the wall, wherever he waited). Where its next step would leave its hindmost foot more than this far ahead of his middle (px), it does
  * not take the step: it stands, all four feet down, its head forward, hearing nothing (a walk off never listens, so nothing can
  * stamp), and walks on when he has closed the gap. Only the timing changes: every footfall, its stamp at the wall, its `out` and
  * the dark are where the level laid them; once the dark has begun to close over it (its `out`th footfall) it walks on whatever he
@@ -933,7 +949,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, stay: false }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
