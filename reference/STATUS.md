@@ -1,7 +1,7 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:49 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 10:27 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
-Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
+Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
 `2026-12-07-morning.md`; earlier days beside them.
 
 ## Matt's rulings (standing)
@@ -31,7 +31,12 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (12:49 AM): none running. ENG-33R ACCEPTED and archived 12:49 AM ($41.46, 10:36 PM-12:48 AM)
+## Lanes (10:27 AM): the giant's painting, round 1 (the LEAD). Sandbox 6b182175126924c4c8507884 created 10:25 AM.
+- Round 1 specs c71a0c870 (reference/art/hf33g/spec-h-*.json): C's dark relight x2; head up, sniff, look back, asleep x2 each (edit
+  model from gC-79, so every pose is the same animal: the engine swaps whole-body frames by head state; lower legs cut as hinged
+  pieces); the wall x3, prints (top-down x2, low angle x2), the ring x3 (text to image). Round 2: the broken wall from the picked
+  wall; the dark relight on each picked pose.
+## Overnight: ENG-33R ACCEPTED and archived 12:49 AM ($41.46, 10:36 PM-12:48 AM)
 - THE GIANT'S PAINTING (the LEAD, this session, Matt 11:09 PM). ART-33P archived 11:09 PM, $0. Sandbox 6b178361d4e4160c76202571
   11:11 PM-12:05 AM, ~$2.48 (HF-SPEND). CHECKED by the lead, every take looked at: the edit model from the paste-up start kept its
   geometric discs and stick legs (rejected); text to image with the style model gave real painted giant sloths (tusks and a little
