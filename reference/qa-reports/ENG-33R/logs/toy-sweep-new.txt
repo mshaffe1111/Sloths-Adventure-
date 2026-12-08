@@ -1,0 +1,18 @@
+TAP version 13
+# it comes to him: 508 places, 508 clean; the nearest foot to him 39.0 px; the stamp at most 39.0 px from the wall's place
+# Subtest: IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall's face (every 6 px, both settings) it stands with its head over him (his middle within its mark's room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall's place: no foot, the stamp's too, ever within its reach of him
+ok 1 - IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall's face (every 6 px, both settings) it stands with its head over him (his middle within its mark's room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall's place: no foot, the stamp's too, ever within its reach of him
+  ---
+  duration_ms: 210.785971
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1324.086805
+EXIT 0

@@ -2,11 +2,13 @@
  * NOSE TO NOSE (ENG-33I; gait.ts GaitClosing.nose): the closing where the giant comes from BEHIND him. The nose row
  * (direct/gaitHarness.ts NOSE_LEVEL) in the real engine with its own camera, at a phone's size, upright and sideways, both settings,
  * an honest thumb:
- *   - he waits at the mark; it walks in on its line of prints and stands with a front foot a stride short of him and its nose a hand
- *     over his head; he holds; it lowers its nose to him and walks on OVER him, no foot within reach of him; its last stamp breaks the
- *     wall once its hindmost foot has passed him; he follows its prints out
+ *   - he waits at the old mark; it comes to him and stands with a front foot a stride short of him and its nose a hand over his head;
+ *     he holds; it lowers its nose to him and walks on OVER him, no foot within reach of him; its last stamp breaks the wall once its
+ *     hindmost foot has passed him; he follows its prints out
  *   - a move in the hold is a miss as anywhere: the first spared, the next the tell, the stamp in place and back to a print, no heart
- *   - off the mark, on a print of its line, the falling foot does what it does on any stretch: its shadow first, back to a print
+ *   - he moves under it as it walks on: the falling foot does what it does on any stretch: its shadow first, back to a print
+ *   - IT COMES TO HIM (ENG-33R): he waits on the print its front foot came down on when it walked to its old fixed stand: it comes to
+ *     him there instead, and no foot comes down on him
  * The played tests read only what the base had (the piece's runs, the drawer), so they run on the base too: RED there.
  */
 import './headlessDom.ts';
@@ -133,8 +135,8 @@ function play(setting: 'normal' | 'easy', size: { w: number; h: number }, mode: 
           } else if (r.s.t > 0.6) seen.sniffGap = Math.min(seen.sniffGap, gap);
         }
         if (e.stageComplete || p.x > NOSE.width - 500) { seen.end = 'out'; break; }
-        // (on the print: the story is told once the foot has come down and he has been put back, or it has gone on to its sniff)
-        if ((mode === 'onPrint' && now === 'sniff') || ((mode === 'onPrint' || mode === 'under') && seen.knockTo.length > 0 && stillFor > 45)) break;
+        // (under it: the story is told once the foot has come down and he has been put back)
+        if (mode === 'under' && seen.knockTo.length > 0 && stillFor > 45) break;
       }
       return { seen, s: r.s, trod: r.trod, knocks: piece.knocks.length, hp: [sim.p.hp as number, hp0], lives: [e.lives as number, lives0], lost: e.statHeartsLost as number, reach, set: r.set, gone: !has(r), used0: r.used.length };
     }, NOSE_LEVEL);
@@ -184,13 +186,13 @@ for (const [shape, size] of [['upright', UPRIGHT], ['sideways', SIDEWAYS]] as co
     assert.deepEqual([s.broke, seen.end], [true, 'out'], `${tag} back at the mark he held, the wall broke, he walked out`);
   });
 
-  test(`RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, ${shape}, ${setting}: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered`, () => {
-    const { seen, trod, knocks, hp, lives, lost, set } = play(setting, size, 'onPrint');
+  test(`RED ON THE BASE (it walked to its fixed stand, and its front foot came down on him): IT COMES TO HIM WHERE HE WAITS, ON THE OLD STAND'S PRINT, ${shape}, ${setting} (ENG-33R; on the base: OFF THE MARK, ON A PRINT, a foot came down on him): it stands with a front foot a stride short of him and its head over him, he holds, it walks on over him and its stamp breaks the wall; no foot comes down on him, no heart`, () => {
+    const { seen, s, trod, knocks, hp, lives, lost, reach } = play(setting, size, 'onPrint');
     if (process.env.NOSE_SAY) console.log(tag, JSON.stringify(seen));
-    assert.ok(seen.onHim >= 1, `${tag} a foot came down on the print he stood on (${seen.onHim})`);
-    assert.deepEqual([trod, knocks], [seen.onHim, seen.onHim], `${tag} every foot that came down on him put him back: feet on him ${seen.onHim}, counted ${trod}, put back ${knocks}`);
-    assert.ok(seen.shadowLead >= set.shadow - 0.07, `${tag} its shadow showed on that print ${seen.shadowLead.toFixed(2)} s before it landed (${set.shadow} s)`);
-    assert.deepEqual([hp[0], lives[0], lost], [hp[1], lives[1], 0], `${tag} hearts, lives, hearts lost`);
+    assert.ok(seen.frontShort >= TOY.stride - ROOM && seen.frontShort <= TOY.stride + ROOM, `${tag} its leading front foot stands ${seen.frontShort.toFixed(0)} px short of him: a stride`);
+    assert.ok(seen.sniffAt > 0 && seen.lands >= 6 && seen.onHim === 0 && seen.nearest >= reach, `${tag} it sniffed; ${seen.lands} feet came down, the nearest ${seen.nearest.toFixed(0)} px from his middle (a sole reaches ${reach.toFixed(0)}), ${seen.onHim} on him`);
+    assert.deepEqual([s.misses, s.stamps, trod, knocks, hp[0], lives[0], lost], [0, 0, 0, 0, hp[1], lives[1], 0], `${tag} misses, stamps, feet on him, knocks, hearts, lives, hearts lost`);
+    assert.deepEqual([s.broke, seen.end], [true, 'out'], `${tag} the wall broken, he walked out (${seen.frames} frames)`);
   });
 }
 
@@ -202,34 +204,34 @@ const lays = (change: (g: NonNullable<DirectLayout['beats'][number]['giants']>[n
   try { layDirect(gaitCfg, L); return ''; } catch (err) { return String((err as Error).message); }
 };
 
-test('the nose row lays clean; the mark is one stride past its stand, midway between two of its prints, with room for him clear of both; its prints are on the floor from the start though it comes out of the dark', () => {
+test('the nose row lays clean; its mark, where it comes to stand over him, is a stride past its lead with its last foot down a front foot, midway to where the next front foot comes down, with room for him clear of both; no print is on the floor before its feet lay it (ENG-33R: it comes to him wherever he is, so no line is drawn ahead)', () => {
   const def = NOSE_DEF();
   assert.equal(def.closing!.nose, true, 'the lay hands the word on');
   assert.deepEqual(G.checkGait(def), []);
-  assert.equal(G.noseMark(def), NOSE.mark);
-  const prints = G.usedPrints(def, 10 * def.stride, def.closing!.steps + def.closing!.out);
-  assert.ok(prints.includes(NOSE.mark - def.stride) && prints.includes(NOSE.mark + def.stride) && !prints.includes(NOSE.mark), 'a print a stride either side of the mark, none on it');
   const reach = FOOT_HALF * G.tallOf(def) + HERO_CORE;
-  assert.ok(G.noseRoom(def) + reach < def.stride && G.noseRoom(def) >= G.NOSE_ROOM_MIN, `anywhere in the mark's room (${G.noseRoom(def).toFixed(1)} px) he is clear of a sole on either print (${reach.toFixed(1)} of ${def.stride})`);
-  assert.equal(def.closing!.steps * def.stride + NOSE.stand, NOSE.wall.x0, 'its last footfall lands at the wall');
+  assert.ok(G.noseRoom(def) + reach < def.stride && G.noseRoom(def) >= G.NOSE_ROOM_MIN, `anywhere in its mark's room (${G.noseRoom(def).toFixed(1)} px) he is clear of a sole on either print (${reach.toFixed(1)} of ${def.stride})`);
+  assert.equal(G.wallLead(def), NOSE.wall.x0, 'the wall\'s stamp lands at the wall');
   withGaitToy(() => {
     const sim = new RealPlay(GAIT_TOY, 1, gaitCfg), r = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
-    assert.ok(!has(r) && r.used.includes(NOSE.mark - def.stride) && r.used.includes(NOSE.mark + def.stride), 'no body yet, and its line of prints is on the floor round the mark');
+    assert.ok(!has(r) && r.used.length === 0, 'no body yet, and no print on the floor');
   }, NOSE_LEVEL);
-  const H0 = D.noseHead(def, G.tallOf(def), NOSE.mark);
-  assert.ok(Math.abs(H0.x + def.dir * H0.r - NOSE.mark) < 1e-6, 'its snout hangs over the mark');
+  // (standing at x + far it has its mark at the old place: the snout hangs over it)
+  const s = G.newGait(def, false);
+  Object.assign(s, { phase: 'stand', moved: def.far, foot: 3 });
+  assert.equal(G.markOf(def, s), NOSE.mark);
+  const H0 = D.noseHead(def, G.tallOf(def), G.markOf(def, s));
+  assert.ok(Math.abs(H0.x + def.dir * H0.r - NOSE.mark) < 1e-6, 'its snout hangs over its mark');
 });
 
-test('the lay refuses, in words, a nose closing that cannot be: a stand an even number of strides from its x (a foot would come down on the mark\'s far side of him); beats that do not walk its path; one that walks toward him; a stride with no room for him between two prints; a mark off his stretch', () => {
-  assert.match(lays((g) => ({ far: 4 * TOY.stride, normal: { ...g.normal, beats: [{ steps: 4, stop: 0 }] }, easy: { ...g.easy, beats: [{ steps: 4, stop: 0 }] } })), /nose: it stands 4 strides from its x: an ODD number/);
-  assert.match(lays((g) => ({ normal: { ...g.normal, beats: [{ steps: 2, stop: 0 }] } })), /nose, normal: its beats walk 2 strides and its path is 3/);
+test('the lay refuses, in words, a nose closing that cannot be: one that walks toward him; a stride with no room for him between two prints; a wall\'s stamp off his stretch (ENG-33R: its stand and its beats no longer fix where he waits: it comes to him)', () => {
   assert.match(lays(() => ({ from: NOSE.to, to: NOSE.from })), /nose: it walks the way he travels/);
-  assert.match(lays(() => ({ tall: 900 })), /nose: its stride leaves him .* px either side of the mark/);
-  assert.match(lays(() => ({ to: NOSE.mark - 10 })), /nose: the mark \(x \d+\) is not on his stretch/);
+  assert.match(lays(() => ({ tall: 900 })), /nose: its stride leaves him .* px either side of its mark/);
+  assert.match(lays(() => ({ to: NOSE.wall.x0 - 10 })), /nose: its stamp's place at the wall \(x \d+\) is not at his stretch's far end/);
+  assert.equal(lays((g) => ({ far: 4 * TOY.stride, normal: { ...g.normal, beats: [{ steps: 4, stop: 0 }] }, easy: { ...g.easy, beats: [{ steps: 4, stop: 0 }] }, closing: { ...g.closing!, steps: 11 } })), '', 'an even stand is no fault now');
   assert.equal(lays(() => ({})), '');
 });
 
-test('the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; off the mark the hold never counts', () => {
+test('the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; under its belly, behind its nose, the hold never counts and no sign shows; a stride ahead of its nose it comes on over him again, and the hold counts there', () => {
   const def = NOSE_DEF(), set = def.normal, prints = G.printsOf(def), out: G.GaitEvent[] = [], DT = 1 / 30;
   const s = G.newGait(def, false), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
   const kinds: string[] = [];
@@ -249,14 +251,15 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   assert.deepEqual([s.stamps, s.phase], [1, 'stamp']);
   run(set.after + 0.05);
   assert.ok(s.phase === 'stand' && s.held < set.grace / 2, `it stands again and his hold starts over (${s.phase}, held ${s.held.toFixed(2)} s)`);
-  // (off the mark, a stride on, on a print: still as a stone, and the hold never counts)
-  run(set.hold! + 1, false, NOSE.mark + def.stride);
-  assert.deepEqual([s.phase, s.held], ['stand', 0]);
-  run(set.hold! - 0.2);
-  assert.equal(s.phase, 'stand');
-  run(0.3);
-  assert.equal(s.phase, 'sniff', 'the whole hold at the mark, and it sniffs');
-  run(def.closing!.sniff + def.closing!.steps * set.stepS + 0.1);
+  // (under its belly, a stride behind its nose: still as a stone, the hold never counts, no sign, and it waits for him)
+  run(set.hold! + 1, false, NOSE.mark - def.stride);
+  assert.deepEqual([s.phase, s.held, G.hushOf(def, set, s, undefined, NOSE.mark - def.stride)], ['stand', 0, 0]);
+  // (a stride AHEAD of its nose: it comes on over him again, its head up, and stands with him under its nose)
+  run(4 * set.stepS, false, NOSE.mark + def.stride);
+  assert.ok(s.phase === 'stand' && Math.abs(G.aheadOf(def, s, NOSE.mark + def.stride)) <= G.noseRoom(def) && G.frontDown(s), `it came on to him (${s.phase}, ${G.aheadOf(def, s, NOSE.mark + def.stride).toFixed(1)} px off its mark)`);
+  run(set.hold! + 0.2, false, NOSE.mark + def.stride);
+  assert.equal(s.phase, 'sniff', 'the whole hold under its nose, and it sniffs');
+  run(def.closing!.sniff + def.closing!.steps * set.stepS + 0.1, false, NOSE.mark + def.stride);
   assert.equal(s.broke, true);
   assert.deepEqual(kinds.filter((k) => k !== 'stir'), ['start', 'spared', 'tell', 'stamp', 'sniff', 'break']);
 });
@@ -271,12 +274,13 @@ test('a JUMP at the mark, once it listens, is a miss like any move (in the air o
   assert.deepEqual([s.phase, s.misses], ['tell', 1], 'after the grace: heard');
 });
 
-test('a stamp in its stand goes back to its STAND, not into a stop of its walk in: with a listening stop as its script\'s last beat, the frame the stamp is over it stands and nothing is heard until he has held still for the grace again', () => {
+test('a stamp in its stand goes back to its STAND: a nose closing walks no script (ENG-33R), so a listening stop given in its beats is never walked; it comes straight to him and stands, and the frame the stamp is over it stands and nothing is heard until he has held still for the grace again', () => {
   const base = NOSE_DEF(), set = { ...base.normal, spare: 0, beats: [{ steps: 3, stop: 2.4 }] }, def = { ...base, normal: set }, prints = G.printsOf(def), out: G.GaitEvent[] = [];
   const s = G.newGait(def, false), h = { x: NOSE.mark, y: def.y, grounded: true, airborne: false, moving: false };
   const run = (secs: number, moving = false) => { h.moving = moving; for (let i = 0; i < Math.round(secs * 30); i++) G.stepGait(def, set, s, h, 1 / 30, prints, out); };
-  run(3 * set.stepS + 2.4 + 0.1);
-  assert.equal(s.phase, 'stand', 'its walk in and its stop are over: it stands');
+  run(3 * set.stepS + 0.1);
+  assert.deepEqual([s.phase, s.beat], ['stand', 0], 'it walked to him with no stop of its beats: it stands');
+  run(2.4);
   run(set.grace + 0.2); run(0.1, true); run(set.tell);
   assert.equal(s.phase, 'stamp');
   // (he shuffles through what is left of the stamp and on: in its stand that is not heard until he has been still for the grace)

@@ -1,0 +1,59 @@
+TAP version 13
+# it comes to him: 508 places, 32 clean; the nearest foot to him 3.0 px; the stamp at most 0.0 px from the wall's place
+# Subtest: IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall's face (every 6 px, both settings) it stands with its head over him (his middle within its mark's room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall's place: no foot, the stamp's too, ever within its reach of him
+not ok 1 - IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall's face (every 6 px, both settings) it stands with its head over him (his middle within its mark's room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall's place: no foot, the stamp's too, ever within its reach of him
+  ---
+  duration_ms: 300.510226
+  type: 'test'
+  location: '/tmp/claude-0/s/935788638685/scratchpad/wt-base/src/game/gaitNose.test.ts:400:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    476 of 508
+    + actual - expected
+    
+    + [
+    +   'normal x 1301: stood -615.0 px off its mark (room 45.3), front foot -531 short, broke false, nearest foot 27.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1307: stood -609.0 px off its mark (room 45.3), front foot -525 short, broke false, nearest foot 21.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1313: stood -603.0 px off its mark (room 45.3), front foot -519 short, broke false, nearest foot 15.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1319: stood -597.0 px off its mark (room 45.3), front foot -513 short, broke false, nearest foot 9.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1325: stood -591.0 px off its mark (room 45.3), front foot -507 short, broke false, nearest foot 3.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1331: stood -585.0 px off its mark (room 45.3), front foot -501 short, broke false, nearest foot 3.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1337: stood -579.0 px off its mark (room 45.3), front foot -495 short, broke false, nearest foot 9.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1343: stood -573.0 px off its mark (room 45.3), front foot -489 short, broke false, nearest foot 15.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1349: stood -567.0 px off its mark (room 45.3), front foot -483 short, broke false, nearest foot 21.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s',
+    +   'normal x 1355: stood -561.0 px off its mark (room 45.3), front foot -477 short, broke false, nearest foot 27.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal x 1301: stood -615.0 px off its mark (room 45.3), front foot -531 short, broke false, nearest foot 27.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    1: 'normal x 1307: stood -609.0 px off its mark (room 45.3), front foot -525 short, broke false, nearest foot 21.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    2: 'normal x 1313: stood -603.0 px off its mark (room 45.3), front foot -519 short, broke false, nearest foot 15.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    3: 'normal x 1319: stood -597.0 px off its mark (room 45.3), front foot -513 short, broke false, nearest foot 9.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    4: 'normal x 1325: stood -591.0 px off its mark (room 45.3), front foot -507 short, broke false, nearest foot 3.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    5: 'normal x 1331: stood -585.0 px off its mark (room 45.3), front foot -501 short, broke false, nearest foot 3.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    6: 'normal x 1337: stood -579.0 px off its mark (room 45.3), front foot -495 short, broke false, nearest foot 9.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    7: 'normal x 1343: stood -573.0 px off its mark (room 45.3), front foot -489 short, broke false, nearest foot 15.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    8: 'normal x 1349: stood -567.0 px off its mark (room 45.3), front foot -483 short, broke false, nearest foot 21.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+    9: 'normal x 1355: stood -561.0 px off its mark (room 45.3), front foot -477 short, broke false, nearest foot 27.0 (reach 36.7), stamp at NaN (wall 2840), stand at 90.0 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/935788638685/scratchpad/wt-base/src/game/gaitNose.test.ts:412:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1453.202314
+EXIT 1

@@ -1,0 +1,528 @@
+TAP version 13
+# toy, bare: 80 runs, 80 clean
+# toy, stoppers: 256 runs, 69 clean
+# 3-3, bare: 320 runs, 316 clean; at the closing put back 136 times in all (59 standing still); longest stuck 0.0 s
+#   CHILD normal upright seed 3: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 3, put back 3, 386 s
+#   CHILD normal upright seed 4: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 1, put back 1, 386 s
+#   CHILD normal sideways seed 16: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 379 s
+#   CHILD easy upright seed 8: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 348 s
+# 3-3, stoppers: 40 runs, 36 clean
+# plant, toy, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 74 s
+# plant, toy, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 76 s
+# plant, toy, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.9 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 74 s
+# plant, toy, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 82 s
+# plant, toy, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 72 s
+# plant, 3-3, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 375 s
+# plant, toy, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 61 s
+# plant, 3-3, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 287 s
+# plant, toy, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s
+# plant, 3-3, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 13.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 175 s
+# plant, toy, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s
+# plant, 3-3, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 14.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 116 s
+# plant, toy, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s
+# plant, 3-3, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.9 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 161 s
+# plant, toy, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s
+# plant, 3-3, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 12.1 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 138 s
+# Subtest: THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+ok 1 - THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+  ---
+  duration_ms: 3360.303797
+  type: 'test'
+  ...
+# Subtest: THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+not ok 2 - THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+  ---
+  duration_ms: 22975.777342
+  type: 'test'
+  location: '/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    187 of 256
+    + actual - expected
+    
+    + [
+    +   'ADULT normal upright stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal upright stops at 1862: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 1886: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2030: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2054: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2078: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2198: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2222: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2246: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2366: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2390: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2414: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2534: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2558: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2702: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2726: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal upright stops at 2750: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'ADULT normal sideways stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'ADULT normal sideways stops at 1814: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy upright stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy upright stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy upright stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy upright stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy upright stops at 1814: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 59 s',
+    +   'CHILD easy upright stops at 1838: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s',
+    +   'CHILD easy upright stops at 1862: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy upright stops at 1886: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy upright stops at 1910: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s',
+    +   'CHILD easy upright stops at 1934: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s',
+    +   'CHILD easy upright stops at 1958: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 1982: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 59 s',
+    +   'CHILD easy upright stops at 2006: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2030: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy upright stops at 2054: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s',
+    +   'CHILD easy upright stops at 2078: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s',
+    +   'CHILD easy upright stops at 2102: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2126: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2150: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2174: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2198: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2222: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2246: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2270: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2294: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2318: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2342: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2366: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2390: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2414: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2438: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2462: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2486: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2510: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2534: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2558: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2582: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2606: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2630: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2654: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2678: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2702: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2726: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2750: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2774: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2798: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy upright stops at 2822: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s',
+    +   'CHILD easy sideways stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s',
+    +   'CHILD easy sideways stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s',
+    +   'CHILD easy sideways stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy sideways stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy sideways stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s',
+    +   'CHILD easy sideways stops at 1814: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s',
+    +   'CHILD easy sideways stops at 1838: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s',
+    +   'CHILD easy sideways stops at 1862: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 69 s',
+    +   'CHILD easy sideways stops at 1886: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 68 s',
+    +   'CHILD easy sideways stops at 1910: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 67 s',
+    +   'CHILD easy sideways stops at 1934: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s',
+    +   'CHILD easy sideways stops at 1958: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 64 s',
+    +   'CHILD easy sideways stops at 1982: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s',
+    +   'CHILD easy sideways stops at 2006: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 64 s',
+    +   'CHILD easy sideways stops at 2030: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 68 s',
+    +   'CHILD easy sideways stops at 2054: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s',
+    +   'CHILD easy sideways stops at 2078: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s',
+    +   'CHILD easy sideways stops at 2102: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2126: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2150: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2174: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2198: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2222: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2246: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2270: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2294: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2318: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2342: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2366: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2390: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2414: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2438: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2462: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2486: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2510: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2534: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2558: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2582: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2606: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2630: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2654: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2678: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2702: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2726: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2750: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2774: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2798: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s',
+    +   'CHILD easy sideways stops at 2822: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'ADULT normal upright stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    1: 'ADULT normal upright stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    2: 'ADULT normal upright stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    3: 'ADULT normal upright stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    4: 'ADULT normal upright stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    5: 'ADULT normal upright stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    6: 'ADULT normal upright stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    7: 'ADULT normal upright stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    8: 'ADULT normal upright stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    9: 'ADULT normal upright stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    10: 'ADULT normal upright stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    11: 'ADULT normal upright stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    12: 'ADULT normal upright stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    13: 'ADULT normal upright stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    14: 'ADULT normal upright stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    15: 'ADULT normal upright stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    16: 'ADULT normal upright stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    17: 'ADULT normal upright stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    18: 'ADULT normal upright stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    19: 'ADULT normal upright stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    20: 'ADULT normal upright stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    21: 'ADULT normal upright stops at 1862: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    22: 'ADULT normal upright stops at 1886: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    23: 'ADULT normal upright stops at 2030: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    24: 'ADULT normal upright stops at 2054: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    25: 'ADULT normal upright stops at 2078: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    26: 'ADULT normal upright stops at 2198: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    27: 'ADULT normal upright stops at 2222: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    28: 'ADULT normal upright stops at 2246: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    29: 'ADULT normal upright stops at 2366: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    30: 'ADULT normal upright stops at 2390: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    31: 'ADULT normal upright stops at 2414: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    32: 'ADULT normal upright stops at 2534: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    33: 'ADULT normal upright stops at 2558: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    34: 'ADULT normal upright stops at 2702: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    35: 'ADULT normal upright stops at 2726: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    36: 'ADULT normal upright stops at 2750: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    37: 'ADULT normal sideways stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    38: 'ADULT normal sideways stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    39: 'ADULT normal sideways stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    40: 'ADULT normal sideways stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    41: 'ADULT normal sideways stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    42: 'ADULT normal sideways stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    43: 'ADULT normal sideways stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    44: 'ADULT normal sideways stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    45: 'ADULT normal sideways stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    46: 'ADULT normal sideways stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    47: 'ADULT normal sideways stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    48: 'ADULT normal sideways stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    49: 'ADULT normal sideways stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    50: 'ADULT normal sideways stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    51: 'ADULT normal sideways stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    52: 'ADULT normal sideways stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    53: 'ADULT normal sideways stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    54: 'ADULT normal sideways stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    55: 'ADULT normal sideways stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    56: 'ADULT normal sideways stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    57: 'ADULT normal sideways stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    58: 'ADULT normal sideways stops at 1814: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    59: 'CHILD easy upright stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    60: 'CHILD easy upright stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    61: 'CHILD easy upright stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    62: 'CHILD easy upright stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    63: 'CHILD easy upright stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    64: 'CHILD easy upright stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    65: 'CHILD easy upright stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    66: 'CHILD easy upright stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    67: 'CHILD easy upright stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    68: 'CHILD easy upright stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    69: 'CHILD easy upright stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    70: 'CHILD easy upright stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    71: 'CHILD easy upright stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    72: 'CHILD easy upright stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    73: 'CHILD easy upright stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    74: 'CHILD easy upright stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    75: 'CHILD easy upright stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    76: 'CHILD easy upright stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    77: 'CHILD easy upright stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    78: 'CHILD easy upright stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    79: 'CHILD easy upright stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    80: 'CHILD easy upright stops at 1814: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 59 s'
+    81: 'CHILD easy upright stops at 1838: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s'
+    82: 'CHILD easy upright stops at 1862: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    83: 'CHILD easy upright stops at 1886: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    84: 'CHILD easy upright stops at 1910: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s'
+    85: 'CHILD easy upright stops at 1934: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s'
+    86: 'CHILD easy upright stops at 1958: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    87: 'CHILD easy upright stops at 1982: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 59 s'
+    88: 'CHILD easy upright stops at 2006: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    89: 'CHILD easy upright stops at 2030: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    90: 'CHILD easy upright stops at 2054: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s'
+    91: 'CHILD easy upright stops at 2078: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s'
+    92: 'CHILD easy upright stops at 2102: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    93: 'CHILD easy upright stops at 2126: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    94: 'CHILD easy upright stops at 2150: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    95: 'CHILD easy upright stops at 2174: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    96: 'CHILD easy upright stops at 2198: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    97: 'CHILD easy upright stops at 2222: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    98: 'CHILD easy upright stops at 2246: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    99: 'CHILD easy upright stops at 2270: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    100: 'CHILD easy upright stops at 2294: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    101: 'CHILD easy upright stops at 2318: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    102: 'CHILD easy upright stops at 2342: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    103: 'CHILD easy upright stops at 2366: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    104: 'CHILD easy upright stops at 2390: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    105: 'CHILD easy upright stops at 2414: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    106: 'CHILD easy upright stops at 2438: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    107: 'CHILD easy upright stops at 2462: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    108: 'CHILD easy upright stops at 2486: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    109: 'CHILD easy upright stops at 2510: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    110: 'CHILD easy upright stops at 2534: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    111: 'CHILD easy upright stops at 2558: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    112: 'CHILD easy upright stops at 2582: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    113: 'CHILD easy upright stops at 2606: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    114: 'CHILD easy upright stops at 2630: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    115: 'CHILD easy upright stops at 2654: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    116: 'CHILD easy upright stops at 2678: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    117: 'CHILD easy upright stops at 2702: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    118: 'CHILD easy upright stops at 2726: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    119: 'CHILD easy upright stops at 2750: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    120: 'CHILD easy upright stops at 2774: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    121: 'CHILD easy upright stops at 2798: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    122: 'CHILD easy upright stops at 2822: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 61 s'
+    123: 'CHILD easy sideways stops at 1310: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    124: 'CHILD easy sideways stops at 1334: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    125: 'CHILD easy sideways stops at 1358: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    126: 'CHILD easy sideways stops at 1382: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    127: 'CHILD easy sideways stops at 1406: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    128: 'CHILD easy sideways stops at 1430: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    129: 'CHILD easy sideways stops at 1454: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    130: 'CHILD easy sideways stops at 1478: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    131: 'CHILD easy sideways stops at 1502: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    132: 'CHILD easy sideways stops at 1526: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    133: 'CHILD easy sideways stops at 1550: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    134: 'CHILD easy sideways stops at 1574: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    135: 'CHILD easy sideways stops at 1598: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    136: 'CHILD easy sideways stops at 1622: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    137: 'CHILD easy sideways stops at 1646: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 240 s'
+    138: 'CHILD easy sideways stops at 1670: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    139: 'CHILD easy sideways stops at 1694: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    140: 'CHILD easy sideways stops at 1718: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 240 s'
+    141: 'CHILD easy sideways stops at 1742: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    142: 'CHILD easy sideways stops at 1766: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    143: 'CHILD easy sideways stops at 1790: end time, rescues 0, harms 0, longest stuck 0.0 s, wall broken false, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 240 s'
+    144: 'CHILD easy sideways stops at 1814: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 63 s'
+    145: 'CHILD easy sideways stops at 1838: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s'
+    146: 'CHILD easy sideways stops at 1862: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 69 s'
+    147: 'CHILD easy sideways stops at 1886: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 68 s'
+    148: 'CHILD easy sideways stops at 1910: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 67 s'
+    149: 'CHILD easy sideways stops at 1934: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s'
+    150: 'CHILD easy sideways stops at 1958: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 64 s'
+    151: 'CHILD easy sideways stops at 1982: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 62 s'
+    152: 'CHILD easy sideways stops at 2006: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 64 s'
+    153: 'CHILD easy sideways stops at 2030: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 68 s'
+    154: 'CHILD easy sideways stops at 2054: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s'
+    155: 'CHILD easy sideways stops at 2078: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 66 s'
+    156: 'CHILD easy sideways stops at 2102: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    157: 'CHILD easy sideways stops at 2126: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    158: 'CHILD easy sideways stops at 2150: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    159: 'CHILD easy sideways stops at 2174: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    160: 'CHILD easy sideways stops at 2198: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    161: 'CHILD easy sideways stops at 2222: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    162: 'CHILD easy sideways stops at 2246: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    163: 'CHILD easy sideways stops at 2270: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    164: 'CHILD easy sideways stops at 2294: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    165: 'CHILD easy sideways stops at 2318: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    166: 'CHILD easy sideways stops at 2342: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    167: 'CHILD easy sideways stops at 2366: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    168: 'CHILD easy sideways stops at 2390: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    169: 'CHILD easy sideways stops at 2414: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    170: 'CHILD easy sideways stops at 2438: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    171: 'CHILD easy sideways stops at 2462: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    172: 'CHILD easy sideways stops at 2486: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    173: 'CHILD easy sideways stops at 2510: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    174: 'CHILD easy sideways stops at 2534: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    175: 'CHILD easy sideways stops at 2558: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    176: 'CHILD easy sideways stops at 2582: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    177: 'CHILD easy sideways stops at 2606: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    178: 'CHILD easy sideways stops at 2630: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    179: 'CHILD easy sideways stops at 2654: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    180: 'CHILD easy sideways stops at 2678: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    181: 'CHILD easy sideways stops at 2702: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    182: 'CHILD easy sideways stops at 2726: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    183: 'CHILD easy sideways stops at 2750: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    184: 'CHILD easy sideways stops at 2774: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    185: 'CHILD easy sideways stops at 2798: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+    186: 'CHILD easy sideways stops at 2822: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 1, put back 1, 65 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:82:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+not ok 3 - 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+  ---
+  duration_ms: 76651.563835
+  type: 'test'
+  location: '/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4 of 320
+    + actual - expected
+    
+    + [
+    +   'CHILD normal upright seed 3: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 3, put back 3, 386 s',
+    +   'CHILD normal upright seed 4: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 1, put back 1, 386 s',
+    +   'CHILD normal sideways seed 16: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 379 s',
+    +   'CHILD easy upright seed 8: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 348 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'CHILD normal upright seed 3: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 3, put back 3, 386 s'
+    1: 'CHILD normal upright seed 4: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 1, put back 1, 386 s'
+    2: 'CHILD normal sideways seed 16: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 379 s'
+    3: 'CHILD easy upright seed 8: end shrine, rescues 1, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 348 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:98:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+not ok 4 - 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+  ---
+  duration_ms: 9256.855538
+  type: 'test'
+  location: '/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4 of 40
+    + actual - expected
+    
+    + [
+    +   'CHILD normal upright stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 379 s',
+    +   'CHILD normal sideways stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 3, put back 3, 297 s',
+    +   'CHILD easy upright stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 283 s',
+    +   'CHILD easy sideways stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 280 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'CHILD normal upright stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 379 s'
+    1: 'CHILD normal sideways stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 3, put back 3, 297 s'
+    2: 'CHILD easy upright stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 283 s'
+    3: 'CHILD easy sideways stops at 13364: end shrine, rescues 0, harms 0, longest stuck 0.0 s, wall broken true, feet or a stamp on him standing still 1, feet on him in all 2, put back 2, 280 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/935788638685/scratchpad/wt-new/tools/inspect/gaitBare.test.ts:110:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+ok 5 - THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+  ---
+  duration_ms: 2594.824943
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116072.204861
+EXIT 1
