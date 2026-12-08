@@ -1,0 +1,59 @@
+REL-33C: RE-FREEZE 6 of 0.10.7 (3-3 "Footprints in a Circle"): freeze 5 + the giant that never waits for ever, one head at a
+time, and Pokey readable at its feet. Release work, Opus 5.5 xhigh. You make the candidate head and run the full set once on it. You
+open no PR: the lead does, only on Matt's word "push".
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md. They win over older files.
+`git fetch --unshallow origin` if the clone is shallow. Your model is the last release session's report:
+reference/qa-reports/REL-33B/REPORT.md on origin/release-0.10.7 (freeze 5, e7924ecf8, GREEN and SUPERSEDED).
+
+WHY: freeze 5 was GREEN on every check, but the lead's own plays found that the careful-player bot (play33b) freezes the giant for good
+on Normal at the half-step (GaitState.stay held its step clock). ENG-33U (t-eng-33u, accepted by the lead on his own look and plays)
+fixed it and two drawing faults: two heads drawn at once in the walk->up cross-fade, and Pokey hidden by the near hind claws at its heel.
+
+FACTS (CHECKED by the lead): origin/release-0.10.7 is at a4c7b96f9 = freeze 5 e7924ecf8 + report-only commits (only
+reference/qa-reports/ changed after e7924ecf8). t-eng-33u was built on e7924ecf8. NEVER dispatch deploy.yml: its publish job has no
+main-only guard. candidate.yml runs the full set on every release-* push.
+
+THE CANDIDATE: on origin/release-0.10.7, ONE merge, --no-ff, by hash, never rebased, never force-pushed:
+  origin/t-eng-33u 9c9594092 (engine head 2d61079d6; after it the ENG-33U report only. Check with git merge-base that it
+  holds e7924ecf8, and say so). The lead is playing 2d61079d6 himself as you start: he may stop you before step 4. NOTHING ELSE MERGES. Any conflict: stop
+  and tell the lead.
+
+THE JOB, in order:
+1. `npx tsx tools/engine/registrycheck.ts` and `npx tsc --noEmit -p .` after the merge. A miss: stop, tell the lead.
+2. LOCK against main (2c2a49d65): `npx tsx tools/engine/lockall.ts --out <file>` on the merged head; lockdiff against REL-33's main lock
+   (reference/qa-reports/REL-33/locks/lock-main-2c2a49d65.json). EXPECTED: 3-3 changes and NOTHING ELSE (freeze 5 was 101/102, 3-3
+   only). Anything else moved: STOP and tell the lead. Also lockdiff against freeze 5's merge lock (reference/qa-reports/REL-33B/locks/lock-merge-a021fa6db.json, REL-33B's lockdiff.py):
+   say what moved in 3-3.
+3. WHAT'S NEW: src/game/whatsNew.ts's 0.10.7 entry (dated 2026-12-08 by REL-33B). If the ship day from `date` is no longer
+   2026-12-08, the date becomes it. Re-check each of its 5 lines against the code on the head (file:line). Send the lead the lines and
+   any line you would change, and WAIT for his word only if one changes; otherwise go on.
+4. FREEZE: commit (if anything changed) and push; send the lead the head and the candidate.yml run id. Every check below runs on
+   that exact head.
+5. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run on the freeze push: its head_sha IS the frozen head; every job's result; each test shard's '# tests /
+      # pass / # fail' lines; the total and a name-by-name diff against freeze 5's 4,969 (REL-33B's namediff.py): every added or
+      removed test named, in a file ENG-33U changed.
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b).
+   c. release.md step 6's pinned-roll list, the files CI does not run, run here: tools/inspect/gaitBare.test.ts, gaitLearn.test.ts,
+      gaitBots.test.ts (the careful player 64/64 and the never-stuck guard are new in it).
+   d. `node tools/engine/sayspage.mjs 3-3` and its `all`: every 3-3 line said on the real page.
+   e. `node tools/perf/drawcheck.mjs` ALONE (nothing else running): the see-through near legs must not cost the frame.
+   f. `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6, each
+      line: checked how, or not touched by this release and why.
+6. A red: fix it at its root on the candidate if it is small and yours (then step 4's rule); otherwise stop and tell the lead with
+   the log. Never loosen, skip or re-pin.
+7. The test page: `python3 tools/testlink/build.py "0.10.7 candidate 6: 3-3"`, `node tools/testlink/smoke.mjs` ('smoke: OK'), then
+   play33b.mjs (reference/handoffs/briefs-1208/eng-33u/play33b.mjs on ccr-30301e37-pzupmq) on the built page in all four shapes
+   (normal|easy x upright|sideways): each reaches the exit, 0 page errors, 0 deaths; a still each. Do NOT publish it: the lead does.
+8. PR-BODY: update reference/qa-reports/REL-33/PR-BODY.md for freeze 6 (what is new for a player; the ending; the painted giant; the
+   giant never freezes; the check table). The lead opens the PR only on Matt's "push".
+
+CHECKPOINTS to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke, send_message, priority now always): after step 1, after step 2 (the
+changed-stage list), step 3 (only if a line changes; wait), step 4 (the head and the run id), every 30 minutes one line of counts,
+and the end. READ YOUR MESSAGE QUEUE between steps.
+REPORT: reference/qa-reports/REL-33C/REPORT.md on release-0.10.7, one page, the exact next step at the top: the check table (each
+check, its counts line, EXIT n or the job's result), the head, the stills. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+CLOCK: start now; the frozen head within 45 minutes; the report within 2.5 hours; hard stop 3.5 hours. No foreground wait over 4
+minutes: long runs in the background. Every time you write comes from `TZ=America/New_York date`, never typed.
