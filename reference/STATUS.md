@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 2:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 2:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -32,12 +32,14 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (2:27 PM): TWO.
+## Lanes (2:42 PM): ONE.
 - ENG-33U (Opus xhigh, engine) session_01FhBbYKfYi6wezo8QTHdoHZ, created 2:26 PM, branch t-eng-33u from e7924ecf8. Brief 647fd7d62
   (reference/handoffs/briefs-1208/eng-33u/): a giant never waits for ever; the careful bot in gaitBots; a never-stuck guard in
   gaitBots + gaitBare; play33b on the page, 4 shapes. Checkpoint 1 ~3:10 PM; push ~4:25 PM; hard stop ~5:25 PM.
-- REL-33B (Opus xhigh, integration) session_01FhBbYMNy7q5jikd9JZpZsR: told 2:26 PM freeze 5 will not ship; finishes only what runs
-  (CI 48135360811, drawcheck alone), writes its report as "FREEZE 5: SUPERSEDED", stops. Freeze 6 gets a new release job.
+- REL-33B ENDED 2:42 PM, archived (~$4.41 reported): GREEN on freeze 5, every check (CI 48135360811 29/29, 4,969 tests 0 fail, the
+  name diff vs freeze 4 accounts for every test; gaitBare 5/5, gaitLearn 3/3, gaitBots 11/11, sayspage 3-3 all PASS, drawcheck alone
+  48/48, builds PASS). REPORT on release-0.10.7 a4c7b96f9 marked SUPERSEDED (CHECKED: only reports changed after e7924ecf8). My 2:26
+  PM ruling, sent at priority "next", NEVER reached it: every message to a lane goes at "now".
 ## FREEZE 5 (e7924ecf8) SUPERSEDED 2:26 PM: the giant freezes for good on Normal (CHECKED by the lead, its built page)
 - The lead's plays of the built candidate: bare33 (true new player) 4/4 shapes to the exit, 0 deaths, 0 page errors, the ending
   seen in stills (it comes to him, the wall breaks, the heap, the door); learn33 Normal upright to the exit (300 s run; the first run
@@ -57,7 +59,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 ## Next, in order
 1. ENG-33U: the lead opens its work at checkpoint 1 and accepts it on his own plays (play33b + bare33, 4 shapes each).
 2. RE-FREEZE 6 = release-0.10.7 + t-eng-33u, a new release job; the full set; the lead plays; Matt's link; Matt plays; "push"; PR.
-3. Matt still to give: Skip tips hiding a level's own story lines.
+3. Matt still to give: Skip tips hiding a level's own story lines. ASKED 2:42 PM: the painted giant reads as a sloth when first lit,
+   so Dot's end line "it's a sloth" is no surprise: A keep (the lead's pick) / B hide it longer (engine) / C new end line.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
 5. Follow-ups: drawcheck time (6.5 -> 24 min); 3-3's upright framing; Dot over Pokey upright; t-eng-33k's owed CI;
    Dot's wall card up through the hold; a bare CHILD takes 280-480 s on 3-3.
