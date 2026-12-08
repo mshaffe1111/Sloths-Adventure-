@@ -1,0 +1,46 @@
+ENG-33U: A GIANT NEVER WAITS FOR EVER (3-3 freezes on Normal at the half-step with him at its heel). Opus 5.5 xhigh (the core
+gait rule; the release waits on it). Base: release-0.10.7 frozen head e7924ecf825727b36fb18b67dbad934bdcc05824 (freeze 5: ENG-33R
++ ENG-33T merged). Branch t-eng-33u from that hash, commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message,
+priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step.
+Clock: start now. CHECKPOINT 1 (the cause in 5 lines with file:line, your fix in 5 lines, and RED tests on the base) 45 minutes
+from your start; push the finished work 2 h from your start; hard stop 3 h. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, and this
+folder: reference/handoffs/briefs-1208/eng-33u/ (this brief, play33b.mjs, two stills). Then gait.ts and pieces/gaitPiece.ts.
+
+WHAT THE LEAD SAW (CHECKED, 2:08-2:24 PM 12-08, the built test page of e7924ecf8, tools/testlink/build.py):
+- play33b.mjs, the lead's CAREFUL player: moves only while the giant walks with its head low, stands when its head is up or it
+  listens, and keeps a pace behind the hind foot of one walking his way (line 92: stands while `rear - p.x <= reach + 40 + slide`).
+- Normal sideways: at 81.6 s, x 7123, run 2 (the `rhythm` stretch, level33.ts:61), phase `walk`, he stands at its heel. NOTHING
+  changes for 330 s (stills: the giant frozen mid-step, head low, no Dot line) until the run's timeout. Normal upright: the same,
+  at x 7122, 81.7 s. Easy sideways: finishes (Easy's rhythm has no half-step, level33.ts:116 is Normal's).
+- The bare new-player bot (4 shapes) and the learning bot (Normal upright) finish: they creep or walk on and never stand there.
+- The lead's reading of the cause (YOURS TO PROVE OR REFUTE): Normal's half-step (`half: true`, strideNow = 0, gait.ts:366) with
+  him in reach of the foot due sets GaitState.stay (gait.ts:614, ENG-33R's "A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM");
+  `s.t -= dt` holds its step clock for as long as he stays, headUp() reads 0 (gait.ts:464), and the drawing is still. A player who
+  follows Dot's rule ("When it walks, we walk. When it stops, we freeze.") sees it stop and freezes: both wait for ever. The same
+  hold can come at a path's end (marking time, strideNow = 0 when moved >= far).
+
+THE BAR:
+1. NEVER STUCK: no giant, in any stage that lays one, waits for him without end. Wherever he stands (at its heel, under it, behind
+   it, still or moving), it goes on within a bound you state (seconds, from the gait's own numbers), and no foot ever comes down on
+   him. ENG-33R's promise holds: a foot that gains no ground never comes down on him.
+2. IT READS TRUE BY DOT'S RULE: what he sees matches what it does. If it is waiting, it must not look like a walk he should follow
+   into its foot; if it walks on, it walks. Say in the plan which you chose and why, as a player would read it.
+3. THE TESTS: (a) the careful player as a bot in tools/inspect/gaitBots.test.ts (the rules of play33b.mjs lines 54-100: it stands a
+   pace behind the hind foot of one walking his way), Normal and Easy, sideways and upright, over the seeds the file uses: finishes
+   3-3, no foot on him, no rescue. RED on the base. (b) A "never stuck" guard in gaitBots and gaitBare: any span longer than your
+   bound where neither he nor any giant near him changes is a failure, named with the stage, x and phase. (c) gaitKeep.test.ts and
+   every gait*.test.ts, giantBoss.test.ts, directLevel33.test.ts, tools/inspect/gaitBare.test.ts (320/320 still), gaitLearn.test.ts:
+   whole files. A test that held the old truth is rewritten to the new one, never loosened or deleted; say each in the report.
+4. ON THE PAGE: build the test page (tools/testlink/build.py) and run play33b.mjs in all four shapes (normal|easy x
+   upright|sideways): each reaches the exit, 0 page errors, 0 deaths. Then the bare bot's page run if you have it. Stills of the
+   half-step with him at its heel (Normal, upright and sideways).
+5. NOTHING ELSE MOVES: the lock (`npx tsx tools/engine/lockall.ts`) against the base: only stages that lay a giant may move, and
+   only in what this changes; say each one. tsc; generalitycheck.
+
+Engine only: gait.ts, pieces/gaitPiece.ts, gaitDraw.ts if the reading needs it, the tests. No stage data, no new Dot or Pokey line
+(any line needs Matt's word through the lead), no art. Not in this job: the pale backdrop block behind the wall, Dot's wall card in
+the closing, gaitshoot.mjs's vite leak.
+REPORT: reference/qa-reports/ENG-33U/REPORT.md on t-eng-33u, one page, the exact next step at the top: the cause (file:line), the
+fix, every test file's counts line, the four page runs, the stills. Every claim CHECKED (how) or NOT RUN.
