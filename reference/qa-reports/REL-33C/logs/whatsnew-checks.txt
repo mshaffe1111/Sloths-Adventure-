@@ -1,0 +1,24 @@
+REL-33C step 3: What's New 0.10.7 ("Something huge in the dark"), the five lines on 4550e917d (merge of t-eng-33u 9c9594092), at 4:23 PM ET.
+Ship day from `TZ=America/New_York date`: 2026-12-08 = the entry's date '2026-12-08': no change.
+Each claim checked by file and line on 4550e917d. Lengths: 73, 86, 79, 71, 62 (whatsNew.test limits: 3-8 lines, each <= 90).
+1. "New stage: Footprints in a Circle. Something huge is walking in the dark."
+   src/game/stagePlan.ts:97, the stage's name and blurb, word for word (unchanged by ENG-33U).
+2. "I follow its footprints. When it walks, I walk. When it stops to listen, I hold still."
+   src/game/gait.ts:2-3 (move while it moves, be still when it stops), :14-20 (each stop opens a listen window; a move it hears is
+   a miss); the closing: gait.ts:28-38 (it stands with its head over him; held still, it listens). ENG-33U's still step (gait.ts:622-630)
+   is a step of the script, not a stop: no foot is in the air and nothing listens (walking(), :416; headUp :476 announces the next stop
+   through it), so the line still holds. ENG-33U's behind-its-nose hold (gait.ts:709-714): there it hears nothing; his stillness
+   counts as the hold; the line does not claim otherwise.
+3. "If it hears me, it stamps, and I land back on an old footprint. No hearts lost."
+   src/game/pieces/gaitPiece.ts:346-350 ('stamp': r.knock to his last safe print r.prints[r.safe], playBossSlam), :418-421
+   host.setBack; src/game/engine.ts:802 setBack -> lanternSetBack; gait.ts:5 "Never a heart".
+4. "Little cave frogs hop along in its footprints and freeze when it stops."
+   src/game/frogLine.ts:2, :5-6 (hop on a new print, FREEZE in its stop); laid in src/game/direct/level33.ts:184 (frogLines).
+5. "Its last big stamp breaks the mud wall, and the way out opens."
+   gait.ts:777-787: in its walk off the footfall offPace names (s.wallAt) is weight 2 and pushes 'break'; 
+wtmp begins Fri Nov 20 10:56:47 2026 needs !s.broke, so
+   every footfall after it is weight 1: the LAST big stamp. gaitPiece.ts:355-362 ('break': wall.broken = true, playBossSlam +
+   playCrumble, shake). level33.ts:158 (closing wall), :251 (the flag past the wall, reached only once the stamp has broken it).
+   ENG-33U makes it surer: gait.ts:770-775, the walk-off stand for a follower lasts the closing's hold at most (s.stood), so the
+   stamp always comes; before it, one who stood 400 px back held it for good, wall unbroken.
+Verdict: no line changes; the date stays 2026-12-08. Going on without waiting (the brief: wait only if a line changes).

@@ -1,0 +1,36 @@
+Tue Dec  8 21:34:51 UTC 2026
+head 4550e917d792c3753391ea67c08fb480625ec95d
+== BASE_PATH=/Sloths-Adventure-/ npx vite build
+dist/assets/cast-BsYByBFu.js                                            1,801.48 kB │ gzip: 104.22 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.88s
+
+PWA v2.0.0
+mode      generateSW
+precache  1172 entries (185002.50 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+EXIT 0
+== node tools/perf/chunkcheck.mjs
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,801,484 B    2,192,820 spare  assets/cast-BsYByBFu.js
+  ok       965,657 B    3,028,647 spare  assets/stagekit-BLw_mhr4.js
+  ok       895,208 B    3,099,096 spare  assets/oldgen-kFL7MyyI.js
+  ok       802,851 B    3,191,453 spare  assets/index-BgnNpTKY.js
+  ok       357,450 B    3,636,854 spare  assets/sheets-Xo4Yq94A.js
+  ok       296,482 B    3,697,822 spare  assets/world-1-parts-wtKYxETd.js
+  ok       289,990 B    3,704,314 spare  assets/story-C9NrSDja.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0
+== largest dist files
+2053904 dist/assets/soldier-anim-zbPfBJG8.webp
+2112730 dist/assets/prowler-anim-CVcK7K1q.webp
+2814618 dist/assets/queen-anim-D6TNLlNe.webp
+Tue Dec  8 21:34:56 UTC 2026
