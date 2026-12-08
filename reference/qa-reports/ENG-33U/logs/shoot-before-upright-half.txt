@@ -1,0 +1,9 @@
+78.9 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright-half/00-half-a-look-stop.jpg
+79.1   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright-half/01-half-e-walk-on-foot-up.jpg
+81.5   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright-half/02-half-f-walk-on-landed.jpg
+175.2 END at x 15061
+END {"setting":"normal","orient":"upright","done":{"half":true,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":3}
+EXIT 0

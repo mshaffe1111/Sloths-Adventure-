@@ -1,0 +1,17 @@
+79.3 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/00-half-a-look-stop.jpg
+79.6   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/01-half-b-still-step-head-low.jpg
+82.0   b-still-step-head-low: phase walk still true head 0.00 sign 0.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/02-half-c1-head-lifting-before-half.jpg
+82.4   c1-head-lifting-before-half: phase walk still true head 0.38 sign 0.38 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/03-half-c-still-step-head-up-sign.jpg
+82.6   c-still-step-head-up-sign: phase walk still true head 0.78 sign 0.78 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/04-half-d-the-stop-sign.jpg
+82.8   d-the-stop-sign: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/05-half-e-walk-on-foot-up.jpg
+84.5   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-sideways/06-half-f-walk-on-landed.jpg
+159.2 END at x 15064
+END {"setting":"normal","orient":"sideways","done":{"half":true,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":7}
+EXIT 0

@@ -71,7 +71,7 @@ await page.evaluate(() => {
   // (the director's read: the giant whose case is being shot)
   window.__gs = () => {
     const e = window.__engine(), p = e.player, piece = e.pieces.find((q) => q.kind === 'gait');
-    return { t: e.gameTime, x: p.x, vx: p.vx, hush: piece.hush(p.x).n, runs: piece.runs.map((r) => ({ id: r.def.id, ph: r.s.phase, t: r.s.t, beat: r.s.beat, half: !!r.set.beats[r.s.beat % (r.set.beats.length || 1)]?.half, nextHalf: !!r.set.beats[(r.s.beat + 1) % (r.set.beats.length || 1)]?.half, foot: r.s.foot, still: !!r.s.still, whole: !!r.s.whole, kept: !!r.s.kept, broke: !!r.s.broke, held: r.s.held, up: r.look?.up ?? 0, feet: [...r.feet], rear: r.def.dir > 0 ? Math.min(...r.feet) : Math.max(...r.feet), lead: r.def.x + r.def.dir * r.s.moved, nose: !!r.def.closing?.nose, stopLen: r.s.stopLen, trod: r.trod, air: !!piece.landing(r) })) };
+    return { t: e.gameTime, x: p.x, vx: p.vx, hush: piece.hush(p.x).n, runs: piece.runs.map((r) => ({ id: r.def.id, ph: r.s.phase, t: r.s.t, beat: r.s.beat, half: !!r.set.beats[r.s.beat % (r.set.beats.length || 1)]?.half, nextHalf: !!r.set.beats[(r.s.beat + 1) % (r.set.beats.length || 1)]?.half, foot: r.s.foot, still: !!r.s.still, whole: !!r.s.whole, kept: !!r.s.kept, broke: !!r.s.broke, held: r.s.held, up: r.look?.up ?? 0, feet: [...r.feet], rear: r.def.dir > 0 ? Math.min(...r.feet) : Math.max(...r.feet), lead: r.def.x + r.def.dir * r.s.moved, nose: !!r.def.closing?.nose, stopLen: r.s.stopLen, trod: r.trod, air: !!piece.landing(r), wall: r.wall ? r.wall.x : null })) };
   };
   window.__place = (x) => { const p = window.__engine().player; p.x = x; p.vx = 0; };
 });
@@ -83,7 +83,8 @@ let n = 0; const shot = async (why) => { const f = `${out}/${String(n++).padStar
 const gs = () => page.evaluate(() => window.__gs());
 const log = (...a) => console.log(((Date.now() - T0) / 1000).toFixed(1), ...a);
 const T0 = Date.now();
-const done = { half: false, nose: false, keep: false };
+const CASES = new Set((process.env.CASES ?? 'half,nose,keep').split(','));
+const done = { half: !CASES.has('half'), nose: !CASES.has('nose'), keep: !CASES.has('keep'), wall: !CASES.has('wall') };
 let stuckX = 0, stuckT = Date.now();
 while (Date.now() - T0 < 900000) {
   const s = await page.evaluate(() => window.__lead33(0.25)).catch((err) => ({ err: String(err) }));
@@ -103,12 +104,37 @@ while (Date.now() - T0 < 900000) {
     for (const tEnd = Date.now() + 9000; Date.now() < tEnd; ) {
       const q = (await gs()).runs.find((r) => r.id === hr.id);
       const me = await gs();
-      const k = q.ph === 'stop' && q.beat === hr.beat ? 'a-look-stop' : q.ph === 'walk' && q.still && q.up < 0.2 ? 'b-still-step-head-low' : q.ph === 'walk' && q.still && q.up >= 0.6 ? 'c-still-step-head-up-sign' : q.ph === 'stop' ? 'd-the-stop-sign' : q.ph === 'walk' && q.air && !q.still ? 'e-walk-on-foot-up' : null;
+      if (process.env.POLL) log(`    poll: ${q.ph} beat ${q.beat} t ${q.t.toFixed(2)} still ${q.still} whole ${q.whole} air ${q.air} foot ${q.foot % 4} him ${Math.round(me.x)} rear ${Math.round(q.rear)}`);
+      const k = q.ph === 'stop' && q.beat === hr.beat ? 'a-look-stop' : q.ph === 'walk' && q.still && q.up < 0.2 ? 'b-still-step-head-low' : q.ph === 'walk' && q.still && q.up >= 0.3 && q.up < 0.5 ? 'c1-head-lifting-before-half' : q.ph === 'walk' && q.still && q.up >= 0.5 && q.up < 0.75 ? 'c2-head-lifting-past-half' : q.ph === 'walk' && q.still && q.up >= 0.75 ? 'c-still-step-head-up-sign' : q.ph === 'stop' ? 'd-the-stop-sign' : q.ph === 'walk' && q.air && !q.still ? 'e-walk-on-foot-up' : null;
       if (k && !seen.has(k)) { seen.add(k); await shot(`half-${k}`); log(`  ${k}: phase ${q.ph} still ${q.still} head ${q.up.toFixed(2)} sign ${me.hush.toFixed(2)} foot in air ${q.air} trod ${q.trod}`); }
       if (seen.has('e-walk-on-foot-up')) { await sleep(500); await shot('half-f-walk-on-landed'); break; }
       await sleep(60);
     }
     done.half = true;
+    continue;
+  }
+  // CASE 4 (STAGED): at the wall. As the closing sets off he is set 60 px short of its wall and stands: it comes to him there, stands
+  // over him, sniffs, and walks on over him; its near front leg comes over him and its stamp breaks the wall with him under its belly.
+  const wr = g.runs.find((r) => r.nose && r.ph === 'walk' && r.wall !== null);
+  if (!done.wall && wr) {
+    await stand();
+    const at = wr.wall - 60;
+    await page.evaluate((x) => window.__place(x), at);
+    log('CASE at the wall: set at', at);
+    const seen = new Set(); let brokeAt = 0;
+    for (const tEnd = Date.now() + 40000; Date.now() < tEnd; ) {
+      const q = (await gs()).runs.find((r) => r.id === wr.id), me = await gs();
+      const nearFront = Math.abs(q.feet[0] - me.x);
+      if (q.broke && !brokeAt) brokeAt = Date.now();
+      // (its near front leg in the air over him: the step of foot 0 (FEET[0], frontNear) half way through, from behind him to ahead)
+      const over = q.ph === 'off' && q.air && q.foot % 4 === 0 && q.t > 0.3 && q.t < 0.6 && q.feet[0] < me.x;
+      const k = q.ph === 'stand' && !seen.has('a') ? 'a' : over && !seen.has('b') ? 'b' : q.broke && !seen.has('c') ? 'c' : brokeAt && Date.now() - brokeAt > 900 && !seen.has('d') ? 'd' : null;
+      const name = { a: 'stands-over-him-at-the-wall', b: 'near-front-leg-over-him', c: 'the-stamp-breaks-the-wall', d: 'after-the-stamp' }[k];
+      if (k) { seen.add(k); await shot(`wall-${k}-${name}`); log(`  ${name}: phase ${q.ph} near front foot ${Math.round(q.feet[0])} him ${Math.round(me.x)} (${Math.round(nearFront)} px) trod ${q.trod}`); }
+      if (seen.has('d')) break;
+      await sleep(50);
+    }
+    done.wall = true; done.nose = true; done.keep = true;
     continue;
   }
   // CASE 2 (STAGED): behind the closing's nose. As it stands over him at its mark, he is set under its chest, a stride behind its lead

@@ -1,0 +1,16 @@
+79.3 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/00-half-a-look-stop.jpg
+79.5   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/01-half-e-walk-on-foot-up.jpg
+82.0   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/02-half-f-walk-on-landed.jpg
+131.5 CASE at the wall: set at 13364
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/03-wall-a-stands-over-him-at-the-wall.jpg
+136.2   stands-over-him-at-the-wall: phase stand near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/04-wall-c-the-stamp-breaks-the-wall.jpg
+145.6   the-stamp-breaks-the-wall: phase off near front foot 13280 him 13364 (84 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-before-upright/05-wall-d-after-the-stamp.jpg
+146.5   after-the-stamp: phase off near front foot 13280 him 13364 (84 px) trod 0
+164.8 END at x 15068
+END {"setting":"normal","orient":"upright","done":{"half":true,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":6}
+EXIT 0

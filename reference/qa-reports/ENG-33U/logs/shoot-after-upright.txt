@@ -1,0 +1,24 @@
+78.9 CASE half-step: set at 7136 its hind foot at 7148
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/00-half-a-look-stop.jpg
+79.2   a-look-stop: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/01-half-b-still-step-head-low.jpg
+81.6   b-still-step-head-low: phase walk still true head 0.00 sign 0.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/02-half-c1-head-lifting-before-half.jpg
+82.0   c1-head-lifting-before-half: phase walk still true head 0.33 sign 0.33 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/03-half-c2-head-lifting-past-half.jpg
+82.2   c2-head-lifting-past-half: phase walk still true head 0.67 sign 0.67 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/04-half-d-the-stop-sign.jpg
+82.4   d-the-stop-sign: phase stop still false head 1.00 sign 1.00 foot in air false trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/05-half-e-walk-on-foot-up.jpg
+84.2   e-walk-on-foot-up: phase walk still false head 0.00 sign 0.00 foot in air true trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/06-half-f-walk-on-landed.jpg
+132.5 CASE at the wall: set at 13364
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/07-wall-a-stands-over-him-at-the-wall.jpg
+137.3   stands-over-him-at-the-wall: phase stand near front foot 13237 him 13364 (127 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/08-wall-c-the-stamp-breaks-the-wall.jpg
+146.7   the-stamp-breaks-the-wall: phase off near front foot 13237 him 13364 (127 px) trod 0
+SHOT /tmp/claude-0/s/198860133937/scratchpad/page/stills-after-upright/09-wall-d-after-the-stamp.jpg
+147.4   after-the-stamp: phase off near front foot 13237 him 13364 (127 px) trod 0
+165.8 END at x 15061
+END {"setting":"normal","orient":"upright","done":{"half":true,"nose":true,"keep":true,"wall":true},"pageErrors":0,"shots":10}
+EXIT 0
