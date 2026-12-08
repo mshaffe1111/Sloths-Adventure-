@@ -56,5 +56,11 @@
   "env": {
     "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false",
     "CLAUDE_CODE_GOAL_CHECKIN_MINUTES": "0"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__Hugging_Face__hf_sandbox",
+      "mcp__Hugging_Face__hf_sandbox_exec"
+    ]
   }
 }
