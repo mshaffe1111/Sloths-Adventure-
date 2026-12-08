@@ -26,9 +26,11 @@ const MEAN = (run) => `piece.runs[${run}].feet.reduce((a, b) => a + b, 0) / 4`;
 /** the shots: run 0 body 1 walking (it lies down at its end), 1 body 1 waking, 2 body 2 (out of the dark, walking left), 3 the closing */
 const SHOTS = [
   // (he WALKS up to the whole wall, thumb on right, and stops where it stops him: the closing is still far behind him in the dark)
-  { id: '0-he-walks-up-to-the-whole-wall', walk: true, run: 3, when: 'window.__engine().player.x > 13250 && Math.abs(window.__engine().player.vx) < 1 && (window.__stopAt ??= window.__engine().gameTime) + 0.8 < window.__engine().gameTime' },
+  { id: '0-he-walks-up-to-the-whole-wall', walk: true, walkFrom: 13150, run: 3, when: 'window.__engine().player.x > 13250 && Math.abs(window.__engine().player.vx) < 1 && (window.__stopAt ??= window.__engine().gameTime) + 0.8 < window.__engine().gameTime' },
   // (THE STRIP: one step of body 1, every 2nd frame from a foot's lift to its landing, him under it)
   { id: 'S-one-step', under: 0, run: 0, strip: 14, when: 's.phase === "walk" && s.feet >= 9 && s.t < 0.04' },
+  // (THE CYCLE: four steps, every 3rd frame, each leg's lean printed with each still: its widest is marked on the sheet)
+  { id: 'C-four-steps', under: 0, run: 0, strip: 32, every: 3, when: 's.phase === "walk" && s.feet >= 9 && s.t < 0.04' },
   { id: '1-walking-him-under-it', under: 0, run: 0, when: 's.phase === "walk" && s.feet >= 8 && s.t > 0.45' },
   { id: '2-it-lifts-its-head', under: 0, run: 0, when: 's.phase === "stop" && s.t > 0.9' },
   { id: '3-the-turn-to-him-the-sign', under: 0, run: 0, thumbAfter: 'stop', when: 's.phase === "tell" && s.t > 0.35' },
@@ -78,6 +80,8 @@ for (const o of ORIENTS) {
     const U = Object.getPrototypeOf(e).update;
     e.update = function (dt) {
       if (G.held && !(G.steps > 0)) return;
+      // (`walkFrom`: set down there once, then he walks on his own thumb)
+      if (G.walkFrom != null) { this.player.x = G.walkFrom; this.player.y = piece.runs[G.run].def.y; this.player.vy = 0; G.walkFrom = null; }
       if (G.held) G.steps--;
       const p = this.player;
       const R = piece.runs[G.run];
@@ -99,8 +103,9 @@ for (const o of ORIENTS) {
     await sleep(500);
   }
   for (const sh of SHOTS_NOW) {
-    await page.evaluate(({ pin, under, behind, run, when, thumbAfter }) => {
+    await page.evaluate(({ pin, under, behind, run, when, thumbAfter, walkFrom }) => {
       const G = window.__G;
+      G.walkFrom = walkFrom ?? null;
       G.pin = pin ?? null; G.under = under ?? -1; G.behind = behind ?? 0; G.run = run; G.thumb = false; G.thumbAfter = thumbAfter ?? '';
       G.when = new Function('piece', `const s = piece.runs[${run}].s; return ${when};`);
       G.held = false;
@@ -128,10 +133,10 @@ for (const o of ORIENTS) {
     if (!held) bad++;
     // (the strip: let the game run two frames at a time, a still after each)
     for (let k = 1; held && k <= (sh.strip ?? 0); k++) {
-      await page.evaluate(() => { window.__G.steps = 2; });
+      await page.evaluate((n) => { window.__G.steps = n; }, sh.every ?? 2);
       for (let w = 0; w < 50 && (await page.evaluate(() => window.__G.steps)) > 0; w++) await sleep(60);
       await sleep(200);
-      const a2 = await page.evaluate((run) => { const r = window.__G.piece.runs[run]; return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet }; }, sh.run);
+      const a2 = await page.evaluate((run) => { const r = window.__G.piece.runs[run]; return { phase: r.s.phase, t: +r.s.t.toFixed(2), feet: r.s.feet, lean: r.look.lean.map((x) => Math.round((x * 180) / Math.PI)), lift: r.look.lift.map((x) => Math.round(x)) }; }, sh.run);
       const f2 = path.join(outDir, `33-${setting}-${o.id}-${sh.id}-${String(k).padStart(2, '0')}.jpg`);
       await page.screenshot({ path: f2, type: 'jpeg', quality: 86 });
       console.log('strip', path.basename(f2), JSON.stringify(a2));

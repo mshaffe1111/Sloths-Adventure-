@@ -118,8 +118,11 @@ export interface GaitLook {
   /** how far down it lies (0 standing .. 1 asleep on the floor: gait.ts lying) and its breath (-1 out .. 1 in; 0 unless it lies) */
   down: number;
   breath: number;
+  /** how far each painted leg was turned from how it is painted, as last drawn (radians, + toward the way it walks; drawLeg writes it):
+   *  the stills and the tests read it */
+  lean: number[];
 }
-export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, nose: 0, toHim: 1, dust: Infinity, rumble: Infinity, down: 0, breath: 0 });
+export const newLook = (): GaitLook => ({ at: NaN, feet: [0, 0, 0, 0], lift: [0, 0, 0, 0], shoulder: 0, hip: 0, up: 0, turn: 0, back: 0, sniff: 0, nose: 0, toHim: 1, dust: Infinity, rumble: Infinity, down: 0, breath: 0, lean: [0, 0, 0, 0] });
 
 /** a sleeping giant breathes in and out once in this many seconds */
 export const BREATH_S = 4.4;
@@ -239,7 +242,7 @@ function frameWeights(L: GaitLook): { top: GiantFrame; w: number; under: GiantFr
  * one hinged lower leg, in the giant's own frame (x along the way it faces, y down from its floor, world px), its sole on (tx, ty):
  * `lift` 0 on the floor .. 1 at the top of its lift (its toes turn down), `drop` how far its body has sunk (lying down). See LEG_LEAN
  */
-function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_LEGS)[number], k: number, tx: number, ty: number, lift: number, drop: number) {
+function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_LEGS)[number], k: number, tx: number, ty: number, lift: number, drop: number): number {
   const vx = (g.foot[0] - g.pivot[0]) * k, vy = (g.foot[1] - g.pivot[1]) * k, home = (g.at[0] - GIANT_BODY.mid) * k;
   const lo = (GIANT_COVER.x0 - GIANT_BODY.mid) * k, hi = (GIANT_COVER.x1 - GIANT_BODY.mid) * k;
   // (its join's height at x: its painted one, or tucked up under the body's underside there, a few px into the fur)
@@ -267,6 +270,7 @@ function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_
   ctx.scale(k, k * sY);
   ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
   ctx.restore();
+  return a;
 }
 
 /**
@@ -312,7 +316,7 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   const sink = L.down * 0.55 * (GIANT_BODY.floor - GIANT_LEGS[0].at[1]) * k;
   ctx.save();
   ctx.transform(d, 0, 0, 1, ax, y);
-  const legAt = (i: number) => { const g = GIANT_LEGS[i], pic = giantPic(g.url); if (pic) drawLeg(ctx, pic, g, k, d * (L.feet[i] - ax), -L.lift[i], Math.min(1, L.lift[i] / (S.lift * tall)), sink); };
+  const legAt = (i: number) => { const g = GIANT_LEGS[i], pic = giantPic(g.url); if (pic) L.lean[i] = drawLeg(ctx, pic, g, k, d * (L.feet[i] - ax), -L.lift[i], Math.min(1, L.lift[i] / (S.lift * tall)), sink); };
   if (layer === 'front') {
     if (lie < 1) {
       ctx.globalAlpha = base * (1 - lie);
