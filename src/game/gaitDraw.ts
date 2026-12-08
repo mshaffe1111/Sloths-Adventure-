@@ -13,7 +13,7 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headUp, lying, noseMark, strideNow, tallOf, type GaitDef } from './gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 
@@ -130,11 +130,11 @@ const TUCK = { front: 0.2, hind: 0.13 } as const;
  *  head, standing, is about 10 px under that measure (the first stills, upright and sideways): seen, the hold's gap is "a hand" of
  *  his, about 19 px, and the sniff's a touch, about 4 px, never into his head */
 export const NOSE_HAND = 0.1 * HERO_DRAWN, NOSE_TOUCH = -6;
-/** where its head hangs over the mark through the hold (world px; `y` up from its floor; `r` the head's size): its snout over the
- *  mark, its underside a hand above his head. The drawer's pose, the view's frame and the tests read this one place */
-export function noseHead(def: Pick<GaitDef, 'x' | 'dir' | 'far' | 'stride'>, tall: number): { x: number; up: number; r: number } {
+/** where its head hangs over its mark through the hold (world px; `y` up from its floor; `r` the head's size): its snout over the
+ *  mark (`mark`: gait.ts markOf), its underside a hand above his head. The drawer's pose, the view's frame and the tests read this one place */
+export function noseHead(def: Pick<GaitDef, 'dir'>, tall: number, mark: number): { x: number; up: number; r: number } {
   const r = S.head * tall;
-  return { x: noseMark(def) - def.dir * r, up: HERO_DRAWN + NOSE_HAND + 0.74 * r, r };
+  return { x: mark - def.dir * r, up: HERO_DRAWN + NOSE_HAND + 0.74 * r, r };
 }
 
 /** how long its head takes to swing into a stop's own pose and out of it again (s) */
@@ -165,7 +165,7 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   //  the mean of its feet moved in surges, 6 px a frame and then none, and its body stretched and shrank by a stride as it walked)
   L.shoulder = lead + d * (stride * u - 1.5 * def.stride);
   L.hip = L.shoulder - d * r.hind;
-  L.up = headUp(set, s);
+  L.up = headOf(def, set, s);
   L.turn = s.phase === 'tell' ? Math.min(1, s.t / 0.25) : s.phase === 'stamp' ? Math.max(0, 1 - s.t / 0.5) : 0;
   // (a stop's own pose, swung into and out of: a look back along its path, a short sniff at the ground)
   const inStop = s.phase === 'stop' ? Math.max(0, Math.min(1, s.t / SWING_S, (s.stopLen - s.t) / SWING_S)) : 0;
@@ -174,12 +174,12 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   if (s.phase === 'walk' && s.kept) L.back = Math.min(1, s.t / SWING_S);
   else if (s.phase === 'walk' && s.unkept) L.back = Math.max(0, 1 - s.t / SWING_S);
   L.sniff = s.phase === 'sniff' ? Math.min(1, s.t / 0.5) : b?.kind === 'sniff' ? inStop * 0.45 : 0;
-  // (NOSE TO NOSE: its head comes down over the mark as its script's last foot lands, and lifts on its first step on. Read from the
-  //  script's own place, so a tell and a stamp in its stand come back to the same pose with no jump)
+  // (NOSE TO NOSE: its head comes down over him as its last foot to him lands (gait.ts comeOn), and lifts on its first step on. Read
+  //  from its own place, so a tell and a stamp in its stand come back to the same pose with no jump)
   L.nose = 0;
   if (def.closing?.nose) {
-    const over = s.beat >= set.beats.length, lastStep = s.phase === 'walk' && s.beat === set.beats.length - 1 && !!b && !b.half && s.step === b.steps - 1 && stride > 0 && lead + d * stride === def.x + d * def.far;
-    L.nose = lastStep ? ease : s.phase === 'stop' && s.beat === set.beats.length - 1 ? 1 : over && (s.phase === 'stand' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'sniff') ? 1 : s.phase === 'off' && s.step === 0 ? 1 - ease : 0;
+    const lastStep = s.phase === 'walk' && s.come === 1 && stride > 0;
+    L.nose = lastStep ? ease : s.phase === 'stand' || s.phase === 'tell' || s.phase === 'stamp' || s.phase === 'sniff' ? 1 : s.phase === 'off' && s.step === 0 ? 1 - ease : 0;
   }
   L.toHim = heroX >= L.shoulder ? 1 : -1;
   L.dust = t - r.stampAt;
@@ -298,9 +298,9 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   // (a look back: its head swung right round over its shoulder, level, the way it came)
   const backX = neckX - d * 0.12 * tall, backY = neckY - 0.02 * tall;
   let hx = fwdX + (backX - fwdX) * L.back, hy = fwdY + (backY - fwdY) * L.back;
-  // (NOSE TO NOSE: down over the mark, its nose a hand above his head; its sniff brings it down to him, a touch)
+  // (NOSE TO NOSE: down over its mark, over him, its nose a hand above his head; its sniff brings it down to him, a touch)
   if (L.nose > 0) {
-    const H = noseHead(r.def, tall);
+    const H = noseHead(r.def, tall, markOf(r.def, r.s));
     hx += (H.x - hx) * L.nose;
     hy += (y - H.up - hy) * L.nose;
   }

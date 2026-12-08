@@ -185,7 +185,7 @@ function play(who: FirstTimer, portrait = false) {
     f++;
     // (the wait at the mark: his first frame on it to its stand, its head over him; and the reveal: in the frame Dot's line is said,
     //  the closing's body is drawn and inside the view, walking away ahead of him)
-    if (under.arrive < 0 && atNose(c.def, sim.p)) under.arrive = f;
+    if (under.arrive < 0 && atNose(c.def, c.s, sim.p)) under.arrive = f;
     if (under.stand < 0 && c.s.phase === 'stand') under.stand = f;
     if (under.saidAt < 0 && sim.said.some((q) => q.text === LINES_33.sloth)) under.saidAt = f;
     if (under.saidAt >= 0 && f - under.saidAt <= frames(21) && !under.inView) {
@@ -198,7 +198,7 @@ function play(who: FirstTimer, portrait = false) {
     }
     if (under.sniffed) return;
     if (c.s.phase === 'sniff') { under.sniffed = true; under.held = under.run / 30; return; }
-    if (c.s.phase === 'stand' && atNose(c.def, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(sim.p.x - CLOSE.mark)); } else under.run = 0;
+    if (c.s.phase === 'stand' && atNose(c.def, c.s, sim.p) && Math.abs(sim.p.vx) < 1) { under.run++; under.off = Math.max(under.off, Math.abs(sim.p.x - CLOSE.mark)); } else under.run = 0;
   } });
   const runs = piece!.runs;
   const sum = (f: (s: GaitState, trod: number) => number) => runs.reduce((n, x) => n + f(x.s, x.trod), 0);
@@ -368,7 +368,7 @@ test("flown: the closing nose to nose, both settings: he waits at the mark; it c
           if (run.s.phase === 'stand' && standAt < 0) standAt = f;
           const pad: Pad = { right: twitch && standAt >= 0 && f >= standAt + frames(hold - 1) && f < standAt + frames(hold - 1) + 2 };
           sim.frame(pad);
-          if (sniffAt < 0 && !atNose(run.def, sim.p)) atMark = false;
+          if (sniffAt < 0 && !atNose(run.def, run.s, sim.p)) atMark = false;
           if (run.s.phase === 'sniff' && sniffAt < 0) sniffAt = f;
           if (run.s.broke && brokeAt < 0) brokeAt = f;
         }

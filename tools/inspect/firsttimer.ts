@@ -60,7 +60,7 @@ import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import { FOOT_HALF } from '../../src/game/gait.ts';
-import { along as gaitAlong, headUp, noseMark, noseRoom, stretchLen } from '../../src/game/gait.ts';
+import { aheadOf, along as gaitAlong, frontDown, headUp, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
@@ -445,9 +445,10 @@ export interface FirstTimer {
    *  giant he does not follow he comes to a stand wherever he is, on a print as well. Every bot has it (the prints are drawn on the
    *  floor): gaitWait */
   noPrintGap?: boolean;
-  /** waiting at a nose-to-nose closing's mark REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he reads that closing as
-   *  any other and never takes his place under its nose. Every bot has it (the mark is drawn on the floor): gaitWait */
-  noNoseMark?: boolean;
+  /** waiting for a nose-to-nose closing to come to him REMOVED (tools/inspect/gaitBots.test.ts): he reads that closing as any other,
+   *  runs on to its wall and is still only where its sign shows. Every by-the-rule bot has it (it reads the giant's walk toward him: a
+   *  new player, gaitLearn and gaitBare, does not): gaitWait */
+  noNoseWait?: boolean;
   /**
    * A NEW PLAYER (ENG-33Q, the lead's bar for 3-3): he knows nothing of a walking giant's rule until Dot's card with it has been on his
    * screen (the line a giant's data names, gait.ts GaitDef.remind: said on its ledge and again after his put-backs). Until then he
@@ -456,6 +457,17 @@ export interface FirstTimer {
    * prints and the shadows drawn on the floor, the mark) is every bot's. gaitWait
    */
   gaitLearn?: boolean;
+  /**
+   * A TRUE NEW PLAYER (ENG-33R, the lead's bar for 3-3's closing, 12-07: Matt stuck against the wall): he holds on his way, and once
+   * Dot's card with the rule has been on his screen (on a row that names no rule line, a toy, he knows it from the start) he stands
+   * ONLY while THE SIGN shows over him (GaitPiece.hush), his stopReact late, and goes on the moment it is gone. Nothing else of a
+   * giant: no mark, no shadow, no prints, no pace behind it, never its phase or its head. Blocked, he jumps, as anywhere. gaitWait
+   */
+  gaitBare?: boolean;
+  /** (with gaitBare) he holds on to this x on a giant's stretch, whatever is shown, and STOPS there, still, until its sign has shown
+   *  over him and gone again (it came to him, stood over him and walked on), then goes on as gaitBare: one who stops early, one who
+   *  stops against the wall */
+  gaitStopAt?: number;
   /** the sign near him REMOVED (the plant, with gaitLearn): the rule is said, and he has nothing on his screen to keep it by */
   noHush?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
@@ -5155,10 +5167,43 @@ export class FirstTimerRun {
   private readonly noseLeft = new WeakSet<object>();
   /** A NEW PLAYER (FirstTimer.gaitLearn): the giant's rule has been on Dot's card on his screen (from then on he knows it) */
   private gaitKnown = false;
+  /** (gaitStopAt) he has stopped at his place; its sign has shown over him there; and it has gone again (he goes on) */
+  private gaitStopped = false;
+  private gaitStopSign = false;
+  private gaitStopDone = false;
+  /** A TRUE NEW PLAYER (FirstTimer.gaitBare): the sign over him and nothing else. In the air he finishes the jump he is in */
+  private gaitBareWait(piece: GaitPiece): Pad | null {
+    const p = this.sim.p, t = this.e.gameTime as number;
+    if (!this.gaitKnown) this.gaitKnown = !piece.runs.some((r) => !!r.def.remind) || this.dot.shown.some((c) => piece.runs.some((r) => !!r.def.remind && r.def.remind === c.text));
+    if (!this.gaitKnown) return null;
+    const footing = p.grounded || p.climbing || p.hanging || p.isVineSwinging;
+    // (one who stops: he holds on to his place whatever is shown, and stands there until its sign has come over him and gone)
+    const stop = this.who.gaitStopAt;
+    if (stop !== undefined && !this.gaitStopDone) {
+      if (!this.gaitStopped && p.x >= stop && piece.runs.some((r) => gaitAlong(r.def, p.x) >= 0 && gaitAlong(r.def, p.x) <= stretchLen(r.def))) this.gaitStopped = true;
+      if (!this.gaitStopped) return { right: true };
+      const sign = piece.hush(p.x).n > 0;
+      if (sign) this.gaitStopSign = true;
+      else if (this.gaitStopSign) this.gaitStopDone = true;
+      if (!this.gaitStopDone) {
+        if (!footing) return null;
+        this.hiding = true;
+        return {};
+      }
+    }
+    const still = piece.hush(p.x).n > 0;
+    if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
+    if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
+    if (!this.gaitStill) return null;
+    if (!footing) return null;
+    this.hiding = true;
+    return {};
+  }
   private gaitWait(way: -1 | 1 = 1): Pad | null {
     if (this.who.noGaitWait) return null;
     const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
     if (!piece) return null;
+    if (this.who.gaitBare) return this.gaitBareWait(piece);
     const learn = !!this.who.gaitLearn;
     if (learn && !this.gaitKnown) this.gaitKnown = this.dot.shown.some((c) => piece.runs.some((r) => !!r.def.remind && r.def.remind === c.text));
     if (learn && !this.gaitKnown) return null;
@@ -5178,25 +5223,22 @@ export class FirstTimerRun {
       //  (and a nose-to-nose closing's walk off, on past its wall: a falling foot counts there too)
       const rearX = rearmost(r), byIt = (ph === 'home' || (ph === 'off' && !!r.def.closing?.nose)) && p.x > Math.min(rearX, r.lead) - 200 && p.x < Math.max(rearX, r.lead) + 200;
       if (a < 0 || (a > stretchLen(r.def) && !byIt)) continue;
-      // (NOSE TO NOSE, gait.ts GaitClosing.nose: it comes from behind him and the mark on the floor is his place. He walks to the
-      //  mark and stands there, under its nose through its stand and its sniff, and as it walks on over him until its hindmost foot
-      //  has passed him: no foot comes down at the mark. Then he follows its prints out as he follows any giant. He lets his thumb go
-      //  where his own slide brings him to rest on the mark, and once at rest inside its room he does not shuffle: a move there is
-      //  heard. He is waiting, not stuck: the stuck clock holds. A stop of its walk in is read as any stop, below)
-      //  (once its hindmost foot has passed him as it walks off, the mark is behind him for good: coming up close behind that foot
-      //  again does not send him back to it)
+      // (NOSE TO NOSE, gait.ts GaitClosing.nose: it comes from behind him, TO HIM, wherever he is (ENG-33R). Once it is on its way
+      //  he stands where he is and lets it come, under its nose through its stand and its sniff, and as it walks on over him until its
+      //  hindmost foot has passed him: no foot comes down on one who stands still. Then he follows its prints out as he follows any
+      //  giant. He is waiting, not stuck: the stuck clock holds. A NEW PLAYER (gaitLearn) knows none of this: he reads its sign, below)
+      //  (once its hindmost foot has passed him as it walks off, it is behind him for good: coming up close behind that foot again does
+      //  not stop him under it)
       if (ph !== 'off') this.noseLeft.delete(r);
       else if ((rearmost(r) - p.x) * r.def.dir > FOOT_HALF * r.tall + HERO_CORE + 52) this.noseLeft.add(r);
-      if (r.def.closing?.nose && !this.who.noNoseMark && ph !== 'stop' && !this.noseLeft.has(r)) {
+      if (r.def.closing?.nose && !learn && !this.who.noNoseWait && ph !== 'stop' && !this.noseLeft.has(r)) {
         if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
-        const mark = noseMark(r.def), room = noseRoom(r.def);
         this.steady = true;
         this.hiding = true;
-        if (Math.abs(p.vx) < 5 && Math.abs(p.x - mark) <= room - 10) return {};
-        const g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
-        for (let n = 0; n < 30 && Math.abs(g.vx) > 1; n++) groundStep(g, DT, 0);
-        if (Math.abs(g.x - mark) <= 12) return {};
-        return g.x < mark ? { right: true } : { left: true };
+        // (put back behind it, or behind its nose as it stands: it waits for him there, so he walks up under its nose)
+        const a = aheadOf(r.def, r.s, p.x);
+        if (ph === 'stand' && (frontDown(r.s) ? a < -noseRoom(r.def) + 12 : a <= 0)) return r.def.dir > 0 ? { right: true } : { left: true };
+        return {};
       }
       // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
       // (A NEW PLAYER: the sign over him and nothing else, GaitPiece.hush: as soon as it shows he stands, his stopReact late)

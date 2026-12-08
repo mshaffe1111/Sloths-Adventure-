@@ -216,7 +216,7 @@ test('the nose row lays clean; the mark is one stride past its stand, midway bet
     const sim = new RealPlay(GAIT_TOY, 1, gaitCfg), r = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
     assert.ok(!has(r) && r.used.includes(NOSE.mark - def.stride) && r.used.includes(NOSE.mark + def.stride), 'no body yet, and its line of prints is on the floor round the mark');
   }, NOSE_LEVEL);
-  const H0 = D.noseHead(def, G.tallOf(def));
+  const H0 = D.noseHead(def, G.tallOf(def), NOSE.mark);
   assert.ok(Math.abs(H0.x + def.dir * H0.r - NOSE.mark) < 1e-6, 'its snout hangs over the mark');
 });
 
@@ -363,4 +363,51 @@ test('IT KEEPS TO ITS FOLLOWER: a nose closing\'s walk off does not out-walk him
     const up = keepTo(setting, size, 'keeps up');
     assert.deepEqual([up.seen.kept, up.r.s.phase, up.r.s.broke], [0, 'gone', true], `${at}, keeps up: frames it stood for him, its end`);
   }
+});
+
+/**
+ * IT COMES TO HIM (ENG-33R; Matt, 10:11 PM 12-07: "I can't finish the level. I'm stuck on a wall."): the nose row's script alone, the
+ * piece's own feet beside it (gaitDraw.ts FEET, footOffset), he STILL as a stone wherever he waits, from its `from` to the wall's
+ * face, every 6 px. It walks to him and stands with its last foot down a front foot's, his middle within its mark's room; he holds;
+ * it sniffs and walks on over him and its stamp breaks the wall; NO FOOT comes down within its reach of him, the stamp's included.
+ * On the base it walked to its fixed mark whatever he did: anywhere but there it never stood over him and the wall never broke.
+ */
+function stillAt(x: number, easy: boolean) {
+  const def = NOSE_DEF(), set = easy ? def.easy : def.normal, prints = G.printsOf(def), out: G.GaitEvent[] = [], DT = 1 / 30;
+  const tall = G.tallOf(def), hind = D.hindOf(def, tall), reach = FOOT_HALF * tall + HERO_CORE;
+  const s = G.newGait(def, easy), h = { x, y: def.y, grounded: true, airborne: false, moving: false };
+  const feet = FEET.map((_, i) => D.footStart(def, i, hind));
+  // (out of the dark it sets off from past the view's edge, as the piece tells it (GaitLink.back): a whole number of four strides back,
+  //  here 600 px or more behind him)
+  const four = 4 * def.stride, link: G.GaitLink = { unseen: false, shown: 999, back: four * Math.ceil(Math.max(0, def.x - (x - 600)) / four) };
+  let nearest = Infinity, stood = NaN, frontShort = NaN, stamp = NaN, f = 0;
+  for (; f < 30 * 90 && s.phase !== 'gone'; f++) {
+    const was = s.phase;
+    G.stepGait(def, set, s, h, DT, prints, out, link);
+    if (was === 'wait' && s.phase !== 'wait') for (let i = 0; i < 4; i++) feet[i] += def.dir * s.moved;
+    for (const ev of out) if (ev.kind === 'footfall' && ev.step) {
+      const i = (s.foot - 1 + 4) % 4;
+      feet[i] = ev.x + D.footOffset(def, i, hind);
+      nearest = Math.min(nearest, Math.abs(feet[i] - x));
+      if (ev.weight === 2) stamp = ev.x;
+    }
+    // (read as the base could: its mark a stride past its lead; the wall's place `steps` strides past its path's end)
+    if (s.phase === 'stand' && Number.isNaN(stood)) { stood = x - (gaitX(def, s) + def.stride); frontShort = x - Math.max(feet[0], feet[2]); }
+  }
+  return { s, nearest, reach, stood, frontShort, stamp, wall: def.x + def.far + def.closing!.steps * def.stride, room: G.noseRoom(def), t: f / 30 };
+}
+
+test('IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall\'s face (every 6 px, both settings) it stands with its head over him (his middle within its mark\'s room, a front foot a stride short of him), he holds, it walks on over him and its stamp breaks the wall within half a stride of the wall\'s place: no foot, the stamp\'s too, ever within its reach of him', () => {
+  const bad: string[] = [];
+  let n = 0, worst = Infinity, stampOff = 0;
+  for (const easy of [false, true]) for (let x = NOSE.from + 1; x <= NOSE.wall.x0 - 20; x += 6) {
+    const q = stillAt(x, easy);
+    n++;
+    worst = Math.min(worst, q.nearest);
+    if (q.s.broke) stampOff = Math.max(stampOff, Math.abs(q.stamp - q.wall));
+    if (!(Math.abs(q.stood) <= q.room) || !(Math.abs(q.frontShort - TOY.stride) <= q.room + 1) || !q.s.broke || q.nearest <= q.reach || Math.abs(q.stamp - q.wall) > TOY.stride / 2 + 1e-6)
+      bad.push(`${easy ? 'easy' : 'normal'} x ${x}: stood ${q.stood.toFixed(1)} px off its mark (room ${q.room.toFixed(1)}), front foot ${q.frontShort.toFixed(0)} short, broke ${q.s.broke}, nearest foot ${q.nearest.toFixed(1)} (reach ${q.reach.toFixed(1)}), stamp at ${q.stamp.toFixed(0)} (wall ${q.wall}), ${q.s.phase} at ${q.t.toFixed(1)} s`);
+  }
+  console.log(`it comes to him: ${n} places, ${n - bad.length} clean; the nearest foot to him ${worst.toFixed(1)} px; the stamp at most ${stampOff.toFixed(1)} px from the wall's place`);
+  assert.deepEqual(bad.slice(0, 10), [], `${bad.length} of ${n}`);
 });
