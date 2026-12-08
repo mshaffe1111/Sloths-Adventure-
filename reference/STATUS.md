@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -34,7 +34,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 
 ## Lanes (4:18 PM): TWO.
 - REL-33C (Opus xhigh, integration) session_01FhBbYLy2TDnLaRbNgq16Hn, created 4:18 PM. Brief 5d5402056: RE-FREEZE 6 = release-0.10.7
-  a4c7b96f9 + ONE merge of t-eng-33u 9c9594092; the full set; play33b x4 on its built page; PR-BODY. Step 1 GREEN 4:25 PM (merge 4550e917d, registry, tsc; What's New unchanged). Frozen head ~5:05 PM.
+  a4c7b96f9 + ONE merge of t-eng-33u 9c9594092; the full set; play33b x4 on its built page; PR-BODY. FROZEN 4:34 PM: 4550e917d (lock: 3-3 only vs main; byte-identical to freeze 5 in 3-3). candidate.yml 48166726158.
+  CHECKED by the lead (4:42 PM) on the test page built from 4550e917d (smoke OK): play33b x4 and bare33 x4 all to the exit, 0 deaths,
+  0 page errors; frames: one head, him seen on the ring under the sign.
 - ENG-33U ACCEPTED 4:24 PM and archived ($37.66), t-eng-33u 9c9594092, engine head 2d61079d6 (after it, report only: CHECKED).
   CHECKED by the lead on 2d61079d6: tsc EXIT 0; gaitKeep+gaitNose+gaitDraw 56/56; gaitBots 12/12 (careful player 64/64, guard 7.4 s);
   its built page: play33b x4 and bare33 x4 all to the exit, 0 deaths, 0 page errors (Normal upright at its heel x 7131: head up at
@@ -66,7 +68,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 3. Matt still to give: Skip tips hiding a level's own story lines. ASKED 2:42 PM: the painted giant reads as a sloth when first lit,
    so Dot's end line "it's a sloth" is no surprise: A keep (the lead's pick) / B hide it longer (engine) / C new end line.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
-5. Follow-ups: drawcheck time (6.5 -> 24 min); 3-3's upright framing; Dot over Pokey upright; t-eng-33k's owed CI;
+5. Follow-ups: A HURRIED PLAYER SKIPS THE RHYTHM STRETCH (found 4:41 PM, NOT new: bare33 on freeze 5 too): past the follow
+   stretch's end while body 1 walks home to sleep, run 2 never rises and goes 'gone'; the half-step section is never played (careful
+   Normal upright on 4550e917d: 129 s, no [run 2] line). Engine line after 0.10.7; drawcheck time (6.5 -> 24 min); 3-3's upright framing; Dot over Pokey upright; t-eng-33k's owed CI;
    Dot's wall card up through the hold; a bare CHILD takes 280-480 s on 3-3.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
