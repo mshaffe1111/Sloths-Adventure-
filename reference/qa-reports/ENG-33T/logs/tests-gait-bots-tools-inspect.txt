@@ -1,0 +1,178 @@
+TAP version 13
+# toy, bare: 80 runs, 80 clean
+# toy, stoppers: 252 runs, 252 clean
+# 3-3, bare: 320 runs, 320 clean; at the closing put back 0 times in all (0 standing still); longest stuck 0.0 s
+# 3-3, stoppers: 40 runs, 40 clean
+# plant, toy, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 74 s
+# plant, toy, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 76 s
+# plant, toy, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.9 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 74 s
+# plant, toy, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s
+# plant, 3-3, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 82 s
+# plant, toy, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 72 s
+# plant, 3-3, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 285 s
+# plant, toy, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 61 s
+# plant, 3-3, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 292 s
+# plant, toy, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s
+# plant, 3-3, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 13.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 175 s
+# plant, toy, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s
+# plant, 3-3, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 14.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 116 s
+# plant, toy, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s
+# plant, 3-3, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.9 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 161 s
+# plant, toy, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s
+# plant, 3-3, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 12.1 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 138 s
+# Subtest: THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+ok 1 - THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+  ---
+  duration_ms: 2853.297437
+  type: 'test'
+  ...
+# Subtest: THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+ok 2 - THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+  ---
+  duration_ms: 6867.438613
+  type: 'test'
+  ...
+# Subtest: 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+ok 3 - 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+  ---
+  duration_ms: 49690.888335
+  type: 'test'
+  ...
+# Subtest: 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+ok 4 - 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+  ---
+  duration_ms: 6341.111203
+  type: 'test'
+  ...
+# Subtest: THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+ok 5 - THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+  ---
+  duration_ms: 1971.046527
+  type: 'test'
+  ...
+# Subtest: with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+ok 6 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 1842.738886
+  type: 'test'
+  ...
+# Subtest: over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+ok 7 - over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+  ---
+  duration_ms: 6846.793631
+  type: 'test'
+  ...
+# Subtest: standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (gait.ts GaitState.stay; gaitKeep.test.ts, red on the base), so with the skill removed none does, on Normal over seeds 1-16
+ok 8 - standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (gait.ts GaitState.stay; gaitKeep.test.ts, red on the base), so with the skill removed none does, on Normal over seeds 1-16
+  ---
+  duration_ms: 1780.610579
+  type: 'test'
+  ...
+# Subtest: the listening skill removed (the plant): every bot is stamped back
+ok 9 - the listening skill removed (the plant): every bot is stamped back
+  ---
+  duration_ms: 1004.651965
+  type: 'test'
+  ...
+# Subtest: keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+ok 10 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+  ---
+  duration_ms: 452.739416
+  type: 'test'
+  ...
+# Subtest: ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+ok 11 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 925.978078
+  type: 'test'
+  ...
+# Subtest: across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 12 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+  ---
+  duration_ms: 587.581258
+  type: 'test'
+  ...
+# Subtest: OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+ok 13 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 1261.842321
+  type: 'test'
+  ...
+# Subtest: out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+ok 14 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+  ---
+  duration_ms: 789.477621
+  type: 'test'
+  ...
+# Subtest: NOSE TO NOSE: every bot stands where he is once it is on its way, and it comes to him; he holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+ok 15 - NOSE TO NOSE: every bot stands where he is once it is on its way, and it comes to him; he holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+  ---
+  duration_ms: 487.766832
+  type: 'test'
+  ...
+# Subtest: nose to nose with waiting for it removed (noNoseWait; ENG-33R, on the base the plant: no bot got through clean): he runs on to its wall and is still only where its sign shows, and it comes to him there: every bot gets through clean
+ok 16 - nose to nose with waiting for it removed (noNoseWait; ENG-33R, on the base the plant: no bot got through clean): he runs on to its wall and is still only where its sign shows, and it comes to him there: every bot gets through clean
+  ---
+  duration_ms: 378.841
+  type: 'test'
+  ...
+# new player: 224 runs, 224 clean, 0 put-backs in all
+# ADULT normal upright: end shrine, rescues 5, 23 put-backs
+# ADULT normal sideways: end shrine, rescues 6, 22 put-backs
+# KID easy upright: end shrine, rescues 1, 1 put-backs
+# KID easy sideways: end shrine, rescues 2, 3 put-backs
+# CHILD normal upright: end shrine, rescues 20, 95 put-backs
+# CHILD normal sideways: end shrine, rescues 22, 135 put-backs
+# CHILD easy upright: end shrine, rescues 6, 23 put-backs
+# CHILD easy sideways: end shrine, rescues 4, 19 put-backs
+# MIDDLE normal upright: end shrine, rescues 14, 63 put-backs
+# MIDDLE normal sideways: end shrine, rescues 15, 65 put-backs
+# MIDDLE easy upright: end shrine, rescues 2, 22 put-backs
+# MIDDLE easy sideways: end shrine, rescues 2, 20 put-backs
+# EXPERT normal upright: end shrine, rescues 11, 44 put-backs
+# EXPERT normal sideways: end shrine, rescues 12, 42 put-backs
+# ADULT normal upright: 10 put-backs, 3 due, rule said 4 times (the ledge's and the reminders), cards at 6.9 19.5
+# ADULT normal sideways: 12 put-backs, 4 due, rule said 5 times (the ledge's and the reminders), cards at 6.9 18.5 30.5
+# KID easy upright: 3 put-backs, 1 due, rule said 2 times (the ledge's and the reminders), cards at 6.9 17
+# KID easy sideways: 3 put-backs, 1 due, rule said 2 times (the ledge's and the reminders), cards at 6.9 17
+# CHILD normal upright: 119 put-backs, 39 due, rule said 40 times (the ledge's and the reminders), cards at 22 39.3 60.1 73.7 87.6 103.6 117.5 128.1 146.9 160.9 174.2 187.5 200.3 233.9 253.4 267.2 280.6 293.7 341.5 355.7 419.6 465.4 508 542.3
+# CHILD normal sideways: 106 put-backs, 35 due, rule said 36 times (the ledge's and the reminders), cards at 22 32.3 42.7 60.9 80.7 95.2 111.3 130.6 149.5 161.9 205.6 248.1 258.5 272.6 282.5 295.8 305.8 375.2 414.2 465.7 493.2 514.4
+# CHILD easy upright: 36 put-backs, 12 due, rule said 13 times (the ledge's and the reminders), cards at 19.5 29.6 48.8 58.2 137.5 159.3 203.7 247.4 277.2 302.5
+# CHILD easy sideways: 36 put-backs, 12 due, rule said 13 times (the ledge's and the reminders), cards at 19.5 29.6 48.8 58.2 76.8 96.8 157.8 228.8 272.3 302.5
+# MIDDLE normal upright: 29 put-backs, 9 due, rule said 10 times (the ledge's and the reminders), cards at 10.2 23.7 41.9 114 144 165.9 181.7
+# MIDDLE normal sideways: 24 put-backs, 8 due, rule said 9 times (the ledge's and the reminders), cards at 10.2 23.7 41.9 54.3
+# MIDDLE easy upright: 2 put-backs, 0 due, rule said 1 times (the ledge's and the reminders), cards at 9.6
+# MIDDLE easy sideways: 17 put-backs, 6 due, rule said 7 times (the ledge's and the reminders), cards at 9.6 20.8 39 48 66.8
+# EXPERT normal upright: 28 put-backs, 9 due, rule said 10 times (the ledge's and the reminders), cards at 10 23.3 41.4 100.3 125.9 144.5 162.6
+# EXPERT normal sideways: 21 put-backs, 7 due, rule said 8 times (the ledge's and the reminders), cards at 10 23.3 41.4
+# Subtest: THE NEW PLAYER on 3-3: knows nothing until Dot's rule card has been on his screen, then reads only the sign over him; every tier, upright and sideways, seeds 1-16: the shrine on his own feet, put back 2 times at most before he knew the rule
+ok 17 - THE NEW PLAYER on 3-3: knows nothing until Dot's rule card has been on his screen, then reads only the sign over him; every tier, upright and sideways, seeds 1-16: the shrine on his own feet, put back 2 times at most before he knew the rule
+  ---
+  duration_ms: 42287.637851
+  type: 'test'
+  ...
+# Subtest: THE SIGN REMOVED (the plant) on 3-3: told the rule, with nothing on his screen to keep it by, every tier is heard and put back (with the sign, none was), and most are rescued (upright and sideways)
+ok 18 - THE SIGN REMOVED (the plant) on 3-3: told the rule, with nothing on his screen to keep it by, every tier is heard and put back (with the sign, none was), and most are rescued (upright and sideways)
+  ---
+  duration_ms: 5210.966708
+  type: 'test'
+  ...
+# Subtest: THE OLD HOLDER on 3-3 (his thumb on the way on, whatever the giant does): Dot's rule card is on his screen at his 2nd put-back on a stretch and every 3rd more; the engine said it each time (upright and sideways)
+ok 19 - THE OLD HOLDER on 3-3 (his thumb on the way on, whatever the giant does): Dot's rule card is on his screen at his 2nd put-back on a stretch and every 3rd more; the engine said it each time (upright and sideways)
+  ---
+  duration_ms: 3260.210321
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68810.162819
+EXIT 0
