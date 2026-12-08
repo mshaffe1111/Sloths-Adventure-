@@ -1,0 +1,163 @@
+{
+ "scale_from_take": 0.6,
+ "canvas": [
+  811,
+  532
+ ],
+ "facing": "right",
+ "floor_y": 528.6,
+ "frames": {
+  "walk": {
+   "iou_to_walk": 1.0,
+   "scale": 1.0,
+   "shift": [
+    0,
+    0
+   ],
+   "file": "giant-walk.webp"
+  },
+  "up": {
+   "iou_to_walk": 0.982,
+   "scale": 1.015,
+   "shift": [
+    -16,
+    -8
+   ],
+   "file": "giant-up.webp"
+  },
+  "sniff": {
+   "iou_to_walk": 0.985,
+   "scale": 1.015,
+   "shift": [
+    0,
+    -12
+   ],
+   "file": "giant-sniff.webp"
+  },
+  "lie": {
+   "file": "giant-lie.webp",
+   "size": [
+    671,
+    434
+   ],
+   "floor_y": 434,
+   "own_canvas": true,
+   "note": "lying asleep, its own canvas; its belly and tail on the floor at the bottom edge; no leg pieces"
+  }
+ },
+ "legs": {
+  "hindNear": {
+   "file": "giant-leg-hindNear.webp",
+   "at_on_canvas": [
+    77.4,
+    387.6
+   ],
+   "size": [
+    113,
+    135
+   ],
+   "pivot_in_piece": [
+    63.0,
+    17.4
+   ],
+   "foot_in_piece": [
+    75.6,
+    134.4
+   ],
+   "pivot_on_canvas": [
+    140.4,
+    405.0
+   ],
+   "foot_on_canvas": [
+    153.0,
+    522.0
+   ]
+  },
+  "hindFar": {
+   "file": "giant-leg-hindFar.webp",
+   "at_on_canvas": [
+    244.2,
+    387.6
+   ],
+   "size": [
+    155,
+    125
+   ],
+   "pivot_in_piece": [
+    48.3,
+    17.4
+   ],
+   "foot_in_piece": [
+    89.2,
+    124.2
+   ],
+   "pivot_on_canvas": [
+    292.5,
+    405.0
+   ],
+   "foot_on_canvas": [
+    333.4,
+    511.8
+   ]
+  },
+  "frontNear": {
+   "file": "giant-leg-frontNear.webp",
+   "at_on_canvas": [
+    424.2,
+    402.6
+   ],
+   "size": [
+    169,
+    127
+   ],
+   "pivot_in_piece": [
+    62.4,
+    17.4
+   ],
+   "foot_in_piece": [
+    140.9,
+    126.0
+   ],
+   "pivot_on_canvas": [
+    486.6,
+    420.0
+   ],
+   "foot_on_canvas": [
+    565.1,
+    528.6
+   ]
+  },
+  "frontFar": {
+   "file": "giant-leg-frontFar.webp",
+   "at_on_canvas": [
+    550.2,
+    360.6
+   ],
+   "size": [
+    148,
+    148
+   ],
+   "pivot_in_piece": [
+    50.7,
+    17.4
+   ],
+   "foot_in_piece": [
+    114.9,
+    147.6
+   ],
+   "pivot_on_canvas": [
+    600.9,
+    378.0
+   ],
+   "foot_on_canvas": [
+    665.1,
+    508.2
+   ]
+  }
+ },
+ "notes": {
+  "frames": "walk = head low and forward (walking); up = head raised (lifting before a stop, listening); sniff = nose to the floor (the closing sniff; its far front leg is left in the body, the frontFar piece is not drawn); lie = asleep. Same canvas for walk/up/sniff: draw at the same place, swap by head state.",
+  "legs": "Draw hindFar and frontFar BEHIND the body, hindNear and frontNear IN FRONT (of the body and of Pokey). Each turns about its pivot (top middle, at its fur line) so its foot lands on its print; the body above hides the join. A lifted foot: raise the piece and turn it a little toes-down.",
+  "grade": "cave relight baked in (cut/giantcut.py grade): dark cool fur, pale teal rim along its back, face kept readable."
+ }
+}
