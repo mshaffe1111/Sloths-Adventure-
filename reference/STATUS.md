@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -35,6 +35,12 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   (t-eng-33r head), branch t-eng-33t [skip ci]. Brief 67ece484f (reference/handoffs/briefs-1208/eng-33t.txt): the painted giant,
   prints, ring and wall go into 3-3 in place of the code-drawn stand-ins; him readable under the near front leg at the wall break;
   the gait's logic untouched. CHECKPOINT 1 ~1:05 PM (plan + the walking still); push ~3:05 PM; hard stop ~4:05 PM.
+  12:28 PM CHECKPOINT 1 (a817dd1a1, early). CHECKED by the lead 12:30 PM: its stills (walking under it upright/sideways, head lift, the
+  turn with the sign, a stamp, the toy row): one painted animal, him readable; gait.ts untouched (diff). RULED 12:30 PM: legs (feet
+  planted 252 px, lower legs ~110 px: lean <=20 deg + the pivot slides under the belly) ACCEPTED if a one-step frame strip reads as
+  walking, not skating; nose (the painted head cannot hang "a hand over him": over the mark with its head raised in the hold, its
+  sniff on the floor 76 px from the mark, never on him) ACCEPTED; wall (3-3's is 56x420, the paint 189x442: column 72 wide, bands
+  repeated, no stretch, no stage data) ACCEPTED if no seam shows.
 ## Today: THE GIANT IS PAINTED (ART-33H, the LEAD; f33672b46). CHECKED by the lead, every take looked at.
 - Sandbox 6b182175126924c4c8507884 10:25 AM to its 90 min limit: ~$4.13 (HF-SPEND). Giant job total ~$6.61 of its $9 cap; HF
   balance ~$29.0. The painting was done by 11:03 AM; this session's worker restarted and the sandbox sat idle ~53 min until its
