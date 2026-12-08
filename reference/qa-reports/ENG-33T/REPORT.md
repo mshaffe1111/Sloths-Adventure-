@@ -38,7 +38,7 @@ Branch t-eng-33t, base a9eba451b (ENG-33R). Started 12:07 PM ET. FINAL HEAD and 
 | 1 no stand-in shape in the draw path; pieces in src/assets/w3-33 and the catalog | gaitDraw.test "the giant is ITS PAINTED PICTURES": the body layer paints 0 paths on every frame, both ways; props test: pictures only (glow when held/lit). RED on a9eba451b `# pass 0 # fail 2`, GREEN here. Catalog: 13 rows part ENG-33T, `--emit` w3.json/cast.json; art tests `# pass 17 # fail 0` | logs/red-on-base-a9eba451b.txt, tests-affected-dc8c9ec6.txt |
 | 2 one animal at every moment, no sliding foot, no seam | every planted sole within 3 px of its print (far hind within 8), both ways, 1,200 frames (gaitDraw.test); joins tucked under the real underside; strips: stills/strip/ (one step, 4 steps with each leg's widest lean marked: -22/-29/-29/-33 deg, the lead ACCEPTED 12:58 PM); getting up swaps quickly (no two animals) | stills/strip/, stills/before-after/ |
 | 3 him under it, readable; nose never on him | gaitNose `# pass 28 # fail 0` (hold: painted nose within 1 px of its place over the mark, >= 150 px over his head; sniff: nose <= 40 px over the floor, >= 30 px behind his middle); stills 8, 9, 10, 11 (stamp at the wall, him beside the near front leg: the lead ACCEPTED) | tests-gaitDraw-gaitDark-gaitNose.txt |
-| 4 nothing else moves | `git diff a9eba451b -- src/game/gait.ts`: 0 lines; gait.ts, gaitTime.ts, pieces/, direct/ untouched. Lock (a817dd1a vs base): `lock: 102/102 stages unchanged`; final lock: below. Affected test files, whole: `# tests 298 # pass 297 # fail 1` on dc8c9ec6 (the 1: my own rewritten stageSheets assertion had 'giant' in the wrong place in the list; fixed, `# tests 8 # pass 8 # fail 0`). tsc clean. generalitycheck `PASS`. drawcheck alone: below | tests-affected-dc8c9ec6.txt, tests-stageSheets-fixed.txt, lock-a817dd1a-vs-base.txt, generalitycheck.txt |
+| 4 nothing else moves | `git diff a9eba451b -- src/game/gait.ts`: 0 lines; gait.ts, gaitTime.ts, pieces/, direct/ untouched. Lock (a817dd1a vs base): `lock: 102/102 stages unchanged`; final lock: below. Affected test files, whole: `# tests 298 # pass 297 # fail 1` on dc8c9ec6 (the 1: my own rewritten stageSheets assertion had 'giant' in the wrong place in the list; fixed, `# tests 8 # pass 8 # fail 0`). tsc clean. generalitycheck `PASS`. drawcheck ALONE on dc8c9ec6: `played 48 of 48 asked` / `PASS (921 s)`, `✓ 3-3 port` `✓ 3-3 land`; 3-3's worst spot 5.75 screens of pictures (limit 7.5), at most 171 drawImage (400), 9 shrunk (32) | tests-affected-dc8c9ec6.txt, tests-stageSheets-fixed.txt, lock-a817dd1a-vs-base.txt, generalitycheck.txt, drawcheck-dc8c9ec6.txt |
 | 5 stills, phone size 2x, upright and sideways, before and after, Normal and Easy | Normal 26/26 + 10/10 HELD, Easy 26/26 + 10/10 HELD, before (a9eba451b) 30/30 HELD; walk up to the wall 2/2 | stills/before-after/ (30), stills/after-easy/ (30), stills/wall/, stills/props/, logs/shoot-*.txt |
 
 ## Tests rewritten to the painted truth (old -> new, why)
@@ -76,5 +76,18 @@ Branch t-eng-33t, base a9eba451b (ENG-33R). Started 12:07 PM ET. FINAL HEAD and 
 - Shoot from a snapshot worktree (an edit under a running vite reloads the page), one or two browsers at a time, and kill vite's
   whole process group when done.
 
+## Stills (phone size, 2x JPEG; upright 390x844, sideways 844x390)
+- before-after/ (30): Normal, every moment upright and sideways, BEFORE (a9eba451b, the stand-in) beside AFTER: 1 walking with him under
+  it, 2 it lifts its head, 3 the turn to him with the sign, 4 its stamp, 5 lying asleep, 6 getting up, 6b up and walking on, 7 out of
+  the dark, 7b it comes on to him, 8 the hold over him on the ring, 9 its sniff, 10 it walks over him, 11 the stamp at the wall with
+  him under it, 12 the broken wall after, 13 prints on the floor.
+- after-easy/ (30): the same moments on Easy. strip/: the one-step strip (clean: no blink, no foot on him), the 4-step cycle with
+  each leg's widest lean marked. wall/: he walks up to the whole wall and stops at its face (and before/after). props/: prints, ring.
+- Polish check (looked at each): the giant reads as one animal in every moment shot; the near legs over him leave him readable (orange
+  on dark fur); the nose is never on him; no seam at a leg's join on the cave background; the wall's bands show no seam; lying and
+  getting up show one animal (fixed: a long cross-fade showed two). Named, not fixed (not this job's): Dot's wall card stays up through
+  the closing in the shots (the shooter never taps it); the dark hollow hides most of the sleeping giant upright (level lighting).
+
 ## Hours and cost
-(filled in at the end)
+Started 12:07 PM ET; the time each part finished is in the commit log of t-eng-33t. Cost: get_session shows none for a running
+session; the lead reads it from the finished turn.
