@@ -1,7 +1,7 @@
 /**
  * gaitPaintRecorder — (tests only) a canvas that remembers WHERE it was painted on, through every save, restore, translate, scale,
  * rotate and transform: the world box of every path filled or stroked (a stroke's own width, an ellipse's and an arc's radius and a
- * curve's control points counted: never less than what shows) and of every picture drawn (its four corners), and for a picture the
+ * curve's control points counted: never less than what shows; `paths` counts them) and of every picture drawn (its four corners), and for a picture the
  * whole map from its own pixels to the world, so a test can ask where a painted point (the giant's nose tip) landed. With it the
  * painted giant's pictures are stand-in objects of their real sizes (giantArt.ts paintGiantForTest): the drawer paints exactly as on
  * the page, and nothing is loaded.
@@ -33,7 +33,7 @@ export function paintGiantInTests(on = true): void {
 }
 
 export function paintRecorder() {
-  const R = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity, paints: 0, alpha: 1, pics: [] as PaintedPic[] };
+  const R = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity, paints: 0, paths: 0, alpha: 1, pics: [] as PaintedPic[] };
   let m: M = [1, 0, 0, 1, 0, 0];
   let p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;
   const stack: Array<{ m: M; a: number }> = [];
@@ -45,7 +45,7 @@ export function paintRecorder() {
   const put = (grow: number) => {
     if (p0 > p1) return;
     R.x0 = Math.min(R.x0, p0 - grow); R.x1 = Math.max(R.x1, p1 + grow); R.y0 = Math.min(R.y0, q0 - grow); R.y1 = Math.max(R.y1, q1 + grow);
-    R.paints++; R.alpha = Math.min(R.alpha, ctx.globalAlpha);
+    R.paints++; R.paths++; R.alpha = Math.min(R.alpha, ctx.globalAlpha);
   };
   const ctx = {
     lineWidth: 1, lineCap: '', lineJoin: '', fillStyle: '', strokeStyle: '', globalAlpha: 1, globalCompositeOperation: 'source-over',
@@ -76,6 +76,6 @@ export function paintRecorder() {
   return {
     R,
     ctx: ctx as unknown as CanvasRenderingContext2D,
-    clear() { R.x0 = Infinity; R.x1 = -Infinity; R.y0 = Infinity; R.y1 = -Infinity; R.paints = 0; R.alpha = 1; R.pics = []; m = [1, 0, 0, 1, 0, 0]; stack.length = 0; },
+    clear() { R.x0 = Infinity; R.x1 = -Infinity; R.y0 = Infinity; R.y1 = -Infinity; R.paints = 0; R.paths = 0; R.alpha = 1; R.pics = []; m = [1, 0, 0, 1, 0, 0]; stack.length = 0; },
   };
 }

@@ -33,6 +33,22 @@ export const GIANT_BODY = {
 } as const;
 export type GiantFrame = keyof typeof GIANT_BODY.frames;
 
+/** its underside on the body canvas: the y of its lowest solid fur every 10 px of x from 0 (the walk frame; the others match it under the
+ *  belly). A leg's join is tucked up under it wherever the leg's top goes, so no gap ever opens between leg and body */
+export const GIANT_UNDER: readonly number[] = [0, 456, 456, 451, 444, 426, 395, 382, 369, 360, 394, 395, 395, 395, 395, 395, 395, 395, 395, 395, 444, 445, 438, 428, 414, 395, 395, 395, 395, 395, 395, 395, 395, 395, 395, 395, 396, 395, 395, 395, 397, 392, 403, 409, 410, 410, 410, 410, 410, 410, 410, 410, 410, 410, 410, 484, 368, 368, 368, 368, 368, 368, 368, 368, 369, 273, 270, 266, 264, 262, 259, 255, 250, 246, 245, 243, 240, 235, 223, 220, 213, 186];
+/** where along its canvas the body covers a leg's join (canvas x: from its rump to its chest; past them the underside climbs to its
+ *  tail and its neck) */
+export const GIANT_COVER = { x0: 60, x1: 650 } as const;
+/** the highest the underside is anywhere within 20 px of canvas x (a spur of fur or claw is no cover), inside the cover */
+export function underAt(cx: number): number {
+  let hi = Infinity;
+  for (let x = cx - 20; x <= cx + 20; x += 10) {
+    const c = Math.max(GIANT_COVER.x0, Math.min(GIANT_COVER.x1, x));
+    hi = Math.min(hi, GIANT_UNDER[Math.round(c / 10)]);
+  }
+  return hi;
+}
+
 /** the lying giant (its own canvas: belly and tail on the floor at the bottom edge; `mid` lines its body up with the standing one's) */
 export const GIANT_LIE = { url: U('giant-lie.webp'), w: 671, h: 434, floor: 434, mid: 330 } as const;
 

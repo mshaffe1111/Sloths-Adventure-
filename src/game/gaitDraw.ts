@@ -17,7 +17,7 @@ import { FOOT_HALF, GAIT_REST, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 import { giantPic, type GiantPic } from './giantArt.ts';
-import { GIANT_BODY, GIANT_LEGS, GIANT_LIE, GIANT_TALL_PX, PRINT_ART, RING_ART, WALL_ART, type GiantFrame } from './giantArtData.ts';
+import { GIANT_BODY, GIANT_COVER, GIANT_LEGS, GIANT_LIE, GIANT_TALL_PX, PRINT_ART, RING_ART, WALL_ART, underAt, type GiantFrame } from './giantArtData.ts';
 
 /** its feet in the order they land, one a footfall: near front, far hind, far front, near hind */
 export const FEET = ['frontNear', 'hindFar', 'frontFar', 'hindNear'] as const;
@@ -201,12 +201,29 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   return L;
 }
 
-/** how far a painted lower leg leans from how it is painted (radians, about 20 degrees): past it, its top slides along the body's
- *  underside (the body's soft cut hides the join) and the leg stretches or squeezes a little along itself to stand its sole on the floor */
-export const LEG_LEAN = 0.35;
-const LEG_STRETCH = { lo: 0.9, hi: 1.16 } as const;
+/**
+ * THE LEGS. A foot stands on its print for three footfalls while the body walks three strides over it (252 px in 3-3), and the painted
+ * lower legs are about 110 px from join to sole, so no leg can reach from one fixed join: each one LEANS, and its join moves along the
+ * body's underside: its join follows its sole LEG_FOLLOW of the way from where it is painted, as far as the body covers it (giantArtData.ts
+ * GIANT_COVER: rump to chest), and the leg leans the rest. Its join is always tucked up under the body's real underside where it is
+ * (underAt), and the leg turns and gives along itself to stand its sole exactly on its print: no foot slides, no gap opens at a join
+ */
+export const LEG_FOLLOW = 0.7;
+const LEG_STRETCH = { lo: 0.86, hi: 1.42 } as const;
 /** a lifted foot's toes turn down this far at the top of its lift (radians) */
 const TOE_DOWN = 0.28;
+/**
+ * HOW BIG IT IS DRAWN, AND WHERE ITS BODY RIDES. Its feet stand from a stride and a half behind its hips to a stride and a half ahead of
+ * its shoulders (672 px in 3-3), and the body covers leg joins from its rump to its chest only: at its back's height (`tall`) the
+ * painted body is too short to stand on all of them (planted soles 50 to 90 px off the floor at the ends of a stride, ENG-33T's
+ * probe). Drawn `size` times that, its body riding `on` (a share of how tall it stands) ahead of midway between its shoulders and its
+ * hips, every planted sole stands on its print (within 3 px; a far hind foot within 7, behind the body)
+ */
+export const GIANT_DRAW = { size: 1.08, on: 0.1, spread: 672 / 445.5 } as const;
+/** its pictures' scale (world px a canvas px): GIANT_DRAW.size at 3-3's spread of feet for its height (GIANT_DRAW.spread: a stride and a
+ *  half each way past its hips and shoulders, over how tall it stands), and as much bigger as a wider spread needs; never smaller */
+export const giantScale = (stride: number, tall: number, hind: number): number =>
+  ((tall / GIANT_TALL_PX) * GIANT_DRAW.size * Math.max(1, (hind + 3 * stride) / tall / GIANT_DRAW.spread));
 
 /** the body frame for each head state, and how much of it shows (0..1): the strongest is drawn over the next (a short cross-fade) */
 function frameWeights(L: GaitLook): { top: GiantFrame; w: number; under: GiantFrame } {
@@ -219,22 +236,34 @@ function frameWeights(L: GaitLook): { top: GiantFrame; w: number; under: GiantFr
 }
 
 /**
- * one hinged lower leg, in the giant's own frame (x along the way it faces, y down from its floor, world px): turned about its pivot
- * so its sole lands on (tx, ty); leaning no more than LEG_LEAN from how it is painted, the rest taken by its top sliding along the body's
- * underside and a little give along the leg. `lift`: 0 on the floor .. 1 at the top of its lift (its toes turn down)
+ * one hinged lower leg, in the giant's own frame (x along the way it faces, y down from its floor, world px), its sole on (tx, ty):
+ * `lift` 0 on the floor .. 1 at the top of its lift (its toes turn down), `drop` how far its body has sunk (lying down). See LEG_LEAN
  */
-function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_LEGS)[number], k: number, tx: number, ty: number, lift: number) {
-  const px = (g.at[0] - GIANT_BODY.mid) * k, py = (g.at[1] - GIANT_BODY.floor) * k;
-  const vx = (g.foot[0] - g.pivot[0]) * k, vy = (g.foot[1] - g.pivot[1]) * k;
-  const want = Math.atan2(tx - px, ty - py) - Math.atan2(vx, vy);
-  const lean = Math.max(-LEG_LEAN, Math.min(LEG_LEAN, want)) - TOE_DOWN * lift;
-  const c = Math.cos(lean), sn = Math.sin(lean);
-  const sY = Math.max(LEG_STRETCH.lo, Math.min(LEG_STRETCH.hi, (ty - py + vx * sn) / (vy * c)));
-  // (where its pivot goes so the sole is on its place: along the underside, and up into the body for a lifted foot)
-  const ox = tx - (vx * c + vy * sY * sn), oy = ty - (-vx * sn + vy * sY * c);
+function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_LEGS)[number], k: number, tx: number, ty: number, lift: number, drop: number) {
+  const vx = (g.foot[0] - g.pivot[0]) * k, vy = (g.foot[1] - g.pivot[1]) * k, home = (g.at[0] - GIANT_BODY.mid) * k;
+  const lo = (GIANT_COVER.x0 - GIANT_BODY.mid) * k, hi = (GIANT_COVER.x1 - GIANT_BODY.mid) * k;
+  // (its join's height at x: its painted one, or tucked up under the body's underside there, a few px into the fur)
+  const joinY = (x: number) => (Math.min(g.at[1], underAt(GIANT_BODY.mid + x / k) + g.pivot[1] - 4) - GIANT_BODY.floor) * k + drop;
+  // (its join follows its sole along the underside for LEG_FOLLOW of the way, as far as the body covers it; the leg leans the rest)
+  let jx = Math.max(lo, Math.min(hi, home + LEG_FOLLOW * (tx - (home + vx))));
+  let jy = joinY(jx), sY = 1, a = 0;
+  for (let n = 0; n < 3; n++) {
+    // (the leg turned and given along itself so its sole is exactly on (tx, ty) from its join: |(vx, vy sY)| is the join to the sole)
+    const X = tx - jx, Y = ty - jy, want = Math.sqrt(Math.max(0, (X * X + Y * Y - vx * vx) / (vy * vy)));
+    sY = Math.max(LEG_STRETCH.lo, Math.min(LEG_STRETCH.hi, want));
+    a = Math.atan2(X, Y) - Math.atan2(vx, vy * sY);
+    if (want <= LEG_STRETCH.hi) break;
+    // (too far to reach: its join comes on toward its sole, under the body as long as it can)
+    jx = Math.max(lo, Math.min(hi, jx + 0.5 * (X - Math.sign(X) * Math.sqrt(Math.max(0, (vx * vx + (vy * LEG_STRETCH.hi) ** 2) - Y * Y)))));
+    jy = joinY(jx);
+  }
+  a -= TOE_DOWN * lift;
+  const c = Math.cos(a), sn = Math.sin(a);
+  // (squeezed as far as it goes, a foot in the air rides up into the body: its join goes up with it)
+  const oy = Math.min(jy, ty - (-vx * sn + vy * sY * c));
   ctx.save();
-  ctx.translate(ox, Math.max(py - 0.6 * vy, oy));
-  ctx.rotate(-lean);
+  ctx.translate(tx - (vx * c + vy * sY * sn), oy);
+  ctx.rotate(-a);
   ctx.scale(k, k * sY);
   ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
   ctx.restore();
@@ -250,7 +279,7 @@ function drawLeg(ctx: CanvasRenderingContext2D, pic: GiantPic, g: (typeof GIANT_
 export const NOSE_PAINT = { hold: 0, sniff: 76, lean: 130 } as const;
 function noseLean(r: GaitRun, L: GaitLook, F: { top: GiantFrame; w: number; under: GiantFrame }, k: number): number {
   if (!r.def.closing?.nose || L.nose <= 0) return 0;
-  const to = r.def.dir * (markOf(r.def, r.s) - (L.shoulder + L.hip) / 2);
+  const to = r.def.dir * (markOf(r.def, r.s) - (L.shoulder + L.hip) / 2) - GIANT_DRAW.on * r.tall;
   // (each frame drawn puts its own nose at its place: the two in a cross-fade weighed as they show)
   const lean = (f: GiantFrame) => to + (f === 'sniff' ? -NOSE_PAINT.sniff : NOSE_PAINT.hold) - (GIANT_BODY.frames[f].nose[0] - GIANT_BODY.mid) * k;
   const want = lean(F.top) * F.w + lean(F.under) * (1 - F.w);
@@ -260,8 +289,8 @@ function noseLean(r: GaitRun, L: GaitLook, F: { top: GiantFrame; w: number; unde
 /** where its painted nose tip is this frame (world px: `y` up from its floor), read the way drawGait places its body: the tests and
  *  the stills measure the painted truth here */
 export function paintedNose(r: GaitRun, t: number, heroX: number): { x: number; up: number; frame: GiantFrame } {
-  const L = gaitLook(r, t, heroX), k = r.tall / GIANT_TALL_PX, F = frameWeights(L), d = r.def.dir;
-  const ax = (L.shoulder + L.hip) / 2 + d * noseLean(r, L, F, k);
+  const L = gaitLook(r, t, heroX), k = giantScale(r.def.stride, r.tall, r.hind), F = frameWeights(L), d = r.def.dir;
+  const ax = (L.shoulder + L.hip) / 2 + d * (GIANT_DRAW.on * r.tall + noseLean(r, L, F, k));
   const f = F.w >= 0.5 ? F.top : F.under, n = GIANT_BODY.frames[f].nose;
   return { x: ax + d * (n[0] - GIANT_BODY.mid) * k, up: (GIANT_BODY.floor - n[1]) * k, frame: f };
 }
@@ -272,25 +301,23 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   if (layer !== 'world' && layer !== 'front') return;
   const L = gaitLook(r, t, heroX);
   const tall = r.tall, y = r.def.y, d = r.def.dir;
-  const k = tall / GIANT_TALL_PX;
+  const k = giantScale(r.def.stride, tall, r.hind);
   const F = frameWeights(L);
   // (its body's middle rides midway between its shoulders and its hips; drawn in its own frame: facing the way it walks, its floor at 0.
   //  NOSE TO NOSE: over its mark it leans its body on, or back, so its painted nose is where noseAt says)
-  const ax = (L.shoulder + L.hip) / 2 + d * noseLean(r, L, F, k);
+  const ax = (L.shoulder + L.hip) / 2 + d * (GIANT_DRAW.on * tall + noseLean(r, L, F, k));
   const base = ctx.globalAlpha;
   // (lying down: the standing giant sinks and gives way to the lying picture; getting up the other way)
   const lie = smooth(Math.max(0, Math.min(1, (L.down - 0.25) / 0.6)));
   const sink = L.down * 0.55 * (GIANT_BODY.floor - GIANT_LEGS[0].at[1]) * k;
   ctx.save();
   ctx.transform(d, 0, 0, 1, ax, y);
-  const legAt = (i: number) => { const g = GIANT_LEGS[i], pic = giantPic(g.url); if (pic) drawLeg(ctx, pic, g, k, d * (L.feet[i] - ax), -L.lift[i], Math.min(1, L.lift[i] / (S.lift * tall))); };
+  const legAt = (i: number) => { const g = GIANT_LEGS[i], pic = giantPic(g.url); if (pic) drawLeg(ctx, pic, g, k, d * (L.feet[i] - ax), -L.lift[i], Math.min(1, L.lift[i] / (S.lift * tall)), sink); };
   if (layer === 'front') {
     if (lie < 1) {
       ctx.globalAlpha = base * (1 - lie);
-      ctx.translate(0, sink);
       legAt(0);
       legAt(3);
-      ctx.translate(0, -sink);
     }
     ctx.restore();
     drawDust(ctx, L, tall, y, d);
@@ -298,16 +325,14 @@ export function drawGait(ctx: CanvasRenderingContext2D, layer: PieceLayer, r: Ga
   }
   if (lie < 1) {
     ctx.globalAlpha = base * (1 - lie);
-    ctx.translate(0, sink);
     legAt(1);
     // (the sniff frame paints its far front leg in the body: that piece fades as it comes)
     const ff = F.top === 'sniff' ? 1 - F.w : F.under === 'sniff' ? 0 : 1;
     if (ff > 0) { ctx.globalAlpha = base * (1 - lie) * ff; legAt(2); ctx.globalAlpha = base * (1 - lie); }
-    const B = GIANT_BODY, bx = -B.mid * k, by = -B.floor * k;
+    const B = GIANT_BODY, bx = -B.mid * k, by = sink - B.floor * k;
     if (F.w < 1) { const u = giantPic(B.frames[F.under].url); if (u) ctx.drawImage(u, bx, by, B.w * k, B.h * k); }
     const p = giantPic(B.frames[F.top].url);
     if (p) { ctx.globalAlpha = base * (1 - lie) * F.w; ctx.drawImage(p, bx, by, B.w * k, B.h * k); }
-    ctx.translate(0, -sink);
   }
   if (lie > 0) {
     const pic = giantPic(GIANT_LIE.url);

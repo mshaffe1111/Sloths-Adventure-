@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp's dust and a spared miss's rumble lines (code-drawn touches); every planted sole stands on its print
+not ok 1 - RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp's dust and a spared miss's rumble lines (code-drawn touches); every planted sole stands on its print
+  ---
+  duration_ms: 3.712618
+  type: 'test'
+  location: '/tmp/claude-0/s/227942876572/scratchpad/base/src/game/gaitDraw.red.test.ts:200:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    dir 1 frame 0 (walk): the body's layer painted 14 paths
+    
+    14 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 14
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/227942876572/scratchpad/base/src/game/gaitDraw.red.test.ts:212:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall's painted face stands exactly on the face he walks up to, its top under the roof, its foot on the floor; the broken heap at its scale on the floor
+not ok 2 - RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall's painted face stands exactly on the face he walks up to, its top under the roof, its foot on the floor; the broken heap at its scale on the floor
+  ---
+  duration_ms: 1.140426
+  type: 'test'
+  location: '/tmp/claude-0/s/227942876572/scratchpad/base/src/game/gaitDraw.red.test.ts:237:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a print, held false
+    + actual - expected
+    
+      [
+    +   [],
+    +   true
+    -   [
+    -     'file:///tmp/claude-0/s/227942876572/scratchpad/base/src/assets/w3-33/print.webp'
+    -   ],
+    -   false
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'file:///tmp/claude-0/s/227942876572/scratchpad/base/src/assets/w3-33/print.webp'
+    1: false
+  actual:
+    0:
+    1: true
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/227942876572/scratchpad/base/src/game/gaitDraw.red.test.ts:242:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 391.861165
