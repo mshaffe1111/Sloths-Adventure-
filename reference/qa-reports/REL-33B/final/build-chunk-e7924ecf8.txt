@@ -1,0 +1,53 @@
+Tue Dec  8 13:59:31 EST 2026
+head e7924ecf825727b36fb18b67dbad934bdcc05824
+dist/assets/cast-BsYByBFu.js                                            1,801.48 kB │ gzip: 104.22 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 4.85s
+
+PWA v2.0.0
+mode      generateSW
+precache  1172 entries (185002.05 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+vite EXIT 0
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,801,484 B    2,192,820 spare  assets/cast-BsYByBFu.js
+  ok       965,657 B    3,028,647 spare  assets/stagekit-C9ns6Nes.js
+  ok       895,208 B    3,099,096 spare  assets/oldgen-ToFjcwa7.js
+  ok       802,847 B    3,191,457 spare  assets/index-DnqCbmGK.js
+  ok       356,994 B    3,637,310 spare  assets/sheets-DHfKkfqn.js
+  ok       296,482 B    3,697,822 spare  assets/world-1-parts-BHhtSQzY.js
+  ok       289,990 B    3,704,314 spare  assets/story-ChkO_GOp.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+chunkcheck EXIT 0
+largest dist files:
+2814618 dist/assets/queen-anim-D6TNLlNe.webp
+2112730 dist/assets/prowler-anim-CVcK7K1q.webp
+2053904 dist/assets/soldier-anim-zbPfBJG8.webp
+1966454 dist/assets/croc-anim--xqG0bOK.webp
+1801484 dist/assets/cast-BsYByBFu.js
+w3-33 in dist:
+-rw-r--r-- 1 root root   97044 Dec  8 18:59 chairs-ring-DS70cxWn.webp
+-rw-r--r-- 1 root root  101750 Dec  8 18:59 chute-wall-glyph-BplXcVEN.webp
+-rw-r--r-- 1 root root  184930 Dec  8 18:59 chute-wall-roots-Dp6pUmsj.webp
+-rw-r--r-- 1 root root    4752 Dec  8 18:59 giant-leg-frontFar-adTRikG1.webp
+-rw-r--r-- 1 root root    4460 Dec  8 18:59 giant-leg-frontNear-BD-J7kQv.webp
+-rw-r--r-- 1 root root    4800 Dec  8 18:59 giant-leg-hindFar-D1m78acZ.webp
+-rw-r--r-- 1 root root   43708 Dec  8 18:59 giant-lie-swE9BcEt.webp
+-rw-r--r-- 1 root root   51994 Dec  8 18:59 giant-sniff-BSVg5YJf.webp
+-rw-r--r-- 1 root root   48596 Dec  8 18:59 giant-turn-BHMpbpuQ.webp
+-rw-r--r-- 1 root root   49026 Dec  8 18:59 giant-up-DydWjGkF.webp
+-rw-r--r-- 1 root root   47518 Dec  8 18:59 giant-walk-BPwtXWau.webp
+-rw-r--r-- 1 root root   12014 Dec  8 18:59 print-C3mINTTX.webp
+-rw-r--r-- 1 root root   46894 Dec  8 18:59 ring-BGFEaBAE.webp
+-rw-r--r-- 1 root root   15976 Dec  8 18:59 w1-bootprint-CpLfXPKn.webp
+-rw-r--r-- 1 root root   53968 Dec  8 18:59 wall-broken-Xbnnq8L_.webp
+-rw-r--r-- 1 root root   35360 Dec  8 18:59 wall-whole-D2tRfCkm.webp
+Tue Dec  8 13:59:40 EST 2026

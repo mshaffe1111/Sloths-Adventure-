@@ -1,0 +1,1 @@
+REL-33B: funcheck on e7924ecf8 vs main 2c2a49d65 (REL-33/final/funcheck-main-2c2a49d65.txt): every line identical but the dates, the head line and the seconds (diff of the rest: empty). FAIL (22 worse or new, 0 to lower or delete; 77 known, 1067 stage-layout flags), inherited (VAR-19); this release moves no World 1 build (lock: 3-3 only).

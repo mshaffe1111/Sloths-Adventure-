@@ -1,0 +1,218 @@
+run 48135360811: Candidate (the full set on a release branch; never publishes); head_sha e7924ecf825727b36fb18b67dbad934bdcc05824; event push; status completed; conclusion success
+Jobs: name, result, minutes
+  gates / drawcheck: success, 17.8 min
+  gates / gates: success, 19.6 min
+  gates / paintcheck (0): success, 9.1 min
+  gates / paintcheck (1): success, 10.4 min
+  gates / paintcheck (2): success, 11.7 min
+  gates / rolled (1): success, 5.7 min
+  gates / rolled (2): success, 8.7 min
+  gates / rolled (3): success, 6.7 min
+  gates / rolled (4): success, 5.5 min
+  gates / rolled (5): success, 5.0 min
+  gates / rolled (6): success, 2.6 min
+  gates / rolled (7): success, 4.8 min
+  gates / rolled (8): success, 9.2 min
+  gates / rolled (9): success, 3.8 min
+  gates / rolledplan: success, 1.2 min
+  gates / seedlists (1): success, 15.4 min
+  gates / seedlists (2): success, 26.1 min
+  gates / seedlists (3): success, 21.7 min
+  gates / seedlists (4): success, 26.5 min
+  gates / seedlists (5): success, 23.4 min
+  gates / seedlists (6): success, 12.2 min
+  gates / seedlists (7): success, 11.9 min
+  gates / seedplan: success, 3.9 min
+  test (1): success, 28.5 min
+  test (2): success, 30.2 min
+  test (3): success, 43.5 min
+  test (4): success, 9.8 min
+  test (5): success, 32.6 min
+  test (6): success, 19.2 min
+Test shards (deploy.yml's suite in 6): their counts lines
+  gates / drawcheck:
+    $ node tools/perf/drawcheck.mjs
+      draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways
+      PASS (954 s; raw results in /tmp/drawcheck-UUnBdE)
+  gates / gates:
+    $ npx tsc --noEmit
+    $ node tools/perf/artcheck.mjs
+      art check: 1027 images in src/assets
+      PASS
+    $ npx vite build
+    $ node tools/perf/chunkcheck.mjs
+      chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+      chunkcheck: PASS
+    $ node tools/perf/knowncheck.mjs
+      PASS
+    $ npx tsx tools/engine/generalitycheck.ts
+      generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known
+      PASS
+    $ npx tsx tools/difficulty/coveragecheck.ts
+      coveragecheck: PASS
+    $ node tools/roadmapcheck.mjs
+      roadmap: 507 open, 62 done
+      PASS
+    $ node tools/timecheck.mjs
+      PASS
+    $ node tools/perf/clipcheck.mjs | tee clipcheck.log
+      clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+      PASS (83 known) (770 s; contact sheet and breaches.json in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/clipcheck-out)
+    $ node tools/perf/kbdcheck.mjs | tee kbdcheck.log
+      PASS (135 s; stills in reference/qa/tester-page-1106/keyboard/)
+  gates / paintcheck (0):
+    $ npx tsx tools/engine/paintcheck.ts --part 0/3
+      paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 0/3
+      paintcheck: 2218 builds of 34 stages (part 0/3) (listed stages on every listed seed, the rest on layouts 1-16), both settings
+      paintcheck: PASS, no new painted style falls through to code terrain (169 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+  gates / paintcheck (1):
+    $ npx tsx tools/engine/paintcheck.ts --part 1/3
+      paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 1/3
+      paintcheck: 2196 builds of 34 stages (part 1/3) (listed stages on every listed seed, the rest on layouts 1-16), both settings
+      paintcheck: PASS, no new painted style falls through to code terrain (102 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+  gates / paintcheck (2):
+    $ npx tsx tools/engine/paintcheck.ts --part 2/3
+      paintcheck: stages per part 0/3: 34, 1/3: 34, 2/3: 34; this run part 2/3
+      paintcheck: 2096 builds of 34 stages (part 2/3) (listed stages on every listed seed, the rest on layouts 1-16), both settings
+      paintcheck: PASS, no new painted style falls through to code terrain (102 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+  gates / rolled (1):
+    == 1 test file(s): npx tsx --test tools/engine/registrycheck.test.ts
+    # tests 15
+    # pass 15
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 1 test file(s): PASS, 5.0 min
+  gates / rolled (2):
+    == 6 test file(s): npx tsx --test tools/difficulty/lianaChannel.test.ts tools/difficulty/lineChannel.test.ts tools/engine/storyTipScan.test.ts tools/inspect/padRide.test.ts tools/inspect/posted.test.t
+    # tests 49
+    # pass 49
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 6 test file(s): PASS, 1.8 min
+    # tests 5
+    # pass 5
+    # fail 0
+    # skipped 0
+    # todo 0
+    == tools/engine/libstage.test.ts 1/3: PASS, 5.6 min
+  gates / rolled (3):
+    == 6 test file(s): npx tsx --test tools/difficulty/cageChannel.test.ts tools/difficulty/rideChannel.test.ts tools/engine/teachFirstScan.test.ts tools/inspect/castBots.test.ts tools/inspect/routeFalls.
+    # tests 60
+    # pass 60
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 6 test file(s): PASS, 0.3 min
+    # tests 5
+    # pass 5
+    # fail 0
+    # skipped 0
+    # todo 0
+    == tools/engine/libstage.test.ts 2/3: PASS, 5.1 min
+    == tipwalk: PASS, 0.4 min
+  gates / rolled (4):
+    == 6 test file(s): npx tsx --test tools/difficulty/score.test.ts tools/difficulty/snapChannel.test.ts tools/engine/yield.test.ts tools/inspect/cageBot.test.ts tools/inspect/snapperBonk.test.ts tools/r
+    # tests 45
+    # pass 45
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 6 test file(s): PASS, 0.5 min
+    # tests 5
+    # pass 5
+    # fail 0
+    # skipped 0
+    # todo 0
+    == tools/engine/libstage.test.ts 3/3: PASS, 3.5 min
+    == storyTipScan: PASS, 0.2 min
+  gates / rolled (5):
+    == 10 test file(s): npx tsx --test tools/difficulty/wheelChannel.test.ts tools/engine/finishProbe.test.ts tools/engine/library.test.ts tools/engine/seedlist.test.ts tools/inspect/clip.test.ts tools/in
+    # tests 122
+    # pass 122
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 10 test file(s): PASS, 4.2 min
+  gates / rolled (6):
+    == 8 test file(s): npx tsx --test tools/difficulty/coveragecheck.test.ts tools/engine/library13.test.ts tools/inspect/chaseBots.test.ts tools/inspect/clockRide.test.ts tools/inspect/gaitBare.test.ts t
+    # tests 64
+    # pass 63
+    # fail 0
+    # skipped 0
+    # todo 1
+    == 8 test file(s): PASS, 1.8 min
+  gates / rolled (7):
+    == 7 test file(s): npx tsx --test tools/engine/paintFall.test.ts tools/engine/tipwalk.test.ts tools/inspect/pacerRespawn.test.ts tools/inspect/riverRide.test.ts tools/inspect/travelBots.test.ts tools/
+    # tests 75
+    # pass 75
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 7 test file(s): PASS, 1.6 min
+    == registrycheck: PASS, 2.4 min
+  gates / rolled (8):
+    == 8 test file(s): npx tsx --test tools/engine/rolledplan.test.ts tools/engine/sideWall.test.ts tools/inspect/boaBots.test.ts tools/inspect/pitClimb.test.ts tools/inspect/tierBots.test.ts tools/inspec
+    # tests 54
+    # pass 54
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 8 test file(s): PASS, 4.0 min
+    == teachFirstScan: PASS, 3.3 min
+  gates / rolled (9):
+    == 8 test file(s): npx tsx --test tools/difficulty/darkChannel.test.ts tools/engine/paintcheck.test.ts tools/inspect/gaitBots.test.ts tools/inspect/letGoBeat.test.ts tools/inspect/lineBot.test.ts tool
+    # tests 61
+    # pass 61
+    # fail 0
+    # skipped 0
+    # todo 0
+    == 8 test file(s): PASS, 2.2 min
+    == buildcheck: PASS, 0.5 min
+  test (1):
+    not ok 800 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below
+    # tests 855
+    # pass 854
+    # fail 0
+    # skipped 0
+    # todo 1
+  test (2):
+    # tests 896
+    # pass 895
+    # fail 0
+    # skipped 0
+    # todo 1
+  test (3):
+    not ok 396 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+    # tests 805
+    # pass 804
+    # fail 0
+    # skipped 0
+    # todo 1
+  test (4):
+    # tests 816
+    # pass 816
+    # fail 0
+    # skipped 0
+    # todo 0
+  test (5):
+    # tests 881
+    # pass 881
+    # fail 0
+    # skipped 0
+    # todo 0
+  test (6):
+    # tests 716
+    # pass 716
+    # fail 0
+    # skipped 0
+    # todo 0
+gates / seedlists (1): success, job 15.4 min of 50 (31%); lists: 1-8 0.6, 3-1 1/4 13.6
+gates / seedlists (2): success, job 26.1 min of 50 (52%); lists: 2-7 0.6, 3-1 2/4 24.1
+gates / seedlists (3): success, job 21.7 min of 50 (43%); lists: 2-2 0.4, 2-3 0.3, 3-1 3/4 19.5
+gates / seedlists (4): success, job 26.5 min of 50 (53%); lists: 2-5 0.4, 3-1 4/4 24.6
+gates / seedlists (5): success, job 23.4 min of 50 (47%); lists: 1-3 0.7, 1-4 3.0, 1-6 17.6, 2-6 0.7
+gates / seedlists (6): success, job 12.2 min of 50 (24%); lists: 1-1 2.6, 1-2 0.7, 2-4 6.9, 2-9 0.7
+gates / seedlists (7): success, job 11.9 min of 50 (24%); lists: 1-5 1.5, 1-7 3.0, 1-9 2.1, 2-1 3.9
+jobs within 20% of the 50-min limit: none
