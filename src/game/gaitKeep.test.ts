@@ -291,12 +291,14 @@ test('A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR H
  * stood with it, 338 s). On the piece with a host the test holds: one that walks his way with a half-step in its script; as the half-step
  * begins he stands at the heel of the foot due. RED on the base (e7924ecf8): its clock stood still and the stop never came.
  */
-const HALF: GaitSet = { ...SET, beats: [{ steps: 4, stop: 2 }, { steps: 1, stop: 1.8, half: true }] };
+const HALF: GaitSet = { ...SET, beats: [{ steps: 3, stop: 2 }, { steps: 1, stop: 1.8, half: true }] };
 function halfStep(at: 'heel' | 'far' | 'set under') {
   const def: GaitDef = { ...DEF, normal: HALF, easy: { ...HALF, stepS: 0.9 } };
   const { piece, player, step, run } = rig(def, 450, { x: 0, w: 4000 });
-  // (he walks up behind it and stands, far back, until its half-step's walk is about to begin)
-  for (let f = 0; f < 30 * 30 && !(run.s.phase === 'stop' && run.s.beat % 2 === 0 && run.s.t >= run.s.stopLen - 2 * DT); f++) step();
+  // (he stands far back until its half-step's walk is about to begin on its hindmost foot, as on 3-3: the foot he follows a pace behind)
+  const due = () => run.feet[run.s.foot % 4] === rearmost(run);
+  for (let f = 0; f < 30 * 60 && !(run.s.phase === 'stop' && run.s.beat % 2 === 0 && run.s.t >= run.s.stopLen - 2 * DT && due()); f++) step();
+  assert.ok(run.s.phase === 'stop' && due(), 'its half-step is about to begin on its hindmost foot');
   const i = run.s.foot % 4, print = run.feet[i];
   player.x = at === 'heel' ? print - def.dir * 10 : rearmost(run) - def.dir * 400;
   const feet0 = run.s.feet, beat0 = run.s.beat;

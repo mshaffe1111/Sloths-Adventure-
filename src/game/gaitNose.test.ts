@@ -287,7 +287,7 @@ test('the hold, step by step (the script alone): coming to the mark he is not he
   //  good: his stillness counts as the hold (ENG-33U; ENG-33R had it wait there for ever). A move there takes nothing and starts it again)
   run(set.hold! - 1, false, NOSE.mark - def.stride);
   assert.deepEqual([s.phase, s.misses, G.hushOf(def, set, s, undefined, NOSE.mark - def.stride), G.noseHears(def, set, s) && G.atNose(def, s, { x: NOSE.mark - def.stride, y: def.y, grounded: true })], ['stand', 2, 0, false]);
-  assert.ok(Math.abs(s.held - (set.hold! - 1)) < 0.05, `behind its nose, still, the hold counts (${s.held.toFixed(2)} s)`);
+  assert.ok(s.held >= set.hold! - 1 - 0.05 && s.held < set.hold!, `behind its nose, still, the hold counts (${s.held.toFixed(2)} s, the ${(set.hold! - 1).toFixed(0)} s he stood there and what he held as it stood again)`);
   run(0.1, true, NOSE.mark - def.stride);
   assert.deepEqual([s.phase, s.held, s.misses], ['stand', 0, 2], 'a move behind its nose is no miss and starts the hold again');
   // (a stride AHEAD of its nose: it comes on over him again, its head up, and stands with him under its nose)
