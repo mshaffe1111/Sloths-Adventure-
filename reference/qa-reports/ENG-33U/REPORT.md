@@ -1,8 +1,10 @@
 # ENG-33U: a giant never waits for ever (REPORT, t-eng-33u)
 
-**NEXT STEP (the lead):** TODO_NEXT
+**NEXT STEP (the lead):** merge t-eng-33u's engine head **2d61079d6** into release-0.10.7 (the commits after it are this report only),
+then the release's full set of checks once on the merged head. Everything this job's bar asks is CHECKED below; nothing is open but
+what "Found, not mine" names.
 
-Base e7924ecf8 (release-0.10.7, freeze 5). Engine head **TODO_HEAD**. Start 2:29 PM ET, TODO_END. Every claim below is CHECKED (by me,
+Base e7924ecf8 (release-0.10.7, freeze 5). Engine head **2d61079d6**. Start 2:29 PM ET, TODO_END. Every claim below is CHECKED (by me,
 how) or NOT RUN. Logs: `/tmp/claude-0/s/198860133937/scratchpad/` (container; copies of the counts lines are here).
 
 ## The cause (CHECKED: a headless port of play33b.mjs lines 54-100, the giant's state dumped frame by frame, Normal sideways seed 8)
@@ -131,6 +133,8 @@ the drawer's fix and its own before/after stills are in the section above.
   followed it out as play33b does.
 
 ## Nothing else moved
+- `node tools/perf/drawcheck.mjs`, alone, on 2d61079d6: `played 48 of 48 asked (scenario x orientation)` `PASS (1073 s)`, 3-3 upright
+  and sideways among them (`logs/drawcheck-final.txt` in the scratchpad).
 TODO_LOCK
 
 ## Tests rewritten to the new truth (never loosened)
