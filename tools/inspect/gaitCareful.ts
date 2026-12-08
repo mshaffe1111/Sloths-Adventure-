@@ -102,7 +102,7 @@ export class StillWatch {
       this.close(t);
       this.sig = sig;
       this.since = t;
-      this.at = { x: Math.round(x), phases: near.map((r) => `gait ${r.def.id} ${r.s.phase}${r.s.stay ? ' (a foot kept for him)' : ''}`).join(', ') || 'no giant near' };
+      this.at = { x: Math.round(x), phases: near.map((r) => `gait ${r.def.id} ${r.s.phase}${r.s.still ? ' (a still step)' : ''}${r.s.kept ? ' (standing for him)' : ''}`).join(', ') || 'no giant near' };
     }
   }
   close(t: number): void {

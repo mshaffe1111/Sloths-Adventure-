@@ -152,8 +152,9 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   if (L.at === t) return L;
   const { def, set, s, tall } = r;
   const d = def.dir, lead = gaitX(def, s);
-  // (standing for him, gait.ts KEEP_IN, all four feet are down: `t` counts the s it has stood)
-  const walks = (s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept;
+  // (standing for him, gait.ts KEEP_IN, all four feet are down: `t` counts the s it has stood. A still step too, gait.ts
+  //  GaitState.still: a foot that would come down on its own print by him does not lift)
+  const walks = (s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept && !s.still;
   const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
   const stride = strideNow(def, set, s);

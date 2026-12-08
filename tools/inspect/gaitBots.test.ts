@@ -89,7 +89,7 @@ test(`over the seeds (the toy row, seeds 1-${SEEDS}, every bot): NO FOOT comes d
   assert.deepEqual(bad, [], `${bad.length} of ${BOTS.length * SEEDS} runs`);
 });
 
-test(`standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (gait.ts GaitState.stay; gaitKeep.test.ts, red on the base), so with the skill removed none does, on Normal over seeds 1-${SEEDS}`, () => {
+test(`standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (ENG-33U: it does not lift where he could come under it, gait.ts GaitState.still; gaitKeep.test.ts), so with the skill removed none does, on Normal over seeds 1-${SEEDS}`, () => {
   let feet = 0, runs = 0;
   for (let seed = 1; seed <= SEEDS; seed++) {
     const { under } = play({ ...FT_CHILD, noPrintGap: true }, false, seed);

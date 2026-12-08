@@ -33,6 +33,7 @@ import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawFootShadow, drawGait, drawHush, drawMark, drawPrint, drawWall, FEET, footOffset, footStart, gaitSpan, hindOf, newLook, noseHead, type GaitLook } from '../gaitDraw.ts';
 import { sound } from '../audio.ts';
+import { PHYS } from '../physics.ts';
 
 /** how hard each thing shakes the view (0..1 of the camera's trauma) */
 const SHAKE = { step: 0.06, spared: 0.18, stamp: 0.5, wall: 0.7 } as const;
@@ -225,8 +226,8 @@ export class GaitPiece implements StagePiece {
   }
   /** the foot `r` has in the air now, or null when all four are down (one record, written in place: read it before the next ask) */
   landing(r: GaitRun): GaitLanding | null {
-    // (a foot kept where it is for him, gait.ts GaitState.stay: none is coming down)
-    if (!walking(r.s) || r.s.stay) return null;
+    // (a still step, gait.ts GaitState.still: no foot is in the air, walking() says)
+    if (!walking(r.s)) return null;
     const i = r.s.foot % FEET.length, L = this.landed, stride = strideNow(r.def, r.set, r.s);
     // (a foot taking no stride, a half-step's or one marking time, comes down on its own print)
     L.x = stride > 0 ? gaitX(r.def, r.s) + r.def.dir * stride + footOffset(r.def, i, r.hind) : r.feet[i];
@@ -284,10 +285,13 @@ export class GaitPiece implements StagePiece {
       // (NOSE TO NOSE, it keeps to its follower, gait.ts NOSE_KEEP: its script is told how far behind its hindmost foot he will be
       //  once the step it is about to take is down)
       if (r.def.closing?.nose) r.link.behind = (rearNext(r) - h.x) * r.def.dir;
-      // (A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, gait.ts GaitLink.under: is he within its reach of the print of the foot
-      //  due, where that foot comes down on its own print)
-      r.link.under = r.s.phase === 'walk' && walking(r.s) && strideNow(r.def, r.set, r.s) === 0 && Math.abs(host.player.y - r.def.y) <= 40
-        && Math.abs(host.player.x - r.feet[r.s.foot % FEET.length]) <= FOOT_HALF * r.tall + HERO_CORE + 2;
+      // (A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM, AND NEVER WAITS FOR HIM, gait.ts GaitLink.under and .nearing, of the foot
+      //  that is next to lift or is in the air (gait.ts reads them only where that foot comes down on its own print): is he within its
+      //  reach of that foot's print, on its floor; and is he, or could he be at his top speed (PHYS.maxRun, on the ground and in the air
+      //  alike), within its reach of it before a step's time is out (and two frames' slack), at any height)
+      const reach = FOOT_HALF * r.tall + HERO_CORE + 2, off = Math.abs(host.player.x - r.feet[r.s.foot % FEET.length]);
+      r.link.under = off <= reach && Math.abs(host.player.y - r.def.y) <= 40;
+      r.link.nearing = off <= reach + PHYS.maxRun * (r.set.stepS + 2 * dt);
       stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out, r.link);
       for (const ev of this.out) {
         switch (ev.kind) {
