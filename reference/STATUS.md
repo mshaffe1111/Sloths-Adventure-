@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:48 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 12:49 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -31,7 +31,7 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (12:48 AM): ENG-33R finishing (drawcheck, then its last report push)
+## Lanes (12:49 AM): none running. ENG-33R ACCEPTED and archived 12:49 AM ($41.46, 10:36 PM-12:48 AM)
 - THE GIANT'S PAINTING (the LEAD, this session, Matt 11:09 PM). ART-33P archived 11:09 PM, $0. Sandbox 6b178361d4e4160c76202571
   11:11 PM-12:05 AM, ~$2.48 (HF-SPEND). CHECKED by the lead, every take looked at: the edit model from the paste-up start kept its
   geometric discs and stick legs (rejected); text to image with the style model gave real painted giant sloths (tusks and a little
@@ -61,11 +61,16 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
   through, upright and sideways, Normal and Easy. REPORTED: sayspage 3-3 PASS (4 runs), firsttimer importers 190/190 + 249/0,
   lock 101/102 (3-3 gaits only). Named for later, not this lane: at the wall-break frame its near front leg covers Pokey (the
   painted giant's cut must keep him readable); Dot's wall card stays up through the hold; a bare CHILD takes 280-480 s on 3-3.
-- Archived today: ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
+  DONE 12:48 AM: t-eng-33r at a9eba451b (after 13624acbb only the report and logs; checked by diff). REPORTED: drawcheck alone
+  PASS 48/48 (3-3 both views). ACCEPTED 12:49 AM; archived; $41.46. Merge into release-0.10.7 = RE-FREEZE 5, with the art.
+- Archived 12-07/08: ENG-33R $41.46, ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
 
 ## Next, in order
-1. ART-33P: look at the giant sheet; show Matt; the word to cut. ENG-33R: checkpoint 1 at 12:30 AM (stills of the wall, before/after).
-2. A small engine job: the painted giant, prints, ring and wall into gaitDraw.ts from ART-33P's cut (after both land).
+1. MORNING (not before 7 AM; Matt called it a night): Matt's word on the giant pick (C unless he says). One sandbox: C's dark
+   relight (edit model, 2 seeds), the prints, the ring, the wall whole and broken; then the cut (legs apart for the walk, pivots,
+   clean the shadow under the feet). Cap $9 for the giant job, ~$6.5 left. Log HF-SPEND.
+2. A small engine job on t-eng-33r's head: the painted giant, prints, ring and wall into gaitDraw.ts from the cut; Pokey readable
+   under its near front leg at the wall break (stills prove it).
 3. RE-FREEZE 5 of release-0.10.7 (ENG-33R + the art job); the full run; the lead plays bare33 (all 4 shapes) + learn33 + by the rule;
    Matt's link rebuilt; Matt plays; "push"; PR (PR-BODY-final4.md is OUTDATED: rewrite for the ending fix and the painted art).
 4. Matt still to give: Skip tips hiding a level's own story lines.
@@ -75,7 +80,7 @@ Today's logs: `reference/archive/status/2026-12-07-afternoon.md` (to 4:00 PM: EN
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2 built direct as data: ~2.2 h of builder time. 3-1: weeks.
 - Dollars: 0.10.6's release push about $213 for 3-1 + 3-2. 3-3 so far: pieces ~$131 + DIRECT-33S $31.69 + ENG-33Q $25.18 + REL-33
-  $37.11 = ~$225, and it is not done.
+  $37.11 + ENG-33R $41.46 + HF ~$2.48 = ~$269, and it is not done.
 
 ## Lessons (each one changes how we check)
 - A new-player bot knows NOTHING the screen does not show or say: hold right, the sign, jump when blocked. No mark, shadow or prints
