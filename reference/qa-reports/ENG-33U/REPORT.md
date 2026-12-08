@@ -67,11 +67,12 @@ Not changed (the lead's ruling 2:47 PM): KEEP_IN, out of his view.
   - NOT SHOT: the near front leg in the air over him mid-step (the shot's trigger never fired); the drawer test covers that place.
 
 ## The tests (counts lines; the whole files)
-CHECKED (me), on the final head **072743496** in a clean worktree (logs `scratchpad/logs/final3-*.txt`), whole files:
+CHECKED (me), on the final engine **2d61079d6** (worktree at 13ebd260a; nothing after it touches src) in a clean worktree (logs
+`scratchpad/logs/final4-*.txt`), whole files:
 
 | files | counts line |
 |---|---|
-| src/game/gait.test.ts, gaitCamera, gaitDark, gaitDraw, gaitFlight, gaitFollowCam, gaitKeep, gaitNose, gaitRest, gaitRow, gaitTime, giantBoss.test.ts, directLevel33.test.ts | `# tests 217 # pass 217 # fail 0` |
+| src/game/gait.test.ts, gaitCamera, gaitDark, gaitDraw, gaitFlight, gaitFollowCam, gaitKeep, gaitNose, gaitRest, gaitRow, gaitTime, giantBoss.test.ts, directLevel33.test.ts | `# tests 219 # pass 219 # fail 0` |
 | tools/inspect/gaitBots.test.ts + gaitLearn.test.ts | `# tests 15 # pass 15 # fail 0`; careful player 3-3: `64 runs, 64 clean (the guard's bound 7.4 s)`; new player: `224 runs, 224 clean, 0 put-backs in all` |
 | tools/inspect/gaitBare.test.ts | `# tests 5 # pass 5 # fail 0`; `3-3, bare: 320 runs, 320 clean`; toy bare 80/80, toy stoppers 252/252, 3-3 stoppers 40/40 |
 
@@ -81,7 +82,7 @@ RED ON THE BASE (CHECKED, the new tests on e7924ecf8's engine): gaitBots `# test
 its nose, NOSE_KEEP never for good. The landing-on-its-shadow check, planted on fa36d52ec (before the footfall fix):
 `# tests 12 # pass 11 # fail 1` (foot 1: moved 250 after a whole step).
 
-`npx tsc --noEmit -p .`: EXIT 0 (main tree, final head). `npx tsx tools/engine/generalitycheck.ts` on 072743496: `91 engine files
+`npx tsc --noEmit -p .`: EXIT 0 (main tree, 2d61079d6). `npx tsx tools/engine/generalitycheck.ts` on 2d61079d6: `91 engine files
 (309 exempt under the engine folders), 26 literals, 26 known` PASS.
 
 ## The never-stuck guard
