@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 3:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 4:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -32,13 +32,13 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (2:42 PM): ONE.
-- ENG-33U (Opus xhigh, engine) session_01FhBbYKfYi6wezo8QTHdoHZ, from e7924ecf8. Checkpoint 1 ACCEPTED 2:47 PM (cause proven:
-  GaitState.stay held the step clock; a SECOND freeze behind the closing's nose; NOSE_KEEP stood for good). Fix: a STILL step (no
-  foot lifts where he is or could be in reach), a whole step if set down under one, behind its nose his stillness is the hold,
-  NOSE_KEEP capped at the hold. RED on the base 7/64 careful runs; at 3254a3248 REPORTED 64/64, bare 320/320, gait files 217/217.
-  ~3:15 PM ADDED (the lead's look at its stills; the message to it says "3:17 PM": a typed time, wrong): page runs on the final engine; TWO HEADS drawn at once in the walk->up cross-fade
-  (ENG-33T's, on every announce, also on Matt's link now); him hidden by the near hind claws at its heel. Push by 5:00 PM.
+## Lanes (4:18 PM): TWO.
+- REL-33C (Opus xhigh, integration) session_01FhBbYLy2TDnLaRbNgq16Hn, created 4:18 PM. Brief 5d5402056: RE-FREEZE 6 = release-0.10.7
+  a4c7b96f9 + ONE merge of t-eng-33u 9c9594092; the full set; play33b x4 on its built page; PR-BODY. Frozen head ~5:05 PM.
+- ENG-33U DONE 4:18 PM ($36.25 reported), t-eng-33u 9c9594092, engine head 2d61079d6 (after it, report only: CHECKED). REPORTED: gait
+  files 219/219, careful 64/64, new player 224/224, bare 320/320, play33b x4 on its page all clean, drawcheck alone 48/48, lock
+  102/102 unchanged. The lead's own checks on 2d61079d6 running (tsc, gaitKeep/Nose/Draw, the page, play33b + bare33 x4).
+  Draw fixes ACCEPTED 3:41 PM on stills: one head (a cut at half way); a near leg he stands behind goes see-through (LEG_SEE).
 - REL-33B ENDED 2:42 PM, archived (~$4.41 reported): GREEN on freeze 5, every check (CI 48135360811 29/29, 4,969 tests 0 fail, the
   name diff vs freeze 4 accounts for every test; gaitBare 5/5, gaitLearn 3/3, gaitBots 11/11, sayspage 3-3 all PASS, drawcheck alone
   48/48, builds PASS). REPORT on release-0.10.7 a4c7b96f9 marked SUPERSEDED (CHECKED: only reports changed after e7924ecf8). My 2:26
