@@ -298,7 +298,8 @@ function halfStep(at: 'heel' | 'far' | 'set under') {
   // (he stands far back until its half-step's walk is about to begin on its hindmost foot, as on 3-3: the foot he follows a pace behind)
   const due = () => run.feet[run.s.foot % 4] === rearmost(run);
   for (let f = 0; f < 30 * 60 && !(run.s.phase === 'stop' && run.s.beat % 2 === 0 && run.s.t >= run.s.stopLen - 2 * DT && due()); f++) step();
-  assert.ok(run.s.phase === 'stop' && due(), 'its half-step is about to begin on its hindmost foot');
+  const ph0: string = run.s.phase;
+  assert.ok(ph0 === 'stop' && due(), 'its half-step is about to begin on its hindmost foot');
   const i = run.s.foot % 4, print = run.feet[i];
   player.x = at === 'heel' ? print - def.dir * 10 : rearmost(run) - def.dir * 400;
   const feet0 = run.s.feet, beat0 = run.s.beat;
