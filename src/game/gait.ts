@@ -269,6 +269,8 @@ export interface GaitState {
   /** NOSE TO NOSE: s it has been in his view coming to him (its head lifts over the announce as it comes into view: comeUp); in its
    *  walk off before its stamp, how far its head has come up for him gone on ahead of its nose, in s (up and down over the announce) */
   eye?: number;
+  /** NOSE TO NOSE, its walk off: s it has stood for its follower this time (NOSE_KEEP: never longer than the closing's hold) */
+  stood?: number;
   /** A FOOT THAT GAINS NO GROUND NEVER WAITS FOR HIM (stepGait's walk): this step is a STILL step: the foot due would come down on its
    *  own print (a half-step's, or one marking time) and he could be under it before it is down (GaitLink.nearing), so it does not lift:
    *  all four feet stand, and the step passes on its own clock (the script goes on; marking time, the next foot takes the next step) */
@@ -765,7 +767,9 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         s.fresh = false;
         // (and it never stands for him for good: a stand lasts the closing's hold at most, then it takes the step. One who stood still
         //  400 px back, as Dot's rule asks of one that has stopped, waited with it for good, ENG-33U)
-        if ((s.wallAt === undefined || s.step < s.wallAt + c.out) && (link?.behind ?? -Infinity) > NOSE_KEEP && !(s.kept && s.t >= (set.hold ?? 0) - EPS)) { if (!s.kept) { s.kept = true; s.t = 0; } break; }
+        //  (counted in `stood`: its step's clock stays at the step's start while it stands, as the dark reads it)
+        if (!s.kept) s.stood = 0;
+        if ((s.wallAt === undefined || s.step < s.wallAt + c.out) && (link?.behind ?? -Infinity) > NOSE_KEEP && (s.stood ?? 0) < (set.hold ?? 0) - EPS) { s.kept = true; s.stood = (s.stood ?? 0) + dt; s.t = 0; break; }
         if (s.kept) { s.kept = false; s.t = 0; }
       }
       while (s.phase === 'off' && s.t >= set.stepS - EPS) {
@@ -1005,7 +1009,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0 }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)

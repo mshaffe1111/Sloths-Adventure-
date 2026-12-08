@@ -433,11 +433,13 @@ test('IT KEEPS TO ITS FOLLOWER: a nose closing\'s walk off does not out-walk him
 test('IT NEVER STANDS FOR HIM FOR GOOD (ENG-33U): one who stands still where its walk off left him, NOSE_KEEP and more behind its hindmost foot, as Dot\'s rule asks of one that has stopped, is stood for no longer than the closing\'s hold at a time; it walks on, its stamp having broken the wall, and is gone. No foot on him, nothing heard. On the base it stood for him for good', () => {
   for (const setting of ['normal', 'easy'] as const) for (const size of [UPRIGHT, SIDEWAYS]) {
     const name = `${setting} ${size === UPRIGHT ? 'upright' : 'sideways'}, still`;
-    const { seen, r, knocks } = keepTo(setting, size, 'still');
+    const { seen, r, knocks, c } = keepTo(setting, size, 'still');
     const hold = r.set.hold!;
     assert.ok(seen.kept > 0, `${name}: it stood for him (${seen.kept} frames)`);
     assert.ok(seen.keptLongest <= Math.round(hold * 30) + 2, `${name}: its longest stand for him was ${(seen.keptLongest / 30).toFixed(2)} s, no longer than the hold (${hold} s)`);
     assert.deepEqual([r.s.phase, r.s.broke], ['gone', true], `${name}: it walked on and is gone`);
+    // (it walked off, every footfall of its `out`: never gone in the dark while it stood for him)
+    assert.ok(seen.stepsAtGone >= c.steps + c.out && seen.stepsAtGone <= c.steps + c.out + G.darkStrides(r.def), `${name}: gone at its footfall ${seen.stepsAtGone} (its out is ${c.steps + c.out}, the dark ${G.darkStrides(r.def)} more at most)`);
     assert.deepEqual([r.s.misses, r.s.stamps, r.trod, knocks], [0, 0, 0, 0], `${name}: misses, stamps, feet on him, knocks`);
   }
 });
