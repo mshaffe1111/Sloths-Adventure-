@@ -44,10 +44,34 @@ fit inside 2 x 267 px); the closing waits behind its nose at most the hold (6 s 
 Not changed (the lead's ruling 2:47 PM): KEEP_IN, out of his view.
 
 ## The tests (counts lines; the whole files)
-TODO_TESTS
+CHECKED (me), on the final head **072743496** in a clean worktree (logs `scratchpad/logs/final3-*.txt`), whole files:
+
+| files | counts line |
+|---|---|
+| src/game/gait.test.ts, gaitCamera, gaitDark, gaitDraw, gaitFlight, gaitFollowCam, gaitKeep, gaitNose, gaitRest, gaitRow, gaitTime, giantBoss.test.ts, directLevel33.test.ts | `# tests 217 # pass 217 # fail 0` |
+| tools/inspect/gaitBots.test.ts + gaitLearn.test.ts | `# tests 15 # pass 15 # fail 0`; careful player 3-3: `64 runs, 64 clean (the guard's bound 7.4 s)`; new player: `224 runs, 224 clean, 0 put-backs in all` |
+| tools/inspect/gaitBare.test.ts | `# tests 5 # pass 5 # fail 0`; `3-3, bare: 320 runs, 320 clean`; toy bare 80/80, toy stoppers 252/252, 3-3 stoppers 40/40 |
+
+RED ON THE BASE (CHECKED, the new tests on e7924ecf8's engine): gaitBots `# tests 12 # pass 11 # fail 1`, the careful player 7 of 64
+(Normal seeds 8, 9, 13 both views at x 7135-7148, 338 s; Normal sideways seed 3 at x 12500, 356 s). gaitKeep + gaitNose
+`# tests 42 # pass 36 # fail 6`: the marking-time test, the still step at the half-step, the whole step, the hold step by step, behind
+its nose, NOSE_KEEP never for good. The landing-on-its-shadow check, planted on fa36d52ec (before the footfall fix):
+`# tests 12 # pass 11 # fail 1` (foot 1: moved 250 after a whole step).
+
+`npx tsc --noEmit -p .`: EXIT 0 (main tree, final head). `npx tsx tools/engine/generalitycheck.ts` on 072743496: `91 engine files
+(309 exempt under the engine folders), 26 literals, 26 known` PASS.
 
 ## The never-stuck guard
-TODO_GUARD
+`tools/inspect/gaitCareful.ts` `StillWatch` / `stillGuard`, run on every play in gaitBots (all toy rows and the careful player on 3-3) and
+every run of gaitBare. A span fails when, for longer than the bound, his place (to a pixel) and every giant within 700 px of him that is
+on its script (not waiting, resting, asleep or gone) are unchanged: its phase, beat, step, footfalls, foot, `moved`, its four feet's
+places, standing for him, its wall. Clocks (`t`, `held`) are left out on purpose: a giant whose clock runs while nothing of it moves is
+still waiting. Named with the stage, x, time and phases.
+
+**The bound** (`stillBound`, from the stage's own gait numbers, both settings): the longest single phase in which nothing of it moves
+for a still player, plus one step. 3-3: max(the longest stop 3.4 s, the least stop after a stamp 0.5 + 1 + 0.2 = 1.7 s, the tell 0.5 s,
+the closing's hold and grace 6 + 0.5 = 6.5 s, its sniff 1.6 s) + the closing's 0.9 s step = **7.4 s** (Easy: 4 + 1 + 0.9 = 5.9 s). The
+toy rows: 6.5 + 0.8 = 7.3 s. On the base it named all 7 stalls (338-356 s) and no toy-row run.
 
 ## On the page (built page of TODO_HEAD, tools/testlink/build.py; dist at `/tmp/claude-0/s/198860133937/scratchpad/page/dist-fa36d52ec`)
 CHECKED (me): the lead's own `play33b.mjs`, unchanged, served from that dist, all four shapes. Logs: `logs/play33b-*.txt` here (and
