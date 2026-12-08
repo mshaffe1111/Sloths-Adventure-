@@ -1,9 +1,10 @@
+**FREEZE 5: SUPERSEDED 2:26 PM by the lead (the half-step freeze, reference/handoffs/briefs-1208/eng-33u/). Every check below is GREEN and true for e7924ecf8; it will not ship. Next: freeze 6 = release-0.10.7 + t-eng-33u, a new release job.**
+
 # REL-33B: release 0.10.7 freeze 5 (3-3 with the ending fix and the painted giant): GREEN on the frozen head e7924ecf8
 
-**NEXT STEP (2:40 PM ET Tue 12-08, from `date`):** GREEN on FREEZE 5. The lead publishes Matt's test link from the build made here
-(`python3 tools/testlink/build.py "0.10.7 candidate 5: 3-3"` on e7924ecf8, NOT published by me) or rebuilds it, plays 3-3 to the exit,
-and Matt plays it on his phone. Then Matt's word "push", and the lead opens the PR from `release-0.10.7` with
-`reference/qa-reports/REL-33/PR-BODY.md` (rewritten for freeze 5). Commits after the frozen head are report-only, `[skip ci]`.
+**NEXT STEP (2:42 PM ET Tue 12-08, from `date`):** freeze 5 will not ship (superseded by the lead at 2:26 PM: the careful-player bot
+freezes the giant for good on Normal at run 2's half-step, GaitState.stay; ENG-33U fixes it on t-eng-33u). Next: freeze 6 =
+release-0.10.7 + t-eng-33u, a new release job. The lead's 2:26 PM message did not reach this session; the ruling came in his 2:42 PM message.
 
 **FROZEN HEAD (freeze 5): `e7924ecf825727b36fb18b67dbad934bdcc05824`.** = freeze 4's branch head 115ed27b1 + ONE merge, `--no-ff`, by hash:
 `origin/t-eng-33t` a460fa682 (merge **a021fa6db**, no conflicts; its tree = a460fa682's, `git diff` empty), which holds `t-eng-33r` a9eba451b
