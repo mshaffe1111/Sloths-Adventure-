@@ -187,3 +187,5 @@ ART-W3CAP-c total: ~14 sandbox-min, **~$0.64** of its $4 cap. Balance ~$35.6 (fr
 Opening balance ~$35.6 (ART-W3CAP-c's last line). Header written Sat 12/5 8:48 AM ET.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+
+ART-33P restart (the lead 10:33 PM 12-07, option A, on Matt's 10:24 PM "Add the Hugging Face rule"): same cap $9 (giant $7), opening balance ~$35.6 (unchanged: no ART-33 sandbox ever ran). Giant first, alone: spec-33g (giantA x3 + darkA11/23, the first three entries of spec-33a). Written Mon 12/7 10:33 PM ET.
