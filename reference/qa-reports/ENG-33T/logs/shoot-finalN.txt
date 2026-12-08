@@ -1,0 +1,13 @@
+normal upright: BUILT {"id":"3-3","setting":"normal","gaits":[3200,6896,11210,12164]}
+shot 33-normal-upright-5-lying-asleep.jpg HELD {"phase":"asleep","t":0,"feet":44,"lead":6896,"pokey":6000,"broke":false,"zoom":0.537}
+shot 33-normal-upright-6-getting-up.jpg HELD {"phase":"rise","t":0.63,"feet":0,"lead":6896,"pokey":6150,"broke":false,"zoom":0.681}
+shot 33-normal-upright-6b-up-and-walking-on.jpg HELD {"phase":"walk","t":0.3,"feet":1,"lead":6980,"pokey":6150,"broke":false,"zoom":0.561}
+shot 33-normal-upright-7-out-of-the-dark.jpg HELD {"phase":"walk","t":0.43,"feet":3,"lead":11294,"pokey":10900,"broke":false,"zoom":0.88}
+shot 33-normal-upright-7b-it-comes-on-to-him.jpg HELD {"phase":"walk","t":0.47,"feet":3,"lead":11294,"pokey":10900,"broke":false,"zoom":0.881}
+normal sideways: BUILT {"id":"3-3","setting":"normal","gaits":[3200,6896,11210,12164]}
+shot 33-normal-sideways-5-lying-asleep.jpg HELD {"phase":"asleep","t":0,"feet":44,"lead":6896,"pokey":6000,"broke":false,"zoom":0.672}
+shot 33-normal-sideways-6-getting-up.jpg HELD {"phase":"rise","t":0.63,"feet":0,"lead":6896,"pokey":6150,"broke":false,"zoom":0.631}
+shot 33-normal-sideways-6b-up-and-walking-on.jpg HELD {"phase":"walk","t":0.3,"feet":1,"lead":6980,"pokey":6150,"broke":false,"zoom":0.465}
+shot 33-normal-sideways-7-out-of-the-dark.jpg HELD {"phase":"walk","t":0.43,"feet":3,"lead":11966,"pokey":10900,"broke":false,"zoom":0.718}
+shot 33-normal-sideways-7b-it-comes-on-to-him.jpg HELD {"phase":"walk","t":0.43,"feet":10,"lead":11378,"pokey":10900,"broke":false,"zoom":0.463}
+EXIT 0 (0 not reached)

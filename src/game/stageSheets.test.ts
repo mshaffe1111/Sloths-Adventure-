@@ -28,7 +28,7 @@ test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the di
     const s = stageSheets(lvl(`3-${m}`), on);
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['kit-pieces', 'water-signs', 'dress:3', 'giant', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
