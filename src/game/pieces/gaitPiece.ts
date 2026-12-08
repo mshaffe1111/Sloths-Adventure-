@@ -501,7 +501,7 @@ export class GaitPiece implements StagePiece {
       const x = gaitX(r.def, r.s);
       // (off the view by more than its own length: not drawn)
       if (x < v.x - 3 * r.tall || x > v.x + v.w / v.zoom + 3 * r.tall) { if (dim > 0) ctx.restore(); continue; }
-      drawGait(ctx, layer, r, host.t, host.player.x);
+      drawGait(ctx, layer, r, host.t, host.player.x, host.player.y);
       if (dim > 0) ctx.restore();
     }
   }

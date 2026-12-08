@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GaitPiece, rearmost } from './pieces/gaitPiece.ts';
-import { FEET, drawGait, drawMark, drawPrint, drawWall, footStart, gaitLook, hindOf, seatFaults } from './gaitDraw.ts';
+import { FEET, LEG_SEE, drawGait, drawMark, drawPrint, drawWall, footStart, gaitLook, hindOf, seatFaults } from './gaitDraw.ts';
 import { paintGiantInTests, paintRecorder } from './gaitPaintRecorder.ts';
 import { GIANT_BODY, GIANT_LEGS, GIANT_LIE, PRINT_ART, RING_ART, WALL_ART } from './giantArtData.ts';
 import { footBeat } from './footBeat.ts';
@@ -261,5 +261,69 @@ test('RED ON THE BASE (stand-ins): its prints, its ring and its wall are their p
     drawWall(rec.ctx, wall, dir, true);
     assert.ok(rec.R.pics.length === 1 && rec.R.pics[0].url === WALL_ART.broken.url && rec.R.paths === 0, `dir ${dir}: broken, the heap`);
     assert.ok(Math.abs(rec.R.y1 - (wall.y + wall.h)) < 0.5 && Math.abs(rec.R.pics[0].at(WALL_ART.broken.column.mid, 300).x - mid) < 0.5, `dir ${dir}: the heap on the floor, its middle on the whole column's`);
+  }
+});
+
+/**
+ * ONE HEAD AT A TIME (ENG-33U, the lead's ruling: two heads showed through every head-lift, the still of the half-step at 3-3's heel):
+ * the body frames are whole bodies whose heads stand in different places; at no frame are two of them painted both over 15% strong.
+ * Every head state is walked: the announce's lift, the stop, a look back, a sniff, the tell's turn to him and the stamp. RED on the base.
+ */
+test('ONE HEAD AT A TIME: through every head-lift, look, sniff, tell and stamp (both ways, 40 s each), no frame paints two body frames both over 15% strong; the head states all came', () => {
+  for (const dir of [1, -1] as const) {
+    const def: GaitDef = { ...DEF33, dir, x: dir > 0 ? 2000 : 10000, from: dir > 0 ? 400 : 11600, to: dir > 0 ? 11600 : 400 };
+    const { step, run, player } = rig(def, dir > 0 ? 900 : 11000);
+    const rec = paintRecorder();
+    let two = 0, mid = 0, frames = 0;
+    const kinds = new Set<string>();
+    for (let f = 0; f < 30 * 40; f++) {
+      player.vx = run.s.phase === 'stop' && run.s.beat % 2 === 1 ? 200 : 0;
+      const L = step();
+      rec.clear();
+      drawGait(rec.ctx, 'world', run, L.at, player.x);
+      const bodies = rec.R.pics.filter((q) => BODY_URL.has(q.url) && q.url !== GIANT_LIE.url && q.alpha > 0.15);
+      if (bodies.length > 1) two++;
+      if ((L.up > 0.2 && L.up < 0.8) || (L.turn > 0.2 && L.turn < 0.8) || (L.back > 0.2 && L.back < 0.8) || (L.sniff > 0.1 && L.sniff < 0.35)) mid++;
+      kinds.add(run.s.phase);
+      frames++;
+    }
+    assert.ok(mid > 30 && kinds.has('tell') && kinds.has('stamp') && kinds.has('stop'), `dir ${dir}: ${mid} frames part way through a head's move; phases ${[...kinds]}`);
+    assert.equal(two, 0, `dir ${dir}: frames of ${frames} with two body frames both over 15% strong`);
+  }
+});
+
+/**
+ * HE READS AT ITS FEET (ENG-33U, the lead's ruling; ENG-33T's bar): its near legs are painted over him, and at its heel (12 px behind its
+ * hindmost foot) or under a near leg its leg and claws all but hid him. A near leg he is behind is see-through, down to LEG_SEE, eased by
+ * how near his middle is to it (no pop as he walks by it); far from him it is whole. RED on the base (every near leg at full strength).
+ */
+test('HE READS AT ITS FEET: a near leg he stands at (12 px behind its sole, or on it) is see-through (LEG_SEE); 200 px off it is whole; walked past it 2 px at a time its strength never jumps more than 0.06 a step; its far legs and body are untouched; and up over its middle nothing changes', () => {
+  const near = [0, 3];
+  for (const dir of [1, -1] as const) {
+    const def: GaitDef = { ...DEF33, dir, x: dir > 0 ? 2000 : 10000, from: dir > 0 ? 400 : 11600, to: dir > 0 ? 11600 : 400 };
+    const { step, run, player } = rig(def, dir > 0 ? 900 : 11000);
+    // (it walks a few steps and stands in its first stop: all four feet down)
+    for (let f = 0; f < 30 * 30 && run.s.phase !== 'stop'; f++) step();
+    const L = step();
+    const rec = paintRecorder();
+    const legAlpha = (i: number, x: number, y = def.y) => {
+      rec.clear();
+      drawGait(rec.ctx, 'front', run, L.at, x, y);
+      return rec.R.pics.find((q) => q.url === GIANT_LEGS[i].url)!.alpha;
+    };
+    for (const i of near) {
+      const sole = L.feet[i];
+      assert.ok(legAlpha(i, sole - dir * 12) <= LEG_SEE + 0.02, `dir ${dir} near leg ${i}: at its heel, ${legAlpha(i, sole - dir * 12).toFixed(2)} strong`);
+      assert.ok(legAlpha(i, sole) <= LEG_SEE + 0.02, `dir ${dir} near leg ${i}: on its sole`);
+      assert.equal(legAlpha(i, sole - dir * 200 - (i === 3 ? dir * 100 : 0)), 1, `dir ${dir} near leg ${i}: well off it, whole`);
+      assert.equal(legAlpha(i, sole - dir * 12, def.y - 0.6 * run.tall), 1, `dir ${dir} near leg ${i}: he is up over its middle: whole`);
+      let worst = 0, was = legAlpha(i, sole - 150);
+      for (let x = sole - 150; x <= sole + 150; x += 2) { const a = legAlpha(i, x); worst = Math.max(worst, Math.abs(a - was)); was = a; }
+      assert.ok(worst <= 0.06, `dir ${dir} near leg ${i}: the most its strength changed in 2 px of his walk was ${worst.toFixed(3)}`);
+    }
+    // (its far legs and its body: whole, wherever he is)
+    rec.clear();
+    drawGait(rec.ctx, 'world', run, L.at, L.feet[1], def.y);
+    assert.ok(rec.R.pics.every((q) => q.alpha === 1), `dir ${dir}: the world layer at full strength`);
   }
 });
