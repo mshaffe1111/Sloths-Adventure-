@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 1:34 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 2:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -18,7 +18,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 ## Promised to Matt
 - 0.10.7 ships only when 3-3's ending works for a player who knows nothing AND the giant, its prints, the ring and the wall are
   painted (told him before the HF question at 10:24 PM). 12:06 AM: the first painted pictures sent (picks A-D, C beside Pokey).
-  12:04 PM: the whole painted set sent (giant-set.jpg). NOT MET until ENG-33T puts it in the game and the lead plays it.
+  12:04 PM: the whole painted set sent (giant-set.jpg). The art half is MET (in the game, CHECKED 2:08 PM); the ending half is not:
+  a careful player can still freeze the giant on Normal (ENG-33U).
 
 ## 0.10.7 IS ON HOLD AGAIN (10:11 PM, Matt's phone)
 - 1. "I can't finish the level. I'm stuck on a wall." CHECKED 10:20 PM (built d779ff6aa): past the closing's ring he walks to the wall
@@ -31,40 +32,31 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (1:34 PM): ONE. REL-33B (Opus xhigh, integration) session_01FhBbYMNy7q5jikd9JZpZsR, created 1:34 PM, on release-0.10.7
-  115ed27b1. Brief 78d566ac1 (reference/handoffs/briefs-1208/rel-33b.txt): RE-FREEZE 5 = ONE merge, t-eng-33t a460fa682 (holds
-  ENG-33R); registry, tsc, lock vs main (3-3 only), What's New lines (wait for the lead), freeze, candidate.yml's full set, gaitBare/
-  Learn/Bots, sayspage 3-3, drawcheck alone, build + store build, test page + smoke + 4 stills, PR-BODY. Frozen head by ~2:20 PM.
-## ENG-33T ACCEPTED 1:34 PM and archived ($49.47, 12:05-1:30 PM). t-eng-33t a460fa682 (code head dc8c9ec6).
-- The painted giant, prints, ring and wall drawn in 3-3; no stand-in shape left; gait.ts/gaitTime/pieces/direct untouched (diff).
-  CHECKED by the lead: tsc EXIT 0 and gaitNose + gaitDark + gaitDraw 65/65 on a460fa682 (clean worktree); every still looked at
-  (walk, one-step strip, widest leans, the wall walk-up, the wall's stamp with him under the near front leg, the hold on the ring,
-  the sniff beside him, the broken heap, lying in the dark). REPORTED: affected tests 298 (1 own assertion fixed, stageSheets 8/8),
-  gaitBare/Bots/Learn 19/19, new tests RED on a9eba451b, drawcheck alone 48/48 PASS, lock 102/102 unchanged, generalitycheck PASS.
-- Rulings: legs (lean + pivot slide; the strip reads as walking); nose (over the mark, head raised in the hold; the sniff beside him,
-  never on him); wall (column 72 over the 56 collision, bands repeated); SIZE 5.0 -> 5.4 of him (drawn 1.08x so every planted sole
-  sits on its print). Found, not this job's: the pale lit block behind the wall top is World 3's backdrop (scenery.ts:2288-2297);
-  Dot's wall card hangs through the closing when nobody taps it; gaitshoot.mjs leaves vite running.
-## Today: THE GIANT IS PAINTED (ART-33H, the LEAD; f33672b46). CHECKED by the lead, every take looked at.
-- Sandbox 6b182175126924c4c8507884 10:25 AM to its 90 min limit: ~$4.13 (HF-SPEND). Giant job total ~$6.61 of its $9 cap; HF
-  balance ~$29.0. The painting was done by 11:03 AM; this session's worker restarted and the sandbox sat idle ~53 min until its
-  limit (truth: ~$2.4 of it bought nothing). Next sandbox: a 45 min limit.
-- Kept: walk (gC-79 with a code cave grade: the edit model's relight repainted the background), up-s11, sniff-s23, TURN (look-s11:
-  its face to the camera; the edit model mirrored the whole animal 3 times when asked to look back), lie-s11; four hinged lower legs;
-  the wall whole (wall2-23, its hollow top cut flat) and broken (broke-s11); the ring (ring-11); the print (claw-s11's sole, its toe
-  marks cut away: the painter kept giving it toes). reference/art/hf33g/cut/ (giant.json, pieces.json), giant-set.jpg.
-- 12:04 PM: the picture sent to Matt (all five poses and the props beside Pokey), as news, not a question (his "just make
-  decisions"). The pick C stands unless he says.
-## Overnight: ENG-33R ACCEPTED 12:49 AM ($41.46; full log in reference/archive/status/2026-12-07-night.md)
-- The closing comes to him wherever he stops (from `from` to the wall's face); the sign shows; the wall breaks; no foot on him.
-  CHECKED by the lead on 13624acbb: 3-3 bare new-player bot 320/320 (every tier, Normal/Easy, upright/sideways, seeds 1-16), stuck
-  0.0 s; stoppers 40/40; the plant (old fixed stand) fails as it must; directLevel33 + gaitKeep 26/26. REPORTED: sayspage 3-3 PASS,
-  firsttimer importers pass, lock 101/102 (3-3 gaits only), drawcheck 48/48. t-eng-33r at a9eba451b waits for RE-FREEZE 5.
-- Archived 12-07/08: ENG-33R $41.46, ENG-33Q $25.18, REL-33 $37.11, ENG-34A-2 $20.99, ENG-34B-2 $11.67, ENG-THUMB-2 $22.24 (not mergeable).
-
+## Lanes (2:27 PM): TWO.
+- ENG-33U (Opus xhigh, engine) session_01FhBbYKfYi6wezo8QTHdoHZ, created 2:26 PM, branch t-eng-33u from e7924ecf8. Brief 647fd7d62
+  (reference/handoffs/briefs-1208/eng-33u/): a giant never waits for ever; the careful bot in gaitBots; a never-stuck guard in
+  gaitBots + gaitBare; play33b on the page, 4 shapes. Checkpoint 1 ~3:10 PM; push ~4:25 PM; hard stop ~5:25 PM.
+- REL-33B (Opus xhigh, integration) session_01FhBbYMNy7q5jikd9JZpZsR: told 2:26 PM freeze 5 will not ship; finishes only what runs
+  (CI 48135360811, drawcheck alone), writes its report as "FREEZE 5: SUPERSEDED", stops. Freeze 6 gets a new release job.
+## FREEZE 5 (e7924ecf8) SUPERSEDED 2:26 PM: the giant freezes for good on Normal (CHECKED by the lead, its built page)
+- The lead's plays of the built candidate: bare33 (true new player) 4/4 shapes to the exit, 0 deaths, 0 page errors, the ending
+  seen in stills (it comes to him, the wall breaks, the heap, the door); learn33 Normal upright to the exit (300 s run; the first run
+  was CUT at 120 s by the lead's own default). play33b (the CAREFUL player: a pace behind a hind foot it follows): Easy sideways to
+  the exit; Normal sideways AND Normal upright stuck at x ~7122 (run 2, the half-step), nothing changed for 330 s, no Dot line.
+- THE WHY (the lead's reading, ENG-33U to prove): Normal's half-step (strideNow 0) with him in reach of the foot due sets ENG-33R's
+  GaitState.stay; its step clock waits for him, head low, drawn still. By Dot's rule he sees it stop and freezes: both wait for ever.
+- Matt's link REPUBLISHED anyway at 2:27 PM (version 1796758036-930f, built e7924ecf8): he sees the painted giant and the ending
+  now, told plainly of the freeze and the way past it (walk on under it). Not for "push".
+## Done today (full detail in git history of this page, 4797061c8..32de4f5e5)
+- ENG-33T ACCEPTED 1:34 PM ($49.47): the painted giant, prints, ring and wall in 3-3, no stand-in left. CHECKED: tsc, gaitNose +
+  gaitDark + gaitDraw 65/65, every still. Found, not its job: World 3's pale backdrop block behind the wall top (scenery.ts:2288);
+  Dot's wall card hangs through the closing untapped; gaitshoot.mjs leaves vite running.
+- ART-33H (the lead, f33672b46): the giant painted on HF; sandbox ~$4.13 (~$2.4 of it idle after a worker restart; next: 45 min
+  limit). Giant job ~$6.61 of $9; HF balance ~$29.0. 12:04 PM the set sent to Matt as news.
+- ENG-33R ACCEPTED 12:49 AM ($41.46): the closing comes to him wherever he stops; bare bot 320/320 (CHECKED).
 ## Next, in order
-1. REL-33B (running): RE-FREEZE 5 of release-0.10.7 (ENG-33R + ENG-33T); the full run; the lead plays bare33 (all 4 shapes) + learn33 + by the rule;
-   Matt's link rebuilt; Matt plays; "push"; PR (PR-BODY-final4.md is OUTDATED: rewrite for the ending fix and the painted art).
+1. ENG-33U: the lead opens its work at checkpoint 1 and accepts it on his own plays (play33b + bare33, 4 shapes each).
+2. RE-FREEZE 6 = release-0.10.7 + t-eng-33u, a new release job; the full set; the lead plays; Matt's link; Matt plays; "push"; PR.
 3. Matt still to give: Skip tips hiding a level's own story lines.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
 5. Follow-ups: drawcheck time (6.5 -> 24 min); 3-3's upright framing; Dot over Pokey upright; t-eng-33k's owed CI;
@@ -73,11 +65,12 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 2 of 9 (3-1, 3-2; 0.10.6). 3-2 built direct as data: ~2.2 h of builder time. 3-1: weeks.
 - Dollars: 0.10.6's release push about $213 for 3-1 + 3-2. 3-3 so far: pieces ~$131 + DIRECT-33S $31.69 + ENG-33Q $25.18 + REL-33
-  $37.11 + ENG-33R $41.46 + HF ~$6.61 + ENG-33T $49.47 = ~$323, and it is not done (REL-33B running).
+  $37.11 + ENG-33R $41.46 + HF ~$6.61 + ENG-33T $49.47 = ~$323 + REL-33B + ENG-33U, and it is not done.
 
 ## Lessons (each one changes how we check)
 - A new-player bot knows NOTHING the screen does not show or say: hold right, the sign, jump when blocked. No mark, shadow or prints
   skill. Every new mechanic gets one before its level ships (3-3's: ENG-33R; 3-4's pieces before 3-4 starts).
 - A stand-in for a major look never ships, not even as a "rough spot". If the art is blocked, the level waits and Matt is told.
 - A check that plays BY a rule cannot catch a rule nobody is told.
+- A careful player is a new player too: the lead plays the careful bot as well as the bare one, and every bot test has a never-stuck guard.
 - Rulings a lane waits on go at priority "now". Times only from date in the same step.
