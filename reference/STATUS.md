@@ -30,7 +30,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (1:16 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (1:24 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-34Z (the merge box), session_01FhBbYP9Q77duwg6F9goKVM, started 12:56 PM, effort xhigh, ON t-eng-34 from 857e84cf6; brief
   briefs-1209/eng-34z.txt. Merges 34L 1d4e93382 and HL1 318f8c806 now, 34P at its final push; proves them together (Dot in the light
   + the help rung's line in view; wings and ledge glow on one clock; the replay over painted threads); plainBots/phraseCheck + a careful
@@ -42,6 +42,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   ONE with ONE, Normal and Easy). FOUND: "the score has shown" had two definitions (34L shownAt; 34P markScore a frame or two later;
   further apart on an all-gold phrase). RULED 1:11 PM option 2: one definition, the wings' moment, one line at threadPiece.ts:438, done by
   ENG-34P before its hash, with a steady check. Waiting on 34P's hash. Sent 1:04 PM: the sharper grotto (ad53cf0c7) replaces 34P's after merge 3, same world size.
+  1:23 PM (its note, CHECKED on its branch later): merge 3 0ebaa2f92 (34P 6c908af21, no conflict; multiset 3424 = 3424; tsc 0);
+  the sharper grotto 74263c1a8 (drawn 1670.4 x 2995.2, framing matched, artcheck PASS); JOIN (b) c5d66fd1a dotLightClock 2/2 (red 0/2
+  before); quick gates PASS, plainBots 5/5. RUNNING: the full suite on c5d66fd1a (777 files, from 1:21 PM) and the lock.
+  RULED 1:24 PM: (1) the wayside line "Seems to me we've been here." (key 3-9) shows on toy 3-93 at put-backs, the rung line behind it:
+  a FOLLOW-UP, not 34Z's (waysideApplies reads world/mini only); its report says if it shows on a real stage. (2) Upright, the creep's
+  lit threads are out of frame while he listens (view ends ~x 1886, thread ~x 1979): a LAYOUT rule, not an engine fault; that still is
+  taken sideways; THE LEVEL BRIEF carries it: upright, the next phrase's first thread is in view from its ledge.
 - ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
   for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
   on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
