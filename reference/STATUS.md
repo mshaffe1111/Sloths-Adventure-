@@ -200,6 +200,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   (report only).
 - REL-0109 CHECKPOINT 1 6:13 PM (its line): phase 1 merged on release-0.10.9 (4901eef12 help, 61ebb307a grow, bcddfe1ce 3-4), ZERO
   conflicts, tsc EXIT 0 each, registrycheck PASS; firsttimer.ts auto-merged = 0.10.8's one ENG-33V hunk. Lock running.
+- REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
+  (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
+  1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
+  Phase 2 trial on 2ba4854a6: one conflict, registry.ts (a union, keep both). ACCEPTED phase 1 6:23 PM. Next: step 4 (0.10.9 + What's New
+  for 3-4, to the lead now); the 3-5 head goes to it as TRIAL at ~7:20 PM (merge, tsc, registrycheck, lock; no freeze), then FINAL after
+  the lead's page play starts the 30-min freeze clock.
 - DIRECT-35 6:10 PM (its line): 12 s spacing as ruled = ~27,500 px, 6 heads. Options A (27,500), B (drop gallery B), C (12 s after
   the dark card and each Matt line; engine cards overlap; ~22,000). Rope lesson stays (lay.ts has no draw-only anchor; 3-4's creep roots
   teach it on an in-order save). After 426d681e8 (head 2ba4854a6) seed 1: kid N 151.0, kid E 132.4, adult N 150.1. RULED 6:10 PM: (C); merge
