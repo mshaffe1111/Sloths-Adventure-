@@ -26,3 +26,20 @@ Started 3:14 PM ET (clock read in this session), base c5d66fd1a (t-eng-34), bran
 - `src/game/hushFixtureStage.ts` (new): toy 3-98 (`?fixture=hush`; 3-97 was taken by gen2/rootHarness.ts ROOT_TOY), registered in
   `threadFixtureStage.ts` TOYS. `tools/engine/huntshoot.mjs` (new): its stills.
 - `src/game/hush.test.ts` (new): 9 tests.
+
+## How a level lays it (direct/lay.ts rows; the toy hushFixtureStage.ts is a worked example)
+- `border: { x, dir? }` on the LAYOUT: past `x` the way `dir` says (+1 default) the hum's cues stop (cut on crossing), the glowworm
+  light dims to 0.3, the picture cools (tint 0.16) and a vignette (0.42) comes in over 1.2 s; back over it, warm again. The grey thorns
+  are drawn on the floor at `x`. Checked: inside the world, and no lantern within its reach (240) of it.
+- `lanterns: [{ x, floor }]` on a BEAT: a checkpoint (claimed like a flag, no pennant drawn), a lure post `fear: 'lantern'`, reach 240
+  (a hunter whose def lists `fears: ['lantern']` is turned away inside it while it is after him: predators/lure.ts), a light (r 170) in
+  any dark stretch over it, Dot's waiting place (the last one behind him), the tangle's return point, and the edge glow's target when
+  off the view. Checked: on a floor.
+- `leaves: [{ x0, x1, floor }]` on a BEAT: a strip along a floor; every 56 px walked on it is a noise (walk carries 300 px, a creep at
+  or under 120 px/s carries 140, standing none) into the cast's one channel, with a ring. Leave moss floors as they are (quiet).
+  Checked: at least one step long, both ends on one floor.
+- `curtains: [{ x, floor }]` on a BEAT: hanging moss 150 wide (x is its middle), a ground Cover as 3-2's fern is (in it and still =
+  hidden from every watcher), drawn in front of him, swaying when he moves in it. Checked: over a floor its whole width.
+- The tangle is a KIND's: `catch: 'tangle'` on its PredatorDef (ENG-35H's hunter), or `tangle: true` on an animals row (a toy's
+  ocelot). Its catch: 0.8 s of thorns, a warm fade, back at the last lantern; Normal a heart, Easy none; one put-back for the help
+  ladder; every tangle kind reset to its post (CastPlay.tangled).
