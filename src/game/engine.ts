@@ -4979,7 +4979,9 @@ export class GameEngine {
     if (!st.tempo || !st.threads?.some((t) => t.note)) return;
     const m = new HumMusic(humScore(st.threads, st.ledges ?? []), { bar: tempoBar(st.tempo, this.easy), beat: tempoBeat(st.tempo, this.easy), beats: st.tempo.beats }, this.easy);
     this.humMusic = m;
-    this.humOff = onHum(st, (e) => m.hear(e, this.gameTime));
+    // (the exit's replay of his song (ENG-34D, HumNote.replay) is only HEARD: rung at its time, never judged, so it never brings a band
+    //  layer in or drops one, and Easy's band never answers it; every note he plays and every phrase told goes to hear. ENG-34Y)
+    this.humOff = onHum(st, (e) => (e.kind === 'note' && e.replay ? m.ring(e, e.t) : m.hear(e, this.gameTime)));
   }
   /** one step of the hum's music (after the pieces': the notes they told this step are heard), on the audio clock */
   private humStep() {
