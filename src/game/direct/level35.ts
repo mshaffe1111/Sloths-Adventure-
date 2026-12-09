@@ -105,15 +105,13 @@ function layout(s: Setting): DirectLayout {
       name: '1 the last warm hollow', x0: 0, x1: 3800,
       floors: [floor(0, 3800)],
       flags: [{ x: X.hollowFlag, floor: FLOOR }],
-      dark: [{ x0: 0, x1: X.width, floor: FLOOR, glows: [
-        // (the warm hollow: glowworms awake all the way, humming; nothing here hurts)
-        ...awake([300, 700, 1100, 1500, 1900, 2300, 2700, 3100, 3500]),
-        // (past the border the hush dims them: a few over the hunted ground so the floor reads)
-        { x: 5600, y: FLOOR - 120 }, { x: 9000, y: FLOOR - 120 }, { x: 12900, y: FLOOR - 120 }, { x: 17000, y: FLOOR - 120 }, { x: 19600, y: FLOOR - 120 },
-        { x: 20900, y: FLOOR - 120 }, { x: 22600, y: FLOOR - 120 }, { x: 23700, y: FLOOR - 120 },
-        // (the walk out: warm again)
-        ...awake([25300, 26100, 26900, 27700]),
-      ] }],
+      // (three dark stretches, as World 3's recipe asks two or more: the warm hollow, its glowworms awake and humming; the hunted ground,
+      //  a few sleeping ones so the floor reads under the hush; the walk out, warm again)
+      dark: [
+        { x0: 0, x1: X.border, floor: FLOOR, glows: awake([300, 700, 1100, 1500, 1900, 2300, 2700, 3100, 3500]) },
+        { x0: X.border, x1: X.lanterns[6], floor: FLOOR, glows: [5600, 9000, 12900, 17000, 19600, 20900, 22600, 23700].map((x) => ({ x, y: FLOOR - 120 })) },
+        { x0: X.lanterns[6], x1: X.width, floor: FLOOR, glows: awake([25300, 26100, 26900, 27700]) },
+      ],
     },
     {
       name: '2 the border', x0: 3800, x1: 4600,
@@ -190,6 +188,8 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayPokey, text: LINES_35.sleepPokey, story: 'Pokey' }, { x: X.sayDot, text: LINES_35.sleepDot, story: 'Dot' }],
     },
   ];
+  // (Easy: a heart by every checkpoint, lantern or flag, 120 px past it (easyMode.test: every stage that costs anything keeps one at each))
+  if (s === 'easy') for (const b of beats) for (const c of [...(b.lanterns ?? []), ...(b.flags ?? [])]) (b.hearts ??= []).push({ x: c.x + 120, floor: FLOOR });
   return { width: X.width, height: HEIGHT, spawn: { x: X.spawn, floor: FLOOR }, exit: { x: X.exit, floor: FLOOR }, waterY: FLOOR + 50, border: { x: X.border }, beats };
 }
 

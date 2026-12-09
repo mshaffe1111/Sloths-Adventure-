@@ -102,6 +102,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  glowworm threads (humArt.ts, ENG-34P); its frogs are drawn in code)
   '3-3': ['giant', 'hum-thread'],
   '3-4': ['props2'],
+  // (3-5 the direct level, direct/level35.ts: its moss curtains (props2: the hush's bushes). The Old Thorn is drawn by railArt.ts, no sprite
+  //  sheet: stageAnims names it all the same, an engine-line fault reported to the lead 6:55 PM)
+  '3-5': ['props2'],
   '3-7': ['foe:eagle', 'props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
