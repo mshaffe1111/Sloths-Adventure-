@@ -1,0 +1,43 @@
+upright {"stage":"3-4","zoom":0.8863636363636364,"vw":440}
+shot 01-hum-bump-upright.png {"t":4.23,"x":554,"y":2700}
+shot 01-hum-thread-upright.png {"t":6.33,"x":661,"y":2700}
+shot 02-ledge-line-upright.png {"t":8.93,"x":1494,"y":2700}
+FRAMING upright ledge 'creep': its first thread at x 1979, on screen at x 453, y [472,598] of 390x844: NOT IN VIEW
+shot ledge-creep-upright.png {"t":14.83,"x":1600,"y":2700}
+shot 03-creep-mid-upright.png {"t":23.13,"x":2182,"y":2606}
+shot 04-caps-line-upright.png {"t":25.73,"x":5324,"y":2700}
+shot 04-caps-dip-upright.png {"t":27.83,"x":5390,"y":2700}
+shot 04-caps-water-upright.png {"t":29.33,"x":6180,"y":2700}
+FRAMING upright ledge 'answer': its first thread at x 8079, on screen at x 497, y [365,491] of 390x844: NOT IN VIEW
+shot ledge-answer-upright.png {"t":34.63,"x":7650,"y":2580}
+FRAMING upright ledge 'climb': its first thread at x 9674, on screen at x 271, y [303,560] of 390x844: IN VIEW
+shot ledge-climb-upright.png {"t":39.93,"x":9500,"y":2580}
+shot 06-drips-line-upright.png {"t":42.53,"x":10014,"y":2290}
+shot 06-drip-taught-0-upright.png {"t":45.33,"x":10050,"y":2290}
+shot 06-drip-taught-1-upright.png {"t":47.23,"x":10050,"y":2290}
+shot 06-drip-taught-2-upright.png {"t":49.13,"x":10050,"y":2290}
+shot 06-drip-lip-0-upright.png {"t":51.33,"x":10760,"y":2290}
+shot 06-drip-lip-1-upright.png {"t":53.23,"x":10760,"y":2290}
+shot 06-drip-lip-2-upright.png {"t":55.13,"x":10760,"y":2290}
+shot 07-breather-upright.png {"t":56.63,"x":11250,"y":2290}
+FRAMING upright ledge 'swing': its first thread at x 11608, on screen at x 257, y [243,411] of 390x844: IN VIEW
+shot ledge-swing-upright.png {"t":61.93,"x":11450,"y":2290}
+shot 08-still-pool-upright.png {"t":63.43,"x":11450,"y":2290}
+shot 08-chain-upright.png {"t":64.93,"x":14640,"y":2290}
+errors []
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: window.__engine is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:2:26)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at read (/home/user/sloths-adventure-/reference/qa-reports/DIRECT-34/probes/shoot34.mjs:54:36)
+    at ledge (/home/user/sloths-adventure-/reference/qa-reports/DIRECT-34/probes/shoot34.mjs:110:23)
+    at async file:///home/user/sloths-adventure-/reference/qa-reports/DIRECT-34/probes/shoot34.mjs:141:5 {
+  log: []
+}
+
+Node.js v22.23.5
+EXIT 1

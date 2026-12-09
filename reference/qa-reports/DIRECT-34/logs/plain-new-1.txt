@@ -1,0 +1,2 @@
+plain new child normal seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 172.4 s (min 158.6); per run medians: lives 0, hits 0, splashes 6, drip knocks 0; put-backs onto ledges {"answer":2,"together":2,"creep":1}, longest run onto one ledge 1
+plain new child easy seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 178.5 s (min 164.5); per run medians: lives 0, hits 0, splashes 9, drip knocks 0; put-backs onto ledges {"together":1,"creep":2,"answer":2}, longest run onto one ledge 1

@@ -75,7 +75,9 @@ export const X = {
   /** beat 1: the lone threads (touched, crept past, too high) */
   lone: [560, 860, 1150],
   /** beat 2: the first listening ledge */
-  creep: [1400, 1700],
+  /** (120 px wide, the least a ledge may be: standing anywhere on its middle he sees its first thread, upright; the lead's UPRIGHT FRAMING
+   *  ruling 12-09) */
+  creep: [1580, 1700],
   /** the creep's root's near end, the pool's near edge */
   root0: 1656,
   /** beat 4 (the lead's ruling 2: plain flags where the cap stretch needs them, levels.test's 2,300 px): the flag on the quiet floor past
@@ -83,7 +85,7 @@ export const X = {
   quietFlag: 3700, capsSay: 5250, dip: 5400, capsFlag: 5900, water: 6200, stair: [7300, 7400],
   /** beat 5 (the lead's ruling on length, 3:47 PM: the level's own beats): the second creep's ledge, its root's near end and its pool; then
    *  the climb's ledge and its wall */
-  creep2: [7500, 7800], root2: 7756, pool2: [7800, 9000],
+  creep2: [7680, 7800], root2: 7756, pool2: [7800, 9000],
   climb: [9300, 9690], wall: 9700,
   /** beat 6: the taught drip (on dry rock), the lip drip */
   drip1: 10200, drip2: 10900,
@@ -102,17 +104,24 @@ export const X = {
   width: 22700,
 } as const;
 
-/** the creep's notes on a setting (x): beats 4, 5, 6 (three rising notes), then a rest, then the held note on 8 */
-export const CREEP_BEATS = [4, 5, 6, 8] as const;
-export const creepNotes = (s: Setting): number[] => CREEP_BEATS.map((b) => X.root0 + b * ROOT_SPEED * beatOf(s));
+/** a creep's first note stands this far past its ledge's lip on both settings (px): Normal's count-in of three beats of his creep from the
+ *  root's near end (44 px short of the lip), so upright, from the ledge, the first thread is on screen (the lead's UPRIGHT FRAMING ruling:
+ *  the upright view shows about 290 px ahead of where he stands, measured, shoot34.mjs); on Easy it is the same place, so its count-in
+ *  is shorter in beats but longer in time (phraseCheck: every note on its beat at full pace, both settings) */
+export const FIRST_NOTE = 198;
+/** a creep's notes (x) from its ledge's lip: the first on its first beat, each next a beat of his creep further per beat */
+const creepFrom = (lip: number, beats: readonly number[], s: Setting): number[] => beats.map((b) => lip + FIRST_NOTE + (b - beats[0]) * ROOT_SPEED * beatOf(s));
+/** the creep's notes on a setting (x): beats 3, 4, 5 (three rising notes), then a rest, then the held note on 7 */
+export const CREEP_BEATS = [3, 4, 5, 7] as const;
+export const creepNotes = (s: Setting): number[] => creepFrom(X.creep[1], CREEP_BEATS, s);
 /** the creep's pool on a setting: from the ledge's lip to a standing reach past the last note (phraseCheck 0b) and some */
 export const creepPool = (s: Setting): [number, number] => [X.creep[1], Math.max(3500, Math.round(creepNotes(s).at(-1)! + STAND_SHORT + 40))];
 /** phrase 4's creep notes on a setting (x): beats 7 and 8, the first four beats of his creep from the root's near end (the count-in he
  *  catches it in after the count's note on 2 and the rest on 3) */
 export const TOGETHER_CREEP = [7, 8] as const;
 /** the second creep's notes on a setting (x): beats 4 to 7, a rising answer */
-export const CREEP2_BEATS = [4, 5, 6, 7] as const;
-export const creep2Notes = (s: Setting): number[] => CREEP2_BEATS.map((b) => X.root2 + b * ROOT_SPEED * beatOf(s));
+export const CREEP2_BEATS = [3, 4, 5, 6] as const;
+export const creep2Notes = (s: Setting): number[] => creepFrom(X.creep2[1], CREEP2_BEATS, s);
 export const togetherNotes = (s: Setting): number[] => TOGETHER_CREEP.map((b) => X.root4 + (b - 3) * ROOT_SPEED * beatOf(s));
 
 /** phrase 3 and phrase 4's walked count: a note on beat 0 at the ledge's lip, one on beat 2 two beats of his creep on */
@@ -253,7 +262,7 @@ function humming(s: Setting): DirectLayout {
       // (the swing after its reach, over FLOOR: a moss hollow under it, so a missed catch is a step down and a climb back out)
       lianas: [lianaAt(fe, L3)],
       ...(s === 'normal' ? { drips: [{ x: 19000, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, cost: 'heart' as const }, { x: 19300, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, shift: 3 * beatOf('normal'), cost: 'heart' as const }] } : {}),
-      dark: [{ x0: 15850, x1: 20300, floor: L2, glows: [{ x: 16000, y: L2 - 120, awake: true }, { x: 17300, y: L2 - 120, awake: true }, { x: 18600, y: L3 - 120, awake: true }, { x: 20000, y: L3 - 120, awake: true }] }],
+      dark: [{ x0: 15850, x1: 20300, floor: L2, glows: [{ x: 16000, y: L2 - 120, awake: true }, { x: 17300, y: L2 - 120, awake: true }, { x: 18600, y: L3 - 120, awake: true }, { x: 20000, y: L3 - 120, awake: true }], shine: [{ x: (X.floorEdge + X.floorEdge + 450) / 2, y: L3 + 60, r: 240 }] }],
       petals: [{ x: 18200, floor: L2, n: 1 }, { x: 18700, floor: L3, n: 2 }, { x: 19600, floor: L3, n: 2 }],
     },
     {
