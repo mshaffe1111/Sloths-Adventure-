@@ -1,0 +1,62 @@
+{
+ "thorn-head": {
+  "w": 312,
+  "h": 360,
+  "take": "head-s23",
+  "kb": 70.1
+ },
+ "thorn-eye-open": {
+  "w": 134,
+  "h": 128,
+  "take": "eye-open-s11",
+  "kb": 21.1
+ },
+ "thorn-eye-shut": {
+  "w": 126,
+  "h": 128,
+  "take": "eye-shut-b37",
+  "kb": 17.2
+ },
+ "thorn-tip": {
+  "w": 33,
+  "h": 320,
+  "take": "tip-s23",
+  "kb": 11.4
+ },
+ "thorn-body": {
+  "w": 695,
+  "h": 200,
+  "take": "body-s11",
+  "kb": 125.4
+ },
+ "hush-border": {
+  "w": 653,
+  "h": 140,
+  "take": "border-s11",
+  "kb": 74.6
+ },
+ "lantern-stone": {
+  "w": 275,
+  "h": 200,
+  "take": "lantern-s23",
+  "kb": 48.2
+ },
+ "moss-curtain": {
+  "w": 134,
+  "h": 340,
+  "take": "c-curtain-s11",
+  "kb": 51.5
+ },
+ "leaf-strip": {
+  "w": 570,
+  "h": 90,
+  "take": "leaves-s11",
+  "kb": 49.3
+ },
+ "tangle-ring": {
+  "w": 295,
+  "h": 300,
+  "take": "tangle-s11",
+  "kb": 61.9
+ }
+}

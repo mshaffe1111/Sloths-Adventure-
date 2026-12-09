@@ -125,4 +125,5 @@ eye-light cone, the lantern's halo, the edge pulse and the noise ring are small 
 takes, style 0.8, through tools/art/w6to10/stillsgpu.py. Sandbox limit 35 min. Balance before: ~$27.7.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 3:17 PM | sandbox 6b19bac8521aa6716e04ede7 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 35 min), created 20:32 UTC = 3:32 PM ET (the create was cut off three times by restarts and messages first), spec-35a 29 takes started 3:33 PM | the lead | ~$1.0 est | (filled in when back) |
+| 3:17 PM | sandbox 6b19bac8521aa6716e04ede7 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 35 min), created 20:32 UTC = 3:32 PM ET (the create was cut off three times by restarts and messages first), spec-35a 29 takes started 3:33 PM | the lead | ~$0.73 (created 20:32, terminated 20:48 UTC, ~16 min x $2.75/60) | spec-35a 29 takes + 35b 4 (the shut eye again) + 35c 3 (the curtain again): 10 cut pieces in reference/art/hf35/cut (README): **~$0.07 a piece**. Rejected: sleeping-sloth eyes, cloth curtains, roof-slab heads. |
+3-5 round 1 total ~$0.73 of its $3 cap. Balance ~$27.0 (from ~$27.7). Logged 3:52 PM ET.
