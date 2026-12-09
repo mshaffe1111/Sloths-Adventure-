@@ -440,24 +440,26 @@ function runLinked(def: GaitDef, n: number, hero: (f: number, s: GaitState) => P
   return { s, log };
 }
 
-test('ONE WHO OBEYS IS NEVER TROD: walking toward him, the first foot of the walk after a stop he stood still through, due to come down within his reach a stride on (GaitLink.lands), does not lift: a still step, the script on its own clock, and the next foot lands where he is clear; one who moved in that stop and was stamped is trod as before; a foot already in the air when he comes into its reach lands as before; a giant walking his way never takes the still step', () => {
+test('ONE WHO OBEYS IS NEVER TROD: walking toward him, a foot in the air due down within its reach of him (GaitLink.lands) HOLDS, up, while he walks on through having stood still through its last stop, and comes down the step he is clear; one who STANDS there is not waited for (ENG-33U); one who moved in its last stop and was stamped is trod as before; a giant walking his way never holds', () => {
   // (Normal: 3 steps, footfalls 23, 47, 71; the 2 s stop 71-131; the next walk lifts on 131, its footfalls 155 and 179)
   const lands = (from: number, to: number) => (f: number): GaitLink => ({ lands: f >= from && f < to });
+  const walkOn = (from: number, to: number) => (f: number): Partial<GaitHero> => ({ moving: f >= from && f < to });
   const falls = (log: Frame[], a: number, b: number) => at(log, 'footfall').filter((f) => f >= a && f < b);
-  const still = runLinked(TOWARD, 182, () => ({}), lands(125, 140));
-  assert.deepEqual(falls(still.log, 0, 182), [23, 47, 71, 179], 'stood still through the stop: the first foot after it takes a still step, the second lands');
-  assert.equal(still.s.obeyed, true);
-  assert.equal(still.log[179].x, 2000 - 4 * 100, 'the still step gained no ground: four strides on after five steps');
   const plain = runLinked(TOWARD, 182, () => ({}), () => ({}));
   assert.deepEqual(falls(plain.log, 0, 182), [23, 47, 71, 155, 179], 'out of its reach: every foot lands as it always did');
-  // (he moves through the stop's listen window: heard (no spare), told, stamped; the stop goes on after the stamp, and he stands)
-  const moved = runLinked(TOWARD, 400, (f) => ({ moving: f >= 90 && f < 100 }), (f, s) => ({ lands: s.phase === 'walk' && s.beat === 1 && s.step === 0 }));
+  // (he stood through the stop, sets off at 140 and is under the foot's print from 150 to 160)
+  const held = runLinked(TOWARD, 190, walkOn(140, 190), lands(150, 160));
+  assert.deepEqual(falls(held.log, 131, 190), [160, 184], 'the foot due at 155 held up while he walked through, down the frame he was clear; the walk goes on from there');
+  assert.equal(held.s.obeyed, true);
+  assert.equal(held.log[184].x, 2000 - 5 * 100, 'it lands where it would have: on its line, a stride on');
+  const stands = runLinked(TOWARD, 182, () => ({}), lands(150, 160));
+  assert.deepEqual(falls(stands.log, 131, 182), [155, 179], 'standing on its print as it walks: not waited for');
+  // (he moves through the stop's listen window: heard (no spare), told, stamped; the stop goes on after the stamp, and he walks in)
+  const moved = runLinked(TOWARD, 400, (f) => ({ moving: (f >= 90 && f < 100) || f >= 200 }), (f, s) => ({ lands: s.phase === 'walk' && s.beat === 1 && s.step === 0 && s.t > 0.5 }));
   assert.ok(moved.s.stamps >= 1, 'he moved in the stop and was stamped, as always');
+  assert.equal(moved.s.obeyed, false);
   const resume = moved.log.findIndex((fr, i) => i > 71 && fr.phase === 'walk');
   assert.equal(at(moved.log, 'footfall').find((f) => f > resume), resume + 24, 'stamped in its last stop: the first foot of the walk on lands on him as it always did');
-  // (the foot lifted at 131 out of his reach; he is within its reach from 140 until it is down at 155)
-  const late = runLinked(TOWARD, 182, () => ({}), lands(140, 155));
-  assert.deepEqual(falls(late.log, 131, 182), [155, 179], 'a foot already in the air when he comes into its reach is not taken back');
-  const sameWay = runLinked(DEF, 182, () => ({}), lands(125, 140));
-  assert.deepEqual(falls(sameWay.log, 131, 182), [155, 179], 'a giant walking his way: never the still step (he keeps behind it, gaitPiece.ts keepBehind)');
+  const sameWay = runLinked(DEF, 182, walkOn(140, 182), lands(150, 160));
+  assert.deepEqual(falls(sameWay.log, 131, 182), [155, 179], 'a giant walking his way never holds (he keeps behind it, gaitPiece.ts keepBehind)');
 });

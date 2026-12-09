@@ -346,9 +346,8 @@ export interface GaitLink {
    *  time is out, at any height (`nearing`) */
   under?: boolean;
   nearing?: boolean;
-  /** ONE WHO OBEYS IS NEVER TROD (the piece says it each step, every giant; gait.ts reads it only for one that walks TOWARD him): he is,
-   *  or could be at his top speed, within its reach of the print the foot due comes down on a whole stride on, before a step's time is
-   *  out (as `nearing`, of that print) */
+  /** ONE WHO OBEYS IS NEVER TROD (the piece says it each step, every giant; gait.ts reads it only for one that walks TOWARD him): he is
+   *  within its reach of the print the foot in the air comes down on a whole stride on, on its floor: where it would tread him */
   lands?: boolean;
 }
 
@@ -656,11 +655,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         //  of 32 runs of 3-3 on Normal (ENG-33U))
         s.whole = false;
         s.still = !walkingIn(s) && strideNow(def, set, s) === 0 && !!link?.nearing;
-        // (ONE WHO OBEYS IS NEVER TROD: walking TOWARD him, the foot due would come down a stride on within his reach, or where he could
-        //  be at his top speed before it is down, and he heard Dot's rule (no miss in its last stop): it does not lift. A still step, all
-        //  four feet down, the script on its own clock; he walks on under its belly as it walks, and the foot lifts once he is clear.
-        //  It came down on the bare new player who set off as its stop ended, 3 times running on 3-3's under stretch (ENG-33V))
-        if (!s.still && towardHim(def, s) && s.obeyed !== false && !!link?.lands && strideNow(def, set, s) > 0) s.still = true;
+
       }
       // (lifted, it found him under it all the same (he was set down there): it never comes down on him, and never waits: it takes a
       //  whole step instead, a stride on, and its shadow shows its full lead on that print before it lands)
@@ -671,6 +666,11 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
+        // (ONE WHO OBEYS IS NEVER TROD: walking TOWARD him, the foot in the air is due down a stride on, within its reach of him, and he is
+        //  walking on through as it walks, having heard Dot's rule (no miss in its last stop): it HOLDS, up, until he is clear of its
+        //  print, and comes down then. Never for one who stands there: a foot never waits for him without end (ENG-33U). It came down on
+        //  the bare new player who set off as its stop ended, 3 times running on 3-3's under stretch (ENG-33V))
+        if (towardHim(def, s) && s.obeyed !== false && !!link?.lands && h.moving && !s.still && strideNow(def, set, s) > 0) { s.t = set.stepS - 2 * EPS; break; }
         const b = beatOfGait(set, s)!;
         s.t -= set.stepS;
         s.unkept = false;
@@ -1047,7 +1047,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0 }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0, obeyed: undefined, stopMiss: undefined }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
