@@ -8,11 +8,15 @@
  *   hang     a drop swelling under a stalactite's tip (drip-hang: 436 x 645), 44 px tall at its full size (half his height)
  *   fall     the drop falling (drip-fall: 363 x 669), 48 px tall
  *   splash   the drop bursting where it lands (drip-splash-a / -b: 579 x 535, 586 x 541), 56 px wide, its foot on the floor
+ *   stalactite  World 3's painted stalactite (w3-props#stalactite) a drip hangs from: 80 px wide, its tip over the drop
  *   grotto   the fall home's tall backdrop (grotto-shaft: 928 x 1664, opaque), 1.8 x: 1670 x 3000 world px; walls both sides, the open
  *            dark middle he falls down, a pool at its foot (its foot row is the floor line)
  *
  * Pure (no canvas): the drawer (humArt.ts), the lay (direct/lay.ts backdrop rows) and the tests share these numbers.
  */
+import { W3_PROPS_URL } from './w3Art.ts';
+import { W3_FRAMES } from './w3PropsData.ts';
+
 const U = (n: string) => new URL(`../assets/w3-34/${n}`, import.meta.url).href;
 
 export const HUM_URLS = {
@@ -23,6 +27,8 @@ export const HUM_URLS = {
   splashA: U('drip-splash-a.webp'),
   splashB: U('drip-splash-b.webp'),
   grotto: U('grotto-shaft.webp'),
+  // (the drip hangs from World 3's painted stalactite, w3-props#stalactite: Matt's World 3 sheet, the same piece its dressing draws)
+  stalactite: W3_PROPS_URL,
 } as const;
 export type HumPicKey = keyof typeof HUM_URLS;
 
@@ -35,6 +41,7 @@ export const HUM_PIC: Record<HumPicKey, { w: number; h: number }> = {
   splashA: { w: 579, h: 535 },
   splashB: { w: 586, h: 541 },
   grotto: { w: 928, h: 1664 },
+  stalactite: { w: W3_FRAMES.stalactite.w, h: W3_FRAMES.stalactite.h },
 };
 
 /** the thread's pictures: their scale (world px a picture px), where the strand runs on the picture (x) and the knot bead's middle */
@@ -50,6 +57,9 @@ export const threadTileH = HUM_PIC.thread.h * THREAD_ART.scale;
 /** the drip's drawn sizes (world px): the hanging drop's height at its full swell, and the swell's start (a share of it); the falling drop's
  *  height; the splash's width and how long it shows from the moment the drop lands (s: inside the burst, podfall.ts POD.burst) */
 export const DRIP_ART = { hang: 44, swell0: 0.6, fall: 48, splash: 56, splashFor: 0.3 } as const;
+/** the stalactite a drip hangs from (w3-props#stalactite, the lead's ruling 12-09 11:30 AM ET): drawn `w` px wide (100 tall: 1.1 of Pokey),
+ *  its tip (`tipX` of its width, its bottom row) right over the drop's top, so the drop swells DOWN from the tip to where it lets go */
+export const STALACTITE_ART = { w: 80, tipX: 0.455 } as const;
 
 /** the grotto backdrop's scale (world px a picture px): 1.8, so 1670 x 3000 */
 export const GROTTO_ART = { scale: 1.8 } as const;

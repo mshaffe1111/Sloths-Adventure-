@@ -13,7 +13,8 @@
  * carry their name and state, so a test can see what was drawn.
  */
 import { trackAtlas } from './atlasLoader.ts';
-import { DRIP_ART, HUM_PIC, HUM_URLS, THREAD_ART, gradePx, type HumPicKey, type ThreadState } from './humArtData.ts';
+import { DRIP_ART, HUM_PIC, HUM_URLS, STALACTITE_ART, THREAD_ART, gradePx, type HumPicKey, type ThreadState } from './humArtData.ts';
+import { W3_FRAMES } from './w3PropsData.ts';
 
 /** a picture a drawer may draw: anything drawImage takes that knows its size (a test's stand-in carries its name) */
 export type HumPic = CanvasImageSource & { width: number; height: number; tag?: string };
@@ -32,7 +33,7 @@ let test: ((key: string) => HumPic | null) | null = null;
 const THREAD_STATES: readonly ThreadState[] = ['lit', 'dark', 'gold', 'flash'];
 
 /** a canvas `w` x `h` with the picture drawn into it whole, every pixel through `px` (none: as painted); null with no canvas */
-function bakeOne(im: HTMLImageElement, w: number, h: number, px?: (r: number, g: number, b: number) => [number, number, number]): HTMLCanvasElement | null {
+function bakeOne(im: HTMLImageElement, w: number, h: number, px?: (r: number, g: number, b: number) => [number, number, number], src?: { x: number; y: number; w: number; h: number }): HTMLCanvasElement | null {
   if (typeof document === 'undefined') return null;
   const cv = document.createElement('canvas');
   cv.width = Math.max(1, Math.round(w));
@@ -40,7 +41,8 @@ function bakeOne(im: HTMLImageElement, w: number, h: number, px?: (r: number, g:
   const c = cv.getContext('2d');
   if (!c) return null;
   c.imageSmoothingQuality = 'high';
-  c.drawImage(im, 0, 0, cv.width, cv.height);
+  if (src) c.drawImage(im, src.x, src.y, src.w, src.h, 0, 0, cv.width, cv.height);
+  else c.drawImage(im, 0, 0, cv.width, cv.height);
   if (px) {
     try {
       const d = c.getImageData(0, 0, cv.width, cv.height);
@@ -93,6 +95,12 @@ function bake(key: HumPicKey, im: HTMLImageElement) {
     }
     return;
   }
+  if (key === 'stalactite') {
+    // (cut from World 3's sheet, at twice its drawn size)
+    const w = STALACTITE_ART.w, cv = bakeOne(im, w * HUM_BAKE, ((w * P.h) / P.w) * HUM_BAKE, undefined, W3_FRAMES.stalactite);
+    if (cv) baked.set(key, cv);
+    return;
+  }
   // (the drip's pictures: at twice the size each is drawn, its full size)
   const tall = key === 'hang' ? DRIP_ART.hang : key === 'fall' ? DRIP_ART.fall : (DRIP_ART.splash * P.h) / P.w;
   const cv = bakeOne(im, (tall * P.w * HUM_BAKE) / P.h, tall * HUM_BAKE);
@@ -115,7 +123,7 @@ function load(key: HumPicKey) {
 /** the pictures each part needs */
 export const HUM_PARTS = {
   thread: ['thread', 'knot'],
-  drip: ['hang', 'fall', 'splashA', 'splashB'],
+  drip: ['stalactite', 'hang', 'fall', 'splashA', 'splashB'],
   grotto: ['grotto'],
 } as const satisfies Record<string, readonly HumPicKey[]>;
 export type HumPart = keyof typeof HUM_PARTS;
@@ -142,7 +150,7 @@ export function threadPic(which: 'thread' | 'knot', state: ThreadState): HumPic 
 }
 
 /** a drip's picture (baked at HUM_BAKE x its drawn size), or null while it loads */
-export function dripPic(which: 'hang' | 'fall' | 'splashA' | 'splashB'): HumPic | null {
+export function dripPic(which: 'stalactite' | 'hang' | 'fall' | 'splashA' | 'splashB'): HumPic | null {
   if (test) return test(which);
   load(which);
   return baked.get(which) ?? null;

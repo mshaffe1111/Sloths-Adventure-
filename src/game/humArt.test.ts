@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { paintHumForTest, HUM_BAKE, type HumPic } from './humArt.ts';
-import { DRIP_ART, HUM_PIC, THREAD_ART, THREAD_GRADE, capDarkPx, gradePx, threadTileH, threadTileW } from './humArtData.ts';
+import { DRIP_ART, HUM_PIC, STALACTITE_ART, THREAD_ART, THREAD_GRADE, capDarkPx, gradePx, threadTileH, threadTileW } from './humArtData.ts';
 import { drawThread, PALE, THREAD_DRAW, type ThreadShow } from './threadArt.ts';
 import { threadDx, threadHang, threadKnots, threadWorms, type Thread } from './thread.ts';
 import { dripLook, dripSplash, drawDrip } from './dripArt.ts';
@@ -203,22 +203,31 @@ test('a DRIP is its painted drop by its beat time: swelling through its tell, fa
   try {
     const { ctx, R } = recorder();
     drawDrip(ctx, drip, on('warn', 1), 0);
-    assert.equal(R.pics[0].tag, 'hang');
-    assert.ok(Math.abs(R.pics[0].bl.y - drip.top) < 1e-6 && Math.abs(R.pics[0].h - DRIP_ART.hang) < 1e-6, 'its bottom at the column\'s top, 44 px tall');
+    // (it hangs from the painted stalactite, w3-props#stalactite: its tip right over the drop's top, the lead's ruling 12-09)
+    assert.equal(R.pics[0].tag, 'stalactite');
+    const tipY = drip.top - DRIP_ART.hang;
+    assert.ok(Math.abs(R.pics[0].bl.y - tipY) < 1e-6 && Math.abs(R.pics[0].tl.x + (R.pics[0].tr.x - R.pics[0].tl.x) * STALACTITE_ART.tipX - drip.x) < 1e-6, 'the tip over the drop');
+    assert.equal(R.pics[1].tag, 'hang');
+    assert.ok(Math.abs(R.pics[1].tl.y - tipY) < 1e-6 && Math.abs(R.pics[1].bl.y - drip.top) < 1e-6, 'full: from the tip to the column\'s top, 44 px');
+    const e = recorder();
+    drawDrip(e.ctx, drip, on('warn', 0), 0);
+    assert.ok(Math.abs(e.R.pics[1].tl.y - tipY) < 1e-6 && Math.abs(e.R.pics[1].h - DRIP_ART.hang * DRIP_ART.swell0) < 1e-6, 'small: its top still at the tip (it swells down)');
     const f = recorder();
     drawDrip(f.ctx, drip, on('on', 0, 0.3), 0);
+    f.R.pics.shift();
     assert.ok(Math.abs(f.R.pics[0].bl.y - (drip.top + 0.3 * POD.speed)) < 1e-6 && Math.abs(f.R.pics[0].h - DRIP_ART.fall) < 1e-6, 'its tip at the falling drop\'s bottom');
     const s = recorder();
     drawDrip(s.ctx, drip, on('on', 0, fallT + 0.02), 0);
+    s.R.pics.shift();
     assert.ok(Math.abs(s.R.pics[0].bl.y - drip.land) < 1e-6 && Math.abs(Math.abs(s.R.pics[0].tr.x - s.R.pics[0].tl.x) - DRIP_ART.splash) < 1e-6, 'its foot where it lands, 56 px wide');
     // (drawPod: a pod with no vine is the drip; a pod with a vine is World 1's pod, untouched: none of the drip's pictures)
     const pd = recorder();
     drawPod(pd.ctx, drip, on('warn', 0.5), 0);
-    assert.deepEqual(tags(pd.R.pics), ['hang']);
+    assert.deepEqual(tags(pd.R.pics), ['hang', 'stalactite']);
     assert.equal(pd.R.fills + pd.R.strokes, 0, 'no code shape');
     const w1 = recorder();
     drawPod(w1.ctx, { ...drip, vine: 4 }, on('warn', 0.5), 0, { topY: 300, bottomY: 760 });
-    assert.ok(!w1.R.pics.some((p) => ['hang', 'fall', 'splashA', 'splashB'].includes(p.tag)), 'World 1\'s pod draws no drip');
+    assert.ok(!w1.R.pics.some((p) => ['stalactite', 'hang', 'fall', 'splashA', 'splashB'].includes(p.tag)), 'World 1\'s pod draws no drip');
   } finally { paintHumForTest(null); }
 });
 
