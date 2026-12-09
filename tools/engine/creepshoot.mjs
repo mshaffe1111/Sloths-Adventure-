@@ -1,8 +1,8 @@
 /**
  * ENG-34E's still of the hum toy's creep as the lead ruled it (src/game/threadFixtureStage.ts, `window.__play('3-93')`; phraseCheck.ts rules
  * 0 and 0b), on the real page at phone size, upright 400x880 and sideways 880x400, Normal, on a fake clock stepped a frame at a time:
- *   hang-note1  Pokey hanging on the root at the first creep thread, touching it, the floor's end (a standing reach short of the thread,
- *               phraseCheck STAND_SHORT) behind him and the water under him
+ *   hang-note1  Pokey hanging on the root at the first creep thread, touching it, the water under him and the floor's end (the ledge's
+ *               lip, as at fc3980127; the lead's ruling 10:27 PM 12-08) behind him
  *   node tools/engine/creepshoot.mjs <out dir> [port]
  * (At 186332b40 this file shot the child's walk-off at the old toy's lip, x 1700; those stills are in that commit.)
  */
@@ -63,7 +63,7 @@ try {
       for (let i = 0; i < 6; i++) {
         const box = page.getByText("Tap here when you've read it", { exact: false });
         if (!(await box.count()) || !(await box.first().isVisible().catch(() => false))) return;
-        await box.first().click({ timeout: 2000 }).catch(() => {});
+        await box.first().click({ timeout: 2000, force: true }).catch(() => {});
         await page.clock.runFor(ms);
         await sleep(150);
       }
@@ -85,8 +85,11 @@ try {
     await until((x) => window.__engine().player.x >= x + 4, 200, n1);
     await page.keyboard.up('ArrowRight');
     await frame();
-    // (Dot's card tapped away, one frame at most: a box over the floor's end is no picture of it)
-    await dismissDot();
+    // (Dot's card tapped away: a box over the water is no picture of it. He hangs still meanwhile, keys up, so the moment is kept)
+    for (let i = 0; i < 4; i++) {
+      await dismissDot(400);
+      if (!(await page.getByText("Tap here when you've read it", { exact: false }).first().isVisible().catch(() => false))) break;
+    }
     await shot('hang-note1');
     await ctx.close();
   }

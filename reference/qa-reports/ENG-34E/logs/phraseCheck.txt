@@ -1,19 +1,17 @@
 TAP version 13
 # \# phrase check, the toys: hum normal: laid; bar normal: laid; bar pit normal: laid; hum easy: laid; bar easy: laid; bar pit easy: laid
 # \# plant, a note a beat too far (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 2221, beat 6 is reached 6.65 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 5.70 s: 0.95 s late, 81 px too far
-# \# plant, the creep 1100 px on (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 3079, beat 4 is reached 4.84 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 3.80 s: 1.04 s late, 296 px too far; the listening ledge 'creep' (Normal): the note of the thread at x 3160, beat 5 is reached 5.12 s after the phrase's ONE at the earliest (set off on ONE, at f
+# \# plant, the count-in cut to a beat (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 1 is reached 3.68 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 0.95 s: 2.73 s late, 232 px too far; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 2 is reached 4.63 s after the phrase's ONE at the earliest (set off on ONE, at f
 # \# plant, a note a beat too far (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2311, beat 6 is reached 7.70 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 6.60 s: 1.10 s late, 94 px too far
-# \# plant, the creep 1100 px on (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 3130, beat 4 is reached 5.02 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 4.40 s: 0.62 s late, 176 px too far
-# \# plant, the old creep (normal): direct level 3-93: the listening ledge 'creep' (Normal): its first catch, the root at x 1656-2544, has no floor under 60% of its count-in stretch (x 1656-1850 of 1656-1979): it can be caught only by a jump off a lip over water or a pit; run the floor on under it, to a standing reach short of the first note
-# \# the toy (normal): floor to x 1853.0 = the first note 1979.0 - flightShort 126.0; the count-in 1656-1979.0 is 61% over floor
-# \# plant, the old creep (easy): direct level 3-93: the listening ledge 'creep' (Easy): its first catch, the root at x 1656-2544, has no floor under 60% of its count-in stretch (x 1656-1880 of 1656-2030): it can be caught only by a jump off a lip over water or a pit; run the floor on under it, to a standing reach short of the first note
-# \# the toy (easy): floor to x 1904.0 = the first note 2030.0 - flightShort 126.0; the count-in 1656-2030.0 is 66% over floor
-# \# plant, the creep's tails low (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-1979) reaches it (a standing reach, 31.5 px; its tail at y 692): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1979 under its root flies 117 px before he holds (0 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1979 under its root flies 117 px before he holds (81 px to the note): end that floor 126.0 px short of it
-# \# plant, dea7feea9's floor end (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1948 under its root flies 117 px before he holds (32 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1948 under its root flies 117 px before he holds (112 px to the note): end that floor 126.0 px short of it
-# \# plant, the creep's tails low (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-2030) reaches it (a standing reach, 31.5 px; its tail at y 712): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 2030 under its root flies 117 px before he holds (0 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 2030 under its root flies 117 px before he holds (94 px to the note): end that floor 126.0 px short of it
-# \# plant, dea7feea9's floor end (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1999 under its root flies 117 px before he holds (32 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1999 under its root flies 117 px before he holds (125 px to the note): end that floor 126.0 px short of it
-# \# flown carry (normal): the most 116.5 px past the floor's end before he holds; by press frame from his last grounded one: -10f -40.3, -9f -30.8, -8f -21.9, -7f -12.4, -6f -3.5, -5f 6.0, -4f 14.9, -3f 24.4, -2f 33.3, -1f 42.8, +0f 51.8, +1f 61.3, +2f 70.2, +3f 88.6, +4f 116.5, +5f miss, +6f miss, +7f miss, +8f miss
-# \# flown carry (easy): the most 116.5 px past the floor's end before he holds; by press frame from his last grounded one: -10f -49.3, -9f -40.3, -8f -30.8, -7f -21.9, -6f -12.4, -5f -3.5, -4f 6.0, -3f 14.9, -2f 24.4, -1f 33.3, +0f 42.8, +1f 51.8, +2f 61.3, +3f 79.7, +4f 98.1, +5f 116.5, +6f miss, +7f miss, +8f miss
+# \# plant, the count-in cut to a beat (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 1 is reached 4.28 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 1.10 s: 3.18 s late, 271 px too far; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 2 is reached 5.38 s after the phrase's ONE at the earliest (set off on ONE, at full 
+# \# the toy (normal): the water 1700.0-2500.0, the last creep note at x 2382.8
+# \# the toy (easy): the water 1700.0-2529.0, the last creep note at x 2497.5
+# \# plant, the creep's tails low (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-1979) reaches it (a standing reach, 31.5 px; its tail at y 692): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1979 under its root flies 69 px before he holds (0 px to the note): end that floor 78.7 px short of it
+# \# plant, dea7feea9's floor end (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1948 under its root flies 69 px before he holds (32 px to the note): end that floor 78.7 px short of it
+# \# plant, the creep's tails low (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-2030) reaches it (a standing reach, 31.5 px; its tail at y 712): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 2030 under its root flies 55 px before he holds (0 px to the note): end that floor 64.8 px short of it
+# \# plant, dea7feea9's floor end (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1999 under its root flies 55 px before he holds (32 px to the note): end that floor 64.8 px short of it
+# \# flown carry (normal): the most 69.2 px past the floor's end before he holds; by phase (the most over presses -10f..0f): 0 px back 61.3, 1 px back 69.2, 2 px back 68.2, 3 px back 67.2, 4 px back 66.2, 5 px back 65.2, 6 px back 64.2, 7 px back 63.2, 8 px back 62.2, 9 px back 61.2
+# \# flown carry (easy): the most 55.3 px past the floor's end before he holds; by phase (the most over presses -10f..0f): 0 px back 51.8, 1 px back 50.8, 2 px back 49.8, 3 px back 48.8, 4 px back 47.8, 5 px back 46.8, 6 px back 55.3, 7 px back 54.3, 8 px back 53.3, 9 px back 52.3
 # \# the registry (3-2, 3-3): no putBack
 # \# plant, a registered stage naming a putBack: direct level x-planted (layout 1, normal): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage; direct level x-planted (layout 1, easy): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage
 # \# plant, a cap row in reach (normal): direct level 3-93: the listening ledge 'start' (Normal): a cap row at x 1300, 1500, 1700 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a cap gone dark under him puts him back on the ledge; move it past x 2245, or name the put-back as the intent (the ledge's putBack)
@@ -32,82 +30,82 @@ TAP version 13
 # \# flown run (normal, 4 bars): 3932.3 px in 14.25 s from a stand; the check's reach 4061.3 px
 # \# flown run (easy, 1 bar): 1813.8 px in 6.60 s from a stand; the check's reach 1881.0 px
 # \# flown run (easy, 4 bars): 4549.2 px in 16.50 s from a stand; the check's reach 4702.5 px
-# \# flown creep (normal, jump at x 1823): catch 0.233 s (credited 0.4); flown 1.784, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 2.419, 0.950, 0.950, 0.950, 0.950, 0.950 s
-# \# flown creep (normal, jump at x 1843): catch 0.233 s (credited 0.4); flown 1.634, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 2.419, 0.950, 0.950, 0.950, 0.950, 0.950 s
-# \# flown creep (easy, jump at x 1874): catch 0.167 s (credited 0.4); flown 2.162, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 2.598, 1.100, 1.100, 1.100, 1.100, 1.100 s
-# \# flown creep (easy, jump at x 1894): catch 0.167 s (credited 0.4); flown 2.012, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 2.598, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown creep (normal, jump at x 1660): catch 0.267 s (credited 0.4); flown 3.063, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 3.682, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (normal, jump at x 1695): catch 0.267 s (credited 0.4); flown 2.763, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 3.682, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (easy, jump at x 1660): catch 0.200 s (credited 0.4); flown 3.813, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 4.282, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown creep (easy, jump at x 1695): catch 0.200 s (credited 0.4); flown 3.513, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 4.282, 1.100, 1.100, 1.100, 1.100, 1.100 s
 # \# flown climb (normal): grab, knot, knot, knot; flown 0.000, 0.950, 0.950, 0.950 s; credited 0.000, 0.950, 0.950, 0.950 s
 # \# flown climb (easy): grab, knot, knot, knot; flown 0.000, 1.100, 1.100, 1.100 s; credited 0.000, 1.100, 1.100, 1.100 s
 # Subtest: GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
 ok 1 - GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
   ---
-  duration_ms: 10.326683
+  duration_ms: 10.606276
   type: 'test'
   ...
-# Subtest: PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep (its floor and water with it) moved 1100 px on from its ledge (its first note late from the ledge): refused by name, each setting
-ok 2 - PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep (its floor and water with it) moved 1100 px on from its ledge (its first note late from the ledge): refused by name, each setting
+# Subtest: PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the creep's count-in cut from 4 beats to 1 (its first note late from the ledge): refused by name, each setting
+ok 2 - PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the creep's count-in cut from 4 beats to 1 (its first note late from the ledge): refused by name, each setting
   ---
-  duration_ms: 3.22462
+  duration_ms: 4.175348
   type: 'test'
   ...
-# Subtest: PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the water from there under the root): its first catch is only a jump off a lip over water, refused by name, each setting; the toy as laid runs its floor to its first note
-ok 3 - PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the water from there under the root): its first catch is only a jump off a lip over water, refused by name, each setting; the toy as laid runs its floor to its first note
+# Subtest: NO RULE 0 (the lead, 10:27 PM 12-08): the toy's creep, caught by a jump off the ledge's lip over the water (as at fc3980127), lays on both settings; Easy's far bank starts a standing reach past its last creep note
+ok 3 - NO RULE 0 (the lead, 10:27 PM 12-08): the toy's creep, caught by a jump off the ledge's lip over the water (as at fc3980127), lays on both settings; Easy's far bank starts a standing reach past its last creep note
   ---
-  duration_ms: 1.426341
+  duration_ms: 1.455022
   type: 'test'
   ...
 # Subtest: PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
 ok 4 - PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
   ---
-  duration_ms: 2.168686
+  duration_ms: 3.605111
   type: 'test'
   ...
-# Subtest: FLOWN: REACH.carry is the flight's: from the hum toy's floor end at a full run, a held press from 10 frames before his last grounded frame to the engine's last forgiveness frame after it, the furthest he gets past the end before he holds the root (116.5 px Normal, 116.5 Easy), each setting
-ok 5 - FLOWN: REACH.carry is the flight's: from the hum toy's floor end at a full run, a held press from 10 frames before his last grounded frame to the engine's last forgiveness frame after it, the furthest he gets past the end before he holds the root (116.5 px Normal, 116.5 Easy), each setting
+# Subtest: FLOWN: REACH.carry is the flight's: from the hum toy's floor end (the lip) at a full run, a held press from 10 frames before his last grounded frame up to it (on time: the lead, 10:27 PM 12-08), over every phase of his last step against the lip, the furthest he gets past the end before he holds the root (69.2 px Normal, 55.3 Easy), each setting
+ok 5 - FLOWN: REACH.carry is the flight's: from the hum toy's floor end (the lip) at a full run, a held press from 10 frames before his last grounded frame up to it (on time: the lead, 10:27 PM 12-08), over every phase of his last step against the lip, the furthest he gets past the end before he holds the root (69.2 px Normal, 55.3 Easy), each setting
   ---
-  duration_ms: 145.462368
+  duration_ms: 519.59515
   type: 'test'
   ...
 # Subtest: putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
 ok 6 - putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
   ---
-  duration_ms: 0.939701
+  duration_ms: 1.221986
   type: 'test'
   ...
 # Subtest: PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
 ok 7 - PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
   ---
-  duration_ms: 1.507456
+  duration_ms: 1.848282
   type: 'test'
   ...
 # Subtest: PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
 ok 8 - PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
   ---
-  duration_ms: 2.412158
+  duration_ms: 3.560214
   type: 'test'
   ...
 # Subtest: FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
 ok 9 - FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
   ---
-  duration_ms: 548.924105
+  duration_ms: 1003.847585
   type: 'test'
   ...
 # Subtest: FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
 ok 10 - FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
   ---
-  duration_ms: 367.588876
+  duration_ms: 473.682128
   type: 'test'
   ...
 # Subtest: FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
 ok 11 - FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
   ---
-  duration_ms: 30.283612
+  duration_ms: 57.179265
   type: 'test'
   ...
 # Subtest: FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
 ok 12 - FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
   ---
-  duration_ms: 10.816125
+  duration_ms: 14.206003
   type: 'test'
   ...
 1..12
@@ -118,4 +116,4 @@ ok 12 - FLOWN: on the climb ledge, the hum climb is grabbed where he stands and 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2116.987859
+# duration_ms 3345.680736
