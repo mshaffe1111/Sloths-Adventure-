@@ -127,7 +127,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   attempts at a phrase (a loop); runs of 3+ are listed for the help ladder, not failures (3 running measured luck at a 25% late
   press); (4) KEEP THE BEAT 160/160 unchanged. LESSON: four toys in an hour chased a rule built on a guess; the first finding (the
   child's lip aim) already said it.
-  10:31 PM built (REPORTED, d5d12f400; phraseCheck 12/12): the toy differs from fc3980127 only by Easy's far bank (2529.0); rule 0
+  10:30 PM built (REPORTED, d5d12f400; phraseCheck 12/12): the toy differs from fc3980127 only by Easy's far bank (2529.0); rule 0
   gone with its comment; on-time carry flown over every phase of his last step: 69.2 px Normal, 55.3 Easy (same definition, pinned);
   both 0b plants refused by name. The bar running.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
