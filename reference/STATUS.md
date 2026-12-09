@@ -109,6 +109,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   forgiveness frames (both settings). 34D's humReplay is 9/9 on its own head, so its 2 reds were the toy's. RULED (Y): carry 116.5
   + a frame; floor ends Normal 1853 (61% of count-in), Easy 1904 (66%); rule 0's bound 3/5. Bar: KEEP THE BEAT 160/160, humReplay
   9/9 and humSound 2/2 on scratch merges, no number moved, the child per phrase, the still.
+  10:24 PM STOPPED (REPORTED, 7bdfc7f81): KEEP THE BEAT 158/160; all else at the bar (phraseCheck 12/12, plainBots 5/5 with longest
+  run 1-2, humReplay 9/9 and humSound 2/2 on scratch merges). The 2: a child's late press PLUS his double jump carries 142-186 px.
+  RULED 10:25 PM (1), the last carry: REACH.carry = furthest hold over every jump the engine allows (on time, late, double at any
+  frame), flown per setting; rule 0's bound 1/3; stop before building if under 1/3. Not (2): the child's walk-off follows his lip aim
+  wherever the lip is (its finding). Not (3): no number moves.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
