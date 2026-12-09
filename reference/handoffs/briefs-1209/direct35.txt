@@ -32,7 +32,8 @@ never harder in any number; one straight line, no map, no branches):
 10 the last lantern: it settles back to sleep behind him (eyes closing one at a time, as built), the exit.
 Lanterns are the checkpoints, 25-40 s apart; a plain flag only where the flag test needs one. Every first appearance is SAFE and
 TAUGHT by the line given for it, with time to read. UPRIGHT: the next lantern or the hunter's pulse is in view wherever he must
-decide. No find unless one is given below. Nothing from another game's names, characters, art or layout.
+decide. WATER: the engine has ONE water line per stage (waterY); any pool or gap with water sits on the lowest floor, never on a
+raised one (a pool above it reads as a black pit upright: DIRECT-34, 4:05 PM). No find unless one is given below. Nothing from another game's names, characters, art or layout.
 
 THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel35.test.ts):
 PENDING MATT'S ANSWER (asked 3:35 PM). Until the lead's GO names the final set, lay these (set A, the lead's recommendation), in ONE text table so
