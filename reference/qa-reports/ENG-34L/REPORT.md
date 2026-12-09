@@ -59,6 +59,7 @@ Lead's rulings (11:24 AM):
 | 4 drawcheck, ALONE (nothing else running), head 51a2f76d | `played 48 of 48 asked (scenario x orientation)` `PASS (938 s ...)` EXIT 0, 11:51 AM-12:07 PM. Its scenarios hold no hum toy. My canvas change is only the door call not drawn after the touch; Dot's light is the DOM overlay | logs/drawcheck.txt |
 | 4 clipcheck, head 51a2f76d | `PASS (83 known) (434 s ...)` EXIT 0, 12:07-12:14 PM: the same 83 known as 34Y's run. Its saves play no hum stage; the hum toy's screens are the stills, both orientations | logs/clipcheck.txt |
 | 5 look at it | the stills below, all looked at by me | pics/ |
+| (not in the brief) timecheck over 857e84cf6..the report commit (full history fetched; the clone was shallow) | `time-stamp check over 857e84cf6..HEAD: 8 commits, 1 files, 107 lines they wrote, 13 stamps` `PASS` EXIT 0 | logs/time.txt |
 
 ## Worst case behind him (the toy)
 | gap | how far | known how |
