@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 1:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 1:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -30,11 +30,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (12:57 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- ENG-34P, session_01FhBbYMfx5PumY49dCvhe3s, started 11:01 AM, effort high, t-eng-34p from t-eng-34 857e84cf6; brief
-  briefs-1209/eng-34p.txt. 3-4's painted pieces go in: the thread strip and knot (lit, asleep, gold, pale baked once), the drip (hang,
-  fall, splash), the lit cap on capS (lit, dark, sunk), the ledge's floor glow on the beat, the grotto shaft behind the fall home (a
-  lay.ts row). CHECKPOINT 1 11:46 AM, push 1:31 PM, hard stop 2:16 PM.
+## Lanes (1:16 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-34Z (the merge box), session_01FhBbYP9Q77duwg6F9goKVM, started 12:56 PM, effort xhigh, ON t-eng-34 from 857e84cf6; brief
   briefs-1209/eng-34z.txt. Merges 34L 1d4e93382 and HL1 318f8c806 now, 34P at its final push; proves them together (Dot in the light
   + the help rung's line in view; wings and ledge glow on one clock; the replay over painted threads); plainBots/phraseCheck + a careful
@@ -46,10 +42,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   ONE with ONE, Normal and Easy). FOUND: "the score has shown" had two definitions (34L shownAt; 34P markScore a frame or two later;
   further apart on an all-gold phrase). RULED 1:11 PM option 2: one definition, the wings' moment, one line at threadPiece.ts:438, done by
   ENG-34P before its hash, with a steady check. Waiting on 34P's hash. Sent 1:04 PM: the sharper grotto (ad53cf0c7) replaces 34P's after merge 3, same world size.
-- ENG-34P LOOKED 12:57 PM (56c0f02fa, report draft + logs read): drawcheck alone 48/48 PASS (1149 s); lock 102/102 unchanged; humArt 9/9
-  (RED on base); artcheck, knowncheck, tsc, gen PASS; full unit run and clipcheck running. Rough (its list): asleep faint past the
-  first; pale faint (rings carry it); the KNOT reads as one more drop, not a hold (FOLLOW-UP: a painted knot, round 2); drips need a
-  roof (level brief). Grotto native pass DONE 1:04 PM: s25 picked, 2142x3840 (reference/art/hf34/cut/grotto-shaft-hd.webp), ~$0.51, sandbox terminated.
+- ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
+  for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
+  on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
+  48/48 PASS (read at 1:00 PM); humArt 9/9, RED on base. Its FULL unit suite is VOID (it re-checked out the worktree under two runs;
+  owned): the merge box's counts. Its stills read at checkpoint 1. Follow-ups: a painted knot (round 2), the pale replay faint.
 - ENDED: ENG-34L ACCEPTED 12:51 PM, archived ($14.18; 1.4 h since 10:58 AM). t-eng-34l 1d4e93382 (code 4ea7ce9d). CHECKED by the lead in its logs:
   dotLight.test RED on base 0/5, head 5/5 (count-in: 48 beats each flashed on k x B, 16 ONEs bigger, both settings); 206 whole files
   1607 / 1605 pass / 0 fail / 2 todo with KEEP THE BEAT 160/160; 23 deeper importers 202 / 196 / 5 fail = validate.test's five, the same
