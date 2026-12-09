@@ -50,7 +50,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   young collection. Its proof log caught two faults, fixed: a set-back outside a phrase now drops the band; Easy's band follows his
   notes. Touch to sound: early TRUE note up to 150/250 ms (ruled), all else 67 ms at most. Asked for: the note list per phrase, and
   the ambience shown in a trace on a hum stage. Running: 214 test files and the lock.
-  10:20 PM LEAD'S LOOK (branch read): cc144b5e5 carries the note list per phrase (creep beats 4-9 = tune 1-6, D5 E5 F#5 F#5 E5 F#5;
+  10:19 PM LEAD'S LOOK (branch read): cc144b5e5 carries the note list per phrase (creep beats 4-9 = tune 1-6, D5 E5 F#5 F#5 E5 F#5;
   climb grab A5) and logs/ambTrace.txt: CHECKED in the log, on the hum toy the ambience runs, every recorded stem 0, drum 0, hum voices
   grow and the band reaches 3; 3-2 and 2-9 keep stems 1.00 and the drum. Waiting on its 214 files and lock.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
