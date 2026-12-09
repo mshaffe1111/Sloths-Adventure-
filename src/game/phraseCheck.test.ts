@@ -18,7 +18,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BAR, BAR_TEMPO, barCfg, barToyLayout } from './direct/barHarness.ts';
 import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, humToyNotes, humToyWater, threadFixtureLevel } from './threadFixtureStage.ts';
-import { COUNT_IN_FLOOR, REACH, STAND_SHORT, phraseFaults, phraseReach, putBackFaults, type PlannedNote } from './phraseCheck.ts';
+import { COUNT_IN_FLOOR, MET_HANGING, REACH, STAND_SHORT, flightShort, phraseFaults, phraseReach, putBackFaults, type PlannedNote } from './phraseCheck.ts';
 import { BODY_W } from './narrowBank.ts';
 import { barLevel } from './direct/barHarness.ts';
 import { onHum, type HumEvent, type HumNote } from './thread.ts';
@@ -80,11 +80,11 @@ test("PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the wate
     const got = lay(humCfg, L, s);
     console.log(`# plant, the old creep (${s}): ${got}`);
     const n1 = humToyNotes(s)[0], need = HUM_TOY.root[0] + COUNT_IN_FLOOR * (n1 - HUM_TOY.root[0]);
-    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): its first catch, the root at x ${HUM_TOY.root[0]}-${HUM_TOY.root[1]}, has no floor under three quarters of its count-in stretch \\(x ${HUM_TOY.root[0]}-${Math.round(need)} of ${HUM_TOY.root[0]}-${Math.round(n1)}\\): it can be caught only by a jump off a lip over water or a pit`));
-    // (the toy as laid: its floor ends a standing reach short of its first note, its water starts there; HUM_TOY.water[0] is open water on both)
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): its first catch, the root at x ${HUM_TOY.root[0]}-${HUM_TOY.root[1]}, has no floor under ${COUNT_IN_FLOOR * 100}% of its count-in stretch \\(x ${HUM_TOY.root[0]}-${Math.round(need)} of ${HUM_TOY.root[0]}-${Math.round(n1)}\\): it can be caught only by a jump off a lip over water or a pit`));
+    // (the toy as laid: its floor ends a running jump's flight short of its first note, its water starts there; HUM_TOY.water[0] is open water on both)
     const end = humToyLayout(s).beats[0].floors![0].x1;
-    console.log(`# the toy (${s}): floor to x ${end.toFixed(1)} = the first note ${n1.toFixed(1)} - STAND_SHORT ${STAND_SHORT.toFixed(1)}; the count-in ${HUM_TOY.root[0]}-${n1.toFixed(1)} is ${Math.round((100 * (end - HUM_TOY.root[0])) / (n1 - HUM_TOY.root[0]))}% over floor`);
-    assert.ok(Math.abs(end - (n1 - STAND_SHORT)) < 1e-9);
+    console.log(`# the toy (${s}): floor to x ${end.toFixed(1)} = the first note ${n1.toFixed(1)} - flightShort ${flightShort(s === 'easy').toFixed(1)}; the count-in ${HUM_TOY.root[0]}-${n1.toFixed(1)} is ${Math.round((100 * (end - HUM_TOY.root[0])) / (n1 - HUM_TOY.root[0]))}% over floor`);
+    assert.ok(Math.abs(end - (n1 - flightShort(s === 'easy'))) < 1e-9);
     assert.ok(humToyWater(s)[0] <= HUM_TOY.water[0] + 1e-9 && HUM_TOY.water[0] - humToyWater('easy')[0] < 1, `${s}: the water starts at ${humToyWater(s)[0]}, HUM_TOY.water[0] is ${HUM_TOY.water[0]}`);
   }
 });
@@ -96,10 +96,54 @@ test('PLANT the creep as it stood at 6ebf82223 (its floor run on to the first no
     L.beats[1].softWater![0].x0 = humToyNotes(s)[0];
     const got = lay(humCfg, L, s);
     console.log(`# plant, the creep's tails low (${s}): ${got}`);
-    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}, is crept from its root but met on foot from the floor at y ${TOY_Y.low} \\(x 0-${Math.round(humToyNotes(s)[0])}\\) within a standing reach .*a crept note is played hanging`));
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}: a crept note is met only hanging.*; a standing body on the floor at y ${TOY_Y.low} \\(x 0-${Math.round(humToyNotes(s)[0])}\\) reaches it`));
     // (only the first is over the floor: the rest hang over the water)
-    assert.equal((got.match(/met on foot/g) ?? []).length, 1);
+    assert.equal((got.match(/a standing body on the floor/g) ?? []).length, 1);
+    // dea7feea9's toy: its floor ending a standing reach short of the first note: a running lip jump from it flies into the note
+    const D = clone(humToyLayout(s));
+    D.beats[0].floors![0].x1 = humToyNotes(s)[0] - STAND_SHORT;
+    D.beats[1].softWater![0].x0 = humToyNotes(s)[0] - STAND_SHORT;
+    const dea = lay(humCfg, D, s);
+    console.log(`# plant, dea7feea9's floor end (${s}): ${dea}`);
+    assert.match(dea, new RegExp(`the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}: a crept note is met only hanging.*; a running lip jump from the floor ending at x ${Math.round(humToyNotes(s)[0] - STAND_SHORT)} under its root flies 117 px before he holds \\(32 px to the note\\)`));
+    assert.ok(dea.includes(MET_HANGING));
   }
+});
+
+test(`FLOWN: REACH.carry is the flight's: from the hum toy's floor end at a full run, a held press from 10 frames before his last grounded frame to the engine's last forgiveness frame after it, the furthest he gets past the end before he holds the root (${REACH.carry.normal} px Normal, ${REACH.carry.easy} Easy), each setting`, () => {
+  withHum(() => {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const end = humToyWater(s)[0];
+      const fly = (press: number | null) => {
+        const sim = new RealPlay(HUM_FIXTURE_ID, 1);
+        sim.stand(end - 300, TOY_Y.low);
+        const inp = rig(sim);
+        inp.triggerTouchMove('right');
+        let lastG = -1, gone = false, hold = NaN;
+        for (let f = 0; f < 200; f++) {
+          if (press !== null && f === press) inp.triggerTouchUp(0, 220);
+          frame(sim);
+          if (!gone && sim.p.grounded) lastG = f;
+          if (!sim.p.grounded && sim.p.x > end) gone = true;
+          if (sim.p.hanging) { hold = sim.p.x - end; break; }
+          // (a splash put him back: this press caught nothing from the floor's end)
+          if (gone && sim.p.x < end - 100) break;
+        }
+        return { lastG, hold };
+      };
+      const g = fly(null).lastG;
+      const by: string[] = [];
+      let most = -Infinity;
+      for (let k = -10; k <= 8; k++) {
+        const h = fly(g + k).hold;
+        by.push(`${k >= 0 ? '+' : ''}${k}f ${Number.isNaN(h) ? 'miss' : h.toFixed(1)}`);
+        if (!Number.isNaN(h)) most = Math.max(most, h);
+      }
+      console.log(`# flown carry (${s}): the most ${most.toFixed(1)} px past the floor's end before he holds; by press frame from his last grounded one: ${by.join(', ')}`);
+      assert.ok(Math.abs(most - REACH.carry[s]) <= 1, `${s}: flown ${most.toFixed(1)}, REACH.carry ${REACH.carry[s]}`);
+    }
+  });
 });
 
 test('putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name', () => {
