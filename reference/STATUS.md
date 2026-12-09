@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 1:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 1:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -41,7 +41,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   player on the toy; lock, drawcheck alone, clipcheck; then 3-4's pieces are FROZEN. CHECKPOINT 1 ~1:26 PM, push ~2:56 PM.
   CHECKPOINT 1 1:03 PM ACCEPTED 1:04 PM: merge 1 7ff35ec25 (34L, no conflict), merge 2 642232645 (HL1; one conflict, engine.ts softFall
   ~6505: help, else rung, then the ledge put-back and humDrop; the lead READ the merged lines); changed lines 1618 = 1618 (34L + HL1, a
-  multiset); tsc EXIT 0. Waiting on 34P's hash. Sent 1:04 PM: the sharper grotto (ad53cf0c7) replaces 34P's after merge 3, same world size.
+  multiset); tsc EXIT 0. JOIN (a) dotLightRung.test 5/5 (base 0/5, planted red; 3f0a76593): the rung's line once at the 3rd, Dot in
+  the creep ring, in view both orientations. JOIN (b) on a trial merge with 34P: THE ONE CLOCK HOLDS (wings and ledge glow, 48 beats,
+  ONE with ONE, Normal and Easy). FOUND: "the score has shown" had two definitions (34L shownAt; 34P markScore a frame or two later;
+  further apart on an all-gold phrase). RULED 1:11 PM option 2: one definition, the wings' moment, one line at threadPiece.ts:438, done by
+  ENG-34P before its hash, with a steady check. Waiting on 34P's hash. Sent 1:04 PM: the sharper grotto (ad53cf0c7) replaces 34P's after merge 3, same world size.
 - ENG-34P LOOKED 12:57 PM (56c0f02fa, report draft + logs read): drawcheck alone 48/48 PASS (1149 s); lock 102/102 unchanged; humArt 9/9
   (RED on base); artcheck, knowncheck, tsc, gen PASS; full unit run and clipcheck running. Rough (its list): asleep faint past the
   first; pale faint (rings carry it); the KNOT reads as one more drop, not a hold (FOLLOW-UP: a painted knot, round 2); drips need a
