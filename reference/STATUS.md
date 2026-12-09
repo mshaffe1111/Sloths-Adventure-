@@ -156,6 +156,14 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   gallery, a second pebble use where it fits; up to ~22,000 px; BAR UNCHANGED 2:20 both settings, STOP with numbers if Easy cannot
   without filler. Child Normal's 12 catches are NOT the bot gap now: traced per head, fixed in data, <= 4 a run. The throw: it checks
   whether a played stage teaches it before 3-5 (stage + line); if not, a line goes to Matt.
+  5:54 PM (its line): (A) laid, 18,600 px, FIVE heads (loops 2,100+ px apart), gallery two halves (12 + 10 curtains, 230 px apart);
+  head 6df2106fd. castBots seeds 1-3 medians: QUICK Normal 148.6 s (over 2:20), Easy ~134 s (kid 126.7 short, adult 142.3); every run
+  to the exit, no rescue. Child Normal catches seeds 1-6 median 1.5 (11, 0, 0, 4, 1, 2): R4 5, R5 17. WHY: the bots' hunted rule runs
+  for the lantern (1,450 px) past curtains every 230 px; no 'into the curtain' skill. The throw IS taught before 3-5: 2-8's kit hold
+  line "Flick toward the cage's island to throw it." (no new words). RULED 5:55 PM: the gallery stays curtain to curtain (no lantern every
+  600 px); 35Z adds 'hunted: into the nearest curtain, hold still' after the throw, WHY CHECK first (a real-engine test that the head
+  loses a hidden Pokey; if not, the piece: the level stops); Easy re-measured after the throw skill, the second pebble use laid if still
+  short; commit every green layout.
 - ENG-35Z 5:47 PM (its line; I CHECKED the branch): 24fcbbe7e the PEBBLE ROW (lay.ts Beat.pebbles: a pile = one kit room, reach 520,
   never runs out; teaching only via the row's say); pebbleRow.test 3/3 (lay + real engine both settings: thrown, 'land' heard once, the
   head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
