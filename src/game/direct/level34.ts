@@ -66,6 +66,10 @@ export const CAP_CLOCK_2 = { ...onBar('cap34b', [['off', 4], ['warn', 1], ['on',
 export const Y = { L0: 2700, L1: 2410, L2: 2120, height: 2900 } as const;
 /** a root's height over its floor on each setting (the hum toy's: a held jump catches it on Normal, a tap on Easy) */
 const ROOT_UP = { normal: 190, easy: 170 } as const;
+/** phrase 4's root on both settings: Easy's height, the one a tap catches. He comes to its lip at a walk's full pace off the count (the
+ *  creeps before start from a stand on their ledge), and the kid's tap missed Normal's 190 there three times running (castBots kid normal
+ *  seeds 8 and 27, traced: reference/qa-reports/DIRECT-34/probes/trace34.ts) */
+const ROOT4_UP = ROOT_UP.easy;
 /** a cap row (barHarness BAR.caps): width, water between, how far under the bank */
 const CAPS = { w: 130, gap: 70, drop: 34 } as const;
 /** the liana's proven placement (barHarness BAR.liana) */
@@ -255,11 +259,11 @@ function humming(s: Setting): DirectLayout {
       //  the top line)
       threads: [
         ...count4.map((x, i) => walked(x, L0, 'together', i * 2)),
-        ...togetherNotes(s).map((x, i) => ({ x, top: L0 - ROOT_UP[s] - 30, bottom: L0 - ROOT_UP[s] + 112 - i * 6, look: 'dark' as const, ...hum('together', TOGETHER_CREEP[i]) })),
+        ...togetherNotes(s).map((x, i) => ({ x, top: L0 - ROOT4_UP - 30, bottom: L0 - ROOT4_UP + 112 - i * 6, look: 'dark' as const, ...hum('together', TOGETHER_CREEP[i]) })),
         { x: X.wall2 - 26, top: L1, bottom: L0, look: 'lit', knots: 3, climb: true },
         { x: X.wall3 - 26, top: L2, bottom: L1, look: 'lit', knots: 3, climb: true },
       ],
-      roots: [{ x0: X.root4, x1: X.pool4[1] + ROPE_OVERLAP, floor: L0, up: ROOT_UP[s], required: true }],
+      roots: [{ x0: X.root4, x1: X.pool4[1] + ROPE_OVERLAP, floor: L0, up: ROOT4_UP, required: true }],
       softWater: [{ x0: X.pool4[0], x1: X.pool4[1], back: { x: X.together[1] - 60, floor: L0 } }],
       floors: [
         { x0: far(e2), x1: X.pool4[0], y: L0, style: 'moss_stone' }, { x0: X.pool4[1], x1: X.wall2, y: L0, style: 'moss_stone' },
