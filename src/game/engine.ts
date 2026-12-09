@@ -6235,6 +6235,8 @@ export class GameEngine {
    * after a splash has set him on `back`.
    */
   private splashToLedge() {
+    // (a splash is a fall: a hum stage's band drops back to the hum, in a phrase or not)
+    this.humDrop();
     const ledge = this.bar?.during(this.gameTime);
     if (!ledge) return;
     const p = this.player;
@@ -6250,7 +6252,6 @@ export class GameEngine {
     this.camAnchorY = NaN;
     this.bar!.putBack(p.x, p.y, this.gameTime);
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
-    this.humDrop();
   }
 
   /** Easy's soft fall on land (softOn): back on the last still ground he stood on, nothing lost. False when it does not apply */
@@ -6301,8 +6302,9 @@ export class GameEngine {
     if (ledge) {
       this.bar!.putBack(p.x, p.y, this.gameTime);
       if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
-      this.humDrop();
     }
+    // (a fall: a hum stage's band drops back to the hum, in a phrase or not; every set-back that costs no life comes through here)
+    this.humDrop();
     return true;
   }
 

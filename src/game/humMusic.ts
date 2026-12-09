@@ -9,9 +9,11 @@
  *   - THE BAND BUILDS: each phrase played clean brings in one more layer of the band under him (BAND.layer: a pad, a bass, a figure; no
  *     drum), entering on the stage's next bar line (its ONE), never mid-bar; a lost life or any put-back to a ledge drops it back to the
  *     hum (his notes alone over the cave) at once.
- *   - EASY: the band plays every other note of a phrase for him (its WEAK beats: odd, counted from the phrase's ONE) on its beat once the
- *     phrase has started, so he plays only the strong beats and the tune still comes out whole; his own touch on a weak-beat note is not
- *     voiced again.
+ *   - EASY: the band plays every other note of a phrase for him (its WEAK beats: odd, counted from the phrase's ONE), so he plays only the
+ *     strong beats and the tune still comes out whole. The band FOLLOWS him: the weak notes after a strong one he plays ring that many
+ *     beats after his (his beat if TRUE, his touch if SOFT), so a sloth who sets off a bar late, or waits, still hears the tune in order;
+ *     only weak notes before a phrase's first strong one ring from the phrase's own ONE. His own touch on a weak-beat note is not voiced
+ *     again.
  *
  * Pure: events and game time in, cues out ({g, kind, step, dur}: game time, which voice, the step of the tune, how long). Each step's cue
  * list and its cues are reused (no new objects a frame). The conductor puts them on the audio clock.
@@ -54,7 +56,7 @@ export const BAND = {
 } as const;
 
 /** a note owed a voice */
-interface Owed { g: number; kind: 'true' | 'soft'; step: number }
+interface Owed { g: number; kind: 'true' | 'soft' | 'band'; step: number }
 
 export class HumMusic {
   /** the layers sounding now (0: the hum alone) */
@@ -86,7 +88,14 @@ export class HumMusic {
     if (e.kind === 'note') {
       if (this.bands(e.beat, e.phrase)) return;
       // (TRUE played early rings on its beat; late or SOFT at its contact)
-      this.ring(e, e.verdict === 'true' ? Math.max(e.t, e.due) : e.t);
+      const g = e.verdict === 'true' ? Math.max(e.t, e.due) : e.t;
+      this.ring(e, g);
+      // Easy: the band answers with the weak notes after this one, on their beats counted from his (it follows him)
+      const slot = this.easy && e.phrase !== undefined ? this.score.of(e.thread, e.knot) : undefined;
+      if (slot && slot.at >= 0 && slot.beat !== undefined) {
+        const q = this.score.phrase(e.phrase!);
+        for (let j = slot.at + 1; j < q.length && this.bands(q[j].beat, q[j].phrase); j++) this.owed.push({ g: g + (q[j].beat! - slot.beat) * this.b.beat, kind: 'band', step: q[j].step });
+      }
       return;
     }
     if (e.kind !== 'phrase' || !e.clean) return;
@@ -141,7 +150,7 @@ export class HumMusic {
     for (let i = 0; i < this.owed.length; ) {
       const o = this.owed[i];
       if (o.g < g1) {
-        this.cue(o.g, o.kind, o.step, 0);
+        this.cue(o.g, o.kind, o.step, o.kind === 'band' ? this.b.beat : 0);
         this.owed.splice(i, 1);
       } else i++;
     }
@@ -158,13 +167,13 @@ export class HumMusic {
       }
       if (L >= BAND.layer.figure) this.cue(g, 'figure', BAND.figure[kb % BAND.figure.length], beat);
     }
-    // Easy: the band's notes of every phrase that is running
+    // Easy: the weak notes before a running phrase's first strong one, from its ONE (the rest follow his notes: hear)
     if (this.easy && phrases) {
       for (const id of this.score.order) {
         const start = phrases.phraseStart(id);
         if (start === null || start === undefined) continue;
         for (const s of this.score.phrase(id)) {
-          if (!this.bands(s.beat, s.phrase)) continue;
+          if (!this.bands(s.beat, s.phrase)) break;
           const g = start + s.beat! * beat;
           if (g >= from - 1e-9 && g < g1 - 1e-9) this.cue(g, 'band', s.step, beat);
         }

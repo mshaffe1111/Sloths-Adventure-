@@ -33,8 +33,9 @@ export interface HumSlot {
   phrase?: string;
   beat?: number;
   step: number;
-  /** its place in the tune (-1: a lone thread) */
+  /** its place in the tune (-1: a lone thread) and in its phrase (0 the first played; -1: a lone thread) */
   tune: number;
+  at: number;
 }
 
 export interface HumScore {
@@ -58,7 +59,7 @@ export function humScore(threads: readonly Thread[], ledges: readonly ListeningL
     if (!t.note) continue;
     const beats = noteBeats(t);
     beats.forEach((beat, i) => {
-      const s: HumSlot = { thread: t.id, ...(i > 0 ? { knot: i } : {}), ...(t.note!.phrase !== undefined ? { phrase: t.note!.phrase } : {}), ...(beat !== undefined ? { beat } : {}), step: 0, tune: -1 };
+      const s: HumSlot = { thread: t.id, ...(i > 0 ? { knot: i } : {}), ...(t.note!.phrase !== undefined ? { phrase: t.note!.phrase } : {}), ...(beat !== undefined ? { beat } : {}), step: 0, tune: -1, at: -1 };
       by.set(key(t.id, i || undefined), s);
       const q = s.phrase !== undefined ? phrases.get(s.phrase) : undefined;
       if (q) q.push(s);
@@ -70,7 +71,8 @@ export function humScore(threads: readonly Thread[], ledges: readonly ListeningL
     const q = phrases.get(id)!;
     // (by beat; a note with no beat after those with one, by where it hangs; a knot after its grab)
     q.sort((a, b) => (a.beat ?? Infinity) - (b.beat ?? Infinity) || xOf.get(a.thread)! - xOf.get(b.thread)! || (a.knot ?? 0) - (b.knot ?? 0));
-    for (const s of q) {
+    for (const [i, s] of q.entries()) {
+      s.at = i;
       s.tune = k % TUNE_STEPS.length;
       s.step = TUNE_STEPS[s.tune];
       k++;

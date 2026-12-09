@@ -193,6 +193,17 @@ test('EASY: the band plays every other note for him (the weak beats only, from t
   // the tune comes out whole, in order
   const all = [...bandNotes, ...his].sort((a, b) => a.g - b.g).map((c) => c.step);
   assert.deepEqual(all, TUNE_STEPS.slice(0, 6));
+  // he sets off a bar LATE (the judge is bar-relative: still TRUE): the band follows him, the tune still in order and whole
+  const late = new HumMusic(score, barOf(s), true);
+  const lateCues = run(late, start - s.bar, start + 16 * B, { creep: start }, (g) => {
+    for (const x of score.phrase('creep')) {
+      const due = start + s.bar + x.beat! * B;
+      if (Math.abs(g - due) < FRAME / 2) late.hear(note(x.thread, g, due, 'true', { phrase: 'creep', beat: x.beat }), g);
+    }
+  });
+  const lateVoices = lateCues.filter((c) => c.kind === 'band' || c.kind === 'true').sort((a, b) => a.g - b.g);
+  assert.deepEqual(lateVoices.map((c) => c.step), TUNE_STEPS.slice(0, 6), 'a bar late, the tune in order');
+  assert.deepEqual(lateVoices.map((c) => Math.round((c.g - start - s.bar) / B)), [4, 5, 6, 7, 8, 9], 'each a beat after the last');
   // Normal: no band notes
   const n = new HumMusic(humScore(toy('normal').threads, toy('normal').ledges), barOf(toy('normal')), false);
   assert.equal(run(n, 0, 6 * s.bar, { creep: s.bar }).filter((c) => c.kind === 'band').length, 0);

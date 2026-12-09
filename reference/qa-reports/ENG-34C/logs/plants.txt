@@ -8,3 +8,4 @@ PLANT hum music on every tempo stage: src/game/humSound.test.ts -> # pass 1 # fa
 PLANT recorded piece plays on a hum stage: src/audio/humBus.test.ts -> # pass 3 # fail 1 
 PLANT muted hum plays: src/audio/humBus.test.ts -> # pass 3 # fail 1 
 PLANT layer enters mid-bar (test strengthened: each layer's first cue on a bar line): src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT a splash outside a phrase keeps the band (humDrop only on a ledge put-back, as first built): src/game/humSound.test.ts -> # pass 1 # fail 1 (normal: the fall kept the band)

@@ -94,9 +94,12 @@ export function playCreep(s: Setting) {
     const c1 = heard.cues.length;
     creepPast(sim, HUM_TOY.root[1] - 30);
     sim.frame();
+    const during = () => (sim.e as unknown as { bar: { during(t: number): unknown } }).bar.during(sim.t);
+    for (let i = 0; i < 400 && during(); i++) sim.frame();
     const soft = heard.cues.slice(c1);
     const afterSoft = music(sim)!.layers;
-    // a fall from the root mid-phrase: back to the ledge, back to the hum
+    // a fall into the pool once the phrase is over (no ledge to go back to: the pool's own put-back): back to the hum all the same
+    const outside = during();
     const root = sim.ropes[0], over = HUM_TOY.water[0] + 300;
     sim.hang(root, over, ropeYAt(root, over) + HANG_DROP);
     sim.frame();
@@ -106,7 +109,7 @@ export function playCreep(s: Setting) {
     const c2 = heard.cues.length;
     for (let i = 0; i < Math.ceil((2 * bar) / DT); i++) sim.frame();
     const quiet = heard.cues.slice(c2);
-    return { sim, B, bar, one, one2, clean, soft, quiet, afterClean, afterSoft, afterFall, heard };
+    return { sim, B, bar, one, one2, clean, soft, quiet, afterClean, afterSoft, afterFall, heard, during: outside };
   });
 }
 
@@ -134,7 +137,8 @@ test('THE TOY, played on the engine, both settings: a clean creep rings the tune
       const softs = r.soft.filter((c) => c.kind === 'soft');
       assert.ok(softs.length >= 3, `${s}: soft notes ${softs.length}`);
       assert.equal(r.afterSoft, 1, `${s}: a soft phrase took the band away`);
-      // the fall: back to the hum, and nothing of the band after it
+      // the fall (outside a phrase): back to the hum, and nothing of the band after it
+      assert.equal(r.during, null, `${s}: the fall was meant to be outside a phrase`);
       assert.equal(r.afterFall, 0, `${s}: the fall kept the band`);
       assert.equal(r.quiet.filter((c) => c.kind === 'pad' || c.kind === 'bass' || c.kind === 'figure').length, 0, `${s}: the band played on after the fall`);
       // drumless: a hum stage never ticks the court's drum; its music state says it is the band's
