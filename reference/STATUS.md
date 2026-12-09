@@ -38,7 +38,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   with beads at the left edge; the card upright shows "0/6" pale and "4/4" gold pills on the parchment, readable, nothing cut (its own
   fix: the first pills were near-invisible). Upright mid-replay shows no thread (the ruled camera limit). Running: 283 files, lock.
   10:21 PM: its lock pushed (4d2c085ff): base fc3980127 vs head b6911786d, 102/102 unchanged (REPORTED in the commit).
-- ENG-HL1 (starting 11:07 PM), Opus high, base main bdd0b7720, t-eng-help; brief briefs-1208/eng-hl1.txt. Dot steps in after 3 put-backs
+- ENG-HL1, session_01FhBbYLMzoGDhoYypuqCAfq, started 11:07 PM, Opus high, base main bdd0b7720, t-eng-help; brief briefs-1208/eng-hl1.txt. Dot steps in after 3 put-backs
   at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
   with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
   Easy try in 4 at any lip over water).
