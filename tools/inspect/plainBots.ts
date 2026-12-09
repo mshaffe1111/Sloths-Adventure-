@@ -70,6 +70,11 @@ export interface PlainRun {
   toy: string; kind: PlainKind; setting: 'normal' | 'easy'; seed: number;
   end: 'exit' | 'time' | 'over';
   t: number; x: number; hits: number; lives: number; splashes: number; knocks: number; rescues: 0;
+  /** every put-back (a splash, a soft fall), in order: where it took him from, where to, and the listening ledge it set him on (a put-back
+   *  in a phrase, engine.ts splashToLedge) or null (the water's own spot) */
+  puts: Array<{ t: number; from: number; to: number; ledge: string | null }>;
+  /** the stage's soft water (where a put-back comes from) */
+  waters: Array<{ x0: number; x1: number }>;
   /** what he did, each time his reason changed */
   log: string[];
   still: StillSpan[];
@@ -106,6 +111,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
     const ledges = sim.stage.ledges ?? [];
     let said = sim.said.length, readUntil = -1, lastX = sim.p.x, stallT = 0, lastWhy = '', pressNext = false, holdJump = 0;
     let lastPx = NaN, letGo = -1, knocks = 0, knocked = 0;
+    const puts: PlainRun['puts'] = [];
     // (the guard)
     const spans: StillSpan[] = [];
     let sig = '', since = 0, at = { x: 0, phase: '' };
@@ -194,7 +200,11 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       const k = (e.knocked as number) ?? 0;
       if (k > 0 && knocked <= 0) knocks++;
       knocked = k;
-      if (Number.isFinite(lastPx) && Math.abs(sim.p.x - lastPx) > 60 && sim.p.grounded) splashes++;
+      if (Number.isFinite(lastPx) && Math.abs(sim.p.x - lastPx) > 60 && sim.p.grounded) {
+        splashes++;
+        const on = ledges.find((l) => sim.p.x >= l.x0 && sim.p.x <= l.x1 && Math.abs(sim.p.y - l.floor) <= 4);
+        puts.push({ t: +sim.t.toFixed(2), from: Math.round(lastPx), to: Math.round(sim.p.x), ledge: on ? on.id : null });
+      }
       lastPx = sim.p.x;
       sim.frame(pad);
       holdJump = Math.max(0, holdJump - DT);
@@ -209,10 +219,30 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       if (e.exitTotemReached || sim.p.x >= exitX - 40) { end = 'exit'; break; }
     }
     if (sig && sim.t - since > PLAIN.bound + 1e-9) spans.push({ toy, x: at.x, t: +since.toFixed(1), dur: +(sim.t - since).toFixed(1), phase: at.phase });
-    return { toy, kind, setting, seed, end, t: +sim.t.toFixed(1), x: Math.round(sim.p.x), hits, lives, splashes, knocks, rescues: 0, log, still: spans };
+    return { toy, kind, setting, seed, end, t: +sim.t.toFixed(1), x: Math.round(sim.p.x), hits, lives, splashes, knocks, rescues: 0, puts, waters: (sim.stage.safeWater ?? []).map((w) => ({ x0: w.x0, x1: w.x1 })), log, still: spans };
   } finally {
     Math.random = mr;
   }
 }
 /** a span, in words */
 export const spanLine = (q: StillSpan): string => `${q.toy} x ${q.x}: nothing changed for ${q.dur} s from ${q.t} s (${q.phase})`;
+
+/** a run's put-backs by where they came from (the soft water's span, or 'pit'), and the longest run of them back to back from one place;
+ *  and those that set him on a listening ledge (a phrase's put-back), by ledge, with the longest back-to-back run onto one ledge */
+export function putsBy(r: PlainRun, waters: ReadonlyArray<{ x0: number; x1: number }>): { by: Record<string, number>; worst: { at: string; n: number }; ledges: Record<string, number>; ledgeRun: { at: string; n: number } } {
+  const name = (x: number) => { const w = waters.find((q) => x >= q.x0 - 30 && x <= q.x1 + 30); return w ? `${Math.round(w.x0)}-${Math.round(w.x1)}` : `x ${x}`; };
+  const by: Record<string, number> = {}, ledges: Record<string, number> = {};
+  let worst = { at: '', n: 0 }, cur = { at: '', n: 0 }, ledgeRun = { at: '', n: 0 }, lcur = { at: '', n: 0 };
+  for (const q of r.puts) {
+    const at = name(q.from);
+    by[at] = (by[at] ?? 0) + 1;
+    cur = cur.at === at ? { at, n: cur.n + 1 } : { at, n: 1 };
+    if (cur.n > worst.n) worst = { ...cur };
+    if (q.ledge) {
+      ledges[q.ledge] = (ledges[q.ledge] ?? 0) + 1;
+      lcur = lcur.at === q.ledge ? { at: q.ledge, n: lcur.n + 1 } : { at: q.ledge, n: 1 };
+      if (lcur.n > ledgeRun.n) ledgeRun = { ...lcur };
+    } else lcur = { at: '', n: 0 };
+  }
+  return { by, worst, ledges, ledgeRun };
+}

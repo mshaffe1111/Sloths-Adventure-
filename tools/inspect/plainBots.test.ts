@@ -10,7 +10,7 @@
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PLAIN, plainPlay, spanLine, type PlainKind, type PlainRun } from './plainBots.ts';
+import { PLAIN, plainPlay, putsBy, spanLine, type PlainKind, type PlainRun } from './plainBots.ts';
 import { BAR_TOY, withBarToy } from '../../src/game/direct/barHarness.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { withFixtureConfig } from '../../src/game/realPlay.ts';
@@ -31,10 +31,24 @@ for (const kind of ['new', 'careful'] as PlainKind[]) {
     for (const toy of ['bar', 'hum'] as const) for (const s of SETTINGS) for (const seed of SEEDS) all.push(onToy(toy, kind, s, seed));
     assert.equal(all.length, 64);
     const bad = all.filter((r) => r.end !== 'exit' || r.lives || r.still.length);
+    // (no phrase loops him: never 3 put-backs running onto one listening ledge)
+    const loops = all.filter((r) => putsBy(r, r.waters).ledgeRun.n >= 3);
     for (const toy of ['bar', 'hum']) for (const s of SETTINGS) {
       const rs = all.filter((r) => r.toy === toy && r.setting === s);
+      // (the put-backs, by place and by phrase: a phrase that sets him back on its ledge 3 times running is a wall, the lead's 9:51 PM ask)
+      const agg: Record<string, number> = {}, onLedge: Record<string, number> = {};
+      let worst = { at: '', n: 0, seed: 0 }, ledgeRun = { at: '', n: 0, seed: 0 };
+      for (const r of rs) {
+        const p = putsBy(r, r.waters);
+        for (const [k, v] of Object.entries(p.by)) agg[k] = (agg[k] ?? 0) + v;
+        for (const [k, v] of Object.entries(p.ledges)) onLedge[k] = (onLedge[k] ?? 0) + v;
+        if (p.worst.n > worst.n) worst = { ...p.worst, seed: r.seed };
+        if (p.ledgeRun.n > ledgeRun.n) ledgeRun = { ...p.ledgeRun, seed: r.seed };
+      }
+      console.log(`# ${kind} player, ${toy} toy, ${s}: put-backs by place ${JSON.stringify(agg)}; onto a phrase's ledge ${JSON.stringify(onLedge)}, the longest run onto one ledge ${ledgeRun.n}${ledgeRun.n ? ` ('${ledgeRun.at}', seed ${ledgeRun.seed})` : ''}; the longest run from one place ${worst.n} (${worst.at}, seed ${worst.seed})`);
       console.log(`# ${kind} player, ${toy} toy, ${s}, 16 seeds: exit ${rs.filter((r) => r.end === 'exit').length}, rescues 0, lives ${sum(rs, 'lives')}, still spans ${rs.reduce((a, r) => a + r.still.length, 0)}; counted: hits ${sum(rs, 'hits')}, drip knocks ${sum(rs, 'knocks')}, splashes ${sum(rs, 'splashes')}, slowest ${Math.max(...rs.map((r) => r.t))} s`);
     }
+    assert.deepEqual(loops.map((r) => `${r.toy} ${r.setting} seed ${r.seed}: ${putsBy(r, r.waters).ledgeRun.n} put-backs running onto '${putsBy(r, r.waters).ledgeRun.at}'`), [], 'a phrase loops him (a piece finding for the lead)');
     assert.deepEqual(bad.map((r) => `${r.toy} ${r.setting} seed ${r.seed}: ${r.end} at x ${r.x} after ${r.t} s, lives ${r.lives}; ${r.still.map(spanLine).join('; ')}; last: ${r.log.slice(-6).join(' / ')}`), []);
   });
 }
