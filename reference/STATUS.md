@@ -45,6 +45,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
   2 h budget: checkpoint (a) plan ~3:51 PM (WAIT FOR GO), done ~5:31 PM, hard stop 7:31 PM.
+  CHECKPOINT (a) 3:37 PM; GO 3:37 PM. ~21,000 px, ~2:40 quick; 10 beats, heights L0 2700 -> L1 2580 -> L2 2290 -> L3 2000, the fall 700 to
+  the grotto floor; tempo HUM_TEMPO (bar of 3 at 2.85 s). RULED: (1) phraseCheck refuses lianas/caps inside a ledge's reach: chains sit
+  PAST the reach on the stage bar (the check stands; pieces frozen); (2) plain flags where a cap/liana stretch needs one (levels.test
+  2,300 px); (3) a drip inside phrase 2's reach only with a KEEP-THE-BEAT test that he is never under it, else past the reach;
+  (4) upright framing from every ledge shown in stills.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-96.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
