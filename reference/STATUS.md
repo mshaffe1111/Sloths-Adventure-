@@ -49,6 +49,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   a FOLLOW-UP, not 34Z's (waysideApplies reads world/mini only); its report says if it shows on a real stage. (2) Upright, the creep's
   lit threads are out of frame while he listens (view ends ~x 1886, thread ~x 1979): a LAYOUT rule, not an engine fault; that still is
   taken sideways; THE LEVEL BRIEF carries it: upright, the next phrase's first thread is in view from its ledge.
+  LOOK 1:25 PM (its transcript and branch, not its summary): head c5d66fd1a pushed; its own log shows tsc 0, generality/known/art PASS,
+  plainBots 5/5 (hum toy runs line-for-line as base; the bar toy's put-backs moved because the rung card makes bots stop to read).
+  Suite, lock, stills and grotto stills all running in the background; on time for ~2:56 PM.
 - ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
   for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
   on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
