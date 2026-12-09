@@ -1,6 +1,10 @@
-# ENG-35G: 3-5's hunted ground (draft, being filled in)
+# ENG-35G: 3-5's hunted ground
 
-**EXACT NEXT STEP:** (filled at the end)
+**EXACT NEXT STEP:** the merge box joins t-eng-35g with ENG-35H's t-eng-35h. Three seams, all named: (1) its hunter's PredatorDef sets
+`catch: 'tangle'` (the field is in predators/types.ts here; 35H adds the same one line) and `fears: ['lantern']`; (2) its own reset, if
+it needs more than "back to its post at rest", goes in CastPlay.tangled (castPlay.ts:343); (3) its moss cover is this curtain (a
+stillness.ts Cover, kind 'curtain'). Then re-run hush.test.ts with the toy's ocelot swapped for 35H's kind (HUSH_TOY.prowl) and the
+lure: with fears ['lantern'] it must turn at 240 px from a lantern.
 
 Started 3:14 PM ET (clock read in this session), base c5d66fd1a (t-eng-34), branch t-eng-35g. Budget 2 h.
 
@@ -64,3 +68,38 @@ warmHushArt), drawn with plain drawImage.
 | 4 | drawcheck ALONE on the toy (3-98, upright + sideways, 4 spots) | `played 2 of 2 asked ... PASS (71 s)` EXIT 0 | logs/drawcheck-toy.txt |
 | 4 | drawcheck ALONE, the gate | `played 48 of 48 asked ... PASS (1367 s)` EXIT 0 | logs/drawcheck-gate.txt |
 | 2 | after the lock (Dot's lift, the art, the ring's key-out): hush, art, artUse, dotLight*, cast* tests | `# tests 90 # pass 90 # fail 0` EXIT 0 | logs/post-lock-tests.txt |
+| 4 | clipcheck | `PASS (83 known)` (744 s) EXIT 0 | logs/clipcheck.txt |
+| 5 | stills, the real game on the toy, 390x844 and 844x390 at 2x | 16 stills, `no page errors` EXIT 0 | pics/art/, logs/shoot-art.txt |
+
+## Polish check (pics/art/<upright|sideways>-<n>.png; looked at each on the phone sizes)
+- 1-lantern: the stone at his feet with its warm halo, Dot waiting over his head. OK.
+- 2-warm / 3-cold: the grey dead thorns across the floor at the border; past it the glowworms dim, the picture cools, the vignette
+  is in. OK (subtle on purpose: tint 0.16, vignette 0.42).
+- 4-edgeglow: between the lanterns, both off the view, the warm glow sits on the nearer one's edge at its height. OK.
+- 5-leaves: the leaf strip along the floor; a small ring at each step (tightened from round 1's wide ellipse). OK.
+- 6-curtain: four hanging strands with their rock lips on one line; he is hidden behind (calm tint on). ROUGH-ish: the lips are
+  small floating rocks, as the piece is painted to hang from a lip; a level that hangs it under a roof or ledge reads best.
+- 7-tangle: the thorn ring curling in round him (its off-white middle keyed out here; it was opaque in the cut). OK.
+- 8-return: back at the last lantern, a heart down on Normal, warm (the hush snaps to where he stands). OK.
+- Round 1 (pics/cp1, before the art) is kept to show the dev outlines and the before.
+
+## Cut
+Nothing from the brief.
+
+## Found, not mine
+- 3-97 was already a toy id (gen2/rootHarness.ts:15 ROOT_TOY): the toy is 3-98.
+- The cut tangle-ring.webp had an opaque off-white middle (the key-out missed the hole): keyed out here; the lead may want the same in
+  reference/art/hf35/cut.
+- The lock's "gen2 gained verdicts and drops (not hashed)" list (41 stages) is not hashed and not mine.
+- No bot skill for these: the card's rule 5 (a mechanic lands with its bot skill). Stillness in cover is the bots' existing fern skill
+  (the curtain is that same Cover); creeping on leaves to stay quiet and "run to the lantern" are NOT bot skills yet. The level line needs
+  them before 3-5's bots can prove a run: next engine job.
+
+## Learned
+- The engine's p.x is his MIDDLE and p.y his FEET (fight.ts playerHurtRect); RealPlay stubs loseLife, so a test of a last-heart path
+  deletes the stub to reach the engine's own.
+- Check a tool's file name is free before writing it (I overwrote tools/engine/hushshoot.mjs for two minutes; restored).
+
+## Hours and cost
+Started 3:14 PM ET; push due 5:14 PM. Checkpoint 1 at 3:32 PM; the art in at 3:56 PM; final push at the time of the last commit
+(4:45 PM ET): about 1 h 33 min of the 2 h. Cost: not visible from this session (get_session shows no spend).

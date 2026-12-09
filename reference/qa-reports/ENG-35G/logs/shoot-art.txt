@@ -8,14 +8,13 @@ shot upright-4-edgeglow.png {"t":16.03,"x":2000,"y":770,"hp":5,"hush":1,"rings":
 shot upright-7-tangle.png {"t":18.23,"x":2803,"y":770,"hp":5,"hush":1,"rings":0,"tangle":true,"cp":{"x":560,"y":770}}
 shot upright-8-return.png {"t":18.87,"x":560,"y":770,"hp":4,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
 sideways {"stage":"3-98","hush":true}
-shot sideways-1-lantern.png {"t":4.53,"x":571,"y":770,"hp":5,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-2-warm.png {"t":6.03,"x":1180,"y":770,"hp":5,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-3-cold.png {"t":8.7,"x":1472,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-5-leaves.png {"t":11.53,"x":1908,"y":770,"hp":5,"hush":1,"rings":3,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-6-curtain.png {"t":14.53,"x":2560,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-4-edgeglow.png {"t":16.03,"x":2000,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
-shot sideways-7-tangle.png {"t":18.23,"x":2803,"y":770,"hp":5,"hush":1,"rings":0,"tangle":true,"cp":{"x":560,"y":770}}
-shot sideways-8-return.png {"t":18.87,"x":560,"y":770,"hp":4,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-1-lantern.png {"t":4.8,"x":571,"y":770,"hp":5,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-2-warm.png {"t":6.3,"x":1180,"y":770,"hp":5,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-3-cold.png {"t":8.97,"x":1472,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-5-leaves.png {"t":11.8,"x":1908,"y":770,"hp":5,"hush":1,"rings":3,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-6-curtain.png {"t":14.83,"x":2560,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-4-edgeglow.png {"t":16.33,"x":2000,"y":770,"hp":5,"hush":1,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
+shot sideways-7-tangle.png {"t":18.5,"x":2803,"y":770,"hp":5,"hush":1,"rings":0,"tangle":true,"cp":{"x":560,"y":770}}
+shot sideways-8-return.png {"t":19.13,"x":560,"y":770,"hp":4,"hush":0,"rings":0,"tangle":false,"cp":{"x":560,"y":770}}
 no page errors
 EXIT 0
-ALLDONE
