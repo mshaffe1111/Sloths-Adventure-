@@ -136,7 +136,7 @@ import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
-import { punchNoise } from './heroNoise.ts';
+import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
@@ -948,6 +948,8 @@ export class GameEngine {
    *  screen (a pool: {x, y, r, t}), the tangle under way (its start in game time, and the heart it costs), Dot's lantern places (a pool) */
   private hushK = 0;
   private leafSt = newLeaves();
+  /** the puzzle kit's landing noises already handed to the cast (each heard once: stepCast) */
+  private readonly castHeardKit = new WeakSet<object>();
   private rings: Array<{ x: number; y: number; r: number; t: number }> = [];
   private tangle: { t: number; heart: boolean } | null = null;
   private lanternLit: LitThing[] = [];
@@ -5099,6 +5101,13 @@ export class GameEngine {
     if (leaves?.length && !h.quiet) {
       const n = leafStep(this.leafSt, leaves, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded }, dt, this.gameTime);
       if (n) c.noise(n);
+    }
+    // (a thrown thing landing in the puzzle kit (a pebble, a stone, a nut: puzzlePlay.ts 'land') reaches the cast's channel ONCE, as a
+    //  thrown noise (heroNoise.ts); each animal's own hearing decides. The kit's other noises (the bell) stay its watchers')
+    for (const n of this.kit?.noises ?? []) {
+      if (n.from !== 'land' || this.castHeardKit.has(n)) continue;
+      this.castHeardKit.add(n);
+      c.noise(thrownNoise(n.x, n.y, n.t));
     }
     const r = c.step(h, dt, this.gameTime, this.easy, this.clock);
     // (a noise ring where every sound he made was heard: the muted phone's sound, hushArt.ts)
