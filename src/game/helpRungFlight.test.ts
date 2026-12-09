@@ -14,6 +14,7 @@ import { setControlStyle } from './controlPrefs.ts';
 import { dotText } from './dotLines.ts';
 import { LESSON_DOT } from './lessons.ts';
 import { MOVE_LINES } from './helpLadder.ts';
+import { stuckLine } from './stuckHelper.ts';
 import type { Platform, Rope, Vine } from './types.ts';
 
 type Shape = 'screen' | 'pad' | 'keys';
@@ -245,6 +246,35 @@ test('1-2 easy: standing past the piece resets its count; time and a pause betwe
     gapFail(f, P);
     assert.equal(said(f, SINGLE.screen), 1, '3 since he passed: the line');
     assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`]);
+  } finally {
+    f.done();
+  }
+});
+
+test("1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after", () => {
+  const f = open('1-2', 'easy', 'screen');
+  try {
+    const P = gapAhead(f.e);
+    for (let k = 0; k < 3; k++) gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 1, "the rung's line is up");
+    // (his wall hops have earned the stuck helper's line: its watch says so every frame from now)
+    const e = f.r.e as unknown as { stuck: { tick(): boolean; told(): void }; helpLine: unknown; watchForStuck: unknown };
+    e.stuck = { tick: () => true, told() {} };
+    // (RealPlay leaves the stuck watch out as cosmetic: here it is the engine's own)
+    e.watchForStuck = Object.getPrototypeOf(e).watchForStuck;
+    const stuck = stuckLine('screen');
+    let up = 0;
+    for (let i = 0; i < 30 * 40 && e.helpLine; i++) {
+      f.r.frame();
+      if (!e.helpLine) break;
+      up++;
+      assert.equal(said(f, stuck), 0, 'no stuck line while the rung line is up');
+    }
+    assert.ok(up > 30 * 4, `the rung line stayed up a while (${up} frames)`);
+    assert.ok(!e.helpLine, 'the rung line came down');
+    // (in the frame it comes down, or the next: the stuck helper speaks, after it, never beside it)
+    f.r.frame();
+    assert.ok(said(f, stuck) >= 1, 'then the stuck helper speaks');
   } finally {
     f.done();
   }
