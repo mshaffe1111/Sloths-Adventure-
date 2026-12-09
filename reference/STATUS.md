@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (4:21 PM): FOUR (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (5:04 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -102,6 +102,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   times hand-built climbs over levelCheck's reach graph (vs the old chain model: mean -6.1%, worst 10.8%). FOUND: the castBots bots
   do not finish climbs (4-1, 4-3 0/5, 5-8 0/4): no bot proof of any climb; and the played 4-7 models at 103.9 s (under 2:00?): castBots
   quick tiers asked for the fact. Push by 6:06 PM, hard stop 6:36 PM.
+  FINAL 5:01 PM 50753bce, logs 39c9256e. ACCEPTED 5:04 PM, archived ($11.12; 4:21 to 5:04 PM, 43 min of 1 h 15). CHECKED by the lead on a
+  local merge with t-direct-34 f2880bc0: stageQuality # pass 26 # fail 0 (as played: World 3 188.9 -> World 4 224.0 -> World 5 243.8),
+  climbTime # pass 5; lock 102/102 in its log. Played climbs now timed (4-1 146, 4-3 224, 4-6 198, 6-8 179). The release box merges it.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
