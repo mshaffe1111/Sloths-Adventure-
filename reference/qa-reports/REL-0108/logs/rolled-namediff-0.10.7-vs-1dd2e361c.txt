@@ -1,0 +1,11 @@
+old 561 tests, new 564 tests
+  + 3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a thumb pressed on into it through a stop is heard as a walk is (missed, then stamped back), Normal and Easy, upright and sideways
+  + 3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he s
+  + 3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal and Easy, upright and sideways: every giant run is met walking while he is on its stretch, the half-step is played on Normal, he
+  + keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): following the one that walks his way NO foot comes down on any bot, since ENG-33V (he keeps a p
+  - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+
+Each name located at 1dd2e361c (git grep):
+  + tools/inspect/gaitBare.test.ts:166 (THE QUICK BARE PLAYER), :182 (A THUMB HELD DOWN ALL THE WAY), :200 (ONE WHO OBEYS ... seeds 1-4)
+  +/- tools/inspect/gaitBots.test.ts:109: the same test, its title rewritten to the new truth ('NO foot comes down on any bot, since ENG-33V')
+Rolled jobs: 15, 49+5, 60+5, 45+5, 122, 67, 75, 54, 62 = 564 vs 0.10.7's 561 (rolled 6, which holds gaitBare: 64 -> 67).
