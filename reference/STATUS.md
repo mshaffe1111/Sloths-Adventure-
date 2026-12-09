@@ -114,6 +114,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   RULED 10:25 PM (1), the last carry: REACH.carry = furthest hold over every jump the engine allows (on time, late, double at any
   frame), flown per setting; rule 0's bound 1/3; stop before building if under 1/3. Not (2): the child's walk-off follows his lip aim
   wherever the lip is (its finding). Not (3): no number moves.
+  10:26 PM the lead opened its (Y) still (hang-note1-sideways): Pokey hangs on the root at note 1, the floor's end at the left
+  pillar, the thread read thin with its beads; nothing cut. Dot's dark-zone card sits over the water in the toy (a toy matter).
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
