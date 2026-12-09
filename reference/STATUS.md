@@ -31,6 +31,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   lead first. Frozen head ~45 min after the lead's word on the lines; report ~12:20 AM. The PR only on Matt's "push".
   9:55 PM step 1 GREEN (REPORTED): merge b9acccd60 (local), no conflicts, the tree equals e188e6801; registrycheck PASS, tsc clean.
   Now: lockall --layouts 16 on main and on b9acccd60, then lockdiff.
+  9:56 PM whatsNew RULED (its code claims read against gait.ts/gaitPiece.ts as cited): it stays unnamed as in 0.10.7. Title "Right
+  behind it"; "In Footprints in a Circle, I stay right behind the huge thing in the dark." / "When it walks, I walk behind it. When
+  it stops, I wait by its back foot." / "If it walks my way and I kept still, it holds its foot up high so I can walk under."
+  Freeze on a clean lock; anything moved comes to the lead first.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
