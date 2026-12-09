@@ -101,7 +101,6 @@ export function playCreep(s: Setting) {
     sim.hang(root, over, ropeYAt(root, over) + HANG_DROP);
     sim.frame();
     for (let i = 0; i < 90; i++) sim.frame({ down: true });
-    if (process.env.HUM_DEBUG) console.log('fall', sim.p.x, sim.p.y, music(sim)!.layers);
     const afterFall = music(sim)!.layers;
     heard.bands.push(bandOf(sim));
     const c2 = heard.cues.length;
@@ -116,7 +115,6 @@ test('THE TOY, played on the engine, both settings: a clean creep rings the tune
     for (const s of ['normal', 'easy'] as Setting[]) {
       const r = playCreep(s);
       const voices = r.clean.filter((c) => c.kind === 'true' || c.kind === 'soft' || c.kind === 'band');
-      if (process.env.HUM_DEBUG) console.log(s, r.one, JSON.stringify(r.clean.map((c) => [c.kind, c.step, +c.g.toFixed(3), +c.now.toFixed(3)])));
       assert.deepEqual(voices.map((c) => c.step), TUNE_STEPS.slice(0, 6), `${s}: the tune's notes in order`);
       assert.deepEqual(voices.map((c) => c.kind), s === 'easy' ? ['true', 'band', 'true', 'band', 'true', 'band'] : Array(6).fill('true'), `${s}: who rings which`);
       // each on its beat (the creep set off on ONE: on the beat to the step's part), and never put on the clock after the step it was seen + 2

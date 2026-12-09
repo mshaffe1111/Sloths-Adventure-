@@ -581,6 +581,8 @@ export class Conductor {
   // ---- a hum stage's notes and band (3-4, ENG-34C): cues on game time (game/humMusic.ts) put on the AUDIO clock (humVoice.ts CueClock)
   private hum = new CueClock();
   private humBuses: HumBuses | null = null;
+  /** one cue's voice (humVoice.ts; a field, so the conductor's tests hear what it plays) */
+  private humVoice = humVoice;
   private humBusesOf(core: AudioCore): HumBuses {
     if (!this.humBuses) {
       const c = core.ctx;
@@ -630,7 +632,7 @@ export class Conductor {
   humCue(kind: string, midi: number, g: number, dur: number) {
     const core = this.core;
     if (!core || this.muted || core.ctx.state !== 'running') return;
-    humVoice(core, this.humBusesOf(core), kind, midi, this.hum.put(g, core.ctx.currentTime), dur);
+    this.humVoice(core, this.humBusesOf(core), kind, midi, this.hum.put(g, core.ctx.currentTime), dur);
   }
 
   /** a lost life (game time stops) or a put-back (the band drops to the hum): every cue not yet sounded is cut */
