@@ -22,6 +22,9 @@
  *      lip over water or a pit: a child presses a quarter of its lip jumps late, after walking off (castBots' FT_CHILD_EASY), and a late
  *      press over a phrase's water sets him back on its ledge again and again (ENG-34E's child, the old hum toy: 4 times running).
  *
+ *   0b. A CREPT NOTE IS PLAYED HANGING (the lead, 10:09 PM 12-08): a thread over a root's phrase that a standing body on a floor beneath it
+ *      can meet is refused (it would be played on foot first, off the root: the skilled bots' clean creeps fell from 160/160 to 60/160).
+ *
  * A note the check cannot place (a thread he never meets, a phrase that changes roots, a root with no floor to catch it from) is a fault
  * too: a check that cannot judge never credits. Pure (no canvas, no engine, no stage ids).
  */
@@ -148,6 +151,19 @@ export function phraseFaults(st: PhraseStage, ledges: readonly CheckedLedge[], t
       if (!c.some(([p, q]) => p <= a + 0.5 && q >= b - 0.5)) {
         const what = first.way.kind === 'root' ? `the root at x ${r0(first.way.rope.x0)}-${r0(first.way.rope.x1)}` : `the climb at x ${r0(first.x)}`;
         out.push(`${at}: its first catch, ${what}, has no floor under its whole count-in stretch (x ${r0(a)}-${r0(b)}): it can be caught only by a jump off a lip over water or a pit; run the floor on under it to the first note`);
+      }
+    }
+    // ── 0b. a crept note is a note played HANGING (the lead, 10:09 PM 12-08): a thread over a root's phrase that a standing body on any
+    //  floor beneath it can meet is played on foot first, off the root ──
+    for (const n of notes) {
+      if (n.way.kind !== 'root' || n.knot) continue;
+      const th = n.thread;
+      for (const q of st.platforms) {
+        if (!still(q) || rootCap(q, st.ropes) || th.x < q.x - 0.5 || th.x > q.x + q.width + 0.5) continue;
+        if (th.top <= q.y && th.bottom >= q.y - HUM.tall - HUM.under) {
+          out.push(`${at}: the note of the thread at x ${r0(th.x)}, beat ${n.beat}, is crept from its root but met on foot from the floor at y ${r0(q.y)} beneath it (its tail at y ${r0(th.bottom)}): a crept note is played hanging; end its tail over y ${r0(q.y - HUM.tall - HUM.under)}`);
+          break;
+        }
       }
     }
     // ── 1. every note on its beat, set off on ONE (time 0 = the step-off = the phrase's ONE) ──

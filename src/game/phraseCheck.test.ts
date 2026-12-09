@@ -85,6 +85,18 @@ test("PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the wate
   }
 });
 
+test('PLANT the creep as it stood at 6ebf82223 (its threads\' tails 112 px under the root, inside a standing body\'s reach): the first note, over the floor, is met on foot, refused by name (0b), each setting', () => {
+  for (const s of SETTINGS) {
+    const L = clone(humToyLayout(s));
+    for (const t of L.beats[1].threads!) t.bottom += 122;
+    const got = lay(humCfg, L, s);
+    console.log(`# plant, the creep's tails low (${s}): ${got}`);
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}, is crept from its root but met on foot from the floor at y ${TOY_Y.low} beneath it .*a crept note is played hanging`));
+    // (only the first is over the floor: the rest hang over the water)
+    assert.equal((got.match(/met on foot/g) ?? []).length, 1);
+  }
+});
+
 test('putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name', () => {
   const now = putBackFaults(DIRECT_LEVELS);
   console.log(`# the registry (${Object.keys(DIRECT_LEVELS).join(', ')}): ${now.length ? now.join('; ') : 'no putBack'}`);
