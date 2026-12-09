@@ -1,0 +1,46 @@
+upright {"stage":"3-93","zoom":0.9090909090909091,"vw":440}
+shot a0-line-upright.png {"t":7.4,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":84,"y":621},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-upright.png {"t":9.3,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":621},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-upright.png {"t":11.4,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -11.2, -10.3)"},"door":false}
+shot b2-beat-upright.png {"t":12.37,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":620},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -13.4, -11.1)"},"door":false}
+shot r-rung-upright.png {"t":38.3,"beat":1,"pokey":{"sx":139,"sy":671,"wx":1585},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.4, -13.3)"},"door":false}
+RUNG upright: put-back 1: back on the ledge at x 1585; put-back 2: back on the ledge at x 1585; put-back 3: back on the ledge at x 1585; the 3rd put-back: "Seems to me we've been here." bubble [16,468,272,520], Dot [76,618] on 400x880: IN VIEW; her place x 1537 (light on true), his middle 1607
+shot c-mid-upright.png {"t":51.67,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2172},"dot":{"shown":true,"x":46,"y":576},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":false}
+shot d0-leave-upright.png {"t":65.07,"beat":2,"pokey":{"sx":136,"sy":436,"wx":3664},"dot":{"shown":true,"x":-564,"y":469},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5798384971581285,"door":true}
+shot d-flight-upright.png {"t":66.5,"beat":1,"pokey":{"sx":139,"sy":436,"wx":3664},"dot":{"shown":true,"x":-1217,"y":595},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2206.507513147636,"fy":652,"home":0,"door":true}
+door {"reached":true,"touched":true}
+shot d-flight-creep-upright.png {"x":3533.695654467165,"y":0}
+shot d2-back-upright.png {"t":69.37,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":{"shown":true,"x":-160,"y":424},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.591642232695839,"door":true}
+shot e-card-upright.png {"t":73.83,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":null,"wing":null,"door":true}
+LINES upright: said 2: "Slide your thumb to creep along." @36.9 | "Slide your thumb to creep along." @59.17
+  on the card: "So dark. Follow the fireflies." (Dot) 239 frames, the bubble wholly on screen 239, Dot on screen with it 239
+  on the card: "Seems to me we've been here." (Pokey) 911 frames, the bubble wholly on screen 911, Dot on screen with it 807
+  on the card: "Slide your thumb to creep along." (Dot) 560 frames, the bubble wholly on screen 560, Dot on screen with it 560
+  said and never on the card: none
+sideways {"stage":"3-93","zoom":0.7407407407407407,"vw":1188}
+shot a0-line-sideways.png {"t":7.4,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":316,"y":189},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-sideways.png {"t":9.3,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":189},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-sideways.png {"t":11.43,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":186},"wing":{"op":"0.85","tf":"matrix(1.35, 0, 0, 1.35, -15.7, -13.8)"},"door":false}
+shot b2-beat-sideways.png {"t":12.4,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":189},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":false}
+shot r-rung-sideways.png {"t":41.2,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1585},"dot":{"shown":true,"x":294,"y":184},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":false}
+RUNG sideways: put-back 1: back on the ledge at x 1585; put-back 2: back on the ledge at x 1585; put-back 3: back on the ledge at x 1585; the 3rd put-back: "Seems to me we've been here." bubble [229,113,460,160], Dot [294,184] on 880x400: IN VIEW; her place x 1537 (light on true), his middle 1607
+shot c-mid-sideways.png {"t":54.5,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2172},"dot":{"shown":true,"x":222,"y":249},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":false}
+shot d0-leave-sideways.png {"t":67.97,"beat":2,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":-107,"y":252},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5083728578618474,"door":true}
+shot d-flight-sideways.png {"t":69.37,"beat":1,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":-593,"y":349},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2211.2809702051277,"fy":652,"home":0,"door":true}
+door {"reached":true,"touched":true}
+shot d-flight-creep-sideways.png {"x":3012,"y":183.00000000000006}
+shot d2-back-sideways.png {"t":72.2,"beat":1,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":240,"y":207},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.5679939894794171,"door":true}
+shot e-card-sideways.png {"t":76.7,"beat":2,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":null,"wing":null,"door":true}
+LINES sideways: said 2: "Slide your thumb to creep along." @39.77 | "Slide your thumb to creep along." @59.13
+  on the card: "So dark. Follow the fireflies." (Dot) 239 frames, the bubble wholly on screen 239, Dot on screen with it 239
+  on the card: "Seems to me we've been here." (Pokey) 911 frames, the bubble wholly on screen 911, Dot on screen with it 911
+  on the card: "Slide your thumb to creep along." (Dot) 560 frames, the bubble wholly on screen 560, Dot on screen with it 560
+  said and never on the card: none
+no page errors
+EXIT 0

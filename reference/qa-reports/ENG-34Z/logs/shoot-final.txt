@@ -1,0 +1,65 @@
+head c5d66fd1a start 1:22:14 PM
+upright {"stage":"3-93","zoom":0.9090909090909091,"vw":440}
+shot a0-line-upright.png {"t":7.5,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":86,"y":621},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-upright.png {"t":9.4,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":621},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-upright.png {"t":11.43,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":619},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -13.4, -11.1)"},"door":false}
+shot b2-beat-upright.png {"t":12.4,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":619},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":false}
+shot r-rung-upright.png {"t":51.63,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1585},"dot":{"shown":true,"x":76,"y":621},"wing":{"op":"0","tf":"matrix(1.35, 0, 0, 1.35, -11.6, -10.5)"},"door":false}
+RUNG upright: put-back 1: back on the ledge at x 1585; put-back 2: back on the ledge at x 1585; put-back 3: back on the ledge at x 1585; the line on her card 13.7 s after the 3rd put-back; the rung line: "Slide your thumb to creep along." bubble [16,292,293,383], Dot [76,621] on 400x880: IN VIEW; her place x 1537 (light on true), his middle 1607
+shot c-mid-upright.png {"t":65.9,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2172},"dot":{"shown":true,"x":33,"y":571},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.4, -13.3)"},"door":false}
+shot d0-leave-upright.png {"t":79.33,"beat":2,"pokey":{"sx":136,"sy":436,"wx":3664},"dot":{"shown":true,"x":-599,"y":476},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5561147950688702,"door":true}
+shot d-flight-upright.png {"t":80.77,"beat":1,"pokey":{"sx":139,"sy":436,"wx":3664},"dot":{"shown":true,"x":-1202,"y":593},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2211.2809702049544,"fy":652,"home":0,"door":true}
+door {"reached":true,"touched":true}
+shot d-flight-creep-upright.png {"x":3533.695654467165,"y":0}
+shot d2-back-upright.png {"t":83.6,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":{"shown":true,"x":-171,"y":422},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.5679939894784867,"door":true}
+shot e-card-upright.png {"t":88.1,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":null,"wing":null,"door":true}
+LINES upright: said 2: "Slide your thumb to creep along." @36.9 | "Slide your thumb to creep along." @59.23
+  on the card: "So dark. Follow the fireflies." (Dot) 239 frames, the bubble wholly on screen 239, Dot on screen with it 239
+  on the card: "Seems to me we've been here." (Pokey) 911 frames, the bubble wholly on screen 911, Dot on screen with it 911
+  on the card: "Slide your thumb to creep along." (Dot) 561 frames, the bubble wholly on screen 561, Dot on screen with it 561
+  said and never on the card: none
+sideways {"stage":"3-93","zoom":0.7407407407407407,"vw":1188}
+shot a0-line-sideways.png {"t":7.27,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":316,"y":189},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-sideways.png {"t":9.17,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":189},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-sideways.png {"t":11.4,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":185},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -15.5, -16.2)"},"door":false}
+shot b2-beat-sideways.png {"t":12.4,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":189},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":false}
+shot r-rung-sideways.png {"t":51.37,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1585},"dot":{"shown":true,"x":294,"y":189},"wing":{"op":"0.85","tf":"matrix(1.35, 0, 0, 1.35, -15.7, -13.8)"},"door":false}
+RUNG sideways: put-back 1: back on the ledge at x 1585; put-back 2: back on the ledge at x 1585; put-back 3: back on the ledge at x 1585; the line on her card 13.5 s after the 3rd put-back; the rung line: "Slide your thumb to creep along." bubble [16,112,267,197], Dot [294,189] on 880x400: IN VIEW; her place x 1537 (light on true), his middle 1607
+shot c-mid-sideways.png {"t":65.9,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2172},"dot":{"shown":true,"x":263,"y":208},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":false}
+shot d0-leave-sideways.png {"t":79.33,"beat":2,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":-107,"y":252},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5561147950688702,"door":true}
+shot d-flight-sideways.png {"t":80.77,"beat":1,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":-593,"y":350},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2211.2809702049544,"fy":652,"home":0,"door":true}
+door {"reached":true,"touched":true}
+shot d-flight-creep-sideways.png {"x":3012,"y":183.00000000000006}
+shot d2-back-sideways.png {"t":83.6,"beat":1,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":258,"y":203},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.5679939894784867,"door":true}
+shot e-card-sideways.png {"t":88.1,"beat":2,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":null,"wing":null,"door":true}
+LINES sideways: said 2: "Slide your thumb to creep along." @36.9 | "Slide your thumb to creep along." @59
+  on the card: "So dark. Follow the fireflies." (Dot) 239 frames, the bubble wholly on screen 239, Dot on screen with it 239
+  on the card: "Seems to me we've been here." (Pokey) 910 frames, the bubble wholly on screen 910, Dot on screen with it 910
+  on the card: "Slide your thumb to creep along." (Dot) 561 frames, the bubble wholly on screen 561, Dot on screen with it 561
+  said and never on the card: none
+no page errors
+EXIT 0
+grotto start 1:29:57 PM
+shot g1-ledge-upright.png {"stage":"3-92","t":5.43,"x":900,"y":700,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g2-falling-high-upright.png {"stage":"3-92","t":6.9,"x":1304,"y":1517,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g3-falling-low-upright.png {"stage":"3-92","t":7.97,"x":1608,"y":2530,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g4-landed-pool-upright.png {"stage":"3-92","t":9.3,"x":1825,"y":3200,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot t1-climb-midswing-upright.png {"stage":"3-96","t":6,"x":2074,"y":638,"climbing":true,"swing":"0.071","pieces":"thread eyes"}
+shot t2-hanging-midswing-upright.png {"stage":"3-96","t":37.3,"x":700,"y":770,"climbing":false,"swing":"0.037","pieces":"thread eyes"}
+shot t3-fuse-front-upright.png {"stage":"3-96","t":57.7,"x":2880,"y":510,"climbing":false,"swing":"0.000","pieces":"thread eyes"}
+shot g1-ledge-sideways.png {"stage":"3-92","t":5.4,"x":900,"y":700,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g2-falling-high-sideways.png {"stage":"3-92","t":6.87,"x":1304,"y":1517,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g3-falling-low-sideways.png {"stage":"3-92","t":7.93,"x":1608,"y":2530,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot g4-landed-pool-sideways.png {"stage":"3-92","t":9.27,"x":1825,"y":3200,"climbing":false,"swing":"0.000","pieces":"thread backdrop"}
+shot t1-climb-midswing-sideways.png {"stage":"3-96","t":6,"x":2074,"y":638,"climbing":true,"swing":"0.071","pieces":"thread eyes"}
+shot t2-hanging-midswing-sideways.png {"stage":"3-96","t":37.3,"x":700,"y":770,"climbing":false,"swing":"0.037","pieces":"thread eyes"}
+shot t3-fuse-front-sideways.png {"stage":"3-96","t":57.7,"x":2880,"y":510,"climbing":false,"swing":"0.000","pieces":"thread eyes"}
+no page errors
+GROTTO EXIT 0
+done 1:35:06 PM

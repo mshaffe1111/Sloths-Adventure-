@@ -1,0 +1,1618 @@
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++            help.unsay(pc.k);
++            recorder.event('help', `unseen ${pc.k} ${help.count(pc.k)} ${s}`);
++          // (from away: she flies in from the top corner behind him)
++          // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
++          // the first frame of a beat: its flash is up, bigger on ONE
++          assert.equal(said(f, line), 0, `nothing at put-back ${k}`);
++          assert.equal(w, `thread:${runs[runs.length - 1].th.id}`, `${setting}: on the road she waits at the last gold thread`);
++          assert.ok(l.flash > 0, `${setting}: beat ${l.beatK} has no flash on its first frame`);
++          assert.ok(l.fly, `${setting}: the replay plays (t ${sim.t.toFixed(3)}) and she is not flying`);
++          break;
++          const k = 1 - Math.exp(-dt / 160);
++          else assert.ok(l.flash <= 0.56 && l.flash > 0.3, `${setting}: an off-beat's flash ${l.flash.toFixed(2)}`);
++          far = Math.max(far, mid(sim) - light(sim).x);
++          frames++;
++          if (Number.isNaN(first)) first = sim.t;
++          if (l.home < 0.5) minX = Math.min(minX, l.fx);
++          if (l.one) assert.ok(l.flash > 0.85, `${setting}: ONE's flash ${l.flash.toFixed(2)}`);
++          if (lastK >= 0) assert.equal(l.beatK, lastK + 1, `${setting}: beat ${lastK} then ${l.beatK}`);
++          if (this.exitItemRef) this.exitItemRef.touched = true;
++          ks.push(l.beatK);
++          last = { ...l };
++          lastK = l.beatK;
++          lianaFail(f, p);
++          minHome = Math.min(minHome, l.home);
++          past: (at) => this.mode.past(at, travelSpan(this.mode, pc.x0, pc.x1)),
++          run.dsx += (spot.x - run.dsx) * k;
++          run.dsx = spot.x;
++          run.dsx = v.facing > 0 ? -30 : v.cssW + 30;
++          run.dsy += (spot.y + bob - run.dsy) * k;
++          run.dsy = safeNow().rect.y0 - 10;
++          run.dsy = spot.y + bob;
++          this.help.stood(p);
++          this.helpLinePast();
++          unseen: () => {
++          wg.style.opacity = wo > 0 ? wo.toFixed(2) : '0';
++          wg.style.transform = ws;
++          wingO = wo;
++          wingS = ws;
++          },
++        // (3-4's hum: she stays in the light he makes while he thinks, dotLight.ts)
++        // (at rest, a place just over the screen's side (a thread behind him, upright: the view shows about 150 px behind him) keeps her
++        // (in flight she faces the way she flies; at rest she faces him, waiting and watching)
++        // (wholly shown when its last thread wakes: Dot's wings count in from then, dotLight)
++        // 3-4's hum: at rest she follows her place in the light (it moves up a thread as he plays it, back to a ring on a put-back);
++        // 3-4's hum: her wings flash the count-in on the stage's beat, bigger on ONE (dotLight.ts wingFlash; Quiet does not stop it: it
++        // 3-4's hum: she says it from the light he makes, never flying into the dark: her place when it is in view, else the light's
++        // edge nearest him, in view (dotLight.ts)
++        // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
++        // in the exit replay she flies its lit path, home at his shoulder as it ends (dotLight.ts flightAt: her path is whole, so it is
++        // is the beat, not a tip). A glow behind her wings: written only when it changes
++        // set, not followed)
++        // whole at the side, toward him and in the light he made; a place well out of view (a road's gap) is where she waits, unseen)
++        <span ref={wingRef} className="dg-wing" aria-hidden="true" />
++        assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 ${setting === 'easy' ? 'E' : 'N'} single`]);
++        assert.deepEqual(f.helps(), [`help move liana:${p.v.id} 3 ${setting === 'easy' ? 'E' : 'N'} leap`], 'the recorder: the line given, its piece key, the count');
++        assert.equal(f.helps().length, 1, 'and logs nothing');
++        assert.equal(l.beatAt, l.beatK * B);
++        assert.equal(l.beatAt, l.beatK * B, `${setting}: the flash's beat time is k x B by index (k ${l.beatK})`);
++        assert.equal(l.one, l.beatK % beats === 0, `${setting}: ONE is k a whole bar (k ${l.beatK})`);
++        assert.equal(said(f, SINGLE[s]), 0, 'nothing before the 3rd');
++        assert.equal(said(f, SINGLE[s]), 1, 'never again');
++        assert.equal(said(f, SINGLE[s]), 1, 'the jump line at the 3rd');
++        assert.equal(said(f, line), 1, 'a 4th put-back says nothing');
++        assert.equal(said(f, line), 1, 'her let-go line at the 3rd');
++        assert.ok(!light(sim2).fly, `${setting}: a flight with no played thread`);
++        assert.ok(l.beatK >= 0, `${setting}: no count-in read while the phrase counts in (t ${sim.t.toFixed(3)})`);
++        assert.ok(l.beatK >= 0, `${setting}: the count-in went off while he stood still listening (t ${sim.t.toFixed(3)})`);
++        assert.ok(line, 'a taught let-go line');
++        assert.ok(sim.t >= l.beatAt - 1e-9 && sim.t < l.beatAt + B, `${setting}: t ${sim.t.toFixed(4)} is in beat ${l.beatK}`);
++        best = near;
++        const L = v.light;
++        const P = gapAhead(f.e);
++        const bob = Math.sin(now / 260) * 3;
++        const fx = toScreenX(v, L.fx), fy = toScreenY(v, L.fy);
++        const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
++        const him = toScreenX(v, v.px + v.pw / 2);
++        const l = light(sim);
++        const l = light(sim);
++        const l = light(sim);
++        const line = LEAP[s];
++        const p = lianaOverWater(f.e);
++        const pc = a.piece;
++        const r = safeNow().rect;
++        const w = watch(`${setting} creeping at x ${sim.p.x.toFixed(0)}`);
++        const w = watch(`${setting} walking on`);
++        const wasX = run.dsx;
++        const wg = wingRef.current;
++        const wo = L?.on && vis && !perched ? Math.round(L.flash * 20) / 20 : 0;
++        const ws = wo > 0 ? `translate3d(${(ox - 38).toFixed(1)}px, ${(oy - 32).toFixed(1)}px, 0) scale(${L!.one ? 1.35 : 1})` : '';
++        else if (out.x > v.cssW - REST_EDGE && out.x < v.cssW + REST_OUT) out.x = v.cssW - REST_EDGE;
++        f.done();
++        f.done();
++        for (const q of sim.stage.ledges ?? []) if ((sim.e as unknown as { bar: { phrase(id: string): { listening: boolean } } }).bar.phrase(q.id).listening) stood.add(q.id);
++        for (let k = 1; k <= 2; k++) {
++        gapFail(f, P);
++        gapFail(f, P);
++        gapFail(f, P);
++        gapFail(f, P);
++        if (!cur && run.plan !== restPlan) run.plan = restPlan;
++        if (!stood.has('climb')) {
++        if (g && this.help) {
++        if (l.beatK !== lastK) {
++        if (l.flash > 0) flashes++;
++        if (light(sim).flash > 0) on = sim.t;
++        if (out.x < REST_EDGE && out.x > -REST_OUT) out.x = REST_EDGE;
++        if (run.state !== 'flying' || !cur || v.light!.fly) run.state = 'there';
++        if (run.state === 'away' || run.state === 'leaving' || run.dsx < -50) {
++        if (seen[seen.length - 1] !== w) seen.push(w);
++        if (tp.replaying) {
++        if (v.light!.fly) {
++        if (v.light?.on && !v.flight) return;
++        if (wg && wo !== wingO) {
++        if (wg && ws && ws !== wingS) {
++        land = q;
++        lianaFail(f, p);
++        lianaFail(f, p);
++        lightSpot(lightAt, true);
++        lightSpot(spot, false);
++        out.x = Math.max(r.x0 + 30, Math.min(r.x1 - 30, out.x));
++        out.x = fx + (h.x - fx) * L.home;
++        out.x = h.x;
++        out.x = toScreenX(v, L.x);
++        out.y = Math.max(r.y0 + 40, Math.min(r.y1 - 30, out.y));
++        out.y = fy + (h.y - fy) * L.home;
++        out.y = h.y;
++        out.y = toScreenY(v, L.y);
++        p.lit = true;
++        p.sx = lightAt.x;
++        p.sy = lightAt.y;
++        q.shownAt = from + (Math.max(...q.runs.map((m) => m.hum!.beats[0] ?? q.first)) - q.first) * B;
++        return p;
++        return placeIsLit(sim, light(sim), stood, why);
++        run.face = v.light!.fly && Math.abs(run.dsx - wasX) > 0.6 ? (run.dsx > wasX ? 1 : -1) : him >= run.dsx ? 1 : -1;
++        sim.frame();
++        sim.frame();
++        sim.frame();
++        sim.frame();
++        sim.frame();
++        sim.frame();
++        sim.frame({ right: true });
++        sim.frame({ right: true });
++        sim2.frame();
++        this.helpSay(moveLine(this.pieceMove(pc), lessonInputMode()), 6, {
++        this.rungPutBack(p.x);
++        this.rungPutBack(p.x);
++        watch(`${setting} listening`);
++        watch(`${setting} put back`);
++        }
++        }
++        }
++        }
++        }
++        }
++        }
++        }
++        } else assert.ok(!l.fly, `${setting}: flying before the replay`);
++        } else if (!Number.isNaN(first)) {
++        } else {
++        });
++      // (3-4's hum: she never leaves; between lines she rests in the light he makes, dotLight.ts)
++      // (a knotted climb: by the last note he played on it, within its lit length; a plain thread: over its lower end)
++      // (her rest: no line of hers is up (none, or Pokey's own thought: his bubble keeps its plan), or the exit replay's flight)
++      // (the bar toy's goal is the door: it is open from the start)
++      // (the creep ends at the root's far end: the last thread may still be within DOT_LIGHT.clear of him there; walking on, it is hers)
++      // a put-back: back at the creep's ledge (a soft fall puts him there) she is in its ring with him, the gold threads ahead of him
++      // a whole played phrase, set off on ONE: she moves up to each thread as he plays it, never ahead
++      // he lets go over the water: a soft fall during the phrase puts him back on its ledge
++      // he steps off (takes the root a moment after a ONE): the phrase counts in to the next ONE, and the flash goes on; then it plays: off
++      // listening on the creep's ledge: the ring
++      // no thread played: no flight
++      // the road: walking on in the dark to the climb's ledge she waits at the last gold thread, then the climb's ring
++      // the score shows (a still sloth, then its threads wake a beat apart): then the count-in is on
++      a.rope = -1;
++      a.vine = -1;
++      assert.deepEqual(f.helps(), [`help move root:${p.rope.id} 3 ${setting === 'easy' ? 'E' : 'N'} creep`]);
++      assert.deepEqual(f.helps(), [`help untaught root:${p.rope.id} 3 E creep`], 'the recorder says none was taught');
++      assert.deepEqual(f.r.said.slice(before).map((l) => l.text).filter((t) => t === LESSON_DOT.rope.pad || t === CREEP), [], 'no help line at all');
++      assert.deepEqual(seen, order.slice(0, seen.length), `${setting}: her places through the phrase (the ring, then each thread as he plays it)`);
++      assert.equal(doorCallShown(door()), false, `${setting}: "Touch the door!" still up after the touch (hum toy)`);
++      assert.equal(doorCallShown(door()), true, `${setting}: the open door calls before the touch`);
++      assert.equal(doorCallShown(door), !door.isLocked, `${setting}: the bar toy's door calls while open`);
++      assert.equal(doorCallShown(door), false, `${setting}: "Touch the door!" still up after the touch (bar toy)`);
++      assert.equal(light(sim).flash, 0, `${setting}: the phrase plays: no count-in`);
++      assert.equal(minHome, 0, `${setting}: she never left his shoulder`);
++      assert.equal(said(f, CREEP), 0, 'no touch words on a pad or keys');
++      assert.equal(said(f, CREEP), 0, 'nothing before the 3rd');
++      assert.equal(said(f, CREEP), 1, 'never again');
++      assert.equal(said(f, CREEP), 1, 'the creep line at the 3rd');
++      assert.equal(said(f, stuck), 0, 'no stuck line while the rung line is up');
++      assert.equal(watch(`${setting} at the climb`), 'ring:climb', `${setting}: on the climb's ledge, its ring`);
++      assert.equal(watch(`${setting} listening`), 'ring:creep', `${setting}: listening on the ledge, she is in its ring`);
++      assert.equal(watch(`${setting} put back`), 'ring:creep', `${setting}: put back at the creep's ledge, its ring`);
++      assert.ok(!Number.isNaN(first), `${setting}: no replay`);
++      assert.ok((sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached, `${setting}: the bar toy's door reached`);
++      assert.ok(Math.abs(before.x - runs[2].th.x) < 0.5, `${setting}: after his third note she is at the third thread (x ${before.x.toFixed(0)})`);
++      assert.ok(flashes > 0, `${setting}: no flash while the phrase counted in`);
++      assert.ok(ks.length >= 16 * beats, `${setting}: ${ks.length} beats flashed`);
++      assert.ok(l.x >= HUM_TOY.ledge[0] && l.x <= HUM_TOY.ledge[1] && l.x <= mid(sim) + DOT_LIGHT.at, `${setting}: after the put-back she is in the ledge's ring (x ${l.x.toFixed(0)})`);
++      assert.ok(last && !last.fly && last.home === 1 && Number.isNaN(last.x), `${setting}: the replay over (the card's frame), she is home at his shoulder: ${JSON.stringify(last)}`);
++      assert.ok(minX <= xs[0] + 1, `${setting}: she flew back along the path to its first thread (x ${xs[0].toFixed(0)}): the farthest ${minX.toFixed(0)}`);
++      assert.ok(on > 0, `${setting}: no flash while he listens`);
++      assert.ok(runs.every((r) => r.hum!.gold), `${setting}: the creep played clean (gold)`);
++      assert.ok(seen.length >= order.length - 1, `${setting}: her places through the phrase: ${seen.join(' > ')}`);
++      assert.ok(sim.p.x < HUM_TOY.ledge[1] && sim.p.x > HUM_TOY.ledge[0] - 60, `${setting}: put back at the ledge (x ${sim.p.x.toFixed(0)})`);
++      assert.ok(start !== null && start > sim.t, `${setting}: the phrase counts in (its ONE ${start} after t ${sim.t.toFixed(3)})`);
++      console.log(`COUNT-IN ${setting}: B ${B.toFixed(4)} s; ${ks.length} beats k ${ks[0]}..${ks[ks.length - 1]} each flashed on its k x B, ${ks.filter((k) => k % beats === 0).length} ONEs bigger; the phrase's count-in flashed ${flashes} frames, off once it played`);
++      console.log(`FLIGHT ${setting}: from t ${first.toFixed(3)} for ${frames} frames; out as far back as x ${minX.toFixed(0)} (the creep's first thread ${xs[0].toFixed(0)}); home ${last!.home} when the replay ended`);
++      console.log(`PLACE ${setting}: ${seen.join(' > ')}; on the road to the climb she waited up to ${far.toFixed(0)} px behind his middle`);
++      console.log(`PUT-BACK ${setting}: at the third thread x ${before.x.toFixed(0)}, put back to x ${sim.p.x.toFixed(0)}: her place x ${l.x.toFixed(0)} (the ring)`);
++      const B = tempoBeat(HUM_TEMPO, setting === 'easy');
++      const L = v.light!;
++      const a = this.aim;
++      const bar = tempoBar(HUM_TEMPO, setting === 'easy');
++      const bar = tempoBar(HUM_TEMPO, setting === 'easy');
++      const beats = HUM_TEMPO.beats;
++      const before = f.r.said.length;
++      const before = { ...light(sim) };
++      const d = q.def;
++      const door = sim.collectibles.find((c) => c.type === 'exit_totem')!;
++      const f = open('1-2', setting, s);
++      const f = open('3-6', setting, s);
++      const h = hoverSpot(v);
++      const h = r.hum!, th = r.th;
++      const kEnd = Math.floor(on / B) + 16 * beats;
++      const ks: number[] = [];
++      const l = light(sim);
++      const l = this.lit[n] ?? (this.lit[n] = { x: 0, y: 0, kind });
++      const lit = !!v.light?.on && !v.flight;
++      const low = th.bottom - DOT_LIGHT.threadUp;
++      const near = dir > 0 ? q.x - edge : edge - (q.x + q.width);
++      const order = ['ring:creep', ...runs.map((r) => `thread:${r.th.id}`)];
++      const p = rootOverWater(f.e);
++      const p = rootOverWater(f.e);
++      const r = this.ropes.find((q) => q.id === a.rope);
++      const read = host.bar?.phrase(q.def.id);
++      const resting = lit && (!cur || run.plan?.mode === 'pokey' || v.light!.fly);
++      const root = sim.ropes[0];
++      const root = sim.ropes[0];
++      const root = sim.ropes[0];
++      const run = this.runs.find((q) => q.th.id === take.thread)!;
++      const runs = creepRuns(sim);
++      const runs = creepRuns(sim);
++      const runs = creepRuns(sim);
++      const seen: string[] = [];
++      const sim = new RealPlay(BAR_TOY, 1);
++      const sim = new RealPlay(HUM_FIXTURE_ID, 1);
++      const sim = new RealPlay(HUM_FIXTURE_ID, 1);
++      const sim = new RealPlay(HUM_FIXTURE_ID, 1);
++      const sim = new RealPlay(HUM_FIXTURE_ID, 1);
++      const sim2 = new RealPlay(HUM_FIXTURE_ID, 1);
++      const start = (sim.e as unknown as { bar: { phraseStart(id: string): number | null } }).bar.phraseStart('creep');
++      const stood = new Set<string>();
++      const tp = pieceOf(sim);
++      const v = this.vines.find((q) => q.id === a.vine);
++      const watch = (why: string) => {
++      const x = Math.max(d.x0 + DOT_LIGHT.ringIn, Math.min(d.x1 - DOT_LIGHT.ringIn, px - dir * DOT_LIGHT.ringBack));
++      const xs = runs.map((r) => r.th.x);
++      const { sim, door } = run(HUM_FIXTURE_ID, () => undefined);
++      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world, !!item.touched);
++      e.stop();
++      else if (run.state === 'there' && p?.mode === 'hover' && !resting) run.face = v.facing;
++      f.done();
++      f.done();
++      f.r.frame();
++      for (let i = 0; i < 10; i++) sim.frame();
++      for (let i = 0; i < 120; i++) {
++      for (let i = 0; i < 150; i++) sim.frame();
++      for (let i = 0; i < 150; i++) {
++      for (let i = 0; i < 200 && !(sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached; i++) sim.frame({ right: true });
++      for (let i = 0; i < 200 && !(sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached; i++) sim.frame({ right: true });
++      for (let i = 0; i < 200 && !(sim.p.grounded && sim.p.x < HUM_TOY.ledge[1]); i++) sim.frame({ down: true });
++      for (let i = 0; i < 2000 && lastK < kEnd; i++) {
++      for (let i = 0; i < 30; i++) {
++      for (let i = 0; i < 400 && !stood.has('climb'); i++) {
++      for (let i = 0; i < 400 && on < 0; i++) {
++      for (let i = 0; i < 400; i++) {
++      for (let i = 0; i < 6; i++) sim.frame();
++      for (let i = 0; i < 900 && mid(sim) < runs[2].th.x + DOT_LIGHT.clear + 4; i++) sim.frame({ right: true });
++      for (let i = 0; i < 900 && sim.p.x < HUM_TOY.root[1] - 30; i++) {
++      for (let k = 0; k < 4; k++) rootFail(f, p);
++      if (!(h.woke || h.gold)) continue;
++      if (!e.helpLine) break;
++      if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
++      if (!q.stood) continue;
++      if (L.fly) {
++      if (a.from?.id !== this.standingOnId) a.from = this.platforms.find((q) => q.id === this.standingOnId) ?? a.from;
++      if (a.rung === 'move') {
++      if (inView) {
++      if (near < -2 || near > 700 || q.y < from.y - 260 || q.y > from.y + 140) continue;
++      if (near < best) {
++      if (on) q.stood = true;
++      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
++      if (q === from || q.push || q.chase || q.catch || q.width < 24 || this.grown.includes(q)) continue;
++      if (q.armed) q.shownAt = Infinity;
++      if (q.on && t >= q.shownAt - 1e-9) counting = true;
++      if (r) return { k: `root:${r.id}`, kind: 'root', move: 'creep', past: past(ax(fwd > 0 ? r.x1 : r.x0, r.y + fwd)) };
++      if (read && !read.listening && read.start !== null && t < read.start - 1e-9) counting = true;
++      if (resting) {
++      if (this.stuckStep.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.stepWasAhead }) && !this.helpLine) {
++      if (v) return { k: `liana:${v.id}`, kind: 'liana', move: 'leap', past: past(ax(v.x + fwd, v.topY + fwd)) };
++      if (v.light?.on) {
++      l.kind = kind;
++      l.x = x;
++      l.y = y;
++      let far = 0;
++      let first = NaN, minHome = 1, minX = Infinity, last: DotLight | null = null, frames = 0;
++      let flashes = 0;
++      let lastK = -1;
++      let on = -1;
++      n++;
++      onOne(sim, bar);
++      onOne(sim, bar);
++      onOne(sim, tempoBar(HUM_TEMPO, setting === 'easy'), 0.1);
++      out.beatAt = NaN;
++      out.beatK = -1;
++      out.flash = 0;
++      out.fx = NaN;
++      out.fy = NaN;
++      out.home = 1;
++      out.one = false;
++      out.x = NaN;
++      out.y = NaN;
++      put(th.x, r.knots.length ? Math.min(low, Math.max(th.top - threadHang(th) + DOT_LIGHT.threadUp, h.at)) : low, 'thread');
++      put(x, d.floor - (Math.abs(x - px) < DOT_LIGHT.clear ? DOT_LIGHT.ringOver : DOT_LIGHT.ringUp), 'ring');
++      q.shownAt = Infinity;
++      recorder.event = was;
++      recorder.event('help', `unseen ${piece.k} ${this.rung?.count(piece.k) ?? 0} ${this.easy ? 'E' : 'N'}`);
++      return out;
++      return { t: at, x: run.th.x, y: take.knot ? run.knots[run.knots.length - take.knot] : run.th.bottom - 40 };
++      return;
++      rootFail(f, p);
++      rootFail(f, p);
++      rootFail(f, p);
++      rootFail(f, p);
++      rung.stood(p);
++      setDifficulty('normal');
++      setDifficulty(setting);
++      setDifficulty(setting);
++      setDifficulty(setting);
++      setDifficulty(setting);
++      shape('keys');
++      sim.frame();
++      sim.frame();
++      sim.frame();
++      sim.frame();
++      sim.frame();
++      sim.hang(root, root.x0, ropeYAt(root, root.x0) + HANG_DROP);
++      sim.hang(root, root.x0, ropeYAt(root, root.x0) + HANG_DROP);
++      sim.hang(root, root.x0, ropeYAt(root, root.x0) + HANG_DROP);
++      sim.stand(HUM_TOY.exit - 120, 480);
++      sim.stand(HUM_TOY.ledge[0] + 120, 770);
++      sim.stand(HUM_TOY.ledge[0] + 120, 770);
++      sim.stand(HUM_TOY.ledge[0] + 120, 770);
++      sim.stand(HUM_TOY.ledge[0] + 40, 770);
++      sim.stand(HUM_TOY.water[1] + 120, 770);
++      sim.stand(door.x - 140, door.y + 24);
++      this.aim.rope = -1;
++      this.aim.rope = this.ropeId;
++      this.aim.vine = -1;
++      this.aim.vine = p.swingVineId;
++      this.helpLinePast();
++      this.rung?.unsay(piece.k);
++      this.rungDue = null;
++      this.rungDue = null;
++      this.rungSay(this.rungDue.text, this.rungDue.piece);
++      this.rungSay(this.rungDue.text, this.rungDue.piece);
++      toDoor(sim, setting, true);
++      toDoor(sim2, setting, false);
++      try {
++      try {
++      up++;
++      while (sim.t < start! - 1e-9) {
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      }
++      } else if (!L.fly) {
++      } else if (!Number.isNaN(L.x)) {
++      } else if (run.state === 'there' && resting) {
++      } else {
++      } finally {
++      } finally {
++      };
++     * 3-4's hum (dotLight.ts): her spot on screen in the light he makes. Her place (the lit thing nearest him at or behind him) or, with
++     * `inView`: a line's spot, kept on screen (the light's edge nearest him when her place is out of view)
++     * nothing lit behind him or the door touched, his shoulder (hoverSpot); in the exit replay her flight, blended home to his shoulder.
++     */
++    (f.r.e as unknown as { pause(): void; resume(): void }).pause();
++    (f.r.e as unknown as { pause(): void; resume(): void }).resume();
++    ...ALL_DOT_LINES.map((l) => l.text).filter((t): t is string => !!t),
++    ...Object.values(LESSON_DOT).flatMap((d) => [d.pad, d.keys, d.padHeld, d.keysHeld]).filter((t): t is string => !!t),
++    ...Object.values(MOVE_LINES).flatMap((m) => [m.touch, m.pad]),
++    /**
++    /** her rest in the light between lines (3-4's hum), made once */
++    /** put-backs at one piece before Dot speaks: the ladder's first rung (helpLadder.ts RUNGS.move) */
++    /** the further on of two places along the travel */
++    /** the travel's axis: y in a climb or a drop, else x */
++    // (20 s of standing about, and a pause, before the 3rd since he passed: neither resets)
++    // (3-4's hum: what Dot reads of the light he makes, dotLight.ts; off on every other stage: she is as she always was)
++    // (Dot's flight: each replayed note where its thread lights, as lightReplay shows it)
++    // (RealPlay leaves the stuck watch out as cosmetic: here it is the engine's own)
++    // (a life lost to water or a pit is a put-back at the piece he was making for: counted now, its line said once he is back at his flag,
++    // (at the 3rd, or at the next put-back after a move line that was dropped unseen: unsay)
++    // (every other stage: the ladder's first rung, helpRung.ts: Dot's taught line for a piece after 3 put-backs at it, both settings)
++    // (he passes it: stands on the landing past the gap)
++    // (his wall hops have earned the stuck helper's line: its watch says so every frame from now)
++    // (in the frame it comes down, or the next: the stuck helper speaks, after it, never beside it)
++    // (no help in a boss fight: Dot's lines there are the fight's own)
++    // (off 1-1, while the rung's line is up she says no second help line: the watch is not told, and speaks after 3 more, helpRung.ts)
++    // (on Quiet she shows no help line, by his own choice: its mark stays, or it would be sent again at every put-back, never seen)
++    // (shut: its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups;
++    // (the landing: the nearest top past the edge he could land on, never one far under the take-off: a lower road is not where he aimed)
++    // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
++    // (the way he went off it: past its end, or the way he faced when he went up from over it)
++    // (this time it reaches her card)
++    // her place: the lit things (the pool grows to the stage's count once, then is reused)
++    // her wings' count-in glow, as last written (3-4's hum: a frame writes it only when it changes)
++    // stepDown; after the last life, once he takes Continue, continueFromCheckpoint)
++    // the count-in: listening after the score, or a phrase counting in (stepped off, its ONE not come)
++    // the exit: the door's light is his shoulder; the replay's flight
++    // touched: he is in the way through, and the call is done)
++    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`, `help unseen gap:${P.id}:r 0 E`]);
++    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`, `help unseen gap:${P.id}:r 3 E`, `help move gap:${P.id}:r 4 E single`]);
++    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`]);
++    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`]);
++    assert.equal(helpUp(f), null, 'dropped once he stood past the piece');
++    assert.equal(helpUp(f), null, 'gone after 45 s unseen');
++    assert.equal(said(f, SINGLE.screen), 0, '2');
++    assert.equal(said(f, SINGLE.screen), 0, 'past it and back: the count began again (1, not 3)');
++    assert.equal(said(f, SINGLE.screen), 1, "the rung's line is up");
++    assert.equal(said(f, SINGLE.screen), 1, '3 since he passed: the line');
++    assert.equal(said(f, SINGLE.screen), 1, 'sent at the 3rd');
++    assert.equal(said(f, SINGLE.screen), 1, 'sent at the 3rd');
++    assert.equal(said(f, SINGLE.screen), 1, 'sent once (Dot drops it on Quiet), never again');
++    assert.equal(said(f, SINGLE.screen), 2, 'said once seen: never again');
++    assert.equal(said(f, SINGLE.screen), 2, 'the 4th says it again');
++    assert.ok(!e.helpLine, 'the rung line came down');
++    assert.ok(!f.e.rung, 'and the rung is not');
++    assert.ok(L, 'a landing past the gap');
++    assert.ok(door(), `${id}: an exit`);
++    assert.ok(f.e.help, "1-1's ladder is on");
++    assert.ok(f.helps().includes(`help unseen gap:${P.id}:r 3 E`), f.helps().join(' | '));
++    assert.ok(f.r.passed.some((p) => p.text === SINGLE.screen), 'taken out of her queue');
++    assert.ok(helpUp(f) && !helpUp(f)!.shown, 'waiting, not on her card');
++    assert.ok(helpUp(f)?.shown, 'on her card');
++    assert.ok(said(f, stuck) >= 1, 'then the stuck helper speaks');
++    assert.ok(stood.has(ledge.id), `${why}: the ring of '${ledge.id}', a ledge he has not stood on`);
++    assert.ok(up > 30 * 4, `the rung line stayed up a while (${up} frames)`);
++    at.call(null);
++    c.n++;
++    c.past = piece.past;
++    cardBusy(f);
++    cardBusy(f);
++    cardBusy(f);
++    const L = f.e.platforms.filter((q) => q.type === 'solid' && q.x >= P.x + P.width && Math.abs(q.y - P.y) < 200).sort((a, b) => a.x - b.x)[0];
++    const L = f.e.platforms.filter((q) => q.type === 'solid' && q.x >= P.x + P.width && Math.abs(q.y - P.y) < 200).sort((a, b) => a.x - b.x)[0];
++    const P = gapAhead(f.e);
++    const P = gapAhead(f.e);
++    const P = gapAhead(f.e);
++    const P = gapAhead(f.e);
++    const P = gapAhead(f.e);
++    const a = this.aim;
++    const act = rung.putBack(piece);
++    const at = placeOf(this.lit, px, dir, n);
++    const ax = (x: number, y: number) => (vert ? y : x);
++    const beyond = (u: number, v: number) => (reached(m, u, v) ? u : v);
++    const dir = fx >= from.x + from.width ? 1 : fx <= from.x ? -1 : this.player.facing >= 0 ? 1 : -1;
++    const door = () => sim.collectibles.find((c) => c.type === 'exit_totem')!;
++    const e = f.r.e as unknown as { stuck: { tick(): boolean; told(): void }; helpLine: unknown; watchForStuck: unknown };
++    const edge = P.x + P.width;
++    const edge = dir > 0 ? from.x + from.width : from.x;
++    const f = open('3-2', 'easy', s);
++    const f = open('3-2', setting, 'screen');
++    const far = (q: Platform) => ax(fwd > 0 ? q.x + q.width + 1 + (q.moveRange ?? 0) : q.x - 1 - (q.moveRange ?? 0), q.y + fwd);
++    const from = a.from;
++    const from = e.platforms.filter((q) => q.type === 'solid' && q.x + q.width < v.x && q.x + q.width > v.x - 260 && q.width >= 60).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
++    const from = e.platforms.find((q) => q.type === 'solid' && Math.abs(q.x + q.width - rope.x0) < 80 && Math.abs(q.y - rope.g0) < 10);
++    const fromEnd = from ? ax(fwd > 0 ? from.x + from.width + 1 : from.x - 1, from.y + fwd) : NaN;
++    const fwd = m.travel === 'left' || m.travel === 'up' ? -1 : 1;
++    const g = this.plainGap();
++    const h = this.helpLine;
++    const h = this.helpLine;
++    const k = Math.round((sim.t - shift) / bar);
++    const k = `gap:${from.id}:${dir > 0 ? 'r' : 'l'}`;
++    const l = lit[i];
++    const landPast = past(ax(dir > 0 ? land.x + 1 : land.x + land.width - 1, land.y + fwd));
++    const liana = this.vines.find((v) => v.vineType !== 'tree_climb' && v.x > lo && v.x < hi);
++    const lightAt = { x: 0, y: 0 };
++    const lightSpot = (out: { x: number; y: number }, inView: boolean) => {
++    const lo = Math.min(edge, edge + dir * best), hi = Math.max(edge, edge + dir * best);
++    const m = this.mode;
++    const p = host.player, px = p.x + p.width / 2, dir: 1 | -1 = this.stage.config.travel === 'left' ? -1 : 1;
++    const p = this.player;
++    const past = (u: number) => (Number.isNaN(fromEnd) ? u : beyond(u, fromEnd));
++    const piece = this.rungPiece(fx);
++    const put = (x: number, y: number, kind: LitThing['kind']) => {
++    const restPlan: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target: null, bub: null, bubDx: 0, bubDy: 0, placedAt: 0, lit: true, rest: true };
++    const rise = from.y - land.y;
++    const root = sim.ropes[0];
++    const rung = this.rung;
++    const rung = this.rung;
++    const say = c.n >= this.at && !this.told.has(piece.k);
++    const sim = new RealPlay(id, 1);
++    const stuck = stuckLine('screen');
++    const t = host.t, B = tempoBeat(this.tempo, host.easy);
++    const t = q.cur?.line.text ?? '';
++    const text = rungLine(piece.move, lessonInputMode());
++    const travel = MODES[config.travel ?? 'right'];
++    const v = this.axis === 'y' ? at.y : at.x;
++    const vert = m.travel === 'up' || m.travel === 'down';
++    const vert = this.mode.travel === 'up' || this.mode.travel === 'down';
++    delete DIRECT_LEVELS[id];
++    done() {
++    e.stuck = { tick: () => true, told() {} };
++    e.watchForStuck = Object.getPrototypeOf(e).watchForStuck;
++    else this.rungPutBack(fellX);
++    else this.rungSay(text, piece);
++    else {
++    else {
++    events.push(`${what} ${detail ?? ''}`.trim());
++    f.done();
++    f.done();
++    f.done();
++    f.done();
++    f.done();
++    f.done();
++    f.r.frame();
++    f.r.frame();
++    f.r.frame();
++    f.r.frame();
++    f.r.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime });
++    f.r.stand(L.x + 40, L.y);
++    f.r.stand(L.x + 40, L.y);
++    f.r.wait(20);
++    f.r.wait(46);
++    f.r.wait(46);
++    for (const [k, c] of this.counts) if (reached(this.mode, v, c.past)) this.counts.delete(k);
++    for (const q of this.phrases) {
++    for (const q of this.phrases) {
++    for (const q of this.platforms) {
++    for (const r of this.hums) {
++    for (const setting of SETTINGS) {
++    for (const setting of SETTINGS) {
++    for (const setting of SETTINGS) {
++    for (const setting of SETTINGS) {
++    for (const st of this.stuckSent) this.callbacks.onGuide?.(st.text, 0, true);
++    for (let i = 0; i < 30 * 40 && e.helpLine; i++) {
++    for (let i = 0; i < 60; i++) sim.frame();
++    for (let i = 0; i < 6; i++) f.r.frame();
++    for (let i = 0; i < 900 && sim.p.x < HUM_TOY.root[1] - 30; i++) sim.frame({ right: true });
++    for (let k = 0; k < 3; k++) gapFail(f, P);
++    for (let k = 0; k < 3; k++) gapFail(f, P);
++    for (let k = 0; k < 3; k++) gapFail(f, P);
++    for (let k = 0; k < 3; k++) gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    gapFail(f, P);
++    helpLineOnScreen(SINGLE.screen);
++    if (!act.say) return;
++    if (!best || (l.x - best.x) * dir > 0) best = l;
++    if (!c) this.counts.set(piece.k, (c = { n: 0, past: piece.past }));
++    if (!from) return null;
++    if (!h) return;
++    if (!h.shown && dotHelp() !== 'quiet') h.unseen?.();
++    if (!land) return null;
++    if (!piece) return;
++    if (!rung || (this.boss && !this.boss.defeated)) return;
++    if (!rung) return;
++    if (!text) return;
++    if (!this.counts.size) return;
++    if (!this.phrases.length || !this.tempo) return;
++    if ((l.x - px) * dir > (l.kind === 'ring' ? DOT_LIGHT.at : -DOT_LIGHT.clear)) continue;
++    if (P.type !== 'solid' || P.width < 120 || P.catch) continue;
++    if (a.rope >= 0) {
++    if (a.vine >= 0) {
++    if (c.n >= this.r.move) fire('move');
++    if (counting && !this.replayRun) wingFlash(t, B, this.tempo.beats, out);
++    if (e.platforms.some((q) => q !== P && q.x < edge + 60 && q.x + q.width > edge + 20 && q.y > P.y - 40)) continue;
++    if (e.platforms.some((q) => q.x < v.x + 40 && q.x + q.width > v.x - 40 && q.y > v.bottomY && q.y < water)) continue;
++    if (edge < e.currentStage.spawnX + 300) continue;
++    if (from) return { v, from };
++    if (from.type === 'drift') return { k: `drift:${from.id}`, kind: 'drift', move: 'drift', past: far(from) };
++    if (from.type === 'fragile') return { k: `crumble:${from.id}`, kind: 'crumble', move: 'cross', past: far(from) };
++    if (from.type === 'moving') return { k: `moving:${from.id}`, kind: 'moving', move: 'ride', past: far(from) };
++    if (h && !h.shown && h.past?.(this.player)) this.helpLineDown();
++    if (isHelpLine(text)) {
++    if (k > 0 && Math.abs(sim.t - shift - k * bar) <= DT / 2 + 1e-9) return;
++    if (land.type === 'drift') return { k: `drift:${land.id}`, kind: 'drift', move: 'drift', past: landPast };
++    if (land.type === 'moving') return { k: `moving:${land.id}`, kind: 'moving', move: 'ride', past: landPast };
++    if (later) this.rungDue = { text, piece };
++    if (liana) return { k: `liana:${liana.id}`, kind: 'liana', move: 'grab', past: past(ax(liana.x + fwd, liana.topY + fwd)) };
++    if (now === 3000) pushHelpLine(q, helpGuideLine(t, 'teach') as never, now);
++    if (now === after) pushHelpLine(q, helpGuideLine(help, 'teach') as GuideLine, now);
++    if (out.door) {
++    if (out.fly) flightAt(this.flight, this.replayRun!.plan[0].at, this.replayRun!.end, t, out);
++    if (p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) {
++    if (q.cur?.line.text === t) at = now;
++    if (reason !== 'hurt') this.rungPutBack(this.player.x, true);
++    if (rope.required && from) return { rope, from };
++    if (say) this.told.add(piece.k);
++    if (t && shown[shown.length - 1]?.text !== t) shown.push({ t: now, text: t });
++    if (tapAt !== undefined && now === tapAt) q.tap(now);
++    if (this.platforms.some((q) => q.type === 'bouncy' && q.x + q.width > lo && q.x < hi)) return { k, kind: 'gap', move: 'bounce', past: landPast };
++    if (this.rungDue) {
++    if (this.rungDue) {
++    if (this.stuck.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.wallWasAhead }) && !this.help && !this.helpLine) {
++    if (v.vineType !== 'swing_liana' && !v.isSwingingVine) continue;
++    let best = Infinity;
++    let c = this.counts.get(piece.k);
++    let counting = false;
++    let land: Platform | null = null;
++    let n = 0;
++    let up = 0;
++    let wingO = -1;
++    let wingS = '';
++    light: offLight(),
++    onOne(sim, bar);
++    out.door = !!this.replayRun;
++    out.fly = this.replaying && this.flight.length > 0;
++    out.fx = n ? pts[0].x : NaN;
++    out.fx = pts[0].x;
++    out.fx = pts[n - 1].x;
++    out.fx = pts[n - 1].x;
++    out.fy = n ? pts[0].y : NaN;
++    out.fy = pts[0].y;
++    out.fy = pts[n - 1].y;
++    out.fy = pts[n - 1].y;
++    out.home = 1 - smooth((t - start) / (a - start));
++    out.home = 1;
++    out.home = smooth((t - b) / (end - b));
++    out.light ??= offLight();
++    out.on = true;
++    out.x = at ? at.x : NaN;
++    out.y = at ? at.y : NaN;
++    own.call(this, text, s, o);
++    piecesLight(this.pieces, this.pieceHost, out.light);
++    private readonly at: number = RUNGS.move,
++    private readonly axis: 'x' | 'y',
++    private readonly mode: StageMode,
++    q.tick(now, env as never);
++    q.tick(now, env as never);
++    r, e, events, puts, helps,
++    recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${piece.move}`);
++    return P;
++    return `ring:${ledge.id}`;
++    return this.counts.get(k)?.n ?? 0;
++    return was.call(this, what, detail);
++    return withFixtureConfig(threadFixtureLevel(id), fn);
++    return { k, kind: 'gap', move: best > g(rise) || (rise > 0 && g(rise) < 0) ? 'double' : 'single', past: landPast };
++    return { piece, count: c.n, say };
++    return { sim, door };
++    return;
++    return;
++    return;
++    return;
++    rungLinesClear();
++    rungLinesClear();
++    rungSaid(text);
++    setDifficulty('normal');
++    setDifficulty(setting);
++    setDotHelp(was);
++    sim.frame();
++    sim.frame();
++    sim.hang(root, root.x0, ropeYAt(root, root.x0) + HANG_DROP);
++    sim.stand(HUM_TOY.ledge[0] + 120, 770);
++    test(`1-2 ${setting}, ${s}: three falls short at a gap, the jump line once, at the 3rd`, () => {
++    test(`3-6 ${setting}, ${s}: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing`, () => {
++    this.aim.rope = -1;
++    this.aim.vine = -1;
++    this.callbacks.onGuide?.(h.text, 0, true);
++    this.counts.clear();
++    this.counts.get(k)?.fired.delete('move');
++    this.flight = plan.notes.map(({ take, at }) => {
++    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false, ...o };
++    this.helpSay(text, 6, { past: (at) => reached(this.mode, vert ? at.y : at.x, piece.past), unseen: () => {
++    this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false, stood: false, shownAt: Infinity }));
++    this.rung = this.help ? null : new PutBackWatch(travel, travel.travel === 'up' || travel.travel === 'down' ? 'y' : 'x');
++    this.rung?.end();
++    this.rungDue = null;
++    this.rungTrack();
++    this.stuckSent = [];
++    this.told.clear();
++    this.told.delete(k);
++    try {
++    try {
++    withBarToy(() => {
++    withToy(() => {
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    }
++    } else if (p.hanging && this.ropeId >= 0) {
++    } else if (p.isVineSwinging && p.swingVineId !== undefined) {
++    } finally {
++    } finally {
++    } });
++    });
++    });
++    });
++    });
++    });
++    },
++    };
++    };
++   *  him, kept inside the ledge's ends; lifted over his head (`ringOver`) when the ledge's end keeps her nearer him than `clear` */
++   *  in the light he makes (no bubble; she follows her place, which may be behind him out of view) */
++   *  is a thread behind him, and moves up to the one he just played as he creeps on from it */
++   *  replay's notes, where each thread lights) */
++   * What Dot reads of the light he makes (ENG-34L, dotLight.ts; engine.ts guideView, every frame, nothing allocated once the lit list
++   * `past`: he stands past its piece (a line still unseen then is dropped: a late line about a piece passed is noise); `unseen`: what
++   * caught is that liana's grab; a moving or drifting piece he was jumping for is its ride; else the jump the gap asks (a mushroom in it
++   * dropping it unseen undoes (the once-a-run mark: a line she never showed is not said). The lead's ruling B, 12-09
++   * is as long as it gets): her place (the lit thing nearest him at or behind him: a ledge's ring he has stood on, a hum thread drawn
++   * lit; none, or the door touched: his shoulder), her wings' count-in on the stage's beat (he listens on a ledge after its score has
++   * moving piece he took off from; else the gap past the ground he took off from, read from the pieces laid: a liana over it he never
++   * shown, or a phrase counts in), and her flight along the exit replay's lit path.
++   * the bounce; wider than a plain jump for its rise the double; else the single). Null when there is nothing ahead to make for.
++   * the piece he was making for when he fell at world x (helpRung.ts): the root he crept along, the liana he swung on, the crumbling or
++   */
++   */
++   */
++   wings, bigger on ONE. Code-drawn, a small touch (STAGE-RULES §4) */
++  ) {}
++  /**
++  /**
++  /**
++  /** 3-4's hum (dotLight.ts): a line said from the light (her place, or the light's edge nearest him in view), or her REST between lines
++  /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
++  /** DOT IN THE LIGHT (ENG-34L, dotLight.ts): the lit things she may wait at (reused each frame), and her exit flight's points (the
++  /** a flash lasts this long from its beat (s), and this much of a beat at most */
++  /** a grounded frame: a help line not yet on her card goes once he stands past its piece */
++  /** a put-back at this piece: counted, and the rung said at the `at`-th (once a run) */
++  /** a put-back off 1-1 at world x: counted at its piece; at the 3rd, Dot's taught line for it, once (after a lost life: `later`) */
++  /** a ring this far ahead of his middle is still AT him (px): the ledge he stands on */
++  /** a thread is her place once it is this far BEHIND his middle (px: his half width and hers, so she never sits on him): mid-phrase she
++  /** an off-beat's flash is this bright beside ONE's */
++  /** every stage but 1-1: put-backs counted per piece; Dot's taught line at the 3rd (null on 1-1, whose ladder does all of it) */
++  /** he has stood on its ledge (its ring is lit for the run: Dot may wait in it, dotLight.ts) */
++  /** he has touched the open door */
++  /** he stands here (a grounded frame): every counted piece he is past along the travel resets */
++  /** her place (world px, her middle); NaN: nothing lit behind him yet, or the door's light: she is at his shoulder */
++  /** her place by a lit thread: this far over its lower end (px) */
++  /** her place in a lit ring: this high over the ledge's top (px; the middle of its hoop of light, beside his chest), this far behind
++  /** her wings' count-in glow (3-4's hum, dotLight.ts) */
++  /** its key: kind, then what it is (`liana:12`, `gap:40:r`) */
++  /** once a frame: where he stands (a count he is past resets) and what he holds since */
++  /** standing at or past this place along the travel (x in a run, y in a climb or drop) is past the piece: its count resets */
++  /** takes the help line down (DotGuide passedLine): after its time, when he stands past its piece unseen, and always when the offer opens */
++  /** the beat the flash belongs to, by index (k: beat k of the stage at k x B) and its game time (k x B), or -1 / NaN with no count-in */
++  /** the count-in is on now: how bright her wings' flash is (0..1), and whether its beat is a ONE */
++  /** the exit replay's flight is on: where she is (world px) and how much of her place is his shoulder (1: there) */
++  /** the game time its score is wholly shown (its last thread woken), Infinity while it is not: Dot's wings count in from then */
++  /** the move line at a piece was dropped before she showed it (he passed, or it waited too long): it is not said, and may come again */
++  /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
++  /** the piece's line was dropped before she showed it (he passed it, or it waited too long): it is not said, and may come again */
++  /** the pieces whose line was said this run: never again, whatever the count does */
++  /** the rung's line after a lost life: said once he is back at his flag (stepDown), not over the beat */
++  /** the rung's line in her bubble: a stuck helper's line still waiting gives way (one help line at a time), then the ladder's own way */
++  /** the share of the replay's span she takes to leave his shoulder, and to come home */
++  /** the stage ended (cleared, left, restarted): every count and every line said goes */
++  /** this stage has the hum's light (a hum thread in a phrase): off, every field below is unread and Dot is as she always was */
++  /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
++  /** what he was making for since he last stood: the ground he took off from, the liana he swung on, the root he crept along */
++  // (`waitMs`: it waits out an unread card ahead of it, LINE_WAIT_S, not the struggle kind's 15 s)
++  // (a crumbling platform: the crumble lesson's words name no control, so every shape hears them)
++  // (a drifting log on water: the water lesson's; touch words only)
++  // (a gap: the ladder's own rung-1 words on 1-1, the same rung for the same failure; the keys hear the pad's, as on 1-1, moveLine)
++  // (a liana let go of too soon or too late: the swing lesson's let-go, and its held words on a pad or keys, lessons.ts swing padHeld)
++  // (a liana over the gap he fell in, never caught: the swing lesson's grab)
++  // (a moving platform: the ride lesson's; touch words only)
++  // (a root or rope he fell off: the rope lesson's creep; it has touch words only)
++  // (never on him: a thread is her place once it is clear behind him)
++  // (the engine's own loseLife, not RealPlay's stub: a splash is a real lost life and a respawn at the flag; lives enough for the flight)
++  // (the teaching water sets him back on the bank with no recorder moment of its own: he is back on the bank when it has)
++  // ───────────────────────────── the ladder's first rung off 1-1 (helpRung.ts) ─────────────────────────────
++  DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
++  ]);
++  assert.deepEqual([1, 2, 3, 4, 5].map(() => w.putBack(gap()).say), [false, false, true, false, false]);
++  assert.deepEqual([1, 2, 3, 4].map(() => w.putBack(gap(1000)).say), [false, false, false, false], 'told once a run: never again');
++  assert.deepEqual([1, 2, 3].map(() => w.putBack(gap()).say), [false, false, true]);
++  assert.deepEqual([1, 2, 3].map(() => w.putBack(gap(1000)).say), [false, false, true]);
++  assert.deepEqual([moves(), moves(), moves()], [0, 0, 1], 'the 3rd');
++  assert.deepEqual([moves(), moves()], [0, 0], 'seen: never again');
++  assert.deepEqual(untaught(), ['creep (pad)', 'creep (keys)', 'ride (pad)', 'ride (keys)', 'drift (pad)', 'drift (keys)']);
++  assert.equal(RUNGS.move, 3);
++  assert.equal(f.puts(), n0 + 1, 'one real put-back');
++  assert.equal(helpGuideLine(t, 'quiet'), null, 'Quiet: nothing');
++  assert.equal(helpGuideLine(t, 'reminders')?.kind, 'struggle', 'Tips: struggle help');
++  assert.equal(helpGuideLine(t, 'teach'), undefined, 'before the rung says it: not a help line');
++  assert.equal(helpGuideLine(t, 'teach')?.kind, 'struggle', 'Help: struggle help');
++  assert.equal(moves(), 1, 'dropped unseen: the 4th says it again');
++  assert.equal(rungLine('creep', 'keys'), null);
++  assert.equal(rungLine('creep', 'pad'), null);
++  assert.equal(rungLine('creep', 'screen'), 'Slide your thumb to creep along.');
++  assert.equal(rungLine('cross', 'keys'), "Shaky branches drop. Don't stop on them!");
++  assert.equal(rungLine('double', 'pad'), MOVE_LINES.double.pad);
++  assert.equal(rungLine('double', 'screen'), MOVE_LINES.double.touch);
++  assert.equal(rungLine('grab', 'screen'), 'Flick up into the vine to grab it.');
++  assert.equal(rungLine('leap', 'keys'), 'Press Space as you swing forward.');
++  assert.equal(rungLine('leap', 'pad'), 'Press Jump as you swing forward.');
++  assert.equal(rungLine('leap', 'screen'), 'Flick up as you swing forward to leap.');
++  assert.equal(rungLine('ride', 'pad'), null);
++  assert.equal(takeHelpOnScreen(), null);
++  assert.equal(takeHelpOnScreen(), t, 'its 8 s count from when it is on screen, as the ladder\'s');
++  assert.equal(typeof door.doorCallShown, 'function', 'sanctuaryDoor.ts doorCallShown: no rule for when the open door calls');
++  assert.equal(up.count('u'), 0, 'up at it: reset');
++  assert.equal(up.count('u'), 1, 'a climb: under it, kept');
++  assert.equal(w.count('gap:7:r'), 0);
++  assert.equal(w.count('gap:7:r'), 0, 'past it: reset');
++  assert.equal(w.count('gap:7:r'), 2, 'short of it: kept');
++  assert.equal(w.count('gap:7:r'), 5);
++  assert.equal(w.putBack({ ...gap(), k: 'a' }).say, true);
++  assert.ok(!HELP_LINES.has(t));
++  assert.ok(!isHelpLine(t), 'the stage ended: a lesson line again');
++  assert.ok((sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached, `${setting}: he reached the door`);
++  assert.ok(Math.abs(f.e.player.x - p.from.x - p.from.width) < 400 && f.events.length >= n0, 'back on the bank');
++  assert.ok(at - 3000 > 15000, `on her card once the unread card went, ${at - 3000} ms after it was sent`);
++  assert.ok(card && card.t < 3000, 'the lesson card is up first');
++  assert.ok(help && help.t >= 20000 && help.t < 22000, `on her card just after the tap at 20 s: ${JSON.stringify(shown)}`);
++  assert.ok(help!.t - 3000 > 15000, `after more than 15 s waiting (${help!.t - 3000} ms): the old wait dropped it`);
++  assert.ok(help, `the help line came on her card: ${JSON.stringify(shown)}`);
++  assert.ok(isHelpLine(t));
++  assert.ok(l, 'GuideView.light: the engine gives Dot no read of the light');
++  assert.ok(l.x <= mid(sim) + DOT_LIGHT.at, `${why}: her place x ${l.x.toFixed(0)} is AHEAD of him (his middle ${mid(sim).toFixed(0)})`);
++  assert.ok(mid(sim) - l.x >= DOT_LIGHT.clear - 1e-6, `${why}: at thread ${run.th.id} she is ${(mid(sim) - l.x).toFixed(0)} px from his middle, on him`);
++  assert.ok(run, `${why}: her place (${l.x.toFixed(0)}, ${l.y.toFixed(0)}) is neither a stood ledge's ring nor a hum thread`);
++  assert.ok(run.hum!.woke || run.hum!.gold, `${why}: her place is thread ${run.th.id} at x ${run.th.x.toFixed(0)}, drawn DARK`);
++  at: 24,
++  back: 0.2,
++  beatAt: number;
++  beatK: number;
++  border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(255, 244, 190, .95) 0%, rgba(255, 214, 110, .6) 34%, rgba(255, 190, 70, .18) 58%, rgba(255, 190, 70, 0) 72%); }
++  bounce: pad('bounce'),
++  clear: 58,
++  const a = start + span * DOT_LIGHT.leave;
++  const at = k * B;
++  const b = end - span * DOT_LIGHT.back;
++  const bar = tempoBar(HUM_TEMPO, setting === 'easy');
++  const c = Math.max(0, Math.min(1, u));
++  const card = shown.find((s) => s.text === CARD.text), help = shown.find((s) => s.text === line);
++  const e = f.r.e as unknown as { guide: (text: string, s: number, o?: unknown) => void; player: { x: number; y: number }; gameTime: number };
++  const e = r.e as unknown as Eng;
++  const env = { danger: false, moveCount: () => 0, stale: () => false };
++  const events: string[] = [];
++  const f = open('1-1', 'easy', 'screen');
++  const f = open('1-2', 'easy', 'screen');
++  const f = open('1-2', 'easy', 'screen');
++  const f = open('1-2', 'easy', 'screen');
++  const f = open('1-2', 'easy', 'screen');
++  const f = open('1-2', 'easy', 'screen');
++  const help = shown.find((s) => s.text === line);
++  const helps = () => events.filter((v) => v.startsWith('help '));
++  const k = Math.floor(t / B + 1e-9);
++  const l = (view as GuideView & { light?: DotLight }).light;
++  const l = new HelpLadder('easy', [{ k: 'p', x0: 0, x1: 500 }]);
++  const ledge = sim.stage.ledges?.find((q) => l.x >= q.x0 - 0.5 && l.x <= q.x1 + 0.5 && [DOT_LIGHT.ringUp, DOT_LIGHT.ringOver].some((up) => Math.abs(l.y - (q.floor - up)) < 1));
++  const len = flashLen(B);
++  const line = MOVE_LINES.double.touch;
++  const line = MOVE_LINES.single.touch;
++  const moves = () => l.putBack(100).filter((a) => a.rung === 'move').length;
++  const n = pts.length;
++  const n0 = f.events.length;
++  const n0 = f.puts();
++  const n0 = f.puts();
++  const one = ((k % beats) + beats) % beats === 0;
++  const out: string[] = [];
++  const own = Object.getPrototypeOf(e).guide as (text: string, s: number, o?: unknown) => void;
++  const puts = () => events.filter((v) => /^(softFall|lostLife (water|pit))/.test(v)).length;
++  const q = new GuideQueue(true);
++  const q = new GuideQueue(true);
++  const r = new RealPlay(id, 1);
++  const run = (id: string, at: () => void) => {
++  const run = pieceOf(sim).runs.find((r) => r.hum && Math.abs(r.th.x - l.x) < 0.5);
++  const shown = flight(line, 3000);
++  const shown = flight(line, 3000, 20000);
++  const shown: Array<{ t: number; text: string }> = [];
++  const since = t - at;
++  const span = end - start;
++  const t = rungLine('leap', 'pad')!;
++  const t = rungLine('leap', 'screen')!;
++  const t0 = pts[0].t, t1 = pts[n - 1].t;
++  const taught = new Set<string>([
++  const u = since < len ? 1 - Math.max(0, since) / len : 0;
++  const u = w1 > w0 ? smooth((t - w0) / (w1 - w0)) : 1;
++  const up = new PutBackWatch(MODES.up, 'y');
++  const w = globalThis as unknown as { window: { matchMedia?: unknown }; navigator?: { maxTouchPoints?: number } };
++  const w = new PutBackWatch(MODES.right, 'x');
++  const w = new PutBackWatch(MODES.right, 'x');
++  const w = new PutBackWatch(MODES.right, 'x');
++  const w = new PutBackWatch(MODES.right, 'x');
++  const w0 = when(i), w1 = when(i + 1);
++  const was = dotHelp();
++  const was = recorder.event;
++  const water = e.currentStage.waterY!;
++  const when = (i: number) => (n === 1 || !(t1 > t0) ? a : a + ((pts[i].t - t0) / (t1 - t0)) * (b - a));
++  const wingRef = useRef<HTMLSpanElement>(null);
++  const { FADE_K, GuideQueue } = await import('./dotGuide.ts');
++  const { pushHelpLine } = await import('./helpLadder.ts');
++  constructor(
++  count(k: string): number {
++  count: number;
++  creep: { screen: dotText('lesson.rope.creep') },
++  cross: { screen: dotText('lesson.crumble'), pad: dotText('lesson.crumble'), keys: dotText('lesson.crumble') },
++  currentStage: { waterY?: number; spawnX: number };
++  delete (r.e as unknown as { loseLife?: unknown }).loseLife;
++  door: boolean;
++  dotLight(host: PieceHost, out: DotLight) {
++  dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
++  double: pad('double'),
++  drift: { screen: dotText('lesson.water') },
++  e.guide = function (text, s, o) {
++  e.lives = e.maxLives = 12;
++  end(): void {
++  f.r.fly(P.x + P.width + 40, P.y - 30, 60, 0, 0);
++  f.r.frame();
++  f.r.frame({ press: true });
++  f.r.hang(p.rope, (p.rope.x0 + p.rope.x1) / 2, p.rope.y + 40);
++  f.r.stand(P.x + P.width - 40, P.y);
++  f.r.stand(p.from.x + p.from.width - 20, p.from.y);
++  f.r.stand(p.from.x + p.from.width - 30, p.from.y);
++  f.r.swing(p.v, { angle: 0.1, omega: -1.2, len: 120 });
++  flash: 0.24,
++  flash: number;
++  flashOfBeat: 0.4,
++  fly: boolean;
++  for (const P of e.platforms) {
++  for (const [m, w] of Object.entries(RUNG_WORDS)) for (const s of ['screen', 'pad', 'keys'] as const) if (!w[s]) out.push(`${m} (${s})`);
++  for (const [m, words] of Object.entries(RUNG_WORDS)) for (const [s, t] of Object.entries(words)) assert.ok(t && taught.has(t), `${m} (${s}): "${t}" is taught`);
++  for (const k of ['a', 'b', 'c']) assert.equal(w.putBack({ ...gap(), k }).say, false);
++  for (const k of ['a', 'b']) assert.equal(w.putBack({ ...gap(), k }).say, false);
++  for (const piece of pieces) piece.dotLight?.(host, out);
++  for (const rope of e.ropes) {
++  for (const s of ['screen', 'pad', 'keys'] as const) {
++  for (const s of ['screen', 'pad', 'keys'] as const) {
++  for (const setting of SETTINGS) {
++  for (const v of e.vines) {
++  for (let i = 0; i < 150; i++) f.r.frame();
++  for (let i = 0; i < 200 && !(sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached; i++) sim.frame({ right: true });
++  for (let i = 0; i < 240 && f.puts() === n0; i++) f.r.frame();
++  for (let i = 0; i < 3; i++) w.putBack(gap());
++  for (let i = 0; i < 400; i++) {
++  for (let i = 0; i < 4; i++) f.r.frame();
++  for (let i = 0; i < 6; i++) f.r.frame();
++  for (let i = 0; i < 6; i++) f.r.frame();
++  for (let i = 0; i < 6; i++) f.r.frame({ down: true });
++  for (let i = 0; i < 8; i++) f.r.frame();
++  for (let i = 0; i < 90; i++) f.r.frame();
++  for (let i = 0; i < n; i++) {
++  for (let now = 0; now <= 60000 && at < 0; now += 100) {
++  for (let now = 0; now <= 60000; now += 100) {
++  fx: number;
++  fy: number;
++  grab: { screen: dotText('lesson.swing.grab'), pad: LESSON_DOT.swing.pad, keys: LESSON_DOT.swing.keys },
++  help?: unknown;
++  helpLineOnScreen(t);
++  helpLineOnScreen(t);
++  home: number;
++  if (!doorCallShown({ isLocked: locked, touched })) {
++  if (!isHelpLine(text)) return undefined;
++  if (!n || !(end > start)) {
++  if (Number.isNaN(l.x)) return 'shoulder';
++  if (i >= n - 1) {
++  if (isHelpLine(text)) onScreenText = text;
++  if (ledge) {
++  if (play) {
++  if (t <= a) {
++  if (t >= b) {
++  isGameOver: boolean;
++  k: string;
++  kind: 'ring' | 'thread';
++  kind: PieceKind;
++  l.unsay('p');
++  leap: { screen: dotText('lesson.swing.leap'), pad: LESSON_DOT.swing.padHeld, keys: LESSON_DOT.swing.keysHeld },
++  leave: 0.2,
++  let at = -1;
++  let best: LitThing | null = null;
++  let i = 0;
++  light?: DotLight;
++  lit?: boolean;
++  lives: number;
++  maxLives: number;
++  move: PieceMove;
++  offBeat: 0.55,
++  on: boolean;
++  one: boolean;
++  out.beatAt = at;
++  out.beatK = k;
++  out.flash = u * (one ? 1 : DOT_LIGHT.offBeat);
++  out.fx = pts[i].x + (pts[i + 1].x - pts[i].x) * u;
++  out.fy = pts[i].y + (pts[i + 1].y - pts[i].y) * u;
++  out.home = 0;
++  out.on = false;
++  out.one = one;
++  past: number;
++  piece: RungPiece;
++  platforms: Platform[];
++  player: { x: number; y: number };
++  private aim: { from: Platform | null; vine: number; rope: number } = { from: null, vine: -1, rope: -1 };
++  private counts = new Map<string, { n: number; past: number }>();
++  private flight: FlightPoint[] = [];
++  private helpLine: { text: string; until: number; shown: boolean; past?: (at: Mark) => boolean; unseen?: () => void } | null = null;
++  private helpLinePast() {
++  private helpSay(text: string, seconds: number, o: { past?: (at: Mark) => boolean; unseen?: () => void } = {}) {
++  private readonly lit: LitThing[] = [];
++  private rung: PutBackWatch | null = null;
++  private rungDue: { text: string; piece: RungPiece } | null = null;
++  private rungPiece(fx: number): RungPiece | null {
++  private rungPutBack(fx: number, later = false) {
++  private rungSay(text: string, piece: RungPiece) {
++  private rungTrack() {
++  private told = new Set<string>();
++  putBack(piece: RungPiece): RungAct {
++  q.fadeK = FADE_K;
++  q.fadeK = FADE_K;
++  q.push(CARD, 0);
++  q.push({ key: 'lesson:fruit:0', text: 'Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens.', kind: 'info', who: 'Dot', source: 'lesson', soon: true, waitMs: 9000 }, 0);
++  recorder.event = function (this: typeof recorder, what: string, detail?: string | number) {
++  rest?: boolean;
++  return HELP_LINES.has(text) || rungSaidNow.has(text);
++  return RUNG_WORDS[move][shape] || null;
++  return `thread:${run.th.id}`;
++  return best;
++  return c * c * (3 - 2 * c);
++  return door.doorCallShown(c);
++  return l;
++  return out;
++  return shown;
++  return {
++  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, said: text, ms, waitMs: LINE_WAIT_S * 1000 };
++  return { on: false, x: NaN, y: NaN, flash: 0, one: false, beatK: -1, beatAt: NaN, fly: false, fx: NaN, fy: NaN, home: 1, door: false };
++  ride: { screen: dotText('lesson.moving') },
++  ringBack: 70,
++  ringIn: 24,
++  ringOver: 135,
++  ringUp: 58,
++  ropes: Rope[];
++  rung?: unknown;
++  rungLinesClear();
++  rungLinesClear();
++  rungLinesClear();
++  rungSaid(t);
++  rungSaid(t);
++  rungSaidNow.add(text);
++  rungSaidNow.clear();
++  say: boolean;
++  setControlStyle(s === 'pad' ? 'pad' : 'screen');
++  setDifficulty(setting);
++  setDotHelp('quiet');
++  settle(f, n0);
++  settle(f, n0);
++  shape(s);
++  shownAt: number;
++  sim.e.guideView(view);
++  sim.frame();
++  sim.stand(HUM_TOY.exit - 120, 480);
++  single: pad('single'),
++  stood(at: Mark): void {
++  stood: boolean;
++  stop(): void;
++  t: number;
++  test(`3-2 ${setting}, touch: three drops off the root into the water, the creep line once, at the 3rd`, () => {
++  test(`3-2 easy, ${s}: the root's creep has no taught words for a ${s}: three drops say nothing, logged untaught`, () => {
++  threadUp: 30,
++  throw new Error('no ONE in 400 frames');
++  throw new Error('no gap');
++  throw new Error('no liana over water');
++  throw new Error('no root over water');
++  touched?: boolean;
++  try {
++  try {
++  try {
++  try {
++  try {
++  try {
++  try {
++  unsay(k: string): void {
++  unsay(k: string): void {
++  up.putBack({ ...gap(400), k: 'u' });
++  up.stood({ x: 0, y: 400 });
++  up.stood({ x: 0, y: 401 });
++  vines: Vine[];
++  w.end();
++  w.putBack(gap(1000));
++  w.putBack(gap(1000));
++  w.stood({ x: 1000, y: 0 });
++  w.stood({ x: 1200, y: 0 });
++  w.stood({ x: 999, y: 0 });
++  w.window.matchMedia = () => ({ matches: s !== 'keys' });
++  while (i < n - 1 && when(i + 1) <= t) i++;
++  withToy(() => {
++  withToy(() => {
++  withToy(() => {
++  withToy(() => {
++  x: number;
++  x: number;
++  x: number;
++  y: number;
++  y: number;
++  y: number;
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  }
++  } as typeof recorder.event;
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  } finally {
++  });
++  });
++  });
++  });
++  });
++  });
++  };
++  };
++  };
++ *
++ *
++ *
++ *
++ *     Easy's stretch; on while he listens after the score and while the phrase counts in; off once it plays;
++ *     come), her wings flash on every beat of the stage's bar, bigger on ONE (`wingFlash`), on the one clock: beat k at k x B, by index;
++ *     edge. Before anything is lit behind him she rides at his shoulder (he carries his own light); once he has touched the open door,
++ *     or a hum thread drawn lit (awake or gold). Never one ahead of him, so she never goes into the dark ahead nor past the light's
++ *     phrase, the ring again after a put-back, and the finished phrase's gold road as he walks on;
++ *     starts, flies along the lit path with its light, and is home at his shoulder when it ends (the card comes then, never later).
++ *     the door's light is hers too: his shoulder;
++ *   - HER FLIGHT at the exit: the replay's notes, in its order, mapped into the replay's span (`flightAt`): she leaves his shoulder as it
++ *   - HER PLACE between lines is the LIT thing nearest him at or behind him (`placeOf`): the ring of a listening ledge he has stood on,
++ *   - THE COUNT-IN: while he listens on a ledge after its score has shown, and while a phrase counts in (he stepped off, its ONE not yet
++ *   1 her place stays on LIT things at or behind him: the creep's ledge ring while he listens, each thread as he plays it through a whole
++ *   2 the count-in: her wings' flash times are the stage's beats BY INDEX (k x B, tempoBeat) for 16 bars, bigger on ONE, on Normal and on
++ *   3 the exit flight starts with the replay and ends at his shoulder before the card; with no thread played, no flight;
++ *   4 the open door's "Touch the door!" goes when he touches the door, on every stage (the hum toy and a stage with no hum).
++ *  first `n` of `lit` (a reused pool). A ring counts from where he stands on it (DOT_LIGHT.at); a thread once it is clear behind him */
++ *  stayed over him through 3-4's whole exit replay), on every stage; a shut door never calls (its plate speaks) */
++ * "Dot won't fly into the dark: she waits in each lit ring, and every thread Pokey sings stays lit, so he builds her a road; at the end
++ * (engine.ts rungAim): the liana he swung on (or the one over the gap he fell in without catching it), the root or rope he crept along,
++ * (in src/game so the CI's test list runs it: ciTests.test.ts)
++ * A piece kind, or a control shape, with no taught line says nothing (UNTAUGHT lists them; the lead asks Matt for words).
++ * A piece off 1-1 is the thing he was trying to reach when he was set back, read by the engine from what he did since he last stood
++ * DOT IN THE LIGHT (3-4's piece F, ENG-34L; dotLight.ts): on the real engine, the hum toy (threadFixtureStage.ts humToyLayout), both
++ * DOT_LIGHT.back, at his shoulder by `end`. Written into `out` (fx, fy: where she is; home: 1 at his shoulder, 0 out on the path).
++ * Her flight at game time `t`: the replay's notes (`pts`, each where its thread lights and the game time it plays, in the replay's order)
++ * Her wings' flash at game time `t` on a stage beat of `B` s and `beats` a bar: the beat it belongs to BY INDEX (k = the beats wholly
++ * NO NEW WORDS: every line here is one the game already teaches (dotLinesData.ts, LESSON_DOT in lessons.ts, the ladder's MOVE_LINES).
++ * On a stage with listening ledges and hum threads (pieces/threadPiece.ts fills a DotLight each frame through engine.ts guideView;
++ * Pure: no canvas, no DOM, no stage ids. World px in, world px out; `home` says how much of her place is his shoulder (the guide's own
++ * The help ladder's first rung on every stage but 1-1 (help.md §4, the 3 row; ENG-HL1): a player set back three times at ONE piece
++ * a help line (the ladder's, or the rung's off 1-1) never put on screen in this long (game seconds; Quiet, or her bubble busy) is taken down
++ * all the same; it waits this long in her queue too (helpGuideLine waitMs). The lead's ruling B, 12-09 (ENG-HL1): an unread lesson card
++ * begun, its time k x B: never a sum of steps), whether that beat is a ONE (k a whole bar), and how bright (1 at the beat, falling to 0
++ * between its first beat `start` and its end `end`. She leaves his shoulder over the first DOT_LIGHT.leave of the span, reaches each
++ * dotLight — DOT IN THE LIGHT (3-4's piece F, ENG-34L; the board's rows 16 and 17, reference/design/v2/3-4.md s5, Matt's pick 12-04):
++ * every other stage leaves it off and Dot is as she was):
++ * hears Dot say, once, the line the game already teaches for that piece's move, in his own controls' words. 1-1 keeps its whole
++ * it was dropped unseen (the real page, 1-6 Easy, behind "Run through petals to pick them up."). 45 s outlasts such a card. It is dropped
++ * ladder (helpLadder.ts) and never runs this. Rungs 5, 8 and 12 are 1-1's alone.
++ * note's thread at the note's time mapped into the middle of the span (the notes' own spacing, kept), and comes home over the last
++ * over flashLen; an off-beat's at DOT_LIGHT.offBeat of ONE's). Written into `out`.
++ * past it along the travel, or the stage ending; NOT by a put-back, a pause or time. Each piece's line is said once a run.
++ * screen spot beside him, dotGuidePerch.ts hoverSpot), so the guide blends the two on screen.
++ * settings, through what Dot's guide reads each frame (engine.ts guideView, GuideView.light):
++ * she flies the whole lit chamber", and "Dot's wings flash the count-in".
++ * soft fall or a respawn after a life lost to water or a pit (never a hit: that is not a fall). Counted per piece; reset by standing
++ * sooner when he stands past its piece, and a line dropped unseen is not said (engine.ts helpLineDown)
++ * the crumbling or moving platform he took off from, or else the gap past the ledge he took off from. A put-back is a fall, a splash, a
++ * the lines the first rung off 1-1 has said this stage (helpRung.ts): a lesson's own words, so they are help only once the rung says them,
++ * until the stage ends (engine.ts rungPutBack and stop). Empty on 1-1
++ * waiting for a tap stays up about 3x its reading time, and a help line waited only 15 s behind it (dotGuide.ts GUIDE.waitMs.struggle), so
++ */
++ */
++ */
++ */
++ */
++ */
++ */
++.dg-wing { position: absolute; left: 0; top: 0; width: 76px; height: 52px; opacity: 0; pointer-events: none; will-change: opacity, transform;
++/* 3-4's hum: her wings flash the count-in (dotLight.ts; DotGuide.tsx writes its opacity and its place each beat): a warm glow behind her
++/**
++/**
++/**
++/**
++/**
++/**
++/**
++/** 1-2's first open gap past the start: a ledge with nothing under its lip */
++/** 3-2's root over its teaching water, and the bank before it */
++/** 3-4's hum, at rest: her middle stays this far inside the screen's side (css px) when her place is no further out than REST_OUT */
++/** 3-6's first liana over its water, and the ledge before it */
++/** a help line: the ladder's own, or one the rung has said this stage (Dot's guide shows it as struggle help, never on Quiet) */
++/** a lesson card that waits to be read (the petals' card: a long read, so its unread stay runs past 15 s) */
++/** a let-go (pad down) halfway along the root */
++/** a let-go swinging backward: he flies back short of the ledge, into the water */
++/** a lit thing she may wait at (world px, her middle) */
++/** a press too late: off the lip, too slow to make it */
++/** every move and control shape with no taught line: Dot says nothing there (for the lead: Matt's words wanted) */
++/** frames until the put-back count moves (8 s at most), then 3 s more for the beat, the respawn and his line */
++/** her card busy for good (an unread card ahead): the engine's lines are said, never reported on screen (RealPlay reports each at once) */
++/** her place now is a lit thing at or behind him: the ring of a ledge he has stood on (over it), or a hum thread drawn lit */
++/** one point of her exit flight: the game time she is there and where (world px) */
++/** the card goes up, then `after` ms later the help line is sent; what her card shows over 60 s, and when */
++/** the creep played on ONE (clean), then to the door; or (`play` false) straight to the door with nothing played */
++/** the line for a piece in this control shape, or null where the game teaches none (UNTAUGHT) */
++/** the lit thing nearest him AT or BEHIND him (`px`: his middle, `dir`: +1 the way on is to the right, -1 to the left), or null; the
++/** the move it asks: a gap's jump (the ladder's own three), a liana's catch or its let-go, a root's creep, a crumble's cross, a ride */
++/** the open door calls "Touch the door!" until he has touched it: once he is in it the call is done (ENG-34L; 34Y's finding, the call
++/** the player's controls, as lessonInputMode reads them: a touch screen (thumb gestures or the pad) or a keyboard */
++/** the time a flash lasts on a beat of `B` s */
++/** the words for each move, by control shape: only lines the game already teaches; a missing shape says nothing */
++/** what Dot reads of the light each frame (GuideView.light; filled in place, nothing allocated per frame) */
++/** what Dot reads of the light now (the engine's own guideView) */
++/** what Dot reads of the light this frame (GuideView.light, dotLight.ts): off unless a piece makes her light (3-4's hum threads) */
++/** what a piece off 1-1 is */
++/** what a put-back answers: the piece's count now, and whether Dot says its line now (the 3rd, once a run) */
++// A help line waits out the unread card ahead of it (the lead's ruling B, 12-09, ENG-HL1): on the real page a lesson card left unread
++// The first rung off 1-1 (helpRung.ts), the count and the words on their own: the 3rd put-back at a piece says its line, once a run; a
++// The help ladder's first rung OFF 1-1 (ENG-HL1; help.md §4's 3 row), flown in the real engine at 30 fps on real stages: three put-backs
++// at one piece and Dot says, once, the line the game already teaches for that piece's move, in the player's control shape; a 4th says
++// helpGuideLine, as DotGuide engineLine sends it); it must come on her card as soon as that card goes, faded or tapped. RED on the base.
++// keeps its own ladder (no rung there). Every put-back here is a real one: a let-go off 3-6's liana into the water (a life lost, the
++// life lost to the pit on Normal). The words are read from the game's own data here, never copied: dotLinesData.ts, LESSON_DOT, MOVE_LINES.
++// line is one the game already teaches (dotLinesData.ts, LESSON_DOT, the ladder's MOVE_LINES), and the shapes with none are listed.
++// nothing; standing past the piece resets its count; a piece with no taught line for the shape says nothing (logged `untaught`); 1-1
++// npx tsx --test src/game/dotLight.test.ts
++// put-back never resets; standing past the piece along the travel does (a run, a climb); the stage's end clears all. NO NEW WORDS: every
++// respawn at the flag), a drop off 3-2's root into its teaching water (back on the bank), a fall into a 1-2 gap (a soft fall on Easy, a
++// stays about 3x its reading time (FADE_K), and a help line waited only 15 s behind it, so it was dropped unseen (1-6 Easy, behind "Run
++// through petals to pick them up."). Here her queue as the phone runs it: an unread card up first, then 1-1's ladder line (through
++// ───────────── the pieces, read from the stages as laid ─────────────
++// ───────────── the words each piece should get (the game's own) ─────────────
++const CARD: GuideLine = { key: 'lesson:fruit:0', text: 'Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens.', kind: 'info', who: 'Dot', source: 'lesson', soon: true, waitMs: 9000 };
++const CREEP = dotText('lesson.rope.creep');
++const DT = 1 / 30;
++const LEAP: Record<Shape, string> = { screen: dotText('lesson.swing.leap'), pad: LESSON_DOT.swing.padHeld!, keys: LESSON_DOT.swing.keysHeld! };
++const REST_EDGE = 30;
++const REST_OUT = 70;
++const SETTINGS: Setting[] = ['normal', 'easy'];
++const SINGLE: Record<Shape, string> = { screen: MOVE_LINES.single.touch, pad: MOVE_LINES.single.pad, keys: MOVE_LINES.single.pad };
++const creepRuns = (sim: RealPlay) => pieceOf(sim).runs.filter((r) => r.hum && r.th.note?.phrase === 'creep');
++const doorCallShown = (c: Parameters<typeof door.doorCallShown>[0]): boolean => {
++const env = { danger: false, moveCount: () => 0, stale: () => false };
++const gap = (past = 1000): RungPiece => ({ k: 'gap:7:r', kind: 'gap', move: 'single', past });
++const helpUp = (f: Flight) => (f.r.e as unknown as { helpLine: { text: string; shown: boolean } | null }).helpLine;
++const mid = (sim: RealPlay) => sim.p.x + sim.p.width / 2;
++const onOne = (sim: RealPlay, bar: number, shift = 0) => {
++const pad = (m: Move): Words => ({ screen: MOVE_LINES[m].touch, pad: MOVE_LINES[m].pad, keys: MOVE_LINES[m].pad });
++const pieceOf = (sim: RealPlay) => (sim.e.pieces as Array<{ kind: string }>).find((p) => p.kind === 'thread') as unknown as ThreadPiece;
++const rungSaidNow = new Set<string>();
++const said = (f: Flight, text: string) => f.r.said.filter((s) => s.text === text).length;
++const smooth = (u: number) => {
++const view: GuideView = emptyGuideView();
++export class PutBackWatch {
++export const DOT_LIGHT = {
++export const LINE_WAIT_S = 45;
++export const RUNG_WORDS: Record<PieceMove, Words> = {
++export const doorCallShown = (door: { isLocked?: boolean; touched?: boolean }): boolean => !door.isLocked && !door.touched;
++export const flashLen = (B: number): number => Math.min(DOT_LIGHT.flash, B * DOT_LIGHT.flashOfBeat);
++export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false) {
++export function flight(help: string, after: number, tapAt?: number): Array<{ t: number; text: string }> {
++export function flightAt(pts: readonly FlightPoint[], start: number, end: number, t: number, out: Pick<DotLight, 'fx' | 'fy' | 'home'>): void {
++export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number; waitMs?: number } | null | undefined {
++export function isHelpLine(text: string): boolean {
++export function offLight(): DotLight {
++export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
++export function placeOf(lit: readonly LitThing[], px: number, dir: 1 | -1 = 1, n = lit.length): LitThing | null {
++export function rungLine(move: PieceMove, shape: InputMode): string | null {
++export function rungLinesClear(): void {
++export function rungSaid(text: string): void {
++export function untaught(): string[] {
++export function wingFlash(t: number, B: number, beats: number, out: Pick<DotLight, 'flash' | 'one' | 'beatK' | 'beatAt'>): void {
++export interface DotLight {
++export interface FlightPoint {
++export interface LitThing {
++export interface RungAct {
++export interface RungPiece {
++export type PieceKind = 'gap' | 'liana' | 'root' | 'crumble' | 'moving' | 'drift';
++export type PieceMove = Move | 'grab' | 'leap' | 'creep' | 'cross' | 'ride' | 'drift';
++for (const s of ['pad', 'keys'] as const) {
++for (const setting of ['easy', 'normal'] as const) {
++for (const setting of ['easy', 'normal'] as const) {
++for (const setting of ['easy', 'normal'] as const) {
++function cardBusy(f: Flight) {
++function gapAhead(e: Eng): Platform {
++function gapFail(f: Flight, P: Platform) {
++function lianaFail(f: Flight, p: { v: Vine; from: Platform }) {
++function lianaOverWater(e: Eng): { v: Vine; from: Platform } {
++function light(sim: RealPlay): DotLight {
++function open(id: string, setting: Setting, s: Shape) {
++function placeIsLit(sim: RealPlay, l: DotLight, stood: Set<string>, why: string): string {
++function rootFail(f: Flight, p: { rope: Rope; from: Platform }) {
++function rootOverWater(e: Eng): { rope: Rope; from: Platform } {
++function settle(f: Flight, n0: number) {
++function shape(s: Shape) {
++function toDoor(sim: RealPlay, setting: Setting, play: boolean) {
++function withToy<T>(fn: () => T, id = HUM_FIXTURE_ID, lay: (s: Setting) => DirectLayout = humToyLayout): T {
++import './headlessDom.ts';
++import './headlessDom.ts';
++import './headlessDom.ts';
++import * as door from './sanctuaryDoor.ts';
++import assert from 'node:assert/strict';
++import assert from 'node:assert/strict';
++import assert from 'node:assert/strict';
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import test from 'node:test';
++import test from 'node:test';
++import type { DirectLayout, Setting } from './direct/lay.ts';
++import type { DotLight } from '../dotLight.ts';
++import type { Mark, StageMode } from './stageKit.types.ts';
++import type { Platform, Rope, Vine } from './types.ts';
++import type { ThreadPiece } from './pieces/threadPiece.ts';
++import { ALL_DOT_LINES } from './dotLines.ts';
++import { BAR_TOY, withBarToy } from './direct/barHarness.ts';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++import { DOT_LIGHT, flightAt, placeOf, wingFlash, type DotLight, type FlightPoint, type LitThing } from '../dotLight.ts';
++import { DOT_LIGHT, type DotLight } from './dotLight.ts';
++import { FADE_K, GuideQueue, type GuideLine } from './dotGuide.ts';
++import { HANG_DROP, ropeYAt } from './rope.ts';
++import { HELP_LINES, MOVE_LINES, RUNGS, helpGuideLine, helpLineOnScreen, isHelpLine, rungLinesClear, rungSaid, takeHelpOnScreen } from './helpLadder.ts';
++import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, humToyLayout, threadFixtureLevel } from './threadFixtureStage.ts';
++import { HelpLadder, helpGuideLine, pushHelpLine, MOVE_LINES } from './helpLadder.ts';
++import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, rungLinesClear, rungSaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
++import { LESSON_DOT } from './lessons.ts';
++import { LESSON_DOT } from './lessons.ts';
++import { LESSON_DOT, type InputMode } from './lessons.ts';
++import { MODES } from './stageModes.ts';
++import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
++import { MOVE_LINES, RUNGS, type Move } from './helpLadder.ts';
++import { MOVE_LINES, helpLineOnScreen } from './helpLadder.ts';
++import { PutBackWatch, RUNG_WORDS, rungLine, untaught, type RungPiece } from './helpRung.ts';
++import { PutBackWatch, rungLine, type RungPiece } from './helpRung.ts';
++import { RealPlay } from './realPlay.ts';
++import { RealPlay, withFixtureConfig } from './realPlay.ts';
++import { dotHelp, setDotHelp } from './dotGuideHelp.ts';
++import { dotText } from './dotLines.ts';
++import { dotText } from './dotLines.ts';
++import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
++import { emptyGuideView, type GuideView } from './dotGuideView.ts';
++import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
++import { offLight } from './dotLight.ts';
++import { offLight, type DotLight } from './dotLight.ts';
++import { reached } from './stageModes.ts';
++import { recorder } from './playRecorder.ts';
++import { setControlStyle } from './controlPrefs.ts';
++import { setDifficulty } from './difficulty.ts';
++import { setDifficulty } from './difficulty.ts';
++import { stuckLine } from './stuckHelper.ts';
++import { tempoBar, tempoBeat } from './tempo.ts';
++import { test } from 'node:test';
++test("1-1's ladder line comes as soon as he taps the card ahead", () => {
++test("1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)", () => {
++test("1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never once seen", () => {
++test("1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after", () => {
++test("a rung line is help only once the rung says it (a lesson's own words stay a lesson's): struggle help, never on Quiet", () => {
++test("the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.test.ts)", async () => {
++test('1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase\'s road (both settings)', () => {
++test('1-1 keeps its own ladder: no rung there', () => {
++test('1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs', () => {
++test('1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again', () => {
++test('1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said', () => {
++test('1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not', () => {
++test('1b a put-back mid-phrase (a soft fall into the creep\'s water): she goes back to the ledge\'s ring with him (both settings)', () => {
++test('2 the count-in: her wings flash on the stage\'s beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy\'s stretch); on while he listens after the score and while the phrase counts in, off once it plays', () => {
++test('3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)', () => {
++test('4 the open door\'s "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)', () => {
++test('NO NEW WORDS: every rung line is a line the game already teaches', () => {
++test('a piece kind with no taught line for a control shape says nothing, and is listed for the lead', () => {
++test('counted per piece: three at three pieces say nothing', () => {
++test('standing past resets the count (a run, and a climb); standing short of it does not; the line is still once a run', () => {
++test('the 3rd put-back at a piece says its line, a 4th does not; the rung is the ladder\'s own 3', () => {
++test('the line by control shape: a liana, a root, a gap, a crumble', () => {
++test('the stage ending clears every count and every line told', () => {
++type Eng = {
++type Flight = ReturnType<typeof open>;
++type Setting = 'easy' | 'normal';
++type Shape = 'screen' | 'pad' | 'keys';
++type Words = Partial<Record<InputMode, string>>;
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++}
++} as const;
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++});
++};
++};
++};
++};
++};
+-        // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle)
+-        const h = hoverSpot(v);
+-        if (g && this.help) this.help.stood(p);
+-      drawSanctuaryDoor(ctx, time, !!item.isLocked, item.missing, world);
+-      else if (run.state === 'there' && p?.mode === 'hover') run.face = v.facing;
+-      if (!cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
+-      if (a.rung === 'move') this.helpSay(moveLine(this.pieceMove(a.piece), lessonInputMode()), 6);
+-      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur) {
+-      if (this.stuckStep.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.stepWasAhead })) {
+-    // (its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups)
+-    if (!this.helpLine) return;
+-    if (HELP_LINES.has(text)) {
+-    if (c.n === this.r.move) fire('move');
+-    if (this.stuck.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.wallWasAhead }) && !this.help) {
+-    this.callbacks.onGuide?.(this.helpLine.text, 0, true);
+-    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false };
+-    this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false }));
+-  /** takes the ladder's line down (DotGuide passedLine): after its time, and always when the offer opens */
+-  if (!HELP_LINES.has(text)) return undefined;
+-  if (HELP_LINES.has(text)) onScreenText = text;
+-  if (locked) {
+-  private helpLine: { text: string; until: number; shown: boolean } | null = null;
+-  private helpSay(text: string, seconds: number) {
+-  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, said: text, ms };
+-/** a ladder line never put on screen in this long (game seconds; Quiet, or her bubble busy) is taken down all the same */
+-export const LINE_WAIT_S = 30;
+-export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1) {
+-export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number } | null | undefined {
+-import { HELP_LINES, helpGuideLine, helpLadderOn, helpLineOnScreen, pushHelpLine } from '../../game/helpLadder.ts';
+-import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
+-import { MODES, type TravelMode } from './stageModes.ts';
+-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
