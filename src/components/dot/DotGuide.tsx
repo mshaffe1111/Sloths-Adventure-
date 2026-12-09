@@ -136,6 +136,9 @@ const LEAVE_AFTER_MS = 1600;
 const LINGER_MS = 4000;
 /** a bubble fades out over this long when its line ends */
 const BUBBLE_FADE_MS = 300;
+/** 3-4's hum, at rest: her middle stays this far inside the screen's side (css px) when her place is no further out than REST_OUT */
+const REST_EDGE = 30;
+const REST_OUT = 70;
 /** a card left unread fades slowly, over its last this-long (R-165.175: "tap to clear + slow fade") */
 const SLOW_FADE_MS = 1200;
 const SPARKS = 7;
@@ -677,6 +680,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const r = safeNow().rect;
         out.x = Math.max(r.x0 + 30, Math.min(r.x1 - 30, out.x));
         out.y = Math.max(r.y0 + 40, Math.min(r.y1 - 30, out.y));
+      } else if (!L.fly) {
+        // (at rest, a place just over the screen's side (a thread behind him, upright: the view shows about 150 px behind him) keeps her
+        // whole at the side, toward him and in the light he made; a place well out of view (a road's gap) is where she waits, unseen)
+        if (out.x < REST_EDGE && out.x > -REST_OUT) out.x = REST_EDGE;
+        else if (out.x > v.cssW - REST_EDGE && out.x < v.cssW + REST_OUT) out.x = v.cssW - REST_EDGE;
       }
       return out;
     };
