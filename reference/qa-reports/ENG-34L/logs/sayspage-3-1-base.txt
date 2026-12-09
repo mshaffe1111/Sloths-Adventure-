@@ -1,0 +1,4 @@
+3-1 normal its default (Tips): no engine, or the stage's last giant is no closing
+
+FAIL: 1 fault(s)
+EXIT 1

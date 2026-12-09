@@ -35,6 +35,7 @@ import { drawThread, type ThreadShow } from '../threadArt.ts';
 import { humArtReady } from '../humArt.ts';
 import { humTally, replayPlan, type ReplayNote } from '../humReplay.ts';
 import type { StageStats } from '../badges.ts';
+import { DOT_LIGHT, flightAt, placeOf, wingFlash, type DotLight, type FlightPoint, type LitThing } from '../dotLight.ts';
 
 /** his hands are this far over his feet while he climbs (px): the thread is pulled straight down to them */
 const HANDS_UP = 62;
@@ -84,6 +85,10 @@ export interface PhraseRun {
   told: boolean;
   /** played clean, ever */
   gold: boolean;
+  /** he has stood on its ledge (its ring is lit for the run: Dot may wait in it, dotLight.ts) */
+  stood: boolean;
+  /** the game time its score is wholly shown (its last thread woken), Infinity while it is not: Dot's wings count in from then */
+  shownAt: number;
 }
 
 /** the lights this piece has put into a stage's dark zones (a stage started again gets them once, not twice) */
@@ -132,6 +137,10 @@ export class ThreadPiece implements StagePiece {
   /** THE EXIT REPLAY (ENG-34D, humReplay.ts): its notes, how many have played, and what each phrase thread shows in it (absent: dark;
    *  a lone thread is in no replay and is not in it). Null: no replay (none yet, or this stage has no phrase) */
   private replayRun: { plan: ReplayNote[]; next: number; end: number; now: number; looks: Map<number, 'gold' | 'pale'> } | null = null;
+  /** DOT IN THE LIGHT (ENG-34L, dotLight.ts): the lit things she may wait at (reused each frame), and her exit flight's points (the
+   *  replay's notes, where each thread lights) */
+  private readonly lit: LitThing[] = [];
+  private flight: FlightPoint[] = [];
 
   constructor(private readonly stage: GeneratedStage, threads: readonly Thread[], private readonly fuses: readonly Fuse[], host: PieceHost) {
     takeFuseCues(stage);
@@ -167,7 +176,7 @@ export class ThreadPiece implements StagePiece {
     humArtReady(['thread']);
     // (a phrase is a listening ledge a hum thread names: ENG-34A's ledges, phrase.ts)
     const named = new Set(threads.map((t) => t.note?.phrase));
-    this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false }));
+    this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false, stood: false, shownAt: Infinity }));
     for (const r of this.runs) {
       const th = r.th;
       if (!th.note || !this.tempo) continue;
@@ -221,6 +230,11 @@ export class ThreadPiece implements StagePiece {
     const plan = replayPlan(this.played, host.t, tempoBeat(this.tempo, host.easy));
     // (nothing he played: no replay to wait for)
     this.replayRun = { plan: plan.notes, next: 0, end: plan.notes.length ? plan.end : host.t, now: host.t, looks: new Map() };
+    // (Dot's flight: each replayed note where its thread lights, as lightReplay shows it)
+    this.flight = plan.notes.map(({ take, at }) => {
+      const run = this.runs.find((q) => q.th.id === take.thread)!;
+      return { t: at, x: run.th.x, y: take.knot ? run.knots[run.knots.length - take.knot] : run.th.bottom - 40 };
+    });
   }
 
   /** a tap: the replay ends now, every thread at its end (no note is played after it) */
@@ -260,6 +274,72 @@ export class ThreadPiece implements StagePiece {
       this.lightReplay(take, true);
       emitHum(this.stage, { ...take, t: at, due: at, replay: true });
     }
+  }
+
+  /**
+   * What Dot reads of the light he makes (ENG-34L, dotLight.ts; engine.ts guideView, every frame, nothing allocated once the lit list
+   * is as long as it gets): her place (the lit thing nearest him at or behind him: a ledge's ring he has stood on, a hum thread drawn
+   * lit; none, or the door touched: his shoulder), her wings' count-in on the stage's beat (he listens on a ledge after its score has
+   * shown, or a phrase counts in), and her flight along the exit replay's lit path.
+   */
+  dotLight(host: PieceHost, out: DotLight) {
+    if (!this.phrases.length || !this.tempo) return;
+    out.on = true;
+    const p = host.player, px = p.x + p.width / 2, dir: 1 | -1 = this.stage.config.travel === 'left' ? -1 : 1;
+    const t = host.t, B = tempoBeat(this.tempo, host.easy);
+    // the count-in: listening after the score, or a phrase counting in (stepped off, its ONE not come)
+    let counting = false;
+    for (const q of this.phrases) {
+      if (q.on && t >= q.shownAt - 1e-9) counting = true;
+      const read = host.bar?.phrase(q.def.id);
+      if (read && !read.listening && read.start !== null && t < read.start - 1e-9) counting = true;
+    }
+    if (counting && !this.replayRun) wingFlash(t, B, this.tempo.beats, out);
+    else {
+      out.flash = 0;
+      out.one = false;
+      out.beatK = -1;
+      out.beatAt = NaN;
+    }
+    // the exit: the door's light is his shoulder; the replay's flight
+    out.door = !!this.replayRun;
+    out.fly = this.replaying && this.flight.length > 0;
+    if (out.fly) flightAt(this.flight, this.replayRun!.plan[0].at, this.replayRun!.end, t, out);
+    else {
+      out.home = 1;
+      out.fx = NaN;
+      out.fy = NaN;
+    }
+    if (out.door) {
+      out.x = NaN;
+      out.y = NaN;
+      return;
+    }
+    // her place: the lit things (the pool grows to the stage's count once, then is reused)
+    let n = 0;
+    const put = (x: number, y: number, kind: LitThing['kind']) => {
+      const l = this.lit[n] ?? (this.lit[n] = { x: 0, y: 0, kind });
+      l.x = x;
+      l.y = y;
+      l.kind = kind;
+      n++;
+    };
+    for (const q of this.phrases) {
+      if (!q.stood) continue;
+      const d = q.def;
+      const x = Math.max(d.x0 + DOT_LIGHT.ringIn, Math.min(d.x1 - DOT_LIGHT.ringIn, px - dir * DOT_LIGHT.ringBack));
+      put(x, d.floor - (Math.abs(x - px) < DOT_LIGHT.clear ? DOT_LIGHT.ringOver : DOT_LIGHT.ringUp), 'ring');
+    }
+    for (const r of this.hums) {
+      const h = r.hum!, th = r.th;
+      if (!(h.woke || h.gold)) continue;
+      // (a knotted climb: by the last note he played on it, within its lit length; a plain thread: over its lower end)
+      const low = th.bottom - DOT_LIGHT.threadUp;
+      put(th.x, r.knots.length ? Math.min(low, Math.max(th.top - threadHang(th) + DOT_LIGHT.threadUp, h.at)) : low, 'thread');
+    }
+    const at = placeOf(this.lit, px, dir, n);
+    out.x = at ? at.x : NaN;
+    out.y = at ? at.y : NaN;
   }
 
   /** a hum thread's state by its id (the tests', the bots' and the note voice's read) */
@@ -338,11 +418,15 @@ export class ThreadPiece implements StagePiece {
         q.armed = true;
       }
       if (q.on && !on) q.armed = true;
+      if (q.armed) q.shownAt = Infinity;
+      if (on) q.stood = true;
       q.on = on;
       if (on && q.armed && this.stillFor >= STILLNESS[host.easy ? 'easy' : 'normal'].calmIn) {
         // the score: its threads go to sleep (never a gold one) and wake in order, one a beat, from the next beat
         q.armed = false;
         const from = Math.ceil(host.t / B - 1e-9) * B;
+        // (wholly shown when its last thread wakes: Dot's wings count in from then, dotLight)
+        q.shownAt = from + (Math.max(...q.runs.map((m) => m.hum!.beats[0] ?? q.first)) - q.first) * B;
         for (const m of q.runs) {
           const h = m.hum!;
           if (h.gold) continue;
@@ -485,6 +569,7 @@ export class ThreadPiece implements StagePiece {
       this.again(q);
       q.armed = true;
       q.on = false;
+      q.shownAt = Infinity;
     }
     this.stillFor = 0;
     this.wasPut = true;
