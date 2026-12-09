@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (5:16 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (5:40 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -128,6 +128,15 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   5:25 PM: joined toy 3-90 (?fixture=hunted); hunted.test a-f 12/12 (RED on base; f RED before the wire); the wire 721cbcbb. FOUND (d):
   Dot's help ladder never counts a tangle (engine.ts:6250 rungPiece needs a landing): 3 catches near one spot bring no help.
   RULED 5:25 PM: not tonight (a design + Dot's words, Matt's): named in the report; an engine job after 3-5.
+  5:37 PM BAR: tests 449/449 (44 files) EXIT 0, KEEP THE BEAT 160/160; lock 102/102; shipped stages with a puzzle room AND a cast: NONE
+  (rooms 17, casts 9, overlap 0), so the wire moves no shipped stage; generality, knowncheck, artcheck PASS. huntedBots (new) on 3-90:
+  every tier to the door, 0 lives, EXCEPT CHILD NORMAL: 3 lives, set down 8 times at x 2333 (the hunter just past the leaves); the bots
+  have no skill for the hunter, and the tally files the tangle as 'pit'. RULED 5:40 PM: 35Z writes the bots' hunter skill (hold still when
+  it listens, creep on leaves, run to a lantern; tools only) + the tally fix, cap 35 min, hard stop 6:50 PM. WHY CHECK: if the child
+  on Normal still loses lives with the skill, it is the piece: the level stops. Game code frozen at 710135d8e meanwhile.
+- DIRECT-35 (the level 3-5, data only), session_01FhBbYMTFLKo4uF2MUvtJhz, created 5:40 PM, high, t-direct-35 from 710135d8e (35Z's frozen
+  game code); brief briefs-1209/direct35.txt (1 h 30, hard stop 2 h 15). Started IN PARALLEL with 35Z's bot skill (a check tool, not a
+  piece): it merges 35Z's final head before checkpoint (b)'s castBots line. Checkpoint (a) the plan at 15 min, WAIT FOR GO.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
