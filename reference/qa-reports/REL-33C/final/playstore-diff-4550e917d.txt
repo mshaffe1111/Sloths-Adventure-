@@ -1,0 +1,14 @@
+REL-33C Play Store §6 static check: the freeze-6 diff vs freeze 5 (git diff e7924ecf8 4550e917d -- src), 4:35 PM ET
+== files:
+src/game/gait.ts
+src/game/gaitDraw.test.ts
+src/game/gaitDraw.ts
+src/game/gaitKeep.test.ts
+src/game/gaitNose.test.ts
+src/game/pieces/gaitPiece.ts
+== components / App.tsx / screens touched:
+0
+== added lines matching fetch|XMLHttpRequest|sendBeacon|WebSocket|https?://|AudioContext|wakeLock|visibilitychange|localStorage|sessionStorage|indexedDB|playSound|sound\.|new URL|import\.meta:
+(0 hits)
+== new assets (public/, src/assets) added:
+(none)

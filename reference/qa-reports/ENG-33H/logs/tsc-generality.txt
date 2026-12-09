@@ -1,0 +1,4 @@
+tsc EXIT 0
+generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+Sun Dec  6 20:33:27 EST 2026

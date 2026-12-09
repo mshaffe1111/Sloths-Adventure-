@@ -1,0 +1,6 @@
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after4/hush-3-3-normal-port-4a-out-of-his-view.jpg HELD {"phase":"walk","kept":true,"t":1.2,"feet":1,"lead":3284,"pokey":1912,"view":[1777,2240],"unseen":true,"shown":0}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after4/hush-3-3-normal-port-4b-it-waits-for-him.jpg HELD {"phase":"walk","kept":true,"t":2.9,"feet":1,"lead":3284,"pokey":2116,"view":[1988,2684],"unseen":false,"shown":65}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after4/hush-3-3-normal-land-4a-out-of-his-view.jpg HELD {"phase":"walk","kept":true,"t":1.2,"feet":3,"lead":3452,"pokey":1912,"view":[1465,2658],"unseen":false,"shown":0}
+shot /tmp/claude-0/s/501470358983/scratchpad/stills/after4/hush-3-3-normal-land-4b-it-waits-for-him.jpg HELD {"phase":"walk","kept":true,"t":3,"feet":3,"lead":3452,"pokey":2128,"view":[1658,2875],"unseen":false,"shown":62}
+PASS: 4 stills, normal
+EXIT 0

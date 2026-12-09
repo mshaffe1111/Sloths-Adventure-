@@ -6,6 +6,8 @@
 // length printed so a run-out that grows into a padded walk shows.
 //   npx tsx tools/engine/seedlist.ts 1-1 [--count 300]     write the list
 //   npx tsx tools/engine/seedlist.ts 1-1 --check            every listed seed still clean on both settings; at least SEED_LIST_MIN; exit 1 if not
+//   npx tsx tools/engine/seedlist.ts 1-1 --check --part 2/3 the same check on part 2 of 3 of its seeds (listParts.ts: every 3rd seed, from the
+//                                                           2nd); the whole-list checks run in part 1; with --dry, the part's seeds, unchecked
 //   npx tsx tools/engine/seedlist.ts 1-1 --merge c.json --in-order --part p.json   (one of N in parallel: each seed of c laid and filtered)
 //   npx tsx tools/engine/seedlist.ts 1-1 --combine p0.json,p1.json,order.json       the list from those parts, in order's order
 //   npx tsx tools/engine/seedlist.ts 1-4 --fill 26,45 --with p.json,order.json        those layout variants filled IN PLACE from order's first seeds
@@ -26,6 +28,7 @@ import type { FirstRunLayout } from '../../src/game/gen2/verdicts.types.ts';
 import { createHash } from 'node:crypto';
 import { finishVerdict, probesFinish, type FinishVerdict } from './finishProbe.ts';
 import { listKeep } from './listKeep.ts';
+import { checksWhole, parsePart, partIndexes, wholeListLines } from './listParts.ts';
 
 const id = process.argv[2];
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -44,38 +47,61 @@ const cfg = generateAllLevels().find((l) => l.id === id)!;
 const played = (st: ReturnType<typeof buildGen2Stage>, d: 'normal' | 'easy') => playFinish(row, st, d);
 const also = listJudge(cfg, played, QUIET_MAX, kit);
 if (process.argv.includes('--check')) {
+  // (--part i/k, ENG-SPLIT31: a slow list's check in k parts, one a CI job (registrycheck.ts planUnits). A part checks ITS seeds, `mine`,
+  // by every per-seed rule below, unchanged; the whole-list checks, `whole`, run once, in part 1 (listParts.ts checksWhole). With no
+  // --part, `mine` is every seed and `whole` is true: the one whole check. A --part that is not i/k is refused, never read as no part)
+  const part = process.argv.includes('--part') ? parsePart(arg('--part', '')) : undefined;
+  if (part === null) { console.error(`seedlist: --part wants i/k with 1 <= i <= k, got "${arg('--part', '')}"`); process.exit(2); }
+  const tag = part ? ` part ${part.i}/${part.k}` : '';
+  const whole = checksWhole(part);
   // (the list is its own file, loaded as the game loads it, seedList.ts loadSeedList: a file the index names that does not load, or is not
-  // the one the index names, fails here by name. A listed stage with no list yet, no line in the index, goes on to the breaches below and
-  // fails there by name: 0 proven seeds. Writing a list, below, needs no old list)
-  if (hasSeedList(id) && !(await loadSeedList(id))) { console.log(`seedlist ${id}: FAIL\n  the list did not load: ${seedListError(id)}`); process.exit(1); }
+  // the one the index names, fails here by name, in every part: a part reads its seeds from it. A listed stage with no list yet, no line in
+  // the index, goes on to the breaches below and fails there by name: 0 proven seeds. Writing a list, below, needs no old list)
+  if (hasSeedList(id) && !(await loadSeedList(id))) { console.log(`seedlist ${id}${tag}: FAIL\n  the list did not load: ${seedListError(id)}`); process.exit(1); }
   const L = provenList(id);
-  const b = seedListBreaches(cfg, kit, provenSeeds(id), SEED_LIST_MIN, L ? { dict: L.dict, plans: L.plans } : undefined, also);
+  const all = provenSeeds(id);
+  const at = partIndexes(all.length, part);
+  const mine = at.map((j) => all[j]);
+  // (a part that holds no seed checks nothing: the plan that asked for it is stale, k over the list's length. Never a pass)
+  if (part && !mine.length) { console.log(`seedlist ${id}${tag}: FAIL\n  the part holds no seed (the list has ${all.length}): the plan is stale`); process.exit(1); }
+  if (process.argv.includes('--dry')) { console.log(`seedlist ${id}${tag}: would check ${mine.length} of ${all.length} seeds (whole-list checks: ${whole ? 'yes' : 'no, in part 1'}): ${mine.join(' ')}`); process.exit(0); }
+  // (ONCE per list: its length and a repeat, on ALL its seeds. Then each of `mine` on both settings, its replay against its search:
+  // seedListBreaches with its own length rule off (min 0: the length is the whole list's, judged in the line above) and each seed's own
+  // packed plan beside it (plans[i] is seeds[i]'s))
+  const b = whole ? wholeListLines(id, all, SEED_LIST_MIN) : [];
+  b.push(...seedListBreaches(cfg, kit, mine, 0, L ? { dict: L.dict, plans: at.map((j) => L.plans[j]) } : undefined, also));
   // (each listed seed AS PLAY BUILDS IT, on each setting (D19): a finish that throws refused by name, ENG-DR (1); the quiet line on
   // Normal, room for help on each setting and the dressing rows its finish lays (by inventory id, at scale) judged on the rest:
   // listRules.ts asPlayedBreaches)
-  b.push(...asPlayedBreaches(cfg, kit, provenSeeds(id), played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
+  b.push(...asPlayedBreaches(cfg, kit, mine, played, QUIET_MAX, await loadInventory(cfg.worldIndex)));
   // (R-165.662, the finish probe: each listed seed AS PLAY BUILDS IT, on the real engine from the start, on each setting: a roll with no
   // way to the exit, even with the climb down, is refused by name; its closed floors left only by a climb down are a count line)
-  if (probesFinish(cfg)) b.push(...finishLines([...provenSeeds(id)], (seed) => provenPlan(id, seed)));
-  if (L && L.plans.length !== L.seeds.length) b.push(`${id}: ${L.seeds.length} seeds but ${L.plans.length} plans`);
-  // (the index, all the main script holds of the list, names this very list: its count and its version)
-  const ix = PROVEN_INDEX[id];
-  if (L && (!ix || ix.n !== L.seeds.length || ix.version !== listVersion(L))) b.push(`${id}: provenIndex.ts says ${ix?.n} seeds, version ${ix?.version}; the list file holds ${L.seeds.length}, version ${listVersion(L)}: rebuild the list`);
-  // (R-165.61: how many listed seeds the verdicts refuse, by name, on either setting; and the fixed first run against its lock, ADR-002)
+  if (probesFinish(cfg)) b.push(...finishLines([...mine], (seed) => provenPlan(id, seed), tag));
+  // (ONCE per list, the rest of the whole-list checks: a plan for every seed; the index, all the main script holds of the list, names
+  // this very list, its count and its version; the fixed first run against its lock, ADR-002)
+  if (whole) {
+    if (L && L.plans.length !== L.seeds.length) b.push(`${id}: ${L.seeds.length} seeds but ${L.plans.length} plans`);
+    const ix = PROVEN_INDEX[id];
+    if (L && (!ix || ix.n !== L.seeds.length || ix.version !== listVersion(L))) b.push(`${id}: provenIndex.ts says ${ix?.n} seeds, version ${ix?.version}; the list file holds ${L.seeds.length}, version ${listVersion(L)}: rebuild the list`);
+  }
+  // (R-165.61: how many listed seeds the verdicts refuse, by name, on either setting: a count line, of this part's seeds)
   if (judgedOnArcs(id)) {
     const by = new Map<string, number>();
     let refused = 0;
-    for (const seed of provenSeeds(id)) {
+    for (const seed of mine) {
       const n = new Set<string>();
       for (const difficulty of ['normal', 'easy'] as const) { const v = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty, also }).gen2.verdicts?.[difficulty]; if (v && !v.accepted) for (const f of v.failed) n.add(f.name); }
       if (n.size) refused++;
       for (const x of n) by.set(x, (by.get(x) ?? 0) + 1);
     }
-    console.log(`seedlist ${id}: the verdicts refuse ${refused} of ${provenSeeds(id).length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
+    console.log(`seedlist ${id}${tag}: the verdicts refuse ${refused} of ${mine.length} listed seeds${by.size ? `; seeds refused by each name: ${[...by].sort((a, c) => c[1] - a[1]).map(([k, c]) => `${k} ${c}`).join(', ')}` : ''}`);
   }
-  if (row.firstRun) b.push(...await firstRunBreaches());
-  console.log(b.length ? `seedlist ${id}: FAIL\n  ${b.slice(0, 20).join('\n  ')}` : `seedlist ${id}: PASS (${provenSeeds(id).length} seeds, each clean on both settings)`);
-  process.exit(b.length ? 1 : 0);
+  if (whole && row.firstRun) b.push(...await firstRunBreaches());
+  // (a line two rules give in the same words, a repeat inside a part and on the whole list, is said once)
+  const lines = [...new Set(b)];
+  const pass = part ? `${mine.length} of ${all.length} seeds, each clean on both settings; the whole-list checks ${whole ? 'ran here' : 'run in part 1'}` : `${all.length} seeds, each clean on both settings`;
+  console.log(lines.length ? `seedlist ${id}${tag}: FAIL\n  ${lines.slice(0, 20).join('\n  ')}` : `seedlist ${id}${tag}: PASS (${pass})`);
+  process.exit(lines.length ? 1 : 0);
 }
 
 /** a listed stage's fixed first run (its row says `firstRun`; today 1-1's: ADR-002; src/game/gen2/firstRun11.ts, C1's file): its layout built on both settings against its lock
@@ -124,8 +150,9 @@ if (process.argv.includes('--fill')) {
 }
 
 /** the finish probe's lines for listed seeds (tools/engine/finishProbe.ts, R-165.662), both settings: each refusal by name, and the
- *  count lines (printed): how many the probe refused, and how many have a closed floor whose only way down is a climb down */
-function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof finishVerdict>[1] | undefined): string[] {
+ *  count lines (printed, with the part's `tag` when the check is one part of a list's): how many the probe refused, and how many have
+ *  a closed floor whose only way down is a climb down */
+function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof finishVerdict>[1] | undefined, tag = ''): string[] {
   const out: string[] = [];
   const down = { normal: 0, easy: 0 };
   let refused = 0;
@@ -141,8 +168,8 @@ function finishLines(seeds: number[], plan: (seed: number) => Parameters<typeof 
     }
     if (bad) refused++;
   }
-  console.log(`seedlist ${id}: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): ${refused} of ${seeds.length} listed seeds refused ('no way to the exit'), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  console.log(`seedlist ${id}: REPORTED, 'a closed floor whose only way down is a climb down': ${down.normal} of ${seeds.length} (normal), ${down.easy} of ${seeds.length} (easy)`);
+  console.log(`seedlist ${id}${tag}: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): ${refused} of ${seeds.length} listed seeds refused ('no way to the exit'), ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.log(`seedlist ${id}${tag}: REPORTED, 'a closed floor whose only way down is a climb down': ${down.normal} of ${seeds.length} (normal), ${down.easy} of ${seeds.length} (easy)`);
   return out;
 }
 

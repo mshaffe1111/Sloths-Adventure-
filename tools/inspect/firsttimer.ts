@@ -58,6 +58,9 @@ import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
+import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { FOOT_HALF } from '../../src/game/gait.ts';
+import { aheadOf, along as gaitAlong, frontDown, headOf, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
 import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
@@ -274,6 +277,14 @@ const GLOW_JUMP = 200;
  * sends him round), the edge press does not jump onto a ledge of the OTHER road; with no fork read nothing changes. Today the only fork
  * read is the flood's, so on a stage with no flood it never trips (ROAD_TRIPS: 0 on every listed stage, ENG-28e's count).
  */
+/**
+ * WAIT BEHIND THE FUSE (W3-KIT K3, the glowworm thread's bot skill; thread.ts, pieces/threadPiece.ts): the climb up from his feet is a
+ * glowworm thread still DARK (`needsLight`: it cannot be taken) and its fuse is burning toward it. A person sees the light coming along
+ * the threads and waits for it; so does he: he stands (no jumping at the wall) and takes the climb when it is lit, and the wait is no
+ * 'stuck' (the clock holds, as it does while he hides). A fuse that has not been set off is no wait: nothing is coming, and standing there
+ * is a spot he cannot pass, named as one. Off: he jumps at the wall until the light or the rescue (the plant: src/game/thread.test.ts).
+ */
+export const THREAD_SKILL = { fuseWait: true };
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -424,6 +435,41 @@ export interface FirstTimer {
   /** creep under a watcher REMOVED (ENG-ROOT's planted toy only, src/game/gen2/rootBots.test.ts): on a roof root he creeps on into a lit
    *  patch an animal watches. Every bot has it (3-2.md beat 9): rootPlan */
   noRootWait?: boolean;
+  /** step when it steps REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): on a walking giant's stretch he walks on through
+   *  its stops. Every bot has it (the stage's one rule, watched from a safe place before it can cost: gait.ts): gaitWait */
+  noGaitWait?: boolean;
+  /** keeping off a shadowed print REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): he ignores the shadow, does not keep
+   *  behind a giant he follows, and walks into the next landing. Every bot has it (the shadow shows on the print before the foot lands): gaitWait */
+  noFootDodge?: boolean;
+  /** standing clear of a print a foot may yet come down on REMOVED (the planted toy only, tools/inspect/gaitBots.test.ts): under a
+   *  giant he does not follow he comes to a stand wherever he is, on a print as well. Every bot has it (the prints are drawn on the
+   *  floor): gaitWait */
+  noPrintGap?: boolean;
+  /** waiting for a nose-to-nose closing to come to him REMOVED (tools/inspect/gaitBots.test.ts): he reads that closing as any other,
+   *  runs on to its wall and is still only where its sign shows. Every by-the-rule bot has it (it reads the giant's walk toward him: a
+   *  new player, gaitLearn and gaitBare, does not): gaitWait */
+  noNoseWait?: boolean;
+  /**
+   * A NEW PLAYER (ENG-33Q, the lead's bar for 3-3): he knows nothing of a walking giant's rule until Dot's card with it has been on his
+   * screen (the line a giant's data names, gait.ts GaitDef.remind: said on its ledge and again after his put-backs). Until then he
+   * holds on as he would anywhere (step when it steps reads nothing). From then he stands and walks by THE SIGN NEAR HIM alone
+   * (gait.ts hushOf, read as the piece draws it, GaitPiece.hush), never the giant's head or its phase; the rest of the skill (the
+   * prints and the shadows drawn on the floor, the mark) is every bot's. gaitWait
+   */
+  gaitLearn?: boolean;
+  /**
+   * A TRUE NEW PLAYER (ENG-33R, the lead's bar for 3-3's closing, 12-07: Matt stuck against the wall): he holds on his way, and once
+   * Dot's card with the rule has been on his screen (on a row that names no rule line, a toy, he knows it from the start) he stands
+   * ONLY while THE SIGN shows over him (GaitPiece.hush), his stopReact late, and goes on the moment it is gone. Nothing else of a
+   * giant: no mark, no shadow, no prints, no pace behind it, never its phase or its head. Blocked, he jumps, as anywhere. gaitWait
+   */
+  gaitBare?: boolean;
+  /** (with gaitBare) he holds on to this x on a giant's stretch, whatever is shown, and STOPS there, still, until its sign has shown
+   *  over him and gone again (it came to him, stood over him and walked on), then goes on as gaitBare: one who stops early, one who
+   *  stops against the wall */
+  gaitStopAt?: number;
+  /** the sign near him REMOVED (the plant, with gaitLearn): the rule is said, and he has nothing on his screen to keep it by */
+  noHush?: boolean;
   /** the dark stop's turn to face the rim REMOVED (darkBots.test's give-up toy only): he stands the way he was facing (glowWait) */
   noGlowTurn?: boolean;
   /** (plant) the dark's hold on a JUMP by its distance REMOVED (darkBots.test's hop-rim toy only): a jump pressed toward a dark rim on
@@ -875,7 +921,7 @@ class DotShadow {
     if (this.sayer) this.sayer.say(l, this.clock);
     else this.queue.push(l, this.clock);
   }
-  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true }) {
+  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true }) {
     if (passed) {
       const l = engineGuideLine(text, this.stageId, { dot: true });
       if (l) this.queue.clear((q) => q.key === l.key, this.clock);
@@ -886,7 +932,8 @@ class DotShadow {
       return;
     }
     // (the locked exit's line as the phone takes it: a must, whatever its words, DotGuide.tsx engineLine; R-165.241)
-    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock }));
+    // (a stage's warning, a must on every setting: engine.ts GuideOpts `warn`, as the phone takes it)
+    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn }));
   }
   lesson(id: LessonId, holding: boolean) {
     this.say(lessonDotLine(id, 'screen', holding));
@@ -2118,7 +2165,7 @@ export class FirstTimerRun {
     c.getBoundingClientRect = () => ({ width: vw, height: vh, left: 0, top: 0 });
     e.resizeCanvas();
     this.dot = new DotShadow(id, !!opts.dotSetting);
-    e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o?: { teach?: true; lock?: true }) => this.dot.engine(text, s, passed, o);
+    e.callbacks.onGuide = (text: string, s: number, passed?: boolean, o?: { teach?: true; lock?: true; warn?: true }) => this.dot.engine(text, s, passed, o);
     e.callbacks.onLesson = (lid: LessonId) => this.dot.lesson(lid, !!(this.sim.p.climbing || this.sim.p.isVineSwinging || this.sim.p.hanging));
     e.callbacks.onProgressUpdate = (cur: number, target: number) => {
       this.goal = { got: cur, need: target };
@@ -3558,6 +3605,9 @@ export class FirstTimerRun {
     // (placed after the freeze, a landing's own steer walked the KID straight over the next rim, 3-1 draft seed 1). Any stage by its zones
     const gw = this.glowWait(dir);
     if (gw) return gw;
+    // a walking giant's stretch: he moves only while it walks (gaitWait). Any stage by its gaits
+    const gs = this.gaitWait(fdir);
+    if (gs) return gs;
     // the moon's stair: on stone or a flower, the next flower not yet open long enough for the steps left, he stands (waitForLight)
     const mw = this.moonWait(dir);
     if (mw) return mw;
@@ -5060,6 +5110,243 @@ export class FirstTimerRun {
     for (let n = 0; n < 30 && g.vx * way > 0; n++) groundStep(g, DT, 0);
     return (g.x - r.x) * r.dir > 0;
   }
+  /** what a giant's head last showed him (it means to be still: lifting, up, or standing for its closing), since when, and what he does */
+  private gaitShows = false;
+  private gaitSince = -Infinity;
+  private gaitStill = false;
+  /**
+   * STEP WHEN IT STEPS (gait.ts; pieces/gaitPiece.ts): on a walking giant's stretch he moves only while it walks. He reads what the
+   * screen shows, each change his stopReact late: its head lifting before a stop (the announce, gait.ts headUp; headOf, a nose closing's as it comes to him) and up through it, he
+   * stands; its first foot lifting, he goes on. While it stands for its closing he stands too, and goes on once its head is down to
+   * sniff. In the air he finishes the jump he is in (it is forgiven until he lands). Off every stretch: nothing. noGaitWait removes it.
+   *
+   * AND HE KEEPS OFF A SHADOWED PRINT (the lead's ruling, 12-05: the prints ARE the marks, the line stops at the next print; the only
+   * danger is the print a foot is about to land on, gait.ts GaitSet.shadow). Following a giant that walks his way he keeps behind its
+   * hindmost foot, as the frogs do, and stops ON the prints it has left; passing under one he does not walk onto a shadowed print he
+   * cannot be off again before the foot is down, and standing on one as its shadow shows he steps off it, his stopReact late.
+   * noFootDodge removes that half (the plant: he ignores the shadow and walks into the next landing).
+   *
+   * AND UNDER ONE HE DOES NOT FOLLOW (the one that walks toward him; ENG-33K) he stands short of a shadowed print by his own stop (his
+   * thumb's latest lift-off, then the ground's braking), runs through one only with room for his thumb's slip, and never comes to
+   * rest on a print its hindmost foot has not left: he walks on to the bare floor between two prints while there is time before it
+   * listens. All of it from what is drawn (the prints, the shadow) and his own thumb's measures (releaseMax, slipFrames): his
+   * reaction is as it was. noPrintGap removes the standing clear (the plant: feet come down on the child over the seeds).
+   */
+  private gaitFootSince = -Infinity;
+  /** where he comes to rest if he presses `d` this frame and lets go the next: his thumb's latest lift-off (releaseMax), then the
+   *  ground's braking (world x) */
+  private gaitRest(d: -1 | 1): number {
+    const p = this.sim.p, g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
+    for (let i = 0; i <= this.who.releaseMax[1]; i++) groundStep(g, DT, d);
+    for (let n = 0; n < 30 && Math.abs(g.vx) > 1; n++) groundStep(g, DT, 0);
+    return g.x;
+  }
+  /** walking `d` to be at rest past `x`: does he still press (`go`: let go now, his thumb's soonest lift-off would leave him short of
+   *  it), the s until he is at rest there with its latest lift-off, and where that is. `k`: let go now, where its lift-off `k` frames
+   *  late leaves him. `run`: the s to be past `x` with his thumb held down, never letting go */
+  private gaitOff(x: number, d: -1 | 1, k?: number, run = false): { go: boolean; s: number; x: number } {
+    const p = this.sim.p, [lo, hi] = this.who.releaseMax, g = { x: p.x, y: 0, vx: p.vx, vy: 0 };
+    const rest = (f: number): { x: number; n: number } => {
+      const q = { x: g.x, y: 0, vx: g.vx, vy: 0 };
+      let n = 0;
+      for (; n < f; n++) groundStep(q, DT, d);
+      for (; n < f + 30 && Math.abs(q.vx) > 1; n++) groundStep(q, DT, 0);
+      return { x: q.x, n };
+    };
+    // (`run`: the s to be PAST `x` at his run, his thumb held down)
+    if (run) { let f = 0; for (; f < 90 && (g.x - x) * d < 0; f++) groundStep(g, DT, d); return { go: f > 0, s: f * DT, x: g.x }; }
+    if (k !== undefined) return { go: false, s: rest(k).n * DT, x: rest(k).x };
+    let n = 0, go = false;
+    for (; n < 60 && (rest(lo).x - x) * d < 0; n++) { groundStep(g, DT, d); go = true; }
+    const end = rest(hi);
+    return { go, s: (n + end.n) * DT, x: end.x };
+  }
+  /** the stand he is coming to by a giant he does not follow (gaitWait): the bare floor he walks on to, and what he has decided */
+  private gaitGap: { run: object; x: number; d: -1 | 1; walks: boolean; moving: boolean; still: boolean } | null = null;
+  /** the nose-to-nose closings whose giant has walked on over him and left him behind its hindmost foot (he follows it now) */
+  private readonly noseLeft = new WeakSet<object>();
+  /** A NEW PLAYER (FirstTimer.gaitLearn): the giant's rule has been on Dot's card on his screen (from then on he knows it) */
+  private gaitKnown = false;
+  /** (gaitStopAt) he has stopped at his place; its sign has shown over him there; and it has gone again (he goes on) */
+  private gaitStopped = false;
+  private gaitStopSign = false;
+  private gaitStopDone = false;
+  /** A TRUE NEW PLAYER (FirstTimer.gaitBare): the sign over him and nothing else. In the air he finishes the jump he is in */
+  private gaitBareWait(piece: GaitPiece): Pad | null {
+    const p = this.sim.p, t = this.e.gameTime as number;
+    if (!this.gaitKnown) this.gaitKnown = !piece.runs.some((r) => !!r.def.remind) || this.dot.shown.some((c) => piece.runs.some((r) => !!r.def.remind && r.def.remind === c.text));
+    if (!this.gaitKnown) return null;
+    const footing = p.grounded || p.climbing || p.hanging || p.isVineSwinging;
+    // (one who stops: he holds on to his place whatever is shown, and stands there until its sign has come over him and gone)
+    const stop = this.who.gaitStopAt;
+    if (stop !== undefined && !this.gaitStopDone) {
+      // (only on a nose closing's stretch: before it he is the bare player)
+      const onClose = piece.runs.some((r) => !!r.def.closing?.nose && gaitAlong(r.def, p.x) >= 0 && gaitAlong(r.def, p.x) <= stretchLen(r.def));
+      if (!this.gaitStopped && p.x >= stop && onClose) this.gaitStopped = true;
+      if (!this.gaitStopped && onClose) return { right: true };
+      const sign = piece.hush(p.x).n > 0;
+      if (sign) this.gaitStopSign = true;
+      else if (this.gaitStopSign) this.gaitStopDone = true;
+      if (this.gaitStopped && !this.gaitStopDone) {
+        if (!footing) return null;
+        this.hiding = true;
+        return {};
+      }
+    }
+    const still = piece.hush(p.x).n > 0;
+    if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
+    if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
+    if (!this.gaitStill) return null;
+    if (!footing) return null;
+    this.hiding = true;
+    return {};
+  }
+  private gaitWait(way: -1 | 1 = 1): Pad | null {
+    if (this.who.noGaitWait) return null;
+    const piece = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'gait') as GaitPiece | undefined;
+    if (!piece) return null;
+    if (this.who.gaitBare) return this.gaitBareWait(piece);
+    const learn = !!this.who.gaitLearn;
+    if (learn && !this.gaitKnown) this.gaitKnown = this.dot.shown.some((c) => piece.runs.some((r) => !!r.def.remind && r.def.remind === c.text));
+    if (learn && !this.gaitKnown) return null;
+    const p = this.sim.p, t = this.e.gameTime as number;
+    for (const r of piece.runs) {
+      const ph = r.s.phase;
+      // (asleep or lying down it hears nothing and no foot moves: he walks by it; getting up, it has not set off: he may move)
+      if (ph === 'wait' || ph === 'rest' || ph === 'gone' || ph === 'settle' || ph === 'asleep') continue;
+      // (INTO THE DARK: one that walks off ahead of him, the way he goes, with his stretch behind him: he lets it go, and goes on
+      //  when it is gone. Its feet still fall, and under them is no place to follow it)
+      //  (he is waiting, not stuck: the stuck clock holds, as it does while he hides from a watcher)
+      if (ph === 'home' && r.def.intoDark && r.def.dir === way && (rearmost(r) - p.x) * way > 0 && p.grounded) { this.steady = true; this.hiding = true; return {}; }
+      const a = gaitAlong(r.def, p.x);
+      // (PAST ITS STRETCH while it WALKS ON, to its bed or into the dark, and he is still by it: its feet still fall, each with its
+      //  shadow first, so he goes on keeping behind its hindmost foot and off a shadowed print until it is down or he is clear of it.
+      //  Reading nothing past `to`, a bot under its belly as its stretch ended walked on into its next hind foot, DIRECT-33G)
+      //  (and a nose-to-nose closing's walk off, on past its wall: a falling foot counts there too)
+      const rearX = rearmost(r), byIt = (ph === 'home' || (ph === 'off' && !!r.def.closing?.nose)) && p.x > Math.min(rearX, r.lead) - 200 && p.x < Math.max(rearX, r.lead) + 200;
+      if (a < 0 || (a > stretchLen(r.def) && !byIt)) continue;
+      // (NOSE TO NOSE, gait.ts GaitClosing.nose: it comes from behind him, TO HIM, wherever he is (ENG-33R). Once it is on its way
+      //  he stands where he is and lets it come, under its nose through its stand and its sniff, and as it walks on over him until its
+      //  hindmost foot has passed him: no foot comes down on one who stands still. Then he follows its prints out as he follows any
+      //  giant. He is waiting, not stuck: the stuck clock holds. A NEW PLAYER (gaitLearn) knows none of this: he reads its sign, below)
+      //  (once its hindmost foot has passed him as it walks off, it is behind him for good: coming up close behind that foot again does
+      //  not stop him under it)
+      if (ph !== 'off') this.noseLeft.delete(r);
+      else if ((rearmost(r) - p.x) * r.def.dir > FOOT_HALF * r.tall + HERO_CORE + 52) this.noseLeft.add(r);
+      if (r.def.closing?.nose && !learn && !this.who.noNoseWait && ph !== 'stop' && !this.noseLeft.has(r)) {
+        if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
+        this.steady = true;
+        this.hiding = true;
+        // (put back behind it, or behind its nose as it stands: it waits for him there, so he walks up under its nose)
+        const a = aheadOf(r.def, r.s, p.x);
+        if (ph === 'stand' && (frontDown(r.s) ? a < -noseRoom(r.def) + 12 : a <= 0)) return r.def.dir > 0 ? { right: true } : { left: true };
+        return {};
+      }
+      // (OUT OF THE DARK: one that is wholly out of his view shows him nothing to read, and hears nothing: he walks on until he sees it)
+      // (A NEW PLAYER: the sign over him and nothing else, GaitPiece.hush: as soon as it shows he stands, his stopReact late)
+      const sign = learn ? (this.who.noHush ? 0 : piece.hush(p.x).n) : 0;
+      // (its head as the drawer draws it, gait.ts headOf: a nose closing's is up as it comes to him, ENG-33R)
+      //  (and a nose closing standing with its head over another place, he behind its nose: it waits for him, so he walks on under it)
+      const still = learn ? sign > 0 : !r.link.unseen && (ph === 'stop' || ph === 'tell' || ph === 'stamp' || (ph === 'stand' && (!r.def.closing?.nose || piece.hush(p.x).n > 0)) || ((ph === 'walk' || ph === 'off') && headOf(r.def, r.set, r.s) > 0));
+      if (still !== this.gaitShows) { this.gaitShows = still; this.gaitSince = t; }
+      if (t - this.gaitSince >= this.who.stopReact) this.gaitStill = still;
+      if (!this.gaitStill) this.gaitGap = null;
+      // (the reach of a print's foot of his middle, with a step's slack)
+      const reach = FOOT_HALF * r.tall + HERO_CORE + 12;
+      const onFloor = p.grounded && Math.abs(p.y - r.def.y) <= 40;
+      // (NOSE TO NOSE: a falling foot counts in that closing as on any stretch)
+      const dodge = !this.who.noFootDodge && (!r.def.closing || !!r.def.closing.nose) && onFloor;
+      // (the foot in the air, once its shadow shows on the print it will land on)
+      const air = dodge ? piece.landing(r) : null;
+      const land = air && air.left <= r.set.shadow ? air : null;
+      const side = (d: number): Pad => ((this.steady = true), d > 0 ? { right: true } : { left: true });
+      // (FOLLOWING: where it walks the way he goes and he is behind it, he keeps behind its hindmost foot, as the frogs do: every print
+      //  back there is one it has left, and no foot comes down on those again)
+      const rear = rearmost(r);
+      const follows = dodge && r.def.dir === way && (rear - p.x) * way > 0;
+      // (ON A SHADOWED PRINT while it walks: the one place he must leave, whatever else he meant to do, the announced stop's stand
+      //  included: a half-step's foot comes back down on its own print as its head is already lifting)
+      const onShadow = !!land && (land.x - way * reach - p.x) * way <= 0 && (land.x + way * reach - p.x) * way > 0;
+      if (this.gaitStill && !onShadow) {
+        if (!(p.grounded || p.climbing || p.hanging || p.isVineSwinging)) return null;
+        // (THE LINE STOPS AT THE NEXT PRINT: coming to a stand with a print it has left a step ahead of him, and time to reach it (it
+        //  still walks, or its stop's grace has room), he walks on to that print and stands on it)
+        // (A NEW PLAYER reads it from the sign: still growing in, the stop is only announced)
+        const mayMove = learn ? sign < 1 : ph === 'walk' || (ph === 'stop' && r.s.t < r.s.listenFrom - 0.3);
+        if (follows && mayMove && r.used.some((ux) => (ux - p.x) * way > 8 && (ux - p.x) * way <= 90 && (rear - ux) * way > reach)) return side(way);
+        // (NEVER AT REST ON A PRINT A FOOT MAY YET COME DOWN ON: under one he does not follow, the one that walks toward him above
+        //  all, every print its hindmost foot has not left takes a foot again: a hind foot lands on its front foot's print, and at
+        //  its path's end each foot comes down on its own. Its shadow shows `shadow` s ahead, and from a stand that is his stopReact
+        //  and no more: the child stood on such a print through a stop and was under the foot as he set off, DIRECT-33S. So coming
+        //  to a stand on one he walks on to the bare floor between two prints, the way he goes or back, whichever he can be at rest
+        //  on before it listens (its last step and the stop's grace); with no time for either he stands where he is)
+        if (dodge && !follows && !this.who.noPrintGap && p.grounded) {
+          const gap = this.gaitGap?.run === r ? this.gaitGap : (this.gaitGap = { run: r, x: 0, d: way, walks: false, moving: false, still: false });
+          const left = ph === 'walk' ? Math.max(0, r.set.stepS - r.s.t) + r.set.grace : ph === 'stop' ? r.s.listenFrom - r.s.t : 0;
+          if (gap.walks) {
+            if (left > 0.1 && this.gaitOff(gap.x, gap.d).go) return side(gap.d);
+            gap.walks = false;
+            return {};
+          }
+          // (he makes up his mind once as the stand comes, on the run: only on the way he is going; and once more at rest, either way.
+          //  Never back and forth: a steer he takes back is still pressed by his thumb's late lift-off, and that is heard)
+          const atRest = Math.abs(p.vx) < 5;
+          if (atRest ? !gap.still : !gap.moving) {
+            if (atRest) gap.still = true; else gap.moving = true;
+            // (where his thumb, let go now, leaves him: from its soonest lift-off to its latest)
+            const mv: -1 | 1 = p.vx * way >= 0 ? way : (-way as -1 | 1), [lo, hi] = this.who.releaseMax;
+            const r0 = atRest ? p.x : this.gaitOff(p.x, mv, lo).x, r1 = atRest ? p.x : this.gaitOff(p.x, mv, hi).x;
+            const on = r.used.find((ux) => (ux - rear) * r.def.dir > -reach && Math.min(r0, r1) < ux + reach && Math.max(r0, r1) > ux - reach);
+            if (on !== undefined) for (const d of (atRest ? [way, -way] : [mv]) as Array<-1 | 1>) {
+              const x = on + d * (reach + 4), off = this.gaitOff(x, d);
+              if (off.go && off.s + 0.1 <= left) { gap.x = x; gap.d = d; gap.walks = true; return side(d); }
+            }
+          }
+        }
+        // (standing still for it he is WAITING, not stuck: the stuck clock holds, as it does while he hides from a watcher. A stop
+        //  or a closing's hold and his own pause after it ran past the clock's 8 s on a few of the child's rolls: the ENG-33J
+        //  builder's finding and its line, taken)
+        this.hiding = true;
+        return {};
+      }
+      // (it walks, and so may he. Following, he does not come up under its hindmost foot: he waits a pace behind it)
+      if (!onShadow && follows && (rear - p.x) * way <= reach + 40) { this.steady = true; return {}; }
+      if (!land) { this.gaitFootSince = -Infinity; return null; }
+      // (A SHADOWED PRINT: the one place a foot is about to come down)
+      const toNear = (land.x - way * reach - p.x) * way, toFar = (land.x + way * reach - p.x) * way;
+      // (the s he needs to be past its far side at his run, and a beat to spare)
+      const need = toFar / PHYS.maxRun + 0.12;
+      if (toNear > 0) {
+        this.gaitFootSince = -Infinity;
+        // (ahead of him: he walks on only if he will be through before it lands; else he stands short of it, his thumb steady)
+        // (short of it by HIS OWN stop: a step more and his thumb's latest lift-off, then the ground's braking, must still end short
+        //  of the print. A fixed 34 px held the adult family (their stop is 31) and not the kid or the child (50): let go 30 px
+        //  short, his thumb ran him on 38 px onto the shadowed print and he went on under the foot, DIRECT-33S)
+        //  (and through it only with room for HIS OWN thumb's slip: it drifts off the pad for up to slipFrames now and then, and a
+        //  run timed to a beat's spare stood him under the foot for those frames: one child run in 80 on DIRECT-33S's 3-3)
+        const through = this.gaitOff(land.x + way * reach, way, 0, true).s + 0.12 + this.who.slipFrames[1] * DT;
+        if (through > land.left && (toNear < 34 || (land.x - way * reach - this.gaitRest(way)) * way < 6)) { this.steady = true; return {}; }
+        if (toNear < 120) this.steady = true;
+        return null;
+      }
+      if (toFar <= 0) { this.gaitFootSince = -Infinity; return null; }
+      // (he is ON the shadowed print: moving, he goes on through if there is time; else off it the quicker way, a standing start his
+      //  stopReact late)
+      this.steady = true;
+      if (Math.abs(p.vx) > 60 && need <= land.left) return side(way);
+      if (this.gaitFootSince === -Infinity) this.gaitFootSince = t;
+      // (until he has read the shadow he does what he was doing: standing for its stop, he stands; free to walk, it walking again
+      //  and its lift read, he walks on as he would have. Held still for the shadow's own reaction as well, the child left a print
+      //  he had stood on through a stop 0.6 s into a 0.8 s step, DIRECT-33S)
+      if (Math.abs(p.vx) <= 60 && t - this.gaitFootSince < this.who.stopReact) return this.gaitStill || this.who.noPrintGap ? {} : null;
+      const fwd = toFar, back = -toNear, v = p.vx * way;
+      const tF = fwd / PHYS.maxRun + (v > 60 ? 0 : v < -60 ? 0.3 : 0.15), tB = back / PHYS.maxRun + (v < -60 ? 0 : v > 60 ? 0.3 : 0.15);
+      return side(tF <= tB ? way : -way);
+    }
+    this.gaitShows = false;
+    this.gaitStill = false;
+    return null;
+  }
   private glowWait(dir: -1 | 0 | 1): Pad | null {
     if (this.who.noGlowWait) return null;
     this.glowRims ??= this.glowRimsOf();
@@ -6184,6 +6471,22 @@ export class FirstTimerRun {
     return false;
   }
 
+  /** WAIT BEHIND THE FUSE (THREAD_SKILL): he stands at a dark thread's foot, the climb up from his feet, while its lit fuse runs to it */
+  fuseWaiting = false;
+  private fuseHold(): boolean {
+    const p = this.sim.p;
+    if (!p.grounded || this.jump || this.pending) return false;
+    const tp = (this.e.pieces as Array<{ kind: string }> | undefined)?.find((q) => q.kind === 'thread') as import('../../src/game/pieces/threadPiece.ts').ThreadPiece | undefined;
+    if (!tp) return false;
+    for (const r of tp.runs) {
+      const v = r.vine;
+      if (!v?.off || !r.th.needsLight || !r.fuse || !tp.litAt.has(r.fuse.id)) continue;
+      // (climbUpVine's own reach: the climb he would take this frame were it lit)
+      if (Math.abs(v.x - p.x) <= 60 && v.topY <= p.y - 60 && v.bottomY >= p.y - 12) return true;
+    }
+    return false;
+  }
+
   /** the climbing vine within 60 px across that leads up from his feet (its foot at or under them, its top a hop over them), nearest first */
   climbUpVine(p: { x: number; y: number }): Vine | undefined {
     let best: Vine | undefined;
@@ -6311,6 +6614,8 @@ export class FirstTimerRun {
   }
 
   private pad(): Pad {
+    this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
+    if (this.fuseWaiting) return {};
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
@@ -6754,7 +7059,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (holding still for a watcher, its glance or its pass: he is waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
     } else {

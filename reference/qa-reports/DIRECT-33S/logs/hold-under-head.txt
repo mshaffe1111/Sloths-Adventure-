@@ -1,0 +1,15 @@
+ADULT normal sideways: still at the mark under its head 6.00 s before it sniffed (5.7 px from the mark); end shrine 204.1 s; broke true
+KID easy sideways: still at the mark under its head 4.00 s before it sniffed (11.2 px from the mark); end shrine 214.3 s; broke true
+CHILD normal sideways: still at the mark under its head 6.00 s before it sniffed (3.5 px from the mark); end shrine 376.2 s; broke true
+CHILD easy sideways: still at the mark under its head 4.00 s before it sniffed (0.8 px from the mark); end shrine 255.6 s; broke true
+MIDDLE normal sideways: still at the mark under its head 6.00 s before it sniffed (11.3 px from the mark); end shrine 221.4 s; broke true
+MIDDLE easy sideways: still at the mark under its head 4.00 s before it sniffed (2.3 px from the mark); end shrine 229.6 s; broke true
+EXPERT normal sideways: still at the mark under its head 6.00 s before it sniffed (3.2 px from the mark); end shrine 211.4 s; broke true
+ADULT normal upright: still at the mark under its head 6.00 s before it sniffed (5.7 px from the mark); end shrine 198.1 s; broke true
+KID easy upright: still at the mark under its head 4.00 s before it sniffed (11.2 px from the mark); end shrine 207.4 s; broke true
+CHILD normal upright: still at the mark under its head 6.00 s before it sniffed (5.4 px from the mark); end shrine 324.1 s; broke true
+CHILD easy upright: still at the mark under its head 4.00 s before it sniffed (5.0 px from the mark); end shrine 247.7 s; broke true
+MIDDLE normal upright: still at the mark under its head 6.00 s before it sniffed (6.6 px from the mark); end shrine 215.6 s; broke true
+MIDDLE easy upright: still at the mark under its head 4.00 s before it sniffed (4.3 px from the mark); end shrine 218.9 s; broke true
+EXPERT normal upright: still at the mark under its head 6.00 s before it sniffed (2.6 px from the mark); end shrine 204.5 s; broke true
+EXIT 0

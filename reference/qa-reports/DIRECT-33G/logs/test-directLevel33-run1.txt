@@ -1,0 +1,129 @@
+TAP version 13
+# Subtest: the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 1 - the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 18.140552
+  type: 'test'
+  ...
+# Subtest: Matt's words: every line 3-3 needs is laid, verbatim and once; RED until the lead brings Matt's answer (no line is written here)
+not ok 2 - Matt's words: every line 3-3 needs is laid, verbatim and once; RED until the lead brings Matt's answer (no line is written here)
+  ---
+  duration_ms: 3.401643
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel33.test.ts:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Matt's lines not yet given: threads (beat 2, x 1500: Dot at a swinging thread (teaches the rule)); wall (beat 9, x 16700: Dot at the mud wall (explains the locked exit))
+    + actual - expected
+    
+    + [
+    +   'threads (beat 2, x 1500: Dot at a swinging thread (teaches the rule))',
+    +   'wall (beat 9, x 16700: Dot at the mud wall (explains the locked exit))'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'threads (beat 2, x 1500: Dot at a swinging thread (teaches the rule))'
+    1: 'wall (beat 9, x 16700: Dot at the mud wall (explains the locked exit))'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel33.test.ts:51:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+ok 3 - the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+  ---
+  duration_ms: 0.407698
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+ok 4 - Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+  ---
+  duration_ms: 0.521923
+  type: 'test'
+  ...
+# Subtest: the giant's numbers are the toy's flown sets (gaitHarness.ts); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+ok 5 - the giant's numbers are the toy's flown sets (gaitHarness.ts); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+  ---
+  duration_ms: 0.212841
+  type: 'test'
+  ...
+# Subtest: one creature: four stretches on one beat, none overlapping; each next giant waits 1,500 px or more past where the last one stops, so two are never on one screen
+ok 6 - one creature: four stretches on one beat, none overlapping; each next giant waits 1,500 px or more past where the last one stops, so two are never on one screen
+  ---
+  duration_ms: 1.499398
+  type: 'test'
+  ...
+# Subtest: its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+ok 7 - its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+  ---
+  duration_ms: 2.080398
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+ok 8 - the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 36.782989
+  type: 'test'
+  ...
+# Subtest: played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+ok 9 - played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+  ---
+  duration_ms: 8564.666293
+  type: 'test'
+  ...
+# Subtest: can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant) every bot is stamped back on every walking stretch and never holds still for the closing, so the wall never breaks and no bot reaches the shrine on its own feet (both settings)
+ok 10 - can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant) every bot is stamped back on every walking stretch and never holds still for the closing, so the wall never breaks and no bot reaches the shrine on its own feet (both settings)
+  ---
+  duration_ms: 7273.931789
+  type: 'test'
+  ...
+# Subtest: flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+not ok 11 - flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+  ---
+  duration_ms: 1100.458592
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel33.test.ts:185:1'
+  failureType: 'testCodeFailure'
+  error: 'normal stop 2: lifted 13 frames in, heard'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel33.test.ts:192:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: flown: the closing's hold, both settings: still for the hold and it sniffs and walks off and its last footfall breaks the wall; a move a second before the hold ends starts the count again (nothing is taken)
+ok 12 - flown: the closing's hold, both settings: still for the hold and it sniffs and walks off and its last footfall breaks the wall; a move a second before the hold ends starts the count again (nothing is taken)
+  ---
+  duration_ms: 109.082284
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 10
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18544.414478
+
+real	0m19.016s
+user	0m16.842s
+sys	0m0.848s

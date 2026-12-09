@@ -1,0 +1,43 @@
+every OTHER test file that imports tools/inspect/firsttimer.ts (the bot), whole, four files at a time, clean worktree of cb9795b77, started Sun Dec  6 21:59:28 EST 2026
+FILE src/game/requiredMove.test.ts EXIT 0 # tests 1 # pass 1 # fail 0 
+FILE src/game/judgeFliesEngine.test.ts EXIT 0 # tests 4 # pass 4 # fail 0 
+FILE src/game/w6Stages.test.ts EXIT 0 # tests 17 # pass 17 # fail 0 
+FILE src/game/gen2/teachSpoken.test.ts EXIT 0 # tests 3 # pass 3 # fail 0 
+FILE src/game/eagleGlance.test.ts EXIT 0 # tests 9 # pass 9 # fail 0 
+FILE src/game/gen2/worlds/w1Arc19.test.ts EXIT 0 # tests 10 # pass 9 # fail 0 
+FILE src/game/gen2/worlds/w1ForwardEnd.test.ts EXIT 0 # tests 4 # pass 4 # fail 0 
+FILE src/game/firstTimerBot.test.ts EXIT 0 # tests 12 # pass 12 # fail 0 
+FILE src/game/gen2/pacerLay.test.ts EXIT 0 # tests 23 # pass 23 # fail 0 
+FILE src/game/gen2/lureBots.test.ts EXIT 0 # tests 7 # pass 7 # fail 0 
+FILE src/game/gen2/sporeBots.test.ts EXIT 0 # tests 7 # pass 7 # fail 0 
+FILE src/game/gen2/moonBots.test.ts EXIT 0 # tests 1 # pass 1 # fail 0 
+FILE src/game/feelPairRoom.test.ts EXIT 0 # tests 12 # pass 12 # fail 0 
+FILE src/game/gen2/legsHome.test.ts EXIT 0 # tests 7 # pass 7 # fail 0 
+FILE src/game/gen2/rootBots.test.ts EXIT 0 # tests 3 # pass 3 # fail 0 
+FILE tools/inspect/rowWheels.test.ts EXIT 0 # tests 5 # pass 5 # fail 0 
+FILE tools/inspect/lineBot.test.ts EXIT 0 # tests 14 # pass 14 # fail 0 
+FILE tools/inspect/clockRide.test.ts EXIT 0 # tests 2 # pass 2 # fail 0 
+FILE tools/inspect/firsttimer.test.ts EXIT 0 # tests 18 # pass 18 # fail 0 
+FILE src/game/tipBand.test.ts EXIT 0 # tests 6 # pass 6 # fail 0 
+FILE tools/inspect/boaBots.test.ts EXIT 0 # tests 5 # pass 5 # fail 0 
+FILE tools/inspect/pitClimb.test.ts EXIT 0 # tests 16 # pass 16 # fail 0 
+FILE tools/inspect/riverRide.test.ts EXIT 0 # tests 28 # pass 28 # fail 0 
+FILE tools/inspect/snapperBonk.test.ts EXIT 0 # tests 12 # pass 12 # fail 0 
+FILE tools/inspect/padRide.test.ts EXIT 0 # tests 27 # pass 27 # fail 0 
+FILE tools/inspect/wheelBoard.test.ts EXIT 0 # tests 4 # pass 4 # fail 0 
+FILE tools/inspect/travelBots.test.ts EXIT 0 # tests 4 # pass 4 # fail 0 
+FILE tools/inspect/castBots.test.ts EXIT 0 # tests 28 # pass 28 # fail 0 
+FILE tools/inspect/lianaRide.test.ts EXIT 0 # tests 6 # pass 6 # fail 0 
+FILE tools/inspect/hopJudged.test.ts EXIT 0 # tests 34 # pass 34 # fail 0 
+FILE tools/inspect/snapperTaught.test.ts EXIT 0 # tests 13 # pass 13 # fail 0 
+FILE tools/inspect/wheelStepOff.test.ts EXIT 0 # tests 2 # pass 2 # fail 0 
+FILE tools/inspect/snapRide.test.ts EXIT 0 # tests 12 # pass 12 # fail 0 
+FILE tools/inspect/pacerRespawn.test.ts EXIT 0 # tests 2 # pass 2 # fail 0 
+FILE tools/inspect/wheelRide.test.ts EXIT 0 # tests 2 # pass 2 # fail 0 
+FILE tools/inspect/chaseBots.test.ts EXIT 0 # tests 21 # pass 20 # fail 0 
+FILE tools/inspect/cageBot.test.ts EXIT 0 # tests 4 # pass 4 # fail 0 
+FILE tools/difficulty/darkChannel.test.ts EXIT 0 # tests 11 # pass 11 # fail 0 
+FILE tools/difficulty/coveragecheck.test.ts EXIT 0 # tests 8 # pass 8 # fail 0 
+FILE tools/inspect/tierBots.test.ts EXIT 0 # tests 9 # pass 9 # fail 0 
+STOPPED BY PID at Sun Dec  6 22:17:15 EST 2026 (the hard stop): 40 of 41 files run, 40 EXIT 0, 0 failed; NOT FINISHED: src/game/gen2/darkBots.test.ts (still running when stopped; no result)
+sum over the 40 files: tests 413 pass 411 fail 0

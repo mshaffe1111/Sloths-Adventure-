@@ -1,0 +1,39 @@
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-1-circle-upright.jpg {"x":1286,"y":590,"giants":"wait@3200 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-2-ledge-watch-upright.jpg {"x":2285,"y":590,"giants":"walk@3284 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-3-first-follow-upright.jpg {"x":2522,"y":770,"giants":"walk@3452 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-4-frog-line-upright.jpg {"x":4441,"y":770,"giants":"stop@5300 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-5-read-alone-upright.jpg {"x":5364,"y":770,"giants":"stop@6224 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-6-breather-upright.jpg {"x":5960,"y":770,"giants":"asleep@6896 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-7-look-back-upright.jpg {"x":6963,"y":770,"giants":"asleep@6896 stop@7820 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-7b-asleep-again-upright.jpg {"x":9116,"y":770,"giants":"asleep@6896 asleep@9416 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-8-under-be8-under-belly TIMED OUT {"x":8562.89500000095,"reached":false}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-8-under-belly-upright.jpg {"x":8563,"y":770,"giants":"asleep@6896 stop@9416 wait@13200 wait@16900","wall":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/claude-0/s/327695890237/scratchpad/follow33.mjs:102:29 {
+  log: []
+}
+
+Node.js v22.23.5
+CT-33G/stills/3-3-easy-9c-wall-broken-upright.jpg {"x":16601,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9d-reveal-upright.jpg {"x":17636,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9e-family-upright.jpg {"x":17788,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-10-out-eyes-upright.jpg {"x":18468,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-1-circle-sideways.jpg {"x":1266,"y":590,"giants":"wait@3200 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-2-ledge-watch-sideways.jpg {"x":2279,"y":590,"giants":"walk@3284 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-3-first-follow-sideways.jpg {"x":2523,"y":770,"giants":"walk@3452 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-4-frog-line-sideways.jpg {"x":4442,"y":770,"giants":"stop@5300 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-5-read-alone-sideways.jpg {"x":5366,"y":770,"giants":"stop@6224 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-6-breather-sideways.jpg {"x":5961,"y":770,"giants":"asleep@6896 wait@6896 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-7-look-back-sideways.jpg {"x":6964,"y":770,"giants":"asleep@6896 stop@7820 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-7b-asleep-again-sideways.jpg {"x":9104,"y":770,"giants":"asleep@6896 asleep@9416 wait@13200 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-8-under-belly-sideways.jpg {"x":12649,"y":770,"giants":"asleep@6896 asleep@9416 stop@11940 wait@16900","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9a-hold-sideways.jpg {"x":16209,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 stand@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9b-sniff-sideways.jpg {"x":16209,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 sniff@17068","wall":null}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9c-wall-broken-sideways.jpg {"x":16600,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 off@17404","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9d-reveal-sideways.jpg {"x":17639,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-9e-family-sideways.jpg {"x":17789,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}
+shot reference/qa-reports/DIRECT-33G/stills/3-3-easy-10-out-eyes-sideways.jpg {"x":18469,"y":770,"giants":"asleep@6896 asleep@9416 rest@11940 gone@17908","wall":true}

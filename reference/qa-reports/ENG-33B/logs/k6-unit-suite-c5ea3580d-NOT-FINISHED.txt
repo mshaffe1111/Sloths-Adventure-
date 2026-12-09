@@ -1,0 +1,3 @@
+the whole unit suite (the CLAUDE.md globs) on c5ea3580d in a clean worktree, started Sat Dec  5 12:56:34 EST 2026, beside the lock runs, the drawchecks and (from 2:20 PM) the 3-1 draw job on this 4-core box. STOPPED by the harness at its two-hour limit, 2:56 PM ET, NOT FINISHED. What it had printed (node prints files in order; the last line reached the log at 1:08 PM):
+ok lines: 1074; not ok lines: 0; no '# tests' summary line
+last test printed: ok 1074 - the control: with no tap he stands still when the fight starts

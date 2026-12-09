@@ -1,0 +1,8 @@
+every test file that imports a file ENG-33J changed (gait.ts, gaitDraw.ts, pieces/gaitPiece.ts, direct/lay.ts, direct/gaitHarness.ts, tools/inspect/firsttimer.ts), the giant's own nine and gaitBots apart (their own logs), WHOLE, clean worktree of 7b17ca384, 2 files at a time; started Sun Dec  6 20:19:55 EST 2026
+src/game/directLevel32.test.ts src/game/eagleGlance.test.ts src/game/eyes.test.ts src/game/feelPairRoom.test.ts src/game/firstTimerBot.test.ts src/game/frogLine.test.ts src/game/judgeFliesEngine.test.ts src/game/requiredMove.test.ts src/game/thread.test.ts src/game/tipBand.test.ts src/game/w6Stages.test.ts src/game/stageQuality.test.ts src/game/rollGuard.test.ts src/game/gen2/darkBots.test.ts src/game/gen2/legsHome.test.ts src/game/gen2/lureBots.test.ts src/game/gen2/moonBots.test.ts src/game/gen2/pacerLay.test.ts src/game/gen2/rootBots.test.ts src/game/gen2/sporeBots.test.ts src/game/gen2/teachSpoken.test.ts tools/inspect/boaBots.test.ts tools/inspect/cageBot.test.ts tools/inspect/castBots.test.ts tools/inspect/chaseBots.test.ts tools/inspect/clockRide.test.ts tools/inspect/firsttimer.test.ts tools/inspect/hopJudged.test.ts tools/inspect/lianaRide.test.ts tools/inspect/lineBot.test.ts tools/inspect/pacerRespawn.test.ts tools/inspect/padRide.test.ts tools/inspect/pitClimb.test.ts tools/inspect/riverRide.test.ts tools/inspect/rowWheels.test.ts tools/inspect/snapRide.test.ts tools/inspect/snapperBonk.test.ts tools/inspect/snapperTaught.test.ts tools/inspect/tierBots.test.ts tools/inspect/travelBots.test.ts tools/inspect/wheelBoard.test.ts tools/inspect/wheelRide.test.ts tools/inspect/wheelStepOff.test.ts
+# tests 541
+# pass 540
+# fail 0
+# cancelled 0
+# skipped 0
+EXIT 0 Sun Dec  6 21:03:26 EST 2026

@@ -1,0 +1,17 @@
+import '../../src/game/headlessDom.ts';
+import { rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { firstTimer, FT_CHILD } from './firsttimer.ts';
+const seed = Number(process.argv[2] ?? 7), portrait = process.argv[3] === 'up', back = Number(process.argv[4] ?? 60);
+let piece: GaitPiece | undefined;
+const buf: string[] = []; let trodWas = 0, after = 0, shown = 0;
+firstTimer('3-3', seed, FT_CHILD, { cap: 900, portrait, onFrame(sim: RealPlay) {
+  piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+  const r = piece!.runs[2], p = sim.p as any, e = sim.e as any;
+  if (r.s.phase === 'wait' || r.s.phase === 'gone') return;
+  const L = piece!.landing(r);
+  buf.push(`t ${e.gameTime.toFixed(2)} x ${p.x.toFixed(0)} vx ${p.vx.toFixed(0)} g${p.grounded ? 1 : 0} ph ${r.s.phase} st ${r.s.t.toFixed(2)} foot ${r.s.foot % 4} moved ${r.s.moved.toFixed(0)} feet ${r.feet.map((f) => f.toFixed(0)).join('/')} rear ${rearmost(r).toFixed(0)} lead ${r.lead.toFixed(0)} land ${L ? `${L.x.toFixed(0)} in ${L.left.toFixed(2)}${L.left <= r.set.shadow ? ' SH' : ''}` : '-'} unseen ${r.link.unseen ? 1 : 0}`);
+  if (buf.length > back) buf.shift();
+  if (r.trod !== trodWas) { trodWas = r.trod; if (shown++ < 2) { console.log(`--- TROD ${r.trod} (def x ${r.def.x} dir ${r.def.dir} stride ${r.def.stride} far ${r.def.far} from ${r.def.from} to ${r.def.to} tall ${r.tall} stepS ${r.set.stepS} shadow ${r.set.shadow} intoDark ${r.def.intoDark} fromDark ${r.def.fromDark} after ${r.def.after})`); console.log(buf.join('\n')); after = 20; buf.length = 0; } }
+  else if (after > 0 && --after === 0) { console.log('... after'); console.log(buf.join('\n')); }
+} });

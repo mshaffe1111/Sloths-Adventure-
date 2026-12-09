@@ -14,6 +14,8 @@ import { validateStage } from '../../src/game/levelCheck.ts';
 import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
+import { gaitFloor } from '../../src/game/gaitTime.ts';
+import { along, stretchLen, type GaitDef } from '../../src/game/gait.ts';
 import { STAGE_SECONDS, EXPERT_SECONDS, G as GROUND } from '../../src/game/protoStage.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
 import type { Stage } from './stages.ts';
@@ -168,7 +170,14 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   const samples = sampleRoute(route);
   const br = findBeats(st, route, samples);
   const beats = br.beats.reduce((s, b) => s + b.count, 0);
-  return { route, samples, br, time: br.total, perMin: (beats / Math.max(1, br.total)) * 60 };
+  // (behind a walking giant the quick player is no quicker than its script, gaitTime.ts: over each giant's stretch, the longer of the
+  //  route's own time there, from the route's first step onto the stretch to its first step past it, and the giant's)
+  const own = (g: GaitDef) => {
+    const a = samples.find((p) => along(g, p.x) >= 0), b = samples.find((p) => along(g, p.x) >= stretchLen(g));
+    return a && b ? Math.max(0, b.base - a.base) : 0;
+  };
+  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own);
+  return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
 export function pickRoute(type: string, st: Stage) {

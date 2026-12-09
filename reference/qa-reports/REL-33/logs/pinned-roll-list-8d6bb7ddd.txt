@@ -1,0 +1,25 @@
+release.md step 6 grep on 8d6bb7ddd: grep -rlE "setPick11|roll11Seed|provenSeedFor|firstTimer\(|castRun\(|RealPlay" src tools --include=*.test.ts
+files: 216 (src 194, tools 22)
+  CI (rolled unit): tools/difficulty/lianaChannel.test.ts
+  CI (rolled unit): tools/difficulty/score.test.ts
+  CI (rolled unit): tools/difficulty/wheelChannel.test.ts
+  CI (rolled unit): tools/engine/library13.test.ts
+  CI (rolled unit): tools/engine/seedlist.test.ts
+  CI (rolled unit): tools/engine/storyTipScan.test.ts
+  CI (rolled unit): tools/engine/teachFirstScan.test.ts
+  CI (rolled unit): tools/inspect/clockRide.test.ts
+  CI (rolled unit): tools/inspect/firsttimer.test.ts
+  CI (rolled unit): tools/inspect/gaitBots.test.ts
+  CI (rolled unit): tools/inspect/hopJudged.test.ts
+  CI (rolled unit): tools/inspect/lianaRide.test.ts
+  CI (rolled unit): tools/inspect/padRide.test.ts
+  CI (rolled unit): tools/inspect/posted.test.ts
+  CI (rolled unit): tools/inspect/riverRide.test.ts
+  CI (rolled unit): tools/inspect/routeHumps.test.ts
+  CI (rolled unit): tools/inspect/sweeper.test.ts
+  CI (rolled unit): tools/inspect/travelBots.test.ts
+  CI (rolled unit): tools/inspect/wheelBoard.test.ts
+  CI (rolled unit): tools/inspect/wheelStepOff.test.ts
+  NOT RUN BY CI: tools/validate/validate.test.ts  (ciTests.known.json: ['outside CI before the t-int-engine merge (debt: bring it in '])
+  NOT RUN BY CI: tools/validate/world1.test.ts  (ciTests.known.json: ['outside CI before the t-int-engine merge (debt: bring it in '])
+src files: 194; CI's suite glob in plain bash (no globstar) on 8d6bb7ddd lists 758 files; pinned src files outside it (comm -23): 0

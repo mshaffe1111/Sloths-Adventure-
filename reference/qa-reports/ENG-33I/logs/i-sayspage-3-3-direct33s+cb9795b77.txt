@@ -1,0 +1,72 @@
+tools/engine/sayspage.mjs on 3-3 as t-direct-33s 149f6358 lays it, with the merged engine head cb9795b77 merged in locally (not pushed); both settings, default help and Skip tips; started Sun Dec  6 21:50:33 EST 2026
+
+3-3 normal its default (Tips): he walked to the end (a closing nose to nose: he stood on the mark; its body came 35.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.6  x 14700  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      1.2  x 14700  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+      7.1  x 14700  "Dot+1It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     31.5  x 14700  (no card)
+     39.2  x 14700  "Dot pats her pouch again. She does that whenever it gets darker."
+       62  x 15178  (no card)
+     66.1  x 15787  "DotPokey... it's a sloth. A really, really big sloth."
+     66.7  x 15907  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+       73  x 17174  (no card)
+     73.4  x 17241  "Pokey+1Standing still runs in the family."
+     74.5  x 17461  "Pokey+2Standing still runs in the family."
+     74.9  x 17541  "Pokey+1Standing still runs in the family."
+     83.5  x 17660  "PokeyStanding still runs in the family."
+     87.2  x 17660  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 66 s (x 15770): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 66.1 s (0.1 s after)
+    Pokey at 66.5 s (x 15870): "Standing still runs in the family." -> ON THE CARD at 73.4 s (6.9 s after)
+
+3-3 normal Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 35.3 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.6  x 14700  "Dot pats her pouch again. She does that whenever it gets darker."
+     24.4  x 14700  (no card)
+     66.1  x 15781  "DotPokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+     66.7  x 15901  "Dot+1Pokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+       77  x 17660  (no card)
+     77.3  x 17660  "PokeyStanding still runs in the family."
+     91.2  x 17660  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 66 s (x 15770): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 66.1 s (0.1 s after)
+    Pokey at 66.5 s (x 15870): "Standing still runs in the family." -> ON THE CARD at 77.3 s (10.8 s after)
+
+3-3 easy its default (Help): he walked to the end (a closing nose to nose: he stood on the mark; its body came 39.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.4  x 14700  "DotIt's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+        2  x 14700  "Dot+2It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+        8  x 14700  "Dot+1It's packed solid. We'd need something really, really heavy.Tap here when you've read it. I'll wait!"
+     32.3  x 14700  (no card)
+       40  x 14700  "Dot pats her pouch again. She does that whenever it gets darker."
+     62.9  x 14800  (no card)
+     70.9  x 15767  "DotA flag! Fall, and you start again here.Skip tips"
+     71.5  x 15887  "Dot+2A flag! Fall, and you start again here.Skip tips"
+     77.3  x 17054  (no card)
+     77.7  x 17121  "DotPokey... it's a sloth. A really, really big sloth."
+     78.3  x 17241  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+     79.3  x 17447  "Dot+2Pokey... it's a sloth. A really, really big sloth."
+     84.6  x 17660  (no card)
+     84.9  x 17660  "Pokey+1Standing still runs in the family."
+     88.3  x 17660  "PokeyStanding still runs in the family."
+     98.8  x 17660  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 70.9 s (x 15770): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 77.7 s (6.8 s after)
+    Pokey at 71.4 s (x 15870): "Standing still runs in the family." -> ON THE CARD at 84.9 s (13.5 s after)
+
+3-3 easy Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 39.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.8  x 14700  "Dot pats her pouch again. She does that whenever it gets darker."
+     23.6  x 14700  (no card)
+       71  x 15781  "DotPokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+     71.6  x 15901  "Dot+1Pokey... it's a sloth. A really, really big sloth.Tap here when you've read it. I'll wait!"
+     81.9  x 17660  (no card)
+     82.2  x 17660  "PokeyStanding still runs in the family."
+     96.1  x 17660  (no card)
+  THE ENGINE SAID 3 lines, 2 of them story lines the stage lays:
+    Dot at 70.9 s (x 15770): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 71 s (0.1 s after)
+    Pokey at 71.4 s (x 15870): "Standing still runs in the family." -> ON THE CARD at 82.2 s (10.8 s after)
+
+PASS: every story line the stage lays came up on the card
+EXIT 0 Sun Dec  6 21:58:19 EST 2026

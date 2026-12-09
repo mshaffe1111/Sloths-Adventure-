@@ -1,0 +1,20 @@
+REL-33B 5e: did drawcheck's 3-3 scenes reach the PAINTED giant's draw? (gates.md: a PASS covers only the draw paths its scenarios reach)
+raw results /tmp/drawcheck-mlkQfo/{land,port}.json, scenario 3-3, spots x 650, 3000, 5975, 13600
+land: 159 draw sites, 23 in gaitDraw.ts/giantArt.ts:
+   gaitDraw.ts:455 (drawPrint) n={'drawImage': 279, 'src:img': 279} | ctx.drawImage(pic, -w / 2, -h, w, h);
+   gaitDraw.ts:273 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:341 (drawGait) n={'drawImage': 8, 'src:img': 8} | if (p) { ctx.globalAlpha = base * (1 - lie) * F.w; ctx.drawImage(p, bx, by, B.w * k, B.h *
+   gaitDraw.ts:273 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:436 (drawWall) n={'drawImage': 24, 'src:img': 24} | for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.
+   gaitDraw.ts:437 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);
+   gaitDraw.ts:438 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, T, A.w, A.h - T, x0, -footH, W, footH);
+port: 139 draw sites, 23 in gaitDraw.ts/giantArt.ts:
+   gaitDraw.ts:455 (drawPrint) n={'drawImage': 59, 'src:img': 59} | ctx.drawImage(pic, -w / 2, -h, w, h);
+   gaitDraw.ts:273 (drawLeg) n={'drawImage': 18, 'src:img': 18} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:341 (drawGait) n={'drawImage': 9, 'src:img': 9} | if (p) { ctx.globalAlpha = base * (1 - lie) * F.w; ctx.drawImage(p, bx, by, B.w * k, B.h *
+   gaitDraw.ts:273 (drawLeg) n={'drawImage': 18, 'src:img': 18} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:436 (drawWall) n={'drawImage': 24, 'src:img': 24} | for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.
+   gaitDraw.ts:437 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);
+   gaitDraw.ts:438 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, T, A.w, A.h - T, x0, -footH, W, footH);
+gaitDraw.ts:273 = the painted LEG picture (drawLeg); :341 = the painted BODY frame. Both measured, both views.
+Not reached by a drawcheck spot: the ring (drawMark; drawn only while the closing stands over him and sniffs).

@@ -1,0 +1,10 @@
+buildcheck ALONE on ENG-33F (the tree of 32bbd5a74), Sun Dec  6 19:36:01 EST 2026
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+  normal: p50 66 ms, p95 137 ms, max 153 ms (30 builds, CPU x4)
+  easy: p50 44 ms, p95 80 ms, max 97 ms (30 builds, CPU x4)
+EXIT 0
+buildcheck ALONE on the BASE c758ecb8e, Sun Dec  6 19:36:13 EST 2026
+buildcheck (1-1, budget p95 <= 150 ms at CPU x4): FAIL
+  normal: p50 66 ms, p95 157 ms, max 183 ms (30 builds, CPU x4)  OVER 150 ms
+  easy: p50 42 ms, p95 83 ms, max 91 ms (30 builds, CPU x4)
+EXIT 0

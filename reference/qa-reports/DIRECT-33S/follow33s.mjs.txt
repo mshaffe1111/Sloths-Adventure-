@@ -1,0 +1,143 @@
+// Stills of 3-3 from the real game as a player follows it: the page runs the game; each frame he is moved on (a walk's pace) only while the
+// giant whose stretch he is on is walking, never closer than a body-length behind its hindmost foot (it walking away), still in its stops
+// and in the closing's stand. Shots fire as he reaches each beat's x and the giant is in the phase asked.
+//   node follow33.mjs <outDir> <normal|easy> <port> [upright|sideways|both]
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const root = '/home/user/Sloths-Adventure-';
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const [outDir, setting, portArg, which = 'both'] = process.argv.slice(2);
+const port = Number(portArg);
+fs.mkdirSync(outDir, { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+
+// name, x he must have reached, the run (giant index) and phase test (on its state s and its beat b), a cap in s after reaching x
+const SHOTS = [
+  { id: '1-circle', x: 500, after: 5.2 },
+  { id: '2-ledge-watch', x: 2275, run: 0, when: 's.phase === "walk" && s.feet >= 1 && s.t > 0.5', stopAt: 2275 },
+  { id: '3-first-follow', x: 2520, run: 0, when: 's.phase === "walk" && s.t > 0.4' },
+  { id: '4-frog-line', x: 4300, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
+  { id: '5-read-alone', x: 5300, run: 0, when: 's.phase === "stop" && s.t > 0.8' },
+  { id: '6-breather', x: 5780, run: 0, when: 's.phase === "asleep"', cap: 40, stopAt: 5960 },
+  { id: '7-look-back', x: 6100, run: 1, when: 's.phase === "stop" && b && b.kind === "look" && s.t > 1.0', cap: 90 },
+  { id: '7b-into-the-dark', x: 8550, run: 1, when: 's.phase === "home" && s.t > 0.6', cap: 60 },
+  { id: '7c-gone', x: 8550, run: 1, when: 's.phase === "gone"', cap: 60 },
+  { id: '8a-out-of-the-dark', x: 9720, run: 2, when: 's.phase === "walk" && s.moved > 80', cap: 60 },
+  { id: '8b-under-belly', x: 10100, run: 2, when: 's.phase === "stop" && s.t > 0.6', cap: 60 },
+  { id: '9a-at-the-mark', x: 12490, run: 3, when: 's.phase === "walk" && s.moved > -400', cap: 60, stopAt: 12490 },
+  { id: '9b-nose-to-nose', x: 12490, run: 3, when: 's.phase === "stand" && s.held > 2', cap: 60, stopAt: 12490 },
+  { id: '9c-sniff', x: 12490, run: 3, when: 's.phase === "sniff" && s.t > 0.8', cap: 40, stopAt: 12490 },
+  { id: '9d-over-him', x: 12490, run: 3, when: 's.phase === "off" && s.step >= 5', cap: 40, stopAt: 12490 },
+  { id: '9e-wall-broken', x: 12490, run: 3, when: 's.broke && s.t > 0.3', cap: 40, stopAt: 12490 },
+  // (he stands still 8 s after the wall breaks: the giant waits for him, ENG-33M)
+  { id: '9e2-it-waits-8s', x: 12490, run: 3, when: 's.broke', cap: 40, stopAt: 12490, hold: 8 },
+  { id: '9f-reveal-dot', x: 13495, after: 1.0, stopAt: 13495 },
+  { id: '9g-reveal-pokey', x: 13600, after: 10, stopAt: 13600 },
+  { id: '10-out-eyes', x: 14900, after: 1.0 },
+];
+const browser = await chromium.launch();
+const views = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((v) => which === 'both' || v.id === which);
+for (const o of views) {
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
+  for (let t = Date.now(); Date.now() - t < 300000; ) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(1000); }
+  await sleep(2500);
+  let ok = false;
+  for (let tries = 0; tries < 6 && !ok; tries++) {
+    await page.evaluate(() => window.__play('3-3', 1)).catch(() => {});
+    await sleep(5000);
+    ok = await page.evaluate(() => { const e = window.__engine?.(); return !!(e && e.currentStage?.config?.id === '3-3' && e.currentStage.direct); }).catch(() => false);
+  }
+  if (!ok) { console.log('NOT BUILT'); continue; }
+  await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
+  await sleep(1500);
+  if (!process.env.NO_SKIP) await page.evaluate(() => { const s = [...document.querySelectorAll("button")].find((b) => /Skip tips/.test(b.textContent)); s?.click(); });
+  await page.evaluate(() => {
+    const e = window.__engine();
+    window.__follow = { go: true, limit: Infinity };
+    const R = Object.getPrototypeOf(e).render;
+    e.render = function () {
+      const p = this.player, F = window.__follow;
+      const piece = (this.pieces ?? []).find((q) => q.kind === 'gait');
+      if (p && piece) {
+        if (this.lives < 5) this.lives = 9;
+        p.hp = p.maxHp;
+        const now = performance.now(), dt = Math.min(0.05, ((now - (F.last ?? now)) / 1000)); F.last = now;
+        let go = F.go && p.x < F.limit;
+        for (const r of piece.runs) {
+          const d = r.def, a = (p.x - d.from) * (d.to >= d.from ? 1 : -1), len = Math.abs(d.to - d.from);
+          const ph = r.s.phase;
+          if (a < -5 || ph === 'rest' || ph === 'gone') continue;
+          if (a >= len && !d.closing && !(ph === 'home' && d.intoDark)) continue;
+          if (ph === 'wait') continue;
+          const lead = d.x + d.dir * r.s.moved;
+          if (!(ph === 'walk' || ph === 'off' || ph === 'home')) go = false;
+          // (a body walking on into the dark his way: he stands and lets it go, as the bots do (PIECES.md 1e); following it keeps it in
+          //  view and it never goes: reported to the lead 9:27 PM)
+          if (ph === 'home' && d.intoDark && d.dir === 1) go = false;
+          // (nose to nose: he waits at the mark until its stamp has broken the wall)
+          if (d.closing?.nose && !r.s.broke && p.x >= d.x + d.dir * (d.far + d.stride) - 2) go = false;
+          // (behind one walking away: never nearer than its body and a little)
+          // (only a body AHEAD of him: a nose closing comes from behind him and he walks on to the mark)
+          if (d.dir === 1 && lead > p.x && p.x > lead - 9 * d.stride - 20) go = false;
+          if (d.closing && !r.s.broke && p.x > d.closing.wall ? false : false) go = false;
+        }
+        // (the wall: until it is broken he stops short of it)
+        const wall = (this.platforms ?? []).find((q) => q.style === 'moss_stone' && !q.broken && q.x > p.x && q.x - p.x < 90);
+        if (wall) go = false;
+        F.why = { go, x: Math.round(p.x), limit: F.limit, wall: !!wall, runs: piece.runs.map((r) => r.s.phase) };
+        if (go) p.x += 150 * dt;
+        const under = this.platforms.filter((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && q.style !== 'moss_stone').sort((a, c) => a.y - c.y)[0];
+        if (under) p.y = under.y;
+        p.vx = 0; p.vy = 0; p.grounded = true; p.hanging = false; p.climbing = false; p.facing = 1;
+      }
+      R.call(this);
+    };
+  });
+  const START_X = Number(process.env.START_X || 0);
+  if (START_X) await page.evaluate((x) => { const p = window.__engine().player; p.x = x; }, START_X);
+  const END_X = Number(process.env.END_X || 1e9);
+  for (const S0 of SHOTS.filter((q) => q.x >= START_X && q.x < END_X)) {
+    const S = { ...S0 };
+    const t0 = Date.now();
+    for (;;) {
+      const st = await page.evaluate((S) => {
+        const e = window.__engine(), p = e.player, piece = (e.pieces ?? []).find((q) => q.kind === 'gait');
+        if (S.stopAt !== undefined && p.x >= S.stopAt) window.__follow.limit = S.stopAt; else if (S.stopAt === undefined) window.__follow.limit = Infinity;
+        if (p.x < S.x) return { x: p.x, reached: false };
+        if (S.run === undefined) return { x: p.x, reached: true, ok: true };
+        const r = piece.runs[S.run], s = r.s, set = r.set, b = set.beats.length ? set.beats[s.beat % set.beats.length] : undefined;
+        // eslint-disable-next-line no-new-func
+        return { x: p.x, reached: true, ok: !!new Function('s', 'b', `return ${S.when}`)(s, b), phase: s.phase };
+      }, S);
+      if (process.env.PROBE) { const tx = await page.evaluate(() => { const t = document.body.innerText; const e = window.__engine(); return { x: Math.round(e.player.x), sloth: t.includes('really big sloth'), fam: t.includes('runs in the family'), wall: t.includes('packed solid'), q: (e.guideQueue?.length ?? e.dotQueue?.length ?? null) }; }); if (tx.sloth || tx.fam || tx.x > 18200 && tx.x % 7 === 0) console.log('PROBE', JSON.stringify(tx)); }
+      if (st.reached && !S.reachedAt) S.reachedAt = Date.now();
+      if (st.reached && S.run === undefined && Date.now() - S.reachedAt > (S.after ?? 0) * 1000) break;
+      if (st.ok && S.run !== undefined) break;
+      if (process.env.WHY && Math.random() < 0.02) console.log('WHY', JSON.stringify(await page.evaluate(() => window.__follow.why)));
+      if (Date.now() - t0 > 400000 || (S.reachedAt && Date.now() - S.reachedAt > (S.cap ?? 30) * 1000)) { console.log(S.id, 'TIMED OUT', JSON.stringify(st)); break; }
+      await sleep(60);
+    }
+    if (S.hold) await sleep(S.hold * 1000);
+    if (!process.env.KEEP_LINES) await page.evaluate(() => window.__engine().clearGuide?.());
+    const at = await page.evaluate(() => { const e = window.__engine(), piece = e.pieces.find((q) => q.kind === 'gait'); return { x: Math.round(e.player.x), y: Math.round(e.player.y), giants: piece.runs.map((r) => `${r.s.phase}@${Math.round(r.def.x + r.def.dir * r.s.moved)}`).join(' '), wall: e.platforms.find((q) => q.style === 'moss_stone')?.broken ?? null }; });
+    const f = path.join(outDir, `3-3-${setting}-${S.id}-${o.id}.jpg`);
+    await page.screenshot({ path: f, type: 'jpeg', quality: 72 });
+    console.log('shot', f, JSON.stringify(at));
+    if (S.stopAt !== undefined) await page.evaluate(() => { window.__follow.limit = Infinity; });
+  }
+  await ctx.close();
+}
+await browser.close();
+vite.kill();
+process.exit(0);

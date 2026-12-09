@@ -1,0 +1,9 @@
+tools/inspect/gaitBots.test.ts on 53551017b, Sun Dec  6 18:41:03 EST 2026
+ok 1 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+ok 2 - the listening skill removed (the plant): every bot is stamped back
+ok 3 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots
+ok 4 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+ok 5 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+# tests 5
+# pass 5
+# fail 0

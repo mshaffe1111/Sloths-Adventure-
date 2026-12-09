@@ -1,0 +1,1 @@
+REL-33B: validate.test + world1.test on e7924ecf8: tests 50, pass 38, fail 12 (EXIT 1). The 12 failing test names, sorted, vs main 2c2a49d65's (REL-33/logs/validate-main-2c2a49d65.txt): IDENTICAL (diff empty). Not in CI (ciTests.known.json debt), as on freeze 4.

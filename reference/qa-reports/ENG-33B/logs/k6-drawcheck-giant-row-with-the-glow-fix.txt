@@ -1,0 +1,16 @@
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[port 18:04:42] 3-3 port 55s 4 spots, 32 counted frames, 107 sites 
+[land 18:04:52] 3-3 land 58s 4 spots, 32 counted frames, 139 sites 
+
+✓ 3-3 port
+✓ 3-3 land
+  note shrunkOver2_5x 10.00 at spot 3 (x 6750) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 3.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.50/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (91 s; raw results in /tmp/drawcheck-6cCcAg)
+EXIT 0

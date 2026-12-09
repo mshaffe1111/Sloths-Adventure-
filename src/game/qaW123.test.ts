@@ -6,7 +6,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildW2Stage, ISLAND_TOP } from './w2Stages.ts';
 import { w2Picks } from './w2Sections.ts';
-import { RealPlay } from './realPlay.ts';
+import { RealPlay, levelConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import { TOWER } from './gen2/tower.ts';
 import { setDifficulty } from './difficulty.ts';
 import { pickLesson } from './lessons.ts';
@@ -216,10 +217,16 @@ test("the painted plank's slanted ends sit on the collider's ends: no 20-90 px o
 // went 1, 2, 3 of 7 as three prowlers went down, the score 600, 1,200, 1,850). Both ways a thumb beats a prowler (a tap, which beside
 // an animal throws the kick, and a flick) count on Easy, every prowler of the roll.
 test('3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)', () => {
+  // (the OLD rolled 3-3, a purge: 3-3 is now the direct level direct/level33.ts with its plan row 'stealth' (DIRECT-33G). So the old build is
+  //  played here out of the registry, with its old objective given explicitly (purge, 16, the plan row's count before the change), as
+  //  DIRECT-32 did for 3-2's old builds. It goes when the rolled 3-3 is deleted)
+  const kept = DIRECT_LEVELS['3-3'];
+  delete DIRECT_LEVELS['3-3'];
+  try {
   setDifficulty('easy');
   for (const s of [1, 2, 3]) {
     for (const move of ['tap', 'flick'] as const) {
-      const r = new RealPlay('3-3', s);
+      const r = new RealPlay('3-3', s, { ...levelConfig('3-3'), objectiveType: 'purge', targetCount: 16 });
       r.e.damagePlayer = () => {};
       const foes = r.e.enemies.filter((e: { type: string }) => e.type === 'ocelot' || e.type === 'jaguar');
       assert.ok(foes.length >= r.stage.config.targetCount, `roll ${s}: ${foes.length} prowlers for a goal of ${r.stage.config.targetCount}`);
@@ -235,5 +242,5 @@ test('3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal 
       assert.equal(r.p.enemiesDefeated, foes.length, `roll ${s}: ${move}s: the count`);
     }
   }
-  setDifficulty('normal');
+  } finally { setDifficulty('normal'); DIRECT_LEVELS['3-3'] = kept; }
 });

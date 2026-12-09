@@ -1,0 +1,17 @@
+draw check: 3-3 at q0, upright and sideways, 4 spots each
+[port 12:41:17] 3-3 port 87s 4 spots, 32 counted frames, 147 sites 
+[land 12:41:22] 3-3 land 91s 4 spots, 32 counted frames, 167 sites 
+
+✓ 3-3 port
+✓ 3-3 land
+  note shrunkOver2_5x 9.00 at spot 1 (x 3000) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/protoArt.ts:979 (drawBranchArt) 0.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.25/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/findArt.ts:110 (drawSnail) 0.25/frame  | ctx.drawImage(snailImg, f * fw, 0, fw, fh, -w / 2, GROUND - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (127 s; raw results in /tmp/drawcheck-zI2MSR)
+EXIT 0

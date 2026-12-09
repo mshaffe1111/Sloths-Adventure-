@@ -1,0 +1,3 @@
+child up: in view 40/40 (never said 0); gap rear-him min 94 median 265 max 270; its rear inside the view's far edge by min 311 median 330 px
+child side: in view 40/40 (never said 0); gap rear-him min 93 median 264 max 270; its rear inside the view's far edge by min 795 median 814 px
+EXIT 0

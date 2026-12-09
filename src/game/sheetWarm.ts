@@ -20,6 +20,8 @@ import { warmTrapArt } from './castArt.ts';
 import { W1_TRAPS_URL } from './w1TrapsData.ts';
 import { PROTO2_URL, warmProto2 } from './protoArt.ts';
 import { warmSprites } from './spriteSheets.ts';
+import { giantArtReady } from './giantArt.ts';
+import { GIANT_URLS } from './giantArtData.ts';
 
 /** a creature's clip sheet name: a snake draws the golden snake's clips, a royal turtle the guard's */
 export function animOf(type: string, royal?: boolean): string {
@@ -31,6 +33,8 @@ export function animOf(type: string, royal?: boolean): string {
 /** the parts of a stage that say what it draws */
 export interface StageDraws {
   enemies: ReadonlyArray<{ type: string; royal?: boolean }>;
+  /** walking giants (gait.ts): the painted giant, its prints, its ring and the wall it breaks (giantArt.ts) */
+  gaits?: readonly unknown[];
   vines?: ReadonlyArray<{ vineType?: string; rope?: boolean }>;
   /** shimmy ropes (Pokey's rope sheet and the painted rope; a vine's trees and vine are on World 1's trap sheet: Rope.look) */
   ropes?: ReadonlyArray<{ look?: string }>;
@@ -94,6 +98,11 @@ export function warmStageSheets(st: StageDraws): string[] {
     warmHeroRope();
     warmRopeKit();
     urls.push(HERO_ROPE_URL, ROPE_KIT_URL);
+  }
+  // (a walking giant: its painted body, legs, prints, ring and wall, whatever stage or toy row lays one)
+  if (st.gaits?.length) {
+    giantArtReady();
+    urls.push(...GIANT_URLS);
   }
   // (a rope drawn as a vine between living trees: World 1's trap sheet holds both)
   if (x.vineRope) {

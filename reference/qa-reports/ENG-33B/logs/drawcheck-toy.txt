@@ -1,0 +1,32 @@
+[land 17:03:01] 3-3 land 43s 4 spots, 32 counted frames, 104 sites 
+[port 17:03:02] 3-3 port 44s 4 spots, 34 counted frames, 104 sites 
+
+✓ 3-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.38 (limit 7.5)
+    drawImageCalls 59.89 (limit 400)
+    fillStrokeCalls 562.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 3-3 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.28 (limit 7.5)
+    drawImageCalls 81.50 (limit 400)
+    fillStrokeCalls 808.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 6.75 (limit 32)
+  note shrunkOver2_5x 6.75 at spot 1 (x 2700) (reported; fails over 32)
+      src/game/envPlants.ts:70 (glowDot) 3.25/frame  | ctx.drawImage(pic, x - rad, y - rad, rad * 2, rad * 2);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/scenery.ts:2633 (renderWeather) 0.28/frame  | ctx.drawImage(pic, x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (63 s; raw results in /tmp/drawcheck-JGZuyc)
+EXIT 0
+giant in the counted frames: 3-3 port spots 750,2700,4300,5450 | gait call sites 27 calls 699 over 34 frames = 20.6 a frame
+giant in the counted frames: 3-3 land spots 750,2700,4300,5450 | gait call sites 27 calls 1152 over 32 frames = 36.0 a frame

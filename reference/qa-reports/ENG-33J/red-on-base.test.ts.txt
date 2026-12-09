@@ -1,0 +1,44 @@
+// ENG-33J, RED ON THE BASE: the two faults DIRECT-33G found, on a toy row, with nothing but the base's own names (GaitPiece, has), so
+// the file runs on 32bbd5a74 as it runs on the head. Copy to src/game/_red.test.ts and run `npx tsx --test src/game/_red.test.ts`.
+//   1. a WAITING body is drawn from the level's start (the row says fromDark; the base does not know the word);
+//   2. a body past its stretch's end stays drawn for good (the row says intoDark).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { GaitPiece, has } from './pieces/gaitPiece.ts';
+import type { GaitDef, GaitSet } from './gait.ts';
+import type { PieceHost } from './stagePiece.types.ts';
+
+const DT = 1 / 30;
+const SET: GaitSet = { stepS: 0.8, announce: 0.5, grace: 0.5, tell: 0.5, shut: 0.2, shadow: 0.6, spare: 0, after: 1, beats: [{ steps: 5, stop: 2 }] };
+const BASE = { id: 1, beat: 'giant', x: 2000, y: 500, dir: -1, stride: 50, far: 1500, tall: 300, from: 1000, to: 3000, normal: SET, easy: SET } as GaitDef;
+/** a canvas that counts the paths painted on it */
+function canvas() {
+  const c = { paints: 0, lineWidth: 1, lineCap: '', lineJoin: '', fillStyle: '', strokeStyle: '', save() {}, restore() {}, beginPath() {}, moveTo() {}, lineTo() {}, quadraticCurveTo() {}, bezierCurveTo() {}, ellipse() {}, arc() {}, fill() { c.paints++; }, stroke() { c.paints++; } };
+  return c;
+}
+function rig(def: GaitDef, heroX: number, viewX: number) {
+  const player = { x: heroX, y: def.y, vx: 0, vy: 0, grounded: true, height: 48 };
+  const host = { t: 0, easy: false, player, platforms: [], view: { x: viewX, y: 0, w: 1200, h: 450, zoom: 1 }, frame() {}, setBack() {}, respawnAt() {}, shake() {} } as unknown as PieceHost & { t: number };
+  const piece = new GaitPiece([def], false, {}), c = canvas();
+  const frame = () => { piece.step(DT, host); (host as { t: number }).t += DT; c.paints = 0; piece.draw(c as unknown as CanvasRenderingContext2D, 'world', host); piece.draw(c as unknown as CanvasRenderingContext2D, 'front', host); return c.paints; };
+  return { piece, player, host, frame };
+}
+
+test('a WAITING body is not drawn before he comes to its stretch (its place in the middle of the view)', () => {
+  const { piece, frame } = rig({ ...BASE, fromDark: true } as GaitDef, 600, 1400);
+  let paints = 0;
+  for (let f = 0; f < 90; f++) paints += frame();
+  assert.deepEqual([piece.runs[0].s.phase, has(piece.runs[0]), paints], ['wait', false, 0], 'phase, has a body, paths painted in 90 frames');
+});
+
+test('a body past its stretch\'s end walks off and is not drawn once it is out of the view', () => {
+  const { piece, player, host, frame } = rig({ ...BASE, dir: 1, x: 600, from: 300, to: 1200, far: 500, intoDark: true } as GaitDef, 400, 300);
+  for (let f = 0; f < 10; f++) frame();
+  player.x = 1300;
+  for (let f = 0; f < 30 * 60; f++) frame();
+  // (he walks back to where it stood when he left its stretch, the view on it: is a body painted there?)
+  player.x = 1100;
+  (host.view as { x: number }).x = 300;
+  const r = piece.runs[0], lead = r.def.x + r.def.dir * r.s.moved;
+  assert.deepEqual([r.s.phase, has(r), lead > 1500 + 264], ['gone', false, true], `phase, has a body, and its lead (${lead}) walked on out of the view 300..1500 with its head's reach`);
+});

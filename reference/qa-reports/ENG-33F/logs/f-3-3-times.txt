@@ -1,0 +1,23 @@
+3-3's model times, the REAL level (origin/t-direct-33g 5cf682a3d merged in SCRATCH worktrees, never pushed). Sun Dec  6 19:20:15 EST 2026
+== on the BASE c758ecb8e + 5cf682a3d
+fast total 83.1 walk 83.1 special 0.0 zone 0.0 fight 0.0 collect 0.0
+typical total 102.3 walk 102.3 special 0.0 zone 0.0 fight 0.0 collect 0.0
+slow total 120.9 walk 120.9 special 0.0 zone 0.0 fight 0.0 collect 0.0
+guardRoll layout 0: quick 68.5 floor 120 ok true 
+== on ENG-33F (d359d8538, the code of 32bbd5a74) + 5cf682a3d
+fast total 161.7 walk 161.7 special 0.0 zone 0.0 fight 0.0 collect 0.0
+typical total 173.1 walk 173.1 special 0.0 zone 0.0 fight 0.0 collect 0.0
+slow total 184.1 walk 184.1 special 0.0 zone 0.0 fight 0.0 collect 0.0
+gait 1 dir 1 from 2250 to 6600 far strides 51  its own time 63.0 easy 68.6 walk fast 19.1 typical 23.5
+gait 2 dir 1 from 9300 to 11400 far strides 26  its own time 37.2 easy 34.7 walk fast 9.2 typical 11.3
+gait 3 dir -1 from 13800 to 15700 far strides 15  its own time 0.0 easy 0.0 walk fast 8.3 typical 10.3
+gait 4 dir 1 from 16800 to 18100 far strides 2 closing its own time 12.4 easy 11.0 walk fast 5.7 typical 7.0
+guardRoll layout 0: quick 153.4 floor 120 ok true 
+== the bots, the real engine, on the same scratch merge (tools/inspect/firsttimer.ts, layout 1): whole run, and the time on each giant's stretch
+EXPERT normal end shrine time 182.3 on each giant's stretch: g1 68.1, g2 38.5, g3 19.0, g4 12.9 stamps 0/0/0/0 rescues 0 stuck 0
+ADULT normal end shrine time 164.8 on each giant's stretch: g1 68.1, g2 38.5, g3 11.6, g4 12.9 stamps 0/0/0/0 rescues 0 stuck 0
+MIDDLE normal end shrine time 186.9 on each giant's stretch: g1 68.1, g2 38.6, g3 21.0, g4 12.7 stamps 0/0/0/0 rescues 0 stuck 0
+MIDDLE easy end shrine time 176.2 on each giant's stretch: g1 73.4, g2 37.0, g3 13.4, g4 11.0 stamps 0/0/0/0 rescues 0 stuck 0
+KID easy end shrine time 167.3 on each giant's stretch: g1 73.3, g2 36.1, g3 12.7, g4 11.6 stamps 0/0/0/0 rescues 0 stuck 0
+CHILD normal end shrine time 342.1 on each giant's stretch: g1 85.9, g2 57.8, g3 55.4, g4 12.4 stamps 0/0/0/0 rescues 0 stuck 0
+CHILD easy end shrine time 240.3 on each giant's stretch: g1 75.7, g2 40.4, g3 29.3, g4 11.0 stamps 0/0/0/0 rescues 0 stuck 0

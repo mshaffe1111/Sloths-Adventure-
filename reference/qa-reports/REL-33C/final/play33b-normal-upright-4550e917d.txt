@@ -1,0 +1,588 @@
+Tue Dec  8 21:36:38 UTC 2026
+head 4550e917d792c3753391ea67c08fb480625ec95d; dist /home/user/Sloths-Adventure-/tools/testlink/dist (build.py '0.10.7 candidate 6: 3-3')
+0.0 START {"act":"R","why":"free","t":1.77,"x":250,"vx":0,"g":true,"hp":5,"lives":3,"id":"3-3","exitX":15100,"knocks":0,"trod":0,"misses":0,"ph":"wait,wait,wait,wait","card":false,"nsaid":0,"cph":"wait","broke":false,"kept":false}
+0.1 t 1.8 x 250 vx 0 R free [run -] wait,wait,wait,wait
+7.4 t 9.17 x 2266 vx 285 R it walks: go [run 1] walk,wait,wait,wait
+8.2 t 9.93 x 2478 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.2 t 9.97 x 2483 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+8.2 t 10 x 2491 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.3 t 10.07 x 2496 vx 14 R it walks: go [run 1] walk,wait,wait,wait
+8.3 t 10.1 x 2499 vx 101 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.4 t 10.13 x 2499 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.4 t 10.17 x 2502 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.4 t 10.2 x 2502 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.5 t 10.23 x 2505 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.5 t 10.27 x 2505 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.5 t 10.3 x 2508 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.6 t 10.33 x 2508 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.6 t 10.37 x 2511 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.6 t 10.4 x 2511 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.7 t 10.43 x 2514 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+8.7 t 10.47 x 2514 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+8.8 t 10.5 x 2517 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.0 t 10.73 x 2517 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+9.5 t 11.23 x 2644 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.5 t 11.27 x 2650 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+9.5 t 11.3 x 2658 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.6 t 11.33 x 2662 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+9.6 t 11.37 x 2669 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.7 t 11.43 x 2672 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+9.7 t 11.47 x 2675 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.7 t 11.5 x 2675 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+9.8 t 11.53 x 2678 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.8 t 11.57 x 2678 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+9.8 t 11.6 x 2681 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+9.9 t 11.63 x 2681 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+9.9 t 11.67 x 2684 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+10.6 t 12.33 x 2684 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+10.8 t 12.6 x 2684 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+13.0 t 14.73 x 2684 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+13.5 t 15.23 x 2812 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.5 t 15.27 x 2817 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+13.5 t 15.3 x 2825 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.6 t 15.33 x 2829 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+13.6 t 15.37 x 2836 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.7 t 15.43 x 2840 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+13.7 t 15.47 x 2843 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.7 t 15.5 x 2843 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+13.8 t 15.53 x 2846 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.8 t 15.57 x 2846 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+13.8 t 15.6 x 2848 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+13.9 t 15.63 x 2848 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+13.9 t 15.67 x 2851 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+14.6 t 16.33 x 2851 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+15.1 t 16.83 x 2979 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+15.1 t 16.87 x 2984 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+15.1 t 16.9 x 2992 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+15.2 t 16.93 x 2997 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+15.2 t 16.97 x 3004 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+15.3 t 17.03 x 3007 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+15.3 t 17.07 x 3010 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+15.3 t 17.1 x 3010 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+15.4 t 17.13 x 3013 vx 87 R its head is up (reading) [run 1] stop,wait,wait,wait
+15.6 t 17.4 x 3083 vx 268 S it listens: stand [run 1] stop,wait,wait,wait
+16.8 t 18.53 x 3089 vx 0 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+17.6 t 19.33 x 3089 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+17.8 t 19.6 x 3153 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+17.9 t 19.63 x 3159 vx 172 R it walks: go [run 1] walk,wait,wait,wait
+17.9 t 19.67 x 3167 vx 258 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+18.0 t 19.73 x 3173 vx 32 R it walks: go [run 1] walk,wait,wait,wait
+18.0 t 19.77 x 3177 vx 118 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+18.0 t 19.8 x 3177 vx 5 R it walks: go [run 1] walk,wait,wait,wait
+18.1 t 19.83 x 3180 vx 92 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+18.1 t 19.87 x 3180 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+18.1 t 19.9 x 3183 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+18.2 t 19.93 x 3183 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+18.2 t 19.97 x 3186 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+18.2 t 20 x 3186 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+18.3 t 20.03 x 3189 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+19.2 t 20.93 x 3189 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+19.7 t 21.43 x 3317 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+19.7 t 21.47 x 3322 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+19.7 t 21.5 x 3330 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+19.8 t 21.53 x 3334 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+19.8 t 21.57 x 3341 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+19.9 t 21.63 x 3345 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+19.9 t 21.67 x 3348 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+19.9 t 21.7 x 3348 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+20.0 t 21.73 x 3350 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+20.0 t 21.77 x 3350 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+20.0 t 21.8 x 3353 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+20.1 t 21.83 x 3353 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+20.1 t 21.87 x 3356 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+20.8 t 22.53 x 3356 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+21.0 t 22.8 x 3356 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+24.2 t 25.93 x 3356 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+24.7 t 26.43 x 3484 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+24.7 t 26.47 x 3489 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+24.7 t 26.5 x 3497 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+24.8 t 26.53 x 3502 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+24.8 t 26.57 x 3509 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+24.9 t 26.63 x 3512 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+24.9 t 26.67 x 3515 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+24.9 t 26.7 x 3515 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+25.0 t 26.73 x 3518 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+25.0 t 26.77 x 3518 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+25.0 t 26.8 x 3521 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+25.1 t 26.83 x 3521 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+25.1 t 26.87 x 3524 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+25.8 t 27.53 x 3524 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+26.0 t 27.8 x 3524 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+27.0 t 28.73 x 3524 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+27.5 t 29.27 x 3651 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+27.5 t 29.3 x 3657 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+27.6 t 29.33 x 3665 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+27.6 t 29.37 x 3669 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+27.6 t 29.4 x 3676 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+27.7 t 29.47 x 3679 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+27.9 t 29.6 x 3682 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+27.9 t 29.7 x 3690 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+28.0 t 29.73 x 3693 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+28.6 t 30.33 x 3693 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+29.1 t 30.83 x 3821 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+29.1 t 30.87 x 3826 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+29.2 t 30.97 x 3839 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+29.3 t 31 x 3842 vx 101 R it walks: go [run 1] walk,wait,wait,wait
+29.3 t 31.1 x 3851 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+29.4 t 31.17 x 3853 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+29.5 t 31.2 x 3856 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+29.5 t 31.27 x 3856 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+29.5 t 31.3 x 3859 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+29.6 t 31.33 x 3859 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+29.6 t 31.37 x 3861 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+30.2 t 31.93 x 3861 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+30.5 t 32.23 x 3861 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+32.2 t 33.93 x 3861 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+32.7 t 34.47 x 3999 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+32.8 t 34.53 x 4007 vx 58 R it walks: go [run 1] walk,wait,wait,wait
+32.8 t 34.57 x 4011 vx 145 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+32.8 t 34.6 x 4012 vx 32 R it walks: go [run 1] walk,wait,wait,wait
+32.9 t 34.63 x 4016 vx 118 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+32.9 t 34.67 x 4017 vx 5 R it walks: go [run 1] walk,wait,wait,wait
+33.0 t 34.73 x 4019 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+33.0 t 34.77 x 4019 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+33.0 t 34.8 x 4022 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+33.1 t 34.83 x 4022 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+33.1 t 34.87 x 4025 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+33.2 t 34.9 x 4025 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+33.2 t 34.97 x 4034 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+33.8 t 35.6 x 4036 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+34.3 t 36.07 x 4155 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+34.4 t 36.1 x 4161 vx 172 R it walks: go [run 1] walk,wait,wait,wait
+34.4 t 36.2 x 4175 vx 232 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+34.5 t 36.27 x 4179 vx 5 R it walks: go [run 1] walk,wait,wait,wait
+34.5 t 36.3 x 4182 vx 92 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+34.6 t 36.33 x 4182 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+34.6 t 36.37 x 4185 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+34.6 t 36.4 x 4185 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+34.7 t 36.43 x 4188 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+34.8 t 36.5 x 4188 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+34.8 t 36.6 x 4197 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+35.4 t 37.13 x 4199 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+35.6 t 37.4 x 4199 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+37.8 t 39.53 x 4199 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+38.3 t 40.03 x 4326 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+38.3 t 40.07 x 4332 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+38.4 t 40.17 x 4344 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+38.5 t 40.23 x 4348 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+38.5 t 40.27 x 4351 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+38.5 t 40.3 x 4351 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+38.6 t 40.33 x 4354 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+38.7 t 40.43 x 4361 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+38.7 t 40.47 x 4364 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+39.4 t 41.13 x 4364 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+39.9 t 41.63 x 4492 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+39.9 t 41.67 x 4497 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+40.0 t 41.77 x 4510 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+40.0 t 41.8 x 4513 vx 101 R it walks: go [run 1] walk,wait,wait,wait
+40.1 t 41.83 x 4520 vx 188 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+40.2 t 41.9 x 4522 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+40.2 t 41.93 x 4525 vx 87 R its head is up (reading) [run 1] stop,wait,wait,wait
+40.4 t 42.2 x 4595 vx 268 S it listens: stand [run 1] stop,wait,wait,wait
+41.6 t 43.33 x 4601 vx 0 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+42.4 t 44.13 x 4601 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+42.6 t 44.4 x 4665 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+42.7 t 44.43 x 4671 vx 172 R it walks: go [run 1] walk,wait,wait,wait
+42.7 t 44.47 x 4679 vx 258 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+42.8 t 44.53 x 4685 vx 32 R it walks: go [run 1] walk,wait,wait,wait
+42.8 t 44.57 x 4689 vx 118 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+42.8 t 44.6 x 4689 vx 5 R it walks: go [run 1] walk,wait,wait,wait
+42.9 t 44.63 x 4692 vx 92 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+42.9 t 44.67 x 4692 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+42.9 t 44.7 x 4695 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+43.0 t 44.73 x 4695 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+43.0 t 44.77 x 4698 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+43.1 t 44.83 x 4698 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+43.1 t 44.87 x 4701 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+44.0 t 45.73 x 4701 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+44.5 t 46.23 x 4829 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+44.5 t 46.27 x 4834 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+44.6 t 46.33 x 4851 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+44.7 t 46.43 x 4859 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+44.7 t 46.47 x 4862 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+44.7 t 46.5 x 4862 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+44.8 t 46.53 x 4865 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+44.8 t 46.57 x 4865 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+44.9 t 46.6 x 4868 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+45.6 t 47.33 x 4868 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+45.9 t 47.63 x 4868 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+49.0 t 50.73 x 4868 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+49.5 t 51.23 x 4996 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+49.5 t 51.27 x 5001 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+49.5 t 51.3 x 5009 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+49.6 t 51.33 x 5013 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+49.6 t 51.37 x 5020 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+49.7 t 51.43 x 5024 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+49.7 t 51.47 x 5027 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+49.8 t 51.5 x 5027 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+49.8 t 51.53 x 5029 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+49.8 t 51.57 x 5029 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+49.9 t 51.63 x 5038 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+50.6 t 52.33 x 5040 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+50.8 t 52.6 x 5040 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+51.8 t 53.53 x 5040 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+52.2 t 54 x 5159 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+52.3 t 54.03 x 5165 vx 172 R it walks: go [run 1] walk,wait,wait,wait
+52.3 t 54.07 x 5173 vx 258 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+52.3 t 54.1 x 5178 vx 145 R it walks: go [run 1] walk,wait,wait,wait
+52.4 t 54.13 x 5186 vx 232 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+52.4 t 54.2 x 5190 vx 5 R it walks: go [run 1] walk,wait,wait,wait
+52.5 t 54.23 x 5193 vx 92 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+52.5 t 54.27 x 5193 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+52.6 t 54.33 x 5196 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+52.6 t 54.37 x 5196 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+52.7 t 54.43 x 5205 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+53.4 t 55.13 x 5207 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+53.9 t 55.63 x 5334 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+53.9 t 55.67 x 5340 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+54.0 t 55.7 x 5348 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+54.1 t 55.83 x 5365 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+54.1 t 55.87 x 5368 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+54.2 t 55.9 x 5368 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+54.2 t 55.97 x 5376 vx 173 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+55.0 t 56.73 x 5378 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+55.2 t 57 x 5378 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+57.0 t 58.73 x 5378 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+57.5 t 59.2 x 5497 vx 285 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+57.5 t 59.27 x 5511 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+57.6 t 59.3 x 5519 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+57.7 t 59.43 x 5537 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+57.7 t 59.47 x 5539 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+58.6 t 60.33 x 5539 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.1 t 60.83 x 5667 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.1 t 60.87 x 5672 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+59.1 t 60.9 x 5681 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.2 t 60.93 x 5685 vx 128 R it walks: go [run 1] walk,wait,wait,wait
+59.2 t 60.97 x 5692 vx 214 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.3 t 61.03 x 5695 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.3 t 61.07 x 5698 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.3 t 61.1 x 5698 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.4 t 61.13 x 5701 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.4 t 61.17 x 5701 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.4 t 61.2 x 5704 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.5 t 61.23 x 5704 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.5 t 61.27 x 5707 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+59.6 t 61.3 x 5707 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.6 t 61.37 x 5710 vx 87 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+60.2 t 61.93 x 5710 vx 0 S its head is up (reading) [run 1] stop,wait,wait,wait
+60.4 t 62.2 x 5710 vx 0 S it listens: stand [run 1] stop,wait,wait,wait
+62.6 t 64.33 x 5710 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+63.1 t 64.83 x 5838 vx 268 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+63.1 t 64.87 x 5843 vx 154 R it walks: go [run 1] walk,wait,wait,wait
+63.1 t 64.9 x 5851 vx 241 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+63.2 t 64.97 x 5856 vx 14 R it walks: go [run 1] walk,wait,wait,wait
+63.3 t 65.03 x 5865 vx 188 S a pace behind its hind foot [run 1] walk,wait,wait,wait
+64.2 t 65.93 x 5881 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+64.5 t 66.23 x 5954 vx 268 R free [run -] walk,wait,wait,wait
+64.5 t 66.27 x 5963 vx 285 R it walks: go [run 1] home,wait,wait,wait
+64.6 t 66.4 x 6000 vx 285 S a pace behind its hind foot [run 1] home,wait,wait,wait
+64.7 t 66.43 x 6006 vx 172 R it walks: go [run 1] home,wait,wait,wait
+64.7 t 66.47 x 6015 vx 258 S a pace behind its hind foot [run 1] home,wait,wait,wait
+64.7 t 66.5 x 6019 vx 145 R it walks: go [run 1] home,wait,wait,wait
+64.8 t 66.53 x 6027 vx 232 S a pace behind its hind foot [run 1] home,wait,wait,wait
+65.8 t 67.57 x 6044 vx 0 R free [run -] settle,wait,wait,wait
+65.9 t 67.67 x 6062 vx 260 R it walks: go [run 2] settle,rise,wait,wait
+66.3 t 68.07 x 6172 vx 268 S a pace behind its hind foot [run 2] settle,walk,wait,wait
+66.3 t 68.1 x 6177 vx 154 R it walks: go [run 2] settle,walk,wait,wait
+66.4 t 68.13 x 6185 vx 241 S a pace behind its hind foot [run 2] settle,walk,wait,wait
+66.4 t 68.17 x 6190 vx 128 R it walks: go [run 2] settle,walk,wait,wait
+66.5 t 68.2 x 6197 vx 214 S a pace behind its hind foot [run 2] settle,walk,wait,wait
+67.6 t 69.33 x 6214 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+68.1 t 69.83 x 6342 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+68.1 t 69.87 x 6347 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+68.2 t 69.9 x 6355 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+68.2 t 69.97 x 6360 vx 14 R it walks: go [run 2] asleep,walk,wait,wait
+68.3 t 70.03 x 6369 vx 188 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+68.3 t 70.1 x 6372 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+68.4 t 70.13 x 6375 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+68.4 t 70.17 x 6375 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+68.5 t 70.2 x 6378 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+68.5 t 70.23 x 6378 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+68.5 t 70.3 x 6386 vx 173 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+69.2 t 70.93 x 6388 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+69.4 t 71.2 x 6388 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+71.6 t 73.33 x 6388 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+72.0 t 73.8 x 6507 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+72.1 t 73.83 x 6513 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+72.1 t 73.87 x 6521 vx 258 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+72.2 t 73.93 x 6527 vx 32 R it walks: go [run 2] asleep,walk,wait,wait
+72.2 t 73.97 x 6531 vx 118 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+72.3 t 74 x 6531 vx 5 R it walks: go [run 2] asleep,walk,wait,wait
+72.3 t 74.07 x 6540 vx 178 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+72.4 t 74.13 x 6543 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+72.5 t 74.2 x 6546 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+73.2 t 74.93 x 6553 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+73.6 t 75.4 x 6672 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+73.7 t 75.43 x 6678 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+73.7 t 75.47 x 6687 vx 258 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+73.8 t 75.5 x 6691 vx 145 R it walks: go [run 2] asleep,walk,wait,wait
+73.8 t 75.53 x 6699 vx 232 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+73.8 t 75.6 x 6703 vx 5 R it walks: go [run 2] asleep,walk,wait,wait
+73.9 t 75.63 x 6706 vx 92 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+73.9 t 75.67 x 6706 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+74.0 t 75.7 x 6709 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+74.0 t 75.77 x 6717 vx 60 R its head is up (reading) [run 2] asleep,stop,wait,wait
+74.3 t 76.03 x 6785 vx 268 S it listens: stand [run 2] asleep,stop,wait,wait
+75.4 t 77.13 x 6791 vx 0 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+76.2 t 77.93 x 6791 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+76.4 t 78.17 x 6846 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+76.4 t 78.2 x 6851 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+76.5 t 78.23 x 6859 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+76.6 t 78.3 x 6863 vx 14 R it walks: go [run 2] asleep,walk,wait,wait
+76.7 t 78.47 x 6890 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+77.8 t 79.53 x 6898 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+78.2 t 80 x 7017 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+78.3 t 80.03 x 7023 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+78.3 t 80.07 x 7031 vx 258 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+78.4 t 80.13 x 7037 vx 32 R it walks: go [run 2] asleep,walk,wait,wait
+78.4 t 80.17 x 7041 vx 118 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+78.4 t 80.2 x 7041 vx 5 R it walks: go [run 2] asleep,walk,wait,wait
+78.5 t 80.23 x 7044 vx 92 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+78.5 t 80.27 x 7044 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+78.5 t 80.3 x 7047 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+78.6 t 80.33 x 7047 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+78.9 t 80.6 x 7047 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+81.6 t 83.33 x 7047 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+81.6 t 83.37 x 7050 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+82.4 t 84.13 x 7050 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+82.7 t 84.43 x 7050 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+84.2 t 85.93 x 7050 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+84.2 t 85.97 x 7053 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.0 t 86.73 x 7053 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+85.5 t 87.23 x 7181 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.5 t 87.27 x 7186 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+85.5 t 87.3 x 7194 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.6 t 87.33 x 7198 vx 128 R it walks: go [run 2] asleep,walk,wait,wait
+85.6 t 87.37 x 7205 vx 214 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.7 t 87.43 x 7209 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+85.7 t 87.47 x 7212 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.8 t 87.5 x 7212 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+85.8 t 87.57 x 7215 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.8 t 87.6 x 7215 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+85.9 t 87.63 x 7217 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+85.9 t 87.67 x 7217 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+85.9 t 87.7 x 7220 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+86.6 t 88.33 x 7228 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+87.0 t 88.8 x 7347 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+87.1 t 88.83 x 7353 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+87.1 t 88.9 x 7371 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+87.3 t 89 x 7379 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+87.3 t 89.07 x 7387 vx 173 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+87.4 t 89.13 x 7389 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+87.6 t 89.4 x 7389 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+89.8 t 91.53 x 7389 vx 0 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+90.6 t 92.33 x 7389 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+91.1 t 92.83 x 7517 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+91.1 t 92.87 x 7522 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+91.1 t 92.9 x 7530 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+91.2 t 92.93 x 7535 vx 128 R it walks: go [run 2] asleep,walk,wait,wait
+91.2 t 92.97 x 7542 vx 214 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+91.3 t 93.03 x 7545 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+91.3 t 93.1 x 7554 vx 173 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+92.2 t 93.93 x 7556 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+92.4 t 94.2 x 7556 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+93.6 t 95.33 x 7556 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+94.1 t 95.83 x 7684 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+94.1 t 95.87 x 7689 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+94.1 t 95.9 x 7697 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+94.2 t 95.93 x 7701 vx 128 R it walks: go [run 2] asleep,walk,wait,wait
+94.2 t 95.97 x 7708 vx 214 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+94.3 t 96.03 x 7712 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+94.3 t 96.07 x 7714 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+94.3 t 96.1 x 7714 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+94.4 t 96.13 x 7717 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+95.2 t 96.93 x 7725 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+95.7 t 97.43 x 7853 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+95.7 t 97.47 x 7858 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+95.8 t 97.5 x 7866 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+95.9 t 97.63 x 7883 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+95.9 t 97.67 x 7886 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+95.9 t 97.7 x 7886 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+96.0 t 97.73 x 7889 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+96.0 t 97.77 x 7889 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+96.1 t 97.83 x 7892 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+96.8 t 98.53 x 7892 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+97.0 t 98.8 x 7892 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+99.8 t 101.53 x 7892 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+100.3 t 102.03 x 8020 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+100.3 t 102.07 x 8025 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+100.3 t 102.1 x 8033 vx 241 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+100.4 t 102.13 x 8037 vx 128 R it walks: go [run 2] asleep,walk,wait,wait
+100.4 t 102.17 x 8044 vx 214 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+100.5 t 102.23 x 8048 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+100.5 t 102.27 x 8051 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+100.6 t 102.33 x 8058 vx 60 R its head is up (reading) [run 2] asleep,stop,wait,wait
+100.8 t 102.6 x 8113 vx 268 S it listens: stand [run 2] asleep,stop,wait,wait
+102.4 t 104.13 x 8119 vx 0 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+104.0 t 105.73 x 8119 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+104.2 t 106 x 8183 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+104.3 t 106.03 x 8189 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+104.3 t 106.07 x 8197 vx 258 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+104.4 t 106.17 x 8214 vx 58 R it walks: go [run 2] asleep,walk,wait,wait
+104.4 t 106.2 x 8219 vx 145 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+104.5 t 106.23 x 8220 vx 32 R it walks: go [run 2] asleep,walk,wait,wait
+104.5 t 106.27 x 8224 vx 118 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+105.6 t 107.33 x 8234 vx 0 S its head is up (reading) [run 2] asleep,stop,wait,wait
+105.8 t 107.6 x 8234 vx 0 S it listens: stand [run 2] asleep,stop,wait,wait
+108.0 t 109.73 x 8234 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+108.4 t 110.2 x 8353 vx 285 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.5 t 110.23 x 8359 vx 172 R it walks: go [run 2] asleep,walk,wait,wait
+108.5 t 110.27 x 8367 vx 258 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.6 t 110.33 x 8373 vx 32 R it walks: go [run 2] asleep,walk,wait,wait
+108.6 t 110.37 x 8377 vx 118 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.6 t 110.4 x 8377 vx 5 R it walks: go [run 2] asleep,walk,wait,wait
+108.7 t 110.47 x 8386 vx 178 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.8 t 110.53 x 8388 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+108.8 t 110.57 x 8391 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.8 t 110.6 x 8391 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+108.9 t 110.63 x 8394 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+108.9 t 110.67 x 8394 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+109.0 t 110.7 x 8397 vx 87 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+109.6 t 111.33 x 8397 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+110.1 t 111.83 x 8525 vx 268 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+110.1 t 111.87 x 8530 vx 154 R it walks: go [run 2] asleep,walk,wait,wait
+110.2 t 111.97 x 8543 vx 214 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+110.2 t 112 x 8546 vx 101 R it walks: go [run 2] asleep,walk,wait,wait
+110.3 t 112.03 x 8553 vx 188 S a pace behind its hind foot [run 2] asleep,walk,wait,wait
+110.3 t 112.1 x 8555 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+110.4 t 112.13 x 8558 vx 87 R its head is up (reading) [run 2] asleep,stop,wait,wait
+110.6 t 112.37 x 8619 vx 285 R free [run -] asleep,stop,wait,wait
+110.6 t 112.4 x 8628 vx 268 S let it walk into the dark [run 2] asleep,home,wait,wait
+113.3 t 115.07 x 8634 vx 0 R free [run -] asleep,gone,wait,wait
+117.3 t 119.03 x 9720 vx 268 R it walks: go [run 3] asleep,gone,walk,wait
+120.4 t 122.2 x 10595 vx 285 R its head is up (reading) [run 3] asleep,gone,stop,wait
+120.7 t 122.47 x 10669 vx 285 S it listens: stand [run 3] asleep,gone,stop,wait
+122.8 t 124.6 x 10677 vx 0 R it walks: go [run 3] asleep,gone,walk,wait
+123.0 t 124.8 x 10722 vx 285 S short of a shadowed print [run 3] asleep,gone,walk,wait
+123.6 t 125.4 x 10730 vx 0 R it walks: go [run 3] asleep,gone,walk,wait
+125.2 t 127 x 11162 vx 285 R its head is up (reading) [run 3] asleep,gone,stop,wait
+125.5 t 127.27 x 11235 vx 285 S it listens: stand [run 3] asleep,gone,stop,wait
+126.6 t 128.4 x 11243 vx 0 R it walks: go [run 3] asleep,gone,walk,wait
+128.0 t 129.77 x 11610 vx 268 R free [run -] asleep,gone,walk,wait
+131.2 t 132.97 x 12495 vx 268 S sliding onto the mark [run 4] asleep,gone,gone,walk
+131.3 CLOSING wait -> walk at x 12495 t 132.97
+131.3 t 133.1 x 12520 vx 41 L to the mark [run 4] asleep,gone,gone,walk
+131.4 t 133.13 x 12516 vx -119 S sliding onto the mark [run 4] asleep,gone,gone,walk
+131.5 t 133.23 x 12506 vx 0 S on the mark, under its nose [run 4] asleep,gone,gone,walk
+137.5 CLOSING walk -> stand at x 12506 t 139.23
+143.5 CLOSING stand -> sniff at x 12506 t 145.23
+145.2 CLOSING sniff -> off at x 12506 t 146.83
+155.0 t 156.73 x 12506 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+155.4 t 157.2 x 12625 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+155.5 t 157.23 x 12630 vx 172 R it walks: go [run 4] asleep,gone,gone,off
+155.6 t 157.33 x 12645 vx 232 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+155.6 t 157.4 x 12649 vx 5 R it walks: go [run 4] asleep,gone,gone,off
+155.7 t 157.43 x 12652 vx 92 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+155.7 t 157.47 x 12652 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+155.7 t 157.5 x 12655 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+155.8 t 157.53 x 12655 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+155.8 t 157.57 x 12658 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+155.8 t 157.6 x 12658 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+155.9 t 157.63 x 12661 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+156.8 t 158.53 x 12668 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+157.2 t 159 x 12787 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+157.3 t 159.07 x 12795 vx 58 R it walks: go [run 4] asleep,gone,gone,off
+157.4 t 159.13 x 12808 vx 232 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+157.4 t 159.2 x 12812 vx 5 R it walks: go [run 4] asleep,gone,gone,off
+157.5 t 159.23 x 12815 vx 92 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+157.5 t 159.27 x 12815 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+157.6 t 159.33 x 12823 vx 173 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+157.6 t 159.4 x 12825 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+157.7 t 159.47 x 12834 vx 173 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+158.6 t 160.33 x 12836 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+159.0 t 160.8 x 12955 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+159.1 t 160.83 x 12961 vx 172 R it walks: go [run 4] asleep,gone,gone,off
+159.2 t 160.93 x 12975 vx 232 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+159.2 t 161 x 12979 vx 5 R it walks: go [run 4] asleep,gone,gone,off
+159.3 t 161.03 x 12982 vx 92 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+159.3 t 161.07 x 12982 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+159.3 t 161.1 x 12985 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+159.4 t 161.13 x 12985 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+159.4 t 161.17 x 12988 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+160.4 t 162.13 x 12996 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+160.8 t 162.6 x 13115 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+160.9 t 162.63 x 13121 vx 172 R it walks: go [run 4] asleep,gone,gone,off
+160.9 t 162.67 x 13129 vx 258 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+160.9 t 162.7 x 13134 vx 145 R it walks: go [run 4] asleep,gone,gone,off
+161.0 t 162.8 x 13146 vx 205 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+161.1 t 162.87 x 13149 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+161.2 t 162.93 x 13152 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+161.2 t 162.97 x 13152 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+161.2 t 163 x 13155 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+161.3 t 163.03 x 13155 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+161.3 t 163.07 x 13158 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+162.2 t 163.93 x 13165 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+162.6 t 164.4 x 13284 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+162.7 t 164.43 x 13290 vx 172 R it walks: go [run 4] asleep,gone,gone,off
+162.7 t 164.47 x 13299 vx 258 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+162.8 t 164.57 x 13316 vx 58 R it walks: go [run 4] asleep,gone,gone,off
+162.8 t 164.6 x 13321 vx 145 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+162.9 t 164.63 x 13322 vx 32 R it walks: go [run 4] asleep,gone,gone,off
+162.9 t 164.67 x 13326 vx 118 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+162.9 t 164.7 x 13326 vx 5 R it walks: go [run 4] asleep,gone,gone,off
+163.0 t 164.73 x 13329 vx 92 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+164.0 t 165.73 x 13329 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+164.5 t 166.23 x 13457 vx 268 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+164.5 t 166.27 x 13462 vx 154 R it walks: go [run 4] asleep,gone,gone,off
+164.5 t 166.3 x 13470 vx 241 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+164.6 t 166.33 x 13474 vx 128 R it walks: go [run 4] asleep,gone,gone,off
+164.6 t 166.4 x 13491 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+165.8 t 167.53 x 13499 vx 0 R free [run -] asleep,gone,gone,off
+166.0 t 167.8 x 13562 vx 285 R it walks: go [run 4] asleep,gone,gone,off
+166.3 t 168.07 x 13636 vx 285 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.4 t 168.13 x 13644 vx 58 R it walks: go [run 4] asleep,gone,gone,off
+166.4 t 168.17 x 13648 vx 145 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.4 t 168.2 x 13650 vx 32 R it walks: go [run 4] asleep,gone,gone,off
+166.5 t 168.23 x 13653 vx 118 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.5 t 168.27 x 13654 vx 5 R it walks: go [run 4] asleep,gone,gone,off
+166.5 t 168.3 x 13657 vx 92 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.6 t 168.33 x 13657 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+166.6 t 168.4 x 13660 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.7 t 168.43 x 13660 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+166.7 t 168.47 x 13662 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+166.7 t 168.5 x 13662 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+166.8 t 168.53 x 13665 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+167.6 t 169.33 x 13665 vx 0 R free [run -] asleep,gone,gone,off
+167.8 t 169.6 x 13729 vx 285 R it walks: go [run 4] asleep,gone,gone,off
+168.1 t 169.83 x 13793 vx 268 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+168.1 t 169.87 x 13798 vx 154 R it walks: go [run 4] asleep,gone,gone,off
+168.1 t 169.9 x 13806 vx 241 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+168.2 t 169.93 x 13811 vx 128 R it walks: go [run 4] asleep,gone,gone,off
+168.2 t 169.97 x 13818 vx 214 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+168.3 t 170.03 x 13821 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+168.3 t 170.1 x 13830 vx 173 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+169.4 t 171.13 x 13832 vx 0 R free [run -] asleep,gone,gone,off
+169.7 t 171.43 x 13904 vx 268 R it walks: go [run 4] asleep,gone,gone,off
+169.9 t 171.63 x 13960 vx 268 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+169.9 t 171.7 x 13966 vx 41 R it walks: go [run 4] asleep,gone,gone,off
+170.0 t 171.77 x 13978 vx 214 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+170.0 t 171.8 x 13981 vx 101 R it walks: go [run 4] asleep,gone,gone,off
+170.1 t 171.83 x 13987 vx 188 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+170.1 t 171.9 x 13990 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+170.2 t 171.93 x 13993 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+170.2 t 171.97 x 13993 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+170.2 t 172 x 13995 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+170.3 t 172.03 x 13995 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+170.3 t 172.07 x 13998 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+170.3 t 172.1 x 13998 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+170.4 t 172.13 x 14001 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+171.2 t 172.93 x 14001 vx 0 R free [run -] asleep,gone,gone,off
+171.4 t 173.2 x 14065 vx 285 R it walks: go [run 4] asleep,gone,gone,off
+171.7 t 173.43 x 14129 vx 268 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+171.7 t 173.47 x 14134 vx 154 R it walks: go [run 4] asleep,gone,gone,off
+171.7 t 173.5 x 14142 vx 241 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+171.8 t 173.53 x 14147 vx 128 R it walks: go [run 4] asleep,gone,gone,off
+171.8 t 173.57 x 14154 vx 214 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+171.9 t 173.63 x 14157 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+172.0 t 173.73 x 14160 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+172.0 t 173.77 x 14160 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+172.0 t 173.8 x 14163 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+172.1 t 173.83 x 14163 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+172.1 t 173.87 x 14166 vx 87 S a pace behind its hind foot [run 4] asleep,gone,gone,off
+172.1 t 173.9 x 14166 vx 0 R free [run -] asleep,gone,gone,gone
+172.2 CLOSING off -> gone at x 14166 t 173.9
+179.5 AT THE EXIT x 15067
+SAID [{"t":2.5,"x":433,"line":"DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"},{"t":8.8,"x":2156,"line":"DotWhen it walks, we walk. When it stops, we freeze."},{"t":9.4,"x":2331,"line":"Dot+1When it walks, we walk. When it stops, we freeze."},{"t":9.8,"x":2451,"line":"Dot+2When it walks, we walk. When it stops, we freeze."},{"t":17.8,"x":3089,"line":"Dot+1When it walks, we walk. When it stops, we freeze."},{"t":29.5,"x":3679,"line":"DotI'm not hiding. I'm keeping you warm."},{"t":66.3,"x":5972,"line":"DotIt's bigger with my eyes open. I checked."},{"t":96.3,"x":7725,"line":"Dot pats her pouch again. She does that whenever it gets darker."},{"t":132.8,"x":12439,"line":"DotIt's packed solid. We'd need something really, really heavy.Skip tips"},{"t":166.4,"x":13497,"line":"DotPokey... it's a sloth. A really, really big sloth."},{"t":168,"x":13608,"line":"Dot+1Pokey... it's a sloth. A really, really big sloth."},{"t":173.6,"x":14157,"line":"PokeyStanding still runs in the family."},{"t":176.4,"x":14828,"line":"Pokey+1Standing still runs in the family."}]
+181.6 END {"setting":"normal","orient":"upright","done":true,"x":15058,"hp":5,"lives":3,"hits":0,"deaths":0,"knocks":0,"trod":0,"misses":0,"pageErrors":0,"frames":45,"wallS":181.6}
+EXIT 0
+Tue Dec  8 21:39:46 UTC 2026

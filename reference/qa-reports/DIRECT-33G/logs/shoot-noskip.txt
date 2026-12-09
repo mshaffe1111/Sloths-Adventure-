@@ -1,0 +1,14 @@
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-1-circle-upright.jpg {"x":1295,"y":590,"giants":"wait@3200 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-2-ledge-watch-upright.jpg {"x":2280,"y":590,"giants":"walk@3284 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-3-first-follow-upright.jpg {"x":2520,"y":770,"giants":"walk@3452 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-4-frog-line-upright.jpg {"x":4361,"y":770,"giants":"stop@5300 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-5-read-alone-upright.jpg {"x":6296,"y":770,"giants":"stop@7232 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-6-breather-upright.jpg {"x":8107,"y":770,"giants":"rest@7484 wait@10080 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-7-look-back-upright.jpg {"x":10064,"y":770,"giants":"rest@7484 stop@11004 wait@15300 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-8-under-belly-upright.jpg {"x":14634,"y":770,"giants":"rest@7484 rest@12264 stop@14712 wait@17596","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-9a-hold-upright.jpg {"x":16830,"y":770,"giants":"rest@7484 rest@12264 rest@14124 stand@17764","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-9b-sniff-upright.jpg {"x":16830,"y":770,"giants":"rest@7484 rest@12264 rest@14124 sniff@17764","wall":null}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-9c-wall-broken-upright.jpg {"x":17220,"y":770,"giants":"rest@7484 rest@12264 rest@14124 off@18100","wall":true}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-9d-reveal-upright.jpg {"x":18526,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-9e-family-upright.jpg {"x":18736,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}
+shot /tmp/claude-0/s/327695890237/scratchpad/st-noskip/3-3-normal-10-out-eyes-upright.jpg {"x":19165,"y":770,"giants":"rest@7484 rest@12264 rest@14124 gone@18604","wall":true}

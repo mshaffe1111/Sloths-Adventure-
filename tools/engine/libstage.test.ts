@@ -8,7 +8,27 @@ import { PROVEN_INDEX } from '../../src/game/gen2/provenIndex.ts';
 import { loadSeedList, provenList, unpackPlan } from '../../src/game/gen2/seedList.ts';
 import { STAGE_TABLE } from '../../src/game/gen2/worlds/stageTable.ts';
 
+import { parsePart, partIndexes } from './listParts.ts';
+
+// (TEST_PART=p/k, ENG-SPLITROLLED 12-06: this file rolls every listed stage, 20-30 min on a CI runner (most of it one slow stage's
+// rolls), so CI runs it in k parts on k jobs (rolledplan.ts: its unit says `parts`). The work is one ITEM a roll on both settings: a
+// stage's i-th listed seed (the first 6), and a stage's seed s of its search range (1-12). A part takes every k-th item from the p-th
+// (listParts.ts partIndexes: every item in exactly one part, a slow stage's rolls spread over all of them); with no TEST_PART, every
+// item, as before. A TEST_PART that is not p/k is refused, and a part with no item fails below. What a roll must pass is unchanged)
+const PART = process.env.TEST_PART ? parsePart(process.env.TEST_PART) : undefined;
+if (PART === null) throw new Error(`libstage.test: TEST_PART wants p/k with 1 <= p <= k, got "${process.env.TEST_PART}"`);
 const listedIds = Object.keys(PROVEN_INDEX).filter((id) => Object.hasOwn(STAGE_TABLE, id));
+const FIRST = 6, SEARCH = 12;
+const firstItems = listedIds.flatMap((id) => Array.from({ length: Math.min(FIRST, PROVEN_INDEX[id].n) }, (_, i) => ({ id, i })));
+const searchItems = listedIds.flatMap((id) => Array.from({ length: SEARCH }, (_, k) => ({ id, seed: k + 1 })));
+const mine = <T,>(items: T[]): T[] => partIndexes(items.length, PART ?? undefined).map((j) => items[j]);
+
+test('the rolls this run makes: every one, or its part of them (TEST_PART=p/k); never none', (t) => {
+  const a = mine(firstItems), b = mine(searchItems);
+  t.diagnostic(`libstage rolls ${a.length + b.length} of ${firstItems.length + searchItems.length} items${PART ? ` (part ${PART.i}/${PART.k})` : ''}: ${[...a.map((x) => `${x.id}#${x.i}`), ...b.map((x) => `${x.id}@${x.seed}`)].join(' ')}`);
+  assert.ok(listedIds.length >= 1);
+  assert.ok(a.length >= 1 && b.length >= 1, `part ${PART?.i}/${PART?.k} holds no roll (${firstItems.length} + ${searchItems.length} items): the plan is stale`);
+});
 
 test('a stage with no row is refused by name, and rolls report it as thrown, never clean', () => {
   assert.throws(() => stageSource('9-99'), /no row for "9-99"/);
@@ -18,31 +38,30 @@ test('a stage with no row is refused by name, and rolls report it as thrown, nev
 });
 
 test('every listed stage-table stage: its first 6 listed seeds are clean on both settings here, and lay the beats its list holds (Normal)', async () => {
-  assert.ok(listedIds.length >= 1);
-  for (const id of listedIds) {
+  for (const { id, i } of mine(firstItems)) {
     assert.ok(await loadSeedList(id), `${id}: the list loads`);
     const L = provenList(id)!;
-    for (let i = 0; i < Math.min(6, L.seeds.length); i++) {
-      const seed = L.seeds[i];
-      const n = rollStage(id, seed, 'normal'), e = rollStage(id, seed, 'easy');
-      assert.ok(n.clean && e.clean, `${id} seed ${seed}: ${n.thrown ?? n.errors[0] ?? e.thrown ?? e.errors[0]}`);
-      assert.deepEqual(n.plan, unpackPlan(L.plans[i], L.dict).plan.map((p) => p.template), `${id} seed ${seed}: the beats its list replays`);
-    }
+    assert.equal(L.seeds.length, PROVEN_INDEX[id].n, `${id}: the index's count is its list's`);
+    const seed = L.seeds[i];
+    const n = rollStage(id, seed, 'normal'), e = rollStage(id, seed, 'easy');
+    assert.ok(n.clean && e.clean, `${id} seed ${seed}: ${n.thrown ?? n.errors[0] ?? e.thrown ?? e.errors[0]}`);
+    assert.deepEqual(n.plan, unpackPlan(L.plans[i], L.dict).plan.map((p) => p.template), `${id} seed ${seed}: the beats its list replays`);
   }
 });
 
 test('the seeds it calls clean on both settings are the ones the list search kept (the first 12 seeds of each list\'s search range)', async () => {
-  for (const id of listedIds) {
+  for (const { id, seed } of mine(searchItems)) {
     await loadSeedList(id);
     const L = provenList(id)!;
-    const s = summarize(id, rollMany(id, 12, 1));
-    const listed = L.seeds.filter((x) => x <= 12);
+    // (one seed of the range at a time: rollMany rolls each seed on its own, so seed by seed is the same rolls as 12 at once)
+    const both = summarize(id, rollMany(id, 1, seed)).both.includes(seed);
+    const listed = L.seeds.includes(seed);
     // (the list search keeps a seed clean on both settings and passing its own extra rules; so every listed seed is clean on both here)
-    for (const x of listed) assert.ok(s.both.includes(x), `${id} seed ${x} is listed but not clean on both here`);
-    // (and with no extra rule in the row, a seed clean on both is a listed one)
-    // (the same seeds, none more and none fewer. Compared in seed order: a list keeps its OWN order (seedlist.ts --merge --in-order adds
-    //  seeds without moving its entries; 3-1's re-proved list runs 4, 7, 9, 11, ... 2, 3, 5, 10), ENG-REDS 12-04)
-    if (!STAGE_TABLE[id].squirrels && !STAGE_TABLE[id].firstRun) assert.deepEqual(s.both, [...listed].sort((a, b) => a - b), `${id}: clean on both = listed`);
+    if (listed) assert.ok(both, `${id} seed ${seed} is listed but not clean on both here`);
+    // (and with no extra rule in the row, a seed clean on both is a listed one: the same seeds, none more and none fewer. Asked of each
+    //  seed, so a list's OWN order does not matter (seedlist.ts --merge --in-order adds seeds without moving its entries; 3-1's
+    //  re-proved list runs 4, 7, 9, 11, ... 2, 3, 5, 10), ENG-REDS 12-04)
+    if (!STAGE_TABLE[id].squirrels && !STAGE_TABLE[id].firstRun) assert.equal(both, listed, `${id} seed ${seed}: clean on both = listed`);
   }
 });
 

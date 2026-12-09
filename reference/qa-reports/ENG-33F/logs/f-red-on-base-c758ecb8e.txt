@@ -1,0 +1,6 @@
+ENG-33F's test file on the BASE c758ecb8e's source (clean worktree, only the test file copied in), Sun Dec  6 19:20:58 EST 2026
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/092363070901/scratchpad/wt-b/src/game/gaitTime.ts' imported from /tmp/claude-0/s/092363070901/scratchpad/wt-b/src/game/gaitTime.test
+not ok 1 - src/game/gaitTime.test.ts
+# tests 1
+# pass 0
+# fail 1

@@ -1,0 +1,495 @@
+TAP version 13
+# Subtest: RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, normal: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+not ok 1 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, normal: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+  ---
+  duration_ms: 78.823151
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: "upright normal: through the hold its snout's middle was never more than 20.6 px off him (155 frames)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:140:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, normal: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+not ok 2 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, normal: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+  ---
+  duration_ms: 55.979649
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:153:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    upright normal: misses, spared, stamps, knocks
+    + actual - expected
+    
+      [
+    +   0,
+    +   0,
+    +   0,
+    +   0
+    -   2,
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 1
+    2: 1
+    3: 1
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:156:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+not ok 3 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+  ---
+  duration_ms: 18.706827
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    upright normal: every foot that came down on him put him back: feet on him 1, counted 0, put back 0
+    + actual - expected
+    
+      [
+    +   0,
+    +   0
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+  actual:
+    0: 0
+    1: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:167:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, easy: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+not ok 4 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, easy: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+  ---
+  duration_ms: 47.77943
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: "upright easy: through the hold its snout's middle was never more than 20.6 px off him (95 frames)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:140:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, easy: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+not ok 5 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, easy: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+  ---
+  duration_ms: 45.66783
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:153:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    upright easy: misses, spared, stamps, knocks
+    + actual - expected
+    
+      [
+    +   0,
+    +   0,
+    +   0,
+    +   0
+    -   2,
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 1
+    2: 1
+    3: 1
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:156:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+not ok 6 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+  ---
+  duration_ms: 13.632139
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    upright easy: every foot that came down on him put him back: feet on him 1, counted 0, put back 0
+    + actual - expected
+    
+      [
+    +   0,
+    +   0
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+  actual:
+    0: 0
+    1: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:167:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, normal: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+not ok 7 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, normal: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+  ---
+  duration_ms: 35.591616
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: "sideways normal: through the hold its snout's middle was never more than 20.6 px off him (155 frames)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:140:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, normal: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+not ok 8 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, normal: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+  ---
+  duration_ms: 47.765012
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:153:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    sideways normal: misses, spared, stamps, knocks
+    + actual - expected
+    
+      [
+    +   0,
+    +   0,
+    +   0,
+    +   0
+    -   2,
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 1
+    2: 1
+    3: 1
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:156:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+not ok 9 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+  ---
+  duration_ms: 21.539776
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    sideways normal: every foot that came down on him put him back: feet on him 1, counted 0, put back 0
+    + actual - expected
+    
+      [
+    +   0,
+    +   0
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+  actual:
+    0: 0
+    1: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:167:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, easy: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+not ok 10 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, easy: it comes from behind and stands with a front foot a stride short of him and its nose a hand over his head; he holds; it lowers its nose to him and walks on over him, no foot within its reach of him; the wall breaks once its hindmost foot has passed him; he follows its prints out
+  ---
+  duration_ms: 42.212833
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:135:3'
+  failureType: 'testCodeFailure'
+  error: "sideways easy: through the hold its snout's middle was never more than 20.6 px off him (95 frames)"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:140:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, easy: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+not ok 11 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, easy: the first is spared, the next turns its head, and its stamp, a front foot in place a stride short of where he held, sets him back on a print its hindmost foot has left or where he came in: no heart, no foot on him; back at the mark he holds and it goes on
+  ---
+  duration_ms: 46.468105
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:153:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    sideways easy: misses, spared, stamps, knocks
+    + actual - expected
+    
+      [
+    +   0,
+    +   0,
+    +   0,
+    +   0
+    -   2,
+    -   1,
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 1
+    2: 1
+    3: 1
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:156:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+not ok 12 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any stretch, no heart; no foot ever lands on him unanswered
+  ---
+  duration_ms: 16.508291
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:163:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    sideways easy: every foot that came down on him put him back: feet on him 1, counted 0, put back 0
+    + actual - expected
+    
+      [
+    +   0,
+    +   0
+    -   1,
+    -   1
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 1
+    1: 1
+  actual:
+    0: 0
+    1: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:167:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the nose row lays clean; the mark is one stride past its stand, midway between two of its prints, with room for him clear of both; its prints are on the floor from the start though it comes out of the dark
+not ok 13 - the nose row lays clean; the mark is one stride past its stand, midway between two of its prints, with room for him clear of both; its prints are on the floor from the start though it comes out of the dark
+  ---
+  duration_ms: 0.838955
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:181:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the lay hands the word on
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:183:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the lay refuses, in words, a nose closing that cannot be: a stand an even number of strides from its x (a foot would come down on the mark's far side of him); beats that do not walk its path; one that walks toward him; a stride with no room for him between two prints; a mark off his stretch
+not ok 14 - the lay refuses, in words, a nose closing that cannot be: a stand an even number of strides from its x (a foot would come down on the mark's far side of him); beats that do not walk its path; one that walks toward him; a stride with no room for him between two prints; a mark off his stretch
+  ---
+  duration_ms: 0.656843
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:199:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /nose: it stands 4 strides from its x: an ODD number/. Input:
+    
+    ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ''
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:200:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; off the mark the hold never counts
+not ok 15 - the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after the stamp it stands again and the whole hold starts over; off the mark the hold never counts
+  ---
+  duration_ms: 0.752279
+  type: 'test'
+  location: '/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:208:1'
+  failureType: 'testCodeFailure'
+  error: 'G.noseHears is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/823348404528/scratchpad/base/src/game/gaitNose.test.ts:217:33)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the closing as it was is untouched: with no `nose` a move in its stand only starts the count again, nothing heard
+ok 16 - the closing as it was is untouched: with no `nose` a move in its stand only starts the count again, nothing heard
+  ---
+  duration_ms: 0.809771
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 1
+# fail 15
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5374.562232
+EXIT 1

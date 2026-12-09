@@ -1,0 +1,5 @@
+title: load 985 ms, 33 requests, 46.2 MB by load, 50.6 MB in all, 11 <img> decoded, 0 problems
+1-1: load 878 ms, 79 requests, 46.2 MB by load, 81.1 MB in all, 7 <img> decoded, 0 problems
+2-5: load 1183 ms, 60 requests, 56.6 MB by load, 73.5 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/762861801115/scratchpad/wt-freeze/tools/testlink/smoke-out)
+smoke EXIT 0

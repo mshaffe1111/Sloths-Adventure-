@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: CI's commands run the four tools tests the t-int-engine merge added
+ok 1 - CI's commands run the four tools tests the t-int-engine merge added
+  ---
+  duration_ms: 7.828255
+  type: 'test'
+  ...
+# Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 2 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+  ---
+  duration_ms: 1.322986
+  type: 'test'
+  ...
+# Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 3 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+  ---
+  duration_ms: 26.740891
+  type: 'test'
+  ...
+# Subtest: the glob reader matches bash without globstar
+ok 4 - the glob reader matches bash without globstar
+  ---
+  duration_ms: 0.228129
+  type: 'test'
+  ...
+#   64 units (59 test files, 5 commands) in 66 lines over 9 shards: 1 lines 13.1 min; 5 lines 10.5 min; 6 lines 10.5 min; 6 lines 10.5 min; 9 lines 10.5 min; 9 lines 10.4 min; 11 lines 10.5 min; 9 lines 10.4 min; 10 lines 10.4 min
+#   tools/engine/libstage.test.ts: 108 + 108 + 108 = 324 of 324 rolls, in 3 parts
+# Subtest: the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+ok 5 - the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+  ---
+  duration_ms: 10.515064
+  type: 'test'
+  ...
+# Subtest: planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+ok 6 - planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+  ---
+  duration_ms: 12.822414
+  type: 'test'
+  ...
+# Subtest: for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+ok 7 - for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+  ---
+  duration_ms: 127.986399
+  type: 'test'
+  ...
+# Subtest: --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+ok 8 - --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+  ---
+  duration_ms: 0.791586
+  type: 'test'
+  ...
+# Subtest: the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+ok 9 - the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+  ---
+  duration_ms: 3480.768303
+  type: 'test'
+  ...
+# Subtest: a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+ok 10 - a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+  ---
+  duration_ms: 13565.823059
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17597.027378
+EXIT 0

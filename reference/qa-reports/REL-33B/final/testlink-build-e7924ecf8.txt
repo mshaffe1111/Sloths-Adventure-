@@ -1,0 +1,23 @@
+Tue Dec  8 14:00:05 EST 2026
+test link: HEAD e7924ecf8; main's last release 2c2a49d65 (Merge pull request #82 from mshaffe1111/release-0.10.6); merge-base 2c2a49d65
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 2058 modules transformed.
+rendering chunks...
+computing gzip size...
+tools/testlink/dist/index.html                                                            23.59 kB │ gzip:    14.67 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/game/playRecorder.ts is dynamically imported by src/game/testlink1_1.ts but also statically imported by src/App.tsx, src/components/ControlTestGate.tsx, src/components/ErrorBoundary.tsx, src/components/TouchController.tsx, src/components/blinkWatch.ts, ..., dynamic import will not move module into another chunk.
+
+✓ built in 5.22s
+test link: 418 files (limit 480, 62 free; largest file 8.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+417 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+build.py EXIT 0
+Tue Dec  8 14:00:11 EST 2026

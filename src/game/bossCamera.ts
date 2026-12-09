@@ -72,3 +72,34 @@ export function keepInView(tx: number, vw: number, x0: number, x1: number, margi
   if (x1 - x0 + margin * 2 > vw) return tx;
   return Math.min(x0 - margin, Math.max(x1 + margin - vw, tx));
 }
+
+/**
+ * FRAMING A GIANT (a walking creature five times his height, gait.ts; pieces/gaitPiece.ts asks through PieceHost.frame): how much
+ * wider than usual the view opens (1 = the usual view; the engine divides its zoom by it) so a box holding him and the part of the
+ * creature that matters now fits in the clear view: across the view, and between the HUD band and the foot his body is kept above.
+ * Never wider than GIANT_FRAME.max: he stays a readable size (upright that is this file's 720-unit rule, 1.64 of a 440-unit view).
+ */
+export const GIANT_FRAME = {
+  /** the widest the view opens for a framed box */
+  max: 1.65,
+  /** px of air kept round the box, across and over it */
+  padX: 40,
+  padY: 24,
+  /** how fast it eases out and back (1/s): a look-back's ease-out reads as the camera breathing out, never a cut */
+  rateOut: 2.2,
+  rateIn: 1.4,
+} as const;
+
+export function frameWide(usualVw: number, usualVh: number, band: number, footShare: number, box: { x0: number; x1: number; y0: number; y1: number }): number {
+  // (a hair over the pad the view is then placed with, keepInView: a box that only just fits is still placed)
+  const across = (box.x1 - box.x0 + 2 * GIANT_FRAME.padX + 8) / usualVw;
+  // (the clear height: from under the HUD band to the foot line; the band is css px, so it grows with the view)
+  const tall = (box.y1 - box.y0 + 2 * GIANT_FRAME.padY) / (usualVh * footShare - band);
+  return Math.max(1, Math.min(GIANT_FRAME.max, Math.max(across, tall)));
+}
+
+/** ease the widening toward its target (the swing camera's ease, cameraFollow.ts swingWideEase, at this frame's rates) */
+export function frameWideEase(k: number, target: number, dt: number): number {
+  const n = k + (target - k) * Math.min(1, dt * (target > k ? GIANT_FRAME.rateOut : GIANT_FRAME.rateIn));
+  return Math.abs(target - n) < 0.002 ? target : n;
+}

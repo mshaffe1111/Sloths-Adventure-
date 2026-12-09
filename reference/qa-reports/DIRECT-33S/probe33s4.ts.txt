@@ -1,0 +1,17 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import { gaitX } from '../../src/game/gait.ts';
+import { rearmost } from '../../src/game/pieces/gaitPiece.ts';
+import * as FT from './firsttimer.ts';
+const who = (FT as any)[process.argv[2]] as FT.FirstTimer;
+let piece: GaitPiece | undefined; let f = 0; let kn = 0; let trod = 0; const hist: string[] = [];
+const r = FT.firstTimer('3-3', 1, who, { cap: 900, portrait: process.argv[3] === 'up', onFrame(sim: RealPlay) {
+  f++;
+  piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+  const t = piece!.runs.reduce((n, q) => n + q.trod, 0);
+  hist.push(`${(f / 30).toFixed(1)} x ${Math.round(sim.p.x)} vx ${Math.round(sim.p.vx)} ${piece!.runs.map((q, i) => `${i}:${q.s.phase}/${Math.round(gaitX(q.def, q.s))}/rear${Math.round(rearmost(q))}/feet${q.feet.map(Math.round).join(';')}`).filter((s) => !/wait|gone|asleep/.test(s)).join(' ')}`);
+  if (hist.length > 45) hist.shift();
+  if (t !== trod || piece!.knocks.length !== kn) { console.log('--- KNOCK trod', t, 'knocks', piece!.knocks.length, JSON.stringify(piece!.knocks.at(-1))); console.log(hist.slice(-45).filter((_, i) => i % 3 === 0 || i > 40).join('\n')); trod = t; kn = piece!.knocks.length; }
+} });
+console.log(r.end, r.time);

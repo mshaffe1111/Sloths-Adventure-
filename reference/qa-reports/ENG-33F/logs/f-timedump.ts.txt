@@ -1,0 +1,25 @@
+// Every stage's model times, as the two checks read them: modelStage typical / fast / slow for all stages x stageQuality's 3 variants,
+// and guardRoll's quick for every rollGuard roll (Worlds 1-4, 10 rolls a stage). One line a number, full precision.
+import fs from 'node:fs';
+import 'ROOT/src/game/headlessDom.ts';
+import { generateAllLevels } from 'ROOT/src/game/worldsData.ts';
+import { generateStage, setLayoutVariant } from 'ROOT/src/game/stageGenerator.ts';
+import { modelStage, MODEL_TYPICAL, MODEL_FAST, MODEL_SLOW } from 'ROOT/src/game/stageTime.ts';
+import { guardRoll } from 'ROOT/tools/inspect/eraRoll.ts';
+import { rollVariants } from 'ROOT/tools/inspect/era.ts';
+const which = process.argv[2], out = process.argv[3];
+const levels = generateAllLevels();
+const lines: string[] = [];
+if (which === 'model') {
+  for (const l of levels) for (const v of [null, 371001, 664213]) {
+    setLayoutVariant(v);
+    let st; try { st = generateStage(l); } catch (e) { lines.push(`${l.id}@${v} ERROR ${String((e as Error).message).slice(0, 80)}`); continue; } finally { setLayoutVariant(null); }
+    for (const P of [MODEL_TYPICAL, MODEL_FAST, MODEL_SLOW]) { const m = modelStage(st, P); lines.push(`${l.id}@${v} ${P.name} ${m.total} ${m.walk} ${m.special} ${m.zone} ${m.fight} ${m.collect} gaits ${st.gaits?.length ?? 0}`); }
+  }
+} else {
+  const ROLLS = rollVariants(10, 1028);
+  const STAGES = levels.filter((c) => c.worldIndex <= 4 && c.objectiveType !== 'boss_lair' && c.id !== '4-D');
+  for (const c of STAGES) for (const v of ROLLS) { const r = guardRoll(c, v); lines.push(`${c.id} roll ${v} quick ${r.quick} floor ${r.floor} ok ${r.ok}`); }
+}
+fs.writeFileSync(out, lines.join('\n') + '\n');
+console.log(which, lines.length, 'lines');

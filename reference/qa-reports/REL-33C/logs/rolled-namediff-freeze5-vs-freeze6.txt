@@ -1,0 +1,4 @@
+REL-33C: the rolled jobs' top-level tests by name, freeze 5 (run 48135360811) vs freeze 6 (run 48166726158): 560 -> 561
+516a517
+> THE CAREFUL PLAYER on 3-3 (he moves only while it walks, stands when it stops, keeps a pace behind the hind foot of one walking his way): Normal and Easy, sideways and upright, seeds 1-16: he reaches 
+(the one added: tools/inspect/gaitBots.test.ts, rolled (9), ENG-33U)

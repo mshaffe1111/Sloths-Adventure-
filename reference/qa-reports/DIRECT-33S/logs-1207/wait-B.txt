@@ -1,0 +1,15 @@
+ADULT normal side: on the mark 132.4 s, its stand 141.3 s: WAIT 8.9 s; reveal said 166.3 s: drawn off body 13592..14180 view 12727..14554 IN VIEW; end shrine 178.6 s
+KID easy side: on the mark 137.1 s, its stand 147.1 s: WAIT 10.0 s; reveal said 172.1 s: drawn off body 13592..14180 view 12734..14561 IN VIEW; end shrine 185.5 s
+CHILD normal side: on the mark 233.5 s, its stand 242.3 s: WAIT 8.9 s; reveal said 274.0 s: drawn off body 14264..14936 view 13023..14210 OUT OF VIEW; end shrine 298 s
+CHILD easy side: on the mark 177.9 s, its stand 187.9 s: WAIT 10.0 s; reveal said 213.0 s: drawn off body 13592..14180 view 12726..14554 IN VIEW; end shrine 231.8 s
+MIDDLE normal side: on the mark 154.4 s, its stand 163.3 s: WAIT 8.9 s; reveal said 188.3 s: drawn off body 13592..14180 view 12727..14555 IN VIEW; end shrine 201.3 s
+MIDDLE easy side: on the mark 150.3 s, its stand 160.3 s: WAIT 10.0 s; reveal said 185.4 s: drawn off body 13592..14180 view 12730..14557 IN VIEW; end shrine 201.1 s
+EXPERT normal side: on the mark 146.0 s, its stand 154.8 s: WAIT 8.9 s; reveal said 179.7 s: drawn off body 13592..14180 view 12728..14556 IN VIEW; end shrine 193.7 s
+ADULT normal up: on the mark 132.4 s, its stand 138.1 s: WAIT 5.7 s; reveal said 163.1 s: drawn off body 13592..14180 view 13304..13975 IN VIEW; end shrine 175.4 s
+KID easy up: on the mark 137.1 s, its stand 143.5 s: WAIT 6.4 s; reveal said 168.5 s: drawn off body 13592..14180 view 13308..13966 IN VIEW; end shrine 181.9 s
+CHILD normal up: on the mark 223.5 s, its stand 229.2 s: WAIT 5.7 s; reveal said 260.3 s: drawn off body 14264..14852 view 13329..13840 OUT OF VIEW; end shrine 284.6 s
+CHILD easy up: on the mark 171.7 s, its stand 178.1 s: WAIT 6.4 s; reveal said 204.8 s: drawn off body 13760..14348 view 13339..14065 IN VIEW; end shrine 222.5 s
+MIDDLE normal up: on the mark 149.1 s, its stand 154.8 s: WAIT 5.7 s; reveal said 179.8 s: drawn off body 13592..14180 view 13286..13979 IN VIEW; end shrine 194.4 s
+MIDDLE easy up: on the mark 146.9 s, its stand 153.3 s: WAIT 6.4 s; reveal said 178.5 s: drawn off body 13592..14180 view 13313..13983 IN VIEW; end shrine 194.2 s
+EXPERT normal up: on the mark 143.7 s, its stand 149.4 s: WAIT 5.7 s; reveal said 175.4 s: drawn off body 13760..14348 view 13340..14064 IN VIEW; end shrine 188.1 s
+EXIT 0

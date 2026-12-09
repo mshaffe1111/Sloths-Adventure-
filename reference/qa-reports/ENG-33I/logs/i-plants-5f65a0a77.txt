@@ -1,0 +1,46 @@
+plants, once each, clean worktree of 5f65a0a77, each put back (git checkout); started Sun Dec  6 21:33:36 EST 2026
+PLANT 1 the piece: a falling foot does not count in a nose closing (as in the old one): RED exit 1; # tests 22 # pass 14 # fail 8
+    not ok 1 - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, normal: he may move (it walks: n
+    not ok 4 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, normal: the foot that comes down there s
+    not ok 5 - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, easy: he may move (it walks: not
+    not ok 8 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, easy: the foot that comes down there sho
+    not ok 9 - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, sideways, normal: he may move (it walks: 
+    not ok 12 - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, normal: the foot that comes down there
+PLANT 2 the script: the hold never listens (a move only starts the count again): RED exit 1; # tests 22 # pass 15 # fail 7
+    not ok 3 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, normal: the first is spared, the next turns its head, and 
+    not ok 7 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, easy: the first is spared, the next turns its head, and it
+    not ok 11 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, normal: the first is spared, the next turns its head, an
+    not ok 15 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, sideways, easy: the first is spared, the next turns its head, and 
+    not ok 19 - the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is
+    not ok 20 - a JUMP at the mark, once it listens, is a miss like any move (in the air over the mark he is heard); a jump before the grace is not
+PLANT 3 the drawer: its head never comes down over the mark: RED exit 1; # tests 22 # pass 18 # fail 4
+    not ok 2 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, normal: it comes from behind and stands with a front foot a stri
+    not ok 6 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, easy: it comes from behind and stands with a front foot a stride
+    not ok 10 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, normal: it comes from behind and stands with a front foot a st
+    not ok 14 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, sideways, easy: it comes from behind and stands with a front foot a stri
+PLANT 4 the script: the mark one stride further on (on a print): RED exit 1; # tests 22 # pass 6 # fail 16
+    not ok 1 - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, normal: he may move (it walks: n
+    not ok 2 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, normal: it comes from behind and stands with a front foot a stri
+    not ok 3 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, normal: the first is spared, the next turns its head, and 
+    not ok 5 - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, easy: he may move (it walks: not
+    not ok 6 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, easy: it comes from behind and stands with a front foot a stride
+    not ok 7 - RED ON THE BASE (a move in the hold costs nothing): A MISS IN THE HOLD, upright, easy: the first is spared, the next turns its head, and it
+PLANT 5 the piece: the view is not asked to hold its head over the mark: RED exit 1; # tests 22 # pass 20 # fail 2
+    not ok 2 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, normal: it comes from behind and stands with a front foot a stri
+    not ok 6 - RED ON THE BASE (its nose is not over him): HE WAITS AT THE MARK, upright, easy: it comes from behind and stands with a front foot a stride
+PLANT 6 the checks: an even number of strides is not refused: RED exit 1; # tests 22 # pass 21 # fail 1
+    not ok 18 - the lay refuses, in words, a nose closing that cannot be: a stand an even number of strides from its x (a foot would come down on the mark
+PLANT 7 the piece: its line of prints is not on the floor before it comes: RED exit 1; # tests 22 # pass 21 # fail 1
+    not ok 17 - the nose row lays clean; the mark is one stride past its stand, midway between two of its prints, with room for him clear of both; its pri
+PLANT 8 the script: after a stamp in its stand it goes into a stop, not back to its stand: RED exit 1; # tests 22 # pass 21 # fail 1
+    not ok 21 - a stamp in its stand goes back to its STAND, not into a stop of its walk in: with a listening stop as its script's last beat, the frame th
+PLANT 9 the bot: it does not read a nose closing's walk off past its wall: RED exit 1; # tests 1 # pass 0 # fail 1
+    not ok 1 - NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it w
+PLANT 10 the bot: no foot dodge in a nose closing: RED exit 1; # tests 1 # pass 0 # fail 1
+    not ok 1 - NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it w
+PLANT 11 the bot: it leaves the mark as soon as the sniff is over (does not wait for its hindmost foot): RED exit 1; # tests 1 # pass 0 # fail 1
+    not ok 1 - NOSE TO NOSE: every bot walks to the mark and waits there for it, holds still under its nose through its stand and its sniff, stays as it w
+PLANT 12 the script: a jump at the mark is not heard: RED exit 1; # tests 22 # pass 21 # fail 1
+    not ok 20 - a JUMP at the mark, once it listens, is a miss like any move (in the air over the mark he is heard); a jump before the grace is not
+put back: git status --short is clean
+EXIT 0 Sun Dec  6 21:34:06 EST 2026

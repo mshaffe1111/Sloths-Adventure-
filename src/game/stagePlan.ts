@@ -94,7 +94,7 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   3: [
     { ...S('sprint', 'Into the Grotto', 'Stand still, and the glowworms show the way down.'), travel: 'down' },
     S('stealth', 'Glowworm Path', 'Prowlers never look up. Hang high, and stay out of the light.'),
-    S('purge', 'Footprints in a Circle', 'Drive off the prowlers circling in the dark.'),
+    S('stealth', 'Footprints in a Circle', 'Something huge is walking in the dark. Follow its footprints.'),
     S('ascent', 'The Sinkhole', 'Climb the sinkhole wall toward the moonlight.'),
     S('stealth', 'Sleeping Vines', 'The old thorn vines are asleep. Do not wake them.'),
     S('relic_hunt', "Grandma's Things", "Dot hid Grandma's things in the ferns. Find {n} of them.", 5),

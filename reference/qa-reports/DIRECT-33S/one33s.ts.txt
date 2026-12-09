@@ -1,0 +1,8 @@
+import '../../src/game/headlessDom.ts';
+import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import type { RealPlay } from '../../src/game/realPlay.ts';
+import * as FT from './firsttimer.ts';
+const who = (FT as any)[process.argv[2]] as FT.FirstTimer; const seed = Number(process.argv[4] ?? 1);
+let piece: GaitPiece | undefined;
+const r = FT.firstTimer('3-3', seed, who, { cap: 900, portrait: process.argv[3] === 'up', onFrame(sim: RealPlay) { piece ??= (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait'); } });
+console.log(process.argv.slice(2).join(' '), r.end, r.time, 'trod', piece!.runs.map((q) => q.trod).join(','), 'stamps', piece!.runs.map((q) => q.s.stamps).join(','));

@@ -77,6 +77,15 @@ async function playOne(browser, scen, orient) {
   const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript({ path: path.join(here, 'instrument.js') });
+  // PERF_BOOT=/tools/engine/<boot>.ts [PERF_BOOT_GLOBALS='{"__X_SLOT":"3-3"}']: a toy row's page boot, imported before the game's entry
+  // (the stills' route: tools/engine/rootshoot.mjs), so a piece's toy row is draw-checked under a lent slot before its level exists
+  if (process.env.PERF_BOOT) {
+    if (process.env.PERF_BOOT_GLOBALS) await ctx.addInitScript((gl) => Object.assign(globalThis, gl), JSON.parse(process.env.PERF_BOOT_GLOBALS));
+    await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
+      const resp = await r.fetch();
+      r.fulfill({ response: resp, body: `import "${process.env.PERF_BOOT}";\n${await resp.text()}` });
+    });
+  }
   // PERF_SRCLOG=1: also name the image behind every draw and its largest drawn size (srclog.js; it changes no judged count)
   if (process.env.PERF_SRCLOG) await ctx.addInitScript({ path: path.join(here, 'srclog.js') });
   const page = await ctx.newPage();

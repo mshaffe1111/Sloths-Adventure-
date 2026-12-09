@@ -1,0 +1,23 @@
+// A camera trace of shipped stages: 60 s of real play by the adult bot (tools/inspect/firsttimer.ts: the real engine, its own camera
+// running at phone size), upright and sideways: camera x, y, zoom and the framed pull-out on every frame.
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import 'ROOT/src/game/headlessDom.ts';
+import { firstTimer, FT_ADULT } from 'ROOT/tools/inspect/firsttimer.ts';
+const out = process.argv[2];
+const lines: string[] = [];
+for (const id of ['1-1', '3-2']) for (const portrait of [true, false]) {
+  const rows: string[] = [];
+  let far = 0, x0 = NaN;
+  const r = firstTimer(id, 1, FT_ADULT, { cap: 60, portrait, onFrame(sim: any) {
+    const e = sim.e;
+    if (Number.isNaN(x0)) x0 = sim.p.x;
+    far = Math.max(far, sim.p.x);
+    rows.push(`${rows.length} ${e.camera.x} ${e.camera.y} ${e.zoom} ${e.frameWide ?? 1}`);
+  } });
+  const text = rows.join('\n'), n = portrait ? 'upright' : 'sideways';
+  if (out) fs.writeFileSync(`${out}-${id}-${n}.txt`, text + '\n');
+  const xs = new Set(rows.map((l) => l.split(' ')[1])).size, ys = new Set(rows.map((l) => l.split(' ')[2])).size;
+  lines.push(`${id} ${n}: ${rows.length} frames, he went from x ${Math.round(x0)} to ${Math.round(far)} (end '${r.end}'), ${xs} camera x values and ${ys} y values, sha256 ${createHash('sha256').update(text).digest('hex').slice(0, 16)}`);
+}
+console.log(lines.join('\n'));

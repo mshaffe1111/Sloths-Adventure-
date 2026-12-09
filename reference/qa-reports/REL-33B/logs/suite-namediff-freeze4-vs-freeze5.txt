@@ -1,0 +1,37 @@
+old 4961 tests, new 4969 tests
+  + A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM: one that walks toward him marks time at its path's end; he stands still on the print of each of its four feet in turn: that foot is kept down (or u
+  + IT COMES TO HIM, the script: wherever he stands still from its `from` to the wall's face (every 6 px, both settings) it stands with its head over him (his middle within its mark's room, a front foot a
+  + RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp's dust and a spare
+  + RED ON THE BASE (it walked to its fixed stand, and its front foot came down on him): IT COMES TO HIM WHERE HE WAITS, ON THE OLD STAND'S PRINT, sideways, easy (ENG-33R; on the base: OFF THE MARK, ON A 
+  + RED ON THE BASE (it walked to its fixed stand, and its front foot came down on him): IT COMES TO HIM WHERE HE WAITS, ON THE OLD STAND'S PRINT, sideways, normal (ENG-33R; on the base: OFF THE MARK, ON 
+  + RED ON THE BASE (it walked to its fixed stand, and its front foot came down on him): IT COMES TO HIM WHERE HE WAITS, ON THE OLD STAND'S PRINT, upright, easy (ENG-33R; on the base: OFF THE MARK, ON A P
+  + RED ON THE BASE (it walked to its fixed stand, and its front foot came down on him): IT COMES TO HIM WHERE HE WAITS, ON THE OLD STAND'S PRINT, upright, normal (ENG-33R; on the base: OFF THE MARK, ON A
+  + RED ON THE BASE (its feet put him back behind the wall it had broken): ONE WHO RUNS AFTER IT ONCE ITS STAMP HAS BROKEN THE WALL, sideways, easy (ENG-33R): the story is over, its feet tread no one, as 
+  + RED ON THE BASE (its feet put him back behind the wall it had broken): ONE WHO RUNS AFTER IT ONCE ITS STAMP HAS BROKEN THE WALL, sideways, normal (ENG-33R): the story is over, its feet tread no one, a
+  + RED ON THE BASE (its feet put him back behind the wall it had broken): ONE WHO RUNS AFTER IT ONCE ITS STAMP HAS BROKEN THE WALL, upright, easy (ENG-33R): the story is over, its feet tread no one, as a
+  + RED ON THE BASE (its feet put him back behind the wall it had broken): ONE WHO RUNS AFTER IT ONCE ITS STAMP HAS BROKEN THE WALL, upright, normal (ENG-33R): the story is over, its feet tread no one, as
+  + RED ON THE BASE (its walk on over him put him back): HE MOVES UNDER IT AS IT WALKS ON, sideways, easy (ENG-33R, the lead's ruling: "when it walks, we walk"): he steps under its next front foot as it i
+  + RED ON THE BASE (its walk on over him put him back): HE MOVES UNDER IT AS IT WALKS ON, sideways, normal (ENG-33R, the lead's ruling: "when it walks, we walk"): he steps under its next front foot as it
+  + RED ON THE BASE (its walk on over him put him back): HE MOVES UNDER IT AS IT WALKS ON, upright, easy (ENG-33R, the lead's ruling: "when it walks, we walk"): he steps under its next front foot as it is
+  + RED ON THE BASE (its walk on over him put him back): HE MOVES UNDER IT AS IT WALKS ON, upright, normal (ENG-33R, the lead's ruling: "when it walks, we walk"): he steps under its next front foot as it 
+  + RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall's painted face stan
+  + a stamp in its stand goes back to its STAND: a nose closing walks no script (ENG-33R), so a listening stop given in its beats is never walked; it comes straight to him and stands, and the frame the st
+  + every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and no creature 
+  + the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after th
+  + the lay refuses, in words, a nose closing that cannot be: one that walks toward him; a stride with no room for him between two prints; a wall's stamp off his stretch; a script given (it walks none); o
+  + the nose row lays clean; its mark, where it comes to stand over him, is a stride past its lead with its last foot down a front foot, midway to where the next front foot comes down, with room for him c
+  + without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark w
+  - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, sideways, easy: he may move (it walks: nothing is heard), and on the print its next front foot lands o
+  - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, sideways, normal: he may move (it walks: nothing is heard), and on the print its next front foot lands
+  - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, easy: he may move (it walks: nothing is heard), and on the print its next front foot lands on
+  - RED ON THE BASE (a foot comes down on him and nothing happens): HE MOVES UNDER IT AS IT WALKS ON, upright, normal: he may move (it walks: nothing is heard), and on the print its next front foot lands 
+  - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any s
+  - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, sideways, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any
+  - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, easy: the foot that comes down there shows its shadow first and puts him back on a print as on any st
+  - RED ON THE BASE (a foot comes down on him and nothing happens): OFF THE MARK, ON A PRINT, upright, normal: the foot that comes down there shows its shadow first and puts him back on a print as on any 
+  - a stamp in its stand goes back to its STAND, not into a stop of its walk in: with a listening stop as its script's last beat, the frame the stamp is over it stands and nothing is heard until he has he
+  - every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) no creature sheet: its giant, frogs and threads are drawn in code
+  - the hold, step by step (the script alone): coming to the mark he is not heard; still at the mark for the grace, it listens; a move then is a miss (spared, then the tell and a stamp in place); after th
+  - the lay refuses, in words, a nose closing that cannot be: a stand an even number of strides from its x (a foot would come down on the mark's far side of him); beats that do not walk its path; one that
+  - the nose row lays clean; the mark is one stride past its stand, midway between two of its prints, with room for him clear of both; its prints are on the floor from the start though it comes out of the
+  - without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back, and one who runs on past the closing's mark never has t

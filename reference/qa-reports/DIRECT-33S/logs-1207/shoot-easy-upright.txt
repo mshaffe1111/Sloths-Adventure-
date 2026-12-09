@@ -1,0 +1,22 @@
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-1-circle-upright.jpg {"x":1130,"y":590,"giants":"wait@3200 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-2-ledge-watch-upright.jpg {"x":2289,"y":590,"giants":"walk@3284 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-3-first-follow-upright.jpg {"x":2596,"y":770,"giants":"walk@3536 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-4-frog-line-upright.jpg {"x":4446,"y":770,"giants":"stop@5300 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-5-read-alone-upright.jpg {"x":5369,"y":770,"giants":"stop@6224 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-6-breather-upright.jpg {"x":5980,"y":770,"giants":"asleep@6896 wait@6896 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7-look-back-upright.jpg {"x":6961,"y":770,"giants":"asleep@6896 stop@7820 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7b-into-the-dark-upright.jpg {"x":8615,"y":770,"giants":"asleep@6896 home@9416 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-7c-gone-upright.jpg {"x":8626,"y":770,"giants":"asleep@6896 gone@9584 wait@11210 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-8a-out-of-the-dark-upright.jpg {"x":9839,"y":770,"giants":"asleep@6896 gone@9584 walk@11126 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-8b-under-belly-upright.jpg {"x":10209,"y":770,"giants":"asleep@6896 gone@9584 stop@10874 wait@12164","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9a-at-the-mark-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 walk@11828","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9b-nose-to-nose-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 stand@12416","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9c-sniff-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 sniff@12416","wall":null}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9d-over-him-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@12836","wall":null}
+9e-wall-broken TIMED OUT {"x":12498.519999999979,"reached":true,"ok":false,"phase":"off"}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9e-wall-broken-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@13424","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9e2-it-waits-8s-upright.jpg {"x":12499,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@13424","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9f-reveal-dot-upright.jpg {"x":13496,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@14432","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-9g-reveal-pokey-upright.jpg {"x":13610,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 off@14600","wall":true}
+shot reference/qa-reports/DIRECT-33S/stills/3-3-easy-10-out-eyes-upright.jpg {"x":15073,"y":770,"giants":"asleep@6896 gone@9584 gone@9950 gone@14936","wall":true}
+EXIT 0

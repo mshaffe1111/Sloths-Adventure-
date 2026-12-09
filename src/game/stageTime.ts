@@ -15,6 +15,7 @@
  *   fights     a few seconds for every animal on the route (less for a flier, which hovers away from the path)
  *   collecting handling time for relics and cages
  * For a vertical stage (an ascent) it is the sum of the time of every step of the climb that the generator recorded.
+ *   giants     over a walking giant's stretch (gait.ts) the walk is never quicker than the giant's own script lets him by (gaitTime.ts)
  * Deaths and retries are not modelled: they only add time, so these are clean-run numbers.
  *
  * Three players are modelled: `typical` (takes the safe lane of every fork), `fast` (quick hands, takes the quickest lane), `slow`.
@@ -23,6 +24,8 @@ import type { GeneratedStage } from './stageGenerator.ts';
 import type { LaneFork, LaneRoute, ObjectiveType } from './types.ts';
 import { PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
+import { gaitFloor } from './gaitTime.ts';
+import { stretchLen } from './gait.ts';
 
 export interface ModelParams {
   name: 'fast' | 'typical' | 'slow';
@@ -175,7 +178,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
     laneSpan += f.x1 - f.x0;
   }
   const route = towerWalk ?? stage.exitTotemX - stage.spawnX;
-  const walk = Math.max(0, route - laneSpan) / v + laneTotal;
+  // (behind a walking giant he is no quicker than its script: over each giant's stretch, the longer of his walk there and its own time)
+  const walk = Math.max(0, route - laneSpan) / v + laneTotal + gaitFloor(stage.gaits, (g) => stretchLen(g) / v);
 
   let special = 0;
   for (const vn of stage.vines) {

@@ -1,0 +1,21 @@
+REL-33B step 3: What's New 0.10.7 ("Something huge in the dark"), the five lines on a021fa6db (merge of t-eng-33t a460fa682).
+Each claim checked by file and line on a021fa6db. Lengths: 73, 86, 79, 71, 62 (whatsNew.test limits: 3-8 lines, each <= 90).
+1. "New stage: Footprints in a Circle. Something huge is walking in the dark."
+   src/game/stagePlan.ts:97, the stage's name and blurb, word for word.
+2. "I follow its footprints. When it walks, I walk. When it stops to listen, I hold still."
+   src/game/gait.ts:2-3 (move while it moves, be still when it stops), :14-20 (each stop opens a listen window; a move it hears is a
+   miss); the closing too: gait.ts:28-36 (it stands with its head over him; held still, it listens; a move is a miss).
+3. "If it hears me, it stamps, and I land back on an old footprint. No hearts lost."
+   src/game/pieces/gaitPiece.ts:343-344 (the stamp sets a knock to his last safe print), :416 host.setBack; src/game/engine.ts:802
+   setBack -> lanternSetBack; gait.ts:5 "Never a heart".
+4. "Little cave frogs hop along in its footprints and freeze when it stops."
+   src/game/frogLine.ts:2, :5-6; laid in src/game/direct/level33.ts:184 (frogLines).
+5. "Its last big stamp breaks the mud wall, and the way out opens."
+   ENG-33R: the closing walks no script and comes to him wherever he stops (level33.ts:108, :120, :127 close beats []; :239-242).
+   gait.ts:743-749: in its walk off the footfall offPace names (s.wallAt) is weight 2 and pushes 'break'; every footfall after it is
+   weight 1 (`last` needs !s.broke), and a walk off never listens (gait.ts:786, the NOSE_KEEP note; the off phase pushes no tell or stamp), so it is the LAST big stamp.
+   gaitPiece.ts:351-357: wall.broken = true, playBossSlam + playCrumble, shake. level33.ts:158 (closing wall), :251 (the flag past the
+   wall, reached only once the stamp has broken it). gait.ts:731-733: before its stamp it walks on to its wall whatever he does, so
+   the wall breaks wherever he waited (the freeze-4 hole: one who waited short of the old mark had it stand for good, wall unbroken).
+Date: '2026-12-07' -> the ship day from `date` (proposed: 2026-12-08).
+Lead's word (1:42 PM ET, from-session lead): (A) date 2026-12-08, five lines and title as they are.
