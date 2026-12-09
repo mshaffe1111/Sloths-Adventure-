@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.8',
+    date: '2026-12-08',
+    title: 'Right behind it',
+    items: [
+      'In Footprints in a Circle, I stay right behind the huge thing in the dark.',
+      'When it walks, I walk behind it. When it stops, I wait by its back foot.',
+      'If it walks my way and I kept still, it holds its foot up high so I can walk under.',
+    ],
+  },
+  {
     version: '0.10.7',
     date: '2026-12-08',
     title: 'Something huge in the dark',
