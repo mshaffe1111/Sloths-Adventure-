@@ -23,8 +23,11 @@ import type { Box, Post, PredatorDef, PredatorEvents, PredatorState, Prey, RailS
 
 type Pt = { x: number; y: number };
 
-/** Pokey's height (px): the tip's reach and the art's sizes are counted in it (engine.ts's player, 48 tall) */
-export const POKEY_H = 48;
+/** Pokey's drawn standing height (world px; heroSprite.ts HERO_UNITS x HERO_SPRITE_SCALE, the catalog's pokey_units): the brief counts the
+ *  tip's reach and the art's sizes in it */
+export const POKEY_H = 66 * 1.35;
+/** his body as the hurt boxes meet it (engine.ts's player box, 48 tall): what the tip and the eye-light find */
+export const HERO_BODY = 48;
 /** the tip draws back up for this long after a touch that missed (s) before it may feel again */
 export const TIP_UP = 0.45;
 /** close enough to a spot to be at it (px) */
@@ -91,7 +94,7 @@ export function checkRail(def: PredatorDef): string[] {
   if (!(r.easyHear > 0 && r.easyHear <= 1)) say("Easy's hearing is a multiple of a noise's reach above 0 and at most 1");
   if (!real(r.pulse.normal) || !(r.pulse.easy >= r.pulse.normal)) say("its edge pulse starts above 0 px, and Easy's never nearer than Normal's");
   if (!real(r.wary) || !real(r.tip) || !real(r.cone.deep) || !real(r.cone.wide) || !(r.cone.near >= 0)) say('its wary speed, tip reach and eye-light above 0');
-  if (r.tip > 2.5 * POKEY_H + 1e-9) say(`its tip reaches ${r.tip} px under its rail: at most 2.5 Pokey heights (${2.5 * POKEY_H} px)`);
+  if (r.tip > 2.5 * POKEY_H + 1e-9) say(`its tip reaches ${r.tip} px under its rail: at most 2.5 Pokey heights (${(2.5 * POKEY_H).toFixed(1)} px)`);
   if (!def.fears?.length) say('it fears the lantern (a lure post): its fears name it');
   return bad;
 }
@@ -103,7 +106,7 @@ export function inLight(def: PredatorDef, s: PredatorState, hero: Pick<Prey, 'x'
   const c = def.rail?.cone;
   if (!c) return false;
   // (his middle, half his height over his feet, against the cone)
-  const dy = hero.y - POKEY_H / 2 - s.y;
+  const dy = hero.y - HERO_BODY / 2 - s.y;
   if (dy < 0 || dy > c.deep) return false;
   return Math.abs(hero.x - s.x) <= c.near + (c.wide - c.near) * (dy / c.deep) + HERO_HALF_W;
 }
@@ -134,7 +137,7 @@ export function railHurt(def: PredatorDef, s: PredatorState): Box | null {
 
 /** is he under its head, inside its tip's reach (his head within `tip` under the rail)? */
 const underTip = (def: PredatorDef, s: PredatorState, hero: Pick<Prey, 'x' | 'y'>): boolean =>
-  Math.abs(hero.x - s.x) <= def.act.reach / 2 + HERO_HALF_W && hero.y - POKEY_H <= s.y + (def.rail?.tip ?? 0) && hero.y > s.y;
+  Math.abs(hero.x - s.x) <= def.act.reach / 2 + HERO_HALF_W && hero.y - HERO_BODY <= s.y + (def.rail?.tip ?? 0) && hero.y > s.y;
 
 // ───────────────────────────── what it hears ─────────────────────────────
 

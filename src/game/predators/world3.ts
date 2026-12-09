@@ -56,7 +56,7 @@ export const OLD_THORN: PredatorDef = {
   speed: { rest: 40, hunt: 300 },
   engage: 60, tell: 1.0,
   // (the act is the feeling tip: it touches for 0.8 s, 56 px wide, down from the rail rail.tip px)
-  act: { aim: 'below', seconds: 0.8, speed: 0, reach: 56, tall: 120 },
+  act: { aim: 'below', seconds: 0.8, speed: 0, reach: 56, tall: 220 },
   recover: 0.8, cool: 1, giveUp: 3,
   easy: { tell: 1.6, cool: 1, speed: 170 / 300 },
   fears: ['lantern'],
@@ -66,7 +66,8 @@ export const OLD_THORN: PredatorDef = {
     cone: { deep: 420, wide: 170, near: 30 },
     search: { normal: 3, easy: 2 },
     shadow: { normal: 0.6, easy: 1.0 },
-    tip: 120,
+    // (2.5 Pokey heights is 222.75 px: his drawn 89.1, rail.ts POKEY_H)
+    tip: 220,
     easyHear: 0.75,
     pulse: { normal: 900, easy: 1100 },
   },

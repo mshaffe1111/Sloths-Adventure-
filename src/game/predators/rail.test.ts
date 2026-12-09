@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import { checkPredator, tellOf, TELL_MIN } from './core.ts';
 import { OLD_THORN, WORLD3 } from './world3.ts';
 import { castDef } from './registry.ts';
-import { chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, POKEY_H } from './rail.ts';
+import { chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './rail.ts';
+import { HERO_SPRITE_SCALE, HERO_UNITS } from '../heroSprite.ts';
 import { newPredator } from './core.ts';
 import type { LurePost } from './lure.ts';
 import type { PredatorDef, PredatorState, Prey, Scene } from './types.ts';
@@ -45,7 +46,7 @@ test('the kind is fair (checkPredator) and its world lists it; a planted fault i
   assert.ok(WORLD3.includes(OLD_THORN));
   assert.equal(castDef('oldThorn', 3)?.rail, OLD_THORN.rail);
   // (the plant: a tip shadow under TELL_MIN, an Easy that hears further, a tip that reaches past 2.5 Pokey heights)
-  const bad: PredatorDef = { ...OLD_THORN, rail: { ...OLD_THORN.rail!, shadow: { normal: 0.3, easy: 0.2 }, easyHear: 1.2, tip: 200 } };
+  const bad: PredatorDef = { ...OLD_THORN, rail: { ...OLD_THORN.rail!, shadow: { normal: 0.3, easy: 0.2 }, easyHear: 1.2, tip: 260 } };
   const said = checkRail(bad).join(' | ');
   assert.match(said, /shadow shows 0.3 s/);
   assert.match(said, /Easy's tip shadow/);
@@ -172,7 +173,7 @@ test('the feeling tip: while HUNTING it finds a sloth still in the open, only af
     assert.ok(shadow >= shadowOf(OLD_THORN, easy) - 1e-6, `${easy ? 'Easy' : 'Normal'}: its shadow showed ${shadow.toFixed(2)} s first`);
     const box = railHurt(OLD_THORN, s)!;
     assert.ok(box.y + box.h <= s.y + 2.5 * POKEY_H + 1e-6, 'the tip reaches at most 2.5 Pokey heights under the rail');
-    assert.ok(hero.y - POKEY_H < box.y + box.h, 'it reaches a standing sloth');
+    assert.ok(hero.y - HERO_BODY < box.y + box.h, 'it reaches a standing sloth');
     // asleep and wary: the tip never comes
     for (const mood of ['asleep', 'wary'] as const) {
       const q = hunter(1000);
@@ -254,5 +255,7 @@ test('the toy\'s pieces: two moss curtains under its rail, the lantern past them
   const L = thornToyLayout('normal');
   assert.equal(L.beats[0].ferns!.length, 2);
   for (const f of THORN_X.fern) assert.ok(f > RAIL[0].x && f < THORN_LANTERN.x);
-  for (const p of RAIL) assert.ok(FLOOR - POKEY_H <= p.y + OLD_THORN.rail!.tip, 'a standing sloth\'s head is in the tip\'s reach');
+  for (const p of RAIL) assert.ok(FLOOR - HERO_BODY <= p.y + OLD_THORN.rail!.tip, 'a standing sloth\'s body is in the tip\'s reach');
+  // (Pokey heights are his drawn height, the catalog's: the brief's unit)
+  assert.equal(POKEY_H, HERO_UNITS * HERO_SPRITE_SCALE);
 });

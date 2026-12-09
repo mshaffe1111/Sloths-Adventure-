@@ -11,7 +11,7 @@ import { POKEY_H, pulseOf } from './predators/rail.ts';
 import type { PredatorDef, PredatorState } from './predators/types.ts';
 
 /** the head's drawn size: about 1.5 Pokey tall, hung from its rail */
-export const HEAD = { w: 78, h: Math.round(1.5 * POKEY_H) } as const;
+export const HEAD = { w: Math.round(1.5 * POKEY_H), h: Math.round(1.5 * POKEY_H) } as const;
 /** the body: a roof root about 1 Pokey thick along the rail */
 export const BODY_THICK = POKEY_H;
 /** the edge pulse's beat by mood (pulses a second) */

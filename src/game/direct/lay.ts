@@ -52,7 +52,7 @@ const GROUND_MIN = 90;
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
 const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
-const RAIL_HEAD = { width: 72, height: 72, hp: 1 } as const;
+const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 /** the roof-rail hunters a direct level may lay (predators/world3.ts) */
 export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
