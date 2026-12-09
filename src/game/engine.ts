@@ -190,7 +190,10 @@ import {
 import { InputEngine } from './inputEngine.ts';
 import { sound } from './audio.ts';
 import type { DrumBeat } from '../audio/drum.ts';
-import { drumDoubled, tempoBeat, type TempoSpec } from './tempo.ts';
+import { drumDoubled, tempoBar, tempoBeat, type TempoSpec } from './tempo.ts';
+import { onHum } from './thread.ts';
+import { humScore } from './humTune.ts';
+import { HumMusic } from './humMusic.ts';
 import { BarRun } from './phrase.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { bossMaterial, materialFor } from '../audio/combat.ts';
@@ -674,7 +677,8 @@ export class GameEngine {
    *  hits are put on the audio clock where game time will reach them (audio/drum.ts DrumSchedule) */
   private drumStep() {
     const t = this.currentStage.tempo;
-    if (!t) return;
+    // (a hum stage is drumless: its music is his notes and the band, humMusic.ts; the lead's ruling, 12-08)
+    if (!t || this.humMusic) return;
     if (this.drumBeat?.t !== t) this.drumBeat = { t, b: { beats: t.beats, beat: tempoBeat(t, this.easy) } };
     // (the twist, ENG-29-e G1: doubled while his middle is inside a span the brief's mark laid, tempo.ts drumDoubled, on both settings)
     sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));
@@ -1898,6 +1902,7 @@ export class GameEngine {
     if (this.down) {
       this.stepDown(dt);
       this.drumStep();
+      this.humStep();
       return;
     }
     this.clock.step(dt);
@@ -2011,6 +2016,7 @@ export class GameEngine {
     this.camFrame = null;
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
+      this.humStep();
       // (the post's letters posted so far, each a moment a story line can wait on: post.ts postMoments, wayside.ts StageWay.on)
       const post = this.pieces.find((q) => q.kind === 'post') as PostPiece | undefined;
       if (post) for (const m of postMoments(post.open)) if (!this.moments.includes(m)) this.moments.push(m);
@@ -4040,7 +4046,8 @@ export class GameEngine {
     const exit = exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0;
     const room = this.kit?.inRoom ?? -1;
     const puzzle = room >= 0 && !this.kit!.solved(room) ? 1 : 0;
-    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss };
+    // (a hum stage: the band's layers, and the recorded piece rests: adaptive.ts humBand)
+    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null };
   }
 
   // ===========================================================================================
@@ -4931,6 +4938,34 @@ export class GameEngine {
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
+    this.startHum();
+  }
+
+  /** a hum stage's music (3-4, ENG-34C; humMusic.ts): its notes heard as the thread piece tells them (thread.ts onHum), its band; any
+   *  other stage, none */
+  private humMusic: HumMusic | null = null;
+  private humOff: (() => void) | null = null;
+  private startHum() {
+    this.humOff?.();
+    this.humOff = null;
+    this.humMusic = null;
+    const st = this.currentStage;
+    if (!st.tempo || !st.threads?.some((t) => t.note)) return;
+    const m = new HumMusic(humScore(st.threads, st.ledges ?? []), { bar: tempoBar(st.tempo, this.easy), beat: tempoBeat(st.tempo, this.easy), beats: st.tempo.beats }, this.easy);
+    this.humMusic = m;
+    this.humOff = onHum(st, (e) => m.hear(e, this.gameTime));
+  }
+  /** one step of the hum's music (after the pieces': the notes they told this step are heard), on the audio clock */
+  private humStep() {
+    const m = this.humMusic;
+    if (m) sound.humTick(this.gameTime, m.step(this.gameTime, this.bar));
+  }
+  /** a lost life or a put-back to a ledge: the band drops back to the hum, and what is on the audio clock is cut */
+  private humDrop() {
+    const m = this.humMusic;
+    if (!m) return;
+    m.drop(this.gameTime);
+    sound.humHold(this.gameTime);
   }
 
   /** the stage's cast from its own data, at every stage start: the kit takes the animals the brief names (castPlay.ts); none named, none taken */
@@ -5952,6 +5987,7 @@ export class GameEngine {
     this.down = { t: 0, reason, last };
     // (game time stops here: the drum's hits not yet sounded are cut, put back on their beats when it runs again)
     if (this.currentStage.tempo) sound.drumHold(this.gameTime);
+    this.humDrop();
   }
 
   /** the life-lost beat, one frame: when it is over, the flag (or the Game Over card) */
@@ -6199,6 +6235,8 @@ export class GameEngine {
    * after a splash has set him on `back`.
    */
   private splashToLedge() {
+    // (a splash is a fall: a hum stage's band drops back to the hum, in a phrase or not)
+    this.humDrop();
     const ledge = this.bar?.during(this.gameTime);
     if (!ledge) return;
     const p = this.player;
@@ -6265,6 +6303,8 @@ export class GameEngine {
       this.bar!.putBack(p.x, p.y, this.gameTime);
       if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
     }
+    // (a fall: a hum stage's band drops back to the hum, in a phrase or not; every set-back that costs no life comes through here)
+    this.humDrop();
     return true;
   }
 
@@ -6461,6 +6501,7 @@ export class GameEngine {
     this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+    this.humDrop();
   }
 
   /**

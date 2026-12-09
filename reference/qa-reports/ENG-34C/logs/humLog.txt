@@ -1,0 +1,40 @@
+== normal: beat 0.9500 s, bar of 3 = 2.850 s; clean try set off on the ONE at 2.850, soft try set off half a beat after the ONE at 19.950; the fall's put-back by 36.433, layers then 0
+clean  g   6.650 s  bar 2 beat 1.00  handed at 6.700 (+50 ms)  true   step   0 D5             layers 0
+clean  g   7.600 s  bar 2 beat 2.00  handed at 7.633 (+33 ms)  true   step   1 E5             layers 0
+clean  g   8.550 s  bar 3 beat 0.00  handed at 8.600 (+50 ms)  true   step   2 F#5            layers 0
+clean  g   9.500 s  bar 3 beat 1.00  handed at 9.533 (+33 ms)  true   step   2 F#5            layers 0
+clean  g  10.450 s  bar 3 beat 2.00  handed at 10.467 (+17 ms)  true   step   1 E5             layers 0
+clean  g  11.400 s  bar 4 beat 0.00  handed at 11.433 (+33 ms)  true   step   2 F#5            layers 0
+clean  g  14.250 s  bar 5 beat 0.00  handed at 14.167 (+-83 ms)  pad    step   0 chord D3-A3-D4 layers 0
+clean  g  17.100 s  bar 6 beat 0.00  handed at 17.033 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  19.950 s  bar 7 beat 0.00  handed at 19.867 (+-83 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  22.800 s  bar 8 beat 0.00  handed at 22.733 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  24.233 s  bar 8 beat 1.51  handed at 24.300 (+67 ms)  soft   step   0 D5             layers 1
+soft   g  25.183 s  bar 8 beat 2.51  handed at 25.233 (+50 ms)  soft   step   1 E5             layers 1
+soft   g  25.650 s  bar 9 beat 0.00  handed at 25.567 (+-83 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  26.133 s  bar 9 beat 0.51  handed at 26.200 (+67 ms)  soft   step   2 F#5            layers 1
+soft   g  27.083 s  bar 9 beat 1.51  handed at 27.133 (+50 ms)  soft   step   2 F#5            layers 1
+soft   g  28.033 s  bar 9 beat 2.51  handed at 28.067 (+33 ms)  soft   step   1 E5             layers 1
+soft   g  28.500 s  bar 10 beat 0.00  handed at 28.433 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  28.983 s  bar 10 beat 0.51  handed at 29.033 (+50 ms)  soft   step   2 F#5            layers 1
+soft   g  31.350 s  bar 11 beat 0.00  handed at 31.267 (+-83 ms)  pad    step   0 chord D3-A3-D4 layers 1
+== easy: beat 1.1000 s, bar of 3 = 3.300 s; clean try set off on the ONE at 3.300, soft try set off half a beat after the ONE at 19.800; the fall's put-back by 36.767, layers then 0
+clean  g   7.700 s  bar 2 beat 1.00  handed at 7.767 (+67 ms)  true   step   0 D5             layers 0
+clean  g   8.800 s  bar 2 beat 2.00  handed at 8.733 (+-67 ms)  band   step   1 E5             layers 0
+clean  g   9.900 s  bar 3 beat 0.00  handed at 9.967 (+67 ms)  true   step   2 F#5            layers 0
+clean  g  11.000 s  bar 3 beat 1.00  handed at 10.933 (+-67 ms)  band   step   2 F#5            layers 0
+clean  g  12.100 s  bar 3 beat 2.00  handed at 12.133 (+33 ms)  true   step   1 E5             layers 0
+clean  g  13.200 s  bar 4 beat 0.00  handed at 13.133 (+-67 ms)  band   step   2 F#5            layers 0
+clean  g  16.500 s  bar 5 beat 3.00  handed at 16.433 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 0
+clean  g  19.800 s  bar 6 beat 0.00  handed at 19.733 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  23.100 s  bar 7 beat 0.00  handed at 23.033 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  24.733 s  bar 7 beat 1.48  handed at 24.800 (+67 ms)  soft   step   0 D5             layers 1
+soft   g  25.833 s  bar 7 beat 2.48  handed at 25.767 (+-67 ms)  band   step   1 E5             layers 1
+soft   g  26.400 s  bar 8 beat 0.00  handed at 26.333 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  26.933 s  bar 8 beat 0.48  handed at 27.000 (+67 ms)  soft   step   2 F#5            layers 1
+soft   g  28.033 s  bar 8 beat 1.48  handed at 27.933 (+-100 ms)  band   step   2 F#5            layers 1
+soft   g  29.133 s  bar 8 beat 2.48  handed at 29.167 (+33 ms)  soft   step   1 E5             layers 1
+soft   g  29.700 s  bar 9 beat 0.00  handed at 29.633 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+soft   g  30.233 s  bar 9 beat 0.48  handed at 30.133 (+-100 ms)  band   step   2 F#5            layers 1
+soft   g  33.000 s  bar 10 beat 3.00  handed at 32.933 (+-67 ms)  pad    step   0 chord D3-A3-D4 layers 1
+EXIT 0

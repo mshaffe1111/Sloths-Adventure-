@@ -13,6 +13,8 @@ import type { Tone } from '../audio/voiceLine.ts';
 import { Conductor } from '../audio/conductor.ts';
 import type { AmbientType } from '../audio/ambience.ts';
 import type { DrumBeat } from '../audio/drum.ts';
+import type { HumCue } from './humMusic.ts';
+import { stepMidi } from './humTune.ts';
 import { enemyIndex, hitArg, type Material } from '../audio/combat.ts';
 import { CALM, type MusicState } from '../audio/adaptive.ts';
 import { PUZZLE_KIND } from '../audio/sfxGame.ts';
@@ -159,6 +161,16 @@ class SoundEngine {
   /** a life is lost: game time stops here, and the drum's hits not yet sounded are cut */
   drumHold(gameNow: number) {
     this.c.drumHold(gameNow);
+  }
+  /** a hum stage's music, one engine step (3-4, ENG-34C; game/humMusic.ts): the clocks anchored, then each cue on the audio clock at its
+   *  game time, at its pitch in the tune's key (humTune.ts stepMidi) */
+  humTick(gameNow: number, cues: readonly HumCue[]) {
+    this.c.humTick(gameNow);
+    for (const q of cues) this.c.humCue(q.kind, stepMidi(q.step), q.g, q.dur);
+  }
+  /** a lost life or a put-back: the hum's cues not yet sounded are cut */
+  humHold(gameNow: number) {
+    this.c.humHold(gameNow);
   }
   /** what is happening, for the music to follow (see audio/adaptive.ts): danger 0..1, dark 0..1, exit 0..1, puzzle 0..1, boss phase, mood */
   setMusicState(s: Partial<MusicState>) {
