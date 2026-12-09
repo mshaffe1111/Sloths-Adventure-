@@ -1,0 +1,39 @@
+castBots 5-8, seeds 1-4; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/4; under the floor 0; time median - s (min -); hits 48 lives 8 (foe:eagle 36, foe:tayra 8, foe:ocelot 9, foe:snake 3); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x13  (seeds 2)
+        fail 1: shrine rescued x10  (seeds 1)
+        fail 1: shrine rescued x16  (seeds 4)
+        fail 1: shrine rescued x11  (seeds 3)
+kid    easy   PASS 0/4; under the floor 0; time median - s (min -); hits 38 lives 2 (foe:eagle 27, foe:tayra 7, foe:snake 5, foe:ocelot 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x6  (seeds 2,1,4)
+        fail 1: shrine rescued x8  (seeds 3)
+adult  normal PASS 0/4; under the floor 0; time median - s (min -); hits 20 lives 2 (foe:ocelot 2, foe:eagle 16, foe:tayra 3, foe:snake 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x10  (seeds 2)
+        fail 1: shrine rescued x6  (seeds 1)
+        fail 1: shrine rescued x7  (seeds 4)
+        fail 1: shrine rescued x8  (seeds 3)
+adult  easy   PASS 0/4; under the floor 0; time median - s (min -); hits 20 lives 0 (foe:eagle 16, foe:snake 2, foe:tayra 1, foe:ocelot 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x5  (seeds 1,4)
+        fail 1: shrine rescued x3  (seeds 2)
+        fail 1: shrine rescued x1  (seeds 3)
+child  normal PASS 0/4; under the floor 0; time median - s (min -); hits 54 lives 10 (foe:ocelot 34, foe:eagle 24, foe:tayra 5, foe:snake 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x5  (seeds 2)
+        fail 1: time goal 0/1 rescued x13  (seeds 1)
+        fail 1: time goal 0/1 rescued x21  (seeds 4)
+        fail 1: shrine rescued x15  (seeds 3)
+child  easy   PASS 0/4; under the floor 0; time median - s (min -); hits 63 lives 7 (foe:eagle 59, foe:tayra 2, foe:snake 6, foe:ocelot 3); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x5  (seeds 2,3)
+        fail 1: shrine rescued x2  (seeds 1)
+        fail 1: shrine rescued x4  (seeds 4)
+middle normal PASS 0/4; under the floor 0; time median - s (min -); hits 48 lives 8 (foe:eagle 44, foe:snake 6, foe:ocelot 3, foe:tayra 2, foe:boa 1); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x3  (seeds 2,1)
+        fail 1: shrine rescued x8  (seeds 4)
+        fail 1: shrine rescued x5  (seeds 3)
+middle easy   PASS 0/4; under the floor 0; time median - s (min -); hits 26 lives 0 (foe:eagle 16, foe:ocelot 5, foe:snake 2, foe:tayra 3); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x2  (seeds 2,1,4,3)
+expert normal PASS 0/4; under the floor 0; time median - s (min -); hits 49 lives 8 (foe:ocelot 13, foe:eagle 38, foe:tayra 4, foe:snake 2); cleared none; told of traps 0/4; first trap sprung 0/4; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x5  (seeds 2)
+        fail 1: shrine rescued x2  (seeds 1)
+        fail 1: shrine rescued x3  (seeds 4)
+        fail 1: shrine rescued x6  (seeds 3)
+EXIT 0

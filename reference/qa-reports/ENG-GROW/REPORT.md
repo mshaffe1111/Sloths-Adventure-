@@ -25,7 +25,7 @@ Branch t-eng-grow on c5d66fd1a: f4d3e084 (the work) + this report.
      the worlds judged are unchanged (hand-built, direct, W2, Dot's and Meeca's stages are non-gen2, as direct levels were).
      A new planted test: played World 4 at World 3's played median - 7 s RED, - 6 s green.
 
-## Proof (logs in the session scratchpad; counts lines copied)
+## Proof (logs: reference/qa-reports/ENG-GROW/logs/, INDEX.md names each; counts lines copied)
 | Bar | Result |
 |---|---|
 | tsc | `npx tsc --noEmit -p .` exit 0 |
