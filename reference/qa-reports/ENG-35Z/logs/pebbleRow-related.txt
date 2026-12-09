@@ -1,0 +1,499 @@
+TAP version 13
+# Subtest: a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+ok 1 - a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+  ---
+  duration_ms: 1.71934
+  type: 'test'
+  ...
+# Subtest: the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+ok 2 - the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+  ---
+  duration_ms: 4.963704
+  type: 'test'
+  ...
+# Subtest: the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+ok 3 - the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+  ---
+  duration_ms: 1.661313
+  type: 'test'
+  ...
+# Subtest: punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+ok 4 - punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+  ---
+  duration_ms: 1.038753
+  type: 'test'
+  ...
+# Subtest: stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+ok 5 - stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+  ---
+  duration_ms: 0.857426
+  type: 'test'
+  ...
+# Subtest: the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+ok 6 - the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+  ---
+  duration_ms: 1.105223
+  type: 'test'
+  ...
+# Subtest: a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+ok 7 - a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+  ---
+  duration_ms: 0.199862
+  type: 'test'
+  ...
+# Subtest: the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+ok 8 - the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+  ---
+  duration_ms: 1.472844
+  type: 'test'
+  ...
+# Subtest: chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+ok 9 - chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+  ---
+  duration_ms: 7.023675
+  type: 'test'
+  ...
+# Subtest: a trap only clears what is under it: a snake further along the branch stays
+ok 10 - a trap only clears what is under it: a snake further along the branch stays
+  ---
+  duration_ms: 6.455621
+  type: 'test'
+  ...
+# Subtest: the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+ok 11 - the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+  ---
+  duration_ms: 0.406869
+  type: 'test'
+  ...
+# Subtest: his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+ok 12 - his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+  ---
+  duration_ms: 1.444845
+  type: 'test'
+  ...
+# Subtest: a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+ok 13 - a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+  ---
+  duration_ms: 0.419895
+  type: 'test'
+  ...
+# Subtest: landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+ok 14 - landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+  ---
+  duration_ms: 0.815803
+  type: 'test'
+  ...
+# Subtest: back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+ok 15 - back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+  ---
+  duration_ms: 4.712188
+  type: 'test'
+  ...
+# Subtest: CI's commands run the four tools tests the t-int-engine merge added
+ok 16 - CI's commands run the four tools tests the t-int-engine merge added
+  ---
+  duration_ms: 3.031061
+  type: 'test'
+  ...
+# Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 17 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+  ---
+  duration_ms: 1.301634
+  type: 'test'
+  ...
+# Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 18 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+  ---
+  duration_ms: 17.510684
+  type: 'test'
+  ...
+# Subtest: the glob reader matches bash without globstar
+ok 19 - the glob reader matches bash without globstar
+  ---
+  duration_ms: 0.16492
+  type: 'test'
+  ...
+# Subtest: the registry by world: a stage may name an animal from its own world or one before it, never one still ahead
+ok 20 - the registry by world: a stage may name an animal from its own world or one before it, never one still ahead
+  ---
+  duration_ms: 1.88246
+  type: 'test'
+  ...
+# Subtest: the registry by world: a later world's own row wins from that world on, and only from then
+ok 21 - the registry by world: a later world's own row wins from that world on, and only from then
+  ---
+  duration_ms: 0.159268
+  type: 'test'
+  ...
+# Subtest: the registry agrees with the roster: every animal with a row is nameable in each world whose cast lists it, and its row sits in the first of them
+ok 22 - the registry agrees with the roster: every animal with a row is nameable in each world whose cast lists it, and its row sits in the first of them
+  ---
+  duration_ms: 0.697504
+  type: 'test'
+  ...
+# Subtest: a lure target in world 1: the boa drawn to the eagle's roost while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+ok 23 - a lure target in world 1: the boa drawn to the eagle's roost while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+  ---
+  duration_ms: 0.706993
+  type: 'test'
+  ...
+# Subtest: a lure target in world 6: the tayra drawn to the caiman's water while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+ok 24 - a lure target in world 6: the tayra drawn to the caiman's water while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+  ---
+  duration_ms: 0.214681
+  type: 'test'
+  ...
+# Subtest: a lure target in world 8: the harpy drawn to the owl's light while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+ok 25 - a lure target in world 8: the harpy drawn to the owl's light while it is after him is chased off; on its own rounds, out of reach, on another level, or before something it does not fear, it is not
+  ---
+  duration_ms: 0.154396
+  type: 'test'
+  ...
+# Subtest: the move ladder holds for a target too: where nothing the tayra fears is about (World 9), the same target does nothing to it
+ok 26 - the move ladder holds for a target too: where nothing the tayra fears is about (World 9), the same target does nothing to it
+  ---
+  duration_ms: 0.190175
+  type: 'test'
+  ...
+# Subtest: in the engine's cast (CastPlay): he stands beyond the caiman's water at the end of the tayra's line; it charges, comes into the water's reach and is chased off; with no target it charges on and comes back for more
+ok 27 - in the engine's cast (CastPlay): he stands beyond the caiman's water at the end of the tayra's line; it charges, comes into the water's reach and is chased off; with no target it charges on and comes back for more
+  ---
+  duration_ms: 6.539267
+  type: 'test'
+  ...
+# Subtest: landing noise by stage data: a stage that says so hears his hard landings whatever its world; one that says no does not; unsaid, the move ladder decides
+ok 28 - landing noise by stage data: a stage that says so hears his hard landings whatever its world; one that says no does not; unsaid, the move ladder decides
+  ---
+  duration_ms: 1.838734
+  type: 'test'
+  ...
+# Subtest: a world's lure table gives its props by tag, and a section's socket asks for any target or for the one that stands for a kind
+ok 29 - a world's lure table gives its props by tag, and a section's socket asks for any target or for the one that stands for a kind
+  ---
+  duration_ms: 0.49075
+  type: 'test'
+  ...
+# Subtest: the fairness check names each planted fault, and passes the same target laid fair
+ok 30 - the fairness check names each planted fault, and passes the same target laid fair
+  ---
+  duration_ms: 0.889535
+  type: 'test'
+  ...
+# Subtest: laid through the real pipeline (the toy world, 8 seeds, both settings): the socket lays its target into the stage's cast on the ground it stands on, and the world is told its look
+ok 31 - laid through the real pipeline (the toy world, 8 seeds, both settings): the socket lays its target into the stage's cast on the ground it stands on, and the world is told its look
+  ---
+  duration_ms: 1030.311697
+  type: 'test'
+  ...
+# Subtest: a posted animal by its lure: a roost whose reach covers where the boa lies is fair (its rear is the read); one past it can draw nothing, the boa never moves
+ok 32 - a posted animal by its lure: a roost whose reach covers where the boa lies is fair (its rear is the read); one past it can draw nothing, the boa never moves
+  ---
+  duration_ms: 0.330606
+  type: 'test'
+  ...
+# Subtest: in the engine's cast (CastPlay): he walks in on a boa that lies by the eagle's roost; it rears at him and flees for good in its first rear frame, never striking; with no roost it strikes
+ok 33 - in the engine's cast (CastPlay): he walks in on a boa that lies by the eagle's roost; it rears at him and flees for good in its first rear frame, never striking; with no roost it strikes
+  ---
+  duration_ms: 1.800061
+  type: 'test'
+  ...
+# Subtest: the call's verdict: the patch and a stone on an ocelot's floor, its round ending before the patch's reach, the stone ringing over the patch and the whole round, is fair; the luck clear (the round over the patch), the stone 700 px off, the stone short of the round's far end, the stone or the patch on another floor, or no stone, each named (planted reds)
+ok 34 - the call's verdict: the patch and a stone on an ocelot's floor, its round ending before the patch's reach, the stone ringing over the patch and the whole round, is fair; the luck clear (the round over the patch), the stone 700 px off, the stone short of the round's far end, the stone or the patch on another floor, or no stone, each named (planted reds)
+  ---
+  duration_ms: 0.945582
+  type: 'test'
+  ...
+# \# normal help events: [] puts [1988,1921,1921]
+# \# easy help events: [] puts [1959,1921,1921]
+# Subtest: a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+ok 35 - a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+  ---
+  duration_ms: 29.94104
+  type: 'test'
+  ...
+# Subtest: b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+ok 36 - b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+  ---
+  duration_ms: 16.965998
+  type: 'test'
+  ...
+# Subtest: c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+ok 37 - c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+  ---
+  duration_ms: 27.18766
+  type: 'test'
+  ...
+# Subtest: d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put-back
+ok 38 - d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put-back
+  ---
+  duration_ms: 19.065849
+  type: 'test'
+  ...
+# Subtest: e (normal): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+ok 39 - e (normal): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+  ---
+  duration_ms: 1.838301
+  type: 'test'
+  ...
+# Subtest: f (normal): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+ok 40 - f (normal): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+  ---
+  duration_ms: 4.748822
+  type: 'test'
+  ...
+# Subtest: a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+ok 41 - a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+  ---
+  duration_ms: 13.800647
+  type: 'test'
+  ...
+# Subtest: b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+ok 42 - b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+  ---
+  duration_ms: 12.77652
+  type: 'test'
+  ...
+# Subtest: c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+ok 43 - c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+  ---
+  duration_ms: 64.556811
+  type: 'test'
+  ...
+# Subtest: d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-back
+ok 44 - d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-back
+  ---
+  duration_ms: 30.021761
+  type: 'test'
+  ...
+# Subtest: e (easy): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+ok 45 - e (easy): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+  ---
+  duration_ms: 1.34761
+  type: 'test'
+  ...
+# Subtest: f (easy): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+ok 46 - f (easy): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+  ---
+  duration_ms: 4.32328
+  type: 'test'
+  ...
+# Subtest: dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+ok 47 - dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+  ---
+  duration_ms: 1.052714
+  type: 'test'
+  ...
+# Subtest: the border: the hush is 0 before its x, 1 past it, and goes back over it
+ok 48 - the border: the hush is 0 before its x, 1 past it, and goes back over it
+  ---
+  duration_ms: 0.172098
+  type: 'test'
+  ...
+# Subtest: the last lantern and the edge glow
+ok 49 - the last lantern and the edge glow
+  ---
+  duration_ms: 0.577228
+  type: 'test'
+  ...
+# Subtest: each row is checked in lay.ts (a planted fault each)
+ok 50 - each row is checked in lay.ts (a planted fault each)
+  ---
+  duration_ms: 2.643998
+  type: 'test'
+  ...
+# Subtest: the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+ok 51 - the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+  ---
+  duration_ms: 0.84231
+  type: 'test'
+  ...
+# Subtest: the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+ok 52 - the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+  ---
+  duration_ms: 28.458289
+  type: 'test'
+  ...
+# Subtest: the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+ok 53 - the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+  ---
+  duration_ms: 6.349342
+  type: 'test'
+  ...
+# Subtest: the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
+ok 54 - the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
+  ---
+  duration_ms: 3.444353
+  type: 'test'
+  ...
+# Subtest: on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+ok 55 - on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+  ---
+  duration_ms: 40.476812
+  type: 'test'
+  ...
+# Subtest: the row: a pile on a floor is a kit room (a pebble source and its pebbles, the floor its ground); a bad row throws
+ok 56 - the row: a pile on a floor is a kit room (a pebble source and its pebbles, the floor its ground); a bad row throws
+  ---
+  duration_ms: 6.476859
+  type: 'test'
+  ...
+# Subtest: on the engine (normal): picked up from the row and thrown, the pebble lands with a noise and draws the head off its spot; picked up again
+ok 57 - on the engine (normal): picked up from the row and thrown, the pebble lands with a noise and draws the head off its spot; picked up again
+  ---
+  duration_ms: 45.052296
+  type: 'test'
+  ...
+# Subtest: on the engine (easy): picked up from the row and thrown, the pebble lands with a noise and draws the head off its spot; picked up again
+ok 58 - on the engine (easy): picked up from the row and thrown, the pebble lands with a noise and draws the head off its spot; picked up again
+  ---
+  duration_ms: 20.445217
+  type: 'test'
+  ...
+# Subtest: the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+ok 59 - the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+  ---
+  duration_ms: 5.678615
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+ok 60 - Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+  ---
+  duration_ms: 0.292054
+  type: 'test'
+  ...
+# Subtest: ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+ok 61 - ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+  ---
+  duration_ms: 3.359766
+  type: 'test'
+  ...
+# Subtest: a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+ok 62 - a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+  ---
+  duration_ms: 2.645115
+  type: 'test'
+  ...
+# Subtest: WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+ok 63 - WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+  ---
+  duration_ms: 0.977839
+  type: 'test'
+  ...
+# Subtest: losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+ok 64 - losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+  ---
+  duration_ms: 4.092254
+  type: 'test'
+  ...
+# Subtest: the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+ok 65 - the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+  ---
+  duration_ms: 8.217053
+  type: 'test'
+  ...
+# Subtest: the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+ok 66 - the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+  ---
+  duration_ms: 14.066039
+  type: 'test'
+  ...
+# Subtest: the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+ok 67 - the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+  ---
+  duration_ms: 23.04063
+  type: 'test'
+  ...
+# Subtest: the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+ok 68 - the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+  ---
+  duration_ms: 14.594928
+  type: 'test'
+  ...
+# Subtest: the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+ok 69 - the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+  ---
+  duration_ms: 0.18486
+  type: 'test'
+  ...
+# Subtest: after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+ok 70 - after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+  ---
+  duration_ms: 0.308805
+  type: 'test'
+  ...
+# Subtest: World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+ok 71 - World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+  ---
+  duration_ms: 1268.532222
+  type: 'test'
+  ...
+# Subtest: 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+ok 72 - 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+  ---
+  duration_ms: 798.272304
+  type: 'test'
+  ...
+# Subtest: 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+ok 73 - 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+  ---
+  duration_ms: 101.67113
+  type: 'test'
+  ...
+# Subtest: 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+ok 74 - 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+  ---
+  duration_ms: 200.20368
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+ok 75 - 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+  ---
+  duration_ms: 71.93675
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+ok 76 - 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+  ---
+  duration_ms: 136.184041
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+ok 77 - 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+  ---
+  duration_ms: 44.463141
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+ok 78 - 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+  ---
+  duration_ms: 26.193949
+  type: 'test'
+  ...
+# Subtest: 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+ok 79 - 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+  ---
+  duration_ms: 31.614884
+  type: 'test'
+  ...
+# Subtest: World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+ok 80 - World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+  ---
+  duration_ms: 6129.414738
+  type: 'test'
+  ...
+# Subtest: World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+ok 81 - World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+  ---
+  duration_ms: 95.738412
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11545.861571
+EXIT 0
