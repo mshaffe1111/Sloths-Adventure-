@@ -1,0 +1,660 @@
+TAP version 13
+# Subtest: 1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)
+not ok 1 - 1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)
+  ---
+  duration_ms: 9.396938
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: 'the help line came on her card: [{"t":2500,"text":"Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens."}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 1-1's ladder line comes as soon as he taps the card ahead
+not ok 2 - 1-1's ladder line comes as soon as he taps the card ahead
+  ---
+  duration_ms: 2.001953
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:40:1'
+  failureType: 'testCodeFailure'
+  error: 'on her card just after the tap at 20 s: [{"t":2500,"text":"Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens."}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never once seen
+not ok 3 - 1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never once seen
+  ---
+  duration_ms: 1.929843
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:47:1'
+  failureType: 'testCodeFailure'
+  error: 'l.unsay is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpLineWait.test.ts:51:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRung.ts' imported from /tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRung.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRung.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/helpRung.test.ts
+not ok 2 - src/game/helpRung.test.ts
+  ---
+  duration_ms: 695.826018
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRung.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 3-6 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 5 - 3-6 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 441.594474
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 3-6 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 6 - 3-6 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 234.567763
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 3-6 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 7 - 3-6 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 138.579407
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-6 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 8 - 3-6 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 113.944571
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-6 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 9 - 3-6 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 69.148267
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-6 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+not ok 10 - 3-6 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  ---
+  duration_ms: 78.743412
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:149:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    her let-go line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:160:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
+not ok 11 - 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
+  ---
+  duration_ms: 52.622233
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:173:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:181:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
+not ok 12 - 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
+  ---
+  duration_ms: 59.674948
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:173:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:181:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+not ok 13 - 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+  ---
+  duration_ms: 42.235144
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:192:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the recorder says none was taught
+    + actual - expected
+    
+    + []
+    - [
+    -   'help untaught root:2 3 E creep'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'help untaught root:2 3 E creep'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:200:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+not ok 14 - 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+  ---
+  duration_ms: 39.906039
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:192:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the recorder says none was taught
+    + actual - expected
+    
+    + []
+    - [
+    -   'help untaught root:2 3 E creep'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'help untaught root:2 3 E creep'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:200:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
+not ok 15 - 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 375.567246
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
+not ok 16 - 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 202.794537
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
+not ok 17 - 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 179.274085
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
+not ok 18 - 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 226.822154
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
+not ok 19 - 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 135.411848
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
+not ok 20 - 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
+  ---
+  duration_ms: 122.445187
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:209:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the jump line at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:217:16)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
+not ok 21 - 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
+  ---
+  duration_ms: 132.082642
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:228:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3 since he passed: the line
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:248:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after
+not ok 22 - 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after
+  ---
+  duration_ms: 85.943926
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:255:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the rung's line is up
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:260:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said
+not ok 23 - 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said
+  ---
+  duration_ms: 74.314034
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:295:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sent at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:302:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again
+not ok 24 - 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again
+  ---
+  duration_ms: 76.178585
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:315:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sent at the 3rd
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:321:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs
+not ok 25 - 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs
+  ---
+  duration_ms: 203.028869
+  type: 'test'
+  location: '/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:340:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sent once (Dot drops it on Quiet), never again
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/554199198857/scratchpad/base/src/game/helpRungFlight.test.ts:351:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-1 keeps its own ladder: no rung there
+ok 26 - 1-1 keeps its own ladder: no rung there
+  ---
+  duration_ms: 184.213537
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 1
+# fail 25
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4829.953392
+EXIT 1

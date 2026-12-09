@@ -13,7 +13,7 @@ import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp 
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
-import { HELP_LINES, helpGuideLine, helpLadderOn, helpLineOnScreen, pushHelpLine } from '../../game/helpLadder.ts';
+import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
 import {
   aheadRect,
@@ -362,7 +362,7 @@ class GuideRun {
   passedLine(text: string): void {
     // (1-1's help ladder: its line is keyed by its own words, and goes at once: her clock stands still while he blinks, so a "passed"
     // that waited for its minimum time held it up, and the step line behind it, for good: INT-1-1 in the browser)
-    if (HELP_LINES.has(text)) {
+    if (isHelpLine(text)) {
       this.queue.clear((q) => q.key === `engine:${text}`, this.clock, true);
       return;
     }
