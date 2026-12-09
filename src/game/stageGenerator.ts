@@ -85,6 +85,8 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** the hunted ground's rows (hush.ts; direct/lay.ts lays them): its lanterns (each also a checkpoint and a lure post), dry-leaf strips and border */
+  hush?: { lanterns: import('./hush.ts').Lantern[]; leaves: import('./hush.ts').LeafStrip[]; border?: import('./hush.ts').Border };
   /** pods that fall down a vine field's columns, each on a stage beat (podfall.ts; run by fieldPlay.ts) */
   pods?: import('./podfall.ts').PodColumn[];
   /** boughs shut by the clusters under them: each freed lifts it a notch, the last opens it (vineField.ts ClusterGate) */

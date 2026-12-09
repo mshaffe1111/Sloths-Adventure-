@@ -28,6 +28,7 @@ import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
+import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -70,7 +71,7 @@ export interface Dark {
   /** a plain lit place with nothing hanging in it (water catching the glow): where, and its ring */
   shine?: Array<{ x: number; y: number; r: number }>;
 }
-export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
+export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1; /** its kind plays the TANGLE catch on this stage (hush.ts; a kind whose own def has none) */ tangle?: true }
 /**
  * a ROOF-RAIL hunter and its rail (predators/rail.ts; ENG-35H): the roof path's points, left to right (its head moves only along it, and its
  * feeling tip reaches 2.5 Pokey heights under it), where its head starts (`at`, asleep) and the loop it drifts asleep (`loop`, default the
@@ -138,6 +139,12 @@ export interface Beat {
    *  the x of its middle and the floor line its pool stands on; checked (backdropFaults: in the world, a floor under its middle, no two
    *  overlapping) */
   backdrops?: Backdrop[];
+  /** THE HUNTED GROUND (hush.ts, ENG-35G): LANTERNS (a glow hollow: a checkpoint, and a lure post a hunter that fears 'lantern' will not
+   *  enter; Dot waits at the last one behind him), dry LEAVES along a floor (every step on them is a noise; creeping is quieter, standing
+   *  silent) and moss CURTAINS (a cover on the floor, drawn in front of him: in one and still, he is hidden from every watcher) */
+  lanterns?: Spot[];
+  leaves?: Array<{ x0: number; x1: number; floor: number }>;
+  curtains?: Spot[];
 }
 
 export interface DirectLayout {
@@ -151,6 +158,9 @@ export interface DirectLayout {
   /** the stage's tempo (tempo.ts; the ONE CLOCK): its bar and its ONE. With it the drum plays (engine.ts drumStep), every liana swings the
    *  bar, every clock is held to it, and the phrases count in it (phrase.ts) and its HUM threads are judged by it (thread.ts). A layout with none plays as it always did */
   tempo?: TempoSpec;
+  /** the BORDER of the hunted ground (hush.ts): past this x (the way `dir` says, +1 by default) the hum and the glowworm light fade out
+   *  and the picture cools; back over it, warm again */
+  border?: { x: number; dir?: 1 | -1 };
   beats: Beat[];
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
@@ -168,6 +178,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
   const backdrops: Backdrop[] = [];
+  const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -208,6 +219,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const a of b.animals ?? []) {
       const body = BODY[a.kind];
       kinds.add(a.kind);
+      if (a.tangle) tangle.add(a.kind);
       enemies.push({
         id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
         patrolMinX: a.min, patrolMaxX: a.max, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
@@ -231,6 +243,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
     for (const f of b.flags ?? []) checkpoints.push({ x: f.x, y: f.floor, reached: false });
+    // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
+    for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false }); }
+    for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
+    for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
@@ -276,9 +292,19 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the builder's phrase check, ENG-34E: every note on its beat from its ledge, and no hazard he can fail by design in a phrase's reach)
   const phrased = phraseFaults({ platforms, vines, ropes, threads, safeWater, width: L.width }, checked, L.tempo, easy);
   if (phrased.length) throw new Error(`direct level ${config.id}: ${phrased.join('; ')}`);
+  // (a lantern is a glow hollow: in a dark stretch it is a light of its own, its ring under the post's reach, so it never lights him for
+  //  a hunter that keeps out of its reach, hush.ts)
+  for (const l of lanterns) {
+    const z = zones.find((q) => q.kind === 'dark' && l.x >= q.x0 && l.x <= q.x1);
+    if (z) z.lights!.push({ x: l.x, y: l.y - HUSH.lantern.h * 0.6, r: HUSH.lantern.glow } as NonNullable<Zone['lights']>[number]);
+  }
+  const border: Border | undefined = L.border ? { x: L.border.x, dir: L.border.dir ?? 1 } : undefined;
+  const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
+  if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
+  const lures = lanterns.map(lanternPost);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
-    ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
+    ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
     config: { ...config, levelWidth: L.width, levelHeight: L.height }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
@@ -286,6 +312,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(zones.length ? { zones } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
+    ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }
