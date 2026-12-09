@@ -95,6 +95,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:13 PM (R) built (REPORTED): STAND_SHORT 31.5 px (half body 22 + a frame of run 9.5; flown 14.7-14.9 px past an end); floor ends
   Normal 1947.5 (90% of count-in), Easy 1998.5 (92%); bound 3/4. 0b also caught Easy's LAST creep thread 2 px before the far bank
   (already so at 6ebf82223). RULED (S): Easy's far bank starts at 2529.5 (Normal 2500), the rule stays strict.
+  10:17 PM STOPPED (REPORTED, dea7feea9): KEEP THE BEAT 117/160: a running lip jump carries him 48-66 px past note 1 in the air.
+  34C humSound 2/2 and 34D humReplay 7/9 (2 fail, inherited or not: asked) on scratch merges. RULED 10:18 PM (U)+(V): 0b's reach
+  adds the flown running-catch carry per setting; the toy's floor end is computed from the same reach; rule 0's bound 2/3. STOP
+  RULE: if KEEP THE BEAT is not 160/160, no fourth geometry; the trace comes to the lead (this or the base toy with another child fix).
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
