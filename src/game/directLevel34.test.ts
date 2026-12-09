@@ -123,7 +123,7 @@ test('the phrases: six listening ledges, each a checkpoint, in the order the tun
   }
 });
 
-test('one liana chain over water in the stage; the other liana over a moss floor; height follows the tune: up three times, down once', () => {
+test('one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead\'s ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home', () => {
   for (const s of SETTINGS) {
     const soft = all(s, 'softWater');
     const lianas = all(s, 'lianas');
@@ -131,12 +131,20 @@ test('one liana chain over water in the stage; the other liana over a moss floor
     assert.equal(overWater.length, 2, `${s}: the chain over water`);
     assert.ok(Math.abs(overWater[1].x - overWater[0].x) < 1000, `${s}: one chain`);
     assert.equal(lianas.length - overWater.length, 1, `${s}: one liana over floor`);
-    // (the floors he walks, in x order, by height: L0, L1, L2, L3, then down to L0)
-    const heights = [...new Set(all(s, 'floors').filter((f) => !f.thin && [Y.L0, Y.L1, Y.L2, Y.L3].includes(f.y as never)).sort((a, b) => a.x0 - b.x0).map((f) => f.y))];
-    assert.deepEqual(all(s, 'ledges').map((l) => l.floor), [Y.L0, Y.L1, Y.L1, Y.L2, Y.L2, Y.L3], `${s}: the ledges climb the tune`);
-    assert.ok(heights.includes(Y.L0) && Y.L0 > Y.L1 && Y.L1 > Y.L2 && Y.L2 > Y.L3, `${s}: three ups`);
+    const floors = all(s, 'floors').filter((f) => !f.thin);
+    // (both banks of every water stretch are grotto floor)
+    for (const w of soft) {
+      assert.ok(floors.some((f) => f.y === Y.L0 && Math.abs(f.x1 - w.x0) < 1), `${s}: the water at ${w.x0}: its near bank is not the grotto floor`);
+      assert.ok(floors.some((f) => f.y === Y.L0 && Math.abs(f.x0 - w.x1) < 1), `${s}: the water at ${w.x0}: its far bank is not the grotto floor`);
+      assert.equal(w.back.floor, Y.L0);
+    }
+    // (three climbs, each up a wall from a floor to the next height; the top ledge on the top line; the fall home to the grotto floor)
+    const climbs = all(s, 'threads').filter((t) => t.climb).map((t) => [t.bottom, t.top]);
+    assert.deepEqual(climbs, [[Y.L0, Y.L1], [Y.L0, Y.L1], [Y.L1, Y.L2]], `${s}: the three ups`);
+    assert.deepEqual(all(s, 'ledges').map((l) => l.floor), [Y.L0, Y.L0, Y.L0, Y.L0, Y.L0, Y.L2], `${s}: every phrase starts on the water floor but the last, on the top line`);
     const st = generateStage(cfg(), s);
     assert.equal(st.exitTotemY, Y.L0, `${s}: the fall home ends on the grotto floor`);
+    assert.ok(Y.L0 - Y.L2 >= 500, 'the fall home is the one big way down');
     assert.deepEqual((st.backdrops ?? []).map((b) => [b.kind, b.floor]), [['grotto', Y.L0]]);
   }
 });
