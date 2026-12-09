@@ -134,7 +134,7 @@ import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
-import { drawRailEyes, drawRailHunter, drawRailPulse, railLights } from './railArt.ts';
+import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, thornArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise } from './heroNoise.ts';
 import { offLight } from './dotLight.ts';
@@ -5028,6 +5028,8 @@ export class GameEngine {
     this.mossWas = 0;
     // (its painted trap pieces load with the stage, so the first frame has them: castArt.ts)
     if (this.cast?.traps.length) warmTrapArt();
+    // (and a roof-rail hunter's painted pieces: railArt.ts)
+    if (this.cast?.railers.length) thornArtReady();
   }
 
   /**
