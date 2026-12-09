@@ -140,6 +140,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   humSound 2/2 and 34D humReplay 9/9 on scratch merges; tsc, generalitycheck PASS. Child on 'creep': Normal 4/20 tries set back
   (20%), Easy 10/26 (38.5%), longest runs 1-4: listed for the help ladder. The lead opened the final still (sideways): Pokey hangs on
   the root over the water at note 1; the threads read faint (34B's stand-in; the painted art job). Left: lock, importers, report.
+- 10:52 PM LEAD'S LOOK (branches and logs opened): REL-0108 543b99d10 (CI 29/29 logs pushed). ENG-34C: a container restart at
+  ~10:25 PM killed its test run at 1,436 results, 0 fail (partial log kept, d9aa079ab); restarted 10:26 PM, waiting on it (its
+  transcript read; $11.97 so far). ENG-34D 5ee3d62ab: 283 files, 2327 tests, 2318 pass, 5 fail = validate.test's 5, red alone on base
+  fc3980127 and on ciTests.known (REPORTED). ENG-34E 4e3047b47: lock 102/102 on d5d12f400 (REPORTED). Next look 11:22 PM.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
