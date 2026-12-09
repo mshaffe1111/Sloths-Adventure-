@@ -85,9 +85,12 @@ try {
       console.log(orient.id, setting, JSON.stringify(info));
       if (!info || info.stage !== '3-91' || !info.railers) throw new Error('no thorn toy');
 
-      // 1: ASLEEP on its rail, drifting its loop; he stands a little way off
-      await stand(560, 2500);
+      // 1: ASLEEP on its rail, drifting its loop; he stands a little way off, the head on his screen
+      await stand(560, 1500);
+      const near = await read(() => Math.round(window.__engine().cast.railers[0].s.x - 120));
+      await stand(near, 1500);
       await shot('1-asleep');
+      await stand(560, 1500);
       // 2: a noise ahead of him (a pebble's landing, the channel's own noise) wakes it WARY: it goes to the spot and looks, eye-light down
       await read(() => { const e = window.__engine(); e.cast.noise({ x: 1250, y: 770, t: e.gameTime, r: 520, from: 'thrown' }); });
       await until(() => { const s = window.__engine().cast.railers[0].s; return s.rail.mood === 'wary' && Math.abs(s.x - 1250) < 8; }, 300);

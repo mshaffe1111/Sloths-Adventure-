@@ -101,3 +101,32 @@ test('the other half: he stops in the OPEN mid-race; its tip finds him after its
     });
   }
 });
+
+test('the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, never touching him', () => {
+  for (const easy of [false, true]) {
+    played(easy, (sim, cast) => {
+      // (he starts under it, 200 px short of the curtain at 2050-2220; it sees him go)
+      const from = 1880;
+      sim.stand(from, FLOOR);
+      sim.wait(0.6);
+      waryOver(cast, from);
+      const s = cast.railers[0].s;
+      const def = cast.railers[0].def;
+      const t0 = sim.t;
+      let lostAt = -1, sleptAt = -1, touched = false, hunted = false;
+      for (let i = 0; i < 30 * 20 && sleptAt < 0; i++) {
+        // (he runs until he is well inside the curtain, then lets go)
+        sim.frame(sim.p.x < 2135 ? { right: true } : {});
+        // (hunting: its tell or its chase; on Easy he is in the curtain and still before its 1.6 s tell ends, so it never chases)
+        if (s.phase === 'tell' || s.phase === 'act') hunted = true;
+        if (railHurt(def, s)) touched = true;
+        if (hunted && lostAt < 0 && s.rail!.search >= 0) lostAt = sim.t - t0;
+        if (lostAt >= 0 && s.rail!.mood === 'asleep') sleptAt = sim.t - t0;
+      }
+      console.log(`HIDE ${easy ? 'easy' : 'normal'}: hunted ${hunted}; he let go at x ${Math.round(sim.p.x)}; lost at ${lostAt.toFixed(2)} s, asleep again at ${sleptAt.toFixed(2)} s; touched ${touched}`);
+      assert.ok(hunted, 'it hunted him');
+      assert.ok(lostAt > 0 && sleptAt > lostAt, 'it lost him in the curtain and slept again');
+      assert.equal(touched, false);
+    });
+  }
+});
