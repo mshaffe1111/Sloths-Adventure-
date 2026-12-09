@@ -5,9 +5,9 @@
  * Each still logs where Dot's sprite is on screen (.dg-dot, its box) and whether it is shown, beside Pokey's screen box:
  *   a0-line    the same moment, before her line there (the dark's tip) is tapped away: the line said from the light
  *   a-listen   he stands still on the creep's listening ledge after its score has shown (the count-in seen on her wings)
- *   b-one      the same, the frame of a ONE (her bigger flash)
+ *   b-one      the same, the frame of a ONE (her bigger flash); b2-beat an off-beat's (smaller)
  *   c-mid      mid-creep, set off on ONE, after his third note (she is a thread behind him)
- *   d-flight   the exit replay, part way (she flies the lit cave)
+ *   d0-leave   the exit replay starting: she leaves his shoulder; d-flight part way (she flies the lit cave); d2-back coming home
  *   e-card     the clear card (Dot back, no "Touch the door!")
  */
 import { spawn } from 'node:child_process';
@@ -106,6 +106,33 @@ try {
     const toOne = (shift) => until((s) => { const e = window.__engine(); const b = e.pieceHost.bar; const k = Math.round((e.gameTime - s) / b.bar); return k > 0 && Math.abs(e.gameTime - s - k * b.bar) <= 1 / 60 + 1e-9; }, 400, shift);
     const creep = () => read(() => window.__engine().pieces.find((p) => p.kind === 'thread').runs.filter((r) => r.hum && r.th.note?.phrase === 'creep').map((r) => r.th.x));
     const xs = await creep();
+    // THE LINES TRACE (item 2): every line the engine hands Dot (onGuide) and every bubble that comes up, sampled each animation frame:
+    // its words, whether the bubble is wholly on screen, and whether Dot (who says it: not Pokey's own thought) is on screen with it
+    await read(() => {
+      const e = window.__engine();
+      const tr = (window.__lines = { said: [], seen: {} });
+      const og = e.callbacks.onGuide;
+      e.callbacks.onGuide = function (text, ...rest) { if (text) tr.said.push({ text, t: +e.gameTime.toFixed(2) }); return og?.call(this, text, ...rest); };
+      const W = innerWidth, H = innerHeight;
+      const tick = () => {
+        const b = document.querySelector('.dg-bub:not(.dg-toast)');
+        if (b) {
+          const text = (b.querySelector('.dg-bub-body p')?.textContent ?? b.textContent ?? '').trim();
+          const r = b.getBoundingClientRect(), d = document.querySelector('.dg-dot');
+          const dr = d?.getBoundingClientRect();
+          const who = b.querySelector('.dg-tag')?.textContent ?? '';
+          const bubIn = r.left >= 0 && r.right <= W && r.top >= 0 && r.bottom <= H && r.width > 0;
+          const dotIn = !!dr && d.classList.contains('on') && dr.left + dr.width / 2 >= 0 && dr.left + dr.width / 2 <= W && dr.top + dr.height / 2 >= 0 && dr.top + dr.height / 2 <= H;
+          const k = text.slice(0, 60);
+          const was = tr.seen[k] ?? (tr.seen[k] = { who, frames: 0, bubIn: 0, dotIn: 0 });
+          was.frames++;
+          if (bubIn) was.bubIn++;
+          if (dotIn) was.dotIn++;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
     await step(1500);
     await dismissDot(400);
     // a: listening on the creep's ledge, still, its score shown (4 s)
@@ -114,9 +141,14 @@ try {
     await dismissDot(400);
     await step(1500);
     await shot('a-listen');
-    // b: the frame of a ONE, still on the ledge
+    // b: the frame of a ONE, still on the ledge (her wings' glow at its peak), and an off-beat's (a smaller flash)
+    const wingOp = () => +(getComputedStyle(document.querySelector('.dg-wing')).opacity || 0);
     await toOne(0);
+    await until(wingOp, 60, undefined);
+    await until(() => { const e = window.__engine(); const b = e.pieceHost.bar; return Math.floor(e.gameTime / b.beat + 1e-9) % b.beats === 0 && +getComputedStyle(document.querySelector('.dg-wing')).opacity > 0.8; }, 200);
     await shot('b-one');
+    await until(() => { const e = window.__engine(); const b = e.pieceHost.bar; const o = +getComputedStyle(document.querySelector('.dg-wing')).opacity; return Math.floor(e.gameTime / b.beat + 1e-9) % b.beats !== 0 && o > 0.4 && o < 0.6; }, 200);
+    await shot('b2-beat');
     // c: the creep set off on ONE, after his third note
     await stand(1600, 770, 200);
     await hangAtRoot();
@@ -138,16 +170,28 @@ try {
     await page.keyboard.down('ArrowRight');
     await until(() => window.__engine().exitTotemReached, 900);
     await page.keyboard.up('ArrowRight');
+    // d0: she leaves his shoulder as the replay starts (half way off it)
+    const light = () => read(() => { const v = window.__engine().guideView({ popups: [] }); return v.light; });
+    await until(() => { const l = window.__engine().guideView({ popups: [] }).light; return l.fly && l.home < 0.6; }, 400);
+    await shot('d0-leave');
+    console.log('light', JSON.stringify(await light()));
     // d: the replay part way (half its notes)
     await until(() => { const r = window.__engine().pieces.find((p) => p.kind === 'thread').replayRun; return r && r.next >= Math.ceil(r.plan.length / 2); }, 400);
     await shot('d-flight');
-    // d2: its last note (she is coming back)
-    await until(() => { const r = window.__engine().pieces.find((p) => p.kind === 'thread').replayRun; return r && r.next >= r.plan.length; }, 400);
+    console.log('light', JSON.stringify(await light()));
+    // d2: coming home (half way back to his shoulder)
+    await until(() => { const l = window.__engine().guideView({ popups: [] }).light; const r = window.__engine().pieces.find((p) => p.kind === 'thread').replayRun; return l.fly && r.next >= r.plan.length && l.home > 0.4; }, 400);
     await shot('d2-back');
+    console.log('light', JSON.stringify(await light()));
     // e: the card
     await until(() => !!document.querySelector('.clr-hum'), 600);
     await step(4000);
     await shot('e-card');
+    const lines = await read(() => window.__lines);
+    console.log(`LINES ${orient.id}: said ${lines.said.length}: ${lines.said.map((x) => `"${x.text.slice(0, 50)}" @${x.t}`).join(' | ')}`);
+    for (const [k, x] of Object.entries(lines.seen)) console.log(`  on the card: "${k}" (${x.who || 'no tag'}) ${x.frames} frames, the bubble wholly on screen ${x.bubIn}, Dot on screen with it ${x.dotIn}`);
+    const missed = lines.said.filter((x) => !Object.keys(lines.seen).some((k) => x.text.startsWith(k.slice(0, 30)) || k.startsWith(x.text.slice(0, 30))));
+    console.log(`  said and never on the card: ${missed.length ? missed.map((x) => `"${x.text}"`).join(' | ') : 'none'}`);
     await ctx.close();
   }
 } finally {

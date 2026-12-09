@@ -1,0 +1,18 @@
+upright {"stage":"3-93","zoom":0.9090909090909091,"vw":440}
+shot a0-line-upright.png {"t":7.57,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":60,"y":561},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-upright.png {"t":9.47,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":50,"y":561},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-upright.png {"t":11.4,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":50,"y":560},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":false}
+shot c-mid-upright.png {"t":20.3,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2172},"dot":{"shown":true,"x":76,"y":549},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":false}
+shot d-flight-upright.png {"t":34.2,"beat":0,"pokey":{"sx":138,"sy":436,"wx":3664},"dot":{"shown":true,"x":-938,"y":562},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -13.4, -11.1)"},"door":true}
+shot d2-back-upright.png {"t":37.07,"beat":0,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":{"shown":false,"x":-125,"y":434},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -13.4, -11.1)"},"door":true}
+shot e-card-upright.png {"t":41.53,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3664},"dot":null,"wing":null,"door":true}
+sideways {"stage":"3-93","zoom":0.7407407407407407,"vw":1188}
+shot a0-line-sideways.png {"t":7.47,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":293,"y":140},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-sideways.png {"t":9.37,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":271,"y":140},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-sideways.png {"t":11.4,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":273,"y":138},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":false}
+shot c-mid-sideways.png {"t":20.3,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2172},"dot":{"shown":true,"x":300,"y":189},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -17.2, -14.3)"},"door":false}
+shot d-flight-sideways.png {"t":34.2,"beat":0,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":true,"x":-407,"y":303},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+shot d2-back-sideways.png {"t":37.07,"beat":0,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":{"shown":false,"x":-123,"y":191},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+shot e-card-sideways.png {"t":41.53,"beat":1,"pokey":{"sx":500,"sy":220,"wx":3664},"dot":null,"wing":null,"door":true}
+no page errors
+EXIT 0

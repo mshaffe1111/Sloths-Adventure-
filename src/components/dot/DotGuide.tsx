@@ -937,6 +937,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.plan = p;
       run.show = s;
       if (p.mode === 'pokey') {
+        // (3-4's hum: she stays in the light he makes while he thinks, dotLight.ts)
+        if (v.light?.on && !v.flight) return;
         run.state = run.state === 'away' ? 'away' : 'leaving';
         run.flyT0 = performance.now();
         run.fromX = run.dsx;
@@ -1073,19 +1075,21 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
 
       // Dot's flight
-      const p = run.plan;
-      // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       // (3-4's hum: she never leaves; between lines she rests in the light he makes, dotLight.ts)
       const lit = !!v.light?.on && !v.flight;
-      if (lit && !cur && run.state !== 'flying' && run.plan !== restPlan) {
-        run.plan = restPlan;
-        run.state = 'there';
-        if (run.dsx < -50) {
+      // (her rest: no line of hers is up (none, or Pokey's own thought: his bubble keeps its plan), or the exit replay's flight)
+      const resting = lit && (!cur || run.plan?.mode === 'pokey' || v.light!.fly);
+      if (resting) {
+        if (!cur && run.plan !== restPlan) run.plan = restPlan;
+        if (run.state === 'away' || run.state === 'leaving' || run.dsx < -50) {
           // (from away: she flies in from the top corner behind him)
           run.dsx = v.facing > 0 ? -30 : v.cssW + 30;
           run.dsy = safeNow().rect.y0 - 10;
         }
+        if (run.state !== 'flying' || !cur || v.light!.fly) run.state = 'there';
       }
+      const p = run.plan;
+      // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
         run.state = 'leaving';
         run.flyT0 = now;
@@ -1121,7 +1125,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.state = 'away';
           run.dsx = -100;
         }
-      } else if (run.state === 'there' && p && lit && (p.rest || v.light!.fly)) {
+      } else if (run.state === 'there' && resting) {
         // 3-4's hum: at rest she follows her place in the light (it moves up a thread as he plays it, back to a ring on a put-back);
         // in the exit replay she flies its lit path, home at his shoulder as it ends (dotLight.ts flightAt: her path is whole, so it is
         // set, not followed)
@@ -1218,7 +1222,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const sitting = run.state === 'there' && p?.mode === 'perch';
       setFrame(sitting ? 'perch' : flyFrame(now / 1000));
       if (sitting && p?.target) run.face = toScreenX(v, p.target.x) >= run.dsx ? 1 : -1;
-      else if (run.state === 'there' && p?.mode === 'hover' && !(lit && (p.rest || v.light!.fly))) run.face = v.facing;
+      else if (run.state === 'there' && p?.mode === 'hover' && !resting) run.face = v.facing;
       setFace(run.face);
       wings = toggle(dotRef.current, 'wings', !sitting, wings);
       if (dotRef.current && frame) {
