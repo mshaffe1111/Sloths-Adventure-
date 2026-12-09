@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (5:40 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (5:40 PM): THREE (four at most); DIRECT-34 done 5:56 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -65,6 +65,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   LOOK 5:26 PM (6cac4fcd, 5:12 PM): data polish since (phrase 4's root at Easy's height; exit pair + 1,600 px quiet floor; glowworms over
   every drip column and liana). castBots at b87e0333 CHECKED in its log: every tier 40/40 both settings, quick medians 141.8-148.3 s
   (min 141.3), 0 hits; lock 101/102, only 3-4 moved. Final-head reruns and the pool-surface stills still due (~6:15 PM).
+  READY 5:28 PM (code 6cac4fcd, report 34833a21; castBots 40/40 every tier both settings, quick medians 143.2-148.5 s, lock 101/102,
+  drawcheck 3-4 PASS CHECKED in its logs; its one red = stageQuality 'stages grow', fixed by ENG-GROW). THE LEAD'S PLAY (5:56 PM, CHECKED,
+  reference/qa-reports/LEAD-1209): pagebot.mjs, the first-timer bot deciding each frame on the REAL page (touch input, real lives, Dot's
+  cards tapped): adult Normal upright SHRINE 146.0 s, middle Easy sideways SHRINE 168.6 s; 0 lives, 0 hits, 0 rescues, 0 page/console
+  errors each; closing line on screen; stills read (the grotto very dark upright: known, engine follow-up). 3-4 ACCEPTED 5:56 PM; archived
+  ($23.72; 3:31 to 5:28 PM, 1 h 57 of 2 h). Ships in REL-0109.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-91 (3-96 was taken).
   CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
