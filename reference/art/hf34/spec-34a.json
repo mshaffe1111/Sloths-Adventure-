@@ -1,0 +1,205 @@
+{
+ "loras": {
+  "soft": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.45
+  ],
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "thread-s11",
+   "prompt": "slothadv style, painted storybook illustration, a single long glowing glowworm silk thread hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, one fine silk strand strung with many small glowing droplets of sticky dew like a string of beads, soft teal and cyan light, a gentle glow halo around each bead, the thread perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 11,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple threads, crossed lines, horizontal lines, curve, bent, knot, rope, chain"
+  },
+  {
+   "name": "thread-s23",
+   "prompt": "slothadv style, painted storybook illustration, a single long glowing glowworm silk thread hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, one fine silk strand strung with many small glowing droplets of sticky dew like a string of beads, soft teal and cyan light, a gentle glow halo around each bead, the thread perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 23,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple threads, crossed lines, horizontal lines, curve, bent, knot, rope, chain"
+  },
+  {
+   "name": "thread-s37",
+   "prompt": "slothadv style, painted storybook illustration, a single long glowing glowworm silk thread hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, one fine silk strand strung with many small glowing droplets of sticky dew like a string of beads, soft teal and cyan light, a gentle glow halo around each bead, the thread perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 37,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple threads, crossed lines, horizontal lines, curve, bent, knot, rope, chain"
+  },
+  {
+   "name": "thread-s53",
+   "prompt": "slothadv style, painted storybook illustration, a single long glowing glowworm silk thread hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, one fine silk strand strung with many small glowing droplets of sticky dew like a string of beads, soft teal and cyan light, a gentle glow halo around each bead, the thread perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 53,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple threads, crossed lines, horizontal lines, curve, bent, knot, rope, chain"
+  },
+  {
+   "name": "knot-s11",
+   "prompt": "slothadv style, painted storybook illustration, a single glowing silk cord hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, tied with small round soft knots at even spacing like a climbing rope, tiny glowing droplets of dew between the knots, soft teal and cyan light, a gentle glow halo, the cord perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 11,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple cords, crossed lines, horizontal lines, curve, bent, chain, metal"
+  },
+  {
+   "name": "knot-s23",
+   "prompt": "slothadv style, painted storybook illustration, a single glowing silk cord hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, tied with small round soft knots at even spacing like a climbing rope, tiny glowing droplets of dew between the knots, soft teal and cyan light, a gentle glow halo, the cord perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 23,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple cords, crossed lines, horizontal lines, curve, bent, chain, metal"
+  },
+  {
+   "name": "knot-s37",
+   "prompt": "slothadv style, painted storybook illustration, a single glowing silk cord hanging perfectly straight down the middle of the picture from the very top edge to the very bottom edge, tied with small round soft knots at even spacing like a climbing rope, tiny glowing droplets of dew between the knots, soft teal and cyan light, a gentle glow halo, the cord perfectly vertical and centred, alone on a pure flat black background, nothing else in the picture",
+   "seed": 37,
+   "w": 768,
+   "h": 1664,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, multiple cords, crossed lines, horizontal lines, curve, bent, chain, metal"
+  },
+  {
+   "name": "drop-s11",
+   "prompt": "slothadv style, painted storybook illustration, a single fat drop of glowing water hanging and about to fall, round and heavy with a short neck at its top, lit from inside with soft teal light, glossy white highlight, a faint glow halo, centred and small in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, ball, orb, planet, eye"
+  },
+  {
+   "name": "drop-s23",
+   "prompt": "slothadv style, painted storybook illustration, a single fat drop of glowing water hanging and about to fall, round and heavy with a short neck at its top, lit from inside with soft teal light, glossy white highlight, a faint glow halo, centred and small in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, ball, orb, planet, eye"
+  },
+  {
+   "name": "drop-s37",
+   "prompt": "slothadv style, painted storybook illustration, a single fat drop of glowing water hanging and about to fall, round and heavy with a short neck at its top, lit from inside with soft teal light, glossy white highlight, a faint glow halo, centred and small in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, ball, orb, planet, eye"
+  },
+  {
+   "name": "fall-s11",
+   "prompt": "slothadv style, painted storybook illustration, a single falling drop of glowing water stretched into a long teardrop, round at the bottom and pointed at the top, lit from inside with soft teal light, a faint short glowing streak above it, centred in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 11,
+   "w": 768,
+   "h": 1024,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, flame, fire, candle, eye"
+  },
+  {
+   "name": "fall-s23",
+   "prompt": "slothadv style, painted storybook illustration, a single falling drop of glowing water stretched into a long teardrop, round at the bottom and pointed at the top, lit from inside with soft teal light, a faint short glowing streak above it, centred in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 23,
+   "w": 768,
+   "h": 1024,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, flame, fire, candle, eye"
+  },
+  {
+   "name": "fall-s37",
+   "prompt": "slothadv style, painted storybook illustration, a single falling drop of glowing water stretched into a long teardrop, round at the bottom and pointed at the top, lit from inside with soft teal light, a faint short glowing streak above it, centred in the middle of the picture, alone on a pure flat black background, nothing else in the picture",
+   "seed": 37,
+   "w": 768,
+   "h": 1024,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, many drops, rain, splash, puddle, bubble, flame, fire, candle, eye"
+  },
+  {
+   "name": "splash-s11",
+   "prompt": "slothadv style, painted storybook illustration, a small splash of glowing teal water seen exactly side-on, a little crown of droplets thrown up and outwards from one point at the bottom middle, small glowing beads flying in an arc, soft glow, no ground and no puddle, alone on a pure flat black background, nothing else in the picture",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, puddle, pool, lake, ground, many splashes, rain, fireworks, flower, crown object"
+  },
+  {
+   "name": "splash-s23",
+   "prompt": "slothadv style, painted storybook illustration, a small splash of glowing teal water seen exactly side-on, a little crown of droplets thrown up and outwards from one point at the bottom middle, small glowing beads flying in an arc, soft glow, no ground and no puddle, alone on a pure flat black background, nothing else in the picture",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, puddle, pool, lake, ground, many splashes, rain, fireworks, flower, crown object"
+  },
+  {
+   "name": "splash-s37",
+   "prompt": "slothadv style, painted storybook illustration, a small splash of glowing teal water seen exactly side-on, a little crown of droplets thrown up and outwards from one point at the bottom middle, small glowing beads flying in an arc, soft glow, no ground and no puddle, alone on a pure flat black background, nothing else in the picture",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "soft",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, cropped, cut off, scenery, landscape, cave, rocks, ground, grass, sky, trees, leaves, sloth, face, eyes, mouth, animal, creature, character, insect, spider, worm, person, cast shadow, clip art, flat vector, puddle, pool, lake, ground, many splashes, rain, fireworks, flower, crown object"
+  },
+  {
+   "name": "shaft-s11",
+   "prompt": "slothadv style, painted storybook illustration, looking across a tall narrow vertical cave shaft deep inside a glowworm grotto, dark wet rock walls rising on the far left and far right edges framing a dark open middle, hundreds of tiny teal and blue glowworm lights speckled over the rock like stars, long glowing silk threads hanging from the ledges, thin trickles of water glinting, a few mossy ledges and hanging roots, rich saturated deep blues, teals and violets, strong contrast, the top and the bottom of the picture fading into darkness, calm and magical",
+   "seed": 11,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector"
+  },
+  {
+   "name": "shaft-s23",
+   "prompt": "slothadv style, painted storybook illustration, looking across a tall narrow vertical cave shaft deep inside a glowworm grotto, dark wet rock walls rising on the far left and far right edges framing a dark open middle, hundreds of tiny teal and blue glowworm lights speckled over the rock like stars, long glowing silk threads hanging from the ledges, thin trickles of water glinting, a few mossy ledges and hanging roots, rich saturated deep blues, teals and violets, strong contrast, the top and the bottom of the picture fading into darkness, calm and magical",
+   "seed": 23,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector"
+  },
+  {
+   "name": "shaft-s37",
+   "prompt": "slothadv style, painted storybook illustration, looking across a tall narrow vertical cave shaft deep inside a glowworm grotto, dark wet rock walls rising on the far left and far right edges framing a dark open middle, hundreds of tiny teal and blue glowworm lights speckled over the rock like stars, long glowing silk threads hanging from the ledges, thin trickles of water glinting, a few mossy ledges and hanging roots, rich saturated deep blues, teals and violets, strong contrast, the top and the bottom of the picture fading into darkness, calm and magical",
+   "seed": 37,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector"
+  },
+  {
+   "name": "shaft-s53",
+   "prompt": "slothadv style, painted storybook illustration, looking across a tall narrow vertical cave shaft deep inside a glowworm grotto, dark wet rock walls rising on the far left and far right edges framing a dark open middle, hundreds of tiny teal and blue glowworm lights speckled over the rock like stars, long glowing silk threads hanging from the ledges, thin trickles of water glinting, a few mossy ledges and hanging roots, rich saturated deep blues, teals and violets, strong contrast, the top and the bottom of the picture fading into darkness, calm and magical",
+   "seed": 53,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector"
+  },
+  {
+   "name": "shaft-s71",
+   "prompt": "slothadv style, painted storybook illustration, looking across a tall narrow vertical cave shaft deep inside a glowworm grotto, dark wet rock walls rising on the far left and far right edges framing a dark open middle, hundreds of tiny teal and blue glowworm lights speckled over the rock like stars, long glowing silk threads hanging from the ledges, thin trickles of water glinting, a few mossy ledges and hanging roots, rich saturated deep blues, teals and violets, strong contrast, the top and the bottom of the picture fading into darkness, calm and magical",
+   "seed": 71,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector"
+  }
+ ]
+}
