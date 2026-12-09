@@ -57,7 +57,7 @@ never as true). The replay and the tally read the played record, never the phras
 | 3 0.10.7's checks: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33, giantBoss | __GAIT__ | logs/perfile.txt |
 | 4 the lock vs fc3980127, 16 layouts x both settings, two runs | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head b363a8e65 `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, not hashed: the same 41 stages as ENG-34M's run) | logs/lock.txt |
 | 5 drawcheck, alone | __DRAW__ | logs/drawcheck.txt |
-| 5 clipcheck | __CLIP__ | logs/clipcheck.txt |
+| 5 clipcheck (head b363a8e65; its card screens "cards: stage cleared, with medals", both orientations, three saves) | `PASS (83 known) (694 s ...)` EXIT 0, the same 83 known as 34D's run. Honest limit (as 34D said): its saves play no hum stage, so the tally row itself is not among its screens; the row's fit is checked by the stills, both orientations | logs/clipcheck.txt |
 | 5 timecheck (9c361266a..the report commit) | __TIME__ | logs/time.txt |
 | 6 look at it: the real page, hum toy played to the door, upright 400x880 and sideways 880x400, 2x | 6 stills, `no page errors` EXIT 0 | pics/, logs/joinshoot.txt |
 | 6 the ring-call trace beside the judged notes (same play) | `judged notes 10, live ring calls (inside hear) 10, replay ring calls (the routing) 10, replayed notes handed to hear 0, band layers now 1`; `the replay's ring calls = the plan (his judged notes' last takes), same order, marks and times: YES`, both orientations | logs/joinshoot.txt |
