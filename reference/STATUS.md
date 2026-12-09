@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (5:06 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (5:16 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -78,6 +78,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   The whole suite's final line still due (its only 'not ok' was ciTests, fixed by the move); not archived until then.
   5:12 PM SUITE FOUND ONE REAL FAULT, 35H's: hurtFloor.test.ts:355 counts /thorn/i in engine.ts (THORN_BASE 23, now 26). The check stands.
   RULED 5:11 PM: 35Z fixes it in the join: railArtReady (general name), the comment names no creature.
+  SUITE FINAL 5:17 PM: PARTIAL (its own 40-min timeout, EXIT 124, 2656 results, no summary); not ok: ciTests (fixed), hurtFloor (fixed
+  in 35Z), one TODO. ARCHIVED 5:16 PM (cost not shown by the archive; 3:14 to 5:17 PM, 2 h 03). The release box runs the whole suite.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
   CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
