@@ -4,7 +4,8 @@
  * bar's rows (barRows.ts) once or twice, both settings:
  *
  *   A 'the ledge'   the start floor and a LISTENING LEDGE on it (phrase.ts): its phrase (one bar) starts on the first ONE after he steps
- *                   off it; a small soft pool just past it (a splash in the phrase puts him back on the ledge), then a long walk on;
+ *                   off it; a small soft pool just past it (a splash in the phrase puts him back on the ledge), then a long walk on; the
+ *                   pool is named on the ledge's row as its INTENDED put-back (`putBack`, phraseCheck.ts; the lead, 9:43 PM 12-08);
  *   B 'the lianas'  two lianas over SOFT water, each at the proven placement (165 px out over the water from the floor he leaps from,
  *                   410 px long, its foot at that floor's height): a missed catch costs nothing, so the let-go is what is judged;
  *   C 'the drips'   a floor under two drips on the bar (pods with no vine), half a period apart: he waits short of one that would catch
@@ -79,7 +80,7 @@ export function barToyLayout(setting: Setting, o: BarToyOpts = {}): DirectLayout
     ...(o.pit ? {} : { waterY: BAR.water }), tempo: BAR_TEMPO, clocks: [DRIP_CLOCK, CAP_CLOCK],
     beats: [
       {
-        name: 'A the ledge', x0: 0, x1: 2600, floors: [{ x0: 0, x1: BAR.pool.x0, y }, { x0: BAR.pool.x1, x1: e1, y }], ledges: [{ ...BAR.ledge, floor: y }],
+        name: 'A the ledge', x0: 0, x1: 2600, floors: [{ x0: 0, x1: BAR.pool.x0, y }, { x0: BAR.pool.x1, x1: e1, y }], ledges: [{ ...BAR.ledge, floor: y, putBack: [{ x0: BAR.pool.x0, x1: BAR.pool.x1 }] }],
         softWater: soft(BAR.pool.x0, BAR.pool.x1, BAR.pool.x0 - 120),
       },
       {

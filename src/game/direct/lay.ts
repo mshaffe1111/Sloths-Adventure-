@@ -25,6 +25,7 @@ import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, typ
 import type { ListeningLedge } from '../phrase.ts';
 import type { TempoSpec } from '../tempo.ts';
 import type { PodColumn } from '../podfall.ts';
+import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -116,7 +117,9 @@ export interface Beat {
   lianas?: LianaRow[];
   drips?: DripRow[];
   caps?: CapRow[];
-  ledges?: ListeningLedge[];
+  /** (`putBack`: stretches ahead of the ledge where a put-back to it is the level's INTENT, phraseCheck.ts: a hazard there in its phrase's
+   *  reach is meant to send him back to it; anywhere else ahead in that reach a hazard is refused) */
+  ledges?: Array<ListeningLedge & { putBack?: PutBack[] }>;
 }
 
 export interface DirectLayout {
@@ -145,7 +148,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const kinds = new Set<string>();
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
-  const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [];
+  const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -170,7 +173,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
     for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
     for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
-    for (const l of b.ledges ?? []) ledges.push({ ...l });
+    for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -232,6 +235,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const easy = setting === 'easy';
   const barred = L.tempo || lianas.length || pods.length || caps.length || ledges.length ? layBar({ platforms, vines, clocks: L.clocks }, L.tempo, easy, { lianas, pods, caps, ledges }) : [];
   if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
+  // (the builder's phrase check, ENG-34E: every note on its beat from its ledge, and no hazard he can fail by design in a phrase's reach)
+  const phrased = phraseFaults({ platforms, vines, ropes, threads, safeWater, width: L.width }, checked, L.tempo, easy);
+  if (phrased.length) throw new Error(`direct level ${config.id}: ${phrased.join('; ')}`);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size ? { cast: { kinds: [...kinds], traps: [] } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
