@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (5:04 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (5:06 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -72,6 +72,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   like the lanterns (warm must mean safe): make it cold blue-violet; asleep the head vanishes upright: a faint cold rim.
   4:30 PM: 86138596 both ACCEPTED (pics read: the cold pulse reads, asleep seen); its drawcheck toy + gate 48/48 PASS and lock 102/102 CHECKED
   in its logs. Polish asked: the rim from above only (it traces the whole outline now).
+  PUSHED 5:06 PM 08f831da (1 h 52 of 2 h, nothing cut). ACCEPTED 5:06 PM: CHECKED in its logs lock 102/102, tsc EXIT 0, tests 19/19 + 111/111,
+  drawcheck toy + gate 48/48, clipcheck PASS; flown 300/170 (Normal margin 0.89 s, Easy 3.00 s). Final pics read. The rim still an
+  outline: follow-up. The whole suite's final line still due (its only 'not ok' was ciTests, fixed by the move); not archived until then.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
   CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
@@ -105,6 +108,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   FINAL 5:01 PM 50753bce, logs 39c9256e. ACCEPTED 5:04 PM, archived ($11.12; 4:21 to 5:04 PM, 43 min of 1 h 15). CHECKED by the lead on a
   local merge with t-direct-34 f2880bc0: stageQuality # pass 26 # fail 0 (as played: World 3 188.9 -> World 4 224.0 -> World 5 243.8),
   climbTime # pass 5; lock 102/102 in its log. Played climbs now timed (4-1 146, 4-3 224, 4-6 198, 6-8 179). The release box merges it.
+- ENG-35Z (3-5's merge box), session_01FhBbYM7hr3G5k8NNvbH7mz, started 5:06 PM, xhigh, t-eng-35 from c5d66fd1a; brief briefs-1209/eng-35z.txt;
+  merges 35H 08f831da then 35G 0639752c; joins a-f; 45 min, hard stop 1 h 15; checkpoint 1 at 15 min.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
@@ -187,7 +192,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
    question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
-6. Follow-ups: 4-7 AS PLAYED is unproven: castBots 0/10 every tier both settings on c5d66fd1a (Normal 215-414 lives to pits; Easy
+6. Follow-ups: the Old Thorn's cold rim traces its whole outline (light it from above only; ENG-35H 12-09); 4-7 AS PLAYED is unproven: castBots 0/10 every tier both settings on c5d66fd1a (Normal 215-414 lives to pits; Easy
    'shrine rescued'), model 103.9 s (under 2:00?); bot-fix/README.md:204 saw 8.2 lives a minute there: the stage or the bots, unknown;
    the castBots bots cannot finish a climb (hand-built or old: 4-1, 4-3, 5-8; ENG-GROW 12-09), so no climb is bot-proven;
    the generator's own tests judge old-builder stages the game builds another way (HAND_STAGES; ENG-GROW 12-09 lists
