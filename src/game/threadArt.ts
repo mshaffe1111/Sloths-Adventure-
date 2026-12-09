@@ -49,7 +49,12 @@ export interface ThreadShow {
   bead: number;
   ring: number;
   at: number;
+  /** the exit replay's SOFT note (ENG-34D): the thread is awake but PALE, its light at PALE's share. Unset: as it is */
+  pale?: boolean;
 }
+
+/** a pale thread's light, as a share of an awake one's (the exit replay's soft note) */
+const PALE = 0.42;
 
 const TAU = Math.PI * 2;
 /** the strand's points this frame, reused (x, y pairs: its tie, each glowworm's height, its tail) */
@@ -106,6 +111,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
     pen = lit;
   }
   if (any) {
+    if (s.pale) ctx.globalAlpha = PALE;
     ctx.strokeStyle = flash ? FLASH.glow : woke.glow;
     ctx.lineWidth = THREAD.worm * 5.2;
     ctx.stroke();
@@ -114,6 +120,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
     ctx.strokeStyle = flash ? FLASH.strand : woke.strand;
     ctx.lineWidth = THREAD.strand;
     ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 
   // the glowworms, each state in one path: awake (each breathing a little, on its own count), then asleep
@@ -128,7 +135,7 @@ export function drawThread(ctx: CanvasRenderingContext2D, th: Thread, s: ThreadS
       ctx.ellipse(x, y, THREAD.worm * 0.6 * b, THREAD.worm * b, 0, 0, TAU);
     }
     ctx.fillStyle = flash ? FLASH.worm : woke.worm;
-    ctx.globalAlpha = flash ? 0.6 + 0.4 * s.flash : 1;
+    ctx.globalAlpha = (flash ? 0.6 + 0.4 * s.flash : 1) * (s.pale ? PALE + 0.2 : 1);
     ctx.fill();
     ctx.globalAlpha = 1;
   }

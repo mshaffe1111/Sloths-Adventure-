@@ -17,7 +17,12 @@ const React = (await import('react')).default;
 const { renderToStaticMarkup } = await import('react-dom/server');
 const { StageCleared } = await import('./StageCleared.tsx');
 
-const BASE = JSON.parse(readFileSync(new URL('./humTally.base.json', import.meta.url), 'utf8')) as Record<string, string>;
+/** React's own ids (useId: they come from the tree's shape, so one more child anywhere renumbers them) read as their order on the card */
+const ids = (h: string) => {
+  const seen = new Map<string, string>();
+  return h.replace(/_R_[0-9a-zA-Z]+_/g, (m) => seen.get(m) ?? (seen.set(m, `ID${seen.size}`), `ID${seen.size - 1}`));
+};
+const BASE = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('./humTally.base.json', import.meta.url), 'utf8')) as Record<string, string>).map(([k, v]) => [k, ids(v)]));
 
 const STATS: StageStats = {
   win: true, stars: 2, livesLost: 0, heartsLost: 1, floraTotal: 12, floraCollected: 9, timeSec: 151, timeLimit: 300, maxStompChain: 0, maxCombo: 0,
@@ -30,10 +35,10 @@ const card = (stats: StageStats | null, upright = false) => {
   // (the card asks the screen's shape: upright on a phone, or not)
   (window as { matchMedia?: unknown }).matchMedia = (q: string) => ({ matches: upright && q.includes('max-width: 640px'), addEventListener() {}, removeEventListener() {} });
   try {
-    return renderToStaticMarkup(React.createElement(StageCleared, {
+    return ids(renderToStaticMarkup(React.createElement(StageCleared, {
       levelConfig: { id: '3-93', name: 'Toy', worldIndex: 3 } as never, starsEarned: 2, timeSec: 151, score: 4200, newBest: false, bestScore: 3900, stats,
       prevId: '3-92', nextId: null, onNext() {}, onPrev() {}, onReplay() {}, onOpenMap() {},
-    })).split(ROOT).join('ROOT/');
+    })).split(ROOT).join('ROOT/'));
   } finally {
     (window as { matchMedia?: unknown }).matchMedia = mq;
   }

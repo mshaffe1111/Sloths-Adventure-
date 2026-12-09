@@ -3,8 +3,9 @@
  * The EXIT REPLAY and the PER-PHRASE TALLY (3-4, ENG-34D; humReplay.ts, pieces/threadPiece.ts, engine.ts, StageCleared.tsx, stageBest.ts)
  * on the HUM TOY (threadFixtureStage.ts humToyLayout), the real engine, both settings:
  *   - the record: his last take of every phrase note, in the order he played them; a respawn keeps what he played;
- *   - the replay: at the door, on the stage's beat, in his order, true notes gold and soft ones pale, a phrase thread never played dark;
- *     a bounded length (a beat a phrase, REPLAY.most at most) and a tap ends it; it never holds him or the clear card;
+ *   - the replay: at the door, from the stage's next beat, in his order, evenly spaced with a rest between phrases, true notes gold and
+ *     soft ones pale, a phrase thread never played dark; the clear card WAITS for it (the lead's ruling, 9:45 PM 12-08), at most
+ *     REPLAY.most s from its first beat, and a tap ends it and brings the card at once; the stage's time and stars leave the wait out;
  *   - the tally: per phrase, the last takes TRUE of its notes, equal to the judged notes; a phrase all true is GOLD; the best per phrase is
  *     kept with the stage's other bests (stageBest.ts mergeBest) and an old save loads unchanged;
  *   - a stage that lays no hum thread: its exit and its card are the base's.
@@ -20,9 +21,10 @@ import { setDifficulty } from './difficulty.ts';
 import { onHum, type HumEvent, type HumNote } from './thread.ts';
 import type { ThreadPiece } from './pieces/threadPiece.ts';
 import { HUM_FIXTURE_ID, HUM_TOY, THREAD_FIXTURE_ID, humToyBeat, humToyLayout, threadFixtureLevel, threadToyLayout } from './threadFixtureStage.ts';
-import { REPLAY, humTally, isGold, lastTakes, mergeHumBest, nextBeat, phraseOrder, replayLength, replayPlan, replaySlot } from './humReplay.ts';
+import { REPLAY, humTally, isGold, lastTakes, mergeHumBest, nextBeat, phraseOrder, phraseRuns, replayLength, replayPlan, replayStep } from './humReplay.ts';
 import { mergeBest, readStageResult } from './stageBest.ts';
 import type { StageStats } from './badges.ts';
+import { CHEER_SECONDS } from './heroClips.ts';
 import { firstTimer, FT_ADULT, FT_EXPERT, FT_KID, HUM_SKILL, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
 
 const DT = 1 / 30;
@@ -52,24 +54,31 @@ test('the record: the LAST take of every phrase note, in the order he played tho
   assert.equal(takes[1].verdict, 'true', "the retake's verdict, not the first take's");
 });
 
-test('the replay plan: from the first beat after the door, a phrase a beat, its notes evenly across it in his order; bounded by REPLAY.most', () => {
-  const B = 0.95;
-  const played = [note(1, 1, 'true'), note(2, 2, 'soft'), note(3, 3, 'true'), note(4, 4, 'true', 'b'), note(5, 5, 'true', 'b')];
-  const plan = replayPlan(played, 10.1, B);
-  const start = nextBeat(10.1, B);
-  assert.ok(start >= 10.1 && start - 10.1 < B + 1e-9 && Math.abs(start / B - Math.round(start / B)) < 1e-9, 'it starts on a beat of the stage');
-  assert.deepEqual(plan.map((r) => r.take.thread), [1, 2, 3, 4, 5], 'in the order he played them');
-  assert.deepEqual(plan.map((r) => r.take.verdict), ['true', 'soft', 'true', 'true', 'true'], 'with the same true/soft marks');
-  const at = plan.map((r) => +(r.at - start).toFixed(6));
-  assert.deepEqual(at, [0, +(B / 3).toFixed(6), +((2 * B) / 3).toFixed(6), +B.toFixed(6), +(B * 1.5).toFixed(6)]);
-  for (const r of plan.filter((q) => q.take.phrase === 'b')) assert.ok(r.at >= start + B - 1e-9, "phrase b is in its own beat, the second");
-  // each phrase starts on a beat of the stage
-  for (const r of [plan[0], plan[3]]) assert.ok(Math.abs(r.at / B - Math.round(r.at / B)) < 1e-6);
-  // the length: a beat a phrase, never over REPLAY.most
-  assert.equal(replayLength(2, B), 2 * B);
-  assert.equal(replayLength(20, B), REPLAY.most, 'twenty phrases share out REPLAY.most');
-  assert.ok(replaySlot(20, B) < B);
-  assert.equal(replayLength(0, B), 0);
+test('the replay plan: from the first beat after the door, every note a space apart in his order, a rest between phrases; half a beat a note at most; never over REPLAY.most', () => {
+  for (const B of [0.95, 1.1]) {
+    const played = [note(1, 1, 'true'), note(2, 2, 'soft'), note(3, 3, 'true'), note(4, 4, 'true', 'b'), note(5, 5, 'true', 'b')];
+    const plan = replayPlan(played, 10.1, B);
+    const start = nextBeat(10.1, B);
+    assert.equal(plan.start, start);
+    assert.ok(start >= 10.1 && start - 10.1 < B + 1e-9 && Math.abs(start / B - Math.round(start / B)) < 1e-9, 'it starts on a beat of the stage');
+    assert.deepEqual(plan.notes.map((r) => r.take.thread), [1, 2, 3, 4, 5], 'in the order he played them');
+    assert.deepEqual(plan.notes.map((r) => r.take.verdict), ['true', 'soft', 'true', 'true', 'true'], 'with the same true/soft marks');
+    // a short song: half a beat a note (the tune's own pace), a rest of one space between the phrases
+    const d = B * REPLAY.pace;
+    assert.equal(replayStep(5, 2, B), d);
+    assert.deepEqual(plan.notes.map((r) => +(r.at - start).toFixed(6)), [0, d, 2 * d, 4 * d, 5 * d].map((x) => +x.toFixed(6)));
+    assert.ok(Math.abs(plan.end - start - 6 * d) < 1e-9, 'it ends a space after the last note');
+  }
+  // a long song shares out REPLAY.most: 25 notes in 5 phrases, both settings' beats
+  for (const B of [0.95, 1.1]) {
+    assert.ok(Math.abs(replayLength(25, 5, B) - REPLAY.most) < 1e-9);
+    assert.ok(Math.abs(replayStep(25, 5, B) - REPLAY.most / 29) < 1e-9);
+  }
+  assert.equal(replayLength(0, 0, 0.95), 0);
+  assert.equal(phraseRuns([note(1, 1, 'true'), note(2, 2, 'true', 'b'), note(3, 3, 'true')]), 3, 'a phrase come back to is a new run');
+  // the numbers the lead asked for (s a note): the toy's 10 notes in 2 phrases and a 5-phrase, 25-note stage, both settings
+  const say = (n: number, r: number, B: number) => `${replayStep(n, r, B).toFixed(3)} s a note, ${replayLength(n, r, B).toFixed(2)} s`;
+  console.log(`PACE: toy (10 notes, 2 phrases) Normal ${say(10, 2, 0.95)}, Easy ${say(10, 2, 1.1)}; 5 phrases 25 notes Normal ${say(25, 5, 0.95)}, Easy ${say(25, 5, 1.1)}`);
 });
 
 test("the tally: per phrase, the last takes TRUE of all its notes (one never played counts in the total); GOLD only when all are TRUE", () => {
@@ -123,59 +132,70 @@ function toDoor(who: FirstTimer, setting: Setting, seed: number) {
 const replayed = (heard: HumEvent[]) => heard.filter((e): e is HumNote => e.kind === 'note' && !!e.replay);
 const played = (heard: HumEvent[]) => heard.filter((e): e is HumNote => e.kind === 'note' && !e.replay);
 
-test('THE REPLAY at the door, both settings: his performance again, in his order, on the stage beat, true gold, the same marks; a beat a phrase; it never holds him or the card', () => {
+test('THE REPLAY at the door, both settings: his performance again, in his order, from the next beat, the same marks, gold; the card WAITS for it (no longer than REPLAY.most) and the stage\'s time leaves the wait out', () => {
   withToy(() => {
     for (const s of SETTINGS) for (const who of [FT_ADULT, FT_KID, FT_EXPERT]) {
       const { sim, tp, heard, stats, door } = toDoor(who, s, 1);
       const B = humToyBeat(s);
       const takes = lastTakes(played(heard));
+      const plan = replayPlan(played(heard), door, B);
       assert.ok(tp.replaying, `${who.name} ${s}: the replay is running at the door`);
-      // the card is not held: the engine files the win as it did (the cheer's 1.9 s at most), whatever the replay
-      for (let i = 0; i < Math.ceil(2.2 / DT) && !stats.some((x) => x.win); i++) sim.frame();
-      assert.ok(stats.some((x) => x.win), `${who.name} ${s}: the stage was won within the cheer`);
-      for (let i = 0; i < Math.ceil((replayLength(2, B) + B + 0.2) / DT); i++) sim.frame();
-      assert.ok(!tp.replaying, `${who.name} ${s}: the replay is over by the next beat + a beat a phrase`);
+      // the card waits: no win is filed while the replay plays; it is filed within a step of its end, never past REPLAY.most
+      let wonAt = NaN;
+      for (let i = 0; i < Math.ceil((B + REPLAY.most + 1) / DT) && Number.isNaN(wonAt); i++) {
+        sim.frame();
+        if (stats.some((x) => x.win)) wonAt = sim.t;
+        else assert.ok(sim.p.x === sim.p.x && Math.abs(sim.p.vx) < 1e-9, 'he stands at the door while it plays');
+      }
+      assert.ok(!tp.replaying, `${who.name} ${s}: the replay is over`);
+      assert.ok(wonAt >= plan.end - 1e-9 && wonAt <= plan.end + 2 * DT + 1e-9, `${who.name} ${s}: the card came at ${(wonAt - door).toFixed(3)} s, the replay ends at ${(plan.end - door).toFixed(3)} s`);
+      assert.ok(plan.end - plan.start <= REPLAY.most + 1e-9);
       const back = replayed(heard);
       assert.deepEqual(back.map((n) => `${n.thread}:${n.knot ?? 0}:${n.verdict}`), takes.map((n) => `${n.thread}:${n.knot ?? 0}:${n.verdict}`), 'his last takes, in his order, the same marks');
       assert.equal(back.length, HUM_TOY.notes + HUM_TOY.knots + 1, 'the creep and the climb, every note');
-      const start = nextBeat(door, B);
-      // each played on its slot, to the step: a phrase a beat from the first beat after the door
-      const plan = replayPlan(played(heard), door, B);
-      back.forEach((n, i) => assert.ok(Math.abs(n.t - plan[i].at) <= DT + 1e-9, `note ${i} at ${n.t.toFixed(3)}, due ${plan[i].at.toFixed(3)}`));
-      assert.ok(Math.abs(back[0].t - start) <= DT + 1e-9 && back.at(-1)!.t < start + replayLength(2, B));
-      // what the threads show: every played phrase thread gold (the bots play clean), the lone threads as they were
+      // each played at its time, to the step: the first on the first beat after the door
+      back.forEach((n, i) => assert.ok(Math.abs(n.t - plan.notes[i].at) <= DT + 1e-9, `note ${i} at ${n.t.toFixed(3)}, due ${plan.notes[i].at.toFixed(3)}`));
+      assert.ok(Math.abs(back[0].t - nextBeat(door, B)) <= DT + 1e-9);
+      // what the threads show: every played phrase thread gold (the bots play clean)
       for (const n of takes) assert.equal(tp.replayLook(n.thread), 'gold', `${who.name} ${s}: thread ${n.thread}`);
       // the tally on the card: the engine's stats, equal to the judged notes
       const won = stats.find((x) => x.win)!;
       assert.deepEqual(won.hum, humTally(played(heard), [{ phrase: 'creep', total: HUM_TOY.notes }, { phrase: 'climb', total: HUM_TOY.knots + 1 }]));
       assert.deepEqual(won.hum, [{ phrase: 'creep', true: HUM_TOY.notes, total: HUM_TOY.notes }, { phrase: 'climb', true: HUM_TOY.knots + 1, total: HUM_TOY.knots + 1 }]);
-      console.log(`REPLAY ${who.name} ${s}: ${back.length}/${takes.length} notes replayed in order, first ${((back[0].t - door) * 1000).toFixed(0)} ms after the door, last ${((back.at(-1)!.t - door) * 1000).toFixed(0)} ms; tally ${won.hum!.map((p) => `${p.phrase} ${p.true}/${p.total}`).join(', ')}`);
+      // the stage's time leaves the wait out: what the base files (the door, plus the cheer where it plays)
+      assert.ok(won.timeSec <= door + CHEER_SECONDS + DT + 1e-9, `${who.name} ${s}: time ${won.timeSec.toFixed(3)} filed, the door at ${door.toFixed(3)}`);
+      console.log(`REPLAY ${who.name} ${s}: ${back.length}/${takes.length} notes in order, first ${((back[0].t - door) * 1000).toFixed(0)} ms after the door, last ${((back.at(-1)!.t - door) * 1000).toFixed(0)} ms, card at ${((wonAt - door) * 1000).toFixed(0)} ms; time filed ${won.timeSec.toFixed(2)} s (door ${door.toFixed(2)}); tally ${won.hum!.map((p) => `${p.phrase} ${p.true}/${p.total}`).join(', ')}`);
     }
   });
 });
 
-test('a TAP ends the replay: one press at the door and no note is replayed after it; the threads stand at their end at once', () => {
+test('a TAP (a punch: a still tap on the glass) ends the replay and brings the card: one press at the door, no note replayed after it, the threads at their end at once, the win filed at once', () => {
   withToy(() => {
     for (const s of SETTINGS) {
-      const { sim, tp, heard } = toDoor(FT_ADULT, s, 2);
+      const { sim, tp, heard, stats, door } = toDoor(FT_ADULT, s, 2);
       assert.ok(tp.replaying);
-      sim.frame({ press: true });
+      sim.frame({ punch: true });
       const n0 = replayed(heard).length;
       assert.ok(!tp.replaying, `${s}: a tap ended it`);
-      for (let i = 0; i < 120; i++) sim.frame();
+      let wonAt = NaN;
+      for (let i = 0; i < 120; i++) {
+        sim.frame();
+        if (Number.isNaN(wonAt) && stats.some((x) => x.win)) wonAt = sim.t;
+      }
       assert.equal(replayed(heard).length, n0, `${s}: no note after the tap`);
+      assert.ok(wonAt <= door + Math.max(CHEER_SECONDS, 2 * DT) + 2 * DT + 1e-9, `${s}: the card came ${(wonAt - door).toFixed(3)} s after the door`);
       for (const n of lastTakes(played(heard))) assert.equal(tp.replayLook(n.thread), 'gold', `${s}: thread ${n.thread} at its end`);
     }
   });
 });
 
-test('a SOFT performance replays PALE and tallies short: rushed half a beat, the creep notes replay soft, the creep is not gold, the climb is', () => {
+test('a SOFT performance replays PALE and tallies short: rushed half a beat, the creep notes replay soft (pale), the creep tallies 0 and is not gold; each tally equals its judged notes', () => {
   withToy(() => {
     for (const s of SETTINGS) {
       HUM_SKILL.rush = humToyBeat(s) / 2;
       try {
         const { sim, tp, heard, stats } = toDoor(FT_ADULT, s, 1);
-        for (let i = 0; i < 150; i++) sim.frame();
+        for (let i = 0; i < 300 && !stats.some((x) => x.win); i++) sim.frame();
         const creep = replayed(heard).filter((n) => n.phrase === 'creep');
         assert.ok(creep.length === HUM_TOY.notes && creep.every((n) => n.verdict === 'soft'), `${s}: every creep note replays soft`);
         for (const n of creep) assert.equal(tp.replayLook(n.thread), 'pale');
@@ -183,6 +203,8 @@ test('a SOFT performance replays PALE and tallies short: rushed half a beat, the
         const creepTally = won.hum!.find((p) => p.phrase === 'creep')!;
         assert.equal(creepTally.true, 0);
         assert.ok(!isGold(creepTally));
+        assert.deepEqual(won.hum, humTally(played(heard), [{ phrase: 'creep', total: HUM_TOY.notes }, { phrase: 'climb', total: HUM_TOY.knots + 1 }]));
+        console.log(`SOFT ${s}: ${creep.length} creep notes replayed soft (pale); tally ${won.hum!.map((p) => `${p.phrase} ${p.true}/${p.total}${isGold(p) ? ' gold' : ' pale'}`).join(', ')}`);
       } finally {
         HUM_SKILL.rush = 0;
       }

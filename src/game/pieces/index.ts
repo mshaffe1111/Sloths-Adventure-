@@ -72,6 +72,12 @@ export function skipPieces(pieces: readonly StagePiece[]): void {
   for (const piece of pieces) piece.skip?.();
 }
 
+/** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
+export function piecesHold(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.exitHolds?.()) return true;
+  return false;
+}
+
 /** what the pieces add to the stage's report (StagePiece.stats), merged in their order; {} when none adds anything */
 export function piecesStats(pieces: readonly StagePiece[]): Partial<StageStats> {
   let out: Partial<StageStats> = {};

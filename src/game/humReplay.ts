@@ -4,10 +4,12 @@
  *   - the RECORD is the thread piece's played list (pieces/threadPiece.ts `played`, every note in order, kept across a respawn). His
  *     PERFORMANCE is the last take of each note of a phrase: for every note (a thread, or a knot of a hum climb) the last time he played
  *     it, in the order he played those. A lone thread (no phrase) is no part of the song: it is not replayed and not tallied;
- *   - the REPLAY plays that performance back at the exit, on the stage's beat: it starts on the first beat after the door, each phrase
- *     in ONE BEAT of its own (its notes evenly across that beat, in the order he played them), the phrases one after another in the
- *     order he played them. So it lasts (phrases) x (beat) s, and never more than REPLAY.most s (a longer song shares that out). True
- *     notes gold, soft ones pale; a phrase thread he never played stays dark. A tap ends it;
+ *   - the REPLAY plays that performance back at the exit (the lead's ruling, 9:45 PM 12-08: "you hear the song you just played"): from
+ *     the first beat of the stage after the door, every note in the order he played it, evenly spaced, with a rest of one note's space
+ *     where one phrase gives way to the next, so it reads as a quick run of the tune. A note's space is half a beat at most (a short song
+ *     at the tune's own pace) and less for a long one, so the whole replay is never over REPLAY.most s. True notes gold, soft ones pale;
+ *     a phrase thread he never played stays dark. The clear card waits for it (engine.ts, StagePiece.exitHolds); a tap ends it and brings
+ *     the card at once;
  *   - the TALLY is the same performance counted: per phrase, how many of its notes' last takes were TRUE, of all its notes (a note never
  *     played counts in the total, never as true). A phrase all true is GOLD. The card shows it; the save keeps each phrase's best.
  *
@@ -16,10 +18,12 @@
 import type { HumNote } from './thread.ts';
 
 export const REPLAY = {
-  /** each phrase is replayed in this many beats of the stage's beat */
-  beats: 1,
-  /** the whole replay lasts this long at most (s): a song of more phrases than fit is shared out over it */
+  /** the replay lasts this long at most from its first beat (s): the clear card waits no longer for it */
   most: 6,
+  /** a note's space is this many beats at most */
+  pace: 0.5,
+  /** the rest between two phrases, in notes' spaces */
+  rest: 1,
 } as const;
 
 /** one note of the replay: the take it replays and the game time it plays at */
@@ -57,30 +61,44 @@ export function phraseOrder(takes: readonly HumNote[]): string[] {
   return out;
 }
 
-/** the replay's beat-long slot for each phrase (s): a beat each, shared out so the whole is never over REPLAY.most */
-export const replaySlot = (phrases: number, B: number): number => (phrases > 0 ? Math.min(B * REPLAY.beats, REPLAY.most / phrases) : 0);
+/** how many runs of one phrase a performance is (a rest falls between two runs) */
+export function phraseRuns(takes: readonly HumNote[]): number {
+  let n = 0;
+  takes.forEach((x, i) => {
+    if (i === 0 || x.phrase !== takes[i - 1].phrase) n++;
+  });
+  return n;
+}
 
-/** how long the replay of `phrases` phrases lasts once it starts (s) */
-export const replayLength = (phrases: number, B: number): number => phrases * replaySlot(phrases, B);
+/** a note's space in the replay of `notes` notes in `runs` runs (s): REPLAY.pace beats at most, less so the whole fits REPLAY.most */
+export function replayStep(notes: number, runs: number, B: number): number {
+  const spaces = notes + REPLAY.rest * Math.max(0, runs - 1);
+  return spaces > 0 ? Math.min(B * REPLAY.pace, REPLAY.most / spaces) : 0;
+}
+
+/** how long the replay lasts from its first beat (s): every note's space and every rest; the card comes at its end */
+export function replayLength(notes: number, runs: number, B: number): number {
+  return (notes + REPLAY.rest * Math.max(0, runs - 1)) * replayStep(notes, runs, B);
+}
 
 /** the first beat of the stage's beat at or after `t` (beat k at k x B, as the drum reads it) */
 export const nextBeat = (t: number, B: number): number => Math.ceil(t / B - 1e-9) * B;
 
-/**
- * the replay of a performance from game time `t` (the door): each phrase in its slot from the first beat after `t`, its notes evenly
- * across the slot in the order he played them
- */
-export function replayPlan(played: readonly HumNote[], t: number, B: number): ReplayNote[] {
+/** the replay of a performance from game time `t` (the door): its notes from the first beat after `t`, a space apart in his order, a
+ *  rest between phrases; and when it is over (`end`: the last note's space done) */
+export function replayPlan(played: readonly HumNote[], t: number, B: number): { notes: ReplayNote[]; start: number; end: number } {
   const takes = lastTakes(played);
-  const order = phraseOrder(takes);
-  const slot = replaySlot(order.length, B);
+  const runs = phraseRuns(takes);
+  const d = replayStep(takes.length, runs, B);
   const start = nextBeat(t, B);
-  const out: ReplayNote[] = [];
-  order.forEach((ph, i) => {
-    const mine = takes.filter((n) => n.phrase === ph);
-    mine.forEach((n, j) => out.push({ take: n, at: start + i * slot + (j * slot) / mine.length }));
+  const notes: ReplayNote[] = [];
+  let k = 0;
+  takes.forEach((n, i) => {
+    if (i > 0 && n.phrase !== takes[i - 1].phrase) k += REPLAY.rest;
+    notes.push({ take: n, at: start + k * d });
+    k++;
   });
-  return out;
+  return { notes, start, end: start + replayLength(takes.length, runs, B) };
 }
 
 /** the tally of a performance, per phrase, in the order given (the stage's laid order), with each phrase's count of notes */

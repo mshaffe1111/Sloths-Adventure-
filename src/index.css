@@ -436,6 +436,14 @@
 @keyframes clr-star { from { transform: scale(0.2) rotate(-40deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .clr-card, .clr-star.on { animation: none; } }
 .clr-chips.sm { gap: 8px; margin-top: -4px; }
+/* 3-4's tally per phrase (HumTally.tsx, ENG-34D): a phrase all true gold, the rest pale; numbers and marks only */
+.clr-hum { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.clr-hum-p { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 18px; }
+.clr-hum-p::before { content: ''; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.clr-hum-p.gold { color: #fde68a; background: rgba(226, 188, 104, 0.2); border: 2px solid #e2bc68; }
+.clr-hum-p.gold::before { background: #fff4c4; box-shadow: 0 0 6px 2px rgba(255, 204, 92, 0.85); }
+.clr-hum-p.pale { color: rgba(222, 255, 240, 0.62); background: rgba(118, 214, 188, 0.08); border: 2px solid rgba(118, 214, 188, 0.35); }
+.clr-hum-p.pale::before { background: rgba(160, 220, 200, 0.5); }
 .clr-chips.sm .clr-chip { padding: 5px 6px; border-radius: 12px; background: rgba(0, 0, 0, 0.18); border-width: 1.5px; }
 .clr-chips.sm .clr-chip span { font-size: 12px; letter-spacing: 0.8px; }
 .clr-chips.sm .clr-chip b { font-size: 17px; }

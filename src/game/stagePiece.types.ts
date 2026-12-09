@@ -135,10 +135,12 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
-  /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here. It never holds him or the card */
+  /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
   exit?(host: PieceHost): void;
   /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
   skip?(): void;
+  /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
+  exitHolds?(): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }
