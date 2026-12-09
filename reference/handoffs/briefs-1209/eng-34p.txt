@@ -1,0 +1,69 @@
+ENG-34P: 3-4'S PAINTED PIECES GO IN (the hum thread and its knot, the drip hanging, falling and splashing, the lit cap, the listening
+ledge's glow, the tall grotto behind the fall home). Role engine, effort high. Base: t-eng-34 857e84cf6 (full hash:
+857e84cf6359eddbde6bbd0b5387111b02be872f) (main 0.10.7 + 34A-E, ENG-34Y's accepted merge box). Branch t-eng-34p from that hash (check
+it is free first), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait
+on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step. Clock: start now. CHECKPOINT 1 (the
+plan below answered with file:line, and the first stills: a painted thread lit, asleep and gold beside Pokey on the hum toy, upright
+and sideways) 45 minutes from your start; push 2 h 30 min from your start; hard stop 3 h 15 min. Cost: say it at each checkpoint.
+Push t-eng-34p early and often (safe-keeping).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/art/hf34/README.md (THE ART: every piece, its size against Pokey, its states), reference/art/hf34/34-art-round1.jpg (the
+pieces beside a game still), reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK), reference/PERFORMANCE-RULES.md section 8. On
+your base: threadArt.ts (drawThread, the code-drawn stand-in), thread.ts, pieces/threadPiece.ts; vineFieldArt.ts drawPod and
+podfall.ts (a drip is a pod with no vine: barRows.ts 'drips'); barRows.ts 'caps' and riverArt.ts drawPad (a lit cap is a beat pad;
+w3.ts:944 is how 3-1 draws World 3's caps with w3-cap#capS); barRows.ts 'ledges', phrase.ts, engine.ts:664-680 (the listening ledge);
+tempo.ts tempoBar/tempoBeat; direct/lay.ts (rows); the catalog: reference/art/CATALOG-MASTER.csv, tools/art/catalog_master.py,
+src/game/art/inventory.ts. ENG-33T's report (origin/t-eng-33t reference/qa-reports/ENG-33T/REPORT.md) is how the last painted piece
+went in: copy what worked.
+
+WHY: Matt, 12-07: "We don't draw art." A code-drawn stand-in for a major look never ships. 3-4's threads, drips, caps and backdrop
+are code-drawn today (the threads read faint on a phone: ENG-34Y's finding). The paint is DONE (the lead, on Hugging Face, 12:31 AM
+today, commits 910d58e22 and c36cf48c3 on ccr-30301e37-pzupmq: reference/art/hf34/cut/). You put it in.
+
+THE JOB (everywhere the piece is drawn; no on/off switch, no fallback to the old shapes; the old code shapes leave the draw path):
+1. THE HUM THREAD. thread-lit.webp tiles top to bottom (its seam is already cross-faded) at about 0.18 scale (26 px wide with its
+   glow; a tile 278 px); thread-knot.webp at each knot, the same scale. States: LIT as painted; ASLEEP (dark) a grade, about 0.25
+   bright and half the colour; GOLD a tint toward (255,210,110); PALE (34D's soft note in the replay) lit at 0.42 alpha; the fuse's
+   lighting front and the rumble's flash as today. Bake each state's tile ONCE at load (an offscreen canvas per state), never a filter
+   or a tint per frame. The swing (s.a) and the pull straight to his hands (heldY) still bend it: draw it as tiles along the strand's
+   line (your call how: say it in the plan with a still mid-swing). The true note's bead and the soft note's ring stay code (a small
+   touch). The top still fades in out of the dark (no cut line). Every stage that draws a thread gets the painted one: name them.
+2. THE DRIP (a pod with no vine on a stage beat: barRows 'drips'). drip-hang.webp from the stalactite's tip, ~44 px tall, swelling
+   (scale 0.6 to 1.0) through its tell on the beat clock; drip-fall.webp, ~48 px tall, while it falls; drip-splash-a or -b (mirrored
+   at random by the drip's index, never per frame), ~56 px wide, its foot where the drop lands, ~0.3 s. Pods WITH a vine (World 1
+   and the rest) are not touched.
+3. THE LIT CAP (barRows 'caps', a beat pad that keeps the stage bar). Drawn with w3-cap#capS (src/assets/kits/w3caps.webp, the same
+   piece 3-1 draws), sized against Pokey as 3-1 sizes it: LIT as painted; DARK a code grade (its clock off); SUNK ('gone' while its
+   clock is on) drawn lower and clipped at the water line, with w2-pad-ripple where it went under. The shiver before it goes stays.
+4. THE LISTENING LEDGE. A code floor glow on its floor (soft, the width of the ledge), breathing on the stage beat by index (tempoBeat,
+   THE ONE CLOCK, never a clock of its own), a little brighter on ONE, steady while he stands on it after its score has shown. No
+   new picture. (ENG-34L, running beside you, makes Dot's WINGS flash the count-in: do not touch Dot.)
+5. THE GROTTO BEHIND THE FALL HOME. grotto-shaft.webp (928x1664, opaque) is the tall backdrop behind 3-4's last section, the descent
+   down a cascade of hum threads into a pool (design row 9-10, origin/t-board-34 reference/design/v2/3-4.md). No stage lays it
+   yet: give a direct level a way to place it (a lay.ts row, lay.ts's style with its checks: where it stands, its scale ~1.8 so it
+   is ~1670x3000 world px, the open dark middle behind his fall, the pool at its foot on the floor line), drawn behind everything he
+   touches, and show it on a fixture. Say in the plan whether it sits in the far layer with parallax or in the world: your call
+   with a still. If it reads SOFT on a phone at 2x, say so plainly with a crop: the lead owes a native pass on Hugging Face.
+
+THE BAR (each with its counts line and log path; RED on the base where new):
+1. The pieces are in src/assets/ (a folder of their own, e.g. src/assets/w3-34/), in the catalog (CATALOG-MASTER.csv +
+   `python3 tools/art/catalog_master.py --emit`), sized against Pokey (pokey_scale); `node tools/perf/artcheck.mjs`; the art-use list
+   (src/game/artUse.allow.json) not grown; knowncheck.
+2. Tests: each state of each piece drawn as named (a thread's state picks its baked tile; a drip's hang/fall/splash by its beat
+   time; a cap's lit/dark/sunk; the ledge's glow brightest on ONE by tempoBeat index for 16 bars, Normal and Easy's stretch; the
+   backdrop row's checks). Every test file that imports what you change, whole; thread/threadPiece/hum*/phrase*/humReplay/humJoin/
+   plainBots whole with KEEP THE BEAT 160/160; podfall*, barRows, lay and inventory tests whole; tsc; generalitycheck.
+3. The lock against the base: 102/102 unchanged (art is drawn, not laid; a new row no stage uses moves nothing). Any stage moving:
+   stop and tell the lead.
+4. `node tools/perf/drawcheck.mjs` ALONE (pictures must not cost the frame: no per-frame tint, filter, gradient or shadow);
+   clipcheck.
+5. LOOK AT IT: the real page, the hum toy (and a fixture with the backdrop), upright 400x880 and sideways 880x400, at 2x, BEFORE
+   (the base) and AFTER: threads asleep, lit, gold and pale; a knot under his paw; a thread mid-swing with him on it; a drip swelling,
+   falling and splashing beside him; a lit cap, a dark one and a sunk one; the ledge glowing on ONE with him on it; him falling in
+   front of the grotto. Say plainly what looks rough (a seam, a soft edge, a halo, a size that is off against him).
+Not in this job: Dot (ENG-34L: her place, her wings, her flight, the door's label), new lines, stage data for 3-4 (the level comes
+after), any change to a thread's, a note's, a drip's or the band's TIMING or what is solid when, the help ladder. If a piece does
+not fit (a size that will not close, a state the art cannot show), stop and tell the lead with the numbers: do not draw a stand-in.
+REPORT: reference/qa-reports/ENG-34P/REPORT.md on t-eng-34p, one page, the exact next step at the top, every counts line, stills,
+hours, cost. CHECKED vs REPORTED on every claim.
