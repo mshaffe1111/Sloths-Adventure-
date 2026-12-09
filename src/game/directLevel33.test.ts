@@ -325,10 +325,13 @@ function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end:
   try {
     const sim = new RealPlay('3-3', 1, cfg('3-3'));
     sim.useRealInput();
-    const run = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!.runs[0];
-    // (300 px ahead of its lead as the walk before stop k begins: he walks on ahead of it, no foot reaches him, and after that one walk he is still short of the stretch's end)
+    const piece = (sim.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait')!, run = piece.runs[0];
+    // (300 px ahead of where its lead stands at stop k, the walk before it done: he is ahead of it, no foot reaches him, and he is still
+    //  short of the stretch's end. Set 300 px ahead of where that walk BEGINS (to 0.10.7), a foot of its walk came down on him on Easy's
+    //  stop 2, he was put back behind its hind foot and ran on under it, heard: since ENG-33V he keeps behind it there, still, as a
+    //  player who comes up behind it does, and this flight of the listen window no longer flew what it says)
     const set0 = setting === 'easy' ? EASY_33.follow : NORMAL_33.follow;
-    sim.stand(STRETCH.follow.x + STRIDE_PX * set0.beats.slice(0, k).reduce((n, b) => n + b.steps, 0) + 300, 770);
+    sim.stand(STRETCH.follow.x + STRIDE_PX * set0.beats.slice(0, k + 1).reduce((n, b) => n + b.steps, 0) + 300, 770);
     let begun = 0, stop0 = -1, end = -1, was = run.s.phase;
     for (let f = 0; f < 3000; f++) {
       // (he moves through the last RUN_UP s of that walk, at a full run as the stop begins and with it in his view: a giant whose whole
@@ -344,6 +347,7 @@ function fly(setting: Setting, k: number, thumb: (f: number, stop0: number, end:
       if (begun === k + 1 && run.s.phase === 'walk') break;
     }
     assert.ok(sim.p.x < STRETCH.follow.to && stop0 >= 0, `stop ${k}: he is still on its stretch (x ${Math.round(sim.p.x)}) and the stop came`);
+    assert.equal(piece.knocks.length, 0, `stop ${k}: no foot came down on him and no stamp put him back`);
     return { stop0, misses: run.s.misses, set: run.set };
   } finally {
     setDifficulty('normal');

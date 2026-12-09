@@ -9,6 +9,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, RealPlay, type Pad } from './realPlay.ts';
+import { PHYS } from './physics.ts';
 import { setDifficulty } from './difficulty.ts';
 import { CLOSE, GAIT_LEVEL, GAIT_TOY, TOY, TOY_BEAT, UNDER, WALK, gaitCfg } from './direct/gaitHarness.ts';
 import { withGaitToy } from './direct/gaitPlayHarness.ts';
@@ -137,14 +138,18 @@ test('a miss: the first of the stretch is spared (the beat flashes, nothing take
     // (the stamp is seen to land before he is put back: KNOCK_S, 9 frames)
     assert.equal(log.findIndex((fr) => fr.knocks > 0) - stamp, frames(KNOCK_S), 'the put-back 0.3 s after the stamp lands');
     // (the firm prints: every second of the prints its feet land on, the whole stretch through; a stamp puts him on the last one he
-    //  passed while it walked, though he ran past the next inside the stop)
+    //  passed while it walked. Since ENG-33V his thumb held down through the stop carries him no further than a pace behind its hind
+    //  foot (gaitPiece.ts keepBehind): there he presses on into its leg, and is heard. A print passed inside a stop is not won:
+    //  gait.test.ts, 'the stamp knocks him back to the last firm print he passed while it walked')
     const prints = printsOf(walk.def), p0 = WALK.x - 7 * TOY.stride;
     assert.deepEqual(prints.slice(0, 3).map((q) => q.x), [p0, p0 + 2 * TOY.firmEvery * TOY.stride, p0 + 4 * TOY.firmEvery * TOY.stride]);
     assert.equal(walk.trod, 0, 'no foot came down on him: he kept behind it');
     const k = piece.knocks[0];
     assert.ok(k.from > k.to.x + 200, `knocked back ${Math.round(k.from - k.to.x)} px`);
     assert.ok(prints.some((q) => q.x === k.to.x && q.y === k.to.y), 'onto a firm print');
-    assert.ok(log[stamp - 1].x > prints.find((q) => q.x > k.to.x)!.x, 'though he had run past the next print inside the stop');
+    const held = rearmost(walk) - walk.def.dir * (FOOT_HALF * walk.tall + HERO_CORE + 2);
+    assert.ok(log.slice(s0, stamp + 1).every((fr) => (fr.x - held) * walk.def.dir <= PHYS.maxRun / 30 + 1), 'his thumb down through the stop: held a pace behind its hind foot, never under it');
+    assert.ok((held - log[stamp - 1].x) * walk.def.dir < 15, `and pressed on into it to the stamp (${Math.round(held - log[stamp - 1].x)} px short)`);
     const end = log.at(-1)!;
     assert.ok(Math.abs(end.x - k.to.x) < 3 && Math.abs(end.y - TOY.floor) < 1, `standing on it: ${end.x.toFixed(1)}, ${end.y}`);
     assert.deepEqual([end.hp, end.lives, e.statHeartsLost], [log[0].hp, log[0].lives, 0], 'no heart and no life');
