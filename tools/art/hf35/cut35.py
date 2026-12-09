@@ -3,7 +3,7 @@
     python cut35.py <picks.json> <takes dir> <out dir>
 
 picks.json: {"<piece>": {"take": "<take stem>", "h": <ship height px>, "tile": true? (a horizontal strip: ends cross-faded so it
-tiles left to right), "all": true? (keep every keyed piece, not only the largest: brambles, leaves), "box"?: [x0, y0, x1, y1] fractions of the take to
+tiles left to right), "all": true? (keep every keyed piece, not only the largest: brambles, leaves), "mesh": true? (thin stems: no hole filling, the background read from the top and bottom rows), "box"?: [x0, y0, x1, y1] fractions of the take to
 cut from first (a roof stub at the top)}}.
 Keyed on the take's flat grey (keyer.py keyed); colour under clear pixels zeroed; lossless WebP. Writes <out>/<piece>.webp,
 <out>/sizes.json, <out>/cut-sheet.jpg (each piece on dusk purple), <out>.tar.
@@ -15,6 +15,16 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 keyed = runpy.run_path(str(HERE / 'keyer.py'))['keyed']
+
+
+def keyed_mesh(path, lo=14, span=26):
+    """a mesh of thin stems (brambles, scattered leaves): alpha from the distance to the grey alone; no hole filling (it would fill
+    the gaps between stems with grey), cropped to its box"""
+    im = np.asarray(Image.open(path).convert('RGB'), np.float32)
+    bg = np.median(np.concatenate([im[:4], im[-4:]], 0), 0)[None, :, :]
+    a = np.clip((np.sqrt(((im - bg) ** 2).sum(-1)) - lo) / span, 0, 1)
+    out = Image.fromarray(np.dstack([im, a * 255]).astype(np.uint8))
+    return out.crop(out.getbbox())
 
 
 def tile_x(im, frac=0.14):
@@ -38,7 +48,7 @@ def main(picks_path, takes, outdir):
             t = Image.open(src); W, H = t.size; x0, y0, x1, y1 = p['box']
             src = Path(outdir) / f"_box_{name}.png"
             t.crop((round(x0 * W), round(y0 * H), round(x1 * W), round(y1 * H))).save(src)
-        im = keyed(str(src), keep_all=bool(p.get('all')), min_px=1500)
+        im = keyed_mesh(str(src)) if p.get('mesh') else keyed(str(src), keep_all=bool(p.get('all')), min_px=1500)
         if p.get('tile'):
             im = tile_x(im)
         h = int(p['h']); w = max(1, round(im.width * h / im.height))
