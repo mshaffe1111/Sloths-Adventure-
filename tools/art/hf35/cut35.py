@@ -3,7 +3,8 @@
     python cut35.py <picks.json> <takes dir> <out dir>
 
 picks.json: {"<piece>": {"take": "<take stem>", "h": <ship height px>, "tile": true? (a horizontal strip: ends cross-faded so it
-tiles left to right), "all": true? (keep every keyed piece, not only the largest: brambles, leaves)}}.
+tiles left to right), "all": true? (keep every keyed piece, not only the largest: brambles, leaves), "box"?: [x0, y0, x1, y1] fractions of the take to
+cut from first (a roof stub at the top)}}.
 Keyed on the take's flat grey (keyer.py keyed); colour under clear pixels zeroed; lossless WebP. Writes <out>/<piece>.webp,
 <out>/sizes.json, <out>/cut-sheet.jpg (each piece on dusk purple), <out>.tar.
 """
@@ -32,7 +33,12 @@ def main(picks_path, takes, outdir):
     od = Path(outdir); od.mkdir(parents=True, exist_ok=True)
     sizes, tiles = {}, []
     for name, p in picks.items():
-        im = keyed(str(Path(takes) / f"{p['take']}.png"), keep_all=bool(p.get('all')), min_px=1500)
+        src = Path(takes) / f"{p['take']}.png"
+        if p.get('box'):
+            t = Image.open(src); W, H = t.size; x0, y0, x1, y1 = p['box']
+            src = Path(outdir) / f"_box_{name}.png"
+            t.crop((round(x0 * W), round(y0 * H), round(x1 * W), round(y1 * H))).save(src)
+        im = keyed(str(src), keep_all=bool(p.get('all')), min_px=1500)
         if p.get('tile'):
             im = tile_x(im)
         h = int(p['h']); w = max(1, round(im.width * h / im.height))
@@ -54,7 +60,8 @@ def main(picks_path, takes, outdir):
     S.save(od / 'cut-sheet.jpg', quality=85)
     with tarfile.open(f'{od}.tar', 'w') as tf:
         for f in sorted(od.iterdir()):
-            tf.add(f, arcname=f.name)
+            if not f.name.startswith('_box_'):
+                tf.add(f, arcname=f.name)
     print(json.dumps(sizes))
 
 

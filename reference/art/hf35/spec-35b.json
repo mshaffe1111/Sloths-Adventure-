@@ -1,0 +1,47 @@
+{
+ "loras": {
+  "soft": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.35
+  ]
+ },
+ "items": [
+  {
+   "name": "eye-shut-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game asset, flat front view, rich deep colour, clean dark outline, painterly detail, a single round knot in old gnarled dark brown tree bark, its bark rings closed shut like a sleeping eyelid, one curved dark slit line across its middle, a few tiny thorns on its rim, no eye inside, an object alone, centred, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "sloth, face, animal, nose, mouth, fur, head, ears, smile, person, character, creature, eyeball, iris, pupil, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, cast shadow, scenery"
+  },
+  {
+   "name": "eye-shut-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game asset, flat front view, rich deep colour, clean dark outline, painterly detail, a single round knot in old gnarled dark brown tree bark, its bark rings closed shut like a sleeping eyelid, one curved dark slit line across its middle, a few tiny thorns on its rim, no eye inside, an object alone, centred, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "sloth, face, animal, nose, mouth, fur, head, ears, smile, person, character, creature, eyeball, iris, pupil, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, cast shadow, scenery"
+  },
+  {
+   "name": "eye-shut-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game asset, flat front view, rich deep colour, clean dark outline, painterly detail, a single round knot in old gnarled dark brown tree bark, its bark rings closed shut like a sleeping eyelid, one curved dark slit line across its middle, a few tiny thorns on its rim, no eye inside, an object alone, centred, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "sloth, face, animal, nose, mouth, fur, head, ears, smile, person, character, creature, eyeball, iris, pupil, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, cast shadow, scenery"
+  },
+  {
+   "name": "eye-shut-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game asset, flat front view, rich deep colour, clean dark outline, painterly detail, a single round knot in old gnarled dark brown tree bark, its bark rings closed shut like a sleeping eyelid, one curved dark slit line across its middle, a few tiny thorns on its rim, no eye inside, an object alone, centred, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 768,
+   "h": 768,
+   "lora": "soft",
+   "neg": "sloth, face, animal, nose, mouth, fur, head, ears, smile, person, character, creature, eyeball, iris, pupil, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, cast shadow, scenery"
+  }
+ ]
+}
