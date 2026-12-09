@@ -38,7 +38,14 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (1:24 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (3:14 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+- 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
+- ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
+  briefs-1209/eng-35h.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-96.
+- ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
+  high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-97.
+- THE LEAD: 3-5's painted art on HF now (hf35: head x3 moods, tip, root body; border, lantern, curtain, leaf strip, tangle), due
+  ~4:45 PM. Then: 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it ~7:45-8:10 PM.
 - ENG-34Z (the merge box), session_01FhBbYP9Q77duwg6F9goKVM, started 12:56 PM, effort xhigh, ON t-eng-34 from 857e84cf6; brief
   briefs-1209/eng-34z.txt. Merges 34L 1d4e93382 and HL1 318f8c806 now, 34P at its final push; proves them together (Dot in the light
   + the help rung's line in view; wings and ledge glow on one clock; the replay over painted threads); plainBots/phraseCheck + a careful
@@ -65,6 +72,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   names; sayspage 3-3 PASS in all 4 runs; stills done both ways. The wayside line: NO REAL STAGE (it is 3-9's half-way aside, by
   position; the toy carries mini 9 and its half-way lies over the creep's water). CLOSED. Suite ends ~2:50 PM, drawcheck alone after
   (~17 min), then 3-92 alone for the grotto; it pushes what it has at 2:59 PM, frozen head inside its 3:44 PM stop.
+  3:11 PM (its note): FULL SUITE on c5d66fd1a 5102 / 5099 pass / 0 fail / 3 todo (110 min; expected 5102). drawcheck alone from 3:11.
 - ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
   for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
   on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
