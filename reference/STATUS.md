@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -40,11 +40,17 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
   most, any tap ends it; the brief's 'never hold the card' was wrong: the replay played under a 74% scrim); evenly paced, not one
   blur per phrase; stages without hum phrases: the card exactly as now.
+  REPORTED 9:51 PM (b6911786d): built; pace half a beat a note at most, 6 s at most (25 notes: 0.207 s a note); the tap = a new
+  punch/jump/kick press. The camera stays on Pokey (ruled 9:51 PM): earlier phrases are heard, not seen; the camera back along the song
+  joins 'Dot flies the lit cave' (the Dot-in-the-light job).
 - ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
   the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
   9:42 PM finding: the bar toy's pool lies inside the start phrase's reach on purpose (34A's splash tests). Ruled 9:43 PM (A): the
   ledge row names its put-back stretches (a general field, itself checked); one field on barHarness 'start', no geometry moved.
+  CHECKPOINT 1 9:51 PM ACCEPTED 9:51 PM (daa857665): phraseCheck flown through InputEngine both settings, plants refused by name; NEW
+  PLAYER and CAREFUL bots finish both toys 16/16, 0 rescues, never-stuck guard 8 s (REPORTED). No piece fault yet. Asked: the new
+  player's 129 splashes per phrase (a looping phrase would be a piece finding), the CHILD tier.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
