@@ -16,7 +16,7 @@ const [outDir = path.join(root, 'reference/qa-reports/DIRECT-34/stills'), portAr
 const port = Number(portArg || 5434);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(outDir, { recursive: true });
-const Y = { L0: 2700, L1: 2580, L2: 2290, L3: 2000 };
+const Y = { L0: 2700, L1: 2410, L2: 2120 };
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
@@ -74,7 +74,7 @@ try {
     const alive = async () => { if (await page.evaluate(() => !!window.__engine?.()).catch(() => false)) return; console.log('RELOAD: the page lost its engine; __play again'); for (let tries = 0; tries < 3; tries++) { await page.evaluate(() => window.__play?.('3-4')).catch(() => {}); for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); } if (await page.evaluate(() => !!window.__engine?.()).catch(() => false)) break; } };
     const stand = async (x, y, settle = 2600) => {
       await alive();
-      await read(({ x, y }) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y: y - p.height, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false }); e.lives = 9; }, { x, y });
+      await read(({ x, y }) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y: y - p.height, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, isVineSwinging: false }); e.lives = 9; }, { x, y });
       await step(settle);
     };
     const walk = async (key, ms) => { await page.keyboard.down(key); await step(ms); await page.keyboard.up(key); };
@@ -119,6 +119,13 @@ try {
       console.log(`FRAMING ${orient.id} ledge '${id}' (standing at its ${at}, x ${x}): its first thread at x ${v?.x}, on screen at x ${v?.sx}, y ${JSON.stringify(v?.sy)} of ${v?.W}x${v?.H}: ${v?.in ? 'IN VIEW' : 'NOT IN VIEW'}`);
       await shot(`ledge-${id}${at === 'middle' ? '' : '-' + at}`);
     };
+    /** a pool, upright: hang on the root over it (the root whose near end is between a and b) and creep on to x, then the still */
+    const hangOn = async (a, b, x, name) => {
+      await alive();
+      await read(({ a, b }) => { const e = window.__engine(); const r = e.ropes.find((q) => q.x0 > a && q.x0 < b); const p = e.player; Object.assign(p, { x: r.x0 + 20, y: r.y + 86 - p.height, vx: 0, vy: 0, grounded: false, hanging: true, climbing: false }); e.ropeId = r.id; e.lives = 9; }, { a, b });
+      await page.keyboard.down('ArrowRight'); await until((x) => window.__engine().player.x >= x, 900, x); await page.keyboard.up('ArrowRight');
+      await shot(name);
+    };
     await line('01-hum-bump', 480, Y.L0);
     await stand(560, Y.L0, 300); await walk('ArrowRight', 400); await shot('01-hum-thread');
     await line('02-ledge-line', 1600, Y.L0);
@@ -129,25 +136,31 @@ try {
     await until(() => { const e = window.__engine(); const b = e.pieceHost.bar; return b && Math.abs(e.gameTime / b.bar - Math.round(e.gameTime / b.bar)) * b.bar < 1 / 30; }, 400);
     await page.keyboard.down('ArrowRight'); await until(() => window.__engine().player.x >= 2180, 900); await page.keyboard.up('ArrowRight');
     await shot('03-creep-mid');
+    await hangOn(1600, 1700, 2900, 'pool-creep');
     await line('04-caps-line', 5250, Y.L0);
     await stand(5390, Y.L0, 1500); await shot('04-caps-dip');
     await stand(6180, Y.L0, 1500); await shot('04-caps-water');
-    await ledge('answer', 7740, Y.L1);
-    await ledge('answer', 7780, Y.L1, 'lip');
-    await ledge('climb', 9500, Y.L1);
-    await line('06-drips-line', 9940, Y.L2);
-    await stand(10050, Y.L2, 300); for (let i = 0; i < 3; i++) { await step(1900); await shot(`06-drip-taught-${i}`); }
-    await stand(10760, Y.L2, 300); for (let i = 0; i < 3; i++) { await step(1900); await shot(`06-drip-lip-${i}`); }
-    await stand(11250, Y.L2, 1500); await shot('07-breather');
-    await ledge('swing', 11450, Y.L2);
-    await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.x0 > 13000 && q.x0 < 14000); const p = e.player; Object.assign(p, { x: 14000, y: r.y + 86 - p.height, vx: 0, vy: 0, grounded: false, hanging: true, climbing: false }); e.ropeId = r.id; e.lives = 9; });
-    await page.keyboard.down('ArrowRight'); await step(1500); await page.keyboard.up('ArrowRight'); await shot('08-still-pool');
-    await stand(14640, Y.L2, 1500); await shot('08-chain');
-    await ledge('together', 16050, Y.L2);
-    await stand(19700, Y.L3, 1500); await shot('09-floor-swing');
-    await line('10-top-line', 20390, Y.L3);
-    await ledge('home', 20500, Y.L3);
-    await stand(20600, Y.L3, 300); await page.keyboard.down('ArrowRight'); await step(700); await shot('10-fall-a'); await step(500); await shot('10-fall-b');
+    await stand(6300, Y.L0 - 40, 900); await shot('pool-caps');
+    await ledge('answer', 7740, Y.L0);
+    await ledge('answer', 7780, Y.L0, 'lip');
+    await hangOn(7700, 8000, 8400, 'pool-answer');
+    await ledge('climb', 9500, Y.L0);
+    await line('06-drips-line', 9940, Y.L1);
+    await stand(10050, Y.L1, 300); for (let i = 0; i < 3; i++) { await step(1900); await shot(`06-drip-taught-${i}`); }
+    await stand(10760, Y.L1, 300); for (let i = 0; i < 3; i++) { await step(1900); await shot(`06-drip-lip-${i}`); }
+    await stand(11100, Y.L1, 1500); await shot('07-breather');
+    await ledge('swing', 11450, Y.L0);
+    await alive(); await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.x0 > 13000 && q.x0 < 14000); const p = e.player; Object.assign(p, { x: 14000, y: r.y + 86 - p.height, vx: 0, vy: 0, grounded: false, hanging: true, climbing: false }); e.ropeId = r.id; e.lives = 9; });
+    await page.keyboard.down('ArrowRight'); await step(1500); await page.keyboard.up('ArrowRight'); await shot('pool-still');
+    await stand(14640, Y.L0, 1500); await shot('08-chain');
+    await stand(14600, Y.L0, 300); await page.keyboard.down('ArrowRight'); await page.keyboard.down('ArrowUp'); await step(500); await page.keyboard.up('ArrowUp'); await step(700); await page.keyboard.up('ArrowRight'); await shot('08-chain-swing');
+    await page.keyboard.down('ArrowUp'); await step(200); await page.keyboard.up('ArrowUp'); await step(2500);
+    await ledge('together', 16050, Y.L0);
+    await hangOn(16350, 16450, 17200, 'pool-together');
+    await stand(19700, Y.L2, 1500); await shot('09-floor-swing');
+    await line('10-top-line', 20390, Y.L2);
+    await ledge('home', 20500, Y.L2);
+    await stand(20600, Y.L2, 300); await page.keyboard.down('ArrowRight'); await step(700); await shot('10-fall-a'); await step(500); await shot('10-fall-b');
     await until(() => window.__engine().player.grounded, 300); await page.keyboard.up('ArrowRight'); await step(300); await shot('10-fall-land');
     await line('10-exit-hurry', 21550, Y.L0);
     await line('10-exit-them', 21750, Y.L0);

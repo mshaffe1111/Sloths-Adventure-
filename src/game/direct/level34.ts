@@ -98,7 +98,7 @@ export const X = {
   chainFlag: 13400, still: [13500, 14600], edges: [14700, 15400], chainFlag2: 15250,
   /** beat 9: the together ledge; its creep's pool (soft, back on the ledge) and root's near end; the climb's wall (UP 3) and the flag on
    *  the far bank before it */
-  together: [15900, 16200], pool4: [16500, 18000], root4: 16456, wall2: 18400, floorFlag: 18300,
+  together: [15900, 16200], pool4: [16450, 18000], root4: 16406, wall2: 18400, floorFlag: 18300,
   /** UP 3: the climb from the drips' shelf to the top line */
   wall3: 19000,
   /** the swing after phrase 4's reach, over a moss hollow: its near edge */
