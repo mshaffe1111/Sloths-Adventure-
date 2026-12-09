@@ -76,6 +76,7 @@ once: the piece sees a contact one or two steps after it (threadPiece t0..t1), s
 | 4 proof you can hear | the scheduled-event log, both settings: clean, soft, fall (times, beats, notes, layers) | logs/humLog.txt |
 | lead (i) ambience on, piece and drum quiet, hum stage only | traced per bar above | logs/ambTrace.txt |
 | lead (ii) 2-9 / 3-2 / 3-1 as on the base | every sound call and every music state hashed over 900 steps, both settings: base fc3980127 = head 6ab7a66ec = head bf30aa5c2 | logs/soundTrace.txt |
+| timecheck (fc3980127..the report commit) | `time-stamp check over ...: 13 commits, 1 files, 93 lines they wrote, 2 stamps` `PASS` EXIT 0 | logs/time.txt |
 | build | `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0; chunkcheck `PASS` | logs/build.txt, logs/chunk.txt |
 
 ## Found, not mine
