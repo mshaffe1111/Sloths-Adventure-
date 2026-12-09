@@ -42,7 +42,7 @@ along the path x 1979 > 2211 > 3074 and home; the door's call gone at the touch:
 | 2/3 plainBots (tools/inspect; the careful player is the never-stuck guard's way, StillWatch, bound 8 s: on a listening ledge he stands still until the score has woken every thread) | `# tests 5 # pass 5 # fail 0` EXIT 0: new, careful, and both with the child's thumb, both toys, both settings, seeds 1-16: every run `exit 16, rescues 0, lives 0, still spans 0`; PLANTED guard names its span. The hum toy's runs are line for line base 857e84cf6's; the bar toy's put-back counts moved (the rung's card is a new line the plain bots stop to read): all still exit, 0 lives. Listed, not failed: careful child, hum Easy seed 3, a run of 4 onto 'creep' (base: the same) | plainbots-final.txt, plainbots-base.txt |
 | 3 the bot tiers on the hum toy | hum.test KEEP THE BEAT above (every first-timer bot, HUM_SKILL, seeds 1-16, both settings): 160/160 unrescued, both phrases clean; phraseCheck 12/12 (the builder's check, both settings, its plants refused by name) | perfile.txt |
 | 4 the lock vs 857e84cf6, 16 layouts x both settings | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, the same 41 stages as 34Y's run) | lock-base.txt, lock-head.txt |
-| 5 drawcheck ALONE | DRAW_LINE | drawcheck.txt |
+| 5 drawcheck ALONE | `played 48 of 48 asked (scenario x orientation)` `PASS (1030 s ...)` EXIT 0, 3:11:38-3:28:48 PM, `alone: 0 other check processes`; 48 ✓, 0 breaches (notes reported under their limits) | drawcheck.txt |
 | 5 clipcheck | `PASS (83 known) (1103 s ...)` EXIT 0, 1:40-1:58 PM: the same 83 known as 34Y's and 34L's runs. Its saves play no hum stage; the hum toy's screens are the stills | clipcheck.txt |
 | 5 timecheck (full history fetched; the clone was shallow) | TIME_LINE | time.txt |
 | 5 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` EXIT 0 | gen.txt |
@@ -57,7 +57,9 @@ grotto-shaft-hd.webp (ad53cf0c7, sha256 38d54c68...a3e0, 2142x3840, 505 KB) repl
 `humArtData.ts` GROTTO_ART is now the DRAWN size, fixed: 928 x 1.8 by 1664 x 1.8 = 1670.4 x 2995.2 world px (34P's exactly; 0.78 world px
 a picture px); `backdrop.ts` draws that. GROTTO_PLACE's pool row 0.86 and open middle 0.30-0.72 land the same: the HD picture shrunk to
 928x1664 matches 34P's best at shift (0,0), mean difference 4.8/255. Catalog row: w/h 2142x3840, ship_px 2142, 492.8 KB; `--emit` changed
-that one row of cast.json (pokey_scale 33.67, the same). tsc EXIT 0; humArt + stageSheets 17/17; artcheck PASS. PENDING_GROTTO
+that one row of cast.json (pokey_scale 33.67, the same). tsc EXIT 0; humArt + stageSheets 17/17; artcheck PASS.
+drawcheck ALONE on the grotto toy (`DRAWCHECK_SCENARIOS=3-92`, not on the gate's list), 3:28:48-3:29:42 PM: `✓ 3-92 port` `✓ 3-92 land`
+`played 2 of 2 asked` `PASS (55 s ...)` EXIT 0 (drawcheck-grotto.txt). The stills of the fall: `pics/grotto/` below.
 
 ## Stills (pics/; the real page, 2x; probes/joinshoot34z.mjs, 34L's probe + three let-gos and a soft climb; grotto/ by 34P's grottoshoot.mjs)
 The hum toy played to the door: listen, three let-gos off the root (the rung), the creep on ONE (true, gold), the climb half a beat late
@@ -108,4 +110,6 @@ Pokey's aside on the toy only (see below). (4) The stills are PNG at 2x (46 MB w
   suite started first in a clean worktree with drawcheck chained after it ALONE (a script waiting on the suite's EXIT); stills in JPEG.
 
 ## Hours and cost
-PENDING_HOURS
+Started 12:59 PM ET; this line written 3:30 PM ET (from `date`), about 2 h 33 m, inside the brief's hard stop. The push mark (2:59 PM) was met for the code
+(c5d66fd1a, pushed); the report's last lines waited on the suite (110 min) and drawcheck (17 min), which ran one after another, ALONE.
+Cost: not shown to this session (get_session carries no cost), so I cannot give a number; REPORTED nowhere, CHECKED nowhere.

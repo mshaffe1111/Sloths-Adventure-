@@ -1,0 +1,16 @@
+head c5d66fd1a start 3:28:48 PM, alone, DRAWCHECK_SCENARIOS=3-92 (the grotto toy; not on the gate's list)
+draw check: 3-92 at q0, upright and sideways, 4 spots each
+[land 20:29:42] 3-92 land 38s 4 spots, 32 counted frames, 66 sites 
+[port 20:29:42] 3-92 port 38s 4 spots, 32 counted frames, 66 sites 
+
+✓ 3-92 port
+✓ 3-92 land
+  note shrunkOver2_5x 2.00 at spot 2 (x 500) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (55 s; raw results in /tmp/drawcheck-UPiiha)
+EXIT 0
+done 3:29:42 PM
