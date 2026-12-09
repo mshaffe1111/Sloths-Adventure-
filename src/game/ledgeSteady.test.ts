@@ -34,7 +34,7 @@ test('the ledge glow is steady from the first frame of the wings\' count-in, nev
         const sim = new RealPlay(id, 1);
         const tp = (sim.e.pieces as Array<{ kind: string }>).find((p) => p.kind === 'thread') as unknown as ThreadPiece;
         if (gold) for (const r of tp.runs) if (r.hum && r.th.note?.phrase === 'creep') r.hum.gold = true;
-        const ledge = sim.e.currentStage.ledges!.find((l) => l.id === 'creep')!;
+        const ledge = (sim.e.currentStage.ledges as Array<{ id: string; x0: number; x1: number; floor: number; bars: number }>).find((l) => l.id === 'creep')!;
         const steady = () => ledgeGlowShows(ledge) === LEDGE_GLOW.steady;
         sim.stand(HUM_TOY.ledge[0] + 120, 770);
         let first = -1, n = 0;
