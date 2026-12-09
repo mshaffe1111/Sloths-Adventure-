@@ -1,8 +1,11 @@
-DIRECT-35: 3-5 "SLEEPING VINES", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. Base: t-eng-35 at Z35HEAD
+DIRECT-35: 3-5 "SLEEPING VINES", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. Base: t-eng-35 at 710135d8e
 (ENG-35Z's frozen code head: the roof-rail hunter, its hunted ground and the painted pieces, proven together; `git fetch origin
-t-eng-35`, then `git rev-parse Z35HEAD`). Branch t-direct-35 from that hash (check it is free), never force-push. The lead:
+t-eng-35`, then `git rev-parse 710135d8e`). Branch t-direct-35 from that hash (check it is free), never force-push. The lead:
 session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
 READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+LATE MERGE (the lead, 5:39 PM): ENG-35Z is still teaching the bots the hunter (hold still when it listens, creep on leaves, run
+to a lantern) and filing the tangle's put-back as 'tangle' (tools/inspect only, no game code). The lead sends you its head: merge it
+before checkpoint (b)'s castBots line. Until then the child bot on Normal is caught by the hunter: the known bot gap, not your level.
 
 THE CLOCK IS THE POINT. Matt, 2:22 PM: "level 3-5, your job is to get it done in 5 hours" (the whole stage, started 3:12 PM, target
 8:12 PM, the lead plays it to the exit at the end). YOU HAVE 1 h 30 min; hard stop 2 h 15. Checkpoint (a) at 15 minutes: the plan,
@@ -53,7 +56,7 @@ WORDS replace one). An engine or piece fault STOPS you: tell the lead in one lin
 CHECKPOINTS (evidence each): (a) 15 min: the plan (the 10 beats, x ranges, the rail's path, each lantern, curtain and leaf strip,
 where each line is said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
 THE BAR (the level card, plus): tsc; directLevel35.test.ts all green; castBots 3-5 seeds 1-40 both settings, every tier to the exit,
-the quick median >= 2:20, 0 strands, catches per tier as per-run medians; a careful player never strands; the lock vs Z35HEAD: ONLY
+the quick median >= 2:20, 0 strands, catches per tier as per-run medians; a careful player never strands; the lock vs 710135d8e: ONLY
 3-5 moved; drawcheck 3-5 ALONE both ways; the lines trace on 3-5 (every line on her card, in view); stills of every beat from the real
 game, 390x844 and 844x390 (asleep pass over the curtain, wary at the leaves, the first chase to a lantern, the pebble, the gallery,
 the run home, the sleep at the end, the card). Say plainly what looks rough.
