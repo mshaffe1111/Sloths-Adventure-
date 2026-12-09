@@ -61,7 +61,7 @@ export const X = {
   /** beat 7: the only gap on (water), under its head: 90 px, a hop from a standing start (a stand-still jump carries about 120 px) */
   gap: [16950, 17040] as const,
   /** beat 7: the pebble pile, on the safe side of the gap, in view of Dot's line */
-  pile: 16760,
+  pile: 16850,
   /** beat 7: past the gap, a curtain on its far lip (a hiding place within a second of where it first sees him), then a crossing */
   c7: 17200, leaves7: [17320, 17580] as const,
   /** beat 8: the gallery in two halves, a lantern between and a head over each: twelve curtains, then ten, every 230 px (about 2.6 of
