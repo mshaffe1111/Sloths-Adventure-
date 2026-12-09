@@ -44,6 +44,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:30 PM (REPORTED): drawcheck alone PASS (1016 s; the giant's draw sites 23 each way, as 0.10.7); build + chunkcheck PASS (index
   +986 B); build:store; test link 418 files, smoke OK; Play Store diff 0. Page play 1 of 8: bare33 Normal upright to the exit 163 s,
   0 deaths, 0 trod, 0 page errors. CI CHECKED by the lead via gh api 10:30 PM: 25 success, 4 running, 0 red. sayspage running.
+  10:46 PM CANDIDATE GREEN: candidate.yml 48218200099 completed success, 29/29 jobs, head 1dd2e361c (CHECKED by the lead via gh api).
+  REPORTED: suite 4,977 pass, 0 fail (+2 named gait tests); rolled 564 (+3); every gate under 80% of its limit; bare33 x4 on the
+  built page all to the exit 163-166 s, 0 deaths, 0 trod, runs 2 and 3 seen walking; sayspage 3-3 PASS. Its container restarted at
+  10:31 PM and cut three runs; it kept them as -CUT logs and re-ran them whole. Left: sayspage all (5/6), play33b x4, the report.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
