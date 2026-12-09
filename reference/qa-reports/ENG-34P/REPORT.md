@@ -41,15 +41,17 @@ Branch t-eng-34p from t-eng-34 857e84cf6. Started 11:03 AM ET; code head 0c6b69f
 | Bar | Counts line | Log |
 |---|---|---|
 | 1 art in, catalogued, sized | 7 files in src/assets/w3-34; 7 catalog rows; `artcheck` PASS; artUse.allow.json 210 entries (not grown); knowncheck PASS | logs/fast-gates.txt |
-| 2 tests | humArt.test.ts `# pass 9 # fail 0` (each state of each piece as named; swing slices on the bent line; fuse span; drip by beat time; cap lit/dark/sunk; ledge brightest on ONE for 16 bars x 2 tempos x Normal/Easy; backdrop checks). RED on base: `# pass 0 # fail 1` (module missing). FULL UNIT RUN: PENDING. tsc clean. generalitycheck PASS (26 literals, 26 known) | logs/humArt.txt, logs/red-on-base-857e84cf6.txt, logs/tests-unit-0c6b69ff7.txt |
+| 2 tests | humArt.test.ts `# pass 9 # fail 0` (each state of each piece as named; swing slices on the bent line; fuse span; drip by beat time; cap lit/dark/sunk; ledge brightest on ONE for 16 bars x 2 tempos x Normal/Easy; backdrop checks). RED on base: `# pass 0 # fail 1` (module missing). Bot tests (plainBots, barBots, registrycheck, chaseBots: they import the changed pieces) `# tests 44 # pass 43 # fail 0` (+1 todo, ENG-B4's, not mine). FULL UNIT RUN (CLAUDE.md's set) on 0c6b69ff7: see the line under this table. tsc clean. generalitycheck PASS (26 literals, 26 known) | logs/humArt.txt, logs/red-on-base-857e84cf6.txt, logs/tests-bots-0c6b69ff7.txt, logs/tests-unit-0c6b69ff7.txt |
 | 3 lock | base 857e84cf6 `lock: wrote 3264 builds of 102 stages`; 0c6b69ff7 vs base `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-base-857e84cf6.txt, logs/lock-final-0c6b69ff7-vs-base.txt |
-| 4 drawcheck ALONE / clipcheck | drawcheck `played 48 of 48 asked` `PASS (1149 s)`; 3-3 port 105.6 drawImage, 5.77 screens, 0 shrunk, 0 gradients/filters; 3-3 land 243.4 drawImage, 5.34 screens, 9 shrunk (paintedScenery.ts, not mine). clipcheck: PENDING | logs/drawcheck-0c6b69ff7.txt |
+| 4 drawcheck ALONE / clipcheck | drawcheck `played 48 of 48 asked` `PASS (1149 s)`; 3-3 port 105.6 drawImage, 5.77 screens, 0 shrunk, 0 gradients/filters; 3-3 land 243.4 drawImage, 5.34 screens, 9 shrunk (paintedScenery.ts, not mine). clipcheck `PASS (83 known) (1032 s)` | logs/drawcheck-0c6b69ff7.txt, logs/clipcheck-0c6b69ff7.txt |
 | 5 look at it | stills/after (real page, 2x, upright 400x880 / 390x844 and sideways): hum/ (asleep, ring, bead+lit, gold, score, knot climb), bar/ (ledge on ONE and late beat, drip idle/swell/fall/splash, caps lit/dimming/dark/sunk), grotto-thread/ (ledge, falling high/low, landed; climb mid-swing; fuse front), replay/ (pale); stills/before (base) for hum and bar | stills/ |
+
+FULL UNIT RUN: still running at this push (1575 ok, 0 not ok so far); its counts line is added when it ends (a void earlier run, see Learned, also had 0 not ok over 1575).
 
 ## Look at it: what is rough, plainly
 - ASLEEP threads at 0.5 bright read faint but present; past the first they sink into the dark veil. (At the brief's 0.25 they vanished.)
-- PALE (replay): lit at 0.42 reads very faint under the dark veil; the soft notes' rings carry it (stills/after/replay/2-*).
-- The KNOT is a bigger bead of the same glow: on the lit climb it reads as one more drop, not clearly a hold (stills/after/hum/6-*).
+- PALE (replay): lit at 0.42 reads very faint under the dark veil; the soft notes' rings carry it (stills/after/replay/2-*). The lead: fine.
+- The KNOT is a bigger bead of the same glow: on the lit climb it reads as one more drop, not clearly a hold (stills/after/hum/6-*). The lead: a follow-up (a painted knot, round 2).
 - The GROTTO reads SOFT at 2x (stills/cp1/grotto-crop-1to1.jpg): the lead's native pass is owed (ruling 11:30 AM).
 - The STALACTITE's top is cut flat: on the bar toy, with no roof, it hangs in open air. A level must hang drips under a roof.
 - The lit thread is narrower than the stand-in's wide code halo (accepted by the lead).
@@ -64,4 +66,4 @@ Branch t-eng-34p from t-eng-34 857e84cf6. Started 11:03 AM ET; code head 0c6b69f
 - Never re-checkout a worktree a test run is still using (I did once; that run is void and was re-run).
 
 ## Hours and cost
-PENDING
+11:03 AM to about 1:15 PM ET (2 h 12 min) at this push. $20.12 (get_session, 1:08 PM ET); context 453k of 1M.
