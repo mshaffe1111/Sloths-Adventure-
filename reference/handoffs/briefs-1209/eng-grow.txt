@@ -1,0 +1,39 @@
+ENG-GROW: WORLD 4 IS SHORTER THAN WORLD 3 (the "stages grow" check is red once 3-4 is laid). Role engine, effort high.
+Base: t-eng-34 at c5d66fd1a (`git fetch origin t-eng-34`, `git rev-parse c5d66fd1a`). Branch t-eng-grow from that hash (check it is
+free), commits [skip ci], never force-push. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you
+write comes from `TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+BUDGET 1 h 15; hard stop 1 h 45. CHECKPOINT (a) at 20 minutes: the plan, then WAIT FOR GO.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On
+your base: src/game/stageQuality.test.ts (growthBreaks and the test "stages grow ...", with every ruling in its comments: 11-13
+like-with-like, INT-11, D40, the 12-04 fragment ruling), src/game/stageTime.ts (targetSeconds, TYPICAL_W1/W10, TYPE_FACTOR,
+STAGE_DRIFT), and how the old builder makes a stage reach its length.
+
+THE RED (the lead CHECKED it 4:20 PM on DIRECT-34's head b87e0333 merged on your base; World 3's direct levels count as old-builder
+stages, so Worlds 3 and 4 are read whole):
+  "GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 180.5 -> 174.3 JUDGED" -> 'World 4 is shorter than World 3'.
+  Typical seconds: 3-1 169.7 gen2 | 3-2 173.0 direct | 3-3 160.2 direct | 3-4 188.5 direct (was 164.5 old) | 3-5 180.5 | 3-6 181.1 |
+  3-7 193.3 | 3-8 160.7 | 3-9 195.2. World 4 (all old): 4-1 177.7, 4-2 170.1, 4-3 175.8, 4-4 173.8, 4-5 163.2, 4-6 174.0, 4-7 174.3,
+  4-8 195.3, 4-9 208.8 (median 174.3).
+  THE WHY: the old builder's own World 3 stages already run longer than its World 4 (3-5..3-9 median 181.1 against 174.3). Base
+  passed only because 3-2, 3-3 and the old 3-4 were short and pulled World 3's median down. The hand-laid levels are longer, on
+  purpose (the lead's ruling: quick median >= 2:20). 3-5 is made direct TONIGHT (typical likely 190+): World 3's median then is
+  181.1. More World 3 levels follow, so World 3 keeps growing.
+
+THE JOB: make World 4 honestly longer than World 3, at the source, World 4 only. A failing check is fixed, never loosened: do not
+touch the 6 s line, the reads, the kinds, the fragment rule or which worlds are judged. Reading the direct levels as a builder of their own
+does not clear it either (the old-builder read is then 181.1 against 174.3), so it is not the fix tonight.
+TARGET: World 4's typical median >= 182 s (at or over World 3's after 3-5, so the game really grows), with World 4 -> 5 still green
+(World 5 whole 187.5 today), and no World 4 stage past five minutes. Use the old builder's own length means (its World 4 target, or
+how its length loop reaches it), the smallest change that hits the target. Never hand-pad one stage to cross a line.
+Every World 4 stage must still be fair and polished: it is content players already have.
+
+CHECKPOINT (a), 20 min: the lever (file:line), what it moves (which stages, by how many seconds each, from a dry run), what else it
+could touch (any other world? the seeds lists? the lock), then WAIT FOR GO.
+THE BAR: tsc; stageQuality.test.ts whole, green ON A LOCAL MERGE of your head with origin/t-direct-34 (never push that merge), and
+RED on that merge without your change (the planted proof); the related tests of what you touched, whole files; the lock vs
+c5d66fd1a: ONLY World 4's stages moved (name each); castBots on every World 4 stage, seeds 1-20 both settings, every tier to the
+exit, 0 strands; drawcheck World 4 ALONE both ways; generalitycheck; one still per World 4 stage at 390x844 and 844x390 from the
+real game, saying plainly what looks rough.
+REPORT: reference/qa-reports/ENG-GROW/REPORT.md, one page: start and end from date, minutes against 1 h 15, cost, every counts line
+with its log, "Learned". Push t-eng-grow when done; the release box merges it beside t-direct-34.
