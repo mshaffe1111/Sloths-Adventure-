@@ -1,0 +1,484 @@
+TAP version 13
+# contact (normal): thread 1 touch soft at 0.363 s; thread 2 pass soft at 1.448 s
+# contact (easy): thread 1 touch soft at 0.363 s; thread 2 pass soft at 1.448 s
+# hum judge (normal): beat 0.950 s, threads 80.75 px apart, window +-150.0 ms; set off -16.7 ms from ONE -> true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms
+# hum judge (normal), set off half a beat out: soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms
+# hum judge (easy): beat 1.100 s, threads 93.50 px apart, window +-250.0 ms; set off -0.0 ms from ONE -> true 0.0 ms, true 0.0 ms, true -0.0 ms, true -0.0 ms, true -0.0 ms, true -0.0 ms
+# hum judge (easy), set off half a beat out: soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms
+# hum window (normal, late): set off 116.7 ms -> true true true true true true; 183.3 ms -> soft soft soft soft soft soft
+# hum window (normal, early): set off -116.7 ms -> true true true true true true; -183.3 ms -> soft soft soft soft soft soft
+# hum window (easy, late): set off 200.0 ms -> true true true true true true; 266.7 ms -> soft soft soft soft soft soft
+# hum window (easy, early): set off -233.3 ms -> true true true true true true; -300.0 ms -> soft soft soft soft soft soft
+# PLANT (window 1 s): the rushed creep reads true true true true true true
+# hum climb (normal): 65.3 px/s; grab beat 0 true -16.7 ms, knot1 beat 1 true -16.7 ms, knot2 beat 2 true -16.7 ms, knot3 beat 3 true -16.7 ms
+# hum climb (easy): 56.4 px/s; grab beat 0 true -0.0 ms, knot1 beat 1 true -0.0 ms, knot2 beat 2 true -0.0 ms, knot3 beat 3 true -0.0 ms
+# hum score (normal): still from 1.10 s, calm 0.5 s, beat 0.950 s; woke at 1.90 / 2.87 / 3.83 / 4.77 / 5.73 / 6.67 (the beats from 1.90)
+# hum score (easy): still from 1.10 s, calm 0.35 s, beat 1.100 s; woke at 2.20 / 3.33 / 4.43 / 5.53 / 6.63 / 7.73 (the beats from 2.20)
+# KEEP THE BEAT: 158/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 116.3 ms off its beat; 160 creep tries told in 160 runs (a missed catch is a try); not: CHILD normal 12: shrine, rescues 0, creep false, climb true; CHILD easy 15: shrine, rescues 0, creep false, climb true
+# hum skip (normal): grab true, skip1 soft, knot2 soft, knot3 soft; told 1/4
+# hum skip (easy): grab true, skip1 soft, knot2 soft, knot3 soft; told 1/4
+# PLANT (no skip): grab, knot2, knot3; told 0
+# Subtest: a note's beat: with a phrase's start it is that beat of that phrase; without, the nearest time the stage's BAR is on its beat; with no beat, any beat
+ok 1 - a note's beat: with a phrase's start it is that beat of that phrase; without, the nearest time the stage's BAR is on its beat; with no beat, any beat
+  ---
+  duration_ms: 1.220982
+  type: 'test'
+  ...
+# Subtest: a hum thread in words: its notes, its knots a set gap over his paws, the climb a knot a beat; the lay refuses one that could never work
+ok 2 - a hum thread in words: its notes, its knots a set gap over his paws, the climb a knot a beat; the lay refuses one that could never work
+  ---
+  duration_ms: 9.271992
+  type: 'test'
+  ...
+# Subtest: CONTACT, one note a pass: touched on his body, crept past under its end, never one hung too high; again on the way back; none for a sloth put there
+ok 3 - CONTACT, one note a pass: touched on his body, crept past under its end, never one hung too high; again on the way back; none for a sloth put there
+  ---
+  duration_ms: 71.278768
+  type: 'test'
+  ...
+# Subtest: JUDGED on the beat: set off on ONE and a steady creep plays every thread TRUE, each note off by exactly his set-off (to the ms, not the step); half a beat out, every note SOFT
+ok 4 - JUDGED on the beat: set off on ONE and a steady creep plays every thread TRUE, each note off by exactly his set-off (to the ms, not the step); half a beat out, every note SOFT
+  ---
+  duration_ms: 175.499466
+  type: 'test'
+  ...
+# Subtest: the window's edges on the engine, both settings: a set-off just inside it plays TRUE, just outside SOFT, early and late; Easy's is the wider (and the PLANT)
+ok 5 - the window's edges on the engine, both settings: a set-off just inside it plays TRUE, just outside SOFT, early and late; Easy's is the wider (and the PLANT)
+  ---
+  duration_ms: 140.266644
+  type: 'test'
+  ...
+# Subtest: the knotted hum climb: a note at the grab and one at each knot, a knot a BEAT on both settings (grabbed on ONE, a steady hold plays the scale TRUE)
+ok 6 - the knotted hum climb: a note at the grab and one at each knot, a knot a BEAT on both settings (grabbed on ONE, a steady hold plays the scale TRUE)
+  ---
+  duration_ms: 50.764738
+  type: 'test'
+  ...
+# Subtest: the PHRASE: a clean try is told and turns its threads GOLD for good; a soft try is told and does not; a new try starts as he steps off its ledge (and at a respawn)
+ok 7 - the PHRASE: a clean try is told and turns its threads GOLD for good; a soft try is told and does not; a new try starts as he steps off its ledge (and at a respawn)
+  ---
+  duration_ms: 147.109096
+  type: 'test'
+  ...
+# Subtest: one soft note spoils a try: he stops for a moment mid-phrase, the notes after it are SOFT, the tally says so and nothing turns gold
+ok 8 - one soft note spoils a try: he stops for a moment mid-phrase, the notes after it are SOFT, the tally says so and nothing turns gold
+  ---
+  duration_ms: 22.280697
+  type: 'test'
+  ...
+# Subtest: the SCORE: a sloth who stands still on a listening ledge is shown the phrase in order, one thread a beat from the next beat; a walker is not; armed again each visit
+ok 9 - the SCORE: a sloth who stands still on a listening ledge is shown the phrase in order, one thread a beat from the next beat; a walker is not; armed again each visit
+  ---
+  duration_ms: 44.829073
+  type: 'test'
+  ...
+# Subtest: KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)
+not ok 10 - KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)
+  ---
+  duration_ms: 18276.771076
+  type: 'test'
+  location: '/tmp/claude-0/s/878049042666/scratchpad/wt2/src/game/hum.test.ts:412:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    CHILD normal 12: shrine, rescues 0, creep false, climb true; CHILD easy 15: shrine, rescues 0, creep false, climb true
+    
+    158 !== 160
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 160
+  actual: 158
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/878049042666/scratchpad/wt2/src/game/hum.test.ts:427:12)
+    withFixtureConfig (/tmp/claude-0/s/878049042666/scratchpad/wt2/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/878049042666/scratchpad/wt2/src/game/hum.test.ts:43:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/878049042666/scratchpad/wt2/src/game/hum.test.ts:413:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a SKIPPED knot (the lead's ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phrase is told and not clean, nothing gold; the PLANT: no skip and the tally is never told
+ok 11 - a SKIPPED knot (the lead's ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phrase is told and not clean, nothing gold; the PLANT: no skip and the tally is never told
+  ---
+  duration_ms: 24.079799
+  type: 'test'
+  ...
+# Subtest: the bar: bar k starts at k x bar, its ONE; barOf and beatOf place any game time, on both settings
+ok 12 - the bar: bar k starts at k x bar, its ONE; barOf and beatOf place any game time, on both settings
+  ---
+  duration_ms: 1.015217
+  type: 'test'
+  ...
+# Subtest: a time summed from 5,400 fixed steps (3 minutes) still reads its own bar and beat: float dust is never a beat late
+ok 13 - a time summed from 5,400 fixed steps (3 minutes) still reads its own bar and beat: float dust is never a beat late
+  ---
+  duration_ms: 0.928569
+  type: 'test'
+  ...
+# Subtest: a phrase starts on the first ONE after he steps off its ledge, never before, and runs its bars
+ok 14 - a phrase starts on the first ONE after he steps off its ledge, never before, and runs its bars
+  ---
+  duration_ms: 1.246255
+  type: 'test'
+  ...
+# Subtest: he steps off by taking hold of something over the ledge, by climbing past its height, or by dropping under it
+ok 15 - he steps off by taking hold of something over the ledge, by climbing past its height, or by dropping under it
+  ---
+  duration_ms: 0.162731
+  type: 'test'
+  ...
+# Subtest: a step off exactly on a ONE starts the phrase on that ONE; a step later, on the next
+ok 16 - a step off exactly on a ONE starts the phrase on that ONE; a step later, on the next
+  ---
+  duration_ms: 0.167897
+  type: 'test'
+  ...
+# Subtest: back on the ledge the phrase is not started; it starts again on the next ONE after he steps off (a new run)
+ok 17 - back on the ledge the phrase is not started; it starts again on the next ONE after he steps off (a new run)
+  ---
+  duration_ms: 0.149243
+  type: 'test'
+  ...
+# Subtest: a put-back at the ledge while its phrase plays: not started, listening at once, and it starts again on the next ONE after he steps off
+ok 18 - a put-back at the ledge while its phrase plays: not started, listening at once, and it starts again on the next ONE after he steps off
+  ---
+  duration_ms: 0.241177
+  type: 'test'
+  ...
+# Subtest: a put-back somewhere else ends a phrase that is counting in or playing, and leaves a finished one as it ended
+ok 19 - a put-back somewhere else ends a phrase that is counting in or playing, and leaves a finished one as it ended
+  ---
+  duration_ms: 0.109293
+  type: 'test'
+  ...
+# Subtest: over three minutes with a respawn every phrase, every start is a whole bar and the same moment of a liana on the bar (no drift)
+ok 20 - over three minutes with a respawn every phrase, every start is a whole bar and the same moment of a liana on the bar (no drift)
+  ---
+  duration_ms: 7.63912
+  type: 'test'
+  ...
+# Subtest: ledgeFaults: a ledge needs the tempo, a name of its own, whole bars, room to stand and a floor that stays; each fault by name
+ok 21 - ledgeFaults: a ledge needs the tempo, a name of its own, whole bars, room to stand and a floor that stays; each fault by name
+  ---
+  duration_ms: 0.916927
+  type: 'test'
+  ...
+# \# phrase check, the toys: hum normal: laid; bar normal: laid; bar pit normal: laid; hum easy: laid; bar easy: laid; bar pit easy: laid
+# \# plant, a note a beat too far (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 2221, beat 6 is reached 6.65 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 5.70 s: 0.95 s late, 81 px too far
+# \# plant, the creep 1100 px on (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 3079, beat 4 is reached 4.84 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 3.80 s: 1.04 s late, 296 px too far; the listening ledge 'creep' (Normal): the note of the thread at x 3160, beat 5 is reached 5.12 s after the phrase's ONE at the earliest (set off on ONE, at f
+# \# plant, a note a beat too far (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2311, beat 6 is reached 7.70 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 6.60 s: 1.10 s late, 94 px too far
+# \# plant, the creep 1100 px on (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 3130, beat 4 is reached 5.02 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 4.40 s: 0.62 s late, 176 px too far
+# \# plant, the old creep (normal): direct level 3-93: the listening ledge 'creep' (Normal): its first catch, the root at x 1656-2544, has no floor under 60% of its count-in stretch (x 1656-1850 of 1656-1979): it can be caught only by a jump off a lip over water or a pit; run the floor on under it, to a standing reach short of the first note
+# \# the toy (normal): floor to x 1853.0 = the first note 1979.0 - flightShort 126.0; the count-in 1656-1979.0 is 61% over floor
+# \# plant, the old creep (easy): direct level 3-93: the listening ledge 'creep' (Easy): its first catch, the root at x 1656-2544, has no floor under 60% of its count-in stretch (x 1656-1880 of 1656-2030): it can be caught only by a jump off a lip over water or a pit; run the floor on under it, to a standing reach short of the first note
+# \# the toy (easy): floor to x 1904.0 = the first note 2030.0 - flightShort 126.0; the count-in 1656-2030.0 is 66% over floor
+# \# plant, the creep's tails low (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-1979) reaches it (a standing reach, 31.5 px; its tail at y 692): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1979 under its root flies 117 px before he holds (0 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1979 under its root flies 117 px before he holds (81 px to the note): end that floor 126.0 px short of it
+# \# plant, dea7feea9's floor end (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1948 under its root flies 117 px before he holds (32 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1948 under its root flies 117 px before he holds (112 px to the note): end that floor 126.0 px short of it
+# \# plant, the creep's tails low (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-2030) reaches it (a standing reach, 31.5 px; its tail at y 712): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 2030 under its root flies 117 px before he holds (0 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 2030 under its root flies 117 px before he holds (94 px to the note): end that floor 126.0 px short of it
+# \# plant, dea7feea9's floor end (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1999 under its root flies 117 px before he holds (32 px to the note): end that floor 126.0 px short of it; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 5: a crept note is met only hanging: no standing body on a floor under the root, and no running lip jump's flight from that floor before he holds, reaches it; a running lip jump from the floor ending at x 1999 under its root flies 117 px before he holds (125 px to the note): end that floor 126.0 px short of it
+# \# flown carry (normal): the most 116.5 px past the floor's end before he holds; by press frame from his last grounded one: -10f -40.3, -9f -30.8, -8f -21.9, -7f -12.4, -6f -3.5, -5f 6.0, -4f 14.9, -3f 24.4, -2f 33.3, -1f 42.8, +0f 51.8, +1f 61.3, +2f 70.2, +3f 88.6, +4f 116.5, +5f miss, +6f miss, +7f miss, +8f miss
+# \# flown carry (easy): the most 116.5 px past the floor's end before he holds; by press frame from his last grounded one: -10f -49.3, -9f -40.3, -8f -30.8, -7f -21.9, -6f -12.4, -5f -3.5, -4f 6.0, -3f 14.9, -2f 24.4, -1f 33.3, +0f 42.8, +1f 51.8, +2f 61.3, +3f 79.7, +4f 98.1, +5f 116.5, +6f miss, +7f miss, +8f miss
+# \# the registry (3-2, 3-3): no putBack
+# \# plant, a registered stage naming a putBack: direct level x-planted (layout 1, normal): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage; direct level x-planted (layout 1, easy): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage
+# \# plant, a cap row in reach (normal): direct level 3-93: the listening ledge 'start' (Normal): a cap row at x 1300, 1500, 1700 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a cap gone dark under him puts him back on the ledge; move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a cap row in reach (easy): direct level 3-93: the listening ledge 'start' (Easy): a cap row at x 1300, 1500, 1700 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a cap gone dark under him puts him back on the ledge; move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (normal): direct level 3-93: the listening ledge 'start' (Normal): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (normal, pit): direct level 3-93: the listening ledge 'start' (Normal): a fall gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a fall puts him back on the ledge; move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a stale put-back name (normal): direct level 3-93: the listening ledge 'start' (Normal): its put-back stretch x 5000-5080 is not ahead of it inside its phrase's reach in time (x 620-2245): a stale name, refused; the listening ledge 'start' (Normal): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (easy): direct level 3-93: the listening ledge 'start' (Easy): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (easy, pit): direct level 3-93: the listening ledge 'start' (Easy): a fall gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a fall puts him back on the ledge; move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a stale put-back name (easy): direct level 3-93: the listening ledge 'start' (Easy): its put-back stretch x 5000-5080 is not ahead of it inside its phrase's reach in time (x 620-2501): a stale name, refused; the listening ledge 'start' (Easy): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# flown stand (normal, run): his middle at most 14.73 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (normal, nudge): his middle at most 14.89 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (easy, run): his middle at most 14.73 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (easy, nudge): his middle at most 14.89 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown run (normal, 1 bar): 1564.8 px in 5.70 s from a stand; the check's reach 1624.5 px
+# \# flown run (normal, 4 bars): 3932.3 px in 14.25 s from a stand; the check's reach 4061.3 px
+# \# flown run (easy, 1 bar): 1813.8 px in 6.60 s from a stand; the check's reach 1881.0 px
+# \# flown run (easy, 4 bars): 4549.2 px in 16.50 s from a stand; the check's reach 4702.5 px
+# \# flown creep (normal, jump at x 1823): catch 0.233 s (credited 0.4); flown 1.784, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 2.419, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (normal, jump at x 1843): catch 0.233 s (credited 0.4); flown 1.634, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 2.419, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (easy, jump at x 1874): catch 0.167 s (credited 0.4); flown 2.162, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 2.598, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown creep (easy, jump at x 1894): catch 0.167 s (credited 0.4); flown 2.012, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 2.598, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown climb (normal): grab, knot, knot, knot; flown 0.000, 0.950, 0.950, 0.950 s; credited 0.000, 0.950, 0.950, 0.950 s
+# \# flown climb (easy): grab, knot, knot, knot; flown 0.000, 1.100, 1.100, 1.100 s; credited 0.000, 1.100, 1.100, 1.100 s
+# Subtest: GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
+ok 22 - GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
+  ---
+  duration_ms: 13.954454
+  type: 'test'
+  ...
+# Subtest: PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep (its floor and water with it) moved 1100 px on from its ledge (its first note late from the ledge): refused by name, each setting
+ok 23 - PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep (its floor and water with it) moved 1100 px on from its ledge (its first note late from the ledge): refused by name, each setting
+  ---
+  duration_ms: 3.122555
+  type: 'test'
+  ...
+# Subtest: PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the water from there under the root): its first catch is only a jump off a lip over water, refused by name, each setting; the toy as laid runs its floor to its first note
+ok 24 - PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the water from there under the root): its first catch is only a jump off a lip over water, refused by name, each setting; the toy as laid runs its floor to its first note
+  ---
+  duration_ms: 3.687698
+  type: 'test'
+  ...
+# Subtest: PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
+ok 25 - PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
+  ---
+  duration_ms: 5.058672
+  type: 'test'
+  ...
+# Subtest: FLOWN: REACH.carry is the flight's: from the hum toy's floor end at a full run, a held press from 10 frames before his last grounded frame to the engine's last forgiveness frame after it, the furthest he gets past the end before he holds the root (116.5 px Normal, 116.5 Easy), each setting
+ok 26 - FLOWN: REACH.carry is the flight's: from the hum toy's floor end at a full run, a held press from 10 frames before his last grounded frame to the engine's last forgiveness frame after it, the furthest he gets past the end before he holds the root (116.5 px Normal, 116.5 Easy), each setting
+  ---
+  duration_ms: 337.436861
+  type: 'test'
+  ...
+# Subtest: putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
+ok 27 - putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
+  ---
+  duration_ms: 6.593435
+  type: 'test'
+  ...
+# Subtest: PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
+ok 28 - PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
+  ---
+  duration_ms: 1.32785
+  type: 'test'
+  ...
+# Subtest: PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
+ok 29 - PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
+  ---
+  duration_ms: 2.814199
+  type: 'test'
+  ...
+# Subtest: FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
+ok 30 - FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
+  ---
+  duration_ms: 1644.198783
+  type: 'test'
+  ...
+# Subtest: FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
+ok 31 - FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
+  ---
+  duration_ms: 721.65072
+  type: 'test'
+  ...
+# Subtest: FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
+ok 32 - FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
+  ---
+  duration_ms: 71.754377
+  type: 'test'
+  ...
+# Subtest: FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
+ok 33 - FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
+  ---
+  duration_ms: 21.327136
+  type: 'test'
+  ...
+# thread swing by weight: half-step 0.036 / step 0.072 / stamp 0.144 rad; dead still after a stamp in 0.90 s free, 0.50 s once the walker says it stopped
+# thread swing on a clock (normal): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on a clock (easy): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on footfalls (normal): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (normal): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread swing on footfalls (easy): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (easy): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread climb (normal, InputEngine): 260 px in 1.33 s, on the ledge true
+# thread climb (easy, InputEngine): 260 px in 1.33 s, on the ledge true
+# fuse (normal): 150 px/s; lit whole at 1.57 / 2.37 / 3.40 s (dist/speed 1.56 / 2.36 / 3.38); the climb takeable at 3.40 s, taken at 3.40 s
+# fuse (easy): 187.5 px/s; lit whole at 1.27 / 1.90 / 2.73 s (dist/speed 1.25 / 1.89 / 2.70); the climb takeable at 2.73 s, taken at 2.73 s
+# thread toy bot KID normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot KID easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot ADULT normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot ADULT easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot KID normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot KID easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# PLANT (fuseWait off) adult normal: 269 frames in the air while waiting, rescues 0, stuck 1
+# Subtest: the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+ok 34 - the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+  ---
+  duration_ms: 1.756589
+  type: 'test'
+  ...
+# Subtest: the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+ok 35 - the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+  ---
+  duration_ms: 5.112962
+  type: 'test'
+  ...
+# Subtest: a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+ok 36 - a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+  ---
+  duration_ms: 0.310657
+  type: 'test'
+  ...
+# Subtest: its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+ok 37 - its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+  ---
+  duration_ms: 0.799472
+  type: 'test'
+  ...
+# Subtest: the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+ok 38 - the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+  ---
+  duration_ms: 0.369426
+  type: 'test'
+  ...
+# Subtest: the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+ok 39 - the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+  ---
+  duration_ms: 0.208551
+  type: 'test'
+  ...
+# Subtest: the lay refuses a thread or a fuse that could never work, in words
+ok 40 - the lay refuses a thread or a fuse that could never work, in words
+  ---
+  duration_ms: 2.202571
+  type: 'test'
+  ...
+# Subtest: laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+ok 41 - laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+  ---
+  duration_ms: 26.283647
+  type: 'test'
+  ...
+# Subtest: the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+ok 42 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  ---
+  duration_ms: 6656.559437
+  type: 'test'
+  ...
+# Subtest: on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+ok 43 - on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+  ---
+  duration_ms: 223.521849
+  type: 'test'
+  ...
+# Subtest: on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+ok 44 - on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+  ---
+  duration_ms: 82.96371
+  type: 'test'
+  ...
+# Subtest: the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+ok 45 - the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+  ---
+  duration_ms: 2.683838
+  type: 'test'
+  ...
+# Subtest: he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+ok 46 - he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+  ---
+  duration_ms: 21.637555
+  type: 'test'
+  ...
+# Subtest: the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+ok 47 - the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+  ---
+  duration_ms: 27.239375
+  type: 'test'
+  ...
+# Subtest: a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+ok 48 - a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+  ---
+  duration_ms: 18.565628
+  type: 'test'
+  ...
+# Subtest: in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+ok 49 - in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+  ---
+  duration_ms: 8.138717
+  type: 'test'
+  ...
+# Subtest: the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+ok 50 - the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+  ---
+  duration_ms: 906.557082
+  type: 'test'
+  ...
+# Subtest: the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+ok 51 - the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+  ---
+  duration_ms: 736.307111
+  type: 'test'
+  ...
+# \# new player, bar toy, normal: put-backs by place {"2700-3150":44,"3700-4150":84}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 22 (3700-4150, seed 8)
+# \# new player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 128, slowest 91.3 s
+# \# new player, bar toy, easy: put-backs by place {"6130-6800":8,"2700-3150":32,"3700-4150":75}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 12 (3700-4150, seed 14)
+# \# new player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 4, splashes 115, slowest 79.1 s
+# \# new player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# new player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 25.1 s
+# \# new player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# new player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 25.5 s
+# \# careful player, bar toy, normal: put-backs by place {"3700-4150":16,"2700-3150":4}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 1 (3700-4150, seed 1)
+# \# careful player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 20, slowest 35.5 s
+# \# careful player, bar toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.4 s
+# \# careful player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 32.6 s
+# \# careful player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.9 s
+# \# new child player, bar toy, normal: put-backs by place {"2700-3150":99,"3700-4150":128,"6130-6800":27,"1000-1080":1}; onto a phrase's ledge {} (and 1 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 22 (3700-4150, seed 13)
+# \# new child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 255, slowest 85.7 s
+# \# new child player, bar toy, easy: put-backs by place {"2700-3150":69,"3700-4150":54,"6130-6800":43,"1000-1080":8}; onto a phrase's ledge {} (and 8 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 12 (2700-3150, seed 9)
+# \# new child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 6, splashes 174, slowest 85.5 s
+# \# new child player, hum toy, normal: put-backs by place {"1853-2500":3}; onto a phrase's ledge {"creep":3} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 1 ('creep', seed 9); the longest run from one place 1 (1853-2500, seed 9)
+# \# new child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 3, slowest 27.4 s
+# \# new child player, hum toy, easy: put-backs by place {"1904-2529":7}; onto a phrase's ledge {"creep":7} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 2 ('creep', seed 15); the longest run from one place 2 (1904-2529, seed 15)
+# \# new child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 7, slowest 28.5 s
+# \# careful child player, bar toy, normal: put-backs by place {"3700-4150":28,"6130-6800":16,"2700-3150":14,"1000-1080":1}; onto a phrase's ledge {} (and 1 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 10 (6130-6800, seed 11)
+# \# careful child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 59, slowest 58.1 s
+# \# careful child player, bar toy, easy: put-backs by place {"1000-1080":8,"6130-6800":20,"2700-3150":1,"3700-4150":2}; onto a phrase's ledge {} (and 8 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 7 (6130-6800, seed 3)
+# \# careful child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 31, slowest 59.7 s
+# \# careful child player, hum toy, normal: put-backs by place {"1853-2500":4}; onto a phrase's ledge {"creep":4} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 1 ('creep', seed 7); the longest run from one place 1 (1853-2500, seed 7)
+# \# careful child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 4, slowest 35.9 s
+# \# careful child player, hum toy, easy: put-backs by place {"1904-2529":6}; onto a phrase's ledge {"creep":6} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 2 ('creep', seed 3); the longest run from one place 2 (1904-2529, seed 3)
+# \# careful child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 6, slowest 36.6 s
+# \# planted stand (bar, normal): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
+# \# planted stand (bar, easy): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
+# \# planted stand (hum, normal): time; hum x 333: nothing changed for 236.7 s from 3.3 s (on the ground; PLANT: stands for good)
+# \# planted stand (hum, easy): time; hum x 333: nothing changed for 236.7 s from 3.3 s (on the ground; PLANT: stands for good)
+# Subtest: THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 52 - THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 5255.915063
+  type: 'test'
+  ...
+# Subtest: THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 53 - THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 3274.101757
+  type: 'test'
+  ...
+# Subtest: THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 54 - THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 3232.647074
+  type: 'test'
+  ...
+# Subtest: THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 55 - THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 2821.283985
+  type: 'test'
+  ...
+# Subtest: PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+ok 56 - PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+  ---
+  duration_ms: 682.940009
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 55
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22684.821756
+EXIT 1
