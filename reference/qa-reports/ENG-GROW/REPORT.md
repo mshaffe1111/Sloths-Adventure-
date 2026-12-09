@@ -50,7 +50,7 @@ the game plays) 0/4 every tier. Finishes include rescues, so they are upper boun
 Easy: "shrine rescued"). No quick median exists; the model's 103.9 s is unconfirmed either way.
 
 ## Found, not mine (follow-up list)
-- The bots do not finish climbs (hand-built or old: 3-4, 4-1, 4-3, 4-6, 5-8) nor 4-7. A climbing skill is its own engine job.
+- The bots do not finish climbs (hand-built or old: 3-4, 4-1, 4-3, 4-6, 5-8) nor 4-7 (beside reference/qa-reports/bot-fix/README.md:204, 4-7 Normal 8.2 lives a minute to pits). A climbing skill is its own engine job.
 - stageQuality tests still reading the old builder for stages the game builds by hand (2-8, 3-5..3-9, 4-1..4-9, 5-1..5-5, 6-8, 7-4,
   8-4; 3-4 on c5d66fd1a), and never reading 4-D / 5-M: L39 (125 s floor: as played 4-7 103.9, 4-D 126.1, 5-M 32.5 by the model),
   L163, L173, L186, L205, L233, L259, L274, L290, L304, L318, L325, L333, L346, L360, L368, L385, L409, L417.
