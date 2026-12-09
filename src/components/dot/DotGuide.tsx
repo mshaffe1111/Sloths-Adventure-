@@ -1148,7 +1148,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.dsx += (spot.x - run.dsx) * k;
           run.dsy += (spot.y + bob - run.dsy) * k;
         }
-        run.face = Math.abs(run.dsx - wasX) > 0.6 ? (run.dsx > wasX ? 1 : -1) : v.facing;
+        // (in flight she faces the way she flies; at rest she faces him, waiting and watching)
+        const him = toScreenX(v, v.px + v.pw / 2);
+        run.face = v.light!.fly && Math.abs(run.dsx - wasX) > 0.6 ? (run.dsx > wasX ? 1 : -1) : him >= run.dsx ? 1 : -1;
       } else if (run.state === 'there' && p) {
         spotNow(p, spot);
         const bob = p.mode === 'hover' ? Math.sin(now / 260) * 3 : 0;

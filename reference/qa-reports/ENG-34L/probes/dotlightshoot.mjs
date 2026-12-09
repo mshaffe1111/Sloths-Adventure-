@@ -79,7 +79,7 @@ try {
     };
     const where = () => read(() => {
       const e = window.__engine(); const el = document.querySelector('.dg-dot'); const root = document.querySelector('.dg-root');
-      const r = el?.getBoundingClientRect(); const v = e.guideView ? e.guideView({ popups: [] }) : null;
+      const r = document.querySelector('.dg-spr.main')?.getBoundingClientRect(); const v = e.guideView ? e.guideView({ popups: [] }) : null;
       const z = e.zoom || 1, cx = e.camera.x, cy = e.camera.y, p = e.player;
       const wing = document.querySelector('.dg-wing'); const ws = wing ? getComputedStyle(wing) : null;
       return {
@@ -136,13 +136,14 @@ try {
     await step(1500);
     await dismissDot(400);
     /** a line on a road's gap (the lead's ruling 2, 11:24 AM): the dark's own tip said again (no new words) while her place is far behind
-     *  him; the still and the trace show where she says it */
-    const gapLine = async (name) => {
+     *  him; the still and the trace show where she says it. (The words are the game's own, said elsewhere: only to put a line up here;
+     *  the guide says a line's words once a stage, so each gap has its own) */
+    const gapLine = async (name, words) => {
       const g = await read(() => { const e = window.__engine(); const l = e.guideView({ popups: [] }).light; return { gap: Math.round(e.player.x + e.player.width / 2 - l.x), place: Math.round(l.x) }; });
-      await read(() => window.__engine().guide('So dark. Follow the fireflies.', 4));
+      await read((w) => window.__engine().guide(w, 4), words);
       await step(1200);
       await shot(name);
-      const at = await read(() => { const b = document.querySelector('.dg-bub:not(.dg-toast)'); const d = document.querySelector('.dg-dot'); const br = b?.getBoundingClientRect(), dr = d?.getBoundingClientRect(); return { bub: br ? [Math.round(br.left), Math.round(br.top), Math.round(br.right), Math.round(br.bottom)] : null, dot: dr ? [Math.round(dr.left + dr.width / 2), Math.round(dr.top + dr.height / 2)] : null, W: innerWidth, H: innerHeight }; });
+      const at = await read(() => { const b = document.querySelector('.dg-bub:not(.dg-toast)'); const d = document.querySelector('.dg-spr.main'); const br = b?.getBoundingClientRect(), dr = d?.getBoundingClientRect(); return { bub: br ? [Math.round(br.left), Math.round(br.top), Math.round(br.right), Math.round(br.bottom)] : null, dot: dr ? [Math.round(dr.left + dr.width / 2), Math.round(dr.top + dr.height / 2)] : null, W: innerWidth, H: innerHeight }; });
       const inView = !!at.bub && at.bub[0] >= 0 && at.bub[2] <= at.W && at.bub[1] >= 0 && at.bub[3] <= at.H && !!at.dot && at.dot[0] >= 0 && at.dot[0] <= at.W && at.dot[1] >= 0 && at.dot[1] <= at.H;
       console.log(`GAP LINE ${name} ${orient.id}: her place ${g.place}, ${g.gap} px behind his middle; the bubble ${JSON.stringify(at.bub)}, Dot ${JSON.stringify(at.dot)} on a ${at.W}x${at.H} screen: ${inView ? 'IN VIEW' : 'NOT IN VIEW'}`);
       await dismissDot(400);
@@ -151,7 +152,7 @@ try {
     // g1: the gap from a lone thread (the one at x 900 woken, as a true note wakes it) to the creep's ledge, about 570 px
     await read(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.hum && Math.abs(q.th.x - 900) < 1); r.hum.woke = true; });
     await stand(1415, 770, 2500);
-    await gapLine('g1-gap-lone');
+    await gapLine('g1-gap-lone', 'So dark. Follow the fireflies.');
     // a: listening on the creep's ledge, still, its score shown (4 s)
     await stand(1600, 770, 4000);
     await shot('a0-line');
@@ -180,7 +181,7 @@ try {
     await page.keyboard.up('ArrowRight');
     // g2: the gap from the creep's last thread to the climb's ledge
     await stand(2650, 770, 2500);
-    await gapLine('g2-gap-climb');
+    await gapLine('g2-gap-climb', 'The way is open!');
     // the climb taken on ONE, then to the door
     await stand(3066, 770, 1200);
     await toOne(0);
@@ -189,7 +190,7 @@ try {
     await page.keyboard.up('ArrowUp');
     // g3: the gap from the climb's thread to the door (short of it)
     await stand(3625, 480, 2500);
-    await gapLine('g3-gap-door');
+    await gapLine('g3-gap-door', 'Head-on it hides. Flick sideways to kick!');
     await page.keyboard.down('ArrowRight');
     await until(() => window.__engine().exitTotemReached, 900);
     await page.keyboard.up('ArrowRight');
