@@ -1,6 +1,8 @@
 # ENG-34D: 3-4's exit plays his song back, and the card counts it (the exit replay + the per-phrase tally)
 
-**NEXT STEP:** STATUS_LINE
+**NEXT STEP:** the lead accepts head (this report's commit) on t-eng-34d. Nothing is open in this job. For ENG-34C: a replayed note
+arrives on `onHum` as a `HumNote` with `replay: true` (its `t` is the moment to sound it); sound it as any note. For the level builder:
+only phrase threads in view of the door are SEEN replaying (ruling (a)); every phrase is replayed and tallied.
 
 Branch t-eng-34d from fc3980127 (t-eng-34's code head). Every commit [skip ci]. Logs: `reference/qa-reports/ENG-34D/logs/`.
 CHECKED = I ran it here (clean worktrees: head, base fc3980127). Rulings by the lead: 9:45 PM (the card WAITS for the replay, at
@@ -40,7 +42,18 @@ player's tap. A press still buffered from the run in is not new (read at the doo
 6.00 s, Easy 0.207 s a note, 6.00 s`. On the toy the card came 5.50-6.63 s after the door (the wait to the first beat included).
 
 ## Proof
-PROOF_TABLE
+| bar item | counts line (CHECKED, all mine) | log |
+|---|---|---|
+| 1 RED on base fc3980127 (only the new module, tests and base card snapshot added) | `# tests 11 # pass 5 # fail 6` EXIT 1: red = the replay at the door, tap ends it, soft replays pale, respawn keeps the record, the save keeps the best, the card's tally row. The 5 green: the pure arithmetic and the two no-hum controls (identical-to-base checks, green by design). Written before the lead's 9:45 ruling; the replay tests were then rewritten for it (the card waits) | logs/red-base.txt |
+| 1 the new tests on head | `# tests 11 # pass 11 # fail 0` EXIT 0 (replay in order, same marks, on its times, the card waits <= REPLAY.most and comes within a step of the end, time filed = the door's; a tap ends it and the card comes at once; soft = pale, tally 0/6; respawn keeps the record, never-played = dark, lone = none; no-hum stage: no replay, no `hum` key; save keeps best, old save identical; card byte-identical to base without hum, row = numbers only) | logs/new-tests.txt |
+| 2 the brief's files, each alone on head 4d2c085ff | humReplay 9/9, humTally 2/2, hum 11/11, thread 18/18, phrase 10/10, barRows 8/8, barBots 3/3, stageBest 1/1 | logs/perfile.txt |
+| 2 283 test files in one run (the named ones, then every test importing a file I changed, or driving the engine through realPlay/firstTimer/the harnesses: StageCleared, StatusModals, save and progress, the engine's importers) on b6911786d (code identical to head but cleared.css) | `# tests 2327 # pass 2318 # fail 5 # todo 4` EXIT 1, 9:50-10:46 PM. The 5 are INHERITED: all in tools/validate/validate.test.ts, alone on base fc3980127 `# tests 43 # pass 38 # fail 5`, the same five names; the file is on src/game/ciTests.known.json | logs/tests-summary.txt, tests.txt.gz, testlist.txt, validate-base.txt |
+| 2 ciTests (the new test files are on CI's list) | `# tests 4 # pass 4 # fail 0` EXIT 0 | logs/ciTests.txt |
+| 2 tsc, generalitycheck (head) | `EXIT 0`; `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/tsc.txt, logs/gen.txt |
+| 2 clipcheck (head 4d2c085ff) | `PASS (83 known)` EXIT 0. Honest limit: its saves play no hum stage, so the tally row is not among its screens; the row's fit is checked by the stills (both orientations) | logs/clipcheck.txt |
+| 3 the lock, base fc3980127 then head b6911786d, 16 layouts x both settings | `lock: wrote 3264 builds of 102 stages` EXIT 0; `lock: 102/102 stages unchanged` EXIT 0 | logs/lock.txt |
+| 3 drawcheck, alone (nothing else running), head 4d2c085ff | `played 48 of 48 asked (scenario x orientation)` `PASS (998 s ...)` EXIT 0, 10:46-11:03 PM. Its scenarios hold no hum toy; the replay's drawing is the thread's own (one alpha and one look per thread) | logs/drawcheck.txt |
+| 4 stills | below | pics/, logs/replayshoot.txt |
 
 ## Stills (pics/, the real page at 400x880 and 880x400, 2x; logs/replayshoot.txt, no page errors; the lead opened them, 9:59 PM)
 Creep set off half a beat late (6 SOFT), climb on ONE (4 TRUE), then to the door.
@@ -61,4 +74,8 @@ ways, nothing cut, no wrap.
   written out.
 
 ## Hours and cost
-HOURS_LINE
+Started 9:36 PM ET (Tue 12-08); report 11:13 PM ET: about 1.6 hours, inside the 2 h 30 min push mark. Most of it was the machine: the
+283-file run 56 min (the lock beside it, 22 min), drawcheck 17 min alone, clipcheck 8 min. get_session shows no dollar cost for this
+session; cost is not known to me. Opus 5.5, high.
+Two times I sent the lead were not read from `date` (my "9:55 PM" and "10:07 PM" messages: written ahead of the clock). Every time in this
+report is from `date`. Commit 4d2c085ff's session line names the lead's session by my slip; left (no force-push).
