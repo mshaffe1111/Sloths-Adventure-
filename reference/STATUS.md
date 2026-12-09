@@ -41,6 +41,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   as 0.10.7. Next: drawcheck alone, sayspage, build, store, test page, the 8 plays.
   10:21 PM look: its lockdiff log read (3264 vs 3264, 102/102 unchanged); build, store, test-link build, Play Store diff and
   validate logs pushed on 1dd2e361c (4c07bdd4b); drawcheck running; candidate.yml 48218200099 in progress. Next look 10:51 PM.
+  10:30 PM (REPORTED): drawcheck alone PASS (1016 s; the giant's draw sites 23 each way, as 0.10.7); build + chunkcheck PASS (index
+  +986 B); build:store; test link 418 files, smoke OK; Play Store diff 0. Page play 1 of 8: bare33 Normal upright to the exit 163 s,
+  0 deaths, 0 trod, 0 page errors. CI CHECKED by the lead via gh api 10:30 PM: 25 success, 4 running, 0 red. sayspage running.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
