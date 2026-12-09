@@ -1,0 +1,38 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "curtain-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging fringe made of many long thin trailing strands of soft green cave moss and fine hair-like roots, hanging straight down from a short mossy rock lip at the top edge, like a shaggy beard of moss, thick in the middle so something could hide behind it, wispy ragged ends at the bottom, deep green and teal, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "cloth, fabric, drape, curtain rod, flat sheet, folds of fabric, pillar, column, tree trunk, perspective, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, floor, cast shadow, scenery, sloth, people"
+  },
+  {
+   "name": "curtain-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging fringe made of many long thin trailing strands of soft green cave moss and fine hair-like roots, hanging straight down from a short mossy rock lip at the top edge, like a shaggy beard of moss, thick in the middle so something could hide behind it, wispy ragged ends at the bottom, deep green and teal, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "cloth, fabric, drape, curtain rod, flat sheet, folds of fabric, pillar, column, tree trunk, perspective, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, floor, cast shadow, scenery, sloth, people"
+  },
+  {
+   "name": "curtain-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging fringe made of many long thin trailing strands of soft green cave moss and fine hair-like roots, hanging straight down from a short mossy rock lip at the top edge, like a shaggy beard of moss, thick in the middle so something could hide behind it, wispy ragged ends at the bottom, deep green and teal, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "cloth, fabric, drape, curtain rod, flat sheet, folds of fabric, pillar, column, tree trunk, perspective, text, letters, watermark, frame, photo, 3d render, blurry, gradient background, floor, cast shadow, scenery, sloth, people"
+  }
+ ]
+}
