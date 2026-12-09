@@ -72,7 +72,7 @@ export const STAGE_LINES: Record<string, string> = {
   '3-1': "Followed the glowworm light down into the grotto. I'm dim, but I'm steady. It was enough today.",
   '3-2': 'Ocelots never look up, so I went along the ceiling. Finally, a puzzle made for me.',
   '3-3': 'The footprints went round us in a circle. Then the ocelots went round too. I went straight through.',
-  '3-4': "Climbed the sinkhole toward the moonlight. It didn't come down any closer to help. I didn't expect it to.",
+  '3-4': 'The glowworms hummed and I crept along. Turns out slow is exactly the right speed for a song.',
   '3-5': 'Grandma always said these vines were asleep. Most of them were. I threw a pebble for the one that wasn\'t.',
   '3-6': "Grandma's things, tucked in among the ferns. I crouched and said hello to a great many ferns.",
   '3-7': "All ferns look alike. Dot has apologized to twelve of them so far. I've only bothered eleven.",

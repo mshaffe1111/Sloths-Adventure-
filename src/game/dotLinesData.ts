@@ -170,7 +170,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.3-2.eyes", "3-2", "stage hint", "move", "Eyes in the dark! Slide down inside a fern to hide", "Eyes! Slide down in a fern to hide.", null, "slide-down", "nearest fern"],
   ["hint.3-3.jaguar", "3-3", "stage hint", "move", "A jaguar! Three hits, and jump when it crouches to pounce", null, null, "flick-up", "jaguar"],
   ["hint.3-3.prowler", "3-3", "stage hint", "move", "A prowler! Punch it twice, or kick it", null, null, "tap", "prowler"],
-  ["hint.3-4.climb", "3-4", "stage hint", "move", "Up the sinkhole, toward the moonlight! Slide up a root to climb", null, null, "climb-up", "root"],
   ["eng.vine.stir.ground", "3-5", "guide", "move", "A vine is stirring! Freeze until it goes back to sleep", "Lift your thumb and freeze! A vine's waking.", null, "lift", "thorn vine"],
   ["hint.3-5.freeze", "3-5", "stage hint", "move", "When a vine opens an eye, freeze! Move on when it sleeps", null, null, "lift", null],
   ["hint.3-6.search", "3-6", "stage hint", "move", "Dot hid Grandma's things in the ferns. Crouch beside one that rustles", "Slide down by a rustling fern to search.", null, "slide-down", "rustling fern"],

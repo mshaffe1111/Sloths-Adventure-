@@ -1,0 +1,2 @@
+plain careful normal seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 182.6 s (min 181.7); per run medians: lives 0, hits 0, splashes 1, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
+plain careful easy seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 181.7 s (min 181.6); per run medians: lives 0, hits 0, splashes 1, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
