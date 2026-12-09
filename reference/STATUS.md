@@ -48,6 +48,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   REPORTED: suite 4,977 pass, 0 fail (+2 named gait tests); rolled 564 (+3); every gate under 80% of its limit; bare33 x4 on the
   built page all to the exit 163-166 s, 0 deaths, 0 trod, runs 2 and 3 seen walking; sayspage 3-3 PASS. Its container restarted at
   10:31 PM and cut three runs; it kept them as -CUT logs and re-ran them whole. Left: sayspage all (5/6), play33b x4, the report.
+  10:49 PM the lead built 1dd2e361c's test link himself (scratchpad r108, 418 files, 9 new/changed, 9 removed vs the last publish,
+  EXIT 0) and runs bare33 + play33b in four shapes on it (scratchpad play/R108).
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
