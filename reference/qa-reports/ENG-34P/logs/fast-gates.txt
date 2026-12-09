@@ -1,0 +1,11 @@
+== head 47df2b322 (code = 0c6b69ff7)
+== tsc
+tsc clean EXIT 0
+== generalitycheck
+generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+== artcheck
+PASS
+== knowncheck
+✓ src/game/artUse.allow.json: 210 entries
+PASS
