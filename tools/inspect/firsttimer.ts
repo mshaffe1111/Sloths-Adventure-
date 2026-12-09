@@ -1096,6 +1096,14 @@ const RACE_MARGIN = 50;
  *  speed (px/s), one frame's push (~87 px/s) over it stays under the leaves' creep speed (hush.ts HUSH.leaves.creepV 120) */
 const RAIL_NEAR = 900;
 const RAIL_CREEP_PRESS = 30;
+/** the pebble (pebblePlan): a sleeping head this far ahead is one he throws past; a pebble this far from him he fetches; he throws from
+ *  this far short of the head (outside its light at the floor: rail.ts inLight, ~116 px); he goes on while it is this far ahead of him;
+ *  one try each this many s */
+const RAIL_PEBBLE_AHEAD = 700;
+const RAIL_PEBBLE_FETCH = 600;
+const RAIL_THROW = 150;
+const RAIL_PEBBLE_GAP = 170;
+const RAIL_PEBBLE_AGAIN = 12;
 export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
@@ -2015,6 +2023,10 @@ export class FirstTimerRun {
   private rearSeen: { m: unknown; at: number } | null = null;
   /** the roof-rail hunter (railPlan): the mood he last saw it in, and when his thumb answers it (his reaction) */
   private railSeen: { mood: 'hunting' | 'awake' | 'asleep'; at: number } | null = null;
+  /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
+  private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
+  /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
+  private pebbleAt = -Infinity;
   /** a tangle under way (a tangle kind's catch, hush.ts): a life it costs is filed under 'tangle'; and how many catches this run */
   private tangleOpen = false;
   catches = 0;
@@ -3678,6 +3690,9 @@ export class FirstTimerRun {
     for (const room of e.kit?.rooms ?? []) {
       // (a room he comes back to after a fall, its lift wound back down: worked again, as a person works it again, round 5 2026-10-29;
       // counted once)
+      // (a room with nothing to open, a pile of pebbles (direct/lay.ts Beat.pebbles: its exit is its source): no puzzle; his pebble is
+      //  railPlan's)
+      if (room.spec.pieces.find((q: { id: string }) => q.id === room.spec.exit)?.kind === 'source') continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -5715,7 +5730,16 @@ export class FirstTimerRun {
       this.steady = true;
       return go.x > p.x ? { right: true } : { left: true };
     }
+    // (a pebble thrown past it: while it goes to the sound, away from him and not too near, he goes on)
+    if (this.pebble?.phase === 'thrown') {
+      const m = near.find((q) => q.s === this.pebble!.head);
+      if (!m || t - this.pebble.t > 8 || m.s.rail!.mood === 'asleep' && t - this.pebble.t > 1) this.pebble = null;
+      else if ((m.s.x - p.x) * fdir > RAIL_PEBBLE_GAP) return null;
+      else return {};
+    }
     if (mood === 'awake') return {};
+    const pb = this.pebblePlan(near, fdir);
+    if (pb) return pb;
     const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - 40 && p.x < l.x1 : p.x <= l.x1 + 40 && p.x > l.x0));
     if (!on) return null;
     // (the creep: a press only while he is near standing, so his speed stays under the leaves' creep speed; each press a tap, kept as it
@@ -5723,6 +5747,51 @@ export class FirstTimerRun {
     this.steady = true;
     this.figTap = true;
     return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (fdir > 0 ? { right: true } : { left: true }) : {};
+  }
+
+  /**
+   * THE PEBBLE (the lead's ruling 12-09, ENG-35Z): a roof-rail head ASLEEP over the way on (ahead, within RAIL_PEBBLE_AHEAD px) and a
+   * pebble at rest within his reach behind it (a pile's, direct/lay.ts Beat.pebbles; the puzzle kit's item): he fetches it (a punch beside
+   * it), carries it on (creeping on leaves) to RAIL_THROW px short of the head, outside its light, and throws it forward, past the head;
+   * then he goes when it moves to the sound (railPlan). Any stage by its data.
+   */
+  private pebblePlan(near: Array<{ s: PredatorState }>, fdir: -1 | 1): Pad | null {
+    const kit = (this.e as unknown as { kit: { holding: boolean; rooms: Array<{ items: Array<{ variant: string; mode: string; x: number; y: number }> }> } | null }).kit;
+    const p = this.sim.p, t = this.t;
+    if (!kit || !p.grounded) return null;
+    const head = near.filter((m) => m.s.rail!.mood === 'asleep' && (m.s.x - p.x) * fdir > 0 && (m.s.x - p.x) * fdir <= RAIL_PEBBLE_AHEAD)
+      .sort((a, b) => Math.abs(a.s.x - p.x) - Math.abs(b.s.x - p.x))[0];
+    if (!head) {
+      if (this.pebble?.phase !== 'carry') this.pebble = null;
+      return null;
+    }
+    const tap = (d: number): Pad => {
+      this.steady = true;
+      this.figTap = true;
+      return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (d > 0 ? { right: true } : { left: true }) : {};
+    };
+    if (kit.holding) {
+      this.pebble = { phase: 'carry', t, head: head.s };
+      const short = (head.s.x - p.x) * fdir - RAIL_THROW;
+      if (short > 12) return tap(fdir);
+      if (Math.abs(p.vx) > 20 || (p.facing >= 0 ? 1 : -1) !== fdir) return fdir > 0 && p.facing < 0 ? { right: true } : fdir < 0 && p.facing > 0 ? { left: true } : {};
+      this.pebble = { phase: 'thrown', t, head: head.s };
+      this.pebbleAt = t;
+      return { kick: fdir };
+    }
+    if (t - this.pebbleAt < RAIL_PEBBLE_AGAIN) return null;
+    const it = kit.rooms.flatMap((r) => r.items).filter((q) => q.variant === 'pebble' && q.mode === 'rest' && Math.abs(q.y - p.y) < 24 &&
+      Math.abs(q.x - p.x) <= RAIL_PEBBLE_FETCH && (head.s.x - q.x) * fdir > RAIL_THROW).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+    if (!it) return null;
+    this.pebble = { phase: 'fetch', t, head: head.s };
+    const d = it.x - p.x;
+    // (beside it, facing it: a punch picks it up)
+    if (Math.abs(d) > 30) return tap(Math.sign(d));
+    const toward: -1 | 1 = d >= 0 ? 1 : -1;
+    if (Math.abs(p.vx) > 20) return {};
+    if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
+    this.steady = true;
+    return { punch: true };
   }
 
   private freezePlan(): Pad | null {
