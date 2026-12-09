@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 5:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 7:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08: ENG-33R, the giant's first takes), `2026-12-07-afternoon.md` (to 4:00 PM: ENG-33Q, freeze 4, REL-33), `2026-12-07-midday.md`,
@@ -32,7 +32,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - THE WHY (1): the learner bots (mine and gaitLearn) were given the mark and shadow skills. A new-player bot knows NOTHING the screen
   does not show or say. directLevel33.test.ts:255 even asserted the dead end as design.
 
-## Lanes (5:13 PM): NONE. 0.10.7 FREEZE 6 IS GREEN AND WAITS FOR MATT'S "push".
+## Lanes (7:15 PM): NONE. MATT SAID "push" 7:14 PM. PR #83 OPEN (not a draft, mergeable clean), release-0.10.7 5cc4bd3e1 -> main.
+  Matt merges; nobody pushes to release-0.10.7 now. After the merge: the three runs, the APK on Releases, gates/gates time.
 - REL-33C ENDED 5:13 PM, archived ($10.04): freeze 6 = 4550e917d GREEN. CHECKED by the lead: CI 48166726158 success 29/29, head_sha
   4550e917d; release-0.10.7 at 5cc4bd3e1 changes only reference/qa-reports/ after it. REPORTED: 4,975 tests 0 fail (4,969 + 8 - 2,
   all ENG-33U's, by name); lock 3-3 only vs main; gaitBots 15/15, gaitBare 5/5, sayspage 3-3 all 30/30, drawcheck alone 48/48,
@@ -66,7 +67,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   limit). Giant job ~$6.61 of $9; HF balance ~$29.0. 12:04 PM the set sent to Matt as news.
 - ENG-33R ACCEPTED 12:49 AM ($41.46): the closing comes to him wherever he stops; bare bot 320/320 (CHECKED).
 ## Next, in order
-1. On Matt's "push": the PR from release-0.10.7 (NOT a draft) with PR-BODY.md; Matt merges; check the deploy and the APK.
+1. PR #83 (opened 7:15 PM on Matt's "push"): Matt merges; then the deploy, pages, the APK on Releases, the live title, EnK5 from main.
 3. Matt still to give: Skip tips hiding a level's own story lines. ASKED 2:42 PM: the painted giant reads as a sloth when first lit,
    so Dot's end line "it's a sloth" is no surprise: A keep (the lead's pick) / B hide it longer (engine) / C new end line.
 4. Then 3-4's pieces (34A c25492ded + 34B 8d8937ce + a true new-player bot each), ENG-33N, THUMB's follow-on.
