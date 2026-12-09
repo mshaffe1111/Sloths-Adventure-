@@ -26,6 +26,8 @@ c. A lantern stops it: the chase never enters a lantern's reach; standing in its
 d. The catch is the tangle: the tip touching him while it hunts = the tangle overlay, back at the LAST lantern, the hunter reset to
    its post asleep, Normal a heart / Easy none, ONE put-back on the help rung (Dot's help at the 3rd catch near one spot).
 e. The cues: the edge pulse on the hunter's side and the warm lantern glow on the lantern's side, both right, upright and sideways.
+f. A thrown pebble draws it (3-5's pebble beat): the puzzleKit pebble landing in its reach wakes it WARY to the landing spot and
+   it looks there, away from him; on Easy no farther than its hearing allows.
 Each a test on the real engine, RED on c5d66fd1a (the pieces are not there) and green on your head.
 
 THE BAR (each with its counts line and log path):
