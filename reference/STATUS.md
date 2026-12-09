@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (3:31 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (3:53 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -50,12 +50,21 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   PAST the reach on the stage bar (the check stands; pieces frozen); (2) plain flags where a cap/liana stretch needs one (levels.test
   2,300 px); (3) a drip inside phrase 2's reach only with a KEEP-THE-BEAT test that he is never under it, else past the reach;
   (4) upright framing from every ledge shown in stills.
+  CHECKPOINT (b) 3:46 PM: c0a8faf7, castBots 3-4 40/40 every tier both settings, 0 strands; quick tiers ~2:04-2:10 (min 124 s).
+  RULED 3:47 PM: too thin over 2:00: quick MEDIAN >= 2:20 (min >= 2:10) from the level's own beats (a second creep phrase, a longer
+  phrase 4), ONE chain over water kept.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
-  briefs-1209/eng-35h.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-96.
+  briefs-1209/eng-35h.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-91 (3-96 was taken).
+  CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
+  related; flown on the real engine). FOUND: Pokey runs 285 px/s, not 200. RULED: chase Normal 300 (a little faster), Easy 170
+  (slower than him); the tip's shadow must read clearly; the body needs a rim of light in the dark.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
-  high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-97.
-- THE LEAD: 3-5's painted art on HF (the sandbox create needs a person's OK; it was cut off three times by restarts and messages) (hf35: head x3 moods, tip, root body; border, lantern, curtain, leaf strip, tangle), due
-  ~4:45 PM. Then: 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it ~7:45-8:10 PM.
+  high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
+  CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
+  lantern edge glow, tangle). Meets 35H at: fear 'lantern', `catch?: 'tangle'`, CastPlay.tangled.
+- 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
+  eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
+  Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
 - ENDED: ENG-34Z ACCEPTED 3:31 PM, archived ($20.41; 12:59 to 3:30 PM, 2 h 31 min). 3-4'S PIECES FROZEN at t-eng-34
   c5d66fd1a (report-only after it, to c0d684ce8: 0 files outside its qa folder, CHECKED). CHECKED by the lead in its logs: full suite
   5102 / 5099 pass / 0 fail / 3 todo (exit 0, done 3:11 PM); lock 102/102 unchanged vs 857e84cf6; drawcheck ALONE PASS (1030 s, done
