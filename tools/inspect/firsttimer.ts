@@ -1104,6 +1104,8 @@ const RAIL_PEBBLE_FETCH = 600;
 const RAIL_THROW = 150;
 const RAIL_PEBBLE_GAP = 170;
 const RAIL_PEBBLE_AGAIN = 12;
+/** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
+const RAIL_COVER_IN = 40;
 export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
@@ -5725,6 +5727,23 @@ export class FirstTimerRun {
       if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return {};
       const by = (a: LurePost, b: LurePost) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x);
       const go = lights.filter((l) => (l.x - p.x) * fdir > 0).sort(by)[0] ?? [...lights].sort(by)[0];
+      // (a ground cover nearer than that lantern (a moss curtain, a fern: stillness.ts Cover, on his ground): into it, thumb off, and
+      //  hidden there until the head has gone (the lead's ruling, 12-09 5:52 PM: "In the moss! Hold still!"); still and covered, it loses
+      //  him (hunted.test.ts b))
+      const covers = ((this.e as unknown as { proto?: { bushes?: Array<{ x: number; w: number; y: number; hanging?: boolean; secret?: boolean }> } }).proto?.bushes ?? [])
+        .filter((c) => !c.secret && !c.hanging && Math.abs(c.y - p.y) < 14);
+      const mid = (c: { x: number; w: number }) => c.x + c.w / 2;
+      // (only one he reaches without passing under the head: on his side of it, away from it (the way on when it is over him), or the
+      //  one he is in)
+      const hx = near.find((m) => m.s.rail!.mood === 'hunting')!.s.x;
+      const away: -1 | 1 = Math.abs(p.x - hx) < 30 ? fdir : p.x > hx ? 1 : -1;
+      const cover = covers.filter((c) => Math.abs(mid(c) - p.x) <= c.w / 2 || (mid(c) - p.x) * away > 0)
+        .sort((a, b) => Math.abs(mid(a) - p.x) - Math.abs(mid(b) - p.x))[0];
+      if (cover && (!go || Math.abs(mid(cover) - p.x) < Math.abs(go.x - p.x))) {
+        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return {};
+        this.steady = true;
+        return mid(cover) > p.x ? { right: true } : { left: true };
+      }
       if (!go) return null;
       // (a run for the light is one steady hold: none of his walk's own pauses, rhythm)
       this.steady = true;
