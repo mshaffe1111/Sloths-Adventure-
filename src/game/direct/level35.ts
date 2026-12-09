@@ -58,8 +58,8 @@ export const X = {
   leaves5a: [12800, 13050] as const, c5: 12680,
   /** beat 6: the heart in hollow B */
   heart: 15300,
-  /** beat 7: the only gap on (water), under its head */
-  gap: [16950, 17100] as const,
+  /** beat 7: the only gap on (water), under its head: 90 px, a hop from a standing start (a stand-still jump carries about 120 px) */
+  gap: [16950, 17040] as const,
   /** beat 7: the pebble pile, on the safe side of the gap, in view of Dot's line */
   pile: 16760,
   /** beat 7: past the gap, a curtain on its far lip (a hiding place within a second of where it first sees him), then a crossing */
@@ -159,6 +159,8 @@ function layout(s: Setting): DirectLayout {
       rails: [RAILS.r4],
       // (the pile on the safe side of the gap, in view of Dot's line; the throw's tip is the kit's own, taught on 2-8)
       pebbles: [{ x: X.pile, floor: FLOOR }],
+      // (the gap is the puzzle's place, not its danger: a fall is a splash and back on the near lip, as a puzzle never costs a life)
+      softWater: [{ x0: X.gap[0], x1: X.gap[1], back: { x: X.gap[0] - 90, floor: FLOOR } }],
       ...curtains([X.c7]),
       leaves: [{ x0: X.leaves7[0], x1: X.leaves7[1], floor: FLOOR }],
       flags: [{ x: X.flags[3], floor: FLOOR }],
