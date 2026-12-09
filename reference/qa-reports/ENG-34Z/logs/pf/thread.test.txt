@@ -1,0 +1,138 @@
+TAP version 13
+# thread swing by weight: half-step 0.036 / step 0.072 / stamp 0.144 rad; dead still after a stamp in 0.90 s free, 0.50 s once the walker says it stopped
+# thread swing on a clock (normal): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on a clock (easy): walk frames moving 156/156, stop frames dead still 203/203, peak 0.072 rad, kicks at 0.13 0.9 1.7 2.53 0.93 1.73 s of the 5.800000000000001 s cycle
+# thread swing on footfalls (normal): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (normal): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread swing on footfalls (easy): walk frames moving 120/120, stop frames dead still 165/165
+# thread on a full beat (easy): step 0.072 rad, stamp 0.144 rad; dead still 0.37 s after the walker said it stopped
+# thread climb (normal, InputEngine): 260 px in 1.33 s, on the ledge true
+# thread climb (easy, InputEngine): 260 px in 1.33 s, on the ledge true
+# fuse (normal): 150 px/s; lit whole at 1.57 / 2.37 / 3.40 s (dist/speed 1.56 / 2.36 / 3.38); the climb takeable at 3.40 s, taken at 3.40 s
+# fuse (easy): 187.5 px/s; lit whole at 1.27 / 1.90 / 2.73 s (dist/speed 1.25 / 1.89 / 2.70); the climb takeable at 2.73 s, taken at 2.73 s
+# thread toy bot KID normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot KID easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot ADULT normal: shrine in 17.6 s, rescues 0, stuck 0
+# thread toy bot ADULT easy: shrine in 16.9 s, rescues 0, stuck 0
+# thread toy bot KID normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot KID easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT normal, slow fuse: waited 11.1 s (332 frames, 0 in the air), shrine, rescues 0, stuck 0
+# thread toy bot ADULT easy, slow fuse: waited 8.5 s (256 frames, 0 in the air), shrine, rescues 0, stuck 0
+# PLANT (fuseWait off) adult normal: 269 frames in the air while waiting, rescues 0, stuck 1
+# Subtest: the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+ok 1 - the swing: one kick rocks it over and back and it is at EXACTLY 0 within its settle time; it never swings past its cap
+  ---
+  duration_ms: 1.843373
+  type: 'test'
+  ...
+# Subtest: the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+ok 2 - the beat's weight and its stop: a stamp swings it harder than a step and a half-step less (capped); a walker that says it stopped stills it sooner
+  ---
+  duration_ms: 3.34993
+  type: 'test'
+  ...
+# Subtest: a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+ok 3 - a held thread hangs straight from the roof to his hands and only its tail swings; a free one bends more toward its tail
+  ---
+  duration_ms: 0.403046
+  type: 'test'
+  ...
+# Subtest: its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+ok 4 - its glowworms and knots: the same list every time, from under the tie to the tail, a glowworm every 17 px or so
+  ---
+  duration_ms: 0.995196
+  type: 'test'
+  ...
+# Subtest: the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+ok 5 - the handed beat: writer and readers share one live beat by its name; a reader acts once on each new step and never on a reset
+  ---
+  duration_ms: 0.467993
+  type: 'test'
+  ...
+# Subtest: the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+ok 6 - the fuse: the front runs at its speed (Easy never slower), touches a thread at its nearest point and has lit it at its farthest
+  ---
+  duration_ms: 0.32409
+  type: 'test'
+  ...
+# Subtest: the lay refuses a thread or a fuse that could never work, in words
+ok 7 - the lay refuses a thread or a fuse that could never work, in words
+  ---
+  duration_ms: 2.796991
+  type: 'test'
+  ...
+# Subtest: laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+ok 8 - laid: a `climb` thread IS a plain climbing vine with the thread as its look; a dark `needsLight` one is not there yet; the toy is the same stage on every build
+  ---
+  duration_ms: 11.136677
+  type: 'test'
+  ...
+# Subtest: the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+ok 9 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  ---
+  duration_ms: 2517.448473
+  type: 'test'
+  ...
+# Subtest: on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+ok 10 - on a stage CLOCK the threads swing as each step lands and are dead still in the stop, counted frame by frame, both settings
+  ---
+  duration_ms: 78.278799
+  type: 'test'
+  ...
+# Subtest: on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+ok 11 - on a creature's FOOTFALLS: a swing a step, dead still in stops of any length, a flash on its rumble, no swing on its reset
+  ---
+  duration_ms: 44.492842
+  type: 'test'
+  ...
+# Subtest: the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+ok 12 - the level check counts a dark fused climb as the way on it will be (the plant: the same climb, not marked, is no way on)
+  ---
+  duration_ms: 4.974356
+  type: 'test'
+  ...
+# Subtest: he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+ok 13 - he climbs the lit thread as a vine, through the InputEngine, Easy and Normal: from its foot to standing on the ledge at its top
+  ---
+  duration_ms: 9.428366
+  type: 'test'
+  ...
+# Subtest: the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+ok 14 - the fuse on the engine: set off as he passes, each thread lit in turn at dist / speed; the dark climb is NOT takeable until it is lit whole; Easy sooner
+  ---
+  duration_ms: 19.753915
+  type: 'test'
+  ...
+# Subtest: a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+ok 15 - a fuse's other starts: from the stage's start; for a sloth who STOPS near it (not one who walks by); on another piece's cue
+  ---
+  duration_ms: 10.364715
+  type: 'test'
+  ...
+# Subtest: in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+ok 16 - in the dark a lit thread opens its own light, a fused one as the front passes, and a stage started twice has each light once
+  ---
+  duration_ms: 13.870558
+  type: 'test'
+  ...
+# Subtest: the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+ok 17 - the bots finish the toy on both settings: the lit thread climbed as a vine, the dark one taken once its fuse has lit it; no rescue
+  ---
+  duration_ms: 285.811007
+  type: 'test'
+  ...
+# Subtest: the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+ok 18 - the bots WAIT behind a fuse front that has not reached them: standing, no jumping at the wall, no rescue, no stuck spot (and the plant)
+  ---
+  duration_ms: 318.574695
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4432.688097

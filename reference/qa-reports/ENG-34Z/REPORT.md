@@ -30,7 +30,27 @@ lead ruled one definition (1:12 PM), 34P put it in (789d9380a, ledgeSteady.test)
 along the path x 1979 > 2211 > 3074 and home; the door's call gone at the touch: `exitItemRef.touched` true; the card).
 
 ## THE BAR
-PENDING_BAR
+| item | counts line (CHECKED, copied from the log; head c5d66fd1a unless named) | log |
+|---|---|---|
+| 1 tsc | `EXIT 0` (also after each merge: 642232645, 0ebaa2f92, and the grotto) | tsc.txt, tsc-m3.txt |
+| 1 the full unit suite (CLAUDE.md's list, 777 files) | SUITE_LINE | suite-final.txt |
+| 1 its expected count | EXPECTED_LINE | (below) |
+| 1 the known reds | tools/validate/validate.test.ts, alone: head `# tests 43 # pass 38 # fail 5` EXIT 1; base 857e84cf6 the same five names, `# tests 43 # pass 38 # fail 5`; on src/game/ciTests.known.json (INHERITED; not in CLAUDE.md's list) | validate-final.txt, validate-base.txt |
+| 2 the hum files, each alone | hum 11/11 with `KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat`; thread 18/18, phrase 10/10, humReplay 9/9, humJoin 3/3, phraseCheck 12/12, dotLight 5/5, dotLightRung 5/5, dotLightClock 2/2, humArt 9/9, ledgeSteady 1/1; every one `fail 0` EXIT 0 | perfile.txt, pf/ |
+| 2 the help files, each alone | helpLadder 12/12, helpLadder11 5/5, helpLadderCadence 6/6, helpLadderGuide 6/6, helpLadderPieces 3/3, helpLadderSweep 4/4, helpLineWait 3/3, helpRung 9/9, helpRungFlight 22/22, stuckHelper 3/3, dotGuide 24/24, dotGuideDown 29/29, dotGuidePlace 14/14, dotLines 11/11, lessons 15/15; every one `fail 0` EXIT 0 | perfile.txt |
+| 2 the catalog and inventory tests, each alone | catalogMerge 1/1, invDress 6/6, inventory 10/10, `fail 0` EXIT 0 | perfile.txt |
+| 2/3 plainBots (tools/inspect; the careful player is the never-stuck guard's way, StillWatch, bound 8 s: on a listening ledge he stands still until the score has woken every thread) | `# tests 5 # pass 5 # fail 0` EXIT 0: new, careful, and both with the child's thumb, both toys, both settings, seeds 1-16: every run `exit 16, rescues 0, lives 0, still spans 0`; PLANTED guard names its span. The hum toy's runs are line for line base 857e84cf6's; the bar toy's put-back counts moved (the rung's card is a new line the plain bots stop to read): all still exit, 0 lives. Listed, not failed: careful child, hum Easy seed 3, a run of 4 onto 'creep' (base: the same) | plainbots-final.txt, plainbots-base.txt |
+| 3 the bot tiers on the hum toy | hum.test KEEP THE BEAT above (every first-timer bot, HUM_SKILL, seeds 1-16, both settings): 160/160 unrescued, both phrases clean; phraseCheck 12/12 (the builder's check, both settings, its plants refused by name) | perfile.txt |
+| 4 the lock vs 857e84cf6, 16 layouts x both settings | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, the same 41 stages as 34Y's run) | lock-base.txt, lock-head.txt |
+| 5 drawcheck ALONE | DRAW_LINE | drawcheck.txt |
+| 5 clipcheck | `PASS (83 known) (1103 s ...)` EXIT 0, 1:40-1:58 PM: the same 83 known as 34Y's and 34L's runs. Its saves play no hum stage; the hum toy's screens are the stills | clipcheck.txt |
+| 5 timecheck (full history fetched; the clone was shallow) | TIME_LINE | time.txt |
+| 5 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` EXIT 0 | gen.txt |
+| 5 artcheck / knowncheck | `PASS` EXIT 0 / `src/game/artUse.allow.json: 210 entries` `PASS` EXIT 0 | artcheck.txt, knowncheck.txt |
+| 6 sayspage 3-3, `all` (every laid line, each in turn, then the closing), both settings, default and Skip tips | `PASS: every story line the stage lays, and every must, came up on the card` EXIT 0: in all four runs "he walked to the end" and `THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts`, each ON THE CARD (the must 0.1 s after; Dot's three 0.1-19.3 s; Pokey's 6.8 s and the like). (A first run without `all`, the closing's two lines only, was stopped after 2 of 4 runs, both PASS: replaced by this one) | sayspage-3-3-all.txt |
+| 6 sayspage 3-1 | nothing to check and it cannot run: 3-1 lays no story line and no must (the engine's proto.hints: 3, story or must 0) and has no closing (the tool bails, as on base for 34L) | (engine read, this report) |
+| 6 34L's lines trace on the hum toy (the real page, every line handed to Dot vs every bubble, each animation frame) | upright and sideways: `said and never on the card: none`; "Slide your thumb to creep along." (Dot, the rung) 560/561 frames, the bubble wholly on screen every frame, Dot on screen with it every frame; "So dark. Follow the fireflies." (Dot) 239 frames, the same | shoot-final.txt |
+| 7 look at it | the stills below, all looked at by me; `no page errors` EXIT 0, both orientations | shoot-final.txt |
 
 ## The grotto (the lead's sharper pass), CHECKED
 grotto-shaft-hd.webp (ad53cf0c7, sha256 38d54c68...a3e0, 2142x3840, 505 KB) replaces src/assets/w3-34/grotto-shaft.webp, same name.
@@ -40,7 +60,26 @@ a picture px); `backdrop.ts` draws that. GROTTO_PLACE's pool row 0.86 and open m
 that one row of cast.json (pokey_scale 33.67, the same). tsc EXIT 0; humArt + stageSheets 17/17; artcheck PASS. PENDING_GROTTO
 
 ## Stills (pics/; the real page, 2x; probes/joinshoot34z.mjs, 34L's probe + three let-gos and a soft climb; grotto/ by 34P's grottoshoot.mjs)
-PENDING_STILLS
+The hum toy played to the door: listen, three let-gos off the root (the rung), the creep on ONE (true, gold), the climb half a beat late
+(soft, pale), the door. Upright 400x880 and sideways 880x400 (the a-to-e names are 34L's):
+- `a-listen-sideways` (**sideways only, the lead's ruling 1:23 PM**: upright the creep's lit threads are out of frame from the ledge):
+  Dot in the ledge's ring of light beside him, the creep's painted lit threads in view ahead. `a-listen-upright` shows the ring alone.
+- `b-one-*`: her wings' flash on ONE (opacity 1, scale 1.35); `b2-beat-*` an off-beat's (0.5, 1).
+- `r-rung-*`: after the 3rd let-go, "Slide your thumb to creep along." on her card, the bubble and Dot IN VIEW (upright bubble
+  [16,292,293,383], Dot [76,621]; sideways bubble [16,112,267,197], Dot [294,189]), her place the creep ring (x 1537, his middle 1607). It
+  came 13.7 s (upright) / 13.5 s (sideways) after the 3rd put-back: it waited behind Pokey's aside (ruling B), see "Found, not mine".
+- `c-mid-*`: mid-creep, the painted lit threads, the true note's bead, Dot at the thread behind him.
+- `d0-leave-*`, `d-flight-*`, `d2-back-*`: her flight out along the path (fx 1979 > 2211 > 3074) and home; `d-flight-creep-*` the same
+  moment with the view over the creep: six GOLD threads with their true beads. `d2-back-sideways`: the soft climb's thread pale with its
+  ring at the left; Dot flying home to him; no "Touch the door!" over him (`exitItemRef.touched` true).
+- `e-card-*`: the tally `6/6` gold and `0/4` pale; readable, nothing cut, both orientations.
+- `grotto/` (34P's grottoshoot.mjs on this head): `g1`-`g4` he walks off the ledge and falls in front of the sharper grotto to the pool,
+  both orientations; `crop-1to1-before-after.jpg`: the same crop at 1:1, 34P's picture left, the sharper pass right: the soft edges gone.
+  `t1`-`t3`: the painted thread mid-swing and a fuse's front (34P's, re-shot here).
+**Polish check, named plainly:** (1) upright, her exit flight is off screen almost all the way (Dot x -599, -1202, -171 css px at the three
+flight stills): the path is ~1,700 px behind and the camera stays on him (34L named it; ruling (a)); sideways she is seen coming home.
+(2) The pale (soft) thread reads faint under the dark veil; its ring carries it (34P named it). (3) The rung's line waits ~13.5 s behind
+Pokey's aside on the toy only (see below). (4) The stills are PNG at 2x (46 MB with the logs); the next report should use JPEG.
 
 ## Found, not mine
 - Pokey's wayside aside "Seems to me we've been here." (3-9's 'half' line, wayside.ts:123, by position) shows on the hum toy because the

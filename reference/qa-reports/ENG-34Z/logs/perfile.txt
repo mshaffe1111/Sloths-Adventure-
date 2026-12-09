@@ -1,0 +1,33 @@
+head c5d66fd1a start 1:37:27 PM, each file alone
+src/game/hum.test.ts: # tests 11 # pass 11 # fail 0 # todo 0 EXIT 0
+# KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat; 160 creep tries told in 160 runs (a missed catch is a try)
+# Subtest: KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)
+src/game/thread.test.ts: # tests 18 # pass 18 # fail 0 # todo 0 EXIT 0
+src/game/phrase.test.ts: # tests 10 # pass 10 # fail 0 # todo 0 EXIT 0
+src/game/humReplay.test.ts: # tests 9 # pass 9 # fail 0 # todo 0 EXIT 0
+src/game/humJoin.test.ts: # tests 3 # pass 3 # fail 0 # todo 0 EXIT 0
+src/game/phraseCheck.test.ts: # tests 12 # pass 12 # fail 0 # todo 0 EXIT 0
+src/game/dotLight.test.ts: # tests 5 # pass 5 # fail 0 # todo 0 EXIT 0
+src/game/dotLightRung.test.ts: # tests 5 # pass 5 # fail 0 # todo 0 EXIT 0
+src/game/dotLightClock.test.ts: # tests 2 # pass 2 # fail 0 # todo 0 EXIT 0
+src/game/helpLadder.test.ts: # tests 12 # pass 12 # fail 0 # todo 0 EXIT 0
+src/game/helpLadder11.test.ts: # tests 5 # pass 5 # fail 0 # todo 0 EXIT 0
+src/game/helpLadderCadence.test.ts: # tests 6 # pass 6 # fail 0 # todo 0 EXIT 0
+src/game/helpLadderGuide.test.ts: # tests 6 # pass 6 # fail 0 # todo 0 EXIT 0
+src/game/helpLadderPieces.test.ts: # tests 3 # pass 3 # fail 0 # todo 0 EXIT 0
+src/game/helpLadderSweep.test.ts: # tests 4 # pass 4 # fail 0 # todo 0 EXIT 0
+src/game/helpLineWait.test.ts: # tests 3 # pass 3 # fail 0 # todo 0 EXIT 0
+src/game/helpRung.test.ts: # tests 9 # pass 9 # fail 0 # todo 0 EXIT 0
+src/game/helpRungFlight.test.ts: # tests 22 # pass 22 # fail 0 # todo 0 EXIT 0
+src/game/stuckHelper.test.ts: # tests 3 # pass 3 # fail 0 # todo 0 EXIT 0
+src/game/dotGuide.test.ts: # tests 24 # pass 24 # fail 0 # todo 0 EXIT 0
+src/game/dotGuideDown.test.ts: # tests 29 # pass 29 # fail 0 # todo 0 EXIT 0
+src/game/dotGuidePlace.test.ts: # tests 14 # pass 14 # fail 0 # todo 0 EXIT 0
+src/game/dotLines.test.ts: # tests 11 # pass 11 # fail 0 # todo 0 EXIT 0
+src/game/lessons.test.ts: # tests 15 # pass 15 # fail 0 # todo 0 EXIT 0
+src/game/art/catalogMerge.test.ts: # tests 1 # pass 1 # fail 0 # todo 0 EXIT 0
+src/game/art/invDress.test.ts: # tests 6 # pass 6 # fail 0 # todo 0 EXIT 0
+src/game/art/inventory.test.ts: # tests 10 # pass 10 # fail 0 # todo 0 EXIT 0
+src/game/humArt.test.ts: # tests 9 # pass 9 # fail 0 # todo 0 EXIT 0
+src/game/ledgeSteady.test.ts: # tests 1 # pass 1 # fail 0 # todo 0 EXIT 0
+done 1:39:42 PM
