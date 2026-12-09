@@ -1,10 +1,10 @@
 /**
- * ENG-34E's still of a piece finding on the hum toy (src/game/threadFixtureStage.ts, `window.__play('3-93')`), on the real page at phone
- * size, upright 400x880 and sideways 880x400, EASY, on a fake clock stepped a frame at a time, played with the keys:
- *   1 walkoff  the child's late press (castBots' FT_CHILD_EASY presses a quarter of its lip jumps late, after walking off): he walks off
- *              the creep ledge's lip holding right with no press, and is over the creep's water short of the root
- *   2 back     the splash has set him back on the creep ledge (the water's own spot, on the ledge: a put-back onto a phrase's ledge)
+ * ENG-34E's still of the hum toy's creep as the lead ruled it (src/game/threadFixtureStage.ts, `window.__play('3-93')`; phraseCheck.ts rules
+ * 0 and 0b), on the real page at phone size, upright 400x880 and sideways 880x400, Normal, on a fake clock stepped a frame at a time:
+ *   hang-note1  Pokey hanging on the root at the first creep thread, touching it, the floor's end (a standing reach short of the thread,
+ *               phraseCheck STAND_SHORT) behind him and the water under him
  *   node tools/engine/creepshoot.mjs <out dir> [port]
+ * (At 186332b40 this file shot the child's walk-off at the old toy's lip, x 1700; those stills are in that commit.)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -38,7 +38,7 @@ try {
   for (const orient of [{ id: 'upright', viewport: { width: 400, height: 880 } }, { id: 'sideways', viewport: { width: 880, height: 400 } }]) {
     const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
-    await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } });
+    await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'normal'); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`${orient.id}: ${e.message.slice(0, 200)}`));
     const T0 = Date.UTC(2026, 9, 30, 12);
@@ -58,7 +58,7 @@ try {
     const until = async (fn, n = 600, arg) => { for (let i = 0; i < n; i++) { if (await read(fn, arg)) return true; await frame(); } return false; };
     const info = await read(() => { const e = window.__engine(); return e ? { stage: e.currentStage.config.id, easy: e.pieceHost.easy } : null; });
     console.log(orient.id, JSON.stringify(info));
-    if (!info || info.stage !== '3-93' || !info.easy) throw new Error('no hum toy on Easy');
+    if (!info || info.stage !== '3-93' || info.easy) throw new Error('no hum toy on Normal');
     const dismissDot = async (ms = 1000 / 30) => {
       for (let i = 0; i < 6; i++) {
         const box = page.getByText("Tap here when you've read it", { exact: false });
@@ -71,21 +71,21 @@ try {
     const shot = async (name) => {
       const file = path.join(outDir, `${name}-${orient.id}.png`);
       await page.screenshot({ path: file });
-      console.log('shot', path.basename(file), JSON.stringify(await read(() => { const e = window.__engine(); const p = e.player; return { t: +e.gameTime.toFixed(2), x: Math.round(p.x), y: Math.round(p.y), grounded: p.grounded, hanging: p.hanging, creep: e.pieceHost.bar.phrase('creep') }; })));
+      console.log('shot', path.basename(file), JSON.stringify(await read(() => { const e = window.__engine(); const p = e.player; const tp = e.pieces.find((q) => q.kind === 'thread'); const floorEnd = Math.max(...e.currentStage.platforms.filter((q) => q.y === 770 && q.x < 1500).map((q) => q.x + q.width)); return { t: +e.gameTime.toFixed(2), x: Math.round(p.x), y: Math.round(p.y), hanging: p.hanging, floorEnd, last: tp.played.slice(-1).map((n) => `${n.how} ${n.verdict}`)[0] }; })));
     };
     await step(1500);
     await dismissDot(400);
-    // (on the creep ledge, under its calm long enough for the score to have played, then he walks right off its lip with no press)
-    await read(() => { const e = window.__engine(); Object.assign(e.player, { x: 1560, y: 770, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false }); e.lives = 9; });
-    await step(9000);
+    // (hung on the root just short of the first creep thread, then a held creep until his middle has crossed it: the touch played)
+    const n1 = await read(() => Math.min(...window.__engine().pieces.find((p) => p.kind === 'thread').runs.filter((r) => r.hum && r.th.note?.phrase === 'creep').map((r) => r.th.x)));
+    await read((x) => { const e = window.__engine(); const r = e.ropes.find((q) => q.look === 'root'); const p = e.player; Object.assign(p, { x, y: r.y + 86, vx: 0, vy: 0, grounded: false, hanging: true, climbing: false }); e.ropeId = r.id; e.lives = 9; }, n1 - 40);
+    await frame();
+    await step(600);
     await dismissDot();
     await page.keyboard.down('ArrowRight');
-    await until(() => { const p = window.__engine().player; return p.x > 1700 && p.y > 790; }, 300);
-    await shot('1-walkoff');
-    await until(() => { const p = window.__engine().player; return p.grounded && p.x < 1700; }, 300);
+    await until((x) => window.__engine().player.x >= x + 4, 200, n1);
     await page.keyboard.up('ArrowRight');
-    await step(300);
-    await shot('2-back');
+    await frame();
+    await shot('hang-note1');
     await ctx.close();
   }
 } finally {
