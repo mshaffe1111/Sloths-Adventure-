@@ -30,6 +30,7 @@ import { GameEngine } from '../../src/game/engine.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { podAt } from '../../src/game/podfall.ts';
 import { TIMED, vinePeriod } from '../../src/game/physics.ts';
+import { drawQ, flickHold, gauss, type FirstTimer } from './firsttimer.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import type { Platform } from '../../src/game/types.ts';
 
@@ -83,8 +84,10 @@ export interface PlainRun {
 type Eng = Record<string, any>;
 
 /** a bot plays the stage `id` (the caller has it listed) to its exit, the cap (s of game time) or a game over */
-/** `standAt`: the guard's PLANT: past this x he stands for good (a player and a piece waiting on each other, made sure) */
-export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'normal' | 'easy', seed: number, cap = 240, standAt = Infinity): PlainRun {
+/** `standAt`: the guard's PLANT: past this x he stands for good (a player and a piece waiting on each other, made sure). `thumb`: a tier's
+ *  thumb (castBots CAST_BOTS: the CHILD, FT_CHILD / FT_CHILD_EASY) on these same rules: its lip aim and late presses, its holds (from its
+ *  read quantile up at a gap or a face), its thumb's latency on every other press and its steering slips; unset, the full held press */
+export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'normal' | 'easy', seed: number, cap = 240, standAt = Infinity, thumb?: FirstTimer): PlainRun {
   try { localStorage.clear(); } catch { /* none */ }
   setDifficulty(setting);
   const mr = Math.random;
@@ -111,6 +114,12 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
     const ledges = sim.stage.ledges ?? [];
     let said = sim.said.length, readUntil = -1, lastX = sim.p.x, stallT = 0, lastWhy = '', pressNext = false, holdJump = 0;
     let lastPx = NaN, letGo = -1, knocks = 0, knocked = 0;
+    // (the tier's thumb: its own stream; the lip it means to jump at this approach (px before the edge, or 'late': after walking off),
+    //  a press waiting out the thumb's latency, a slip of the steer)
+    const tr = rng(seed * 104729 + 11);
+    let aim: number | 'late' | null = null, lateAt = -1, pending: { at: number; hold: number; why: string } | null = null, slipTo = -1;
+    const holdOf = (read: boolean) => (thumb ? flickHold(tr, thumb, read ? (thumb.readHold ?? 0) : 0) : PLAIN.holdMs / 1000);
+    const drawAim = (): number | 'late' => (!thumb?.aimQ ? PLAIN.lip : tr() < (thumb.lateShare ?? 0) ? 'late' : drawQ(tr, thumb.aimQ, 0));
     const puts: PlainRun['puts'] = [];
     // (the guard)
     const spans: StillSpan[] = [];
@@ -130,7 +139,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       return `${how}; ${lastWhy}`;
     };
     /** what he does now and why */
-    const decide = (): { pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean }; why: string } => {
+    const decide = (): { pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean }; why: string; hold?: number; lag?: boolean } => {
       const p = sim.p, t = sim.t;
       // (a sign or Dot's card)
       if (sim.said.length > said) { said = sim.said.length; readUntil = t + PLAIN.read; }
@@ -152,10 +161,17 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
         // (his thumb's own moment, a new one each catch: he does not read the swing)
         const v = sim.stage.vines.find((q) => q.id === p.swingVineId);
         if (letGo < 0) letGo = t + PLAIN.liana.min + roll() * (v ? vinePeriod(v as never) : TIMED.period);
-        if (t >= letGo) { letGo = -1; return { pad: { right: true, press: true }, why: 'on the liana a while: lets go' }; }
+        if (t >= letGo) { letGo = -1; return { pad: { right: true, press: true }, why: 'on the liana a while: lets go', hold: holdOf(false), lag: true }; }
         return { pad: { right: true }, why: 'on the liana, holds right' };
       }
-      if (!p.grounded) return { pad: { right: true, jump: holdJump > 0 }, why: 'in the air, holds right' };
+      if (!p.grounded) {
+        // (a late press: he walked off the lip and presses after his lateQ, coyote or not)
+        if (aim === 'late' && lateAt < 0 && holdJump <= 0) lateAt = t + drawQ(tr, thumb!.lateQ!, 0);
+        if (aim === 'late' && lateAt >= 0 && t >= lateAt) { aim = null; lateAt = -1; return { pad: { right: true, press: true }, why: 'walked off the lip: jumps late', hold: holdOf(true) }; }
+        if (holdJump <= 0 && aim !== 'late') aim = null;
+        return { pad: { right: true, jump: holdJump > 0 }, why: 'in the air, holds right' };
+      }
+      if (aim === 'late' && lateAt >= 0) { aim = null; lateAt = -1; }
       // (careful: the pieces as they show)
       if (kind === 'careful') {
         for (const d of pods) {
@@ -177,12 +193,13 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       }
       // (blocked: a lip ahead, or stopped)
       const under = sim.platforms.find((q: Platform) => p.x >= q.x - 2 && p.x <= q.x + q.width + 2 && Math.abs(q.y - p.y) <= 4);
-      if (under && under.x + under.width - p.x <= PLAIN.lip && under.x + under.width > p.x - 4) {
-        const next = sim.platforms.find((q: Platform) => q !== under && q.x <= under.x + under.width + 2 && q.x + q.width > under.x + under.width + 2 && q.y <= p.y + 4 && q.y >= p.y - 4);
-        if (!next) return { pad: { right: true, press: true }, why: 'a lip: jumps' };
+      const lipNext = under ? sim.platforms.find((q: Platform) => q !== under && q.x <= under.x + under.width + 2 && q.x + q.width > under.x + under.width + 2 && q.y <= p.y + 4 && q.y >= p.y - 4) : undefined;
+      if (under && !lipNext && under.x + under.width > p.x - 4) {
+        aim ??= drawAim();
+        if (aim !== 'late' && under.x + under.width - p.x <= aim) { aim = null; return { pad: { right: true, press: true }, why: 'a lip: jumps', hold: holdOf(true) }; }
       }
       if (Math.abs(p.x - lastX) >= PLAIN.stall.px) { lastX = p.x; stallT = t; }
-      if (t - stallT > PLAIN.stall.s) { lastX = p.x; stallT = t; return { pad: { right: true, press: true }, why: 'blocked: jumps' }; }
+      if (t - stallT > PLAIN.stall.s) { lastX = p.x; stallT = t; return { pad: { right: true, press: true }, why: 'blocked: jumps', hold: holdOf(true), lag: true }; }
       return { pad: { right: true }, why: 'holds right' };
     };
     let end: PlainRun['end'] = 'time';
@@ -190,10 +207,17 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
     let next = 0;
     while (sim.t < cap) {
       if (sim.t >= next - 1e-9) {
-        const d = decide();
+        let d = decide();
+        // (the tier's thumb: a press it decides now lands after its latency (a lip's aim has the latency in it already); meanwhile he
+        //  steers as he was)
+        if (thumb && d.pad.press && d.lag) {
+          pending ??= { at: sim.t + Math.max(0, gauss(tr, thumb.thumb)), hold: d.hold ?? holdOf(false), why: d.why };
+          d = { ...d, pad: { ...d.pad, press: false } };
+        }
+        if (pending && sim.t >= pending.at - 1e-9) { d = { pad: { right: true, press: true }, why: `${pending.why} (after his thumb)`, hold: pending.hold }; pending = null; }
         if (d.why !== lastWhy) { log.push(`t ${sim.t.toFixed(2)} x ${Math.round(sim.p.x)} y ${Math.round(sim.p.y)} ${d.why}`); lastWhy = d.why; }
         pad = d.pad;
-        if (pad.press) holdJump = PLAIN.holdMs / 1000;
+        if (pad.press) holdJump = d.hold ?? PLAIN.holdMs / 1000;
         // (the page's player reads the game every 1-3 frames)
         next = sim.t + DT * (1 + Math.floor(roll() * 3));
       } else if (pad.press) pad = { ...pad, press: false, jump: holdJump > 0 };
@@ -206,7 +230,9 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
         puts.push({ t: +sim.t.toFixed(2), from: Math.round(lastPx), to: Math.round(sim.p.x), ledge: on ? on.id : null });
       }
       lastPx = sim.p.x;
-      sim.frame(pad);
+      // (the tier's steering slips: now and then the thumb slides into the dead zone for a few frames)
+      if (thumb && slipTo < sim.t && tr() < thumb.slip * DT) slipTo = sim.t + DT * Math.round(thumb.slipFrames[0] + tr() * (thumb.slipFrames[1] - thumb.slipFrames[0]));
+      sim.frame(slipTo >= sim.t && !pad.press ? { ...pad, right: false } : pad);
       holdJump = Math.max(0, holdJump - DT);
       if (pressNext) pressNext = false;
       // (the guard)
