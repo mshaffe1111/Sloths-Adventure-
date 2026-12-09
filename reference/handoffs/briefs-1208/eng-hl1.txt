@@ -1,0 +1,39 @@
+ENG-HL1: DOT STEPS IN AFTER 3 PUT-BACKS AT ONE PIECE, ON EVERY STAGE (the help ladder's first rung past 1-1). Opus 5.5 high, role
+engine. Base: main bdd0b772009e0b44baf76cb3c403ce778bae4fbb (0.10.7, live; 0.10.8 may merge while you work: take main when the lead
+says). Branch t-eng-help from that hash (check it is free first), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the
+same step. Clock: start now. CHECKPOINT 1 (the plan: what a piece is off 1-1, where the count lives, which line each piece kind gets,
+the list of piece kinds with no line, RED tests on the base) 45 minutes from your start; push 2 h 30 min from your start; hard stop
+3 h 30 min. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/specs/help.md sections 1, 4 and 5 only. On your base: src/game/helpLadder.ts (1-1's ladder), src/game/stuckHelper.ts (the
+older struggle helper), src/game/lessons.ts LESSON_DOT, src/game/dotLinesData.ts.
+
+WHY (the lead's findings, 12-08): a child who presses late splashes about 1 Easy try in 4 at any lip over water, and runs come by
+chance: a child bot was set back 22 times in a row at one liana over water (3-4's bar toy) and 4 times running at 3-4's root
+creep. On 1-1 the ladder steps in at 3; everywhere else nothing does. The fix is the game's, not the level's.
+
+THE JOB (rung 1 only; rungs 5, 8 and 12 stay 1-1's):
+1. On every stage but 1-1 (1-1 keeps its ladder exactly as it is), count put-backs per piece the way helpLadder.ts does: the piece he
+   was trying to reach when he was set back (a fall, a splash, a soft fall, a respawn after a lost life). Reset by standing past it or
+   the stage ending; NOT by a put-back, a pause or time. Say how you key a piece off 1-1 (a liana, a root, a gap, a pad row...).
+2. At 3 put-backs at one piece, on both settings, Dot says ONCE the line the game already teaches for that piece's move, in the player's
+   control shape (touch / pad / keys), from LESSON_DOT and dotLinesData.ts: e.g. a liana's let-go ("Flick up as you swing forward to
+   leap." / "Press Jump as you swing forward."), a root's creep, a double gap's second jump. NO NEW WORDS: a piece kind with no taught
+   line gets nothing, and you LIST it for the lead (the lead asks Matt for words). Once per piece per run.
+3. It sits with the help there is: Dot's older struggle helper (stuckHelper.ts) and Quiet / Skip tips. Say how they meet; Dot never says
+   two help lines at once, and Quiet says nothing. A line goes on her card the way 1-1's ladder lines do.
+4. The recorder (help.md section 5): each line given, with the piece key and the put-back count.
+
+THE BAR (each with its counts line and log path; RED on the base where new):
+1. Tests: 3 put-backs at a liana over water (a real stage's liana, or the bar toy's at t-eng-34's head if you need 3-4's), at a root
+   and at a gap give the right line once, at the 3rd, both settings, each control shape; a 4th says nothing; standing past resets; 1-1
+   is byte-for-byte as before (its ladder tests whole); a piece kind with no line says nothing.
+2. helpLadder, stuckHelper, every DotGuide / dotLines / lessons test and every test file that imports what you change; tsc;
+   generalitycheck; sayspage on two stages with lianas (one World 1, one World 3) and on 1-1, both settings: every story line still comes.
+3. The lock against bdd0b7720: 102/102 unchanged (help changes no layout).
+4. LOOK AT IT: on the real page, a still of Dot's line at a liana after 3 splashes, upright and sideways.
+Not in this job: rungs 5/8/12 off 1-1, the ghost, grown steps, any new line (list them), art, stage data, 3-4's pieces.
+REPORT: reference/qa-reports/ENG-HL1/REPORT.md on t-eng-help, one page, the exact next step at the top, every counts line, the list of
+piece kinds with no line, stills, hours, cost.
