@@ -1,0 +1,272 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "head-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the head end of an ancient giant thorn vine that lives on a cave roof: a huge gnarled knot of dark brown and grey-green woody roots and old bark, covered in curved thorns, mossy patches, shaped like a heavy rounded head hanging down from a thick root at the top, with two empty dark round eye hollows side by side on its front, no eyes in them, old and sleepy, mysterious, a children's storybook creature, the root it hangs from runs off the top edge, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "head-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the head end of an ancient giant thorn vine that lives on a cave roof: a huge gnarled knot of dark brown and grey-green woody roots and old bark, covered in curved thorns, mossy patches, shaped like a heavy rounded head hanging down from a thick root at the top, with two empty dark round eye hollows side by side on its front, no eyes in them, old and sleepy, mysterious, a children's storybook creature, the root it hangs from runs off the top edge, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "head-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the head end of an ancient giant thorn vine that lives on a cave roof: a huge gnarled knot of dark brown and grey-green woody roots and old bark, covered in curved thorns, mossy patches, shaped like a heavy rounded head hanging down from a thick root at the top, with two empty dark round eye hollows side by side on its front, no eyes in them, old and sleepy, mysterious, a children's storybook creature, the root it hangs from runs off the top edge, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "head-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the head end of an ancient giant thorn vine that lives on a cave roof: a huge gnarled knot of dark brown and grey-green woody roots and old bark, covered in curved thorns, mossy patches, shaped like a heavy rounded head hanging down from a thick root at the top, with two empty dark round eye hollows side by side on its front, no eyes in them, old and sleepy, mysterious, a children's storybook creature, the root it hangs from runs off the top edge, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "eye-open-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single round glowing eye of an old woody vine creature, warm amber and gold glowing iris with a dark slit pupil, set in a ring of gnarled bark lids, alone, centred, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, cropped, cut off"
+  },
+  {
+   "name": "eye-open-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single round glowing eye of an old woody vine creature, warm amber and gold glowing iris with a dark slit pupil, set in a ring of gnarled bark lids, alone, centred, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, cropped, cut off"
+  },
+  {
+   "name": "eye-open-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single round glowing eye of an old woody vine creature, warm amber and gold glowing iris with a dark slit pupil, set in a ring of gnarled bark lids, alone, centred, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, cropped, cut off"
+  },
+  {
+   "name": "eye-shut-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single closed sleeping eye of an old woody vine creature, a heavy curved bark eyelid shut tight, a thin dark line where it closes, a few tiny thorns along the lid, alone, centred, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "eye-shut-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single closed sleeping eye of an old woody vine creature, a heavy curved bark eyelid shut tight, a thin dark line where it closes, a few tiny thorns along the lid, alone, centred, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "eye-shut-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a single closed sleeping eye of an old woody vine creature, a heavy curved bark eyelid shut tight, a thin dark line where it closes, a few tiny thorns along the lid, alone, centred, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tip-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the thin feeling tip of a thorny vine tendril reaching straight down, a slender woody tendril with small thorns that curls slightly at its very end, dark brown and grey-green, reaching from the top edge down to the middle of the picture, alone, vertical, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 1328,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tip-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the thin feeling tip of a thorny vine tendril reaching straight down, a slender woody tendril with small thorns that curls slightly at its very end, dark brown and grey-green, reaching from the top edge down to the middle of the picture, alone, vertical, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 1328,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tip-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the thin feeling tip of a thorny vine tendril reaching straight down, a slender woody tendril with small thorns that curls slightly at its very end, dark brown and grey-green, reaching from the top edge down to the middle of the picture, alone, vertical, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 1328,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "body-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick horizontal gnarled cave-roof root of an old thorn vine, running straight across the whole picture from the left edge to the right edge, dark brown and grey-green bark, curved thorns along it, small moss patches, the same thickness all the way along, a seamless horizontal strip, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1664,
+   "h": 640,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "body-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick horizontal gnarled cave-roof root of an old thorn vine, running straight across the whole picture from the left edge to the right edge, dark brown and grey-green bark, curved thorns along it, small moss patches, the same thickness all the way along, a seamless horizontal strip, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1664,
+   "h": 640,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "body-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick horizontal gnarled cave-roof root of an old thorn vine, running straight across the whole picture from the left edge to the right edge, dark brown and grey-green bark, curved thorns along it, small moss patches, the same thickness all the way along, a seamless horizontal strip, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1664,
+   "h": 640,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "border-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a low line of grey dead thorn brambles lying across the ground, dry brittle grey thorny stems and twigs tangled together in a long low horizontal band from the left edge to the right edge, lifeless, faded, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1664,
+   "h": 640,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "border-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a low line of grey dead thorn brambles lying across the ground, dry brittle grey thorny stems and twigs tangled together in a long low horizontal band from the left edge to the right edge, lifeless, faded, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1664,
+   "h": 640,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "lantern-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a round hollow lantern stone, a smooth mossy cave stone with a round hole in its middle full of tiny glowing glowworms, warm gold and soft teal light inside it, sitting on its own, cosy and safe, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "lantern-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a round hollow lantern stone, a smooth mossy cave stone with a round hole in its middle full of tiny glowing glowworms, warm gold and soft teal light inside it, sitting on its own, cosy and safe, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "lantern-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a round hollow lantern stone, a smooth mossy cave stone with a round hole in its middle full of tiny glowing glowworms, warm gold and soft teal light inside it, sitting on its own, cosy and safe, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "curtain-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging curtain of soft green cave moss and fine trailing roots hanging straight down from the top edge to the bottom edge, thick and leafy so something could hide behind it, ragged soft bottom fringe, lush deep green and teal, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "curtain-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging curtain of soft green cave moss and fine trailing roots hanging straight down from the top edge to the bottom edge, thick and leafy so something could hide behind it, ragged soft bottom fringe, lush deep green and teal, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "curtain-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a tall hanging curtain of soft green cave moss and fine trailing roots hanging straight down from the top edge to the bottom edge, thick and leafy so something could hide behind it, ragged soft bottom fringe, lush deep green and teal, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 1664,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "leaves-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a long low horizontal strip of dry crunchy fallen leaves lying on the ground, brown, rust and gold curled dry leaves in a thin flat band from the left edge to the right edge, a seamless horizontal strip, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1664,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "leaves-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a long low horizontal strip of dry crunchy fallen leaves lying on the ground, brown, rust and gold curled dry leaves in a thin flat band from the left edge to the right edge, a seamless horizontal strip, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1664,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tangle-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a soft loose ring of curling thin thorny vine tendrils, gentle green-brown tendrils curling round in a circle with an empty open space in the middle, playful, not sharp, like a soft wreath of curly vines, alone, centred, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tangle-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a soft loose ring of curling thin thorny vine tendrils, gentle green-brown tendrils curling round in a circle with an empty open space in the middle, playful, not sharp, like a soft wreath of curly vines, alone, centred, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  },
+  {
+   "name": "tangle-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a soft loose ring of curling thin thorny vine tendrils, gentle green-brown tendrils curling round in a circle with an empty open space in the middle, playful, not sharp, like a soft wreath of curly vines, alone, centred, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, teeth, mouth, scary monster face, cropped, cut off"
+  }
+ ]
+}
