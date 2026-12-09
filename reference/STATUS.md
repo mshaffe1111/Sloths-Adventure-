@@ -116,6 +116,14 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   wherever the lip is (its finding). Not (3): no number moves.
   10:26 PM the lead opened its (Y) still (hang-note1-sideways): Pokey hangs on the root at note 1, the floor's end at the left
   pillar, the thread read thin with its beads; nothing cut. Dot's dark-zone card sits over the water in the toy (a toy matter).
+  10:26 PM STOPPED before building (REPORTED): the furthest hold over every jump (a late press plus a late double jump) is 337.6 px
+  Normal / 411.3 Easy, longer than the count-in, so no floor can satisfy rule 0 and 0b together. RULED 10:27 PM: (1) the toy back to
+  fc3980127's creep (water from the lip at 1700), keeping only (S); (2) RULE 0 REMOVED (its premise wrong: the child's walk-off follows
+  his lip aim wherever the lip is); 0b cut to the natural approaches, standing and the ON-TIME running jump (carry 51.8/42.8 + a
+  frame); a late or double scramble earns a soft note; (3) plainBots' rule recast: FAIL if any bot is set back on more than half its
+  attempts at a phrase (a loop); runs of 3+ are listed for the help ladder, not failures (3 running measured luck at a 25% late
+  press); (4) KEEP THE BEAT 160/160 unchanged. LESSON: four toys in an hour chased a rule built on a guess; the first finding (the
+  child's lip aim) already said it.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
@@ -143,7 +151,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
    LIANA WALL (ENG-34E's finding, 9:53 PM): a player who does not read the swing splashed 22 times in a row at one liana over water.
    The help ladder runs on 1-1 only (helpLadder.ts; help.md section 5 owns the rest). Engine job: the ladder past 1-1, Dot saying
    the let-go after 3 put-backs at one liana. Until then 3-4's level brief keeps the over-water rule (one liana chain a stage,
-   measured with --firsttimer).
+   measured with --firsttimer). 3-4's creep shows the same (a late child splashes ~1 Easy try in 4 at any lip over water; runs of 3
+   come by chance): THE HELP LADDER PAST 1-1 is the engine job right after the 34 merge box, beside Dot in the light.
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 3 of 9 (3-1, 3-2 in 0.10.6; 3-3 in 0.10.7). 3-3's data was laid in one sitting (DIRECT-33S, 12-07);
