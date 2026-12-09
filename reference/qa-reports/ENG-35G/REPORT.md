@@ -1,0 +1,28 @@
+# ENG-35G: 3-5's hunted ground (draft, being filled in)
+
+**EXACT NEXT STEP:** (filled at the end)
+
+Started 3:14 PM ET (clock read in this session), base c5d66fd1a (t-eng-34), branch t-eng-35g. Budget 2 h.
+
+## What was built (file:line)
+- `src/game/hush.ts` (new, pure): the numbers against Pokey (HUSH: lantern 71 px = 0.8 of him, curtain 125 px = 1.4, lantern reach 240,
+  its light 170), `lanternPost` (a LurePost for 'lantern'), `stepHush` (the border's 0..1 hush, 1.2 s each way), `leafStep` (a sound
+  every 56 px walked on leaves: walk r 300, creep r 140 at or under 120 px/s, standing none), `lastLantern`, `edgeGlow`, `hushFaults`
+  (each row's checks).
+- `src/game/hushArt.ts` (new): the five painters (lantern, curtain, leaves, border, tangle) that draw the baked HF pieces, once each at
+  load, sized against Pokey; nothing code-drawn ships (a DEV build outlines an unpainted piece). Code touches: the edge glow (one sprite
+  baked once), the noise ring, the hush's cool tint and vignette (the vignette baked once per view size).
+- `src/game/direct/lay.ts:132` Beat rows `lanterns`, `leaves`, `curtains`; `:150` layout row `border`; `:218` a lantern is a checkpoint;
+  `:266` and a light in a dark stretch; `:275` and a lure post; curtains are proto.bushes of kind 'curtain' (a stillness Cover, as 3-2's
+  fern); hushFaults throws on a bad row.
+- `src/game/predators/types.ts:130` `catch?: 'tangle'` (the one field ENG-35H also adds). `src/game/castPlay.types.ts` CastData.tangle
+  (a stage's kinds that play the tangle: the toy's ocelot). `src/game/castPlay.ts:146` the override, `:334` catchOf, `:343`
+  **tangled(easy): THE HOOK** (every tangle member put back as laid, at rest; the rest calm).
+- `src/game/engine.ts`: `:5096` leaf steps into the cast's channel; `:5147` a tangle kind's catch -> `:9562` tangleStart / `:9577`
+  stepTangle (0.8 s curl, the warm fade, Normal a heart / Easy none, back at the last lantern, rungPutBack at his x as a fall, one only on
+  a last heart); `:1948` the hush; `:5037` the hum unsounded while hushed (and its cues cut on crossing); `:8700` glowworm light down
+  with the hush (picture only); `:7751` Dot's place = the last lantern (dotLight placeOf, lifted over his head at it); `:6992` no pennant
+  on a lantern; `:9608` the rings; `:9625` / `:9639` drawing; `:10428` the curtain in the front layer.
+- `src/game/hushFixtureStage.ts` (new): toy 3-98 (`?fixture=hush`; 3-97 was taken by gen2/rootHarness.ts ROOT_TOY), registered in
+  `threadFixtureStage.ts` TOYS. `tools/engine/huntshoot.mjs` (new): its stills.
+- `src/game/hush.test.ts` (new): 9 tests.

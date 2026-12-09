@@ -135,7 +135,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, type CastHero } from './castPlay.ts';
 import { punchNoise } from './heroNoise.ts';
-import { offLight, placeOf, type LitThing } from './dotLight.ts';
+import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
@@ -1238,7 +1238,7 @@ export class GameEngine {
     this.leafSt = newLeaves();
     this.rings.length = 0;
     this.tangle = null;
-    this.lanternLit = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ x: l.x, y: l.y - HUSH.lantern.h * 0.6, kind: 'ring' as const }));
+    this.lanternLit = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ x: l.x, y: l.y - DOT_LIGHT.ringUp, kind: 'ring' as const }));
     if (this.currentStage.hush || this.proto?.bushes?.some((b) => b.kind === 'curtain')) warmHushArt();
     this.glowStill = 0;
     this.glowWake.clear();
@@ -7751,8 +7751,9 @@ export class GameEngine {
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
       out.light.on = true;
+      // (beside his chest in the lantern's light; lifted over his head when he stands at it, as in a hum ring: DOT_LIGHT.ringOver)
       out.light.x = at ? at.x : NaN;
-      out.light.y = at ? at.y : NaN;
+      out.light.y = at ? (Math.abs(at.x - this.player.x) < DOT_LIGHT.clear ? at.y + DOT_LIGHT.ringUp - DOT_LIGHT.ringOver : at.y) : NaN;
     }
     // (a boss's open weak spot, for Dot to keep her bubble off: copied into the view, no new object)
     const bs = this.boss;
