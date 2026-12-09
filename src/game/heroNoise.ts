@@ -34,7 +34,7 @@ export interface Sound {
   t: number;
   /** how far it carries (px) */
   r: number;
-  from: 'landing' | 'punch' | 'break' | 'drum' | 'thrown' | 'bell';
+  from: 'landing' | 'punch' | 'break' | 'drum' | 'thrown' | 'bell' | 'leaves';
 }
 
 /**

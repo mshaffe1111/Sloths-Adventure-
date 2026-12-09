@@ -1,0 +1,101 @@
+TAP version 13
+# Subtest: dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+ok 1 - dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+  ---
+  duration_ms: 1.436871
+  type: 'test'
+  ...
+# Subtest: the border: the hush is 0 before its x, 1 past it, and goes back over it
+ok 2 - the border: the hush is 0 before its x, 1 past it, and goes back over it
+  ---
+  duration_ms: 0.433984
+  type: 'test'
+  ...
+# Subtest: the last lantern and the edge glow
+ok 3 - the last lantern and the edge glow
+  ---
+  duration_ms: 0.865073
+  type: 'test'
+  ...
+# Subtest: each row is checked in lay.ts (a planted fault each)
+ok 4 - each row is checked in lay.ts (a planted fault each)
+  ---
+  duration_ms: 3.358472
+  type: 'test'
+  ...
+# Subtest: the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+ok 5 - the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+  ---
+  duration_ms: 0.962758
+  type: 'test'
+  ...
+# Subtest: the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+ok 6 - the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+  ---
+  duration_ms: 33.227319
+  type: 'test'
+  ...
+# Subtest: the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+not ok 7 - the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+  ---
+  duration_ms: 37.786963
+  type: 'test'
+  location: '/home/user/sloths-adventure-/src/game/hush.test.ts:124:3'
+  failureType: 'testCodeFailure'
+  error: 'the tangle kind caught him (900 frames, x 3935)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:143:16)
+    <anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:39:14)
+    withFixtureConfig (/home/user/sloths-adventure-/src/game/realPlay.ts:120:16)
+    withToy (/home/user/sloths-adventure-/src/game/hush.test.ts:37:12)
+    TestContext.<anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:125:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+not ok 8 - on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+  ---
+  duration_ms: 18.354639
+  type: 'test'
+  location: '/home/user/sloths-adventure-/src/game/hush.test.ts:168:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    in the curtain and still: hidden
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:211:12)
+    <anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:39:14)
+    withFixtureConfig (/home/user/sloths-adventure-/src/game/realPlay.ts:120:16)
+    withToy (/home/user/sloths-adventure-/src/game/hush.test.ts:37:12)
+    TestContext.<anonymous> (/home/user/sloths-adventure-/src/game/hush.test.ts:169:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5027.563794
+EXIT 1

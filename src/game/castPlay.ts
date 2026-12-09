@@ -57,6 +57,8 @@ export interface CastMember {
   foot: number;
   /** it has left for good (chased off, knocked off its branch): counted once */
   cleared: boolean;
+  /** how it was laid (newPredator's own row): what a tangle puts it back to (tangled) */
+  born: Parameters<typeof newPredator>[1];
 }
 
 /** what happened on a step, for the engine's sounds, sparks and counts. One record, reused: read it before the next step */
@@ -140,15 +142,17 @@ export class CastPlay {
       const kind = data.kinds.includes(e.type) ? castDef(e.type, world) : undefined;
       if (!kind || e.defeated) continue;
       // (an animal laid on a stage clock keeps it: the kind run on the beat, by the animal's data, never by its kind; the lead's 11-15 rule)
-      const def: PredatorDef = e.kitBeat ? { ...kind, onBeat: true } : kind;
+      // (a kind the stage plays with the tangle catch, CastData.tangle: hush.ts)
+      const def: PredatorDef = { ...kind, ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
       const ground = groundUnder(platforms, e);
       // (a perched sweeper sits on its snag's branch, SNAG_PERCH over the ground under it: its body's post; 1-7 beat 12)
       const perched = !!e.kitPerch && def.habit === 'sweep';
       // (the one piece of floor under it: where a bell's call may walk it, past its round, core.ts drawn)
       const fl = platforms.find((p) => p.x <= e.x && p.x + p.width >= e.x && Math.abs(p.y - ground) < 1);
-      const s = newPredator(def, { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, ...(fl && !perched ? { floorMinX: fl.x, floorMaxX: fl.x + fl.width } : {}), facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) });
+      const born: CastMember['born'] = { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, ...(fl && !perched ? { floorMinX: fl.x, floorMaxX: fl.x + fl.width } : {}), facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) };
+      const s = newPredator(def, born);
       e.kit = s;
-      const m: CastMember = { e, def, s, foot: ground - e.y, cleared: false };
+      const m: CastMember = { e, def, s, foot: ground - e.y, cleared: false, born };
       this.members.push(m);
       this.sync(m, 0, 0, false);
     }
@@ -324,6 +328,25 @@ export class CastPlay {
    */
   hums(i: number): boolean {
     return (this.called.get(i) ?? []).some((m) => m.s.drawn || (m.s.phase !== 'rest' && m.s.phase !== 'gone'));
+  }
+
+  /** how this animal's catch plays (PredatorDef.catch): 'tangle' (hush.ts), or undefined (its act hurts as every act does) */
+  catchOf(e: Enemy): PredatorDef['catch'] {
+    return this.members.find((q) => q.e === e)?.def.catch;
+  }
+
+  /**
+   * THE TANGLE'S HOOK (hush.ts, ENG-35G; a tangle kind's own reset, ENG-35H): he was caught by a tangle and goes back to his last lantern.
+   * Every member whose catch is the tangle is put back as it was laid, at its post and at rest (the hunter reset), and the rest stand down
+   * as at any put-back (calm). The engine calls it once a catch, before he is put back
+   */
+  tangled(easy: boolean): void {
+    for (const m of this.members) {
+      if (m.def.catch !== 'tangle' || m.s.phase === 'gone') continue;
+      Object.assign(m.s, newPredator(m.def, m.born));
+      this.sync(m, 0, 0, false);
+    }
+    this.calm(easy);
   }
 
   /** this animal's act just took a heart (the engine's hurt): one act, one heart, it pulls up (core.ts landed) */

@@ -18,6 +18,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { ROOT_SPEED } from './rope.ts';
 import { tempoBeat, type TempoSpec } from './tempo.ts';
 import { STAND_SHORT } from './phraseCheck.ts';
+import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -227,10 +228,11 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout }>
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
   grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
+  hush: { id: HUSH_FIXTURE_ID, layout: hushToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`), or null (always null in a shipped build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=hush`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
 export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);

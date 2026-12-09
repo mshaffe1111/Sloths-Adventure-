@@ -125,6 +125,9 @@ export interface PredatorDef {
   first: Way;
   /** kinds it runs from (the food chain): one of them awake and near chases it off by its 'lure' outcome */
   fears?: readonly string[];
+  /** how its catch plays: 'tangle' (3-5, hush.ts): soft thorns, no hurt pose, back at the last lantern (Normal a heart, Easy none),
+   *  and the hunter is put back (castPlay.ts tangled). Absent: its act hurts as every act does */
+  catch?: 'tangle';
   /** a sweeper's glance between its passes (red light, green light): its head turns toward him on an uneven rhythm (Glance) */
   glance?: Glance;
 }
