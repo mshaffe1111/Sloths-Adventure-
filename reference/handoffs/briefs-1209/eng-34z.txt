@@ -1,0 +1,58 @@
+ENG-34Z: 3-4'S PIECES ON ONE LINE, THEN FROZEN (merge Dot in the light, the painted pieces and the help ladder past 1-1 onto
+t-eng-34; prove them together; 3-4's pieces READY). Role engine, effort xhigh (a merge box). Base: t-eng-34 857e84cf6 (full hash:
+857e84cf6359eddbde6bbd0b5387111b02be872f): main 0.10.7 + 34A-E (ENG-34Y's accepted merge box). Work ON t-eng-34 itself, forward
+from 857e84cf6 (never force), every commit [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for
+anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step. Clock: start now.
+CHECKPOINT 1 (merges 1 and 2 done, each one's conflicts named and how ruled, tsc clean) 30 minutes from your start; push 2 h
+from your start; hard stop 2 h 45 min. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK). ENG-34Y's report on t-eng-34 (reference/qa-reports/ENG-34Y/REPORT.md: how the
+last merge box was proven; copy what worked: clean worktrees for long runs, every total checked against the expected count). The
+three lanes' reports, each on its own branch: reference/qa-reports/ENG-34L/REPORT.md (t-eng-34l), ENG-34P (t-eng-34p), ENG-HL1
+(t-eng-help).
+
+THE MERGES (by hash, `--no-ff`, one merge commit each, in this order; 1 and 2 now, 3 when the lead sends its hash, ~1:30 PM):
+1. t-eng-34l at 1d4e9338267d880e6cfda74d84ae19062f06c5af (code head 4ea7ce9d; ENG-34L accepted 12:51 PM): Dot in the light
+   (dotLight.ts, her place on lit things, the wings' count-in, the exit flight, the door's call goes at the touch).
+2. t-eng-help at 318f8c8064589727d20c64c5115cfea9ec5dccc1 (code 742d0e1e3; ENG-HL1 accepted 11:05 AM; cut from main bdd0b7720, which
+   t-eng-34 already holds): the help ladder past 1-1 (Dot's taught line after 3 put-backs at one piece, every stage but 1-1) and
+   ruling B (a help line waits out an unread card up to 45 s, is dropped unseen when he stands past its piece, counted only once seen;
+   on Quiet a dropped line keeps its mark).
+3. t-eng-34p at the hash the lead sends (ENG-34P, finishing its checks: the painted thread and knot, the drip under w3-props#stalactite,
+   the lit cap on capS, the ledge's floor glow, the grotto backdrop row). While you wait for it, prove items a and the bar on 1+2.
+   The lead may also send a sharper grotto-shaft.webp (same 928x1664-framed picture at a higher resolution): it replaces
+   src/assets/w3-34/grotto-shaft.webp as is (ENG-34P's report: GROTTO_PLACE assumes the pool row at 0.86 and the open middle 0.30-0.72;
+   if its size in pixels changes, the drawn size in world px must not: check humArtData.ts and say so).
+For each conflict: keep every line of both sides unless they truly contradict; a real contradiction (two rules for one thing) STOPS
+you: tell the lead with both sides' file:line. engine.ts and DotGuide.tsx are where 34L and HL1 can meet: CHECK nothing was lost (the
+merged file's changed lines from 857e84cf6 = the union of both lanes' changed lines; ENG-34Y's sorted-set check).
+
+THE JOIN TO PROVE (the pieces were built apart; here they meet):
+a. Dot in the light + the help rung: on the hum toy, three put-backs at one piece (a soft fall off a thread phrase back to its ledge,
+   three times) bring the rung's line once, at the 3rd, IN VIEW at the light's edge (34L's rule), both orientations; she never flies
+   into the dark to say it. If the hum toy's put-back has no taught line (the rung's UNTAUGHT list), say so and prove it on the piece
+   that has one. A test, real engine, RED on 857e84cf6.
+b. The painted pieces + Dot: her wings' flash and the ledge's floor glow both on THE ONE CLOCK (tempoBeat by index): the same beat
+   indices for 16 bars, Normal and Easy's stretch (a test). Dot sits in a ring over the painted thread, readable (a still).
+c. The exit: the replay over the painted threads (gold and pale as 34D rules), Dot's flight along it, back by the card; the door's
+   call gone at the touch. Stills.
+
+THE BAR (each with its counts line and log path):
+1. tsc; the full unit suite (CLAUDE.md's list), its total checked against the expected count; the only reds allowed are the known
+   ones (validate.test's 5 on ciTests.known.json, red alone on the base): name every red with its base result.
+2. The hum/thread/phrase/humReplay/humJoin/phraseCheck/plainBots/dotLight files whole with KEEP THE BEAT 160/160; the help files
+   (helpLadder*, helpRung*, helpLineWait, stuckHelper, dotGuide*, dotLines, lessons) whole; the catalog and inventory tests.
+3. 3-4's pieces are READY only when the bots pass on them (the retro rule, STATUS 8:07 PM 12-08): plainBots and phraseCheck on the
+   hum toy, both settings, every tier, 0 stuck; and a careful player (the never-stuck guard's way, tools/inspect/gaitCareful.ts
+   StillWatch) through the toy's phrases: a player who stands still on a ledge to read the score never strands. Say what you ran.
+4. The lock against 857e84cf6: 102/102 unchanged (if one moved, name it and why; expect none).
+5. `node tools/perf/drawcheck.mjs` ALONE; clipcheck; timecheck; generalitycheck; artcheck; knowncheck.
+6. sayspage on 3-3 and 3-1 (every laid line on her card); 34L's lines trace on the hum toy (every line in view, Dot with it).
+7. LOOK AT IT: the hum toy played to the door on the real page, upright 400x880 and sideways 880x400, at 2x: Dot in a ring by a
+   painted lit thread while he listens; a flash on ONE; mid-phrase; the rung's line in view after the 3rd put-back; the replay with her
+   flight; the card. Say plainly what looks rough.
+Not in this job: new lines, stage data for 3-4, any fix inside a lane's piece beyond what the merge needs (a piece fault found here:
+stop, tell the lead with the evidence; it goes back to its lane's owner, the lead decides).
+REPORT: reference/qa-reports/ENG-34Z/REPORT.md on t-eng-34, one page, the exact next step at the top (expected: "the lead freezes 3-4's
+pieces for the level builder"), every counts line, stills, hours, cost. CHECKED vs REPORTED on every claim.
