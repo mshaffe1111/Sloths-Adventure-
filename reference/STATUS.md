@@ -130,6 +130,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:30 PM built (REPORTED, d5d12f400; phraseCheck 12/12): the toy differs from fc3980127 only by Easy's far bank (2529.0); rule 0
   gone with its comment; on-time carry flown over every phase of his last step: 69.2 px Normal, 55.3 Easy (same definition, pinned);
   both 0b plants refused by name. The bar running.
+  10:34 PM BAR MET (REPORTED, d5d12f400; logs 1daa301f5): 56/56 incl. KEEP THE BEAT 160/160 clean, the base's own numbers; 34C
+  humSound 2/2 and 34D humReplay 9/9 on scratch merges; tsc, generalitycheck PASS. Child on 'creep': Normal 4/20 tries set back
+  (20%), Easy 10/26 (38.5%), longest runs 1-4: listed for the help ladder. The lead opened the final still (sideways): Pokey hangs on
+  the root over the water at note 1; the threads read faint (34B's stand-in; the painted art job). Left: lock, importers, report.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
