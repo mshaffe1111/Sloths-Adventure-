@@ -39,7 +39,7 @@ export const LINES_35 = {
  * the first curtain is long, and the walk out after Pokey's line is long.
  */
 export const X = {
-  width: 28400, spawn: 160, exit: 28100, border: 3900,
+  width: 29100, spawn: 160, exit: 28800, border: 3900,
   /** the lanterns: checkpoints, and the lights it will not enter; they cut the roof into one stretch per head */
   lanterns: [4200, 8100, 12100, 14350, 18500, 21400, 24350] as const,
   /** the lantern the first chase runs to (where Dot says it stops at the light) */
@@ -47,7 +47,7 @@ export const X = {
   /** plain flags only where the flag test needs one (under 2,300 px between checkpoints), each 200+ px off every head's loop */
   /** the warm hollow's flag (the flag test: under 2,300 px from the start to the first lantern) */
   hollowFlag: 2100,
-  flags: [6050, 10050, 15600, 17450, 20750, 23650, 26600] as const,
+  flags: [6050, 10050, 15600, 17450, 20750, 23650, 25900, 27300] as const,
   /** beat 3: the first curtain, which the head drifts over asleep as he comes to it */
   c1: 7400,
   /** beat 4: a curtain on the way in, then two leaf crossings, each a step from a curtain; Dot whispers at the first */
@@ -72,7 +72,8 @@ export const X = {
   runEasy: 24125,
   /** beat 9: the run home's leaves, across the whole floor */
   leaves9: [23950, 24300] as const,
-  /** beat 10: Pokey's line as the last head settles behind him, Dot's reply about 12 s of walk later, the shrine in view as she says it */
+  /** beat 10: Pokey's line as the last head settles behind him, Dot's reply about 12 s of walk later (the guide's own gap), and the shrine
+   *  1,150 px on, so her reply has 3 s and more on screen with the shrine in view (the lead's page play at 038358544: 1 s before) */
   sayPokey: 24400, sayDot: 27650,
 } as const;
 
@@ -185,7 +186,7 @@ function layout(s: Setting): DirectLayout {
       name: '10 the last lantern', x0: 24350, x1: X.width,
       floors: [floor(24350, X.width)],
       lanterns: [{ x: X.lanterns[6], floor: FLOOR }],
-      flags: [{ x: X.flags[6], floor: FLOOR }],
+      flags: [{ x: X.flags[6], floor: FLOOR }, { x: X.flags[7], floor: FLOOR }],
       says: [{ x: X.sayPokey, text: LINES_35.sleepPokey, story: 'Pokey' }, { x: X.sayDot, text: LINES_35.sleepDot, story: 'Dot' }],
     },
   ];

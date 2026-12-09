@@ -65,7 +65,7 @@ test("Matt's words, verbatim (his answer \"A\", 4:08 PM 12-09), each laid once w
     assert.ok(X.lanterns.includes(X.stopsAt as never) && X.stopsAt > X.leaves5[1] && X.stopsAt - X.leaves5[1] <= 600);
     assert.ok(at(LINES_35.pebble).teach && at(LINES_35.pebble).x < X.gap[0], 'the pebble line before the gap');
     assert.deepEqual([at(LINES_35.border).story, at(LINES_35.dontMove).story, at(LINES_35.stops).story, at(LINES_35.sleepPokey).story, at(LINES_35.sleepDot).story], ['Dot', 'Dot', 'Dot', 'Pokey', 'Dot']);
-    assert.ok(at(LINES_35.sleepPokey).x > X.lanterns.at(-1)! && at(LINES_35.sleepDot).x - at(LINES_35.sleepPokey).x >= 3000 && X.exit - at(LINES_35.sleepDot).x <= 600 && X.exit > at(LINES_35.sleepDot).x, 'the end pair past the last lantern, about 12 s of walk apart; the shrine in view as Dot replies');
+    assert.ok(at(LINES_35.sleepPokey).x > X.lanterns.at(-1)! && at(LINES_35.sleepDot).x - at(LINES_35.sleepPokey).x >= 3000 && X.exit - at(LINES_35.sleepDot).x >= 1000 && X.exit - at(LINES_35.sleepDot).x <= 1300, 'the end pair past the last lantern, about 12 s of walk apart; her reply 3 s+ on screen before the shrine');
     // (the ruling (C): about 12 s of quick walk, 3,000+ px, after the start's dark card and after each line up to the first wary moment)
     assert.ok(at(LINES_35.border).x >= 3000 && at(LINES_35.curtain).x - at(LINES_35.border).x >= 3000 && at(LINES_35.dontMove).x - at(LINES_35.curtain).x >= 3000, 'the opening lines spaced for their own cards');
   }
