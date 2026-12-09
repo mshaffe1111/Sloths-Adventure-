@@ -169,6 +169,17 @@ export class BarRun implements StageBar {
   }
 }
 
+/** whether a ledge's SCORE has shown in full (every thread of its phrase woken in order while he stood still on it): the thread piece
+ *  marks it each step (pieces/threadPiece.ts), the ledge's glow reads it (pieces/ledgePiece.ts: steady once it has). By the stage */
+const SHOWN = new WeakMap<object, Set<string>>();
+export function markScore(stage: object, ledge: string, shown: boolean): void {
+  let s = SHOWN.get(stage);
+  if (!s) SHOWN.set(stage, (s = new Set()));
+  if (shown) s.add(ledge);
+  else s.delete(ledge);
+}
+export const scoreShown = (stage: object, ledge: string): boolean => !!SHOWN.get(stage)?.has(ledge);
+
 const near = (a: number, b: number): boolean => Math.abs(a - b) <= 0.5;
 
 /**

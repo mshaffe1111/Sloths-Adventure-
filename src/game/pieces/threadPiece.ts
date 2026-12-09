@@ -30,8 +30,9 @@ import {
 } from '../thread.ts';
 import { tempoBeat, type TempoSpec } from '../tempo.ts';
 import { STILLNESS } from '../stillness.ts';
-import type { ListeningLedge } from '../phrase.ts';
+import { markScore, type ListeningLedge } from '../phrase.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
+import { humArtReady } from '../humArt.ts';
 import { humTally, replayPlan, type ReplayNote } from '../humReplay.ts';
 import type { StageStats } from '../badges.ts';
 
@@ -162,6 +163,8 @@ export class ThreadPiece implements StagePiece {
     });
     for (const f of fuses) if (f.on === 'start') this.litAt.set(f.id, host.t);
     this.tempo = stage.tempo;
+    // (the painted thread and its knot start loading with the stage: humArt.ts)
+    humArtReady(['thread']);
     // (a phrase is a listening ledge a hum thread names: ENG-34A's ledges, phrase.ts)
     const named = new Set(threads.map((t) => t.note?.phrase));
     this.phrases = (stage.ledges ?? []).filter((l) => named.has(l.id)).map((def) => ({ def, runs: [], total: 0, first: 0, on: false, run: 0, armed: true, played: 0, soft: 0, told: false, gold: false }));
@@ -347,6 +350,8 @@ export class ThreadPiece implements StagePiece {
           h.wakeAt = from + ((h.beats[0] ?? q.first) - q.first) * B;
         }
       }
+      // (its score has shown when he stands on its ledge and every thread of it the score asked has woken: the ledge's glow holds steady)
+      markScore(this.stage, q.def.id, on && !q.armed && q.runs.every((m) => m.hum!.wakeAt === Infinity));
     }
     const put = this.wasPut || Number.isNaN(x0) || Math.hypot(p.x - x0, p.y - y0) > HUM.put;
     this.wasPut = false;

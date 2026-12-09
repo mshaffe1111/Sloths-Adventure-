@@ -25,10 +25,13 @@ import { THREAD_PIECE } from './threadPiece.ts';
 import { EYES_PIECE } from './eyesPiece.ts';
 import { BEAT_SCRIPT_PIECE } from './beatScriptPiece.ts';
 import { FROG_LINE_PIECE } from './frogLinePiece.ts';
+import { LEDGE_PIECE } from './ledgePiece.ts';
+import { BACKDROP_PIECE } from './backdropPiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
- *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, FROG_LINE_PIECE, EYES_PIECE];
+ *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
+ *  the thread, which marks each score shown that step; the backdrops only draw) */
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, FROG_LINE_PIECE, EYES_PIECE, LEDGE_PIECE, BACKDROP_PIECE];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
