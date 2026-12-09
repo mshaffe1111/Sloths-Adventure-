@@ -77,6 +77,6 @@ ways, nothing cut, no wrap.
 ## Hours and cost
 Started 9:36 PM ET (Tue 12-08); report 11:13 PM ET: about 1.6 hours, inside the 2 h 30 min push mark. Most of it was the machine: the
 283-file run 56 min (the lock beside it, 22 min), drawcheck 17 min alone, clipcheck 8 min. get_session shows no dollar cost for this
-session; cost is not known to me. Opus 5.5, high.
+session; cost is not known to me.
 Two times I sent the lead were not read from `date` (my "9:55 PM" and "10:07 PM" messages: written ahead of the clock). Every time in this
 report is from `date`. Commit 4d2c085ff's session line names the lead's session by my slip; left (no force-push).
