@@ -102,6 +102,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   humSound 2/2 and 34D humReplay 9/9 on scratch merges; tsc, generalitycheck PASS. Child on 'creep': Normal 4/20 tries set back
   (20%), Easy 10/26 (38.5%), longest runs 1-4: listed for the help ladder. The lead opened the final still (sideways): Pokey hangs on
   the root over the water at note 1; the threads read faint (34B's stand-in; the painted art job). Left: lock, importers, report.
+  11:05 PM DONE, ACCEPTED on its logs (opened by the lead at 1976982d1): code d5d12f400; phraseCheck 12/12; 56/56 with KEEP THE BEAT
+  160/160; lock 102/102 unchanged; importers 319/319; 34C humSound 2/2, 34D humReplay 9/9 on scratch merges. The report lists the six
+  toys and what each taught. Waiting only on timecheck's line (shallow clone), then archive.
 - ENDED: REL-0108 ACCEPTED 11:02 PM, archived ($11.54, 1.25 h). 0.10.8 candidate = release-0.10.8 1dd2e361c (report-only after it, to
   6cfa973e8). CHECKED by the lead: candidate.yml 48218200099 success 29/29 on 1dd2e361c (gh api); lock log 102/102 unchanged; the
   lead's own build of 1dd2e361c, 8 page plays: bare33 x4 163.4-166.6 s, play33b x4 183.3-188.8 s, all to the exit, 0 hits, deaths,
