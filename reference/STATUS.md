@@ -10,6 +10,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Every builder on Opus 5.5 (engine role `engine`, high; xhigh for the hardest); Fable 5.2 an ADVISOR only (role `advisor`).
 - "We don't draw art." Painted art only (HF first); a code-drawn stand-in for a major look never ships.
 - The HF rule is in project settings (58f06af2b). The HF server still asks a person to approve its sandbox calls.
+- 3:34 PM, Matt: "A" = 3-4's words, the lead's proposed set of 1:59 PM, as written (name "The Humming Glowworms", Dot x4, Pokey,
+  the exit pair, "The Last Note", the journal; way.3-4 kept).
 - 2:22 PM, Matt: "let's just try to hit the 5-hour mark ... level 3-5, your job is to get it done in 5 hours." THE 3-5 CLOCK: 5 hours
   from the lead's first 3-5 work (its briefs) to 3-5 played to the exit by the lead with its checks green (the release is not in it).
   Measured from `date`, reported to Matt with the gaps named.
@@ -41,7 +43,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 ## Lanes (3:31 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
-  brief briefs-1209/direct34.txt (THE WORDS laid as the lead's proposed set, Matt's answer PENDING: nothing ships without it).
+  brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
   2 h budget: checkpoint (a) plan ~3:51 PM (WAIT FOR GO), done ~5:31 PM, hard stop 7:31 PM.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-96.
