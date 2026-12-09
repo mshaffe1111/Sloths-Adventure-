@@ -1,2 +1,2 @@
-plain new normal seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 174.0 s (min 157.1); per run medians: lives 0, hits 0, splashes 7, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
-plain new easy seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 175.4 s (min 171.1); per run medians: lives 0, hits 0, splashes 6, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
+plain new normal seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 170.7 s (min 160.4); per run medians: lives 0, hits 0, splashes 6, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
+plain new easy seeds 1-8: exit 8/8, strands (still spans) 0, rescues 0; time median 175.6 s (min 155.7); per run medians: lives 0, hits 0, splashes 7, drip knocks 0; put-backs onto ledges {}, longest run onto one ledge 0
