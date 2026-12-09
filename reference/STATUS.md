@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -25,14 +25,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (9:34 PM): FOUR (the most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- ENG-33V (Next 1), session_01FhBbYNu4PfAgpz4x6vgVzP, Opus high, base main bdd0b7720, t-eng-33v; brief briefs-1208/eng-33v/.
-  Push due ~10:10 PM, hard stop ~11:10 PM. The cause (CHECKED in its code, 8:28 PM): the quick player walks under body 1 and out of
-  its view, where it hears nothing (gait.ts:988, ~666); run 2 waits for body 1's walk home (gait.ts:563) and is past when it rises
-  (:588). FIX 1: he keeps behind a giant walking his way with path left. FIX 2, the lead's ruling (B) 8:35 PM: a player who obeys
-  Dot's rule is never trod by a giant walking toward him (now a foot held high over him, a step at most). REPORTED 9:06 PM: 3-3 bare
-  320/320 (was 6 rescued), obedient treads 0/80, longest hold 3.9 s (bound 7.4), lock 102/102. Open: an EXPERT bot's own dodge
-  (firsttimer gait skill only, allowed 9:06 PM). Its stills must show him at the leg, not air, and no foot through him.
+## Lanes (9:47 PM): FOUR (the most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+- REL-0108, session_01FhBbYM9yXW1Rb9Xrv4ttZR, Opus xhigh, tags integration; brief briefs-1208/rel-0108.txt (db71f9fb0). Started
+  9:47 PM: release-0.10.8 = main bdd0b7720 + ONE merge of t-eng-33v e188e6801; the full set once; the test page; whatsNew lines to the
+  lead first. Frozen head ~45 min after the lead's word on the lines; report ~12:20 AM. The PR only on Matt's "push".
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
@@ -49,6 +45,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
   9:42 PM finding: the bar toy's pool lies inside the start phrase's reach on purpose (34A's splash tests). Ruled 9:43 PM (A): the
   ledge row names its put-back stretches (a general field, itself checked); one field on barHarness 'start', no geometry moved.
+- ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
+  gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
+  bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
+  16 gait files whole, 3-3 bare 320/320, obedient treads 0/80, lock 102/102, drawcheck 48/48.
 - ENDED: ENG-34M ACCEPTED 9:34 PM, archived ($4.84, 1.3 h). t-eng-34 9c361266a, code head fc3980127 = main 0.10.7 + 34B 8d8937cea +
   34A b4a3ae168 (one conflict, rolled.units.json, all three lines kept: CHECKED). CHECKED by the lead in its logs: lock 102/102
   unchanged; 192 files 1647 pass / 2 fail, the 2 the mixer reds on ciTests.known.json (red on main, not run by CI); drawcheck 48/48
@@ -56,11 +56,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Rate limit: ENG-34M's session showed the seven-day limit at "allowed_warning" (9:34 PM). Watch it before starting more.
 
 ## Next, in order
-1. ENG-33V's push: the lead reads its report, stills and logs, plays its built page (bare33 + play33b, four shapes), then a PR
-   from t-eng-33v to main ONLY on Matt's "push" (a 0.10.8 for 3-3). Tell Matt what it changes in plain words with a picture.
+1. REL-0108 (running): the 0.10.8 candidate. The lead approves its whatsNew lines, plays the built candidate, publishes EnK5 from it,
+   tells Matt in plain words with a picture; the PR only on Matt's "push".
 2. ENG-34C/D/E's checkpoints and pushes; then ONE merge box (34C + 34D + 34E onto t-eng-34, thread.ts is shared by all three).
 3. 3-4's other pieces, not yet briefed: DOT IN THE LIGHT (she waits in each lit ring Pokey makes; her wings flash the count-in;
-   she flies the lit cave at the end; design rows 16-17); starts when ENG-33V ends (four lanes). The PAINTED ART (HF, the lead):
+   she flies the lit cave at the end; design rows 16-17); starts when a lane frees (four lanes). The PAINTED ART (HF, the lead):
    hum thread (asleep, lit, gold; plain and knotted), lit cap (dark, lit, sunk), drip (swell, fall, splash), listening ledge, one
    tall grotto backdrop for the fall home; each sized against Pokey from the toys' stills. Every new Dot/Pokey line: Matt's word.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
