@@ -76,6 +76,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   drawcheck toy + gate 48/48, clipcheck PASS; flown 300/170 (Normal margin 0.89 s, Easy 3.00 s). Final pics read. The rim still an
   outline -> FIXED in d43ba8d1 5:09 PM (railArt.ts rimOf lit from above; messages crossed): pic read, ACCEPTED; 35Z merges d43ba8d1.
   The whole suite's final line still due (its only 'not ok' was ciTests, fixed by the move); not archived until then.
+  5:12 PM SUITE FOUND ONE REAL FAULT, 35H's: hurtFloor.test.ts:355 counts /thorn/i in engine.ts (THORN_BASE 23, now 26). The check stands.
+  RULED 5:11 PM: 35Z fixes it in the join: railArtReady (general name), the comment names no creature.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
   CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
