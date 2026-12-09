@@ -219,6 +219,14 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   to run stageSheets.test and fix 3-5's own row. LESSON for the level card: a level that changes a shared row (stagePlan, stageSheets,
   registry) runs every test file that imports it (DIRECT-34 ran 20 import-sized files; three reds reached the release).
 - DIRECT-35 433768552 (6:36 PM): the shrine moved to 28,800 (Dot's reply 3 s+ on screen), as sent back.
+- DIRECT-35 6:55 PM (its line; head 1c3746363): the touched-test run on 433768552, 838/846, six reds caused by 3-5 (all five files green
+  at bc9f07dc6). FIXED in 3-5's data: zones (three dark stretches; W3 recipe asks 2+), easyMode (a heart by every checkpoint), its preload
+  row ['props2']. ENGINE/TEST-SIDE, RULED 6:55 PM to REL-0109 on the candidate after a TRIAL merge of 1c3746363 (root fixes, one commit each):
+  (4) stageSheets 'foe:oldThorn': sheetWarm names the rail head a foe sheet, it has no sprite (railArt bakes it): its own preload key
+  (3-3's 'giant' precedent) or skip a baked kind already preloaded, by a probe; (5) stageQuality "5 of 9 lone forks reversed": the old
+  generator's fork population FIXED (every id built through the old builder, even a direct one), thresholds unchanged, the shipped mix
+  printed; (6) w3Puzzles' two awake-vine tests re-pointed at buildProtoStage of HAND_STAGES['3-5'] (the piece stays tested; removal with
+  the dead-proto follow-up). DIRECT-35 leaves them red on its branch, owned by REL-0109.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
