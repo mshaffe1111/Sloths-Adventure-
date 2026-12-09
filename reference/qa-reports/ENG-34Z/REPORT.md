@@ -44,7 +44,7 @@ along the path x 1979 > 2211 > 3074 and home; the door's call gone at the touch:
 | 4 the lock vs 857e84cf6, 16 layouts x both settings | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, the same 41 stages as 34Y's run) | lock-base.txt, lock-head.txt |
 | 5 drawcheck ALONE | `played 48 of 48 asked (scenario x orientation)` `PASS (1030 s ...)` EXIT 0, 3:11:38-3:28:48 PM, `alone: 0 other check processes`; 48 ✓, 0 breaches (notes reported under their limits) | drawcheck.txt |
 | 5 clipcheck | `PASS (83 known) (1103 s ...)` EXIT 0, 1:40-1:58 PM: the same 83 known as 34Y's and 34L's runs. Its saves play no hum stage; the hum toy's screens are the stills | clipcheck.txt |
-| 5 timecheck (full history fetched; the clone was shallow) | TIME_LINE | time.txt |
+| 5 timecheck (full history fetched; the clone was shallow) | `time-stamp check over 857e84cf6..HEAD: 40 commits, 4 files, 418 lines they wrote, 35 stamps` `PASS` EXIT 0 (it first caught MY stamp, a later time written ahead in this page's hours line; reworded from `date` before the push, then PASS) | time.txt |
 | 5 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` EXIT 0 | gen.txt |
 | 5 artcheck / knowncheck | `PASS` EXIT 0 / `src/game/artUse.allow.json: 210 entries` `PASS` EXIT 0 | artcheck.txt, knowncheck.txt |
 | 6 sayspage 3-3, `all` (every laid line, each in turn, then the closing), both settings, default and Skip tips | `PASS: every story line the stage lays, and every must, came up on the card` EXIT 0: in all four runs "he walked to the end" and `THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts`, each ON THE CARD: the must 0.0-0.1 s after it was said; Dot's three 0.1-19.3 s after ("I'm not hiding..." 19.2-19.3 s, behind the must's card); Pokey's 6.8-7.8 s after. (A first run without `all`, the closing's two lines only, was stopped after 2 of 4 runs, both PASS: replaced by this one) | sayspage-3-3-all.txt |
@@ -110,6 +110,6 @@ Pokey's aside on the toy only (see below). (4) The stills are PNG at 2x (46 MB w
   suite started first in a clean worktree with drawcheck chained after it ALONE (a script waiting on the suite's EXIT); stills in JPEG.
 
 ## Hours and cost
-Started 12:59 PM ET; this line written 3:30 PM ET (from `date`), about 2 h 33 m, inside the brief's hard stop. The push mark (2:59 PM) was met for the code
+Started 12:59 PM ET; this line written 3:30 PM ET (from `date`), 2 h 31 m, inside the brief's hard stop. The push mark (2:59 PM) was met for the code
 (c5d66fd1a, pushed); the report's last lines waited on the suite (110 min) and drawcheck (17 min), which ran one after another, ALONE.
 Cost: not shown to this session (get_session carries no cost), so I cannot give a number; REPORTED nowhere, CHECKED nowhere.
