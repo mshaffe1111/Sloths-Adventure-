@@ -125,4 +125,4 @@ eye-light cone, the lantern's halo, the edge pulse and the noise ring are small 
 takes, style 0.8, through tools/art/w6to10/stillsgpu.py. Sandbox limit 35 min. Balance before: ~$27.7.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 3:17 PM | sandbox (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token), spec-35a 29 takes | the lead | ~$1.0 est | (filled in when back) |
+| 3:17 PM | sandbox 6b19bac8521aa6716e04ede7 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 35 min), created 20:32 UTC = 3:32 PM ET (the create was cut off three times by restarts and messages first), spec-35a 29 takes started 3:33 PM | the lead | ~$1.0 est | (filled in when back) |

@@ -49,7 +49,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-97.
 - THE LEAD: 3-5's painted art on HF (the sandbox create needs a person's OK; it was cut off three times by restarts and messages) (hf35: head x3 moods, tip, root body; border, lantern, curtain, leaf strip, tangle), due
   ~4:45 PM. Then: 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it ~7:45-8:10 PM.
-- ENDED: ENG-34Z ACCEPTED 3:31 PM, archived (12:59 to 3:30 PM, 2 h 31 min; cost not visible). 3-4'S PIECES FROZEN at t-eng-34
+- ENDED: ENG-34Z ACCEPTED 3:31 PM, archived ($20.41; 12:59 to 3:30 PM, 2 h 31 min). 3-4'S PIECES FROZEN at t-eng-34
   c5d66fd1a (report-only after it, to c0d684ce8: 0 files outside its qa folder, CHECKED). CHECKED by the lead in its logs: full suite
   5102 / 5099 pass / 0 fail / 3 todo (exit 0, done 3:11 PM); lock 102/102 unchanged vs 857e84cf6; drawcheck ALONE PASS (1030 s, done
   3:28 PM); clipcheck PASS (83 known). REPORTED: KEEP THE BEAT 160/160, plainBots 5/5, phraseCheck 12/12, the grotto toy 2/2,
