@@ -96,3 +96,22 @@ test("a rung line is help only once the rung says it (a lesson's own words stay 
   rungLinesClear();
   assert.ok(!isHelpLine(t), 'the stage ended: a lesson line again');
 });
+
+test("the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.test.ts)", async () => {
+  const { FADE_K, GuideQueue } = await import('./dotGuide.ts');
+  const { pushHelpLine } = await import('./helpLadder.ts');
+  const env = { danger: false, moveCount: () => 0, stale: () => false };
+  const t = rungLine('leap', 'screen')!;
+  rungSaid(t);
+  const q = new GuideQueue(true);
+  q.fadeK = FADE_K;
+  q.push({ key: 'lesson:fruit:0', text: 'Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens.', kind: 'info', who: 'Dot', source: 'lesson', soon: true, waitMs: 9000 }, 0);
+  let at = -1;
+  for (let now = 0; now <= 60000 && at < 0; now += 100) {
+    if (now === 3000) pushHelpLine(q, helpGuideLine(t, 'teach') as never, now);
+    q.tick(now, env as never);
+    if (q.cur?.line.text === t) at = now;
+  }
+  rungLinesClear();
+  assert.ok(at - 3000 > 15000, `on her card once the unread card went, ${at - 3000} ms after it was sent`);
+});

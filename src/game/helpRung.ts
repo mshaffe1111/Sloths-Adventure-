@@ -101,6 +101,11 @@ export class PutBackWatch {
     return { piece, count: c.n, say };
   }
 
+  /** the piece's line was dropped before she showed it (he passed it, or it waited too long): it is not said, and may come again */
+  unsay(k: string): void {
+    this.told.delete(k);
+  }
+
   /** he stands here (a grounded frame): every counted piece he is past along the travel resets */
   stood(at: Mark): void {
     if (!this.counts.size) return;

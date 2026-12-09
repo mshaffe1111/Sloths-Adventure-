@@ -13,7 +13,7 @@ import { recorder } from './playRecorder.ts';
 import { setControlStyle } from './controlPrefs.ts';
 import { dotText } from './dotLines.ts';
 import { LESSON_DOT } from './lessons.ts';
-import { MOVE_LINES } from './helpLadder.ts';
+import { MOVE_LINES, helpLineOnScreen } from './helpLadder.ts';
 import { stuckLine } from './stuckHelper.ts';
 import type { Platform, Rope, Vine } from './types.ts';
 
@@ -275,6 +275,62 @@ test("1-2 easy: Dot never says two help lines at once: the stuck helper's line w
     // (in the frame it comes down, or the next: the stuck helper speaks, after it, never beside it)
     f.r.frame();
     assert.ok(said(f, stuck) >= 1, 'then the stuck helper speaks');
+  } finally {
+    f.done();
+  }
+});
+
+/** her card busy for good (an unread card ahead): the engine's lines are said, never reported on screen (RealPlay reports each at once) */
+function cardBusy(f: Flight) {
+  const e = f.r.e as unknown as { guide: (text: string, s: number, o?: unknown) => void; player: { x: number; y: number }; gameTime: number };
+  const own = Object.getPrototypeOf(e).guide as (text: string, s: number, o?: unknown) => void;
+  e.guide = function (text, s, o) {
+    f.r.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime });
+    own.call(this, text, s, o);
+  };
+}
+const helpUp = (f: Flight) => (f.r.e as unknown as { helpLine: { text: string; shown: boolean } | null }).helpLine;
+
+test('1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said', () => {
+  const f = open('1-2', 'easy', 'screen');
+  try {
+    cardBusy(f);
+    const P = gapAhead(f.e);
+    const L = f.e.platforms.filter((q) => q.type === 'solid' && q.x >= P.x + P.width && Math.abs(q.y - P.y) < 200).sort((a, b) => a.x - b.x)[0];
+    for (let k = 0; k < 3; k++) gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 1, 'sent at the 3rd');
+    assert.ok(helpUp(f) && !helpUp(f)!.shown, 'waiting, not on her card');
+    f.r.stand(L.x + 40, L.y);
+    f.r.frame();
+    f.r.frame();
+    assert.equal(helpUp(f), null, 'dropped once he stood past the piece');
+    assert.ok(f.r.passed.some((p) => p.text === SINGLE.screen), 'taken out of her queue');
+    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`, `help unseen gap:${P.id}:r 0 E`]);
+  } finally {
+    f.done();
+  }
+});
+
+test('1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again', () => {
+  const f = open('1-2', 'easy', 'screen');
+  try {
+    cardBusy(f);
+    const P = gapAhead(f.e);
+    for (let k = 0; k < 3; k++) gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 1, 'sent at the 3rd');
+    f.r.wait(46);
+    assert.equal(helpUp(f), null, 'gone after 45 s unseen');
+    assert.ok(f.helps().includes(`help unseen gap:${P.id}:r 3 E`), f.helps().join(' | '));
+    gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 2, 'the 4th says it again');
+    // (this time it reaches her card)
+    helpLineOnScreen(SINGLE.screen);
+    f.r.frame();
+    assert.ok(helpUp(f)?.shown, 'on her card');
+    gapFail(f, P);
+    gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 2, 'said once seen: never again');
+    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`, `help unseen gap:${P.id}:r 3 E`, `help move gap:${P.id}:r 4 E single`]);
   } finally {
     f.done();
   }

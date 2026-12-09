@@ -37,8 +37,14 @@ export const STEP_LINE = 'Ooh, look! A step. Up you go.';
 export const STEP_CUT = 'w1-boulder-grey-moss';
 /** a ladder line is taken down this long (s of play) after it is said: her own clock holds while he blinks after each set-back */
 export const LINE_UP_S = 8;
-/** a ladder line never put on screen in this long (game seconds; Quiet, or her bubble busy) is taken down all the same */
-export const LINE_WAIT_S = 30;
+/**
+ * a help line (the ladder's, or the rung's off 1-1) never put on screen in this long (game seconds; Quiet, or her bubble busy) is taken down
+ * all the same; it waits this long in her queue too (helpGuideLine waitMs). The lead's ruling B, 12-09 (ENG-HL1): an unread lesson card
+ * waiting for a tap stays up about 3x its reading time, and a help line waited only 15 s behind it (dotGuide.ts GUIDE.waitMs.struggle), so
+ * it was dropped unseen (the real page, 1-6 Easy, behind "Run through petals to pick them up."). 45 s outlasts such a card. It is dropped
+ * sooner when he stands past its piece, and a line dropped unseen is not said (engine.ts helpLineDown)
+ */
+export const LINE_WAIT_S = 45;
 /**
  * Her bubble tells the engine when a ladder line is first on screen (DotGuide.tsx, where the queue's onScreen is called; RealPlay at once):
  * the line's LINE_UP_S count from then, not from when the engine sent it (INT-1-1, the Critic's find: the 8 s ran out unseen)
@@ -80,14 +86,15 @@ export function isHelpLine(text: string): boolean {
  * help that her tip rules don't judge again (the ladder is the one place that decides help: a move already taught this stage is the
  * point, not a repeat)
  */
-export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number } | null | undefined {
+export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number; waitMs?: number } | null | undefined {
   if (!isHelpLine(text)) return undefined;
   if (help === 'quiet') return null;
   // (`soon`: due now, so neither Tips' 30 s gap nor its busy count holds it back; a fall in progress still does)
   // (keyed as any engine line is, `engine:<words>`: the engine's "passed" for it, DotGuide passedLine, takes it down)
   // (`anyway`: it starts while he blinks after a set-back or is in the air: a player set back every 2 s is always one or the other)
   // (`said`: the engine's words, so her "shown" report reaches the engine for it as for any engine line, guideShown.ts)
-  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, said: text, ms };
+  // (`waitMs`: it waits out an unread card ahead of it, LINE_WAIT_S, not the struggle kind's 15 s)
+  return { key: `engine:${text}`, text, kind: 'struggle', who: 'Dot', source: 'struggle', soon: true, anyway: true, said: text, ms, waitMs: LINE_WAIT_S * 1000 };
 }
 
 /**
@@ -175,7 +182,8 @@ export class HelpLadder {
       c!.fired.add(rung);
       out.push({ rung, piece, count: c!.n });
     };
-    if (c.n === this.r.move) fire('move');
+    // (at the 3rd, or at the next put-back after a move line that was dropped unseen: unsay)
+    if (c.n >= this.r.move) fire('move');
     if (this.setting === 'easy') {
       if (c.n === this.r.pad) fire('pad');
       if (c.n === this.r.step && this.canGrow(piece)) fire('step');
@@ -190,6 +198,11 @@ export class HelpLadder {
       if (out.some((a) => a.rung === 'offer' || a.rung === 'reask')) c.asking = true;
     }
     return out;
+  }
+
+  /** the move line at a piece was dropped before she showed it (he passed, or it waited too long): it is not said, and may come again */
+  unsay(k: string): void {
+    this.counts.get(k)?.fired.delete('move');
   }
 
   /** Normal's answer to the offer at a piece: true when the steps should grow */

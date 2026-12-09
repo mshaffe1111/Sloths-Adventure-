@@ -30,7 +30,7 @@ import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { drawDoorPlate } from './sanctuaryDoor.ts';
-import { MODES, reached, type TravelMode } from './stageModes.ts';
+import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { routeBarOf, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
@@ -3080,7 +3080,10 @@ export class GameEngine {
           if (!cap || !(hs!.some((z) => z.y !== undefined && Math.abs(z.x1 - g.x) < 3) && hs!.some((z) => z.y !== undefined && Math.abs(z.x0 - r) < 3))) this.softAt = { x: Math.max(a + 30, Math.min(b - 30, p.x)), y: g.y, x0: a, x1: b };
         }
         // (standing past a piece the help ladder counts resets it: one compare, helpLadder.ts stood)
-        if (g && this.help) this.help.stood(p);
+        if (g && this.help) {
+          this.help.stood(p);
+          this.helpLinePast();
+        }
       }
       // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall, AT the line:
       // within HURT_LINE_DEPTH under it, never every storey below a mid-tower bed)
@@ -5965,7 +5968,7 @@ export class GameEngine {
     }
     this.respawnAtCheckpoint(d.reason);
     if (this.rungDue) {
-      this.rungSay(this.rungDue);
+      this.rungSay(this.rungDue.text, this.rungDue.piece);
       this.rungDue = null;
     }
     // Dot's flight: she says a life went (QA, 2026-10-25: losing one came with no line)
@@ -6013,7 +6016,7 @@ export class GameEngine {
     this.respawnAtCheckpoint('hurt', false);
     sound.playOneUp();
     if (this.rungDue) {
-      this.rungSay(this.rungDue);
+      this.rungSay(this.rungDue.text, this.rungDue.piece);
       this.rungDue = null;
     }
     return true;
@@ -6025,7 +6028,7 @@ export class GameEngine {
   /** what he was making for since he last stood: the ground he took off from, the liana he swung on, the root he crept along */
   private aim: { from: Platform | null; vine: number; rope: number } = { from: null, vine: -1, rope: -1 };
   /** the rung's line after a lost life: said once he is back at his flag (stepDown), not over the beat */
-  private rungDue: string | null = null;
+  private rungDue: { text: string; piece: RungPiece } | null = null;
 
   /** once a frame: where he stands (a count he is past resets) and what he holds since */
   private rungTrack() {
@@ -6038,6 +6041,7 @@ export class GameEngine {
       a.vine = -1;
       a.rope = -1;
       rung.stood(p);
+      this.helpLinePast();
     } else if (p.isVineSwinging && p.swingVineId !== undefined) {
       this.aim.vine = p.swingVineId;
       this.aim.rope = -1;
@@ -6121,15 +6125,19 @@ export class GameEngine {
     // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
     recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${piece.move}`);
     if (!text) return;
-    if (later) this.rungDue = text;
-    else this.rungSay(text);
+    if (later) this.rungDue = { text, piece };
+    else this.rungSay(text, piece);
   }
   /** the rung's line in her bubble: a stuck helper's line still waiting gives way (one help line at a time), then the ladder's own way */
-  private rungSay(text: string) {
+  private rungSay(text: string, piece: RungPiece) {
+    const vert = this.mode.travel === 'up' || this.mode.travel === 'down';
     for (const st of this.stuckSent) this.callbacks.onGuide?.(st.text, 0, true);
     this.stuckSent = [];
     rungSaid(text);
-    this.helpSay(text, 6);
+    this.helpSay(text, 6, { past: (at) => reached(this.mode, vert ? at.y : at.x, piece.past), unseen: () => {
+      this.rung?.unsay(piece.k);
+      recorder.event('help', `unseen ${piece.k} ${this.rung?.count(piece.k) ?? 0} ${this.easy ? 'E' : 'N'}`);
+    } });
   }
 
   // ───────────────────────────── the help ladder (R-165.62, helpLadder.ts) ─────────────────────────────
@@ -6179,7 +6187,16 @@ export class GameEngine {
     const s = help.setting === 'easy' ? 'E' : 'N';
     for (const a of help.putBack(x)) {
       recorder.event('help', `${a.rung} ${a.piece.k} ${a.count} ${s}`);
-      if (a.rung === 'move') this.helpSay(moveLine(this.pieceMove(a.piece), lessonInputMode()), 6);
+      if (a.rung === 'move') {
+        const pc = a.piece;
+        this.helpSay(moveLine(this.pieceMove(pc), lessonInputMode()), 6, {
+          past: (at) => this.mode.past(at, travelSpan(this.mode, pc.x0, pc.x1)),
+          unseen: () => {
+            help.unsay(pc.k);
+            recorder.event('help', `unseen ${pc.k} ${help.count(pc.k)} ${s}`);
+          },
+        });
+      }
       else if (a.rung === 'step') {
         this.growSteps(a.piece);
         this.helpSay(STEP_LINE, 5);
@@ -6210,19 +6227,30 @@ export class GameEngine {
   }
 
   /** the ladder's line up in her bubble, and when it comes down (game time) */
-  private helpLine: { text: string; until: number; shown: boolean } | null = null;
-  private helpSay(text: string, seconds: number) {
+  /**
+   * `past`: he stands past its piece (a line still unseen then is dropped: a late line about a piece passed is noise); `unseen`: what
+   * dropping it unseen undoes (the once-a-run mark: a line she never showed is not said). The lead's ruling B, 12-09
+   */
+  private helpLine: { text: string; until: number; shown: boolean; past?: (at: Mark) => boolean; unseen?: () => void } | null = null;
+  private helpSay(text: string, seconds: number, o: { past?: (at: Mark) => boolean; unseen?: () => void } = {}) {
     this.helpLineDown();
     // (an older line's on-screen report is stale: this one counts from its own)
     takeHelpOnScreen();
     this.guide(text, seconds);
-    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false };
+    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false, ...o };
   }
-  /** takes the ladder's line down (DotGuide passedLine): after its time, and always when the offer opens */
+  /** takes the help line down (DotGuide passedLine): after its time, when he stands past its piece unseen, and always when the offer opens */
   private helpLineDown() {
-    if (!this.helpLine) return;
-    this.callbacks.onGuide?.(this.helpLine.text, 0, true);
+    const h = this.helpLine;
+    if (!h) return;
+    this.callbacks.onGuide?.(h.text, 0, true);
     this.helpLine = null;
+    if (!h.shown) h.unseen?.();
+  }
+  /** a grounded frame: a help line not yet on her card goes once he stands past its piece */
+  private helpLinePast() {
+    const h = this.helpLine;
+    if (h && !h.shown && h.past?.(this.player)) this.helpLineDown();
   }
 
   /** the boxes the ladder would grow at a piece, from the piece as laid (helpLadder.ts stepsFor) */
