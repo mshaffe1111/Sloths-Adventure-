@@ -113,10 +113,10 @@ try {
     await page.keyboard.down('ArrowUp');
     await until(() => window.__engine().player.climbing && window.__engine().player.y < 640, 300);
     await page.keyboard.up('ArrowUp');
-    await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.vine && Math.abs(q.th.x - 2074) < 1); return Math.abs(r.sway.a) > 0.12; }, 400);
+    await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.vine && Math.abs(q.th.x - 2074) < 1); return Math.abs(r.sway.a) > 0.06; }, 900);
     await shot('t1-climb-midswing');
     await read(() => { const p = window.__engine().player; Object.assign(p, { x: 700, y: 770, vx: 0, vy: 0, grounded: true, climbing: false }); });
-    await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); return tp.runs.some((r) => Math.abs(r.sway.a) > 0.15 && r.th.x < 1000); }, 400);
+    await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); return tp.runs.some((r) => Math.abs(r.sway.a) > 0.08 && r.th.x < 1000); }, 900);
     await shot('t2-hanging-midswing');
     await read(() => { const p = window.__engine().player; Object.assign(p, { x: 2880, y: 510, vx: 0, vy: 0, grounded: true, climbing: false }); });
     await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.fuse && Math.abs(q.th.x - 3110) < 1); return r && tp.reach(r.fuse, window.__engine().pieceHost) > 230; }, 600);
