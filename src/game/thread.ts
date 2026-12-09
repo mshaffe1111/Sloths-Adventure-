@@ -92,6 +92,9 @@ export interface HumNote {
   due: number;
   off: number;
   verdict: HumVerdict;
+  /** a note of the EXIT REPLAY (ENG-34D, humReplay.ts): his take played back at the door. `t` and `due` are the game time it plays at
+   *  (on the stage beat); `how`, `off` and `verdict` are the take's. Absent: a note he plays */
+  replay?: true;
 }
 /** a try at a phrase is complete (every note of it played since he stepped off its ledge): how many TRUE of how many, and whether it
  *  was clean (every note true and no soft note in the try) */

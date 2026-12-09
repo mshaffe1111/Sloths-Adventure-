@@ -90,6 +90,9 @@ export interface StageStats {
   /** a stage's pacer race (pacer.ts; 2-7's mail boat): won when he reached the dock before it; its time and his, s from the start of
    *  the race leg. A medal's, never a fail; absent on a stage with no pacer or a run that never reached the dock */
   race?: { won: boolean; boat: number; him: number };
+  /** a stage's hum (3-4, humReplay.ts humTally): per phrase, in the stage's order, his last takes TRUE of its notes. The clear card
+   *  shows it; the stage's saved result keeps each phrase's best (stageBest.ts `hum`). Absent on a stage that lays no hum phrase */
+  hum?: Array<{ phrase: string; true: number; total: number }>;
 }
 
 export interface BadgeCounters {
