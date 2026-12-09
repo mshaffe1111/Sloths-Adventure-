@@ -1,5 +1,5 @@
-ENG-HL1: DOT STEPS IN AFTER 3 PUT-BACKS AT ONE PIECE, ON EVERY STAGE (the help ladder's first rung past 1-1). Opus 5.5 high, role
-engine. Base: main bdd0b772009e0b44baf76cb3c403ce778bae4fbb (0.10.7, live; 0.10.8 may merge while you work: take main when the lead
+ENG-HL1: DOT STEPS IN AFTER 3 PUT-BACKS AT ONE PIECE, ON EVERY STAGE (the help ladder's first rung past 1-1). Role engine, effort high.
+Base: main bdd0b772009e0b44baf76cb3c403ce778bae4fbb (0.10.7, live; 0.10.8 may merge while you work: take main when the lead
 says). Branch t-eng-help from that hash (check it is free first), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
 (send_message, priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the
 same step. Clock: start now. CHECKPOINT 1 (the plan: what a piece is off 1-1, where the count lives, which line each piece kind gets,
