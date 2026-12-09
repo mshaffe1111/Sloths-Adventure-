@@ -26,10 +26,36 @@ at once; on a hum stage the recorded piece and the court drum go quiet, ONLY the
   drumStep returns on a hum stage; musicState gives `band`.
 - **thread.ts and threadPiece.ts: NO line changed.** phrase.ts: no line changed (its existing `phraseStart` is read).
 
-## The toy's notes, per phrase (for the level builder: lay heights to these; "pitch is height")
-- creep (6 threads, beats 4-9): D E F# F# E F# (lullaby degrees 1 2 3 3 2 3). climb (grab + 3 knots): A B A C# (5 6 5 7).
-- The whole tune, 20 notes, in order across a stage's phrases: 1 2 3 3 2 | 3 5 6 5 7 | 6 1' 2' 2' 1' 6 | 5 5 2 1 (D major; bells sound an
-  octave up). Note: the toy's knotted climb rises while its pitches go A B A C#: on 3-4 a knotted climb belongs where the tune rises (34E).
+## The toy's notes, per phrase, as the level builder reads them (humTune.ts humScore; "pitch is height": lay heights to these)
+Phrases in ledge order, notes by beat from the phrase's ONE. "Tune #": its place in the tune; "step": scale steps over the home note D;
+"sounds": the bell's note (an octave over the tune). x is the Normal toy's (Easy's creep threads sit at its own beat spacing).
+| phrase | beat | note | tune # | step | sounds |
+|---|---|---|---|---|---|
+| creep | 4 | thread 3 (x 1979) | 1 | 0 | D5 |
+| creep | 5 | thread 4 (x 2060) | 2 | 1 | E5 |
+| creep | 6 | thread 5 (x 2141) | 3 | 2 | F#5 |
+| creep | 7 | thread 6 (x 2221) | 4 | 2 | F#5 |
+| creep | 8 | thread 7 (x 2302) | 5 | 1 | E5 |
+| creep | 9 | thread 8 (x 2383) | 6 | 2 | F#5 |
+| climb | 0 | thread 9, the grab (x 3074) | 7 | 4 | A5 |
+| climb | 1 | thread 9 knot 1 | 8 | 5 | B5 |
+| climb | 2 | thread 9 knot 2 | 9 | 4 | A5 |
+| climb | 3 | thread 9 knot 3 | 10 | 6 | C#6 |
+
+On Easy the odd beats (creep 5, 7, 9; climb knots 1 and 3) are the band's. The whole tune is 20 notes in order across a stage's phrases:
+scale degrees 1 2 3 3 2 | 3 5 6 5 7 | 6 1' 2' 2' 1' 6 | 5 5 2 1 (D major). The toy's knotted climb goes up while its pitches go
+A B A C#, so on 3-4 a knotted climb belongs where the tune rises (for 34E's check).
+
+## On a hum stage: the ambience plays on while the recorded piece and the drum rest (the lead's condition (i), traced)
+logs/ambTrace.txt (probes/ambTrace.ts). It runs the real game sound with a stand-in audio core, with World 3's ambience set the way App.tsx
+sets it and the engine's music state handed over every step. One line per bar. Excerpt:
+```
+3-93 t  14.27  ambience deep_cave (started 1, stopped 0)  band 1     stems: mix 0.00 bed 0.00 beat 0.00 top 0.00 ...  drum voices 0   hum voices 7 (band 1)
+3-2  t  14.27  ambience deep_cave (started 1, stopped 0)  band null  stems: mix 1.00 bed 1.00 beat 1.00 top 1.00 ...  drum voices 0   hum voices 0
+2-9  t  14.27  ambience deep_cave (started 1, stopped 0)  band null  stems: mix 1.00 bed 1.00 beat 1.00 top 1.00 ...  drum voices 20  hum voices 0
+```
+(The probe sets World 3's ambience on all three stages. The trace shows the ambience was never stopped and the drum on 2-9 kept its
+four hits a bar. The ambience's own bus is touched only by pause and the volume sliders, never by the hum, conductor.ts:523,686.)
 
 ## Largest delay between his touch and the sound (the lead's ask)
 A TRUE note touched EARLY rings on its beat: up to the window, **150 ms on Normal, 250 ms on Easy**, by design. Late TRUE or SOFT rings at
@@ -47,6 +73,7 @@ once: the piece sees a contact one or two steps after it (threadPiece t0..t1), s
 | 3 lock vs fc3980127 | TO FILL | logs/lock.txt |
 | 3 speed: no allocation a frame | an hour of steps (108,000), whole band, Normal and Easy, the engine's BarRun: `1 young-generation collections` each; empty loop 0 | logs/alloc.txt |
 | 4 proof you can hear | the scheduled-event log, both settings: clean, soft, fall (times, beats, notes, layers) | logs/humLog.txt |
+| lead (i) ambience on, piece and drum quiet, hum stage only | traced per bar above | logs/ambTrace.txt |
 | lead (ii) 2-9 / 3-2 / 3-1 as on the base | every sound call and every music state hashed over 900 steps, both settings: base fc3980127 = head 6ab7a66ec = head bf30aa5c2 | logs/soundTrace.txt |
 | build | `BASE_PATH=/Sloths-Adventure-/ npx vite build` EXIT 0; chunkcheck `PASS` | logs/build.txt, logs/chunk.txt |
 
