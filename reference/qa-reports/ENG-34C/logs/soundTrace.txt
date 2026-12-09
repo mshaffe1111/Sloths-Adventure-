@@ -14,3 +14,11 @@ EXIT 0
 3-1 normal: 6 sound calls (playFlowerPickup,playJump,playTreeClimb,playVineGrab) hash 38f1aa1a8af74de0; 900 music states hash fec85e792a21c44b; at x 1260.0
 3-1 easy: 6 sound calls (playFlowerPickup,playJump,playTreeClimb,playVineGrab) hash 38f1aa1a8af74de0; 900 music states hash fec85e792a21c44b; at x 1260.0
 EXIT 0
+== head bf30aa5c2 (after the fall and Easy fixes)
+2-9 normal: 900 sound calls (drumTick) hash 0cf14c57665dbf85; 900 music states hash 204fca611ce2862f; at x 839.0
+2-9 easy: 900 sound calls (drumTick) hash 9445f097c4df2fe3; 900 music states hash 204fca611ce2862f; at x 839.0
+3-2 normal: 3 sound calls (playCheckpoint,playFlowerPickup) hash 869466f2ab63b847; 900 music states hash 204fca611ce2862f; at x 1981.0
+3-2 easy: 3 sound calls (playCheckpoint,playFlowerPickup) hash 869466f2ab63b847; 900 music states hash 204fca611ce2862f; at x 1981.0
+3-1 normal: 6 sound calls (playFlowerPickup,playJump,playTreeClimb,playVineGrab) hash 38f1aa1a8af74de0; 900 music states hash fec85e792a21c44b; at x 1260.0
+3-1 easy: 6 sound calls (playFlowerPickup,playJump,playTreeClimb,playVineGrab) hash 38f1aa1a8af74de0; 900 music states hash fec85e792a21c44b; at x 1260.0
+EXIT 0
