@@ -9,7 +9,7 @@ your base: src/game/stageQuality.test.ts (growthBreaks and the test "stages grow
 like-with-like, INT-11, D40, the 12-04 fragment ruling), src/game/stageTime.ts (targetSeconds, TYPICAL_W1/W10, TYPE_FACTOR,
 STAGE_DRIFT), and how the old builder makes a stage reach its length.
 
-THE RED (the lead CHECKED it 4:20 PM on DIRECT-34's head b87e0333 merged on your base; World 3's direct levels count as old-builder
+THE RED (the lead CHECKED it 4:20 PM on DIRECT-34's head b87e0333, which is built on your base; World 3's direct levels count as old-builder
 stages, so Worlds 3 and 4 are read whole):
   "GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 180.5 -> 174.3 JUDGED" -> 'World 4 is shorter than World 3'.
   Typical seconds: 3-1 169.7 gen2 | 3-2 173.0 direct | 3-3 160.2 direct | 3-4 188.5 direct (was 164.5 old) | 3-5 180.5 | 3-6 181.1 |
