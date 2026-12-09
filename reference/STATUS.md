@@ -92,6 +92,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   that fits all is y 597-600 on Easy, 3 px. RULED 10:11 PM (R), replacing (A): the threads stay as at 6ebf82223; the FLOOR ends a
   standing reach (computed from his body box and the touch test) short of the first creep note, the water starts there; rule 0
   amended to "floor from the root's near end to where 0b allows, at least most of the count-in" (bound said by it); 0b unchanged.
+  10:13 PM (R) built (REPORTED): STAND_SHORT 31.5 px (half body 22 + a frame of run 9.5; flown 14.7-14.9 px past an end); floor ends
+  Normal 1947.5 (90% of count-in), Easy 1998.5 (92%); bound 3/4. 0b also caught Easy's LAST creep thread 2 px before the far bank
+  (already so at 6ebf82223). RULED (S): Easy's far bank starts at 2529.5 (Normal 2500), the rule stays strict.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
