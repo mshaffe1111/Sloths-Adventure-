@@ -45,7 +45,7 @@ export const LINE_WAIT_S = 30;
  */
 let onScreenText: string | null = null;
 export function helpLineOnScreen(text: string): void {
-  if (HELP_LINES.has(text)) onScreenText = text;
+  if (isHelpLine(text)) onScreenText = text;
 }
 /** the ladder line reported on screen since the last call, or null (the engine reads it each frame) */
 export function takeHelpOnScreen(): string | null {
@@ -58,6 +58,21 @@ export const REASK_LINE = "Still want that step? It's yours.";
 
 /** every line the ladder says (Dot's guide shows these as struggle help: helpGuideLine) */
 export const HELP_LINES: ReadonlySet<string> = new Set([...Object.values(MOVE_LINES).flatMap((m) => [m.touch, m.pad]), STEP_LINE]);
+/**
+ * the lines the first rung off 1-1 has said this stage (helpRung.ts): a lesson's own words, so they are help only once the rung says them,
+ * until the stage ends (engine.ts rungPutBack and stop). Empty on 1-1
+ */
+const rungSaidNow = new Set<string>();
+export function rungSaid(text: string): void {
+  rungSaidNow.add(text);
+}
+export function rungLinesClear(): void {
+  rungSaidNow.clear();
+}
+/** a help line: the ladder's own, or one the rung has said this stage (Dot's guide shows it as struggle help, never on Quiet) */
+export function isHelpLine(text: string): boolean {
+  return HELP_LINES.has(text) || rungSaidNow.has(text);
+}
 
 /**
  * How Dot's guide shows a line the engine sent (DotGuide.tsx engineLine): undefined when it is not one of the ladder's; null when it is
@@ -66,7 +81,7 @@ export const HELP_LINES: ReadonlySet<string> = new Set([...Object.values(MOVE_LI
  * point, not a repeat)
  */
 export function helpGuideLine(text: string, help: 'teach' | 'reminders' | 'quiet', ms?: number): { key: string; text: string; kind: 'struggle'; who: 'Dot'; source: 'struggle'; soon: true; anyway: true; said: string; ms?: number } | null | undefined {
-  if (!HELP_LINES.has(text)) return undefined;
+  if (!isHelpLine(text)) return undefined;
   if (help === 'quiet') return null;
   // (`soon`: due now, so neither Tips' 30 s gap nor its busy count holds it back; a fall in progress still does)
   // (keyed as any engine line is, `engine:<words>`: the engine's "passed" for it, DotGuide passedLine, takes it down)
