@@ -1,0 +1,45 @@
+ENG-35Z: 3-5'S PIECES ON ONE LINE, THEN FROZEN (merge the roof-rail hunter and its hunted ground; prove them together; 3-5's pieces
+READY). Role engine, effort xhigh (a merge box). Base: t-eng-34 at c5d66fd1a (3-4's frozen pieces; `git fetch origin t-eng-34`, then
+`git rev-parse c5d66fd1a`). Branch t-eng-35 from that hash (check it is free), forward only, every commit [skip ci]. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+
+THE CLOCK IS THE POINT. Matt, 2:22 PM: "level 3-5, your job is to get it done in 5 hours" (the whole stage: pieces, this merge, the
+level, played to the exit; started 3:12 PM, target 8:12 PM). You have 45 MINUTES; hard stop 1 h 15. CHECKPOINT 1 at 15 minutes (both
+merges done, conflicts named and how ruled, tsc clean). No full unit suite here (it runs once, at the release): the files your
+merge touches, whole, and the checks below.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/art/hf35/README.md; the two lanes' reports, each on its branch: reference/qa-reports/ENG-35H/REPORT.md (t-eng-35h),
+reference/qa-reports/ENG-35G/REPORT.md (t-eng-35g); their "how a level lays it" and EXACT NEXT STEP lines first.
+
+THE MERGES (by hash, `--no-ff`, one merge commit each): 1. t-eng-35h at the hash the lead sends; 2. t-eng-35g at the hash the lead
+sends. Where they meet (expected): predators/types.ts `catch?: 'tangle'` (ONE field, both added it: keep one), castPlay.ts (35H's
+dispatch and railers beside 35G's catchOf and CastPlay.tangled: the hunter's reset must run inside tangled), lay.ts (rows `rails`
+and `lanterns`/`leaves`/`curtains`/border), engine.ts, ways.ts (35H: inWorld drops the 'lure' way for 'lantern'; 35H's step reads
+fears directly). Keep every line of both sides unless they truly contradict; a real contradiction STOPS you: tell the lead with both
+sides' file:line. CHECK nothing was lost (the merged changed lines = the union of both lanes', a sorted multiset, as ENG-34Z did).
+
+THE JOIN TO PROVE (one joined toy: 35H's 3-91 gains 35G's rows, or a new id that is free; both orientations, both settings):
+a. Leaves wake it: steps on the leaf strip in reach make it WARY at the spot; moss does not; standing still does not.
+b. Cover loses it: hunting, he steps into a moss curtain and is still 0.5 s (Easy 0.35): it loses him, searches, sleeps.
+c. A lantern stops it: the chase never enters a lantern's reach; standing in its light ends the hunt.
+d. The catch is the tangle: the tip touching him while it hunts = the tangle overlay, back at the LAST lantern, the hunter reset to
+   its post asleep, Normal a heart / Easy none, ONE put-back on the help rung (Dot's help at the 3rd catch near one spot).
+e. The cues: the edge pulse on the hunter's side and the warm lantern glow on the lantern's side, both right, upright and sideways.
+Each a test on the real engine, RED on c5d66fd1a (the pieces are not there) and green on your head.
+
+THE BAR (each with its counts line and log path):
+1. tsc; every test file either lane added or changed, whole; predators/*, castPlay*, stillness, heroNoise, lay, help*, dotGuide*,
+   inventory, catalog tests whole; the hum/thread/phrase files with KEEP THE BEAT 160/160 (3-4 must not move).
+2. The bots on the joined toy: castBots both settings, every tier to the door, 0 strands; a careful player (gaitCareful StillWatch)
+   never strands; say the catch counts per tier.
+3. The lock vs c5d66fd1a: 102/102 unchanged.
+4. drawcheck on the joined toy ALONE (DRAWCHECK_SCENARIOS=<toy>), both orientations; artcheck; knowncheck; generalitycheck;
+   clipcheck if any UI moved.
+5. LOOK AT IT: the joined toy on the real page, 390x844 and 844x390 at 2x, with the PAINTED art: asleep / wary (eye-light) /
+   hunting (the chase), hiding in a curtain, a lantern stopping it, the tangle and the return, the hush past the border, the leaves'
+   noise ring. Say plainly what looks rough.
+Not in this job: stage data for 3-5, new lines, a fix inside a lane's piece beyond the join (a piece fault: stop, tell the lead).
+REPORT: reference/qa-reports/ENG-35Z/REPORT.md on t-eng-35: the exact next step at the top (expected: "the lead freezes 3-5's pieces
+for the level builder"), every counts line, stills, minutes against your 45, cost. CHECKED vs REPORTED on every claim.
+Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
