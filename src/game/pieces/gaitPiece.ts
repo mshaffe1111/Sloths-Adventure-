@@ -452,7 +452,12 @@ export class GaitPiece implements StagePiece {
     // (the pieces step before he moves (engine.ts update): held at `at`, his own step carries him on by up to his top speed's frame
     //  before he is drawn, so he is held that much further back, and up to that much past `at` he came from behind it)
     const step = PHYS.maxRun * dt, p = host.player, gap = FOOT_HALF * r.tall + HERO_CORE + 2 + step;
-    const at = behindOf(r.def, r.s, rearmost(r), gap, p.y);
+    // (the hindmost foot ON THE GROUND: one in the air is drawn swinging on ahead of its print, and held behind that print he stood
+    //  short of it at a gap of empty floor on the stills; behind the one that is down he stands against its leg)
+    const d0 = r.def.dir, air = walking(r.s) ? r.s.foot % FEET.length : -1;
+    let rear = NaN;
+    for (let i = 0; i < FEET.length; i++) if (i !== air && (Number.isNaN(rear) || (r.feet[i] - rear) * d0 < 0)) rear = r.feet[i];
+    const at = behindOf(r.def, r.s, rear, gap, p.y);
     if (at === null) return;
     const d = r.def.dir;
     // (only one who came up from behind it: set down somewhere this step (a respawn, a put-back), or ahead of it, he is not pulled back)
