@@ -54,6 +54,7 @@ player's tap. A press still buffered from the run in is not new (read at the doo
 | 3 the lock, base fc3980127 then head b6911786d, 16 layouts x both settings | `lock: wrote 3264 builds of 102 stages` EXIT 0; `lock: 102/102 stages unchanged` EXIT 0 | logs/lock.txt |
 | 3 drawcheck, alone (nothing else running), head 4d2c085ff | `played 48 of 48 asked (scenario x orientation)` `PASS (998 s ...)` EXIT 0, 10:46-11:03 PM. Its scenarios hold no hum toy; the replay's drawing is the thread's own (one alpha and one look per thread) | logs/drawcheck.txt |
 | 4 stills | below | pics/, logs/replayshoot.txt |
+| (not in the brief) timecheck over fc3980127..head | `couldn't run (a shallow clone ...)` EXIT 2: not run; this container's clone is shallow | logs/time.txt |
 
 ## Stills (pics/, the real page at 400x880 and 880x400, 2x; logs/replayshoot.txt, no page errors; the lead opened them, 9:59 PM)
 Creep set off half a beat late (6 SOFT), climb on ONE (4 TRUE), then to the door.

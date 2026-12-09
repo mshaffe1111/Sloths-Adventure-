@@ -1,0 +1,2 @@
+time-stamp check: couldn't run (a shallow clone: blame needs the full history (git fetch --unshallow; CI checks out with fetch-depth 0)): FAIL
+EXIT 2
