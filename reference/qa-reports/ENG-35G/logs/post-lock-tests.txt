@@ -1,0 +1,572 @@
+TAP version 13
+# Subtest: --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+ok 1 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+  ---
+  duration_ms: 1857.629614
+  type: 'test'
+  ...
+#   60 dressing rows on 18 listed stages x 2 layouts x 2 settings, each through the gate
+# Subtest: planted: a row with an id the inventory lacks fails by name; an out-of-scale row fails the scale gate; so does each other refusal
+ok 2 - planted: a row with an id the inventory lacks fails by name; an out-of-scale row fails the scale gate; so does each other refusal
+  ---
+  duration_ms: 2.565643
+  type: 'test'
+  ...
+# Subtest: the size is the inventory's own: pokey_scale x Pokey's drawn height (heroSprite.ts), its width by its picture's shape; a frame by its rect
+ok 3 - the size is the inventory's own: pokey_scale x Pokey's drawn height (heroSprite.ts), its width by its picture's shape; a frame by its rect
+  ---
+  duration_ms: 41.080467
+  type: 'test'
+  ...
+# Subtest: the real World 1 inventory: an out-of-scale piece the catalog has is refused by the scale gate, never drawn
+ok 4 - the real World 1 inventory: an out-of-scale piece the catalog has is refused by the scale gate, never drawn
+  ---
+  duration_ms: 0.294706
+  type: 'test'
+  ...
+# Subtest: every listed stage, as Play builds it on both settings: each dressing row its data lays passes the gate; 1-8 lays both its pieces
+ok 5 - every listed stage, as Play builds it on both settings: each dressing row its data lays passes the gate; 1-8 lays both its pieces
+  ---
+  duration_ms: 64755.780582
+  type: 'test'
+  ...
+# Subtest: no code lays dressing rows on a stage this gate does not build: every writer of proto.invDress is a listed stage's world file
+ok 6 - no code lays dressing rows on a stage this gate does not build: every writer of proto.invDress is a listed stage's world file
+  ---
+  duration_ms: 80.126386
+  type: 'test'
+  ...
+# Subtest: readyInvDress resolves each piece ONCE (the counter counts pieces, not rows or calls); a refused or unknown id is never resolved
+ok 7 - readyInvDress resolves each piece ONCE (the counter counts pieces, not rows or calls); a refused or unknown id is never resolved
+  ---
+  duration_ms: 0.909894
+  type: 'test'
+  ...
+#   cut pieces not packed yet: 226; branches not in this checkout (files unchecked, rows checked not placed): origin/art-director (103), origin/art-raw-2026-11-07 (91), origin/t-art-w3cap (9), origin/t-art-next (14), origin/t-eng-rock (9)
+#   byWorld(1,{platform,standable}) 98; byWorld(5,{step,100-300}) 6; W1 bySlot(tree_climb) 11
+#   gaps(1) [19]: climbable/ropes rope | climbable/vines swing_liana | landing/platforms bouncy | landing/platforms bouncy moss_stone | landing/platforms fragile ruin | landing/platforms solid - | landing/platforms solid branch | landing/platforms solid canopy_bridge | landing/platforms solid fungus_shelf | new slot: 1-4 falling pod | new slot: 1-4/1-5 rotting | new slot: 1-5 creek hurt floor | new slot: 1-5 set piece fallen trunk | new slot: 1-5 set piece root tunnel | new slot: pit lip pair | pickCut kind log | pickCut kind perch | pickCut kind stump | stageArtData.ts PIT_WATER strip
+#   out of scale: 228 rows (W1 file 50); Pokey 89.1 units
+# Subtest: the files split the catalog: every row once, each world file holds exactly the level art that fits it
+ok 8 - the files split the catalog: every row once, each world file holds exactly the level art that fits it
+  ---
+  duration_ms: 305.167233
+  type: 'test'
+  ...
+# Subtest: every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+ok 9 - every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+  ---
+  duration_ms: 96.79516
+  type: 'test'
+  ...
+# Subtest: every footing lies inside its image
+ok 10 - every footing lies inside its image
+  ---
+  duration_ms: 9.690312
+  type: 'test'
+  ...
+# Subtest: no made thing has World 1 as its best fit, and World 1 queries leave made things out
+ok 11 - no made thing has World 1 as its best fit, and World 1 queries leave made things out
+  ---
+  duration_ms: 24.675365
+  type: 'test'
+  ...
+# Subtest: three queries agree with counts taken straight from the csv
+ok 12 - three queries agree with counts taken straight from the csv
+  ---
+  duration_ms: 306.879786
+  type: 'test'
+  ...
+# Subtest: gaps(1): the World 1 play slots with fewer than 3 usable pieces
+ok 13 - gaps(1): the World 1 play slots with fewer than 3 usable pieces
+  ---
+  duration_ms: 12.040503
+  type: 'test'
+  ...
+# Subtest: scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+ok 14 - scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+  ---
+  duration_ms: 98.240019
+  type: 'test'
+  ...
+# Subtest: tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+ok 15 - tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+  ---
+  duration_ms: 8.400344
+  type: 'test'
+  ...
+# Subtest: loadInventory loads one file once and gives its rows
+ok 16 - loadInventory loads one file once and gives its rows
+  ---
+  duration_ms: 255.683618
+  type: 'test'
+  ...
+# Subtest: support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+ok 17 - support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+  ---
+  duration_ms: 9.609979
+  type: 'test'
+  ...
+# Subtest: every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+ok 18 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+  ---
+  duration_ms: 37117.116252
+  type: 'test'
+  ...
+# Subtest: on one long ground the sapling stands, under 265 units tall, its trunk clear of the handle, the load hung at its height
+ok 19 - on one long ground the sapling stands, under 265 units tall, its trunk clear of the handle, the load hung at its height
+  ---
+  duration_ms: 19.14637
+  type: 'test'
+  ...
+# Subtest: the foot never stands over a gap: with no ground where it would go, a bough end holds the load
+ok 20 - the foot never stands over a gap: with no ground where it would go, a bough end holds the load
+  ---
+  duration_ms: 0.234194
+  type: 'test'
+  ...
+# Subtest: a vine's tree (Rope.look 'vine'): its arm holds the vine at the tie, its foot on the ground, at about its usual size at a rope's height
+ok 21 - a vine's tree (Rope.look 'vine'): its arm holds the vine at the tie, its foot on the ground, at about its usual size at a rope's height
+  ---
+  duration_ms: 0.20597
+  type: 'test'
+  ...
+# Subtest: the vine's tile and the tinted rope tile are baked again when the phone takes their canvas back (LESSONS D6: a lost copy draws nothing)
+ok 22 - the vine's tile and the tinted rope tile are baked again when the phone takes their canvas back (LESSONS D6: a lost copy draws nothing)
+  ---
+  duration_ms: 3.688259
+  type: 'test'
+  ...
+# Subtest: a stage that names no cast has none: its animals are still predatorAI's
+ok 23 - a stage that names no cast has none: its animals are still predatorAI's
+  ---
+  duration_ms: 874.277578
+  type: 'test'
+  ...
+# Subtest: 1-3 Branch Snakes, as the game builds it: the engine starts its cast itself, from the stage's own data, on both settings
+ok 24 - 1-3 Branch Snakes, as the game builds it: the engine starts its cast itself, from the stage's own data, on both settings
+  ---
+  duration_ms: 1059.556043
+  type: 'test'
+  ...
+# Subtest: a stage that names a cast: the engine hands those animals to the kit at its start
+ok 25 - a stage that names a cast: the engine hands those animals to the kit at its start
+  ---
+  duration_ms: 229.409087
+  type: 'test'
+  ...
+# Subtest: the tell in the real engine: he walks in, it rears for half a second or more before it strikes, and the strike costs a heart
+ok 26 - the tell in the real engine: he walks in, it rears for half a second or more before it strikes, and the strike costs a heart
+  ---
+  duration_ms: 470.928336
+  type: 'test'
+  ...
+# Subtest: punch, in the real engine: a snake at its branch end is knocked off, glides away and counts toward the purge; he is not hurt
+ok 27 - punch, in the real engine: a snake at its branch end is knocked off, glides away and counts toward the purge; he is not hurt
+  ---
+  duration_ms: 195.993026
+  type: 'test'
+  ...
+# Subtest: the drop trap, in the real engine: a punch on the vine from the ledge, the hive comes down, the snake glides off; no fight, no hurt
+ok 28 - the drop trap, in the real engine: a punch on the vine from the ledge, the hive comes down, the snake glides off; no fight, no hurt
+  ---
+  duration_ms: 236.395094
+  type: 'test'
+  ...
+# Subtest: stomp, in the real engine: he lands on it and vaults; it glides off for good and counts, as every ending does (Matt, 11-12)
+ok 29 - stomp, in the real engine: he lands on it and vaults; it glides off for good and counts, as every ending does (Matt, 11-12)
+  ---
+  duration_ms: 144.152655
+  type: 'test'
+  ...
+# Subtest: Dot's line for the first trap is the stage's own data, said once: on the first snake a TRAP sends gliding, never for a punch
+ok 30 - Dot's line for the first trap is the stage's own data, said once: on the first snake a TRAP sends gliding, never for a punch
+  ---
+  duration_ms: 371.756467
+  type: 'test'
+  ...
+# Subtest: landing noise, in the real engine: where it is taught (World 2) a hard landing beside a sleeper wakes it and a jump's does not; in World 1 nothing wakes to it
+ok 31 - landing noise, in the real engine: where it is taught (World 2) a hard landing beside a sleeper wakes it and a jump's does not; in World 1 nothing wakes to it
+  ---
+  duration_ms: 4628.931066
+  type: 'test'
+  ...
+# Subtest: back at a flag in the real engine: the snake that was rearing at him stands down
+ok 32 - back at a flag in the real engine: the snake that was rearing at him stands down
+  ---
+  duration_ms: 271.662341
+  type: 'test'
+  ...
+# Subtest: the cast reports a freeze: beaten by his stillness in its rear, him inside its strike (128 px), once; frozen outside its reach, beaten but no moment; never stopping, struck
+ok 33 - the cast reports a freeze: beaten by his stillness in its rear, him inside its strike (128 px), once; frozen outside its reach, beaten but no moment; never stopping, struck
+  ---
+  duration_ms: 16.439447
+  type: 'test'
+  ...
+# Subtest: a stage that teaches the freeze (CastData.teachStill, from its brief): its FIRST freeze is the moment wherever he stands; later ones only inside the reach (1-9 beat 2)
+ok 34 - a stage that teaches the freeze (CastData.teachStill, from its brief): its FIRST freeze is the moment wherever he stands; later ones only inside the reach (1-9 beat 2)
+  ---
+  duration_ms: 14.200298
+  type: 'test'
+  ...
+# Subtest: the brief says it: a cast stage whose brief teaches 'still' carries teachStill; any other brief, none (so no stage moves)
+ok 35 - the brief says it: a cast stage whose brief teaches 'still' carries teachStill; any other brief, none (so no stage moves)
+  ---
+  duration_ms: 0.329058
+  type: 'test'
+  ...
+# Subtest: the cast says when a sweeper's eye is out: its pass, its dive and its climb back; never perched between passes
+ok 36 - the cast says when a sweeper's eye is out: its pass, its dive and its climb back; never perched between passes
+  ---
+  duration_ms: 4.101261
+  type: 'test'
+  ...
+# Subtest: in the real engine: frozen in a boa's rear inside its reach, 0.6 s of slow motion, the view kept (no push-in); he is not hurt
+ok 37 - in the real engine: frozen in a boa's rear inside its reach, 0.6 s of slow motion, the view kept (no push-in); he is not hurt
+  ---
+  duration_ms: 874.159281
+  type: 'test'
+  ...
+# Subtest: in the real engine: never while the eagle's eye is out, and cut short the step one comes out
+ok 38 - in the real engine: never while the eagle's eye is out, and cut short the step one comes out
+  ---
+  duration_ms: 448.902429
+  type: 'test'
+  ...
+# Subtest: no punch, no line: a stage run starts with no moments, and walking and waiting make none
+ok 39 - no punch, no line: a stage run starts with no moments, and walking and waiting make none
+  ---
+  duration_ms: 649.532313
+  type: 'test'
+  ...
+# Subtest: the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+ok 40 - the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+  ---
+  duration_ms: 223.179955
+  type: 'test'
+  ...
+# Subtest: a punch that only shoves it (mid-branch) is no moment, and no line
+ok 41 - a punch that only shoves it (mid-branch) is no moment, and no line
+  ---
+  duration_ms: 209.955276
+  type: 'test'
+  ...
+# Subtest: a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+ok 42 - a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+  ---
+  duration_ms: 231.043402
+  type: 'test'
+  ...
+# Subtest: a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+ok 43 - a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+  ---
+  duration_ms: 185.091798
+  type: 'test'
+  ...
+# Subtest: the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+ok 44 - the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+  ---
+  duration_ms: 404.028341
+  type: 'test'
+  ...
+# Subtest: quiet ground: no landing noise from any fall; other ground as before (heroNoise.landingNoise reads the ground)
+ok 45 - quiet ground: no landing noise from any fall; other ground as before (heroNoise.landingNoise reads the ground)
+  ---
+  duration_ms: 1.62238
+  type: 'test'
+  ...
+# Subtest: his punch is heard only from the world that teaches noise: no World 1 or 2 cast hears a blow (nothing shipped moves)
+ok 46 - his punch is heard only from the world that teaches noise: no World 1 or 2 cast hears a blow (nothing shipped moves)
+  ---
+  duration_ms: 3.783788
+  type: 'test'
+  ...
+# Subtest: one channel, in the order made: his landing first, then what was made since the last step; heard once, never again
+ok 47 - one channel, in the order made: his landing first, then what was made since the last step; heard once, never again
+  ---
+  duration_ms: 1.756645
+  type: 'test'
+  ...
+# Subtest: a sounding thing the stage FIRES (ring) is heard as a struck one is: its bell at its place draws an awake ocelot to it
+ok 48 - a sounding thing the stage FIRES (ring) is heard as a struck one is: its bell at its place draws an awake ocelot to it
+  ---
+  duration_ms: 0.603132
+  type: 'test'
+  ...
+# Subtest: a blow's box finds the sounding thing it reaches (its box over the surface it stands on), and none it misses
+ok 49 - a blow's box finds the sounding thing it reaches (its box over the surface it stands on), and none it misses
+  ---
+  duration_ms: 0.222239
+  type: 'test'
+  ...
+# Subtest: a flag clears what was made and not yet heard (castPlay.ts calm)
+ok 50 - a flag clears what was made and not yet heard (castPlay.ts calm)
+  ---
+  duration_ms: 0.403037
+  type: 'test'
+  ...
+# Subtest: the seam: the cast takes { way, x, y, r } events (CastEvent); a noise way reaches it as noise() does, in order, from World 3 on
+ok 51 - the seam: the cast takes { way, x, y, r } events (CastEvent); a noise way reaches it as noise() does, in order, from World 3 on
+  ---
+  duration_ms: 0.423172
+  type: 'test'
+  ...
+# Subtest: a bell calls the ocelot along its floor past its round's end into the patch, which clears it; clamped to its round (the plant) it never reaches it; its own hunt never does
+ok 52 - a bell calls the ocelot along its floor past its round's end into the patch, which clears it; clamped to its round (the plant) it never reaches it; its own hunt never does
+  ---
+  duration_ms: 21.436819
+  type: 'test'
+  ...
+# Subtest: a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+ok 53 - a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+  ---
+  duration_ms: 5.167711
+  type: 'test'
+  ...
+# Subtest: the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+ok 54 - the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+  ---
+  duration_ms: 12.376215
+  type: 'test'
+  ...
+# Subtest: the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+ok 55 - the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+  ---
+  duration_ms: 7.220203
+  type: 'test'
+  ...
+# Subtest: punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+ok 56 - punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+  ---
+  duration_ms: 0.966359
+  type: 'test'
+  ...
+# Subtest: stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+ok 57 - stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+  ---
+  duration_ms: 1.126838
+  type: 'test'
+  ...
+# Subtest: the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+ok 58 - the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+  ---
+  duration_ms: 1.534966
+  type: 'test'
+  ...
+# Subtest: a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+ok 59 - a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+  ---
+  duration_ms: 0.213438
+  type: 'test'
+  ...
+# Subtest: the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+ok 60 - the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+  ---
+  duration_ms: 1.452359
+  type: 'test'
+  ...
+# Subtest: chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+ok 61 - chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+  ---
+  duration_ms: 12.60909
+  type: 'test'
+  ...
+# Subtest: a trap only clears what is under it: a snake further along the branch stays
+ok 62 - a trap only clears what is under it: a snake further along the branch stays
+  ---
+  duration_ms: 3.204069
+  type: 'test'
+  ...
+# Subtest: the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+ok 63 - the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+  ---
+  duration_ms: 2.656889
+  type: 'test'
+  ...
+# Subtest: his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+ok 64 - his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+  ---
+  duration_ms: 10.577993
+  type: 'test'
+  ...
+# Subtest: a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+ok 65 - a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+  ---
+  duration_ms: 0.609512
+  type: 'test'
+  ...
+# Subtest: landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+ok 66 - landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+  ---
+  duration_ms: 6.656499
+  type: 'test'
+  ...
+# Subtest: back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+ok 67 - back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+  ---
+  duration_ms: 5.31852
+  type: 'test'
+  ...
+# Subtest: the fortress castle exists and every castle stands inside its painting
+ok 68 - the fortress castle exists and every castle stands inside its painting
+  ---
+  duration_ms: 8.935318
+  type: 'test'
+  ...
+# Subtest: every castle a story picture asks for is one that ships
+ok 69 - every castle a story picture asks for is one that ships
+  ---
+  duration_ms: 0.43942
+  type: 'test'
+  ...
+# PLACE normal: ring:creep > thread:4 > thread:5 > thread:6 > thread:7 > thread:8 > thread:9; on the road to the climb she waited up to 341 px behind his middle
+# PLACE easy: ring:creep > thread:4 > thread:5 > thread:6 > thread:7 > thread:8; on the road to the climb she waited up to 227 px behind his middle
+# PUT-BACK normal: at the third thread x 2141, put back to x 1585: her place x 1537 (the ring)
+# PUT-BACK easy: at the third thread x 2217, put back to x 1585: her place x 1537 (the ring)
+# COUNT-IN normal: B 0.9500 s; 48 beats k 6..53 each flashed on its k x B, 16 ONEs bigger; the phrase's count-in flashed 19 frames, off once it played
+# COUNT-IN easy: B 1.1000 s; 48 beats k 6..53 each flashed on its k x B, 16 ONEs bigger; the phrase's count-in flashed 20 frames, off once it played
+# FLIGHT normal: from t 13.300 for 86 frames; out as far back as x 1979 (the creep's first thread 1979); home 1 when the replay ended
+# FLIGHT easy: from t 13.767 for 115 frames; out as far back as x 2030 (the creep's first thread 2030); home 1 when the replay ended
+# Subtest: 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+ok 70 - 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+  ---
+  duration_ms: 351.609028
+  type: 'test'
+  ...
+# Subtest: 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+ok 71 - 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+  ---
+  duration_ms: 125.876227
+  type: 'test'
+  ...
+# Subtest: 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+ok 72 - 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+  ---
+  duration_ms: 304.644775
+  type: 'test'
+  ...
+# Subtest: 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+ok 73 - 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+  ---
+  duration_ms: 110.19851
+  type: 'test'
+  ...
+# Subtest: 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+ok 74 - 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+  ---
+  duration_ms: 34.331577
+  type: 'test'
+  ...
+# ONE CLOCK normal: B 0.9500 s; 1368 frames; 48 beats started together, k 7..54; ONEs 16 (glow 16); the listened-on ledge steady every frame: true
+# ONE CLOCK easy: B 1.1000 s; 1584 frames; 48 beats started together, k 7..54; ONEs 16 (glow 16); the listened-on ledge steady every frame: true
+# Subtest: hum toy normal: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ONE, for 16 bars
+ok 75 - hum toy normal: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ONE, for 16 bars
+  ---
+  duration_ms: 390.125776
+  type: 'test'
+  ...
+# Subtest: hum toy easy: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ONE, for 16 bars
+ok 76 - hum toy easy: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ONE, for 16 bars
+  ---
+  duration_ms: 270.54412
+  type: 'test'
+  ...
+# RUNG-IN-LIGHT normal upright: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 75 px
+# RUNG-IN-LIGHT normal sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 187 px
+# RUNG-IN-LIGHT easy upright: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 75 px
+# RUNG-IN-LIGHT easy sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 187 px
+# RUNG-UNTAUGHT normal pad: says 0,0,0,0; helps ["help untaught root:1 3 N creep"]
+# RUNG-UNTAUGHT easy pad: says 0,0,0,0; helps ["help untaught root:1 3 E creep"]
+# Subtest: hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 77 - hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 396.015247
+  type: 'test'
+  ...
+# Subtest: hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 78 - hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 236.686241
+  type: 'test'
+  ...
+# Subtest: hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 79 - hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 174.689284
+  type: 'test'
+  ...
+# Subtest: hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 80 - hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 148.134957
+  type: 'test'
+  ...
+# Subtest: hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+ok 81 - hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+  ---
+  duration_ms: 232.142331
+  type: 'test'
+  ...
+# Subtest: dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+ok 82 - dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+  ---
+  duration_ms: 1.462569
+  type: 'test'
+  ...
+# Subtest: the border: the hush is 0 before its x, 1 past it, and goes back over it
+ok 83 - the border: the hush is 0 before its x, 1 past it, and goes back over it
+  ---
+  duration_ms: 0.263604
+  type: 'test'
+  ...
+# Subtest: the last lantern and the edge glow
+ok 84 - the last lantern and the edge glow
+  ---
+  duration_ms: 3.44694
+  type: 'test'
+  ...
+# Subtest: each row is checked in lay.ts (a planted fault each)
+ok 85 - each row is checked in lay.ts (a planted fault each)
+  ---
+  duration_ms: 5.915384
+  type: 'test'
+  ...
+# Subtest: the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+ok 86 - the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+  ---
+  duration_ms: 5.350944
+  type: 'test'
+  ...
+# Subtest: the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+ok 87 - the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+  ---
+  duration_ms: 64.516226
+  type: 'test'
+  ...
+# Subtest: the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+ok 88 - the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+  ---
+  duration_ms: 13.437407
+  type: 'test'
+  ...
+# Subtest: the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
+ok 89 - the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
+  ---
+  duration_ms: 6.518395
+  type: 'test'
+  ...
+# Subtest: on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+ok 90 - on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+  ---
+  duration_ms: 40.139984
+  type: 'test'
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65400.894003
+EXIT 0

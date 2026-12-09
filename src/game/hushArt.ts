@@ -118,12 +118,12 @@ export function drawCurtain(ctx: CanvasRenderingContext2D, b: { x: number; w: nu
     return;
   }
   // (the painted piece is one hanging strand, ~0.4 as wide as tall: the cover's width is hung with overlapping strands, every other one
-  //  mirrored, their lengths a little different, each swaying on its own: its foot swings, its rock lip stays)
+  //  mirrored, their rock lips on one line, each swaying on its own: its foot swings, its rock lip stays)
   const sw = pic.width / 2;
   const n = Math.max(1, Math.ceil(b.w / (sw * 0.85)));
   const step = n > 1 ? (b.w - sw) / (n - 1) : 0;
   for (let i = 0; i < n; i++) {
-    const h = HUSH.curtain.h * (1 + 0.07 * Math.sin(i * 2.3 + b.x * 0.37));
+    const h = HUSH.curtain.h;
     const sway = Math.sin(t * 1.3 + b.x * 0.01 + i * 1.1) * 0.015 + rustle * Math.sin(t * 9 + i * 1.7) * 0.07;
     ctx.save();
     ctx.globalAlpha *= inside ? 0.86 : 1;
