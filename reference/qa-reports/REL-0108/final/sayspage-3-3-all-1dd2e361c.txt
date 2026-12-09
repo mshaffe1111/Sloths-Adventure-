@@ -1,0 +1,208 @@
+Tue Dec  8 22:32:07 EST 2026
+head 1dd2e361cdc66ea4e3939df3c08ff04f6932093f (working tree = it outside reference/qa-reports/REL-0108); RE-RUN after the 10:31 PM restart
+== node tools/engine/sayspage.mjs 3-3 5272 normal,easy default,tips,quiet all
+
+3-3 normal its default (Tips): he walked to the end (a closing nose to nose: he stood on the mark; its body came 63.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      1.1  x 2000  "DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      2.8  x 2160  "DotWhen it walks, we walk. When it stops, we freeze."
+      3.4  x 2280  "Dot+2When it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+3When it walks, we walk. When it stops, we freeze."
+        5  x 2593  "Dot+2When it walks, we walk. When it stops, we freeze."
+     23.2  x 2587  (no card)
+     23.5  x 2647  "DotI'm not hiding. I'm keeping you warm."
+     24.1  x 2767  "Dot+1I'm not hiding. I'm keeping you warm."
+     39.5  x 3050  (no card)
+     39.8  x 5810  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+     42.2  x 5923  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+     42.4  x 5970  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+     46.2  x 6560  (no card)
+     46.6  x 6560  "DotIt's bigger with my eyes open. I checked."
+     47.2  x 6560  "Dot+1It's bigger with my eyes open. I checked."
+     51.2  x 6560  "DotIt's bigger with my eyes open. I checked."
+     59.4  x 12500  "DotIt's packed solid. We'd need something really, really heavy."
+       60  x 12500  "Dot+1It's packed solid. We'd need something really, really heavy."
+     78.4  x 12500  (no card)
+     89.4  x 12817  "Dot pats her pouch again. She does that whenever it gets darker."
+     96.7  x 13495  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     97.3  x 13615  (no card)
+     97.6  x 13650  "DotPokey... it's a sloth. A really, really big sloth."
+     98.2  x 13650  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    104.5  x 14467  (no card)
+    104.9  x 14534  "PokeyStanding still runs in the family."
+    106.4  x 14841  "Pokey+1Standing still runs in the family."
+    115.4  x 15040  "PokeyStanding still runs in the family."
+    118.7  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.5 s (19.2 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 46.6 s (4.2 s after)
+    Dot at 96.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 97.6 s (1.0 s after)
+    Pokey at 97.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 104.9 s (7.8 s after)
+
+3-3 normal Tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 63.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.3  x 2000  "DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      0.9  x 2000  "Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      2.9  x 2167  "DotWhen it walks, we walk. When it stops, we freeze."
+      3.5  x 2287  "Dot+2When it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+3When it walks, we walk. When it stops, we freeze."
+        5  x 2593  "Dot+2When it walks, we walk. When it stops, we freeze."
+     23.3  x 2593  (no card)
+     23.6  x 2653  "DotI'm not hiding. I'm keeping you warm."
+     24.2  x 2773  "Dot+1I'm not hiding. I'm keeping you warm."
+     39.5  x 3050  (no card)
+     39.8  x 5810  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+     42.2  x 5923  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+     42.4  x 5970  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+     46.3  x 6560  (no card)
+     46.6  x 6560  "DotIt's bigger with my eyes open. I checked."
+     47.2  x 6560  "Dot+1It's bigger with my eyes open. I checked."
+     51.2  x 6560  "DotIt's bigger with my eyes open. I checked."
+     59.4  x 12500  "DotIt's packed solid. We'd need something really, really heavy."
+       60  x 12500  "Dot+1It's packed solid. We'd need something really, really heavy."
+     78.4  x 12500  (no card)
+     89.4  x 12817  "Dot pats her pouch again. She does that whenever it gets darker."
+     96.7  x 13495  "+1Dot pats her pouch again. She does that whenever it gets darker."
+     97.3  x 13615  (no card)
+     97.6  x 13650  "DotPokey... it's a sloth. A really, really big sloth."
+     98.2  x 13650  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    104.5  x 14467  (no card)
+    104.9  x 14534  "PokeyStanding still runs in the family."
+    106.4  x 14841  "Pokey+1Standing still runs in the family."
+    115.4  x 15040  "PokeyStanding still runs in the family."
+    118.7  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.9 s (0.1 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.6 s (19.3 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 46.6 s (4.2 s after)
+    Dot at 96.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 97.6 s (1.0 s after)
+    Pokey at 97.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 104.9 s (7.8 s after)
+
+3-3 normal Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 63.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.8  x 2160  "DotWhen it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+1When it walks, we walk. When it stops, we freeze."
+     23.2  x 2587  (no card)
+     23.5  x 2647  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     42.7  x 6030  (no card)
+     43.1  x 6097  "DotIt's bigger with my eyes open. I checked."
+     59.5  x 12500  "Dot+1It's bigger with my eyes open. I checked."
+     60.5  x 12500  (no card)
+     68.2  x 12500  "Dot pats her pouch again. She does that whenever it gets darker."
+     91.1  x 12978  (no card)
+     96.7  x 13502  "DotPokey... it's a sloth. A really, really big sloth."
+     97.3  x 13622  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    103.6  x 14287  (no card)
+      104  x 14354  "PokeyStanding still runs in the family."
+    117.8  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.5 s (19.2 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 43.1 s (0.7 s after)
+    Dot at 96.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 96.7 s (0.1 s after)
+    Pokey at 97.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 104 s (6.9 s after)
+
+3-3 easy its default (Help): he walked to the end (a closing nose to nose: he stood on the mark; its body came 66.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      0.2  x 2000  "DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      0.8  x 2000  "Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      2.8  x 2160  "DotWhen it walks, we walk. When it stops, we freeze."
+      3.4  x 2280  "Dot+2When it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+3When it walks, we walk. When it stops, we freeze."
+        5  x 2593  "Dot+2When it walks, we walk. When it stops, we freeze."
+     23.2  x 2587  (no card)
+     23.5  x 2647  "DotI'm not hiding. I'm keeping you warm."
+     24.1  x 2767  "Dot+1I'm not hiding. I'm keeping you warm."
+     39.5  x 3050  (no card)
+     39.8  x 5810  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+     42.3  x 5937  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+     42.4  x 5970  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+     46.2  x 6560  (no card)
+     46.6  x 6560  "DotIt's bigger with my eyes open. I checked."
+     47.2  x 6560  "Dot+1It's bigger with my eyes open. I checked."
+     51.3  x 6560  "DotIt's bigger with my eyes open. I checked."
+     59.4  x 12500  "DotIt's packed solid. We'd need something really, really heavy."
+       60  x 12500  "Dot+1It's packed solid. We'd need something really, really heavy."
+     78.4  x 12500  (no card)
+     86.1  x 12500  "Dot pats her pouch again. She does that whenever it gets darker."
+       98  x 13555  (no card)
+     98.3  x 13622  "DotPokey... it's a sloth. A really, really big sloth."
+     98.9  x 13650  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    105.2  x 14407  (no card)
+    105.6  x 14474  "PokeyStanding still runs in the family."
+    107.3  x 14814  "Pokey+1Standing still runs in the family."
+    116.3  x 15040  "PokeyStanding still runs in the family."
+    119.4  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.5 s (19.2 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 46.6 s (4.2 s after)
+    Dot at 97.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 98.3 s (0.7 s after)
+    Pokey at 98.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 105.6 s (7.5 s after)
+
+3-3 easy Tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 66.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+        0  x 2000  "DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      0.3  x 2000  "Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"
+      2.8  x 2160  "DotWhen it walks, we walk. When it stops, we freeze."
+      3.4  x 2280  "Dot+2When it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+3When it walks, we walk. When it stops, we freeze."
+        5  x 2593  "Dot+2When it walks, we walk. When it stops, we freeze."
+     23.2  x 2587  (no card)
+     23.5  x 2647  "DotI'm not hiding. I'm keeping you warm."
+     24.1  x 2767  "Dot+1I'm not hiding. I'm keeping you warm."
+     39.5  x 3050  (no card)
+     39.8  x 5810  "DotToo dark? Stand still. The glowworms will wake.Skip tips"
+     42.2  x 5923  "Dot+1Too dark? Stand still. The glowworms will wake.Skip tips"
+     42.4  x 5970  "Dot+2Too dark? Stand still. The glowworms will wake.Skip tips"
+     46.2  x 6560  (no card)
+     46.6  x 6560  "DotIt's bigger with my eyes open. I checked."
+     47.2  x 6560  "Dot+1It's bigger with my eyes open. I checked."
+     51.2  x 6560  "DotIt's bigger with my eyes open. I checked."
+     59.4  x 12500  "DotIt's packed solid. We'd need something really, really heavy."
+       60  x 12500  "Dot+1It's packed solid. We'd need something really, really heavy."
+     78.4  x 12500  (no card)
+     89.4  x 12809  "Dot pats her pouch again. She does that whenever it gets darker."
+       98  x 13555  (no card)
+     98.3  x 13622  "DotPokey... it's a sloth. A really, really big sloth."
+     98.9  x 13650  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    105.2  x 14407  (no card)
+    105.6  x 14474  "PokeyStanding still runs in the family."
+    107.4  x 14841  "Pokey+1Standing still runs in the family."
+    116.4  x 15040  "PokeyStanding still runs in the family."
+    119.4  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.5 s (19.2 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 46.6 s (4.2 s after)
+    Dot at 97.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 98.3 s (0.7 s after)
+    Pokey at 98.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 105.6 s (7.5 s after)
+
+3-3 easy Skip tips: he walked to the end (a closing nose to nose: he stood on the mark; its body came 66.7 s after he was put down; wall broken true; misses 0, feet on him 0; it is now 'gone')
+  THE CARDS (s since he was put down, his x, the words in the bubble):
+      2.8  x 2160  "DotWhen it walks, we walk. When it stops, we freeze."
+      4.3  x 2460  "Dot+1When it walks, we walk. When it stops, we freeze."
+     23.2  x 2587  (no card)
+     23.5  x 2647  "DotI'm not hiding. I'm keeping you warm.Tap here when you've read it. I'll wait!"
+     42.8  x 6037  (no card)
+     43.1  x 6097  "DotIt's bigger with my eyes open. I checked."
+     59.4  x 12500  "Dot+1It's bigger with my eyes open. I checked."
+     60.5  x 12500  (no card)
+     68.2  x 12500  "Dot pats her pouch again. She does that whenever it gets darker."
+     91.1  x 12943  (no card)
+     97.7  x 13495  "DotPokey... it's a sloth. A really, really big sloth."
+     98.3  x 13615  "Dot+1Pokey... it's a sloth. A really, really big sloth."
+    104.6  x 14281  (no card)
+    104.9  x 14347  "PokeyStanding still runs in the family."
+    118.8  x 15040  (no card)
+  THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts:
+    MUST at 2.8 s (x 2156): "When it walks, we walk. When it stops, we freeze." -> ON THE CARD at 2.8 s (0.0 s after)
+    Dot at 4.3 s (x 2456): "I'm not hiding. I'm keeping you warm." -> ON THE CARD at 23.5 s (19.2 s after)
+    Dot at 42.4 s (x 5966): "It's bigger with my eyes open. I checked." -> ON THE CARD at 43.1 s (0.7 s after)
+    Dot at 97.6 s (x 13492): "Pokey... it's a sloth. A really, really big sloth." -> ON THE CARD at 97.7 s (0.1 s after)
+    Pokey at 98.1 s (x 13592): "Standing still runs in the family." -> ON THE CARD at 104.9 s (6.8 s after)
+
+PASS: every story line the stage lays, and every must, came up on the card
+EXIT 0
+Tue Dec  8 22:47:08 EST 2026
