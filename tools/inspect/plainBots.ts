@@ -10,7 +10,7 @@
  *   3. Blocked, he jumps: stopped (under STALL.px moved in STALL.s holding right) or at a lip (the floor he stands on ends within LIP px
  *      ahead: the gap is on the screen), a full held press (the obvious press: no timing, no run-up, never backing up).
  *   4. Holding anything: a root, he holds right (he creeps); a climb, he holds up to its top and then right; a liana, he holds right and
- *      presses to let go after a moment of his own (LIANA s, drawn anew each catch), whatever its swing.
+ *      presses to let go after a moment of his own (drawn evenly over one whole swing, anew each catch), whatever its swing.
  *   He waits for no beat, reads no score, tell, shiver or bead.
  *
  * THE CAREFUL PLAYER moves only on what a piece shows; else he is the new player.
@@ -29,6 +29,7 @@ import { DT, RealPlay } from '../../src/game/realPlay.ts';
 import { GameEngine } from '../../src/game/engine.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { podAt } from '../../src/game/podfall.ts';
+import { TIMED, vinePeriod } from '../../src/game/physics.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import type { Platform } from '../../src/game/types.ts';
 
@@ -45,8 +46,9 @@ export const PLAIN = {
   /** the guard: its bound (s) and what is near (px) */
   bound: 8,
   near: 700,
-  /** the new player lets go of a liana this long after he catches it (s): his thumb's own moment, drawn anew each catch, never the swing's */
-  liana: [0.3, 1.6],
+  /** the new player lets go of a liana this long after he catches it: at least `min` s, then anywhere in ONE WHOLE SWING of the liana he
+   *  holds (physics.ts vinePeriod, the swing on the screen), drawn evenly anew each catch: his thumb's own moment, never read off the swing */
+  liana: { min: 0.3 },
   /** a press is held this long (ms): the full jump */
   holdMs: 220,
 } as const;
@@ -142,7 +144,8 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
           return { pad: { right: true }, why: 'rides the swing' };
         }
         // (his thumb's own moment, a new one each catch: he does not read the swing)
-        if (letGo < 0) letGo = t + PLAIN.liana[0] + roll() * (PLAIN.liana[1] - PLAIN.liana[0]);
+        const v = sim.stage.vines.find((q) => q.id === p.swingVineId);
+        if (letGo < 0) letGo = t + PLAIN.liana.min + roll() * (v ? vinePeriod(v as never) : TIMED.period);
         if (t >= letGo) { letGo = -1; return { pad: { right: true, press: true }, why: 'on the liana a while: lets go' }; }
         return { pad: { right: true }, why: 'on the liana, holds right' };
       }
