@@ -39,6 +39,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   release-0.10.8: CHECKED by the lead (What's New word for word, package.json 0.10.8, candidate.yml 48218200099 in progress on it).
   REPORTED on it: gaitBare 320/320, obedient treads 0; careful 64/64, new player 224/224; validate+world1's 12 failing names the same
   as 0.10.7. Next: drawcheck alone, sayspage, build, store, test page, the 8 plays.
+  10:22 PM look: its lockdiff log read (3264 vs 3264, 102/102 unchanged); build, store, test-link build, Play Store diff and
+  validate logs pushed on 1dd2e361c (4c07bdd4b); drawcheck running; candidate.yml 48218200099 in progress. Next look 10:51 PM.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
@@ -64,6 +66,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   9:59 PM STILLS CHECKED by the lead (6113e0b98, reference/qa-reports/ENG-34D/pics/): sideways replay shows the climb thread gold
   with beads at the left edge; the card upright shows "0/6" pale and "4/4" gold pills on the parchment, readable, nothing cut (its own
   fix: the first pills were near-invisible). Upright mid-replay shows no thread (the ruled camera limit). Running: 283 files, lock.
+  10:22 PM: its lock pushed (4d2c085ff): base fc3980127 vs head b6911786d, 102/102 unchanged (REPORTED in the commit).
 - ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
   the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
