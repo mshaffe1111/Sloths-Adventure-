@@ -1,0 +1,97 @@
+{
+ "loras": {
+  "off": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.0001
+  ],
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "burst-s11",
+   "prompt": "painted storybook illustration, a small burst of glowing teal water droplets flying up and outwards in a little fan from one point at the bottom middle of the picture, like one drop of water hitting stone in the dark, a few round glowing beads and short streaks of light, soft glow, seen from the side, nothing else in the picture, pure flat black background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "off",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, crown, king, gold, sloth, animal, creature, character, face, eyes, person, puddle, pool, pond, lake, ground, floor, water surface, ripples, rain, fireworks, flower, plant, bottle"
+  },
+  {
+   "name": "burst-s23",
+   "prompt": "painted storybook illustration, a small burst of glowing teal water droplets flying up and outwards in a little fan from one point at the bottom middle of the picture, like one drop of water hitting stone in the dark, a few round glowing beads and short streaks of light, soft glow, seen from the side, nothing else in the picture, pure flat black background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "off",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, crown, king, gold, sloth, animal, creature, character, face, eyes, person, puddle, pool, pond, lake, ground, floor, water surface, ripples, rain, fireworks, flower, plant, bottle"
+  },
+  {
+   "name": "burst-s37",
+   "prompt": "painted storybook illustration, a small burst of glowing teal water droplets flying up and outwards in a little fan from one point at the bottom middle of the picture, like one drop of water hitting stone in the dark, a few round glowing beads and short streaks of light, soft glow, seen from the side, nothing else in the picture, pure flat black background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "off",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, crown, king, gold, sloth, animal, creature, character, face, eyes, person, puddle, pool, pond, lake, ground, floor, water surface, ripples, rain, fireworks, flower, plant, bottle"
+  },
+  {
+   "name": "burst-s53",
+   "prompt": "painted storybook illustration, a small burst of glowing teal water droplets flying up and outwards in a little fan from one point at the bottom middle of the picture, like one drop of water hitting stone in the dark, a few round glowing beads and short streaks of light, soft glow, seen from the side, nothing else in the picture, pure flat black background",
+   "seed": 53,
+   "w": 1024,
+   "h": 768,
+   "lora": "off",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, crown, king, gold, sloth, animal, creature, character, face, eyes, person, puddle, pool, pond, lake, ground, floor, water surface, ripples, rain, fireworks, flower, plant, bottle"
+  },
+  {
+   "name": "grotto-s11",
+   "prompt": "slothadv style, painted storybook illustration, a wide view of the inside of a huge dark grotto seen from the side, two dark wet rock walls only at the very left and very right edges of the picture, between them a wide open space of deep darkness filled with long glowing teal silk threads hanging down at different lengths and hundreds of tiny glowworm lights like stars, a few mossy rock ledges jutting out from the side walls, thin trickles of water down the walls, rich saturated deep blues, teals and violets, strong contrast, no floor and no ceiling, the rock walls continuing past the top and bottom edges, calm and magical",
+   "seed": 11,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector, pillar, column, central rock, rock in the middle, tree trunk, roots, floor, ground, ceiling, waterfall in the middle"
+  },
+  {
+   "name": "grotto-s23",
+   "prompt": "slothadv style, painted storybook illustration, a wide view of the inside of a huge dark grotto seen from the side, two dark wet rock walls only at the very left and very right edges of the picture, between them a wide open space of deep darkness filled with long glowing teal silk threads hanging down at different lengths and hundreds of tiny glowworm lights like stars, a few mossy rock ledges jutting out from the side walls, thin trickles of water down the walls, rich saturated deep blues, teals and violets, strong contrast, no floor and no ceiling, the rock walls continuing past the top and bottom edges, calm and magical",
+   "seed": 23,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector, pillar, column, central rock, rock in the middle, tree trunk, roots, floor, ground, ceiling, waterfall in the middle"
+  },
+  {
+   "name": "grotto-s37",
+   "prompt": "slothadv style, painted storybook illustration, a wide view of the inside of a huge dark grotto seen from the side, two dark wet rock walls only at the very left and very right edges of the picture, between them a wide open space of deep darkness filled with long glowing teal silk threads hanging down at different lengths and hundreds of tiny glowworm lights like stars, a few mossy rock ledges jutting out from the side walls, thin trickles of water down the walls, rich saturated deep blues, teals and violets, strong contrast, no floor and no ceiling, the rock walls continuing past the top and bottom edges, calm and magical",
+   "seed": 37,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector, pillar, column, central rock, rock in the middle, tree trunk, roots, floor, ground, ceiling, waterfall in the middle"
+  },
+  {
+   "name": "grotto-s53",
+   "prompt": "slothadv style, painted storybook illustration, a wide view of the inside of a huge dark grotto seen from the side, two dark wet rock walls only at the very left and very right edges of the picture, between them a wide open space of deep darkness filled with long glowing teal silk threads hanging down at different lengths and hundreds of tiny glowworm lights like stars, a few mossy rock ledges jutting out from the side walls, thin trickles of water down the walls, rich saturated deep blues, teals and violets, strong contrast, no floor and no ceiling, the rock walls continuing past the top and bottom edges, calm and magical",
+   "seed": 53,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector, pillar, column, central rock, rock in the middle, tree trunk, roots, floor, ground, ceiling, waterfall in the middle"
+  },
+  {
+   "name": "grotto-s71",
+   "prompt": "slothadv style, painted storybook illustration, a wide view of the inside of a huge dark grotto seen from the side, two dark wet rock walls only at the very left and very right edges of the picture, between them a wide open space of deep darkness filled with long glowing teal silk threads hanging down at different lengths and hundreds of tiny glowworm lights like stars, a few mossy rock ledges jutting out from the side walls, thin trickles of water down the walls, rich saturated deep blues, teals and violets, strong contrast, no floor and no ceiling, the rock walls continuing past the top and bottom edges, calm and magical",
+   "seed": 71,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, face, eyes, mouth, animal, creature, character, person, people, sky, sun, moon, clouds, trees, house, bridge, stairs, door, bright daylight, flat vector, pillar, column, central rock, rock in the middle, tree trunk, roots, floor, ground, ceiling, waterfall in the middle"
+  }
+ ]
+}
