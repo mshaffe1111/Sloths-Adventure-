@@ -122,6 +122,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   only; heroNoise.thrownNoise has no caller): join f cannot pass, 3-5's pebble beat would not work. RULED GO {T}: wire 'land' kit noises
   to the cast once each (puzzleKit already promises it), tests RED on base, castBots on every shipped stage with a puzzle room + a cast
   (base vs head, no worse; else STOP). Target may move to ~6:05 PM; hard stop 6:21 PM.
+  5:25 PM: joined toy 3-90 (?fixture=hunted); hunted.test a-f 12/12 (RED on base; f RED before the wire); the wire 721cbcbb. FOUND (d):
+  Dot's help ladder never counts a tangle (engine.ts:6250 rungPiece needs a landing): 3 catches near one spot bring no help.
+  RULED 5:25 PM: not tonight (a design + Dot's words, Matt's): named in the report; an engine job after 3-5.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
@@ -204,7 +207,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
    question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
-6. Follow-ups: 4-7 AS PLAYED is unproven: castBots 0/10 every tier both settings on c5d66fd1a (Normal 215-414 lives to pits; Easy
+6. Follow-ups: the help ladder counts no catch (3-5's tangles: 3 near one spot bring no help; needs a 'past' for a hunter and Dot's
+   words from Matt; ENG-35Z 12-09); 4-7 AS PLAYED is unproven: castBots 0/10 every tier both settings on c5d66fd1a (Normal 215-414 lives to pits; Easy
    'shrine rescued'), model 103.9 s (under 2:00?); bot-fix/README.md:204 saw 8.2 lives a minute there: the stage or the bots, unknown;
    the castBots bots cannot finish a climb (hand-built or old: 4-1, 4-3, 5-8; ENG-GROW 12-09), so no climb is bot-proven;
    the generator's own tests judge old-builder stages the game builds another way (HAND_STAGES; ENG-GROW 12-09 lists

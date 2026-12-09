@@ -34,7 +34,8 @@ Lanterns are the checkpoints, 25-40 s apart; a plain flag only where the flag te
 TAUGHT by the line given for it, with time to read. UPRIGHT: the next lantern or the hunter's pulse is in view wherever he must
 decide. WATER: the engine has ONE water line per stage (waterY); any pool or gap with water sits on the lowest floor, never on a
 raised one (a pool above it reads as a black pit upright: DIRECT-34, 4:05 PM). CURTAINS: a moss curtain hangs FROM something, a
-ledge or root roof right over it, never free in the air (its stone lips read as floating rocks otherwise: ENG-35G). No find unless one is given below. Nothing from another game's names, characters, art or layout.
+ledge or root roof right over it, never free in the air (its stone lips read as floating rocks otherwise: ENG-35G). HELP: Dot's help ladder does not count a
+tangle tonight (ENG-35Z): every chase must be winnable by a careful child on Easy without it. No find unless one is given below. Nothing from another game's names, characters, art or layout.
 
 THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel35.test.ts):
 MATT SAID "A" (4:08 PM): this set, verbatim. Lay it in ONE text table and say nothing new:
