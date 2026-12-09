@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -34,6 +34,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   when it rises (:588). FIX: HE KEEPS BEHIND a giant walking his way with path left (not closings, not ones walking toward him).
   REPORTED: gaitBare 'THE QUICK BARE PLAYER' RED on base (83.1 s, runs 2+3 skipped) -> GREEN (Normal 156.9 s, Easy 160.9 s).
   Added to its bar: stills that it reads as its leg, not air; what is not held; the never-stuck guard on the quick player; the lock.
+  8:34 PM it asked: gaitBare 6 of ~340 runs rescued (Adult/Kid Easy upright) on body 2's UNDER stretch: he obeys Dot's rule (still in
+  its stop, walks after the foot lifts) and its foot lands on him, put back 1,100 px, 3 times (REPORTED; base has the same exposure,
+  trod in run 1 instead). RULED (B) 8:36 PM: a player who obeys Dot's rule is never trod by a giant walking toward him (ENG-33R's
+  closing ruling carried over); no foot drawn through him; never stuck; 0 rescues; stills of that moment.
 - ENG-34M (Next 2) STARTED 8:12 PM: session_01FhBbYK2R3NaDRSQJZH5uwa, Opus 5.5 xhigh, tags engine; base main bdd0b7720, branch
   t-eng-34: merges t-eng-34b 8d8937cea then t-eng-34a b4a3ae168; brief briefs-1208/eng-34m.txt (1193be400). CHECKPOINT 1 ~8:57 PM;
   push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
