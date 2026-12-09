@@ -25,35 +25,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (10:56 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- REL-0108, session_01FhBbYM9yXW1Rb9Xrv4ttZR, Opus xhigh, tags integration; brief briefs-1208/rel-0108.txt (db71f9fb0). Started
-  9:47 PM: release-0.10.8 = main bdd0b7720 + ONE merge of t-eng-33v e188e6801; the full set once; the test page; whatsNew lines to the
-  lead first. Frozen head ~45 min after the lead's word on the lines; report ~12:20 AM. The PR only on Matt's "push".
-  9:55 PM step 1 GREEN (REPORTED): merge b9acccd60 (local), no conflicts, the tree equals e188e6801; registrycheck PASS, tsc clean.
-  Now: lockall --layouts 16 on main and on b9acccd60, then lockdiff.
-  9:56 PM whatsNew RULED (its code claims read against gait.ts/gaitPiece.ts as cited): it stays unnamed as in 0.10.7. Title "Right
-  behind it"; "In Footprints in a Circle, I stay right behind the huge thing in the dark." / "When it walks, I walk behind it. When
-  it stops, I wait by its back foot." / "If it walks my way and I kept still, it holds its foot up high so I can walk under."
-  Freeze on a clean lock; anything moved comes to the lead first.
-  10:05 PM LOCK CLEAN AND FROZEN: lock main vs merge 102/102 unchanged, files byte-identical (REPORTED). FROZEN 1dd2e361c on
-  release-0.10.8: CHECKED by the lead (What's New word for word, package.json 0.10.8, candidate.yml 48218200099 in progress on it).
-  REPORTED on it: gaitBare 320/320, obedient treads 0; careful 64/64, new player 224/224; validate+world1's 12 failing names the same
-  as 0.10.7. Next: drawcheck alone, sayspage, build, store, test page, the 8 plays.
-  10:21 PM look: its lockdiff log read (3264 vs 3264, 102/102 unchanged); build, store, test-link build, Play Store diff and
-  validate logs pushed on 1dd2e361c (4c07bdd4b); drawcheck running; candidate.yml 48218200099 in progress. Next look 10:51 PM.
-  10:30 PM (REPORTED): drawcheck alone PASS (1016 s; the giant's draw sites 23 each way, as 0.10.7); build + chunkcheck PASS (index
-  +986 B); build:store; test link 418 files, smoke OK; Play Store diff 0. Page play 1 of 8: bare33 Normal upright to the exit 163 s,
-  0 deaths, 0 trod, 0 page errors. CI CHECKED by the lead via gh api 10:30 PM: 25 success, 4 running, 0 red. sayspage running.
-  10:46 PM CANDIDATE GREEN: candidate.yml 48218200099 completed success, 29/29 jobs, head 1dd2e361c (CHECKED by the lead via gh api).
-  REPORTED: suite 4,977 pass, 0 fail (+2 named gait tests); rolled 564 (+3); every gate under 80% of its limit; bare33 x4 on the
-  built page all to the exit 163-166 s, 0 deaths, 0 trod, runs 2 and 3 seen walking; sayspage 3-3 PASS. Its container restarted at
-  10:31 PM and cut three runs; it kept them as -CUT logs and re-ran them whole. Left: sayspage all (5/6), play33b x4, the report.
-  10:48 PM the lead built 1dd2e361c's test link here (scratchpad r108, 418 files, 9 new/changed, 9 removed vs the last publish,
-  EXIT 0) and runs bare33 + play33b in four shapes on it (scratchpad play/R108).
-  10:59 PM REL-0108 END (REPORTED): report and PR-BODY on release-0.10.8 6cfa973e8 (after 1dd2e361c report-only: CHECKED, git diff outside
-  REL-0108/ empty); its 8 page plays all to the exit, 0 deaths/trod/page errors; sayspage all 30/30. The lead read the PR body (the
-  last line to carry the lead's session when the PR is made) and opened two stills: Pokey under the body walking his way (sideways);
-  Easy upright closing stand with Dot over his head (not new: on the follow-ups list). The lead's plays: 6 of 8 done, all clean.
+## Lanes (11:02 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
@@ -130,6 +102,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   humSound 2/2 and 34D humReplay 9/9 on scratch merges; tsc, generalitycheck PASS. Child on 'creep': Normal 4/20 tries set back
   (20%), Easy 10/26 (38.5%), longest runs 1-4: listed for the help ladder. The lead opened the final still (sideways): Pokey hangs on
   the root over the water at note 1; the threads read faint (34B's stand-in; the painted art job). Left: lock, importers, report.
+- ENDED: REL-0108 ACCEPTED 11:02 PM, archived ($11.54, 1.25 h). 0.10.8 candidate = release-0.10.8 1dd2e361c (report-only after it, to
+  6cfa973e8). CHECKED by the lead: candidate.yml 48218200099 success 29/29 on 1dd2e361c (gh api); lock log 102/102 unchanged; the
+  lead's own build of 1dd2e361c, 8 page plays: bare33 x4 163.4-166.6 s, play33b x4 183.3-188.8 s, all to the exit, 0 hits, deaths,
+  trod, knocks, page errors (scratchpad play/R108). EnK5 PUBLISHED 11:02 PM: version 1796788919-cccd (10 files sent, 9 removed,
+  build.py --published run). WAITING ON MATT'S "push"; the PR is made from REL-0108/PR-BODY.md with the lead's session line.
 - 10:51 PM LEAD'S LOOK (branches and logs opened): REL-0108 543b99d10 (CI 29/29 logs pushed). ENG-34C: a container restart at
   ~10:25 PM killed its test run at 1,436 results, 0 fail (partial log kept, d9aa079ab); restarted 10:26 PM, waiting on it (its
   transcript read; $11.97 so far). ENG-34D 5ee3d62ab: 283 files, 2327 tests, 2318 pass, 5 fail = validate.test's 5, red alone on base
@@ -150,7 +127,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Rate limit: the seven-day limit shows "allowed_warning" (ENG-34C's session, 10:56 PM); it resets Wed 2:00 AM. Watch it before starting more.
 
 ## Next, in order
-1. REL-0108 (running): the 0.10.8 candidate. The lead approves its whatsNew lines, plays the built candidate, publishes EnK5 from it,
+1. 0.10.8 READY (11:02 PM): Matt's test link carries it; the PR only on Matt's "push", then release.md "After the merge". Was: REL-0108, the 0.10.8 candidate. The lead approves its whatsNew lines, plays the built candidate, publishes EnK5 from it,
    tells Matt in plain words with a picture; the PR only on Matt's "push".
 2. ENG-34C/D/E's checkpoints and pushes; then ONE merge box (34C + 34D + 34E onto t-eng-34, thread.ts is shared by all three).
 3. 3-4's other pieces, not yet briefed: DOT IN THE LIGHT (she waits in each lit ring Pokey makes; her wings flash the count-in;
