@@ -7,15 +7,15 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RealPlay, withFixtureConfig } from '../realPlay.ts';
-import { DIRECT_LEVELS } from '../direct/registry.ts';
-import { THORN_LANTERN, THORN_TOY, thornToyLayout, thornToyLures } from '../direct/railHarness.ts';
-import { threadFixtureLevel } from '../threadFixtureStage.ts';
-import { setDifficulty } from '../difficulty.ts';
-import { chaseOf, railHurt, railY, shadowOf } from './rail.ts';
-import { tellOf } from './core.ts';
-import { PHYS } from '../physics.ts';
-import type { CastPlay } from '../castPlay.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { THORN_LANTERN, THORN_TOY, thornToyLayout, thornToyLures } from './direct/railHarness.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { setDifficulty } from './difficulty.ts';
+import { chaseOf, railHurt, railY, shadowOf } from './predators/rail.ts';
+import { tellOf } from './predators/core.ts';
+import { PHYS } from './physics.ts';
+import type { CastPlay } from './castPlay.ts';
 
 const DT = 1 / 30;
 const FLOOR = 770;

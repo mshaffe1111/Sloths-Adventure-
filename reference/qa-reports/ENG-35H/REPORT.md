@@ -52,7 +52,7 @@ below is CHECKED by me (ENG-35H) on the run named, with its log in `reference/qa
   curtains (lay.ts ferns: stillness.ts Cover), and one lantern (a lure post, `fear: 'lantern'`). It is registered with World 3's toys
   (`threadFixtureStage.ts` TOYS `thorn`, which lays the toy's lure post into its cast). Stills: `tools/engine/thornshoot.mjs`.
 
-## The flown speeds (THE FLIGHT: `src/game/predators/railFlight.test.ts`, RealPlay, the held arrow; railFlight-4.txt)
+## The flown speeds (THE FLIGHT: `src/game/railFlight.test.ts`, RealPlay, the held arrow; railFlight-4.txt)
 - **Pokey's real run is 285 px/s** (`physics.ts:17`, flown top 285), not the pitch's 200. A 230 chase is slower than him.
   **The lead's ruling, 3:43 PM:** Normal 300 (a little faster than him), Easy 170 (slower than him).
 - **The race:** it sees him moving under it; the next lantern's light is 600 px on.
@@ -71,20 +71,20 @@ below is CHECKED by me (ENG-35H) on the run named, with its log in `reference/qa
 ## The bar
 | # | item | counts line (copied) | log |
 |---|---|---|---|
-| 1 | rail tests (moods, rail, losing him, search, tip, fair, Easy, lay, toy cast, the tangle's reset) | `# tests 12 # pass 12 # fail 0` | rail-test-4.txt |
-| 1 | RED on base (rail.test.ts run at c5d66fd1a) | `Cannot find module .../predators/rail.ts` `# pass 0` | rail-test-RED-on-base.txt |
+| 1 | rail tests, `src/game/railHunter.test.ts` (moods, rail, losing him, search, tip, fair, Easy, lay, toy cast, the tangle's reset) | `# tests 12 # pass 12 # fail 0` | rail-test-4.txt; after the move to src/game (CI's globs): `# tests 19 # pass 19 # fail 0` with railFlight and ciTests | tests-moved-1.txt |
+| 1 | RED on base (the same test file run at c5d66fd1a) | `Cannot find module .../predators/rail.ts` `# pass 0` | rail-test-RED-on-base.txt |
 | 1 | planted fault caught (test 1: a 0.3 s shadow, Easy hearing 1.2, a 260 px tip) | in rail-test-4.txt, test 1 ok | rail-test-4.txt |
 | 1 | the flight, both settings | `# pass 3 # fail 0` | railFlight-4.txt |
 | 2 | predators/*, predatorCasts, predatorRoster, predatorWorld3, lureLay, castPlay, stillness, heroNoise, fight, art/inventory (whole files) | `# tests 111 # pass 111 # fail 0` | tests-pred-2.txt |
 | 2 | art tests and rail tests after the art | `# tests 28 # pass 28 # fail 0` | tests-art-1.txt |
 | 2 | tsc | clean (no output) at every commit | |
-| 2 | generalitycheck | `92 engine files ..., 26 literals, 26 known PASS` | generality-1.txt |
-| 2 | knowncheck | `PASS` | knowncheck-1.txt |
+| 2 | generalitycheck (at 86138596) | `PASS` | generality-2.txt |
+| 2 | knowncheck (at 86138596) | `PASS` | knowncheck-2.txt |
 | 2 | artcheck | `PASS` | artcheck-1.txt |
 | 3 | the lock vs c5d66fd1a (16 layouts x both settings) | `lock: wrote 3264 builds of 102 stages` / `lock: 102/102 stages unchanged` | lock-base.txt, lock-check.txt |
 | 4 | drawcheck ALONE on the toy (3-91, upright and sideways, 4 spots) | `3-91 port ... 33 counted frames, 63 sites` / `3-91 land ... 32 counted frames, 79 sites` / `PASS (59 s)` | drawcheck-toy.txt |
-| 4 | drawcheck ALONE, the gate | (pending) | drawcheck-gate.txt |
-| 4 | clipcheck | (pending) | clipcheck-1.txt |
+| 4 | drawcheck ALONE, the gate (24 scenarios x 2) | `played 48 of 48 asked` / `PASS (1127 s)` | drawcheck-gate.txt |
+| 4 | clipcheck | `PASS (83 known) (610 s)` | clipcheck-1.txt |
 | 5 | stills, real game, 390x844 and 844x390, 2x | 16 a setting, `no page errors` | thornshoot-9.txt, pics/ |
 
 Two test lines changed honestly: `predatorCasts.test.ts:23` and `gen2/lureLay.test.ts:36` count the kinds after World 1. A new kind

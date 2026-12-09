@@ -4,21 +4,21 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPredator, tellOf, TELL_MIN } from './core.ts';
-import { OLD_THORN, WORLD3 } from './world3.ts';
-import { castDef } from './registry.ts';
-import { resetRail, chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './rail.ts';
-import { HERO_SPRITE_SCALE, HERO_UNITS } from '../heroSprite.ts';
-import { newPredator } from './core.ts';
-import type { LurePost } from './lure.ts';
-import type { PredatorDef, PredatorState, Prey, Scene } from './types.ts';
-import { CastPlay, type CastHero } from '../castPlay.ts';
-import { layDirect, type DirectLayout } from '../direct/lay.ts';
-import { THORN_LANTERN, THORN_RAIL, THORN_X, THORN_Y, thornToyLayout, thornToyLures } from '../direct/railHarness.ts';
-import { threadFixtureLevel } from '../threadFixtureStage.ts';
-import { STILLNESS } from '../stillness.ts';
-import { PHYS } from '../physics.ts';
-import { thrownNoise } from '../heroNoise.ts';
+import { checkPredator, tellOf, TELL_MIN } from './predators/core.ts';
+import { OLD_THORN, WORLD3 } from './predators/world3.ts';
+import { castDef } from './predators/registry.ts';
+import { resetRail, chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './predators/rail.ts';
+import { HERO_SPRITE_SCALE, HERO_UNITS } from './heroSprite.ts';
+import { newPredator } from './predators/core.ts';
+import type { LurePost } from './predators/lure.ts';
+import type { PredatorDef, PredatorState, Prey, Scene } from './predators/types.ts';
+import { CastPlay, type CastHero } from './castPlay.ts';
+import { layDirect, type DirectLayout } from './direct/lay.ts';
+import { THORN_LANTERN, THORN_RAIL, THORN_X, THORN_Y, thornToyLayout, thornToyLures } from './direct/railHarness.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { STILLNESS } from './stillness.ts';
+import { PHYS } from './physics.ts';
+import { thrownNoise } from './heroNoise.ts';
 
 const DT = 1 / 30;
 const FLOOR = THORN_Y.floor;
@@ -220,7 +220,7 @@ test('the lay row: a rail is checked (left to right, in the world, its loop on i
 function toyCast(easy: boolean) {
   const cfg = threadFixtureLevel('3-91');
   const st = layDirect(cfg, thornToyLayout(easy ? 'easy' : 'normal'), easy ? 'easy' : 'normal');
-  const proto = (st as unknown as { proto: { cast: import('../castPlay.types.ts').CastData; bushes: import('../stillness.ts').Cover[] } }).proto;
+  const proto = (st as unknown as { proto: { cast: import('./castPlay.types.ts').CastData; bushes: import('./stillness.ts').Cover[] } }).proto;
   const cast = new CastPlay({ ...proto.cast, lures: thornToyLures() }, st.enemies, st.platforms, 3, proto.bushes, st.zones ?? []);
   return cast;
 }

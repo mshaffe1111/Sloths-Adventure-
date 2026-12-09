@@ -1,0 +1,2089 @@
+TAP version 13
+# Subtest: the worlds fall into the story's three acts
+ok 1 - the worlds fall into the story's three acts
+  ---
+  duration_ms: 1.170486
+  type: 'test'
+  ...
+# Subtest: the bosses follow the acts
+ok 2 - the bosses follow the acts
+  ---
+  duration_ms: 0.212295
+  type: 'test'
+  ...
+# Subtest: every world keeps to its own style's tempo band (styles.ts): the canopy bounces, the grotto and the ruins are slow
+ok 3 - every world keeps to its own style's tempo band (styles.ts): the canopy bounces, the grotto and the ruins are slow
+  ---
+  duration_ms: 253.292427
+  type: 'test'
+  ...
+# Subtest: the story's own tunes are quoted exactly, each in its own act and mode
+ok 4 - the story's own tunes are quoted exactly, each in its own act and mode
+  ---
+  duration_ms: 193.557908
+  type: 'test'
+  ...
+# Subtest: the lament is the lullaby's own notes in the relative minor, and the march is the lullaby with its third and sixth lowered
+ok 5 - the lament is the lullaby's own notes in the relative minor, and the march is the lullaby with its third and sixth lowered
+  ---
+  duration_ms: 0.480525
+  type: 'test'
+  ...
+# Subtest: the tune sits in the lead's range: the lead and anyone who takes over from it can play every note
+ok 6 - the tune sits in the lead's range: the lead and anyone who takes over from it can play every note
+  ---
+  duration_ms: 204.061544
+  type: 'test'
+  ...
+# Subtest: the placing rules: a tune takes the nearest octave that fits, and a tune that fits nowhere is refused
+ok 7 - the placing rules: a tune takes the nearest octave that fits, and a tune that fits nowhere is refused
+  ---
+  duration_ms: 0.203039
+  type: 'test'
+  ...
+# Subtest: Act I is sunny, Act II somber, Act III heavy
+ok 8 - Act I is sunny, Act II somber, Act III heavy
+  ---
+  duration_ms: 141.955773
+  type: 'test'
+  ...
+# Subtest: Act II is dressed without the snare and the triangle, and only its silk and mangrove worlds pluck
+ok 9 - Act II is dressed without the snare and the triangle, and only its silk and mangrove worlds pluck
+  ---
+  duration_ms: 66.801058
+  type: 'test'
+  ...
+# Subtest: the dressing leaves the tune to the fuller orchestra: no second set of doubles
+ok 10 - the dressing leaves the tune to the fuller orchestra: no second set of doubles
+  ---
+  duration_ms: 1.489608
+  type: 'test'
+  ...
+# Subtest: only Act I falls back to a written world theme; the later acts always get their own composed sound
+ok 11 - only Act I falls back to a written world theme; the later acts always get their own composed sound
+  ---
+  duration_ms: 5.391732
+  type: 'test'
+  ...
+# Subtest: each act's mix thins or thickens the orchestra the way its sound needs
+ok 12 - each act's mix thins or thickens the orchestra the way its sound needs
+  ---
+  duration_ms: 0.105913
+  type: 'test'
+  ...
+# Subtest: calm: every part of the piece plays and no layer does
+ok 13 - calm: every part of the piece plays and no layer does
+  ---
+  duration_ms: 0.730407
+  type: 'test'
+  ...
+# Subtest: each state moves the parts it should
+ok 14 - each state moves the parts it should
+  ---
+  duration_ms: 0.226307
+  type: 'test'
+  ...
+# Subtest: the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+ok 15 - the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+  ---
+  duration_ms: 0.118713
+  type: 'test'
+  ...
+# Subtest: the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+ok 16 - the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+  ---
+  duration_ms: 6.314153
+  type: 'test'
+  ...
+# Subtest: a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+ok 17 - a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+  ---
+  duration_ms: 23.111771
+  type: 'test'
+  ...
+# Subtest: the stinger grid: a stinger waits for the next eighth note, but never long
+ok 18 - the stinger grid: a stinger waits for the next eighth note, but never long
+  ---
+  duration_ms: 9.825041
+  type: 'test'
+  ...
+# Subtest: a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+ok 19 - a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+  ---
+  duration_ms: 23.506259
+  type: 'test'
+  ...
+# Subtest: a boss fight past its first phase never drops into the arrangement's breakdown
+ok 20 - a boss fight past its first phase never drops into the arrangement's breakdown
+  ---
+  duration_ms: 37.961702
+  type: 'test'
+  ...
+# Subtest: a fetch that fails (404, 500) is a failure, not bytes to decode
+ok 21 - a fetch that fails (404, 500) is a failure, not bytes to decode
+  ---
+  duration_ms: 0.753402
+  type: 'test'
+  ...
+# Subtest: a load that failed is not remembered: the next ask tries again; one that worked is shared
+ok 22 - a load that failed is not remembered: the next ask tries again; one that worked is shared
+  ---
+  duration_ms: 0.362269
+  type: 'test'
+  ...
+# Subtest: a composed stage is valid notation for every world and many seeds
+ok 23 - a composed stage is valid notation for every world and many seeds
+  ---
+  duration_ms: 240.83085
+  type: 'test'
+  ...
+# Subtest: the lead melody is in key, singable, and mostly stepwise
+ok 24 - the lead melody is in key, singable, and mostly stepwise
+  ---
+  duration_ms: 136.636726
+  type: 'test'
+  ...
+# Subtest: strong beats land on chord tones
+ok 25 - strong beats land on chord tones
+  ---
+  duration_ms: 112.59057
+  type: 'test'
+  ...
+# Subtest: a tune states an idea, answers it, and repeats it (not a random walk)
+ok 26 - a tune states an idea, answers it, and repeats it (not a random walk)
+  ---
+  duration_ms: 116.173703
+  type: 'test'
+  ...
+# Subtest: phrases close: a long final note on a stable note, and the loop turns over on the dominant side
+ok 27 - phrases close: a long final note on a stable note, and the loop turns over on the dominant side
+  ---
+  duration_ms: 99.359803
+  type: 'test'
+  ...
+# Subtest: the B section reaches higher than the A section
+ok 28 - the B section reaches higher than the A section
+  ---
+  duration_ms: 113.977927
+  type: 'test'
+  ...
+# Subtest: it is deterministic, and different seeds give different music
+ok 29 - it is deterministic, and different seeds give different music
+  ---
+  duration_ms: 118.356374
+  type: 'test'
+  ...
+# Subtest: each world keeps its character
+ok 30 - each world keeps its character
+  ---
+  duration_ms: 233.014257
+  type: 'test'
+  ...
+# Subtest: chord spelling follows the key
+ok 31 - chord spelling follows the key
+  ---
+  duration_ms: 0.291204
+  type: 'test'
+  ...
+# Subtest: a composed stage can be asked for by id
+ok 32 - a composed stage can be asked for by id
+  ---
+  duration_ms: 1.652827
+  type: 'test'
+  ...
+# Subtest: jennifur: a long, valid piece that builds from quiet to full and settles
+ok 33 - jennifur: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.663987
+  type: 'test'
+  ...
+# Subtest: storyDusk: a long, valid piece that builds from quiet to full and settles
+ok 34 - storyDusk: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.284511
+  type: 'test'
+  ...
+# Subtest: storyStorm: a long, valid piece that builds from quiet to full and settles
+ok 35 - storyStorm: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.39052
+  type: 'test'
+  ...
+# Subtest: ending: a long, valid piece that builds from quiet to full and settles
+ok 36 - ending: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.28577
+  type: 'test'
+  ...
+# Subtest: the story scores use the recurring tunes
+ok 37 - the story scores use the recurring tunes
+  ---
+  duration_ms: 0.367488
+  type: 'test'
+  ...
+# Subtest: the story scores are the same every time
+ok 38 - the story scores are the same every time
+  ---
+  duration_ms: 0.96106
+  type: 'test'
+  ...
+# Subtest: every world and pace is valid notation, with the tune and the low end intact
+ok 39 - every world and pace is valid notation, with the tune and the low end intact
+  ---
+  duration_ms: 75.646304
+  type: 'test'
+  ...
+# Subtest: written pieces (worlds, bosses, results, game over) can all be dressed in the orchestra
+ok 40 - written pieces (worlds, bosses, results, game over) can all be dressed in the orchestra
+  ---
+  duration_ms: 2.315719
+  type: 'test'
+  ...
+# Subtest: the objective sets the pace
+ok 41 - the objective sets the pace
+  ---
+  duration_ms: 0.104687
+  type: 'test'
+  ...
+# Subtest: stages of one world are dressed differently from each other
+ok 42 - stages of one world are dressed differently from each other
+  ---
+  duration_ms: 25.326101
+  type: 'test'
+  ...
+# Subtest: drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+ok 43 - drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+  ---
+  duration_ms: 0.809923
+  type: 'test'
+  ...
+# Subtest: drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+ok 44 - drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+  ---
+  duration_ms: 1.697359
+  type: 'test'
+  ...
+# Subtest: drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+ok 45 - drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+  ---
+  duration_ms: 16.53712
+  type: 'test'
+  ...
+# Subtest: a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+ok 46 - a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+  ---
+  duration_ms: 14.196771
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+ok 47 - drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+  ---
+  duration_ms: 0.808963
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+ok 48 - drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+  ---
+  duration_ms: 0.547912
+  type: 'test'
+  ...
+# Subtest: drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+ok 49 - drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+  ---
+  duration_ms: 12.067035
+  type: 'test'
+  ...
+# Subtest: the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+ok 50 - the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+  ---
+  duration_ms: 1.95472
+  type: 'test'
+  ...
+# Subtest: the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+ok 51 - the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+  ---
+  duration_ms: 1.244486
+  type: 'test'
+  ...
+# Subtest: the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+ok 52 - the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+  ---
+  duration_ms: 1.978823
+  type: 'test'
+  ...
+# Subtest: SN-5: the shrine plays the short chime; the victory sting waits for the card
+ok 53 - SN-5: the shrine plays the short chime; the victory sting waits for the card
+  ---
+  duration_ms: 3.494068
+  type: 'test'
+  ...
+# Subtest: every world: a stage is a pool of 12-16 chunks from 2-3 tunes of its own, with a C, a bridge and quiet passages
+ok 54 - every world: a stage is a pool of 12-16 chunks from 2-3 tunes of its own, with a C, a bridge and quiet passages
+  ---
+  duration_ms: 89.463476
+  type: 'test'
+  ...
+# Subtest: Pokey's motif opens a tune in every world, on that world's lead
+ok 55 - Pokey's motif opens a tune in every world, on that world's lead
+  ---
+  duration_ms: 12.724531
+  type: 'test'
+  ...
+# Subtest: the sections vary: in a whole form no 8 bars of the tune come back note for note more than twice
+ok 56 - the sections vary: in a whole form no 8 bars of the tune come back note for note more than twice
+  ---
+  duration_ms: 9.102461
+  type: 'test'
+  ...
+# Subtest: the chunks never come in the same order twice: two stages of a world differ, and the same stage plays the same each time
+ok 57 - the chunks never come in the same order twice: two stages of a world differ, and the same stage plays the same each time
+  ---
+  duration_ms: 874.053657
+  type: 'test'
+  ...
+# Subtest: every section stays in the stage's key: each chord's root is a note of the scale
+ok 58 - every section stays in the stage's key: each chord's root is a note of the scale
+  ---
+  duration_ms: 26.013595
+  type: 'test'
+  ...
+# Subtest: the variations keep every bar whole, and a hint is quieter than the bar it hints at
+ok 59 - the variations keep every bar whole, and a hint is quieter than the bar it hints at
+  ---
+  duration_ms: 13.627997
+  type: 'test'
+  ...
+# Subtest: a written world theme a stage plays is laid out as a form too, from its own tune
+ok 60 - a written world theme a stage plays is laid out as a form too, from its own tune
+  ---
+  duration_ms: 2.836786
+  type: 'test'
+  ...
+# Subtest: a chained stage never brings a chunk back within two minutes, over ten minutes of play, in every world
+ok 61 - a chained stage never brings a chunk back within two minutes, over ten minutes of play, in every world
+  ---
+  duration_ms: 685.847106
+  type: 'test'
+  ...
+# Subtest: a chained stage plays its sections in the order it chose
+ok 62 - a chained stage plays its sections in the order it chose
+  ---
+  duration_ms: 20.001997
+  type: 'test'
+  ...
+# Subtest: the signature, the menu loop and the map's ten variations are valid notation; the hook opens with Pokey's motif, in a key and meter no world has
+ok 63 - the signature, the menu loop and the map's ten variations are valid notation; the hook opens with Pokey's motif, in a key and meter no world has
+  ---
+  duration_ms: 316.003586
+  type: 'test'
+  ...
+# Subtest: the conductor's hum: notes to the effects (soft through its low-pass), the band to the music, each at its audio moment; a hold fades the buses and lets them go
+ok 64 - the conductor's hum: notes to the effects (soft through its low-pass), the band to the music, each at its audio moment; a hold fades the buses and lets them go
+  ---
+  duration_ms: 1.581232
+  type: 'test'
+  ...
+# Subtest: a muted start, a context not running, or no audio core (headless): the hum plays nothing and makes no node
+ok 65 - a muted start, a context not running, or no audio core (headless): the hum plays nothing and makes no node
+  ---
+  duration_ms: 2.0408
+  type: 'test'
+  ...
+# Subtest: the recorded piece rests on a hum stage only: band a number, every role and stem at 0; band null (every other stage), every mix as before
+ok 66 - the recorded piece rests on a hum stage only: band a number, every role and stem at 0; band null (every other stage), every mix as before
+  ---
+  duration_ms: 0.342339
+  type: 'test'
+  ...
+# Subtest: layering: the hum's voices import nothing of the game (the audio chunk stays the audio's)
+ok 67 - layering: the hum's voices import nothing of the game (the audio chunk stays the audio's)
+  ---
+  duration_ms: 0.133674
+  type: 'test'
+  ...
+# Subtest: calm: the piece plays whole and no layer does
+ok 68 - calm: the piece plays whole and no layer does
+  ---
+  duration_ms: 0.784523
+  type: 'test'
+  ...
+# Subtest: each state moves the stems as it moved the parts
+ok 69 - each state moves the stems as it moved the parts
+  ---
+  duration_ms: 0.161157
+  type: 'test'
+  ...
+# Subtest: every role is in exactly one of the stems a stage records, and the mix holds every non-layer role
+ok 70 - every role is in exactly one of the stems a stage records, and the mix holds every non-layer role
+  ---
+  duration_ms: 0.49142
+  type: 'test'
+  ...
+# Subtest: a stage piece is known by its world and pace
+ok 71 - a stage piece is known by its world and pace
+  ---
+  duration_ms: 0.259729
+  type: 'test'
+  ...
+# Subtest: a piece plays its own recording; a stage's composition its world's, whatever its pace
+ok 72 - a piece plays its own recording; a stage's composition its world's, whatever its pace
+  ---
+  duration_ms: 3.850948
+  type: 'test'
+  ...
+# Subtest: every piece the game can ask for has a recording (the screens, every stage at any roll, every boss, the story)
+ok 73 - every piece the game can ask for has a recording (the screens, every stage at any roll, every boss, the story)
+  ---
+  duration_ms: 3.012316
+  type: 'test'
+  ...
+# Subtest: every world has its stage piece, and each piece fits the phones' memory (35 MB decoded)
+ok 74 - every world has its stage piece, and each piece fits the phones' memory (35 MB decoded)
+  ---
+  duration_ms: 0.21833
+  type: 'test'
+  ...
+# Subtest: the manifest is whole: every stem file it names exists, and every loop is longer than a few bars
+ok 75 - the manifest is whole: every stem file it names exists, and every loop is longer than a few bars
+  ---
+  duration_ms: 1.057842
+  type: 'test'
+  ...
+# Subtest: 5-M: choosing Meeca's music costs no more than any other stage's (no composing at run time)
+ok 76 - 5-M: choosing Meeca's music costs no more than any other stage's (no composing at run time)
+  ---
+  duration_ms: 1.623088
+  type: 'test'
+  ...
+# Subtest: 5-M: the fixed roll is still her song (the search it replaces: the first World 5 sneak roll with the lament on the clarinet, else the first with the lament)
+ok 77 - 5-M: the fixed roll is still her song (the search it replaces: the first World 5 sneak roll with the lament on the clarinet, else the first with the lament)
+  ---
+  duration_ms: 310.092327
+  type: 'test'
+  ...
+# Subtest: a game started muted (where sound needs no tap) suspends its audio context, as muting mid-session does
+ok 78 - a game started muted (where sound needs no tap) suspends its audio context, as muting mid-session does
+  ---
+  duration_ms: 521.779409
+  type: 'test'
+  ...
+# Subtest: muted, no music is fetched or decoded; the piece asked for meanwhile starts when the sound comes back on
+ok 79 - muted, no music is fetched or decoded; the piece asked for meanwhile starts when the sound comes back on
+  ---
+  duration_ms: 417.302127
+  type: 'test'
+  ...
+# Subtest: a figure that repeats is played bowed, not plucked or struck; a tune keeps its own instrument
+ok 80 - a figure that repeats is played bowed, not plucked or struck; a tune keeps its own instrument
+  ---
+  duration_ms: 0.665927
+  type: 'test'
+  ...
+# Subtest: every part a performance adds is one the engine can play, with a sensible level and gate
+ok 81 - every part a performance adds is one the engine can play, with a sensible level and gate
+  ---
+  duration_ms: 1.456197
+  type: 'test'
+  ...
+# Subtest: the story cue pieces keep their own tunes: they get the beds and nothing sings with them
+ok 82 - the story cue pieces keep their own tunes: they get the beds and nothing sings with them
+  ---
+  duration_ms: 0.302861
+  type: 'test'
+  ...
+# Subtest: a tune is joined by players who play its notes: same bars, same seed for the composed bars, a legal range
+ok 83 - a tune is joined by players who play its notes: same bars, same seed for the composed bars, a legal range
+  ---
+  duration_ms: 0.726259
+  type: 'test'
+  ...
+# Subtest: every recorded voice the real orchestra plays has a place on the stage, and the plan is on the stage
+ok 84 - every recorded voice the real orchestra plays has a place on the stage, and the plan is on the stage
+  ---
+  duration_ms: 0.744308
+  type: 'test'
+  ...
+# Subtest: folding moves a note by whole octaves into a range and never changes its pitch class
+ok 85 - folding moves a note by whole octaves into a range and never changes its pitch class
+  ---
+  duration_ms: 0.380891
+  type: 'test'
+  ...
+# Subtest: the harmony part is a chord tone a third to a sixth under the tune, or the octave when none is near
+ok 86 - the harmony part is a chord tone a third to a sixth under the tune, or the octave when none is near
+  ---
+  duration_ms: 0.286493
+  type: 'test'
+  ...
+# Subtest: every screen that should have music maps to a real piece
+ok 87 - every screen that should have music maps to a real piece
+  ---
+  duration_ms: 6.002302
+  type: 'test'
+  ...
+# Subtest: the title screen plays the game's signature, whatever world is behind it (never a world's tune); the pause menu keeps the stage's own (SN-6); the map hands the tune to the world's lead
+ok 88 - the title screen plays the game's signature, whatever world is behind it (never a world's tune); the pause menu keeps the stage's own (SN-6); the map hands the tune to the world's lead
+  ---
+  duration_ms: 0.274566
+  type: 'test'
+  ...
+# Subtest: every cutscene panel in the game has music
+ok 89 - every cutscene panel in the game has music
+  ---
+  duration_ms: 9.677062
+  type: 'test'
+  ...
+# Subtest: story music tells the story: Meeca, the storm, dusk, the boss, the ending
+ok 90 - story music tells the story: Meeca, the storm, dusk, the boss, the ending
+  ---
+  duration_ms: 0.246076
+  type: 'test'
+  ...
+# Subtest: every world has an ambience bed
+ok 91 - every world has an ambience bed
+  ---
+  duration_ms: 0.111722
+  type: 'test'
+  ...
+# Subtest: stingers are valid notation and a sensible length
+ok 92 - stingers are valid notation and a sensible length
+  ---
+  duration_ms: 0.68035
+  type: 'test'
+  ...
+# Subtest: there is a piece for every cue, and the theme registry finds it
+ok 93 - there is a piece for every cue, and the theme registry finds it
+  ---
+  duration_ms: 8.167338
+  type: 'test'
+  ...
+# Subtest: pokey: the notation adds up and every instrument can play it
+ok 94 - pokey: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 1.434309
+  type: 'test'
+  ...
+# Subtest: meeca: the notation adds up and every instrument can play it
+ok 95 - meeca: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.47109
+  type: 'test'
+  ...
+# Subtest: bloom: the notation adds up and every instrument can play it
+ok 96 - bloom: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.435933
+  type: 'test'
+  ...
+# Subtest: grandma: the notation adds up and every instrument can play it
+ok 97 - grandma: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.338084
+  type: 'test'
+  ...
+# Subtest: journey: the notation adds up and every instrument can play it
+ok 98 - journey: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 1.63968
+  type: 'test'
+  ...
+# Subtest: comedy: the notation adds up and every instrument can play it
+ok 99 - comedy: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.46582
+  type: 'test'
+  ...
+# Subtest: tender: the notation adds up and every instrument can play it
+ok 100 - tender: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.275536
+  type: 'test'
+  ...
+# Subtest: sorrow: the notation adds up and every instrument can play it
+ok 101 - sorrow: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.332552
+  type: 'test'
+  ...
+# Subtest: dread: the notation adds up and every instrument can play it
+ok 102 - dread: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.359685
+  type: 'test'
+  ...
+# Subtest: war: the notation adds up and every instrument can play it
+ok 103 - war: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.351146
+  type: 'test'
+  ...
+# Subtest: chase: the notation adds up and every instrument can play it
+ok 104 - chase: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.358788
+  type: 'test'
+  ...
+# Subtest: reveal: the notation adds up and every instrument can play it
+ok 105 - reveal: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.127687
+  type: 'test'
+  ...
+# Subtest: resolve: the notation adds up and every instrument can play it
+ok 106 - resolve: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.361113
+  type: 'test'
+  ...
+# Subtest: triumph: the notation adds up and every instrument can play it
+ok 107 - triumph: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.288436
+  type: 'test'
+  ...
+# Subtest: mercy: the notation adds up and every instrument can play it
+ok 108 - mercy: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.348091
+  type: 'test'
+  ...
+# Subtest: finale: the notation adds up and every instrument can play it
+ok 109 - finale: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.358694
+  type: 'test'
+  ...
+# Subtest: hush: the notation adds up and every instrument can play it
+ok 110 - hush: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.45177
+  type: 'test'
+  ...
+# Subtest: tunes sit in their harmony: most strong-beat notes of the leads are tones of the chord under them
+ok 111 - tunes sit in their harmony: most strong-beat notes of the leads are tones of the chord under them
+  ---
+  duration_ms: 0.99396
+  type: 'test'
+  ...
+# Subtest: the eight pieces are written in the keys and at the speeds of what they are
+ok 112 - the eight pieces are written in the keys and at the speeds of what they are
+  ---
+  duration_ms: 5.727677
+  type: 'test'
+  ...
+# Subtest: each piece sounds within the first dozen seconds, and none is longer than two minutes
+ok 113 - each piece sounds within the first dozen seconds, and none is longer than two minutes
+  ---
+  duration_ms: 1.925702
+  type: 'test'
+  ...
+# Subtest: nothing in these pieces is a bell, a pluck or a mallet, and no melody goes above A5
+ok 114 - nothing in these pieces is a bell, a pluck or a mallet, and no melody goes above A5
+  ---
+  duration_ms: 1.761769
+  type: 'test'
+  ...
+# Subtest: every piece keeps its tune in voices that every phone plays: a melody that is neither gated away nor optional
+ok 115 - every piece keeps its tune in voices that every phone plays: a melody that is neither gated away nor optional
+  ---
+  duration_ms: 0.196309
+  type: 'test'
+  ...
+# Subtest: hush is almost nothing: no drums, no loud voice, the lullaby sung once at the start and once at the end, the middle gone
+ok 116 - hush is almost nothing: no drums, no loud voice, the lullaby sung once at the start and once at the end, the middle gone
+  ---
+  duration_ms: 0.38394
+  type: 'test'
+  ...
+# Subtest: dread: the cello creeps the Iron-Claw figure, the March is only hinted, and the piece never plays it through
+ok 117 - dread: the cello creeps the Iron-Claw figure, the March is only hinted, and the piece never plays it through
+  ---
+  duration_ms: 0.472362
+  type: 'test'
+  ...
+# Subtest: war: the March, whole, twice, low in the trombone, with the timpani on one and three
+ok 118 - war: the March, whole, twice, low in the trombone, with the timpani on one and three
+  ---
+  duration_ms: 0.368122
+  type: 'test'
+  ...
+# Subtest: chase: Pokey's tune cut short and breathless, passed from voice to voice, caught by the iron figure, and every round is harmonized as the tune leans
+ok 119 - chase: Pokey's tune cut short and breathless, passed from voice to voice, caught by the iron figure, and every round is harmonized as the tune leans
+  ---
+  duration_ms: 0.706248
+  type: 'test'
+  ...
+# Subtest: reveal: the lullaby is sung up to its climb, its last two bars are withheld, and the fall stops on the second note, hanging
+ok 120 - reveal: the lullaby is sung up to its climb, its last two bars are withheld, and the fall stops on the second note, hanging
+  ---
+  duration_ms: 0.432127
+  type: 'test'
+  ...
+# Subtest: resolve: Pokey's tune alone in the cello, Grandma's four rising notes climbing from higher steps, then the tune brave with the four notes as a flick
+ok 121 - resolve: Pokey's tune alone in the cello, Grandma's four rising notes climbing from higher steps, then the tune brave with the four notes as a flick
+  ---
+  duration_ms: 0.977976
+  type: 'test'
+  ...
+# Subtest: mercy: the March unlocks into the lullaby: the sixth rises first, then the third, then the lilt, and the tune ends on the D the two songs share
+ok 122 - mercy: the March unlocks into the lullaby: the sixth rises first, then the third, then the lilt, and the tune ends on the D the two songs share
+  ---
+  duration_ms: 1.901651
+  type: 'test'
+  ...
+# Subtest: finale: the song three times, the bud first, the tune climbing D E F-sharp over the bloom, and Grandma's phrase at last arriving on the tonic
+ok 123 - finale: the song three times, the bud first, the tune climbing D E F-sharp over the bloom, and Grandma's phrase at last arriving on the tonic
+  ---
+  duration_ms: 0.643745
+  type: 'test'
+  ...
+# Subtest: the pieces share one tonal world: the March is the lullaby's notes with the third and sixth lowered, and nothing else
+ok 124 - the pieces share one tonal world: the March is the lullaby's notes with the third and sixth lowered, and nothing else
+  ---
+  duration_ms: 0.409558
+  type: 'test'
+  ...
+# Subtest: the stingers are in the music's key: every note and chord tone is a note of its scale
+ok 125 - the stingers are in the music's key: every note and chord tone is a note of its scale
+  ---
+  duration_ms: 1.211933
+  type: 'test'
+  ...
+# Subtest: the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+ok 126 - the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+  ---
+  duration_ms: 0.330958
+  type: 'test'
+  ...
+# Subtest: twelve puzzle sounds, and every puzzle event the stages fire has one of them
+ok 127 - twelve puzzle sounds, and every puzzle event the stages fire has one of them
+  ---
+  duration_ms: 3.072451
+  type: 'test'
+  ...
+# Subtest: every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+ok 128 - every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+  ---
+  duration_ms: 1.145386
+  type: 'test'
+  ...
+# Subtest: an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+ok 129 - an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+  ---
+  duration_ms: 1.185057
+  type: 'test'
+  ...
+# Subtest: SN-2: a remaining synthesized effect is levelled to the reference by its own loudness, then trimmed
+ok 130 - SN-2: a remaining synthesized effect is levelled to the reference by its own loudness, then trimmed
+  ---
+  duration_ms: 0.491888
+  type: 'test'
+  ...
+# Subtest: every effect the game asks for has recorded takes, and every take its level
+ok 131 - every effect the game asks for has recorded takes, and every take its level
+  ---
+  duration_ms: 8.27716
+  type: 'test'
+  ...
+# Subtest: the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+ok 132 - the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+  ---
+  duration_ms: 2.197211
+  type: 'test'
+  ...
+# Subtest: a landing is picked by how far he fell; footsteps by the ground
+ok 133 - a landing is picked by how far he fell; footsteps by the ground
+  ---
+  duration_ms: 0.093736
+  type: 'test'
+  ...
+# Subtest: the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+ok 134 - the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+  ---
+  duration_ms: 0.301783
+  type: 'test'
+  ...
+# Subtest: rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+ok 135 - rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+  ---
+  duration_ms: 0.153293
+  type: 'test'
+  ...
+# Subtest: every place has its recorded bed and level, and its one-shots exist
+ok 136 - every place has its recorded bed and level, and its one-shots exist
+  ---
+  duration_ms: 1.378597
+  type: 'test'
+  ...
+# Subtest: the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+ok 137 - the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+  ---
+  duration_ms: 0.44078
+  type: 'test'
+  ...
+# Subtest: SN-7: speech dips the music 4-6 dB, in 80 ms, back over 400 ms after the last letter
+ok 138 - SN-7: speech dips the music 4-6 dB, in 80 ms, back over 400 ms after the last letter
+  ---
+  duration_ms: 1.090268
+  type: 'test'
+  ...
+# Subtest: SN-7: Dot chirps once per line, when her bubble goes up
+ok 139 - SN-7: Dot chirps once per line, when her bubble goes up
+  ---
+  duration_ms: 0.36337
+  type: 'test'
+  ...
+# Subtest: a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+ok 140 - a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+  ---
+  duration_ms: 6.377581
+  type: 'test'
+  ...
+# Subtest: two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+ok 141 - two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+  ---
+  duration_ms: 1.637956
+  type: 'test'
+  ...
+# Subtest: a panel with no cue is scored as it always was (chapter and mood)
+ok 142 - a panel with no cue is scored as it always was (chapter and mood)
+  ---
+  duration_ms: 0.614199
+  type: 'test'
+  ...
+# Subtest: the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+ok 143 - the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+  ---
+  duration_ms: 0.195049
+  type: 'test'
+  ...
+# Subtest: every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+ok 144 - every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+  ---
+  duration_ms: 6.4315
+  type: 'test'
+  ...
+# Subtest: a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+ok 145 - a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+  ---
+  duration_ms: 0.209835
+  type: 'test'
+  ...
+# Subtest: a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+ok 146 - a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+  ---
+  duration_ms: 0.181819
+  type: 'test'
+  ...
+# Subtest: read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+ok 147 - read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+  ---
+  duration_ms: 1.032119
+  type: 'test'
+  ...
+# Subtest: a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+ok 148 - a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+  ---
+  duration_ms: 0.223428
+  type: 'test'
+  ...
+# Subtest: there is a sting for each of the nine names the script can use, and the old stingers are still there
+ok 149 - there is a sting for each of the nine names the script can use, and the old stingers are still there
+  ---
+  duration_ms: 0.463546
+  type: 'test'
+  ...
+# Subtest: the story stings are valid notation, between one and three seconds, and gentle
+ok 150 - the story stings are valid notation, between one and three seconds, and gentle
+  ---
+  duration_ms: 1.433066
+  type: 'test'
+  ...
+# Subtest: the stings are made of the story's tunes
+ok 151 - the stings are made of the story's tunes
+  ---
+  duration_ms: 0.571544
+  type: 'test'
+  ...
+# Subtest: there is music for every world, boss and scene
+ok 152 - there is music for every world, boss and scene
+  ---
+  duration_ms: 2.049121
+  type: 'test'
+  ...
+# Subtest: world1: notation is valid and in tune
+ok 153 - world1: notation is valid and in tune
+  ---
+  duration_ms: 0.844636
+  type: 'test'
+  ...
+# Subtest: world1: hand-written melody stays mostly in its key and in a singable range
+ok 154 - world1: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.269331
+  type: 'test'
+  ...
+# Subtest: world2: notation is valid and in tune
+ok 155 - world2: notation is valid and in tune
+  ---
+  duration_ms: 0.156014
+  type: 'test'
+  ...
+# Subtest: world2: hand-written melody stays mostly in its key and in a singable range
+ok 156 - world2: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.094045
+  type: 'test'
+  ...
+# Subtest: world3: notation is valid and in tune
+ok 157 - world3: notation is valid and in tune
+  ---
+  duration_ms: 0.149983
+  type: 'test'
+  ...
+# Subtest: world3: hand-written melody stays mostly in its key and in a singable range
+ok 158 - world3: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.114798
+  type: 'test'
+  ...
+# Subtest: world4: notation is valid and in tune
+ok 159 - world4: notation is valid and in tune
+  ---
+  duration_ms: 1.007919
+  type: 'test'
+  ...
+# Subtest: world4: hand-written melody stays mostly in its key and in a singable range
+ok 160 - world4: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.201059
+  type: 'test'
+  ...
+# Subtest: world5: notation is valid and in tune
+ok 161 - world5: notation is valid and in tune
+  ---
+  duration_ms: 0.330509
+  type: 'test'
+  ...
+# Subtest: world5: hand-written melody stays mostly in its key and in a singable range
+ok 162 - world5: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.071677
+  type: 'test'
+  ...
+# Subtest: world6: notation is valid and in tune
+ok 163 - world6: notation is valid and in tune
+  ---
+  duration_ms: 0.085547
+  type: 'test'
+  ...
+# Subtest: world6: hand-written melody stays mostly in its key and in a singable range
+ok 164 - world6: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.045103
+  type: 'test'
+  ...
+# Subtest: world7: notation is valid and in tune
+ok 165 - world7: notation is valid and in tune
+  ---
+  duration_ms: 0.056725
+  type: 'test'
+  ...
+# Subtest: world7: hand-written melody stays mostly in its key and in a singable range
+ok 166 - world7: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 1.208576
+  type: 'test'
+  ...
+# Subtest: world8: notation is valid and in tune
+ok 167 - world8: notation is valid and in tune
+  ---
+  duration_ms: 0.094372
+  type: 'test'
+  ...
+# Subtest: world8: hand-written melody stays mostly in its key and in a singable range
+ok 168 - world8: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.078898
+  type: 'test'
+  ...
+# Subtest: world9: notation is valid and in tune
+ok 169 - world9: notation is valid and in tune
+  ---
+  duration_ms: 0.090468
+  type: 'test'
+  ...
+# Subtest: world9: hand-written melody stays mostly in its key and in a singable range
+ok 170 - world9: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.062115
+  type: 'test'
+  ...
+# Subtest: world10: notation is valid and in tune
+ok 171 - world10: notation is valid and in tune
+  ---
+  duration_ms: 0.085378
+  type: 'test'
+  ...
+# Subtest: world10: hand-written melody stays mostly in its key and in a singable range
+ok 172 - world10: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.044656
+  type: 'test'
+  ...
+# Subtest: bossA: notation is valid and in tune
+ok 173 - bossA: notation is valid and in tune
+  ---
+  duration_ms: 0.108932
+  type: 'test'
+  ...
+# Subtest: bossA: hand-written melody stays mostly in its key and in a singable range
+ok 174 - bossA: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.053649
+  type: 'test'
+  ...
+# Subtest: bossB: notation is valid and in tune
+ok 175 - bossB: notation is valid and in tune
+  ---
+  duration_ms: 0.071394
+  type: 'test'
+  ...
+# Subtest: bossB: hand-written melody stays mostly in its key and in a singable range
+ok 176 - bossB: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.039431
+  type: 'test'
+  ...
+# Subtest: bossC: notation is valid and in tune
+ok 177 - bossC: notation is valid and in tune
+  ---
+  duration_ms: 0.061191
+  type: 'test'
+  ...
+# Subtest: bossC: hand-written melody stays mostly in its key and in a singable range
+ok 178 - bossC: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.038276
+  type: 'test'
+  ...
+# Subtest: bossFinal: notation is valid and in tune
+ok 179 - bossFinal: notation is valid and in tune
+  ---
+  duration_ms: 0.09541
+  type: 'test'
+  ...
+# Subtest: bossFinal: hand-written melody stays mostly in its key and in a singable range
+ok 180 - bossFinal: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.05795
+  type: 'test'
+  ...
+# Subtest: results: notation is valid and in tune
+ok 181 - results: notation is valid and in tune
+  ---
+  duration_ms: 0.083979
+  type: 'test'
+  ...
+# Subtest: results: hand-written melody stays mostly in its key and in a singable range
+ok 182 - results: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.054521
+  type: 'test'
+  ...
+# Subtest: gameover: notation is valid and in tune
+ok 183 - gameover: notation is valid and in tune
+  ---
+  duration_ms: 0.049715
+  type: 'test'
+  ...
+# Subtest: gameover: hand-written melody stays mostly in its key and in a singable range
+ok 184 - gameover: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.037672
+  type: 'test'
+  ...
+# Subtest: jennifur: notation is valid and in tune
+ok 185 - jennifur: notation is valid and in tune
+  ---
+  duration_ms: 0.225894
+  type: 'test'
+  ...
+# Subtest: jennifur: hand-written melody stays mostly in its key and in a singable range
+ok 186 - jennifur: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.140749
+  type: 'test'
+  ...
+# Subtest: storyDusk: notation is valid and in tune
+ok 187 - storyDusk: notation is valid and in tune
+  ---
+  duration_ms: 0.180196
+  type: 'test'
+  ...
+# Subtest: storyDusk: hand-written melody stays mostly in its key and in a singable range
+ok 188 - storyDusk: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.161624
+  type: 'test'
+  ...
+# Subtest: storyStorm: notation is valid and in tune
+ok 189 - storyStorm: notation is valid and in tune
+  ---
+  duration_ms: 0.197793
+  type: 'test'
+  ...
+# Subtest: storyStorm: hand-written melody stays mostly in its key and in a singable range
+ok 190 - storyStorm: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.156044
+  type: 'test'
+  ...
+# Subtest: ending: notation is valid and in tune
+ok 191 - ending: notation is valid and in tune
+  ---
+  duration_ms: 0.18922
+  type: 'test'
+  ...
+# Subtest: ending: hand-written melody stays mostly in its key and in a singable range
+ok 192 - ending: hand-written melody stays mostly in its key and in a singable range
+  ---
+  duration_ms: 0.178993
+  type: 'test'
+  ...
+# Subtest: generated melodies stay in key, in range and never leap wildly
+ok 193 - generated melodies stay in key, in range and never leap wildly
+  ---
+  duration_ms: 3.911707
+  type: 'test'
+  ...
+# Subtest: the generator is repeatable: same seed, same tune
+ok 194 - the generator is repeatable: same seed, same tune
+  ---
+  duration_ms: 0.664035
+  type: 'test'
+  ...
+# Subtest: pad voicings move smoothly between chords
+ok 195 - pad voicings move smoothly between chords
+  ---
+  duration_ms: 0.397584
+  type: 'test'
+  ...
+# Subtest: shiftChord moves the root and bass up and wraps around the octave
+ok 196 - shiftChord moves the root and bass up and wraps around the octave
+  ---
+  duration_ms: 0.823831
+  type: 'test'
+  ...
+# Subtest: the arrangement cycles through four passes and stages start on different ones
+ok 197 - the arrangement cycles through four passes and stages start on different ones
+  ---
+  duration_ms: 0.163006
+  type: 'test'
+  ...
+# Subtest: every stage gets its own seed and a gentle tempo
+ok 198 - every stage gets its own seed and a gentle tempo
+  ---
+  duration_ms: 95.884702
+  type: 'test'
+  ...
+# Subtest: hits know what they landed on
+ok 199 - hits know what they landed on
+  ---
+  duration_ms: 0.55298
+  type: 'test'
+  ...
+# Subtest: every enemy type has a number and every world a boss voice
+ok 200 - every enemy type has a number and every world a boss voice
+  ---
+  duration_ms: 0.164494
+  type: 'test'
+  ...
+# Subtest: combo sparkle steps up at 3, 5 and 8 hits
+ok 201 - combo sparkle steps up at 3, 5 and 8 hits
+  ---
+  duration_ms: 0.07322
+  type: 'test'
+  ...
+# Subtest: an effect never plays the same version twice in a row, and every version gets used
+ok 202 - an effect never plays the same version twice in a row, and every version gets used
+  ---
+  duration_ms: 0.242965
+  type: 'test'
+  ...
+# Subtest: everyone who speaks in the story has a voice of their own, except the Narrator, who is read
+ok 203 - everyone who speaks in the story has a voice of their own, except the Narrator, who is read
+  ---
+  duration_ms: 0.589239
+  type: 'test'
+  ...
+# Subtest: every voice file is there and tiny
+ok 204 - every voice file is there and tiny
+  ---
+  duration_ms: 0.465282
+  type: 'test'
+  ...
+# Subtest: a syllable starts each word and recurs every few letters, never on spaces or stops
+ok 205 - a syllable starts each word and recurs every few letters, never on spaces or stops
+  ---
+  duration_ms: 0.501742
+  type: 'test'
+  ...
+# Subtest: Dot chatters more than Pokey on the same words
+ok 206 - Dot chatters more than Pokey on the same words
+  ---
+  duration_ms: 0.153784
+  type: 'test'
+  ...
+# Subtest: a question rises at its end, a statement falls, the same word picks the same take
+ok 207 - a question rises at its end, a statement falls, the same word picks the same take
+  ---
+  duration_ms: 0.078724
+  type: 'test'
+  ...
+# Subtest: R-165.125 every slider step is the same number of decibels, top to bottom, and 0 is off
+ok 208 - R-165.125 every slider step is the same number of decibels, top to bottom, and 0 is off
+  ---
+  duration_ms: 0.604532
+  type: 'test'
+  ...
+# Subtest: R-165.125 the overall level (the louder slider) is applied after the dynamics; the other sets the balance before them
+ok 209 - R-165.125 the overall level (the louder slider) is applied after the dynamics; the other sets the balance before them
+  ---
+  duration_ms: 0.554975
+  type: 'test'
+  ...
+# Subtest: R-165.125 a new game starts both lower than the top (Matt: the music "a little too loud", the effects clearly lower than it)
+ok 210 - R-165.125 a new game starts both lower than the top (Matt: the music "a little too loud", the effects clearly lower than it)
+  ---
+  duration_ms: 0.084364
+  type: 'test'
+  ...
+# Subtest: the offer: Dot's line, then the re-ask's, word for word
+ok 211 - the offer: Dot's line, then the re-ask's, word for word
+  ---
+  duration_ms: 12.584217
+  type: 'test'
+  ...
+# Subtest: the two answers are pictures: YES the stone that grows with Pokey on it, NO Pokey jumping; no words on them, no tick or cross
+ok 212 - the two answers are pictures: YES the stone that grows with Pokey on it, NO Pokey jumping; no words on them, no tick or cross
+  ---
+  duration_ms: 1.296852
+  type: 'test'
+  ...
+# Subtest: Back is a no: the back stack's top handler answers no, once; letting go takes it off
+ok 213 - Back is a no: the back stack's top handler answers no, once; letting go takes it off
+  ---
+  duration_ms: 1.801655
+  type: 'test'
+  ...
+# Subtest: the NO card's Pokey is a real mid-leap from the standard atlas, not the arms-out apex (a T-pose on the card: the lead, 11-11)
+ok 214 - the NO card's Pokey is a real mid-leap from the standard atlas, not the arms-out apex (a T-pose on the card: the lead, 11-11)
+  ---
+  duration_ms: 0.944663
+  type: 'test'
+  ...
+# Subtest: What's ours: five lines, the music line in line 3 as Matt closed it
+ok 215 - What's ours: five lines, the music line in line 3 as Matt closed it
+  ---
+  duration_ms: 0.566363
+  type: 'test'
+  ...
+# Subtest: Inspired by: titles only, PUBG and Fortnite out, the real rainforest and the not-affiliated line last
+ok 216 - Inspired by: titles only, PUBG and Fortnite out, the real rainforest and the not-affiliated line last
+  ---
+  duration_ms: 0.313216
+  type: 'test'
+  ...
+# Subtest: Our story: the approved page, bookended by "just for fun", no caption for pictures that are not in, no idea count
+ok 217 - Our story: the approved page, bookended by "just for fun", no caption for pictures that are not in, no idea count
+  ---
+  duration_ms: 0.12255
+  type: 'test'
+  ...
+# Subtest: the About tab shows "What's ours" and opens its two pages (TitleSettings.tsx imports CSS, so it is read here, not rendered)
+ok 218 - the About tab shows "What's ours" and opens its two pages (TitleSettings.tsx imports CSS, so it is read here, not rendered)
+  ---
+  duration_ms: 0.182024
+  type: 'test'
+  ...
+# Subtest: a New Game and a Load both re-read the game through one list
+ok 219 - a New Game and a Load both re-read the game through one list
+  ---
+  duration_ms: 0.58333
+  type: 'test'
+  ...
+# Subtest: every state App.tsx loads from storage is re-read after a New Game or a Load (the journal and the flashbacks included)
+ok 220 - every state App.tsx loads from storage is re-read after a New Game or a Load (the journal and the flashbacks included)
+  ---
+  duration_ms: 0.643557
+  type: 'test'
+  ...
+# Subtest: the last game's run is forgotten too (its result card, medals and Game Over count)
+ok 221 - the last game's run is forgotten too (its result card, medals and Game Over count)
+  ---
+  duration_ms: 0.093645
+  type: 'test'
+  ...
+# Subtest: the guardian card answers Back
+ok 222 - the guardian card answers Back
+  ---
+  duration_ms: 0.723098
+  type: 'test'
+  ...
+# Subtest: every screen of the game has a Back owner that handles Back
+ok 223 - every screen of the game has a Back owner that handles Back
+  ---
+  duration_ms: 1.69809
+  type: 'test'
+  ...
+# Subtest: UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away
+ok 224 - UI-16: every guardian card checks dotPresent: Dot speaks where she is with Pokey, Pokey himself where she is away
+  ---
+  duration_ms: 3.461455
+  type: 'test'
+  ...
+# Subtest: UI-16: World 7's guardian card is Pokey's
+ok 225 - UI-16: World 7's guardian card is Pokey's
+  ---
+  duration_ms: 2.12514
+  type: 'test'
+  ...
+# Subtest: medals known a moment after the card opened still come in, with their chime
+ok 226 - medals known a moment after the card opened still come in, with their chime
+  ---
+  duration_ms: 1.449463
+  type: 'test'
+  ...
+# Subtest: medals that arrive after the count has ended bring the row in, and a tap then skips to it
+ok 227 - medals that arrive after the count has ended bring the row in, and a tap then skips to it
+  ---
+  duration_ms: 1.412678
+  type: 'test'
+  ...
+# Subtest: the control: medals known at the opening come in at their time, and no medals means no chime
+ok 228 - the control: medals known at the opening come in at their time, and no medals means no chime
+  ---
+  duration_ms: 1.149641
+  type: 'test'
+  ...
+# Subtest: the picker: World 1's nine stages by number and name, the saved pick shown, and Start names it (1-4)
+ok 229 - the picker: World 1's nine stages by number and name, the saved pick shown, and Start names it (1-4)
+  ---
+  duration_ms: 21.681732
+  type: 'test'
+  ...
+# Subtest: a pick of 1-4 is the stage played, and the recorder's lines name it
+ok 230 - a pick of 1-4 is the stage played, and the recorder's lines name it
+  ---
+  duration_ms: 10.049542
+  type: 'test'
+  ...
+# Subtest: the survey names 1-4 ("How was 1-4, Up the Kapok?"), its row carries it, and the end offers it again or another
+ok 231 - the survey names 1-4 ("How was 1-4, Up the Kapok?"), its row carries it, and the end offers it again or another
+  ---
+  duration_ms: 2.634565
+  type: 'test'
+  ...
+# Subtest: every stage the link offers has its front-page still (880 x 425, the real game), so no page opens without one
+ok 232 - every stage the link offers has its front-page still (880 x 425, the real game), so no page opens without one
+  ---
+  duration_ms: 0.233099
+  type: 'test'
+  ...
+# Subtest: every stage the link offers names its own stretches for "What felt hardest?" (none falls back to World 1's generic chips)
+ok 233 - every stage the link offers names its own stretches for "What felt hardest?" (none falls back to World 1's generic chips)
+  ---
+  duration_ms: 16413.537701
+  type: 'test'
+  ...
+# Subtest: a stage this phone finished wears a tick on its tile (the lead 11-20: testers spread over all nine); none on a fresh phone
+ok 234 - a stage this phone finished wears a tick on its tile (the lead 11-20: testers spread over all nine); none on a fresh phone
+  ---
+  duration_ms: 5.422996
+  type: 'test'
+  ...
+# Subtest: the front page (R-165.368, Matt 11-21): what the game is, how to start in three steps in the page's order, then nine picture tiles
+ok 235 - the front page (R-165.368, Matt 11-21): what the game is, how to start in three steps in the page's order, then nine picture tiles
+  ---
+  duration_ms: 2.957919
+  type: 'test'
+  ...
+# Subtest: ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+ok 236 - ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+  ---
+  duration_ms: 1.504701
+  type: 'test'
+  ...
+# Subtest: ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+ok 237 - ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+  ---
+  duration_ms: 0.163898
+  type: 'test'
+  ...
+# Subtest: ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+ok 238 - ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+  ---
+  duration_ms: 0.280463
+  type: 'test'
+  ...
+# Subtest: ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+ok 239 - ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+  ---
+  duration_ms: 349.051352
+  type: 'test'
+  ...
+# Subtest: ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+ok 240 - ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+  ---
+  duration_ms: 0.438394
+  type: 'test'
+  ...
+# Subtest: ctest survey: Send waits for the three required answers, and only those
+ok 241 - ctest survey: Send waits for the three required answers, and only those
+  ---
+  duration_ms: 0.115746
+  type: 'test'
+  ...
+# Subtest: ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+ok 242 - ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+  ---
+  duration_ms: 0.835035
+  type: 'test'
+  ...
+# Subtest: ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+ok 243 - ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+  ---
+  duration_ms: 0.299241
+  type: 'test'
+  ...
+# Subtest: the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+ok 244 - the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+  ---
+  duration_ms: 1.147206
+  type: 'test'
+  ...
+# Subtest: a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+ok 245 - a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+  ---
+  duration_ms: 0.62676
+  type: 'test'
+  ...
+# Subtest: 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+ok 246 - 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+  ---
+  duration_ms: 0.109013
+  type: 'test'
+  ...
+# Subtest: the confetti falls once, within 1.6 s, with a bigger burst at three stars (UI-3)
+ok 247 - the confetti falls once, within 1.6 s, with a bigger burst at three stars (UI-3)
+  ---
+  duration_ms: 1.312153
+  type: 'test'
+  ...
+# Subtest: the count starts at nothing, eases out and lands exactly on the final number
+ok 248 - the count starts at nothing, eases out and lands exactly on the final number
+  ---
+  duration_ms: 0.6585
+  type: 'test'
+  ...
+# Subtest: ticks every 50 ms, sixteen at most, and none for a count of nothing
+ok 249 - ticks every 50 ms, sixteen at most, and none for a count of nothing
+  ---
+  duration_ms: 0.437895
+  type: 'test'
+  ...
+# Subtest: the stars land after the counts, one by one, and the medals after the last star
+ok 250 - the stars land after the counts, one by one, and the medals after the last star
+  ---
+  duration_ms: 0.15041
+  type: 'test'
+  ...
+# Subtest: at the start of a stage: hearts, lives and goal small, the stage name blooms, score and power hidden
+ok 251 - at the start of a stage: hearts, lives and goal small, the stage name blooms, score and power hidden
+  ---
+  duration_ms: 0.839579
+  type: 'test'
+  ...
+# Subtest: nothing changes when the same values come again (the game re-renders many times a second)
+ok 252 - nothing changes when the same values come again (the game re-renders many times a second)
+  ---
+  duration_ms: 0.62256
+  type: 'test'
+  ...
+# Subtest: a lost heart blooms the hearts with -1, then they settle small again (always visible)
+ok 253 - a lost heart blooms the hearts with -1, then they settle small again (always visible)
+  ---
+  duration_ms: 0.095891
+  type: 'test'
+  ...
+# Subtest: two hits close together add up while the bloom is still up
+ok 254 - two hits close together add up while the bloom is still up
+  ---
+  duration_ms: 0.09342
+  type: 'test'
+  ...
+# Subtest: a pickup blooms the goal counter; lives bloom for a moment and settle small, the score blooms in and goes away
+ok 255 - a pickup blooms the goal counter; lives bloom for a moment and settle small, the score blooms in and goes away
+  ---
+  duration_ms: 0.132627
+  type: 'test'
+  ...
+# Subtest: a power-up blooms when it starts, stays small while it lasts, and goes when it ends
+ok 256 - a power-up blooms when it starts, stays small while it lasts, and goes when it ends
+  ---
+  duration_ms: 0.07279
+  type: 'test'
+  ...
+# Subtest: the goal glows once at half, once at one more, and once when met; met stays gold
+ok 257 - the goal glows once at half, once at one more, and once when met; met stays gold
+  ---
+  duration_ms: 0.080182
+  type: 'test'
+  ...
+# Subtest: a restart in place (count and score back to 0) does not bloom anything
+ok 258 - a restart in place (count and score back to 0) does not bloom anything
+  ---
+  duration_ms: 0.102358
+  type: 'test'
+  ...
+# Subtest: the quota arriving from the engine (a different number) does not bloom the counter
+ok 259 - the quota arriving from the engine (a different number) does not bloom the counter
+  ---
+  duration_ms: 0.156403
+  type: 'test'
+  ...
+# Subtest: a new stage starts clean
+ok 260 - a new stage starts clean
+  ---
+  duration_ms: 0.187337
+  type: 'test'
+  ...
+# Subtest: the next edge is when the earliest bloom ends
+ok 261 - the next edge is when the earliest bloom ends
+  ---
+  duration_ms: 0.05801
+  type: 'test'
+  ...
+# Subtest: small quotas (8 or fewer) show as slots, bigger ones as a count
+ok 262 - small quotas (8 or fewer) show as slots, bigger ones as a count
+  ---
+  duration_ms: 0.045858
+  type: 'test'
+  ...
+# Subtest: layouts: portrait, landscape and short landscape, by size
+ok 263 - layouts: portrait, landscape and short landscape, by size
+  ---
+  duration_ms: 0.107678
+  type: 'test'
+  ...
+# Subtest: Dot's room is under the HUD (hearts, centre counter, boss bar) and never reaches the bottom corners
+ok 264 - Dot's room is under the HUD (hearts, centre counter, boss bar) and never reaches the bottom corners
+  ---
+  duration_ms: 0.571358
+  type: 'test'
+  ...
+# Subtest: the centre counter is the biggest thing in the HUD, and sits in the middle
+ok 265 - the centre counter is the biggest thing in the HUD, and sits in the middle
+  ---
+  duration_ms: 0.136985
+  type: 'test'
+  ...
+# Subtest: reading time: 1.5 s plus 0.5 s a word, at least the minimum
+ok 266 - reading time: 1.5 s plus 0.5 s a word, at least the minimum
+  ---
+  duration_ms: 0.100126
+  type: 'test'
+  ...
+# Subtest: the goal card's words fit the stage
+ok 267 - the goal card's words fit the stage
+  ---
+  duration_ms: 0.63921
+  type: 'test'
+  ...
+# Subtest: collect, rescue and beat-the-animals stages also show, small, how far along the stage he is (QA v200, 5-3 and 5-5 upright; 1-9 and 2-5, 2026-10-28); the others do not
+ok 268 - collect, rescue and beat-the-animals stages also show, small, how far along the stage he is (QA v200, 5-3 and 5-5 upright; 1-9 and 2-5, 2026-10-28); the others do not
+  ---
+  duration_ms: 0.126604
+  type: 'test'
+  ...
+# Subtest: UI-22: the count changing after the card is up (2-3: free 3, then the engine says 5) still shrinks on time
+ok 269 - UI-22: the count changing after the card is up (2-3: free 3, then the engine says 5) still shrinks on time
+  ---
+  duration_ms: 1.299556
+  type: 'test'
+  ...
+# Subtest: UI-22: a change arriving after the shrink began never brings the card back
+ok 270 - UI-22: a change arriving after the shrink began never brings the card back
+  ---
+  duration_ms: 0.176643
+  type: 'test'
+  ...
+# Subtest: UI-22: any touch or key shrinks it once it has been seen a moment; the first instant does not
+ok 271 - UI-22: any touch or key shrinks it once it has been seen a moment; the first instant does not
+  ---
+  duration_ms: 0.096232
+  type: 'test'
+  ...
+# Subtest: a retry gets the one-second card
+ok 272 - a retry gets the one-second card
+  ---
+  duration_ms: 0.096923
+  type: 'test'
+  ...
+# Subtest: UI-22: GoalCard keys its clock on the stage, never on its words, and waits for the engine's count
+ok 273 - UI-22: GoalCard keys its clock on the stage, never on its words, and waits for the engine's count
+  ---
+  duration_ms: 0.57977
+  type: 'test'
+  ...
+# Subtest: goalShown: progress to the goal, never past it; anything with no count goal as it is
+ok 274 - goalShown: progress to the goal, never past it; anything with no count goal as it is
+  ---
+  duration_ms: 0.490852
+  type: 'test'
+  ...
+# Subtest: the HUD shows its count through goalShown, and a clear past the goal flies no icon (VineHud.tsx: it imports CSS, so it is read here, not rendered)
+ok 275 - the HUD shows its count through goalShown, and a clear past the goal flies no icon (VineHud.tsx: it imports CSS, so it is read here, not rendered)
+  ---
+  duration_ms: 0.31457
+  type: 'test'
+  ...
+# Subtest: count N: "This stage: send 13 snakes on their way" / "to open the shrine."
+ok 276 - count N: "This stage: send 13 snakes on their way" / "to open the shrine."
+  ---
+  duration_ms: 0.843859
+  type: 'test'
+  ...
+# Subtest: count 1: the singular, with "its": "This stage: send 1 boa on its way"
+ok 277 - count 1: the singular, with "its": "This stage: send 1 boa on its way"
+  ---
+  duration_ms: 0.134808
+  type: 'test'
+  ...
+# Subtest: plurals by the word: harpy -> harpies, ocelot -> ocelots; an id with underscores reads as words
+ok 278 - plurals by the word: harpy -> harpies, ocelot -> ocelots; an id with underscores reads as words
+  ---
+  duration_ms: 0.522272
+  type: 'test'
+  ...
+# Subtest: "beat" and "predators" never appear on any purge stage's card, with its creature or before the stage has said it
+ok 279 - "beat" and "predators" never appear on any purge stage's card, with its creature or before the stage has said it
+  ---
+  duration_ms: 0.834376
+  type: 'test'
+  ...
+# Subtest: the engine names the stage's creature from its data: 1-3, its cast's snake
+ok 280 - the engine names the stage's creature from its data: 1-3, its cast's snake
+  ---
+  duration_ms: 186.139004
+  type: 'test'
+  ...
+# Subtest: a HUD piece fades when a pickup, an animal or Pokey is under it, and comes back when clear (QA v189, 4-2 at 918x370)
+ok 281 - a HUD piece fades when a pickup, an animal or Pokey is under it, and comes back when clear (QA v189, 4-2 at 918x370)
+  ---
+  duration_ms: 2.818885
+  type: 'test'
+  ...
+# Subtest: the fade is off while no stage runs
+ok 282 - the fade is off while no stage runs
+  ---
+  duration_ms: 0.156726
+  type: 'test'
+  ...
+# Subtest: a log, a bank or a branch top under the hearts never fades them: the HUD stays over the world (R-164.7, Matt's still 03, 1-5)
+ok 283 - a log, a bank or a branch top under the hearts never fades them: the HUD stays over the world (R-164.7, Matt's still 03, 1-5)
+  ---
+  duration_ms: 0.102363
+  type: 'test'
+  ...
+# Subtest: the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)
+ok 284 - the hearts and the lives badge never fade past reading: over a glowing petal on dark 3-1 they washed out at 30% (R-165.678)
+  ---
+  duration_ms: 2.100434
+  type: 'test'
+  ...
+# Subtest: every <PaintedVine> in the HUD ends in a lead or curl on the left, a curl or the screen edge on the right
+ok 285 - every <PaintedVine> in the HUD ends in a lead or curl on the left, a curl or the screen edge on the right
+  ---
+  duration_ms: 0.81749
+  type: 'test'
+  ...
+# Subtest: the lower-row strip keeps its curls inside the plate width (its tiles stop where each curl begins)
+ok 286 - the lower-row strip keeps its curls inside the plate width (its tiles stop where each curl begins)
+  ---
+  duration_ms: 0.235323
+  type: 'test'
+  ...
+# Subtest: a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+ok 287 - a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+  ---
+  duration_ms: 26.340884
+  type: 'test'
+  ...
+# Subtest: the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+ok 288 - the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+  ---
+  duration_ms: 6.303197
+  type: 'test'
+  ...
+# Subtest: no player-facing component renders the old vector <Icon> beyond the allow-list, and the list only shrinks
+ok 289 - no player-facing component renders the old vector <Icon> beyond the allow-list, and the list only shrinks
+  ---
+  duration_ms: 4.341526
+  type: 'test'
+  ...
+# Subtest: every painted icon has its file, each under 60 KB and 4096 px
+ok 290 - every painted icon has its file, each under 60 KB and 4096 px
+  ---
+  duration_ms: 1.013833
+  type: 'test'
+  ...
+# Subtest: one object per meaning on every screen: Satchel is always the satchel, How to Play always the lantern (lead, 2026-11-01)
+ok 291 - one object per meaning on every screen: Satchel is always the satchel, How to Play always the lantern (lead, 2026-11-01)
+  ---
+  duration_ms: 3.688013
+  type: 'test'
+  ...
+# Subtest: no hand-drawn icon <svg> in a player-facing component (square literal viewBox), outside the reasoned list
+ok 292 - no hand-drawn icon <svg> in a player-facing component (square literal viewBox), outside the reasoned list
+  ---
+  duration_ms: 1.821462
+  type: 'test'
+  ...
+# Subtest: every objective type has a glyph that exists and a one-word label
+ok 293 - every objective type has a glyph that exists and a one-word label
+  ---
+  duration_ms: 1.095632
+  type: 'test'
+  ...
+# Subtest: the nine stage types each read as their own glyph; the boss lair is the crest glyph
+ok 294 - the nine stage types each read as their own glyph; the boss lair is the crest glyph
+  ---
+  duration_ms: 0.164789
+  type: 'test'
+  ...
+# Subtest: an unknown stage type still gets a glyph
+ok 295 - an unknown stage type still gets a glyph
+  ---
+  duration_ms: 0.083147
+  type: 'test'
+  ...
+# Subtest: the icon set has the full list the menus, badges and stage types ask for
+ok 296 - the icon set has the full list the menus, badges and stage types ask for
+  ---
+  duration_ms: 0.113867
+  type: 'test'
+  ...
+# Subtest: every world has a painted crest of its own guardian, framed inside its sheet
+ok 297 - every world has a painted crest of its own guardian, framed inside its sheet
+  ---
+  duration_ms: 0.413213
+  type: 'test'
+  ...
+# Subtest: the secret guardian has a crest too, and nothing unknown does
+ok 298 - the secret guardian has a crest too, and nothing unknown does
+  ---
+  duration_ms: 0.1268
+  type: 'test'
+  ...
+# Subtest: story speakers that are guardians map to their crest
+ok 299 - story speakers that are guardians map to their crest
+  ---
+  duration_ms: 0.106584
+  type: 'test'
+  ...
+# Subtest: every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+ok 300 - every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+  ---
+  duration_ms: 0.121447
+  type: 'test'
+  ...
+# Subtest: who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+ok 301 - who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+  ---
+  duration_ms: 0.731102
+  type: 'test'
+  ...
+# Subtest: control hints are cut into words and arrows
+ok 302 - control hints are cut into words and arrows
+  ---
+  duration_ms: 0.346856
+  type: 'test'
+  ...
+# Subtest: C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+ok 303 - C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+  ---
+  duration_ms: 2.110728
+  type: 'test'
+  ...
+# Subtest: C-12: App.tsx keeps the screen on by that rule
+ok 304 - C-12: App.tsx keeps the screen on by that rule
+  ---
+  duration_ms: 0.398683
+  type: 'test'
+  ...
+# Subtest: C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+ok 305 - C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+  ---
+  duration_ms: 348.672259
+  type: 'test'
+  ...
+# Subtest: the map's star total is three a stage, counted from the stages (UI-11)
+ok 306 - the map's star total is three a stage, counted from the stages (UI-11)
+  ---
+  duration_ms: 1.994161
+  type: 'test'
+  ...
+# Subtest: the trail pieces lie evenly along the path, turned with it, each on its own stretch
+ok 307 - the trail pieces lie evenly along the path, turned with it, each on its own stretch
+  ---
+  duration_ms: 1.171745
+  type: 'test'
+  ...
+# Subtest: a path going down turns the pieces down; a lone stage has no trail
+ok 308 - a path going down turns the pieces down; a lone stage has no trail
+  ---
+  duration_ms: 0.135685
+  type: 'test'
+  ...
+# Subtest: back runs only the newest handler, then the one under it
+ok 309 - back runs only the newest handler, then the one under it
+  ---
+  duration_ms: 0.937634
+  type: 'test'
+  ...
+# Subtest: taking a handler off twice, or out of order, leaves the rest alone
+ok 310 - taking a handler off twice, or out of order, leaves the rest alone
+  ---
+  duration_ms: 0.103969
+  type: 'test'
+  ...
+# Subtest: the file line: stages, stories and finds travel in the save file; sound does not, and the words say exactly that
+ok 311 - the file line: stages, stories and finds travel in the save file; sound does not, and the words say exactly that
+  ---
+  duration_ms: 1.745485
+  type: 'test'
+  ...
+# Subtest: the dialog promises no sound setting, volume or mute (the file carries none)
+ok 312 - the dialog promises no sound setting, volume or mute (the file carries none)
+  ---
+  duration_ms: 0.174591
+  type: 'test'
+  ...
+# Subtest: the save-error and load-note lines are the story keeper's
+ok 313 - the save-error and load-note lines are the story keeper's
+  ---
+  duration_ms: 0.07403
+  type: 'test'
+  ...
+# Subtest: Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 314 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+  ---
+  duration_ms: 0.525419
+  type: 'test'
+  ...
+# Subtest: a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 315 - a memory from the title or the map, or after a guardian falls, still frees the stage
+  ---
+  duration_ms: 0.108735
+  type: 'test'
+  ...
+# Subtest: Resume with the stage let go of starts it again instead of freezing
+ok 316 - Resume with the stage let go of starts it again instead of freezing
+  ---
+  duration_ms: 0.064387
+  type: 'test'
+  ...
+# Subtest: praise: the nicest true thing wins
+ok 317 - praise: the nicest true thing wins
+  ---
+  duration_ms: 0.61782
+  type: 'test'
+  ...
+# Subtest: praise: no flowers in the stage is not "every flower"
+ok 318 - praise: no flowers in the stage is not "every flower"
+  ---
+  duration_ms: 0.092331
+  type: 'test'
+  ...
+# Subtest: kills add up across types
+ok 319 - kills add up across types
+  ---
+  duration_ms: 0.058288
+  type: 'test'
+  ...
+# Subtest: the game-over line is steady for a stage and varies across stages
+ok 320 - the game-over line is steady for a stage and varies across stages
+  ---
+  duration_ms: 0.161624
+  type: 'test'
+  ...
+# Subtest: the flowers chip: a gather stage counts against the goal, as the HUD bar does (QA 2-2: bar 107, card "1/122"), on every card (UI-10)
+ok 321 - the flowers chip: a gather stage counts against the goal, as the HUD bar does (QA 2-2: bar 107, card "1/122"), on every card (UI-10)
+  ---
+  duration_ms: 0.498528
+  type: 'test'
+  ...
+# Subtest: LV-19: a fresh save meets How to Play, then the mode card, and never reaches 1-1 without a stored mode
+ok 322 - LV-19: a fresh save meets How to Play, then the mode card, and never reaches 1-1 without a stored mode
+  ---
+  duration_ms: 0.51856
+  type: 'test'
+  ...
+# Subtest: LV-19: an old save with no mode stored goes straight on, and still reads Normal
+ok 323 - LV-19: an old save with no mode stored goes straight on, and still reads Normal
+  ---
+  duration_ms: 0.091451
+  type: 'test'
+  ...
+# Subtest: a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+ok 324 - a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+  ---
+  duration_ms: 0.605803
+  type: 'test'
+  ...
+# Subtest: every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+ok 325 - every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+  ---
+  duration_ms: 0.096193
+  type: 'test'
+  ...
+# Subtest: every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+ok 326 - every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+  ---
+  duration_ms: 0.45071
+  type: 'test'
+  ...
+# Subtest: the let-go: both thumbs hold the wall, lifting one reaches out
+ok 327 - the let-go: both thumbs hold the wall, lifting one reaches out
+  ---
+  duration_ms: 1.006277
+  type: 'test'
+  ...
+# Subtest: the let-go: a thumb back down only grabs the wall again, and the scene waits
+ok 328 - the let-go: a thumb back down only grabs the wall again, and the scene waits
+  ---
+  duration_ms: 0.122132
+  type: 'test'
+  ...
+# Subtest: the thunder rolls a little, and breaks hard once a thumb is up
+ok 329 - the thunder rolls a little, and breaks hard once a thumb is up
+  ---
+  duration_ms: 0.152112
+  type: 'test'
+  ...
+# Subtest: the tower plays the let-go, and keeps the narrated version for a screen without touch
+ok 330 - the tower plays the let-go, and keeps the narrated version for a screen without touch
+  ---
+  duration_ms: 3.607743
+  type: 'test'
+  ...
+# Subtest: the General argues in full once; a retry gets his first line, Pokey's answer, and the fight
+ok 331 - the General argues in full once; a retry gets his first line, Pokey's answer, and the fight
+  ---
+  duration_ms: 0.457043
+  type: 'test'
+  ...
+# Subtest: on the played picture a touch that starts on Skip or Back reaches it; the rest are the hands (audit C saves \#5)
+ok 332 - on the played picture a touch that starts on Skip or Back reaches it; the rest are the hands (audit C saves \#5)
+  ---
+  duration_ms: 0.150839
+  type: 'test'
+  ...
+# Subtest: the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+ok 333 - the typed count belongs to its own picture and page: a new picture starts at 0 on its first render
+  ---
+  duration_ms: 0.45281
+  type: 'test'
+  ...
+# Subtest: StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+ok 334 - StoryPlayer derives the count (no effect resets it, so the voice never sees the last line's count)
+  ---
+  duration_ms: 0.252462
+  type: 'test'
+  ...
+# Subtest: no text under 12 px on a phone (UI-14)
+ok 335 - no text under 12 px on a phone (UI-14)
+  ---
+  duration_ms: 24.037149
+  type: 'test'
+  ...
+# Subtest: the secret guardian's clear is saved like any stage's, so the journal shows what was earned
+ok 336 - the secret guardian's clear is saved like any stage's, so the journal shows what was earned
+  ---
+  duration_ms: 0.867726
+  type: 'test'
+  ...
+# Subtest: the save summary does not count the secret stage (a finished game reads as it did before his result was kept)
+ok 337 - the save summary does not count the secret stage (a finished game reads as it did before his result was kept)
+  ---
+  duration_ms: 1.205134
+  type: 'test'
+  ...
+# Subtest: The End's expedition score does not add the secret stage's score
+ok 338 - The End's expedition score does not add the secret stage's score
+  ---
+  duration_ms: 0.327746
+  type: 'test'
+  ...
+# Subtest: every letter of the title has its carved strokes
+ok 339 - every letter of the title has its carved strokes
+  ---
+  duration_ms: 0.573845
+  type: 'test'
+  ...
+# Subtest: the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+ok 340 - the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+  ---
+  duration_ms: 0.470258
+  type: 'test'
+  ...
+# Subtest: a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+ok 341 - a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+  ---
+  duration_ms: 0.651345
+  type: 'test'
+  ...
+# Subtest: both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+ok 342 - both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+  ---
+  duration_ms: 0.249939
+  type: 'test'
+  ...
+# Subtest: the idle loops; a moment comes every 6 to 10 s, plays once, and chains back to the idle
+ok 343 - the idle loops; a moment comes every 6 to 10 s, plays once, and chains back to the idle
+  ---
+  duration_ms: 0.910611
+  type: 'test'
+  ...
+# Subtest: the same seed gives the same timeline; another seed another one
+ok 344 - the same seed gives the same timeline; another seed another one
+  ---
+  duration_ms: 0.691786
+  type: 'test'
+  ...
+# Subtest: frames: the idle goes round, a moment holds on its last frame, nothing is out of range
+ok 345 - frames: the idle goes round, a moment holds on its last frame, nothing is out of range
+  ---
+  duration_ms: 5.320749
+  type: 'test'
+  ...
+# Subtest: the title casts: each rests on its looping idle and plays its moments now and then, starting each from the idle's first frame
+ok 346 - the title casts: each rests on its looping idle and plays its moments now and then, starting each from the idle's first frame
+  ---
+  duration_ms: 0.309038
+  type: 'test'
+  ...
+# Subtest: the moment they share comes every 25 to 40 s, only while both rest on their idles, never cutting a single moment short
+ok 347 - the moment they share comes every 25 to 40 s, only while both rest on their idles, never cutting a single moment short
+  ---
+  duration_ms: 1.611318
+  type: 'test'
+  ...
+# Subtest: --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+ok 348 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+  ---
+  duration_ms: 703.550124
+  type: 'test'
+  ...
