@@ -170,6 +170,14 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   600 px); 35Z adds 'hunted: into the nearest curtain, hold still' after the throw, WHY CHECK first (a real-engine test that the head
   loses a hidden Pokey; if not, the piece: the level stops); Easy re-measured after the throw skill, the second pebble use laid if still
   short; commit every green layout.
+  5:58 PM: the dark-zone fallback line ("Too dark? Stand still. The glowworms will wake.", approved 3.dark.fallback) shows in 3-5: RULED
+  (A) keep it (hiding an engine line from the level is the forbidden workaround). THE LEAD'S EARLY PAGE PLAY (6:02 PM, CHECKED, LEAD-1209):
+  3-5 at 5eae550c3 adult Normal upright SHRINE 149.6 s, kid Easy sideways SHRINE 141.8 s, 0 lives/hits/rescues/errors. FOUND: Dot's
+  lines lag their spots ("Don't. Move." laid 2820, on screen ~6100-6500; Dot's closing reply never shown before the shrine; border and
+  pebble lines shown twice). WHY: the guide's 10-12 s gap; the pairs 170/100 px apart; the start's dark card, fern line (Easy) and the
+  rope lesson (curtains hang from bare roots = ropes). RULED: each Matt line its own moment (~12 s of quick play apart; "Don't. Move."
+  to beat 4's first wary hold; a longer warm hollow; the closing pair spread and the shrine after Dot's reply); non-rope curtain anchors
+  if lay.ts has one, else the rope lesson accepted once; the lines trace judged by pagebot.mjs on the real page.
 - ENG-35Z 5:47 PM (its line; I CHECKED the branch): 24fcbbe7e the PEBBLE ROW (lay.ts Beat.pebbles: a pile = one kit room, reach 520,
   never runs out; teaching only via the row's say); pebbleRow.test 3/3 (lay + real engine both settings: thrown, 'land' heard once, the
   head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
