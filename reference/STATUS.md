@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (5:40 PM): THREE (four at most); DIRECT-34 done 5:56 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (6:04 PM): THREE (four at most): ENG-35Z, DIRECT-35, REL-0109. DIRECT-34 done 5:56 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -183,6 +183,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
   door, 0 strands, 0 lives (child Normal 3 catches, hearts). git diff 710135d8e..24fcbbe7e -- src: lay.ts, huntedHarness.ts, the test
   only. NEXT: the throw skill (~20 min), report by ~6:35 PM.
+- REL-0109 (the 0.10.9 candidate), session_01FhBbYKE5Ga9Yqo4dGpnbgp, created 6:04 PM, xhigh, release-0.10.9 from release-0.10.8 6cfa973e8
+  (or main's #84 merge); brief briefs-1209/rel-0109.txt. PHASE 1 now: t-eng-help 318f8c806, t-eng-grow 39c9256e, t-direct-34 34833a217
+  (firsttimer.ts will conflict: 0.10.8 +4/-1 vs t-eng-35 +231/-3; both intents kept, the bot files run). PHASE 2 on the lead's 3-5 hash;
+  then version 0.10.9 + What's New (the lead's word), freeze, the full set once, pagebot 4 shapes each for 3-4 and 3-5.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
