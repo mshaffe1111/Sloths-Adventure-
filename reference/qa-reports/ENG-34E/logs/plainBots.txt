@@ -1,20 +1,36 @@
 TAP version 13
-# \# new player, bar toy, normal: put-backs by place {"2700-3150":44,"3700-4150":84,"6130-6800":1}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 22 (3700-4150, seed 8)
-# \# new player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 129, slowest 91.3 s
-# \# new player, bar toy, easy: put-backs by place {"2700-3150":32,"3700-4150":80,"6130-6800":9}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 12 (3700-4150, seed 14)
-# \# new player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 4, splashes 121, slowest 79.1 s
+# \# new player, bar toy, normal: put-backs by place {"2700-3150":44,"3700-4150":84}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 22 (3700-4150, seed 8)
+# \# new player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 128, slowest 91.3 s
+# \# new player, bar toy, easy: put-backs by place {"6130-6800":8,"2700-3150":32,"3700-4150":75}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 12 (3700-4150, seed 14)
+# \# new player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 4, splashes 115, slowest 79.1 s
 # \# new player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
 # \# new player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 26.3 s
 # \# new player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
 # \# new player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 27.1 s
 # \# careful player, bar toy, normal: put-backs by place {"3700-4150":16,"2700-3150":4}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 1 (3700-4150, seed 1)
 # \# careful player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 20, slowest 35.5 s
-# \# careful player, bar toy, easy: put-backs by place {"6130-6800":1}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 1 (6130-6800, seed 9)
-# \# careful player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 1, slowest 36.2 s
+# \# careful player, bar toy, easy: put-backs by place {}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.4 s
 # \# careful player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
 # \# careful player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.5 s
 # \# careful player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {}, the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
 # \# careful player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 35 s
+# \# new child player, bar toy, normal: put-backs by place {"2700-3150":99,"3700-4150":128,"6130-6800":27,"1000-1080":1}; onto a phrase's ledge {"start":1}, the longest run onto one ledge 1 ('start', seed 7); the longest run from one place 22 (3700-4150, seed 13)
+# \# new child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 255, slowest 85.7 s
+# \# new child player, bar toy, easy: put-backs by place {"2700-3150":69,"3700-4150":54,"6130-6800":43,"1000-1080":8}; onto a phrase's ledge {"start":8}, the longest run onto one ledge 3 ('start', seed 3); the longest run from one place 12 (2700-3150, seed 9)
+# \# new child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 6, splashes 174, slowest 85.5 s
+# \# new child player, hum toy, normal: put-backs by place {"1700-2500":4}; onto a phrase's ledge {"creep":4}, the longest run onto one ledge 1 ('creep', seed 7); the longest run from one place 1 (1700-2500, seed 7)
+# \# new child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 4, slowest 28.1 s
+# \# new child player, hum toy, easy: put-backs by place {"1700-2500":10}; onto a phrase's ledge {"creep":10}, the longest run onto one ledge 2 ('creep', seed 7); the longest run from one place 2 (1700-2500, seed 7)
+# \# new child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 10, slowest 29.3 s
+# \# careful child player, bar toy, normal: put-backs by place {"3700-4150":28,"6130-6800":16,"2700-3150":14,"1000-1080":1}; onto a phrase's ledge {"start":1}, the longest run onto one ledge 1 ('start', seed 7); the longest run from one place 10 (6130-6800, seed 11)
+# \# careful child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 59, slowest 58.1 s
+# \# careful child player, bar toy, easy: put-backs by place {"1000-1080":8,"6130-6800":20,"2700-3150":1,"3700-4150":2}; onto a phrase's ledge {"start":8}, the longest run onto one ledge 3 ('start', seed 3); the longest run from one place 7 (6130-6800, seed 3)
+# \# careful child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 31, slowest 59.7 s
+# \# careful child player, hum toy, normal: put-backs by place {"1700-2500":4}; onto a phrase's ledge {"creep":4}, the longest run onto one ledge 1 ('creep', seed 7); the longest run from one place 1 (1700-2500, seed 7)
+# \# careful child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 4, slowest 35.9 s
+# \# careful child player, hum toy, easy: put-backs by place {"1700-2500":10}; onto a phrase's ledge {"creep":10}, the longest run onto one ledge 4 ('creep', seed 3); the longest run from one place 4 (1700-2500, seed 3)
+# \# careful child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 10, slowest 36.6 s
 # \# planted stand (bar, normal): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
 # \# planted stand (bar, easy): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
 # \# planted stand (hum, normal): time; hum x 333: nothing changed for 236.7 s from 3.3 s (on the ground; PLANT: stands for good)
@@ -22,28 +38,92 @@ TAP version 13
 # Subtest: THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
 ok 1 - THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
   ---
-  duration_ms: 3047.337588
+  duration_ms: 2433.599887
   type: 'test'
   ...
 # Subtest: THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
 ok 2 - THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
   ---
-  duration_ms: 1888.581518
+  duration_ms: 1760.763703
   type: 'test'
+  ...
+# Subtest: THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+not ok 3 - THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 2485.040718
+  type: 'test'
+  location: '/tmp/claude-0/s/878049042666/scratchpad/wt2/tools/inspect/plainBots.test.ts:35:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    a phrase loops him (a piece finding for the lead)
+    + actual - expected
+    
+    + [
+    +   "bar easy seed 3: 3 put-backs running onto 'start'"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "bar easy seed 3: 3 put-backs running onto 'start'"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/878049042666/scratchpad/wt2/tools/inspect/plainBots.test.ts:57:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+not ok 4 - THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 1992.307764
+  type: 'test'
+  location: '/tmp/claude-0/s/878049042666/scratchpad/wt2/tools/inspect/plainBots.test.ts:35:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    a phrase loops him (a piece finding for the lead)
+    + actual - expected
+    
+    + [
+    +   "bar easy seed 3: 3 put-backs running onto 'start'",
+    +   "hum easy seed 3: 4 put-backs running onto 'creep'"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "bar easy seed 3: 3 put-backs running onto 'start'"
+    1: "hum easy seed 3: 4 put-backs running onto 'creep'"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/878049042666/scratchpad/wt2/tools/inspect/plainBots.test.ts:57:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
-ok 3 - PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+ok 5 - PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
   ---
-  duration_ms: 689.903035
+  duration_ms: 751.196082
   type: 'test'
   ...
-1..3
-# tests 3
+1..5
+# tests 5
 # suites 0
 # pass 3
-# fail 0
+# fail 2
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 10855.302297
-EXIT 0
+# duration_ms 10509.397966
+EXIT 1
