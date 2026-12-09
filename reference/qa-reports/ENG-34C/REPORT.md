@@ -1,6 +1,6 @@
 # ENG-34C: 3-4's notes sound, and the band builds (note voices on game time + a band layer per clean phrase)
 
-**NEXT STEP:** the lead reads this and the proof log (`logs/humLog.txt`), then merges t-eng-34c onto t-eng-34 beside 34D/34E. 34D's replay
+**NEXT STEP (DONE, every bar item green):** the lead reads this and the proof log (`logs/humLog.txt`), then merges t-eng-34c onto t-eng-34 beside 34D/34E. 34D's replay
 calls `HumMusic.ring(note, g)` (the engine's `humMusic`) with any HumNote; nothing else is open in this lane.
 
 Branch t-eng-34c from fc3980127 (checked). Every commit [skip ci]. CHECKED = I ran it here; REPORTED = read in code, not run.
@@ -66,9 +66,10 @@ once: the piece sees a contact one or two steps after it (threadPiece t0..t1), s
 | bar item | counts line | log |
 |---|---|---|
 | RED on the base | humMusic.test `# tests 1 # pass 0 # fail 1` EXIT 1 (module not found) | logs/red-base.txt |
-| 1 game-time tests (no audio context) | humMusic.test `# tests 10 # pass 10 # fail 0` (TO FILL from the run) | logs/tests-summary.txt |
+| 1 game-time tests (no audio context) | humMusic.test `# tests 10 # pass 10 # fail 0`; humSound.test (the engine, the toy, both settings; 2-9 and 3-2) `# tests 2 # pass 2 # fail 0`; humBus.test (the conductor) `# tests 4 # pass 4 # fail 0` | logs/perfile.txt |
 | 1 every new test bites | 11 plants, each red (`# fail 1`) for its own reason | logs/plants.txt |
-| 2 named + importing test files | TO FILL | logs/tests-summary.txt, testlist.txt |
+| 2 the 214 test files that import a changed source + every file the brief names, one run at 469d1539d (the final code) | `# tests 1701 # pass 1698 # fail 0 # todo 3` EXIT 0 (the 3 todos are known ones the files mark `# TODO`). A first run was lost at a container restart at 1436 results, 0 fail (logs/tests-lost-at-restart.txt.gz) | logs/tests-summary.txt, tests.txt.gz, testlist.txt |
+| 2 per file, each run alone | hum 11/11, thread 18/18, phrase 10/10, barRows 8/8, barBots 3/3, composer 20/20, loops 8/8, adaptive 8/8, mutedLaunch 2/2, exitSting 1/1, scenes 6/6, drum 7/7, drumBus 3/3, drumEngine 2/2, drumDouble 2/2 | logs/perfile.txt |
 | 2 tsc / generalitycheck | `EXIT 0` / `generality check: 91 engine files ... 26 literals, 26 known` `PASS` | logs/tsc.txt, logs/gen.txt |
 | 3 lock vs fc3980127 (base run, then head bf30aa5c2 = the final code), 16 layouts x both settings | `lock: wrote 3264 builds of 102 stages` base EXIT 0; `lock: 102/102 stages unchanged` head EXIT 0 (the 'gained verdicts' line is the lock's own note, not hashed) | logs/lock.txt |
 | 3 speed: no allocation a frame | an hour of steps (108,000), whole band, Normal and Easy, the engine's BarRun: `1 young-generation collections` each; empty loop 0 | logs/alloc.txt |
@@ -87,4 +88,6 @@ once: the piece sees a contact one or two steps after it (threadPiece t0..t1), s
 - Every set-back goes through loseLife, splashToLedge or softFall: hook a "fall" there, not at the ledge put-back.
 
 ## Hours and cost
-Started 9:35 PM ET (Tue 12-08). TO FILL. get_session shows no dollar figure; Opus 5.5, high.
+Started 9:35 PM ET (Tue 12-08); report finished 10:53 PM ET: about 1.4 hours of the 4 h, inside the 3 h push mark. Most of the time went to
+the machine: the test set (the second run 26 min, after the restart), the lock (about 30 min alongside it). get_session shows no dollar cost
+for this session, so I do not know the cost. Opus 5.5, high.
