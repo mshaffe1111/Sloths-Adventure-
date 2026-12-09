@@ -204,6 +204,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   hits / rescues / errors; the lines trace PASSES both (LEAD-1209/3-5-trace-038358544.txt). FOUND: Dot's closing reply ~1 s on screen
   before the shrine scene (cut off in effect): sent back, exit out ~700 px. Asked why the pebble line shows twice. Length ~3:30 on the page.
   REL-0109 step 4: What's New for 3-4 approved with two edits (line 1, line 4), held as a patch; 86/86.
+- REL-0109 RED 6:33 PM (its line; reproduced by it on 34833a217 alone): candidate 48428370277 job test (6) 850/852. (1) thread.test:219
+  "no stage lays a thread" -> '3-4 lays one' (only 3-3 exempt); (2) realPlay.test:140 "nothing past the shrine": 3-4's DEAD sinkhole
+  proto (HAND_STAGES + buildProtoStage) now read as a sprint because DIRECT-34 changed stagePlan.ts:98 ascent -> sprint: 10 flowers past
+  2390. WHY MISSED: DIRECT-34 ran 20 import-sized test files, not the ones reading 3-4 through the plan row. RULED 6:33 PM: REL-0109 fixes
+  both at the root, test-side, one commit each: (a) 3-4 held to laying its threads and no fuse/eye; (b) realPlay.test builds a DIRECT_LEVELS
+  id as the game does (generateStage, both settings) not the dead proto. FOLLOW-UP (engine): remove the dead proto plans of direct ids
+  from HAND_STAGES. DIRECT-35 told to run thread.test + realPlay.test + every test importing direct/registry, stagePlan or HAND_STAGES.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
