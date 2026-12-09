@@ -140,11 +140,17 @@ test('THE BAND BUILDS: +1 layer on each clean phrase, entering on the next bar l
   run(m, 6 * bar, 8 * bar);
   assert.equal(m.layers, 1);
   // clean phrases up to the cap, and no further
+  const later: HumCue[] = [];
   for (let k = 0; k < BAND.layers + 2; k++) {
     m.hear({ kind: 'phrase', phrase: 'creep', t: (8 + 2 * k) * bar + 0.1, true: 6, total: 6, clean: true }, (8 + 2 * k) * bar + 0.1);
-    run(m, (8 + 2 * k) * bar + 0.1, (10 + 2 * k) * bar);
+    later.push(...run(m, (8 + 2 * k) * bar + 0.1, (10 + 2 * k) * bar));
   }
   assert.equal(m.layers, BAND.layers);
+  // each layer's first cue is on a bar line (the figure plays every beat: entering mid-bar would show)
+  for (const kind of ['bass', 'figure'] as const) {
+    const first = later.find((c) => c.kind === kind)!;
+    assert.ok(first && Math.abs(first.g / bar - Math.round(first.g / bar)) < 1e-9, `${kind} entered at ${first?.g}, off the bar line`);
+  }
   const full = run(m, 30 * bar, 31 * bar);
   assert.deepEqual([...new Set(full.map((c) => BAND.layer[c.kind as keyof typeof BAND.layer]))].sort(), [1, 2, 3].slice(0, BAND.layers));
   // a fall: back to the hum at once, and the drop is told (what is on the audio clock is cut)
