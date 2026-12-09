@@ -183,6 +183,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
   door, 0 strands, 0 lives (child Normal 3 catches, hearts). git diff 710135d8e..24fcbbe7e -- src: lay.ts, huntedHarness.ts, the test
   only. NEXT: the throw skill (~20 min), report by ~6:35 PM.
+  THROW SKILL 426d681e8 (CHECKED pushed; tools/inspect/firsttimer.ts +69, huntedBots.ts): asleep head over the way on + a pebble in
+  reach -> fetch, carry creeping, throw past, go when it moves; with the pile every tier to the door, 0 lives, child-N 4 catches
+  (its line). Guard tests at 8e020ff8 65/65 EXIT 0 (its line). WHY CHECK for the curtain already green: hunted.test b both settings
+  (a hunted Pokey still in a curtain is lost, never caught). Sent to DIRECT-35 6:08 PM. NEXT: the curtain in the hunted rule (~6:10 PM).
+  REL-0109 started 6:05 PM (its line).
 - REL-0109 (the 0.10.9 candidate), session_01FhBbYKE5Ga9Yqo4dGpnbgp, created 6:04 PM, xhigh, release-0.10.9 from release-0.10.8 6cfa973e8
   (or main's #84 merge); brief briefs-1209/rel-0109.txt. PHASE 1 now: t-eng-help 318f8c806, t-eng-grow 39c9256e, t-direct-34 34833a217
   (firsttimer.ts will conflict: 0.10.8 +4/-1 vs t-eng-35 +231/-3; both intents kept, the bot files run). PHASE 2 on the lead's 3-5 hash;
