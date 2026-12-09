@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -25,7 +25,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (8:12 PM): TWO.
+## Lanes (8:42 PM): TWO. The lead's look at 8:42 PM: both healthy (below).
 - ENG-33V (Next 1) STARTED 8:10 PM: session_01FhBbYNu4PfAgpz4x6vgVzP, Opus 5.5 high, tags engine; base main bdd0b7720, branch
   t-eng-33v; brief reference/handoffs/briefs-1208/eng-33v/ (741ae5031). CHECKPOINT 1 ~8:55 PM; push by ~10:10 PM; hard stop ~11:10 PM.
   The lead looks at its work every 30 minutes (check-in set for ~8:40 PM, trig_01Fi8EU9dcQVWwSKgCwvqRge).
@@ -38,9 +38,13 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   its stop, walks after the foot lifts) and its foot lands on him, put back 1,100 px, 3 times (REPORTED; base has the same exposure,
   trod in run 1 instead). RULED (B) 8:35 PM by date (the reply typed "8:36"): a player who obeys Dot's rule is never trod by a giant walking toward him (ENG-33R's
   closing ruling carried over); no foot drawn through him; never stuck; 0 rescues; stills of that moment.
+  LOOK 8:42 PM (the lead read the code): ea2b6b45a gait.ts 'one who obeys is never trod': walking toward him, the foot due within his
+  reach and no miss in its last stop -> a still step (ENG-33U's), he walks on under its belly. Checks still running.
 - ENG-34M (Next 2) STARTED 8:12 PM: session_01FhBbYK2R3NaDRSQJZH5uwa, Opus 5.5 xhigh, tags engine; base main bdd0b7720, branch
   t-eng-34: merges t-eng-34b 8d8937cea then t-eng-34a b4a3ae168; brief briefs-1208/eng-34m.txt (1193be400). CHECKPOINT 1 ~8:57 PM;
   push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
+  LOOK 8:42 PM: both merges done (d8b1107e7, fc3980127), ONE conflict (rolled.units.json, all three test lines kept: CHECKED by the lead);
+  REPORTED tsc EXIT 0, generalitycheck PASS, rolledplan 6/6; the 192 test files, the lock, drawcheck, timecheck running.
 
 ## Next, in order
 1. ENG-33V (running): THE HURRIED PLAYER SKIPS 3-3's RHYTHM STRETCH (live in 0.10.7; named in PR #83 as a rough spot): past the follow stretch's
