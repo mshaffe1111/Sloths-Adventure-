@@ -36,3 +36,10 @@
     on Easy, World 3's fern line. The curtains' bare roots are laid as ropes (lay.ts roots -> Rope), so the rope lesson fires.
   - 3-5's own lines sit 170 px apart (the curtain pair) and 100 px apart (the closing pair).
   - A card cut short is shown again later (the border line, the pebble line).
+
+## 3-5 at 038358544 (DIRECT-35 after ruling (C)), played 6:31 PM
+CHECKED on the page (wt35p, vite 5198, fresh save). adult Normal upright SHRINE 211.6 s; kid Easy sideways SHRINE 207.2 s; each 0 lives,
+0 hits, 0 rescues, 0 page errors, 0 console errors. The lines trace (`trace.py` against `says.mts`'s spots) PASSES both: every Matt line
+within 600 px of its spot except the curtain line (1,254 / 1,611 px, behind the rope lesson, allowed). FOUND: Dot's closing reply is on
+screen ~1 s before the shrine scene replaces it (cut off in effect); sent back: exit out ~700 px. Asked: the pebble line shows twice.
+Files: 3-5-plays-038358544.jsonl, 3-5-trace-038358544.txt.

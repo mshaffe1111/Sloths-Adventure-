@@ -200,6 +200,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   (report only).
 - REL-0109 CHECKPOINT 1 6:13 PM (its line): phase 1 merged on release-0.10.9 (4901eef12 help, 61ebb307a grow, bcddfe1ce 3-4), ZERO
   conflicts, tsc EXIT 0 each, registrycheck PASS; firsttimer.ts auto-merged = 0.10.8's one ENG-33V hunk. Lock running.
+- LEAD PLAY of DIRECT-35 038358544 (6:31 PM, CHECKED on the page): adult N upright SHRINE 211.6 s, kid E sideways SHRINE 207.2 s, each 0 lives /
+  hits / rescues / errors; the lines trace PASSES both (LEAD-1209/3-5-trace-038358544.txt). FOUND: Dot's closing reply ~1 s on screen
+  before the shrine scene (cut off in effect): sent back, exit out ~700 px. Asked why the pebble line shows twice. Length ~3:30 on the page.
+  REL-0109 step 4: What's New for 3-4 approved with two edits (line 1, line 4), held as a patch; 86/86.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.

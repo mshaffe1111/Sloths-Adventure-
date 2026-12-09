@@ -1,0 +1,44 @@
+== adult normal upright
+ok         3950 -> x3963   lag    13 @  14.6s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x8504   lag  1254 @  31.0s  teach  In the moss! Hold still!
+ok        10500 -> x10745  lag   245 @  39.7s  Dot    Don't. Move.
+ok        14350 -> x14614  lag   264 @  71.3s  Dot    It stops at the light! ...Can we live he
+ok        16620 -> x16991  lag   371 @  92.8s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24463  lag    63 @ 198.2s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27871  lag   221 @ 210.5s  Dot    Nearly right is a terrible kind of right
+BAR PASS
+== kid easy sideways
+ok         3950 -> x4203   lag   253 @  15.4s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x8861   lag  1611 @  32.4s  teach  In the moss! Hold still!
+ok        10500 -> x10547  lag    47 @  40.0s  Dot    Don't. Move.
+ok        14350 -> x14495  lag   145 @  85.1s  Dot    It stops at the light! ...Can we live he
+ok        16620 -> x17026  lag   406 @  97.3s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24557  lag   157 @ 194.2s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27873  lag   223 @ 206.2s  Dot    Nearly right is a terrible kind of right
+BAR PASS
+
+== every line shown (first showing of each card)
+  SAID 2.7s x693: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 14.6s x3963: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 26.3s x7196: DotFlick up by the post to grab on.Skip tips
+  SAID 31s x8504: DotIn the moss! Hold still!
+  SAID 39.7s x10745: DotDon't. Move.
+  SAID 60.1s x13122: PokeyI was good at quiet, I was, just never this quiet, ever.
+  SAID 71.3s x14614: DotIt stops at the light! ...Can we live here?
+  SAID 92.8s x16991: DotIt goes where the noise goes. So give it one.
+  SAID 102.9s x18204: DotIt goes where the noise goes. So give it one.
+  SAID 198.2s x24463: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 210.5s x27871: DotNearly right is a terrible kind of right.
+
+  SAID 3s x776: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1651: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 15.4s x4203: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 26.1s x7139: DotFlick up by the post to grab on.
+  SAID 32.4s x8861: DotIn the moss! Hold still!
+  SAID 40s x10547: DotDon't. Move.
+  SAID 60.6s x12234: PokeyI was good at quiet, I was, just never this quiet, ever.
+  SAID 85.1s x14495: DotIt stops at the light! ...Can we live here?
+  SAID 97.3s x17026: DotIt goes where the noise goes. So give it one.
+  SAID 106.9s x18055: DotIt goes where the noise goes. So give it one.
+  SAID 194.2s x24557: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 206.2s x27873: DotNearly right is a terrible kind of right.
