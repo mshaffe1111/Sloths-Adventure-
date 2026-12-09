@@ -17,3 +17,5 @@ lower and clipped at the water with w2-pad-ripple); the listening ledge is a cod
 the beat.
 Rejected (takes/ kept): every knotted cord (thick rope, not silk: knot-s11/23/37 in pv-knot.jpg), every hanging drop (faces: pv-drop.jpg),
 the first splashes (sloths with crowns: pv-splash.jpg), the first shafts (a pillar in the middle: shaft-rejected.jpg).
+
+Native pass (1:04 PM, 12-09): grotto-shaft-hd.webp, 2142x3840 (ESRGAN x4 then img2img s25 in 2D tiles, tools/art/hf34/gridhdgpu.py), the same picture and framing as grotto-shaft.webp at 2.31x the pixels: it REPLACES it (draw it at the same world size: ~1670x3000, so its scale is ~0.78).
