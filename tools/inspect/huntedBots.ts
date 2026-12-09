@@ -23,11 +23,11 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     if (!CAST_BOTS[bot][setting]) continue;
     for (const seed of seeds) {
       const r = castRun(bot, setting, id, seed);
-      console.log(JSON.stringify({ bot, setting, seed, end: r.end, pass: r.pass, time: r.time, hits: r.hits, lives: r.lives, hitBy: r.hitBy, stuck: r.stuck }));
+      console.log(JSON.stringify({ bot, setting, seed, end: r.end, pass: r.pass, time: r.time, hits: r.hits, lives: r.lives, catches: r.catches ?? 0, hitBy: r.hitBy, rescues: r.rescues, stuck: r.stuck }));
       const k = `${bot} ${setting}`;
       const s = (sum[k] ??= { runs: 0, door: 0, strands: 0, tangles: 0, lives: 0, times: [] });
-      s.runs++; if (r.end === 'shrine') s.door++; if (r.end === 'stranded' || r.stuck.length) s.strands++;
-      s.tangles += r.hitBy.tangle ?? 0; s.lives += r.lives; s.times.push(Math.round(r.time));
+      s.runs++; if (r.pass) s.door++; if (r.end === 'stranded' || r.stuck.length) s.strands++;
+      s.tangles += r.catches ?? 0; s.lives += r.lives; s.times.push(Math.round(r.time));
     }
   }
   for (const setting of ['normal', 'easy'] as const) for (const seed of seeds) {
@@ -38,4 +38,4 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     s.runs++; if (r.end === 'exit') s.door++; if (r.still.length) s.strands++; s.lives += r.lives; s.tangles += r.puts.length; s.times.push(Math.round(r.t));
   }
 });
-for (const [k, s] of Object.entries(sum)) console.log(`${k}: ${s.door}/${s.runs} to the door, ${s.strands} strands, tangles/put-backs ${s.tangles}, lives lost ${s.lives}, times ${s.times.join(',')} s`);
+for (const [k, s] of Object.entries(sum)) console.log(`${k}: ${s.door}/${s.runs} passed to the door (no rescue), ${s.strands} strands, catches ${s.tangles}, lives lost ${s.lives}, times ${s.times.join(',')} s`);
