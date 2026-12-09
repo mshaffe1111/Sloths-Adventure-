@@ -34,11 +34,11 @@ export const LINES_35 = {
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 16200, spawn: 160, exit: 15900, border: 1600,
+  width: 18800, spawn: 160, exit: 18500, border: 1600,
   /** the lanterns: checkpoints, and the lights it will not enter; they cut the roof into one stretch per head */
-  lanterns: [1900, 5200, 7450, 10500, 13950] as const,
+  lanterns: [1900, 5200, 7450, 10500, 13500, 16650] as const,
   /** plain flags only where the flag test needs one (under 2,300 px between checkpoints) */
-  flags: [4100, 8300, 12750] as const,
+  flags: [4100, 8300, 12750, 15750] as const,
   /** beat 3: the first curtain, which the head drifts over asleep */
   c1: 2800,
   /** beat 4: two leaf crossings, each a step from a curtain (the first just past C1, where it has just drifted over) */
@@ -55,25 +55,29 @@ export const X = {
   pile: 8600,
   /** beat 7: past the gap, a crossing to the curtain (it still listens over the gap) */
   leaves7: [9150, 9420] as const, c7: 9530,
-  /** beat 8: the gallery's twelve curtains, every 230 px (about 2.6 of his drawn heights, 3-4 of his lengths) and its leaves */
+  /** beat 8: the gallery in two halves, a lantern between and a head over each: twelve curtains, then ten, every 230 px (about 2.6 of
+   *  his drawn heights, 3-4 of his lengths), each half's floor all leaves */
   gallery: [10700, 10930, 11160, 11390, 11620, 11850, 12080, 12310, 12540, 12770, 13000, 13230] as const, leaves8: [10650, 13250] as const,
+  galleryB: [13800, 14030, 14260, 14490, 14720, 14950, 15180, 15410, 15640, 15870] as const, leaves8b: [13750, 15900] as const,
   /** Easy's one more curtain, in the climax: halfway along the run home */
-  runEasy: 13650,
+  runEasy: 16350,
   /** beat 9: the run home's leaves, across the whole floor */
-  leaves9: [13350, 13900] as const,
+  leaves9: [16100, 16600] as const,
 } as const;
 
-/** the four heads, one per hunted stretch between lanterns, their sleeping loops 2,000 px or more apart: never two on one screen */
+/** the five heads, one per hunted stretch between lanterns, their sleeping loops 2,000 px or more apart: never two on one screen */
 const up = (x: number, d = 0) => ({ x, y: FLOOR - RAIL_UP + d });
-const RAILS: Record<'r1' | 'r2' | 'r3' | 'r4', RailRow> = {
+const RAILS: Record<'r1' | 'r2' | 'r3' | 'r4' | 'r5', RailRow> = {
   /** beats 3-4: it drifts in asleep from the right, over the first curtain, then back over the leaves */
   r1: { kind: 'oldThorn', pts: [up(2200), up(3300, 6), up(4900)], at: 3700, loop: [2500, 3850], facing: -1 },
   /** beat 5: asleep over the leaves he must cross */
   r2: { kind: 'oldThorn', pts: [up(5700), up(6600, -6), up(7200)], at: 6500, loop: [6300, 6800] },
   /** beat 7: over the only gap on */
   r3: { kind: 'oldThorn', pts: [up(8300), up(9000, 6), up(9700)], at: 9025, loop: [8800, 9200] },
-  /** beats 8-10: the gallery's patrol, the run home, and its sleep behind him */
-  r4: { kind: 'oldThorn', pts: [up(10800), up(11800, -6), up(13700)], at: 11400, loop: [11300, 12500] },
+  /** beat 8: the gallery's first half */
+  r4: { kind: 'oldThorn', pts: [up(10800), up(11800, -6), up(13250)], at: 11400, loop: [11300, 12500] },
+  /** beats 8-10: the gallery's second half, the run home, and its sleep behind him */
+  r5: { kind: 'oldThorn', pts: [up(13800), up(15100, 6), up(16400)], at: 15100, loop: [14700, 15500] },
 };
 
 const curtainRoot = (x: number) => ({ x0: x - 90, x1: x + 90, floor: FLOOR, up: CURTAIN_ROOT_UP, bare: true as const });
@@ -88,7 +92,7 @@ function layout(s: Setting): DirectLayout {
       dark: [{ x0: 0, x1: X.width, floor: FLOOR, glows: [
         { x: 300, y: FLOOR - 150, awake: true }, { x: 700, y: FLOOR - 170, awake: true }, { x: 1100, y: FLOOR - 150, awake: true }, { x: 1450, y: FLOOR - 170, awake: true },
         // (past the border the hush dims them: a few over the hunted ground so the floor reads)
-        { x: 3300, y: FLOOR - 120 }, { x: 6000, y: FLOOR - 120 }, { x: 9000, y: FLOOR - 120 }, { x: 11600, y: FLOOR - 120 }, { x: 12900, y: FLOOR - 120 },
+        { x: 3300, y: FLOOR - 120 }, { x: 6000, y: FLOOR - 120 }, { x: 9000, y: FLOOR - 120 }, { x: 11600, y: FLOOR - 120 }, { x: 12900, y: FLOOR - 120 }, { x: 14600, y: FLOOR - 120 }, { x: 15700, y: FLOOR - 120 },
       ] }],
     },
     {
@@ -138,25 +142,25 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: 8450, text: LINES_35.pebble, teach: true }],
     },
     {
-      name: '8 the curtain gallery', x0: 9700, x1: 13300,
-      floors: [floor(9700, 13300)],
-      lanterns: [{ x: X.lanterns[3], floor: FLOOR }],
-      rails: [RAILS.r4],
-      ...curtains(X.gallery),
-      leaves: [{ x0: X.leaves8[0], x1: X.leaves8[1], floor: FLOOR }],
-      flags: [{ x: X.flags[2], floor: FLOOR }],
+      name: '8 the curtain gallery', x0: 9700, x1: 16050,
+      floors: [floor(9700, 16050)],
+      lanterns: [{ x: X.lanterns[3], floor: FLOOR }, { x: X.lanterns[4], floor: FLOOR }],
+      rails: [RAILS.r4, RAILS.r5],
+      ...curtains([...X.gallery, ...X.galleryB]),
+      leaves: [{ x0: X.leaves8[0], x1: X.leaves8[1], floor: FLOOR }, { x0: X.leaves8b[0], x1: X.leaves8b[1], floor: FLOOR }],
+      flags: [{ x: X.flags[2], floor: FLOOR }, { x: X.flags[3], floor: FLOOR }],
     },
     {
-      name: '9 the run home', x0: 13300, x1: 13950,
-      floors: [floor(13300, 13950)],
+      name: '9 the run home', x0: 16050, x1: 16650,
+      floors: [floor(16050, 16650)],
       leaves: [{ x0: X.leaves9[0], x1: X.leaves9[1], floor: FLOOR }],
       ...(s === 'easy' ? curtains([X.runEasy]) : {}),
     },
     {
-      name: '10 the last lantern', x0: 13950, x1: X.width,
-      floors: [floor(13950, X.width)],
-      lanterns: [{ x: X.lanterns[4], floor: FLOOR }],
-      says: [{ x: 14200, text: LINES_35.sleepPokey, story: 'Pokey' }, { x: 14300, text: LINES_35.sleepDot, story: 'Dot' }],
+      name: '10 the last lantern', x0: 16650, x1: X.width,
+      floors: [floor(16650, X.width)],
+      lanterns: [{ x: X.lanterns[5], floor: FLOOR }],
+      says: [{ x: 16900, text: LINES_35.sleepPokey, story: 'Pokey' }, { x: 17000, text: LINES_35.sleepDot, story: 'Dot' }],
     },
   ];
   return { width: X.width, height: HEIGHT, spawn: { x: X.spawn, floor: FLOOR }, exit: { x: X.exit, floor: FLOOR }, waterY: FLOOR + 50, border: { x: X.border }, beats };

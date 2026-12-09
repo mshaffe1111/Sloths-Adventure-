@@ -63,7 +63,7 @@ test("Matt's words, verbatim (his answer \"A\", 4:08 PM 12-09), each laid once w
     assert.equal(at(LINES_35.stops).x, X.lanterns[2], 'the light line at the lantern the first chase runs to');
     assert.ok(at(LINES_35.pebble).teach && at(LINES_35.pebble).x < X.gap[0], 'the pebble line before the gap');
     assert.deepEqual([at(LINES_35.border).story, at(LINES_35.dontMove).story, at(LINES_35.stops).story, at(LINES_35.sleepPokey).story, at(LINES_35.sleepDot).story], ['Dot', 'Dot', 'Dot', 'Pokey', 'Dot']);
-    assert.ok(at(LINES_35.sleepPokey).x > X.lanterns[4] && at(LINES_35.sleepDot).x > at(LINES_35.sleepPokey).x && X.exit - at(LINES_35.sleepDot).x >= 1500, 'the end pair past the last lantern, room to read before the shrine');
+    assert.ok(at(LINES_35.sleepPokey).x > X.lanterns.at(-1)! && at(LINES_35.sleepDot).x > at(LINES_35.sleepPokey).x && X.exit - at(LINES_35.sleepDot).x >= 1500, 'the end pair past the last lantern, room to read before the shrine');
   }
 });
 
