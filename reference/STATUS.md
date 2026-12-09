@@ -35,6 +35,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   behind it"; "In Footprints in a Circle, I stay right behind the huge thing in the dark." / "When it walks, I walk behind it. When
   it stops, I wait by its back foot." / "If it walks my way and I kept still, it holds its foot up high so I can walk under."
   Freeze on a clean lock; anything moved comes to the lead first.
+  10:05 PM LOCK CLEAN AND FROZEN: lock main vs merge 102/102 unchanged, files byte-identical (REPORTED). FROZEN 1dd2e361c on
+  release-0.10.8: CHECKED by the lead (What's New word for word, package.json 0.10.8, candidate.yml 48218200099 in progress on it).
+  REPORTED on it: gaitBare 320/320, obedient treads 0; careful 64/64, new player 224/224; validate+world1's 12 failing names the same
+  as 0.10.7. Next: drawcheck alone, sayspage, build, store, test page, the 8 plays.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
