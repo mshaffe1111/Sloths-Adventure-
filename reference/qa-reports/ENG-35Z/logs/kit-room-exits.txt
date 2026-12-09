@@ -1,0 +1,8 @@
+exit kind lift: 2-8 4-1 4-6 4-8 5-M 5-9
+exit kind bell: 3-5
+exit kind item: 3-5 3-7
+exit kind gate: 3-5 3-7 5-M 5-9 6-7 7-3 7-7 8-1 8-2 8-3 8-5
+exit kind sapling: 5-M
+exit kind ladder: 5-M
+exit kind moonflower: 5-M 6-6
+exit kind seesaw: 6-3
