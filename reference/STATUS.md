@@ -84,6 +84,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:07 PM both in (REPORTED, 6ebf82223; phraseCheck 9/9): rule 0 refuses the old creep by name; the toy's water now starts at each
   setting's first note (1979 Normal, 2030 Easy; HUM_TOY.water [2030, 2500]); 34C's humSound.test:103 drops him at water[0]+300 =
   2330, open water both settings (merge-box note); 34D uses no water x. putBackFaults over the registry: 3-2, 3-3 none; plant refused.
+  10:09 PM finding (REPORTED): with floor under the count-in, the first creep thread is touched ON FOOT (it hangs to y 692), so
+  hum.test KEEP THE BEAT fell to 60/160 clean (all reach the shrine). RULED (A)+(C): rule 0b refuses a crept note a standing body can
+  meet; the toy's creep threads end 10 px over the root line (570 Normal, 590 Easy), nothing else moved; KEEP THE BEAT back to 160/160
+  with no number moved, else stop; 34C humSound and 34D humReplay run against it in a scratch tree; one still of the hanging touch.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
