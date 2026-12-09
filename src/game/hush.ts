@@ -14,7 +14,7 @@ export const POKEY_H = 89.1;
 
 export const HUSH = {
   /** the lantern: its drawn height (~0.8 of Pokey), and the reach a hunter that fears it will not come inside (px along the ground) */
-  lantern: { h: Math.round(POKEY_H * 0.8), w: 52, reach: 240, fear: 'lantern', /** its light's ring in a dark stretch (px): under its reach */ glow: 170 },
+  lantern: { h: Math.round(POKEY_H * 0.8), w: 52, reach: 240, fear: 'lantern', /** its light's ring in a dark stretch (px): under its reach */ glow: 170, /** a put-back to a lantern stands him this far off its middle, the side he came from: beside the stone, in its light */ stand: 60 },
   /** the edge glow: a lantern this far off screen (px) or nearer shows its glow on that edge; its radius on the screen (CSS px) */
   edge: { far: 2200, r: 110 },
   /** the moss curtain: its drawn height (~1.4 of Pokey), and its width (the cover is this wide, as 3-2's fern is FERN_W) */
@@ -114,6 +114,9 @@ export function hushFaults(
   const out: string[] = [];
   const on = (x: number, y: number) => floors.some((f) => x >= f.x && x <= f.x + f.width && Math.abs(f.y - y) < 1);
   for (const l of rows.lanterns) if (!on(l.x, l.y)) out.push(`lantern at ${l.x} stands on no floor at ${l.y}`);
+  // (where a put-back stands him, beside it: on the same floor; `dir` the way on, the border's, else +1)
+  const dir = rows.border?.dir ?? 1;
+  for (const l of rows.lanterns) if (on(l.x, l.y) && !on(l.x - dir * HUSH.lantern.stand, l.y)) out.push(`lantern at ${l.x}: no floor beside it at ${l.x - dir * HUSH.lantern.stand} to be put back on`);
   for (const s of rows.leaves) {
     if (s.x1 - s.x0 < HUSH.leaves.step) out.push(`leaf strip ${s.x0}-${s.x1} is shorter than one step (${HUSH.leaves.step} px)`);
     if (!on(s.x0, s.y) || !on(s.x1, s.y)) out.push(`leaf strip ${s.x0}-${s.x1} is not on one floor at ${s.y}`);

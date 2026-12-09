@@ -6691,6 +6691,8 @@ export class GameEngine {
     p.hp = p.maxHp;
     p.x = this.checkpoint.x;
     p.y = this.checkpoint.y;
+    // (a lantern's checkpoint: he stands a step off the stone, the side he came from, in its light and fully seen; hush.ts)
+    if (this.currentStage.hush?.lanterns.some((l) => l.x === this.checkpoint.x && l.y === this.checkpoint.y)) p.x -= (this.mode.travel === 'left' ? -1 : 1) * HUSH.lantern.stand;
     p.vx = 0;
     p.vy = 0;
     this.airDrive = newAirDrive();

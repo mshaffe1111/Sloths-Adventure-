@@ -58,6 +58,7 @@ warmHushArt), drawn with plain drawImage.
 ## The bar (each line's counts copied from its log)
 | # | item | result | log |
 |---|---|---|---|
+| 1 | after the lead's fix (put back beside the stone): hush.test | `# pass 9 # fail 0` EXIT 0 | logs/hush-test-5.txt |
 | 1 | tests: lantern checkpoint+post, tangle (N heart / E none, last lantern, one put-back, hunter reset), border hush+hum only past x, leaf steps / creep / still / moss, curtain cover, each row's check | `# pass 9 # fail 0` (RED on base: hush.ts absent). Planted: last-heart tangle counted twice -> `one put-back (2)`, `# fail 1` | logs/hush-test-4.txt, logs/plant-double-putback.txt |
 | 2 | every test file that imports what changed + stillness, heroNoise, help*, lay, inventory, respawn/checkpoint (165 files) | `# tests 1341 # pass 1341 # fail 0` EXIT 0 | logs/related-tests.txt |
 | 2 | tsc | clean (no output) | (run before each commit) |
@@ -69,7 +70,7 @@ warmHushArt), drawn with plain drawImage.
 | 4 | drawcheck ALONE, the gate | `played 48 of 48 asked ... PASS (1367 s)` EXIT 0 | logs/drawcheck-gate.txt |
 | 2 | after the lock (Dot's lift, the art, the ring's key-out): hush, art, artUse, dotLight*, cast* tests | `# tests 90 # pass 90 # fail 0` EXIT 0 | logs/post-lock-tests.txt |
 | 4 | clipcheck | `PASS (83 known)` (744 s) EXIT 0 | logs/clipcheck.txt |
-| 5 | stills, the real game on the toy, 390x844 and 844x390 at 2x | 16 stills, `no page errors` EXIT 0 | pics/art/, logs/shoot-art.txt |
+| 5 | stills, the real game on the toy, 390x844 and 844x390 at 2x | 16 stills, `no page errors` EXIT 0 (retaken after the fix) | pics/art/, logs/shoot-art-2.txt |
 
 ## Polish check (pics/art/<upright|sideways>-<n>.png; looked at each on the phone sizes)
 - 1-lantern: the stone at his feet with its warm halo, Dot waiting over his head. OK.
@@ -80,7 +81,9 @@ warmHushArt), drawn with plain drawImage.
 - 6-curtain: four hanging strands with their rock lips on one line; he is hidden behind (calm tint on). ROUGH-ish: the lips are
   small floating rocks, as the piece is painted to hang from a lip; a level that hangs it under a roof or ledge reads best.
 - 7-tangle: the thorn ring curling in round him (its off-white middle keyed out here; it was opaque in the cut). OK.
-- 8-return: back at the last lantern, a heart down on Normal, warm (the hush snaps to where he stands). OK.
+- 8-return: back at the last lantern, a heart down on Normal, warm (the hush snaps to where he stands), standing BESIDE the stone, a
+  step (60 px) off it the side he came from, fully seen (the lead's fix, 4:47 PM: the first take put him behind the stone; every put-back
+  to a lantern now does this, engine.ts respawnAtCheckpoint; hushFaults refuses a lantern with no floor there). OK.
 - Round 1 (pics/cp1, before the art) is kept to show the dev outlines and the before.
 
 ## Cut

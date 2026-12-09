@@ -92,6 +92,7 @@ test('each row is checked in lay.ts (a planted fault each)', () => {
   const floors = [{ x: 0, y: 500, width: 2000 }];
   assert.deepEqual(hushFaults({ lanterns: [{ x: 300, y: 500 }], leaves: [{ x0: 600, x1: 900, y: 500 }], curtains: [{ x: 1200, y: 500 }], border: { x: 1000, dir: 1 } }, floors, 2000), []);
   assert.match(hushFaults({ lanterns: [{ x: 300, y: 400 }], leaves: [], curtains: [] }, floors, 2000).join(), /lantern at 300 stands on no floor/);
+  assert.match(hushFaults({ lanterns: [{ x: 30, y: 500 }], leaves: [], curtains: [] }, floors, 2000).join(), /no floor beside it at -30/);
   assert.match(hushFaults({ lanterns: [], leaves: [{ x0: 600, x1: 620, y: 500 }], curtains: [] }, floors, 2000).join(), /shorter than one step/);
   assert.match(hushFaults({ lanterns: [], leaves: [{ x0: 1900, x1: 2100, y: 500 }], curtains: [] }, floors, 2000).join(), /not on one floor/);
   assert.match(hushFaults({ lanterns: [], leaves: [], curtains: [{ x: 1990, y: 500 }] }, floors, 2000).join(), /curtain at 1990 hangs over no floor/);
@@ -153,7 +154,9 @@ for (const setting of ['normal', 'easy'] as Setting[]) {
         assert.ok(Math.abs(sim.p.x - at) < 1, 'held while tangled');
         for (i = 0; i < 120 && e.tangle; i++) sim.frame();
         assert.ok(!e.tangle, 'the tangle ends');
-        assert.ok(Math.abs(sim.p.x - HUSH_TOY.lanterns[0]) < 2, `back at the last lantern (x ${sim.p.x.toFixed(0)})`);
+        assert.ok(Math.abs(sim.p.x - (HUSH_TOY.lanterns[0] - HUSH.lantern.stand)) < 2, `back at the last lantern, a step off its stone the way he came (x ${sim.p.x.toFixed(0)})`);
+        // (beside the stone, never on it: his body's half width (13) clear of the stone's half width)
+        assert.ok(Math.abs(sim.p.x - HUSH_TOY.lanterns[0]) >= HUSH.lantern.w / 2 + 13, 'beside the stone, not behind it');
         assert.equal(sim.p.hp, setting === 'normal' ? hp0 - 1 : hp0, setting === 'normal' ? 'Normal: a heart' : 'Easy: no heart');
         assert.ok(events.some((s) => s.startsWith('tangle')));
         // the hunter is put back at its post, at rest
