@@ -166,9 +166,10 @@ function humming(s: Setting): DirectLayout {
     {
       name: '4 lit caps', x0: 5200, x1: 7400,
       says: [{ x: X.capsSay, text: LINES_34.caps, teach: true }],
-      // (taught over a moss dip: a cap gone dark is a drop into soft moss and a climb back out; then over water)
+      // (taught over a moss dip: a cap gone dark is a short drop onto soft moss (its floor 60 px under the bank, over the water's line by 10 px:
+      //  under it he would be in the water, engine.ts: his feet 20 px under the surface), and a step back out; then over water)
       floors: [
-        { x0: X.dip, x1: dipEnd, y: L0 + 90, style: 'moss_stone' },
+        { x0: X.dip, x1: dipEnd, y: L0 + 60, style: 'moss_stone' },
         { x0: dipEnd, x1: X.water, y: L0, style: 'moss_stone' },
         { x0: waterEnd, x1: X.stair[0], y: L0, style: 'moss_stone' },
         { x0: X.stair[0], x1: X.stair[1], y: L0 - 60, style: 'moss_stone' },
