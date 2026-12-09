@@ -97,19 +97,31 @@ function bake() {
   }
 }
 
-/** a faint COLD RIM round a picture's shape (an outline `px` wide, baked once): the head and the body seen asleep in the dark */
-const RIM = { rgb: '150, 170, 255', px: 3 } as const;
+/**
+ * A faint COLD RIM lit from ABOVE (baked once): only the upper edges of a picture's shape catch it, soft, fading down its height, so it
+ * reads as moonlight on the roof-root and the head, never as an outline (the lead's note, 4:30 PM). The head and the body seen asleep
+ * in the dark
+ */
+const RIM = { rgb: '150, 170, 255', px: 4 } as const;
 function rimOf(src: Pic): Pic | null {
   const cv = canvas(src.width, src.height);
   const c = cv?.getContext('2d');
   if (!cv || !c) return null;
-  const d = RIM.px, e = d * 0.7;
-  for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d], [e, e], [-e, e], [e, -e], [-e, -e]]) c.drawImage(src, dx, dy);
+  // (the shape moved UP a few px, less the shape itself: what is left is a sliver over each upper edge)
+  const d = RIM.px, e = d * 0.6;
+  for (const [dx, dy] of [[0, -d], [-e, -e], [e, -e]]) c.drawImage(src, dx, dy);
   c.globalCompositeOperation = 'source-in';
   c.fillStyle = `rgb(${RIM.rgb})`;
   c.fillRect(0, 0, cv.width, cv.height);
   c.globalCompositeOperation = 'destination-out';
   c.drawImage(src, 0, 0);
+  // (fading down: full at the top of the picture, a fifth at its foot)
+  c.globalCompositeOperation = 'destination-in';
+  const g = c.createLinearGradient(0, 0, 0, cv.height);
+  g.addColorStop(0, 'rgba(0,0,0,1)');
+  g.addColorStop(1, 'rgba(0,0,0,0.2)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, cv.width, cv.height);
   return cv;
 }
 

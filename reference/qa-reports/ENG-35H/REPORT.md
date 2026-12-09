@@ -113,8 +113,10 @@ sideways 844x390, at 2x. Logs: thornshoot-12.txt (Normal) and thornshoot-12-easy
   - In the dark the head is a dark painting: it reads by its glow and eyes, not its bark.
   - Sideways, a head hung high sits just under the HUD's progress bar: how high a level hangs its rail is the level's choice.
   - Dot's dark-zone line covers part of each toy still: it is the toy's dark zone, not the piece.
-  - The cold rim along the body traces every thorn. I took it down to 0.28 (the head's is 0.6 asleep), so it says where the roof path
-    runs without being louder than the head.
+  - The cold rim is lit from ABOVE only (the lead's 4:30 note, put in at 5:09 PM): only the upper edges catch it, soft, fading down
+    its height, so it reads as moonlight, not a neon outline. The body's is fainter (0.28) than the head's (0.6 asleep).
+  - The Normal stills (no suffix) are the 5:09 PM retake with that rim (thornshoot-13.txt). The `-easy` stills are from 4:44 PM, with
+    the rim before it: the only difference is that rim.
   - The drawcheck's four spots on the toy met it asleep, not hunting. Awake it adds about 4 draws a frame: the cone, the tip's slice,
     the shadow's fill and stroke, and the eyes over the veil. Each is a baked picture or a single path.
 
