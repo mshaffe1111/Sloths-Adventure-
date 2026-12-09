@@ -1,7 +1,7 @@
 # ENG-34Z: 3-4's pieces on one line (Dot in the light, the help ladder past 1-1, the painted pieces), proven together
 
-**NEXT STEP:** the lead freezes 3-4's pieces for the level builder at t-eng-34 CODEHEAD (this report's commit; later commits, if any,
-are logs only). PENDING_NEXT
+**NEXT STEP:** the lead freezes 3-4's pieces for the level builder at t-eng-34 **c5d66fd1a** (the frozen code head; every later commit on the
+branch adds only reference/qa-reports/ENG-34Z/: this report, its logs and stills). The bar is met; the line below is each count.
 
 Branch t-eng-34, forward from 857e84cf6 (no force). Every commit [skip ci]. CHECKED = I ran it here (ENG-34Z); REPORTED = a lane's word.
 Logs: `logs/` beside this file; long runs in clean worktrees (base 857e84cf6, head c5d66fd1a = the code head).
@@ -33,8 +33,8 @@ along the path x 1979 > 2211 > 3074 and home; the door's call gone at the touch:
 | item | counts line (CHECKED, copied from the log; head c5d66fd1a unless named) | log |
 |---|---|---|
 | 1 tsc | `EXIT 0` (also after each merge: 642232645, 0ebaa2f92, and the grotto) | tsc.txt, tsc-m3.txt |
-| 1 the full unit suite (CLAUDE.md's list, 777 files) | SUITE_LINE | suite-final.txt |
-| 1 its expected count | EXPECTED_LINE | (below) |
+| 1 the full unit suite (CLAUDE.md's list, 777 files) | `# tests 5102 # suites 0 # pass 5099 # fail 0 # cancelled 0 # skipped 0 # todo 3` EXIT 0 (1:21-3:11 PM, 110 min). The 3 todo are the files' own TODO marks, the same two files on base 857e84cf6 (w4Runtime: the 4-3 boulder x2; w1Arc19: R-165.312) | suite-final.txt |
+| 1 its expected count | 5102 expected = 5102 counted. 5008 (HL1's suite, REPORTED) + 1 (742d0e1e3) + 71 (34A-E's ten new files: humBus 4, humTally 2, barRows 8, hum 11, humJoin 3, humMusic 10, humReplay 9, humSound 2, phrase 10, phraseCheck 12) + dotLight 5 + humArt 9 + ledgeSteady 1 + dotLightRung 5 + dotLightClock 2; stageSheets 8 = 8 | (below) |
 | 1 the known reds | tools/validate/validate.test.ts, alone: head `# tests 43 # pass 38 # fail 5` EXIT 1; base 857e84cf6 the same five names, `# tests 43 # pass 38 # fail 5`; on src/game/ciTests.known.json (INHERITED; not in CLAUDE.md's list) | validate-final.txt, validate-base.txt |
 | 2 the hum files, each alone | hum 11/11 with `KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat`; thread 18/18, phrase 10/10, humReplay 9/9, humJoin 3/3, phraseCheck 12/12, dotLight 5/5, dotLightRung 5/5, dotLightClock 2/2, humArt 9/9, ledgeSteady 1/1; every one `fail 0` EXIT 0 | perfile.txt, pf/ |
 | 2 the help files, each alone | helpLadder 12/12, helpLadder11 5/5, helpLadderCadence 6/6, helpLadderGuide 6/6, helpLadderPieces 3/3, helpLadderSweep 4/4, helpLineWait 3/3, helpRung 9/9, helpRungFlight 22/22, stuckHelper 3/3, dotGuide 24/24, dotGuideDown 29/29, dotGuidePlace 14/14, dotLines 11/11, lessons 15/15; every one `fail 0` EXIT 0 | perfile.txt |
@@ -97,6 +97,15 @@ Pokey's aside on the toy only (see below). (4) The stills are PNG at 2x (46 MB w
 - Where two lanes each define the same moment (here "the score has shown"), test the moment, not each piece: a frame-level join test
   found a one-frame split that every lane's own tests passed.
 - A probe's still of a queued line must wait for the line's own words on the card, not a fixed time: another card can be ahead of it.
+
+## Method used / Lessons applied / Method update
+- **Method used:** methods/gates.md (each gate, how to read a breach) and the brief's merge rules; there is no merge method file.
+- **Lessons applied:** D30 (every time from `date` in the same step; one slip, 1:13 PM typed for 1:11, corrected in the next message);
+  D1/D2/D12 (the real page, both orientations, 2x); D19 (the join tests run the real engine the screen runs, not the pieces alone);
+  "Lead; don't relay" (CHECKED vs REPORTED on every line: HL1's 5008 is the one REPORTED number used).
+- **Method update (proposed):** a `methods/merge.md`: merge by hash `--no-ff`; prove nothing lost with the sorted multiset of `-U0`
+  lines, keeping only counts and hashes (not 4 MB set files); a frame-level join test per shared moment, red on the base; the full
+  suite started first in a clean worktree with drawcheck chained after it ALONE (a script waiting on the suite's EXIT); stills in JPEG.
 
 ## Hours and cost
 PENDING_HOURS
