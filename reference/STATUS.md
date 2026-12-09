@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (6:04 PM): THREE (four at most): ENG-35Z, DIRECT-35, REL-0109. DIRECT-34 done 5:56 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (6:19 PM): TWO (four at most): DIRECT-35, REL-0109. DIRECT-34 done 5:56 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -196,7 +196,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   REPORT 390b3b7e read; guard set re-run at the shipping code (asked): 6:16 PM `# tests 91 # pass 91 # fail 0` EXIT 0 (CHECKED in
   logs/skill-guard-tests-3.txt; git diff c6b0867b0..bc9f07dc6 -- src tools empty, CHECKED). ACCEPTED 6:16 PM. 3-5's PIECES FROZEN at
   t-eng-35 bc9f07dc6 (code c6b0867b0); sent to DIRECT-35. Follow-ups in its report: the Normal race vs the child tier; Dot's 3rd-catch
-  help on open ground.
+  help on open ground. Archived 6:19 PM ($17.05; 5:06 to 6:17 PM, 1 h 11 of 45 min, under the 1 h 15 hard stop); last head 42c9e12d9
+  (report only).
 - REL-0109 CHECKPOINT 1 6:13 PM (its line): phase 1 merged on release-0.10.9 (4901eef12 help, 61ebb307a grow, bcddfe1ce 3-4), ZERO
   conflicts, tsc EXIT 0 each, registrycheck PASS; firsttimer.ts auto-merged = 0.10.8's one ENG-33V hunk. Lock running.
 - DIRECT-35 6:10 PM (its line): 12 s spacing as ruled = ~27,500 px, 6 heads. Options A (27,500), B (drop gallery B), C (12 s after
@@ -204,6 +205,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   teach it on an in-order save). After 426d681e8 (head 2ba4854a6) seed 1: kid N 151.0, kid E 132.4, adult N 150.1. RULED 6:10 PM: (C); merge
   c6b0867b0; the lines-trace bar on pagebot (fresh save): each Matt line within ~600 px of its spot, the curtain line may lag one card,
   none cut off. Final head wanted by 7:20 PM.
+- DIRECT-35 6:17 PM (its line): CORRECTION, (C) needs ~26,000 px, not 22,000 (its 27,500 for (A) never counted the rope lesson; the
+  12 s after the dark card and each Matt line is the whole cost). Head 8b358e6ea holds bc9f07dc6. Plan: warm hollow +2,300, hush walk
+  border->C1 +2,300, beat 4 ~12 s after C1, a lantern after beat 3 (SIX heads), ~2,300 px quiet floor between Pokey's and Dot's closing
+  lines, gallery B stays (Easy needs it); expects quick ~3:00 N / 2:45 E. RULED 6:19 PM: GO (C) at ~26,000 (STAGE-RULES length is a floor
+  of 2 min, 5+ fine): the hollow is the mid breather, the closing walk the easy walk out with the shrine in view, else no stretch over
+  ~1,500 px with nothing on it; never two heads on screen; bar unchanged; final head 7:20 PM, or the best green head then.
 - REL-0109 (the 0.10.9 candidate), session_01FhBbYKE5Ga9Yqo4dGpnbgp, created 6:04 PM, xhigh, release-0.10.9 from release-0.10.8 6cfa973e8
   (or main's #84 merge); brief briefs-1209/rel-0109.txt. PHASE 1 now: t-eng-help 318f8c806, t-eng-grow 39c9256e, t-direct-34 34833a217
   (firsttimer.ts will conflict: 0.10.8 +4/-1 vs t-eng-35 +231/-3; both intents kept, the bot files run). PHASE 2 on the lead's 3-5 hash;
