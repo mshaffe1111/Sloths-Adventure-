@@ -17,19 +17,21 @@
  *      the ledge already (the put-back IS the water's own). Behind the ledge a put-back onto it is a step forward, never a loop: only
  *      ahead is held. Found by ENG-34A-2's bots: a 4-bar phrase over two lianas looped the kid and adult into 16-24 rescues per 16 seeds.
  *
- *   0. ITS FIRST CATCH OVER GROUND (the lead, 10:04 PM 12-08): a phrase's first catch from below (a root, a hum climb) has floor under it
- *      for its whole count-in stretch (the root's near end to the first note; a climb's foot), so it is never caught only by a jump off a
+ *   0. ITS FIRST CATCH OVER GROUND (the lead, 10:04 and 10:11 PM 12-08): a phrase's first catch from below (a root, a hum climb) has floor
+ *      under at least COUNT_IN_FLOOR (3/4) of its count-in stretch (the root's near end to the first note; a climb's foot), ending a
+ *      standing reach short of the first note by 0b, so it is never caught only by a jump off a
  *      lip over water or a pit: a child presses a quarter of its lip jumps late, after walking off (castBots' FT_CHILD_EASY), and a late
  *      press over a phrase's water sets him back on its ledge again and again (ENG-34E's child, the old hum toy: 4 times running).
  *
- *   0b. A CREPT NOTE IS PLAYED HANGING (the lead, 10:09 PM 12-08): a thread over a root's phrase that a standing body on a floor beneath it
- *      can meet is refused (it would be played on foot first, off the root: the skilled bots' clean creeps fell from 160/160 to 60/160).
+ *   0b. A CREPT NOTE IS PLAYED HANGING (the lead, 10:09 PM 12-08): a thread over a root's phrase that a standing body on a floor reaching
+ *      within STAND_SHORT of its line can meet is refused (it would be played on foot first, off the root: the skilled bots' clean creeps fell from 160/160 to 60/160).
  *
  * A note the check cannot place (a thread he never meets, a phrase that changes roots, a root with no floor to catch it from) is a fault
  * too: a check that cannot judge never credits. Pure (no canvas, no engine, no stage ids).
  */
 import { PHYS } from './physics.ts';
 import { HANG_DROP, ROOT_SPEED } from './rope.ts';
+import { BODY_W } from './narrowBank.ts';
 import { HUM, noteBeats, type Thread } from './thread.ts';
 import { tempoBar, tempoBeat, type TempoSpec } from './tempo.ts';
 import type { ListeningLedge } from './phrase.ts';
@@ -45,6 +47,15 @@ import type { Platform, Rope, Vine } from './types.ts';
  *          note a beat too far (0.95 s on the toys) never does. The judge's own window (thread.ts HUM.window) is his thumb's, not the layout's.
  */
 export const REACH = { run: PHYS.maxRun, creep: ROOT_SPEED, catch: 0.4, slack: 1 / 30 } as const;
+
+/** how far short of a crept note a floor under its root must END (px): the furthest a standing sloth's middle gets past a floor's end is
+ *  under half his body box (narrowBank.ts BODY_W: 22; flown 14.9 px, phraseCheck.test), and one frame of his run (PHYS.maxRun / 30, 9.5)
+ *  more; his middle crossing a thread's line is what meets it (threadPiece.ts), so from a floor ending here he never meets it on foot */
+export const STAND_SHORT = BODY_W / 2 + PHYS.maxRun / 30;
+/** how much of a phrase's first root's count-in stretch (its near end to the first note) has floor under it, at least: three quarters. He
+ *  catches the root anywhere in the count-in and stops to hear the beat; with 3/4 over floor a sloth who has not caught it by then has
+ *  only the last quarter (here a standing reach and a step) over water, and a lip at the root's start (the old toy: 14%) is refused */
+export const COUNT_IN_FLOOR = 0.75;
 
 /** a stretch ahead of a ledge where a put-back to it is the level's intent (lay.ts: the ledge row's `putBack`) */
 export interface PutBack { x0: number; x1: number }
@@ -147,10 +158,13 @@ export function phraseFaults(st: PhraseStage, ledges: readonly CheckedLedge[], t
     // ── 0. its first catch from below is over ground for its whole count-in (the lead's ruling 10:04 PM 12-08): a root from its near end
     //  to the first note, a hum climb at its foot; never only a jump off a lip over water or a pit (a late press walks him off it) ──
     if (first && first.way.kind !== 'walk') {
-      const [a, b] = first.way.kind === 'root' ? (dir > 0 ? [first.way.rope.x0, first.x] : [first.x, first.way.rope.x1]) : [first.x, first.x];
+      // (a root: floor from its near end over at least COUNT_IN_FLOOR of the stretch to the first note; a climb: floor at its foot)
+      const near = first.way.kind === 'root' ? (dir > 0 ? first.way.rope.x0 : first.way.rope.x1) : first.x;
+      const need = near + COUNT_IN_FLOOR * (first.x - near);
+      const [a, b] = dir > 0 ? [near, need] : [need, near];
       if (!c.some(([p, q]) => p <= a + 0.5 && q >= b - 0.5)) {
         const what = first.way.kind === 'root' ? `the root at x ${r0(first.way.rope.x0)}-${r0(first.way.rope.x1)}` : `the climb at x ${r0(first.x)}`;
-        out.push(`${at}: its first catch, ${what}, has no floor under its whole count-in stretch (x ${r0(a)}-${r0(b)}): it can be caught only by a jump off a lip over water or a pit; run the floor on under it to the first note`);
+        out.push(`${at}: its first catch, ${what}, has no floor under ${first.way.kind === 'root' ? `three quarters of its count-in stretch (x ${r0(a)}-${r0(b)} of ${r0(Math.min(near, first.x))}-${r0(Math.max(near, first.x))})` : 'its foot'}: it can be caught only by a jump off a lip over water or a pit; run the floor on under it, to a standing reach short of the first note`);
       }
     }
     // ── 0b. a crept note is a note played HANGING (the lead, 10:09 PM 12-08): a thread over a root's phrase that a standing body on any
@@ -159,9 +173,10 @@ export function phraseFaults(st: PhraseStage, ledges: readonly CheckedLedge[], t
       if (n.way.kind !== 'root' || n.knot) continue;
       const th = n.thread;
       for (const q of st.platforms) {
-        if (!still(q) || rootCap(q, st.ropes) || th.x < q.x - 0.5 || th.x > q.x + q.width + 0.5) continue;
+        // (a floor whose end comes within a standing reach of its line: his middle, standing, gets there)
+        if (!still(q) || rootCap(q, st.ropes) || th.x < q.x - STAND_SHORT + 0.5 || th.x > q.x + q.width + STAND_SHORT - 0.5) continue;
         if (th.top <= q.y && th.bottom >= q.y - HUM.tall - HUM.under) {
-          out.push(`${at}: the note of the thread at x ${r0(th.x)}, beat ${n.beat}, is crept from its root but met on foot from the floor at y ${r0(q.y)} beneath it (its tail at y ${r0(th.bottom)}): a crept note is played hanging; end its tail over y ${r0(q.y - HUM.tall - HUM.under)}`);
+          out.push(`${at}: the note of the thread at x ${r0(th.x)}, beat ${n.beat}, is crept from its root but met on foot from the floor at y ${r0(q.y)} (x ${r0(q.x)}-${r0(q.x + q.width)}) within a standing reach (${STAND_SHORT.toFixed(1)} px) of it (its tail at y ${r0(th.bottom)}): a crept note is played hanging; end that floor a standing reach short of it, or its tail over y ${r0(q.y - HUM.tall - HUM.under)}`);
           break;
         }
       }

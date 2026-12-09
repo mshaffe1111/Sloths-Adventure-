@@ -17,6 +17,7 @@ import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { ROOT_SPEED } from './rope.ts';
 import { tempoBeat, type TempoSpec } from './tempo.ts';
+import { STAND_SHORT } from './phraseCheck.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -130,10 +131,11 @@ export const HUM_TOY = {
   lone: [600, 900, 1150],
   /** the creep: its ledge, the water, the root's ends, the count-in (beats from the ONE he sets off on to the first thread), how many
    *  threads, and its phrase's length in bars */
-  //  (the water: open from water[0] on both settings; each setting's floor runs on under the root to its own first note (Normal x 1979,
-  //   Easy 2030 = water[0]) and its water starts there, so the root is caught over ground in its whole count-in (phraseCheck.ts, the
-  //   lead's ruling 10:04 PM 12-08; it was 1700, the ledge's lip, a catch off a lip over water); humToyWater gives a setting's water)
-  ledge: [1470, 1700], water: [2030, 2500], root: [1656, 2544], countIn: 4, notes: 6, bars: 4,
+  //  (the water: open from water[0] on both settings; each setting's floor runs on under the root and ends a standing reach short of
+  //   its own first note (phraseCheck.ts STAND_SHORT: Normal x 1947.5, Easy 1998.5, rounded up here), where its water starts: the root is
+  //   caught over ground in most of its count-in, and no standing sloth meets the first creep thread (phraseCheck rules 0 and 0b; the
+  //   lead's rulings 10:04 and 10:11 PM 12-08; it was 1700, the ledge's lip, a catch off a lip over water); humToyWater gives a setting's)
+  ledge: [1470, 1700], water: [1999, 2500], root: [1656, 2544], countIn: 4, notes: 6, bars: 4,
   /** the climb: its ledge, the thread, the wall, its knots and their gap (px) */
   climbLedge: [2700, 3090], climb: 3074, wall: 3100, knots: 3, knotGap: 62, climbBars: 2,
   /** a root's height over the floor on each setting (3-2's: a held jump catches it on Normal, a tap on Easy) */
@@ -144,10 +146,13 @@ export const HUM_TOY = {
 export const humToyBeat = (setting: Setting): number => tempoBeat(HUM_TEMPO, setting === 'easy');
 export const humToyNotes = (setting: Setting): number[] => Array.from({ length: HUM_TOY.notes }, (_, i) => HUM_TOY.root[0] + (HUM_TOY.countIn + i) * ROOT_SPEED * humToyBeat(setting));
 
-/** the creep threads' tail (y): a hanging body meets it on both settings, a standing one on the floor under it never does */
-export const CREEP_TAIL = 598;
-/** the creep's water on a setting (x): from its first note (the floor runs under the root to there) to the far bank */
-export const humToyWater = (setting: Setting): [number, number] => [humToyNotes(setting)[0], HUM_TOY.water[1]];
+/** the creep's water on a setting (x): from a standing reach short of its first note (the floor runs under the root to there) to the far
+ *  bank, which starts at HUM_TOY.water[1] or a standing reach past the last note, the later (Easy 2529.5: its last thread hangs at 2498;
+ *  phraseCheck 0b, the lead's ruling (S), 10:13 PM 12-08); the root's far end stays over the far bank */
+export const humToyWater = (setting: Setting): [number, number] => {
+  const n = humToyNotes(setting);
+  return [n[0] - STAND_SHORT, Math.max(HUM_TOY.water[1], n[n.length - 1] + STAND_SHORT)];
+};
 
 export function humToyLayout(setting: Setting): DirectLayout {
   const low = TOY_Y.low, T = HUM_TOY, high = low - 290, water = humToyWater(setting);
@@ -167,15 +172,12 @@ export function humToyLayout(setting: Setting): DirectLayout {
       },
       {
         name: 'B the creep', x0: 1400, x1: 2600,
-        floors: [{ x0: T.water[1], x1: T.wall, y: low }],
+        floors: [{ x0: water[1], x1: T.wall, y: low }],
         roots: [{ x0: T.root[0], x1: T.root[1], floor: low, up: T.rootUp[setting], required: true }],
         softWater: [{ x0: water[0], x1: water[1], back: { x: T.ledge[1] - 60, floor: low } }],
         dark: [{ x0: 1400, x1: 2600, floor: low, glows: [{ x: 1560, y: low - 110, awake: true }, { x: 2460, y: low - 110, awake: true }], shine: [{ x: 2010, y: low + 30, r: 160 }] }],
         ledges: [{ id: 'creep', x0: T.ledge[0], x1: T.ledge[1], floor: low, bars: T.bars }],
-        // (each creep thread's tail at y 598 on both settings: inside a HANGING sloth's reach (his body meets it: Normal 577, Easy 597) and
-        //  over a STANDING one's (601), so a crept note is played hanging, never on foot (phraseCheck.ts 0b; the lead, 10:09 PM 12-08); its
-        //  top unchanged unless the thread would be under thread.ts's 40 px (Easy: 12 px higher))
-        threads: humToyNotes(setting).map((x, i) => ({ x, top: Math.min(rootY - 30, CREEP_TAIL - 40), bottom: CREEP_TAIL, look: 'dark' as const, note: { phrase: 'creep', beat: T.countIn + i } })),
+        threads: humToyNotes(setting).map((x, i) => ({ x, top: rootY - 30, bottom: rootY + 112, look: 'dark' as const, note: { phrase: 'creep', beat: T.countIn + i } })),
         flags: [{ x: T.ledge[0] + 60, floor: low }],
       },
       {

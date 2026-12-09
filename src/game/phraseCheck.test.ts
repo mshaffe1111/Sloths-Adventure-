@@ -18,7 +18,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BAR, BAR_TEMPO, barCfg, barToyLayout } from './direct/barHarness.ts';
 import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, humToyNotes, humToyWater, threadFixtureLevel } from './threadFixtureStage.ts';
-import { REACH, phraseFaults, phraseReach, putBackFaults, type PlannedNote } from './phraseCheck.ts';
+import { COUNT_IN_FLOOR, REACH, STAND_SHORT, phraseFaults, phraseReach, putBackFaults, type PlannedNote } from './phraseCheck.ts';
+import { BODY_W } from './narrowBank.ts';
 import { barLevel } from './direct/barHarness.ts';
 import { onHum, type HumEvent, type HumNote } from './thread.ts';
 import { ROOT_SPEED } from './rope.ts';
@@ -78,20 +79,24 @@ test("PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the wate
     B.softWater![0].x0 = HUM_TOY.ledge[1];
     const got = lay(humCfg, L, s);
     console.log(`# plant, the old creep (${s}): ${got}`);
-    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): its first catch, the root at x ${HUM_TOY.root[0]}-${HUM_TOY.root[1]}, has no floor under its whole count-in stretch \\(x ${HUM_TOY.root[0]}-${Math.round(humToyNotes(s)[0])}\\): it can be caught only by a jump off a lip over water or a pit`));
-    // (the toy as laid: its floor runs on to its first note, its water starts there; the shared HUM_TOY.water[0] is open water on both)
-    assert.equal(humToyLayout(s).beats[0].floors![0].x1, humToyNotes(s)[0]);
-    assert.ok(humToyWater(s)[0] <= HUM_TOY.water[0] + 0.5 && Math.abs(humToyWater('easy')[0] - HUM_TOY.water[0]) < 0.5, `${s}: the water starts at ${humToyWater(s)[0]}, HUM_TOY.water[0] is ${HUM_TOY.water[0]}`);
+    const n1 = humToyNotes(s)[0], need = HUM_TOY.root[0] + COUNT_IN_FLOOR * (n1 - HUM_TOY.root[0]);
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): its first catch, the root at x ${HUM_TOY.root[0]}-${HUM_TOY.root[1]}, has no floor under three quarters of its count-in stretch \\(x ${HUM_TOY.root[0]}-${Math.round(need)} of ${HUM_TOY.root[0]}-${Math.round(n1)}\\): it can be caught only by a jump off a lip over water or a pit`));
+    // (the toy as laid: its floor ends a standing reach short of its first note, its water starts there; HUM_TOY.water[0] is open water on both)
+    const end = humToyLayout(s).beats[0].floors![0].x1;
+    console.log(`# the toy (${s}): floor to x ${end.toFixed(1)} = the first note ${n1.toFixed(1)} - STAND_SHORT ${STAND_SHORT.toFixed(1)}; the count-in ${HUM_TOY.root[0]}-${n1.toFixed(1)} is ${Math.round((100 * (end - HUM_TOY.root[0])) / (n1 - HUM_TOY.root[0]))}% over floor`);
+    assert.ok(Math.abs(end - (n1 - STAND_SHORT)) < 1e-9);
+    assert.ok(humToyWater(s)[0] <= HUM_TOY.water[0] + 1e-9 && HUM_TOY.water[0] - humToyWater('easy')[0] < 1, `${s}: the water starts at ${humToyWater(s)[0]}, HUM_TOY.water[0] is ${HUM_TOY.water[0]}`);
   }
 });
 
-test('PLANT the creep as it stood at 6ebf82223 (its threads\' tails 112 px under the root, inside a standing body\'s reach): the first note, over the floor, is met on foot, refused by name (0b), each setting', () => {
+test('PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting', () => {
   for (const s of SETTINGS) {
     const L = clone(humToyLayout(s));
-    for (const t of L.beats[1].threads!) t.bottom += 122;
+    L.beats[0].floors![0].x1 = humToyNotes(s)[0];
+    L.beats[1].softWater![0].x0 = humToyNotes(s)[0];
     const got = lay(humCfg, L, s);
     console.log(`# plant, the creep's tails low (${s}): ${got}`);
-    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}, is crept from its root but met on foot from the floor at y ${TOY_Y.low} beneath it .*a crept note is played hanging`));
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): the note of the thread at x ${Math.round(humToyNotes(s)[0])}, beat ${HUM_TOY.countIn}, is crept from its root but met on foot from the floor at y ${TOY_Y.low} \\(x 0-${Math.round(humToyNotes(s)[0])}\\) within a standing reach .*a crept note is played hanging`));
     // (only the first is over the floor: the rest hang over the water)
     assert.equal((got.match(/met on foot/g) ?? []).length, 1);
   }
@@ -162,6 +167,27 @@ function plan(s: Setting): PlannedNote[] {
   return out;
 }
 
+test(`FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = ${BODY_W / 2} px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)`, () => {
+  for (const s of SETTINGS) {
+    setDifficulty(s);
+    for (const how of ['run', 'nudge'] as const) {
+      const sim = new RealPlay('1-1', 1);
+      sim.bare([{ id: 1, x: 0, y: 5000, width: 2000, height: 600, type: 'solid' } as Platform]);
+      sim.stand(how === 'run' ? 1500 : 1960, 5000);
+      const inp = rig(sim);
+      let most = -Infinity;
+      for (let f = 0; f < 200; f++) {
+        inp.triggerTouchMove(how === 'run' || f % 6 === 0 ? 'right' : 'none');
+        frame(sim);
+        if (sim.p.grounded) most = Math.max(most, sim.p.x - 2000);
+      }
+      console.log(`# flown stand (${s}, ${how}): his middle at most ${most.toFixed(2)} px past the floor's end standing; half his body ${BODY_W / 2}; STAND_SHORT ${STAND_SHORT.toFixed(1)}`);
+      assert.ok(most <= BODY_W / 2, `${s} ${how}: ${most} px past the end standing`);
+    }
+  }
+  setDifficulty('normal');
+});
+
 test('FLOWN: his full run for a phrase\'s reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting', () => {
   for (const s of SETTINGS) {
     setDifficulty(s);
@@ -187,7 +213,7 @@ test('FLOWN: from the creep ledge, a running jump catches the root and a held cr
       setDifficulty(s);
       const credited = plan(s).filter((n) => n.ledge === 'creep');
       // (the credited route: a run on the floor under the root to near the first note, a running jump to catch it there)
-      for (const jumpAt of [Math.round(humToyNotes(s)[0]) - 40, Math.round(humToyNotes(s)[0]) - 20]) {
+      for (const jumpAt of [Math.round(humToyWater(s)[0]) - 30, Math.round(humToyWater(s)[0]) - 10]) {
         const sim = new RealPlay(HUM_FIXTURE_ID, 1);
         const heard: HumEvent[] = [];
         onHum(sim.stage, (e) => heard.push(e));
