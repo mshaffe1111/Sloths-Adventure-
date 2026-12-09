@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -41,6 +41,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   live band is the music, the cave's ambience stays; 2-9 and threadless World 3 stages sound exactly as before (a test).
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
+  CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
+  most, any tap ends it; the brief's 'never hold the card' was wrong: the replay played under a 74% scrim); evenly paced, not one
+  blur per phrase; stages without hum phrases: the card exactly as now.
 - ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
   the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
