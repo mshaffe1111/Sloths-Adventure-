@@ -30,6 +30,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
   with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
   Easy try in 4 at any lip over water).
+  CHECKPOINT 1 11:23 PM ACCEPTED 11:24 PM (aa6309922; REPORTED): helpRung.ts counts put-backs per piece off 1-1 (root, liana, crumble,
+  moving, drift, gap by its jump); the 3rd says the taught line once a run; 1-1 untouched; flight test on real stages (3-6 liana over
+  water, 3-2 root, 1-2 gap) 1/19 on base, 18/18 on its head. Ruled: gaps keep 1-1's MOVE_LINES. No line yet for root creep, moving
+  and drift on pad and keys: listed for Matt's words. World 1's lianas have ground under them (never a put-back).
 - ENG-34Y, session_01FhBbYNGXwsKcAFvZ4nhJSt, started 11:16 PM, effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
   34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
   no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
