@@ -61,12 +61,23 @@ Every claim is CHECKED by me (DIRECT-34) on 6cac4fcd unless it says otherwise. L
   - Upright at 390x844, from every ledge's middle (and the creep ledges' lip): its phrase's first thread is on screen at x 214-346.
   - Sideways at 844x390: the same, 8/8.
 - **The lines trace** (ENG-34L's probe, copied in shoot34.mjs): all seven lines are said once, and each bubble is wholly on screen every frame, both shapes. Dot is on screen with her lines; the frames are in the log.
-- **Other tests my change reaches**, 20 files (`logs/test-touched.txt`): 297/298. The one red is below, for the lead.
+- **Other tests my change reaches**, 20 files (`logs/test-touched.txt`): 297/298. The one red is the known red owned by ENG-GROW (below).
 
 ## Stills (stills/, 2x, each upright and sideways)
 - Beats: 01-hum-bump, 01-hum-thread, 02-ledge-line, 03-creep-mid, 04-caps-line, 04-caps-dip, 04-caps-water, 06-drips-line, 06-drip-taught-0..2, 06-drip-lip-0..2, 07-breather, 08-chain, 08-chain-swing, 09-floor-swing, 10-top-line, 10-fall-a, 10-fall-b, 10-fall-land, 10-exit-hurry, 10-exit-them-card, 10-exit-them, 10-replay-a, 10-replay-b, 10-card.
 - Ledges (score lit, the framing proof): ledge-creep(-lip), ledge-answer(-lip), ledge-climb, ledge-swing, ledge-together, ledge-home.
-- **Every pool, upright** (the lead's no-pits ask): pool-creep, pool-caps, pool-answer, pool-still, 08-chain, pool-together. The water stands just under the root at floor level in each one.
+- **Every pool, upright, with its WATER SURFACE in frame** (the lead's 4:55 PM ask, answered on 6cac4fcd; his look was at b87e0333,
+  before the shine over the pools went in). Sheet: `stills/pools-water-surface-upright-sheet.png`, the lower half of each:
+  - pool-creep (hanging mid-root);
+  - pool-caps (on the first cap);
+  - pool-answer (hanging);
+  - pool-still (hanging);
+  - 08-chain (on the bank before the first liana);
+  - pool-together (hanging);
+  - ledge-answer-lip and ledge-creep-lip (on the lip).
+  In every one the water surface (waterY 2756, its speckled top edge) is IN FRAME, about 60-140 css px under his feet, with the floor's
+  edge beside it. **But it is dim**: a faint dotted line on dark blue. Lighting the water's surface is the engine's (sent to the lead, a
+  line and this sheet). The pools are not too deep for their ledges: each bank is the grotto floor, 56 px over the water.
 - **Sprint**: the HUD's progress bar runs left to right with his x in every still. On 'ascent' the engine gave 3-4 a climb's progress, checkpoints and exit clamp (engine.ts 2268, 2532, 3219-3235); now the flags are plain checkpoints by x. The card reads "Stage 3-4 · The Humming Glowworms", with the find "The Last Note".
 
 ## Found and fixed in my data on the way (each one found by a check)
@@ -91,7 +102,13 @@ Every claim is CHECKED by me (DIRECT-34) on 6cac4fcd unless it says otherwise. L
 - The time is 2:23 quick, not ~2:40: the lead's floor of 2:20 is met with 3 s to spare.
 
 ## For the lead (not mine)
-- **stageQuality.test.ts:100 is RED by 0.2 s** (reported 4:15 PM). World 3's typical median goes from 173.0 s (base) to 180.5 s with 3-4's new length. World 4's is 174.3 s, which is 6.2 s shorter; the line is 6 s.
+- **KNOWN RED, owned by ENG-GROW (t-eng-grow; the lead's ruling 4:21 PM): stageQuality.test.ts:100 "stages grow"**, missed by 0.2 s.
+  World 3's typical median goes from 173.0 s (base) to 180.5 s with 3-4's ruled length. World 4's is 174.3 s, 6.2 s shorter; the line is 6 s.
+  The lead's why: the old builder's own World 3 stages already run longer than its World 4. The GROWTH lines from `logs/test-touched.txt`:
+  - `GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 180.5; gen2 225.4 (8) -> 169.7 (1); old 164.8 (1) -> 181.1 (8)`
+  - `GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 180.5 -> 174.3 JUDGED; gen2 169.7 (1) -> NaN (0); old 181.1 (8) -> 174.3 (9); line: at most 6 s shorter`
+  - `GROWTH World 4 -> 5 (old 0g+9o -> old 2g+7o): whole 174.3 -> 187.5 JUDGED`
+  - Base (c5d66fd1a): `GROWTH World 3 -> 4 ... whole 173.0 -> 174.3 JUDGED`.
 - Water per pool at its own surface: engine follow-up, on your list.
 - The careful child, Easy, 'together': 47% set-backs, a run of 3. For the help ladder.
 - The old sinkhole builder (w3Sections.ts buildSinkhole and protoStage.ts's grotto path) can no longer be reached for 3-4. It is the engine line's to delete.
