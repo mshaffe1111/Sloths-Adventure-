@@ -122,7 +122,7 @@ export function drawW3Cap(ctx: CanvasRenderingContext2D, p: Pick<Platform, 'x' |
 
 /** a lit cap's numbers: how far a SUNK cap is drawn under its place (px: under the water line, its rim just showing), how far its shiver
  *  shakes it at its warning's end (px), and how long the dim takes to come in over the warning (a share of it) */
-export const LIT_CAP = { sink: 30, shake: 2.2 } as const;
+export const LIT_CAP = { sink: 18, shake: 2.2 } as const;
 
 /** what a lit cap shows (3-4's lit cap: barRows.ts 'caps', a beat pad that keeps the stage bar; padPiece.ts brickNow): LIT while it holds
  *  and its clock is quiet; DIMMING to dark through its warning ('the dim is the warning': lit caps hold, dim ones don't), shivering; SUNK
