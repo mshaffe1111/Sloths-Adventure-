@@ -70,7 +70,7 @@ once: the piece sees a contact one or two steps after it (threadPiece t0..t1), s
 | 1 every new test bites | 11 plants, each red (`# fail 1`) for its own reason | logs/plants.txt |
 | 2 named + importing test files | TO FILL | logs/tests-summary.txt, testlist.txt |
 | 2 tsc / generalitycheck | `EXIT 0` / `generality check: 91 engine files ... 26 literals, 26 known` `PASS` | logs/tsc.txt, logs/gen.txt |
-| 3 lock vs fc3980127 | TO FILL | logs/lock.txt |
+| 3 lock vs fc3980127 (base run, then head bf30aa5c2 = the final code), 16 layouts x both settings | `lock: wrote 3264 builds of 102 stages` base EXIT 0; `lock: 102/102 stages unchanged` head EXIT 0 (the 'gained verdicts' line is the lock's own note, not hashed) | logs/lock.txt |
 | 3 speed: no allocation a frame | an hour of steps (108,000), whole band, Normal and Easy, the engine's BarRun: `1 young-generation collections` each; empty loop 0 | logs/alloc.txt |
 | 4 proof you can hear | the scheduled-event log, both settings: clean, soft, fall (times, beats, notes, layers) | logs/humLog.txt |
 | lead (i) ambience on, piece and drum quiet, hum stage only | traced per bar above | logs/ambTrace.txt |
