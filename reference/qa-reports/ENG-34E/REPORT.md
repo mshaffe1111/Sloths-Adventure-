@@ -1,6 +1,6 @@
 # ENG-34E: the builder's phrase check + the plain bots (new player, careful player, both with the child's thumb) on 3-4's toys
 
-**NEXT STEP:** NEXT_STEP
+**NEXT STEP:** the lead's review of head d5d12f400 (code) + this report; then the merge into the 3-4 pieces line with 34C/34D (both their tests pass on a scratch merge). Nothing of the brief is open. The lead's follow-ups, not mine: the help ladder past 1-1 (Dot after 3 put-backs at one piece: the liana's 22 running, the creep's 4 running).
 
 Branch t-eng-34e from fc3980127. Every commit [skip ci]. Every claim CHECKED by me (ENG-34E) unless marked. Logs: `logs/` beside this file.
 Rulings by the lead on the way (9:43, 9:51, 9:55, 10:04, 10:09, 10:11, 10:13, 10:18, 10:20, 10:25, 10:27 PM ET, 12-08) are named where they apply.
@@ -58,13 +58,13 @@ All on the code head d5d12f400 unless named. Logs in `logs/`.
 | PLANT 0b standing (floor to the note), 0b on-time flight (dea7feea9's floor end) | `x 1979, beat 4: a crept note is met only hanging ...; a standing body on the floor at y 770 (x 0-1979) reaches it`; `... an on-time running lip jump from the floor ending at x 1948 under its root flies 69 px before he holds (32 px to the note)` (Easy 55 px), both settings | phraseCheck.txt |
 | putBack TOYS ONLY | `the registry (3-2, 3-3): no putBack`; PLANT `direct level x-planted (layout 1, normal): the listening ledge 'start' names a put-back stretch: putBack is for toys only` | phraseCheck.txt |
 | FLOWN (InputEngine, real engine): run reach, stand overhang, catch, creep, climb, carry | run 1564.8/3932.3 px vs reach 1624.5/4061.3 (Normal), 1813.8/4549.2 vs 1881/4702.5 (Easy); stand 14.73-14.89 px past an end (half body 22); catch 0.267/0.200 s (credited 0.4); creep notes flown 2.763-3.063 s then 0.950 x5 vs credited 3.682, 0.950 x5 (Easy 3.513-3.813, 1.100 vs 4.282, 1.100); climb 0, 0.950 x3 = credited; carry `the most 69.2 px` Normal, `55.3` Easy (= REACH.carry) | phraseCheck.txt |
-| barBots' seeds 1-16 still green | BAR_HEALTH | touched3.txt |
+| barBots' seeds 1-16 still green | `bar toy, 144 runs: exit 144, lives 0, leap 0, drips 0, sunk 0; counted: late 1, catch 54, short 10`; plants `dripWait off ... drips 12`, `in-step ... with inStep sunk 0 (late 8); planted off sunk 127` (34A's own numbers) | touched3.txt |
 | THE BOTS, 16 seeds x 2 toys x 2 settings, no rescue | new player: `exit 16, rescues 0, lives 0, still spans 0` on all four (bar splashes 128 / 115); careful: the same (bar 20 / 0); new child: the same (bar 255 / 174, hum 4 / 10); careful child: the same (bar 59 / 31, hum 4 / 10) | hum-thread-phrase-phraseCheck-plainBots.txt |
 | Per phrase (fail if > half) | new child 'creep' Normal `set back 4 of 20 attempts (20.0%), the longest run 1`, Easy `10 of 26 (38.5%), longest 2`; careful child Normal 20.0% (1), Easy 38.5% (4); runs of 3+ listed: `careful child player, hum easy seed 3: 4 running onto 'creep'`; adults: none onto a phrase's ledge; bar 'start': named only | same |
 | THE GUARD (8 s) and its plant | no span in any run; PLANT `bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)`, hum `x 333 ... 236.7 s`, both settings | same |
 | hum, thread, phrase, phraseCheck, plainBots whole | `# tests 56 # pass 56 # fail 0`; KEEP THE BEAT `160/160 ... worst creep note 73.1 ms` | same |
 | 34C humSound / 34D humReplay on scratch merges | `# tests 2 # pass 2 # fail 0` / `# tests 9 # pass 9 # fail 0` (34D's own head alone: 9/9) | scratch-34c-humSound.txt, scratch-34d-humReplay.txt |
-| Every test importing lay.ts / firsttimer.ts / barBots.ts that touches a direct level (25 files) | TOUCHED_FINAL (on daa857665: `# tests 365 # pass 365 # fail 0`) | touched3.txt, touched-daa857665.txt |
+| Every test importing lay.ts / firsttimer.ts / barBots.ts that touches a direct level (25 files) | `# tests 319 # pass 319 # fail 0` EXIT 0 (barRows, barBots, padRide, directLevel32/33, eyes, frogLine, gait x7, w3Teach32, darkBots, lureBots, rootBots, castBots, firsttimer, gaitBare, gaitBots, gaitLearn, travelBots, ciTests; the five hum files are the 56 above) (on daa857665: `# tests 365 # pass 365 # fail 0`) | touched3.txt, touched-daa857665.txt |
 | tsc | `npx tsc --noEmit -p .` clean | |
 | generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS | |
 | The lock vs fc3980127 | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head d5d12f400 `lock: 102/102 stages unchanged` EXIT 0 (also on 186332b40) | lock-base.txt, lock-head.txt |
@@ -96,4 +96,4 @@ faint: ENG-34B's code-drawn stand-in until the painted thread.
   moved it and none ended it (four geometries). Fix the measure (the put-back share), not the floor.
 
 ## Hours and cost
-Started 9:35 PM ET (session created 02:34 UTC), report REPORT_TIME. get_session gives no dollar figure; not known to me (Opus 5.5 high).
+Started 9:35 PM ET (session created 02:34 UTC), report 11:02 PM ET: about 1.5 hours (started 9:35 PM). The six toys of the creep (above) took about 40 minutes of it. get_session gives no dollar figure; not known to me (Opus 5.5 high).
