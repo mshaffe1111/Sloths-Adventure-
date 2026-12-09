@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:34 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -36,11 +36,16 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
+  CHECKPOINT 1 9:43 PM ACCEPTED 9:44 PM (RED 5ab5fdc92: humMusic.test, the module not there). Ruled: pitch = the lullaby's notes in
+  phrase and beat order, no new data; an early TRUE note rings on its beat; on a hum stage the recorded piece and the drum rest, the
+  live band is the music, the cave's ambience stays; 2-9 and threadless World 3 stages sound exactly as before (a test).
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
 - ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
   the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
+  9:42 PM finding: the bar toy's pool lies inside the start phrase's reach on purpose (34A's splash tests). Ruled 9:43 PM (A): the
+  ledge row names its put-back stretches (a general field, itself checked); one field on barHarness 'start', no geometry moved.
 - ENDED: ENG-34M ACCEPTED 9:34 PM, archived ($4.84, 1.3 h). t-eng-34 9c361266a, code head fc3980127 = main 0.10.7 + 34B 8d8937cea +
   34A b4a3ae168 (one conflict, rolled.units.json, all three lines kept: CHECKED). CHECKED by the lead in its logs: lock 102/102
   unchanged; 192 files 1647 pass / 2 fail, the 2 the mixer reds on ciTests.known.json (red on main, not run by CI); drawcheck 48/48
