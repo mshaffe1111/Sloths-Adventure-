@@ -17,7 +17,7 @@
  * wants it faster makes it taller or its steps quicker. Nothing here rolls or keeps time: every pose is read from the gait's own
  * state. No stage id, world number, seed or x.
  */
-import { FOOT_HALF, HERO_DRAWN, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
+import { FOOT_HALF, HERO_DRAWN, HOLD_U, beatOfGait, bodyBefore, gaitX, headOf, lying, markOf, strideNow, tallOf, type GaitDef } from './gait.ts';
 import type { GaitRun } from './pieces/gaitPiece.ts';
 import type { PieceLayer } from './stagePiece.types.ts';
 import { giantPic, type GiantPic } from './giantArt.ts';
@@ -154,10 +154,12 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   const d = def.dir, lead = gaitX(def, s);
   // (standing for him, gait.ts KEEP_IN, all four feet are down: `t` counts the s it has stood. A still step too, gait.ts
   //  GaitState.still: a foot that would come down on its own print by him does not lift)
-  const walks = (s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept && !s.still;
-  const u = walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
+  // (a foot it stopped with raised for him, gait.ts GaitState.up: held high through its stop, a stride on its way)
+  const up = !!s.up && (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp');
+  const walks = ((s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept && !s.still) || up;
+  const u = up ? HOLD_U : walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
-  const stride = strideNow(def, set, s);
+  const stride = up ? def.stride : strideNow(def, set, s);
   const air = walks ? s.foot % FEET.length : -1;
   const ease = 0.5 - 0.5 * Math.cos(Math.PI * u);
   for (let i = 0; i < FEET.length; i++) {

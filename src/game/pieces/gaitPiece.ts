@@ -296,7 +296,9 @@ export class GaitPiece implements StagePiece {
       // (ONE WHO OBEYS IS NEVER TROD, gait.ts GaitLink.lands: the print the foot in the air comes down on a whole stride on, and the
       //  tread's own reach (the footfall below))
       const lands = gaitX(r.def, r.s) + r.def.dir * r.def.stride + footOffset(r.def, r.s.foot % FEET.length, r.hind);
-      r.link.lands = Math.abs(host.player.x - lands) <= FOOT_HALF * r.tall + HERO_CORE && Math.abs(host.player.y - r.def.y) <= 40;
+      //  (in its reach now, or walking toward it fast enough to be in its reach before the foot in the air is down)
+      const tread = FOOT_HALF * r.tall + HERO_CORE, gapX = Math.abs(host.player.x - lands), toward = Math.sign(lands - host.player.x) * host.player.vx;
+      r.link.lands = Math.abs(host.player.y - r.def.y) <= 40 && (gapX <= tread || (toward > 5 && (gapX - tread) / toward < r.set.stepS - r.s.t + dt));
       stepGait(r.def, r.set, r.s, h, dt, r.prints, this.out, r.link);
       for (const ev of this.out) {
         switch (ev.kind) {

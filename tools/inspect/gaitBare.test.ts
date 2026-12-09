@@ -197,21 +197,28 @@ test('3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a th
   assert.deepEqual(bad, [], `${bad.length} failures`);
 });
 
-test('3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch\'s entry 3 times, Easy upright seed 1)', () => {
+test('3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through, he having set off after it lifted (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch\'s entry 3 times, Easy upright seed 1)', () => {
   const bad: string[] = [];
   let n = 0, all = 0;
   for (const tier of TIERS) for (const who of BOTH(tier)) for (const portrait of [true, false]) for (let seed = 1; seed <= 4; seed++) {
-    let piece: GaitPiece | undefined, was: number[] = [], obedient = 0;
+    // (the lead's bar: he stood still through its last stop (GaitState.obeyed) and SET OFF after the foot lifted: he moved since the
+    //  foot that came down left its print, or it was raised over him through the stop. One who stands on its print longer than a whole
+    //  step while it walks has had its patience (GaitState.paused) and is not waited for longer (ENG-33U))
+    let piece: GaitPiece | undefined, obedient = 0;
+    const was: number[] = [], lift: string[] = [], setOff: boolean[] = [];
     firstTimer('3-3', seed, { ...who, gaitBare: true }, { cap: 900, portrait, onFrame(s: RealPlay) {
       piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
       piece!.runs.forEach((q, i) => {
-        if (q.trod > (was[i] ?? 0) && towardHim(q.def, q.s) && q.s.obeyed !== false) obedient++;
+        if (q.trod > (was[i] ?? 0) && towardHim(q.def, q.s) && q.s.obeyed !== false && setOff[i] && (q.s.paused ?? 0) < q.set.stepS - 1e-6) obedient++;
         was[i] = q.trod;
+        const key = `${q.s.feet}`;
+        if (key !== lift[i]) { lift[i] = key; setOff[i] = false; }
+        if (Math.abs(s.p.vx) > 20) setOff[i] = true;
       });
     } });
     n++;
     all += piece!.runs.reduce((a, q) => a + q.trod, 0);
-    if (obedient) bad.push(`${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'} seed ${seed}: ${obedient} feet on him walking toward him after a stop he stood through`);
+    if (obedient) bad.push(`${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'} seed ${seed}: ${obedient} feet on him walking toward him after a stop he stood through, set off after it lifted`);
   }
   console.log(`3-3, bare, seeds 1-4: ${n} runs; feet on him in all ${all}; on one who obeyed, from a giant walking toward him: ${bad.length ? bad.join('; ') : 0}`);
   assert.deepEqual(bad, [], `${bad.length} of ${n}`);

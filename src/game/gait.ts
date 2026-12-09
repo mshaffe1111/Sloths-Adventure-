@@ -283,6 +283,11 @@ export interface GaitState {
    *  follows a stop he moved in treads as it always did */
   obeyed?: boolean;
   stopMiss?: number;
+  /** ONE WHO OBEYS IS NEVER TROD: it stopped with the walk's last foot raised over him (held at HOLD_U of its step); it finishes that
+   *  step when it walks again */
+  up?: boolean;
+  /** ONE WHO OBEYS IS NEVER TROD: s this step's foot has been held up for him standing (a pause under it): a step's time at most */
+  paused?: number;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -474,6 +479,9 @@ export function usedPrints(def: Pick<GaitDef, 'x' | 'dir' | 'stride' | 'far'>, b
   return out;
 }
 
+/** ONE WHO OBEYS IS NEVER TROD: how far through its step a foot held up for him stands (gaitDraw.ts gaitLook: sin(pi * 0.6) = 0.95 of its
+ *  lift's height, 65% of the way to its print); a foot already further on when he comes is held where it is */
+export const HOLD_U = 0.6;
 /** on its script's walk, walking TOWARD him (its way against the way he travels its stretch): never a closing, never walking in */
 export const towardHim = (def: GaitDef, s: GaitState): boolean => !def.closing && def.dir !== travelOf(def) && !walkingIn(s);
 
@@ -654,6 +662,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         //  behind its hind foot at the half-step, as still as Dot's rule asks, saw it stop dead and stood, and both waited for good, 6
         //  of 32 runs of 3-3 on Normal (ENG-33U))
         s.whole = false;
+        s.paused = 0;
         s.still = !walkingIn(s) && strideNow(def, set, s) === 0 && !!link?.nearing;
 
       }
@@ -663,14 +672,33 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         s.whole = true;
         s.t = Math.min(s.t, set.stepS - set.shadow);
       }
+      // (ONE WHO OBEYS IS NEVER TROD: walking TOWARD him, the foot in the air is due down a stride on, within its reach of him, and he is
+      //  walking on through as it walks, having heard Dot's rule (no miss in its last stop), or will be before it is down: it HOLDS, up
+      //  (HOLD_U of its step, high in its lift), until he is clear of its print, and comes down then. Never for one who stands there: a foot never waits for him without
+      //  end (ENG-33U). It came down on the bare new player who set off as its stop ended, 3 times running on 3-3's under stretch, ENG-33V)
+      //  A pause under it (a child's, half a second) is waited out too, for no more than a step's time in all (`paused`): never longer
+      //  He stands under the walk's LAST foot (he froze for the stop its head announces): it STOPS NOW WITH THAT FOOT RAISED (`up`), held
+      //  high, and the foot finishes its step when it walks again: down on its print then, or held again while he walks on through. A bare
+      //  new child shuffled into the edge of a landing as the announce came, froze there, and the foot came down on him (ENG-33V)
+      const hb = beatOfGait(set, s);
+      if (towardHim(def, s) && s.obeyed !== false && !!link?.lands && !s.still && !s.whole && strideNow(def, set, s) > 0 && s.t > HOLD_U * set.stepS) {
+        if (!h.moving && hb && hb.stop > 0 && s.step + 1 >= hb.steps) {
+          s.up = true;
+          s.step = 0;
+          beginStop(set, s, hb.stop, 0);
+          s.stopMiss = s.misses;
+          out.push({ kind: 'stop', stop: hb.kind ?? 'listen' });
+          break;
+        }
+        if (h.moving || (s.paused ?? 0) < set.stepS) {
+          if (!h.moving) s.paused = (s.paused ?? 0) + dt;
+          s.t = Math.min(s.t, Math.max(HOLD_U * set.stepS, s.t - dt));
+        }
+      }
       while (s.phase === 'walk' && s.t >= set.stepS - EPS) {
         // (OUT OF THE DARK, walking in: a footfall every step and no stop, until it stands where its stretch starts)
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
-        // (ONE WHO OBEYS IS NEVER TROD: walking TOWARD him, the foot in the air is due down a stride on, within its reach of him, and he is
-        //  walking on through as it walks, having heard Dot's rule (no miss in its last stop): it HOLDS, up, until he is clear of its
-        //  print, and comes down then. Never for one who stands there: a foot never waits for him without end (ENG-33U). It came down on
-        //  the bare new player who set off as its stop ended, 3 times running on 3-3's under stretch (ENG-33V))
-        if (towardHim(def, s) && s.obeyed !== false && !!link?.lands && h.moving && !s.still && strideNow(def, set, s) > 0) { s.t = set.stepS - 2 * EPS; break; }
+
         const b = beatOfGait(set, s)!;
         s.t -= set.stepS;
         s.unkept = false;
@@ -996,6 +1024,8 @@ function nextBeat(def: GaitDef, set: GaitSet, s: GaitState, t: number): void {
   s.phase = 'walk';
   s.t = t;
   s.lifts = true;
+  // (a foot it stopped with raised for him finishes its step first: no new lift, its clock from where it was held)
+  if (s.up) { s.up = false; s.lifts = false; s.t = HOLD_U * set.stepS + t; }
 }
 
 /**
@@ -1047,7 +1077,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0, obeyed: undefined, stopMiss: undefined }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0, obeyed: undefined, stopMiss: undefined, up: false, paused: 0 }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
