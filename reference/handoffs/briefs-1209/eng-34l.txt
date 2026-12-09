@@ -1,0 +1,58 @@
+ENG-34L: DOT IN THE LIGHT (3-4's piece F: Dot waits in the light Pokey makes; her wings count in; she flies the lit cave at the
+exit). Role engine, effort high. Base: t-eng-34 857e84cf6 (full hash: 857e84cf6359eddbde6bbd0b5387111b02be872f) (ENG-34Y's accepted merge box: main 0.10.7 + 34A the beat + 34B the hum
+thread + 34C notes and band + 34D exit replay and tally + 34E phrase check). Branch t-eng-34l from that hash (check it is free first),
+commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you
+write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step. Clock: start now. CHECKPOINT 1 (the plan below answered, with
+file:line, RED tests on the base, and one still per orientation of where Dot sits on the hum toy today) 45 minutes from your start;
+push 2 h 15 min from your start; hard stop 3 h. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK). The design rows, from origin/t-board-34 reference/design/v2/3-4.md: section 5
+rows 15-17 and section 6 only. On your base: phrase.ts, tempo.ts (tempoBar, tempoBeat), hum*.ts and thread*.ts (what is lit and when),
+humReplay.ts (the exit replay), dotGuidePerch.ts and dotGuideView.ts (where Dot sits and where her card goes), sanctuaryDoor.ts and
+labelSafe.ts. The two reports this stands on: ENG-34D and ENG-34Y (reference/qa-reports/ on t-eng-34).
+
+WHY: Matt's pick for 3-4 (12-04) keeps P2's Dot: "Dot won't fly into the dark: she waits in each lit ring, and every thread Pokey
+sings stays lit, so he builds her a road; at the end she flies the whole lit chamber" (row 16), and P3's "Dot's wings flash the
+count-in" (row 17). It is the level's heart with no words, and the beat SEEN for a muted phone. None of it exists.
+
+THE JOB (on a hum stage only: a stage with listening ledges and hum threads; every other stage byte-for-byte as before):
+1. DOT DOESN'T DO DARK. Between lines, Dot's place is the nearest LIT thing at or behind Pokey: the lit ring of the listening ledge he
+   last stood on, or a thread he has played (lit, gold or pale). As he plays a thread she moves up to it; she never goes ahead into
+   a dark thread or past the light's edge. A phrase put back to its ledge makes that phrase's threads dark again (34B's re-arm): she
+   goes back to the ledge's ring with him. Threads of phrases he finished stay lit for the run: the road. Say at checkpoint 1 how
+   far behind him she can end up in the worst case on the hum toy (px, both settings) and whether she is ever out of view.
+2. HER LINES STILL COME, IN VIEW. A line (a lesson, the stuck helper, the help rung if it is merged by then) is said from a lit perch;
+   if no lit perch is in view, she says it at the light's edge nearest him, in view, both orientations. She never flies into the dark
+   to say it. No line is lost or cut (sayspage). No new words in this job.
+3. THE COUNT-IN (row 17). While he stands on a listening ledge after its score has shown, and while a phrase counts in (he stepped
+   off, its ONE not yet come), Dot's wings flash on every beat of the stage bar, a bigger flash on ONE, on THE ONE CLOCK (tempoBeat,
+   index times, never summed steps; never a clock of her own). Seen at Pokey's size on a phone upright and sideways; it is a glow on
+   her wings (a small code-drawn touch is fine; no new painted art in this job). Quiet / Skip tips do not stop it (it is the beat, not
+   a tip). Sound off: it is the count-in a muted player has.
+4. SHE FLIES THE LIT CAVE (row 16's end). When the exit replay starts (34D), she leaves his shoulder and flies with the replay's light
+   along the path it runs, and is back at his shoulder by the time the card comes (the replay is 6 s at most; the card's wait does
+   not grow). The camera stays on Pokey (34D's ruling (a), unchanged): upright she is seen leaving and coming back. A run with no
+   played thread: no flight. She is never in front of the card or the tally.
+5. THE DOOR'S LABEL (ENG-34Y's finding). The open door's "Touch the door!" stays over Pokey through the whole replay though he is in
+   the door. Once he has touched the door it goes, on every stage (on stages with no replay the card comes at once, so nothing else
+   changes). Say what the lock and drawcheck show for it.
+
+THE BAR (each with its counts line and log path; RED on the base where new):
+1. Tests: her place on the toy stays on lit things through a whole played phrase, a put-back, and a finished phrase (both settings);
+   the count-in's flash times equal the stage beats by index for 16 bars (Normal and Easy's stretch), bigger on ONE; the flight starts
+   with the replay and ends at his shoulder before the card; no flight with no played thread; the label goes at the door touch.
+2. Every test file that imports what you change, whole; the hum/thread/phrase/humReplay/humJoin/phraseCheck/plainBots files whole
+   with KEEP THE BEAT 160/160; dotGuide*/dotLines/lessons whole; tsc; generalitycheck; sayspage on the hum toy and on 3-3 and 3-1,
+   both settings: every line still comes, in view.
+3. The lock against the base: 102/102 unchanged, unless the label change moves a hash: then name each stage and why (a label is
+   drawn, not laid; expect none).
+4. drawcheck alone; clipcheck.
+5. LOOK AT IT: on the real page (the hum toy played to the door), upright 400x880 and sideways 880x400, at 2x: Dot in a ledge's ring
+   while he listens; a flash on ONE; Dot one thread behind him mid-phrase; Dot mid-flight in the replay; the card after it with Dot
+   back and no label. Say plainly what looks rough.
+Not in this job: new lines (Matt's words, at level time), painted art and its wiring (another lane puts the painted thread, drip and
+backdrop in: do not change threadArt.ts or the drip's drawing), stage data, the help ladder, any change to a thread's, a note's or the
+band's timing.
+REPORT: reference/qa-reports/ENG-34L/REPORT.md on t-eng-34l, one page, the exact next step at the top, every counts line, stills,
+hours, cost.
