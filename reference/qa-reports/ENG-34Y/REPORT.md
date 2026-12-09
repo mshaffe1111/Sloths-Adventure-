@@ -1,0 +1,94 @@
+# ENG-34Y: 3-4's pieces C, D and E on one line (the merge: notes you hear, the exit replay and tally, the phrase check and plain bots)
+
+**NEXT STEP:** the lead reviews head __HEAD__ on t-eng-34 (this report's commit) and, if accepted, freezes 3-4's pieces (A to E) for the
+level builder. Nothing in this brief is open. Two findings for the lead below ("Found, not mine"); neither is in this job.
+
+Branch t-eng-34, forward from 9c361266a (no force). Every commit [skip ci]. CHECKED = I ran it here (ENG-34Y); REPORTED = a lane's word.
+Logs: `logs/` beside this file. Clean worktrees for every long run: base fc3980127, head b363a8e65 (the code head; later commits are
+this report and its logs only).
+
+## The three merges (by hash, `--no-ff`, one merge commit each), CHECKED
+| merge commit | lane | conflicts | how ruled |
+|---|---|---|---|
+| 6a4342f95 | t-eng-34c 8248a0b87 (note voices, the band) | none | n/a |
+| 9b97643ee | t-eng-34d c6a25015a (the exit replay, the card's tally, the save) | none: engine.ts auto-merged | CHECKED nothing was lost: the merged engine.ts's changed lines from fc3980127 (a sorted set) = the union of 34C's 46 and 34D's 43, exactly (diff of the two sets empty) |
+| 5729a7b96 | t-eng-34e 1976982d1 (phraseCheck, plainBots, the toy's far bank) | none | 34E shares no file with 34C or 34D |
+All three lanes' merge base is fc3980127 (git merge-base). engine.ts is the only file two lanes touched; thread.ts and threadPiece.ts
+were touched by 34D alone. No design choice came up.
+
+## The join (item 2): a replayed note is RUNG, never heard. CHECKED
+- **The merged code did not route it.** `engine.ts startHum` sent every onHum event to `HumMusic.hear`, replay notes included.
+  Measured unrouted (`logs/join-plant-easy.txt`): Normal sounded the same, because hear rings each note at its time. **Easy voiced only
+  5 of his 10 replayed notes** (hear treats weak-beat notes as the band's and drops them), **and Easy's band answered with 5 notes of
+  its own**, a whole beat apart, over a replay spaced at half a beat.
+- **The fix, one line** (`src/game/engine.ts` startHum, 4984): `e.kind === 'note' && e.replay ? m.ring(e, e.t) : m.hear(e, this.gameTime)`.
+  `ring` only sounds a note, so a replayed note never brings a band layer in or drops one, and Easy's band never answers it. The tally
+  counts it once, because it is the thread piece's own `played` record, which only `play()` writes.
+- **The test** `src/game/humJoin.test.ts` (new, 3 tests, real engine, hum toy, both settings): `# tests 3 # pass 3 # fail 0` (`logs/join.txt`).
+  Red without the routing: `# tests 3 # pass 1 # fail 2` ("hear was handed a replayed note"; `logs/join-red.txt`). It covers:
+  - the bots to the door: adult and kid clean, and adult rushed half a beat for a soft creep. In every run the replay's ring calls =
+    his judged notes' last takes, in the same order with the same marks (TTTTTTTTTT / ssssssssss), at the replay plan's times to 1e-9.
+    Hear gets 0 replayed notes. All 10 reach the sound in his voice, and the band answers 0. The band is the same at the door and after
+    (layers 2/2 clean, 0/0 soft). `played` does not grow. The tally = `humTally(judged)`;
+  - a stage with no hum thread: the bar toy (a tempo, no threads) and the thread toy (threads, none with a note): no hum music,
+    0 ring calls, 0 hear calls, no replay, no tally.
+- **One rule made exact in the test, not the code:** on Easy, reaching the door within a bar of finishing the creep, the layer the creep
+  earned is still waiting for its ONE (target 1, enterAt 16.5). It comes in DURING the replay, on its own clock, which is 34C's design.
+  The test's rule is: what the band has earned never changes during the replay; a pending layer lands only on its ONE; with nothing
+  pending, the layer count is the same before and after. Both cases are run. (My first version forbade a pending layer from landing.
+  It failed for that reason, and I fixed the check, not the code.)
+
+## Item 3: the bar-late set-off. CHECKED: the replay and the tally count it right; nothing to fix
+The case, reproduced on the engine (phrase.ts `step`: taking hold of the root steps him off the ledge, and the phrase starts on the
+NEXT ONE): he catches the root a moment after a ONE and creeps at once. Normal: set off on the ONE at 2.850 s, the phrase's ONE 5.700 s.
+Easy: 3.300 s and 6.600 s. The creep is judged TTTTTT (bar-relative; off -17 ms Normal, 0 ms Easy) and told clean. The replay rings its
+6 notes in order, true as true, at the plan's times. The tally reads creep 6/6, and climb 0/4 for a phrase never played (in the total,
+never as true). The replay and the tally read the played record, never the phrase's start, so a late ONE cannot move them.
+(humJoin.test test 2, `logs/join.txt` "BAR-LATE" lines.)
+
+## THE BAR
+| item | counts line (CHECKED, copied from the log) | log |
+|---|---|---|
+| 1 tsc | `EXIT 0` (head b363a8e65) | logs/tsc.txt |
+| 1 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/gen.txt |
+| 2 whole test files: __NFILES__ files, the union of the three lanes' own lists, every direct importer of every source file a lane changed, the bar's named files, humJoin | __TESTS__ | logs/tests-summary.txt, tests.txt.gz, testlist.txt |
+| 2 hum.test KEEP THE BEAT | __KTB__ | same |
+| 2 per file (the lanes' named files, from the one run) | __PERFILE__ | logs/perfile.txt |
+| 3 0.10.7's checks: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33, giantBoss | __GAIT__ | logs/perfile.txt |
+| 4 the lock vs fc3980127, 16 layouts x both settings, two runs | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head __LOCK__ | logs/lock.txt |
+| 5 drawcheck, alone | __DRAW__ | logs/drawcheck.txt |
+| 5 clipcheck | __CLIP__ | logs/clipcheck.txt |
+| 5 timecheck (9c361266a..the report commit) | __TIME__ | logs/time.txt |
+| 6 look at it: the real page, hum toy played to the door, upright 400x880 and sideways 880x400, 2x | 6 stills, `no page errors` EXIT 0 | pics/, logs/joinshoot.txt |
+| 6 the ring-call trace beside the judged notes (same play) | `judged notes 10, live ring calls (inside hear) 10, replay ring calls (the routing) 10, replayed notes handed to hear 0, band layers now 1`; `the replay's ring calls = the plan (his judged notes' last takes), same order, marks and times: YES`, both orientations | logs/joinshoot.txt |
+
+## Stills (pics/; `probes/joinshoot.mjs` = 34D's replayshoot.mjs + the ring trace; the play is 34D's)
+The creep set off half a beat late (6 SOFT), the climb taken on ONE (4 TRUE), then to the door.
+`1-replay-door-*`: mid-replay (8 of 10 played). Sideways shows the climb thread gold with its beads at the left edge. Upright has no
+thread in view, because the camera stays on Pokey (ruling (a)). `2-replay-creep-*`: the same moment with the view put over the creep:
+six pale threads, each with its soft ring. `3-card-*`: the tally row `0/6` pale, `4/4` gold, under the chips; readable both ways,
+nothing cut, no wrap.
+**Polish check, named plainly:** the stills match 34D's own, frame for frame (`1-replay-door-sideways` CHECKED against
+ENG-34D/pics). Two rough spots, neither made by the merge: (1) the open door's "Touch the door!" label stays up over him for the whole
+replay (up to 6 s), when he is already in the door; (2) the creep's threads read faint, because they are still ENG-34B's code-drawn
+stand-in until the painted thread.
+
+## The ring trace (logs/joinshoot.txt, upright; sideways identical)
+```
+__TRACE__
+```
+
+## Found, not mine
+- The open door's "Touch the door!" (sanctuaryDoor.ts) floats over Pokey through the whole replay, though he is in the door. The same
+  in 34D's stills. A line on screen, so not mine to change here; for the lead (with "Dot flies the lit cave" or the art job).
+- Easy, door within a bar of a clean phrase: that phrase's band layer enters on its ONE during the replay (34C's clock, by design). If
+  the lead wants the band held while the replay plays, that is a ruling, not a merge fix.
+
+## Learned
+- After a merge, check that the lanes' contract is actually wired, not just that the text merged: here every line merged cleanly, and
+  the one place the two lanes meet (onHum) was still unrouted. Measure the harm on BOTH settings: Normal hid it completely.
+- A check on "nothing changes during X" must name what may still change on its own clock (a pending layer's ONE), or it fails for
+  the wrong reason.
+
+## Hours and cost
+__HOURS__
