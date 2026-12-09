@@ -29,7 +29,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - ENG-33V (Next 1) STARTED 8:10 PM: session_01FhBbYNu4PfAgpz4x6vgVzP, Opus 5.5 high, tags engine; base main bdd0b7720, branch
   t-eng-33v; brief reference/handoffs/briefs-1208/eng-33v/ (741ae5031). CHECKPOINT 1 ~8:55 PM; push by ~10:10 PM; hard stop ~11:10 PM.
   The lead looks at its work every 30 minutes (check-in set for ~8:40 PM, trig_01Fi8EU9dcQVWwSKgCwvqRge).
-  CHECKPOINT 1 8:27 PM, ACCEPTED 8:29 PM (the lead read f31ff21d4's gait.ts behindOf): the quick player walks under body 1 and out
+  CHECKPOINT 1 8:27 PM, ACCEPTED 8:28 PM (typed "8:29" in the reply without date: corrected) (the lead read f31ff21d4's gait.ts behindOf): the quick player walks under body 1 and out
   of its view, where it hears nothing (gait.ts:988, ~666); run 2 waits for body 1's 26-stride walk home (gait.ts:563) and is past
   when it rises (:588). FIX: HE KEEPS BEHIND a giant walking his way with path left (not closings, not ones walking toward him).
   REPORTED: gaitBare 'THE QUICK BARE PLAYER' RED on base (83.1 s, runs 2+3 skipped) -> GREEN (Normal 156.9 s, Easy 160.9 s).
