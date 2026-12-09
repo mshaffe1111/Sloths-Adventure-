@@ -1,0 +1,60 @@
+DIRECT-34: 3-4 "THE HUMMING GLOWWORMS", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. MATT IS WATCHING THIS
+CLOCK: a level build is one sitting of about 2 hours (RULES.md). Budget 2 h, hard stop 4 h. Base: t-eng-34 at c5d66fd1a (ENG-34Z's frozen code
+head, FROZEN 3:31 PM 12-09; `git fetch origin t-eng-34`, then `git rev-parse c5d66fd1a` for the full hash: 3-4's pieces A-F, the painted pieces, the help ladder, all proven together). Branch t-direct-34 from that hash (check it is
+free), never force-push. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` in the same step. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST (nothing else unless the build needs it): `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md. The design: `git show origin/t-board-34:reference/design/v2/3-4.md`
+section 6 (the beats) only; section 3 for the listening stones' feel if you need it. On your base: src/game/direct/lay.ts (the rows,
+every one with its checks), src/game/direct/level33.ts and level32.ts (how a direct level is written), direct/barHarness.ts and
+threadFixtureStage.ts (the toys: every 3-4 row laid and proven), humTune.ts (the tune: its phrases and notes), and the reports of the
+pieces you lay, by their EXACT NEXT STEP and "how a level lays it" lines only: ENG-34A/B (rows, the phrase), ENG-34E (phraseCheck: no
+hazard he can fail by design inside a phrase's reach unless the ledge names the put-back), ENG-34P (backdrops row; DRIPS NEED A ROOF:
+the stalactite's top is cut flat), ENG-34L (Dot waits on lit things; road gaps), ENG-34Z.
+UPRIGHT FRAMING (ruled 12-09 on ENG-34Z's finding: upright, the creep's lit threads sat out of frame while he listened): from every
+listening ledge, the next phrase's FIRST lit thread is in view in 390x844 while he stands there. Proven in the stills and the lines trace.
+
+THE LEVEL (the board's recommendation, Matt's pick 12-04; ~2:40 quick on Normal, never under 2:00; Easy never harder in any number;
+height follows the tune: UP three times, DOWN once at the end; the tune is PLAYED, NEVER NAMED):
+1 the hum: walk in under breathing threads, bump one, it hums; nothing hurts. 2 the first listening ledge: stand still, the next
+phrase lights low to high; Dot's wings count in. 3 phrase 1, the creep: threads ~81 px apart over a shallow pool; a steady creep plays
+three rising notes, ends on a held note (stand still). 4 lit caps: taught over a moss dip (safe), then over water. 5 phrase 2, the
+climb: a knotted thread climbed straight up, a rising scale, one rest knot. 6 drips (under a roof: hung from a ceiling or a ledge
+above): taught on dry rock where a drop only splashes beside him, then held under a lip mid-phrase. 7 breather: a still pool, the band
+vamps, a heart, a flag. 8 phrase 3, swing time: lianas on the bar, grab on one, let go on three (ONE liana chain over water in the
+stage, measured with --firsttimer; soft water under it). 9 phrase 4, together: creep, rest, climb, swing in one phrase; drips in two
+lanes on Normal only. 10 the fall home: down a cascade of threads, one catch per beat, in front of the grotto backdrop (lay.ts
+`backdrops`), land on the floor cap on the downbeat; the exit replay and Dot's flight follow as built.
+Every first appearance is SAFE and TAUGHT by the line given for it, with time to read, nothing hurting in between. Every checkpoint is
+a phrase start (a listening ledge). No find unless one is given below. Nothing from another game's names, characters, art or layout.
+
+THE WORDS (the lead's proposed set, sent to Matt 1:59 PM; HIS ANSWER IS PENDING. Lay them exactly as written, held verbatim in
+directLevel34.test.ts, so a change from Matt is one edit. The lead tells you the minute he answers; nothing ships without his word):
+- stagePlan.ts name: "The Humming Glowworms"; goal: "Stand still and listen. Then creep along to the hum."
+- Dot, at the first thread (beat 1): "Ooh. They hum when you bump them."
+- Dot, at the first listening ledge (beat 2): "Stand still. They'll show you the tune."
+- Dot, at the first lit caps (beat 4): "Lit ones hold. Dim ones don't."
+- Dot, at the first drips (beat 6): "Drips! Wait for the plop, then go."
+- Pokey, on the top ledge (before the fall home): "They were humming it the whole time."
+- At the exit: Pokey: "I didn't hurry once." Dot: "That was YOU? I thought it was them."
+- The find on the end card (stageClue.ts): "The Last Note". "The glowworms hum the tune once more as you leave. Slower this time. Like you."
+- Pokey's journal (pokeyJournal.ts): "The glowworms hummed and I crept along. Turns out slow is exactly the right speed for a song."
+- Kept as it is now (way.3-4): "A glowworm lights his next handhold. He thanks it. It glows a little brighter and pretends not to."
+Never a line of your own.
+THE JOB (data only): src/game/direct/level34.ts, its line in direct/registry.ts, directLevel34.test.ts (its played tests: the bots to
+the door both settings, every line on her card, the phrase check), and the stage's text rows named in THE WORDS (stagePlan.ts,
+stageClue.ts, pokeyJournal.ts, dotLinesData.ts: replace 3-4's old sinkhole texts with the given ones; remove hint.3-4.climb, there is no
+root climb). An engine or piece fault STOPS you: tell the lead in one line with the log; never patch it in the level.
+
+CHECKPOINTS (each with evidence, then keep going): (a) 20 min: the plan (the 10 beats, x ranges, the ledges and their phrases, where
+each line is said, the tempo) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; directLevel34.test.ts all green; castBots 3-4 seeds 1-40 both settings, every tier to the exit,
+none under 2:00, 0 strands; phraseCheck on 3-4 (every note reachable on its beat at 85 px/s, both settings; no fail-by-design hazard
+in a phrase's reach); plainBots on 3-4 with KEEP THE BEAT; the careful player (stands still to read each score) never strands; the
+lock vs c5d66fd1a: ONLY 3-4 moved; drawcheck 3-4 ALONE both ways; the lines trace (ENG-34L's probe) on 3-4: every line on her card, in
+view; stills of every beat from the real game, 390x844 and 844x390 (the score lighting, a phrase mid-creep, caps, drips under their
+roof, the swing, the fall in front of the grotto, the replay, the card). Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-34/REPORT.md, one page: start and end from date, HOURS AGAINST THE 2-HOUR TARGET, cost
+(get_session), every counts line, the stills, "Learned": what would have made it faster. Done only when the lead has played it to
+the exit.

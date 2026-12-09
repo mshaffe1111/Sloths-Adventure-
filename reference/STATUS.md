@@ -38,41 +38,25 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (3:14 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (3:31 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
+- DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
+  brief briefs-1209/direct34.txt (THE WORDS laid as the lead's proposed set, Matt's answer PENDING: nothing ships without it).
+  2 h budget: checkpoint (a) plan ~3:51 PM (WAIT FOR GO), done ~5:31 PM, hard stop 7:31 PM.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-96.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. CHECKPOINT 1 ~3:55 PM, push ~5:15 PM, hard stop 5:45 PM. Toy 3-97.
-- THE LEAD: 3-5's painted art on HF now (hf35: head x3 moods, tip, root body; border, lantern, curtain, leaf strip, tangle), due
+- THE LEAD: 3-5's painted art on HF (the sandbox create needs a person's OK; it was cut off three times by restarts and messages) (hf35: head x3 moods, tip, root body; border, lantern, curtain, leaf strip, tangle), due
   ~4:45 PM. Then: 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it ~7:45-8:10 PM.
-- ENG-34Z (the merge box), session_01FhBbYP9Q77duwg6F9goKVM, started 12:56 PM, effort xhigh, ON t-eng-34 from 857e84cf6; brief
-  briefs-1209/eng-34z.txt. Merges 34L 1d4e93382 and HL1 318f8c806 now, 34P at its final push; proves them together (Dot in the light
-  + the help rung's line in view; wings and ledge glow on one clock; the replay over painted threads); plainBots/phraseCheck + a careful
-  player on the toy; lock, drawcheck alone, clipcheck; then 3-4's pieces are FROZEN. CHECKPOINT 1 ~1:26 PM, push ~2:56 PM.
-  CHECKPOINT 1 1:03 PM ACCEPTED 1:04 PM: merge 1 7ff35ec25 (34L, no conflict), merge 2 642232645 (HL1; one conflict, engine.ts softFall
-  ~6505: help, else rung, then the ledge put-back and humDrop; the lead READ the merged lines); changed lines 1618 = 1618 (34L + HL1, a
-  multiset); tsc EXIT 0. JOIN (a) dotLightRung.test 5/5 (base 0/5, planted red; 3f0a76593): the rung's line once at the 3rd, Dot in
-  the creep ring, in view both orientations. JOIN (b) on a trial merge with 34P: THE ONE CLOCK HOLDS (wings and ledge glow, 48 beats,
-  ONE with ONE, Normal and Easy). FOUND: "the score has shown" had two definitions (34L shownAt; 34P markScore a frame or two later;
-  further apart on an all-gold phrase). RULED 1:11 PM option 2: one definition, the wings' moment, one line at threadPiece.ts:438, done by
-  ENG-34P before its hash, with a steady check. Waiting on 34P's hash. Sent 1:04 PM: the sharper grotto (ad53cf0c7) replaces 34P's after merge 3, same world size.
-  1:23 PM (its note, CHECKED on its branch later): merge 3 0ebaa2f92 (34P 6c908af21, no conflict; multiset 3424 = 3424; tsc 0);
-  the sharper grotto 74263c1a8 (drawn 1670.4 x 2995.2, framing matched, artcheck PASS); JOIN (b) c5d66fd1a dotLightClock 2/2 (red 0/2
-  before); quick gates PASS, plainBots 5/5. RUNNING: the full suite on c5d66fd1a (777 files, from 1:21 PM) and the lock.
-  RULED 1:24 PM: (1) the wayside line "Seems to me we've been here." (key 3-9) shows on toy 3-93 at put-backs, the rung line behind it:
-  a FOLLOW-UP, not 34Z's (waysideApplies reads world/mini only); its report says if it shows on a real stage. (2) Upright, the creep's
-  lit threads are out of frame while he listens (view ends ~x 1886, thread ~x 1979): a LAYOUT rule, not an engine fault; that still is
-  taken sideways; THE LEVEL BRIEF carries it: upright, the next phrase's first thread is in view from its ledge.
-  LOOK 1:25 PM (its transcript and branch, not its summary): head c5d66fd1a pushed; its own log shows tsc 0, generality/known/art PASS,
-  plainBots 5/5 (hum toy runs line-for-line as base; the bar toy's put-backs moved because the rung card makes bots stop to read).
-  Suite, lock, stills and grotto stills all running in the background; on time for ~2:56 PM.
-  1:51 PM (its note; the lead checks the logs at its push): lock 102/102 unchanged vs 857e84cf6; every bar-named file ALONE fail 0
-  (hum 11/11 with KEEP THE BEAT 160/160, worst creep note 73.1 ms; the help, guide and dot files); validate.test the inherited same 5
-  names; sayspage 3-3 PASS in all 4 runs; stills done both ways. The wayside line: NO REAL STAGE (it is 3-9's half-way aside, by
-  position; the toy carries mini 9 and its half-way lies over the creep's water). CLOSED. Suite ends ~2:50 PM, drawcheck alone after
-  (~17 min), then 3-92 alone for the grotto; it pushes what it has at 2:59 PM, frozen head inside its 3:44 PM stop.
-  3:11 PM (its note): FULL SUITE on c5d66fd1a 5102 / 5099 pass / 0 fail / 3 todo (110 min; expected 5102). drawcheck alone from 3:11.
+- ENDED: ENG-34Z ACCEPTED 3:31 PM, archived (12:59 to 3:30 PM, 2 h 31 min; cost not visible). 3-4'S PIECES FROZEN at t-eng-34
+  c5d66fd1a (report-only after it, to c0d684ce8: 0 files outside its qa folder, CHECKED). CHECKED by the lead in its logs: full suite
+  5102 / 5099 pass / 0 fail / 3 todo (exit 0, done 3:11 PM); lock 102/102 unchanged vs 857e84cf6; drawcheck ALONE PASS (1030 s, done
+  3:28 PM); clipcheck PASS (83 known). REPORTED: KEEP THE BEAT 160/160, plainBots 5/5, phraseCheck 12/12, the grotto toy 2/2,
+  timecheck/generality/art/known PASS, sayspage 3-3 PASS, joins (a) 5/5 (base 0/5) and (b) 2/2. Stills read (the line card upright,
+  Dot in the ring by painted threads sideways, the fall in the grotto upright: dark, Pokey clear). Rough, named: upright the exit
+  flight is off screen; upright the first lit thread is out of frame from the ledge (the level brief's rule); the rung line waits
+  ~13.5 s behind a wayside aside on the toy.
 - ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
   for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
   on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
