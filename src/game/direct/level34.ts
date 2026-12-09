@@ -228,7 +228,8 @@ function humming(s: Setting): DirectLayout {
         { x: X.drip1, top: L1 - 360, land: L1, clock: DRIP_CLOCK.id, cost: 'knock' },
         { x: X.drip2, top: L1 - 260, land: L1, clock: DRIP_CLOCK.id, shift: 3 * beatOf('normal'), cost: s === 'easy' ? 'knock' : 'heart' },
       ],
-      dark: [{ x0: 9800, x1: 11200, floor: L1, glows: [{ x: 9900, y: L1 - 120, awake: true }, { x: 10600, y: L1 - 140, awake: true }] }],
+      // (a glowworm awake over each drip's column, so its swell and its fall are seen in the dark: a tell he can read)
+      dark: [{ x0: 9800, x1: 11200, floor: L1, glows: [{ x: 9900, y: L1 - 120, awake: true }, { x: X.drip1, y: L1 - 200, awake: true }, { x: X.drip2, y: L1 - 200, awake: true }] }],
       petals: [{ x: 10500, floor: L1, n: 1 }],
     },
     {
@@ -251,7 +252,7 @@ function humming(s: Setting): DirectLayout {
       floors: [{ x0: X.still[1], x1: X.edges[0], y: L0, style: 'moss_stone' }, { x0: far(e1), x1: e2, y: L0, style: 'moss_stone' }],
       lianas: [lianaAt(e1, L0), lianaAt(e2, L0)],
       softWater: [{ x0: X.still[0], x1: X.still[1], back: { x: X.still[0] - 120, floor: L0 } }, { x0: e1, x1: far(e1), back: { x: e1 - 120, floor: L0 } }, { x0: e2, x1: far(e2), back: { x: e2 - 120, floor: L0 } }],
-      dark: [{ x0: 11300, x1: 15850, floor: L0, glows: [{ x: 11450, y: L0 - 120, awake: true }, { x: 12800, y: L0 - 120, awake: true }, { x: 14200, y: L0 - 140, awake: true }], shine: [{ x: (X.still[0] + X.still[1]) / 2, y: L0 + 30, r: 300 }, { x: (e1 + far(e1)) / 2, y: L0 + 30, r: 180 }, { x: (e2 + far(e2)) / 2, y: L0 + 30, r: 180 }] }],
+      dark: [{ x0: 11300, x1: 15850, floor: L0, glows: [{ x: 11450, y: L0 - 120, awake: true }, { x: 12800, y: L0 - 120, awake: true }, { x: 14200, y: L0 - 140, awake: true }, { x: e1 + LIANA.out, y: L0 - 300, awake: true }, { x: e2 + LIANA.out, y: L0 - 300, awake: true }], shine: [{ x: (X.still[0] + X.still[1]) / 2, y: L0 + 30, r: 300 }, { x: (e1 + far(e1)) / 2, y: L0 + 30, r: 180 }, { x: (e2 + far(e2)) / 2, y: L0 + 30, r: 180 }] }],
       petals: [{ x: 12400, floor: L0, n: 3 }],
     },
     {
@@ -283,7 +284,7 @@ function humming(s: Setting): DirectLayout {
       dark: [
         { x0: 15850, x1: 18400, floor: L0, glows: [{ x: 16000, y: L0 - 120, awake: true }, { x: 17300, y: L0 - 120, awake: true }], shine: [{ x: (X.pool4[0] + X.pool4[1]) / 2, y: L0 + 30, r: 400 }] },
         { x0: 18400, x1: 19000, floor: L1, glows: [{ x: 18700, y: L1 - 120, awake: true }] },
-        { x0: 19000, x1: 20300, floor: L2, glows: [{ x: 19100, y: L2 - 120, awake: true }, { x: 20000, y: L2 - 120, awake: true }], shine: [{ x: fe + 225, y: L2 + 60, r: 240 }] },
+        { x0: 19000, x1: 20300, floor: L2, glows: [{ x: 19100, y: L2 - 120, awake: true }, { x: 19450, y: L2 - 200, awake: true }, { x: fe + LIANA.out, y: L2 - 300, awake: true }], shine: [{ x: fe + 225, y: L2 + 60, r: 240 }] },
       ],
       petals: [{ x: 18200, floor: L0, n: 1 }, { x: 18600, floor: L1, n: 2 }, { x: 19100, floor: L2, n: 1 }],
     },
