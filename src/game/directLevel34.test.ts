@@ -74,7 +74,7 @@ test("Matt's words, verbatim (his answer \"A\", 3:33 PM 12-09): the stage's name
     assert.ok(at(LINES_34.drips).x < X.drip1 - 150, 'the drips line before the first drip');
     assert.deepEqual([at(LINES_34.top).story, at(LINES_34.hurry).story, at(LINES_34.them).story], ['Pokey', 'Pokey', 'Dot']);
     assert.ok(at(LINES_34.top).x >= X.home[0] && at(LINES_34.top).x <= X.home[1], 'Pokey on the top ledge, before the fall home');
-    assert.ok(at(LINES_34.hurry).x > X.drop && at(LINES_34.them).x > at(LINES_34.hurry).x && X.exit - at(LINES_34.them).x >= 400, 'the exit pair after the fall, with room to read before the shrine');
+    assert.ok(at(LINES_34.hurry).x > X.drop && at(LINES_34.them).x > at(LINES_34.hurry).x && X.exit - at(LINES_34.hurry).x >= 1600, 'the exit pair after the fall, with 1,600 px of quiet floor to read it before the shrine (PIECES.md 1d)');
   }
 });
 

@@ -162,9 +162,10 @@ try {
     await ledge('home', 20500, Y.L2);
     await stand(20600, Y.L2, 300); await page.keyboard.down('ArrowRight'); await step(700); await shot('10-fall-a'); await step(500); await shot('10-fall-b');
     await until(() => window.__engine().player.grounded, 300); await page.keyboard.up('ArrowRight'); await step(300); await shot('10-fall-land');
-    await line('10-exit-hurry', 21550, Y.L0);
-    await line('10-exit-them', 21750, Y.L0);
-    await stand(22100, Y.L0, 300); await page.keyboard.down('ArrowRight'); await until(() => window.__engine().exitTotemReached, 900); await page.keyboard.up('ArrowRight');
+    await line('10-exit-hurry', 20800, Y.L0);
+    await step(9000); await shot('10-exit-them-card');
+    await line('10-exit-them', 20900, Y.L0);
+    await stand(22250, Y.L0, 300); await page.keyboard.down('ArrowRight'); await until(() => window.__engine().exitTotemReached, 900); await page.keyboard.up('ArrowRight');
     await step(1500); await shot('10-replay-a'); await step(2500); await shot('10-replay-b');
     await step(9000); await shot('10-card');
     const tr = await read(() => window.__lines);

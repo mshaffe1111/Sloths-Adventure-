@@ -108,8 +108,12 @@ export const X = {
   /** the swing after phrase 4's reach, over a moss hollow: its near edge */
   floorEdge: 19850,
   /** beat 10: the top ledge, the drop, the grotto, the shrine */
-  home: [20350, 20650], drop: 20650, grotto: 20950, exit: 22250,
-  width: 22700,
+  home: [20350, 20650], drop: 20650, grotto: 20950,
+  /** the exit pair just past the landing, 100 px apart, then 1,600 px of quiet floor to the shrine (3-3's reveal, PIECES.md 1d: the
+   *  second line comes on the card after the first, so it is read before the door, not under the exit replay); the shrine under 2,000 px
+   *  past the last flag (levels.test) */
+  hurry: 20800, them: 20900, exit: 22400,
+  width: 22850,
 } as const;
 
 /** a creep's first note stands this far past its ledge's lip on both settings (px): Normal's count-in of three beats of his creep from the
@@ -289,21 +293,18 @@ function humming(s: Setting): DirectLayout {
       flags: [{ x: X.home[0] + 60, floor: L2 }],
       says: [
         { x: X.home[0] + 40, text: LINES_34.top, story: 'Pokey' },
-        { x: X.exit - 700, text: LINES_34.hurry, story: 'Pokey' },
-        { x: X.exit - 500, text: LINES_34.them, story: 'Dot' },
+        { x: X.hurry, text: LINES_34.hurry, story: 'Pokey' },
+        { x: X.them, text: LINES_34.them, story: 'Dot' },
       ],
       // (the downbeat at the lip, then off the end, down the cascade in front of the grotto onto the floor)
       threads: [
         walked(X.home[1] - 40, L2, 'home', 0),
         // (the cascade: four lit threads down the shaft, the lowest ending well over the floor)
         ...[0, 1, 2, 3].map((i) => ({ x: X.drop + 90 + i * 110, top: L2 + 40 + i * 90, bottom: L2 + 200 + i * 90, look: 'lit' as const, note: {} })),
-        // (two lit threads high over the way to the shrine, each just behind where an exit line is said: Dot waits in the light he is in,
-        //  dotLight.ts, so she is on screen for her line; too high to touch)
-        ...[X.exit - 770, X.exit - 610].map((x) => ({ x, top: L0 - 330, bottom: L0 - 200, look: 'lit' as const, note: {} })),
       ],
       floors: [{ x0: X.drop, x1: X.width, y: L0, style: 'moss_stone' }],
       backdrops: [{ kind: 'grotto', x: X.grotto, floor: L0 }],
-      petals: [{ x: 21500, floor: L0, n: 2 }],
+      petals: [{ x: 21300, floor: L0, n: 2 }, { x: 21900, floor: L0, n: 2 }],
     },
   ];
   // (Easy: a heart by every flag that has none within reach already, the game's rule)
