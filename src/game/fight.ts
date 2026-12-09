@@ -228,6 +228,8 @@ export const TRAITS: Record<EnemyType, Traits> = {
   spider: { stomp: false, armor: false, knockResist: 0, stunResist: 0, ko: 'launch', grow: 5 },
   ant_hazard: { stomp: false, armor: false, knockResist: 0, stunResist: 0, ko: 'launch', grow: 5 },
   boss: { stomp: false, armor: true, knockResist: 1, stunResist: 1, ko: 'flop', grow: 8 },
+  // (the Old Thorn's head on its roof rail: no blow moves it, nothing stomps it; it is lost by hiding and by the light, predators/rail.ts)
+  oldThorn: { stomp: false, armor: true, knockResist: 1, stunResist: 1, ko: 'flop', grow: 0 },
 };
 
 /** distance from an animal's origin down to its feet (the same ground line the drawings use) */

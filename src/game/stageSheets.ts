@@ -104,6 +104,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (3-4 is the direct level direct/level34.ts: its hum threads, its drips and its grotto backdrop are painted (humArt.ts, ENG-34P), and
   //  its lit caps are World 3's caps sheet (w3CapsArt.ts; W3_CAP_STAGES); the old hand-built 3-4's props2 sheet is no longer drawn)
   '3-4': ['hum-thread', 'hum-drip', 'hum-grotto', 'w3-caps'],
+  // (3-5 the direct level, direct/level35.ts: its moss curtains (props2: the hush's bushes). The Old Thorn is drawn by railArt.ts, no sprite
+  //  sheet: stageAnims names it all the same, an engine-line fault reported to the lead 6:55 PM)
+  '3-5': ['props2'],
   '3-7': ['foe:eagle', 'props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],

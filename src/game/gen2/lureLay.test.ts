@@ -33,7 +33,8 @@ test('the registry by world: a stage may name an animal from its own world or on
   assert.equal(castRow('snake', 9), SNAKE);
   assert.equal(castDef('nobody', 9), undefined);
   assert.equal(castDef('snake', 0), undefined);
-  assert.equal(CASTS_AFTER_1.length, 10);
+  // (11: World 3's Old Thorn, the roof-rail hunter, joined the ten: ENG-35H)
+  assert.equal(CASTS_AFTER_1.length, 11);
   assert.deepEqual(BY_WORLD[0], WORLD1);
 });
 

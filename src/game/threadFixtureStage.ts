@@ -18,6 +18,11 @@ import { generateAllLevels } from './worldsData.ts';
 import { ROOT_SPEED } from './rope.ts';
 import { tempoBeat, type TempoSpec } from './tempo.ts';
 import { STAND_SHORT } from './phraseCheck.ts';
+import { THORN_TOY, thornToyLayout, thornToyLures } from './direct/railHarness.ts';
+import type { LurePost } from './predators/lure.ts';
+import type { ProtoExtras } from './protoStage.ts';
+import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
+import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -222,20 +227,28 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[] }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
   grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
+  thorn: { id: THORN_TOY, layout: thornToyLayout, lures: thornToyLures },
+  hush: { id: HUSH_FIXTURE_ID, layout: hushToyLayout },
+  hunted: { id: HUNTED_TOY, layout: huntedToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`), or null (always null in a shipped build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
 export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);
 
 /** a toy as the engine's stage on a setting (the tests build it by this; the page through generateStage in a DEV build) */
 export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting): GeneratedStage {
-  return layDirect(config, (toyOf(config.id)?.layout ?? threadToyLayout)(difficulty), difficulty);
+  const toy = toyOf(config.id);
+  const st = layDirect(config, (toy?.layout ?? threadToyLayout)(difficulty), difficulty);
+  // (a toy's lure posts into its cast: the roof-rail toy's lantern, until ENG-35G's lantern row lays them)
+  const cast = (st as GeneratedStage & { proto?: ProtoExtras }).proto?.cast;
+  if (toy?.lures && cast) cast.lures = [...(cast.lures ?? []), ...toy.lures()];
+  return st;
 }

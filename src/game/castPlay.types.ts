@@ -64,6 +64,8 @@ export interface CastData {
   said?: { trap?: string; punch?: string; spared?: string };
   /** the stage's lure targets (predators/lure.ts; gen2/lureLay.ts lays them): fixed things an animal of the cast fears */
   lures?: LurePost[];
+  /** kinds this stage plays with the TANGLE catch (hush.ts; PredatorDef.catch 'tangle'): a kind whose own def has none gets it here (a toy row) */
+  tangle?: string[];
   /** the stage's sounding things (gen2/soundLay.ts lays them): struck by a blow, or fired by the stage, each makes its own noise */
   sounds?: SoundPost[];
   /** his hard landings are heard in this stage (a stage that teaches quiet feet says so, whatever its world); absent: by the move

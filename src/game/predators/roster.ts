@@ -9,7 +9,7 @@ import type { Habit, Way } from './types.ts';
 export const HABIT = {
   snake: 'patrol', boa: 'ambush', eagle: 'sweep',
   turtle: 'seek', riverGuard: 'guard', caiman: 'sweep',
-  ocelot: 'stalk', jaguar: 'drop', thornVine: 'ambush', grottoEyes: 'sweep',
+  ocelot: 'stalk', jaguar: 'drop', thornVine: 'ambush', grottoEyes: 'sweep', oldThorn: 'seek',
   capuchinThief: 'stalk', capuchinLookout: 'ambush', capuchinGuard: 'guard', eaglet: 'patrol',
   spider: 'seek', seamstress: 'guard', butler: 'patrol', dangler: 'drop', mantis: 'ambush',
   tayra: 'charge', frog: 'patrol', crab: 'guard', piranha: 'seek',
@@ -28,7 +28,7 @@ export type Kind = keyof typeof HABIT;
 export const CASTS: Record<number, readonly Kind[]> = {
   1: ['snake', 'eagle', 'boa'],
   2: ['turtle', 'riverGuard', 'caiman', 'snake'],
-  3: ['ocelot', 'jaguar', 'thornVine', 'grottoEyes'],
+  3: ['ocelot', 'jaguar', 'thornVine', 'grottoEyes', 'oldThorn'],
   4: ['eagle', 'capuchinThief', 'capuchinLookout', 'capuchinGuard', 'eaglet'],
   5: ['spider', 'seamstress', 'butler', 'dangler', 'mantis'],
   6: ['caiman', 'tayra', 'frog', 'crab', 'piranha'],

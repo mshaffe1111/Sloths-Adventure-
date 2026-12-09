@@ -133,9 +133,13 @@ import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOW
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
-import { CastPlay, type CastHero } from './castPlay.ts';
-import { punchNoise } from './heroNoise.ts';
-import { offLight } from './dotLight.ts';
+import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
+import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
+import { tellOf } from './predators/core.ts';
+import { punchNoise, thrownNoise } from './heroNoise.ts';
+import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
+import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
+import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -940,6 +944,15 @@ export class GameEngine {
   private watchEagle: Enemy | null = null;
   private watchFrom = { x: 0, y: 0 };
   private bushRustle = new Map<number, number>();
+  /** THE HUNTED GROUND (hush.ts, ENG-35G): the hush past the border (0 warm .. 1 hushed), his steps on dry leaves, the noise rings on the
+   *  screen (a pool: {x, y, r, t}), the tangle under way (its start in game time, and the heart it costs), Dot's lantern places (a pool) */
+  private hushK = 0;
+  private leafSt = newLeaves();
+  /** the puzzle kit's landing noises already handed to the cast (each heard once: stepCast) */
+  private readonly castHeardKit = new WeakSet<object>();
+  private rings: Array<{ x: number; y: number; r: number; t: number }> = [];
+  private tangle: { t: number; heart: boolean } | null = null;
+  private lanternLit: LitThing[] = [];
   /** 1-9's ring: 'idle' until he comes in, then each wave drops (snakes falling from the canopy, not yet in play), then 'open' */
   private ring = { state: 'idle' as 'idle' | 'fight' | 'open', wave: 0, ids: [] as number[] };
   /** animals coming into a ring: snakes dropping from the canopy, or (3-9) prowlers leaping in from the dark at `from` */
@@ -1225,6 +1238,12 @@ export class GameEngine {
     this.watch.dur = 5; // the first pass waits a little longer, for the hint to be read
     this.floodClock = this.currentStage.flood ? new FloodClock(this.currentStage.flood) : null;
     this.bushRustle.clear();
+    this.hushK = 0;
+    this.leafSt = newLeaves();
+    this.rings.length = 0;
+    this.tangle = null;
+    this.lanternLit = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ x: l.x, y: l.y - DOT_LIGHT.ringUp, kind: 'ring' as const }));
+    if (this.currentStage.hush || this.proto?.bushes?.some((b) => b.kind === 'curtain')) warmHushArt();
     this.glowStill = 0;
     this.glowWake.clear();
     this.skyWoke.clear();
@@ -1920,6 +1939,20 @@ export class GameEngine {
       this.humStep();
       return;
     }
+    // (a tangle: the world holds while the tangle curls round him and the warm fade closes, then he is at his last lantern)
+    if (this.tangle) {
+      this.stepTangle(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
+    // (the hush past the border, eased: hush.ts)
+    if (this.currentStage.hush?.border) {
+      const was = this.hushK;
+      this.hushK = stepHush(was, this.currentStage.hush.border, this.player.x, dt);
+      // (crossing in, the hum's cues on the audio clock are let go: it fades out, and no new one sounds while hushed, humStep)
+      if (was < 0.5 && this.hushK >= 0.5) this.humDrop();
+    }
     // (a piece's exit moment (3-4's replay, ENG-34D): a new tap ends it. Read before anything takes the press: a punch is used up below)
     if (this.exitOn && !this.isGameOver) {
       const tap = this.exitTapDown();
@@ -1932,6 +1965,7 @@ export class GameEngine {
     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
     if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
+    if (this.irisOpen <= 0) this.tangleWarm = 0;
     // every liana swings on its own (the climbing vines hang still): it is drawn, and caught, where its swing puts it now
     for (const v of this.vines) {
       if (v.vineType === 'tree_climb') continue;
@@ -5003,7 +5037,8 @@ export class GameEngine {
   /** one step of the hum's music (after the pieces': the notes they told this step are heard), on the audio clock */
   private humStep() {
     const m = this.humMusic;
-    if (m) sound.humTick(this.gameTime, m.step(this.gameTime, this.bar));
+    // (past the border the hum is hushed: the music steps on, and nothing sounds)
+    if (m) sound.humTick(this.gameTime, this.hushK >= 0.5 ? [] : m.step(this.gameTime, this.bar));
   }
   /** a lost life or a put-back to a ledge: the band drops back to the hum, and what is on the audio clock is cut */
   private humDrop() {
@@ -5026,6 +5061,8 @@ export class GameEngine {
     this.mossWas = 0;
     // (its painted trap pieces load with the stage, so the first frame has them: castArt.ts)
     if (this.cast?.traps.length) warmTrapArt();
+    // (and a roof-rail hunter's painted pieces: railArt.ts)
+    if (this.cast?.railers.length) railArtReady();
   }
 
   /**
@@ -5059,7 +5096,22 @@ export class GameEngine {
       this.quietWas = !!this.platforms.find((q) => q.id === this.standingOnId)?.quiet;
     }
     h.quiet = p.grounded && this.quietWas;
+    // (dry leaves: every step on them is a noise into the channel, heard on this step: hush.ts leafStep)
+    const leaves = this.currentStage.hush?.leaves;
+    if (leaves?.length && !h.quiet) {
+      const n = leafStep(this.leafSt, leaves, { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded }, dt, this.gameTime);
+      if (n) c.noise(n);
+    }
+    // (a thrown thing landing in the puzzle kit (a pebble, a stone, a nut: puzzlePlay.ts 'land') reaches the cast's channel ONCE, as a
+    //  thrown noise (heroNoise.ts); each animal's own hearing decides. The kit's other noises (the bell) stay its watchers')
+    for (const n of this.kit?.noises ?? []) {
+      if (n.from !== 'land' || this.castHeardKit.has(n)) continue;
+      this.castHeardKit.add(n);
+      c.noise(thrownNoise(n.x, n.y, n.t));
+    }
     const r = c.step(h, dt, this.gameTime, this.easy, this.clock);
+    // (a noise ring where every sound he made was heard: the muted phone's sound, hushArt.ts)
+    for (const n of r.heard) this.ringAt(n.x, n.y, n.r);
     // the freeze (ENG-19a NEW 4, 1-9.md): an animal beaten by his stillness with him inside its strike's reach plays FREEZE_SLOW of the
     // slow motion, the view kept as it is (a push-in would put the rearing head under the HUD sideways); never while a sweeper's eye is
     // out (its pass slowed would be a different pass), and cut short the step one comes out
@@ -5104,6 +5156,11 @@ export class GameEngine {
       // it ran onto a blow already thrown at it: the blow wins, never a trade
       if (this.ranOntoBlow(k.e)) continue;
       if (checkAABBCollision(...this.pBox(), k.box.x, k.box.y, k.box.w, k.box.h)) {
+        // (a tangle kind's catch: the soft catch, back at the last lantern; never a hurt: hush.ts)
+        if (c.catchOf(k.e) === 'tangle') {
+          this.tangleStart();
+          break;
+        }
         const hp = p.hp;
         this.damagePlayer(1, k.e.x);
         // (one act, one heart: the act that took it pulls up, castPlay.ts struck)
@@ -6078,6 +6135,7 @@ export class GameEngine {
     const vh = this.camera.viewportHeight;
     let k = 0;
     if (this.down) k = Math.min(1, Math.max(0, (this.down.t - DOWN_SECS * 0.3) / (DOWN_SECS * 0.7)));
+    else if (this.tangle) k = Math.min(1, Math.max(0, (this.tangle.t - HUSH.tangle.curl) / DOWN_SECS));
     else if (this.irisOpen > 0) k = this.irisOpen / IRIS_OPEN_SECS;
     if (k <= 0) return;
     const e = k * k * (3 - 2 * k);
@@ -6087,7 +6145,8 @@ export class GameEngine {
     const full = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 20;
     const r = Math.max(0, full * (1 - e));
     ctx.save();
-    ctx.fillStyle = 'rgba(5, 12, 9, 0.97)';
+    // (a tangle's fade is warm: the lantern's dark amber, not the lost life's green-black)
+    ctx.fillStyle = this.tangle || this.tangleWarm > 0 ? 'rgba(46, 26, 10, 0.97)' : 'rgba(5, 12, 9, 0.97)';
     ctx.beginPath();
     ctx.rect(0, 0, vw, vh);
     ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
@@ -6645,6 +6704,8 @@ export class GameEngine {
     p.hp = p.maxHp;
     p.x = this.checkpoint.x;
     p.y = this.checkpoint.y;
+    // (a lantern's checkpoint: he stands a step off the stone, the side he came from, in its light and fully seen; hush.ts)
+    if (this.currentStage.hush?.lanterns.some((l) => l.x === this.checkpoint.x && l.y === this.checkpoint.y)) p.x -= (this.mode.travel === 'left' ? -1 : 1) * HUSH.lantern.stand;
     p.vx = 0;
     p.vy = 0;
     this.airDrive = newAirDrive();
@@ -6707,6 +6768,10 @@ export class GameEngine {
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
     this.humDrop();
+    // (the hush is where he now stands, not eased from where he fell: the iris opens on the lantern warm, hush.ts)
+    const bd = this.currentStage.hush?.border;
+    this.hushK = bd && pastBorder(bd, p.x) ? 1 : 0;
+    this.leafSt = newLeaves();
   }
 
   /**
@@ -6939,6 +7004,8 @@ export class GameEngine {
     }
     for (const cp of this.currentStage.checkpoints ?? []) {
       if (cp.x < x0 - 80 || cp.x > x1 + 80) continue;
+      // (a lantern is its own checkpoint's picture: no pennant over it, hushArt.ts)
+      if (this.currentStage.hush?.lanterns.some((l) => l.x === cp.x && l.y === cp.y)) continue;
       // World 5: the painted lace pennant
       if (this.w5?.drawFlag(ctx, cp, t, world.id)) continue;
       // the painted leaf-pennant post (stageArt.ts): unlit, then lit and fluttering once reached; the unlit one keeps its gold rim
@@ -7695,6 +7762,14 @@ export class GameEngine {
     // (3-4's hum: what Dot reads of the light he makes, dotLight.ts; off on every other stage: she is as she always was)
     out.light ??= offLight();
     piecesLight(this.pieces, this.pieceHost, out.light);
+    // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
+    if (!out.light.on && this.lanternLit.length) {
+      const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);
+      out.light.on = true;
+      // (beside his chest in the lantern's light; lifted over his head when he stands at it, as in a hum ring: DOT_LIGHT.ringOver)
+      out.light.x = at ? at.x : NaN;
+      out.light.y = at ? (Math.abs(at.x - this.player.x) < DOT_LIGHT.clear ? at.y + DOT_LIGHT.ringUp - DOT_LIGHT.ringOver : at.y) : NaN;
+    }
     // (a boss's open weak spot, for Dot to keep her bubble off: copied into the view, no new object)
     const bs = this.boss;
     const bd = this.bossDef;
@@ -8238,6 +8313,8 @@ export class GameEngine {
     }
     if (this.proto?.decor) drawW2Decor(ctx, this.proto.decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, false);
     if (this.proto?.w3decor) drawW3Decor(ctx, this.proto.w3decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, false, (id) => this.glowLit(id), (id) => !!this.platforms.find((pl) => pl.id === id)?.broken);
+    // (the hunted ground (hush.ts), behind him: the leaf strips on their floors, the lanterns, the border band; hushArt.ts)
+    if (this.currentStage.hush) this.drawHushBack(ctx);
     // Matt's World 3 and 4 puzzle sheets set in as dressing (artDress.ts)
     if (this.proto?.kitDecor) drawKitDecor(ctx, this.proto.kitDecor, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight }, this.player.x, false, (id) => this.kit?.roomDone(id) ?? {});
     // Worlds 1, 2 and 5: the bank, hanging and clutter sets (artDress.ts dressSets)
@@ -8368,10 +8445,17 @@ export class GameEngine {
     // (the stage's runtime pieces that draw behind him: pieces/index.ts, layer 'world')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'world', this.pieceHost);
 
+    // (the roof-rail hunters, predators/rail.ts): the body along its rail, its eye-light, its tip, its head (railArt.ts)
+    if (this.cast?.railers.length) {
+      const view = { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth };
+      for (const m of this.cast.railers) drawRailHunter(ctx, m.def, m.s, this.gameTime, tellOf(m.def, this.easy), view, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
+    }
     // Render Enemies
     this.enemies.forEach((enemy) => {
       if (enemy.defeated && enemy.koTimer > (enemy.koLife ?? 0)) return;
       if (!this.onScreen(enemy.x, enemy.y, 400)) return;
+      // (a roof-rail hunter is drawn on its rail, above)
+      if (enemy.kit?.rail) return;
       // (a cast sweeper is drawn from its eye, in the sky: drawCastSky)
       if (enemy.kit && this.isSweeper(enemy)) return;
       // (a cast animal gliding off for good wears no rim: it can no longer hurt)
@@ -8518,6 +8602,8 @@ export class GameEngine {
     // (inside a hollow log, walking through it low: the log over him, half see-through, so he reads as in it: w1NewArt.ts)
     if (this.paintKit) for (const pl of this.platforms) if (pl.hollow && this.onScreen(pl.x + pl.width / 2, pl.y, pl.width) && insideHollow(pl, this.player)) drawHollowLog(ctx, pl, 0.6);
     if (this.proto?.bushes) this.drawBushes(ctx);
+    if (this.tangle) drawTangle(ctx, this.player.x, this.player.y, Math.min(1, this.tangle.t / HUSH.tangle.curl));
+    if (this.rings.length) this.drawRings(ctx);
     // (and over him, with the bushes: layer 'front')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'front', this.pieceHost);
     // (World 8's bat roosts hang in front of the roost tree's hollows: after the hides)
@@ -8631,7 +8717,9 @@ export class GameEngine {
         for (const l of z.lights) {
           // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out; a clocked one (a spore puff,
           // ADR-004) opens on its own beat, over its warning and its cloud
-          const u = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
+          const u0 = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
+          // (past the border the glowworms' light goes down with the hush: the picture only, never what lights him, hush.ts)
+          const u = u0 * (1 - 0.7 * this.hushK);
           lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
         }
       }
@@ -8668,6 +8756,8 @@ export class GameEngine {
         if (c.x < cx0 - 80 || c.x > cx0 + this.camera.viewportWidth + 80) continue;
         lights.push({ x: c.x - cx0, y: c.y - cy0, r: 62 });
       }
+      // (a roof-rail hunter's eye-light is light: railArt.ts railLights)
+      if (this.cast?.railers.length) for (const m of this.cast.railers) railLights(m.def, m.s, this.gameTime, cx0, cy0, this.camera.viewportWidth, lights, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
@@ -8686,6 +8776,14 @@ export class GameEngine {
     }
     // (the stage's runtime pieces that glow in the dark and light nothing, over the veil: layer 'glow')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);
+    // a roof-rail hunter over the veil: its open eyes, and off screen and near, the jagged pulse on that edge (railArt.ts)
+    if (this.cast?.railers.length) {
+      const cam = { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight };
+      for (const m of this.cast.railers) {
+        drawRailEyes(ctx, m.def, m.s, tellOf(m.def, this.easy), cam.x, cam.y, cam.w);
+        drawRailPulse(ctx, m.def, m.s, this.gameTime, this.easy, cam);
+      }
+    }
     if (this.watchEyes) {
       // World 3's watcher: two amber eyes, over the darkness so they always show
       const e = this.watchEyes;
@@ -8728,6 +8826,8 @@ export class GameEngine {
     }
     // (a little one spooked back off the screen: its edge marker, under the iris)
     if (this.follow) this.drawSpookMarks(ctx, dpr);
+    // (the hunted ground on the screen: the hush's cool and vignette, and the last lantern's warm glow on its edge when it is off the view)
+    if (this.currentStage.hush) this.drawHushScreen(ctx);
     this.drawIris(ctx);
 
     if (this.entrance && this.boss && this.bossDef && this.currentStage.arena) {
@@ -9484,6 +9584,96 @@ export class GameEngine {
       this.respawnAtCheckpoint('pit', true, false);
       p.hp = hp;
     }
+  }
+
+  // ───────────────────────────── 3-5's hunted ground (hush.ts, ENG-35G) ─────────────────────────────
+  /** the iris after a tangle opens warm too (s left) */
+  private tangleWarm = 0;
+
+  /** a tangle kind caught him: the tangle closes round him (HUSH.tangle.curl), the warm fade closes, and he is back at his last lantern */
+  private tangleStart() {
+    if (this.tangle || this.down || this.isGameOver) return;
+    const p = this.player;
+    recorder.event('tangle', Math.round(p.x));
+    // (Normal: a heart; Easy: none, hush.ts)
+    this.tangle = { t: 0, heart: !this.easy };
+    p.vx = 0;
+    p.vy = 0;
+    // (it counts as a put-back for the help ladder at the same x a fall would: Dot's help comes at the 3rd, said once he is back. On his
+    //  last heart the life lost counts it instead, loseLife at this same x: one put-back, never two)
+    if (this.easy || p.hp > 1) this.rungPutBack(p.x, true);
+    sound.playWhoosh();
+  }
+
+  /** one held frame of the tangle; at its end, the hunter reset and him at the last lantern */
+  private stepTangle(dt: number) {
+    const g = this.tangle!;
+    g.t += dt;
+    if (g.t < HUSH.tangle.curl + DOWN_SECS) return;
+    this.tangle = null;
+    const p = this.player;
+    const hp = g.heart ? p.hp - 1 : p.hp;
+    if (g.heart) {
+      this.statHeartsLost += 1;
+      recorder.event('hurt', hp);
+    }
+    // (the hunter put back as it was laid, castPlay.ts tangled: ENG-35H's kind's reset)
+    this.cast?.tangled(this.easy);
+    if (hp <= 0) {
+      this.loseLife('pit');
+      return;
+    }
+    // (his last lantern: the furthest reached the way on; with none reached, his flag as always)
+    const lanterns = (this.currentStage.hush?.lanterns ?? []).map((l) => ({ ...l, reached: (this.currentStage.checkpoints ?? []).some((c) => c.reached && c.x === l.x && c.y === l.y) }));
+    const back = lastLantern(lanterns, this.mode.travel === 'left' ? -1 : 1);
+    if (back) this.checkpoint = { x: back.x, y: back.y };
+    this.tangleWarm = IRIS_OPEN_SECS;
+    this.respawnAtCheckpoint('pit', true, false);
+    p.hp = hp;
+    if (this.rungDue) {
+      this.rungSay(this.rungDue.text, this.rungDue.piece);
+      this.rungDue = null;
+    }
+  }
+
+  /** a noise ring where a sound was made (a pool, oldest out first) */
+  private ringAt(x: number, y: number, r: number) {
+    if (this.rings.length >= 8) this.rings.shift();
+    this.rings.push({ x, y, r, t: this.gameTime });
+  }
+
+  private drawRings(ctx: CanvasRenderingContext2D) {
+    let n = 0;
+    for (const g of this.rings) {
+      const u = (this.gameTime - g.t) / HUSH.ring.life;
+      if (u >= 1 || u < 0) continue;
+      this.rings[n++] = g;
+      if (this.onScreen(g.x, g.y, 200)) drawNoiseRing(ctx, g.x, g.y, g.r, u);
+    }
+    this.rings.length = n;
+  }
+
+  /** behind him: the leaves on their floors, the lanterns, the border band */
+  private drawHushBack(ctx: CanvasRenderingContext2D) {
+    const h = this.currentStage.hush!;
+    const x0 = this.camera.x;
+    const x1 = x0 + this.camera.viewportWidth;
+    for (const s of h.leaves) if (s.x1 > x0 - 50 && s.x0 < x1 + 50) drawLeaves(ctx, s, x0, x1);
+    for (const l of h.lanterns) if (this.onScreen(l.x, l.y, 200)) drawLantern(ctx, l.x, l.y, this.gameTime);
+    const b = h.border;
+    if (b && this.onScreen(b.x, this.player.y, 300)) {
+      const fl = this.platforms.find((q) => q.x <= b.x && q.x + q.width >= b.x && q.type === 'solid' && Math.abs(q.y - this.player.y) < 600);
+      if (fl) drawBorder(ctx, b.x, fl.y);
+    }
+  }
+
+  /** on the screen: the hush, and the edge glow of the nearest lantern off the view */
+  private drawHushScreen(ctx: CanvasRenderingContext2D) {
+    const vw = this.camera.viewportWidth;
+    const vh = this.camera.viewportHeight;
+    drawHush(ctx, this.hushK, vw, vh);
+    const g = edgeGlow(this.currentStage.hush!.lanterns, this.camera.x, this.camera.x + vw);
+    if (g) drawEdgeGlow(ctx, g.side, g.k, vw, vh, this.gameTime, g.y - HUSH.lantern.h * 0.6 - this.camera.y);
   }
 
   /** the eagle's warning on the screen: the edge it will come from pulses amber until the sweep starts (screen space) */
@@ -10266,6 +10456,11 @@ export class GameEngine {
       const b = bushes[i];
       if (!this.onScreen(b.x + b.w / 2, b.y, 400)) continue;
       const inside = p.x > b.x && p.x < b.x + b.w && (b.hanging ? !!p.hanging && p.y > b.y : Math.abs(p.y - b.y) < 12);
+      // (3-5's moss curtain: painted, in front of him, swaying when he moves inside it; hushArt.ts)
+      if (b.kind === 'curtain') {
+        drawCurtain(ctx, b, inside, this.bushRustle.get(i) ?? 0, this.gameTime);
+        continue;
+      }
       // (World 2's reed clumps, 2-3: riverArt.ts; before the sheet loads, a low green mound)
       if (b.kind === 'reeds') {
         if (!drawReedClump(ctx, b, inside, this.bushRustle.get(i) ?? 0, this.gameTime)) {

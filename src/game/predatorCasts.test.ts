@@ -20,7 +20,8 @@ import { HABIT, type Kind } from './predators/roster.ts';
 import type { ClockDef } from './stageKit.types.ts';
 
 test('every animal after World 1 is fair, has the habit the roster gives it, and is never beaten only by hitting it', () => {
-  assert.equal(CASTS_AFTER_1.length, 10);
+  // (11: World 3's Old Thorn, the roof-rail hunter, joined the ten: ENG-35H)
+  assert.equal(CASTS_AFTER_1.length, 11);
   for (const d of CASTS_AFTER_1) {
     assert.deepEqual(checkPredator(d), [], d.kind);
     assert.equal(d.habit, HABIT[d.kind as Kind], d.kind);
