@@ -1,0 +1,56 @@
+REL-0108: THE CANDIDATE FOR 0.10.8 (3-3 for a quick player: no giant stretch can be skipped; one who obeys Dot's rule is never trod).
+Release work, Opus 5.5 xhigh. You make the candidate head and run the full set once on it. You open no PR: the lead does, only on
+Matt's word "push". The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md. They win over older files.
+`git fetch --unshallow origin` if the clone is shallow. Your model is the last release session's report:
+reference/qa-reports/REL-33C/REPORT.md on origin/release-0.10.7 (0.10.7, merged as PR #83, main bdd0b7720).
+
+WHY: 0.10.7 shipped 3-3 with a named rough spot: a quick player outran the giant and skipped its rhythm and under stretches, finishing
+in 88 s (STAGE-RULES: at least 2 minutes). ENG-33V (t-eng-33v, accepted by the lead on his own look at its code and stills and his own
+plays of its built page: bare33 x4 165-169 s and play33b x4 182-188 s, all to the exit, 0 deaths, 0 page errors) fixed it.
+
+FACTS (CHECKED by the lead, 9:47 PM 12-08): main is bdd0b7720 (0.10.7, live). t-eng-33v head e188e6801, built on bdd0b7720; its last
+code commit is be48b34d0 (tools/inspect/firsttimer.ts); after it only reference/qa-reports/ENG-33V/. release-0.10.8 is free. NEVER
+dispatch deploy.yml: its publish job has no main-only guard. candidate.yml runs the full set on every release-* push.
+
+THE CANDIDATE: branch release-0.10.8 from main bdd0b772009e0b44baf76cb3c403ce778bae4fbb, ONE merge, --no-ff, by hash, never rebased,
+never force-pushed: origin/t-eng-33v e188e6801. NOTHING ELSE MERGES. Any conflict: stop and tell the lead.
+
+THE JOB, in order:
+1. `npx tsx tools/engine/registrycheck.ts` and `npx tsc --noEmit -p .` after the merge. A miss: stop, tell the lead.
+2. LOCK against main bdd0b7720 (`npx tsx tools/engine/lockall.ts`, release.md's way, two runs and lockdiff). EXPECTED: NOTHING moves
+   (ENG-33V reported 102/102 unchanged: the gait engine changes no layout). Anything moved: STOP and tell the lead.
+3. VERSION AND WHAT'S NEW: package.json 0.10.7 -> 0.10.8 (and wherever release.md says the version lives); a src/game/whatsNew.ts
+   0.10.8 entry dated from `date`, in the 0.10.7 entry's voice (Pokey's "I", short, plain), 2-3 lines: the giant keeps him behind
+   it, so he walks when it walks; when it walks toward him and he waited, it holds its foot up and he walks under. Each line checked
+   against the code (file:line). SEND the lead the lines and WAIT for his word before the freeze.
+4. FREEZE: commit and push; send the lead the head and the candidate.yml run id. Every check below runs on that exact head.
+5. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run on the freeze push: its head_sha IS the frozen head; every job's result; each test shard's '# tests /
+      # pass / # fail' lines; the total and a name-by-name diff against 0.10.7's (REL-33C's count): every added or removed test named,
+      each in a file ENG-33V changed.
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b).
+   c. release.md step 6's pinned-roll list, the files CI does not run, run here: tools/inspect/gaitBare.test.ts (the quick bare player
+      is new in it), gaitLearn.test.ts, gaitBots.test.ts.
+   d. `node tools/engine/sayspage.mjs 3-3` and its `all`.
+   e. `node tools/perf/drawcheck.mjs` ALONE (gaitDraw changed: the foot held high).
+   f. `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6, each
+      line: checked how, or not touched by this release and why.
+6. A red: fix it at its root on the candidate if it is small and yours (then step 4's rule); otherwise stop and tell the lead with
+   the log. Never loosen, skip or re-pin.
+7. The test page: `python3 tools/testlink/build.py "0.10.8 candidate: 3-3 quick player"`, `node tools/testlink/smoke.mjs`
+   ('smoke: OK'), then bare33.mjs (NAIVE_S=300) and play33b.mjs (under `timeout 420`), both from
+   reference/handoffs/briefs-1208/eng-33v/ on ccr-30301e37-pzupmq, on the built page in all four shapes (normal|easy x
+   upright|sideways): each reaches the exit, 0 page errors, 0 deaths; bare33's trace shows "[run 2]" and "[run 3]" walking; a still
+   each. Do NOT publish it: the lead does.
+8. PR-BODY: reference/qa-reports/REL-0108/PR-BODY.md in REL-33/PR-BODY.md's shape (what is new for a player in plain words; the check
+   table). The lead opens the PR only on Matt's "push".
+
+CHECKPOINTS to the lead (priority now always): after step 1, after step 2 (the moved-stage list), step 3 (the lines; wait), step 4
+(the head and the run id), every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE between steps.
+REPORT: reference/qa-reports/REL-0108/REPORT.md on release-0.10.8, one page, the exact next step at the top: the check table (each
+check, its counts line, EXIT n or the job's result), the head, the stills. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+CLOCK: start now; the frozen head within 45 minutes (after the lead's word on step 3); the report within 2.5 hours; hard stop 3.5
+hours. No foreground wait over 4 minutes: long runs in the background. Every time you write comes from `TZ=America/New_York date`.
