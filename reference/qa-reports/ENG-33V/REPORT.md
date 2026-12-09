@@ -44,7 +44,7 @@ this job beyond "Found, not mine".
 | 3 page, final build 22ff0efc (the game code of HEAD), bare33 NAIVE_S=300 x4, play33b (timeout 420) x4 | all 8: done (at the exit), 0 deaths, 0 hits, 0 knocks, 0 trod, 0 page errors. bare33 163.1 / 164.6 / 166.9 / 167.0 s (N up/side, E up/side); play33b 179.7 / 184.1 / 183.8 / 189.0 s. bare33 traces show "[run 2] ... walk" and "[run 3] ... walk" (e.g. N up 69.1 s x 6537 [run 2] asleep,walk; 117.5 s x 9726 [run 3] gone,walk) |
 | 4 lock vs base bdd0b772 | `lock: 102/102 stages unchanged` (only 3-3 and the toy rows lay giants; the gait engine changes no layout) |
 | tsc, generality | tsc EXIT 0; `generality check: ... 26 literals, 26 known PASS` |
-| drawcheck (gaitDraw.ts pose change) | DRAWCHECK |
+| drawcheck (gaitDraw.ts pose change) | `played 48 of 48 asked ... PASS (1298 s)`, 3-3 upright and sideways included, EXIT 0 (run on the game code of 22ff0efc; HEAD adds only the bot line and docs) |
 
 
 ## Tests rewritten to the new truth (old -> new), none loosened
@@ -56,11 +56,17 @@ this job beyond "Found, not mine".
   under the one walking toward him the shadow skill still bears weight (>= 1).
 
 ## Pictures
-STILLS
+reference/qa-reports/ENG-33V/stills/ (page, final engine; Normal and Easy, upright and sideways). The hold at its leg:
+`*-a-held-walk` (pressed at its hind leg as it walks), `*-b-held-stop` (just behind its claws, the freeze sign on), `*-c-jump-air` /
+`*-c-jump-down` (a jump into its hind legs comes down at the leg), `*-d-meet-run2-later` (the quick player meets body 2 getting up and
+walking). One who obeys, staged on the under stretch (set down short of the landing as its foot lifts): `easy-upright-e-run3-hold`,
+`normal-sideways-e-run3-hold` (he walks over the shadow, the foot held high above him), `*-e-run3-after-hold` (down behind him once he
+is clear), `easy-upright-e-run3-up`, `normal-sideways-e-run3-up` (he froze under the walk's last foot: it stops with that foot raised beside him; `easy-upright-e-run3-stand-before-up` the moment before, the freeze sign growing in). Judged at phone
+size: no foot drawn on him in any; Pokey reads against a leg, not air.
 
 ## Found, not mine
-- A bot standing still on a landing print a whole step while it walks is still trod (CHILD normal 3-3 seed 4, run 3: 1 foot in 80
-  runs). By the bar: not waited for without end.
+- A bot standing still on a landing print longer than a whole step while it walks is still trod (CHILD normal 3-3, run 3: 1 foot
+  in 80 runs). By the bar: not waited for without end.
 - My 9:07 PM message said no hold fired at the toy's under giant for EXPERT seed 8: wrong. The hold did fire (foot held 57.47-57.73);
   the bot then stepped back off the shadow and its stale plan ran into the listen. Corrected here; fixed in the bot.
 - My first commit (f31ff21d) carries the lead's session id in its Claude-Session trailer by mistake; later commits carry mine.
@@ -69,4 +75,5 @@ STILLS
 - A hold on the player must be against what is DRAWN (the grounded foot), not the landed print list: the stills caught it.
 - Any "never trod" rule needs a bound and a pose: a foot that waits must be drawn up, and must not wait for one who stands.
 
-HOURS_COST
+## Hours and cost
+Started 8:12 PM ET, report 9:37 PM ET: 1 h 25 m. Cost: get_session gives no figure mid-turn (the lead reads it at the finished turn).
