@@ -193,6 +193,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   So it is Normal's race (300 vs his 285, 1.0 s tell) against the child's reaction. RULED 6:10 PM: NOT A STOP (Normal's race was ruled 3:42
   PM; Easy 0 lives every tier); c6b0867b0 stays; data: a curtain within ~1 s of where a head can first see him; 3-5 child-N bar seeds
   1-6: lives median 0, max 1; catches median <= 4. Engine follow-up named: the Normal race vs the child tier. 35Z reports by 6:40, stops.
+  REPORT 390b3b7e read; guard set re-run at the shipping code (asked): 6:16 PM `# tests 91 # pass 91 # fail 0` EXIT 0 (CHECKED in
+  logs/skill-guard-tests-3.txt; git diff c6b0867b0..bc9f07dc6 -- src tools empty, CHECKED). ACCEPTED 6:16 PM. 3-5's PIECES FROZEN at
+  t-eng-35 bc9f07dc6 (code c6b0867b0); sent to DIRECT-35. Follow-ups in its report: the Normal race vs the child tier; Dot's 3rd-catch
+  help on open ground.
+- REL-0109 CHECKPOINT 1 6:13 PM (its line): phase 1 merged on release-0.10.9 (4901eef12 help, 61ebb307a grow, bcddfe1ce 3-4), ZERO
+  conflicts, tsc EXIT 0 each, registrycheck PASS; firsttimer.ts auto-merged = 0.10.8's one ENG-33V hunk. Lock running.
 - DIRECT-35 6:10 PM (its line): 12 s spacing as ruled = ~27,500 px, 6 heads. Options A (27,500), B (drop gallery B), C (12 s after
   the dark card and each Matt line; engine cards overlap; ~22,000). Rope lesson stays (lay.ts has no draw-only anchor; 3-4's creep roots
   teach it on an in-order save). After 426d681e8 (head 2ba4854a6) seed 1: kid N 151.0, kid E 132.4, adult N 150.1. RULED 6:10 PM: (C); merge
