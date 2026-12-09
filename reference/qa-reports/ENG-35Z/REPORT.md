@@ -50,7 +50,8 @@ the first time he holds one there, RoomTips.hold); a line with "throw" is the ki
 | 1 | the floor check after both fault fixes | `# tests 17 # pass 17 # fail 0` (35H only: 16/17, count 28) | hurtFloor-2.txt, hurtFloor-1.txt |
 | 1 | the pebble row: lay + real engine both settings | `# tests 3 # pass 3 # fail 0`; related 8 files `# tests 81 # pass 81` | pebbleRow-1.txt, pebbleRow-related.txt |
 | 1 | bot guards at 8e020ff8 (tierBots calibration replay, castBots, hum, lureBots, boaBots, plainBots) | `# tests 65 # pass 65 # fail 0` EXIT 0 | skill-guard-tests.txt |
-| 1 | bot guards at 426d681e (+ w3Puzzles) | see the last line of skill-guard-tests-2.txt (running at the report) | skill-guard-tests-2.txt |
+| 1 | bot guards at 426d681e (+ w3Puzzles) | `# tests 76 # pass 76 # fail 0` EXIT 0 | skill-guard-tests-2.txt |
+| 1 | **bot guards at the head that ships**: run at 390b3b7e = c6b0867b's code (the report commit changed no src/tools: `git diff --stat` empty); tierBots calibration replay, castBots, hum KEEP THE BEAT, lureBots, boaBots, plainBots, w3Puzzles, + hunted, pebbleRow | `# tests 91 # pass 91 # fail 0` EXIT 0 | skill-guard-tests-3.txt |
 | 2 | bots on 3-90 (seeds 1-3 x both, every tier + careful), head c6b0867b | every tier 3/3 to the door unrescued, 0 strands; lives 0 except child-N 1; catches: child-N 7, all others 0 | huntedBots-curtain2-3-90.txt |
 | 2 | the same with the pebble pile | every tier 3/3, 0 strands, 0 lives; catches child-N 3, middle-N 1 | huntedBots-curtain2-pebbles.txt |
 | 2 | before the skill (for the record) | child-N stranded: 336.5 s, 3 lives, "set down here 8 times" at x 2333 | huntedBots-1.txt |

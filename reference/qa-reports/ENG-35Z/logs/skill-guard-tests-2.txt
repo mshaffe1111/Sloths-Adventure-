@@ -473,3 +473,67 @@ ok 67 - PLANTED: a player who stands for good past a point: the never-stuck guar
   duration_ms: 553.711711
   type: 'test'
   ...
+# Subtest: child easy: every mapped number is its profile field
+ok 68 - child easy: every mapped number is its profile field
+  ---
+  duration_ms: 1.69979
+  type: 'test'
+  ...
+# Subtest: child normal: every mapped number is its profile field
+ok 69 - child normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.360046
+  type: 'test'
+  ...
+# Subtest: middle easy: every mapped number is its profile field
+ok 70 - middle easy: every mapped number is its profile field
+  ---
+  duration_ms: 0.480501
+  type: 'test'
+  ...
+# Subtest: middle normal: every mapped number is its profile field
+ok 71 - middle normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.329065
+  type: 'test'
+  ...
+# Subtest: expert normal: every mapped number is its profile field
+ok 72 - expert normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.266847
+  type: 'test'
+  ...
+# Subtest: the committed calibration runs, judged again, give the committed table
+ok 73 - the committed calibration runs, judged again, give the committed table
+  ---
+  duration_ms: 3.534122
+  type: 'test'
+  ...
+# Subtest: every tier and setting in the table has its 40 variants committed, once each
+ok 74 - every tier and setting in the table has its 40 variants committed, once each
+  ---
+  duration_ms: 0.212304
+  type: 'test'
+  ...
+# Subtest: the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+ok 75 - the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+  ---
+  duration_ms: 18.273004
+  type: 'test'
+  ...
+# Subtest: every committed run (all 200) replays exactly as committed
+ok 76 - every committed run (all 200) replays exactly as committed
+  ---
+  duration_ms: 212959.868351
+  type: 'test'
+  ...
+1..76
+# tests 76
+# suites 0
+# pass 76
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 239208.386925
+EXIT 0
