@@ -1,0 +1,133 @@
+TAP version 13
+# Subtest: CI's commands run the four tools tests the t-int-engine merge added
+ok 1 - CI's commands run the four tools tests the t-int-engine merge added
+  ---
+  duration_ms: 1.804487
+  type: 'test'
+  ...
+# Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 2 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+  ---
+  duration_ms: 0.855369
+  type: 'test'
+  ...
+# Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 3 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+  ---
+  duration_ms: 12.565177
+  type: 'test'
+  ...
+# Subtest: the glob reader matches bash without globstar
+ok 4 - the glob reader matches bash without globstar
+  ---
+  duration_ms: 0.150742
+  type: 'test'
+  ...
+# RACE chase as data normal: his top speed 285 px/s (PHYS.maxRun 285); chase 300 px/s; tell 1.00 s from 0.03 s; chase from 1.07 s; he in the light at 2.23 s, its head 267 px behind: MARGIN 0.89 s; touched false
+# RACE chase as data easy: his top speed 285 px/s (PHYS.maxRun 285); chase 170 px/s; tell 1.60 s from 0.03 s; chase from 1.63 s; he in the light at 2.23 s, its head 511 px behind: MARGIN 3.00 s; touched false
+# RACE chase 230 (flown beside) normal: his top speed 285 px/s (PHYS.maxRun 285); chase 230 px/s; tell 1.00 s from 0.03 s; chase from 1.07 s; he in the light at 2.23 s, its head 346 px behind: MARGIN 1.51 s; touched false
+# RACE chase 230 (flown beside) easy: his top speed 285 px/s (PHYS.maxRun 285); chase 130 px/s; tell 1.60 s from 0.03 s; chase from 1.63 s; he in the light at 2.23 s, its head 533 px behind: MARGIN 4.09 s; touched false
+# STOP normal: he stopped at x 2349 (open: the curtains are 1150-1320, 2050-2220); tip shadow at 2.03 s, touch at 2.63 s: shadow showed 0.60 s (rule 0.6 s)
+# STOP easy: he stopped at x 2349 (open: the curtains are 1150-1320, 2050-2220); tip shadow at 3.33 s, touch at 4.33 s: shadow showed 1.00 s (rule 1 s)
+# HIDE normal: hunted true; he let go at x 2143; lost at 1.57 s, asleep again at 7.10 s; touched false
+# HIDE easy: hunted true; he let go at x 2143; lost at 1.63 s, asleep again at 6.13 s; touched false
+# Subtest: the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board's 230 flown beside it)
+ok 5 - the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board's 230 flown beside it)
+  ---
+  duration_ms: 39.284919
+  type: 'test'
+  ...
+# Subtest: the other half: he stops in the OPEN mid-race; its tip finds him after its shadow, both settings
+ok 6 - the other half: he stops in the OPEN mid-race; its tip finds him after its shadow, both settings
+  ---
+  duration_ms: 9.379435
+  type: 'test'
+  ...
+# Subtest: the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, never touching him
+ok 7 - the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, never touching him
+  ---
+  duration_ms: 21.036438
+  type: 'test'
+  ...
+# Subtest: the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+ok 8 - the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+  ---
+  duration_ms: 1.713673
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+ok 9 - Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+  ---
+  duration_ms: 0.222183
+  type: 'test'
+  ...
+# Subtest: ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+ok 10 - ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+  ---
+  duration_ms: 5.071372
+  type: 'test'
+  ...
+# Subtest: a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+ok 11 - a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+  ---
+  duration_ms: 2.204173
+  type: 'test'
+  ...
+# Subtest: WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+ok 12 - WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+  ---
+  duration_ms: 0.768651
+  type: 'test'
+  ...
+# Subtest: losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+ok 13 - losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+  ---
+  duration_ms: 3.030048
+  type: 'test'
+  ...
+# Subtest: the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+ok 14 - the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+  ---
+  duration_ms: 6.205996
+  type: 'test'
+  ...
+# Subtest: the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+ok 15 - the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+  ---
+  duration_ms: 6.166088
+  type: 'test'
+  ...
+# Subtest: the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+ok 16 - the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+  ---
+  duration_ms: 27.458626
+  type: 'test'
+  ...
+# Subtest: the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+ok 17 - the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+  ---
+  duration_ms: 16.711799
+  type: 'test'
+  ...
+# Subtest: the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+ok 18 - the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+  ---
+  duration_ms: 0.157025
+  type: 'test'
+  ...
+# Subtest: after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+ok 19 - after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+  ---
+  duration_ms: 0.149531
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1523.708489
+EXIT 0

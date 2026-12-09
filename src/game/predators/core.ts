@@ -15,6 +15,7 @@ import { ROOT_SPEED, ROPE_SPEED } from '../rope.ts';
 import { watcherSees } from '../stillness.ts';
 import type { ClockDef } from '../stageKit.types.ts';
 import type { Act, Box, Glance, Outcome, Phase, Post, PredatorDef, PredatorEvents, PredatorState, Prey, Scene, Way } from './types.ts';
+import { checkRail } from './rail.ts';
 
 /** the shortest tell any kind may have (s): R-159.1's "0.5 s warning" */
 export const TELL_MIN = 0.5;
@@ -103,6 +104,8 @@ export function checkPredator(def: PredatorDef): string[] {
   if (def.fears?.length && !def.beatenBy.lure) say('it fears something, so it needs a lure outcome');
   if (def.glance) for (const m of checkGlance(def.glance)) say(m);
   if (def.glance && def.habit !== 'sweep') say('only a sweeper glances between its passes');
+  // (a roof-rail hunter's own rules: predators/rail.ts checkRail, which says its own kind's name)
+  bad.push(...checkRail(def));
   return bad;
 }
 

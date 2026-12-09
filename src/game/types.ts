@@ -40,6 +40,7 @@ export type EnemyType =
   | 'ocelot'       // Ocelot
   | 'turtle'       // Snapping turtle (World 2's river snappers): hides in its shell from the front, kick the shell to send it sliding
   | 'jaguar'       // Jaguar: crouch, leap, land (the big sloth predator)
+  | 'oldThorn'     // the Old Thorn (3-5): a great vine's head on its own roof rail (predators/rail.ts)
   | 'boa'          // Boa constrictor: coiled ambusher with a long strike
   | 'caiman'       // Spectacled caiman: slow armoured lunger
   | 'tayra'        // Tayra: fast low dasher
@@ -233,6 +234,8 @@ export interface Enemy {
   /** a cast animal that KEEPS a stage clock (ENG-25; 2-5.md NEW 2: the snapper on its stones' bar, gen2/worlds/w2Cast.ts): the kit runs it
    *  as an `onBeat` kind, its tell only on the clock's 'warn' and its act only on its 'on' (castPlay.ts hands it the clock's read) */
   kitBeat?: import('./beat.ts').OnBeat;
+  /** a ROOF-RAIL hunter's rail (predators/rail.ts; direct/lay.ts `rails`): the points of the roof path its head moves along and never leaves */
+  kitRail?: ReadonlyArray<{ x: number; y: number }>;
   /** a cast animal leaving for good, 0..1 through its glide away (castPlay.ts): the art fades and flattens it */
   glide?: number;
   /** a snake that starts asleep (protoStage.ts 1-3): it lies still until Pokey comes close, so the first one is a free punch */
