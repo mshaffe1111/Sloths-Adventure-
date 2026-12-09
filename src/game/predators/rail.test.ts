@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { checkPredator, tellOf, TELL_MIN } from './core.ts';
 import { OLD_THORN, WORLD3 } from './world3.ts';
 import { castDef } from './registry.ts';
-import { chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './rail.ts';
+import { resetRail, chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './rail.ts';
 import { HERO_SPRITE_SCALE, HERO_UNITS } from '../heroSprite.ts';
 import { newPredator } from './core.ts';
 import type { LurePost } from './lure.ts';
@@ -258,4 +258,21 @@ test('the toy\'s pieces: two moss curtains under its rail, the lantern past them
   for (const p of RAIL) assert.ok(FLOOR - HERO_BODY <= p.y + OLD_THORN.rail!.tip, 'a standing sloth\'s body is in the tip\'s reach');
   // (Pokey heights are his drawn height, the catalog's: the brief's unit)
   assert.equal(POKEY_H, HERO_UNITS * HERO_SPRITE_SCALE);
+});
+
+test('after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept', () => {
+  for (const easy of [false, true]) {
+    const s = hunter(1000);
+    s.asleep = false; s.phase = 'act'; s.x = 2400; s.y = railY(RAIL, 2400);
+    s.rail!.tip = 'touch'; s.rail!.search = 1;
+    resetRail(OLD_THORN, s, easy);
+    assert.equal(s.asleep, true);
+    assert.equal(s.phase, 'rest');
+    assert.equal(s.rail!.mood, 'asleep');
+    assert.equal(s.rail!.tip, 'none');
+    assert.equal(s.rail!.search, -1);
+    assert.equal(s.x, 1400, 'the nearest point of its loop');
+    assert.ok(Math.abs(s.y - railY(RAIL, s.x)) < 1e-9);
+    assert.ok(s.cool >= OLD_THORN.cool);
+  }
 });

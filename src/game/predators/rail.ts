@@ -167,6 +167,24 @@ export function hearRail(def: PredatorDef, s: PredatorState, n: Sound, easy: boo
   return woke ? 'woke' : 'drawn';
 }
 
+// ───────────────────────────── the catch's reset ─────────────────────────────
+
+/**
+ * After a catch (ENG-35G's tangle: he is back at the last lantern; CastPlay.tangled resets every catch: 'tangle' member): the hunter is
+ * reset too. It sleeps again where it is on its loop (the nearest point of it), its tip drawn up, no search, no noise it was going to,
+ * with a full beat before it may tell again. Its rail and its loop are kept.
+ */
+export function resetRail(def: PredatorDef, s: PredatorState, easy: boolean): void {
+  const r = s.rail;
+  if (!r || s.phase === 'gone') return;
+  s.x = clamp(s.x, r.loop[0], r.loop[1]);
+  s.y = railY(r.pts, s.x);
+  s.lost = 0;
+  s.look = 0;
+  s.cool = Math.max(s.cool, def.cool * (easy ? Math.max(1, def.easy.cool) : 1));
+  sleep(s, r);
+}
+
 // ───────────────────────────── the step ─────────────────────────────
 
 const enter = (s: PredatorState, phase: PredatorState['phase']): void => {
