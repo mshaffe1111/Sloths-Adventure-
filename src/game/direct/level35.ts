@@ -36,19 +36,21 @@ export const LINES_35 = {
 export const X = {
   width: 16200, spawn: 160, exit: 15900, border: 1600,
   /** the lanterns: checkpoints, and the lights it will not enter; they cut the roof into one stretch per head */
-  lanterns: [1900, 5200, 7550, 10000, 13950] as const,
+  lanterns: [1900, 5200, 7450, 10500, 13950] as const,
   /** plain flags only where the flag test needs one (under 2,300 px between checkpoints) */
-  flags: [3900, 12000] as const,
+  flags: [4100, 8300, 12750] as const,
   /** beat 3: the first curtain, which the head drifts over asleep */
   c1: 2800,
   /** beat 4: two leaf crossings, each a step from a curtain (the first just past C1, where it has just drifted over) */
   leaves4: [[3000, 3350], [3750, 4150]] as const, c4: [3550, 4350] as const,
   /** beat 5: the first chase's leaves, across the whole floor, under the second head's loop; the next lantern 550 px on */
-  leaves5: [6200, 7000] as const,
+  leaves5: [6550, 7000] as const,
   /** beat 6: the heart in hollow B */
   heart: 8000,
   /** beat 7: the only gap on (water), under the third head */
   gap: [8950, 9100] as const,
+  /** beat 7: the pebble pile, on the safe side of the gap, in view of Dot's line */
+  pile: 8600,
   /** beat 8: the gallery's curtains, every 350 px (about 3.9 Pokey lengths; Easy one more in the climax) and its leaves */
   gallery: [10700, 11050, 11400, 11750, 12100, 12450, 12800, 13150] as const, galleryEasy: 12625, leaves8: [10650, 13250] as const,
   /** beat 9: the run home's leaves, across the whole floor */
@@ -59,13 +61,13 @@ export const X = {
 const up = (x: number, d = 0) => ({ x, y: FLOOR - RAIL_UP + d });
 const RAILS: Record<'r1' | 'r2' | 'r3' | 'r4', RailRow> = {
   /** beats 3-4: it drifts in asleep from the right, over the first curtain, then back over the leaves */
-  r1: { kind: 'oldThorn', pts: [up(2200), up(3300, 6), up(4900)], at: 3700, loop: [2500, 4000], facing: -1 },
+  r1: { kind: 'oldThorn', pts: [up(2200), up(3300, 6), up(4900)], at: 3700, loop: [2500, 3850], facing: -1 },
   /** beat 5: asleep over the leaves he must cross */
-  r2: { kind: 'oldThorn', pts: [up(5700), up(6600, -6), up(7250)], at: 6500, loop: [6300, 6800] },
+  r2: { kind: 'oldThorn', pts: [up(5700), up(6600, -6), up(7200)], at: 6500, loop: [6300, 6800] },
   /** beat 7: over the only gap on */
   r3: { kind: 'oldThorn', pts: [up(8300), up(9000, 6), up(9700)], at: 9025, loop: [8800, 9200] },
   /** beats 8-10: the gallery's patrol, the run home, and its sleep behind him */
-  r4: { kind: 'oldThorn', pts: [up(10300), up(11800, -6), up(13700)], at: 11400, loop: [11200, 13000] },
+  r4: { kind: 'oldThorn', pts: [up(10800), up(11800, -6), up(13700)], at: 11400, loop: [11300, 12500] },
 };
 
 const curtainRoot = (x: number) => ({ x0: x - 100, x1: x + 100, floor: FLOOR, up: CURTAIN_ROOT_UP, bare: true as const });
@@ -117,11 +119,14 @@ function layout(s: Setting): DirectLayout {
       name: '6 hollow B', x0: 7700, x1: 8400,
       floors: [floor(7700, 8400)],
       hearts: [{ x: X.heart, floor: FLOOR }],
+      flags: [{ x: X.flags[1], floor: FLOOR }],
     },
     {
       name: '7 the pebble', x0: 8400, x1: 9700,
       floors: [floor(8400, X.gap[0]), floor(X.gap[1], 9700)],
       rails: [RAILS.r3],
+      // (the pile on the safe side of the gap, in view of Dot's line; the throw's tip is the kit's own, ENG-35Z's row)
+      pebbles: [{ x: X.pile, floor: FLOOR }],
       says: [{ x: 8450, text: LINES_35.pebble, teach: true }],
     },
     {
@@ -131,7 +136,7 @@ function layout(s: Setting): DirectLayout {
       rails: [RAILS.r4],
       ...curtains(gallery),
       leaves: [{ x0: X.leaves8[0], x1: X.leaves8[1], floor: FLOOR }],
-      flags: [{ x: X.flags[1], floor: FLOOR }],
+      flags: [{ x: X.flags[2], floor: FLOOR }],
     },
     {
       name: '9 the run home', x0: 13300, x1: 13950,
