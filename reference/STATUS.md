@@ -149,6 +149,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   apart, never two on screen), 8 curtains Normal / 9 Easy. Expert Normal died 8x at beat 7's gap: tracing. RULED 5:47 PM: merge t-eng-35
   24fcbbe7e now and re-measure; keep each chase's lantern within ~600 px of the leaves' end (35H's flown race); the pile's say only if it
   teaches the throw (no new words).
+  5:48 PM (its line): merged 24fcbbe7e; head 7208186ec; quick tiers seeds 1-3: Normal ~109 s, Easy ~85 s (kid/adult), middle N 152.7,
+  expert N 127.8; every run to the exit, no rescue; CHILD NORMAL 348.7 s with 12 catches. The expert's 8 'pit' deaths were tangles in
+  beat 4 before the merge (2 in 3 runs after). Every chase lantern now within 600 px of its leaves. The throw: Matt's pebble line has no
+  'throw', so no kit tip; nothing names the control. RULED 5:49 PM: (A) more crossings beside cover (beats 4, 5, 7, 8), a ~12-curtain
+  gallery, a second pebble use where it fits; up to ~22,000 px; BAR UNCHANGED 2:20 both settings, STOP with numbers if Easy cannot
+  without filler. Child Normal's 12 catches are NOT the bot gap now: traced per head, fixed in data, <= 4 a run. The throw: it checks
+  whether a played stage teaches it before 3-5 (stage + line); if not, a line goes to Matt.
 - ENG-35Z 5:47 PM (its line; I CHECKED the branch): 24fcbbe7e the PEBBLE ROW (lay.ts Beat.pebbles: a pile = one kit room, reach 520,
   never runs out; teaching only via the row's say); pebbleRow.test 3/3 (lay + real engine both settings: thrown, 'land' heard once, the
   head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
