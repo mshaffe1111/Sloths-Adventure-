@@ -52,6 +52,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   LOOK 1:25 PM (its transcript and branch, not its summary): head c5d66fd1a pushed; its own log shows tsc 0, generality/known/art PASS,
   plainBots 5/5 (hum toy runs line-for-line as base; the bar toy's put-backs moved because the rung card makes bots stop to read).
   Suite, lock, stills and grotto stills all running in the background; on time for ~2:56 PM.
+  1:51 PM (its note; the lead checks the logs at its push): lock 102/102 unchanged vs 857e84cf6; every bar-named file ALONE fail 0
+  (hum 11/11 with KEEP THE BEAT 160/160, worst creep note 73.1 ms; the help, guide and dot files); validate.test the inherited same 5
+  names; sayspage 3-3 PASS in all 4 runs; stills done both ways. The wayside line: NO REAL STAGE (it is 3-9's half-way aside, by
+  position; the toy carries mini 9 and its half-way lies over the creep's water). CLOSED. Suite ends ~2:50 PM, drawcheck alone after
+  (~17 min), then 3-92 alone for the grotto; it pushes what it has at 2:59 PM, frozen head inside its 3:44 PM stop.
 - ENDED: ENG-34P ACCEPTED 1:16 PM, archived ($22.89; 11:03 AM to 1:15 PM). t-eng-34p 6c908af21 (code 789d9380a; it merged t-eng-34l in
   for the ruling's line). CHECKED by the lead in its logs: ledgeSteady RED before the line 0/1, GREEN after 1/1; 18 affected files whole
   on 789d9380a 145/145 with KEEP THE BEAT 160/160; lock 102/102 unchanged (on 0c6b69ff7); clipcheck PASS (83 known); drawcheck alone
