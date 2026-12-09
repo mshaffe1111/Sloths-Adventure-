@@ -89,6 +89,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   RULED B 4:37 PM: A is loosening in disguise, dropped. The check judges every stage AS THE GAME BUILDS IT (proto, direct, gen2, old only
   where used), climbs timed by a model proven against the bots, 6 s line and every world kept, planted red. 1 h 30, hard stop 2 h;
   checkpoint (b) at 20 min with the GROWTH lines as played. If it is not done, REL-0109 waits for it (3-4 and 3-5 ship together).
+  CHECKPOINT (b) 4:43 PM; GO 4:44 PM. As played (climbs still untimed) the growth has NO BREAK on c5d66fd1a or b87e0333 (World 3 188.5
+  -> World 4 199.3 -> World 5 243.8): THE RED WAS THE READ. Plan: an asPlayed switch (the game's own dispatch in node), climbTime.ts
+  times hand-built climbs over levelCheck's reach graph (vs the old chain model: mean -6.1%, worst 10.8%). FOUND: the castBots bots
+  do not finish climbs (4-1, 4-3 0/5, 5-8 0/4): no bot proof of any climb; and the played 4-7 models at 103.9 s (under 2:00?): castBots
+  quick tiers asked for the fact. Push by 6:06 PM, hard stop 6:36 PM.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
@@ -171,7 +176,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
    question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
-6. Follow-ups: the generator's own tests judge old-builder stages the game builds another way (HAND_STAGES; ENG-GROW 12-09 lists
+6. Follow-ups: the castBots bots cannot finish a climb (hand-built or old: 4-1, 4-3, 5-8; ENG-GROW 12-09), so no climb is bot-proven;
+   the generator's own tests judge old-builder stages the game builds another way (HAND_STAGES; ENG-GROW 12-09 lists
    which stageQuality tests); water per pool at its own surface (an engine piece; today one waterY per stage, so a pool above L0 reads as a pit:
    DIRECT-34 12-09); deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
    3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the head at the closing
