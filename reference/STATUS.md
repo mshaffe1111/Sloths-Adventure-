@@ -25,7 +25,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (11:02 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (11:06 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
@@ -38,73 +38,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   with beads at the left edge; the card upright shows "0/6" pale and "4/4" gold pills on the parchment, readable, nothing cut (its own
   fix: the first pills were near-invisible). Upright mid-replay shows no thread (the ruled camera limit). Running: 283 files, lock.
   10:21 PM: its lock pushed (4d2c085ff): base fc3980127 vs head b6911786d, 102/102 unchanged (REPORTED in the commit).
-- ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
-  the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
-  and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
-  9:42 PM finding: the bar toy's pool lies inside the start phrase's reach on purpose (34A's splash tests). Ruled 9:43 PM (A): the
-  ledge row names its put-back stretches (a general field, itself checked); one field on barHarness 'start', no geometry moved.
-  CHECKPOINT 1 9:51 PM ACCEPTED 9:51 PM (daa857665): phraseCheck flown through InputEngine both settings, plants refused by name; NEW
-  PLAYER and CAREFUL bots finish both toys 16/16, 0 rescues, never-stuck guard 8 s (REPORTED). No piece fault yet. Asked: the new
-  player's 129 splashes per phrase (a looping phrase would be a piece finding), the CHILD tier.
-  9:53 PM answer (REPORTED; plainBots.test now FAILS if a phrase sets him back on its ledge 3 times running): no phrase loops him (0
-  put-backs on any phrase ledge, every bot, both toys, both settings, 16 seeds). Its splashes are all at the toy's two lianas; the
-  longest run is 22 in a row at liana 2 (Normal, seed 8), 12 on Easy (seed 14); the careful player's longest is 1. No tiers yet.
-  Ruled 9:55 PM: the liana is an old piece and not this job's (finding logged in Next 6); YES to a CHILD-thumb variant (castBots'
-  child press and timing, both toys, both settings, 16 seeds, same failure rule) in this job; new push time to come from it.
-  10:02 PM CHILD (REPORTED, 186332b40): every child run exits, 0 rescues, 0 lives; but the 3-running rule trips on Easy seed 3:
-  4 running onto 'creep' (hum toy) and 3 onto 'start' (bar toy's named pool). Cause (traced by it, toy geometry read by the lead):
-  the creep's root starts 44 px before the ledge's lip with water 50 px under, so a late press walks him in. RULED 10:04 PM:
-  (1) phraseCheck refuses a phrase whose first catch from below has no floor under its whole count-in stretch; the hum toy's ledge
-  floor runs on under the root to the first note (nothing else moved; shared file, every line listed); the child rerun, any bot lip
-  aim stated, not tuned. (2) A named putBack stretch is exempt from the 3-running rule; putBack on a shipping-registry stage is
-  refused by a test. Push 12:35 AM unless it says otherwise.
-  10:07 PM both in (REPORTED, 6ebf82223; phraseCheck 9/9): rule 0 refuses the old creep by name; the toy's water now starts at each
-  setting's first note (1979 Normal, 2030 Easy; HUM_TOY.water [2030, 2500]); 34C's humSound.test:103 drops him at water[0]+300 =
-  2330, open water both settings (merge-box note); 34D uses no water x. putBackFaults over the registry: 3-2, 3-3 none; plant refused.
-  10:09 PM finding (REPORTED): with floor under the count-in, the first creep thread is touched ON FOOT (it hangs to y 692), so
-  hum.test KEEP THE BEAT fell to 60/160 clean (all reach the shrine). RULED (A)+(C): rule 0b refuses a crept note a standing body can
-  meet; the toy's creep threads end 10 px over the root line (570 Normal, 590 Easy), nothing else moved; KEEP THE BEAT back to 160/160
-  with no number moved, else stop; 34C humSound and 34D humReplay run against it in a scratch tree; one still of the hanging touch.
-  10:10 PM (A) collides (CHECKED by it): thread.ts refuses a thread under 40 px; hum.test:210 needs the hanging touch; the window
-  that fits all is y 597-600 on Easy, 3 px. RULED 10:11 PM (R), replacing (A): the threads stay as at 6ebf82223; the FLOOR ends a
-  standing reach (computed from his body box and the touch test) short of the first creep note, the water starts there; rule 0
-  amended to "floor from the root's near end to where 0b allows, at least most of the count-in" (bound said by it); 0b unchanged.
-  10:13 PM (R) built (REPORTED): STAND_SHORT 31.5 px (half body 22 + a frame of run 9.5; flown 14.7-14.9 px past an end); floor ends
-  Normal 1947.5 (90% of count-in), Easy 1998.5 (92%); bound 3/4. 0b also caught Easy's LAST creep thread 2 px before the far bank
-  (already so at 6ebf82223). RULED (S): Easy's far bank starts at 2529.5 (Normal 2500), the rule stays strict.
-  10:17 PM STOPPED (REPORTED, dea7feea9): KEEP THE BEAT 117/160: a running lip jump carries him 48-66 px past note 1 in the air.
-  34C humSound 2/2 and 34D humReplay 7/9 (2 fail, inherited or not: asked) on scratch merges. RULED 10:18 PM (U)+(V): 0b's reach
-  adds the flown running-catch carry per setting; the toy's floor end is computed from the same reach; rule 0's bound 2/3. STOP
-  RULE: if KEEP THE BEAT is not 160/160, no fourth geometry; the trace comes to the lead (this or the base toy with another child fix).
-  10:20 PM carry FLOWN (REPORTED): a running lip jump holds the root 33-52 px past the floor's end on time, up to 116.5 px with the
-  forgiveness frames (both settings). 34D's humReplay is 9/9 on its own head, so its 2 reds were the toy's. RULED (Y): carry 116.5
-  + a frame; floor ends Normal 1853 (61% of count-in), Easy 1904 (66%); rule 0's bound 3/5. Bar: KEEP THE BEAT 160/160, humReplay
-  9/9 and humSound 2/2 on scratch merges, no number moved, the child per phrase, the still.
-  10:24 PM STOPPED (REPORTED, 7bdfc7f81): KEEP THE BEAT 158/160; all else at the bar (phraseCheck 12/12, plainBots 5/5 with longest
-  run 1-2, humReplay 9/9 and humSound 2/2 on scratch merges). The 2: a child's late press PLUS his double jump carries 142-186 px.
-  RULED 10:25 PM (1), the last carry: REACH.carry = furthest hold over every jump the engine allows (on time, late, double at any
-  frame), flown per setting; rule 0's bound 1/3; stop before building if under 1/3. Not (2): the child's walk-off follows his lip aim
-  wherever the lip is (its finding). Not (3): no number moves.
-  10:26 PM the lead opened its (Y) still (hang-note1-sideways): Pokey hangs on the root at note 1, the floor's end at the left
-  pillar, the thread read thin with its beads; nothing cut. Dot's dark-zone card sits over the water in the toy (a toy matter).
-  10:26 PM STOPPED before building (REPORTED): the furthest hold over every jump (a late press plus a late double jump) is 337.6 px
-  Normal / 411.3 Easy, longer than the count-in, so no floor can satisfy rule 0 and 0b together. RULED 10:27 PM: (1) the toy back to
-  fc3980127's creep (water from the lip at 1700), keeping only (S); (2) RULE 0 REMOVED (its premise wrong: the child's walk-off follows
-  his lip aim wherever the lip is); 0b cut to the natural approaches, standing and the ON-TIME running jump (carry 51.8/42.8 + a
-  frame); a late or double scramble earns a soft note; (3) plainBots' rule recast: FAIL if any bot is set back on more than half its
-  attempts at a phrase (a loop); runs of 3+ are listed for the help ladder, not failures (3 running measured luck at a 25% late
-  press); (4) KEEP THE BEAT 160/160 unchanged. LESSON: four toys in an hour chased a rule built on a guess; the first finding (the
-  child's lip aim) already said it.
-  10:30 PM built (REPORTED, d5d12f400; phraseCheck 12/12): the toy differs from fc3980127 only by Easy's far bank (2529.0); rule 0
-  gone with its comment; on-time carry flown over every phase of his last step: 69.2 px Normal, 55.3 Easy (same definition, pinned);
-  both 0b plants refused by name. The bar running.
-  10:34 PM BAR MET (REPORTED, d5d12f400; logs 1daa301f5): 56/56 incl. KEEP THE BEAT 160/160 clean, the base's own numbers; 34C
-  humSound 2/2 and 34D humReplay 9/9 on scratch merges; tsc, generalitycheck PASS. Child on 'creep': Normal 4/20 tries set back
-  (20%), Easy 10/26 (38.5%), longest runs 1-4: listed for the help ladder. The lead opened the final still (sideways): Pokey hangs on
-  the root over the water at note 1; the threads read faint (34B's stand-in; the painted art job). Left: lock, importers, report.
-  11:05 PM DONE, ACCEPTED on its logs (opened by the lead at 1976982d1): code d5d12f400; phraseCheck 12/12; 56/56 with KEEP THE BEAT
-  160/160; lock 102/102 unchanged; importers 319/319; 34C humSound 2/2, 34D humReplay 9/9 on scratch merges. The report lists the six
-  toys and what each taught. Waiting only on timecheck's line (shallow clone), then archive.
+- ENDED: ENG-34E ACCEPTED 11:05 PM, archived 11:06 PM ($24.93, 1.5 h). t-eng-34e 1976982d1 (code d5d12f400). CHECKED by the lead in its
+  logs: phraseCheck 12/12; hum/thread/phrase/phraseCheck/plainBots 56/56 with KEEP THE BEAT 160/160; lock 102/102; importers 319/319;
+  34C humSound 2/2 and 34D humReplay 9/9 on scratch merges. timecheck PASS over its 23 commits (REPORTED). About $10 of its cost went
+  to the six toys (the lead's rule 0, built on a guess); the report lists them.
 - ENDED: REL-0108 ACCEPTED 11:02 PM, archived ($11.54, 1.25 h). 0.10.8 candidate = release-0.10.8 1dd2e361c (report-only after it, to
   6cfa973e8). CHECKED by the lead: candidate.yml 48218200099 success 29/29 on 1dd2e361c (gh api); lock log 102/102 unchanged; the
   lead's own build of 1dd2e361c, 8 page plays: bare33 x4 163.4-166.6 s, play33b x4 183.3-188.8 s, all to the exit, 0 hits, deaths,
