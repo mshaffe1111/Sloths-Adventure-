@@ -81,24 +81,25 @@ export const X = {
   /** beat 4 (the lead's ruling 2: plain flags where the cap stretch needs them, levels.test's 2,300 px): the flag on the quiet floor past
    *  phrase 1's reach, Dot's line, the moss dip (two caps), the flag between the rows, the water (three caps), the stair up */
   quietFlag: 3700, capsSay: 5250, dip: 5400, capsFlag: 5900, water: 6200, stair: [7300, 7400],
-  /** beat 5: the climb's ledge and its wall */
-  climb: [7700, 8090], wall: 8100,
+  /** beat 5 (the lead's ruling on length, 3:47 PM: the level's own beats): the second creep's ledge, its root's near end and its pool; then
+   *  the climb's ledge and its wall */
+  creep2: [7500, 7800], root2: 7756, pool2: [7800, 9000],
+  climb: [9300, 9690], wall: 9700,
   /** beat 6: the taught drip (on dry rock), the lip drip */
-  drip1: 8600, drip2: 9300,
-  /** beat 7 / 8: the breather's ledge (phrase 3) */
-  swing: [9700, 10000],
+  drip1: 10200, drip2: 10900,
+  /** beat 7 / 8: the breather's ledge (phrase 3's) */
+  swing: [11300, 11600],
   /** past phrase 3's reach: the plain flag for the pool and the chain, the still pool crossed on a root under lone humming threads (the
    *  band vamps), the one liana chain over water (its two near edges) and the plain flag between them */
-  chainFlag: 11800, still: [11900, 13000], edges: [13100, 13800], chainFlag2: 13650,
-  /** beat 9: the together ledge, its climb's wall */
-  together: [14300, 14600],
-  /** phrase 4's creep: its pool (soft, back on the together ledge) and root's near end; the far bank; the climb's wall (UP 3) */
-  pool4: [14900, 16300], root4: 14856, wall2: 16500,
-  /** the swing after phrase 4's reach (over a moss hollow), and its plain flag */
-  floorFlag: 16800, floorEdge: 18250,
+  chainFlag: 13400, still: [13500, 14600], edges: [14700, 15400], chainFlag2: 15250,
+  /** beat 9: the together ledge; its creep's pool (soft, back on the ledge) and root's near end; the climb's wall (UP 3) and the flag on
+   *  the far bank before it */
+  together: [15900, 16200], pool4: [16500, 18000], root4: 16456, wall2: 18400, floorFlag: 18300,
+  /** the swing after phrase 4's reach, over a moss hollow: its near edge */
+  floorEdge: 19850,
   /** beat 10: the top ledge, the drop, the grotto, the shrine */
-  home: [18750, 19050], drop: 19050, grotto: 19350, exit: 20650,
-  width: 21100,
+  home: [20350, 20650], drop: 20650, grotto: 20950, exit: 22250,
+  width: 22700,
 } as const;
 
 /** the creep's notes on a setting (x): beats 4, 5, 6 (three rising notes), then a rest, then the held note on 8 */
@@ -109,6 +110,9 @@ export const creepPool = (s: Setting): [number, number] => [X.creep[1], Math.max
 /** phrase 4's creep notes on a setting (x): beats 7 and 8, the first four beats of his creep from the root's near end (the count-in he
  *  catches it in after the count's note on 2 and the rest on 3) */
 export const TOGETHER_CREEP = [7, 8] as const;
+/** the second creep's notes on a setting (x): beats 4 to 7, a rising answer */
+export const CREEP2_BEATS = [4, 5, 6, 7] as const;
+export const creep2Notes = (s: Setting): number[] => CREEP2_BEATS.map((b) => X.root2 + b * ROOT_SPEED * beatOf(s));
 export const togetherNotes = (s: Setting): number[] => TOGETHER_CREEP.map((b) => X.root4 + (b - 3) * ROOT_SPEED * beatOf(s));
 
 /** phrase 3 and phrase 4's walked count: a note on beat 0 at the ledge's lip, one on beat 2 two beats of his creep on */
@@ -160,7 +164,7 @@ function humming(s: Setting): DirectLayout {
       petals: [{ x: 2900, floor: L0, n: 3 }, { x: 4300, floor: L0, n: 2 }],
     },
     {
-      name: '4 lit caps', x0: 5200, x1: 7600,
+      name: '4 lit caps', x0: 5200, x1: 7400,
       says: [{ x: X.capsSay, text: LINES_34.caps, teach: true }],
       // (taught over a moss dip: a cap gone dark is a drop into soft moss and a climb back out; then over water)
       floors: [
@@ -168,25 +172,33 @@ function humming(s: Setting): DirectLayout {
         { x0: dipEnd, x1: X.water, y: L0, style: 'moss_stone' },
         { x0: waterEnd, x1: X.stair[0], y: L0, style: 'moss_stone' },
         { x0: X.stair[0], x1: X.stair[1], y: L0 - 60, style: 'moss_stone' },
-        { x0: X.stair[1], x1: X.wall, y: L1, style: 'moss_stone' },
       ],
       caps: [...capRow(X.dip, L0, 2, CAP_CLOCK.id), ...capRow(X.water, L0, 3, CAP_CLOCK_2.id)],
       softWater: [{ x0: X.water, x1: waterEnd, back: { x: X.water - 120, floor: L0 } }],
       flags: [{ x: X.capsFlag, floor: L0 }],
-      dark: [{ x0: 5200, x1: 7600, floor: L0, glows: [{ x: 5500, y: L0 - 120, awake: true }, { x: 6400, y: L0 - 120, awake: true }, { x: 7400, y: L0 - 120, awake: true }] }],
-      petals: [{ x: 7500, floor: L1, n: 1 }],
+      dark: [{ x0: 5200, x1: 7400, floor: L0, glows: [{ x: 5500, y: L0 - 120, awake: true }, { x: 6400, y: L0 - 120, awake: true }, { x: 7250, y: L0 - 120, awake: true }] }],
     },
     {
-      name: '5 phrase 2, the climb', x0: 7600, x1: 8200,
-      ledges: [{ id: 'climb', x0: X.climb[0], x1: X.climb[1], floor: L1, bars: 2 }],
-      flags: [{ x: X.climb[0] + 60, floor: L1 }],
+      name: '5 the second creep, then the climb', x0: 7400, x1: 9800,
+      // (the second creep: its own ledge and its own score, a rising answer of four on a root over a soft pool, back on its ledge)
+      ledges: [{ id: 'answer', x0: X.creep2[0], x1: X.creep2[1], floor: L1, bars: 3 }, { id: 'climb', x0: X.climb[0], x1: X.climb[1], floor: L1, bars: 2 }],
+      flags: [{ x: X.creep2[0] + 60, floor: L1 }, { x: X.climb[0] + 60, floor: L1 }],
+      roots: [{ x0: X.root2, x1: X.pool2[1] + 60, floor: L1, up: ROOT_UP[s], required: true }],
+      softWater: [{ x0: X.pool2[0], x1: X.pool2[1], back: { x: X.creep2[1] - 60, floor: L1 } }],
       // (a knotted thread climbed straight up: the grab on ONE, knots on 1 and 2, the rest knot held through 3, the top knot on 4)
-      threads: [{ x: X.wall - 26, top: L2, bottom: L1, look: 'dark', knots: 3, knotGap: 62, climb: true, note: { phrase: 'climb', beat: 0, knotBeats: [1, 2, 4] } }],
-      floors: [{ x0: X.wall, x1: X.still[0], y: L2, style: 'moss_stone' }, { x0: X.still[1], x1: X.edges[0], y: L2, style: 'moss_stone' }],
-      dark: [{ x0: 7600, x1: 8200, floor: L1, glows: [{ x: 7800, y: L1 - 110, awake: true }, { x: 8150, y: L2 - 110, awake: true }] }],
+      threads: [
+        ...creep2Notes(s).map((x, i) => ({ x, top: L1 - ROOT_UP[s] - 30, bottom: L1 - ROOT_UP[s] + 112 - i * 6, look: 'dark' as const, ...hum('answer', CREEP2_BEATS[i]) })),
+        { x: X.wall - 26, top: L2, bottom: L1, look: 'dark', knots: 3, knotGap: 62, climb: true, note: { phrase: 'climb', beat: 0, knotBeats: [1, 2, 4] } },
+      ],
+      floors: [
+        { x0: X.stair[1], x1: X.pool2[0], y: L1, style: 'moss_stone' }, { x0: X.pool2[1], x1: X.wall, y: L1, style: 'moss_stone' },
+        { x0: X.wall, x1: X.still[0], y: L2, style: 'moss_stone' }, { x0: X.still[1], x1: X.edges[0], y: L2, style: 'moss_stone' },
+      ],
+      dark: [{ x0: 7400, x1: 9800, floor: L1, glows: [{ x: 7600, y: L1 - 110, awake: true }, { x: 8500, y: L1 - 110, awake: true }, { x: 9400, y: L1 - 110, awake: true }, { x: 9750, y: L2 - 110, awake: true }], shine: [{ x: 8400, y: L1 + 30, r: 160 }] }],
+      petals: [{ x: 9100, floor: L1, n: 1 }],
     },
     {
-      name: '6 drips', x0: 8200, x1: 9600,
+      name: '6 drips', x0: 9800, x1: 11200,
       says: [{ x: X.drip1 - 260, text: LINES_34.drips, teach: true }],
       // (under a roof: a thin stone shelf over each drip, so the stalactite's cut top meets stone. The first is taught on dry rock: it only
       //  knocks; the second hangs from a lip he holds under)
@@ -198,17 +210,17 @@ function humming(s: Setting): DirectLayout {
         { x: X.drip1, top: L2 - 360, land: L2, clock: DRIP_CLOCK.id, cost: 'knock' },
         { x: X.drip2, top: L2 - 260, land: L2, clock: DRIP_CLOCK.id, shift: 3 * beatOf('normal'), cost: s === 'easy' ? 'knock' : 'heart' },
       ],
-      dark: [{ x0: 8200, x1: 9600, floor: L2, glows: [{ x: 8300, y: L2 - 120, awake: true }, { x: 9000, y: L2 - 140, awake: true }] }],
-      petals: [{ x: 8900, floor: L2, n: 1 }],
+      dark: [{ x0: 9800, x1: 11200, floor: L2, glows: [{ x: 9900, y: L2 - 120, awake: true }, { x: 10600, y: L2 - 140, awake: true }] }],
+      petals: [{ x: 10500, floor: L2, n: 1 }],
     },
     {
-      name: '7 breather', x0: 9600, x1: 9700,
-      hearts: [{ x: 9650, floor: L2 }],
+      name: '7 breather', x0: 11200, x1: 11300,
+      hearts: [{ x: 11250, floor: L2 }],
       // (a still pool of glow on the floor, the band vamps)
-      dark: [{ x0: 9600, x1: 9700, floor: L2, shine: [{ x: 9650, y: L2 + 20, r: 140 }] }],
+      dark: [{ x0: 11200, x1: 11300, floor: L2, shine: [{ x: 11250, y: L2 + 20, r: 140 }] }],
     },
     {
-      name: '8 phrase 3, swing time', x0: 9700, x1: 14250,
+      name: '8 phrase 3, swing time', x0: 11300, x1: 15850,
       ledges: [{ id: 'swing', x0: X.swing[0], x1: X.swing[1], floor: L2, bars: 1 }],
       flags: [{ x: X.swing[0] + 60, floor: L2 }, { x: X.chainFlag, floor: L2 }, { x: X.chainFlag2, floor: L2 }],
       // (the still pool: a long creep on a root under lone threads that hum as he passes, nothing to play on a beat)
@@ -220,13 +232,13 @@ function humming(s: Setting): DirectLayout {
       floors: [{ x0: far(e1), x1: e2, y: L2, style: 'moss_stone' }],
       lianas: [lianaAt(e1, L2), lianaAt(e2, L2)],
       softWater: [{ x0: X.still[0], x1: X.still[1], back: { x: X.still[0] - 120, floor: L2 } }, { x0: e1, x1: far(e1), back: { x: e1 - 120, floor: L2 } }, { x0: e2, x1: far(e2), back: { x: e2 - 120, floor: L2 } }],
-      dark: [{ x0: 9700, x1: 14250, floor: L2, glows: [{ x: 9850, y: L2 - 120, awake: true }, { x: 11200, y: L2 - 120, awake: true }, { x: 12600, y: L2 - 140, awake: true }] }],
-      petals: [{ x: 10800, floor: L2, n: 3 }],
+      dark: [{ x0: 11300, x1: 15850, floor: L2, glows: [{ x: 11450, y: L2 - 120, awake: true }, { x: 12800, y: L2 - 120, awake: true }, { x: 14200, y: L2 - 140, awake: true }] }],
+      petals: [{ x: 12400, floor: L2, n: 3 }],
     },
     {
-      name: '9 phrase 4, together', x0: 14250, x1: 18700,
+      name: '9 phrase 4, together', x0: 15850, x1: 20300,
       ledges: [{ id: 'together', x0: X.together[0], x1: X.together[1], floor: L2, bars: 3 }],
-      flags: [{ x: X.together[1] - 60, floor: L2 }, { x: X.floorFlag, floor: L3 }],
+      flags: [{ x: X.together[1] - 60, floor: L2 }, { x: X.floorFlag, floor: L2 }],
       // (the walked count on 0 and 2, a rest on 3, then the creep: notes on 7 and 8 under a root over a soft pool (back on this ledge);
       //  the climb up to the top line comes after (the check judges no way from a root to a climb, so the climb is not one of its notes))
       threads: [
@@ -239,12 +251,12 @@ function humming(s: Setting): DirectLayout {
       floors: [{ x0: far(e2), x1: X.pool4[0], y: L2, style: 'moss_stone' }, { x0: X.pool4[1], x1: X.wall2, y: L2, style: 'moss_stone' }, { x0: X.wall2, x1: fe, y: L3, style: 'moss_stone' }, { x0: fe, x1: far(fe), y: L3 + 90, style: 'moss_stone' }, { x0: far(fe), x1: X.drop, y: L3, style: 'moss_stone' }],
       // (the swing after its reach, over FLOOR: a moss hollow under it, so a missed catch is a step down and a climb back out)
       lianas: [lianaAt(fe, L3)],
-      ...(s === 'normal' ? { drips: [{ x: 17200, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, cost: 'heart' as const }, { x: 17500, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, shift: 3 * beatOf('normal'), cost: 'heart' as const }] } : {}),
-      dark: [{ x0: 14250, x1: 18700, floor: L2, glows: [{ x: 14400, y: L2 - 120, awake: true }, { x: 15600, y: L3 - 120, awake: true }, { x: 17000, y: L3 - 120, awake: true }, { x: 18400, y: L3 - 120, awake: true }] }],
-      petals: [{ x: 16700, floor: L3, n: 2 }, { x: 17800, floor: L3, n: 2 }],
+      ...(s === 'normal' ? { drips: [{ x: 19000, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, cost: 'heart' as const }, { x: 19300, top: L3 - 300, land: L3, clock: DRIP_CLOCK.id, shift: 3 * beatOf('normal'), cost: 'heart' as const }] } : {}),
+      dark: [{ x0: 15850, x1: 20300, floor: L2, glows: [{ x: 16000, y: L2 - 120, awake: true }, { x: 17300, y: L2 - 120, awake: true }, { x: 18600, y: L3 - 120, awake: true }, { x: 20000, y: L3 - 120, awake: true }] }],
+      petals: [{ x: 18200, floor: L2, n: 1 }, { x: 18700, floor: L3, n: 2 }, { x: 19600, floor: L3, n: 2 }],
     },
     {
-      name: '10 the fall home', x0: 18700, x1: X.width,
+      name: '10 the fall home', x0: 20300, x1: X.width,
       ledges: [{ id: 'home', x0: X.home[0], x1: X.home[1], floor: L3, bars: 1 }],
       flags: [{ x: X.home[0] + 60, floor: L3 }],
       says: [
@@ -259,7 +271,7 @@ function humming(s: Setting): DirectLayout {
       ],
       floors: [{ x0: X.drop, x1: X.width, y: L0, style: 'moss_stone' }],
       backdrops: [{ kind: 'grotto', x: X.grotto, floor: L0 }],
-      petals: [{ x: 19900, floor: L0, n: 2 }],
+      petals: [{ x: 21500, floor: L0, n: 2 }],
     },
   ];
   // (Easy: a heart by every flag that has none within reach already, the game's rule)
