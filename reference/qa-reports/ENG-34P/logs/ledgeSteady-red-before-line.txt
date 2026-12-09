@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: the ledge glow is steady from the first frame of the wings' count-in, never before (one definition: q.shownAt), Normal and Easy, a plain phrase and an all-gold one
+not ok 1 - the ledge glow is steady from the first frame of the wings' count-in, never before (one definition: q.shownAt), Normal and Easy, a plain phrase and an all-gold one
+  ---
+  duration_ms: 41.785874
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/ledgeSteady.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: frame 170 (t 5.700): the glow is not steady while the wings are counting in
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/ledgeSteady.test.ts:45:18)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:120:16)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/ledgeSteady.test.ts:31:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1706.163168

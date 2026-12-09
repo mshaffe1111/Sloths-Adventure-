@@ -434,8 +434,8 @@ export class ThreadPiece implements StagePiece {
           h.wakeAt = from + ((h.beats[0] ?? q.first) - q.first) * B;
         }
       }
-      // (its score has shown when he stands on its ledge and every thread of it the score asked has woken: the ledge's glow holds steady)
-      markScore(this.stage, q.def.id, on && !q.armed && q.runs.every((m) => m.hum!.wakeAt === Infinity));
+      // (its score has shown: ONE definition, the wings' moment (q.shownAt, dotLight; the lead's ruling 12-09 1:12 PM ET): the ledge's glow holds steady)
+      markScore(this.stage, q.def.id, on && host.t >= q.shownAt - 1e-9);
     }
     const put = this.wasPut || Number.isNaN(x0) || Math.hypot(p.x - x0, p.y - y0) > HUM.put;
     this.wasPut = false;
