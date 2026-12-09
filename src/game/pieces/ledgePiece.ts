@@ -2,7 +2,7 @@
  * pieces/ledgePiece — the LISTENING LEDGES' floor glow (3-4; phrase.ts, ledgeGlow.ts) on the piece hook. A stage that lays listening
  * ledges (GeneratedStage.ledges) gets one: each ledge's floor glows, the width of the ledge, breathing on the stage beat by its index
  * from the stage's bar (PieceHost.bar: the ONE CLOCK), a little brighter on ONE, and steady while he stands on it once its score has
- * shown (phrase.ts scoreShown: the thread piece marks it; a ledge no hum thread names has no score, so it holds steady as he stands on it).
+ * shown (phrase.ts scoreShown: the thread piece marks it; a ledge no hum thread names has no score, so it breathes while he stands on it).
  *
  * Drawn on 'glow' (over the dark veil, lighting nothing: a light on the floor in the dark) with ONE picture baked once as the piece
  * starts (a soft oval, a radial gradient made there and never in a frame: PERFORMANCE-RULES §8), added with 'lighter'. It never hurts,
@@ -56,7 +56,8 @@ class LedgePiece implements StagePiece {
     for (const l of this.ledges) {
       if (!bar) { SHOW.set(l, 0); continue; }
       const on = bar.phrase(l.id).listening;
-      const steady = on && (!this.scored.has(l.id) || scoreShown(this.stage, l.id));
+      // (steady only once a score has shown: a ledge no hum thread names has none, so it breathes on the beat while he stands on it too)
+      const steady = on && this.scored.has(l.id) && scoreShown(this.stage, l.id);
       SHOW.set(l, ledgeGlow(host.t, bar.beat, bar.beats, steady));
     }
   }
