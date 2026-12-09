@@ -78,6 +78,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   stageQuality 'stages grow' red, World 3 whole 180.5 -> World 4 174.3 (line 6 s). The old builder's own World 3 stages (3-5..3-9, median
   181.1) were always longer than its World 4; base passed only because 3-2, 3-3 and the old 3-4 were short. 3-4 keeps its length.
   Target: World 4 typical median >= 182 s, World 4 only, by the old builder's own length means; check not loosened.
+  CHECKPOINT (a) 4:27 PM; GO 4:27 PM: World 4's base target 162.7 -> 166 (a per-world table in stageTime.ts); dry run World 4 median
+  174.3 -> 186.9 (4-1 +14.4, 4-4 +13.1 new attempt (pin 0 -> 1), 4-5 +27.4, 4-8 +6.6, 4-9 -5.1, the rest ~0); World 5 (187.5) stays longer.
+  D40 ruled: the old builder lengthens its own world at its own target, nothing hand-padded. Push by 5:36 PM, hard stop 6:06 PM.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
