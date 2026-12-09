@@ -1937,7 +1937,7 @@ export class GameEngine {
       this.humStep();
       return;
     }
-    // (a tangle: the world holds while the thorns curl and the warm fade closes, then he is at his last lantern)
+    // (a tangle: the world holds while the tangle curls round him and the warm fade closes, then he is at his last lantern)
     if (this.tangle) {
       this.stepTangle(dt);
       this.drumStep();
@@ -5147,7 +5147,7 @@ export class GameEngine {
       // it ran onto a blow already thrown at it: the blow wins, never a trade
       if (this.ranOntoBlow(k.e)) continue;
       if (checkAABBCollision(...this.pBox(), k.box.x, k.box.y, k.box.w, k.box.h)) {
-        // (a tangle kind's catch: soft thorns, back at the last lantern; never a hurt: hush.ts)
+        // (a tangle kind's catch: the soft catch, back at the last lantern; never a hurt: hush.ts)
         if (c.catchOf(k.e) === 'tangle') {
           this.tangleStart();
           break;
@@ -8304,7 +8304,7 @@ export class GameEngine {
     }
     if (this.proto?.decor) drawW2Decor(ctx, this.proto.decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, false);
     if (this.proto?.w3decor) drawW3Decor(ctx, this.proto.w3decor, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime, false, (id) => this.glowLit(id), (id) => !!this.platforms.find((pl) => pl.id === id)?.broken);
-    // (3-5's hunted ground, behind him: the dry leaves on their floors, the lanterns, the border's dead thorns; hushArt.ts)
+    // (the hunted ground (hush.ts), behind him: the leaf strips on their floors, the lanterns, the border band; hushArt.ts)
     if (this.currentStage.hush) this.drawHushBack(ctx);
     // Matt's World 3 and 4 puzzle sheets set in as dressing (artDress.ts)
     if (this.proto?.kitDecor) drawKitDecor(ctx, this.proto.kitDecor, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight }, this.player.x, false, (id) => this.kit?.roomDone(id) ?? {});
@@ -9581,7 +9581,7 @@ export class GameEngine {
   /** the iris after a tangle opens warm too (s left) */
   private tangleWarm = 0;
 
-  /** a tangle kind caught him: the thorns curl (HUSH.tangle.curl), the warm fade closes, and he is back at his last lantern */
+  /** a tangle kind caught him: the tangle closes round him (HUSH.tangle.curl), the warm fade closes, and he is back at his last lantern */
   private tangleStart() {
     if (this.tangle || this.down || this.isGameOver) return;
     const p = this.player;
@@ -9644,7 +9644,7 @@ export class GameEngine {
     this.rings.length = n;
   }
 
-  /** behind him: the leaves on their floors, the lanterns, the border's thorns */
+  /** behind him: the leaves on their floors, the lanterns, the border band */
   private drawHushBack(ctx: CanvasRenderingContext2D) {
     const h = this.currentStage.hush!;
     const x0 = this.camera.x;
