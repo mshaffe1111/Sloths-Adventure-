@@ -1,0 +1,61 @@
+ENG-35G: 3-5'S HUNTED GROUND (the border and its hush, the lanterns, the tangle and back to the last lantern, dry leaves, moss
+curtains). Role engine, effort high. Base: t-eng-34 at c5d66fd1a (3-4's frozen code head; `git fetch origin t-eng-34`, then
+`git rev-parse c5d66fd1a` for the full hash). Branch t-eng-35g from that hash (check it is free first), commits [skip ci]. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` in the same step.
+
+THE CLOCK IS THE POINT. Matt, 2:22 PM today: "level 3-5, your job is to get it done in 5 hours." That is the WHOLE stage: pieces, the
+merge, the level, played to the exit. Your piece has 2 hours. CHECKPOINT 1 at 40 minutes from your start (the plan below answered
+with file:line, and the first still: a lantern, a moss curtain hiding him and a dry-leaf strip on your toy, upright and sideways);
+PUSH at 2 h; hard stop 2 h 30. If anything will not fit, CUT it and say so at the checkpoint; never run long. Push t-eng-35g early.
+
+BESIDE YOU: ENG-35H builds the hunter itself (a roof-rail head, three moods, chase, feeling tip, edge pulse) on t-eng-35h. You do not
+touch predators/ beyond what item 3 names. You meet at three existing contracts, so a merge box can join you: stillness.ts Cover (your
+curtain is cover), predators/lure.ts LurePost (your lantern is a post the hunter fears), heroNoise.ts sound (your leaves make it).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief;
+reference/design/v2/3-5.md from origin/t-board-35 (section 6 THE RECOMMENDATION, Pitch 3 "c. Still Pokey's adventure" and "f. The
+rules it meets"); on your base: stillness.ts (Cover, inCover; 3-2's fern cover is how a cover is laid and drawn), predators/lure.ts,
+heroNoise.ts and noise.ts (Platform.quiet: moss is already quiet), the respawn and checkpoint path in engine.ts (how a put-back and a
+checkpoint work today; the help ladder's put-back count must still see a catch), zones.ts, humBus/hum (the hum that must fade), direct/lay.ts
+(rows), direct/registry.ts, the toys direct/barHarness.ts / gaitHarness.ts / threadFixtureStage.ts.
+
+THE PIECES (no new camera, no new physics):
+1. THE LANTERN (the door): a lay.ts row `lanterns`: a glow hollow that is a CHECKPOINT and a LurePost standing for the hunter's kind
+   (the hunter will not enter its reach). A warm round glow on the lantern's side of the screen when it is off screen (a small code
+   touch), so he always knows where to run. Dot waits at the lantern (she does not come into the dark): use Dot's existing place rules
+   (dotLight.ts placeOf or the guide's wait spot), no new Dot behaviour beyond standing there.
+2. THE TANGLE: a catch with the def flag `catch: 'tangle'` (ENG-35H raises it; on your toy make an existing kind carry the flag to
+   prove it): soft thorns curl round him (the painted overlay, ~0.8 s, no grab, no pain pose), a warm fade, back at the LAST LANTERN
+   he reached; the hunter is reset (a hook ENG-35H's kind will call: name it). Normal: a heart. Easy: no heart. It counts as a
+   put-back for the help ladder (helpRung.ts PutBackWatch), so Dot's help still comes at the 3rd.
+3. THE BORDER: a lay.ts row `border` (an x): grey dead thorns across the floor; past it the hum fades out (the 3-4 hum, if any, and
+   the glowworm light), the picture cools a little and a faint vignette sits at the edges (baked once, never per frame); back past it,
+   warm again.
+4. DRY LEAVES: a floor kind (a lay.ts row or a Platform flag) that makes a heroNoise sound on EVERY STEP he walks on it (creeping
+   quieter, standing silent); moss stays quiet as today. A small visible noise ring where a sound is made (a code touch), so a
+   muted phone shows it.
+5. THE MOSS CURTAIN: a lay.ts row `curtains`: hanging moss in the FRONT layer that is a stillness.ts Cover while he stands in it (in
+   cover and still = hidden from every watcher, as 3-2's fern). It sways when he moves inside it.
+6. THE ART: painted on Hugging Face by the lead NOW; it lands on ccr-30301e37-pzupmq in reference/art/hf35/cut/ (about 4:45 PM; the
+   lead tells you): the border's dead thorns, the lantern stone, the moss curtain, a dry-leaf floor strip, the tangle overlay. Build
+   the code against the sizes (curtain ~1.4 Pokey tall; lantern ~0.8 Pokey tall; leaf strip a floor tile; the tangle Pokey-sized),
+   then put the pictures in, in the catalog, sized against Pokey, each baked ONCE at load. No code-drawn stand-in ships: if the art
+   is late, say so; the merge box puts it in.
+7. A TOY: fixture stage 3-97 (check the id is free), registered as the other toys are: border, leaves, a curtain, two lanterns, an
+   existing predator carrying `catch: 'tangle'`.
+
+THE BAR (each with its counts line and log path; RED on the base where new):
+1. Tests: a lantern is a checkpoint and a post; a tangle catch goes back to the last lantern (Normal a heart, Easy none) and counts as
+   a put-back; the border fades the hum and cools the picture only past its x; a step on leaves makes a sound (creep quieter, still
+   none), moss none; in a curtain and still = covered; each row's checks in lay.ts.
+2. Every test file that imports what you change, whole; stillness, heroNoise, help*, lay, inventory, the respawn and checkpoint tests
+   whole; tsc; generalitycheck; knowncheck; artcheck when the art is in.
+3. The lock vs c5d66fd1a: 102/102 unchanged. A stage moving: stop and tell the lead.
+4. `node tools/perf/drawcheck.mjs` ALONE on your toy and the gate; clipcheck.
+5. Stills from the real game on your toy, 390x844 and 844x390, 2x: the lantern and its edge glow, the border (warm, then cold), a
+   curtain hiding him, the leaves' noise ring, the tangle and the return. Say plainly what looks rough.
+
+REPORT (reference/qa-reports/ENG-35G/REPORT.md): what was built (file:line), every bar line with numbers and log path, what was CUT,
+"how a level lays it" (each row), its EXACT NEXT STEP, hours against your 2 h, cost if you can see it.
+Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.

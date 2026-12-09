@@ -1,0 +1,60 @@
+ENG-35H: 3-5'S ROOF-RAIL HUNTER (the Old Thorn: a great vine's head that moves only along its own roof, three moods, the eye-light, the
+chase, the feeling tip). Role engine, effort xhigh. Base: t-eng-34 at c5d66fd1a (3-4's frozen code head; full hash: run
+`git rev-parse c5d66fd1a` after `git fetch origin t-eng-34`). Branch t-eng-35h from that hash (check it is free first), commits [skip ci].
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` in the same step.
+
+THE CLOCK IS THE POINT. Matt, 2:22 PM today: "level 3-5, your job is to get it done in 5 hours." That is the WHOLE stage: pieces, the
+merge, the level, played to the exit. Your piece has 2 hours. CHECKPOINT 1 at 40 minutes from your start (the plan below answered
+with file:line, and the first still: the head on its rail on your toy, asleep and hunting, upright and sideways); PUSH at 2 h; hard
+stop 2 h 30. If anything will not fit, CUT it and say so at the checkpoint; never run long. Push t-eng-35h early and often.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief;
+reference/design/v2/3-5.md from origin/t-board-35 (sections 6 THE RECOMMENDATION, and Pitch 3's "f. The rules it meets": the numbers);
+on your base: predators/core.ts (the one state machine; the fairness rules: TELL_MIN, checkPredator), predators/types.ts, world3.ts
+(OCELOT, JAGUAR: how a kind is written), predators/lure.ts (a post it fears), stillness.ts (watcherSees, Cover, inCover), heroNoise.ts
+and noise.ts (what it hears), thornVine.ts (the small sleeping vines: the same eye language), direct/lay.ts (rows), direct/registry.ts,
+the toys direct/barHarness.ts / gaitHarness.ts / threadFixtureStage.ts (how a toy stage is made).
+
+THE PIECE (one new kind, built on predators/core.ts; no new camera, no new physics):
+1. THE RAIL. A path along the roof (a list of points a direct level lays: a new lay.ts row `rails`, its checks in lay.ts's style). The
+   head moves only along it; it can never leave it; its reach down is the feeling tip, at most ~2.5 Pokey heights below the rail.
+2. THREE MOODS, read from across the screen with the sound off: ASLEEP (eyes shut, drifts slowly on its own loop, sees nothing),
+   WARY (one eye open: a noise reached it; it goes to the noise's spot on the rail and looks; its eye-light, a soft cone down from the
+   head, shows what it can see), HUNTING (both eyes, it has seen him moving: it chases along the rail). Hunting ends when it loses
+   him: he is in cover and still for 0.5 s (Easy 0.35), or he stands in a lantern's light (a lure post it fears, lure.ts: it will not
+   enter a lantern's reach; the lantern itself is ENG-35G's), then it SEARCHES the last seen spot (3 s, Easy 2) and goes back to wary,
+   then asleep. While HUNTING, still in the OPEN is not enough: the feeling tip finds him (its shadow shows 0.6 s before it touches,
+   Easy 1.0); while WARY or ASLEEP a still sloth is safe anywhere (stillness.ts watcherSees, as every watcher).
+3. THE NUMBERS (Pitch 3, to be FLOWN, not trusted): tell before the chase 1.0 s Normal / 1.6 s Easy (core.ts TELL_MIN holds); chase
+   230 px/s Normal (a real race, a little faster than Pokey), 170 Easy (slower than Pokey); hearing radius x0.75 on Easy. FLY THEM:
+   Pokey's real walk against the chase, both settings, both orientations, with a still of the margin. Easy is never harder in any number.
+4. WHAT IT HEARS: every heroNoise sound in reach (a landing, a pebble's landing, a cracking root, dry leaves when ENG-35G lays them).
+   A thrown pebble far back draws it there (the pebble is puzzleKit's carry and toss: no new throw).
+5. THE CATCH: the feeling tip touching him while it hunts is a catch: emit it through core.ts's outcome path with the def flag
+   `catch: 'tangle'` (ENG-35G builds what a 'tangle' catch does: the tangle, back to the last lantern; you only raise it). On your toy,
+   until the merge, the existing hurt path stands in.
+6. THE EDGE PULSE (a small code-drawn touch): while it is off screen and within 900 px (Easy 1,100), a jagged pulse on that screen edge,
+   faster by mood (asleep slow, wary quicker, hunting fast), so it never arrives unannounced, upright as well as sideways.
+7. THE ART: painted on Hugging Face by the lead NOW; it lands on ccr-30301e37-pzupmq in reference/art/hf35/cut/ (about 4:45 PM; the lead
+   tells you): the head in three moods (shut / one eye / both eyes, thorns up), the feeling tip, a tiling roof-root body. Build the
+   code against the sizes (the head about 1.5 Pokey tall; the body tile about 1 Pokey tall), then put the pictures in, in the
+   catalog, sized against Pokey, each state baked ONCE at load (as humArt.ts does), no per-frame tint or filter. No code-drawn head
+   ships: if the art is late, say so; the merge box puts it in.
+8. A TOY: fixture stage 3-96 (check the id is free), registered as the other toys are: a rail over a floor with two pieces of cover
+   (stillness.ts Cover) and one lure post standing for its kind; a bot or a probe that walks, hides, and gets chased.
+
+THE BAR (each with its counts line and log path; RED on the base where new):
+1. Tests: the moods (asleep sees nothing; a noise wakes it to wary at the spot; moving in sight turns it to hunting after its tell);
+   the rail (never leaves it); losing him (cover + still 0.5 s; a lantern's reach); the search; the tip finds a still sloth in the open
+   only while hunting, after its shadow's 0.6 s; checkPredator passes (fair) on both settings; Easy never harder in any number.
+2. Every test file that imports what you change, whole; predators/*, stillness, heroNoise, lay, inventory tests whole; tsc;
+   generalitycheck; knowncheck; artcheck when the art is in.
+3. The lock vs c5d66fd1a: 102/102 unchanged (a new kind and row no stage uses moves nothing). A stage moving: stop, tell the lead.
+4. `node tools/perf/drawcheck.mjs` ALONE on your toy and the gate; clipcheck.
+5. Stills from the real game on your toy, 390x844 and 844x390, 2x: each mood, the eye-light, the chase, the tip's shadow, the edge
+   pulse. Say plainly what looks rough.
+
+REPORT (reference/qa-reports/ENG-35H/REPORT.md): what was built (file:line), every bar line with its numbers and log path, what was
+CUT, the flown speeds, "how a level lays it" (the row), its EXACT NEXT STEP, hours against your 2 h, cost if you can see it.
+Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
