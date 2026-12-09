@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 7, 20, 26, 39: more lives lost without it on each)
+ok 1 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 7, 20, 26, 39: more lives lost without it on each)
+  ---
+  duration_ms: 30014.965939
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31458.240521
+EXIT 0

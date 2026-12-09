@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 7, 20, 26, 39: more lives lost without it on each)
+not ok 1 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 7, 20, 26, 39: more lives lost without it on each)
+  ---
+  duration_ms: 18199.323631
+  type: 'test'
+  location: '/tmp/claude-0/s/896701263685/wt34a/tools/inspect/padRide.test.ts:84:1'
+  failureType: 'testCodeFailure'
+  error: 'waitRise off, no more lives lost: on child normal seed 1: shrine, rescues 0, lives 6; off child normal seed 1: shrine, rescues 0, lives 6'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/896701263685/wt34a/tools/inspect/padRide.test.ts:92:14)
+    Array.forEach (<anonymous>)
+    TestContext.<anonymous> (/tmp/claude-0/s/896701263685/wt34a/tools/inspect/padRide.test.ts:90:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22933.933646
+EXIT 1

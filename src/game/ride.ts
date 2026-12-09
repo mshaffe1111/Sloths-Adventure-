@@ -134,6 +134,12 @@ export interface Pad {
    * (ENG-25; 2-5.md NEW 1): a floor always, that hurts him while 'on' (it claps shut on four), its jaw opening a notch a count before
    */
   on?: import('./beatBrick.ts').BrickOn;
+  /**
+   * a beat pad that keeps the STAGE BAR (a direct level's lit cap, direct/lay.ts `caps`; ENG-34A, the ONE CLOCK): it is never turned at a
+   * put-back (breathAim.ts leaves it), so a tempo stage may lay it (tempo.ts tempoFaults holds it to the bar: its clock whole beats, its
+   * offset and stagger on a beat), where a breathing row, which every put-back turns, is refused
+   */
+  bar?: true;
   /** a snap stone on a TEACHING row (gen2 PadRow.freeBite): its bite jolts and holds him as any bite does, but costs no heart (a
    *  teach never costs a heart, the lead's ruling 11-20 for 2-5's first stone; pieces/padPiece.ts hurts) */
   freeBite?: true;

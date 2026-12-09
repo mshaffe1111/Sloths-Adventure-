@@ -43,6 +43,10 @@ export interface PieceHost {
   readonly platforms: readonly Platform[];
   /** the stage's one clock: every piece on a beat reads it (beat.ts, clock.ts) */
   readonly clock: Pick<StageClock, 'read'>;
+  /** the stage's bar on the one clock (phrase.ts StageBar; ENG-34A): bar k starts at game time k x bar, its ONE. `phraseStart(ledge)` is
+   *  the game time of the ONE a listening ledge's phrase starts on (null while it is not started), `barOf(t)` and `beatOf(t)` place any
+   *  game time on the bar. null on a stage with no tempo */
+  readonly bar: import('./phrase.ts').StageBar | null;
   /** the vines' swing clock (s; physics.ts vineAngle reads each liana's swing from it and its phase): a piece that eases a liana's phase
    *  reads it (pieces/runnerLianaPiece.ts) */
   readonly vineClock: number;

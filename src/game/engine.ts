@@ -191,6 +191,7 @@ import { InputEngine } from './inputEngine.ts';
 import { sound } from './audio.ts';
 import type { DrumBeat } from '../audio/drum.ts';
 import { drumDoubled, tempoBeat, type TempoSpec } from './tempo.ts';
+import { BarRun } from './phrase.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { bossMaterial, materialFor } from '../audio/combat.ts';
 import { FEET, endStagger, isPredator, staggerPredator, stepPredator, stepSpider, turtleGuard } from './predatorAI.ts';
@@ -654,6 +655,18 @@ export class GameEngine {
    *  aimed and not yet reached */
   private readonly breathLags = new Map<string, number>();
   private breathWatch: BreathWatch[] = [];
+  /** the stage's bar and its phrases (phrase.ts; ENG-34A, the ONE CLOCK): made at the start of a stage with a tempo, stepped right after
+   *  the clock, told of every put-back. null on a stage with no tempo */
+  private bar: BarRun | null = null;
+  /** one step of the bar: where he is against each listening ledge; a ledge he has just come to stand on is where a lost heart or
+   *  life puts him back from now, when it is further on than the place he holds (PieceHost.respawnAt's rule) */
+  private barStep() {
+    const b = this.bar;
+    if (!b || !b.ledges.length) return;
+    const p = this.player;
+    const came = b.step({ x: p.x, y: p.y, grounded: p.grounded, holding: !!(p.climbing || p.isVineSwinging || p.hanging) }, this.gameTime);
+    if (came) this.pieceHost.respawnAt((came.x0 + came.x1) / 2, came.floor);
+  }
   private get gameTime(): number { return this.clock.time(); }
   /** the court's drum (2-9.md NEW 2, R-165.449): the stage's beat on this run's setting, made once per tempo */
   private drumBeat: { t: TempoSpec; b: DrumBeat } | null = null;
@@ -781,6 +794,7 @@ export class GameEngine {
     get standingOnId() { return e.standingOnId; },
     get platforms() { return e.platforms; },
     get clock() { return e.clock; },
+    get bar() { return e.bar; },
     get vineClock() { return e.vineClock; },
     slowMo: (seconds) => {
       e.slowMoLeft = Math.max(e.slowMoLeft, seconds);
@@ -1244,6 +1258,8 @@ export class GameEngine {
     this.clock = beatClock(st.clocks ?? [], this.easy, this.clock.time());
     this.breathLags.clear();
     this.breathWatch = [];
+    // (the stage's bar on that same clock, and its listening ledges: phrase.ts)
+    this.bar = st.tempo ? new BarRun(st.tempo, this.easy, st.ledges ?? []) : null;
     // (the stage's runtime pieces, once its platforms and its clock are made: pieces/index.ts)
     this.startPieces();
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
@@ -1886,6 +1902,7 @@ export class GameEngine {
     }
     this.clock.step(dt);
     this.drumStep();
+    this.barStep();
     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
     if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
@@ -6174,9 +6191,14 @@ export class GameEngine {
 
   /** Easy's soft fall on land (softOn): back on the last still ground he stood on, nothing lost. False when it does not apply */
   private softFall(): boolean {
-    const at = this.softAt;
-    if (!this.softOn || !at) return false;
+    const softAt = this.softAt;
+    if (!this.softOn || !softAt) return false;
     const p = this.player;
+    // (a soft fall while a phrase counts in or plays puts him back on ITS listening ledge, its middle, and the put-back hooks run: the
+    //  phrase starts again on the first ONE after he steps off it, and the pieces put back what his try changed. The lead's ruling,
+    //  ENG-34A (phrase.ts). Outside a phrase it is the soft fall it always was)
+    const ledge = this.bar?.during(this.gameTime) ?? null;
+    const at = ledge ? { x: (ledge.x0 + ledge.x1) / 2, y: ledge.floor } as typeof softAt : softAt;
     recorder.event('softFall', Math.round(p.x));
     // (the x he fell at: the piece he was trying to reach, for the help ladder once he is back on his ledge)
     const fellX = p.x;
@@ -6212,6 +6234,10 @@ export class GameEngine {
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
     if (this.help) this.helpPutBack(fellX);
+    if (ledge) {
+      this.bar!.putBack(p.x, p.y, this.gameTime);
+      if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+    }
     return true;
   }
 
@@ -6404,6 +6430,8 @@ export class GameEngine {
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
     // (nothing is seen to jump)
     this.breathWatch = aimBreaths(this.platforms, p.x + p.width / 2, this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
+    this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
