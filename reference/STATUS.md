@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 11:02 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -25,27 +25,28 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (12:30 AM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- ENG-HL1, session_01FhBbYLMzoGDhoYypuqCAfq, started 11:07 PM, effort high, base main bdd0b7720, t-eng-help; brief briefs-1208/eng-hl1.txt. Dot steps in after 3 put-backs
-  at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
-  with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
-  Easy try in 4 at any lip over water).
-  CHECKPOINT 1 11:23 PM ACCEPTED 11:24 PM (aa6309922; REPORTED): helpRung.ts counts put-backs per piece off 1-1 (root, liana, crumble,
-  moving, drift, gap by its jump); the 3rd says the taught line once a run; 1-1 untouched; flight test on real stages (3-6 liana over
-  water, 3-2 root, 1-2 gap) 1/19 on base, 18/18 on its head. Ruled: gaps keep 1-1's MOVE_LINES. No line yet for root creep, moving
-  and drift on pad and keys: listed for Matt's words. World 1's lianas have ground under them (never a put-back).
-  LOOKED 11:58 PM (branch e37388427 + its transcript): a test that the stuck helper's line waits while the rung's is up; full suite 1,561
-  results, none failing, still in the long bot files; page runs base vs mine on 3-6, 1-6, 1-1. 3-6 Easy default: the rung's line held
-  the card 53-62 s and the "Grandma rang a bell" story card (61 s on base) had not come when the run stopped at 72 s; it is rerunning
-  longer to show the story card comes after, not lost. Its first still caught no card; retaking with animations frozen. $9.76 so far.
-  FOUND by it (REPORTED, real page): a help line sent while an unread lesson card is up is DROPPED (1-6 Easy: never on her card; 3-6
-  Easy: 9 s late). Cause dotGuide.ts:139: a help line waits 15 s, an unread card stays ~30 s; 1-1's ladder lines have the same hole.
-  RULED 12:07 AM: fix it once for both (rung and 1-1's ladder): a help line waits while he is still at its piece, up to 45 s; dropped
-  unseen once he stands past it; once-a-run is marked only when it is on her card. 1-1's other ladder tests unchanged.
-- ENG-34L, session_01FhBbYMyqrYM9fSyW7ch5BS, started 12:30 AM, effort high, t-eng-34l from t-eng-34 857e84cf6; brief briefs-1209/eng-34l.txt.
-  Dot in the light (3-4 piece F): she waits on lit things only (a ledge's ring, threads he played), her wings flash the count-in on the
-  one clock, she flies the lit cave with the exit replay; plus the door's "Touch the door!" goes once he touched it (34Y's finding).
-  CHECKPOINT 1 45 min, push 2 h 15 min.
+## THE NIGHT LOST (12:34 AM to 10:58 AM): every session, the lead's too, hit the seven-day usage limit at 12:34 AM ("You've hit
+your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after the reset; Matt's message at 10:57 AM did. Nothing was
+lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
+GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
+
+## Lanes (11:02 AM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+- ENG-34L, session_01FhBbYMyqrYM9fSyW7ch5BS, RESTARTED 10:58 AM (it had run 4 min at 12:30 AM), effort high, t-eng-34l from t-eng-34
+  857e84cf6; brief briefs-1209/eng-34l.txt. Dot in the light (3-4 piece F): she waits on lit things only, her wings flash the count-in
+  on the one clock, she flies the lit cave with the exit replay; the door's "Touch the door!" goes once he touched it.
+  CHECKPOINT 1 11:45 AM, push 1:15 PM.
+- ENG-34P, session_01FhBbYMfx5PumY49dCvhe3s, started 11:01 AM, effort high, t-eng-34p from t-eng-34 857e84cf6; brief
+  briefs-1209/eng-34p.txt. 3-4's painted pieces go in: the thread strip and knot (lit, asleep, gold, pale baked once), the drip (hang,
+  fall, splash), the lit cap on capS (lit, dark, sunk), the ledge's floor glow on the beat, the grotto shaft behind the fall home (a
+  lay.ts row). CHECKPOINT 1 11:46 AM, push 1:31 PM, hard stop 2:16 PM.
+- ENDED: ENG-HL1 ACCEPTED 11:02 AM, archived ($18.32, about 2 h 40 min of work). t-eng-help 318f8c806 (code 742d0e1e3) from main bdd0b7720.
+  CHECKED by the lead in its logs: new tests on base 26 / pass 1 / fail 25 (the 1 = 1-1's no-rung guard); new + every 1-1 ladder test
+  70/70; help/guide/lesson/story files and importers 418/418; full suite at 0557c5d6e 5008 / 5005 pass / 0 fail / 3 todo (742d0e1e3
+  adds one line and its test, inside the 70 and 418); lock 102/102 unchanged; generalitycheck PASS; its stills (3-6, the let-go line
+  on her card after the 3rd splash, upright and sideways) read. Ruling B built for both kinds; its own call ACCEPTED: on Quiet a line
+  dropped unseen keeps its mark. FOUND, not built: behind an unread lesson card a help line can come up to ~30 s late (option C; the
+  lead's call: leave it, a late line beats a lost one). UNTAUGHT (Matt's words asked 11:02 AM): root creep, moving platform and drifting
+  log have touch words only; pad and keys say nothing. Goes out with 3-4 (0.10.9), merged by the release session.
 - ENDED: ENG-34Y ACCEPTED 12:30 AM, archived ($11.05, 68 min). t-eng-34 857e84cf6 (code b363a8e65) = 0.10.7 + 34A-E on one line. CHECKED by
   the lead in its logs: 304 files, 2545 tests, 2536 pass, 5 fail = validate.test's (red alone on fc3980127, on c6a25015a and on the
   head; ciTests.known), 4 todo; KEEP THE BEAT 160/160; lock 102/102 unchanged; drawcheck alone 48/48 PASS; timecheck, tsc, gen PASS;
@@ -83,17 +84,15 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   PASS. REPORTED: tsc, generalitycheck, timecheck PASS; 0.10.7's gait files all green.
 - Rate limit: the seven-day limit shows "allowed_warning" (ENG-34C's session, 10:56 PM); it resets Wed 2:00 AM. Watch it before starting more.
 
-## Next, in order
-1. 0.10.8 READY (11:02 PM): Matt's test link carries it; the PR only on Matt's "push", then release.md "After the merge". Was: REL-0108, the 0.10.8 candidate. The lead approves its whatsNew lines, plays the built candidate, publishes EnK5 from it,
-   tells Matt in plain words with a picture; the PR only on Matt's "push".
-2. ENG-34C/D/E's checkpoints and pushes; then ONE merge box (34C + 34D + 34E onto t-eng-34, thread.ts is shared by all three).
-3. 3-4's other pieces, not yet briefed: DOT IN THE LIGHT (she waits in each lit ring Pokey makes; her wings flash the count-in;
-   she flies the lit cave at the end; design rows 16-17); its brief is drafted (scratchpad b34n/eng-34l.txt: also takes the door's
-   "Touch the door!" over Pokey in the replay), sent when ENG-34Y is accepted. THE PAINTED ART, DECIDED 12:10 AM (survey on t-eng-34):
-   paint the thread strip (plain + knotted), the drip (hang, fall, splash), the tall shaft backdrop; REUSE capS (dark a code grade)
-   and a code floor glow for the ledge. Round 1 running (HF-SPEND 12-09, sandbox 6b18e2b5126924c4c85236cc, 30 min limit). Was:
-   hum thread (asleep, lit, gold; plain and knotted), lit cap (dark, lit, sunk), drip (swell, fall, splash), listening ledge, one
-   tall grotto backdrop for the fall home; each sized against Pokey from the toys' stills. Every new Dot/Pokey line: Matt's word.
+## Next, in order (the plan told to Matt 10:59 AM: today and tomorrow)
+1. 0.10.8 READY since 11:02 PM 12-08 (release-0.10.8 1dd2e361c; EnK5 carries it). The PR only on Matt's "push", then release.md "After
+   the merge".
+2. TODAY: ENG-34L (push 1:15 PM) and ENG-34P (push 1:31 PM) -> ONE merge box onto t-eng-34 (~2:00-3:00 PM; xhigh) -> 3-4's pieces
+   READY (both gait bots, the careful player, on the pieces) -> THE LEVEL 3-4, direct, one sitting (~3:00-6:00 PM; its Dot lines go to
+   Matt as one question first) -> the lead plays it to the exit -> REL-0109 tonight (3-4 + ENG-HL1's help ladder, on top of 0.10.8),
+   the full set of checks once; EnK5 republished for Matt.
+3. TOMORROW (Thu 12-10): Matt plays 3-4 on his link; on "push", 0.10.9. Then 3-5's pieces start (the design is on the board).
+   Grotto native pass on HF only if ENG-34P's stills read soft.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
 6. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
