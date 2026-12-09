@@ -449,8 +449,8 @@ export class GaitPiece implements StagePiece {
     const at = behindOf(r.def, r.s, rearmost(r), gap, p.y);
     if (at === null) return;
     const d = r.def.dir;
-    // (only one who came up from behind it: set down ahead of it (a respawn), he is not pulled back)
-    if ((xWas - at) * d > step + 1) return;
+    // (only one who came up from behind it: set down somewhere this step (a respawn, a put-back), or ahead of it, he is not pulled back)
+    if (Math.abs(p.x - xWas) > PLACED_PX || (xWas - at) * d > step + 1) return;
     if ((p.x - at) * d > 0) {
       p.x = at;
       if (p.vx * d > 0) p.vx = 0;
