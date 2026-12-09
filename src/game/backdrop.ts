@@ -1,12 +1,12 @@
 /**
  * backdrop — a direct level's painted BACKDROP row (direct/lay.ts `backdrops`; pieces/backdropPiece.ts draws it): a tall painted scene
- * stood in the world behind everything he touches. Today one kind, the GROTTO (humArtData.ts GROTTO_ART: the fall home's shaft, 1.8 x
- * its painting: 1670 x 3000 world px), its walls at both sides, the open dark middle he falls down (OPEN: the middle share of its width)
- * and a pool at its foot, whose front water (POOL_ROW of its height) stands on the floor line the row names.
+ * stood in the world behind everything he touches. Today one kind, the GROTTO (humArtData.ts GROTTO_ART: the fall home's shaft, drawn
+ * 1670.4 x 2995.2 world px whatever its picture's pixels), its walls at both sides, the open dark middle he falls down (OPEN: the
+ * middle share of its width) and a pool at its foot, whose front water (POOL_ROW of its height) stands on the floor line the row names.
  *
  * Each row has its check, in lay.ts's style: what is wrong, in words, and the level is not laid. Pure (no canvas, no engine, no stage ids).
  */
-import { GROTTO_ART, HUM_PIC } from './humArtData.ts';
+import { GROTTO_ART } from './humArtData.ts';
 import type { Platform } from './types.ts';
 
 export type BackdropKind = 'grotto';
@@ -19,7 +19,7 @@ export const GROTTO_PLACE = { open: [0.3, 0.72] as const, poolRow: 0.86 } as con
 
 /** where a backdrop draws (world px): its box, and its open middle (x) */
 export function backdropBox(b: Backdrop): { x: number; y: number; w: number; h: number; open: [number, number] } {
-  const w = HUM_PIC.grotto.w * GROTTO_ART.scale, h = HUM_PIC.grotto.h * GROTTO_ART.scale;
+  const w = GROTTO_ART.w, h = GROTTO_ART.h;
   const x = b.x - w / 2, y = b.floor - h * GROTTO_PLACE.poolRow;
   return { x, y, w, h, open: [x + w * GROTTO_PLACE.open[0], x + w * GROTTO_PLACE.open[1]] };
 }

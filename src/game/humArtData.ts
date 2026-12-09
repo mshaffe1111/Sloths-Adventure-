@@ -9,7 +9,8 @@
  *   fall     the drop falling (drip-fall: 363 x 669), 48 px tall
  *   splash   the drop bursting where it lands (drip-splash-a / -b: 579 x 535, 586 x 541), 56 px wide, its foot on the floor
  *   stalactite  World 3's painted stalactite (w3-props#stalactite) a drip hangs from: 80 px wide, its tip over the drop
- *   grotto   the fall home's tall backdrop (grotto-shaft: 928 x 1664, opaque), 1.8 x: 1670 x 3000 world px; walls both sides, the open
+ *   grotto   the fall home's tall backdrop (grotto-shaft: 2142 x 3840, opaque; the lead's sharper pass of the 928 x 1664 cut, the same
+ *            framing), drawn 1670.4 x 2995.2 world px (34P's size: 928 x 1664 at 1.8); walls both sides, the open
  *            dark middle he falls down, a pool at its foot (its foot row is the floor line)
  *
  * Pure (no canvas): the drawer (humArt.ts), the lay (direct/lay.ts backdrop rows) and the tests share these numbers.
@@ -40,7 +41,7 @@ export const HUM_PIC: Record<HumPicKey, { w: number; h: number }> = {
   fall: { w: 363, h: 669 },
   splashA: { w: 579, h: 535 },
   splashB: { w: 586, h: 541 },
-  grotto: { w: 928, h: 1664 },
+  grotto: { w: 2142, h: 3840 },
   stalactite: { w: W3_FRAMES.stalactite.w, h: W3_FRAMES.stalactite.h },
 };
 
@@ -61,8 +62,9 @@ export const DRIP_ART = { hang: 44, swell0: 0.6, fall: 48, splash: 56, splashFor
  *  its tip (`tipX` of its width, its bottom row) right over the drop's top, so the drop swells DOWN from the tip to where it lets go */
 export const STALACTITE_ART = { w: 80, tipX: 0.455 } as const;
 
-/** the grotto backdrop's scale (world px a picture px): 1.8, so 1670 x 3000 */
-export const GROTTO_ART = { scale: 1.8 } as const;
+/** the grotto backdrop's DRAWN size (world px): fixed, whatever the picture's pixels (ENG-34P drew the 928 x 1664 cut at 1.8: 1670.4 x
+ *  2995.2; the lead's sharper 2142 x 3840 pass is drawn the same, 0.78 world px a picture px). GROTTO_PLACE's rows are shares of it */
+export const GROTTO_ART = { w: 928 * 1.8, h: 1664 * 1.8 } as const;
 
 /** the states a thread is drawn in, each a picture baked ONCE as the art comes in (humArt.ts): never a tint or a filter in a frame.
  *  lit: as painted; dark: asleep, `dark.bright` of its light and `dark.colour` of its colour; gold: toward `gold.to`; flash: a rumble's

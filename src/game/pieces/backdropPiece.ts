@@ -1,6 +1,6 @@
 /**
  * pieces/backdropPiece — a direct level's painted BACKDROPS (direct/lay.ts `backdrops` rows; GeneratedStage.backdrops): a tall painted
- * scene stood in the world behind everything he touches. Today one kind: the GROTTO (humArtData.ts: grotto-shaft, 1.8 x, 1670 x 3000
+ * scene stood in the world behind everything he touches. Today one kind: the GROTTO (humArtData.ts: grotto-shaft, drawn 1670 x 3000
  * world px), the fall home's shaft, its walls at both sides, the open dark middle he falls down and a pool at its foot on the floor line.
  *
  * In the WORLD, not the far layer: it stands where the level puts it and moves with the ground, so as he falls the walls pass him at his
