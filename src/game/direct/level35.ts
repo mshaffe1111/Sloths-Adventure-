@@ -45,14 +45,20 @@ export const X = {
   leaves4: [[3000, 3350], [3750, 4150]] as const, c4: [3550, 4350] as const,
   /** beat 5: the first chase's leaves, across the whole floor, under the second head's loop; the next lantern 550 px on */
   leaves5: [6550, 7000] as const,
+  /** beat 5: the crossing before the chase, a step from a curtain (watched: a creep keeps it asleep) */
+  leaves5a: [5900, 6150] as const, c5: 5780,
   /** beat 6: the heart in hollow B */
   heart: 8000,
   /** beat 7: the only gap on (water), under the third head */
   gap: [8950, 9100] as const,
   /** beat 7: the pebble pile, on the safe side of the gap, in view of Dot's line */
   pile: 8600,
-  /** beat 8: the gallery's curtains, every 350 px (about 3.9 Pokey lengths; Easy one more in the climax) and its leaves */
-  gallery: [10700, 11050, 11400, 11750, 12100, 12450, 12800, 13150] as const, galleryEasy: 12625, leaves8: [10650, 13250] as const,
+  /** beat 7: past the gap, a crossing to the curtain (it still listens over the gap) */
+  leaves7: [9150, 9420] as const, c7: 9530,
+  /** beat 8: the gallery's twelve curtains, every 230 px (about 2.6 of his drawn heights, 3-4 of his lengths) and its leaves */
+  gallery: [10700, 10930, 11160, 11390, 11620, 11850, 12080, 12310, 12540, 12770, 13000, 13230] as const, leaves8: [10650, 13250] as const,
+  /** Easy's one more curtain, in the climax: halfway along the run home */
+  runEasy: 13650,
   /** beat 9: the run home's leaves, across the whole floor */
   leaves9: [13350, 13900] as const,
 } as const;
@@ -70,10 +76,9 @@ const RAILS: Record<'r1' | 'r2' | 'r3' | 'r4', RailRow> = {
   r4: { kind: 'oldThorn', pts: [up(10800), up(11800, -6), up(13700)], at: 11400, loop: [11300, 12500] },
 };
 
-const curtainRoot = (x: number) => ({ x0: x - 100, x1: x + 100, floor: FLOOR, up: CURTAIN_ROOT_UP, bare: true as const });
+const curtainRoot = (x: number) => ({ x0: x - 90, x1: x + 90, floor: FLOOR, up: CURTAIN_ROOT_UP, bare: true as const });
 
 function layout(s: Setting): DirectLayout {
-  const gallery = s === 'easy' ? [...X.gallery, X.galleryEasy].sort((a, b) => a - b) : [...X.gallery];
   const floor = (x0: number, x1: number) => ({ x0, x1, y: FLOOR, style: 'moss_stone' as const });
   const curtains = (xs: readonly number[]) => ({ roots: xs.map(curtainRoot), curtains: xs.map((x) => ({ x, floor: FLOOR })) });
   const beats: Beat[] = [
@@ -111,7 +116,8 @@ function layout(s: Setting): DirectLayout {
       name: '5 the first chase', x0: 5500, x1: 7700,
       floors: [floor(5500, 7700)],
       rails: [RAILS.r2],
-      leaves: [{ x0: X.leaves5[0], x1: X.leaves5[1], floor: FLOOR }],
+      ...curtains([X.c5]),
+      leaves: [{ x0: X.leaves5a[0], x1: X.leaves5a[1], floor: FLOOR }, { x0: X.leaves5[0], x1: X.leaves5[1], floor: FLOOR }],
       lanterns: [{ x: X.lanterns[2], floor: FLOOR }],
       says: [{ x: X.lanterns[2], text: LINES_35.stops, story: 'Dot' }],
     },
@@ -127,6 +133,8 @@ function layout(s: Setting): DirectLayout {
       rails: [RAILS.r3],
       // (the pile on the safe side of the gap, in view of Dot's line; the throw's tip is the kit's own, ENG-35Z's row)
       pebbles: [{ x: X.pile, floor: FLOOR }],
+      ...curtains([X.c7]),
+      leaves: [{ x0: X.leaves7[0], x1: X.leaves7[1], floor: FLOOR }],
       says: [{ x: 8450, text: LINES_35.pebble, teach: true }],
     },
     {
@@ -134,7 +142,7 @@ function layout(s: Setting): DirectLayout {
       floors: [floor(9700, 13300)],
       lanterns: [{ x: X.lanterns[3], floor: FLOOR }],
       rails: [RAILS.r4],
-      ...curtains(gallery),
+      ...curtains(X.gallery),
       leaves: [{ x0: X.leaves8[0], x1: X.leaves8[1], floor: FLOOR }],
       flags: [{ x: X.flags[2], floor: FLOOR }],
     },
@@ -142,6 +150,7 @@ function layout(s: Setting): DirectLayout {
       name: '9 the run home', x0: 13300, x1: 13950,
       floors: [floor(13300, 13950)],
       leaves: [{ x0: X.leaves9[0], x1: X.leaves9[1], floor: FLOOR }],
+      ...(s === 'easy' ? curtains([X.runEasy]) : {}),
     },
     {
       name: '10 the last lantern', x0: 13950, x1: X.width,

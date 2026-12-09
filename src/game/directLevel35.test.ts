@@ -119,7 +119,7 @@ test('the hunted ground: the border before every head; a lantern between every t
 test('Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more', () => {
   const N = L('normal'), E = L('easy');
   for (const k of ['rails', 'lanterns', 'leaves', 'hearts', 'flags', 'floors'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
-  assert.ok(all('easy', 'curtains').length > all('normal', 'curtains').length, 'Easy has the extra gallery curtain');
+  assert.ok(all('easy', 'curtains').length > all('normal', 'curtains').length, 'Easy has the extra curtain in the climax (the run home)');
   for (const c of all('normal', 'curtains')) assert.ok(all('easy', 'curtains').some((q) => q.x === c.x), `Easy lacks the curtain at ${c.x}`);
   assert.deepEqual(E.border, N.border);
 });
