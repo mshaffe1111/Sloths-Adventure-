@@ -72,7 +72,10 @@ nearest cover, even under the head) was worse (adult-N 0/3 rescued, child-N 18 c
   5 catches, 1 life lost; traced (every catch's frame): 2 in the open while running (head 6 and 27 px behind him), 3 just inside the curtain
   with still=false (vx 285, 268, and 0 not yet settled). **None while still in cover.** The race: chase 300 px/s vs his 285, tell 1.0 s, the
   child's reaction eats the tell when the hunt starts over him; stillness needs 0.5 s once he stops. Easy: 0 lives on every tier.
-- **Dot's help never comes at the 3rd tangle on open ground:** put-backs at x 1988, 1921, 1921 (N) give help events `[]`: engine.ts:6213
+- **Dot's help ladder does not count tangles (engine.ts:6250 rungPiece needs a landing); on 3-5, 3 catches near one spot bring no help.**
+  The lead's ruling: rungPiece is left as it is tonight; a counted catch needs a design (what "past" is for a hunter) and Dot's words (Matt):
+  an engine job after 3-5. The rest of (d) is proven (one put-back per tangle, the hunter asleep at its post, a heart on Normal, none on Easy).
+  Detail: put-backs at x 1988, 1921, 1921 (N) give help events `[]`: engine.ts:6213
   rungPiece counts a put-back only at a piece (a gap with a landing, a liana, a root, a moving/crumble/drift platform); a flat floor has none.
 - Bots' stuck clock notes his deliberate waits (at the pile, in a lantern's light) as "stuck" (not strands; he comes out of them).
 
@@ -85,7 +88,8 @@ sideways the head hangs under the HUD's progress plaque; the leaf rings read as 
 window); those are proven by hunted.test c, d, e only, not by a picture.
 
 ## Learned
-- A merge box's "both sides" also means both lanes' test lines in shared checks: 35G's comments tripped hurtFloor too, not only 35H's.
+- Both piece lanes missed the floor check (gen2/hurtFloor.test.ts) because neither ran the whole suite before pushing (35G ran 165
+  related files, not gen2/hurtFloor). A merge box's "both sides" also means both lanes' lines in shared checks.
 - The bots' tier models wrap every plan's pad (rhythm, thumbify): a plan that must hold steady sets `steady`, a fine tap sets `figTap`.
 
 ## Hours and cost
