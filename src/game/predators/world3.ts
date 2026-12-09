@@ -39,4 +39,40 @@ export const JAGUAR: PredatorDef = {
   first: 'trap',
 };
 
-export const WORLD3: readonly PredatorDef[] = [OCELOT, JAGUAR];
+/**
+ * The Old Thorn (3-5; ENG-35H, predators/rail.ts): a great vine's head that moves only along its own roof. Asleep it drifts and sees
+ * nothing; a noise wakes it wary (one eye: it goes to the spot and looks with its eye-light); moving in its light it hunts (both eyes: the
+ * tell, then the chase); still in cover, or in a lantern's light, it loses him, searches, and goes back to sleep. While it hunts its
+ * feeling tip finds a sloth still in the open. Its numbers are Pitch 3's (3-5.md §4 f), FLOWN on the toy (direct/railHarness.ts)
+ */
+export const OLD_THORN: PredatorDef = {
+  kind: 'oldThorn', habit: 'seek',
+  // (its eye-light is its sight: rail.ts inLight reads `rail.cone`; these boxes are core.ts's, unused by its step)
+  sight: { ahead: 200, behind: 200, tall: 420 },
+  // (the seconds it looks at a noise's spot before it sleeps again)
+  hears: 2.5,
+  // (asleep it drifts 40 px/s; the chase, Normal; Easy x easy.speed)
+  speed: { rest: 40, hunt: 230 },
+  engage: 60, tell: 1.0,
+  // (the act is the feeling tip: it touches for 0.8 s, 56 px wide, down from the rail rail.tip px)
+  act: { aim: 'below', seconds: 0.8, speed: 0, reach: 56, tall: 120 },
+  recover: 0.8, cool: 1, giveUp: 3,
+  easy: { tell: 1.6, cool: 1, speed: 170 / 230 },
+  fears: ['lantern'],
+  catch: 'tangle',
+  rail: {
+    wary: 120,
+    cone: { deep: 420, wide: 170, near: 30 },
+    search: { normal: 3, easy: 2 },
+    shadow: { normal: 0.6, easy: 1.0 },
+    tip: 120,
+    easyHear: 0.75,
+    pulse: { normal: 900, easy: 1100 },
+  },
+  beatenBy: {
+    still: { ends: 'dozes' }, lure: { ends: 'flees', seconds: 2 }, drum: { ends: 'stunned', seconds: 3 },
+  },
+  first: 'still',
+};
+
+export const WORLD3: readonly PredatorDef[] = [OCELOT, JAGUAR, OLD_THORN];

@@ -133,7 +133,9 @@ import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOW
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
-import { CastPlay, type CastHero } from './castPlay.ts';
+import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
+import { drawRailEyes, drawRailHunter, drawRailPulse, railLights } from './railArt.ts';
+import { tellOf } from './predators/core.ts';
 import { punchNoise } from './heroNoise.ts';
 import { offLight } from './dotLight.ts';
 import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
@@ -8368,10 +8370,17 @@ export class GameEngine {
     // (the stage's runtime pieces that draw behind him: pieces/index.ts, layer 'world')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'world', this.pieceHost);
 
+    // the roof-rail hunters (3-5's Old Thorn, predators/rail.ts): the body along its rail, its eye-light, its tip, its head (railArt.ts)
+    if (this.cast?.railers.length) {
+      const view = { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth };
+      for (const m of this.cast.railers) drawRailHunter(ctx, m.def, m.s, this.gameTime, tellOf(m.def, this.easy), view, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
+    }
     // Render Enemies
     this.enemies.forEach((enemy) => {
       if (enemy.defeated && enemy.koTimer > (enemy.koLife ?? 0)) return;
       if (!this.onScreen(enemy.x, enemy.y, 400)) return;
+      // (a roof-rail hunter is drawn on its rail, above)
+      if (enemy.kit?.rail) return;
       // (a cast sweeper is drawn from its eye, in the sky: drawCastSky)
       if (enemy.kit && this.isSweeper(enemy)) return;
       // (a cast animal gliding off for good wears no rim: it can no longer hurt)
@@ -8668,6 +8677,8 @@ export class GameEngine {
         if (c.x < cx0 - 80 || c.x > cx0 + this.camera.viewportWidth + 80) continue;
         lights.push({ x: c.x - cx0, y: c.y - cy0, r: 62 });
       }
+      // (a roof-rail hunter's eye-light is light: railArt.ts railLights)
+      if (this.cast?.railers.length) for (const m of this.cast.railers) railLights(m.def, m.s, this.gameTime, cx0, cy0, this.camera.viewportWidth, lights, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
@@ -8686,6 +8697,14 @@ export class GameEngine {
     }
     // (the stage's runtime pieces that glow in the dark and light nothing, over the veil: layer 'glow')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'glow', this.pieceHost);
+    // a roof-rail hunter over the veil: its open eyes, and off screen and near, the jagged pulse on that edge (railArt.ts)
+    if (this.cast?.railers.length) {
+      const cam = { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight };
+      for (const m of this.cast.railers) {
+        drawRailEyes(ctx, m.def, m.s, tellOf(m.def, this.easy), cam.x, cam.y);
+        drawRailPulse(ctx, m.def, m.s, this.gameTime, this.easy, cam);
+      }
+    }
     if (this.watchEyes) {
       // World 3's watcher: two amber eyes, over the darkness so they always show
       const e = this.watchEyes;

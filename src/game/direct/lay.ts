@@ -27,6 +27,7 @@ import type { TempoSpec } from '../tempo.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
+import { railEnds, railFaults, railY } from '../predators/rail.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -50,6 +51,10 @@ const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
 const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
+/** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
+const RAIL_HEAD = { width: 72, height: 72, hp: 1 } as const;
+/** the roof-rail hunters a direct level may lay (predators/world3.ts) */
+export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
 
 export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number }
@@ -66,6 +71,12 @@ export interface Dark {
   shine?: Array<{ x: number; y: number; r: number }>;
 }
 export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1 }
+/**
+ * a ROOF-RAIL hunter and its rail (predators/rail.ts; ENG-35H): the roof path's points, left to right (its head moves only along it, and its
+ * feeling tip reaches 2.5 Pokey heights under it), where its head starts (`at`, asleep) and the loop it drifts asleep (`loop`, default the
+ * whole rail). Checked: two points or more, x rising, inside the world; `at` on its loop and the loop on the rail
+ */
+export interface RailRow { kind: RailKind; pts: Array<{ x: number; y: number }>; at: number; loop?: [number, number]; facing?: 1 | -1 }
 export interface Spot { x: number; floor: number }
 /**
  * a giant that walks this beat on its script (gait.ts GaitDef, its rows as written there; `floor` is the y of the floor it walks). A
@@ -121,6 +132,8 @@ export interface Beat {
   /** (`putBack`: stretches ahead of the ledge where a put-back to it is the level's INTENT, phraseCheck.ts: a hazard there in its phrase's
    *  reach is meant to send him back to it; anywhere else ahead in that reach a hazard is refused) */
   ledges?: Array<ListeningLedge & { putBack?: PutBack[] }>;
+  /** roof-rail hunters, each on its rail (RailRow) */
+  rails?: RailRow[];
   /** a painted BACKDROP stood in the world behind everything he touches (backdrop.ts): its kind (the 'grotto', the fall home's tall shaft),
    *  the x of its middle and the floor line its pool stands on; checked (backdropFaults: in the world, a floor under its middle, no two
    *  overlapping) */
@@ -198,6 +211,22 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       enemies.push({
         id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
         patrolMinX: a.min, patrolMaxX: a.max, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
+      } as Enemy);
+    }
+    for (const r of b.rails ?? []) {
+      const bad = railFaults(r.pts);
+      const [a, z] = bad.length ? [0, 0] : railEnds(r.pts);
+      const [l0, l1] = r.loop ?? [a, z];
+      if (!bad.length && (a < 0 || z > L.width)) bad.push(`its rail (x ${a}..${z}) runs out of the world (0..${L.width})`);
+      if (!bad.length && !(l0 >= a && l1 <= z && l1 >= l0)) bad.push(`its loop (${l0}..${l1}) is not on its rail (${a}..${z})`);
+      if (!bad.length && !(r.at >= l0 && r.at <= l1)) bad.push(`its head starts at x ${r.at}, off its loop (${l0}..${l1})`);
+      if (bad.length) throw new Error(`direct level ${config.id}: rail in beat '${b.name}': ${bad.join('; ')}`);
+      kinds.add(r.kind);
+      const y = railY(r.pts, r.at);
+      enemies.push({
+        id: eid++, type: r.kind, x: r.at, y, vx: 0, vy: 0, width: RAIL_HEAD.width, height: RAIL_HEAD.height, hp: RAIL_HEAD.hp, maxHp: RAIL_HEAD.hp, facing: r.facing ?? 1,
+        patrolMinX: l0, patrolMaxX: l1, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
+        asleep: true, kitRail: r.pts.map((p) => ({ x: p.x, y: p.y })),
       } as Enemy);
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
