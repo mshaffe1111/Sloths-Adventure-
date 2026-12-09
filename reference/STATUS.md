@@ -118,6 +118,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   CHECKPOINT 1 5:14-5:17 PM: both merged (f5775779), tsc clean, conflicts ruled (types.ts one catch field; castPlay tangled runs resetRail;
   lay.ts, toys, catalog union, inventory 986 rows). FOUND: 35G also trips hurtFloor's thorn count (base 23, merged 31: 35H +3, 35G +5,
   all comments/names). RULED 5:15 PM: both fixed in the join, the engine names the mechanic, not the art; the count back to exactly 23.
+  5:17 PM FOUND (CHECKED by grep): a thrown pebble's landing never reaches the cast (kit.noises go to turtles, vines and the eagle
+  only; heroNoise.thrownNoise has no caller): join f cannot pass, 3-5's pebble beat would not work. RULED GO {T}: wire 'land' kit noises
+  to the cast once each (puzzleKit already promises it), tests RED on base, castBots on every shipped stage with a puzzle room + a cast
+  (base vs head, no worse; else STOP). Target may move to ~6:05 PM; hard stop 6:21 PM.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
