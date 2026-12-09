@@ -16,7 +16,7 @@ the files are shipped larger (about 2.5x) for a 2x screen: draw them scaled, bak
 | the lantern stone | lantern-stone.webp 275x200 | ~0.8 Pokey tall | sits on the floor; the warm halo round it is code |
 | the moss curtain | moss-curtain.webp 134x340 | ~1.4 Pokey tall (or taller: hang it from the roof) | FRONT layer; its mossy rock lip at the top is where it hangs from |
 | the dry-leaf strip | leaf-strip.webp 570x90 | a floor tile ~0.3 Pokey tall | tiles left to right (ends cross-faded) |
-| the tangle ring | tangle-ring.webp 295x300 | ~1.2 Pokey across, round him | the catch overlay (~0.8 s), soft, no grab |
+| the tangle ring | tangle-ring.webp 295x300 | ~1.2 Pokey across, round him | the catch overlay (~0.8 s), soft, no grab; its middle keyed clear 12-09 (ENG-35G found it opaque) |
 
 Rejected: round 1's shut eyes (they painted sleeping sloth faces), round 1's curtains (they read as cloth), the heads with a cave-roof
 slab (s11, s37, s53: s23 picked, its roof stub cut off). Every piece is new: no other game's art.
