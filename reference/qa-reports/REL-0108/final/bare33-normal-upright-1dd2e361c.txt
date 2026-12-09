@@ -1,0 +1,100 @@
+Tue Dec  8 22:25:29 EST 2026
+head 1dd2e361c; page tools/testlink/dist (build.py "0.10.8 candidate: 3-3 quick player")
+== NAIVE_S=300 node bare33.mjs normal upright
+0.0 START {"act":"R","why":"new: does not know the rule yet","t":1.37,"x":250,"vx":0,"g":true,"hp":5,"lives":3,"id":"3-3","exitX":15100,"knocks":0,"trod":0,"misses":0,"ph":"wait,wait,wait,wait","card":false,"nsaid":0,"cph":"wait","broke":false,"kept":false}
+0.1 t 1.43 x 250 vx 0 R new: does not know the rule yet [run -] wait,wait,wait,wait
+7.1 t 8.43 x 2165 vx 268 R free [run -] wait,wait,wait,wait
+7.4 t 8.8 x 2266 vx 285 R it walks: go [run 1] walk,wait,wait,wait
+10.1 t 11.5 x 2832 vx 285 R its head is up (reading) [run 1] walk,wait,wait,wait
+10.4 t 11.77 x 2906 vx 285 S it listens: stand [run 1] walk,wait,wait,wait
+13.0 t 14.37 x 2900 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+14.9 t 16.27 x 3071 vx 87 R its head is up (reading) [run 1] walk,wait,wait,wait
+15.2 t 16.53 x 3071 vx 87 S it listens: stand [run 1] walk,wait,wait,wait
+16.8 t 18.17 x 3068 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+20.3 t 21.67 x 3495 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+20.6 t 21.93 x 3568 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+24.2 t 25.57 x 3572 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+25.3 t 26.7 x 3672 vx 285 R its head is up (reading) [run 1] walk,wait,wait,wait
+25.6 t 26.97 x 3746 vx 285 S it listens: stand [run 1] walk,wait,wait,wait
+27.0 t 28.37 x 3740 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+29.7 t 31.1 x 4008 vx 285 R its head is up (reading) [run 1] walk,wait,wait,wait
+30.0 t 31.37 x 4082 vx 285 S it listens: stand [run 1] walk,wait,wait,wait
+32.2 t 33.57 x 4076 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+34.9 t 36.27 x 4335 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+35.2 t 36.53 x 4408 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+37.8 t 39.17 x 4412 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+39.7 t 41.07 x 4583 vx 87 R its head is up (reading) [run 1] walk,wait,wait,wait
+40.0 t 41.33 x 4583 vx 87 S it listens: stand [run 1] walk,wait,wait,wait
+41.6 t 42.97 x 4580 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+45.1 t 46.47 x 5007 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+45.4 t 46.73 x 5080 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+49.0 t 50.37 x 5084 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+50.1 t 51.5 x 5184 vx 285 R its head is up (reading) [run 1] walk,wait,wait,wait
+50.4 t 51.77 x 5258 vx 285 S it listens: stand [run 1] walk,wait,wait,wait
+51.8 t 53.17 x 5252 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+54.5 t 55.87 x 5511 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+54.8 t 56.13 x 5584 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+57.0 t 58.37 x 5588 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+59.7 t 61.07 x 5847 vx 268 R its head is up (reading) [run 1] walk,wait,wait,wait
+60.0 t 61.33 x 5920 vx 268 S it listens: stand [run 1] walk,wait,wait,wait
+62.6 t 63.97 x 5924 vx 0 R it walks: go [run 1] walk,wait,wait,wait
+63.5 t 64.83 x 5951 vx 285 R free [run -] walk,wait,wait,wait
+63.5 t 64.87 x 5960 vx 268 R it walks: go [run 1] home,wait,wait,wait
+68.5 t 69.9 x 6528 vx 285 R its head is up (reading) [run 2] asleep,walk,wait,wait
+68.8 t 70.17 x 6602 vx 285 S it listens: stand [run 2] asleep,walk,wait,wait
+71.4 t 72.77 x 6596 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+73.3 t 74.67 x 6767 vx 87 R its head is up (reading) [run 2] asleep,walk,wait,wait
+73.6 t 74.93 x 6767 vx 87 S it listens: stand [run 2] asleep,walk,wait,wait
+75.2 t 76.57 x 6764 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+77.9 t 79.27 x 7103 vx 87 R its head is up (reading) [run 2] asleep,walk,wait,wait
+78.2 t 79.53 x 7103 vx 87 S it listens: stand [run 2] asleep,walk,wait,wait
+81.4 t 82.77 x 7100 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+81.7 t 83.07 x 7103 vx 87 R its head is up (reading) [run 2] asleep,walk,wait,wait
+82.0 t 83.33 x 7103 vx 87 S it listens: stand [run 2] asleep,walk,wait,wait
+84.0 t 85.37 x 7100 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+86.7 t 88.07 x 7439 vx 87 R its head is up (reading) [run 2] asleep,walk,wait,wait
+87.0 t 88.33 x 7439 vx 87 S it listens: stand [run 2] asleep,walk,wait,wait
+89.6 t 90.97 x 7436 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+91.5 t 92.87 x 7695 vx 268 R its head is up (reading) [run 2] asleep,walk,wait,wait
+91.8 t 93.13 x 7768 vx 268 S it listens: stand [run 2] asleep,walk,wait,wait
+93.4 t 94.77 x 7772 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+96.1 t 97.47 x 8031 vx 268 R its head is up (reading) [run 2] asleep,walk,wait,wait
+96.4 t 97.73 x 8104 vx 268 S it listens: stand [run 2] asleep,walk,wait,wait
+99.6 t 100.97 x 8108 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+99.9 t 101.27 x 8111 vx 87 R its head is up (reading) [run 2] asleep,walk,wait,wait
+100.2 t 101.53 x 8111 vx 87 S it listens: stand [run 2] asleep,walk,wait,wait
+102.2 t 103.57 x 8108 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+104.9 t 106.27 x 8367 vx 268 R its head is up (reading) [run 2] asleep,walk,wait,wait
+105.2 t 106.53 x 8440 vx 268 S it listens: stand [run 2] asleep,walk,wait,wait
+107.8 t 109.17 x 8444 vx 0 R it walks: go [run 2] asleep,walk,wait,wait
+109.2 t 110.57 x 8618 vx 285 R free [run -] asleep,walk,wait,wait
+109.2 t 110.6 x 8615 vx 87 R it walks: go [run 2] asleep,home,wait,wait
+109.4 t 110.8 x 8615 vx 87 S let it walk into the dark [run 2] asleep,home,wait,wait
+112.9 t 114.23 x 8612 vx 0 R free [run -] asleep,gone,wait,wait
+116.9 t 118.3 x 9726 vx 285 R it walks: go [run 3] asleep,gone,walk,wait
+119.6 t 121 x 10471 vx 268 R its head is up (reading) [run 3] asleep,gone,walk,wait
+119.9 t 121.27 x 10545 vx 268 S it listens: stand [run 3] asleep,gone,walk,wait
+122.5 t 123.87 x 10552 vx 0 R it walks: go [run 3] asleep,gone,walk,wait
+125.4 t 126.77 x 11343 vx 268 R its head is up (reading) [run 3] asleep,gone,walk,wait
+125.7 t 127.03 x 11416 vx 268 S it listens: stand [run 3] asleep,gone,walk,wait
+125.9 t 127.3 x 11423 vx 0 R it walks: go [run 3] asleep,gone,stop,wait
+126.7 t 128.03 x 11615 vx 285 R free [run -] asleep,gone,stop,wait
+129.8 t 131.2 x 12490 vx 268 R its head is up (reading) [run 4] asleep,gone,gone,walk
+129.9 CLOSING wait -> walk at x 12490 t 131.2
+129.9 t 131.27 x 12509 vx 268 R it walks: go [run 4] asleep,gone,gone,walk
+130.7 t 132.1 x 12739 vx 285 R its head is up (reading) [run 4] asleep,gone,gone,walk
+131.0 t 132.37 x 12813 vx 285 S it listens: stand [run 4] asleep,gone,gone,walk
+136.1 CLOSING walk -> stand at x 12821 t 137.47
+142.1 CLOSING stand -> sniff at x 12821 t 143.47
+143.7 t 145.07 x 12821 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+143.8 CLOSING sniff -> off at x 12821 t 145.07
+146.0 t 147.37 x 13405 vx 0 S its head is up (reading) [run 4] asleep,gone,gone,off
+146.3 t 147.63 x 13405 vx 0 S it listens: stand [run 4] asleep,gone,gone,off
+150.5 t 151.9 x 13405 vx 0 R it walks: go [run 4] asleep,gone,gone,off
+152.3 t 153.63 x 13782 vx 285 R free [run -] asleep,gone,gone,off
+160.9 AT THE EXIT x 15062
+SAID [{"t":2.5,"x":535,"line":"DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"},{"t":4,"x":949,"line":"Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!"},{"t":8.4,"x":2165,"line":"DotWhen it walks, we walk. When it stops, we freeze."},{"t":9,"x":2331,"line":"Dot+2When it walks, we walk. When it stops, we freeze."},{"t":9.5,"x":2460,"line":"Dot+3When it walks, we walk. When it stops, we freeze."},{"t":13,"x":2900,"line":"Dot+2When it walks, we walk. When it stops, we freeze."},{"t":29.1,"x":3743,"line":"DotI'm not hiding. I'm keeping you warm."},{"t":29.7,"x":3904,"line":"Dot+1I'm not hiding. I'm keeping you warm."},{"t":45.4,"x":4919,"line":"DotToo dark? Stand still. The glowworms will wake.Skip tips"},{"t":64.9,"x":5978,"line":"DotIt's bigger with my eyes open. I checked."},{"t":95,"x":7775,"line":"Dot pats her pouch again. She does that whenever it gets darker."},{"t":131,"x":12444,"line":"DotIt's packed solid. We'd need something really, really heavy."},{"t":152.6,"x":13496,"line":"DotPokey... it's a sloth. A really, really big sloth."},{"t":153.2,"x":13671,"line":"Dot+1Pokey... it's a sloth. A really, really big sloth."},{"t":157.4,"x":14832,"line":"Dot+2Pokey... it's a sloth. A really, really big sloth."}]
+KNEW {"t":8.4,"x":2165,"knocks":0}
+163.0 END {"setting":"normal","orient":"upright","done":true,"x":15053,"hp":5,"lives":3,"hits":0,"deaths":0,"knocks":0,"trod":0,"misses":0,"pageErrors":0,"frames":41,"wallS":163}
+EXIT 0
+Tue Dec  8 22:28:18 EST 2026
