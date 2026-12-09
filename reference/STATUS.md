@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 1:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 2:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -10,6 +10,14 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Every builder on Opus 5.5 (engine role `engine`, high; xhigh for the hardest); Fable 5.2 an ADVISOR only (role `advisor`).
 - "We don't draw art." Painted art only (HF first); a code-drawn stand-in for a major look never ships.
 - The HF rule is in project settings (58f06af2b). The HF server still asks a person to approve its sandbox calls.
+- 2:22 PM, Matt: "let's just try to hit the 5-hour mark ... level 3-5, your job is to get it done in 5 hours." THE 3-5 CLOCK: 5 hours
+  from the lead's first 3-5 work (its briefs) to 3-5 played to the exit by the lead with its checks green (the release is not in it).
+  Measured from `date`, reported to Matt with the gaps named.
+
+## 0.10.8: PR #84 OPEN (Matt said "go ahead and push" 2:22 PM)
+- PR #84 release-0.10.8 -> main, NOT a draft, opened 2:24 PM from REL-0108/PR-BODY.md with the lead's session line; head
+  6cfa973e8 (report-only after the frozen 1dd2e361c: no file outside reference/ changed, CHECKED); mergeable_state clean (CHECKED).
+  Subscribed to its activity. MATT MERGES. Then release.md "After the merge": three runs, the APK on Releases, EnK5 from main.
 
 ## 0.10.7 IS LIVE (3-3 Footprints in a Circle; "Something huge in the dark")
 - Matt said "Push" 7:14 PM; PR #83 opened 7:15 PM; MERGED by Matt 7:18 PM (main bdd0b7720 = release-0.10.7 5cc4bd3e1's tree).
@@ -114,14 +122,16 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - Rate limit: the seven-day limit shows "allowed_warning" (ENG-34C's session, 10:56 PM); it resets Wed 2:00 AM. Watch it before starting more.
 
 ## Next, in order (the plan told to Matt 10:59 AM: today and tomorrow)
-1. 0.10.8 READY since 11:02 PM 12-08 (release-0.10.8 1dd2e361c; EnK5 carries it). The PR only on Matt's "push", then release.md "After
-   the merge".
+1. 0.10.8: PR #84 open (2:24 PM), waiting for Matt's merge; then release.md "After the merge".
 2. TODAY: ENG-34L (push 1:15 PM) and ENG-34P (push 1:31 PM) -> ONE merge box onto t-eng-34 (~2:00-3:00 PM; xhigh) -> 3-4's pieces
    READY (both gait bots, the careful player, on the pieces) -> THE LEVEL 3-4, direct, one sitting (~3:00-6:00 PM; its Dot lines go to
    Matt as one question first) -> the lead plays it to the exit -> REL-0109 tonight (3-4 + ENG-HL1's help ladder, on top of 0.10.8),
    the full set of checks once; EnK5 republished for Matt.
-3. TOMORROW (Thu 12-10): Matt plays 3-4 on his link; on "push", 0.10.9. Then 3-5's pieces start (the design is on the board).
-   Grotto native pass on HF only if ENG-34P's stills read soft.
+3. 3-5 IN 5 HOURS (Matt 2:22 PM): starts TODAY when the engine line frees at 34Z's freeze (~3:20 PM), beside DIRECT-34; the board's
+   recommendation (design/v2/3-5.md section 6) cut to fit: two engine lanes (the roof-rail hunter, xhigh; its ground: doors, the tangle,
+   dry leaves, moss curtains, the edge pulse, high) and the lead's painted art on HF at once; one merge box; the level direct; the lead
+   plays it. Dot waits at each light (no fur ride); no 'never hunted' leaf; the hunter's speed is flown. Its lines go to Matt as one
+   question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
 6. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
