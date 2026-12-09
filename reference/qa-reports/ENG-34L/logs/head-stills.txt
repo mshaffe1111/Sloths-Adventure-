@@ -1,50 +1,50 @@
 upright {"stage":"3-93","zoom":0.9090909090909091,"vw":440}
-shot g1-gap-lone-upright.png {"t":7.17,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1415},"dot":{"shown":true,"x":46,"y":526},"wing":{"op":"0","tf":"none"},"door":false}
-GAP LINE g1-gap-lone upright: her place 900, 537 px behind his middle; the bubble [16,306,297,383], Dot [46,526] on a 400x880 screen: IN VIEW
-shot a0-line-upright.png {"t":13.07,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"0","tf":"none"},"door":false}
-shot a-listen-upright.png {"t":14.57,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":619},"wing":{"op":"0","tf":"none"},"door":false}
-shot b-one-upright.png {"t":17.1,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -11.6, -10.5)"},"door":false}
-shot b2-beat-upright.png {"t":18.1,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":617},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -11.4, -13.3)"},"door":false}
-shot c-mid-upright.png {"t":26,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2172},"dot":{"shown":true,"x":34,"y":574},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.4, -13.3)"},"door":false}
-shot g2-gap-climb-upright.png {"t":32.67,"beat":1,"pokey":{"sx":140,"sy":671,"wx":2650},"dot":{"shown":true,"x":-48,"y":198},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.4, -13.3)"},"door":false}
-GAP LINE g2-gap-climb upright: her place 2383, 289 px behind his middle; the bubble null, Dot [-48,198] on a 400x880 screen: NOT IN VIEW
-shot g3-gap-door-upright.png {"t":45.3,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3625},"dot":{"shown":true,"x":46,"y":477},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":false}
-GAP LINE g3-gap-door upright: her place 3074, 573 px behind his middle; the bubble [16,533,350,624], Dot [46,477] on a 400x880 screen: IN VIEW
-shot d0-leave-upright.png {"t":47.97,"beat":2,"pokey":{"sx":139,"sy":436,"wx":3661},"dot":{"shown":true,"x":-492,"y":458},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":true}
+shot g1-gap-lone-upright.png {"t":7.23,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1415},"dot":{"shown":true,"x":46,"y":525},"wing":{"op":"0","tf":"none"},"door":false}
+GAP LINE g1-gap-lone upright: her place 900, 537 px behind his middle; the bubble [16,306,297,383], Dot [46,525] on a 400x880 screen: IN VIEW
+shot a0-line-upright.png {"t":13.13,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-upright.png {"t":14.63,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":619},"wing":{"op":"0","tf":"none"},"door":false}
+shot b-one-upright.png {"t":17.1,"beat":0,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":617},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -11.4, -13.3)"},"door":false}
+shot b2-beat-upright.png {"t":18.07,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":76,"y":618},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":false}
+shot c-mid-upright.png {"t":26,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2172},"dot":{"shown":true,"x":33,"y":574},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":false}
+shot g2-gap-climb-upright.png {"t":32.67,"beat":1,"pokey":{"sx":140,"sy":671,"wx":2650},"dot":{"shown":true,"x":46,"y":572},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.6, -10.5)"},"door":false}
+GAP LINE g2-gap-climb upright: her place 2383, 289 px behind his middle; the bubble [16,136,356,247], Dot [46,572] on a 400x880 screen: IN VIEW
+shot g3-gap-door-upright.png {"t":45.27,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3625},"dot":{"shown":true,"x":46,"y":478},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":false}
+GAP LINE g3-gap-door upright: her place 3074, 573 px behind his middle; the bubble [16,136,350,188], Dot [46,478] on a 400x880 screen: IN VIEW
+shot d0-leave-upright.png {"t":47.97,"beat":2,"pokey":{"sx":139,"sy":436,"wx":3661},"dot":{"shown":true,"x":-560,"y":467},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":true}
 light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5798384971567472,"door":true}
 shot d-flight-upright.png {"t":49.4,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":{"shown":true,"x":-1202,"y":590},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":true}
 light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2206.507513147934,"fy":652,"home":0,"door":true}
-shot d2-back-upright.png {"t":52.27,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":{"shown":true,"x":-136,"y":416},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":true}
+shot d2-back-upright.png {"t":52.27,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":{"shown":true,"x":-158,"y":422},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -11.2, -10.3)"},"door":true}
 light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.5916422326972053,"door":true}
-shot e-card-upright.png {"t":56.77,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":null,"wing":null,"door":true}
-LINES upright: said 3: "So dark. Follow the fireflies." @5.97 | "The way is open!" @31.47 | "Head-on it hides. Flick sideways to kick!" @44.1
-  on the card: "So dark. Follow the fireflies." (Dot) 221 frames, the bubble wholly on screen 221, Dot on screen with it 178
-  on the card: "Seems to me we've been here." (Pokey) 636 frames, the bubble wholly on screen 636, Dot on screen with it 467
-  on the card: "Head-on it hides. Flick sideways to kick!" (Dot) 177 frames, the bubble wholly on screen 177, Dot on screen with it 133
-  said and never on the card: "The way is open!"
+shot e-card-upright.png {"t":56.73,"beat":2,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":null,"wing":null,"door":true}
+LINES upright: said 3: "So dark. Follow the fireflies." @6.03 | "Head-on he blocks. Flick sideways to kick!" @31.47 | "Head-on it hides. Flick sideways to kick!" @44.07
+  on the card: "So dark. Follow the fireflies." (Dot) 220 frames, the bubble wholly on screen 220, Dot on screen with it 176
+  on the card: "Head-on he blocks. Flick sideways to kick!" (Dot) 177 frames, the bubble wholly on screen 177, Dot on screen with it 137
+  on the card: "Head-on it hides. Flick sideways to kick!" (Dot) 178 frames, the bubble wholly on screen 178, Dot on screen with it 134
+  said and never on the card: none
 sideways {"stage":"3-93","zoom":0.7407407407407407,"vw":1188}
-shot g1-gap-lone-sideways.png {"t":7.1,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1415},"dot":{"shown":true,"x":46,"y":114},"wing":{"op":"0","tf":"none"},"door":false}
+shot g1-gap-lone-sideways.png {"t":6.93,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1415},"dot":{"shown":true,"x":46,"y":114},"wing":{"op":"0","tf":"none"},"door":false}
 GAP LINE g1-gap-lone sideways: her place 900, 537 px behind his middle; the bubble [16,115,293,185], Dot [46,114] on a 880x400 screen: IN VIEW
-shot a0-line-sideways.png {"t":13,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":186},"wing":{"op":"0","tf":"none"},"door":false}
-shot a-listen-sideways.png {"t":14.5,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":188},"wing":{"op":"0","tf":"none"},"door":false}
-shot b-one-sideways.png {"t":17.13,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":187},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -15.7, -13.8)"},"door":false}
-shot b2-beat-sideways.png {"t":18.07,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":185},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -15.5, -16.2)"},"door":false}
-shot c-mid-sideways.png {"t":26,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2172},"dot":{"shown":true,"x":263,"y":209},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.5, -16.2)"},"door":false}
-shot g2-gap-climb-sideways.png {"t":32.7,"beat":1,"pokey":{"sx":346,"sy":230,"wx":2650},"dot":{"shown":true,"x":131,"y":149},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.5, -16.2)"},"door":false}
-GAP LINE g2-gap-climb sideways: her place 2383, 289 px behind his middle; the bubble null, Dot [131,149] on a 880x400 screen: NOT IN VIEW
-shot g3-gap-door-sideways.png {"t":45.3,"beat":2,"pokey":{"sx":470,"sy":220,"wx":3625},"dot":{"shown":true,"x":46,"y":253},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":false}
-GAP LINE g3-gap-door sideways: her place 3074, 573 px behind his middle; the bubble [16,126,318,210], Dot [46,253] on a 880x400 screen: IN VIEW
-shot d0-leave-sideways.png {"t":47.97,"beat":2,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":-80,"y":245},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+shot a0-line-sideways.png {"t":12.83,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":187},"wing":{"op":"0","tf":"none"},"door":false}
+shot a-listen-sideways.png {"t":14.37,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":188},"wing":{"op":"0.65","tf":"matrix(1.35, 0, 0, 1.35, -15.3, -13.6)"},"door":false}
+shot b-one-sideways.png {"t":17.1,"beat":0,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":188},"wing":{"op":"1","tf":"matrix(1.35, 0, 0, 1.35, -17.2, -14.3)"},"door":false}
+shot b2-beat-sideways.png {"t":18.07,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":294,"y":184},"wing":{"op":"0.5","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":false}
+shot c-mid-sideways.png {"t":26,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2172},"dot":{"shown":true,"x":263,"y":207},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":false}
+shot g2-gap-climb-sideways.png {"t":32.67,"beat":1,"pokey":{"sx":346,"sy":230,"wx":2650},"dot":{"shown":true,"x":131,"y":147},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":false}
+GAP LINE g2-gap-climb sideways: her place 2383, 289 px behind his middle; the bubble [264,272,581,357], Dot [131,147] on a 880x400 screen: IN VIEW
+shot g3-gap-door-sideways.png {"t":45.27,"beat":2,"pokey":{"sx":470,"sy":220,"wx":3625},"dot":{"shown":true,"x":46,"y":252},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":false}
+GAP LINE g3-gap-door sideways: her place 3074, 573 px behind his middle; the bubble [16,164,318,210], Dot [46,252] on a 880x400 screen: IN VIEW
+shot d0-leave-sideways.png {"t":47.97,"beat":2,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":-80,"y":246},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":true}
 light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":1979,"fy":652,"home":0.5798384971567472,"door":true}
-shot d-flight-sideways.png {"t":49.4,"beat":1,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":-605,"y":345},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
+shot d-flight-sideways.png {"t":49.4,"beat":1,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":-597,"y":347},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":true}
 light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":2206.507513147934,"fy":652,"home":0,"door":true}
-shot d2-back-sideways.png {"t":52.3,"beat":1,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":265,"y":201},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.3, -13.6)"},"door":true}
-light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.6383277456639838,"door":true}
+shot d2-back-sideways.png {"t":52.27,"beat":1,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":248,"y":204},"wing":{"op":"0","tf":"matrix(1, 0, 0, 1, -15.7, -13.8)"},"door":true}
+light {"on":true,"x":null,"y":null,"flash":0,"one":false,"beatK":-1,"beatAt":null,"fly":true,"fx":3074,"fy":522,"home":0.5916422326972053,"door":true}
 shot e-card-sideways.png {"t":56.73,"beat":2,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":null,"wing":null,"door":true}
-LINES sideways: said 3: "So dark. Follow the fireflies." @5.9 | "The way is open!" @31.5 | "Head-on it hides. Flick sideways to kick!" @44.1
+LINES sideways: said 3: "So dark. Follow the fireflies." @5.73 | "Head-on he blocks. Flick sideways to kick!" @31.47 | "Head-on it hides. Flick sideways to kick!" @44.07
   on the card: "So dark. Follow the fireflies." (Dot) 220 frames, the bubble wholly on screen 220, Dot on screen with it 220
-  on the card: "Seems to me we've been here." (Pokey) 639 frames, the bubble wholly on screen 639, Dot on screen with it 639
-  on the card: "Head-on it hides. Flick sideways to kick!" (Dot) 176 frames, the bubble wholly on screen 176, Dot on screen with it 176
-  said and never on the card: "The way is open!"
+  on the card: "Head-on he blocks. Flick sideways to kick!" (Dot) 177 frames, the bubble wholly on screen 177, Dot on screen with it 177
+  on the card: "Head-on it hides. Flick sideways to kick!" (Dot) 178 frames, the bubble wholly on screen 178, Dot on screen with it 178
+  said and never on the card: none
 no page errors
 EXIT 0
