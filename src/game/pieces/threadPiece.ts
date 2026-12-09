@@ -324,7 +324,8 @@ export class ThreadPiece implements StagePiece {
     for (const q of this.phrases) {
       if (!q.stood) continue;
       const d = q.def;
-      put(Math.max(d.x0 + DOT_LIGHT.ringIn, Math.min(d.x1 - DOT_LIGHT.ringIn, px - dir * DOT_LIGHT.ringBack)), d.floor - DOT_LIGHT.ringUp, 'ring');
+      const x = Math.max(d.x0 + DOT_LIGHT.ringIn, Math.min(d.x1 - DOT_LIGHT.ringIn, px - dir * DOT_LIGHT.ringBack));
+      put(x, d.floor - (Math.abs(x - px) < DOT_LIGHT.clear ? DOT_LIGHT.ringOver : DOT_LIGHT.ringUp), 'ring');
     }
     for (const r of this.hums) {
       const h = r.hum!, th = r.th;

@@ -24,7 +24,7 @@ import { emptyGuideView, type GuideView } from './dotGuideView.ts';
 import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, humToyLayout, threadFixtureLevel } from './threadFixtureStage.ts';
 import { BAR_TOY, withBarToy } from './direct/barHarness.ts';
 import * as door from './sanctuaryDoor.ts';
-import type { DotLight } from './dotLight.ts';
+import { DOT_LIGHT, type DotLight } from './dotLight.ts';
 
 const DT = 1 / 30;
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -62,8 +62,8 @@ const onOne = (sim: RealPlay, bar: number, shift = 0) => {
 /** her place now is a lit thing at or behind him: the ring of a ledge he has stood on (over it), or a hum thread drawn lit */
 function placeIsLit(sim: RealPlay, l: DotLight, stood: Set<string>, why: string): string {
   if (Number.isNaN(l.x)) return 'shoulder';
-  assert.ok(l.x <= mid(sim) + 24, `${why}: her place x ${l.x.toFixed(0)} is AHEAD of him (his middle ${mid(sim).toFixed(0)})`);
-  const ledge = sim.stage.ledges?.find((q) => l.x >= q.x0 - 0.5 && l.x <= q.x1 + 0.5 && Math.abs(l.y - (q.floor - 100)) < 1);
+  assert.ok(l.x <= mid(sim) + DOT_LIGHT.at, `${why}: her place x ${l.x.toFixed(0)} is AHEAD of him (his middle ${mid(sim).toFixed(0)})`);
+  const ledge = sim.stage.ledges?.find((q) => l.x >= q.x0 - 0.5 && l.x <= q.x1 + 0.5 && [DOT_LIGHT.ringUp, DOT_LIGHT.ringOver].some((up) => Math.abs(l.y - (q.floor - up)) < 1));
   if (ledge) {
     assert.ok(stood.has(ledge.id), `${why}: the ring of '${ledge.id}', a ledge he has not stood on`);
     return `ring:${ledge.id}`;
@@ -71,6 +71,8 @@ function placeIsLit(sim: RealPlay, l: DotLight, stood: Set<string>, why: string)
   const run = pieceOf(sim).runs.find((r) => r.hum && Math.abs(r.th.x - l.x) < 0.5);
   assert.ok(run, `${why}: her place (${l.x.toFixed(0)}, ${l.y.toFixed(0)}) is neither a stood ledge's ring nor a hum thread`);
   assert.ok(run.hum!.woke || run.hum!.gold, `${why}: her place is thread ${run.th.id} at x ${run.th.x.toFixed(0)}, drawn DARK`);
+  // (never on him: a thread is her place once it is clear behind him)
+  assert.ok(mid(sim) - l.x >= DOT_LIGHT.clear - 1e-6, `${why}: at thread ${run.th.id} she is ${(mid(sim) - l.x).toFixed(0)} px from his middle, on him`);
   return `thread:${run.th.id}`;
 }
 
@@ -104,7 +106,9 @@ test('1 her place stays on LIT things at or behind him: the ledge ring, each thr
         if (seen[seen.length - 1] !== w) seen.push(w);
       }
       const order = ['ring:creep', ...runs.map((r) => `thread:${r.th.id}`)];
-      assert.deepEqual(seen, order, `${setting}: her places through the phrase (the ring, then each thread as he plays it)`);
+      // (the creep ends at the root's far end: the last thread may still be within DOT_LIGHT.clear of him there; walking on, it is hers)
+      assert.ok(seen.length >= order.length - 1, `${setting}: her places through the phrase: ${seen.join(' > ')}`);
+      assert.deepEqual(seen, order.slice(0, seen.length), `${setting}: her places through the phrase (the ring, then each thread as he plays it)`);
       assert.ok(runs.every((r) => r.hum!.gold), `${setting}: the creep played clean (gold)`);
       // the road: walking on in the dark to the climb's ledge she waits at the last gold thread, then the climb's ring
       sim.stand(HUM_TOY.water[1] + 120, 770);
@@ -142,7 +146,7 @@ test('1b a put-back mid-phrase (a soft fall into the creep\'s water): she goes b
       const root = sim.ropes[0];
       sim.hang(root, root.x0, ropeYAt(root, root.x0) + HANG_DROP);
       const runs = creepRuns(sim);
-      for (let i = 0; i < 900 && sim.p.x < runs[2].th.x + 20; i++) sim.frame({ right: true });
+      for (let i = 0; i < 900 && mid(sim) < runs[2].th.x + DOT_LIGHT.clear + 4; i++) sim.frame({ right: true });
       const before = { ...light(sim) };
       assert.ok(Math.abs(before.x - runs[2].th.x) < 0.5, `${setting}: after his third note she is at the third thread (x ${before.x.toFixed(0)})`);
       // he lets go over the water: a soft fall during the phrase puts him back on its ledge
@@ -150,7 +154,7 @@ test('1b a put-back mid-phrase (a soft fall into the creep\'s water): she goes b
       assert.ok(sim.p.x < HUM_TOY.ledge[1] && sim.p.x > HUM_TOY.ledge[0] - 60, `${setting}: put back at the ledge (x ${sim.p.x.toFixed(0)})`);
       for (let i = 0; i < 10; i++) sim.frame();
       const l = light(sim);
-      assert.ok(l.x >= HUM_TOY.ledge[0] && l.x <= HUM_TOY.ledge[1] && l.x <= mid(sim) + 24, `${setting}: after the put-back she is in the ledge's ring (x ${l.x.toFixed(0)})`);
+      assert.ok(l.x >= HUM_TOY.ledge[0] && l.x <= HUM_TOY.ledge[1] && l.x <= mid(sim) + DOT_LIGHT.at, `${setting}: after the put-back she is in the ledge's ring (x ${l.x.toFixed(0)})`);
       console.log(`PUT-BACK ${setting}: at the third thread x ${before.x.toFixed(0)}, put back to x ${sim.p.x.toFixed(0)}: her place x ${l.x.toFixed(0)} (the ring)`);
     }
   });

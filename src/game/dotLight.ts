@@ -55,10 +55,15 @@ export interface DotLight {
 }
 
 export const DOT_LIGHT = {
-  /** a thing this far ahead of his middle is still AT him (px): the thread he is playing now counts, so she moves up to it as he plays */
+  /** a ring this far ahead of his middle is still AT him (px): the ledge he stands on */
   at: 24,
-  /** her place over a lit ring: this high over the ledge's top (px), and this far behind him, kept inside the ledge's ends */
-  ringUp: 100,
+  /** a thread is her place once it is this far BEHIND his middle (px: his half width and hers, so she never sits on him): mid-phrase she
+   *  is a thread behind him, and moves up to the one he just played as he creeps on from it */
+  clear: 58,
+  /** her place in a lit ring: this high over the ledge's top (px; the middle of its hoop of light, beside his chest), this far behind
+   *  him, kept inside the ledge's ends; lifted over his head (`ringOver`) when the ledge's end keeps her nearer him than `clear` */
+  ringUp: 58,
+  ringOver: 135,
   ringBack: 70,
   ringIn: 24,
   /** her place by a lit thread: this far over its lower end (px) */
@@ -78,12 +83,12 @@ export function offLight(): DotLight {
 }
 
 /** the lit thing nearest him AT or BEHIND him (`px`: his middle, `dir`: +1 the way on is to the right, -1 to the left), or null; the
- *  first `n` of `lit` (a reused pool) */
+ *  first `n` of `lit` (a reused pool). A ring counts from where he stands on it (DOT_LIGHT.at); a thread once it is clear behind him */
 export function placeOf(lit: readonly LitThing[], px: number, dir: 1 | -1 = 1, n = lit.length): LitThing | null {
   let best: LitThing | null = null;
   for (let i = 0; i < n; i++) {
     const l = lit[i];
-    if ((l.x - px) * dir > DOT_LIGHT.at) continue;
+    if ((l.x - px) * dir > (l.kind === 'ring' ? DOT_LIGHT.at : -DOT_LIGHT.clear)) continue;
     if (!best || (l.x - best.x) * dir > 0) best = l;
   }
   return best;
