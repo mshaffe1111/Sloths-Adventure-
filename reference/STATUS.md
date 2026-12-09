@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -25,10 +25,13 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (8:10 PM): ONE.
+## Lanes (8:12 PM): TWO.
 - ENG-33V (Next 1) STARTED 8:10 PM: session_01FhBbYNu4PfAgpz4x6vgVzP, Opus 5.5 high, tags engine; base main bdd0b7720, branch
   t-eng-33v; brief reference/handoffs/briefs-1208/eng-33v/ (741ae5031). CHECKPOINT 1 ~8:55 PM; push by ~10:10 PM; hard stop ~11:10 PM.
-  The lead looks at its work every 30 minutes (check-in set for ~8:40 PM).
+  The lead looks at its work every 30 minutes (check-in set for ~8:40 PM, trig_01Fi8EU9dcQVWwSKgCwvqRge).
+- ENG-34M (Next 2) STARTED 8:12 PM: session_01FhBbYK2R3NaDRSQJZH5uwa, Opus 5.5 xhigh, tags engine; base main bdd0b7720, branch
+  t-eng-34: merges t-eng-34b 8d8937cea then t-eng-34a b4a3ae168; brief briefs-1208/eng-34m.txt (1193be400). CHECKPOINT 1 ~8:57 PM;
+  push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
 
 ## Next, in order
 1. ENG-33V (running): THE HURRIED PLAYER SKIPS 3-3's RHYTHM STRETCH (live in 0.10.7; named in PR #83 as a rough spot): past the follow stretch's
@@ -36,9 +39,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
    played; bare33 finishes Normal upright in 88 s (STAGE-RULES: at least 2 minutes). Engine box on a NEW branch from main
    bdd0b7720 (its own PR after; nothing goes on release-0.10.7): run 2 rises for a player who reaches it however fast he came,
    bare33 plays the rhythm stretch on all four shapes, a never-stuck guard; the lock moves 3-3 only.
-2. 3-4's pieces: 34A (t-eng-34a c25492ded) + 34B (t-eng-34b 8d8937ce). Both lines LACK main's release (checked 7:50 PM:
-   every t-eng-* line fails merge-base --is-ancestor origin/main); each takes main bdd0b7720 by hash before anything new lands
-   (methods/release.md step 8). Each piece gets a true new-player bot AND a careful bot, each with a never-stuck guard.
+2. ENG-34M (running): 3-4's pieces 34A (t-eng-34a c25492ded) + 34B (t-eng-34b 8d8937ce) onto main as one line t-eng-34 (both
+   lines LACKED main's release, checked 7:50 PM). Then ENG-34C note voices, 34D the exit replay + tally, 34E the builder's phrase
+   check (reference/plans/3-4-PIECES.md); the painted art (hum thread, lit cap, drip, listening ledge, the fall-home backdrop). Each piece gets a true new-player bot AND a careful bot, each with a never-stuck guard.
 3. ENG-33N; THUMB's follow-on (t-eng-thumb takes main first, same rule).
 4. Matt still to give: Skip tips hiding a level's own story lines.
 5. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time
