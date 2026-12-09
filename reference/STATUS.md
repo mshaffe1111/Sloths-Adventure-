@@ -188,6 +188,16 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   (its line). Guard tests at 8e020ff8 65/65 EXIT 0 (its line). WHY CHECK for the curtain already green: hunted.test b both settings
   (a hunted Pokey still in a curtain is lost, never caught). Sent to DIRECT-35 6:08 PM. NEXT: the curtain in the hunted rule (~6:10 PM).
   REL-0109 started 6:05 PM (its line).
+  CURTAIN RULE c6b0867b0 (6:11 PM, its line): child-N on 3-90 STILL loses a life 1 run of 3 (seed 3: 5 catches). TRACED (each catch's
+  frame): 2 in the open while running, 3 entering cover before stillness settled; NONE still in cover (the piece keeps hunted.test b).
+  So it is Normal's race (300 vs his 285, 1.0 s tell) against the child's reaction. RULED 6:10 PM: NOT A STOP (Normal's race was ruled 3:42
+  PM; Easy 0 lives every tier); c6b0867b0 stays; data: a curtain within ~1 s of where a head can first see him; 3-5 child-N bar seeds
+  1-6: lives median 0, max 1; catches median <= 4. Engine follow-up named: the Normal race vs the child tier. 35Z reports by 6:40, stops.
+- DIRECT-35 6:10 PM (its line): 12 s spacing as ruled = ~27,500 px, 6 heads. Options A (27,500), B (drop gallery B), C (12 s after
+  the dark card and each Matt line; engine cards overlap; ~22,000). Rope lesson stays (lay.ts has no draw-only anchor; 3-4's creep roots
+  teach it on an in-order save). After 426d681e8 (head 2ba4854a6) seed 1: kid N 151.0, kid E 132.4, adult N 150.1. RULED 6:10 PM: (C); merge
+  c6b0867b0; the lines-trace bar on pagebot (fresh save): each Matt line within ~600 px of its spot, the curtain line may lag one card,
+  none cut off. Final head wanted by 7:20 PM.
 - REL-0109 (the 0.10.9 candidate), session_01FhBbYKE5Ga9Yqo4dGpnbgp, created 6:04 PM, xhigh, release-0.10.9 from release-0.10.8 6cfa973e8
   (or main's #84 merge); brief briefs-1209/rel-0109.txt. PHASE 1 now: t-eng-help 318f8c806, t-eng-grow 39c9256e, t-direct-34 34833a217
   (firsttimer.ts will conflict: 0.10.8 +4/-1 vs t-eng-35 +231/-3; both intents kept, the bot files run). PHASE 2 on the lead's 3-5 hash;
