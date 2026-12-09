@@ -7,6 +7,7 @@
  *
  * Order is the registry's order, every step and every layer, so two pieces never race.
  */
+import type { StageStats } from '../badges.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { PAD_PIECE } from './padPiece.ts';
@@ -59,4 +60,30 @@ export function drawPieces(pieces: readonly StagePiece[], ctx: CanvasRenderingCo
 
 export function respawnPieces(pieces: readonly StagePiece[], host: PieceHost): void {
   for (const piece of pieces) piece.respawn?.(host);
+}
+
+/** he has reached the open exit: every piece's exit moment starts (StagePiece.exit) */
+export function exitPieces(pieces: readonly StagePiece[], host: PieceHost): void {
+  for (const piece of pieces) piece.exit?.(host);
+}
+
+/** a tap during the exit's moment: every piece's exit moment ends at its end state (StagePiece.skip) */
+export function skipPieces(pieces: readonly StagePiece[]): void {
+  for (const piece of pieces) piece.skip?.();
+}
+
+/** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
+export function piecesHold(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.exitHolds?.()) return true;
+  return false;
+}
+
+/** what the pieces add to the stage's report (StagePiece.stats), merged in their order; {} when none adds anything */
+export function piecesStats(pieces: readonly StagePiece[]): Partial<StageStats> {
+  let out: Partial<StageStats> = {};
+  for (const piece of pieces) {
+    const s = piece.stats?.();
+    if (s) out = { ...out, ...s };
+  }
+  return out;
 }

@@ -134,7 +134,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, type CastHero } from './castPlay.ts';
 import { punchNoise } from './heroNoise.ts';
-import { drawPieces, piecesHurt, respawnPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
@@ -1052,6 +1052,12 @@ export class GameEngine {
   private dbgStrike: Rect | null = null;
 
   private exitTotemReached: boolean = false;
+  /** the exit's moment a piece plays (StagePiece.exit: 3-4's replay, ENG-34D): it started (at the door), whether a tap (a punch, a jump
+   *  or a kick: a still tap on the glass is a punch, touchGestures.ts) was down a step ago, so only a new one ends it (a jump still
+   *  buffered from the run in is none), and the seconds the clear card has waited for it, kept out of the stage's time */
+  private exitOn = false;
+  private exitTap = false;
+  private exitHeld = 0;
   /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
   /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
@@ -1904,6 +1910,12 @@ export class GameEngine {
       this.drumStep();
       this.humStep();
       return;
+    }
+    // (a piece's exit moment (3-4's replay, ENG-34D): a new tap ends it. Read before anything takes the press: a punch is used up below)
+    if (this.exitOn && !this.isGameOver) {
+      const tap = this.exitTapDown();
+      if (tap && !this.exitTap) skipPieces(this.pieces);
+      this.exitTap = tap;
     }
     this.clock.step(dt);
     this.drumStep();
@@ -3770,6 +3782,12 @@ export class GameEngine {
           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
           sound.playExitChime();
           buzz('clear');
+          // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
+          if (this.pieces.length) {
+            exitPieces(this.pieces, this.pieceHost);
+            this.exitOn = true;
+            this.exitTap = this.exitTapDown();
+          }
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
         } else {
@@ -3815,10 +3833,18 @@ export class GameEngine {
         if (p.grounded) p.x = this.cheerX; // he stays at the door while he cheers
       }
     }
+    // (a piece's exit moment the card waits for (3-4's replay, at most REPLAY.most s): he stands at the door; a tap ends it, ENG-34D)
+    if (isWin && !this.isGameOver && this.exitTotemReached && this.exitOn) {
+      if (piecesHold(this.pieces)) {
+        if (!cheering) this.exitHeld += dt;
+        cheering = true;
+        p.vx = 0;
+      }
+    }
     if (isWin && !this.isGameOver && !cheering) {
       this.isGameOver = true;
       const stars = calculateLevelStars(
-        (p.cheerAt ?? this.gameTime),
+        (p.cheerAt ?? this.gameTime - this.exitHeld),
         this.currentStage.config.timeLimit,
         p.hp / p.maxHp,
         objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : currentProgress / Math.max(1, this.currentStage.config.targetCount),
@@ -3828,8 +3854,8 @@ export class GameEngine {
       this.report(true, stars);
       // a find still waiting for a safe moment is shown now (it was kept at the touch)
       for (const fid of this.findsWaiting.splice(0)) this.callbacks.onFindShow?.(fid);
-      recorder.event('finish', Math.round(p.cheerAt ?? this.gameTime));
-      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.gameTime), this.runScore);
+      recorder.event('finish', Math.round(p.cheerAt ?? this.gameTime - this.exitHeld));
+      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.gameTime - this.exitHeld), this.runScore);
     }
 
     // --- Particle System Update ---
@@ -5398,6 +5424,12 @@ export class GameEngine {
     this.callbacks.onStageStats?.(s);
   }
 
+  /** a tap's press is down (a punch, a jump or a kick): what ends a piece's exit moment (ENG-34D) */
+  private exitTapDown(): boolean {
+    const s = this.input.state;
+    return !!(s.jumpPressed || s.punchPressed || s.kickPressed);
+  }
+
   private buildStats(win: boolean, stars: number): StageStats {
     let floraTotal = 0;
     let floraCollected = 0;
@@ -5415,7 +5447,7 @@ export class GameEngine {
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
-      timeSec: this.gameTime,
+      timeSec: this.gameTime - this.exitHeld,
       timeLimit: this.currentStage.config.timeLimit,
       maxStompChain: this.statMaxStompChain,
       maxCombo: this.statMaxCombo,
@@ -5430,6 +5462,8 @@ export class GameEngine {
       // (a stage's pacer, pieces/pacerPiece.ts: the race's verdict when he reached the dock; a medal's, never a fail)
       ...((v) => (v ? { race: v } : {}))((this.pieces.find((q) => q.kind === 'pacer') as { verdict?: StageStats['race'] } | undefined)?.verdict),
       ...(this.w5 ? this.w5.tally(this.collectibles, win) : {}),
+      // (what the stage's pieces add: 3-4's tally per phrase, ENG-34D; nothing on a stage whose pieces add nothing)
+      ...(this.pieces.length ? piecesStats(this.pieces) : {}),
       ...(this.dotRun ? { scratches: this.dotRun.fl.scratches } : {}),
       ...(this.mc ? { hints: this.mc.hintsAsked } : {}),
       difficulty: this.easy ? 'easy' : 'normal',

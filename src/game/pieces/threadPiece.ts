@@ -32,6 +32,8 @@ import { tempoBeat, type TempoSpec } from '../tempo.ts';
 import { STILLNESS } from '../stillness.ts';
 import type { ListeningLedge } from '../phrase.ts';
 import { drawThread, type ThreadShow } from '../threadArt.ts';
+import { humTally, replayPlan, type ReplayNote } from '../humReplay.ts';
+import type { StageStats } from '../badges.ts';
 
 /** his hands are this far over his feet while he climbs (px): the thread is pulled straight down to them */
 const HANDS_UP = 62;
@@ -126,6 +128,9 @@ export class ThreadPiece implements StagePiece {
   private readonly hums: Run[];
   /** he was put back this step (a respawn): where he stands now is no pass of anything */
   private wasPut = false;
+  /** THE EXIT REPLAY (ENG-34D, humReplay.ts): its notes, how many have played, and what each phrase thread shows in it (absent: dark;
+   *  a lone thread is in no replay and is not in it). Null: no replay (none yet, or this stage has no phrase) */
+  private replayRun: { plan: ReplayNote[]; next: number; end: number; now: number; looks: Map<number, 'gold' | 'pale'> } | null = null;
 
   constructor(private readonly stage: GeneratedStage, threads: readonly Thread[], private readonly fuses: readonly Fuse[], host: PieceHost) {
     takeFuseCues(stage);
@@ -184,6 +189,74 @@ export class ThreadPiece implements StagePiece {
     }
     for (const q of this.phrases) q.first = Math.min(...q.runs.map((r) => r.hum!.beats[0] ?? 0));
     this.hums = this.runs.filter((r) => r.hum);
+  }
+
+  /** the exit replay is playing now (from the door to its last note's space) */
+  get replaying(): boolean {
+    const r = this.replayRun;
+    return !!r && (r.next < r.plan.length || r.now < r.end - 1e-9);
+  }
+
+  /** the exit's moment is still playing: the clear card waits (the replay; at most REPLAY.most s from its first beat) */
+  exitHolds(): boolean {
+    return this.replaying;
+  }
+
+  /** what a phrase thread shows in the exit replay: 'gold' (its notes true so far), 'pale' (a soft one), 'dark' (none replayed yet, or
+   *  never played); undefined while there is no replay, or for a thread in no phrase */
+  replayLook(id: number): 'gold' | 'pale' | 'dark' | undefined {
+    const r = this.replayRun;
+    if (!r) return undefined;
+    const run = this.runs.find((q) => q.th.id === id);
+    if (!run?.hum?.phrase) return undefined;
+    return r.looks.get(id) ?? 'dark';
+  }
+
+  /** he reached the open exit: his performance (his last take of each phrase note, humReplay.ts) plays back from the next beat */
+  exit(host: PieceHost) {
+    if (!this.phrases.length || !this.tempo || this.replayRun) return;
+    const plan = replayPlan(this.played, host.t, tempoBeat(this.tempo, host.easy));
+    // (nothing he played: no replay to wait for)
+    this.replayRun = { plan: plan.notes, next: 0, end: plan.notes.length ? plan.end : host.t, now: host.t, looks: new Map() };
+  }
+
+  /** a tap: the replay ends now, every thread at its end (no note is played after it) */
+  skip() {
+    const r = this.replayRun;
+    if (!r) return;
+    for (; r.next < r.plan.length; r.next++) this.lightReplay(r.plan[r.next].take, false);
+    r.end = r.now;
+  }
+
+  /** the stage's report: each phrase's tally, from the same performance the replay plays (none on a stage with no phrase) */
+  stats(): Partial<StageStats> | undefined {
+    if (!this.phrases.length) return undefined;
+    return { hum: humTally(this.played, this.phrases.map((q) => ({ phrase: q.def.id, total: q.total }))) };
+  }
+
+  /** a replayed note lights its thread: gold while every note of it replayed so far was true, pale from its first soft one; `show`: its
+   *  bead or ring plays too (not for a skip: the threads are put at their end, still) */
+  private lightReplay(n: HumNote, show: boolean) {
+    const r = this.replayRun!, run = this.runs.find((q) => q.th.id === n.thread);
+    if (!run?.hum) return;
+    if (r.looks.get(n.thread) !== 'pale') r.looks.set(n.thread, n.verdict === 'true' ? 'gold' : 'pale');
+    if (!show) return;
+    const h = run.hum, th = run.th;
+    h.at = n.knot ? run.knots[run.knots.length - n.knot] : Math.min(th.bottom, th.bottom - 40);
+    if (n.verdict === 'true') h.bead = HUM.bead;
+    else h.ring = HUM.ring;
+    swayKick(run.sway, HUM.knock);
+  }
+
+  /** the replay, one step: each note whose time has come is played (told as a HumNote marked `replay`, for the note's voice) */
+  private stepReplay(host: PieceHost) {
+    const r = this.replayRun!;
+    r.now = host.t;
+    while (r.next < r.plan.length && r.plan[r.next].at <= host.t + 1e-9) {
+      const { take, at } = r.plan[r.next++];
+      this.lightReplay(take, true);
+      emitHum(this.stage, { ...take, t: at, due: at, replay: true });
+    }
   }
 
   /** a hum thread's state by its id (the tests', the bots' and the note voice's read) */
@@ -342,7 +415,8 @@ export class ThreadPiece implements StagePiece {
     // his stillness, for a fuse that wakes for a sloth who stops
     const moved = Number.isNaN(this.lastX) ? 0 : Math.hypot(p.x - this.lastX, p.y - this.lastY);
     this.stillFor = moved < STILL_PX ? this.stillFor + dt : 0;
-    if (this.hums.length) this.stepHum(dt, host, this.lastX, this.lastY);
+    if (this.replayRun) this.stepReplay(host);
+    else if (this.hums.length) this.stepHum(dt, host, this.lastX, this.lastY);
     this.lastX = p.x;
     this.lastY = p.y;
     const cues = takeFuseCues(this.stage);
@@ -432,10 +506,14 @@ export class ThreadPiece implements StagePiece {
       const h = r.hum;
       // (a hum thread is as awake as its hum says: gold once its phrase is clean, asleep while the score counts it in, whatever it was laid)
       s.as = h ? (h.gold ? 'gold' : !h.woke ? 'dark' : th.look === 'dark' ? th.to ?? 'lit' : th.look) : undefined;
+      // (the exit replay: a phrase thread shows what its replayed notes were, gold or pale, and dark until one is; ENG-34D)
+      const rl = h && this.replayRun ? this.replayLook(th.id) : undefined;
+      s.pale = rl === 'pale';
+      if (rl) s.as = rl === 'gold' ? 'gold' : rl === 'pale' ? (th.look === 'dark' ? th.to ?? 'lit' : th.look === 'gold' ? 'lit' : th.look) : 'dark';
       s.bead = h ? h.bead / HUM.bead : 0;
       s.ring = h ? h.ring / HUM.ring : 0;
       s.at = h ? h.at : 0;
-      if (h) s.reach = h.woke ? Infinity : 0;
+      if (h) s.reach = rl ? (rl === 'dark' ? 0 : Infinity) : h.woke ? Infinity : 0;
       drawThread(ctx, th, s);
     }
   }

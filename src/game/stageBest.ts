@@ -4,6 +4,7 @@
  * better result; an old record with no mode keeps its results and has no mode for them.
  */
 import type { Difficulty } from './difficulty.ts';
+import { mergeHumBest, type HumBest, type PhraseTally } from './humReplay.ts';
 
 export interface StageBest {
   completed: boolean;
@@ -14,6 +15,8 @@ export interface StageBest {
   starsMode?: Difficulty;
   scoreMode?: Difficulty;
   timeMode?: Difficulty;
+  /** a stage with a hum (3-4): each phrase's best, [most TRUE, its notes] (humReplay.ts mergeHumBest). Absent on every other stage */
+  hum?: HumBest;
 }
 
 /**
@@ -36,7 +39,7 @@ export function readStageResult(raw: string | null | undefined): Pick<StageBest,
   return { completed: !!r.completed, stars: Math.min(3, Math.floor(num(r.stars))), highScore: num(r.highScore), bestTime: num(r.bestTime) };
 }
 
-export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { stars: number; score: number; time: number }, mode: Difficulty): StageBest {
+export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { stars: number; score: number; time: number; hum?: readonly PhraseTally[] }, mode: Difficulty): StageBest {
   const p = prev ?? {};
   // (read as readStageResult reads it: a damaged or edited record cannot keep a best no run can beat)
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0);
@@ -60,5 +63,8 @@ export function mergeBest(prev: Partial<StageBest> | null | undefined, run: { st
   if (sm) out.starsMode = sm;
   if (cm) out.scoreMode = cm;
   if (tm) out.timeMode = tm;
+  // (a stage's hum: each phrase keeps its best; a record with none and a run with none add nothing, so every other stage's is as it was)
+  const hum = mergeHumBest(p.hum, run.hum);
+  if (hum) out.hum = hum;
   return out;
 }

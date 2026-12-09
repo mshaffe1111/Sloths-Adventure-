@@ -1,0 +1,15 @@
+# tests 2327
+# pass 2318
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 4
+EXIT 1
+not ok lines:
+not ok 957 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 1699 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+not ok 2300 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 2324 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 2325 - route: a jump down past ground in between lands on that ground first
+not ok 2326 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 2327 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked

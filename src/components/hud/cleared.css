@@ -194,3 +194,14 @@
   .clr-scrim > .clr-card.clr-won .clr-stars svg { width: 36px; height: 36px; }
   .clr-scrim > .clr-card.clr-won .clr-stars svg:nth-child(2) { width: 46px; height: 46px; }
 }
+
+/* 3-4's tally per phrase (HumTally.tsx, ENG-34D): numbers and marks only, on the card's parchment. A phrase played all true is a GOLD
+   pill (the gold thread's colour, a glowing bead); the rest PALE (faded ink, a dull bead) */
+.clr-hum { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.clr-hum-p { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 9px; border-radius: 999px; font-family: var(--font-ui); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 20px; }
+.clr-hum-p::before { content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.clr-hum-p.gold { color: #4a2a04; background: linear-gradient(180deg, #fde68a, #f5c04a); border: 2px solid #b7791f; box-shadow: 0 1px 0 rgba(120, 70, 10, 0.35); }
+.clr-hum-p.gold::before { background: #fffbe8; box-shadow: 0 0 5px 2px rgba(255, 190, 60, 0.95); }
+.clr-hum-p.pale { color: rgba(74, 52, 30, 0.62); background: rgba(120, 96, 64, 0.1); border: 2px solid rgba(120, 96, 64, 0.32); }
+.clr-hum-p.pale::before { background: rgba(120, 96, 64, 0.38); }
+@media (max-height: 520px) { .clr-hum { gap: 6px; } .clr-hum-p { font-size: 14px; line-height: 17px; padding: 2px 10px 2px 8px; } }
