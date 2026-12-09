@@ -369,7 +369,8 @@ export function drawRailEyes(ctx: CanvasRenderingContext2D, def: PredatorDef, s:
   const a0 = ctx.globalAlpha;
   ctx.save();
   ctx.translate(-cx0, -cy0);
-  ctx.globalAlpha = a0 * 0.4;
+  // (the body's rim fainter than the head's: it says where the roof path runs, never louder than the head)
+  ctx.globalAlpha = a0 * 0.28;
   drawBody(ctx, s, { x0: cx0, x1: cx0 + w }, true);
   const rim = pic('rim:head');
   if (rim) {

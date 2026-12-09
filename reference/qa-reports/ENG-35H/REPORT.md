@@ -85,24 +85,31 @@ below is CHECKED by me (ENG-35H) on the run named, with its log in `reference/qa
 | 4 | drawcheck ALONE on the toy (3-91, upright and sideways, 4 spots) | `3-91 port ... 33 counted frames, 63 sites` / `3-91 land ... 32 counted frames, 79 sites` / `PASS (59 s)` | drawcheck-toy.txt |
 | 4 | drawcheck ALONE, the gate (24 scenarios x 2) | `played 48 of 48 asked` / `PASS (1127 s)` | drawcheck-gate.txt |
 | 4 | clipcheck | `PASS (83 known) (610 s)` | clipcheck-1.txt |
-| 5 | stills, real game, 390x844 and 844x390, 2x | 16 a setting, `no page errors` | thornshoot-9.txt, pics/ |
+| 5 | stills, real game, 390x844 and 844x390, 2x, both settings | 16 a setting, `no page errors` `EXIT 0` | thornshoot-12.txt, thornshoot-12-easy.txt, pics/ |
 
 Two test lines changed honestly: `predatorCasts.test.ts:23` and `gen2/lureLay.test.ts:36` count the kinds after World 1. A new kind
 makes 10 into 11. No test was loosened, skipped or re-pinned.
 
-## Stills (`pics/`, the real game on toy 3-91, Normal; painted art)
+## Stills (`pics/`, the real game on toy 3-91, Normal and Easy (`-easy`); painted art; 32 pictures)
 In order: 1 asleep, 2 wary with its eye-light, 3 the tell, 4 the chase, 5 the tip's shadow, 6 the tip's touch (hp 5 to 4 through the
-hurt path), 7 the edge band asleep, 8 the edge band wary. Each is shot upright and sideways.
+hurt path: ENG-35G's tangle replaces it at the merge), 7 the edge band asleep, 8 the edge band wary. Each is shot upright 390x844 and
+sideways 844x390, at 2x. Logs: thornshoot-12.txt (Normal) and thornshoot-12-easy.txt.
 - **Polish check:**
   - The three moods read from across the screen with the sound off: both hollows shut / one amber eye / both amber eyes and the light.
   - The roof-root shows along the roof in its rim light near the head.
   - The tip's shadow is a dark pool ringed in warm light, beating toward the touch, with the painted tip coming down through it.
-  - The edge band is a soft dark-warm glow from the head's side: wider and quicker wary than asleep, readable on both orientations
-    (the lead's note, 4:00 PM).
+  - The edge band is a soft COLD blue-violet glow from the head's side: wider and quicker wary than asleep, readable on both
+    orientations (the lead's notes, 4:00 and 4:25 PM). Warm is the lanterns' alone.
+  - Asleep it is seen in the dark: a faint cold rim round the head and the roof-root (baked once, drawn over the veil; the lead's
+    4:25 note).
 - **Rough, named plainly:**
   - In the dark the head is a dark painting: it reads by its glow and eyes, not its bark.
   - Sideways, a head hung high sits just under the HUD's progress bar: how high a level hangs its rail is the level's choice.
   - Dot's dark-zone line covers part of each toy still: it is the toy's dark zone, not the piece.
+  - The cold rim along the body traces every thorn. I took it down to 0.28 (the head's is 0.6 asleep), so it says where the roof path
+    runs without being louder than the head.
+  - The drawcheck's four spots on the toy met it asleep, not hunting. Awake it adds about 4 draws a frame: the cone, the tip's slice,
+    the shadow's fill and stroke, and the eyes over the veil. Each is a baked picture or a single path.
 
 ## What was CUT
 Nothing from the brief. Not built (not mine): the tangle itself and the lantern (ENG-35G), the noise rings (35G), dry-leaf ground (35G).
