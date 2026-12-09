@@ -1,0 +1,13 @@
+head fc398012720f2bb023be17f6e517f9a311419ea7 start 8:18:37 PM files 192
+# tests 1650
+# suites 0
+# pass 1647
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 3144187.674809
+not ok 940 - a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 944 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+EXIT 1
+done 9:11:02 PM

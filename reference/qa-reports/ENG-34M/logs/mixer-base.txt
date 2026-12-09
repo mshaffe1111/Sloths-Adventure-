@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  ---
+  duration_ms: 61.818356
+  type: 'test'
+  location: '/tmp/claude-0/s/516575678652/scratchpad/wt-base/src/game/mixer/stumps.test.ts:40:1'
+  failureType: 'testCodeFailure'
+  error: 'no log on a stump was laid: the test reads nothing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/516575678652/scratchpad/wt-base/src/game/mixer/stumps.test.ts:54:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 2 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+  ---
+  duration_ms: 61.766087
+  type: 'test'
+  ...
+# Subtest: every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 3 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+  ---
+  duration_ms: 60.682774
+  type: 'test'
+  ...
+# Subtest: every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 4 - every engine-built stage stands up: 16 layouts, Normal and Easy
+  ---
+  duration_ms: 5208.839916
+  type: 'test'
+  ...
+# Subtest: a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 5 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  ---
+  duration_ms: 11134.7242
+  type: 'test'
+  location: '/tmp/claude-0/s/516575678652/scratchpad/wt-base/src/game/mixer/support.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/516575678652/scratchpad/wt-base/src/game/mixer/support.test.ts:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17490.868685
+EXIT 1

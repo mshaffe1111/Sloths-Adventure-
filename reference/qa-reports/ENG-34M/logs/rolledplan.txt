@@ -1,0 +1,49 @@
+TAP version 13
+#   67 units (62 test files, 5 commands) in 69 lines over 9 shards: 1 lines 13.1 min; 6 lines 11.5 min; 8 lines 11.6 min; 7 lines 11.5 min; 10 lines 11.5 min; 8 lines 11.5 min; 9 lines 11.5 min; 10 lines 11.6 min; 10 lines 11.5 min
+#   tools/engine/libstage.test.ts: 108 + 108 + 108 = 324 of 324 rolls, in 3 parts
+# Subtest: the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+ok 1 - the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+  ---
+  duration_ms: 8.057122
+  type: 'test'
+  ...
+# Subtest: planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+ok 2 - planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+  ---
+  duration_ms: 3.080439
+  type: 'test'
+  ...
+# Subtest: for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+ok 3 - for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+  ---
+  duration_ms: 51.285654
+  type: 'test'
+  ...
+# Subtest: --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+ok 4 - --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+  ---
+  duration_ms: 0.438274
+  type: 'test'
+  ...
+# Subtest: the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+ok 5 - the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+  ---
+  duration_ms: 3381.595482
+  type: 'test'
+  ...
+# Subtest: a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+ok 6 - a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+  ---
+  duration_ms: 7527.906843
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11221.996647
+EXIT 0
