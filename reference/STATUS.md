@@ -30,7 +30,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
   with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
   Easy try in 4 at any lip over water).
-- ENG-34Y (starting 11:16 PM), effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
+- ENG-34Y, session_01FhBbYNGXwsKcAFvZ4nhJSt, started 11:16 PM, effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
   34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
   no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
 - ENDED: ENG-34D ACCEPTED 11:13 PM, archived 11:16 PM ($12.68, 1.6 h). t-eng-34d c6a25015a (code 470b78e28). CHECKED by the lead in its
