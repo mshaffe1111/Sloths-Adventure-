@@ -90,7 +90,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
    tells Matt in plain words with a picture; the PR only on Matt's "push".
 2. ENG-34C/D/E's checkpoints and pushes; then ONE merge box (34C + 34D + 34E onto t-eng-34, thread.ts is shared by all three).
 3. 3-4's other pieces, not yet briefed: DOT IN THE LIGHT (she waits in each lit ring Pokey makes; her wings flash the count-in;
-   she flies the lit cave at the end; design rows 16-17); starts when a lane frees (four lanes). The PAINTED ART (HF, the lead):
+   she flies the lit cave at the end; design rows 16-17); its brief is drafted (scratchpad b34n/eng-34l.txt: also takes the door's
+   "Touch the door!" over Pokey in the replay), sent when ENG-34Y is accepted. THE PAINTED ART, DECIDED 12:10 AM (survey on t-eng-34):
+   paint the thread strip (plain + knotted), the drip (hang, fall, splash), the tall shaft backdrop; REUSE capS (dark a code grade)
+   and a code floor glow for the ledge. Round 1 running (HF-SPEND 12-09, sandbox 6b18e2b5126924c4c85236cc, 30 min limit). Was:
    hum thread (asleep, lit, gold; plain and knotted), lit cap (dark, lit, sunk), drip (swell, fall, splash), listening ledge, one
    tall grotto backdrop for the fall home; each sized against Pokey from the toys' stills. Every new Dot/Pokey line: Matt's word.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
