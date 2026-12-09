@@ -38,6 +38,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   results, none failing, still in the long bot files; page runs base vs mine on 3-6, 1-6, 1-1. 3-6 Easy default: the rung's line held
   the card 53-62 s and the "Grandma rang a bell" story card (61 s on base) had not come when the run stopped at 72 s; it is rerunning
   longer to show the story card comes after, not lost. Its first still caught no card; retaking with animations frozen. $9.76 so far.
+  FOUND by it (REPORTED, real page): a help line sent while an unread lesson card is up is DROPPED (1-6 Easy: never on her card; 3-6
+  Easy: 9 s late). Cause dotGuide.ts:139: a help line waits 15 s, an unread card stays ~30 s; 1-1's ladder lines have the same hole.
+  RULED 12:07 AM: fix it once for both (rung and 1-1's ladder): a help line waits while he is still at its piece, up to 45 s; dropped
+  unseen once he stands past it; once-a-run is marked only when it is on her card. 1-1's other ladder tests unchanged.
 - ENG-34Y, session_01FhBbYNGXwsKcAFvZ4nhJSt, started 11:16 PM, effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
   34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
   no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
