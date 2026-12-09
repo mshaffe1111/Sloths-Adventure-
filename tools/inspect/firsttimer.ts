@@ -306,8 +306,9 @@ export const HUM_SKILL = { keepBeat: true, rush: 0 };
 /** px from a hum climb's line (on its floor) inside which he walks to its foot to take it on the beat, rather than jump at it */
 const HUM_CLIMB_NEAR = 240;
 /** ENG-34A, the bar's rows in a direct level (barRows.ts). `dripWait`: a DRIP on the floor (a pod with no vine, podfall.ts): he stands
- *  short of one whose fall his run would meet, and goes once it has fallen (dripWait). `inStep`: on a beat pad IN STEP with the next (one
- *  clock, one stagger: a row of lit caps), the next one's shiver is his own pad's, so WAIT-FOR-THE-RISE does not wait it out (padRead).
+ *  short of one whose fall his run would meet, and goes once it has fallen (dripWait). `inStep`: on a pad that keeps the stage bar
+ *  (Pad.bar, a lit cap) IN STEP with the next (one clock, one stagger), the next one's shiver is his own pad's, so WAIT-FOR-THE-RISE
+ *  does not wait it out (padRead).
  *  Off: the plants (tools/inspect/barBots.test.ts) */
 export const BAR_SKILL = { dripWait: true, inStep: true };
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
@@ -6052,9 +6053,11 @@ export class FirstTimerRun {
     // (WAIT-FOR-THE-RISE: a pad down, or still shivering, is no pad to hop for)
     if (next.pad && PAD_SKILL.waitRise) {
       const s = shows(next);
-      // (BAR_SKILL.inStep, ENG-34A: on a beat pad in step with the next, its shiver is his own pad's: waiting it out waited his own pad
-      //  under, barBots kid Normal seed 8 on the lit caps)
-      const inStep = BAR_SKILL.inStep && here.pad?.by === 'beat' && next.pad.by === 'beat' && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0);
+      // (BAR_SKILL.inStep, ENG-34A: on a pad that keeps the stage bar (Pad.bar, a lit cap) in step with the next, its shiver is his own
+      //  pad's: waiting it out waited his own pad under, barBots kid Normal seed 8 on the lit caps. Bar pads only: a breathing row is
+      //  turned to meet him just risen (breathAim.ts) and its wait is tuned to that; on 2-2 the same read cost the child (padRide.test's
+      //  waitRise plant, seed 1: as many lives with the skill as without))
+      const inStep = BAR_SKILL.inStep && !!here.pad?.bar && !!next.pad.bar && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0);
       if (!s.solid || (s.tell > 0 && !inStep)) ready = false;
     }
     // (CROSS-ON-THE-BREATH: from a floor that stays, the run of beat pads to the next floor that stays, and the breath left to cross it)

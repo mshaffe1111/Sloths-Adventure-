@@ -3,7 +3,8 @@
  * engine code). A hand-made direct level (direct/lay.ts) that is no stage of the game, on a stage TEMPO (the ONE CLOCK), with each of the
  * bar's rows (barRows.ts) once or twice, both settings:
  *
- *   A 'the ledge'   the start floor and a LISTENING LEDGE on it (phrase.ts): its phrase starts on the first ONE after he steps off it;
+ *   A 'the ledge'   the start floor and a LISTENING LEDGE on it (phrase.ts): its phrase (one bar) starts on the first ONE after he steps
+ *                   off it; a small soft pool just past it (a splash in the phrase puts him back on the ledge), then a long walk on;
  *   B 'the lianas'  two lianas over SOFT water, each at the proven placement (165 px out over the water from the floor he leaps from,
  *                   410 px long, its foot at that floor's height): a missed catch costs nothing, so the let-go is what is judged;
  *   C 'the drips'   a floor under two drips on the bar (pods with no vine), half a period apart: he waits short of one that would catch
@@ -40,15 +41,19 @@ export const CAP_CLOCK = onBar('toy-cap', [['off', 5], ['warn', 2], ['on', 1]]);
 
 /** the floors' top, the water's surface, the world */
 export const BAR = {
-  floor: 770, water: 820, width: 6200, height: 1000, spawn: 150,
-  ledge: { id: 'start', x0: 300, x1: 620, bars: 4 },
+  floor: 770, water: 820, width: 8200, height: 1000, spawn: 150,
+  /** the listening ledge, and the small pool just past it (soft water; a pit in the `pit` row) that its phrase's tests fall into */
+  ledge: { id: 'start', x0: 300, x1: 620, bars: 1 },
+  pool: { x0: 1000, x1: 1080 },
   /** the liana's proven placement: out over the water from the floor's end, its length, and the water beyond it to the next floor */
   liana: { out: 165, len: 410, beyond: 285 },
-  /** where each liana stretch's near floor ends (x) */
-  edges: [1000, 2000],
-  drips: [3000, 3600],
-  caps: { x: 4300, w: 130, gap: 70, n: 3, drop: 34 },
-  exit: 5900,
+  /** where each liana stretch's near floor ends (x): past where any phrase from the ledge can still be playing at a full run (a ONE up
+   *  to a bar after he steps off, then its one bar: 6.6 s on Easy, 1,880 px), for a splash in a phrase puts him back on its ledge
+   *  (engine.ts splashToLedge), and the rows past the phrase are proven on their own */
+  edges: [2700, 3700],
+  drips: [4800, 5400],
+  caps: { x: 6200, w: 130, gap: 70, n: 3, drop: 34 },
+  exit: 7900,
 } as const;
 
 export interface BarToyOpts {
@@ -73,21 +78,24 @@ export function barToyLayout(setting: Setting, o: BarToyOpts = {}): DirectLayout
     width: BAR.width, height: BAR.height, spawn: { x: BAR.spawn, floor: y }, exit: { x: BAR.exit, floor: y },
     ...(o.pit ? {} : { waterY: BAR.water }), tempo: BAR_TEMPO, clocks: [DRIP_CLOCK, CAP_CLOCK],
     beats: [
-      { name: 'A the ledge', x0: 0, x1: 900, floors: [{ x0: 0, x1: e1, y }], ledges: [{ ...BAR.ledge, floor: y }] },
       {
-        name: 'B the lianas', x0: 900, x1: 2700,
+        name: 'A the ledge', x0: 0, x1: 2600, floors: [{ x0: 0, x1: BAR.pool.x0, y }, { x0: BAR.pool.x1, x1: e1, y }], ledges: [{ ...BAR.ledge, floor: y }],
+        softWater: soft(BAR.pool.x0, BAR.pool.x1, BAR.pool.x0 - 120),
+      },
+      {
+        name: 'B the lianas', x0: 2600, x1: 4500,
         floors: [{ x0: farOf(e1), x1: e2, y }, { x0: farOf(e2), x1: BAR.caps.x - BAR.caps.gap, y }],
         lianas: [lianaAt(e1), lianaAt(e2)],
         softWater: [...soft(e1, farOf(e1), e1 - 120), ...soft(e2, farOf(e2), e2 - 120)],
       },
-      { name: 'C the drips', x0: 2700, x1: 3900, drips: BAR.drips.map((x, i) => ({ x, top: y - 360, land: y, clock: DRIP_CLOCK.id, ...(i ? { shift: 4 * B } : {}), cost })) },
+      { name: 'C the drips', x0: 4500, x1: 5800, drips: BAR.drips.map((x, i) => ({ x, top: y - 360, land: y, clock: DRIP_CLOCK.id, ...(i ? { shift: 4 * B } : {}), cost })) },
       {
-        name: 'D the caps', x0: 3900, x1: 5000,
+        name: 'D the caps', x0: 5800, x1: 7000,
         caps: capsX.map((x) => ({ x, y: y + BAR.caps.drop, w: BAR.caps.w, clock: CAP_CLOCK.id })),
         floors: [{ x0: capsTo, x1: BAR.width, y }],
         softWater: soft(capsFrom, capsTo, capsFrom - 120),
       },
-      { name: 'E home', x0: 5000, x1: BAR.width },
+      { name: 'E home', x0: 7000, x1: BAR.width },
     ],
   };
 }
