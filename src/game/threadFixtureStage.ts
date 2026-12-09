@@ -22,6 +22,7 @@ import { THORN_TOY, thornToyLayout, thornToyLures } from './direct/railHarness.t
 import type { LurePost } from './predators/lure.ts';
 import type { ProtoExtras } from './protoStage.ts';
 import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
+import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -233,10 +234,11 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
   thorn: { id: THORN_TOY, layout: thornToyLayout, lures: thornToyLures },
   hush: { id: HUSH_FIXTURE_ID, layout: hushToyLayout },
+  hunted: { id: HUNTED_TOY, layout: huntedToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`), or null (always null in a shipped build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
 export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);
