@@ -41,6 +41,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   CHECKPOINT 1 9:43 PM ACCEPTED 9:44 PM (RED 5ab5fdc92: humMusic.test, the module not there). Ruled: pitch = the lullaby's notes in
   phrase and beat order, no new data; an early TRUE note rings on its beat; on a hum stage the recorded piece and the drum rest, the
   live band is the music, the cave's ambience stays; 2-9 and threadless World 3 stages sound exactly as before (a test).
+  9:58 PM progress (REPORTED): code pushed t-eng-34c 469d1539d; humMusic 10/10, humSound 2/2, humBus 4/4; 12 plants all red; tsc,
+  generalitycheck, vite, chunkcheck PASS; 2-9/3-2/3-1 sound and music traces hash the same as the base; an hour of band play makes 1
+  young collection. Its proof log caught two faults, fixed: a set-back outside a phrase now drops the band; Easy's band follows his
+  notes. Touch to sound: early TRUE note up to 150/250 ms (ruled), all else 67 ms at most. Asked for: the note list per phrase, and
+  the ambience shown in a trace on a hum stage. Running: 214 test files and the lock.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
