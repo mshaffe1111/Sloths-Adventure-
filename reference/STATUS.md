@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (3:53 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (4:21 PM): FOUR (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -71,6 +71,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   lantern edge glow, tangle). Meets 35H at: fear 'lantern', `catch?: 'tangle'`, CastPlay.tangled.
   4:04 PM (44f7c949): the painted art wired (5 pieces, w3-35#*); artcheck PASS and lock 102/102 EXIT 0, CHECKED by the lead 4:04 PM;
   its related tests 1341/1341 EXIT 0 CHECKED 4:06 PM (bcb18e96, the finished log); drawcheck 3-98 alone PASS both ways, CHECKED 4:06 PM.
+- ENG-GROW (World 4 longer than World 3 at its source), session_01FhBbYNzw7W1HMZmiJ6v3ct, started 4:21 PM, high, t-eng-grow from c5d66fd1a;
+  brief briefs-1209/eng-grow.txt; 1 h 15, hard stop 1 h 45; checkpoint (a) at 20 min WAIT FOR GO. WHY (CHECKED by the lead on b87e0333):
+  stageQuality 'stages grow' red, World 3 whole 180.5 -> World 4 174.3 (line 6 s). The old builder's own World 3 stages (3-5..3-9, median
+  181.1) were always longer than its World 4; base passed only because 3-2, 3-3 and the old 3-4 were short. 3-4 keeps its length.
+  Target: World 4 typical median >= 182 s, World 4 only, by the old builder's own length means; check not loosened.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
