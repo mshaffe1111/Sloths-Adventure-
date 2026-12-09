@@ -113,6 +113,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   climbTime # pass 5; lock 102/102 in its log. Played climbs now timed (4-1 146, 4-3 224, 4-6 198, 6-8 179). The release box merges it.
 - ENG-35Z (3-5's merge box), session_01FhBbYM7hr3G5k8NNvbH7mz, started 5:06 PM, xhigh, t-eng-35 from c5d66fd1a; brief briefs-1209/eng-35z.txt;
   merges 35H d43ba8d1 (was 08f831da) then 35G 0639752c; joins a-f; 45 min, hard stop 1 h 15; checkpoint 1 at 15 min.
+  CHECKPOINT 1 5:14-5:17 PM: both merged (f5775779), tsc clean, conflicts ruled (types.ts one catch field; castPlay tangled runs resetRail;
+  lay.ts, toys, catalog union, inventory 986 rows). FOUND: 35G also trips hurtFloor's thorn count (base 23, merged 31: 35H +3, 35G +5,
+  all comments/names). RULED 5:15 PM: both fixed in the join, the engine names the mechanic, not the art; the count back to exactly 23.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
