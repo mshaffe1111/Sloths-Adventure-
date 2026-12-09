@@ -1,0 +1,34 @@
+ENG-34E: NO 3-4 LAYOUT CAN ASK FOR A NOTE HE CANNOT PLAY (the builder's phrase check) + THE NEW-PLAYER AND CAREFUL BOTS ON 3-4's PIECES.
+Opus 5.5 high, role engine. Base: t-eng-34 code head fc398012720f2bb023be17f6e517f9a311419ea7 (main 0.10.7 + ENG-34A + ENG-34B;
+ENG-34M). Branch t-eng-34e from that hash (checked free 9:34 PM 12-08), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the
+same step. Clock: start now. CHECKPOINT 1 (the check's rules as code or written API, the two bots' rules, RED tests on planted bad
+layouts) 45 minutes from your start; push 3 h from your start; hard stop 4 h. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md,
+reference/plans/3-4-PIECES.md (the ENG-34E line and the 12:21 PM ruling in it), this brief. Then on your base:
+reference/qa-reports/ENG-34M/REPORT.md, ENG-34A's and ENG-34B's reports (`git show fc3980127:reference/qa-reports/ENG-34A/REPORT.md`, 34B the same).
+
+THE JOB:
+1. THE PHRASE CHECK (lay.ts throws on a bad row, by name, as the bar's other faults do): every note of every phrase is reachable ON
+   ITS BEAT at his creep (85 px/s) from the phrase's listening ledge, on Easy AND Normal, flown by the real flight
+   (reference/specs/sims/flight.ts, InputEngine), never a formula alone; and NO HAZARD HE CAN FAIL BY DESIGN (a liana catch, a cap row,
+   a soft-water gap, a fall gap) within a phrase's reach in TIME at a full run, unless the row names the ledge put-back as the intent.
+2. A TRUE NEW-PLAYER BOT on the bar toy (direct/barHarness.ts) and the hum toy (threadFixtureStage.ts): it knows NOTHING the screen does
+   not show or say (holds right, stands while a sign or Dot's card shows, jumps when blocked; no beat, phrase or bead skill). It must
+   finish both toys on both settings with no rescue, or the failure is named as a piece fault for the lead (that is the point: 3-3
+   shipped a dead end the skilled bots never met).
+3. A CAREFUL BOT (moves only on what the piece shows: the bead, the lit ledge, the drip's swell) on both toys, both settings.
+4. A NEVER-STUCK GUARD on both bots, ENG-33U's way (tools/inspect/gaitCareful.ts StillWatch): any span longer than a bound you state
+   where neither he nor any piece near him changes is a failure, named with the toy, x and phase.
+
+THE BAR (each with its counts line and log path):
+1. The check RED on planted bad rows (a note a beat too far; a cap row inside a phrase's reach; each setting) and GREEN on both toys;
+   each plant named. barBots' existing seeds 1-16 still green.
+2. The two bots over seeds 1-16 on both toys and settings: finishes, rescues, the guard; a failure is reported to the lead at once
+   (priority now) with its still, not worked around in the toy.
+3. hum.test, thread, phrase, barRows, barBots, padRide whole; every test file importing firsttimer.ts, barBots.ts or lay.ts that
+   touches a direct level; tsc; generalitycheck; the lock against fc3980127 102/102 unchanged.
+Not yours: note voices (ENG-34C), the exit replay and tally (ENG-34D), Dot, art, any line, stage data, the toys' layouts (a toy that
+must change to pass is a finding for the lead). thread.ts and firsttimer.ts are shared: add, never restructure; say every line.
+REPORT: reference/qa-reports/ENG-34E/REPORT.md on t-eng-34e, one page, the exact next step at the top, every counts line, hours, cost.

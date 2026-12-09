@@ -1,0 +1,36 @@
+ENG-34C: 3-4's NOTES SOUND, AND THE BAND BUILDS (note voices on game time + a band layer per clean phrase). Opus 5.5 high, role engine.
+Base: t-eng-34 code head fc398012720f2bb023be17f6e517f9a311419ea7 (main 0.10.7 + ENG-34A the beat + ENG-34B the hum thread; ENG-34M).
+Branch t-eng-34c from that hash (checked free 9:34 PM 12-08), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the
+same step. Clock: start now. CHECKPOINT 1 (the plan: where a note's voice is scheduled, which voice, how a layer is added and dropped,
+RED tests on the base) 45 minutes from your start; push 3 h from your start; hard stop 4 h. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md,
+reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK), this brief. Then on your base: reference/qa-reports/ENG-34M/REPORT.md (its
+"what the next three lanes touch first"), and `git show origin/t-board-34:reference/design/v2/3-4.md` sections 5-6 only (rows 1-15, 21).
+
+THE JOB (the design's rows 4, 8, 13; the board's call on row 21: live notes on game time over a drumless bed, NOT a recorded song clock):
+1. A NOTE YOU HEAR: every hum note he plays (thread.ts HumNote / onHum, judged in pieces/threadPiece.ts) sounds a bell-like voice
+   scheduled on the AUDIO clock at its game time, the way 2-9's court drum is (src/audio/drum.ts drumHits, DRUM_AHEAD; engine.ts
+   drumStep; conductor.ts). Its pitch is the tune's (src/audio/motifs.ts lullaby, the board's "pitch is height": higher thread, higher
+   note). TRUE rings clear; SOFT rings pale (quieter, duller), never a wrong or harsh note. The tune is PLAYED, NEVER NAMED (Matt).
+2. THE BAND BUILDS: each clean phrase (every note true) fades in one more layer of the grotto arrangement under him (drumless, from
+   the existing composer/orchestra voices: src/audio/composer.ts, orchestrate.ts, adaptive.ts MusicState gets the field); a fall or
+   a respawn drops it back to the hum. Layers enter on a bar line, never mid-bar.
+3. EASY: the band plays every other note for him, so he plays only the strong beats; the tune still comes out whole.
+4. MUTED PHONES: nothing in play depends on hearing it (34B's bead and ring already show the beat); a muted start stays silent.
+
+THE BAR (each with its counts line and log path; RED on the base where it is new):
+1. Tests on game time, no audio context (drum.test.ts's style): a note judged at g schedules one voice at g's audio time within one
+   frame; three minutes of notes drift by nothing; TRUE and SOFT give their two voices; the layer count follows clean phrases (+1 on
+   a clean phrase, back to 0 on a fall or respawn, capped at the arrangement's layers); Easy's band notes fall on the weak beats only.
+2. hum.test, thread, phrase, barRows, barBots whole; every audio test file you touch or that imports what you change (composer,
+   loops, adaptive, mutedLaunch, exitSting, scenes, conductor/drum tests) whole; tsc; generalitycheck.
+3. The lock against fc3980127 (`npx tsx tools/engine/lockall.ts`): 102/102 unchanged. Speed: no new allocation per frame in the
+   note path (reference/PERFORMANCE-RULES.md); say what you measured.
+4. Proof you can hear: a short offline render or the scheduled-event log of one clean phrase and one soft one on the hum toy
+   (threadFixtureStage.ts), with times, pitches and layers, in your report.
+Engine and audio only. Not yours: the exit replay and the tally (ENG-34D, its own lane: it will emit replay notes in HumNote's form, so
+make your voice play any HumNote it is handed), the builder's phrase check (ENG-34E), Dot, art, any Dot or Pokey line, stage data.
+thread.ts is shared with 34D and 34E: add, never restructure; say every line you change there.
+REPORT: reference/qa-reports/ENG-34C/REPORT.md on t-eng-34c, one page, the exact next step at the top, every counts line, hours, cost.

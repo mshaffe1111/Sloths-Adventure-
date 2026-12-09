@@ -1,0 +1,33 @@
+ENG-34D: 3-4's EXIT PLAYS HIS SONG BACK, AND THE CARD COUNTS IT (the exit replay + the per-phrase tally). Opus 5.5 high, role engine.
+Base: t-eng-34 code head fc398012720f2bb023be17f6e517f9a311419ea7 (main 0.10.7 + ENG-34A the beat + ENG-34B the hum thread; ENG-34M).
+Branch t-eng-34d from that hash (checked free 9:34 PM 12-08), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the
+same step. Clock: start now. CHECKPOINT 1 (the plan: what is recorded, when the replay runs, how it ends, what the card shows, RED tests
+on the base) 45 minutes from your start; push 2 h 30 min from your start; hard stop 3 h 30 min. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md,
+reference/plans/3-4-PIECES.md, this brief. Then on your base: reference/qa-reports/ENG-34M/REPORT.md (its "what the next three lanes
+touch first"), and `git show origin/t-board-34:reference/design/v2/3-4.md` sections 5-6 only (rows 10, 11).
+
+THE JOB:
+1. THE REPLAY (row 10): at the exit, the threads he played light again along the path, in the order he played them, on the stage beat:
+   true notes gold, soft ones pale; a thread he never played stays dark. It runs while the exit's own moment plays and never holds him
+   or the clear card: a bounded length (say it, in seconds, from the phrase count), and a tap skips it. Emit each replayed note in
+   thread.ts HumNote's form (ENG-34C, a parallel lane, makes any HumNote sound; you only emit). A respawn mid-level keeps what he played.
+2. THE TALLY (row 11): the clear card (src/components/StageCleared.tsx) shows each phrase's true/total, and a phrase played all true
+   shows gold; the best per phrase is kept with the level's other bests (the save data's existing pattern; old saves load unchanged).
+   NO NEW WORDS: numbers and the gold/pale marks only. If a label word seems needed, ask the lead; any player word needs Matt.
+3. Only a stage that lays hum threads shows any of this; every other stage's exit and card are unchanged.
+
+THE BAR (each with its counts line and log path; RED on the base where it is new):
+1. Tests: a recorded performance replays in the same order with the same true/soft marks on the stage beat; the replay's length is
+   bounded and a tap ends it; the tally equals the judged notes, per phrase; the gold phrase persists and an old save loads; a stage
+   with no threads: exit and card identical to the base (a snapshot or a direct compare).
+2. hum.test, thread, phrase, barRows, barBots whole; every test file of what you touch and its importers (StageCleared, StatusModals,
+   the save/progress tests, engine.ts importers that exercise the exit); tsc; generalitycheck; clipcheck on the card.
+3. The lock against fc3980127: 102/102 unchanged. drawcheck alone if the replay draws in play.
+4. LOOK AT IT: stills at phone size, upright AND sideways, of the replay mid-way on the hum toy (threadFixtureStage.ts) and of the
+   clear card with a gold phrase and a pale one.
+Not yours: note voices and the band (ENG-34C), the builder's phrase check (ENG-34E), Dot, art, any line, stage data. threadPiece.ts,
+thread.ts and engine.ts are shared with 34C/34E: add, never restructure; say every line you change in them.
+REPORT: reference/qa-reports/ENG-34D/REPORT.md on t-eng-34d, one page, the exact next step at the top, every counts line, stills, hours, cost.
