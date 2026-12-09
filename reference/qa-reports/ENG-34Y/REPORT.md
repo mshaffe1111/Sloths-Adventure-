@@ -51,12 +51,12 @@ never as true). The replay and the tally read the played record, never the phras
 |---|---|---|
 | 1 tsc | `EXIT 0` (head b363a8e65) | logs/tsc.txt |
 | 1 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/gen.txt |
-| 2 whole test files: __NFILES__ files, the union of the three lanes' own lists, every direct importer of every source file a lane changed, the bar's named files, humJoin | __TESTS__ | logs/tests-summary.txt, tests.txt.gz, testlist.txt |
-| 2 hum.test KEEP THE BEAT | __KTB__ | same |
+| 2 whole test files: 304 files in one run, 11:29 PM to 12:09 AM: the union of the three lanes' own lists (34C 221, 34D 283, 34E's touched files), every test file that directly imports a source file any lane changed, the bar's named files, humJoin | `# tests 2545 # pass 2536 # fail 5 # todo 4` EXIT 1. The 5 are INHERITED, all in tools/validate/validate.test.ts. Run alone, the same five names fail on fc3980127, on 34D's head c6a25015a and on b363a8e65, each `# tests 43 # pass 38 # fail 5` (logs/validate-alone.txt); the file is on src/game/ciTests.known.json. The 4 todos are files' own `# TODO` marks (R-165.312, 4-3's boulder, and two more) | logs/tests-summary.txt, tests.txt.gz, testlist.txt |
+| 2 hum.test KEEP THE BEAT | `KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat` (34E's own number: the same) | same |
 | 2 per file (the lanes' named files, from the one run) | __PERFILE__ | logs/perfile.txt |
 | 3 0.10.7's checks: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33, giantBoss | __GAIT__ | logs/perfile.txt |
 | 4 the lock vs fc3980127, 16 layouts x both settings, two runs | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head b363a8e65 `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, not hashed: the same 41 stages as ENG-34M's run) | logs/lock.txt |
-| 5 drawcheck, alone | __DRAW__ | logs/drawcheck.txt |
+| 5 drawcheck, alone (nothing else running, 12:10-12:25 AM) | `played 48 of 48 asked (scenario x orientation)` `PASS (891 s ...)` EXIT 0. Its scenarios hold no hum toy; the replay draws through the thread's own look (34D) | logs/drawcheck.txt |
 | 5 clipcheck (head b363a8e65; its card screens "cards: stage cleared, with medals", both orientations, three saves) | `PASS (83 known) (694 s ...)` EXIT 0, the same 83 known as 34D's run. Honest limit (as 34D said): its saves play no hum stage, so the tally row itself is not among its screens; the row's fit is checked by the stills, both orientations | logs/clipcheck.txt |
 | 5 timecheck (9c361266a..the report commit) | __TIME__ | logs/time.txt |
 | 6 look at it: the real page, hum toy played to the door, upright 400x880 and sideways 880x400, 2x | 6 stills, `no page errors` EXIT 0 | pics/, logs/joinshoot.txt |
