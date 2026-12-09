@@ -47,7 +47,7 @@ along the path x 1979 > 2211 > 3074 and home; the door's call gone at the touch:
 | 5 timecheck (full history fetched; the clone was shallow) | TIME_LINE | time.txt |
 | 5 generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` EXIT 0 | gen.txt |
 | 5 artcheck / knowncheck | `PASS` EXIT 0 / `src/game/artUse.allow.json: 210 entries` `PASS` EXIT 0 | artcheck.txt, knowncheck.txt |
-| 6 sayspage 3-3, `all` (every laid line, each in turn, then the closing), both settings, default and Skip tips | `PASS: every story line the stage lays, and every must, came up on the card` EXIT 0: in all four runs "he walked to the end" and `THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts`, each ON THE CARD (the must 0.1 s after; Dot's three 0.1-19.3 s; Pokey's 6.8 s and the like). (A first run without `all`, the closing's two lines only, was stopped after 2 of 4 runs, both PASS: replaced by this one) | sayspage-3-3-all.txt |
+| 6 sayspage 3-3, `all` (every laid line, each in turn, then the closing), both settings, default and Skip tips | `PASS: every story line the stage lays, and every must, came up on the card` EXIT 0: in all four runs "he walked to the end" and `THE ENGINE SAID 6 lines, 5 of them story lines the stage lays or musts`, each ON THE CARD: the must 0.0-0.1 s after it was said; Dot's three 0.1-19.3 s after ("I'm not hiding..." 19.2-19.3 s, behind the must's card); Pokey's 6.8-7.8 s after. (A first run without `all`, the closing's two lines only, was stopped after 2 of 4 runs, both PASS: replaced by this one) | sayspage-3-3-all.txt |
 | 6 sayspage 3-1 | nothing to check and it cannot run: 3-1 lays no story line and no must (the engine's proto.hints: 3, story or must 0) and has no closing (the tool bails, as on base for 34L) | (engine read, this report) |
 | 6 34L's lines trace on the hum toy (the real page, every line handed to Dot vs every bubble, each animation frame) | upright and sideways: `said and never on the card: none`; "Slide your thumb to creep along." (Dot, the rung) 560/561 frames, the bubble wholly on screen every frame, Dot on screen with it every frame; "So dark. Follow the fireflies." (Dot) 239 frames, the same | shoot-final.txt |
 | 7 look at it | the stills below, all looked at by me; `no page errors` EXIT 0, both orientations | shoot-final.txt |
@@ -88,7 +88,10 @@ Pokey's aside on the toy only (see below). (4) The stills are PNG at 2x (46 MB w
   aside after the FIRST fall (wayside.ts hurtLine), gone long before a 3rd. The lead's follow-up; no code changed.
 - The creep's words are handed to Dot twice on the toy: the rung's at the 3rd let-go, and the rope lesson's own (lessons.ts:522, ids grab
   then creep) when he takes the root again; on her card once (a line's words show once a stage).
-PENDING_FOUND
+- Upright, from the creep's ledge the first lit thread is out of frame (view ends ~x 1886; first thread ~x 1979): the lead ruled it a
+  level-layout rule (1:23 PM), for the level brief: upright, the next phrase's first thread is in view from its ledge.
+- My own cost to name: the multiset logs (`logs/multiset-*.txt`, 4.3 MB each for merge 3, because cast.json is one line) and the PNG stills
+  are heavy for git; next time keep the sorted sets' hashes and counts only, and JPEG stills.
 
 ## Learned
 - Where two lanes each define the same moment (here "the score has shown"), test the moment, not each piece: a frame-level join test
