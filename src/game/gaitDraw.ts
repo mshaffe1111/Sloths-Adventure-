@@ -157,7 +157,7 @@ export function gaitLook(r: GaitRun, t: number, heroX: number): GaitLook {
   // (a foot it stopped with raised for him, gait.ts GaitState.up: held high through its stop, a stride on its way)
   const up = !!s.up && (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp');
   const walks = ((s.phase === 'walk' || s.phase === 'off' || s.phase === 'home') && !s.kept && !s.still) || up;
-  const u = up ? HOLD_U : walks ? Math.min(1, Math.max(0, s.t / set.stepS)) : 0;
+  const u = up ? HOLD_U : walks ? Math.min(s.upNext ? HOLD_U : 1, Math.max(0, s.t / set.stepS)) : 0;
   const b = s.phase === 'walk' || s.phase === 'stop' ? beatOfGait(set, s) : undefined;
   const stride = up ? def.stride : strideNow(def, set, s);
   const air = walks ? s.foot % FEET.length : -1;

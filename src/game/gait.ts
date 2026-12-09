@@ -286,6 +286,8 @@ export interface GaitState {
   /** ONE WHO OBEYS IS NEVER TROD: it stopped with the walk's last foot raised over him (held at HOLD_U of its step); it finishes that
    *  step when it walks again */
   up?: boolean;
+  /** (the walk's last foot, he standing under it: drawn held high until its stop begins on time, then `up`) */
+  upNext?: boolean;
   /** ONE WHO OBEYS IS NEVER TROD: s this step's foot has been held up for him standing (a pause under it): a step's time at most */
   paused?: number;
   /** counted for the tests and the recorder */
@@ -663,6 +665,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         //  of 32 runs of 3-3 on Normal (ENG-33U))
         s.whole = false;
         s.paused = 0;
+        s.upNext = false;
         s.still = !walkingIn(s) && strideNow(def, set, s) === 0 && !!link?.nearing;
 
       }
@@ -682,15 +685,9 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
       //  new child shuffled into the edge of a landing as the announce came, froze there, and the foot came down on him (ENG-33V)
       const hb = beatOfGait(set, s);
       if (towardHim(def, s) && s.obeyed !== false && !!link?.lands && !s.still && !s.whole && strideNow(def, set, s) > 0 && s.t > HOLD_U * set.stepS) {
-        if (!h.moving && hb && hb.stop > 0 && s.step + 1 >= hb.steps) {
-          s.up = true;
-          s.step = 0;
-          beginStop(set, s, hb.stop, 0);
-          s.stopMiss = s.misses;
-          out.push({ kind: 'stop', stop: hb.kind ?? 'listen' });
-          break;
-        }
-        if (h.moving || (s.paused ?? 0) < set.stepS) {
+        // (the stop keeps its own time, the head's announce with it: the foot is drawn held high (`upNext`, gaitDraw.ts) until then)
+        if (!h.moving && hb && hb.stop > 0 && s.step + 1 >= hb.steps) s.upNext = true;
+        else if (h.moving || (s.paused ?? 0) < set.stepS) {
           if (!h.moving) s.paused = (s.paused ?? 0) + dt;
           s.t = Math.min(s.t, Math.max(HOLD_U * set.stepS, s.t - dt));
         }
@@ -700,6 +697,17 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         if (walkingIn(s)) { s.t -= set.stepS; footfall(def, s, out, 1, def.stride, 0); s.step = 0; continue; }
 
         const b = beatOfGait(set, s)!;
+        if (s.upNext && !!link?.lands && !h.moving) {
+          s.upNext = false;
+          s.up = true;
+          s.step = 0;
+          s.unkept = false;
+          beginStop(set, s, b.stop, s.t - set.stepS);
+          s.stopMiss = s.misses;
+          out.push({ kind: 'stop', stop: b.kind ?? 'listen' });
+          break;
+        }
+        s.upNext = false;
         s.t -= set.stepS;
         s.unkept = false;
         // (a still step lands nothing: the script counts it. Marking time, the next foot takes the next step; a half-step's foot is
@@ -1077,7 +1085,7 @@ export function respawnGait(def: GaitDef, set: GaitSet, s: GaitState, heroX: num
   if (s.phase === 'gone' || s.phase === 'rest' || s.phase === 'wait' || s.phase === 'home' || s.phase === 'settle' || s.phase === 'asleep' || s.broke) return;
   if (along(def, heroX) < 0) {
     const spares = s.spares, counts = { misses: s.misses, sparedN: s.sparedN, stamps: s.stamps };
-    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0, obeyed: undefined, stopMiss: undefined, up: false, paused: 0 }, counts);
+    Object.assign(s, newGait(def, easy, foot), { spares, kept: false, fresh: false, lifts: false, unkept: false, pace: undefined, come: undefined, over: undefined, wallAt: undefined, eye: undefined, still: false, whole: false, stood: 0, obeyed: undefined, stopMiss: undefined, up: false, upNext: false, paused: 0 }, counts);
     return;
   }
   // (in its closing's stand, a tell or a stamp begun there: it stands, and his hold starts over)
