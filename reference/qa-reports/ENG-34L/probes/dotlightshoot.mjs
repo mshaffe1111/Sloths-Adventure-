@@ -181,7 +181,7 @@ try {
     await page.keyboard.up('ArrowRight');
     // g2: the gap from the creep's last thread to the climb's ledge
     await stand(2650, 770, 2500);
-    await gapLine('g2-gap-climb', 'The way is open!');
+    await gapLine('g2-gap-climb', 'Head-on he blocks. Flick sideways to kick!');
     // the climb taken on ONE, then to the door
     await stand(3066, 770, 1200);
     await toOne(0);

@@ -1,0 +1,2 @@
+SAY at x 300: "The way is open!" -> on the card: nothing
+SAY at x 2650: "The way is open!" -> on the card: nothing
