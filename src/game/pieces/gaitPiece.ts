@@ -28,7 +28,7 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FOOT_HALF, GAIT_REST, HERO_DRAWN, along, atNose, hushOf, markOf, remindsOn, stretchLen, bodyAfter, bodyBefore, darkOf, footOfStart, gaitX, lying, newGait, noseRoom, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
+import { FOOT_HALF, GAIT_REST, HERO_DRAWN, along, behindOf, atNose, hushOf, markOf, remindsOn, stretchLen, bodyAfter, bodyBefore, darkOf, footOfStart, gaitX, lying, newGait, noseRoom, printsOf, respawnGait, setOf, stepGait, strideNow, tallOf, travelOf, usedPrints, walking, type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPrint, type GaitSet, type GaitState } from '../gait.ts';
 import { claimFootBeat, resetFootBeat, type FootBeat } from '../footBeat.ts';
 import { STILLNESS, moving, type StillBody } from '../stillness.ts';
 import { drawFootShadow, drawGait, drawHush, drawMark, drawPrint, drawWall, FEET, footOffset, footStart, gaitSpan, hindOf, newLook, noseHead, type GaitLook } from '../gaitDraw.ts';
@@ -276,6 +276,7 @@ export class GaitPiece implements StagePiece {
   step(dt: number, host: PieceHost) {
     const h = this.read(host, dt);
     if (Math.abs(h.x - this.xWas) > PLACED_PX) this.placedAt = host.t;
+    const xWas = this.xWas;
     this.xWas = h.x;
     // (each beat's standing read is written again below, from the one giant of its name whose stretch he is on)
     for (const b of this.beats) { b.walking = false; b.next = Infinity; b.every = 0; }
@@ -370,6 +371,7 @@ export class GaitPiece implements StagePiece {
         r.safe += 1;
         host.respawnAt(r.prints[r.safe].x, r.prints[r.safe].y);
       }
+      this.keepBehind(r, host, xWas, dt);
       // (THE FRAME: while he is on its stretch and it is near, the view holds its whole height under the HUD; on its look-back, its
       //  tell and its closing's stand and sniff, its head as well as him: the camera eases out to show what it is doing)
       const ph = r.s.phase;
@@ -430,6 +432,28 @@ export class GaitPiece implements StagePiece {
         F.walking = walking(r.s);
         F.next = F.walking ? Math.max(0, r.set.stepS - r.s.t) : Infinity;
       }
+    }
+  }
+
+  /**
+   * HE KEEPS BEHIND IT (gait.ts behindOf; ENG-33V): one that walks the way he goes, with its path still to walk, is not walked through.
+   * Come up behind it, he stops a pace short of its hindmost foot and goes on as its feet go on; once it is at its path's end the way
+   * under it is open. A quick player who ran under it and on ahead left it out of his view, where it hears nothing, and was through its
+   * stretch and the next body's before that body was up (3-3 on 0.10.7: 88 s, two stretches never walked)
+   */
+  private keepBehind(r: GaitRun, host: PieceHost, xWas: number, dt: number): void {
+    if (!has(r) || !Number.isFinite(xWas)) return;
+    // (the pieces step before he moves (engine.ts update): held at `at`, his own step carries him on by up to his top speed's frame
+    //  before he is drawn, so he is held that much further back, and up to that much past `at` he came from behind it)
+    const step = PHYS.maxRun * dt, p = host.player, gap = FOOT_HALF * r.tall + HERO_CORE + 2 + step;
+    const at = behindOf(r.def, r.s, rearmost(r), gap, p.y);
+    if (at === null) return;
+    const d = r.def.dir;
+    // (only one who came up from behind it: set down ahead of it (a respawn), he is not pulled back)
+    if ((xWas - at) * d > step + 1) return;
+    if ((p.x - at) * d > 0) {
+      p.x = at;
+      if (p.vx * d > 0) p.vx = 0;
     }
   }
 

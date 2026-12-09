@@ -21,8 +21,8 @@ import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 import { GAIT_TOY, NOSE, NOSE_LEVEL } from '../../src/game/direct/gaitHarness.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
-import { CLOSE } from '../../src/game/direct/level33.ts';
-import { GAIT_PLANT } from '../../src/game/gait.ts';
+import { CLOSE, STRETCH } from '../../src/game/direct/level33.ts';
+import { GAIT_PLANT, along, stretchLen, walkingIn } from '../../src/game/gait.ts';
 import { spanLine, stillGuard } from './gaitCareful.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, type FirstTimer } from './firsttimer.ts';
 
@@ -132,4 +132,49 @@ test('THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fi
     }
   } finally { GAIT_PLANT.fixedNose = false; }
   assert.deepEqual(clean, [], 'with its stand fixed, no bare player gets through clean');
+});
+
+/** THE QUICK BARE PLAYER (ENG-33V; the lead's page bot reference/handoffs/briefs-1208/eng-33v/bare33.mjs): the bare player with the page
+ *  bot's reaction to the sign, 0.25 s, and no thumb lag: he never moves inside a listen, so no stamp ever slows him, and he runs on
+ *  ahead of a walking giant. On 0.10.7 he outran body 1 on 3-3 and its next two stretches were never played (88 s to the shrine) */
+const QUICK = (who: FirstTimer): FirstTimer => ({ ...who, gaitBare: true, stopReact: 0.25, thumb: [0, 0] });
+/** (`hasHalf`: the rhythm stretch, beat 7, whose script breaks once on Normal with its half-step (level33.ts STRETCH.rhythm); the
+ *  under stretch shares its script but is too short for the walker to reach its 4th beat, for anyone) */
+interface Met { name: string; inside: boolean; walked: boolean; half: boolean; hasHalf: boolean }
+function quick(setting: 'normal' | 'easy', portrait: boolean): { r: ReturnType<typeof firstTimer>; met: Met[]; waited: string[] } {
+  let piece: GaitPiece | undefined, met: Met[] = [], halves: number[] = [];
+  const guard = stillGuard('3-3');
+  const r = firstTimer('3-3', 1, QUICK({ ...FT_ADULT, setting }), { cap: 900, portrait, onFrame(s: RealPlay) {
+    piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+    guard.frame(s, piece);
+    if (!met.length) {
+      met = piece!.runs.map((q, i) => ({ name: `run ${i + 1}`, inside: false, walked: false, half: false, hasHalf: q.def.from === STRETCH.rhythm.from && q.set.beats.some((b) => !!b.half) }));
+      halves = piece!.runs.map((q) => q.s.feet - q.s.foot);
+    }
+    piece!.runs.forEach((q, i) => {
+      const a = along(q.def, s.p.x), m = met[i], inside = a >= 0 && a <= stretchLen(q.def);
+      if (!inside) { halves[i] = q.s.feet - q.s.foot; return; }
+      m.inside = true;
+      if (q.s.phase === 'walk' && !walkingIn(q.s)) m.walked = true;
+      if (q.s.feet - q.s.foot > halves[i]) m.half = true;
+      halves[i] = q.s.feet - q.s.foot;
+    });
+  } });
+  return { r, met, waited: guard.spans().map(spanLine) };
+}
+
+test('3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal and Easy, upright and sideways: every giant run is met walking while he is on its stretch, the half-step is played on Normal, he reaches the shrine clean, and it takes him at least 2 minutes', () => {
+  const bad: string[] = [];
+  for (const setting of ['normal', 'easy'] as const) for (const portrait of [true, false]) {
+    const { r, met, waited } = quick(setting, portrait), name = `${setting} ${portrait ? 'upright' : 'sideways'}`;
+    const skipped = met.filter((m) => !m.inside || !m.walked).map((m) => m.name);
+    const noHalf = met.filter((m) => m.hasHalf && !m.half).map((m) => m.name);
+    console.log(`${name}: end ${r.end}, ${r.time.toFixed(1)} s, rescues ${r.rescues}, harms ${r.harms.length}; met walking on its stretch: ${met.map((m) => `${m.name} ${m.walked ? 'yes' : 'NO'}`).join(', ')}; half-step played: ${met.filter((m) => m.hasHalf).map((m) => `${m.name} ${m.half ? 'yes' : 'NO'}`).join(', ') || 'none in the script'}; never stuck: ${waited.join('; ') || 'yes'}`);
+    if (skipped.length) bad.push(`${name}: never met walking on its stretch: ${skipped.join(', ')}`);
+    if (noHalf.length) bad.push(`${name}: the half-step never played on his stretch: ${noHalf.join(', ')}`);
+    if (r.end !== 'shrine' || r.rescues > 0 || r.harms.length > 0) bad.push(`${name}: end ${r.end}, rescues ${r.rescues}, harms ${r.harms.length}`);
+    if (r.time < 120) bad.push(`${name}: ${r.time.toFixed(1)} s to the shrine, under 2 minutes`);
+    if (waited.length) bad.push(`${name}: stuck: ${waited.join('; ')}`);
+  }
+  assert.deepEqual(bad, [], `${bad.length} failures`);
 });

@@ -466,6 +466,23 @@ export function usedPrints(def: Pick<GaitDef, 'x' | 'dir' | 'stride' | 'far'>, b
   return out;
 }
 
+/**
+ * HE KEEPS BEHIND IT (the piece, GaitPiece.keepBehind; ENG-33V): where he stands short of its hindmost foot (`rear`, its foot's middle;
+ * `gap` px short of it), or null: the way is open. Only one that walks the way he goes and has its path still to walk holds him: up and
+ * on its script, getting up, or on its walk home to its bed; never a closing, never one walking in out of the dark, and not past its
+ * path's end (marking time there, the way under it is open). Over its back (a ledge higher than it is tall) he passes; a jump
+ * does not carry him over its hind legs. By Dot's rule: when it walks,
+ * he walks after it; when it stops, he is stopped behind it. Never ahead of it and out of its sight, where it hears nothing
+ */
+export function behindOf(def: GaitDef, s: GaitState, rear: number, gap: number, y: number): number | null {
+  if (def.closing || def.dir !== travelOf(def) || walkingIn(s)) return null;
+  const ph = s.phase;
+  if (ph !== 'walk' && ph !== 'stop' && ph !== 'tell' && ph !== 'stamp' && ph !== 'stand' && ph !== 'rise' && ph !== 'home') return null;
+  if (s.moved >= def.far - EPS) return null;
+  if (y < def.y - tallOf(def)) return null;
+  return rear - def.dir * gap;
+}
+
 /** is the listen window open at `t` s into a stop of `len`? (grace .. len - shut; a stop too short for a window never listens) */
 export const listening = (set: GaitSet, s: GaitState): boolean => s.phase === 'stop' && s.carried !== true && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS;
 
