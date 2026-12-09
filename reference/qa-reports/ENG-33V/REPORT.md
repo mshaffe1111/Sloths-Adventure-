@@ -30,7 +30,22 @@ this job beyond "Found, not mine".
   it chose the plan). A plan made before a back-step off a shadowed print ran on into the listen (EXPERT toy seed 8, heard 1).
 
 ## Proof (logs in the session scratchpad; counts lines copied)
-PROOF_TABLE
+| Bar item | Result (counts line, log) |
+|---|---|
+| 2a quick bare player (0.25 s reaction, no thumb lag), 3-3, 4 shapes: every run met walking on its stretch, half-step on Normal | RED on base: `# pass 0 # fail 1`, 10 failures (normal up 83.1 s, runs 2+3 NO, half NO; normal side 85.7 s; easy up 107.8 s run 2 NO; easy side 85.7 s). GREEN at be48b34: all 4 runs yes, half-step yes; normal 156.2/156.1 s, easy 158.5/158.3 s; never stuck (StillWatch) yes. logs8/gaitBare.txt |
+| 2b 3-3 >= 120 s, quick bare player, 4 shapes | 156.1-158.5 s (same test) |
+| 2c why the length check passed | directLevel33.test.ts:213-220 times only BOTS (careful followers); the quick player's >= 120 s is now in gaitBare |
+| 2d whole files, be48b34 (clean worktree) | directLevel33 16/16; gait 32/32; gaitBare 8/8; gaitBots 12/12; gaitCamera 4/4; gaitDark 25/25; gaitDraw 14/14; gaitFlight 5/5; gaitFollowCam 4/4; gaitKeep 12/12; gaitLearn 3/3; gaitNose 30/30; gaitRest 6/6; gaitRow 13/13; gaitTime 7/7; giantBoss 53/53. All EXIT 0 |
+| (B) obey rule, step level | gait.test.ts 'ONE WHO OBEYS...' and '...the walk's last foot': RED on 2cc9209's engine, GREEN now |
+| (B) played | gaitBare '3-3 bare: 320 runs, 320 clean' (was 6 rescued at 2cc9209); 'seeds 1-4: 80 runs; feet on him in all 1; on one who obeyed ... 0' |
+| Feet on the bare player, 3-3, seeds 1-4 x upright/sideways, by tier (base -> now) | ADULT N 9->0, ADULT E 32->0, KID N 15->0, KID E 0->0, CHILD N 5->1, CHILD E 1->0, MIDDLE N 22->0, MIDDLE E 25->0, EXPERT N 19->0, EXPERT E 29->0; all 157 -> 1; rescues 0 both |
+| Held time per giant (quick bare, seed 1) | body 1: walk 4.9 s + stop 23.2 s (Normal); body 2 rhythm: walk 3.2 + stop 19.4; its walk into the dark 0.1 s at most (held only to its path's end); body 2 under and the closing: never. Longest unbroken hold 3.9 s (StillWatch bound 7.4 s) |
+| Held thumb (presses into its leg through stops) | 'THUMB HELD' 4 shapes: stamped 9-15 times, put back 9-15: being held is never a way through |
+| 3 page, final build 22ff0efc (the game code of HEAD), bare33 NAIVE_S=300 x4, play33b (timeout 420) x4 | all 8: done (at the exit), 0 deaths, 0 hits, 0 knocks, 0 trod, 0 page errors. bare33 163.1 / 164.6 / 166.9 / 167.0 s (N up/side, E up/side); play33b 179.7 / 184.1 / 183.8 / 189.0 s. bare33 traces show "[run 2] ... walk" and "[run 3] ... walk" (e.g. N up 69.1 s x 6537 [run 2] asleep,walk; 117.5 s x 9726 [run 3] gone,walk) |
+| 4 lock vs base bdd0b772 | `lock: 102/102 stages unchanged` (only 3-3 and the toy rows lay giants; the gait engine changes no layout) |
+| tsc, generality | tsc EXIT 0; `generality check: ... 26 literals, 26 known PASS` |
+| drawcheck (gaitDraw.ts pose change) | DRAWCHECK |
+
 
 ## Tests rewritten to the new truth (old -> new), none loosened
 - directLevel33 "flown: beats 2-5's every stop": he was set 300 px ahead of where the walk BEGINS, so on Easy stop 2 a foot knocked him
