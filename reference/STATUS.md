@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 11:02 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 11:21 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -34,7 +34,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - ENG-34L, session_01FhBbYMyqrYM9fSyW7ch5BS, RESTARTED 10:58 AM (it had run 4 min at 12:30 AM), effort high, t-eng-34l from t-eng-34
   857e84cf6; brief briefs-1209/eng-34l.txt. Dot in the light (3-4 piece F): she waits on lit things only, her wings flash the count-in
   on the one clock, she flies the lit cave with the exit replay; the door's "Touch the door!" goes once he touched it.
-  CHECKPOINT 1 11:45 AM, push 1:15 PM.
+  CHECKPOINT 1 11:21 AM ACCEPTED 11:21 AM (69d8634d9; REPORTED, stills CHECKED: a-listen, b-one both, d-flight sideways, e-card upright: Dot
+  in the ledge's ring beside him, a gold flash on ONE at his size, the card clean). Built: dotLight.ts (placeOf, wingFlash, flightAt),
+  GuideView.light off on non-hum stages; RED on base 5/5, green on head. Base fact: today Dot is OFF SCREEN between lines
+  (DotGuide.tsx:1027). RULED: a soft-played thread is dark, not her place; no cap on how far behind (road gaps up to ~610 px, out of
+  view upright) but every line comes in view at the light's edge, proven in its lines trace. Push 1:15 PM.
 - ENG-34P, session_01FhBbYMfx5PumY49dCvhe3s, started 11:01 AM, effort high, t-eng-34p from t-eng-34 857e84cf6; brief
   briefs-1209/eng-34p.txt. 3-4's painted pieces go in: the thread strip and knot (lit, asleep, gold, pale baked once), the drip (hang,
   fall, splash), the lit cap on capS (lit, dark, sunk), the ledge's floor glow on the beat, the grotto shaft behind the fall home (a
