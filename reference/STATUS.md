@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -40,6 +40,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   closing ruling carried over); no foot drawn through him; never stuck; 0 rescues; stills of that moment.
   LOOK 8:42 PM (the lead read the code): ea2b6b45a gait.ts 'one who obeys is never trod': walking toward him, the foot due within his
   reach and no miss in its last stop -> a still step (ENG-33U's), he walks on under its belly. Checks still running.
+  9:06 PM status (22ff0efc): the still step deadlocked a shadow-reading bot, so (B) is now a foot HELD HIGH over him (a pause
+  under it waited out a step at most). REPORTED: 3-3 bare 320/320 (was 6 rescued), obedient treads 0/80, feet on the bare player
+  157 -> 1, longest hold 3.9 s (bound 7.4), lock 102/102, tsc, generality. OPEN: an EXPERT bot's own dodge heard at the UNDER giant
+  (gaitBots seed 8); allowed 9:06 PM to fix the bot's gait skill in firsttimer.ts only.
 - ENG-34M (Next 2) STARTED 8:12 PM: session_01FhBbYK2R3NaDRSQJZH5uwa, Opus 5.5 xhigh, tags engine; base main bdd0b7720, branch
   t-eng-34: merges t-eng-34b 8d8937cea then t-eng-34a b4a3ae168; brief briefs-1208/eng-34m.txt (1193be400). CHECKPOINT 1 ~8:57 PM;
   push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
