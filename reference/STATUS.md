@@ -34,6 +34,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   moving, drift, gap by its jump); the 3rd says the taught line once a run; 1-1 untouched; flight test on real stages (3-6 liana over
   water, 3-2 root, 1-2 gap) 1/19 on base, 18/18 on its head. Ruled: gaps keep 1-1's MOVE_LINES. No line yet for root creep, moving
   and drift on pad and keys: listed for Matt's words. World 1's lianas have ground under them (never a put-back).
+  LOOKED 11:58 PM (branch e37388427 + its transcript): a test that the stuck helper's line waits while the rung's is up; full suite 1,561
+  results, none failing, still in the long bot files; page runs base vs mine on 3-6, 1-6, 1-1. 3-6 Easy default: the rung's line held
+  the card 53-62 s and the "Grandma rang a bell" story card (61 s on base) had not come when the run stopped at 72 s; it is rerunning
+  longer to show the story card comes after, not lost. Its first still caught no card; retaking with animations frozen. $9.76 so far.
 - ENG-34Y, session_01FhBbYNGXwsKcAFvZ4nhJSt, started 11:16 PM, effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
   34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
   no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
@@ -41,6 +45,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   lines); tsc clean. THE JOIN was missing: replay notes went to hear(), so on Easy only 5 of 10 sounded and the band answered with its
   own 5. One line routes replay notes to ring(); humJoin.test 3/3, red without it 1/3. Bar-late set-off: creep still TTTTTT, replay
   and tally right. On Easy a layer he earned can land on its own ONE during the replay (the band's clock; ruled right).
+  LOOKED 11:58 PM (branch 8b94365a5, logs/joinshoot.txt, the creep still): stills + ring trace both ways: 10 judged notes = 10 replay
+  rings, 0 replay notes heard; creep 4-9 soft, climb true, card "0/6, 4/4". Lock 102/102; clipcheck PASS (83 known). Left: whole
+  tests, drawcheck alone, timecheck, report. Found (not its job): the door's "Touch the door!" stays over Pokey through the replay
+  (up to 6 s) though he is in the door; goes to the next 3-4 lane (Dot in the light). $7.75 so far.
 - ENDED: ENG-34D ACCEPTED 11:13 PM, archived 11:16 PM ($12.68, 1.6 h). t-eng-34d c6a25015a (code 470b78e28). CHECKED by the lead in its
   logs: new tests 11/11 (RED on base 5/11); lock 102/102; drawcheck alone 48/48; clipcheck PASS (83 known); 283 files: 5 reds =
   validate.test's, red alone on base and on ciTests.known (REPORTED). Stills checked at 9:59 PM. Its last commit took a model name
