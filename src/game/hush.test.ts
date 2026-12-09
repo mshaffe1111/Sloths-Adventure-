@@ -167,6 +167,25 @@ for (const setting of ['normal', 'easy'] as Setting[]) {
   });
 }
 
+test('the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder', () => {
+  withToy('normal', (sim, e) => {
+    sim.stand(HUSH_TOY.prowl.min + 60, Y);
+    sim.p.hp = 1;
+    // (the engine's own life lost, not the sim's stand-in: it is what counts the put-back on a last heart)
+    delete (sim.e as unknown as { loseLife?: unknown }).loseLife;
+    const puts: number[] = [];
+    const was = e.rungPutBack.bind(e);
+    e.rungPutBack = (x: number, later?: boolean) => { puts.push(x); was(x, later); };
+    const oc0 = sim.e.enemies.find((q: { type: string }) => q.type === 'ocelot')!;
+    let i = 0;
+    for (; i < 900 && !e.tangle; i++) sim.frame(oc0.kit!.x - sim.p.x > 70 ? { right: true } : i % 16 < 8 ? { left: true } : { right: true });
+    assert.ok(e.tangle, 'caught');
+    for (i = 0; i < 300 && (e.tangle || (sim.e as unknown as { down: unknown }).down); i++) sim.frame();
+    assert.equal(puts.length, 1, `one put-back (${puts.length})`);
+    assert.ok(!e.tangle, 'the tangle is over');
+  });
+});
+
 test('on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern', () => {
   withToy('normal', (sim, e) => {
     sim.stand(HUSH_TOY.border - 200, Y);

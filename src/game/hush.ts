@@ -29,7 +29,7 @@ export const HUSH = {
   /** the tangle: the thorns curl over him this long (s), then the warm fade */
   tangle: { curl: 0.8 },
   /** a noise ring (the muted phone's sound): it opens to its sound's reach over `life` s, drawn at most this wide on screen (world px) */
-  ring: { life: 0.7, maxR: 150 },
+  ring: { life: 0.7, maxR: 72, k: 0.22 },
 } as const;
 
 /** a lantern as a level lays it (direct/lay.ts Beat.lanterns): where it stands and the floor under it */

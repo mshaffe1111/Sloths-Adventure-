@@ -176,7 +176,7 @@ export function drawEdgeGlow(ctx: CanvasRenderingContext2D, side: -1 | 1, k: num
 
 /** one noise ring (world px): opening to its reach (drawn no wider than HUSH.ring.maxR) and fading over its life; `u` 0..1 its age */
 export function drawNoiseRing(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, u: number): void {
-  const R = Math.min(HUSH.ring.maxR, r * 0.5) * (0.25 + 0.75 * u);
+  const R = Math.min(HUSH.ring.maxR, r * HUSH.ring.k) * (0.3 + 0.7 * u);
   ctx.save();
   ctx.globalAlpha = (1 - u) * 0.85;
   ctx.strokeStyle = '#fde68a';

@@ -9566,8 +9566,9 @@ export class GameEngine {
     this.tangle = { t: 0, heart: !this.easy };
     p.vx = 0;
     p.vy = 0;
-    // (it counts as a put-back for the help ladder at the same x a fall would: Dot's help comes at the 3rd, said once he is back)
-    this.rungPutBack(p.x, true);
+    // (it counts as a put-back for the help ladder at the same x a fall would: Dot's help comes at the 3rd, said once he is back. On his
+    //  last heart the life lost counts it instead, loseLife at this same x: one put-back, never two)
+    if (this.easy || p.hp > 1) this.rungPutBack(p.x, true);
     sound.playWhoosh();
   }
 
