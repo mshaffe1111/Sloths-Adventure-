@@ -168,6 +168,8 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
         // (a late press: he walked off the lip and presses after his lateQ, coyote or not)
         if (aim === 'late' && lateAt < 0 && holdJump <= 0) lateAt = t + drawQ(tr, thumb!.lateQ!, 0);
         if (aim === 'late' && lateAt >= 0 && t >= lateAt) { aim = null; lateAt = -1; return { pad: { right: true, press: true }, why: 'walked off the lip: jumps late', hold: holdOf(true) }; }
+        // (his aim point passed between two looks (the page reads every 1-3 frames, 10-28 px of his run): the press he meant at it lands now)
+        if (typeof aim === 'number' && holdJump <= 0 && !p.isVineSwinging && !p.hanging && !p.climbing) { aim = null; return { pad: { right: true, press: true }, why: 'a lip: jumps (at the edge)', hold: holdOf(true) }; }
         if (holdJump <= 0 && aim !== 'late') aim = null;
         return { pad: { right: true, jump: holdJump > 0 }, why: 'in the air, holds right' };
       }
@@ -228,6 +230,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
         splashes++;
         const on = ledges.find((l) => sim.p.x >= l.x0 && sim.p.x <= l.x1 && Math.abs(sim.p.y - l.floor) <= 4);
         puts.push({ t: +sim.t.toFixed(2), from: Math.round(lastPx), to: Math.round(sim.p.x), ledge: on ? on.id : null });
+        aim = null; lateAt = -1; pending = null;
       }
       lastPx = sim.p.x;
       // (the tier's steering slips: now and then the thumb slides into the dead zone for a few frames)
