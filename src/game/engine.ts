@@ -134,7 +134,7 @@ import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
-import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, thornArtReady } from './railArt.ts';
+import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
@@ -5060,7 +5060,7 @@ export class GameEngine {
     // (its painted trap pieces load with the stage, so the first frame has them: castArt.ts)
     if (this.cast?.traps.length) warmTrapArt();
     // (and a roof-rail hunter's painted pieces: railArt.ts)
-    if (this.cast?.railers.length) thornArtReady();
+    if (this.cast?.railers.length) railArtReady();
   }
 
   /**
@@ -8436,7 +8436,7 @@ export class GameEngine {
     // (the stage's runtime pieces that draw behind him: pieces/index.ts, layer 'world')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'world', this.pieceHost);
 
-    // the roof-rail hunters (3-5's Old Thorn, predators/rail.ts): the body along its rail, its eye-light, its tip, its head (railArt.ts)
+    // (the roof-rail hunters, predators/rail.ts): the body along its rail, its eye-light, its tip, its head (railArt.ts)
     if (this.cast?.railers.length) {
       const view = { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth };
       for (const m of this.cast.railers) drawRailHunter(ctx, m.def, m.s, this.gameTime, tellOf(m.def, this.easy), view, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));

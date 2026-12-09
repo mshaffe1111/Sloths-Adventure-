@@ -139,7 +139,7 @@ function load(key: ThornPicKey) {
 }
 
 /** start loading every piece; whether they are all in */
-export function thornArtReady(): boolean {
+export function railArtReady(): boolean {
   let ok = true;
   for (const k of Object.keys(THORN_URLS) as ThornPicKey[]) {
     load(k);
@@ -152,7 +152,7 @@ export function thornArtReady(): boolean {
 export const thornUrls = (): string[] => Object.values(THORN_URLS);
 
 const pic = (key: string): Pic | null => {
-  thornArtReady();
+  railArtReady();
   return baked.get(key) ?? null;
 };
 
