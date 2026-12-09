@@ -1,0 +1,215 @@
+/**
+ * THE PLAIN BOTS (ENG-34E): two players who know only what the screen shows, on the bar's toy (src/game/direct/barHarness.ts) and the hum
+ * toy (src/game/threadFixtureStage.ts), in the real engine through the game's own InputEngine (RealPlay.useRealInput: the touch layer's
+ * calls and its minimum hold), a phone held sideways, real harm (hearts and lives are lost and he respawns as the game does), NO RESCUE.
+ * The skilled bots (firsttimer.ts) have beat, phrase and drip skills; 3-3 shipped a dead end those bots never met. These have none:
+ *
+ * THE NEW PLAYER knows nothing the screen does not show or say.
+ *   1. He holds right (the way on).
+ *   2. A sign or Dot's card shows (each new line the engine says, RealPlay.said): he stands for READ s, then holds right again.
+ *   3. Blocked, he jumps: stopped (under STALL.px moved in STALL.s holding right) or at a lip (the floor he stands on ends within LIP px
+ *      ahead: the gap is on the screen), a full held press (the obvious press: no timing, no run-up, never backing up).
+ *   4. Holding anything: a root, he holds right (he creeps); a climb, he holds up to its top and then right; a liana, he holds right and
+ *      presses to let go after a moment of his own (LIANA s, drawn anew each catch), whatever its swing.
+ *   He waits for no beat, reads no score, tell, shiver or bead.
+ *
+ * THE CAREFUL PLAYER moves only on what a piece shows; else he is the new player.
+ *   - a DRIP: a drip ahead within DRIP_AHEAD px swelling (its tell) or falling: he stands short of its column until it has burst;
+ *   - a LIT CAP row ahead: at the lip he stands until every cap ahead shows lit and still (no shiver, none dark), then goes;
+ *   - THE SCORE (the bead): on a listening ledge whose phrase's threads are asleep, he stands still until the score has woken them all;
+ *   - a LIANA: he lets go only while its swing carries him right and up past its foot (the swing on screen), never on the back swing.
+ *
+ * THE NEVER-STUCK GUARD (ENG-33U's way, gaitCareful.ts StillWatch): any span longer than BOUND s in which neither he (x, y to the pixel)
+ * nor any piece within NEAR px of him (a liana's swing, a drip's phase, a cap's light, a thread's wake, bead, ring or gold) changes is a
+ * failure, named with the toy, x and phase. BOUND: 8 s, longer than any one phase of any piece on either toy on either setting (the
+ * longest, a drip's or a cap's two-bar beat on Easy, 6.6 s), so a span past it is a player and a piece both waiting on each other.
+ * A test helper: no stage id, world number, seed or x of the game here; the toy is the caller's.
+ */
+import { DT, RealPlay } from '../../src/game/realPlay.ts';
+import { GameEngine } from '../../src/game/engine.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { podAt } from '../../src/game/podfall.ts';
+import { padShows } from '../../src/game/pieces/padPiece.ts';
+import type { Platform } from '../../src/game/types.ts';
+
+export type PlainKind = 'new' | 'careful';
+export const PLAIN = {
+  /** s he stands for a sign or Dot's card */
+  read: 2.5,
+  /** stopped: under `px` moved in `s` while holding right */
+  stall: { px: 6, s: 0.5 },
+  /** a lip this near ahead (px) is a jump */
+  lip: 24,
+  /** the careful player reads a drip this far ahead (px) */
+  dripAhead: 160,
+  /** the guard: its bound (s) and what is near (px) */
+  bound: 8,
+  near: 700,
+  /** the new player lets go of a liana this long after he catches it (s): his thumb's own moment, drawn anew each catch, never the swing's */
+  liana: [0.3, 1.6],
+  /** a press is held this long (ms): the full jump */
+  holdMs: 220,
+} as const;
+
+const PHONE = { w: 844, h: 390 } as const;
+const rng = (seed: number) => {
+  let a = (seed * 2654435761) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+export interface StillSpan { toy: string; x: number; t: number; dur: number; phase: string }
+export interface PlainRun {
+  toy: string; kind: PlainKind; setting: 'normal' | 'easy'; seed: number;
+  end: 'exit' | 'time' | 'over';
+  t: number; x: number; hits: number; lives: number; splashes: number; knocks: number; rescues: 0;
+  /** what he did, each time his reason changed */
+  log: string[];
+  still: StillSpan[];
+}
+
+type Eng = Record<string, any>;
+
+/** a bot plays the stage `id` (the caller has it listed) to its exit, the cap (s of game time) or a game over */
+/** `standAt`: the guard's PLANT: past this x he stands for good (a player and a piece waiting on each other, made sure) */
+export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'normal' | 'easy', seed: number, cap = 240, standAt = Infinity): PlainRun {
+  try { localStorage.clear(); } catch { /* none */ }
+  setDifficulty(setting);
+  const mr = Math.random;
+  Math.random = rng(seed * 7919 + 17);
+  try {
+    const sim = new RealPlay(id, seed);
+    sim.useRealInput(PLAIN.holdMs);
+    sim.safe = false;
+    const e = sim.e as unknown as Eng;
+    const proto = GameEngine.prototype as unknown as Eng;
+    for (const m of ['lessonTick', 'watchForStuck', 'updateCamera']) delete e[m];
+    e.canvas.getBoundingClientRect = () => ({ width: PHONE.w, height: PHONE.h, left: 0, top: 0 });
+    e.resizeCanvas();
+    let lives = 0, hits = 0, splashes = 0, over = false;
+    e.loseLife = (reason: string) => { lives++; proto.loseLife.call(e, reason); if ((e.lives as number) <= 0 || e.gameOver) over = true; };
+    const dmg = e.damagePlayer.bind(e);
+    e.damagePlayer = (...a: unknown[]) => { const hp = sim.p.hp; proto.damagePlayer.apply(e, a); if (sim.p.hp < hp) hits++; void dmg; };
+    const roll = rng(seed);
+    const log: string[] = [];
+    const exitX = (sim.stage as unknown as { exitTotemX: number }).exitTotemX;
+    const tp = (e.pieces as Array<{ kind: string }>).find((q) => q.kind === 'thread') as unknown as { hums?: Array<{ th: { x: number; note?: { phrase?: string } }; hum: { woke: boolean; gold: boolean; bead: number; ring: number } }> } | undefined;
+    const pods = sim.stage.pods ?? [];
+    const caps = () => sim.platforms.filter((q: Platform) => q.pad);
+    const ledges = sim.stage.ledges ?? [];
+    let said = sim.said.length, readUntil = -1, lastX = sim.p.x, stallT = 0, lastWhy = '', pressNext = false, holdJump = 0;
+    let lastPx = NaN, letGo = -1, knocks = 0, knocked = 0;
+    // (the guard)
+    const spans: StillSpan[] = [];
+    let sig = '', since = 0, at = { x: 0, phase: '' };
+    const near = (x: number) => Math.abs(x - sim.p.x) <= PLAIN.near;
+    const pieceSig = (): string => {
+      const parts: string[] = [];
+      for (const v of sim.stage.vines) if (v.isSwingingVine && near(v.x)) parts.push(`v${(v.swingAngle ?? 0).toFixed(3)}`);
+      for (const p of pods) if (near(p.x)) { const s = podAt(p, e.clock.read(p.clock, p.shift)); parts.push(`d${s.phase}${s.cycle}`); }
+      for (const q of caps()) if (near(q.x)) { const s = padShows(q); parts.push(`c${q.broken ? 1 : 0}${(s?.tell ?? 0) > 0 ? 1 : 0}`); }
+      for (const r of tp?.hums ?? []) if (near(r.th.x)) parts.push(`t${+r.hum.woke}${+r.hum.gold}${+(r.hum.bead > 0)}${+(r.hum.ring > 0)}`);
+      return parts.join(',');
+    };
+    const phaseNow = (): string => {
+      const p = sim.p;
+      const how = p.hanging ? 'hanging on a root' : p.climbing ? 'on a climb' : p.isVineSwinging ? 'on a liana' : p.grounded ? 'on the ground' : 'in the air';
+      return `${how}; ${lastWhy}`;
+    };
+    /** what he does now and why */
+    const decide = (): { pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean }; why: string } => {
+      const p = sim.p, t = sim.t;
+      // (a sign or Dot's card)
+      if (sim.said.length > said) { said = sim.said.length; readUntil = t + PLAIN.read; }
+      if (p.x >= standAt && p.grounded) return { pad: {}, why: 'PLANT: stands for good' };
+      if (t < readUntil && p.grounded) return { pad: {}, why: `reads: ${sim.said[said - 1]?.text.slice(0, 40)}` };
+      if (p.climbing) {
+        const v = sim.stage.vines.find((q) => Math.abs(q.x - p.x) < 2);
+        if (v && p.y > v.topY + 4) return { pad: { up: true }, why: 'climbs up' };
+        return { pad: { right: true, up: true }, why: 'at the climb\'s top: right' };
+      }
+      if (!p.isVineSwinging) letGo = -1;
+      if (p.hanging) return { pad: { right: true }, why: 'creeps along the root' };
+      if (p.isVineSwinging) {
+        if (kind === 'careful') {
+          const v = sim.stage.vines.find((q) => q.id === p.swingVineId);
+          if (v && p.vx > 40 && p.x > v.x + 20) return { pad: { right: true, press: true }, why: 'the swing carries him on: lets go' };
+          return { pad: { right: true }, why: 'rides the swing' };
+        }
+        // (his thumb's own moment, a new one each catch: he does not read the swing)
+        if (letGo < 0) letGo = t + PLAIN.liana[0] + roll() * (PLAIN.liana[1] - PLAIN.liana[0]);
+        if (t >= letGo) { letGo = -1; return { pad: { right: true, press: true }, why: 'on the liana a while: lets go' }; }
+        return { pad: { right: true }, why: 'on the liana, holds right' };
+      }
+      if (!p.grounded) return { pad: { right: true, jump: holdJump > 0 }, why: 'in the air, holds right' };
+      // (careful: the pieces as they show)
+      if (kind === 'careful') {
+        for (const d of pods) {
+          const ahead = d.x - p.x;
+          if (ahead < -30 || ahead > PLAIN.dripAhead) continue;
+          const s = podAt(d, e.clock.read(d.clock, d.shift));
+          if (s.phase === 'warn' || s.phase === 'fall') return { pad: {}, why: `a drip swells ahead at x ${Math.round(d.x)}: waits` };
+        }
+        for (const l of ledges) {
+          const onIt = p.x >= l.x0 && p.x <= l.x1 && Math.abs(p.y - l.floor) <= 4;
+          if (!onIt || !tp?.hums) continue;
+          const mine = tp.hums.filter((r) => r.th.note?.phrase === l.id && !r.hum.gold);
+          if (mine.some((r) => !r.hum.woke)) return { pad: {}, why: `listens on the ledge '${l.id}': the score plays` };
+        }
+        const row = caps().filter((q) => q.x > p.x && q.x - p.x < 260);
+        if (row.length && !caps().some((q) => p.x >= q.x - 4 && p.x <= q.x + q.width + 4) && row.some((q) => q.broken || (padShows(q)?.tell ?? 0) > 0)) {
+          return { pad: {}, why: 'the caps ahead are dark or shiver: waits' };
+        }
+      }
+      // (blocked: a lip ahead, or stopped)
+      const under = sim.platforms.find((q: Platform) => p.x >= q.x - 2 && p.x <= q.x + q.width + 2 && Math.abs(q.y - p.y) <= 4);
+      if (under && under.x + under.width - p.x <= PLAIN.lip && under.x + under.width > p.x - 4) {
+        const next = sim.platforms.find((q: Platform) => q !== under && q.x <= under.x + under.width + 2 && q.x + q.width > under.x + under.width + 2 && q.y <= p.y + 4 && q.y >= p.y - 4);
+        if (!next) return { pad: { right: true, press: true }, why: 'a lip: jumps' };
+      }
+      if (Math.abs(p.x - lastX) >= PLAIN.stall.px) { lastX = p.x; stallT = t; }
+      if (t - stallT > PLAIN.stall.s) { lastX = p.x; stallT = t; return { pad: { right: true, press: true }, why: 'blocked: jumps' }; }
+      return { pad: { right: true }, why: 'holds right' };
+    };
+    let end: PlainRun['end'] = 'time';
+    let pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean } = {};
+    let next = 0;
+    while (sim.t < cap) {
+      if (sim.t >= next - 1e-9) {
+        const d = decide();
+        if (d.why !== lastWhy) { log.push(`t ${sim.t.toFixed(2)} x ${Math.round(sim.p.x)} y ${Math.round(sim.p.y)} ${d.why}`); lastWhy = d.why; }
+        pad = d.pad;
+        if (pad.press) holdJump = PLAIN.holdMs / 1000;
+        // (the page's player reads the game every 1-3 frames)
+        next = sim.t + DT * (1 + Math.floor(roll() * 3));
+      } else if (pad.press) pad = { ...pad, press: false, jump: holdJump > 0 };
+      const k = (e.knocked as number) ?? 0;
+      if (k > 0 && knocked <= 0) knocks++;
+      knocked = k;
+      if (Number.isFinite(lastPx) && Math.abs(sim.p.x - lastPx) > 60 && sim.p.grounded) splashes++;
+      lastPx = sim.p.x;
+      sim.frame(pad);
+      holdJump = Math.max(0, holdJump - DT);
+      if (pressNext) pressNext = false;
+      // (the guard)
+      const s = `${Math.round(sim.p.x)},${Math.round(sim.p.y)}|${pieceSig()}`;
+      if (s !== sig) {
+        if (sig && sim.t - since > PLAIN.bound + 1e-9) spans.push({ toy, x: at.x, t: +since.toFixed(1), dur: +(sim.t - since).toFixed(1), phase: at.phase });
+        sig = s; since = sim.t; at = { x: Math.round(sim.p.x), phase: phaseNow() };
+      }
+      if (over) { end = 'over'; break; }
+      if (e.exitTotemReached || sim.p.x >= exitX - 40) { end = 'exit'; break; }
+    }
+    if (sig && sim.t - since > PLAIN.bound + 1e-9) spans.push({ toy, x: at.x, t: +since.toFixed(1), dur: +(sim.t - since).toFixed(1), phase: at.phase });
+    return { toy, kind, setting, seed, end, t: +sim.t.toFixed(1), x: Math.round(sim.p.x), hits, lives, splashes, knocks, rescues: 0, log, still: spans };
+  } finally {
+    Math.random = mr;
+  }
+}
+/** a span, in words */
+export const spanLine = (q: StillSpan): string => `${q.toy} x ${q.x}: nothing changed for ${q.dur} s from ${q.t} s (${q.phase})`;
