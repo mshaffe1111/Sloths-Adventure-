@@ -61,3 +61,6 @@ warmHushArt), drawn with plain drawImage.
 | 2 | knowncheck | PASS | logs/knowncheck.txt |
 | 2 | artcheck (art in) | PASS; art tests `# pass 26` and `# pass 18` | logs/artcheck.txt, logs/art-tests.txt, logs/art-tests-2.txt |
 | 3 | the lock vs c5d66fd1a, 16 layouts x 2 settings | `lock: 102/102 stages unchanged` EXIT 0 (base record: `wrote 3264 builds of 102 stages`) | logs/lock.txt |
+| 4 | drawcheck ALONE on the toy (3-98, upright + sideways, 4 spots) | `played 2 of 2 asked ... PASS (71 s)` EXIT 0 | logs/drawcheck-toy.txt |
+| 4 | drawcheck ALONE, the gate | `played 48 of 48 asked ... PASS (1367 s)` EXIT 0 | logs/drawcheck-gate.txt |
+| 2 | after the lock (Dot's lift, the art, the ring's key-out): hush, art, artUse, dotLight*, cast* tests | `# tests 90 # pass 90 # fail 0` EXIT 0 | logs/post-lock-tests.txt |
