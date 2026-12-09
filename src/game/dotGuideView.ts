@@ -4,6 +4,7 @@
  * every frame allocates nothing; the arrays are the engine's own, read-only here.
  */
 import type { Travel } from './stageKit.types.ts';
+import { offLight, type DotLight } from './dotLight.ts';
 
 export interface GuideThing {
   x: number;
@@ -128,6 +129,8 @@ export interface GuideView {
   moments: readonly string[];
   /** the score pop-ups floating up ("+100 FLOWER!"): Dot keeps off them */
   popups: readonly GuideThing[];
+  /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
+  light?: DotLight;
   /** a boss's weak spot while it is open (world units; the NOW! marker sits on it): Dot's bubble never covers it */
   weakOn: boolean;
   /** the boss's middle (world x), while one is up */
@@ -190,6 +193,7 @@ export function emptyGuideView(): GuideView {
     moments: NONE,
     w5: NONE,
     popups: NONE,
+    light: offLight(),
     weakOn: false,
     bossX: NaN,
     weakX: 0,

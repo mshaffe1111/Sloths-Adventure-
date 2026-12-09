@@ -134,7 +134,8 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, type CastHero } from './castPlay.ts';
 import { punchNoise } from './heroNoise.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { offLight } from './dotLight.ts';
+import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
@@ -3779,6 +3780,8 @@ export class GameEngine {
       if (isExitUnlocked ? atExitDoor(p, doorX, doorY) : atSealedDoor(p, doorX, doorY)) {
         if (isExitUnlocked) {
           this.exitTotemReached = true;
+          // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
+          if (this.exitItemRef) this.exitItemRef.touched = true;
           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
           sound.playExitChime();
           buzz('clear');
@@ -7523,6 +7526,9 @@ export class GameEngine {
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
+    // (3-4's hum: what Dot reads of the light he makes, dotLight.ts; off on every other stage: she is as she always was)
+    out.light ??= offLight();
+    piecesLight(this.pieces, this.pieceHost, out.light);
     // (a boss's open weak spot, for Dot to keep her bubble off: copied into the view, no new object)
     const bs = this.boss;
     const bd = this.bossDef;

@@ -65,14 +65,19 @@ function missingPlate(ctx: CanvasRenderingContext2D, n: number) {
   ctx.restore();
 }
 
+/** the open door calls "Touch the door!" until he has touched it: once he is in it the call is done (ENG-34L; 34Y's finding, the call
+ *  stayed over him through 3-4's whole exit replay), on every stage; a shut door never calls (its plate speaks) */
+export const doorCallShown = (door: { isLocked?: boolean; touched?: boolean }): boolean => !door.isLocked && !door.touched;
+
 /**
  * Draw the gate with its ground-centre BASE_Y below the call's origin. `locked` = shut (the stage's goal is not done yet). `world` picks
  * the world's gate.
  */
-export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1) {
+export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, locked: boolean, _missing?: number, world = 1, touched = false) {
   if (!drawGateArt(ctx, world, BASE_Y, locked, time)) return;
-  if (locked) {
-    // (its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups)
+  if (!doorCallShown({ isLocked: locked, touched })) {
+    // (shut: its plate, how many are still missing, is drawn over Pokey with the other words in play: drawDoorPlate, engine.ts drawPopups;
+    // touched: he is in the way through, and the call is done)
     // A shut gate says nothing more here: the HUD already shows "Sanctuary sealed", and the text used to collide with it near the top
     // of the screen.
     return;

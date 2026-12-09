@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+not ok 1 - 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+  ---
+  duration_ms: 22.396407
+  type: 'test'
+  location: '/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:77:1'
+  failureType: 'testCodeFailure'
+  error: 'GuideView.light: the engine gives Dot no read of the light'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    light (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:48:10)
+    watch (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:86:32)
+    <anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:92:9)
+    withFixtureConfig (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:35:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:78:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+not ok 2 - 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+  ---
+  duration_ms: 14.56922
+  type: 'test'
+  location: '/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:133:1'
+  failureType: 'testCodeFailure'
+  error: 'GuideView.light: the engine gives Dot no read of the light'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    light (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:48:10)
+    <anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:146:22)
+    withFixtureConfig (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:35:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:134:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+not ok 3 - 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+  ---
+  duration_ms: 2.509953
+  type: 'test'
+  location: '/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:159:1'
+  failureType: 'testCodeFailure'
+  error: 'GuideView.light: the engine gives Dot no read of the light'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    light (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:48:10)
+    <anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:171:13)
+    withFixtureConfig (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:35:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:160:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+not ok 4 - 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+  ---
+  duration_ms: 14.206887
+  type: 'test'
+  location: '/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:235:1'
+  failureType: 'testCodeFailure'
+  error: 'GuideView.light: the engine gives Dot no read of the light'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    light (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:48:10)
+    <anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:246:19)
+    withFixtureConfig (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:35:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:236:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+not ok 5 - 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+  ---
+  duration_ms: 2.699649
+  type: 'test'
+  location: '/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:280:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    sanctuaryDoor.ts doorCallShown: no rule for when the open door calls
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    doorCallShown (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:276:10)
+    <anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:295:20)
+    withFixtureConfig (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:35:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/478793331277/scratchpad/wt-base/src/game/dotLight.test.ts:291:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4129.006493
+EXIT 1

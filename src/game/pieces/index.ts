@@ -7,6 +7,7 @@
  *
  * Order is the registry's order, every step and every layer, so two pieces never race.
  */
+import type { DotLight } from '../dotLight.ts';
 import type { StageStats } from '../badges.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -65,6 +66,12 @@ export function respawnPieces(pieces: readonly StagePiece[], host: PieceHost): v
 /** he has reached the open exit: every piece's exit moment starts (StagePiece.exit) */
 export function exitPieces(pieces: readonly StagePiece[], host: PieceHost): void {
   for (const piece of pieces) piece.exit?.(host);
+}
+
+/** what Dot reads of the light this frame (GuideView.light, dotLight.ts): off unless a piece makes her light (3-4's hum threads) */
+export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
+  out.on = false;
+  for (const piece of pieces) piece.dotLight?.(host, out);
 }
 
 /** a tap during the exit's moment: every piece's exit moment ends at its end state (StagePiece.skip) */

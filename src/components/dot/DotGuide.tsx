@@ -168,6 +168,10 @@ interface Plan {
   noPerch?: boolean;
   /** how much of the keep-outs (the HUD, the thumbs, a carving) the bubble covered when it was placed */
   ko?: number;
+  /** 3-4's hum (dotLight.ts): a line said from the light (her place, or the light's edge nearest him in view), or her REST between lines
+   *  in the light he makes (no bubble; she follows her place, which may be behind him out of view) */
+  lit?: boolean;
+  rest?: boolean;
 }
 
 /** everything one run of a stage keeps: the queue, the watches, the story bookkeeping and Dot's flight */
@@ -445,6 +449,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const flipRef = useRef<HTMLDivElement>(null);
+  /** her wings' count-in glow (3-4's hum, dotLight.ts) */
+  const wingRef = useRef<HTMLSpanElement>(null);
   const sprRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sparkRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const bubRef = useRef<HTMLDivElement>(null);
@@ -642,6 +648,38 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     const v = run.view;
     // the painted pieces: what is on, and what was last written (so a frame writes only what changed)
     let perchOn = false;
+    // her wings' count-in glow, as last written (3-4's hum: a frame writes it only when it changes)
+    let wingO = -1;
+    let wingS = '';
+    /** her rest in the light between lines (3-4's hum), made once */
+    const restPlan: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target: null, bub: null, bubDx: 0, bubDy: 0, placedAt: 0, lit: true, rest: true };
+    const lightAt = { x: 0, y: 0 };
+    /**
+     * 3-4's hum (dotLight.ts): her spot on screen in the light he makes. Her place (the lit thing nearest him at or behind him) or, with
+     * nothing lit behind him or the door touched, his shoulder (hoverSpot); in the exit replay her flight, blended home to his shoulder.
+     * `inView`: a line's spot, kept on screen (the light's edge nearest him when her place is out of view)
+     */
+    const lightSpot = (out: { x: number; y: number }, inView: boolean) => {
+      const L = v.light!;
+      const h = hoverSpot(v);
+      if (L.fly) {
+        const fx = toScreenX(v, L.fx), fy = toScreenY(v, L.fy);
+        out.x = fx + (h.x - fx) * L.home;
+        out.y = fy + (h.y - fy) * L.home;
+      } else if (!Number.isNaN(L.x)) {
+        out.x = toScreenX(v, L.x);
+        out.y = toScreenY(v, L.y);
+      } else {
+        out.x = h.x;
+        out.y = h.y;
+      }
+      if (inView) {
+        const r = safeNow().rect;
+        out.x = Math.max(r.x0 + 30, Math.min(r.x1 - 30, out.x));
+        out.y = Math.max(r.y0 + 40, Math.min(r.y1 - 30, out.y));
+      }
+      return out;
+    };
     let perchPose = '';
     let perchK = 0;
     let tailL = NaN;
@@ -737,6 +775,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.target = null;
         p.sx = v.facing > 0 ? 40 : v.cssW - 40;
         p.sy = safe.rect.y0 + 70;
+        return p;
+      }
+      if (v.light?.on) {
+        // 3-4's hum: she says it from the light he makes, never flying into the dark: her place when it is in view, else the light's
+        // edge nearest him, in view (dotLight.ts)
+        lightSpot(lightAt, true);
+        p.sx = lightAt.x;
+        p.sy = lightAt.y;
+        p.lit = true;
         return p;
       }
       let perch: Perch | null = null;
@@ -1028,7 +1075,18 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // Dot's flight
       const p = run.plan;
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
-      if (!cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
+      // (3-4's hum: she never leaves; between lines she rests in the light he makes, dotLight.ts)
+      const lit = !!v.light?.on && !v.flight;
+      if (lit && !cur && run.state !== 'flying' && run.plan !== restPlan) {
+        run.plan = restPlan;
+        run.state = 'there';
+        if (run.dsx < -50) {
+          // (from away: she flies in from the top corner behind him)
+          run.dsx = v.facing > 0 ? -30 : v.cssW + 30;
+          run.dsy = safeNow().rect.y0 - 10;
+        }
+      }
+      if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
         run.state = 'leaving';
         run.flyT0 = now;
         run.fromX = run.dsx;
@@ -1063,6 +1121,22 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.state = 'away';
           run.dsx = -100;
         }
+      } else if (run.state === 'there' && p && lit && (p.rest || v.light!.fly)) {
+        // 3-4's hum: at rest she follows her place in the light (it moves up a thread as he plays it, back to a ring on a put-back);
+        // in the exit replay she flies its lit path, home at his shoulder as it ends (dotLight.ts flightAt: her path is whole, so it is
+        // set, not followed)
+        lightSpot(spot, false);
+        const bob = Math.sin(now / 260) * 3;
+        const wasX = run.dsx;
+        if (v.light!.fly) {
+          run.dsx = spot.x;
+          run.dsy = spot.y + bob;
+        } else {
+          const k = 1 - Math.exp(-dt / 160);
+          run.dsx += (spot.x - run.dsx) * k;
+          run.dsy += (spot.y + bob - run.dsy) * k;
+        }
+        run.face = Math.abs(run.dsx - wasX) > 0.6 ? (run.dsx > wasX ? 1 : -1) : v.facing;
       } else if (run.state === 'there' && p) {
         spotNow(p, spot);
         const bob = p.mode === 'hover' ? Math.sin(now / 260) * 3 : 0;
@@ -1125,9 +1199,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
         }
       }
-      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur) {
-        // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle)
-        const h = hoverSpot(v);
+      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
+        // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
+        const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
         if (Math.abs(h.x - p.sx) > v.cssW * 0.22 || Math.abs(h.y - p.sy) > v.cssH * 0.2) {
           p.sx = h.x;
           p.sy = h.y;
@@ -1144,7 +1218,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const sitting = run.state === 'there' && p?.mode === 'perch';
       setFrame(sitting ? 'perch' : flyFrame(now / 1000));
       if (sitting && p?.target) run.face = toScreenX(v, p.target.x) >= run.dsx ? 1 : -1;
-      else if (run.state === 'there' && p?.mode === 'hover') run.face = v.facing;
+      else if (run.state === 'there' && p?.mode === 'hover' && !(lit && (p.rest || v.light!.fly))) run.face = v.facing;
       setFace(run.face);
       wings = toggle(dotRef.current, 'wings', !sitting, wings);
       if (dotRef.current && frame) {
@@ -1152,6 +1226,20 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const ox = frame.w / 2;
         const oy = sitting ? frame.h - 4 : frame.h / 2;
         dotRef.current.style.transform = `translate3d(${(run.dsx - ox).toFixed(1)}px, ${(run.dsy - oy).toFixed(1)}px, 0)`;
+        // 3-4's hum: her wings flash the count-in on the stage's beat, bigger on ONE (dotLight.ts wingFlash; Quiet does not stop it: it
+        // is the beat, not a tip). A glow behind her wings: written only when it changes
+        const wg = wingRef.current;
+        const L = v.light;
+        const wo = L?.on && vis && !perched ? Math.round(L.flash * 20) / 20 : 0;
+        if (wg && wo !== wingO) {
+          wingO = wo;
+          wg.style.opacity = wo > 0 ? wo.toFixed(2) : '0';
+        }
+        const ws = wo > 0 ? `translate3d(${(ox - 38).toFixed(1)}px, ${(oy - 32).toFixed(1)}px, 0) scale(${L!.one ? 1.35 : 1})` : '';
+        if (wg && ws && ws !== wingS) {
+          wingS = ws;
+          wg.style.transform = ws;
+        }
       }
       const pe = perchRef.current;
       perchOn = toggle(pe, 'on', perched, perchOn);
@@ -1466,6 +1554,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       ))}
       <div ref={perchRef} className="dg-perch" style={{ backgroundImage: `url(${DOT_PERCH_URL})` }} />
       <div ref={dotRef} className="dg-dot">
+        <span ref={wingRef} className="dg-wing" aria-hidden="true" />
         <div ref={flipRef} style={{ position: 'relative' }}>
           {[1, 2, 0].map((i) => (
             <div
