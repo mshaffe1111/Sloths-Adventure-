@@ -65,29 +65,31 @@ test('A NOTE YOU HEAR: a TRUE note rings clear, a SOFT one pale (the same pitch:
 test('ON THE AUDIO CLOCK: a cue at game time g sounds at g\'s audio moment to within one frame, ahead or (the piece\'s look-back) just behind; three minutes of notes drift by nothing', () => {
   // the audio clock runs a frame a step with jitter (a late frame caught up two steps in one audio moment), as the engine's loop does
   const clock = new CueClock();
-  let worst = 0, count = 0;
+  let worstAhead = 0, worstNow = 0, count = 0;
   let g = 0, lateSteps = 0;
   const offAt = 1000;
   for (let i = 0; g < 180; i++) {
     g = i * FRAME;
-    // (every 97th step is caught up: its audio moment is the next step's)
+    // (every 97th step is caught up: its audio moment is a frame late, the next step's)
     const a = offAt + g + (i % 97 === 1 ? FRAME : 0);
     if (i % 97 === 1) lateSteps++;
     clock.step(g, a);
-    // a note judged now, played up to two steps ago (threadPiece's look-back: t0..t1) and one due a frame ahead (a TRUE note on its beat)
+    // a note judged now, played up to two steps ago (threadPiece's look-back: t0..t1), and one due a frame ahead (a TRUE note on its beat)
     for (const cg of [g - 2 * FRAME + 0.004, g - FRAME, g + FRAME]) {
       if (cg < 0) continue;
       const at = clock.at(cg, a);
       const want = offAt + cg;
-      const late = at - want;
-      // (never early; behind by at most the look-back, i.e. sounds within a frame of the frame that drew the contact)
-      assert.ok(late >= -1e-9, `cue ${cg} early by ${-late}`);
-      worst = Math.max(worst, cg >= g ? late : late - (g - cg) + FRAME);
+      // never early
+      assert.ok(at >= want - 1e-9, `cue ${cg} early by ${want - at}`);
+      // still ahead: exactly on its moment (even on a late frame's step: the anchor is the least distance); already past: at once
+      if (want >= a) worstAhead = Math.max(worstAhead, Math.abs(at - want));
+      else worstNow = Math.max(worstNow, Math.abs(at - a));
       count++;
     }
   }
   assert.ok(lateSteps > 50 && count > 16000);
-  assert.ok(worst <= FRAME + 1e-9, `worst ${worst}`);
+  assert.ok(worstAhead < 1e-9, `a cue still ahead missed its moment by ${worstAhead}`);
+  assert.ok(worstNow < 1e-9, `a cue already past waited ${worstNow}`);
   // drift: a cue three minutes in, scheduled from a step on time, is exactly on its moment
   assert.ok(Math.abs(clock.at(g + 0.5, offAt + g) - (offAt + g + 0.5)) < 1e-9);
   assert.equal(CUE_AHEAD, 3 / 30);
@@ -107,7 +109,7 @@ test('ON THE AUDIO CLOCK: game time standing (a lost life\'s down) cuts what has
 /** run the music over a span of game time a step at a time, gathering every cue */
 function run(m: HumMusic, g0: number, g1: number, starts: Record<string, number | null> = {}, at?: (g: number) => void): HumCue[] {
   const out: HumCue[] = [];
-  const bar = { phrase: (id: string) => (id in starts ? { start: starts[id] } : null) };
+  const bar = { phraseStart: (id: string) => (id in starts ? starts[id] : null) };
   for (let g = g0; g < g1 - 1e-9; g += FRAME) {
     at?.(g);
     for (const c of m.step(g, bar)) out.push({ ...c });
