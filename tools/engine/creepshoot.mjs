@@ -85,6 +85,8 @@ try {
     await until((x) => window.__engine().player.x >= x + 4, 200, n1);
     await page.keyboard.up('ArrowRight');
     await frame();
+    // (Dot's card tapped away, one frame at most: a box over the floor's end is no picture of it)
+    await dismissDot();
     await shot('hang-note1');
     await ctx.close();
   }
