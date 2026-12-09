@@ -1,0 +1,2 @@
+head b363a8e65 start 11:42 PM ET (beside the test-file run)
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save

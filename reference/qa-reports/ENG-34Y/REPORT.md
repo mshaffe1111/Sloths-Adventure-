@@ -55,7 +55,7 @@ never as true). The replay and the tally read the played record, never the phras
 | 2 hum.test KEEP THE BEAT | __KTB__ | same |
 | 2 per file (the lanes' named files, from the one run) | __PERFILE__ | logs/perfile.txt |
 | 3 0.10.7's checks: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33, giantBoss | __GAIT__ | logs/perfile.txt |
-| 4 the lock vs fc3980127, 16 layouts x both settings, two runs | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head __LOCK__ | logs/lock.txt |
+| 4 the lock vs fc3980127, 16 layouts x both settings, two runs | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head b363a8e65 `lock: 102/102 stages unchanged` EXIT 0 (the "gained verdicts and drops" line is the lock's own note, not hashed: the same 41 stages as ENG-34M's run) | logs/lock.txt |
 | 5 drawcheck, alone | __DRAW__ | logs/drawcheck.txt |
 | 5 clipcheck | __CLIP__ | logs/clipcheck.txt |
 | 5 timecheck (9c361266a..the report commit) | __TIME__ | logs/time.txt |
