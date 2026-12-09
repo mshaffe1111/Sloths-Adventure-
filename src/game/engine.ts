@@ -8703,7 +8703,7 @@ export class GameEngine {
     if (this.cast?.railers.length) {
       const cam = { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight };
       for (const m of this.cast.railers) {
-        drawRailEyes(ctx, m.def, m.s, tellOf(m.def, this.easy), cam.x, cam.y);
+        drawRailEyes(ctx, m.def, m.s, tellOf(m.def, this.easy), cam.x, cam.y, cam.w);
         drawRailPulse(ctx, m.def, m.s, this.gameTime, this.easy, cam);
       }
     }

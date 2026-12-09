@@ -67,6 +67,9 @@ function bake() {
       const pic = bakeHead(m, true);
       if (pic) baked.set(`eyes:${m}`, pic);
     }
+    const head = baked.get('head:asleep');
+    const rim = head && rimOf(head);
+    if (rim) baked.set('rim:head', rim);
   }
   const body = raw.get('body');
   if (body && !baked.has('body')) {
@@ -78,6 +81,8 @@ function bake() {
       if (flip) { c.translate(cv.width, 0); c.scale(-1, 1); }
       c.drawImage(body, 0, 0, cv.width, cv.height);
       baked.set(flip ? 'body:flip' : 'body', cv);
+      const rim = rimOf(cv);
+      if (rim) baked.set(flip ? 'rim:body:flip' : 'rim:body', rim);
     }
   }
   const tip = raw.get('tip');
@@ -90,6 +95,22 @@ function bake() {
       baked.set('tip', cv);
     }
   }
+}
+
+/** a faint COLD RIM round a picture's shape (an outline `px` wide, baked once): the head and the body seen asleep in the dark */
+const RIM = { rgb: '150, 170, 255', px: 3 } as const;
+function rimOf(src: Pic): Pic | null {
+  const cv = canvas(src.width, src.height);
+  const c = cv?.getContext('2d');
+  if (!cv || !c) return null;
+  const d = RIM.px, e = d * 0.7;
+  for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d], [e, e], [-e, e], [e, -e], [-e, -e]]) c.drawImage(src, dx, dy);
+  c.globalCompositeOperation = 'source-in';
+  c.fillStyle = `rgb(${RIM.rgb})`;
+  c.fillRect(0, 0, cv.width, cv.height);
+  c.globalCompositeOperation = 'destination-out';
+  c.drawImage(src, 0, 0);
+  return cv;
 }
 
 function load(key: ThornPicKey) {
@@ -158,9 +179,9 @@ export function headAt(def: PredatorDef, s: PredatorState, tellLen: number): { x
 }
 
 /** the body: painted tiles along the rail, every other one mirrored so each join meets itself, its middle on the rail; on screen only */
-function drawBody(ctx: CanvasRenderingContext2D, s: PredatorState, view: { x0: number; x1: number }): void {
+function drawBody(ctx: CanvasRenderingContext2D, s: PredatorState, view: { x0: number; x1: number }, rim = false): void {
   const r = s.rail!;
-  const tile = pic('body'), mirror = pic('body:flip');
+  const tile = pic(rim ? 'rim:body' : 'body'), mirror = pic(rim ? 'rim:body:flip' : 'body:flip');
   if (!tile || !mirror) return;
   const { w, h } = THORN_BODY;
   let d0 = 0;
@@ -248,11 +269,12 @@ export function drawRailHunter(ctx: CanvasRenderingContext2D, def: PredatorDef, 
 /** the edge band's width by mood, as a share of the screen (drawRailPulse: it beats a little wider), and its colours (baked once) */
 export const PULSE_BAND = { asleep: 0.14, wary: 0.22, hunting: 0.28 } as const;
 let bands: Record<'calm' | 'hunt', Pic> | null = null;
-/** the band: warm at the screen's edge, dark-warm inward, gone at its inner side; soft at its top and bottom. Baked once each */
+/** the band: bright cold at the screen's edge, deep blue-violet inward, gone at its inner side; soft at its top and bottom. Baked once each */
 function bandPics(): Record<'calm' | 'hunt', Pic> | null {
   if (bands) return bands;
   const out = {} as Record<'calm' | 'hunt', Pic>;
-  for (const [k, edge, mid] of [['calm', '255, 196, 112', '168, 82, 34'], ['hunt', '255, 132, 74', '176, 52, 22']] as const) {
+  // (COLD, the dark's own colour: blue-violet, beating; warm is the lanterns' alone, so danger and safety never share a colour on one screen)
+  for (const [k, edge, mid] of [['calm', '150, 156, 255', '52, 40, 140'], ['hunt', '176, 120, 255', '78, 28, 150']] as const) {
     const c = canvas(128, 256);
     if (!c) return null;
     const g = c.getContext('2d')!;
@@ -278,7 +300,7 @@ function bandPics(): Record<'calm' | 'hunt', Pic> | null {
 
 /**
  * THE EDGE PULSE (screen space): while the head is off screen and within its pulse reach of the screen's edge (Easy further), a soft
- * dark-warm glow band beats in from that edge, the whole height of the screen: wider and quicker by mood (asleep slow and narrow, wary
+ * cold blue-violet glow band beats in from that edge (the lanterns' glow is warm: never the hunter's), the whole height of the screen: wider and quicker by mood (asleep slow and narrow, wary
  * wider and quicker, hunting widest, fastest and redder), stronger the nearer it is. Upright and sideways alike.
  */
 export function drawRailPulse(ctx: CanvasRenderingContext2D, def: PredatorDef, s: PredatorState, t: number, easy: boolean, cam: { x: number; y: number; w: number; h: number }): void {
@@ -336,13 +358,31 @@ export function railLights(def: PredatorDef, s: PredatorState, t: number, cx0: n
   for (const u of [0.35, 0.7, 1]) out.push({ x: h.x - cx0, y: top + deep * u - 12 - cy0, r: c.near + (c.wide - c.near) * (deep / c.deep) * u * 0.9, a });
 }
 
-/** over the veil: its open eyes always show (as World 3's watcher's do), the painted eyes alone, baked once; screen px */
-export function drawRailEyes(ctx: CanvasRenderingContext2D, def: PredatorDef, s: PredatorState, tellLen: number, cx0: number, cy0: number): void {
+/**
+ * Over the veil (screen px): a faint COLD RIM round its head and its body, so it is seen drifting over asleep in the dark (the lead's
+ * note, 4:25 PM: asleep it vanished, dark on dark), and its open eyes, which always show (as World 3's watcher's do). All baked once
+ */
+export function drawRailEyes(ctx: CanvasRenderingContext2D, def: PredatorDef, s: PredatorState, tellLen: number, cx0: number, cy0: number, w = Infinity): void {
   const r = s.rail;
-  if (!r || r.mood === 'asleep') return;
+  if (!r) return;
+  const h = headAt(def, s, tellLen);
+  const a0 = ctx.globalAlpha;
+  ctx.save();
+  ctx.translate(-cx0, -cy0);
+  ctx.globalAlpha = a0 * 0.4;
+  drawBody(ctx, s, { x0: cx0, x1: cx0 + w }, true);
+  const rim = pic('rim:head');
+  if (rim) {
+    ctx.globalAlpha = a0 * (r.mood === 'asleep' ? 0.6 : 0.45);
+    ctx.translate(h.x, h.top);
+    if (s.facing < 0) ctx.scale(-1, 1);
+    ctx.drawImage(rim, -THORN_HEAD.w / 2, 0, THORN_HEAD.w, THORN_HEAD.h);
+  }
+  ctx.restore();
+  ctx.globalAlpha = a0;
+  if (r.mood === 'asleep') return;
   const eyes = pic(`eyes:${r.mood}`);
   if (!eyes) return;
-  const h = headAt(def, s, tellLen);
   ctx.save();
   ctx.translate(h.x - cx0, h.top - cy0);
   if (s.facing < 0) ctx.scale(-1, 1);
