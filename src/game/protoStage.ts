@@ -8,6 +8,7 @@
  * many vines each chain has, how far apart and how high they hang, the length of every stretch, the snakes, and the order inside a beat.
  * Every rolled piece is checked against the shared physics (protoCheck.ts) and rolled again if it fails (each stage's own tests).
  */
+import { newStagesOn } from './extraStages.ts';
 import { teachWater } from './waterTeach.ts';
 import { petalPass } from './petalPass.ts';
 import { fixPickups } from './flowerReach.ts';
@@ -70,8 +71,9 @@ HAND_STAGES['8-4'] = '8-4';
 export function protoStageEnabled(): boolean {
   // the stages rebuilt from the stage plan are the game's stages since 2026-10-24 (Matt tested them; no switch since 2026-10-26).
   // Outside a browser (the generator's own tests) the generated stages are what is being checked, so they are built there; the
-  // hand-built stages have their own tests (stage1x.test.ts and the rest), which call buildProtoStage directly.
-  return typeof location !== 'undefined';
+  // hand-built stages have their own tests (stage1x.test.ts and the rest), which call buildProtoStage directly. A check of the played
+  // stages asks for them outside a browser too (extraStages.ts asPlayed): the one switch for both, newStagesOn
+  return newStagesOn();
 }
 /** ground height, the water line, and the height of a bank of earth */
 export const G = 580;

@@ -14,9 +14,20 @@ import { readStageResult } from './stageBest.ts';
 
 export const DOT_STAGE_ID = '4-D';
 
-/** in a browser, as protoStageEnabled (protoStage.ts): the generator's own tests see the hundred stages they always did */
+/** in a browser, as protoStageEnabled (protoStage.ts): the generator's own tests see the hundred stages they always did; and inside
+ *  asPlayed, outside a browser */
 export function newStagesOn(): boolean {
-  return typeof location !== 'undefined';
+  return typeof location !== 'undefined' || playedDepth > 0;
+}
+let playedDepth = 0;
+/**
+ * Runs `fn` with the stages AS THE GAME PLAYS THEM outside a browser: the hand-built stages (protoStage.ts protoStageEnabled) and the
+ * extra stages in the list, exactly as a browser has them, through the game's own build (stageGenerator.ts generateStage). For a check
+ * that judges what players play (stageQuality.test.ts, the growth check: ENG-GROW 12-09); off again when `fn` returns or throws.
+ */
+export function asPlayed<T>(fn: () => T): T {
+  playedDepth++;
+  try { return fn(); } finally { playedDepth--; }
 }
 
 /** Dot's netting flight, as a stage in World 4's list */
