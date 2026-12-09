@@ -1,11 +1,13 @@
 # ENG-34P: 3-4's painted pieces go in (REPORT)
 
-**EXACT NEXT STEP (for the lead / the merge box):** merge t-eng-34p (code head 0c6b69ff7; later commits are this report, its logs and
-stills). When the lead's sharper grotto-shaft.webp lands, drop it in over `src/assets/w3-34/grotto-shaft.webp` at the same 928x1664
+**EXACT NEXT STEP (for the lead / the merge box):** merge t-eng-34p at its FINAL head (named in my last message; code head 789d9380a).
+It already holds t-eng-34l (merged at 1d4e93382, clean) and the lead's one-definition line (1:12 PM ruling, below). The merge box runs
+the full unit suite on the merged head: mine never finished cleanly (see Learned). When the lead's sharper grotto-shaft.webp lands, drop it in over `src/assets/w3-34/grotto-shaft.webp` at the same 928x1664
 canvas and framing (nothing else changes; GROTTO_PLACE in backdrop.ts assumes its pool row at 0.86 of its height and its open middle
 0.30-0.72). A level that lays drips must give them a roof (the stalactite's top is cut flat).
 
-Branch t-eng-34p from t-eng-34 857e84cf6. Started 11:03 AM ET; code head 0c6b69ff7. Hours and cost at the bottom.
+Branch t-eng-34p from t-eng-34 857e84cf6, t-eng-34l merged in at 1:13 PM. Started 11:03 AM ET; code head 789d9380a (the gates below ran on
+0c6b69ff7 unless marked; 0c6b69ff7 -> 789d9380a is the 34L merge, the one line and its test). Hours and cost at the bottom.
 
 ## What changed (file:line at 0c6b69ff7)
 - `src/assets/w3-34/` (7 webp, 0.83 MB): the lead's cut (reference/art/hf34/cut on ccr-30301e37-pzupmq), unchanged.
@@ -28,7 +30,11 @@ Branch t-eng-34p from t-eng-34 857e84cf6. Started 11:03 AM ET; code head 0c6b69f
   stage's water line, w2-pad-ripple via `riverArt.ts drawPadRipple`). The lead's ruling (11:30): the dim is the warning.
 - `src/game/ledgeGlow.ts:21` + `src/game/pieces/ledgePiece.ts`: the listening ledge's floor glow on layer 'glow', one oval baked at
   start, 'lighter'; alpha from the stage bar's beat INDEX (host.bar.beatOf, the ONE CLOCK), ONE brighter; steady when he stands on it
-  and its score has shown (`phrase.ts markScore/scoreShown`, set by `threadPiece.ts:354`). A ledge no hum thread names keeps breathing.
+  and its score has shown (`phrase.ts markScore/scoreShown`). ONE definition with Dot's wings (the lead's ruling 1:12 PM, the merge
+  box's finding: mine read every wakeAt done, a frame or two after 34L's count-in): `threadPiece.ts:438` marks it `on && host.t >=
+  q.shownAt - 1e-9`, 34L's own moment. `ledgeSteady.test.ts`: steady from the first count-in frame and never before, Normal and Easy,
+  plain and all-gold: RED before the line (`normal: frame 170 (t 5.700): the glow is not steady while the wings are counting in`), GREEN
+  after (count-in from frame 170 Normal, 197 Easy, steady the same frame, 121 frames after). A ledge no hum thread names keeps breathing.
 - `src/game/backdrop.ts` + `direct/lay.ts:127,245` (`backdrops` row, `backdropFaults`: in the world, top not over the world's top, a
   floor under its middle, none overlapping) + `pieces/backdropPiece.ts` (layer 'under', IN THE WORLD, not parallax: the pool stays
   under his landing; the lead accepted). Toy `?fixture=grotto` / 3-92 (`threadFixtureStage.ts grottoToyLayout`).
@@ -46,7 +52,11 @@ Branch t-eng-34p from t-eng-34 857e84cf6. Started 11:03 AM ET; code head 0c6b69f
 | 4 drawcheck ALONE / clipcheck | drawcheck `played 48 of 48 asked` `PASS (1149 s)`; 3-3 port 105.6 drawImage, 5.77 screens, 0 shrunk, 0 gradients/filters; 3-3 land 243.4 drawImage, 5.34 screens, 9 shrunk (paintedScenery.ts, not mine). clipcheck `PASS (83 known) (1032 s)` | logs/drawcheck-0c6b69ff7.txt, logs/clipcheck-0c6b69ff7.txt |
 | 5 look at it | stills/after (real page, 2x, upright 400x880 / 390x844 and sideways): hum/ (asleep, ring, bead+lit, gold, score, knot climb), bar/ (ledge on ONE and late beat, drip idle/swell/fall/splash, caps lit/dimming/dark/sunk), grotto-thread/ (ledge, falling high/low, landed; climb mid-swing; fuse front), replay/ (pale); stills/before (base) for hum and bar | stills/ |
 
-FULL UNIT RUN: still running at this push (1575 ok, 0 not ok so far); its counts line is added when it ends (a void earlier run, see Learned, also had 0 not ok over 1575).
+ON THE FINAL CODE HEAD 789d9380a: every test file that imports what I changed or threadPiece.ts, whole (humArt, ledgeSteady, dotLight,
+hum, humJoin, humMusic, humReplay, thread, phrase, phraseCheck, podfall, barRows, stageSheets, artUse, art/*, pieceHook, plainBots,
+barBots): `# tests 145 # pass 145 # fail 0`; `KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN`. tsc clean.
+(logs/tests-affected-789d9380a.txt). FULL UNIT SUITE: NOT finished by me (UNRUN as a whole): two attempts were voided by my own error
+(below); both had 0 not ok over 1575 ok when stopped (logs/tests-unit-VOID-mixed-heads.txt). The merge box runs it on the merged head.
 
 ## Look at it: what is rough, plainly
 - ASLEEP threads at 0.5 bright read faint but present; past the first they sink into the dark veil. (At the brief's 0.25 they vanished.)
@@ -63,7 +73,8 @@ FULL UNIT RUN: still running at this push (1575 ok, 0 not ok so far); its counts
 - Bake every state of a painted piece at 2x its drawn size when it comes in: the frame then copies, never shrinks or tints (drawcheck's
   shrink and filter rules hold by construction).
 - A bent painted strip is one drawImage a short slice under a shear (ctx.transform(1,0,k,1,-k*y,0)): smooth, cheap, testable.
-- Never re-checkout a worktree a test run is still using (I did once; that run is void and was re-run).
+- Never re-checkout a worktree a test run is still using. I did it TWICE (11:37 and 1:13 PM): both full unit runs were void. Give each
+  long run its own worktree, named for the hash it runs, and never move it.
 
 ## Hours and cost
-11:03 AM to about 1:15 PM ET (2 h 12 min) at this push. $20.12 (get_session, 1:08 PM ET); context 453k of 1M.
+11:03 AM to 1:17 PM ET (2 h 14 min). $22.89 (get_session, 1:17 PM ET); context 475k of 1M.
