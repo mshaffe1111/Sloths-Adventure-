@@ -5284,7 +5284,10 @@ export class FirstTimerRun {
           const gap = this.gaitGap?.run === r ? this.gaitGap : (this.gaitGap = { run: r, x: 0, d: way, walks: false, moving: false, still: false });
           const left = ph === 'walk' ? Math.max(0, r.set.stepS - r.s.t) + r.set.grace : ph === 'stop' ? r.s.listenFrom - r.s.t : 0;
           if (gap.walks) {
-            if (left > 0.1 && this.gaitOff(gap.x, gap.d).go) return side(gap.d);
+            // (on only while he can still be AT REST there before it listens, as when he chose it: a plan made before a back-step off a
+            //  shadowed print ran on into the listen window from further back, heard (EXPERT toy seed 8, ENG-33V))
+            const on = this.gaitOff(gap.x, gap.d);
+            if (on.go && on.s + 0.1 <= left) return side(gap.d);
             gap.walks = false;
             return {};
           }
