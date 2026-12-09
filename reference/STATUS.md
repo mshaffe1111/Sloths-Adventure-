@@ -25,7 +25,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (11:06 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (12:30 AM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-HL1, session_01FhBbYLMzoGDhoYypuqCAfq, started 11:07 PM, effort high, base main bdd0b7720, t-eng-help; brief briefs-1208/eng-hl1.txt. Dot steps in after 3 put-backs
   at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
   with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
@@ -42,17 +42,15 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   Easy: 9 s late). Cause dotGuide.ts:139: a help line waits 15 s, an unread card stays ~30 s; 1-1's ladder lines have the same hole.
   RULED 12:07 AM: fix it once for both (rung and 1-1's ladder): a help line waits while he is still at its piece, up to 45 s; dropped
   unseen once he stands past it; once-a-run is marked only when it is on her card. 1-1's other ladder tests unchanged.
-- ENG-34Y, session_01FhBbYNGXwsKcAFvZ4nhJSt, started 11:16 PM, effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
-  34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
-  no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
-  CHECKPOINT 1 11:28 PM ACCEPTED 11:28 PM (b363a8e65; REPORTED): three merges, no conflicts (engine.ts = exact union of 34C's and 34D's
-  lines); tsc clean. THE JOIN was missing: replay notes went to hear(), so on Easy only 5 of 10 sounded and the band answered with its
-  own 5. One line routes replay notes to ring(); humJoin.test 3/3, red without it 1/3. Bar-late set-off: creep still TTTTTT, replay
-  and tally right. On Easy a layer he earned can land on its own ONE during the replay (the band's clock; ruled right).
-  LOOKED 11:58 PM (branch 8b94365a5, logs/joinshoot.txt, the creep still): stills + ring trace both ways: 10 judged notes = 10 replay
-  rings, 0 replay notes heard; creep 4-9 soft, climb true, card "0/6, 4/4". Lock 102/102; clipcheck PASS (83 known). Left: whole
-  tests, drawcheck alone, timecheck, report. Found (not its job): the door's "Touch the door!" stays over Pokey through the replay
-  (up to 6 s) though he is in the door; goes to the next 3-4 lane (Dot in the light). $7.75 so far.
+- ENG-34L, session_01FhBbYMyqrYM9fSyW7ch5BS, started 12:30 AM, effort high, t-eng-34l from t-eng-34 857e84cf6; brief briefs-1209/eng-34l.txt.
+  Dot in the light (3-4 piece F): she waits on lit things only (a ledge's ring, threads he played), her wings flash the count-in on the
+  one clock, she flies the lit cave with the exit replay; plus the door's "Touch the door!" goes once he touched it (34Y's finding).
+  CHECKPOINT 1 45 min, push 2 h 15 min.
+- ENDED: ENG-34Y ACCEPTED 12:30 AM, archived ($11.05, 68 min). t-eng-34 857e84cf6 (code b363a8e65) = 0.10.7 + 34A-E on one line. CHECKED by
+  the lead in its logs: 304 files, 2545 tests, 2536 pass, 5 fail = validate.test's (red alone on fc3980127, on c6a25015a and on the
+  head; ciTests.known), 4 todo; KEEP THE BEAT 160/160; lock 102/102 unchanged; drawcheck alone 48/48 PASS; timecheck, tsc, gen PASS;
+  clipcheck PASS (83 known); the ring trace 10 judged = 10 replay rings, 0 heard. Placed: door label -> ENG-34L; faint threads -> the
+  painted thread (made tonight); the Easy layer on its ONE during the replay stays (34C's clock).
 - ENDED: ENG-34D ACCEPTED 11:13 PM, archived 11:16 PM ($12.68, 1.6 h). t-eng-34d c6a25015a (code 470b78e28). CHECKED by the lead in its
   logs: new tests 11/11 (RED on base 5/11); lock 102/102; drawcheck alone 48/48; clipcheck PASS (83 known); 283 files: 5 reds =
   validate.test's, red alone on base and on ciTests.known (REPORTED). Stills checked at 9:59 PM. Its last commit took a model name
