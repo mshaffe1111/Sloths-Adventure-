@@ -43,3 +43,21 @@ Started 3:14 PM ET (clock read in this session), base c5d66fd1a (t-eng-34), bran
 - The tangle is a KIND's: `catch: 'tangle'` on its PredatorDef (ENG-35H's hunter), or `tangle: true` on an animals row (a toy's
   ocelot). Its catch: 0.8 s of thorns, a warm fade, back at the last lantern; Normal a heart, Easy none; one put-back for the help
   ladder; every tangle kind reset to its post (CastPlay.tangled).
+
+## The art (the lead's HF cut, reference/art/hf35 on ccr-30301e37-pzupmq 0807d12fe)
+`src/assets/w3-35/`: lantern-stone (71 tall, 0.80 Pokey, code halo behind), moss-curtain (a strand 125 tall, 1.40 Pokey; four overlapping
+strands hung across the 150 cover, every other mirrored, each its own sway), leaf-strip (27 tall tile, 0.30), hush-border (53 tall band,
+0.59), tangle-ring (109 across, 1.22, closes in from 1.3x turning as it curls). Catalog rows `w3-35#*` in CATALOG-MASTER.csv, inventory
+re-emitted (`python3 tools/art/catalog_master.py --emit`: w3.json only). Each baked ONCE at load to 2x its drawn size (hushArt.ts
+warmHushArt), drawn with plain drawImage.
+
+## The bar (each line's counts copied from its log)
+| # | item | result | log |
+|---|---|---|---|
+| 1 | tests: lantern checkpoint+post, tangle (N heart / E none, last lantern, one put-back, hunter reset), border hush+hum only past x, leaf steps / creep / still / moss, curtain cover, each row's check | `# pass 9 # fail 0` (RED on base: hush.ts absent). Planted: last-heart tangle counted twice -> `one put-back (2)`, `# fail 1` | logs/hush-test-4.txt, logs/plant-double-putback.txt |
+| 2 | every test file that imports what changed + stillness, heroNoise, help*, lay, inventory, respawn/checkpoint (165 files) | `# tests 1341 # pass 1341 # fail 0` EXIT 0 | logs/related-tests.txt |
+| 2 | tsc | clean (no output) | (run before each commit) |
+| 2 | generalitycheck | `91 engine files ... 26 literals, 26 known` PASS | logs/generality.txt |
+| 2 | knowncheck | PASS | logs/knowncheck.txt |
+| 2 | artcheck (art in) | PASS; art tests `# pass 26` and `# pass 18` | logs/artcheck.txt, logs/art-tests.txt, logs/art-tests-2.txt |
+| 3 | the lock vs c5d66fd1a, 16 layouts x 2 settings | `lock: 102/102 stages unchanged` EXIT 0 (base record: `wrote 3264 builds of 102 stages`) | logs/lock.txt |
