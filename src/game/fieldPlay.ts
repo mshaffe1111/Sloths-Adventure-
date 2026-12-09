@@ -17,6 +17,7 @@ import { POD, podAt, podHits, type PodColumn, type PodCost } from './podfall.ts'
 import type { ClockRead } from './clock.ts';
 import { GATE, HANDS_UP, clusterLand, fallCluster, gateLeft, gateOver, gateSag, gateShut, shutBoughOver, type ClusterGate, type Hands, type VineCluster } from './vineField.ts';
 import { drawGate, drawGateLock, drawPod, type LockState, type TieState } from './vineFieldArt.ts';
+import { humArtReady } from './humArt.ts';
 
 /** what the field asks of its host (the engine) */
 export interface FieldHost {
@@ -59,6 +60,8 @@ export class FieldPlay {
     private readonly clusters: VineCluster[],
   ) {
     this.gateIds = new Set(gates.map((g) => g.platform));
+    // (a drip, a pod with no vine, is World 3's painted drop: its pictures start loading with the stage, humArt.ts)
+    if (pods.some((p) => p.vine === undefined)) humArtReady(['drip']);
     for (const c of clusters) this.laid.set(c.id, c.y);
     // a shut gate is no footing until its clusters are freed
     for (const g of gates) {

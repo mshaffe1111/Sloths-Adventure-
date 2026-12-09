@@ -1,0 +1,42 @@
+/**
+ * pieces/backdropPiece — a direct level's painted BACKDROPS (direct/lay.ts `backdrops` rows; GeneratedStage.backdrops): a tall painted
+ * scene stood in the world behind everything he touches. Today one kind: the GROTTO (humArtData.ts: grotto-shaft, 1.8 x, 1670 x 3000
+ * world px), the fall home's shaft, its walls at both sides, the open dark middle he falls down and a pool at its foot on the floor line.
+ *
+ * In the WORLD, not the far layer: it stands where the level puts it and moves with the ground, so as he falls the walls pass him at his
+ * own speed and the pool is under him when he lands (a far layer's parallax would slide the pool off his landing). Drawn on 'under':
+ * behind the ground's earth and every platform, so every floor, thread and creature is in front of it. One picture a frame, drawn bigger
+ * than painted (never shrunk), no shape, no tint. Nothing here names a stage.
+ */
+import type { GeneratedStage } from '../stageGenerator.ts';
+import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import { grottoPic, humArtReady } from '../humArt.ts';
+import { backdropBox, type Backdrop } from '../backdrop.ts';
+
+class BackdropPiece implements StagePiece {
+  readonly kind = 'backdrop';
+  readonly layers: readonly PieceLayer[] = ['under'];
+  constructor(private readonly rows: readonly Backdrop[]) {}
+
+  step() {}
+
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
+    const v = host.view, x0 = v.x, x1 = v.x + v.w / v.zoom, y0 = v.y, y1 = v.y + v.h / v.zoom;
+    for (const b of this.rows) {
+      const box = backdropBox(b);
+      if (box.x + box.w < x0 || box.x > x1 || box.y + box.h < y0 || box.y > y1) continue;
+      const pic = grottoPic();
+      if (!pic) continue;
+      ctx.drawImage(pic, box.x, box.y, box.w, box.h);
+    }
+  }
+}
+
+export const BACKDROP_PIECE: PieceKind = {
+  id: 'backdrop',
+  start(stage: GeneratedStage) {
+    if (!stage.backdrops?.length) return null;
+    humArtReady(['grotto']);
+    return new BackdropPiece(stage.backdrops);
+  },
+};

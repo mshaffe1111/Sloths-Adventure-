@@ -84,6 +84,7 @@ import { VINE_SNAKE_URLS, vineSnakeArtReady } from './vineSnakeArt.ts';
 import { LIVE_POST_URL, livePostReady } from './livePostArt.ts';
 import { W1_CREEK_URL, W1_MUD_SPLASH_URL, w1CreekReady } from './w1Creek.ts';
 import type { LevelConfig } from './types.ts';
+import { humArtReady, humUrls, type HumPart } from './humArt.ts';
 
 type Cfg = Pick<LevelConfig, 'id' | 'worldIndex' | 'objectiveType' | 'secret'>;
 
@@ -136,6 +137,10 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'faces810') {
       w810FaceReady();
       urls.push(FACE810_URL);
+    } else if (k.startsWith('hum-')) {
+      const part = k.slice(4) as HumPart;
+      humArtReady([part]);
+      urls.push(...humUrls([part]));
     } else if (k === 'giant') {
       giantArtReady();
       urls.push(...GIANT_URLS);

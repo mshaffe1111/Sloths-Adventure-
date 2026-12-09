@@ -502,6 +502,12 @@ function blitPond(ctx: CanvasRenderingContext2D, n: PondPiece, cx: number, surfa
   return true;
 }
 
+/** World 2's pad ripple (w2-pad-ripple) `w` wide on the water at `surfaceY`, centred on cx: where a pad (or a lit cap) went under. False
+ *  until loaded */
+export function drawPadRipple(ctx: CanvasRenderingContext2D, cx: number, surfaceY: number, w: number, flip = false): boolean {
+  return blitPond(ctx, 'ripple', cx, surfaceY + 2, w, flip);
+}
+
 /**
  * A sinking pad (pieces/padPiece.ts) where its clock has it, in ART-W2's states (its REPORT's slot map): UP, the pad (a small one's own
  * painting, a big one Matt's Victoria pad M-03-a); SHIVER, the same pad jiggled by its tell, half-sunk (its -sunk painting) through the

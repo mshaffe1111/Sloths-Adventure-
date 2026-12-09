@@ -188,6 +188,26 @@ export function humToyLayout(setting: Setting): DirectLayout {
   };
 }
 
+/**
+ * THE GROTTO BACKDROP'S TOY ROW (3-4's fall home, ENG-34P): `?fixture=grotto` or `window.__play('3-92')`, DEV only. A ledge high in a
+ * tall world, the grotto backdrop (backdrop.ts, direct/lay.ts `backdrops`) standing behind the drop off its end, three lit threads hanging
+ * down the shaft (a cascade to fall past), and a floor at the foot where the grotto's pool stands. Walk off the ledge and fall in front of it.
+ */
+export const GROTTO_FIXTURE_ID = '3-92';
+export const GROTTO_TOY = { ledge: { x1: 1000, y: 700 }, floor: 3200, backdrop: 1300, threads: [1150, 1300, 1450], exit: 2400 } as const;
+export function grottoToyLayout(_setting: Setting): DirectLayout {
+  const T = GROTTO_TOY;
+  return {
+    width: 2600, height: 3400, spawn: { x: 200, floor: T.ledge.y }, exit: { x: T.exit, floor: T.floor },
+    beats: [{
+      name: 'A the fall home', x0: 0, x1: 2600,
+      floors: [{ x0: 0, x1: T.ledge.x1, y: T.ledge.y, thin: 120, style: 'moss_stone' }, { x0: 0, x1: 2600, y: T.floor, style: 'moss_stone' }],
+      backdrops: [{ kind: 'grotto', x: T.backdrop, floor: T.floor }],
+      threads: T.threads.map((x, i) => ({ x, top: 900 + i * 520, bottom: 1500 + i * 520, look: 'lit' as const })),
+    }],
+  };
+}
+
 function devBuild(): boolean {
   try {
     return !!import.meta.env.DEV;
@@ -206,10 +226,11 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout }>
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
+  grotto: { id: GROTTO_FIXTURE_ID, layout: grottoToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`), or null (always null in a shipped build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
 export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);
