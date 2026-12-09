@@ -1,0 +1,43 @@
+ENG-33V: NO GIANT STRETCH CAN BE SKIPPED (a quick player outruns 3-3's rhythm stretch, live in 0.10.7). Opus 5.5 high, role engine.
+Base: main bdd0b772009e0b44baf76cb3c403ce778bae4fbb (0.10.7, live). Branch t-eng-33v from that hash (checked free 8:10 PM 12-08),
+commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you
+write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step. Clock: start now. CHECKPOINT 1 (the cause in 5 lines
+with file:line, your fix in 5 lines, RED tests on the base) 45 minutes from your start; push the finished work 2 h from your start;
+hard stop 3 h. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this folder
+(reference/handoffs/briefs-1208/eng-33v/: this brief, bare33.mjs, play33b.mjs). Then src/game/gait.ts, src/game/pieces/gaitPiece.ts,
+src/game/direct/level33.ts (STRETCH, lines ~46-70), reference/STAGE-RULES.md "Length".
+
+WHAT THE LEAD SAW (CHECKED, 7:50 PM 12-08, the test page built from bdd0b7720 by tools/testlink/build.py; bare33.mjs = a TRUE new
+player: holds right, stands only while the sign shows, jumps when blocked; `NAIVE_S=300 node bare33.mjs normal upright <out> <dist>`):
+- Normal upright, to the exit in 88.4 s, 0 deaths. Its own trace: 31.5 s x 5950 "[run -] stop,wait,wait,wait" (body 1 still on
+  its follow stretch's walk home), then 55.2 s x 12490 "[run 4] asleep,gone,gone,walk". Runs 2 and 3 never walked while he was
+  in their stretch: the rhythm stretch (x 6050-8610, Normal's half-step) and the under stretch were never played.
+- The lead's reading (YOURS TO PROVE OR REFUTE): gait.ts advance(), phase 'wait' (~line 558): a run with a `prev` sets off only
+  once prev is 'rest', 'asleep' or 'settle' (~563). Body 1 is still walking home (to SLEEP_X 6896) when a quick player passes 6050,
+  so run 2 waits; when it finally rises he is past its stretch (a > stretchLen), so it goes straight 'home' and then 'gone' (~539,
+  ~580). Nothing holds him and nothing tells him. The same can happen at any handover between two linked runs.
+- STAGE-RULES: every stage takes at least 2 minutes for a quick player, on every roll. 88 s breaks it, yet the length check passed.
+
+THE BAR:
+1. NO STRETCH SKIPPED, in every stage that lays linked giant runs: a player who reaches a run's stretch, however fast he came, meets
+   that run walking (or getting up in plain view) before he can leave its stretch; its stops and stamps apply to him there. How
+   (the walk home cut short, the body getting up where it is, or the way held until it is up) is yours: say which and why, as a
+   player would read it, by Dot's rule ("When it walks, we walk. When it stops, we freeze."). No new Dot or Pokey line.
+2. THE TESTS (RED on the base, GREEN after): (a) in tools/inspect/gaitBare.test.ts (or gaitBots), the bare player on 3-3, Normal and
+   Easy, upright and sideways: every run reaches 'walk' while he is inside its stretch, and the half-step is played on Normal.
+   (b) 3-3's time for the bare player is at least 120 s on all four shapes. (c) Say why the length check passed at 88 s (file:line)
+   and make it catch this, or tell the lead at CHECKPOINT 1 if that is not an engine fix. (d) ENG-33U's never-stuck guard
+   (tools/inspect/gaitCareful.ts StillWatch) still holds; gaitKeep, every gait*.test.ts, giantBoss.test.ts, directLevel33.test.ts,
+   gaitBare, gaitLearn, gaitBots: whole files. A test that held the old truth is rewritten to the new one, never loosened.
+3. ON THE PAGE: build the test page and run bare33.mjs (NAIVE_S=300) and play33b.mjs (under `timeout 420`) in all four shapes:
+   each reaches the exit, 0 page errors, 0 deaths; bare33's trace shows "[run 2]" and "[run 3]" walking. Stills (upright and
+   sideways) of the quick player meeting run 2.
+4. NOTHING ELSE MOVES: the lock (`npx tsx tools/engine/lockall.ts`) against the base: only stages that lay a giant may move, each
+   named. tsc; generalitycheck.
+
+Engine only: gait.ts, pieces/gaitPiece.ts, gaitDraw.ts if the reading needs it, the length check if (2c) says so, the tests. No stage
+data, no new line, no art. Not in this job: Dot's wall card, the upright framing, the deploy's test time limit.
+REPORT: reference/qa-reports/ENG-33V/REPORT.md on t-eng-33v, one page, the exact next step at the top: the cause (file:line), the fix,
+every test file's counts line, the eight page runs, the stills, hours and cost. Every claim CHECKED (how) or NOT RUN.
