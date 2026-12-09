@@ -17,12 +17,12 @@
 import '../../src/game/headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
+import { rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
 import type { RealPlay } from '../../src/game/realPlay.ts';
 import { GAIT_TOY, NOSE, NOSE_LEVEL } from '../../src/game/direct/gaitHarness.ts';
 import { withGaitToy } from '../../src/game/direct/gaitPlayHarness.ts';
 import { CLOSE, STRETCH } from '../../src/game/direct/level33.ts';
-import { GAIT_PLANT, along, stretchLen, walkingIn } from '../../src/game/gait.ts';
+import { GAIT_PLANT, along, stretchLen, towardHim, walkingIn } from '../../src/game/gait.ts';
 import { spanLine, stillGuard } from './gaitCareful.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, type FirstTimer } from './firsttimer.ts';
 
@@ -177,4 +177,42 @@ test('3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal an
     if (waited.length) bad.push(`${name}: stuck: ${waited.join('; ')}`);
   }
   assert.deepEqual(bad, [], `${bad.length} failures`);
+});
+
+test('3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a thumb pressed on into it through a stop is heard as a walk is (missed, then stamped back), Normal and Easy, upright and sideways: being held is never a way through its stops', () => {
+  const bad: string[] = [];
+  for (const setting of ['normal', 'easy'] as const) for (const portrait of [true, false]) {
+    let piece: GaitPiece | undefined, heldInStop = 0;
+    // (he never stands for the sign: his reaction is longer than the level)
+    firstTimer('3-3', 1, { ...FT_ADULT, setting, gaitBare: true, stopReact: 9999, thumb: [0, 0] }, { cap: 60, portrait, onFrame(s: RealPlay) {
+      piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      const r = piece!.runs[0];
+      if (r.s.phase === 'stop' && Math.abs(s.p.x - (rearmost(r) - r.def.dir * (0.06 * r.tall + 12))) < 20) heldInStop++;
+    } });
+    const r = piece!.runs[0], name = `${setting} ${portrait ? 'upright' : 'sideways'}`;
+    console.log(`${name}: frames held at its hind leg inside a stop ${heldInStop}; run 1 misses ${r.s.misses}, stamps ${r.s.stamps}, put back ${piece!.knocks.length}`);
+    if (heldInStop === 0) bad.push(`${name}: never held at its hind leg in a stop (the flight did not fly it)`);
+    if (r.s.stamps === 0 || piece!.knocks.length === 0) bad.push(`${name}: pressed on into its leg through its stops and was never stamped back (misses ${r.s.misses})`);
+  }
+  assert.deepEqual(bad, [], `${bad.length} failures`);
+});
+
+test('3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch\'s entry 3 times, Easy upright seed 1)', () => {
+  const bad: string[] = [];
+  let n = 0, all = 0;
+  for (const tier of TIERS) for (const who of BOTH(tier)) for (const portrait of [true, false]) for (let seed = 1; seed <= 4; seed++) {
+    let piece: GaitPiece | undefined, was: number[] = [], obedient = 0;
+    firstTimer('3-3', seed, { ...who, gaitBare: true }, { cap: 900, portrait, onFrame(s: RealPlay) {
+      piece ??= (s.e.pieces as GaitPiece[]).find((q) => q.kind === 'gait');
+      piece!.runs.forEach((q, i) => {
+        if (q.trod > (was[i] ?? 0) && towardHim(q.def, q.s) && q.s.obeyed !== false) obedient++;
+        was[i] = q.trod;
+      });
+    } });
+    n++;
+    all += piece!.runs.reduce((a, q) => a + q.trod, 0);
+    if (obedient) bad.push(`${who.name} ${who.setting} ${portrait ? 'upright' : 'sideways'} seed ${seed}: ${obedient} feet on him walking toward him after a stop he stood through`);
+  }
+  console.log(`3-3, bare, seeds 1-4: ${n} runs; feet on him in all ${all}; on one who obeyed, from a giant walking toward him: ${bad.length ? bad.join('; ') : 0}`);
+  assert.deepEqual(bad, [], `${bad.length} of ${n}`);
 });

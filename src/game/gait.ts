@@ -278,6 +278,11 @@ export interface GaitState {
   /** this step's foot, lifted to come down on its own print, found him under it (GaitLink.under: he was set down there, by a put-back
    *  or a respawn): it takes a WHOLE step instead, a stride on as any step of its walk, its shadow showing its full lead there first */
   whole?: boolean;
+  /** HE OBEYED (ENG-33V; the lead's ruling, 8:36 PM 12-08, ENG-33R's for the closing carried to every giant that walks toward him): no miss
+   *  was heard in its last stop (`stopMiss`: its misses as that stop began). Unset: it has not stopped yet on his stretch. A walk on that
+   *  follows a stop he moved in treads as it always did */
+  obeyed?: boolean;
+  stopMiss?: number;
   /** counted for the tests and the recorder */
   misses: number;
   sparedN: number;
@@ -341,6 +346,10 @@ export interface GaitLink {
    *  time is out, at any height (`nearing`) */
   under?: boolean;
   nearing?: boolean;
+  /** ONE WHO OBEYS IS NEVER TROD (the piece says it each step, every giant; gait.ts reads it only for one that walks TOWARD him): he is,
+   *  or could be at his top speed, within its reach of the print the foot due comes down on a whole stride on, before a step's time is
+   *  out (as `nearing`, of that print) */
+  lands?: boolean;
 }
 
 /** a step's float sum may fall a hair short of a boundary: every boundary is read with this much give */
@@ -465,6 +474,9 @@ export function usedPrints(def: Pick<GaitDef, 'x' | 'dir' | 'stride' | 'far'>, b
   for (let k = k0; k <= k1; k++) if (Math.abs(k % 2) === 1) out.push(def.x + def.dir * k * def.stride);
   return out;
 }
+
+/** on its script's walk, walking TOWARD him (its way against the way he travels its stretch): never a closing, never walking in */
+export const towardHim = (def: GaitDef, s: GaitState): boolean => !def.closing && def.dir !== travelOf(def) && !walkingIn(s);
 
 /**
  * HE KEEPS BEHIND IT (the piece, GaitPiece.keepBehind; ENG-33V): where he stands short of its hindmost foot (`rear`, its foot's middle;
@@ -644,6 +656,11 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         //  of 32 runs of 3-3 on Normal (ENG-33U))
         s.whole = false;
         s.still = !walkingIn(s) && strideNow(def, set, s) === 0 && !!link?.nearing;
+        // (ONE WHO OBEYS IS NEVER TROD: walking TOWARD him, the foot due would come down a stride on within his reach, or where he could
+        //  be at his top speed before it is down, and he heard Dot's rule (no miss in its last stop): it does not lift. A still step, all
+        //  four feet down, the script on its own clock; he walks on under its belly as it walks, and the foot lifts once he is clear.
+        //  It came down on the bare new player who set off as its stop ended, 3 times running on 3-3's under stretch (ENG-33V))
+        if (!s.still && towardHim(def, s) && s.obeyed !== false && !!link?.lands && strideNow(def, set, s) > 0) s.still = true;
       }
       // (lifted, it found him under it all the same (he was set down there): it never comes down on him, and never waits: it takes a
       //  whole step instead, a stride on, and its shadow shows its full lead on that print before it lands)
@@ -668,6 +685,8 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
         s.step = 0;
         if (b.stop > 0) {
           beginStop(set, s, b.stop, s.t);
+          // (HE OBEYED counts from here: a stamp in it, and the stop it goes on with after the stamp, are still this stop)
+          s.stopMiss = s.misses;
           out.push({ kind: 'stop', stop: b.kind ?? 'listen' });
         } else nextBeat(def, set, s, s.t);
       }
@@ -696,7 +715,7 @@ function advance(def: GaitDef, set: GaitSet, s: GaitState, h: GaitHero, dt: numb
           break;
         }
       }
-      if (s.t >= s.stopLen - EPS) nextBeat(def, set, s, s.t - s.stopLen);
+      if (s.t >= s.stopLen - EPS) { s.obeyed = s.misses === s.stopMiss; nextBeat(def, set, s, s.t - s.stopLen); }
       break;
     }
     case 'tell':

@@ -106,14 +106,17 @@ test('the listening skill removed (the plant): every bot is stamped back', () =>
   }
 });
 
-test('keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): feet come down on the bots', () => {
-  let feet = 0, tiers = 0;
+test('keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): following the one that walks his way NO foot comes down on any bot, since ENG-33V (he keeps a pace behind its hind foot, gaitPiece.ts keepBehind; on the base bdd0b772 6 feet came down on 4 of 7 tiers following it); under the one that walks toward him the skill still bears the weight: feet come down there', () => {
+  let under = 0;
+  const lines: string[] = [];
   for (const who of BOTS) {
-    const { walk, under } = play({ ...who, noFootDodge: true });
-    feet += walk.trod + under.trod;
-    if (walk.trod + under.trod) tiers++;
+    const r = play({ ...who, noFootDodge: true });
+    lines.push(`${who.name} ${who.setting}: following ${r.walk.trod}, under ${r.under.trod}`);
+    assert.equal(r.walk.trod, 0, `${who.name} ${who.setting}: feet on him following it, with the dodge removed`);
+    under += r.under.trod;
   }
-  assert.ok(tiers >= 3 && feet >= 5, `${feet} feet on ${tiers} of ${BOTS.length} tiers`);
+  console.log(lines.join('; '));
+  assert.ok(under >= 1, `feet on the bots under the one that walks toward him, with the dodge removed: ${under}`);
 });
 
 /** the rest-and-wake row (gaitHarness.ts REST_LEVEL): ONE body that walks, lies down, gets up, walks on and closes */
