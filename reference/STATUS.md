@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 9:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -25,50 +25,42 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (8:42 PM): TWO. The lead's look at 9:13 PM: both on course (below).
-- ENG-33V (Next 1) STARTED 8:10 PM: session_01FhBbYNu4PfAgpz4x6vgVzP, Opus 5.5 high, tags engine; base main bdd0b7720, branch
-  t-eng-33v; brief reference/handoffs/briefs-1208/eng-33v/ (741ae5031). CHECKPOINT 1 ~8:55 PM; push by ~10:10 PM; hard stop ~11:10 PM.
-  The lead looks at its work every 30 minutes (check-in set for ~8:40 PM, trig_01Fi8EU9dcQVWwSKgCwvqRge).
-  CHECKPOINT 1 8:27 PM, ACCEPTED 8:28 PM (typed "8:29" in the reply without date: corrected) (the lead read f31ff21d4's gait.ts behindOf): the quick player walks under body 1 and out
-  of its view, where it hears nothing (gait.ts:988, ~666); run 2 waits for body 1's 26-stride walk home (gait.ts:563) and is past
-  when it rises (:588). FIX: HE KEEPS BEHIND a giant walking his way with path left (not closings, not ones walking toward him).
-  REPORTED: gaitBare 'THE QUICK BARE PLAYER' RED on base (83.1 s, runs 2+3 skipped) -> GREEN (Normal 156.9 s, Easy 160.9 s).
-  Added to its bar: stills that it reads as its leg, not air; what is not held; the never-stuck guard on the quick player; the lock.
-  Its question reached the lead by 8:35 PM (its message said 8:38 PM; its clock or its typing): gaitBare 6 of ~340 runs rescued (Adult/Kid Easy upright) on body 2's UNDER stretch: he obeys Dot's rule (still in
-  its stop, walks after the foot lifts) and its foot lands on him, put back 1,100 px, 3 times (REPORTED; base has the same exposure,
-  trod in run 1 instead). RULED (B) 8:35 PM by date (the reply typed "8:36"): a player who obeys Dot's rule is never trod by a giant walking toward him (ENG-33R's
-  closing ruling carried over); no foot drawn through him; never stuck; 0 rescues; stills of that moment.
-  LOOK 8:42 PM (the lead read the code): ea2b6b45a gait.ts 'one who obeys is never trod': walking toward him, the foot due within his
-  reach and no miss in its last stop -> a still step (ENG-33U's), he walks on under its belly. Checks still running.
-  9:06 PM status (22ff0efc): the still step deadlocked a shadow-reading bot, so (B) is now a foot HELD HIGH over him (a pause
-  under it waited out a step at most). REPORTED: 3-3 bare 320/320 (was 6 rescued), obedient treads 0/80, feet on the bare player
-  157 -> 1, longest hold 3.9 s (bound 7.4), lock 102/102, tsc, generality. OPEN: an EXPERT bot's own dodge heard at the UNDER giant
-  (gaitBots seed 8); allowed 9:06 PM to fix the bot's gait skill in firsttimer.ts only.
-- ENG-34M (Next 2) STARTED 8:12 PM: session_01FhBbYK2R3NaDRSQJZH5uwa, Opus 5.5 xhigh, tags engine; base main bdd0b7720, branch
-  t-eng-34: merges t-eng-34b 8d8937cea then t-eng-34a b4a3ae168; brief briefs-1208/eng-34m.txt (1193be400). CHECKPOINT 1 ~8:57 PM;
-  push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
-  LOOK 8:42 PM: both merges done (d8b1107e7, fc3980127), ONE conflict (rolled.units.json, all three test lines kept: CHECKED by the lead);
-  REPORTED tsc EXIT 0, generalitycheck PASS, rolledplan 6/6; the 192 test files, the lock, drawcheck, timecheck running.
-  CHECKPOINT 1 8:50 PM ACCEPTED 8:50 PM: REPORTED lock 102/102 unchanged vs main; tests 440 ok 0 not ok so far of 192 files;
-  drawcheck + timecheck after; push ~9:44 PM. Asked to add what 34C/D/E touch first (for their briefs).
-  LOOK 9:13 PM (e4d5afd67, its logs read by the lead): 192 files 1647 pass / 2 fail, both on ciTests.known.json (mixer stumps +
-  support, red on main too, not run by CI: its base log shows the same 2); darkBots ~32 min, not a CI unit. drawcheck running.
+## Lanes (9:34 PM): FOUR (the most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+- ENG-33V (Next 1), session_01FhBbYNu4PfAgpz4x6vgVzP, Opus high, base main bdd0b7720, t-eng-33v; brief briefs-1208/eng-33v/.
+  Push due ~10:10 PM, hard stop ~11:10 PM. The cause (CHECKED in its code, 8:28 PM): the quick player walks under body 1 and out of
+  its view, where it hears nothing (gait.ts:988, ~666); run 2 waits for body 1's walk home (gait.ts:563) and is past when it rises
+  (:588). FIX 1: he keeps behind a giant walking his way with path left. FIX 2, the lead's ruling (B) 8:35 PM: a player who obeys
+  Dot's rule is never trod by a giant walking toward him (now a foot held high over him, a step at most). REPORTED 9:06 PM: 3-3 bare
+  320/320 (was 6 rescued), obedient treads 0/80, longest hold 3.9 s (bound 7.4), lock 102/102. Open: an EXPERT bot's own dodge
+  (firsttimer gait skill only, allowed 9:06 PM). Its stills must show him at the leg, not air, and no foot through him.
+- ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
+  notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
+  CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
+- ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
+  the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
+- ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
+  the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
+  and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
+- ENDED: ENG-34M ACCEPTED 9:34 PM, archived ($4.84, 1.3 h). t-eng-34 9c361266a, code head fc3980127 = main 0.10.7 + 34B 8d8937cea +
+  34A b4a3ae168 (one conflict, rolled.units.json, all three lines kept: CHECKED). CHECKED by the lead in its logs: lock 102/102
+  unchanged; 192 files 1647 pass / 2 fail, the 2 the mixer reds on ciTests.known.json (red on main, not run by CI); drawcheck 48/48
+  PASS. REPORTED: tsc, generalitycheck, timecheck PASS; 0.10.7's gait files all green.
+- Rate limit: ENG-34M's session showed the seven-day limit at "allowed_warning" (9:34 PM). Watch it before starting more.
 
 ## Next, in order
-1. ENG-33V (running): THE HURRIED PLAYER SKIPS 3-3's RHYTHM STRETCH (live in 0.10.7; named in PR #83 as a rough spot): past the follow stretch's
-   end while body 1 walks home to sleep, run 2 never rises and goes 'gone'; the half-step section (x 6050-8610) is never
-   played; bare33 finishes Normal upright in 88 s (STAGE-RULES: at least 2 minutes). Engine box on a NEW branch from main
-   bdd0b7720 (its own PR after; nothing goes on release-0.10.7): run 2 rises for a player who reaches it however fast he came,
-   bare33 plays the rhythm stretch on all four shapes, a never-stuck guard; the lock moves 3-3 only.
-2. ENG-34M (running): 3-4's pieces 34A (t-eng-34a c25492ded) + 34B (t-eng-34b 8d8937ce) onto main as one line t-eng-34 (both
-   lines LACKED main's release, checked 7:50 PM). Then ENG-34C note voices, 34D the exit replay + tally, 34E the builder's phrase
-   check (reference/plans/3-4-PIECES.md); the painted art (hum thread, lit cap, drip, listening ledge, the fall-home backdrop). Each piece gets a true new-player bot AND a careful bot, each with a never-stuck guard.
-3. ENG-33N; THUMB's follow-on (t-eng-thumb takes main first, same rule).
-4. Matt still to give: Skip tips hiding a level's own story lines.
-5. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time
-   (6.5 -> 24 min); 3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the
-   head at the closing (sideways) and hangs up through the hold; one invisible 'walk' frame before a still step; play33b walks to
-   an old fixed mark; t-eng-33k's owed CI; a bare CHILD takes 280-480 s on 3-3; remove scratch worktrees (f5, link4, art33).
+1. ENG-33V's push: the lead reads its report, stills and logs, plays its built page (bare33 + play33b, four shapes), then a PR
+   from t-eng-33v to main ONLY on Matt's "push" (a 0.10.8 for 3-3). Tell Matt what it changes in plain words with a picture.
+2. ENG-34C/D/E's checkpoints and pushes; then ONE merge box (34C + 34D + 34E onto t-eng-34, thread.ts is shared by all three).
+3. 3-4's other pieces, not yet briefed: DOT IN THE LIGHT (she waits in each lit ring Pokey makes; her wings flash the count-in;
+   she flies the lit cave at the end; design rows 16-17); starts when ENG-33V ends (four lanes). The PAINTED ART (HF, the lead):
+   hum thread (asleep, lit, gold; plain and knotted), lit cap (dark, lit, sunk), drip (swell, fall, splash), listening ledge, one
+   tall grotto backdrop for the fall home; each sized against Pokey from the toys' stills. Every new Dot/Pokey line: Matt's word.
+4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
+5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
+6. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
+   3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the head at the closing
+   (sideways) and hangs up through the hold; one invisible 'walk' frame before a still step; play33b walks to an old fixed mark;
+   t-eng-33k's owed CI; a bare CHILD takes 280-480 s on 3-3; remove scratch worktrees (f5, link4, art33).
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 3 of 9 (3-1, 3-2 in 0.10.6; 3-3 in 0.10.7). 3-3's data was laid in one sitting (DIRECT-33S, 12-07);
