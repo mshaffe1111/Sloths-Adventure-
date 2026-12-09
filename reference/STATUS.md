@@ -70,6 +70,13 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   longest run is 22 in a row at liana 2 (Normal, seed 8), 12 on Easy (seed 14); the careful player's longest is 1. No tiers yet.
   Ruled 9:55 PM: the liana is an old piece and not this job's (finding logged in Next 6); YES to a CHILD-thumb variant (castBots'
   child press and timing, both toys, both settings, 16 seeds, same failure rule) in this job; new push time to come from it.
+  10:02 PM CHILD (REPORTED, 186332b40): every child run exits, 0 rescues, 0 lives; but the 3-running rule trips on Easy seed 3:
+  4 running onto 'creep' (hum toy) and 3 onto 'start' (bar toy's named pool). Cause (traced by it, toy geometry read by the lead):
+  the creep's root starts 44 px before the ledge's lip with water 50 px under, so a late press walks him in. RULED 10:04 PM:
+  (1) phraseCheck refuses a phrase whose first catch from below has no floor under its whole count-in stretch; the hum toy's ledge
+  floor runs on under the root to the first note (nothing else moved; shared file, every line listed); the child rerun, any bot lip
+  aim stated, not tuned. (2) A named putBack stretch is exempt from the 3-running rule; putBack on a shipping-registry stage is
+  refused by a test. Push 12:35 AM unless it says otherwise.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
