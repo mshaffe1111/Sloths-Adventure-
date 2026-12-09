@@ -6,7 +6,8 @@
  * Every state a piece is drawn in is BAKED ONCE as its picture comes in, never in a frame (PERFORMANCE-RULES §8: no tint, filter,
  * gradient or shadow per frame): the thread's tile and its knot in each state (lit as painted, dark, gold, a rumble's flash: humArtData.ts
  * gradePx), each at twice its drawn size, and the drip's pictures at twice theirs, so a frame only copies a baked picture at about its own
- * size (drawcheck's 'shrunk' rule). The grotto is drawn from its own picture: it is drawn bigger than painted, never shrunk.
+ * size (drawcheck's 'shrunk' rule). The grotto is baked at its own size with its top and sides faded out (GROTTO_FADE): it is drawn
+ * bigger than painted, never shrunk.
  *
  * Until a picture is in nothing is drawn in its place (no stand-in shapes). `paintHumForTest` hands the drawers stand-in pictures that
  * carry their name and state, so a test can see what was drawn.
@@ -16,6 +17,9 @@ import { DRIP_ART, HUM_PIC, HUM_URLS, THREAD_ART, gradePx, type HumPicKey, type 
 
 /** a picture a drawer may draw: anything drawImage takes that knows its size (a test's stand-in carries its name) */
 export type HumPic = CanvasImageSource & { width: number; height: number; tag?: string };
+
+/** the grotto's top and sides fade out over these shares of its height and width (baked once) */
+export const GROTTO_FADE = { top: 0.16, side: 0.06 } as const;
 
 /** baked pictures are this many px a drawn world px (twice: a phone's canvas at q0 is 2x its CSS size) */
 export const HUM_BAKE = 2;
@@ -65,7 +69,30 @@ function bake(key: HumPicKey, im: HTMLImageElement) {
     }
     return;
   }
-  if (key === 'grotto') return;
+  if (key === 'grotto') {
+    // (its top and sides fade out into the world's own backdrop, baked once: a cut line across the view read as a box, ENG-34P's first
+    //  stills. Its foot is behind the floor)
+    const cv = bakeOne(im, P.w, P.h);
+    const c = cv?.getContext('2d');
+    if (cv && c) {
+      c.globalCompositeOperation = 'destination-out';
+      const top = c.createLinearGradient(0, 0, 0, P.h * GROTTO_FADE.top);
+      top.addColorStop(0, 'rgba(0,0,0,1)');
+      top.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = top;
+      c.fillRect(0, 0, P.w, P.h * GROTTO_FADE.top);
+      const sw = P.w * GROTTO_FADE.side;
+      for (const [x0, x1] of [[0, sw], [P.w, P.w - sw]]) {
+        const g = c.createLinearGradient(x0, 0, x1, 0);
+        g.addColorStop(0, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.fillRect(Math.min(x0, x1), 0, sw, P.h);
+      }
+      baked.set(key, cv);
+    }
+    return;
+  }
   // (the drip's pictures: at twice the size each is drawn, its full size)
   const tall = key === 'hang' ? DRIP_ART.hang : key === 'fall' ? DRIP_ART.fall : (DRIP_ART.splash * P.h) / P.w;
   const cv = bakeOne(im, (tall * P.w * HUM_BAKE) / P.h, tall * HUM_BAKE);
@@ -121,11 +148,11 @@ export function dripPic(which: 'hang' | 'fall' | 'splashA' | 'splashB'): HumPic 
   return baked.get(which) ?? null;
 }
 
-/** the grotto backdrop's picture as painted, or null while it loads */
+/** the grotto backdrop's picture (its edges faded, baked once), or null while it loads */
 export function grottoPic(): HumPic | null {
   if (test) return test('grotto');
   load('grotto');
-  return raw.get('grotto') ?? null;
+  return baked.get('grotto') ?? null;
 }
 
 /** (tests) draw with these pictures instead of loading any: `make` gives the stand-in for a key ('thread:lit', 'knot:gold', 'hang',
