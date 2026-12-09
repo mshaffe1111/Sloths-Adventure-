@@ -50,6 +50,10 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:31 PM and cut three runs; it kept them as -CUT logs and re-ran them whole. Left: sayspage all (5/6), play33b x4, the report.
   10:48 PM the lead built 1dd2e361c's test link here (scratchpad r108, 418 files, 9 new/changed, 9 removed vs the last publish,
   EXIT 0) and runs bare33 + play33b in four shapes on it (scratchpad play/R108).
+  10:59 PM REL-0108 END (REPORTED): report and PR-BODY on release-0.10.8 6cfa973e8 (after 1dd2e361c report-only: CHECKED, git diff outside
+  REL-0108/ empty); its 8 page plays all to the exit, 0 deaths/trod/page errors; sayspage all 30/30. The lead read the PR body (the
+  last line to carry the lead's session when the PR is made) and opened two stills: Pokey under the body walking his way (sideways);
+  Easy upright closing stand with Dot over his head (not new: on the follow-ups list). The lead's plays: 6 of 8 done, all clean.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
