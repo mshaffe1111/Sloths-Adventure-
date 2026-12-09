@@ -1,0 +1,59 @@
+DIRECT-35: 3-5 "SLEEPING VINES", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. Base: t-eng-35 at Z35HEAD
+(ENG-35Z's frozen code head: the roof-rail hunter, its hunted ground and the painted pieces, proven together; `git fetch origin
+t-eng-35`, then `git rev-parse Z35HEAD`). Branch t-direct-35 from that hash (check it is free), never force-push. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+THE CLOCK IS THE POINT. Matt, 2:22 PM: "level 3-5, your job is to get it done in 5 hours" (the whole stage, started 3:12 PM, target
+8:12 PM, the lead plays it to the exit at the end). YOU HAVE 1 h 30 min; hard stop 2 h 15. Checkpoint (a) at 15 minutes: the plan,
+then WAIT FOR GO. DIRECT-34 (3-4) was built this afternoon the same way: copy what worked (its report on t-direct-34).
+
+READ FIRST (nothing else unless the build needs it): `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf35/README.md. The design: `git show
+origin/t-board-35:reference/design/v2/3-5.md` section 6 (THE RECOMMENDATION and its beats) and Pitch 3's "f. The rules it meets" (the
+numbers). On your base: src/game/direct/lay.ts (rows `rails`, `lanterns`, `leaves`, `curtains`, the border; each with its checks),
+level33.ts / level34.ts (how a direct level is written), the joined toy, and the reports by their "how a level lays it" and EXACT
+NEXT STEP lines only: ENG-35H (t-eng-35h), ENG-35G (t-eng-35g), ENG-35Z (t-eng-35).
+
+THE LEVEL (the board's recommendation, the lead's cut for 5 hours; about 2:45 quick on Normal, NEVER under 2:20 quick median, Easy
+never harder in any number; one straight line, no map, no branches):
+1 the last warm hollow: small sleeping vines (thornVine.ts, as today) teach the eye shapes over moss; nothing hurts; glowworms hum.
+2 the border: the hush row; the hum fades, the roof becomes roots; Dot stops at the first lantern and stays in the light.
+3 hear it first: the edge pulse, then the Old Thorn drifts in along its rail, ASLEEP, and passes right over a moss curtain one step
+  from him (he can hide; nothing can hurt in its first pass).
+4 noise brings it, watched safe: a leaf strip beside cover: a step on it wakes it WARY to the spot, its eye-light sweeps; a lantern.
+5 THE FIRST CHASE (taught, its first catch costs no heart on either setting if the engine allows; else say so): a leaf strip he must
+  cross, both eyes, the tell, it comes; the next lantern glowing IN SIGHT; run to it, or curtain and hold still.
+6 hollow B, the breather: a lantern, a heart, a pebble.
+7 the pebble: it hangs wary over the only gap on; throw the pebble back (puzzleKit carry and toss), slip under while it looks away.
+8 the curtain gallery: it patrols; curtains every 3-4 Pokey lengths; once it hunts, still in the open is found by the tip (its 0.6 s
+  shadow): curtain to curtain.
+9 the run home: no quiet way (leaves across the whole floor), a lantern ~600 px on, IN SIGHT the whole way; run.
+10 the last lantern: it settles back to sleep behind him (eyes closing one at a time, as built), the exit.
+Lanterns are the checkpoints, 25-40 s apart; a plain flag only where the flag test needs one. Every first appearance is SAFE and
+TAUGHT by the line given for it, with time to read. UPRIGHT: the next lantern or the hunter's pulse is in view wherever he must
+decide. No find unless one is given below. Nothing from another game's names, characters, art or layout.
+
+THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel35.test.ts):
+PENDING MATT'S ANSWER (asked 3:35 PM). Until the lead's GO names the final set, lay these (set A, the lead's recommendation), in ONE text table so
+a change is one edit, and say nothing new:
+- Dot at the border: "Nope. I'll be right here. In the light. Where the light is."
+- Dot, whispering (the first time it drifts over): "Don't. Move."
+- Dot at the first lantern: "It stops at the light! ...Can we live here?"
+- Dot at the pebble: "It goes where the noise goes. So give it one."
+- Dot at the first curtain: "In the moss! Hold still!"
+- The end: Pokey "It's going back to sleep. Grandma was nearly right." / Dot "Nearly right is a terrible kind of right."
+Kept as they are: the name "Sleeping Vines", its goal, its journal, the approved hints.
+THE JOB (data only): src/game/direct/level35.ts, its line in direct/registry.ts, directLevel35.test.ts (the bots to the door both
+settings, every line on her card), and the text rows THE WORDS name (dotLinesData.ts; keep 3-5's existing approved rows unless THE
+WORDS replace one). An engine or piece fault STOPS you: tell the lead in one line with the log; never patch it in the level.
+
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 10 beats, x ranges, the rail's path, each lantern, curtain and leaf strip,
+where each line is said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; directLevel35.test.ts all green; castBots 3-5 seeds 1-40 both settings, every tier to the exit,
+the quick median >= 2:20, 0 strands, catches per tier as per-run medians; a careful player never strands; the lock vs Z35HEAD: ONLY
+3-5 moved; drawcheck 3-5 ALONE both ways; the lines trace on 3-5 (every line on her card, in view); stills of every beat from the real
+game, 390x844 and 844x390 (asleep pass over the curtain, wary at the leaves, the first chase to a lantern, the pebble, the gallery,
+the run home, the sleep at the end, the card). Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-35/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 1 h 30, cost, every counts
+line, the stills, "Learned". Done only when the lead has played it to the exit.

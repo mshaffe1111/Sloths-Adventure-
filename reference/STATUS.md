@@ -53,6 +53,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   CHECKPOINT (b) 3:46 PM: c0a8faf7, castBots 3-4 40/40 every tier both settings, 0 strands; quick tiers ~2:04-2:10 (min 124 s).
   RULED 3:47 PM: too thin over 2:00: quick MEDIAN >= 2:20 (min >= 2:10) from the level's own beats (a second creep phrase, a longer
   phrase 4), ONE chain over water kept.
+  PROGRESS 3:52 PM (e5d28ff1): a second creep phrase; quick medians 141.9-148.4 s seeds 1-12 both settings (min 141.6; the 1-40 rerun
+  at the final head); lip-drip proof green 80/80, the plant bites 3/20; FIXED ITS DATA: the caps' moss dip sat under the drown line
+  (plain bots with the thumb drowned 5/16 on Easy), raised to 2760. Lock, plain bots, stills running. Read by the lead 3:57 PM.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-91 (3-96 was taken).
   CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
@@ -65,6 +68,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
+  BRIEFS READY 3:57 PM: briefs-1209/eng-35z.txt (the merge box; joins a-f, f = a thrown pebble draws it) and direct35.txt (the level,
+  1 h 30, hard stop 2 h 15; its words wait on Matt's A/B/C, set A laid meanwhile in one table).
 - ENDED: ENG-34Z ACCEPTED 3:31 PM, archived ($20.41; 12:59 to 3:30 PM, 2 h 31 min). 3-4'S PIECES FROZEN at t-eng-34
   c5d66fd1a (report-only after it, to c0d684ce8: 0 files outside its qa folder, CHECKED). CHECKED by the lead in its logs: full suite
   5102 / 5099 pass / 0 fail / 3 todo (exit 0, done 3:11 PM); lock 102/102 unchanged vs 857e84cf6; drawcheck ALONE PASS (1030 s, done
