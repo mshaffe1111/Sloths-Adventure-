@@ -103,4 +103,4 @@ RING TRACE upright: judged notes 10, live ring calls (inside hear) 10, replay ri
   the wrong reason.
 
 ## Hours and cost
-Started 11:19 PM ET (Tue 12-08, the brief read); this report 12:27 AM ET (Wed 12-09): 68 minutes, inside the 1 h 45 min push mark (1:04 AM). Checkpoint 1 sent at 11:28 PM. Most of it was the machine: the 304-file run 41 min, drawcheck alone 15 min, clipcheck 12 min, the lock about 10 min a run. get_session gives no dollar figure for this session, so the cost is not known to me.
+Started 11:19 PM ET (Tue 12-08, the brief read); this report 12:27 AM ET (Wed 12-09): 68 minutes, inside the 1 h 45 min push mark. Checkpoint 1 sent at 11:28 PM. Most of it was the machine: the 304-file run 41 min, drawcheck alone 15 min, clipcheck 12 min, the lock about 10 min a run. get_session gives no dollar figure for this session, so the cost is not known to me.
