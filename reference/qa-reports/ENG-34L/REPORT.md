@@ -3,7 +3,8 @@
 **NEXT STEP:** the lead reviews the head of t-eng-34l (this report's commit) and, if accepted, merges it onto t-eng-34 with A to E.
 Nothing in the brief is open. One item is for the lead below ("Found, not mine"): today's upright bubble sits in the top band, far from Dot.
 
-Branch t-eng-34l from 857e84cf6 (t-eng-34, ENG-34Y's merge box). Every commit is [skip ci]. Logs are in `logs/`, stills in `pics/`, probes in `probes/`.
+Branch t-eng-34l from 857e84cf6 (t-eng-34, ENG-34Y's merge box). Every commit is [skip ci]. The CODE head is 4ea7ce9d; the commits after it
+change only probes, logs and this report (no `src` change: `git diff 4ea7ce9d..HEAD -- src` is empty). Logs are in `logs/`, stills in `pics/`, probes in `probes/`.
 CHECKED means I ran it here, in clean worktrees (base 857e84cf6; head worktrees at the hash each row names).
 Lead's rulings (11:24 AM):
 - (1) a soft-played thread is dark, so it is not her place;
@@ -45,7 +46,19 @@ Lead's rulings (11:24 AM):
 | 1 count-in | `COUNT-IN normal: B 0.9500 s; 48 beats k 6..53 each flashed on its k x B, 16 ONEs bigger`; Easy the same at B 1.1000. The count-in flashed 19 and 20 frames, and stops once the phrase plays | logs/new-tests.txt |
 | 1 flight | Normal: out to x 1979 (the first thread), home 1 at the replay's end. Easy: x 2030, home 1. No played thread: no flight | logs/new-tests.txt FLIGHT |
 | 1 door | the call is gone after the touch on the hum toy and on the bar toy (no hum), both settings | logs/new-tests.txt |
-TABLE_REST
+| 2 tsc, generalitycheck (head) | `EXIT 0`; `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/tsc.txt, logs/gen.txt |
+| 2 the sweep, batch 1: 206 whole files, head 69d8634d, 11:21 AM-11:50 AM. Every test file that imports a changed module directly (engine, threadPiece, pieces/index, dotGuideView, sanctuaryDoor, vectorArt, dotLight, DotGuide, realPlay), plus the hum/thread/phrase/humReplay/humJoin/humMusic/humSound/phraseCheck/plainBots/tempo/lessons/dotLines/dotGuide* files | `# tests 1607 # pass 1605 # fail 0 # todo 2` EXIT 0 | logs/tests-summary.txt, tests.txt.gz, testlist.txt |
+| 2 KEEP THE BEAT (hum.test, in batch 1) | `KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat` | tests.txt.gz |
+| 2 the sweep, batch 2: the 23 files that import those modules through a deeper path (my first list's pattern missed them), head 4ea7ce9d | `# tests 202 # pass 196 # fail 5` EXIT 1. The 5 are INHERITED: all in tools/validate/validate.test.ts. Alone on base 857e84cf6, the same five names fail, `# tests 43 # pass 38 # fail 5` (34Y's five) | logs/tests2-summary.txt, tests2.txt.gz, testlist2.txt, validate-base.txt |
+| 2 every DotGuide importer, dotGuide*, dotLines, lessons and dotLight, at the FINAL code head 51a2f76d (batch 1 ran before my last DotGuide edits) | `# tests 183 # pass 183 # fail 0` EXIT 0 | logs/dotguide-tests.txt, dotguide-files.txt |
+| 2 ciTests (the new test file is on CI's list) | `# tests 4 # pass 4 # fail 0` EXIT 0 | logs/ciTests.txt |
+| 2 sayspage 3-3, both settings, default help and Skip tips (head) | all four runs: "he walked to the end", and every line the engine said came ON THE CARD (Dot's "Pokey... it's a sloth..." 0.1-5.6 s after it was said, Pokey's "Standing still runs in the family." 8.6-12.4 s after) EXIT 0 | logs/sayspage.txt |
+| 2 sayspage 3-1 | can't run: `no engine, or the stage's last giant is no closing` on the head and on base 857e84cf6 alike (the tool plays only a stage that ends in a gait closing). INHERITED. 3-1 has no hum phrase, so `light.on` is false there and Dot runs today's path | logs/sayspage.txt, sayspage-3-1-base.txt |
+| 2 sayspage's job on the hum toy (sayspage can't play it: no closing): my lines trace, the real page, both orientations | every line said came on the card and wholly on screen, and none was missed: `said and never on the card: none`, upright and sideways. The road-gap lines (ruling 2): `g1` 537 px behind, `g2` 289 px, `g3` 573 px. Each is `IN VIEW` upright and sideways, Dot at the screen's side behind him and the bubble whole | logs/head-stills.txt (GAP LINE, LINES) |
+| 3 the lock vs 857e84cf6, 16 layouts x both settings | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head 69d8634d `lock: 102/102 stages unchanged` EXIT 0. Commits after 69d8634d touch only DotGuide.tsx (the page's overlay) and the probes, which build no stage. The label is drawn, not laid, so no hash moved | logs/lock.txt |
+| 4 drawcheck, ALONE (nothing else running), head 51a2f76d | `played 48 of 48 asked (scenario x orientation)` `PASS (938 s ...)` EXIT 0, 11:51 AM-12:07 PM. Its scenarios hold no hum toy. My canvas change is only the door call not drawn after the touch; Dot's light is the DOM overlay | logs/drawcheck.txt |
+| 4 clipcheck, head 51a2f76d | `PASS (83 known) (434 s ...)` EXIT 0, 12:07-12:14 PM: the same 83 known as 34Y's run. Its saves play no hum stage; the hum toy's screens are the stills, both orientations | logs/clipcheck.txt |
+| 5 look at it | the stills below, all looked at by me | pics/ |
 
 ## Worst case behind him (the toy)
 | gap | how far | known how |
@@ -58,7 +71,7 @@ TABLE_REST
 - So she is out of view upright on every road gap, and sideways on the two long ones. That is the design (ruling 2).
 - Mid-phrase she is at most 139 px behind on Normal and 152 px on Easy. In view, at the side upright.
 
-## Stills (pics/; the real page, 400x880 and 880x400, 2x; logs/head-stills.txt, `no page errors`)
+## Stills (pics/; the real page, 400x880 and 880x400, 2x, shot on ba101cf8 (code 4ea7ce9d); logs/head-stills.txt, `no page errors`)
 - `base-*`: today. She is only seen while a line is up, beside him.
 - `a-listen`: in the ledge's hoop of light beside him while he listens.
 - `b-one` / `b2-beat`: the wing glow, opacity 1 and scale 1.35 on ONE, 0.5 and 1 off-beat.
@@ -82,4 +95,13 @@ TABLE_REST
 - The guide says a line's words once a stage, so a probe that re-says one line sees nothing the second time: use different words for each check.
 
 ## Hours and cost
-HOURS_COST
+Brief read 12:33 AM ET; the weekly limit stopped every session at 12:37 AM. Restarted on the lead's clock at 10:58 AM (checkpoint 1 sent
+11:21 AM, accepted 11:24 AM); this report 12:14 PM: about 1.4 hours of work, inside the 1:15 PM push.
+Most of the time was the machine:
+- batch 1 of the sweep, 29 min (beside the lock and the stills);
+- drawcheck alone, 16 min;
+- clipcheck, 7 min;
+- six runs of the stills probe, about 5-7 min each.
+
+COST: not known to me. get_session reports `cost_usd 0.768` with 2,285 output tokens. That figure has not moved since 11:15 AM, though the
+session has done much more since, so it is stale; it is not a true total. Nothing in my tools gives one. I am not guessing a figure.
