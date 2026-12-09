@@ -1,7 +1,0 @@
-ERRORS 1
-page.evaluate: TypeError: window.__play is not a function
-    at eval (eval at evaluate (:311:30), <anonymous>:1:14)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at /home/user/sloths-adventure-/tools/engine/huntshoot.mjs:58:18
-EXIT 1
