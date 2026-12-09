@@ -62,6 +62,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   4:15 PM b87e0333: ruling B laid (all water on L0; up 1, two steps down, ups 2-3; fall home 580); growth red found (ENG-GROW owns it).
   LOOK 4:53 PM (f2880bc0, stills at b87e0333): 4 upright pool stills show BLACK under him, no water surface in frame: asked for each
   pool's surface in frame (or, if too dark, an engine line to me).
+  LOOK 5:26 PM (6cac4fcd, 5:12 PM): data polish since (phrase 4's root at Easy's height; exit pair + 1,600 px quiet floor; glowworms over
+  every drip column and liana). castBots at b87e0333 CHECKED in its log: every tier 40/40 both settings, quick medians 141.8-148.3 s
+  (min 141.3), 0 hits; lock 101/102, only 3-4 moved. Final-head reruns and the pool-surface stills still due (~6:15 PM).
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-91 (3-96 was taken).
   CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
