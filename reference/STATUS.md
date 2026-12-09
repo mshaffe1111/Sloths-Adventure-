@@ -26,22 +26,17 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
 ## Lanes (11:06 PM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, effort high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
-  the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
-  CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
-  most, any tap ends it; the brief's 'never hold the card' was wrong: the replay played under a 74% scrim); evenly paced, not one
-  blur per phrase; stages without hum phrases: the card exactly as now.
-  REPORTED 9:51 PM (b6911786d): built; pace half a beat a note at most, 6 s at most (25 notes: 0.207 s a note); the tap = a new
-  punch/jump/kick press. The camera stays on Pokey (ruled 9:51 PM): earlier phrases are heard, not seen; the camera back along the song
-  joins 'Dot flies the lit cave' (the Dot-in-the-light job).
-  9:59 PM STILLS CHECKED by the lead (6113e0b98, reference/qa-reports/ENG-34D/pics/): sideways replay shows the climb thread gold
-  with beads at the left edge; the card upright shows "0/6" pale and "4/4" gold pills on the parchment, readable, nothing cut (its own
-  fix: the first pills were near-invisible). Upright mid-replay shows no thread (the ruled camera limit). Running: 283 files, lock.
-  10:21 PM: its lock pushed (4d2c085ff): base fc3980127 vs head b6911786d, 102/102 unchanged (REPORTED in the commit).
 - ENG-HL1, session_01FhBbYLMzoGDhoYypuqCAfq, started 11:07 PM, effort high, base main bdd0b7720, t-eng-help; brief briefs-1208/eng-hl1.txt. Dot steps in after 3 put-backs
   at one piece on every stage (rung 1 only; 1-1 unchanged), with the line the game already teaches for that move; no new words (pieces
   with no line are listed for Matt). CHECKPOINT 1 45 min, push 2 h 30 min. Why: the liana and creep findings (a late child splashes ~1
   Easy try in 4 at any lip over water).
+- ENG-34Y (starting 11:16 PM), effort xhigh, on t-eng-34 from 9c361266a; brief briefs-1208/eng-34y.txt. The merge box: 34C 8248a0b87,
+  34D c6a25015a, 34E 1976982d1 in that order; THE JOIN: replay notes (replay: true) sound through ring(), never hear() (no band layer,
+  no drop, no double tally), with a test. CHECKPOINT 1 45 min, push 1 h 45 min.
+- ENDED: ENG-34D ACCEPTED 11:13 PM, archived 11:16 PM ($12.68, 1.6 h). t-eng-34d c6a25015a (code 470b78e28). CHECKED by the lead in its
+  logs: new tests 11/11 (RED on base 5/11); lock 102/102; drawcheck alone 48/48; clipcheck PASS (83 known); 283 files: 5 reds =
+  validate.test's, red alone on base and on ciTests.known (REPORTED). Stills checked at 9:59 PM. Its last commit took a model name
+  out of its report (the lead's ask: no model name in a repo file; briefs now name the effort only).
 - ENDED: ENG-34E ACCEPTED 11:05 PM, archived 11:06 PM ($24.93, 1.5 h). t-eng-34e 1976982d1 (code d5d12f400). CHECKED by the lead in its
   logs: phraseCheck 12/12; hum/thread/phrase/phraseCheck/plainBots 56/56 with KEEP THE BEAT 160/160; lock 102/102; importers 319/319;
   34C humSound 2/2 and 34D humReplay 9/9 on scratch merges. timecheck PASS over its 23 commits (REPORTED). About $10 of its cost went

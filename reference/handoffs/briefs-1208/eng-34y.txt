@@ -1,0 +1,48 @@
+ENG-34Y: 3-4's PIECES C, D AND E ON ONE LINE (the merge box: notes you hear + the exit replay and tally + the phrase check and
+plain bots, onto t-eng-34). Role engine, effort xhigh (a merge across the engine core). Base: t-eng-34 9c361266a12a6cfcaf25bf2eb881b59ede1ddc4b (code fc3980127 =
+main 0.10.7 + ENG-34A the beat + ENG-34B the hum thread; ENG-34M). Work on t-eng-34 itself, forward from that hash (no force), commits
+[skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now for anything you wait on). Every time you write comes
+from `TZ=America/New_York date '+%-I:%M %p'` in the same step. Clock: start now. CHECKPOINT 1 (the three merges done, each conflict
+named with how you ruled it, tsc) 45 minutes from your start; push the finished work 1 h 45 min from your start; hard stop 2 h 45 min.
+Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md,
+reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK). Then the three reports, each from its own branch:
+`git show origin/t-eng-34c:reference/qa-reports/ENG-34C/REPORT.md`, the same for t-eng-34d (ENG-34D) and t-eng-34e (ENG-34E).
+
+WHAT IS THERE (CHECKED by the lead): all three are cut from fc3980127 and accepted.
+- t-eng-34c 8248a0b87 (code 469d1539d): note voices on the audio clock, the band (humTune.ts, humMusic.ts, humVoice.ts, conductor.ts,
+  adaptive.ts, engine.ts). No line in thread.ts, threadPiece.ts or phrase.ts. The replay is to call `engine.humMusic.ring(note, g)`.
+- t-eng-34d c6a25015a (code 470b78e28): the exit replay (emits HumNotes) and the card's per-phrase tally (StageCleared.tsx, cleared.css, save data).
+- t-eng-34e 1976982d1 (code d5d12f400): phraseCheck.ts (rule 0b, putBackFaults), plainBots, and the hum toy (threadFixtureStage.ts: Easy's far bank only).
+
+THE JOB:
+1. Merge, by hash, in this order, no --ff, one merge commit each: t-eng-34c 8248a0b87, then t-eng-34d c6a25015a, then t-eng-34e 1976982d1.
+   Rule each conflict from the reports: 34C owns the sound and music files; 34D owns the replay, the card and the save; 34E owns
+   phraseCheck, plainBots and the toy's geometry; engine.ts, thread.ts and threadPiece.ts take every line of all three (each lane only
+   added). Write nothing new beyond what a conflict needs, except item 2. A real design choice: stop and ask.
+2. THE ONE JOIN: the replay is HEARD, and only heard. 34D emits each replayed note on `onHum` as a HumNote with `replay: true` (its
+   `t` is the moment to sound it); 34C's `HumMusic.hear` takes onHum notes as PLAYED notes (band layers, drops), and its
+   `ring(note, g)` is the way to sound a note without judging it. Route every `replay: true` note to `ring` and never to `hear`: a
+   replayed note never adds a band layer, never drops one, never counts in the tally twice. If the merged code already does it, show
+   it; if not, add the one routing and a test that fails without it: on the hum toy, a played creep and climb, the replay's ring calls
+   equal the judged notes, same order, same marks (true as true, soft as soft), at the replay's times; the band's layer count is the
+   same before and after the replay. On a stage with no threads: no ring call and no replay.
+3. 34C's note: on the toy a phrase's ONE can come a bar late (the root starts over the ledge). Say whether the replay and the tally
+   still count that phrase's notes right (a test with a bar-late set-off), and fix only what the merge made.
+
+THE BAR (every item with its counts line and log path):
+1. tsc clean; generalitycheck PASS.
+2. Whole test files: every test file the three lanes list in their reports (humMusic, humSound, humBus, hum, thread, phrase,
+   phraseCheck, plainBots, barRows, barBots, humReplay, the card and save tests, composer, loops, adaptive, drum*) AND every test file
+   that imports a source file any lane changed (engine.ts, thread.ts, threadPiece.ts, threadFixtureStage.ts, firsttimer.ts, lay.ts,
+   StageCleared.tsx, conductor.ts, adaptive.ts). 0 fail, or each red run alone on its lane's head and on fc3980127, named inherited
+   (and on ciTests.known.json) or made by the merge (and fixed). hum.test's KEEP THE BEAT stays 160/160.
+3. 0.10.7's checks still green: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33.test.ts, giantBoss.test.ts.
+4. The lock against fc3980127 (`npx tsx tools/engine/lockall.ts`, two runs, counts line): 102/102 unchanged. Anything that moves: stop.
+5. drawcheck alone (`node tools/perf/drawcheck.mjs`); clipcheck on the card; timecheck.
+6. LOOK AT IT: on the real page, the hum toy played to the door, upright AND sideways at phone size: one still mid-replay and one of
+   the card; and the ring-call trace of that play beside the judged notes.
+Not in this job: Dot in the light, the camera back along the song, art, any line Dot or Pokey says, stage data, the help ladder.
+REPORT: reference/qa-reports/ENG-34Y/REPORT.md on t-eng-34, one page, the exact next step at the top: each merge and its conflicts, the
+join, every counts line, stills, hours and cost. Every claim CHECKED (how) or NOT RUN.
