@@ -144,6 +144,16 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   head over the only way); DIRECT-35 builds every other beat meanwhile and lays the pile only after merging the row. Normal's catch costs
   a heart (the frozen piece; the brief's free first catch on Normal dropped tonight). LENGTH: 47 s of running is far short of 2:20: told
   to plan the length now (longer hear-it, a second leaf crossing, ~8-curtain gallery) and give quick numbers once beats 1-6 stand.
+  5:47 PM (its line): quick tiers ~60 s on a 16,200 px draft (seeds 1-3; the bots never hid: the gap 35Z closes). It will NOT pad
+  with distance (~37,000 px would be filler); the time must come from hiding, holding still, the gallery. FOUR heads (loops 2,000+ px
+  apart, never two on screen), 8 curtains Normal / 9 Easy. Expert Normal died 8x at beat 7's gap: tracing. RULED 5:47 PM: merge t-eng-35
+  24fcbbe7e now and re-measure; keep each chase's lantern within ~600 px of the leaves' end (35H's flown race); the pile's say only if it
+  teaches the throw (no new words).
+- ENG-35Z 5:47 PM (its line; I CHECKED the branch): 24fcbbe7e the PEBBLE ROW (lay.ts Beat.pebbles: a pile = one kit room, reach 520,
+  never runs out; teaching only via the row's say); pebbleRow.test 3/3 (lay + real engine both settings: thrown, 'land' heard once, the
+  head drawn off, picked up again), related 81/81. 8e020ff8 the bots' hunter skill + the tangle in the tally: every tier on 3-90 to the
+  door, 0 strands, 0 lives (child Normal 3 catches, hearts). git diff 710135d8e..24fcbbe7e -- src: lay.ts, huntedHarness.ts, the test
+  only. NEXT: the throw skill (~20 min), report by ~6:35 PM.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
