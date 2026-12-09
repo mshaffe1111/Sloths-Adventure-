@@ -4,7 +4,13 @@ Branch `t-eng-35h` from `t-eng-34` at `c5d66fd1a441e5715cff180764be60b4c1f998a4`
 below is CHECKED by me (ENG-35H) on the run named, with its log in `reference/qa-reports/ENG-35H/logs/`, unless it says REPORTED.
 
 ## EXACT NEXT STEP
-(filled at the push: see the bottom of this page)
+The piece is done on its toy. Next is THE MERGE with ENG-35G (t-eng-35g), the merge box's job:
+1. Keep one `catch?: 'tangle'` line.
+2. In `CastPlay.tangled`, call `resetRail(def, s, easy)` (`predators/rail.ts:177`) for every member with `s.rail`.
+3. Decide whether 35G's 'lantern' word joins `ways.ts inWorld`'s list (today the 'lure' way is dropped; the rail step reads `fears`
+   directly, so the lantern works either way).
+4. Re-run railHunter, railFlight and the toy's stills on the merged head, with 35G's tangle in place of the hurt.
+Then 3-5's level lays `rails` rows (below).
 
 ## What was built (file:line)
 - **The kind, on the kit's one state machine** (`src/game/predators/rail.ts`). `stepRail` :229 runs the kit's own phases, stepped by
@@ -75,6 +81,7 @@ below is CHECKED by me (ENG-35H) on the run named, with its log in `reference/qa
 | 1 | RED on base (the same test file run at c5d66fd1a) | `Cannot find module .../predators/rail.ts` `# pass 0` | rail-test-RED-on-base.txt |
 | 1 | planted fault caught (test 1: a 0.3 s shadow, Easy hearing 1.2, a 260 px tip) | in rail-test-4.txt, test 1 ok | rail-test-4.txt |
 | 1 | the flight, both settings | `# pass 3 # fail 0` | railFlight-4.txt |
+| 2 | the whole suite (CLAUDE.md's command plus predators/*), run at 86138596 | see "The whole suite" below | tests-full-1.txt |
 | 2 | predators/*, predatorCasts, predatorRoster, predatorWorld3, lureLay, castPlay, stillness, heroNoise, fight, art/inventory (whole files) | `# tests 111 # pass 111 # fail 0` | tests-pred-2.txt |
 | 2 | art tests and rail tests after the art | `# tests 28 # pass 28 # fail 0` | tests-art-1.txt |
 | 2 | tsc | clean (no output) at every commit | |
@@ -142,5 +149,15 @@ less ahead of where it can see him (the flown margin 0.89 s Normal at 600 px).
 - A dark zone's veil hides anything drawn in the world. A hunter in the dark must be a light (`railLights`) and draw its eyes over the
   veil, as World 3's watcher does.
 
+## The whole suite
+- Run: CLAUDE.md's test command plus `src/game/predators/*.test.ts`, on 86138596 in a clean worktree, started 4:36 PM.
+- At the push (5:05 PM) it was STILL RUNNING: 1587 top-level results, one `not ok`.
+- That one is `ciTests.test.ts` (not ok 717). My two test files sat under `src/game/predators/`, which no workflow runs. Fixed at
+  8d21f859 by moving them to `src/game/` (railHunter.test.ts, railFlight.test.ts); ciTests passes there: `# tests 19 # pass 19 # fail 0`
+  (tests-moved-1.txt).
+- Since 86138596 only `railArt.ts`'s rim alpha, the move and this report changed. The final counts line goes to the lead when the run
+  ends (logs/tests-full-1.txt).
+
 ## Hours and cost
-(filled at the push)
+Started 3:14 PM ET; checkpoint 1 at 3:42 PM; art in at 3:51-4:06 PM; pushed by 5:14 PM: about 2 h against the 2 h budget. Cost:
+get_session shows no usage figure for this session, so the cost is not visible to me.
