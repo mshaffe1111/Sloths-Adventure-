@@ -29,6 +29,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - REL-0108, session_01FhBbYM9yXW1Rb9Xrv4ttZR, Opus xhigh, tags integration; brief briefs-1208/rel-0108.txt (db71f9fb0). Started
   9:47 PM: release-0.10.8 = main bdd0b7720 + ONE merge of t-eng-33v e188e6801; the full set once; the test page; whatsNew lines to the
   lead first. Frozen head ~45 min after the lead's word on the lines; report ~12:20 AM. The PR only on Matt's "push".
+  9:55 PM step 1 GREEN (REPORTED): merge b9acccd60 (local), no conflicts, the tree equals e188e6801; registrycheck PASS, tsc clean.
+  Now: lockall --layouts 16 on main and on b9acccd60, then lockdiff.
 - ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
   notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
   CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
@@ -51,6 +53,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   CHECKPOINT 1 9:51 PM ACCEPTED 9:51 PM (daa857665): phraseCheck flown through InputEngine both settings, plants refused by name; NEW
   PLAYER and CAREFUL bots finish both toys 16/16, 0 rescues, never-stuck guard 8 s (REPORTED). No piece fault yet. Asked: the new
   player's 129 splashes per phrase (a looping phrase would be a piece finding), the CHILD tier.
+  9:53 PM answer (REPORTED; plainBots.test now FAILS if a phrase sets him back on its ledge 3 times running): no phrase loops him (0
+  put-backs on any phrase ledge, every bot, both toys, both settings, 16 seeds). Its splashes are all at the toy's two lianas; the
+  longest run is 22 in a row at liana 2 (Normal, seed 8), 12 on Easy (seed 14); the careful player's longest is 1. No tiers yet.
+  Ruled 9:55 PM: the liana is an old piece and not this job's (finding logged in Next 6); YES to a CHILD-thumb variant (castBots'
+  child press and timing, both toys, both settings, 16 seeds, same failure rule) in this job; new push time to come from it.
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
@@ -74,7 +81,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 6. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
    3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the head at the closing
    (sideways) and hangs up through the hold; one invisible 'walk' frame before a still step; play33b walks to an old fixed mark;
-   t-eng-33k's owed CI; a bare CHILD takes 280-480 s on 3-3; remove scratch worktrees (f5, link4, art33).
+   t-eng-33k's owed CI; a bare CHILD takes 280-480 s on 3-3; remove scratch worktrees (f5, link4, art33, v33w).
+   LIANA WALL (ENG-34E's finding, 9:53 PM): a player who does not read the swing splashed 22 times in a row at one liana over water.
+   The help ladder runs on 1-1 only (helpLadder.ts; help.md section 5 owns the rest). Engine job: the ladder past 1-1, Dot saying
+   the let-go after 3 put-backs at one liana. Until then 3-4's level brief keeps the over-water rule (one liana chain a stage,
+   measured with --firsttimer).
 
 ## Scoreboard (RULES: levels live / hours per level / dollars per level)
 - World 3 levels live: 3 of 9 (3-1, 3-2 in 0.10.6; 3-3 in 0.10.7). 3-3's data was laid in one sitting (DIRECT-33S, 12-07);
