@@ -83,6 +83,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   CHECKPOINT (a) 4:27 PM; GO 4:27 PM: World 4's base target 162.7 -> 166 (a per-world table in stageTime.ts); dry run World 4 median
   174.3 -> 186.9 (4-1 +14.4, 4-4 +13.1 new attempt (pin 0 -> 1), 4-5 +27.4, 4-8 +6.6, 4-9 -5.1, the rest ~0); World 5 (187.5) stays longer.
   D40 ruled: the old builder lengthens its own world at its own target, nothing hand-padded. Push by 5:36 PM, hard stop 6:06 PM.
+  4:36 PM FOUND (CHECKED by it in code and by measurement): the game never plays the old builder's World 4: protoStage.ts:61 HAND_STAGES
+  (3-2..3-9, 4-1..4-9, 5-1..5-5) builds them in any browser (protoStageEnabled = typeof location). The growth check judged test-only
+  stages; 26974f8d would have greened it by lengthening stages no player plays (real game: only 4 timers +5 s).
+  RULED B 4:37 PM: A is loosening in disguise, dropped. The check judges every stage AS THE GAME BUILDS IT (proto, direct, gen2, old only
+  where used), climbs timed by a model proven against the bots, 6 s line and every world kept, planted red. 1 h 30, hard stop 2 h;
+  checkpoint (b) at 20 min with the GROWTH lines as played. If it is not done, REL-0109 waits for it (3-4 and 3-5 ship together).
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
@@ -165,7 +171,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
    question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
-6. Follow-ups: water per pool at its own surface (an engine piece; today one waterY per stage, so a pool above L0 reads as a pit:
+6. Follow-ups: the generator's own tests judge old-builder stages the game builds another way (HAND_STAGES; ENG-GROW 12-09 lists
+   which stageQuality tests); water per pool at its own surface (an engine piece; today one waterY per stage, so a pool above L0 reads as a pit:
    DIRECT-34 12-09); deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
    3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the head at the closing
    (sideways) and hangs up through the hold; one invisible 'walk' frame before a still step; play33b walks to an old fixed mark;
