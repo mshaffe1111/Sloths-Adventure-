@@ -78,8 +78,9 @@ try {
         await sleep(150);
       }
     };
-    const shot = async (name) => {
-      await dismissDot();
+    // (`keep`: the frame is the one the wait stopped on: no tap that moves the clock first; Dot was tapped away before the wait)
+    const shot = async (name, keep = false) => {
+      if (!keep) await dismissDot();
       const file = path.join(outDir, `${name}-${orient.id}.png`);
       await page.screenshot({ path: file });
       console.log('shot', path.basename(file), JSON.stringify(await read(() => {
@@ -113,11 +114,14 @@ try {
     await page.keyboard.down('ArrowUp');
     await until(() => window.__engine().player.climbing && window.__engine().player.y < 640, 300);
     await page.keyboard.up('ArrowUp');
+    await dismissDot(400);
     await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.vine && Math.abs(q.th.x - 2074) < 1); return Math.abs(r.sway.a) > 0.06; }, 900);
-    await shot('t1-climb-midswing');
+    await shot('t1-climb-midswing', true);
     await read(() => { const p = window.__engine().player; Object.assign(p, { x: 700, y: 770, vx: 0, vy: 0, grounded: true, climbing: false }); });
+    await step(300);
+    await dismissDot(400);
     await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); return tp.runs.some((r) => Math.abs(r.sway.a) > 0.08 && r.th.x < 1000); }, 900);
-    await shot('t2-hanging-midswing');
+    await shot('t2-hanging-midswing', true);
     await read(() => { const p = window.__engine().player; Object.assign(p, { x: 2880, y: 510, vx: 0, vy: 0, grounded: true, climbing: false }); });
     await until(() => { const tp = window.__engine().pieces.find((p) => p.kind === 'thread'); const r = tp.runs.find((q) => q.fuse && Math.abs(q.th.x - 3110) < 1); return r && tp.reach(r.fuse, window.__engine().pieceHost) > 230; }, 600);
     await shot('t3-fuse-front');
