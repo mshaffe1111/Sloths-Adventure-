@@ -161,23 +161,34 @@ export function drawRailHunter(ctx: CanvasRenderingContext2D, def: PredatorDef, 
     if (u > 0.02) ctx.drawImage(pic, 0, 0, pic.width, pic.height * u, h.x - c.wide - 14, top, (c.wide + 14) * 2, deep);
     ctx.globalAlpha = a;
   }
-  // the tip's shadow on the ground (darkening as the touch comes), and the tip
+  // the tip's shadow on the ground: THE FAIRNESS TELL, so it must read on a phone in the dark. A dark pool that grows and darkens as the
+  // touch comes, ringed in the eye-light's colour and beating faster toward the touch; the tip comes down over it as it does
   if (r.tip !== 'none') {
     const shadowLen = Math.max(0.01, def.rail.shadow.normal);
     const k = r.tip === 'shadow' ? Math.min(1, r.tipT / shadowLen) : r.tip === 'touch' ? 1 : Math.max(0, 1 - r.tipT / 0.45);
-    ctx.fillStyle = `rgba(10, 6, 4, ${(0.25 + 0.4 * k).toFixed(3)})`;
+    const rx = 24 + 18 * k, ry = 7 + 4 * k;
+    ctx.fillStyle = `rgba(8, 4, 2, ${(0.5 + 0.4 * k).toFixed(3)})`;
     ctx.beginPath();
-    ctx.ellipse(r.tipX, r.tipY - 2, 16 + 16 * k, 5 + 3 * k, 0, 0, Math.PI * 2);
+    ctx.ellipse(r.tipX, r.tipY - 2, rx, ry, 0, 0, Math.PI * 2);
     ctx.fill();
-    // the tip: a thorned tendril down from the head; down to its reach while it touches, partway while its shadow shows
+    if (r.tip !== 'up') {
+      const beat = 0.5 + 0.5 * Math.sin(t * (10 + 18 * k));
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = `rgba(255, 196, 120, ${(0.55 + 0.4 * beat).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(r.tipX, r.tipY - 2, rx + 5, ry + 3, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // the tip: a thorned tendril down from the head; it comes down through the shadow, to its reach while it touches
     const reach = s.y + def.rail.tip;
-    const end = r.tip === 'touch' ? reach : r.tip === 'shadow' ? h.y + HEAD.h / 2 + (reach - h.y - HEAD.h / 2) * 0.35 * k : h.y + HEAD.h / 2 + (reach - h.y - HEAD.h / 2) * 0.5 * k;
+    const from = h.y + HEAD.h / 2;
+    const end = r.tip === 'touch' ? reach : r.tip === 'shadow' ? from + (reach - from) * (0.2 + 0.55 * k) : from + (reach - from) * 0.6 * k;
     ctx.strokeStyle = '#3b2a1e';
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(h.x, h.y + HEAD.h / 2 - 6);
-    ctx.quadraticCurveTo(h.x + 10 * Math.sin(t * 5), (h.y + end) / 2, r.tipX, end);
+    ctx.moveTo(h.x, from - 6);
+    ctx.quadraticCurveTo(h.x + 10 * Math.sin(t * 5), (from + end) / 2, r.tipX, end);
     ctx.stroke();
     ctx.fillStyle = '#5c4030';
     ctx.beginPath();

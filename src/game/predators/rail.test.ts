@@ -58,7 +58,9 @@ test('Easy is never harder in any number (tell, chase, search, tip shadow, heari
   assert.ok(tellOf(d, true) >= tellOf(d, false) && tellOf(d, false) >= TELL_MIN);
   assert.equal(tellOf(d, false), 1.0);
   assert.ok(Math.abs(tellOf(d, true) - 1.6) < 1e-9);
-  assert.equal(chaseOf(d, false), 230);
+  // (the lead's ruling, 3:43 PM ET 12-09: Normal 300, a little faster than his 285; Easy 170, slower than him)
+  assert.equal(chaseOf(d, false), 300);
+  assert.ok(chaseOf(d, false) > PHYS.maxRun);
   assert.ok(Math.abs(chaseOf(d, true) - 170) < 1e-9);
   assert.equal(searchOf(d, false), 3);
   assert.equal(searchOf(d, true), 2);

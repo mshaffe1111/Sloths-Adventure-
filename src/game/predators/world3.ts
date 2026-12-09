@@ -51,13 +51,14 @@ export const OLD_THORN: PredatorDef = {
   sight: { ahead: 200, behind: 200, tall: 420 },
   // (the seconds it looks at a noise's spot before it sleeps again)
   hears: 2.5,
-  // (asleep it drifts 40 px/s; the chase, Normal; Easy x easy.speed)
-  speed: { rest: 40, hunt: 230 },
+  // (asleep it drifts 40 px/s; the chase, Normal: 300, a little faster than his 285 run, the lead's ruling 3:43 PM ET 12-09 after the flight
+  //  (railFlight.test.ts); Easy x easy.speed: 170, slower than him)
+  speed: { rest: 40, hunt: 300 },
   engage: 60, tell: 1.0,
   // (the act is the feeling tip: it touches for 0.8 s, 56 px wide, down from the rail rail.tip px)
   act: { aim: 'below', seconds: 0.8, speed: 0, reach: 56, tall: 120 },
   recover: 0.8, cool: 1, giveUp: 3,
-  easy: { tell: 1.6, cool: 1, speed: 170 / 230 },
+  easy: { tell: 1.6, cool: 1, speed: 170 / 300 },
   fears: ['lantern'],
   catch: 'tangle',
   rail: {

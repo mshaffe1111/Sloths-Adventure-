@@ -47,8 +47,8 @@ function waryOver(cast: CastPlay, x: number): void {
   Object.assign(s.rail!, { mood: 'wary', search: -1, tip: 'none' });
 }
 
-test('the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; and a chase of 300 flown beside it)', () => {
-  for (const chase of [undefined, 300]) {
+test('the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board\'s 230 flown beside it)', () => {
+  for (const chase of [undefined, 230]) {
     for (const easy of [false, true]) {
       played(easy, (sim, cast) => {
         const m = cast.railers[0];
