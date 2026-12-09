@@ -56,6 +56,9 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   PROGRESS 3:52 PM (e5d28ff1): a second creep phrase; quick medians 141.9-148.4 s seeds 1-12 both settings (min 141.6; the 1-40 rerun
   at the final head); lip-drip proof green 80/80, the plant bites 3/20; FIXED ITS DATA: the caps' moss dip sat under the drown line
   (plain bots with the thumb drowned 5/16 on Easy), raised to 2760. Lock, plain bots, stills running. Read by the lead 3:57 PM.
+  4:05 PM: upright framing FIXED in data (creep ledges 120 px, first notes 198 px past the lip; checked on the page, reported). FOUND:
+  one water line per stage makes L1/L2 pools read as black pits upright. RULED 4:05 PM: B, every water stretch on L0, ups between them
+  (A ships it rough); water per pool goes to the engine follow-ups. Done now ~6:15 PM, hard stop 7:31 PM. Plan type 'ascent' -> 'sprint'.
 - ENG-35H (the roof-rail hunter), session_01FhBbYLmrFfPGfirZ6FoHwD, started 3:14 PM, xhigh, t-eng-35h from c5d66fd1a; brief
   briefs-1209/eng-35h.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-91 (3-96 was taken).
   CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
@@ -150,7 +153,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
    question after the 3-4 words. TOMORROW (Thu 12-10): Matt plays 3-4; on "push", 0.10.9.
 4. ENG-33N (a story line queued at the exit is lost); THUMB's follow-on (t-eng-thumb takes main first, release.md step 8).
 5. Matt still to give: Skip tips hiding a level's own story lines; whether his phone shows 0.10.7 (asked 8:06 PM).
-6. Follow-ups: deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
+6. Follow-ups: water per pool at its own surface (an engine piece; today one waterY per stage, so a pool above L0 reads as a pit:
+   DIRECT-34 12-09); deploy.yml test jobs need a time limit (a hung test would hold the deploy 6 hours); drawcheck time (now ~19 min);
    3-3's upright framing (the first screen about 40% dark); Dot over Pokey upright; Dot's wall card covers the head at the closing
    (sideways) and hangs up through the hold; one invisible 'walk' frame before a still step; play33b walks to an old fixed mark;
    t-eng-33k's owed CI; a bare CHILD takes 280-480 s on 3-3; remove scratch worktrees (f5, link4, art33, v33w).
