@@ -1,0 +1,45 @@
+== r35-an-up
+  SAID 2.5s x638: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x924: Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 6.7s x1790: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 7.2s x1927: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 9.7s x2627: DotFlick up by the post to grab on.Skip tips
+  SAID 10.2s x2766: Dot+4Flick up by the post to grab on.Skip tips
+  SAID 10.7s x2904: Dot+5Flick up by the post to grab on.Skip tips
+  SAID 16.3s x4011: DotIn the moss! Hold still!
+  SAID 16.8s x4150: Dot+4In the moss! Hold still!
+  SAID 24.9s x5078: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 25.9s x5243: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 34.1s x6122: DotDon't. Move.
+  SAID 34.6s x6143: Dot+1Don't. Move.
+  SAID 46.3s x7760: DotIt stops at the light! ...Can we live here?
+  SAID 46.8s x7897: Dot+1It stops at the light! ...Can we live here?
+  SAID 53.4s x9087: DotIt goes where the noise goes. So give it one.
+  SAID 53.9s x9151: Dot+1It goes where the noise goes. So give it one.
+  SAID 63.1s x10229: DotIt goes where the noise goes. So give it one.
+  SAID 144s x16750: Pokey+1It's going back to sleep. Grandma was nearly right.
+  SAID 149.1s x18169: Pokey+2It's going back to sleep. Grandma was nearly right.
+== r35-ke-side
+  SAID 2.6s x463: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.6s x739: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1320: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.2s x1467: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 7.2s x1743: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 7.7s x1882: Dot+3One of these plants isn't like the others. Hmm.Skip tips
+  SAID 10.3s x2582: DotFlick up by the post to grab on.
+  SAID 10.8s x2720: Dot+5Flick up by the post to grab on.
+  SAID 11.3s x2858: Dot+6Flick up by the post to grab on.
+  SAID 17s x3202: DotIn the moss! Hold still!
+  SAID 17.5s x3225: Dot+5In the moss! Hold still!
+  SAID 26.1s x5597: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 26.6s x5736: Dot+3Nope. I'll be right here. In the light. Where the light is.
+  SAID 34.7s x6471: DotDon't. Move.
+  SAID 35.2s x6535: Dot+2Don't. Move.
+  SAID 47.9s x7530: DotIt stops at the light! ...Can we live here?
+  SAID 48.4s x7678: Dot+2It stops at the light! ...Can we live here?
+  SAID 55.5s x9015: DotIt goes where the noise goes. So give it one.
+  SAID 56s x9153: Dot+1It goes where the noise goes. So give it one.
+  SAID 65.2s x10248: DotIt goes where the noise goes. So give it one.
+  SAID 135.7s x16698: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 136.2s x16837: Pokey+1It's going back to sleep. Grandma was nearly right.
+  SAID 140.8s x18098: Pokey+2It's going back to sleep. Grandma was nearly right.

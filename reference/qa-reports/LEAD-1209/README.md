@@ -18,3 +18,21 @@
 - middle, Easy, sideways 844x390: SHRINE at game 168.6 s. Lives lost 0, hits 0, rescues 0, page errors 0, console errors 0.
 - Seen in the stills: the grotto stretch reads very dark upright, with Pokey small in it. DIRECT-34 had already named it rough; it
   goes to the engine follow-ups (lit water surface, grotto light).
+
+## 3-5 EARLY PLAY at t-direct-35 5eae550c3 (6:01 PM, CHECKED; not the final: the throw and curtain skills are not merged yet)
+- adult, Normal, upright: SHRINE at game 149.6 s. kid, Easy, sideways: SHRINE at game 141.8 s. Each: 0 lives lost, 0 hits, 0 rescues,
+  0 page errors, 0 console errors.
+- FOUND: Dot's lines lag far behind their spots (3-5-early-said-5eae550c3.txt, each line's game time and x when it came on screen).
+  | Line | Laid at | On screen (Normal) | On screen (Easy) |
+  |---|---|---|---|
+  | border | 1650 | 1790, and again at 5078 | 5597 |
+  | "In the moss! Hold still!" | 2650 | 4011 | 3202 |
+  | "Don't. Move." | 2820 | 6122 | 6471 |
+  | the pebble | 8450 | 9087, and again at 10229 | 9015, and again at 10248 |
+  | Dot's closing reply | 16700 | never shown before the shrine at 18300 | never shown |
+- WHY:
+  - Dot's guide keeps 10-12 s between cards (STAGE-RULES §6).
+  - The first 3,000 px also fire the dark fallback card (it waits for a tap), the rope lesson "Flick up by the post to grab on." and,
+    on Easy, World 3's fern line. The curtains' bare roots are laid as ropes (lay.ts roots -> Rope), so the rope lesson fires.
+  - 3-5's own lines sit 170 px apart (the curtain pair) and 100 px apart (the closing pair).
+  - A card cut short is shown again later (the border line, the pebble line).
