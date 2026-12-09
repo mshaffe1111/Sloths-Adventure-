@@ -211,6 +211,14 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   both at the root, test-side, one commit each: (a) 3-4 held to laying its threads and no fuse/eye; (b) realPlay.test builds a DIRECT_LEVELS
   id as the game does (generateStage, both settings) not the dead proto. FOLLOW-UP (engine): remove the dead proto plans of direct ids
   from HAND_STAGES. DIRECT-35 told to run thread.test + realPlay.test + every test importing direct/registry, stagePlan or HAND_STAGES.
+- REL-0109 6:36 PM: both test fixes in (f9b19f639 thread.test, 4564bafaf realPlay.test; I read the diff: stricter, nothing loosened);
+  26/26 (was 24/2); probe: 3-2/3-3/3-4 x N/E really read, 0 pickups past the shrine. 6:46 PM the 86 importer files: 880/883 (2 todo
+  known), ONE NEW RED, a GAME DEFECT from DIRECT-34 (reproduced on 34833a217 alone): stageSheets.test:76, 3-4's preload row is still the
+  sinkhole's ['props2']: its hum-thread, hum-drip, hum-grotto and w3-caps are NOT preloaded on the phone (late or blank art). RULED 6:45 PM:
+  REL-0109 fixes the row on the candidate (STAGE_DRAWS['3-4'] exactly what it draws; W3_CAP_STAGES + 3-4), then reruns. DIRECT-35 told
+  to run stageSheets.test and fix 3-5's own row. LESSON for the level card: a level that changes a shared row (stagePlan, stageSheets,
+  registry) runs every test file that imports it (DIRECT-34 ran 20 import-sized files; three reds reached the release).
+- DIRECT-35 433768552 (6:36 PM): the shrine moved to 28,800 (Dot's reply 3 s+ on screen), as sent back.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
