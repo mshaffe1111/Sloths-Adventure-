@@ -52,7 +52,7 @@ export const X = {
   /** beat 7: the only gap on (water), under the third head */
   gap: [8950, 9100] as const,
   /** beat 7: the pebble pile, on the safe side of the gap, in view of Dot's line */
-  pile: 8600,
+  pile: 8760,
   /** beat 7: past the gap, a crossing to the curtain (it still listens over the gap) */
   leaves7: [9150, 9420] as const, c7: 9530,
   /** beat 8: the gallery in two halves, a lantern between and a head over each: twelve curtains, then ten, every 230 px (about 2.6 of
@@ -139,7 +139,7 @@ function layout(s: Setting): DirectLayout {
       pebbles: [{ x: X.pile, floor: FLOOR }],
       ...curtains([X.c7]),
       leaves: [{ x0: X.leaves7[0], x1: X.leaves7[1], floor: FLOOR }],
-      says: [{ x: 8450, text: LINES_35.pebble, teach: true }],
+      says: [{ x: 8620, text: LINES_35.pebble, teach: true }],
     },
     {
       name: '8 the curtain gallery', x0: 9700, x1: 15950,
