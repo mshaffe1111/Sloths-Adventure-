@@ -61,10 +61,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   CHECKPOINT 1 3:42 PM ACCEPTED 3:43 PM (d7e0554f; rail.ts on core.ts phases, TELL_MIN held; rail.test 11/11, RED on base; 111/111
   related; flown on the real engine). FOUND: Pokey runs 285 px/s, not 200. RULED: chase Normal 300 (a little faster), Easy 170
   (slower than him); the tip's shadow must read clearly; the body needs a rim of light in the dark.
+  4:00 PM: pics 1-8 read (pre-art); SENT BACK: the edge pulse is a thin scribble at the screen's edge: a soft beating glow band.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
   CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
   lantern edge glow, tangle). Meets 35H at: fear 'lantern', `catch?: 'tangle'`, CastPlay.tangled.
+  4:04 PM (44f7c949): the painted art wired (5 pieces, w3-35#*); artcheck PASS and lock 102/102 EXIT 0, CHECKED by the lead 4:04 PM;
+  its related tests 1341/1341 NOT CHECKED (the committed log stops at ok 1227, no summary; asked for the finished log). Drawcheck alone next.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
