@@ -9,6 +9,7 @@
  *     small code touch (STAGE-RULES §4). The code-drawn shapes below draw only while a picture loads (named stand-ins).
  * Nothing allocates per frame (PERFORMANCE-RULES §3.1): the strand's points are a kept array.
  */
+import { drawDrip } from './dripArt.ts';
 import type { Platform, Vine } from './types.ts';
 import type { PodColumn, PodState } from './podfall.ts';
 import { trackAtlas } from './atlasLoader.ts';
@@ -220,6 +221,8 @@ const POD_DRAW = 21;
  * his own column), falling with fluff streaming off it, then a white burst on the wood (stand-in, code-drawn).
  */
 export function drawPod(ctx: CanvasRenderingContext2D, p: PodColumn, s: PodState, t: number, vine?: Pick<Vine, 'topY' | 'bottomY'>) {
+  // (a pod with no vine is a DRIP, World 3's drop on a stage beat (barRows.ts 'drips'): its own painted pictures, dripArt.ts)
+  if (p.vine === undefined) return drawDrip(ctx, p, s, t);
   const r = POD_DRAW;
   // (its bottom hangs at the column's top, where the fall starts: podfall.ts rockAt's y is the pod's bottom)
   const hangY = p.top - r * 1.9;

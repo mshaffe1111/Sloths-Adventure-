@@ -135,7 +135,8 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, type CastHero } from './castPlay.ts';
 import { punchNoise } from './heroNoise.ts';
-import { drawPieces, piecesHurt, respawnPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { offLight } from './dotLight.ts';
+import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
@@ -191,7 +192,11 @@ import {
 import { InputEngine } from './inputEngine.ts';
 import { sound } from './audio.ts';
 import type { DrumBeat } from '../audio/drum.ts';
-import { drumDoubled, tempoBeat, type TempoSpec } from './tempo.ts';
+import { drumDoubled, tempoBar, tempoBeat, type TempoSpec } from './tempo.ts';
+import { onHum } from './thread.ts';
+import { humScore } from './humTune.ts';
+import { HumMusic } from './humMusic.ts';
+import { BarRun } from './phrase.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { bossMaterial, materialFor } from '../audio/combat.ts';
 import { FEET, endStagger, isPredator, staggerPredator, stepPredator, stepSpider, turtleGuard } from './predatorAI.ts';
@@ -655,6 +660,18 @@ export class GameEngine {
    *  aimed and not yet reached */
   private readonly breathLags = new Map<string, number>();
   private breathWatch: BreathWatch[] = [];
+  /** the stage's bar and its phrases (phrase.ts; ENG-34A, the ONE CLOCK): made at the start of a stage with a tempo, stepped right after
+   *  the clock, told of every put-back. null on a stage with no tempo */
+  private bar: BarRun | null = null;
+  /** one step of the bar: where he is against each listening ledge; a ledge he has just come to stand on is where a lost heart or
+   *  life puts him back from now, when it is further on than the place he holds (PieceHost.respawnAt's rule) */
+  private barStep() {
+    const b = this.bar;
+    if (!b || !b.ledges.length) return;
+    const p = this.player;
+    const came = b.step({ x: p.x, y: p.y, grounded: p.grounded, holding: !!(p.climbing || p.isVineSwinging || p.hanging) }, this.gameTime);
+    if (came) this.pieceHost.respawnAt((came.x0 + came.x1) / 2, came.floor);
+  }
   private get gameTime(): number { return this.clock.time(); }
   /** the court's drum (2-9.md NEW 2, R-165.449): the stage's beat on this run's setting, made once per tempo */
   private drumBeat: { t: TempoSpec; b: DrumBeat } | null = null;
@@ -662,7 +679,8 @@ export class GameEngine {
    *  hits are put on the audio clock where game time will reach them (audio/drum.ts DrumSchedule) */
   private drumStep() {
     const t = this.currentStage.tempo;
-    if (!t) return;
+    // (a hum stage is drumless: its music is his notes and the band, humMusic.ts; the lead's ruling, 12-08)
+    if (!t || this.humMusic) return;
     if (this.drumBeat?.t !== t) this.drumBeat = { t, b: { beats: t.beats, beat: tempoBeat(t, this.easy) } };
     // (the twist, ENG-29-e G1: doubled while his middle is inside a span the brief's mark laid, tempo.ts drumDoubled, on both settings)
     sound.drumTick(this.drumBeat.b, this.gameTime, drumDoubled(t, this.player.x + this.player.width / 2));
@@ -782,6 +800,7 @@ export class GameEngine {
     get standingOnId() { return e.standingOnId; },
     get platforms() { return e.platforms; },
     get clock() { return e.clock; },
+    get bar() { return e.bar; },
     get vineClock() { return e.vineClock; },
     slowMo: (seconds) => {
       e.slowMoLeft = Math.max(e.slowMoLeft, seconds);
@@ -1035,6 +1054,12 @@ export class GameEngine {
   private dbgStrike: Rect | null = null;
 
   private exitTotemReached: boolean = false;
+  /** the exit's moment a piece plays (StagePiece.exit: 3-4's replay, ENG-34D): it started (at the door), whether a tap (a punch, a jump
+   *  or a kick: a still tap on the glass is a punch, touchGestures.ts) was down a step ago, so only a new one ends it (a jump still
+   *  buffered from the run in is none), and the seconds the clear card has waited for it, kept out of the stage's time */
+  private exitOn = false;
+  private exitTap = false;
+  private exitHeld = 0;
   /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
   /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
@@ -1249,6 +1274,8 @@ export class GameEngine {
     this.clock = beatClock(st.clocks ?? [], this.easy, this.clock.time());
     this.breathLags.clear();
     this.breathWatch = [];
+    // (the stage's bar on that same clock, and its listening ledges: phrase.ts)
+    this.bar = st.tempo ? new BarRun(st.tempo, this.easy, st.ledges ?? []) : null;
     // (the stage's runtime pieces, once its platforms and its clock are made: pieces/index.ts)
     this.startPieces();
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
@@ -1890,10 +1917,18 @@ export class GameEngine {
     if (this.down) {
       this.stepDown(dt);
       this.drumStep();
+      this.humStep();
       return;
+    }
+    // (a piece's exit moment (3-4's replay, ENG-34D): a new tap ends it. Read before anything takes the press: a punch is used up below)
+    if (this.exitOn && !this.isGameOver) {
+      const tap = this.exitTapDown();
+      if (tap && !this.exitTap) skipPieces(this.pieces);
+      this.exitTap = tap;
     }
     this.clock.step(dt);
     this.drumStep();
+    this.barStep();
     // (a breathing row aimed at his last put-back: when he reaches its mark, the pace he came back at is kept for the next: breathAim.ts)
     if (this.breathWatch.length) this.breathWatch = noteArrivals(this.breathWatch, this.player.x + this.player.width / 2, this.clock.time(), this.breathLags);
     this.irisOpen = Math.max(0, this.irisOpen - dt);
@@ -2002,6 +2037,7 @@ export class GameEngine {
     this.camFrame = null;
     if (this.pieces.length) {
       stepPieces(this.pieces, dt, this.pieceHost);
+      this.humStep();
       // (the post's letters posted so far, each a moment a story line can wait on: post.ts postMoments, wayside.ts StageWay.on)
       const post = this.pieces.find((q) => q.kind === 'post') as PostPiece | undefined;
       if (post) for (const m of postMoments(post.open)) if (!this.moments.includes(m)) this.moments.push(m);
@@ -3114,6 +3150,7 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
+        this.splashToLedge();
       } else if (river?.safe && !this.floodDeepRiver(river) && p.y > river.surfaceY + 8 && !this.isGameOver) {
         // a teaching river (2-1): a splash and back to the bank to try again, no life lost
         this.rungPutBack(p.x);
@@ -3127,6 +3164,7 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
+        this.splashToLedge();
         // a rising teaching river (2-8) goes back down for the next try
         if (river.flood) this.floodAt.delete(river);
       } else if (river && p.y > river.surfaceY + 8 && !this.isGameOver) {
@@ -3756,9 +3794,17 @@ export class GameEngine {
       if (isExitUnlocked ? atExitDoor(p, doorX, doorY) : atSealedDoor(p, doorX, doorY)) {
         if (isExitUnlocked) {
           this.exitTotemReached = true;
+          // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
+          if (this.exitItemRef) this.exitItemRef.touched = true;
           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
           sound.playExitChime();
           buzz('clear');
+          // (a piece's exit moment starts here: 3-4's replay of his song, ENG-34D; a fresh input from now is a tap that ends it)
+          if (this.pieces.length) {
+            exitPieces(this.pieces, this.pieceHost);
+            this.exitOn = true;
+            this.exitTap = this.exitTapDown();
+          }
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
         } else {
@@ -3804,10 +3850,18 @@ export class GameEngine {
         if (p.grounded) p.x = this.cheerX; // he stays at the door while he cheers
       }
     }
+    // (a piece's exit moment the card waits for (3-4's replay, at most REPLAY.most s): he stands at the door; a tap ends it, ENG-34D)
+    if (isWin && !this.isGameOver && this.exitTotemReached && this.exitOn) {
+      if (piecesHold(this.pieces)) {
+        if (!cheering) this.exitHeld += dt;
+        cheering = true;
+        p.vx = 0;
+      }
+    }
     if (isWin && !this.isGameOver && !cheering) {
       this.isGameOver = true;
       const stars = calculateLevelStars(
-        (p.cheerAt ?? this.gameTime),
+        (p.cheerAt ?? this.gameTime - this.exitHeld),
         this.currentStage.config.timeLimit,
         p.hp / p.maxHp,
         objType === 'boss_lair' ? (bossDefeated ? 1 : 0) : currentProgress / Math.max(1, this.currentStage.config.targetCount),
@@ -3817,8 +3871,8 @@ export class GameEngine {
       this.report(true, stars);
       // a find still waiting for a safe moment is shown now (it was kept at the touch)
       for (const fid of this.findsWaiting.splice(0)) this.callbacks.onFindShow?.(fid);
-      recorder.event('finish', Math.round(p.cheerAt ?? this.gameTime));
-      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.gameTime), this.runScore);
+      recorder.event('finish', Math.round(p.cheerAt ?? this.gameTime - this.exitHeld));
+      this.callbacks.onVictory(stars, Math.round(p.cheerAt ?? this.gameTime - this.exitHeld), this.runScore);
     }
 
     // --- Particle System Update ---
@@ -4035,7 +4089,8 @@ export class GameEngine {
     const exit = exitItem ? clamp01((900 - Math.abs(exitItem.x - p.x)) / 500) : 0;
     const room = this.kit?.inRoom ?? -1;
     const puzzle = room >= 0 && !this.kit!.solved(room) ? 1 : 0;
-    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss };
+    // (a hum stage: the band's layers, and the recorded piece rests: adaptive.ts humBand)
+    return { danger: boss ? 0 : danger, dark: this.darkShow, exit, puzzle, boss, band: this.humMusic ? this.humMusic.layers : null };
   }
 
   // ===========================================================================================
@@ -4926,6 +4981,36 @@ export class GameEngine {
   /** the stage's runtime pieces from its own data (pieces/index.ts): every registered kind is asked; a kind it lays none of starts none */
   private startPieces() {
     this.pieces = startPieces(this.currentStage, this.pieceHost);
+    this.startHum();
+  }
+
+  /** a hum stage's music (3-4, ENG-34C; humMusic.ts): its notes heard as the thread piece tells them (thread.ts onHum), its band; any
+   *  other stage, none */
+  private humMusic: HumMusic | null = null;
+  private humOff: (() => void) | null = null;
+  private startHum() {
+    this.humOff?.();
+    this.humOff = null;
+    this.humMusic = null;
+    const st = this.currentStage;
+    if (!st.tempo || !st.threads?.some((t) => t.note)) return;
+    const m = new HumMusic(humScore(st.threads, st.ledges ?? []), { bar: tempoBar(st.tempo, this.easy), beat: tempoBeat(st.tempo, this.easy), beats: st.tempo.beats }, this.easy);
+    this.humMusic = m;
+    // (the exit's replay of his song (ENG-34D, HumNote.replay) is only HEARD: rung at its time, never judged, so it never brings a band
+    //  layer in or drops one, and Easy's band never answers it; every note he plays and every phrase told goes to hear. ENG-34Y)
+    this.humOff = onHum(st, (e) => (e.kind === 'note' && e.replay ? m.ring(e, e.t) : m.hear(e, this.gameTime)));
+  }
+  /** one step of the hum's music (after the pieces': the notes they told this step are heard), on the audio clock */
+  private humStep() {
+    const m = this.humMusic;
+    if (m) sound.humTick(this.gameTime, m.step(this.gameTime, this.bar));
+  }
+  /** a lost life or a put-back to a ledge: the band drops back to the hum, and what is on the audio clock is cut */
+  private humDrop() {
+    const m = this.humMusic;
+    if (!m) return;
+    m.drop(this.gameTime);
+    sound.humHold(this.gameTime);
   }
 
   /** the stage's cast from its own data, at every stage start: the kit takes the animals the brief names (castPlay.ts); none named, none taken */
@@ -5358,6 +5443,12 @@ export class GameEngine {
     this.callbacks.onStageStats?.(s);
   }
 
+  /** a tap's press is down (a punch, a jump or a kick): what ends a piece's exit moment (ENG-34D) */
+  private exitTapDown(): boolean {
+    const s = this.input.state;
+    return !!(s.jumpPressed || s.punchPressed || s.kickPressed);
+  }
+
   private buildStats(win: boolean, stars: number): StageStats {
     let floraTotal = 0;
     let floraCollected = 0;
@@ -5375,7 +5466,7 @@ export class GameEngine {
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
-      timeSec: this.gameTime,
+      timeSec: this.gameTime - this.exitHeld,
       timeLimit: this.currentStage.config.timeLimit,
       maxStompChain: this.statMaxStompChain,
       maxCombo: this.statMaxCombo,
@@ -5390,6 +5481,8 @@ export class GameEngine {
       // (a stage's pacer, pieces/pacerPiece.ts: the race's verdict when he reached the dock; a medal's, never a fail)
       ...((v) => (v ? { race: v } : {}))((this.pieces.find((q) => q.kind === 'pacer') as { verdict?: StageStats['race'] } | undefined)?.verdict),
       ...(this.w5 ? this.w5.tally(this.collectibles, win) : {}),
+      // (what the stage's pieces add: 3-4's tally per phrase, ENG-34D; nothing on a stage whose pieces add nothing)
+      ...(this.pieces.length ? piecesStats(this.pieces) : {}),
       ...(this.dotRun ? { scratches: this.dotRun.fl.scratches } : {}),
       ...(this.mc ? { hints: this.mc.hintsAsked } : {}),
       difficulty: this.easy ? 'easy' : 'normal',
@@ -5951,6 +6044,7 @@ export class GameEngine {
     this.down = { t: 0, reason, last };
     // (game time stops here: the drum's hits not yet sounded are cut, put back on their beats when it runs again)
     if (this.currentStage.tempo) sound.drumHold(this.gameTime);
+    this.humDrop();
   }
 
   /** the life-lost beat, one frame: when it is over, the flag (or the Game Over card) */
@@ -6337,11 +6431,43 @@ export class GameEngine {
     return { asking: this.helpAsking, grown: this.grown.slice(), paused: this.isPaused, on: !!this.help };
   }
 
+  /**
+   * A splash in soft water (a teaching pool, a teaching river: no life on either setting) while a phrase counts in or plays: he is set on
+   * ITS listening ledge's middle, not the water's `back` spot, and the put-back hooks run (the phrase starts again on the first ONE after
+   * he steps off it; the pieces put back what his try changed). One rule for the player: fall during the song, start the song again from
+   * its ledge (the lead's ruling, ENG-34A, 11:16 AM ET 12-07; phrase.ts). Outside a phrase the splash is what it always was. Called just
+   * after a splash has set him on `back`.
+   */
+  private splashToLedge() {
+    // (a splash is a fall: a hum stage's band drops back to the hum, in a phrase or not)
+    this.humDrop();
+    const ledge = this.bar?.during(this.gameTime);
+    if (!ledge) return;
+    const p = this.player;
+    p.x = (ledge.x0 + ledge.x1) / 2;
+    p.y = ledge.floor;
+    // (the ledge may be far back: the view cuts to him there, as a soft fall's does, never a long pan)
+    const fr = framing(this.viewCssW, this.viewCssH, this.camera.viewportWidth);
+    this.camera.x = Math.max(0, p.x - this.camera.viewportWidth * FRAME.across);
+    this.camera.y = Math.max(0, p.y - this.camera.viewportHeight * travelFeet(fr.feetAt, towerLead(this.currentStage, this.mode)));
+    this.camCut = true;
+    this.camera.targetX = this.camera.x;
+    this.camera.targetY = this.camera.y;
+    this.camAnchorY = NaN;
+    this.bar!.putBack(p.x, p.y, this.gameTime);
+    if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+  }
+
   /** Easy's soft fall on land (softOn): back on the last still ground he stood on, nothing lost. False when it does not apply */
   private softFall(): boolean {
-    const at = this.softAt;
-    if (!this.softOn || !at) return false;
+    const softAt = this.softAt;
+    if (!this.softOn || !softAt) return false;
     const p = this.player;
+    // (a soft fall while a phrase counts in or plays puts him back on ITS listening ledge, its middle, and the put-back hooks run: the
+    //  phrase starts again on the first ONE after he steps off it, and the pieces put back what his try changed. The lead's ruling,
+    //  ENG-34A (phrase.ts). Outside a phrase it is the soft fall it always was)
+    const ledge = this.bar?.during(this.gameTime) ?? null;
+    const at = ledge ? { x: (ledge.x0 + ledge.x1) / 2, y: ledge.floor } as typeof softAt : softAt;
     recorder.event('softFall', Math.round(p.x));
     // (the x he fell at: the piece he was trying to reach, for the help ladder once he is back on his ledge)
     const fellX = p.x;
@@ -6378,6 +6504,12 @@ export class GameEngine {
     this.camAnchorY = NaN;
     if (this.help) this.helpPutBack(fellX);
     else this.rungPutBack(fellX);
+    if (ledge) {
+      this.bar!.putBack(p.x, p.y, this.gameTime);
+      if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+    }
+    // (a fall: a hum stage's band drops back to the hum, in a phrase or not; every set-back that costs no life comes through here)
+    this.humDrop();
     return true;
   }
 
@@ -6570,8 +6702,11 @@ export class GameEngine {
     // comes to it (at the soonest the first time, then as late as he came back last time), while the iris is still fully closed
     // (nothing is seen to jump)
     this.breathWatch = aimBreaths(this.platforms, p.x + p.width / 2, this.clock.time(), PHYS.maxRun, this.clock, this.breathLags);
+    // (a phrase counting in or playing ends its run; it starts again on the first ONE after he steps off its ledge: phrase.ts)
+    this.bar?.putBack(p.x, p.y, this.gameTime);
     // (the stage's runtime pieces put back what his run changed: pieces/index.ts)
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
+    this.humDrop();
   }
 
   /**
@@ -7557,6 +7692,9 @@ export class GameEngine {
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
+    // (3-4's hum: what Dot reads of the light he makes, dotLight.ts; off on every other stage: she is as she always was)
+    out.light ??= offLight();
+    piecesLight(this.pieces, this.pieceHost, out.light);
     // (a boss's open weak spot, for Dot to keep her bubble off: copied into the view, no new object)
     const bs = this.boss;
     const bd = this.bossDef;

@@ -7,6 +7,8 @@
  *
  * Order is the registry's order, every step and every layer, so two pieces never race.
  */
+import type { DotLight } from '../dotLight.ts';
+import type { StageStats } from '../badges.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { PAD_PIECE } from './padPiece.ts';
@@ -24,10 +26,13 @@ import { THREAD_PIECE } from './threadPiece.ts';
 import { EYES_PIECE } from './eyesPiece.ts';
 import { BEAT_SCRIPT_PIECE } from './beatScriptPiece.ts';
 import { FROG_LINE_PIECE } from './frogLinePiece.ts';
+import { LEDGE_PIECE } from './ledgePiece.ts';
+import { BACKDROP_PIECE } from './backdropPiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
- *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, FROG_LINE_PIECE, EYES_PIECE];
+ *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
+ *  the thread, which marks each score shown that step; the backdrops only draw) */
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, FROG_LINE_PIECE, EYES_PIECE, LEDGE_PIECE, BACKDROP_PIECE];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
@@ -59,4 +64,36 @@ export function drawPieces(pieces: readonly StagePiece[], ctx: CanvasRenderingCo
 
 export function respawnPieces(pieces: readonly StagePiece[], host: PieceHost): void {
   for (const piece of pieces) piece.respawn?.(host);
+}
+
+/** he has reached the open exit: every piece's exit moment starts (StagePiece.exit) */
+export function exitPieces(pieces: readonly StagePiece[], host: PieceHost): void {
+  for (const piece of pieces) piece.exit?.(host);
+}
+
+/** what Dot reads of the light this frame (GuideView.light, dotLight.ts): off unless a piece makes her light (3-4's hum threads) */
+export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
+  out.on = false;
+  for (const piece of pieces) piece.dotLight?.(host, out);
+}
+
+/** a tap during the exit's moment: every piece's exit moment ends at its end state (StagePiece.skip) */
+export function skipPieces(pieces: readonly StagePiece[]): void {
+  for (const piece of pieces) piece.skip?.();
+}
+
+/** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
+export function piecesHold(pieces: readonly StagePiece[]): boolean {
+  for (const piece of pieces) if (piece.exitHolds?.()) return true;
+  return false;
+}
+
+/** what the pieces add to the stage's report (StagePiece.stats), merged in their order; {} when none adds anything */
+export function piecesStats(pieces: readonly StagePiece[]): Partial<StageStats> {
+  let out: Partial<StageStats> = {};
+  for (const piece of pieces) {
+    const s = piece.stats?.();
+    if (s) out = { ...out, ...s };
+  }
+  return out;
 }

@@ -1,0 +1,11 @@
+PLANT layer enters mid-bar: src/game/humMusic.test.ts -> # pass 10 # fail 0 
+PLANT a drop keeps the band: src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT Easy band on the strong beats: src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT true not on its beat: src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT cue clock schedules in the past: src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT drum plays on a hum stage: src/game/humSound.test.ts -> # pass 1 # fail 1 
+PLANT hum music on every tempo stage: src/game/humSound.test.ts -> # pass 1 # fail 1 
+PLANT recorded piece plays on a hum stage: src/audio/humBus.test.ts -> # pass 3 # fail 1 
+PLANT muted hum plays: src/audio/humBus.test.ts -> # pass 3 # fail 1 
+PLANT layer enters mid-bar (test strengthened: each layer's first cue on a bar line): src/game/humMusic.test.ts -> # pass 9 # fail 1 
+PLANT a splash outside a phrase keeps the band (humDrop only on a ledge put-back, as first built): src/game/humSound.test.ts -> # pass 1 # fail 1 (normal: the fall kept the band)

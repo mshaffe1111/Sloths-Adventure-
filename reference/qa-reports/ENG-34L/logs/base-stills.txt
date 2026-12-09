@@ -1,0 +1,16 @@
+upright {"stage":"3-93","zoom":0.9090909090909091,"vw":440}
+shot base-a-listen-upright.png {"t":7.47,"beat":1,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":39,"y":594},"wing":null,"door":false}
+shot base-b-one-upright.png {"t":8.53,"beat":2,"pokey":{"sx":140,"sy":671,"wx":1600},"dot":{"shown":true,"x":39,"y":589},"wing":null,"door":false}
+shot base-c-mid-upright.png {"t":17.5,"beat":0,"pokey":{"sx":138,"sy":587,"wx":2174},"dot":{"shown":true,"x":40,"y":595},"wing":null,"door":false}
+shot base-d-flight-upright.png {"t":31.37,"beat":0,"pokey":{"sx":138,"sy":436,"wx":3661},"dot":{"shown":true,"x":32,"y":589},"wing":null,"door":true}
+shot base-d2-back-upright.png {"t":34.2,"beat":0,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":{"shown":false,"x":-127,"y":451},"wing":null,"door":true}
+shot base-e-card-upright.png {"t":38.7,"beat":1,"pokey":{"sx":140,"sy":436,"wx":3661},"dot":null,"wing":null,"door":true}
+sideways {"stage":"3-93","zoom":0.7407407407407407,"vw":1188}
+shot base-a-listen-sideways.png {"t":7.47,"beat":1,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":264,"y":164},"wing":null,"door":false}
+shot base-b-one-sideways.png {"t":8.53,"beat":2,"pokey":{"sx":346,"sy":230,"wx":1600},"dot":{"shown":true,"x":264,"y":159},"wing":null,"door":false}
+shot base-c-mid-sideways.png {"t":17.5,"beat":0,"pokey":{"sx":353,"sy":220,"wx":2174},"dot":{"shown":true,"x":265,"y":165},"wing":null,"door":false}
+shot base-d-flight-sideways.png {"t":31.37,"beat":0,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":true,"x":243,"y":144},"wing":null,"door":true}
+shot base-d2-back-sideways.png {"t":34.2,"beat":0,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":{"shown":false,"x":-123,"y":6},"wing":null,"door":true}
+shot base-e-card-sideways.png {"t":38.7,"beat":1,"pokey":{"sx":497,"sy":220,"wx":3661},"dot":null,"wing":null,"door":true}
+no page errors
+EXIT 0

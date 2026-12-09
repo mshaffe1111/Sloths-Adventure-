@@ -1,0 +1,41 @@
+start 11:29 PM ET, code b363a8e65 (the main tree)
+upright {"stage":"3-93","pieces":["thread"],"bar":true}
+at the door {"next":0,"of":10,"looks":""}
+shot 1-replay-door-upright.png {"t":27.77,"x":3664,"y":480,"hums":"d d d dr dr dr dr dr dr Gb","last":"knot true 0ms"}
+replay {"next":8,"of":10,"looks":"4:pale 5:pale 6:pale 7:pale 8:pale 9:pale 10:gold"}
+shot 2-replay-creep-upright.png {"x":3532.793530544851,"y":0}
+RING TRACE upright: judged notes 10, live ring calls (inside hear) 10, replay ring calls (the routing) 10, replayed notes handed to hear 0, band layers now 1
+  #  judged (his take: thread:knot verdict @t)          | replay plan (@at)             | replay ring call (@g, game time at the call, layers)
+   1 creep 4:0 soft @9.967                          | 4:0 soft @23.750              | 4:0 soft @23.750 (t 23.767, layers 1)
+   2 creep 5:0 soft @10.917                         | 5:0 soft @24.225              | 5:0 soft @24.225 (t 24.233, layers 1)
+   3 creep 6:0 soft @11.867                         | 6:0 soft @24.700              | 6:0 soft @24.700 (t 24.700, layers 1)
+   4 creep 7:0 soft @12.817                         | 7:0 soft @25.175              | 7:0 soft @25.175 (t 25.200, layers 1)
+   5 creep 8:0 soft @13.767                         | 8:0 soft @25.650              | 8:0 soft @25.650 (t 25.667, layers 1)
+   6 creep 9:0 soft @14.717                         | 9:0 soft @26.125              | 9:0 soft @26.125 (t 26.133, layers 1)
+   7 climb 10:0 true @17.100                        | 10:0 true @27.075             | 10:0 true @27.075 (t 27.100, layers 1)
+   8 climb 10:1 true @18.050                        | 10:1 true @27.550             | 10:1 true @27.550 (t 27.567, layers 1)
+   9 climb 10:2 true @19.000                        | 10:2 true @28.025             | 10:2 true @28.025 (t 28.033, layers 1)
+  10 climb 10:3 true @19.950                        | 10:3 true @28.500             | 10:3 true @28.500 (t 28.500, layers 1)
+  the replay's ring calls = the plan (his judged notes' last takes), same order, marks and times: YES; replay notes to hear: 0
+shot 3-card-upright.png <div class="clr-hum" role="img" aria-label="0/6, 4/4"><span class="clr-hum-p pale" aria-hidden="true">0/6</span><span class="clr-hum-p gold" aria-hidden="true">4/4</span></div>
+sideways {"stage":"3-93","pieces":["thread"],"bar":true}
+at the door {"next":0,"of":10,"looks":""}
+shot 1-replay-door-sideways.png {"t":27.77,"x":3664,"y":480,"hums":"d d d dr dr dr dr dr dr Gb","last":"knot true 0ms"}
+replay {"next":8,"of":10,"looks":"4:pale 5:pale 6:pale 7:pale 8:pale 9:pale 10:gold"}
+shot 2-replay-creep-sideways.png {"x":3012,"y":183.00000000000006}
+RING TRACE sideways: judged notes 10, live ring calls (inside hear) 10, replay ring calls (the routing) 10, replayed notes handed to hear 0, band layers now 1
+  #  judged (his take: thread:knot verdict @t)          | replay plan (@at)             | replay ring call (@g, game time at the call, layers)
+   1 creep 4:0 soft @9.967                          | 4:0 soft @23.750              | 4:0 soft @23.750 (t 23.767, layers 1)
+   2 creep 5:0 soft @10.917                         | 5:0 soft @24.225              | 5:0 soft @24.225 (t 24.233, layers 1)
+   3 creep 6:0 soft @11.867                         | 6:0 soft @24.700              | 6:0 soft @24.700 (t 24.700, layers 1)
+   4 creep 7:0 soft @12.817                         | 7:0 soft @25.175              | 7:0 soft @25.175 (t 25.200, layers 1)
+   5 creep 8:0 soft @13.767                         | 8:0 soft @25.650              | 8:0 soft @25.650 (t 25.667, layers 1)
+   6 creep 9:0 soft @14.717                         | 9:0 soft @26.125              | 9:0 soft @26.125 (t 26.133, layers 1)
+   7 climb 10:0 true @17.100                        | 10:0 true @27.075             | 10:0 true @27.075 (t 27.100, layers 1)
+   8 climb 10:1 true @18.050                        | 10:1 true @27.550             | 10:1 true @27.550 (t 27.567, layers 1)
+   9 climb 10:2 true @19.000                        | 10:2 true @28.025             | 10:2 true @28.025 (t 28.033, layers 1)
+  10 climb 10:3 true @19.950                        | 10:3 true @28.500             | 10:3 true @28.500 (t 28.500, layers 1)
+  the replay's ring calls = the plan (his judged notes' last takes), same order, marks and times: YES; replay notes to hear: 0
+shot 3-card-sideways.png <div class="clr-hum" role="img" aria-label="0/6, 4/4"><span class="clr-hum-p pale" aria-hidden="true">0/6</span><span class="clr-hum-p gold" aria-hidden="true">4/4</span></div>
+no page errors
+EXIT 0

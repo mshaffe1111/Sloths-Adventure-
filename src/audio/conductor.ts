@@ -24,6 +24,7 @@ import { playSting, STORY_STING_NAMES, stingDuck, stingVoices } from './stingers
 import { CALM, type MusicState } from './adaptive.ts';
 import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
+import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -575,6 +576,70 @@ export class Conductor {
     const core = this.core;
     if (!core) return;
     if (this.drum.hold(gameNow, core.ctx.currentTime)) this.cutDrum(core);
+  }
+
+  // ---- a hum stage's notes and band (3-4, ENG-34C): cues on game time (game/humMusic.ts) put on the AUDIO clock (humVoice.ts CueClock)
+  private hum = new CueClock();
+  private humBuses: HumBuses | null = null;
+  /** one cue's voice (humVoice.ts; a field, so the conductor's tests hear what it plays) */
+  private humVoice = humVoice;
+  private humBusesOf(core: AudioCore): HumBuses {
+    if (!this.humBuses) {
+      const c = core.ctx;
+      const clear = c.createGain();
+      clear.gain.value = HUM_LEVEL.bus;
+      clear.connect(core.sfx);
+      const tone = c.createBiquadFilter();
+      tone.type = 'lowpass';
+      tone.frequency.value = SOFT_TONE;
+      tone.Q.value = 0.5;
+      tone.connect(clear);
+      const band = c.createGain();
+      band.gain.value = HUM_LEVEL.band;
+      band.connect(core.music);
+      this.humBuses = { clear, pale: tone, band };
+    }
+    return this.humBuses;
+  }
+  /** what is on the audio clock and has not sounded never does: the buses fade out in ~20 ms (the band's over a quarter second: back to
+   *  the hum, not a click) and are let go; the next cue gets new ones */
+  private cutHum(core: AudioCore) {
+    const b = this.humBuses;
+    if (!b) return;
+    this.humBuses = null;
+    const t = core.ctx.currentTime;
+    for (const [n, fade] of [[b.clear as GainNode, 0.02], [b.band as GainNode, 0.25]] as const) {
+      n.gain.cancelScheduledValues(t);
+      n.gain.setValueAtTime(n.gain.value, t);
+      n.gain.linearRampToValueAtTime(0, t + fade);
+    }
+    window.setTimeout(() => {
+      b.clear.disconnect();
+      b.pale.disconnect();
+      b.band.disconnect();
+    }, 400);
+  }
+
+  /** Every engine step on a hum stage (engine.ts, after the pieces' step, and in a lost life's down): the clocks are anchored. No sound
+   *  (headless, muted, not started): nothing */
+  humTick(gameNow: number) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') return;
+    if (this.hum.step(gameNow, core.ctx.currentTime).cut) this.cutHum(core);
+  }
+
+  /** one cue of the hum music (after humTick, the same step): `midi` its pitch, `g` its game time, put on the audio clock */
+  humCue(kind: string, midi: number, g: number, dur: number) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') return;
+    this.humVoice(core, this.humBusesOf(core), kind, midi, this.hum.put(g, core.ctx.currentTime), dur);
+  }
+
+  /** a lost life (game time stops) or a put-back (the band drops to the hum): every cue not yet sounded is cut */
+  humHold(gameNow: number) {
+    const core = this.core;
+    if (!core) return;
+    if (this.hum.hold(gameNow, core.ctx.currentTime)) this.cutHum(core);
   }
 
   setMuted(m: boolean) {

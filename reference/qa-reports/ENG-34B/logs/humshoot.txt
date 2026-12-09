@@ -1,0 +1,20 @@
+upright {"stage":"3-93","pieces":["thread"],"bar":true}
+shot 1-asleep-upright.png {"t":5.17,"x":1656,"y":666,"hums":"d d d d d d d d d d"}
+shot 2-ring-upright.png {"t":10.3,"x":2007,"y":677,"hums":"d d d dr d d d d d d","last":"touch soft 467ms"}
+shot 3-bead-upright.png {"t":21.2,"x":2004,"y":677,"hums":"d d d Lb d d d d d d","last":"touch true 0ms"}
+shot 4-gold-upright.png {"t":26.83,"x":2424,"y":672,"hums":"d d d G G G G G G d","last":"touch true 0ms"}
+shot 5a-score-asleep-upright.png {"t":27.13,"x":2900,"y":770,"hums":"d d d G G G G G G d","last":"touch true 0ms"}
+shot 5b-score-woken-upright.png {"t":29.53,"x":2900,"y":770,"hums":"d d d G G G G G G L","last":"touch true 0ms"}
+shot 6-climb-knot-upright.png {"t":33.5,"x":3074,"y":629,"hums":"d d d G G G G G G Lb","last":"knot true -17ms"}
+shot 7-climb-gold-upright.png {"t":36.7,"x":3162,"y":480,"hums":"d d d G G G G G G G","last":"knot true -17ms"}
+sideways {"stage":"3-93","pieces":["thread"],"bar":true}
+shot 1-asleep-sideways.png {"t":5.2,"x":1656,"y":666,"hums":"d d d d d d d d d d"}
+shot 2-ring-sideways.png {"t":10.3,"x":2007,"y":677,"hums":"d d d dr d d d d d d","last":"touch soft 467ms"}
+shot 3-bead-sideways.png {"t":21.2,"x":2004,"y":677,"hums":"d d d Lb d d d d d d","last":"touch true 0ms"}
+shot 4-gold-sideways.png {"t":26.83,"x":2424,"y":672,"hums":"d d d G G G G G G d","last":"touch true 0ms"}
+shot 5a-score-asleep-sideways.png {"t":27.13,"x":2900,"y":770,"hums":"d d d G G G G G G d","last":"touch true 0ms"}
+shot 5b-score-woken-sideways.png {"t":29.53,"x":2900,"y":770,"hums":"d d d G G G G G G L","last":"touch true 0ms"}
+shot 6-climb-knot-sideways.png {"t":33.53,"x":3074,"y":629,"hums":"d d d G G G G G G Lb","last":"knot true 17ms"}
+shot 7-climb-gold-sideways.png {"t":36.73,"x":3162,"y":480,"hums":"d d d G G G G G G G","last":"knot true 17ms"}
+no page errors
+EXIT 0

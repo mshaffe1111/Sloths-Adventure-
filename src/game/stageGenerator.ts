@@ -81,6 +81,10 @@ export interface GeneratedStage {
   clocks?: import('./stageKit.types.ts').ClockDef[];
   /** the stage's tempo (tempo.ts; gen2 GraphBrief.tempo): the bar its clocks keep, which the drum plays (NEW 2, ENG-29). Absent: none */
   tempo?: import('./tempo.ts').TempoSpec;
+  /** the listening ledges a phrase starts from (phrase.ts; the engine's BarRun reads them; a stage with ledges has a tempo) */
+  ledges?: import('./phrase.ts').ListeningLedge[];
+  /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
+  backdrops?: import('./backdrop.ts').Backdrop[];
   /** pods that fall down a vine field's columns, each on a stage beat (podfall.ts; run by fieldPlay.ts) */
   pods?: import('./podfall.ts').PodColumn[];
   /** boughs shut by the clusters under them: each freed lifts it a notch, the last opens it (vineField.ts ClusterGate) */

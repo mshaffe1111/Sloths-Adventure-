@@ -8,6 +8,7 @@
  * A piece reads the engine only through `PieceHost` (live reads, no copies), never a stage id, a world number, a seed or an x of its
  * own (tools/engine/generalitycheck.ts): what it is and where it sits come from the stage's data.
  */
+import type { StageStats } from './badges.ts';
 import type { StageClock } from './clock.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, PlayerState } from './types.ts';
@@ -43,6 +44,10 @@ export interface PieceHost {
   readonly platforms: readonly Platform[];
   /** the stage's one clock: every piece on a beat reads it (beat.ts, clock.ts) */
   readonly clock: Pick<StageClock, 'read'>;
+  /** the stage's bar on the one clock (phrase.ts StageBar; ENG-34A): bar k starts at game time k x bar, its ONE. `phraseStart(ledge)` is
+   *  the game time of the ONE a listening ledge's phrase starts on (null while it is not started), `barOf(t)` and `beatOf(t)` place any
+   *  game time on the bar. null on a stage with no tempo */
+  readonly bar: import('./phrase.ts').StageBar | null;
   /** the vines' swing clock (s; physics.ts vineAngle reads each liana's swing from it and its phase): a piece that eases a liana's phase
    *  reads it (pieces/runnerLianaPiece.ts) */
   readonly vineClock: number;
@@ -130,6 +135,16 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
+  /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
+  dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
+  /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
+  exit?(host: PieceHost): void;
+  /** a tap during the exit's moment: a piece's exit moment ends now, at its end state */
+  skip?(): void;
+  /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
+  exitHolds?(): boolean;
+  /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
+  stats?(): Partial<StageStats> | undefined;
 }
 
 /** a kind of piece: reads the stage's data and starts its piece, or none when the stage lays none of it */

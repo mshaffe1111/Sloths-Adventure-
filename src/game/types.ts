@@ -544,6 +544,8 @@ export interface Collectible {
   bobPhase: number;
   cageHp?: number;
   isLocked?: boolean;
+  /** the open door has been touched (he is in it): its "Touch the door!" is no longer drawn (ENG-34L) */
+  touched?: boolean;
   /** the sanctuary door, sealed, with the new HUD (beta): how many of the goal are still missing (the door shows it) */
   missing?: number;
   /** a relic drawn as one of Meeca's trail marks (the mixer's 1-5 marks goal): her M cut in a slab of bark, glowing; or a petal drawn

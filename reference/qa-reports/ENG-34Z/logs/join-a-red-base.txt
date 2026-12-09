@@ -1,0 +1,209 @@
+TAP version 13
+# RUNG-IN-LIGHT normal upright: says by put-back 0,0,0,0; helps []; while up: 0 frames, light on 0, her place the creep ring 0, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT normal sideways: says by put-back 0,0,0,0; helps []; while up: 0 frames, light on 0, her place the creep ring 0, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT easy upright: says by put-back 0,0,0,0; helps []; while up: 0 frames, light on 0, her place the creep ring 0, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT easy sideways: says by put-back 0,0,0,0; helps []; while up: 0 frames, light on 0, her place the creep ring 0, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-UNTAUGHT normal pad: says 0,0,0,0; helps []
+# Subtest: hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 1 - hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 76.252233
+  type: 'test'
+  location: '/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line: nothing at put-backs 1 and 2, once at the 3rd, nothing at the 4th
+    + actual - expected
+    
+      [
+        0,
+        0,
+    -   1,
+        0,
+    +   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+    2: 1
+    3: 0
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:175:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 2 - hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 32.158626
+  type: 'test'
+  location: '/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line: nothing at put-backs 1 and 2, once at the 3rd, nothing at the 4th
+    + actual - expected
+    
+      [
+        0,
+        0,
+    -   1,
+        0,
+    +   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+    2: 1
+    3: 0
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:175:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 3 - hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 49.9745
+  type: 'test'
+  location: '/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line: nothing at put-backs 1 and 2, once at the 3rd, nothing at the 4th
+    + actual - expected
+    
+      [
+        0,
+        0,
+    -   1,
+        0,
+    +   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+    2: 1
+    3: 0
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:175:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 4 - hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 39.06799
+  type: 'test'
+  location: '/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    the creep line: nothing at put-backs 1 and 2, once at the 3rd, nothing at the 4th
+    + actual - expected
+    
+      [
+        0,
+        0,
+    -   1,
+        0,
+    +   0
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 0
+    2: 1
+    3: 0
+  actual:
+    0: 0
+    1: 0
+    2: 0
+    3: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:175:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+not ok 5 - hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+  ---
+  duration_ms: 36.503437
+  type: 'test'
+  location: '/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:186:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: the recorder says none was taught
+    + actual - expected
+    
+    + []
+    - [
+    -   'help untaught root:1 3 N creep'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'help untaught root:1 3 N creep'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/566339904789/scratchpad/wt-base/src/game/dotLightRung.test.ts:191:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6368.595928
+EXIT 1

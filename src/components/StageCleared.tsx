@@ -15,6 +15,7 @@ import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
 import { COUNT_MS, COUNT_START_MS, countProgress, countValue, medalsAtMs, starTimes } from './fx/countUp.ts';
 import { createCardClock, DONE_MS, type CardClock } from './fx/cardClock.ts';
 import { BadgeMedal } from './BadgeMedal.tsx';
+import { HumTally } from './HumTally.tsx';
 import { KitPiece } from './icons/index.tsx';
 import type { BadgeDef } from '../game/badges.ts';
 import './hud/cleared.css';
@@ -251,6 +252,9 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
               </>
             );
           })()}
+
+          {/* a stage with a hum (3-4): each phrase's true/total, gold when all true (HumTally.tsx; none on any other stage) */}
+          <HumTally hum={stats?.hum} />
 
           {secret ? (
             <div className="clr-clue" style={{ background: '#ede9fe', borderColor: '#7c3aed', color: '#2e1065' }}>

@@ -1,0 +1,203 @@
+TAP version 13
+# Subtest: a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+ok 1 - a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+  ---
+  duration_ms: 24.84796
+  type: 'test'
+  ...
+# Subtest: the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+not ok 2 - the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+  ---
+  duration_ms: 3.116132
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/components/humTally.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: 'the tally row is on the card'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/components/humTally.test.ts:53:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: the record: the LAST take of every phrase note, in the order he played those; a lone thread is no part of the song
+ok 3 - the record: the LAST take of every phrase note, in the order he played those; a lone thread is no part of the song
+  ---
+  duration_ms: 1.138768
+  type: 'test'
+  ...
+# Subtest: the replay plan: from the first beat after the door, a phrase a beat, its notes evenly across it in his order; bounded by REPLAY.most
+ok 4 - the replay plan: from the first beat after the door, a phrase a beat, its notes evenly across it in his order; bounded by REPLAY.most
+  ---
+  duration_ms: 0.362595
+  type: 'test'
+  ...
+# Subtest: the tally: per phrase, the last takes TRUE of all its notes (one never played counts in the total); GOLD only when all are TRUE
+ok 5 - the tally: per phrase, the last takes TRUE of all its notes (one never played counts in the total); GOLD only when all are TRUE
+  ---
+  duration_ms: 0.185688
+  type: 'test'
+  ...
+# Subtest: the save: the best per phrase is kept with the stage's other bests (its most TRUE); an OLD save loads unchanged; a damaged entry is none
+not ok 6 - the save: the best per phrase is kept with the stage's other bests (its most TRUE); an OLD save loads unchanged; a damaged entry is none
+  ---
+  duration_ms: 1.229256
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - {
+    -   climb: [
+    -     4,
+    -     4
+    -   ],
+    -   creep: [
+    -     4,
+    -     6
+    -   ]
+    - }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    creep:
+      0: 4
+      1: 6
+    climb:
+      0: 4
+      1: 4
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:91:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: THE REPLAY at the door, both settings: his performance again, in his order, on the stage beat, true gold, the same marks; a beat a phrase; it never holds him or the card
+not ok 7 - THE REPLAY at the door, both settings: his performance again, in his order, on the stage beat, true gold, the same marks; a beat a phrase; it never holds him or the card
+  ---
+  duration_ms: 132.907632
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:126:1'
+  failureType: 'testCodeFailure'
+  error: 'ADULT normal: the replay is running at the door'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:132:14)
+    withFixtureConfig (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:34:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:127:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a TAP ends the replay: one press at the door and no note is replayed after it; the threads stand at their end at once
+not ok 8 - a TAP ends the replay: one press at the door and no note is replayed after it; the threads stand at their end at once
+  ---
+  duration_ms: 55.411868
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(tp.replaying)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:161:14)
+    withFixtureConfig (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:34:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:158:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a SOFT performance replays PALE and tallies short: rushed half a beat, the creep notes replay soft, the creep is not gold, the climb is
+not ok 9 - a SOFT performance replays PALE and tallies short: rushed half a beat, the creep notes replay soft, the creep is not gold, the climb is
+  ---
+  duration_ms: 44.62098
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:172:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: every creep note replays soft'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:180:16)
+    withFixtureConfig (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:34:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:173:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a RESPAWN keeps what he played: notes played before it are still in the record, and a phrase thread never played stays DARK in the replay
+not ok 10 - a RESPAWN keeps what he played: notes played before it are still in the record, and a phrase thread never played stays DARK in the replay
+  ---
+  duration_ms: 1.493289
+  type: 'test'
+  location: '/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:193:1'
+  failureType: 'testCodeFailure'
+  error: 'tp.exit is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:205:8)
+    withFixtureConfig (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/realPlay.ts:120:16)
+    withToy (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:34:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/099162731275/scratchpad/wt-base/src/game/humReplay.test.ts:194:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stage with NO hum thread: its exit starts no replay and files no tally (the thread toy, the bots to its door)
+ok 11 - a stage with NO hum thread: its exit starts no replay and files no tally (the thread toy, the bots to its door)
+  ---
+  duration_ms: 49.173925
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 5
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1095.913006
+EXIT 1

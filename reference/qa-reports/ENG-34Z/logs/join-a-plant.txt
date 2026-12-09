@@ -1,0 +1,125 @@
+TAP version 13
+# RUNG-IN-LIGHT normal upright: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 0, her place the creep ring 0, at his shoulder 90, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT normal sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 0, her place the creep ring 0, at his shoulder 90, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT easy upright: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 0, her place the creep ring 0, at his shoulder 90, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-IN-LIGHT easy sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 0, her place the creep ring 0, at his shoulder 90, worst off-screen 0.0 px, nearest the screen's side Infinity px
+# RUNG-UNTAUGHT normal pad: says 0,0,0,0; helps ["help untaught root:1 3 N creep"]
+# RUNG-UNTAUGHT easy pad: says 0,0,0,0; helps ["help untaught root:1 3 E creep"]
+# Subtest: hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 1 - hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 85.632626
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Dot's guide reads the hum's light every frame the line is up (planFor's lit branch: said from her place in the light)
+    
+    0 !== 90
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 90
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:178:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 2 - hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 63.442697
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Dot's guide reads the hum's light every frame the line is up (planFor's lit branch: said from her place in the light)
+    
+    0 !== 90
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 90
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:178:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 3 - hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 60.695789
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Dot's guide reads the hum's light every frame the line is up (planFor's lit branch: said from her place in the light)
+    
+    0 !== 90
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 90
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:178:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+not ok 4 - hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 56.635534
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:171:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Dot's guide reads the hum's light every frame the line is up (planFor's lit branch: said from her place in the light)
+    
+    0 !== 90
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 90
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotLightRung.test.ts:178:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+ok 5 - hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+  ---
+  duration_ms: 61.660291
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1780.895468
+EXIT 1

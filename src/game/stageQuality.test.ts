@@ -13,6 +13,8 @@ import { isGen2Stage } from './gen2/game.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
+import { asPlayed } from './extraStages.ts';
+import { modelPlayed } from './climbTime.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 const horizontal = levels.filter((l) => l.objectiveType !== 'ascent');
@@ -97,9 +99,30 @@ function growthBreaks(worlds: Timed[][], say?: (line: string) => void): string[]
   return out;
 }
 
-test('stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five', () => {
-  const worlds: Timed[][] = Array.from({ length: 10 }, (_, i) =>
-    levels.filter((l) => l.worldIndex === i + 1).map((l) => (builtOnGen2(l) ? { gen2: true, t: gen2Model(stage(l, null), MODEL_TYPICAL) } : { gen2: false, t: modelStage(stage(l, null), MODEL_TYPICAL).total })));
+/**
+ * Every world's stages AS PLAYED (ENG-GROW, the lead's ruling B, 12-09): each stage built through the game's own build in a browser's
+ * order (extraStages.ts asPlayed: a direct level, a hand-built one, World 2's, gen2, Dot's and Meeca's stages, the old builder only where
+ * the game uses it), the extra stages in their worlds, the designed layout, each timed by its own builder's model (gen2Model for a gen2
+ * stage; climbTime.ts modelPlayed for the rest: a laid climb along its route, any other by modelStage). Until 12-09 this read every
+ * hand-built stage (3-5..3-9, Worlds 4 and 5's, 2-8, 6-8, 7-4, 8-4) through the old builder, which the game has not played for them
+ * since 10-24: World 4's red there was the read, not the game.
+ */
+let playedCache: Array<Array<Timed & { id: string }>> | null = null;
+function playedWorlds(): Array<Array<Timed & { id: string }>> {
+  return (playedCache ??= asPlayed(() => {
+    const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
+    return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
+      const st = stage(l, null);
+      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: modelPlayed(st, MODEL_TYPICAL) };
+    }));
+  }));
+}
+
+test('the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five', () => {
+  const worlds = playedWorlds();
+  for (const [i, w] of worlds.entries()) console.log(`PLAYED World ${i + 1}: ${w.map((q) => `${q.id} ${q.t.toFixed(1)}${q.gen2 ? ' gen2' : ''}`).join(' | ')}`);
+  // (every stage timed: a stage the model cannot time is a failure, never a stage left out)
+  assert.deepEqual(worlds.flat().filter((q) => !Number.isFinite(q.t) || q.t <= 0).map((q) => q.id), [], 'a played stage the model cannot time');
   const med = (w: number) => median(worlds[w - 1].map((q) => q.t));
   const m1 = med(1);
   const m10 = med(10);
@@ -109,8 +132,16 @@ test('stages grow from about two and a quarter minutes in World 1 to about four 
   assert.ok(m1 >= 135, `World 1 median ${m1.toFixed(0)} s`);
   assert.ok(m10 >= 215 && m10 <= 255, `World 10 median ${m10.toFixed(0)} s`);
   assert.ok(m1 <= m10, `World 1 median ${m1.toFixed(0)} s is past World 10's ${m10.toFixed(0)} s`);
-  assert.deepEqual(growthBreaks(worlds, (line) => console.log(line)), []);
-  for (const l of levels.filter((x) => x.worldIndex === 10)) assert.ok(modelStage(stage(l, null), MODEL_TYPICAL).total <= 300, `${l.id} runs past five minutes`);
+  assert.deepEqual(growthBreaks(worlds, (line) => console.log(`${line} (as played)`)), []);
+  for (const q of worlds[9]) assert.ok(q.t <= 300, `${q.id} runs past five minutes`);
+});
+
+test('the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)', () => {
+  const worlds = playedWorlds();
+  const m3 = median(worlds[2].map((q) => q.t));
+  const w4 = (under: number) => worlds.map((w, i) => (i === 3 ? w.map((q) => ({ ...q, t: Math.min(q.t, m3 - under) })) : w));
+  assert.deepEqual(growthBreaks(w4(7)), ['World 4 is shorter than World 3'], 'World 4 shortened to 7 s under World 3, read as played');
+  assert.deepEqual(growthBreaks(w4(6)), [], 'six seconds under: inside the line');
 });
 
 test('two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)', () => {

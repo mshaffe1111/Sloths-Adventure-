@@ -1,0 +1,3 @@
+empty: 0 young-generation collections in 108,000 steps (an hour at 30 a second), the engine's BarRun as the phrases' reader
+normal: 1 young-generation collections in 108,000 steps (an hour at 30 a second), the engine's BarRun as the phrases' reader
+easy: 1 young-generation collections in 108,000 steps (an hour at 30 a second), the engine's BarRun as the phrases' reader
