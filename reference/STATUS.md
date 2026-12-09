@@ -25,7 +25,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 - Links sent to Matt 8:06 PM: live, testers' ?fresh=1#ctest, Releases v0.10.7-52, EnK5. Handoff doc ticked 8:06 PM.
 - The reveal question (A keep "it's a sloth" / B hide it longer / C new end line) was never answered: shipped as A (told him).
 
-## Lanes (9:47 PM): FOUR (the most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (10:56 PM): THREE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - REL-0108, session_01FhBbYM9yXW1Rb9Xrv4ttZR, Opus xhigh, tags integration; brief briefs-1208/rel-0108.txt (db71f9fb0). Started
   9:47 PM: release-0.10.8 = main bdd0b7720 + ONE merge of t-eng-33v e188e6801; the full set once; the test page; whatsNew lines to the
   lead first. Frozen head ~45 min after the lead's word on the lines; report ~12:20 AM. The PR only on Matt's "push".
@@ -50,20 +50,6 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   10:31 PM and cut three runs; it kept them as -CUT logs and re-ran them whole. Left: sayspage all (5/6), play33b x4, the report.
   10:48 PM the lead built 1dd2e361c's test link here (scratchpad r108, 418 files, 9 new/changed, 9 removed vs the last publish,
   EXIT 0) and runs bare33 + play33b in four shapes on it (scratchpad play/R108).
-- ENG-34C, session_01FhBbYM95CHSWswJsbD73Yr, Opus high, base fc3980127, t-eng-34c; brief briefs-1208/eng-34c.txt. Started 9:34 PM:
-  notes you hear (a voice per note on the audio clock, the drum's way), a band layer per clean phrase, Easy's every-other-note.
-  CHECKPOINT 1 ~10:19 PM, push ~12:34 AM, hard stop ~1:34 AM.
-  CHECKPOINT 1 9:43 PM ACCEPTED 9:44 PM (RED 5ab5fdc92: humMusic.test, the module not there). Ruled: pitch = the lullaby's notes in
-  phrase and beat order, no new data; an early TRUE note rings on its beat; on a hum stage the recorded piece and the drum rest, the
-  live band is the music, the cave's ambience stays; 2-9 and threadless World 3 stages sound exactly as before (a test).
-  9:58 PM progress (REPORTED): code pushed t-eng-34c 469d1539d; humMusic 10/10, humSound 2/2, humBus 4/4; 12 plants all red; tsc,
-  generalitycheck, vite, chunkcheck PASS; 2-9/3-2/3-1 sound and music traces hash the same as the base; an hour of band play makes 1
-  young collection. Its proof log caught two faults, fixed: a set-back outside a phrase now drops the band; Easy's band follows his
-  notes. Touch to sound: early TRUE note up to 150/250 ms (ruled), all else 67 ms at most. Asked for: the note list per phrase, and
-  the ambience shown in a trace on a hum stage. Running: 214 test files and the lock.
-  10:19 PM LEAD'S LOOK (branch read): cc144b5e5 carries the note list per phrase (creep beats 4-9 = tune 1-6, D5 E5 F#5 F#5 E5 F#5;
-  climb grab A5) and logs/ambTrace.txt: CHECKED in the log, on the hum toy the ambience runs, every recorded stem 0, drum 0, hum voices
-  grow and the band reaches 3; 3-2 and 2-9 keep stems 1.00 and the drum. Waiting on its 214 files and lock.
 - ENG-34D, session_01FhBbYNPYsEinQqLpVFXdLj, Opus high, base fc3980127, t-eng-34d; brief briefs-1208/eng-34d.txt. Started 9:34 PM:
   the exit replays his song (gold/pale), the card's per-phrase tally, no new words. CHECKPOINT 1 ~10:19 PM, push ~12:04 AM.
   CHECKPOINT 1 9:46 PM ACCEPTED 9:45 PM (37ae33d88, RED 6 of 11 on base). Ruled: the card WAITS for the replay on a hum stage (6 s at
@@ -144,6 +130,11 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   ~10:25 PM killed its test run at 1,436 results, 0 fail (partial log kept, d9aa079ab); restarted 10:26 PM, waiting on it (its
   transcript read; $11.97 so far). ENG-34D 5ee3d62ab: 283 files, 2327 tests, 2318 pass, 5 fail = validate.test's 5, red alone on base
   fc3980127 and on ciTests.known (REPORTED). ENG-34E 4e3047b47: lock 102/102 on d5d12f400 (REPORTED). Next look 11:22 PM.
+- ENDED: ENG-34C ACCEPTED 10:56 PM, archived ($11.97, 1.4 h). t-eng-34c 8248a0b87 (code 469d1539d). CHECKED by the lead in its logs:
+  tests 1701 / 1698 pass / 0 fail / 3 todo EXIT 0 (214 importer files + named); lock 102/102 unchanged; soundTrace base = head on
+  2-9, 3-2, 3-1 both settings; ambTrace (hum stage: ambience on, stems 0, drum 0); thread.ts, threadPiece.ts, phrase.ts untouched.
+  For the merge box: 34D's replay calls engine.humMusic.ring(note, g); a phrase's ONE can come a bar late on the toy (phrase.ts, the
+  root starts over the ledge; the judge and band cope: its note).
 - ENDED: ENG-33V ACCEPTED 9:47 PM, archived ($28.59, 1 h 25 min). t-eng-33v e188e6801 (code head be48b34d0). CHECKED by the lead: its
   gait.ts change read; its stills (at the leg, not air; the foot held high; frozen under its belly); the built page of e188e6801:
   bare33 x4 to the exit 165-169 s with runs 2 and 3 walking, play33b x4 182-188 s, all 0 deaths, 0 trod, 0 page errors. REPORTED:
@@ -152,7 +143,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   34A b4a3ae168 (one conflict, rolled.units.json, all three lines kept: CHECKED). CHECKED by the lead in its logs: lock 102/102
   unchanged; 192 files 1647 pass / 2 fail, the 2 the mixer reds on ciTests.known.json (red on main, not run by CI); drawcheck 48/48
   PASS. REPORTED: tsc, generalitycheck, timecheck PASS; 0.10.7's gait files all green.
-- Rate limit: ENG-34M's session showed the seven-day limit at "allowed_warning" (9:34 PM). Watch it before starting more.
+- Rate limit: the seven-day limit shows "allowed_warning" (ENG-34C's session, 10:56 PM); it resets Wed 2:00 AM. Watch it before starting more.
 
 ## Next, in order
 1. REL-0108 (running): the 0.10.8 candidate. The lead approves its whatsNew lines, plays the built candidate, publishes EnK5 from it,
