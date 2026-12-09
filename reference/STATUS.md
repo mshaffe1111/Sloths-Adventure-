@@ -78,6 +78,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   PUSHED 4:46 PM 110a0289 (~1 h 32 of 2 h). CHECKED 4:46 PM in its logs: lock 102/102, drawcheck toy + gate 48/48, clipcheck PASS (83 known).
   Art stills read well. SENT BACK: the put-back spot hides Pokey behind the lantern stone (pic 8): beside it, in its light.
   Curtains hang from a ledge/roof: now a DIRECT-35 rule. The tangle ring's opaque middle keyed in reference/art/hf35/cut.
+  FIX 4:50 PM 0639752c (put-back 60 px off the stone, the side he came from; engine.ts:6694 guarded to hush lanterns; hush.test 9/9).
+  Still 8 read: beside the lantern, fully seen. ACCEPTED 4:50 PM; archived. Its hash goes to ENG-35Z.
 - ENG-GROW (World 4 longer than World 3 at its source), session_01FhBbYNzw7W1HMZmiJ6v3ct, started 4:21 PM, high, t-eng-grow from c5d66fd1a;
   brief briefs-1209/eng-grow.txt; 1 h 15, hard stop 1 h 45; checkpoint (a) at 20 min WAIT FOR GO. WHY (CHECKED by the lead on b87e0333):
   stageQuality 'stages grow' red, World 3 whole 180.5 -> World 4 174.3 (line 6 s). The old builder's own World 3 stages (3-5..3-9, median
