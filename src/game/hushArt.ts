@@ -16,16 +16,24 @@ type Pic = HTMLCanvasElement | HTMLImageElement;
 export type HushPiece = 'lantern' | 'curtain' | 'leaves' | 'border' | 'tangle';
 const baked: Record<HushPiece, Pic | null> = { lantern: null, curtain: null, leaves: null, border: null, tangle: null };
 /** each piece's drawn size against Pokey (px): what the bake scales its picture to (the tangle is drawn over him, his size) */
+//  (the lead's README, reference/art/hf35: lantern ~0.8 Pokey, curtain ~1.4, leaves a floor tile ~0.3, border ~0.6, tangle ~1.2 across)
 export const HUSH_SIZE: Record<HushPiece, { h: number }> = {
   lantern: { h: HUSH.lantern.h },
   curtain: { h: HUSH.curtain.h },
-  leaves: { h: 22 },
-  border: { h: 70 },
-  tangle: { h: 110 },
+  leaves: { h: 27 },
+  border: { h: 53 },
+  tangle: { h: 109 },
 };
 
-/** the pictures' urls (the catalog's cut pieces), set once the art is in: an absent one is not loaded and its painter draws nothing */
-const URLS: Partial<Record<HushPiece, string>> = {};
+const U = (n: string) => new URL(`../assets/w3-35/${n}`, import.meta.url).href;
+/** the pictures' urls (the catalog's rows w3-35#*: the lead's Hugging Face cut, reference/art/hf35/cut) */
+const URLS: Partial<Record<HushPiece, string>> = {
+  lantern: U('lantern-stone.webp'),
+  curtain: U('moss-curtain.webp'),
+  leaves: U('leaf-strip.webp'),
+  border: U('hush-border.webp'),
+  tangle: U('tangle-ring.webp'),
+};
 let started = false;
 
 /** load and bake every piece whose picture is in (once a page; a piece that fails to load stays undrawn) */
@@ -86,9 +94,17 @@ function stand(ctx: CanvasRenderingContext2D, k: HushPiece, x: number, y: number
   return true;
 }
 
-/** the lantern stone on its floor (world px) */
-export function drawLantern(ctx: CanvasRenderingContext2D, x: number, y: number): void {
-  if (!stand(ctx, 'lantern', x, y)) devOutline(ctx, x - HUSH.lantern.w / 2, y - HUSH.lantern.h, HUSH.lantern.w, HUSH.lantern.h, 'lantern', '#fbbf24');
+/** the lantern stone on its floor (world px), its warm halo behind it (the glow sprite, code: the README's rule) */
+export function drawLantern(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  const g = glowOf();
+  if (g && baked.lantern) {
+    const r = HUSH.lantern.h * 1.15;
+    ctx.save();
+    ctx.globalAlpha *= 0.55 + 0.08 * Math.sin(t * 1.7 + x * 0.01);
+    ctx.drawImage(g, x - r, y - HUSH.lantern.h * 0.45 - r, r * 2, r * 2);
+    ctx.restore();
+  }
+  if (!stand(ctx, 'lantern', x, y + 3)) devOutline(ctx, x - HUSH.lantern.w / 2, y - HUSH.lantern.h, HUSH.lantern.w, HUSH.lantern.h, 'lantern', '#fbbf24');
 }
 
 /**
@@ -101,16 +117,21 @@ export function drawCurtain(ctx: CanvasRenderingContext2D, b: { x: number; w: nu
     devOutline(ctx, b.x, b.y - HUSH.curtain.h, b.w, HUSH.curtain.h, 'curtain', '#4ade80');
     return;
   }
-  const w = b.w;
-  const h = HUSH.curtain.h;
-  // (the sway: its foot swings, its top stays: a skew about the top, a slow breath always and a bigger one while he moves inside)
-  const sway = Math.sin(t * 1.3 + b.x * 0.01) * 0.015 + rustle * Math.sin(t * 9) * 0.07;
-  ctx.save();
-  ctx.globalAlpha *= inside ? 0.86 : 1;
-  ctx.translate(b.x + w / 2, b.y - h);
-  ctx.transform(1, 0, sway, 1, 0, 0);
-  ctx.drawImage(pic, -w / 2, 0, w, h);
-  ctx.restore();
+  // (the painted piece is one hanging strand, ~0.4 as wide as tall: the cover's width is hung with overlapping strands, every other one
+  //  mirrored, their lengths a little different, each swaying on its own: its foot swings, its rock lip stays)
+  const sw = pic.width / 2;
+  const n = Math.max(1, Math.ceil(b.w / (sw * 0.85)));
+  const step = n > 1 ? (b.w - sw) / (n - 1) : 0;
+  for (let i = 0; i < n; i++) {
+    const h = HUSH.curtain.h * (1 + 0.07 * Math.sin(i * 2.3 + b.x * 0.37));
+    const sway = Math.sin(t * 1.3 + b.x * 0.01 + i * 1.1) * 0.015 + rustle * Math.sin(t * 9 + i * 1.7) * 0.07;
+    ctx.save();
+    ctx.globalAlpha *= inside ? 0.86 : 1;
+    ctx.translate(b.x + sw / 2 + i * step, b.y - h);
+    ctx.transform(i % 2 ? -1 : 1, 0, sway, 1, 0, 0);
+    ctx.drawImage(pic, -sw / 2, 0, sw, h);
+    ctx.restore();
+  }
 }
 
 /** a dry-leaf strip along its floor (world px), tiled from its painted piece */
@@ -126,7 +147,7 @@ export function drawLeaves(ctx: CanvasRenderingContext2D, s: { x0: number; x1: n
   const b = Math.min(s.x1, view1 + w);
   for (let x = s.x0 + Math.floor((a - s.x0) / w) * w; x < b; x += w) {
     const cw = Math.min(w, s.x1 - x);
-    ctx.drawImage(pic, 0, 0, (cw / w) * pic.width, pic.height, x, s.y - h * 0.6, cw, h);
+    ctx.drawImage(pic, 0, 0, (cw / w) * pic.width, pic.height, x, s.y - h * 0.72, cw, h);
   }
 }
 
@@ -138,7 +159,21 @@ export function drawBorder(ctx: CanvasRenderingContext2D, x: number, y: number):
 /** the tangle over him (world px, his feet at `y`), `u` 0..1 how far it has curled in */
 export function drawTangle(ctx: CanvasRenderingContext2D, x: number, y: number, u: number): void {
   const e = Math.min(1, u * 1.6);
-  if (!stand(ctx, 'tangle', x, y + 8, e)) devOutline(ctx, x - 50, y - 100, 100, 100, `tangle ${u.toFixed(2)}`, '#f472b6');
+  const pic = baked.tangle;
+  if (pic) {
+    // (centred on his middle, ~45 px over his feet: it closes in from a little wider, turning as it curls, and settles round him)
+    const w = pic.width / 2;
+    const h = pic.height / 2;
+    const k = 1.3 - 0.3 * e;
+    ctx.save();
+    ctx.globalAlpha *= e;
+    ctx.translate(x, y - 45);
+    ctx.rotate((1 - e) * 0.7);
+    ctx.drawImage(pic, (-w / 2) * k, (-h / 2) * k, w * k, h * k);
+    ctx.restore();
+    return;
+  }
+  devOutline(ctx, x - 50, y - 100, 100, 100, `tangle ${u.toFixed(2)}`, '#f472b6');
 }
 
 // ─────────────── the code touches ───────────────

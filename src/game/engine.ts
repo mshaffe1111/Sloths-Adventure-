@@ -9627,7 +9627,7 @@ export class GameEngine {
     const x0 = this.camera.x;
     const x1 = x0 + this.camera.viewportWidth;
     for (const s of h.leaves) if (s.x1 > x0 - 50 && s.x0 < x1 + 50) drawLeaves(ctx, s, x0, x1);
-    for (const l of h.lanterns) if (this.onScreen(l.x, l.y, 200)) drawLantern(ctx, l.x, l.y);
+    for (const l of h.lanterns) if (this.onScreen(l.x, l.y, 200)) drawLantern(ctx, l.x, l.y, this.gameTime);
     const b = h.border;
     if (b && this.onScreen(b.x, this.player.y, 300)) {
       const fl = this.platforms.find((q) => q.x <= b.x && q.x + q.width >= b.x && q.type === 'solid' && Math.abs(q.y - this.player.y) < 600);
