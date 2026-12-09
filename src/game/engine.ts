@@ -30,7 +30,7 @@ import { SectionTrack } from './sectionTrack.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { drawDoorPlate } from './sanctuaryDoor.ts';
-import { MODES, type TravelMode } from './stageModes.ts';
+import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
 import { routeBarOf, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
@@ -38,7 +38,8 @@ import { flagFurther, towerLead } from './gen2/tower.ts';
 import { vaultSide as vaultSideOf } from './vineTop.ts';
 import { carry as settleCarry, climbEnd, drawnOff, newSettle, settleStep } from './vineFeel.ts';
 import type { Mark } from './stageKit.types.ts';
-import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
+import { HelpLadder, setGrownSteps, LINE_UP_S, LINE_WAIT_S, takeHelpOnScreen, moveLine, pieceMoveLaid, rungLinesClear, rungSaid, setHelpLadder, stepPlan, stepsFor, STEP_CUT, STEP_LINE, type HelpAct, type Piece } from './helpLadder.ts';
+import { PutBackWatch, rungLine, type RungPiece } from './helpRung.ts';
 import { pickCut } from './w1CutArt.ts';
 import { easeInShare, isEasy } from './difficulty.ts';
 import { VINE_HANG } from './heroVine.ts';
@@ -1146,6 +1147,10 @@ export class GameEngine {
     // (the help ladder, helpLadder.ts: 1-1 only, its pieces as laid; off on every other stage until help.md §5 has passed)
     this.help = config.id === '1-1' && softFallStage(this.currentStage) && this.currentStage.meta?.pieces?.length ? new HelpLadder(this.easy ? 'easy' : 'normal', this.currentStage.meta.pieces, undefined, (pc) => this.canGrowAt(pc), MODES[config.travel ?? 'right']) : null;
     setHelpLadder(this.help);
+    // (every other stage: the ladder's first rung, helpRung.ts: Dot's taught line for a piece after 3 put-backs at it, both settings)
+    const travel = MODES[config.travel ?? 'right'];
+    this.rung = this.help ? null : new PutBackWatch(travel, travel.travel === 'up' || travel.travel === 'down' ? 'y' : 'x');
+    rungLinesClear();
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
@@ -1616,6 +1621,9 @@ export class GameEngine {
       this.grown = [];
     }
     this.help?.end();
+    this.rung?.end();
+    this.rungDue = null;
+    rungLinesClear();
     // (and its card, if it is up or still loading: nothing else takes it off the page)
     this.helpCardDown?.();
     this.helpCardDown = null;
@@ -3072,7 +3080,10 @@ export class GameEngine {
           if (!cap || !(hs!.some((z) => z.y !== undefined && Math.abs(z.x1 - g.x) < 3) && hs!.some((z) => z.y !== undefined && Math.abs(z.x0 - r) < 3))) this.softAt = { x: Math.max(a + 30, Math.min(b - 30, p.x)), y: g.y, x0: a, x1: b };
         }
         // (standing past a piece the help ladder counts resets it: one compare, helpLadder.ts stood)
-        if (g && this.help) this.help.stood(p);
+        if (g && this.help) {
+          this.help.stood(p);
+          this.helpLinePast();
+        }
       }
       // (a hollow's hurt floor, gen2: a heart-fall zone with a hurt line `y`; his feet reaching it inside the zone is the fall, AT the line:
       // within HURT_LINE_DEPTH under it, never every storey below a mid-tower bed)
@@ -3092,6 +3103,7 @@ export class GameEngine {
       // a teaching pool under the floor (waterTeach.ts, LV-8): a splash and back on the bank, no life
       const pool = waterY !== undefined && !river ? this.currentStage.safeWater?.find((s) => p.x > s.x0 && p.x < s.x1) : undefined;
       if (pool && p.y > waterY! + 20 && !this.isGameOver) {
+        this.rungPutBack(p.x);
         this.spawnWaterSplash(p.x, waterY!);
         sound.playSplash(1);
         this.addFloatingText('SPLASH!', p.x, waterY! - 40, '#7dd3fc');
@@ -3104,6 +3116,7 @@ export class GameEngine {
         p.invincibleTimer = Math.max(p.invincibleTimer, 1);
       } else if (river?.safe && !this.floodDeepRiver(river) && p.y > river.surfaceY + 8 && !this.isGameOver) {
         // a teaching river (2-1): a splash and back to the bank to try again, no life lost
+        this.rungPutBack(p.x);
         this.spawnWaterSplash(p.x, river.surfaceY);
         sound.playSplash(1);
         this.addFloatingText('SPLASH!', p.x, river.surfaceY - 40, '#7dd3fc');
@@ -3183,6 +3196,7 @@ export class GameEngine {
     this.updateAttack(dt);
     this.resolveStomps(dt);
     this.watchForStuck();
+    this.rungTrack();
 
     // --- Enemy Behavior & AI ---
     // (a stage that names a cast: those animals are the creature kit's, stepped here with his stillness and his noise)
@@ -5477,12 +5491,13 @@ export class GameEngine {
     if (p.grounded) this.wallWasAhead = this.wallAhead();
     const air = !p.grounded && !p.climbing && !p.isVineSwinging;
     // (in 1-1 the help ladder's line at 3 replaces it: its "Too tall" breaks the story's first guard, help-lines.md)
-    if (this.stuck.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.wallWasAhead }) && !this.help) {
+    // (off 1-1, while the rung's line is up she says no second help line: the watch is not told, and speaks after 3 more, helpRung.ts)
+    if (this.stuck.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.wallWasAhead }) && !this.help && !this.helpLine) {
       this.stuckSay(this.stuck, stuckLine(lessonInputMode()), 'stuckHelp');
     }
     if (this.w5) {
       if (p.grounded) this.stepWasAhead = this.wallAhead(STEP_FACE.min, STEP_FACE.max);
-      if (this.stuckStep.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.stepWasAhead })) {
+      if (this.stuckStep.tick({ grounded: !air, x: p.x, y: p.y, doubleJumping: !!p.isDoubleJumping, wallAhead: this.stepWasAhead }) && !this.helpLine) {
         const mode = lessonInputMode();
         this.stuckSay(this.stuckStep, mode === 'pad' ? W5_STEP_HELP_PAD : mode === 'keys' ? W5_STEP_HELP_KEYS : W5_STEP_HELP, 'stuckStepHelp');
       }
@@ -5927,6 +5942,9 @@ export class GameEngine {
       this.outOfLives = true;
       sound.playDefeat();
     }
+    // (a life lost to water or a pit is a put-back at the piece he was making for: counted now, its line said once he is back at his flag,
+    // stepDown; after the last life, once he takes Continue, continueFromCheckpoint)
+    if (reason !== 'hurt') this.rungPutBack(this.player.x, true);
     this.player.downed = reason === 'hurt';
     this.player.vx = 0;
     this.camera.trauma = Math.max(this.camera.trauma, 0.25);
@@ -5949,6 +5967,10 @@ export class GameEngine {
       return;
     }
     this.respawnAtCheckpoint(d.reason);
+    if (this.rungDue) {
+      this.rungSay(this.rungDue.text, this.rungDue.piece);
+      this.rungDue = null;
+    }
     // Dot's flight: she says a life went (QA, 2026-10-25: losing one came with no line)
     this.dotRun?.lostLife(this.lives);
   }
@@ -5993,7 +6015,129 @@ export class GameEngine {
     // the lives coming back are the sound here, not the respawn take (SN-13)
     this.respawnAtCheckpoint('hurt', false);
     sound.playOneUp();
+    if (this.rungDue) {
+      this.rungSay(this.rungDue.text, this.rungDue.piece);
+      this.rungDue = null;
+    }
     return true;
+  }
+
+  // ───────────────────────────── the ladder's first rung off 1-1 (helpRung.ts) ─────────────────────────────
+  /** every stage but 1-1: put-backs counted per piece; Dot's taught line at the 3rd (null on 1-1, whose ladder does all of it) */
+  private rung: PutBackWatch | null = null;
+  /** what he was making for since he last stood: the ground he took off from, the liana he swung on, the root he crept along */
+  private aim: { from: Platform | null; vine: number; rope: number } = { from: null, vine: -1, rope: -1 };
+  /** the rung's line after a lost life: said once he is back at his flag (stepDown), not over the beat */
+  private rungDue: { text: string; piece: RungPiece } | null = null;
+
+  /** once a frame: where he stands (a count he is past resets) and what he holds since */
+  private rungTrack() {
+    const rung = this.rung;
+    if (!rung) return;
+    const p = this.player;
+    if (p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) {
+      const a = this.aim;
+      if (a.from?.id !== this.standingOnId) a.from = this.platforms.find((q) => q.id === this.standingOnId) ?? a.from;
+      a.vine = -1;
+      a.rope = -1;
+      rung.stood(p);
+      this.helpLinePast();
+    } else if (p.isVineSwinging && p.swingVineId !== undefined) {
+      this.aim.vine = p.swingVineId;
+      this.aim.rope = -1;
+    } else if (p.hanging && this.ropeId >= 0) {
+      this.aim.rope = this.ropeId;
+      this.aim.vine = -1;
+    }
+  }
+
+  /**
+   * the piece he was making for when he fell at world x (helpRung.ts): the root he crept along, the liana he swung on, the crumbling or
+   * moving piece he took off from; else the gap past the ground he took off from, read from the pieces laid: a liana over it he never
+   * caught is that liana's grab; a moving or drifting piece he was jumping for is its ride; else the jump the gap asks (a mushroom in it
+   * the bounce; wider than a plain jump for its rise the double; else the single). Null when there is nothing ahead to make for.
+   */
+  private rungPiece(fx: number): RungPiece | null {
+    const a = this.aim;
+    const m = this.mode;
+    const vert = m.travel === 'up' || m.travel === 'down';
+    const fwd = m.travel === 'left' || m.travel === 'up' ? -1 : 1;
+    const ax = (x: number, y: number) => (vert ? y : x);
+    /** the further on of two places along the travel */
+    const beyond = (u: number, v: number) => (reached(m, u, v) ? u : v);
+    const from = a.from;
+    const fromEnd = from ? ax(fwd > 0 ? from.x + from.width + 1 : from.x - 1, from.y + fwd) : NaN;
+    const past = (u: number) => (Number.isNaN(fromEnd) ? u : beyond(u, fromEnd));
+    if (a.rope >= 0) {
+      const r = this.ropes.find((q) => q.id === a.rope);
+      if (r) return { k: `root:${r.id}`, kind: 'root', move: 'creep', past: past(ax(fwd > 0 ? r.x1 : r.x0, r.y + fwd)) };
+    }
+    if (a.vine >= 0) {
+      const v = this.vines.find((q) => q.id === a.vine);
+      if (v) return { k: `liana:${v.id}`, kind: 'liana', move: 'leap', past: past(ax(v.x + fwd, v.topY + fwd)) };
+    }
+    if (!from) return null;
+    const far = (q: Platform) => ax(fwd > 0 ? q.x + q.width + 1 + (q.moveRange ?? 0) : q.x - 1 - (q.moveRange ?? 0), q.y + fwd);
+    if (from.type === 'fragile') return { k: `crumble:${from.id}`, kind: 'crumble', move: 'cross', past: far(from) };
+    if (from.type === 'moving') return { k: `moving:${from.id}`, kind: 'moving', move: 'ride', past: far(from) };
+    if (from.type === 'drift') return { k: `drift:${from.id}`, kind: 'drift', move: 'drift', past: far(from) };
+    // (the way he went off it: past its end, or the way he faced when he went up from over it)
+    const dir = fx >= from.x + from.width ? 1 : fx <= from.x ? -1 : this.player.facing >= 0 ? 1 : -1;
+    const edge = dir > 0 ? from.x + from.width : from.x;
+    // (the landing: the nearest top past the edge he could land on, never one far under the take-off: a lower road is not where he aimed)
+    let land: Platform | null = null;
+    let best = Infinity;
+    for (const q of this.platforms) {
+      if (q === from || q.push || q.chase || q.catch || q.width < 24 || this.grown.includes(q)) continue;
+      const near = dir > 0 ? q.x - edge : edge - (q.x + q.width);
+      if (near < -2 || near > 700 || q.y < from.y - 260 || q.y > from.y + 140) continue;
+      if (near < best) {
+        best = near;
+        land = q;
+      }
+    }
+    if (!land) return null;
+    const lo = Math.min(edge, edge + dir * best), hi = Math.max(edge, edge + dir * best);
+    const landPast = past(ax(dir > 0 ? land.x + 1 : land.x + land.width - 1, land.y + fwd));
+    const liana = this.vines.find((v) => v.vineType !== 'tree_climb' && v.x > lo && v.x < hi);
+    if (liana) return { k: `liana:${liana.id}`, kind: 'liana', move: 'grab', past: past(ax(liana.x + fwd, liana.topY + fwd)) };
+    if (land.type === 'moving') return { k: `moving:${land.id}`, kind: 'moving', move: 'ride', past: landPast };
+    if (land.type === 'drift') return { k: `drift:${land.id}`, kind: 'drift', move: 'drift', past: landPast };
+    const k = `gap:${from.id}:${dir > 0 ? 'r' : 'l'}`;
+    if (this.platforms.some((q) => q.type === 'bouncy' && q.x + q.width > lo && q.x < hi)) return { k, kind: 'gap', move: 'bounce', past: landPast };
+    const g = this.plainGap();
+    const rise = from.y - land.y;
+    return { k, kind: 'gap', move: best > g(rise) || (rise > 0 && g(rise) < 0) ? 'double' : 'single', past: landPast };
+  }
+
+  /** a put-back off 1-1 at world x: counted at its piece; at the 3rd, Dot's taught line for it, once (after a lost life: `later`) */
+  private rungPutBack(fx: number, later = false) {
+    const rung = this.rung;
+    // (no help in a boss fight: Dot's lines there are the fight's own)
+    if (!rung || (this.boss && !this.boss.defeated)) return;
+    const piece = this.rungPiece(fx);
+    this.aim.vine = -1;
+    this.aim.rope = -1;
+    if (!piece) return;
+    const act = rung.putBack(piece);
+    if (!act.say) return;
+    const text = rungLine(piece.move, lessonInputMode());
+    // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
+    recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${piece.move}`);
+    if (!text) return;
+    if (later) this.rungDue = { text, piece };
+    else this.rungSay(text, piece);
+  }
+  /** the rung's line in her bubble: a stuck helper's line still waiting gives way (one help line at a time), then the ladder's own way */
+  private rungSay(text: string, piece: RungPiece) {
+    const vert = this.mode.travel === 'up' || this.mode.travel === 'down';
+    for (const st of this.stuckSent) this.callbacks.onGuide?.(st.text, 0, true);
+    this.stuckSent = [];
+    rungSaid(text);
+    this.helpSay(text, 6, { past: (at) => reached(this.mode, vert ? at.y : at.x, piece.past), unseen: () => {
+      this.rung?.unsay(piece.k);
+      recorder.event('help', `unseen ${piece.k} ${this.rung?.count(piece.k) ?? 0} ${this.easy ? 'E' : 'N'}`);
+    } });
   }
 
   // ───────────────────────────── the help ladder (R-165.62, helpLadder.ts) ─────────────────────────────
@@ -6043,7 +6187,16 @@ export class GameEngine {
     const s = help.setting === 'easy' ? 'E' : 'N';
     for (const a of help.putBack(x)) {
       recorder.event('help', `${a.rung} ${a.piece.k} ${a.count} ${s}`);
-      if (a.rung === 'move') this.helpSay(moveLine(this.pieceMove(a.piece), lessonInputMode()), 6);
+      if (a.rung === 'move') {
+        const pc = a.piece;
+        this.helpSay(moveLine(this.pieceMove(pc), lessonInputMode()), 6, {
+          past: (at) => this.mode.past(at, travelSpan(this.mode, pc.x0, pc.x1)),
+          unseen: () => {
+            help.unsay(pc.k);
+            recorder.event('help', `unseen ${pc.k} ${help.count(pc.k)} ${s}`);
+          },
+        });
+      }
       else if (a.rung === 'step') {
         this.growSteps(a.piece);
         this.helpSay(STEP_LINE, 5);
@@ -6074,19 +6227,31 @@ export class GameEngine {
   }
 
   /** the ladder's line up in her bubble, and when it comes down (game time) */
-  private helpLine: { text: string; until: number; shown: boolean } | null = null;
-  private helpSay(text: string, seconds: number) {
+  /**
+   * `past`: he stands past its piece (a line still unseen then is dropped: a late line about a piece passed is noise); `unseen`: what
+   * dropping it unseen undoes (the once-a-run mark: a line she never showed is not said). The lead's ruling B, 12-09
+   */
+  private helpLine: { text: string; until: number; shown: boolean; past?: (at: Mark) => boolean; unseen?: () => void } | null = null;
+  private helpSay(text: string, seconds: number, o: { past?: (at: Mark) => boolean; unseen?: () => void } = {}) {
     this.helpLineDown();
     // (an older line's on-screen report is stale: this one counts from its own)
     takeHelpOnScreen();
     this.guide(text, seconds);
-    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false };
+    this.helpLine = { text, until: this.gameTime + LINE_WAIT_S, shown: false, ...o };
   }
-  /** takes the ladder's line down (DotGuide passedLine): after its time, and always when the offer opens */
+  /** takes the help line down (DotGuide passedLine): after its time, when he stands past its piece unseen, and always when the offer opens */
   private helpLineDown() {
-    if (!this.helpLine) return;
-    this.callbacks.onGuide?.(this.helpLine.text, 0, true);
+    const h = this.helpLine;
+    if (!h) return;
+    this.callbacks.onGuide?.(h.text, 0, true);
     this.helpLine = null;
+    // (on Quiet she shows no help line, by his own choice: its mark stays, or it would be sent again at every put-back, never seen)
+    if (!h.shown && dotHelp() !== 'quiet') h.unseen?.();
+  }
+  /** a grounded frame: a help line not yet on her card goes once he stands past its piece */
+  private helpLinePast() {
+    const h = this.helpLine;
+    if (h && !h.shown && h.past?.(this.player)) this.helpLineDown();
   }
 
   /** the boxes the ladder would grow at a piece, from the piece as laid (helpLadder.ts stepsFor) */
@@ -6212,6 +6377,7 @@ export class GameEngine {
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
     if (this.help) this.helpPutBack(fellX);
+    else this.rungPutBack(fellX);
     return true;
   }
 

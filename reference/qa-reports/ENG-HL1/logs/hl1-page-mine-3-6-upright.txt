@@ -1,0 +1,72 @@
+3-6 easy default upright: after the 3rd put-back her card reads: "DotFlick up as you swing forward to leap." (the rung's line "Flick up as you swing forward to leap.", on the card 5365 ms after the respawn wait, 0 taps)
+  still a: card reads "DotFlick up as you swing forward to leap."
+  still b: card reads "Dot+1Flick up as you swing forward to leap."
+3-6 easy default upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (2):
+         5 No moss down there. Jump true!
+      43.9 Flick up as you swing forward to leap.
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (16):
+         5 "DotSlide down by a rustling fern to search.Skip tips"
+       5.4 "Dot+4Slide down by a rustling fern to search.Skip tips"
+       5.9 "Dot+3Slide down by a rustling fern to search.Skip tips"
+      16.1 "Dot+2Slide down by a rustling fern to search.Skip tips"
+      16.2 "Dot+1Slide down by a rustling fern to search.Skip tips"
+      19.6 (none)
+      23.7 "DotWait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      24.3 "Dot+1Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      34.5 "Dot+2Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+        44 "Dot+3Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      51.5 "Dot+2Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      53.3 "DotFlick up as you swing forward to leap."
+      53.9 "Dot+1Flick up as you swing forward to leap."
+      62.4 (none)
+      70.3 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      91.7 (none)
+3-6 easy quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+3-6 easy quiet upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (3):
+       5.1 No moss down there. Jump true!
+      43.9 Flick up as you swing forward to leap.
+     113.1 Flick up as you swing forward to leap.
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (2):
+       5.2 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+        30 (none)
+3-6 normal default upright: after the 3rd put-back her card reads: "Dot+2Flick up as you swing forward to leap.Tap here when you've read it. I'll wait!" (the rung's line "Flick up as you swing forward to leap.", on the card 0 ms after the respawn wait, 0 taps)
+  still a: card reads "Dot+2Flick up as you swing forward to leap.Tap here when you've read it. I'll wait!"
+  still b: card reads "Dot+1Flick up as you swing forward to leap.Tap here when you've read it. I'll wait!"
+3-6 normal default upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (2):
+       4.7 No moss down there. Jump true!
+      25.8 Flick up as you swing forward to leap.
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (12):
+       4.8 "DotSlide down by a rustling fern to search.Skip tips"
+       5.3 "Dot+3Slide down by a rustling fern to search.Skip tips"
+      10.8 "Dot+2Slide down by a rustling fern to search.Skip tips"
+      11.2 "Dot+3Slide down by a rustling fern to search.Skip tips"
+        18 "Dot+2Slide down by a rustling fern to search.Skip tips"
+      21.6 (none)
+      25.9 "DotFlick up as you swing forward to leap.Tap here when you've read it. I'll wait!"
+      26.5 "Dot+2Flick up as you swing forward to leap.Tap here when you've read it. I'll wait!"
+      30.2 "Dot+1Flick up as you swing forward to leap.Tap here when you've read it. I'll wait!"
+      34.9 (none)
+      59.8 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      81.2 (none)
+3-6 normal quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+3-6 normal quiet upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (3):
+       4.9 No moss down there. Jump true!
+      16.8 Flick up as you swing forward to leap.
+      85.4 Flick up as you swing forward to leap.
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (2):
+       4.9 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      31.9 (none)
+EXIT 0
+EXIT 0

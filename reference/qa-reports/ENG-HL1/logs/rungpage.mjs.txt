@@ -1,0 +1,145 @@
+// ENG-HL1 page check (sayspage-style: the real page at phone size, the real DotGuide, the words read off her card in the DOM).
+//   node rungpage.mjs <root> <stage> <port> <setting,setting> <help,help> <upright|sideways> <shotdir>
+// On the stage: three put-backs at one piece (a let-go backward off the first liana over water; else a drop just past the lip of the first
+// open gap), a 4th, then 70 s at the flag. Prints every line the engine said, every card, the story cards, and whether the rung's line
+// came on her card (with a still of it).
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+const [root, stage, port, settingsA, helpsA, orient, shots] = process.argv.slice(2);
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const HELP = { default: '', help: 'teach', tips: 'reminders', quiet: 'quiet' };
+const vite = spawn('npx', ['vite', '--port', port, '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+let vout = '';
+vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+const browser = await chromium.launch();
+const vp = orient === 'sideways' ? { width: 844, height: 390 } : { width: 390, height: 844 };
+let bad = 0;
+for (const setting of settingsA.split(',')) for (const help of helpsA.split(',')) {
+  const tag = `${stage} ${setting} ${help} ${orient}`;
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript(([d, h]) => { try { localStorage.setItem('sloth_difficulty', d); if (h) localStorage.setItem('sloth_dot_help', h); } catch { /* */ } }, [setting, HELP[help]]);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?layout=1`, { timeout: 300000 });
+  for (let t = Date.now(); Date.now() - t < 300000; ) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(1000); }
+  await sleep(3000);
+  let ok = false;
+  for (let tries = 0; tries < 14 && !ok; tries++) {
+    await page.evaluate((s) => window.__play(s, 1), stage).catch(() => {});
+    await sleep(5000);
+    ok = await page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!e && e.currentStage?.config?.id === s; }, stage).catch(() => false);
+  }
+  if (!ok) { console.log(`${tag}: no engine`); bad++; await ctx.close(); continue; }
+  for (let t = Date.now(); Date.now() - t < 20000; ) { if (!(await page.getByText(/This stage:/).count().catch(() => 0))) break; await sleep(500); }
+  // the hooks: every line said, every card, and the piece to fail at
+  const plan = await page.evaluate(() => {
+    const e = window.__engine();
+    const G = (window.__rp = { said: [], cards: [], bub: '', story: [], puts: 0 });
+    for (const m of ['loseLife', 'softFall']) {
+      const f = Object.getPrototypeOf(e)[m];
+      e[m] = function () { const r = f.apply(this, arguments); if (m === 'loseLife' || r) G.puts++; return r; };
+    }
+    const og = e.callbacks.onGuide;
+    e.callbacks.onGuide = function (text, s, passed, opts) {
+      if (text && !passed) G.said.push({ t: +e.gameTime.toFixed(1), text: String(text), who: opts?.who ?? null });
+      return og?.apply(this, arguments);
+    };
+    setInterval(() => {
+      const bs = [...document.querySelectorAll('.dg-bub')];
+      const bub = bs.map((b) => b.textContent.trim()).join(' | ');
+      if (bub !== G.bub) { G.bub = bub; G.cards.push({ t: +e.gameTime.toFixed(1), text: bub }); }
+      for (const b of bs) if (b.classList.contains('story')) { const t = b.textContent.trim(); if (!G.story.includes(t)) G.story.push(t); }
+    }, 100);
+    const water = e.currentStage.waterY;
+    const solid = e.platforms.filter((q) => q.type === 'solid');
+    for (const v of e.vines) {
+      if (v.vineType !== 'swing_liana' && !v.isSwingingVine) continue;
+      if (water === undefined || e.platforms.some((q) => q.x < v.x + 40 && q.x + q.width > v.x - 40 && q.y > v.bottomY && q.y < water)) continue;
+      const from = solid.filter((q) => q.x + q.width < v.x && q.x + q.width > v.x - 260 && q.width >= 60).sort((a, b) => b.x + b.width - (a.x + a.width))[0];
+      if (from) return { kind: 'liana', v: v.id, from: from.id };
+    }
+    for (const P of solid) {
+      if (P.width < 120 || P.catch) continue;
+      const edge = P.x + P.width;
+      if (edge < e.currentStage.spawnX + 300) continue;
+      if (e.platforms.some((q) => q !== P && q.x < edge + 60 && q.x + q.width > edge + 20 && q.y > P.y - 40)) continue;
+      return { kind: 'gap', from: P.id };
+    }
+    return null;
+  });
+  if (!plan) { console.log(`${tag}: no piece to fail at`); bad++; await ctx.close(); continue; }
+  const puts = () => page.evaluate(() => window.__engine().lives + ':' + (window.__engine().down ? 'D' : '') + window.__engine().player.x.toFixed(0));
+  const nPuts = () => page.evaluate(() => window.__rp.puts);
+  for (let k = 1; k <= 4; k++) {
+   const before = await nPuts();
+   for (let att = 0; att < 5 && (await nPuts()) === before; att++) {
+    await page.evaluate((pl) => {
+      const e = window.__engine(), p = e.player;
+      if (e.lives < 5) e.lives = 9;
+      const from = e.platforms.find((q) => q.id === pl.from);
+      Object.assign(p, { x: from.x + from.width - 30, y: from.y, vx: 0, vy: 0, grounded: true });
+    }, plan);
+    await sleep(400);
+    await page.evaluate((pl) => {
+      const e = window.__engine(), p = e.player;
+      const from = e.platforms.find((q) => q.id === pl.from);
+      if (pl.kind === 'liana') {
+        const v = e.vines.find((q) => q.id === pl.v);
+        const a = 0.1, len = 120;
+        Object.assign(p, { x: v.x + Math.sin(a) * len, y: v.topY + Math.cos(a) * len, grounded: false, isVineSwinging: true, swingVineId: v.id, swingAngle: a, swingAngularVelocity: -1.2, swingLength: len, vx: 0, vy: 0 });
+        setTimeout(() => e.input.triggerTouchUp(0), 70);
+      } else Object.assign(p, { x: from.x + from.width + 40, y: from.y - 30, vx: 60, vy: 0, grounded: false, jumpsLeft: 0 });
+    }, plan);
+    // (the fall, then the beat and the respawn: a try that did not set him back is flown again)
+    for (let t = 0; t < 40 && (await nPuts()) === before; t++) await sleep(200);
+   }
+    if ((await nPuts()) === before) { console.log(`${tag}: put-back ${k} never happened`); bad++; }
+    await sleep(4500);
+    if (k === 3) {
+      // her card: wait for the rung's line (up to 8 s more), then the still
+      const line = await page.evaluate(async () => {
+        const t0 = performance.now();
+        let tapped = 0;
+        for (let i = 0; i < 400; i++) {
+          // (after 20 s unread, he taps her card as a player does: one tap clears the card on top)
+          if (i >= 200 && i % 30 === 0) { const b = document.querySelector('.dg-bub'); if (b) { b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); b.click(); tapped++; } }
+          const G = window.__rp;
+          const said = G.said.filter((s) => !s.who).map((s) => s.text);
+          const bub = [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.trim()).join(' | ');
+          const hit = said.find((t) => /swing forward|grab it|creep|hop|flick up|Jump|Big one|Boing/i.test(t) && bub.includes(t));
+          if (hit) return { hit, bub, ms: Math.round(performance.now() - t0), tapped };
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        return { hit: null, bub: [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.trim()).join(' | ') };
+      });
+      console.log(`${tag}: after the 3rd put-back her card reads: "${line.bub}"${line.hit ? ` (the rung's line "${line.hit}", on the card ${line.ms} ms after the respawn wait, ${line.tapped} taps)` : ' (NO rung line on the card)'}`);
+      const bubNow = async () => page.evaluate(() => [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.trim()).join(' | '));
+      await page.screenshot({ path: `${shots}/${stage}-${setting}-${help}-${orient}-3rd.png`, animations: 'disabled' });
+      console.log(`  still a: card reads "${await bubNow()}"`);
+      await sleep(1500);
+      await page.screenshot({ path: `${shots}/${stage}-${setting}-${help}-${orient}-3rd-b.png`, animations: 'disabled' });
+      console.log(`  still b: card reads "${await bubNow()}"`);
+      if (process.env.BURST) for (let i = 0; i < Number(process.env.BURST); i++) {
+        await sleep(1000);
+        const box = await page.evaluate(() => [...document.querySelectorAll('.dg-bub')].map((b) => { const r = b.getBoundingClientRect(); let o = 1, n = b; while (n && n !== document.body) { o *= +getComputedStyle(n).opacity; if (getComputedStyle(n).visibility === 'hidden' || getComputedStyle(n).display === 'none') o = -1; n = n.parentElement; } return `${b.textContent.trim().slice(0, 40)} @${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)} op ${o.toFixed(2)}`; }).join(' | '));
+        await page.screenshot({ path: `${shots}/${stage}-${setting}-${help}-${orient}-burst${i}.png`, animations: 'disabled' });
+        console.log(`  burst ${i}: ${box}`);
+      }
+    }
+  }
+  await sleep(Number(process.env.IDLE ?? 70000));
+  const out = await page.evaluate(() => window.__rp);
+  const helpEv = await page.evaluate(() => 0);
+  console.log(`${tag}: put-backs ${out.puts}; piece ${plan.kind}${plan.v ? ' ' + plan.v : ''} from ${plan.from}; lives/x now ${await puts()}`);
+  console.log(`  SAID (${out.said.length}):`); for (const s of out.said) console.log(`    ${String(s.t).padStart(6)} ${s.who ? '[story ' + s.who + '] ' : ''}${s.text.slice(0, 100)}`);
+  console.log(`  STORY CARDS (${out.story.length}): ${out.story.map((t) => '"' + t.slice(0, 70) + '"').join(' ; ') || 'none'}`);
+  console.log(`  CARDS (${out.cards.length}):`); for (const c of out.cards) console.log(`    ${String(c.t).padStart(6)} ${c.text ? '"' + c.text.slice(0, 100) + '"' : '(none)'}`);
+  await ctx.close();
+}
+await browser.close();
+try { process.kill(-vite.pid); } catch { /* */ }
+console.log(`EXIT ${bad}`);
+process.exit(bad ? 1 : 0);
