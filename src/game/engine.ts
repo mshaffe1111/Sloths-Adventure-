@@ -6245,7 +6245,8 @@ export class GameEngine {
     if (!h) return;
     this.callbacks.onGuide?.(h.text, 0, true);
     this.helpLine = null;
-    if (!h.shown) h.unseen?.();
+    // (on Quiet she shows no help line, by his own choice: its mark stays, or it would be sent again at every put-back, never seen)
+    if (!h.shown && dotHelp() !== 'quiet') h.unseen?.();
   }
   /** a grounded frame: a help line not yet on her card goes once he stands past its piece */
   private helpLinePast() {

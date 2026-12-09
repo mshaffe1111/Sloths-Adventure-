@@ -15,6 +15,7 @@ import { dotText } from './dotLines.ts';
 import { LESSON_DOT } from './lessons.ts';
 import { MOVE_LINES, helpLineOnScreen } from './helpLadder.ts';
 import { stuckLine } from './stuckHelper.ts';
+import { dotHelp, setDotHelp } from './dotGuideHelp.ts';
 import type { Platform, Rope, Vine } from './types.ts';
 
 type Shape = 'screen' | 'pad' | 'keys';
@@ -332,6 +333,25 @@ test('1-2 easy: a rung line dropped unseen (45 s and never on her card) is not s
     assert.equal(said(f, SINGLE.screen), 2, 'said once seen: never again');
     assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`, `help unseen gap:${P.id}:r 3 E`, `help move gap:${P.id}:r 4 E single`]);
   } finally {
+    f.done();
+  }
+});
+
+test('1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs', () => {
+  const f = open('1-2', 'easy', 'screen');
+  const was = dotHelp();
+  setDotHelp('quiet');
+  try {
+    cardBusy(f);
+    const P = gapAhead(f.e);
+    for (let k = 0; k < 3; k++) gapFail(f, P);
+    f.r.wait(46);
+    gapFail(f, P);
+    gapFail(f, P);
+    assert.equal(said(f, SINGLE.screen), 1, 'sent once (Dot drops it on Quiet), never again');
+    assert.deepEqual(f.helps(), [`help move gap:${P.id}:r 3 E single`]);
+  } finally {
+    setDotHelp(was);
     f.done();
   }
 });
