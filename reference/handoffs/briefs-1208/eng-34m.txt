@@ -1,0 +1,34 @@
+ENG-34M: 3-4's FIRST TWO PIECES ON THE LIVE CODE (one line: main 0.10.7 + ENG-34A the beat + ENG-34B the hum thread). Opus 5.5
+xhigh, role engine (a merge across the engine core). Base: main bdd0b772009e0b44baf76cb3c403ce778bae4fbb (0.10.7, live). Branch
+t-eng-34 from that hash (checked free 8:14 PM 12-08), commits [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message,
+priority now for anything you wait on). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'` in the same step.
+Clock: start now. CHECKPOINT 1 (both merges done, each conflict named with how you ruled it, tsc) 45 minutes from your start; push
+the finished work 1 h 30 min from your start; hard stop 2 h 30 min. Cost: say it at each checkpoint.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md,
+reference/plans/3-4-PIECES.md (THE RULING: ONE CLOCK), and the two reports: `git show origin/t-eng-34a:reference/qa-reports/ENG-34A/REPORT.md`,
+`git show origin/t-eng-34b:reference/qa-reports/ENG-34B/REPORT.md`.
+
+WHAT IS THERE (CHECKED by the lead, 8:12 PM): both lines are cut from 06e936dac and are 78 commits behind main.
+- t-eng-34a head b4a3ae168 (c25492ded is its last code; after it, report only): the beat in a direct level (tempo, lianas, drips,
+  lit caps, listening ledges, the phrase API, splashToLedge, BAR_SKILL). Its report: all green on c25492ded, lock 102/102 unchanged.
+- t-eng-34b head 8d8937cea: the hum thread; it merged 34A at 0855d93a1 only (not d37517744 or c25492ded). Its report: 596/1, the 1
+  (padRide.test #24, the waitRise plant on 2-2) INHERITED from 0855d93a1 and fixed later by 34A's c25492ded.
+
+THE JOB: merge, by hash, in this order: t-eng-34b 8d8937cea, then t-eng-34a b4a3ae168 (no --ff, one merge commit each). Rule
+each conflict from the two reports: 34A owns the bar rows and the ledges row; 34B owns the hum and its thread rows; main owns everything
+0.10.7 shipped (3-3, the gait). Write nothing new beyond what a conflict needs. If a merge needs a real design choice, stop and ask.
+
+THE BAR (every item with its counts line and log path):
+1. tsc clean; generalitycheck PASS.
+2. Whole test files: every test file either line touched (34A's and 34B's lists in their reports: barRows, barBots, hum, thread, phrase,
+   padRide 27/27, ride/tempo/breathAim tests, lay/direct tests) AND every test file that imports a source file either line changed
+   (firsttimer.ts, lay.ts, engine.ts, thread.ts, threadPiece.ts, phrase.ts, ride.ts, tempo.ts). 0 fail. A red: run it alone on its
+   line's head and on main; say which is inherited, which the merge made; fix what the merge made.
+3. 0.10.7's own checks still green: gaitBots, gaitBare, gaitLearn, every gait*.test.ts, directLevel33.test.ts, giantBoss.test.ts.
+4. The lock against main bdd0b7720 (`npx tsx tools/engine/lockall.ts`, two runs, counts line): 102/102 unchanged (no shipped stage
+   has a tempo). Any stage that moves: stop and tell the lead.
+5. drawcheck alone (`node tools/perf/drawcheck.mjs`), since 34B draws the thread. timecheck.
+Not in this job: ENG-34C/D/E (the next lanes start on your head), a new-player bot for 3-4's pieces, art, any stage data.
+REPORT: reference/qa-reports/ENG-34M/REPORT.md on t-eng-34, one page, the exact next step at the top: each merge and its conflicts,
+every counts line, hours and cost. Every claim CHECKED (how) or NOT RUN.
