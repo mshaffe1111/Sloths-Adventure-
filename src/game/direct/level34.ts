@@ -295,7 +295,11 @@ function humming(s: Setting): DirectLayout {
       // (the downbeat at the lip, then off the end, down the cascade in front of the grotto onto the floor)
       threads: [
         walked(X.home[1] - 40, L2, 'home', 0),
-        ...[0, 1, 2, 3].map((i) => ({ x: X.drop + 90 + i * 110, top: L2 + 60 + i * 150, bottom: L2 + 240 + i * 150, look: 'lit' as const, note: {} })),
+        // (the cascade: four lit threads down the shaft, the lowest ending well over the floor)
+        ...[0, 1, 2, 3].map((i) => ({ x: X.drop + 90 + i * 110, top: L2 + 40 + i * 90, bottom: L2 + 200 + i * 90, look: 'lit' as const, note: {} })),
+        // (two lit threads high over the way to the shrine, each just behind where an exit line is said: Dot waits in the light he is in,
+        //  dotLight.ts, so she is on screen for her line; too high to touch)
+        ...[X.exit - 770, X.exit - 610].map((x) => ({ x, top: L0 - 330, bottom: L0 - 200, look: 'lit' as const, note: {} })),
       ],
       floors: [{ x0: X.drop, x1: X.width, y: L0, style: 'moss_stone' }],
       backdrops: [{ kind: 'grotto', x: X.grotto, floor: L0 }],
