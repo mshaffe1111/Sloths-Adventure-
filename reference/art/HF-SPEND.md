@@ -110,3 +110,7 @@ gold are code grades of it), the drip (hanging drop, falling drop, splash), and 
 REUSE w3-cap#capS for the lit cap (dark = a code grade, sunk = drawn lower with the ripple) and a code floor glow for the listening
 ledge (no paint). Glow pieces on pure black (keyed by light, drawn additive); the shaft opaque. Spec reference/art/hf34/spec-34a.json:
 21 takes (thread x4, knot x3, drop x3, fall x3, splash x3 at style 0.45; shaft x5 at 0.8). Sandbox limit 30 min. Balance before: ~$29.0.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 12:10-12:28 AM | sandbox 6b18e2b5126924c4c85236cc (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token), created 05:10:13 UTC (its id), terminated 05:28 UTC (~18 min). (a) spec-34a: 21 takes in 513 s (thread x4, knot x3, drop x3, fall x3, splash x3 at style 0.45; shaft x5 at 0.8). (b) spec-34b: 9 takes (burst x4 with the style model off and no "crown" in the prompt; grotto x5 with the walls at the sides). Picks pulled by hf_sandbox_fs cat (tools/art/hf1113/pull.py). | the lead | ~$0.84 (18 min x $2.75/60) | 7 cut pieces (reference/art/hf34/cut, README): thread strip, knot, drip hang, drip fall, two splashes, the grotto shaft: **~$0.12 a piece**. Rejected: knots (rope), hanging drops (faces), splashes round 1 (crowned sloths), shafts round 1 (a pillar in the middle). |
+Round 1 total ~$0.84 of its $3 cap. Balance ~$28.2 (from ~$29.0). Logged 12:31 AM ET.
