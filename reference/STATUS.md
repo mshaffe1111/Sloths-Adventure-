@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-08, updated 8:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -45,6 +45,8 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   push by ~9:42 PM; hard stop ~10:42 PM. Then ENG-34C/D/E (3-4-PIECES.md) start on its head, and the painted 3-4 art (HF, the lead).
   LOOK 8:42 PM: both merges done (d8b1107e7, fc3980127), ONE conflict (rolled.units.json, all three test lines kept: CHECKED by the lead);
   REPORTED tsc EXIT 0, generalitycheck PASS, rolledplan 6/6; the 192 test files, the lock, drawcheck, timecheck running.
+  CHECKPOINT 1 8:50 PM ACCEPTED 8:50 PM: REPORTED lock 102/102 unchanged vs main; tests 440 ok 0 not ok so far of 192 files;
+  drawcheck + timecheck after; push ~9:44 PM. Asked to add what 34C/D/E touch first (for their briefs).
 
 ## Next, in order
 1. ENG-33V (running): THE HURRIED PLAYER SKIPS 3-3's RHYTHM STRETCH (live in 0.10.7; named in PR #83 as a rough spot): past the follow stretch's
