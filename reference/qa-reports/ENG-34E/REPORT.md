@@ -67,7 +67,7 @@ All on the code head d5d12f400 unless named. Logs in `logs/`.
 | Every test importing lay.ts / firsttimer.ts / barBots.ts that touches a direct level (25 files) | TOUCHED_FINAL (on daa857665: `# tests 365 # pass 365 # fail 0`) | touched3.txt, touched-daa857665.txt |
 | tsc | `npx tsc --noEmit -p .` clean | |
 | generalitycheck | `generality check: 91 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS | |
-| The lock vs fc3980127 | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head LOCK_FINAL (186332b40: `lock: 102/102 stages unchanged` EXIT 0) | lock-base.txt, lock-head.txt |
+| The lock vs fc3980127 | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head d5d12f400 `lock: 102/102 stages unchanged` EXIT 0 (also on 186332b40) | lock-base.txt, lock-head.txt |
 | The still | stills/hang-note1-{upright,sideways}.png, Normal, real page, no page errors | |
 
 **Polish check (the still), named plainly:** sideways shows him hanging at the first creep thread, the ledge's lip behind him and the water
