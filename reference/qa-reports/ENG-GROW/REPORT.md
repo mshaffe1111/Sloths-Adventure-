@@ -1,6 +1,6 @@
-# ENG-GROW: the growth check reads the stages AS PLAYED (ruling B) (DRAFT: lock and import tests still running)
+# ENG-GROW: the growth check reads the stages AS PLAYED (ruling B)
 
-Start 4:21 PM ET; end __END__ ET (from `date`). Budget 1 h 15, then re-set by ruling B to 1 h 30 from 4:37 PM. Cost: __COST__ (get_session).
+Start 4:21 PM ET; end 5:01 PM ET (from `date`): 40 minutes against the brief's 1 h 15; ruling B (4:37 PM) took 24 of its 1 h 30. Cost: $9.74 (get_session cost_usd 9.74436342).
 Branch t-eng-grow on c5d66fd1a: f4d3e084 (the work) + this report.
 
 ## What happened
@@ -36,8 +36,8 @@ Branch t-eng-grow on c5d66fd1a: f4d3e084 (the work) + this report.
 | GROWTH as played, c5d66fd1a | World 3 -> 4 whole 173.0 -> 224.0 JUDGED; the rest as above |
 | planted red | `ok 3 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes` |
 | climbTime.test.ts whole | `# pass 5 / # fail 0` (ct.txt): asPlayed off after return and after a throw, a browser unchanged; route vs chain `n 16, mean -4.0%, worst 9.3%`; a cut-off climb reads NaN (planted) |
-| the 80 other test files importing protoStage.ts / extraStages.ts | __IMP__ (imp.txt) |
-| lock vs c5d66fd1a, 16 layouts, both settings | __LOCK__ (lock-check.txt) |
+| the 80 other test files importing protoStage.ts / extraStages.ts | `# tests 728 / # pass 726 / # fail 0 / # todo 2 / EXIT 0`: the 2 are inherited TODO markers (e.g. "4-3 in the real engine ... # TODO the engine's wall check has no bottom") (imp.txt) |
+| lock vs c5d66fd1a, 16 layouts, both settings | `lock: 102/102 stages unchanged` / `EXIT 0`: nothing a player gets moved (the gen2 verdicts line is the usual unhashed note) (lock-check.txt) |
 | generalitycheck / knowncheck / ciTests | `PASS` / `PASS` / `# pass 4 # fail 0` |
 | drawcheck | not run: no draw path changed (the lead's GO on checkpoint (b)) |
 
