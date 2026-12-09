@@ -1,0 +1,30 @@
+Tue Dec  8 22:06:56 EST 2026
+head 1dd2e361cdc66ea4e3939df3c08ff04f6932093f
+== python3 tools/testlink/build.py "0.10.8 candidate: 3-3 quick player"
+tools/testlink/dist/assets/index-BgMJIKRX.js                                           4,892.59 kB │ gzip: 1,577.15 kB
+tools/testlink/dist/assets/artpack-DhR4LALO.js                                         7,196.32 kB │ gzip: 5,260.49 kB
+tools/testlink/dist/assets/artpack-C8r9NkEP.js                                         8,785.53 kB │ gzip: 6,588.72 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/game/playRecorder.ts is dynamically imported by src/game/testlink1_1.ts but also statically imported by src/App.tsx, src/components/ControlTestGate.tsx, src/components/ErrorBoundary.tsx, src/components/TouchController.tsx, src/components/blinkWatch.ts, ..., dynamic import will not move module into another chunk.
+
+✓ built in 5.07s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 2.9s of this 5.1s build (57%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @tailwindcss/vite:generate:build transform (31%, 1.6s, 10 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (1125 calls)
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 418 files (limit 480, 62 free; largest file 8.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+417 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0
+Tue Dec  8 22:07:02 EST 2026

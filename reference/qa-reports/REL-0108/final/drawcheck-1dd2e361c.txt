@@ -1,0 +1,33 @@
+Tue Dec  8 22:07:53 EST 2026
+head 1dd2e361cdc66ea4e3939df3c08ff04f6932093f
+== other node/vite/chromium processes before the start (ps):
+(end of list)
+== node tools/perf/drawcheck.mjs
+draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways, 4 spots each
+[land 03:08:49] ctest-mix14 land 39s 4 spots, 33 counted frames, 107 sites 
+[port 03:08:50] ctest-mix14 port 40s 4 spots, 33 counted frames, 101 sites 
+[land 03:09:27] 1-1 land 38s 4 spots, 32 counted frames, 114 sites 
+[port 03:09:29] 1-1 port 39s 4 spots, 34 counted frames, 106 sites 
+[land 03:10:05] 1-3 land 37s 4 spots, 33 counted frames, 116 sites 
+[port 03:10:06] 1-3 port 37s 4 spots, 32 counted frames, 103 sites 
+[land 03:10:42] 2-1 land 37s 4 spots, 34 counted frames, 126 sites 
+[port 03:10:44] 2-1 port 38s 4 spots, 32 counted frames, 88 sites 
+[land 03:11:20] 4-1 land 38s 4 spots, 32 counted frames, 135 sites 
+[port 03:11:23] 4-1 port 39s 4 spots, 32 counted frames, 130 sites 
+[land 03:11:59] 1-4 land 38s 4 spots, 32 counted frames, 126 sites 
+[port 03:12:02] 1-4 port 39s 4 spots, 33 counted frames, 118 sites 
+[land 03:12:35] 2-6 land 36s 4 spots, 32 counted frames, 132 sites 
+[port 03:12:41] 2-6 port 38s 4 spots, 32 counted frames, 132 sites 
+[land 03:13:15] 3-3 land 40s 4 spots, 33 counted frames, 159 sites 
+[port 03:13:21] 3-3 port 40s 4 spots, 34 counted frames, 139 sites 
+[land 03:13:55] 7-3 land 40s 4 spots, 32 counted frames, 94 sites 
+[port 03:14:01] 7-3 port 40s 4 spots, 32 counted frames, 85 sites 
+[land 03:14:34] 8-4 land 39s 4 spots, 32 counted frames, 133 sites 
+[port 03:14:41] 8-4 port 40s 4 spots, 32 counted frames, 111 sites 
+[land 03:15:11] 1-2 land 36s 4 spots, 34 counted frames, 107 sites 
+[port 03:15:18] 1-2 port 36s 4 spots, 33 counted frames, 101 sites 
+[land 03:15:48] 1-5 land 37s 4 spots, 33 counted frames, 130 sites 
+[port 03:15:56] 1-5 port 38s 4 spots, 33 counted frames, 112 sites 
+[land 03:16:26] 1-6 land 38s 4 spots, 32 counted frames, 93 sites 
+[port 03:16:35] 1-6 port 39s 4 spots, 33 counted frames, 116 sites 
+[land 03:17:03] 1-7 land 37s 4 spots, 33 counted frames, 100 sites 

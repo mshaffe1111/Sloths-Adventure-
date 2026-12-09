@@ -1,0 +1,9 @@
+Tue Dec  8 22:07:06 EST 2026
+head 1dd2e361cdc66ea4e3939df3c08ff04f6932093f
+== node tools/testlink/smoke.mjs
+title: load 649 ms, 34 requests, 46.8 MB by load, 51.2 MB in all, 11 <img> decoded, 0 problems
+1-1: load 554 ms, 80 requests, 46.8 MB by load, 81.6 MB in all, 7 <img> decoded, 0 problems
+2-5: load 683 ms, 61 requests, 57.2 MB by load, 74.0 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /home/user/Sloths-Adventure-/tools/testlink/smoke-out)
+EXIT 0
+Tue Dec  8 22:07:49 EST 2026
