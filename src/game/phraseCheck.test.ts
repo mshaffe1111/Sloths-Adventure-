@@ -17,8 +17,9 @@ import { setDifficulty } from './difficulty.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BAR, BAR_TEMPO, barCfg, barToyLayout } from './direct/barHarness.ts';
-import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, threadFixtureLevel } from './threadFixtureStage.ts';
-import { REACH, phraseFaults, phraseReach, type PlannedNote } from './phraseCheck.ts';
+import { HUM_FIXTURE_ID, HUM_TEMPO, HUM_TOY, TOY_Y, humToyBeat, humToyLayout, humToyNotes, humToyWater, threadFixtureLevel } from './threadFixtureStage.ts';
+import { REACH, phraseFaults, phraseReach, putBackFaults, type PlannedNote } from './phraseCheck.ts';
+import { barLevel } from './direct/barHarness.ts';
 import { onHum, type HumEvent, type HumNote } from './thread.ts';
 import { ROOT_SPEED } from './rope.ts';
 import type { Platform } from './types.ts';
@@ -31,6 +32,8 @@ function lay(cfg: typeof barCfg, L: DirectLayout, s: Setting): string {
 }
 const clone = (L: DirectLayout): DirectLayout => structuredClone(L);
 /** the hum toy with its creep threads moved on (px): all of them, or the one at index `only` */
+/** the creep moved this far on from its ledge (px): past what a run from the ledge and a catch can reach by its first note's beat */
+const FAR = 1100;
 function creepMoved(s: Setting, by: number, only?: number): DirectLayout {
   const L = clone(humToyLayout(s));
   const creep = L.beats.find((b) => b.ledges?.some((l) => l.id === 'creep'))!;
@@ -49,18 +52,47 @@ test('GREEN: both toys lay on both settings (the hum toy as laid; the bar toy an
   assert.deepEqual(rows.filter((r) => !r.endsWith(': laid')), []);
 });
 
-test('PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep moved on a beat (its first note late from the ledge): refused by name, each setting', () => {
+test(`PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the whole creep (its floor and water with it) moved ${FAR} px on from its ledge (its first note late from the ledge): refused by name, each setting`, () => {
   for (const s of SETTINGS) {
     const beatPx = ROOT_SPEED * humToyBeat(s);
     const one = lay(humCfg, creepMoved(s, beatPx, 2), s);
-    const all = lay(humCfg, creepMoved(s, beatPx), s);
-    const x2 = Math.round(humToyLayout(s).beats[1].threads![2].x + beatPx), x0 = Math.round(humToyLayout(s).beats[1].threads![0].x + beatPx);
-    console.log(`# plant, a note a beat too far (${s}): ${one}\n# plant, the creep a beat on (${s}): ${all.slice(0, 400)}`);
+    // (the whole creep, its floor and its water moved FAR px on from its ledge: caught over ground, and its first note still late)
+    const far = creepMoved(s, FAR);
+    far.beats[0].floors![0].x1 += FAR;
+    far.beats[1].softWater![0].x0 += FAR;
+    const all = lay(humCfg, far, s);
+    const x2 = Math.round(humToyLayout(s).beats[1].threads![2].x + beatPx), x0 = Math.round(humToyLayout(s).beats[1].threads![0].x + FAR);
+    console.log(`# plant, a note a beat too far (${s}): ${one}\n# plant, the creep ${FAR} px on (${s}): ${all.slice(0, 400)}`);
     assert.match(one, new RegExp(`the listening ledge 'creep' \\(${s === 'easy' ? 'Easy' : 'Normal'}\\): the note of the thread at x ${x2}, beat ${HUM_TOY.countIn + 2} is reached .* late, \\d+ px too far`));
     assert.match(all, new RegExp(`the note of the thread at x ${x0}, beat ${HUM_TOY.countIn} is reached .* late`));
     // (a hair inside: moved one px less than a step of his creep later is still on its beat)
     assert.equal(lay(humCfg, creepMoved(s, 2, 2), s), 'laid', `${s}: a thread 2 px on is still on its beat`);
   }
+});
+
+test("PLANT the OLD creep (its floor ending at the ledge's lip, x 1700, the water from there under the root): its first catch is only a jump off a lip over water, refused by name, each setting; the toy as laid runs its floor to its first note", () => {
+  for (const s of SETTINGS) {
+    const L = clone(humToyLayout(s));
+    const A = L.beats[0], B = L.beats[1];
+    A.floors![0].x1 = HUM_TOY.ledge[1];
+    B.softWater![0].x0 = HUM_TOY.ledge[1];
+    const got = lay(humCfg, L, s);
+    console.log(`# plant, the old creep (${s}): ${got}`);
+    assert.match(got, new RegExp(`the listening ledge 'creep' \\((Normal|Easy)\\): its first catch, the root at x ${HUM_TOY.root[0]}-${HUM_TOY.root[1]}, has no floor under its whole count-in stretch \\(x ${HUM_TOY.root[0]}-${Math.round(humToyNotes(s)[0])}\\): it can be caught only by a jump off a lip over water or a pit`));
+    // (the toy as laid: its floor runs on to its first note, its water starts there; the shared HUM_TOY.water[0] is open water on both)
+    assert.equal(humToyLayout(s).beats[0].floors![0].x1, humToyNotes(s)[0]);
+    assert.ok(humToyWater(s)[0] <= HUM_TOY.water[0] + 0.5 && Math.abs(humToyWater('easy')[0] - HUM_TOY.water[0]) < 0.5, `${s}: the water starts at ${humToyWater(s)[0]}, HUM_TOY.water[0] is ${HUM_TOY.water[0]}`);
+  }
+});
+
+test('putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name', () => {
+  const now = putBackFaults(DIRECT_LEVELS);
+  console.log(`# the registry (${Object.keys(DIRECT_LEVELS).join(', ')}): ${now.length ? now.join('; ') : 'no putBack'}`);
+  assert.deepEqual(now, []);
+  const planted = putBackFaults({ ...DIRECT_LEVELS, 'x-planted': barLevel() });
+  console.log(`# plant, a registered stage naming a putBack: ${planted.join('; ')}`);
+  assert.equal(planted.length, 2);
+  assert.match(planted[0], /direct level x-planted \(layout 1, normal\): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage/);
 });
 
 test('PLANT a cap row inside a phrase\'s reach (the bar toy\'s caps moved to just past its pool): refused by name, each setting', () => {
@@ -142,7 +174,8 @@ test('FLOWN: from the creep ledge, a running jump catches the root and a held cr
     for (const s of SETTINGS) {
       setDifficulty(s);
       const credited = plan(s).filter((n) => n.ledge === 'creep');
-      for (const jumpAt of [HUM_TOY.root[0] + 4, HUM_TOY.ledge[1] - 5]) {
+      // (the credited route: a run on the floor under the root to near the first note, a running jump to catch it there)
+      for (const jumpAt of [Math.round(humToyNotes(s)[0]) - 40, Math.round(humToyNotes(s)[0]) - 20]) {
         const sim = new RealPlay(HUM_FIXTURE_ID, 1);
         const heard: HumEvent[] = [];
         onHum(sim.stage, (e) => heard.push(e));

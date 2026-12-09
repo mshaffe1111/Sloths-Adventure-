@@ -5,7 +5,8 @@
  *     exit of both toys on both settings on every seed, no life lost, and the never-stuck guard finds no span.
  *   - THE SAME TWO WITH THE CHILD'S THUMB (castBots CAST_BOTS.child: FT_CHILD on Normal, FT_CHILD_EASY on Easy; the lead, 9:55 PM: 3-4 is
  *     a timing stage, the child is the player that matters): the same bar.
- *   - No phrase sets any of them back on its ledge 3 times running (the lead, 9:51 PM): that is a piece finding, never a bot change.
+ *   - No phrase sets any of them back on its ledge 3 times running (the lead, 9:51 PM): that is a piece finding, never a bot change. A
+ *     put-back from a stretch the ledge's row NAMES as its intent (`putBack`, toys only) is exempt (the lead, 10:04 PM).
  *   - PLANTED: a player who stands for good past a point (a player and a piece waiting on each other, made sure): the guard names the
  *     span with the toy, his x and his phase, on both toys.
  * A failed run is a PIECE FAULT for the lead (the toy is not changed to pass): the assertion prints the run's last moves.
@@ -43,15 +44,17 @@ for (const [kind, child] of [['new', false], ['careful', false], ['new', true], 
       const rs = all.filter((r) => r.toy === toy && r.setting === s);
       // (the put-backs, by place and by phrase: a phrase that sets him back on its ledge 3 times running is a wall, the lead's 9:51 PM ask)
       const agg: Record<string, number> = {}, onLedge: Record<string, number> = {};
+      let named = 0;
       let worst = { at: '', n: 0, seed: 0 }, ledgeRun = { at: '', n: 0, seed: 0 };
       for (const r of rs) {
         const p = putsBy(r, r.waters);
         for (const [k, v] of Object.entries(p.by)) agg[k] = (agg[k] ?? 0) + v;
         for (const [k, v] of Object.entries(p.ledges)) onLedge[k] = (onLedge[k] ?? 0) + v;
+        named += p.named;
         if (p.worst.n > worst.n) worst = { ...p.worst, seed: r.seed };
         if (p.ledgeRun.n > ledgeRun.n) ledgeRun = { ...p.ledgeRun, seed: r.seed };
       }
-      console.log(`# ${who}, ${toy} toy, ${s}: put-backs by place ${JSON.stringify(agg)}; onto a phrase's ledge ${JSON.stringify(onLedge)}, the longest run onto one ledge ${ledgeRun.n}${ledgeRun.n ? ` ('${ledgeRun.at}', seed ${ledgeRun.seed})` : ''}; the longest run from one place ${worst.n} (${worst.at}, seed ${worst.seed})`);
+      console.log(`# ${who}, ${toy} toy, ${s}: put-backs by place ${JSON.stringify(agg)}; onto a phrase's ledge ${JSON.stringify(onLedge)} (and ${named} from a stretch its ledge names as the intent, exempt), the longest run onto one ledge ${ledgeRun.n}${ledgeRun.n ? ` ('${ledgeRun.at}', seed ${ledgeRun.seed})` : ''}; the longest run from one place ${worst.n} (${worst.at}, seed ${worst.seed})`);
       console.log(`# ${who}, ${toy} toy, ${s}, 16 seeds: exit ${rs.filter((r) => r.end === 'exit').length}, rescues 0, lives ${sum(rs, 'lives')}, still spans ${rs.reduce((a, r) => a + r.still.length, 0)}; counted: hits ${sum(rs, 'hits')}, drip knocks ${sum(rs, 'knocks')}, splashes ${sum(rs, 'splashes')}, slowest ${Math.max(...rs.map((r) => r.t))} s`);
     }
     assert.deepEqual(loops.map((r) => `${r.toy} ${r.setting} seed ${r.seed}: ${putsBy(r, r.waters).ledgeRun.n} put-backs running onto '${putsBy(r, r.waters).ledgeRun.at}'`), [], 'a phrase loops him (a piece finding for the lead)');

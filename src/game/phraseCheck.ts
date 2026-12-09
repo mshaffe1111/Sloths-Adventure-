@@ -17,6 +17,11 @@
  *      the ledge already (the put-back IS the water's own). Behind the ledge a put-back onto it is a step forward, never a loop: only
  *      ahead is held. Found by ENG-34A-2's bots: a 4-bar phrase over two lianas looped the kid and adult into 16-24 rescues per 16 seeds.
  *
+ *   0. ITS FIRST CATCH OVER GROUND (the lead, 10:04 PM 12-08): a phrase's first catch from below (a root, a hum climb) has floor under it
+ *      for its whole count-in stretch (the root's near end to the first note; a climb's foot), so it is never caught only by a jump off a
+ *      lip over water or a pit: a child presses a quarter of its lip jumps late, after walking off (castBots' FT_CHILD_EASY), and a late
+ *      press over a phrase's water sets him back on its ledge again and again (ENG-34E's child, the old hum toy: 4 times running).
+ *
  * A note the check cannot place (a thread he never meets, a phrase that changes roots, a root with no floor to catch it from) is a fault
  * too: a check that cannot judge never credits. Pure (no canvas, no engine, no stage ids).
  */
@@ -136,6 +141,15 @@ export function phraseFaults(st: PhraseStage, ledges: readonly CheckedLedge[], t
     const first = notes.length ? notes.reduce((a, n) => (n.beat < a.beat ? n : a)) : null;
     const dir = first && first.x < mid ? -1 : 1;
     const from = dir > 0 ? l.x1 : l.x0;
+    // ── 0. its first catch from below is over ground for its whole count-in (the lead's ruling 10:04 PM 12-08): a root from its near end
+    //  to the first note, a hum climb at its foot; never only a jump off a lip over water or a pit (a late press walks him off it) ──
+    if (first && first.way.kind !== 'walk') {
+      const [a, b] = first.way.kind === 'root' ? (dir > 0 ? [first.way.rope.x0, first.x] : [first.x, first.way.rope.x1]) : [first.x, first.x];
+      if (!c.some(([p, q]) => p <= a + 0.5 && q >= b - 0.5)) {
+        const what = first.way.kind === 'root' ? `the root at x ${r0(first.way.rope.x0)}-${r0(first.way.rope.x1)}` : `the climb at x ${r0(first.x)}`;
+        out.push(`${at}: its first catch, ${what}, has no floor under its whole count-in stretch (x ${r0(a)}-${r0(b)}): it can be caught only by a jump off a lip over water or a pit; run the floor on under it to the first note`);
+      }
+    }
     // ── 1. every note on its beat, set off on ONE (time 0 = the step-off = the phrase's ONE) ──
     notes.sort((a, b) => a.beat - b.beat || a.knot - b.knot || dir * (a.x - b.x));
     // (he may stand anywhere on the ledge and step off by taking hold there (phrase.ts BarRun.step): he sets off from the point of it
@@ -204,5 +218,19 @@ export function phraseFaults(st: PhraseStage, ledges: readonly CheckedLedge[], t
       for (const [p, q] of left) if (q - p > 0.5 && inSpan(p, q) && !named(p, q)) out.push(`${at}: a fall gap at x ${r0(p)}-${r0(q)} lies ${span}: a fall puts him back on the ledge; ${fix}`);
     }
   }
+  return out;
+}
+
+/**
+ * `putBack` is for TOYS ONLY (the lead, 10:04 PM 12-08): a named put-back stretch exempts a hazard from the check and its put-backs from
+ * the bots' 3-running rule, so a stage the game ships may not name one. What is wrong with a registry of direct levels (none: it ships).
+ */
+export function putBackFaults(levels: Readonly<Record<string, { layouts: ReadonlyArray<Record<string, { beats: ReadonlyArray<{ ledges?: ReadonlyArray<{ id: string; putBack?: readonly PutBack[] }> }> }>> }>>): string[] {
+  const out: string[] = [];
+  for (const [id, lv] of Object.entries(levels)) lv.layouts.forEach((L, i) => {
+    for (const [setting, lay] of Object.entries(L)) for (const b of lay.beats) for (const l of b.ledges ?? []) {
+      if (l.putBack?.length) out.push(`direct level ${id} (layout ${i + 1}, ${setting}): the listening ledge '${l.id}' names a put-back stretch: putBack is for toys only, never a shipped stage`);
+    }
+  });
   return out;
 }

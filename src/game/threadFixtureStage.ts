@@ -130,7 +130,10 @@ export const HUM_TOY = {
   lone: [600, 900, 1150],
   /** the creep: its ledge, the water, the root's ends, the count-in (beats from the ONE he sets off on to the first thread), how many
    *  threads, and its phrase's length in bars */
-  ledge: [1470, 1700], water: [1700, 2500], root: [1656, 2544], countIn: 4, notes: 6, bars: 4,
+  //  (the water: open from water[0] on both settings; each setting's floor runs on under the root to its own first note (Normal x 1979,
+  //   Easy 2030 = water[0]) and its water starts there, so the root is caught over ground in its whole count-in (phraseCheck.ts, the
+  //   lead's ruling 10:04 PM 12-08; it was 1700, the ledge's lip, a catch off a lip over water); humToyWater gives a setting's water)
+  ledge: [1470, 1700], water: [2030, 2500], root: [1656, 2544], countIn: 4, notes: 6, bars: 4,
   /** the climb: its ledge, the thread, the wall, its knots and their gap (px) */
   climbLedge: [2700, 3090], climb: 3074, wall: 3100, knots: 3, knotGap: 62, climbBars: 2,
   /** a root's height over the floor on each setting (3-2's: a held jump catches it on Normal, a tap on Easy) */
@@ -141,15 +144,18 @@ export const HUM_TOY = {
 export const humToyBeat = (setting: Setting): number => tempoBeat(HUM_TEMPO, setting === 'easy');
 export const humToyNotes = (setting: Setting): number[] => Array.from({ length: HUM_TOY.notes }, (_, i) => HUM_TOY.root[0] + (HUM_TOY.countIn + i) * ROOT_SPEED * humToyBeat(setting));
 
+/** the creep's water on a setting (x): from its first note (the floor runs under the root to there) to the far bank */
+export const humToyWater = (setting: Setting): [number, number] => [humToyNotes(setting)[0], HUM_TOY.water[1]];
+
 export function humToyLayout(setting: Setting): DirectLayout {
-  const low = TOY_Y.low, T = HUM_TOY, high = low - 290;
+  const low = TOY_Y.low, T = HUM_TOY, high = low - 290, water = humToyWater(setting);
   const rootY = low - T.rootUp[setting];
   return {
     width: 4200, height: 1000, spawn: { x: 140, floor: low }, exit: { x: T.exit, floor: high }, waterY: low + 50, tempo: HUM_TEMPO,
     beats: [
       {
         name: 'A the bump', x0: 0, x1: 1400,
-        floors: [{ x0: 0, x1: T.water[0], y: low }],
+        floors: [{ x0: 0, x1: water[0], y: low }],
         dark: [{ x0: 0, x1: 1400, floor: low, glows: [{ x: 260, y: low - 110, awake: true }, { x: 1320, y: low - 110, awake: true }] }],
         threads: [
           { x: T.lone[0], top: low - 250, bottom: low - 60, look: 'dark', note: {} },
@@ -161,7 +167,7 @@ export function humToyLayout(setting: Setting): DirectLayout {
         name: 'B the creep', x0: 1400, x1: 2600,
         floors: [{ x0: T.water[1], x1: T.wall, y: low }],
         roots: [{ x0: T.root[0], x1: T.root[1], floor: low, up: T.rootUp[setting], required: true }],
-        softWater: [{ x0: T.water[0], x1: T.water[1], back: { x: T.ledge[1] - 60, floor: low } }],
+        softWater: [{ x0: water[0], x1: water[1], back: { x: T.ledge[1] - 60, floor: low } }],
         dark: [{ x0: 1400, x1: 2600, floor: low, glows: [{ x: 1560, y: low - 110, awake: true }, { x: 2460, y: low - 110, awake: true }], shine: [{ x: 2010, y: low + 30, r: 160 }] }],
         ledges: [{ id: 'creep', x0: T.ledge[0], x1: T.ledge[1], floor: low, bars: T.bars }],
         threads: humToyNotes(setting).map((x, i) => ({ x, top: rootY - 30, bottom: rootY + 112, look: 'dark' as const, note: { phrase: 'creep', beat: T.countIn + i } })),

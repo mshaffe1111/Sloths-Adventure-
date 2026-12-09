@@ -31,6 +31,7 @@ import { setDifficulty } from '../../src/game/difficulty.ts';
 import { podAt } from '../../src/game/podfall.ts';
 import { TIMED, vinePeriod } from '../../src/game/physics.ts';
 import { drawQ, flickHold, gauss, type FirstTimer } from './firsttimer.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import type { Platform } from '../../src/game/types.ts';
 
@@ -76,6 +77,8 @@ export interface PlainRun {
   puts: Array<{ t: number; from: number; to: number; ledge: string | null }>;
   /** the stage's soft water (where a put-back comes from) */
   waters: Array<{ x0: number; x1: number }>;
+  /** each listening ledge's NAMED put-back stretches (its row's `putBack`, phraseCheck.ts: toys only): a put-back from one is the intent */
+  named: Record<string, Array<{ x0: number; x1: number }>>;
   /** what he did, each time his reason changed */
   log: string[];
   still: StillSpan[];
@@ -248,7 +251,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       if (e.exitTotemReached || sim.p.x >= exitX - 40) { end = 'exit'; break; }
     }
     if (sig && sim.t - since > PLAIN.bound + 1e-9) spans.push({ toy, x: at.x, t: +since.toFixed(1), dur: +(sim.t - since).toFixed(1), phase: at.phase });
-    return { toy, kind, setting, seed, end, t: +sim.t.toFixed(1), x: Math.round(sim.p.x), hits, lives, splashes, knocks, rescues: 0, puts, waters: (sim.stage.safeWater ?? []).map((w) => ({ x0: w.x0, x1: w.x1 })), log, still: spans };
+    return { toy, kind, setting, seed, end, t: +sim.t.toFixed(1), x: Math.round(sim.p.x), hits, lives, splashes, knocks, rescues: 0, puts, named: Object.fromEntries((DIRECT_LEVELS[id]?.layouts[0]?.[setting]?.beats ?? []).flatMap((b) => b.ledges ?? []).filter((l) => l.putBack?.length).map((l) => [l.id, l.putBack!.map((q) => ({ ...q }))])), waters: (sim.stage.safeWater ?? []).map((w) => ({ x0: w.x0, x1: w.x1 })), log, still: spans };
   } finally {
     Math.random = mr;
   }
@@ -258,20 +261,23 @@ export const spanLine = (q: StillSpan): string => `${q.toy} x ${q.x}: nothing ch
 
 /** a run's put-backs by where they came from (the soft water's span, or 'pit'), and the longest run of them back to back from one place;
  *  and those that set him on a listening ledge (a phrase's put-back), by ledge, with the longest back-to-back run onto one ledge */
-export function putsBy(r: PlainRun, waters: ReadonlyArray<{ x0: number; x1: number }>): { by: Record<string, number>; worst: { at: string; n: number }; ledges: Record<string, number>; ledgeRun: { at: string; n: number } } {
+export function putsBy(r: PlainRun, waters: ReadonlyArray<{ x0: number; x1: number }>): { by: Record<string, number>; worst: { at: string; n: number }; ledges: Record<string, number>; ledgeRun: { at: string; n: number }; named: number } {
   const name = (x: number) => { const w = waters.find((q) => x >= q.x0 - 30 && x <= q.x1 + 30); return w ? `${Math.round(w.x0)}-${Math.round(w.x1)}` : `x ${x}`; };
   const by: Record<string, number> = {}, ledges: Record<string, number> = {};
+  let named = 0;
   let worst = { at: '', n: 0 }, cur = { at: '', n: 0 }, ledgeRun = { at: '', n: 0 }, lcur = { at: '', n: 0 };
   for (const q of r.puts) {
     const at = name(q.from);
     by[at] = (by[at] ?? 0) + 1;
     cur = cur.at === at ? { at, n: cur.n + 1 } : { at, n: 1 };
     if (cur.n > worst.n) worst = { ...cur };
+    // (a put-back from a stretch its ledge NAMES as the intent is exempt from the 3-running rule: neither counted nor breaking a run)
+    if (q.ledge && (r.named[q.ledge] ?? []).some((w) => q.from >= w.x0 - 30 && q.from <= w.x1 + 30)) { named++; continue; }
     if (q.ledge) {
       ledges[q.ledge] = (ledges[q.ledge] ?? 0) + 1;
       lcur = lcur.at === q.ledge ? { at: q.ledge, n: lcur.n + 1 } : { at: q.ledge, n: 1 };
       if (lcur.n > ledgeRun.n) ledgeRun = { ...lcur };
     } else lcur = { at: '', n: 0 };
   }
-  return { by, worst, ledges, ledgeRun };
+  return { by, worst, ledges, ledgeRun, named };
 }
