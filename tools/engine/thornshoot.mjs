@@ -93,20 +93,19 @@ try {
       await until(() => { const s = window.__engine().cast.railers[0].s; return s.rail.mood === 'wary' && Math.abs(s.x - 1250) < 8; }, 300);
       await step(300);
       await shot('2-wary-eyelight');
-      // 3: he walks into its light (the real arrow key): seen moving, its tell (both eyes, the pull back). He starts just outside it
-      await stand(1110, 300);
-      await read(() => { const e = window.__engine(); e.cast.noise({ x: 1250, y: 770, t: e.gameTime, r: 520, from: 'thrown' }); });
-      await step(200);
+      // 3: in the open (between the curtains): a noise ahead wakes it there; he walks into its light (the real arrow key, held): seen
+      //    moving, its tell (both eyes, the pull back)
+      await stand(1360, 300);
+      await read(() => { const e = window.__engine(); e.cast.noise({ x: 1500, y: 770, t: e.gameTime, r: 520, from: 'thrown' }); });
+      await until(() => { const s = window.__engine().cast.railers[0].s; return s.rail.mood === 'wary' && Math.abs(s.x - 1500) < 8; }, 300);
       await page.keyboard.down('ArrowRight');
       const told = await until(() => window.__engine().cast.railers[0].s.phase === 'tell', 200);
-      await page.keyboard.up('ArrowRight');
-      if (told) { await step(450); await shot('3-hunting-tell'); }
-      // 4: the chase: he runs on toward the lantern; a still mid-chase
+      if (told) { await step(400); await shot('3-hunting-tell'); }
+      // 4: the chase: he runs on (still held); a still mid-chase
       await until(() => window.__engine().cast.railers[0].s.phase === 'act', 60);
-      await page.keyboard.down('ArrowRight');
       await step(500);
       await shot('4-chase');
-      // 5: he stops in the OPEN: the tip's shadow under the head, then the touch
+      // 5: he lets go in the OPEN (short of the next curtain): the tip's shadow under the head, then the touch
       await page.keyboard.up('ArrowRight');
       const shadowed = await until(() => window.__engine().cast.railers[0].s.rail.tip === 'shadow', 200);
       if (shadowed) { await step(300); await shot('5-tip-shadow'); }
