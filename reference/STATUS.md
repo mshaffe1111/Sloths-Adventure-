@@ -54,6 +54,9 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
   REPORTED 9:51 PM (b6911786d): built; pace half a beat a note at most, 6 s at most (25 notes: 0.207 s a note); the tap = a new
   punch/jump/kick press. The camera stays on Pokey (ruled 9:51 PM): earlier phrases are heard, not seen; the camera back along the song
   joins 'Dot flies the lit cave' (the Dot-in-the-light job).
+  9:59 PM STILLS CHECKED by the lead (6113e0b98, reference/qa-reports/ENG-34D/pics/): sideways replay shows the climb thread gold
+  with beads at the left edge; the card upright shows "0/6" pale and "4/4" gold pills on the parchment, readable, nothing cut (its own
+  fix: the first pills were near-invisible). Upright mid-replay shows no thread (the ruled camera limit). Running: 283 files, lock.
 - ENG-34E, session_01FhBbYPJLsDPkPFui5niSRW, Opus high, base fc3980127, t-eng-34e; brief briefs-1208/eng-34e.txt. Started 9:34 PM:
   the phrase check (every note reachable on its beat at 85 px/s, both settings; no hazard in a phrase's reach) + a TRUE new-player bot
   and a careful bot on both toys, with never-stuck guards. CHECKPOINT 1 ~10:19 PM, push ~12:34 AM.
