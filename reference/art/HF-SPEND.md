@@ -116,3 +116,13 @@ ledge (no paint). Glow pieces on pure black (keyed by light, drawn additive); th
 Round 1 total ~$0.84 of its $3 cap. Balance ~$28.2 (from ~$29.0). Logged 12:31 AM ET.
 | 12-09 12:54 PM | 3-4 grotto shaft native pass (gridhdgpu.py, spec-34hd.json: ESRGAN x4 then img2img s25 and s35 in 2D tiles, 3840 tall) | lead (ENG-34P: reads soft at 2x) | sandbox 6b1994f9521aa6716e04a283, rtx-pro-6000, 25 min limit; ~$0.40 est | 2 takes |
   Result (1:04 PM): created ~17:53 UTC, first run died on an import (spandrel, a stale import cache), rerun 217 s (both takes); terminated 18:04 UTC (~11 min, ~$0.51). PICKED s25 (crisp lines, the composition kept; s35 repaints a little more for no gain): reference/art/hf34/cut/grotto-shaft-hd.webp 2142x3840, sha256 38d54c68...; compare sheets takes/grotto-hd-cmp-*.jpg (original Lanczos / ESRGAN / s25 / s35). Balance ~$27.7.
+
+## 2026-12-09 (3-5's painted pieces, round 1: the LEAD, one sandbox, cap $3)
+Decided by the lead (3:17 PM ET) for 3-5 IN 5 HOURS (Matt 2:22 PM): PAINT the Old Thorn's head (with empty eye hollows) and its eyes as
+separate overlays (open / shut: the three moods are eye overlays on ONE head, so they match), the feeling tip, a tiling roof-root body,
+the dead-thorn border, the lantern stone, the moss curtain, a dry-leaf floor strip, the tangle ring. All on flat grey (keyer.py). The
+eye-light cone, the lantern's halo, the edge pulse and the noise ring are small code touches. Spec reference/art/hf35/spec-35a.json: 29
+takes, style 0.8, through tools/art/w6to10/stillsgpu.py. Sandbox limit 35 min. Balance before: ~$27.7.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 3:17 PM | sandbox (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token), spec-35a 29 takes | the lead | ~$1.0 est | (filled in when back) |
