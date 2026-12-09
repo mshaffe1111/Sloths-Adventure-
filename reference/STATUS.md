@@ -137,6 +137,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - DIRECT-35 (the level 3-5, data only), session_01FhBbYMTFLKo4uF2MUvtJhz, created 5:40 PM, high, t-direct-35 from 710135d8e (35Z's frozen
   game code); brief briefs-1209/direct35.txt (1 h 30, hard stop 2 h 15). Started IN PARALLEL with 35Z's bot skill (a check tool, not a
   piece): it merges 35Z's final head before checkpoint (b)'s castBots line. Checkpoint (a) the plan at 15 min, WAIT FOR GO.
+  Started 5:40 PM (its line). CHECKPOINT (a) received 5:42 PM: 10 beats, ~13,300 px, floor 770, water only in beat 7's gap, lanterns
+  1900/4700/6450/8500/11050, three rails (one head per hunted stretch, never two on screen). FOUND: lay.ts has NO ROW for a pebble (nor
+  for small sleeping vines): beat 7 cannot be laid as data. RULED 5:44 PM: GO; beat 1 without small vines; the pebble row is an ENGINE piece
+  -> 35Z does it FIRST (row + lay test + real-engine 'thrown pebble draws the head' test), then the bots' skill (+ throw a pebble past a
+  head over the only way); DIRECT-35 builds every other beat meanwhile and lays the pile only after merging the row. Normal's catch costs
+  a heart (the frozen piece; the brief's free first catch on Normal dropped tonight). LENGTH: 47 s of running is far short of 2:20: told
+  to plan the length now (longer hear-it, a second leaf crossing, ~8-curtain gallery) and give quick numbers once beats 1-6 stand.
 - 3-5's ART LANDED 3:53 PM (0807d12fe, reference/art/hf35/: 10 pieces, README, sheet; ~$0.73; sandbox terminated 3:48 PM). Head with empty
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
