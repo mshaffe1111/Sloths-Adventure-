@@ -1,0 +1,45 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":false,"time":84.5,"hits":3,"lives":0,"catches":3,"hitBy":{"tangle":3},"rescues":1,"stuck":[{"x":1650,"what":"the puzzle \"pebbles\""},{"x":2858,"what":"set down here 3 times"}]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":false,"time":85.4,"hits":3,"lives":0,"catches":3,"hitBy":{"tangle":3},"rescues":1,"stuck":[{"x":1650,"what":"the puzzle \"pebbles\""},{"x":2858,"what":"set down here 3 times"}]}
+{"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":false,"time":81.1,"hits":3,"lives":0,"catches":3,"hitBy":{"tangle":3},"rescues":1,"stuck":[{"x":1646,"what":"the puzzle \"pebbles\""},{"x":2834,"what":"set down here 3 times"}]}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":43.5,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":43.5,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":37.9,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":false,"time":165.6,"hits":2,"lives":0,"catches":2,"hitBy":{"tangle":2},"rescues":2,"stuck":[{"x":2725,"what":"nothing in the way the bot can see"},{"x":2759,"what":"nothing in the way the bot can see"},{"x":2714,"what":"nothing in the way the bot can see"},{"x":2720,"what":"nothing in the way the bot can see"}]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":false,"time":108.5,"hits":1,"lives":0,"catches":1,"hitBy":{"tangle":1},"rescues":2,"stuck":[{"x":2762,"what":"nothing in the way the bot can see"},{"x":2740,"what":"nothing in the way the bot can see"}]}
+{"bot":"adult","setting":"normal","seed":3,"end":"shrine","pass":false,"time":153.3,"hits":2,"lives":0,"catches":2,"hitBy":{"tangle":2},"rescues":3,"stuck":[{"x":2714,"what":"nothing in the way the bot can see"},{"x":2764,"what":"nothing in the way the bot can see"},{"x":2742,"what":"nothing in the way the bot can see"}]}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":38.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"time":38.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":3,"end":"shrine","pass":true,"time":38,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"time":100.9,"hits":2,"lives":0,"catches":2,"hitBy":{"tangle":2},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"time":150.7,"hits":2,"lives":0,"catches":2,"hitBy":{"tangle":2},"rescues":0,"stuck":[{"x":2758,"what":"nothing in the way the bot can see"},{"x":1529,"what":"the puzzle \"pebbles\""}]}
+{"bot":"child","setting":"normal","seed":3,"end":"shrine","pass":true,"time":243.2,"hits":7,"lives":1,"catches":7,"hitBy":{"tangle":8},"rescues":0,"stuck":[{"x":1632,"what":"the puzzle \"pebbles\""}]}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":69,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1601,"what":"the puzzle \"pebbles\""},{"x":2765,"what":"nothing in the way the bot can see"}]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"time":61.8,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1618,"what":"the puzzle \"pebbles\""}]}
+{"bot":"child","setting":"easy","seed":3,"end":"shrine","pass":true,"time":65,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1605,"what":"the puzzle \"pebbles\""},{"x":2707,"what":"nothing in the way the bot can see"}]}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":67.5,"hits":1,"lives":0,"catches":1,"hitBy":{"tangle":1},"rescues":0,"stuck":[{"x":1630,"what":"the puzzle \"pebbles\""}]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":49.5,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1632,"what":"the puzzle \"pebbles\""}]}
+{"bot":"middle","setting":"normal","seed":3,"end":"shrine","pass":true,"time":48.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":2707,"what":"nothing in the way the bot can see"}]}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":50.7,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"time":42.4,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":3,"end":"shrine","pass":true,"time":48,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":44.9,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1637,"what":"the puzzle \"pebbles\""}]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":44.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1650,"what":"the puzzle \"pebbles\""}]}
+{"bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"time":50.1,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":1636,"what":"the puzzle \"pebbles\""},{"x":2712,"what":"nothing in the way the bot can see"}]}
+{"bot":"careful","setting":"normal","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"normal","seed":2,"end":"exit","t":17,"x":4060,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"normal","seed":3,"end":"exit","t":17,"x":4064,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":2,"end":"exit","t":17,"x":4060,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":3,"end":"exit","t":17,"x":4064,"hits":0,"lives":0,"puts":0,"still":0}
+kid normal: 0/3 passed to the door (no rescue), 3 strands (stranded or rescued), 6 stuck-clock notes (a wait he came out of), catches 9, lives lost 0, times 85,85,81 s
+kid easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 44,44,38 s
+adult normal: 0/3 passed to the door (no rescue), 3 strands (stranded or rescued), 9 stuck-clock notes (a wait he came out of), catches 5, lives lost 0, times 166,109,153 s
+adult easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 38,38,38 s
+child normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 3 stuck-clock notes (a wait he came out of), catches 11, lives lost 1, times 101,151,243 s
+child easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 5 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 69,62,65 s
+middle normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 3 stuck-clock notes (a wait he came out of), catches 1, lives lost 0, times 68,50,48 s
+middle easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 51,42,48 s
+expert normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 4 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 45,44,50 s
+careful normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 17,17,17 s
+careful easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 17,17,17 s
+EXIT 0
