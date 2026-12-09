@@ -65,6 +65,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   related; flown on the real engine). FOUND: Pokey runs 285 px/s, not 200. RULED: chase Normal 300 (a little faster), Easy 170
   (slower than him); the tip's shadow must read clearly; the body needs a rim of light in the dark.
   4:00 PM: pics 1-8 read (pre-art); SENT BACK: the edge pulse is a thin scribble at the screen's edge: a soft beating glow band.
+  4:22 PM: 9099b278 (painted Old Thorn, resetRail, drawcheck toy PASS reported) pics read: awake reads well. SENT BACK: the pulse is gold
+  like the lanterns (warm must mean safe): make it cold blue-violet; asleep the head vanishes upright: a faint cold rim.
 - ENG-35G (its ground: lanterns, tangle, border, dry leaves, moss curtains), session_01FhBbYMCjiKsgjYjb7CHFQD, started 3:14 PM,
   high, t-eng-35g from c5d66fd1a; brief briefs-1209/eng-35g.txt. Push ~5:15 PM, hard stop 5:45 PM. Toy 3-98 (3-97 taken).
   CHECKPOINT 1 3:32 PM ACCEPTED 3:34 PM (98caec75e/eea533ac8, 13 files; hush.test 8/8; stills read: cold side, curtain hiding him,
