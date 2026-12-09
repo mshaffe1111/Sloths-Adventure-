@@ -45,8 +45,8 @@ Nothing new written beyond the one conflict line. No design choice needed.
 | 2 rolled.units.json's readers | rolledplan.test `# tests 6 # pass 6 # fail 0` EXIT 0; ciTests in the 192, 0 fail (CHECKED) | logs/rolledplan.txt |
 | 3 0.10.7's own checks (in the 192) | gaitBots 12/12, gaitBare 5/5, gaitLearn 3/3, directLevel33 16/16, giantBoss 53/53, gait 30, gaitCamera 4, gaitDark 25, gaitDraw 14, gaitFlight 5, gaitFollowCam 4, gaitKeep 12, gaitNose 30, gaitRest 6, gaitRow 13, gaitTime 7: every one 0 fail (CHECKED) | logs/perfile.txt |
 | 4 the lock, main bdd0b772 then head fc3980127, 16 layouts x both settings | `lock: wrote 3264 builds of 102 stages` EXIT 0; `lock: 102/102 stages unchanged` EXIT 0 (CHECKED) | logs/lock.txt |
-| 5 drawcheck, alone | PENDING | logs/drawcheck.txt |
-| 5 timecheck | PENDING | logs/time.txt |
+| 5 drawcheck, alone (nothing else running), head fc3980127 | `played 48 of 48 asked (scenario x orientation)` `PASS (1159 s ...)` EXIT 0 (CHECKED, 9:11-9:30 PM). Its "fails over 32" lines are notes under the limit, `(reported; ...)` | logs/drawcheck.txt |
+| 5 timecheck (range bdd0b772..this report's commit: both lines' commits and mine) | in the message to the lead with this report's hash (a stamp check of the commit that holds it) | logs/time.txt |
 
 ## Found, not mine
 - The two mixer reds above: known debt, red on main, not run by CI.
@@ -59,4 +59,6 @@ Nothing new written beyond the one conflict line. No design choice needed.
 - Read a node test log's count as "files in order": one slow file early in the list freezes the count while the rest still run.
 
 ## Hours and cost
-Started 8:14 PM ET (Tue 12-08). PENDING. get_session shows no dollar cost for this session; cost is not known to me.
+Started 8:14 PM ET (Tue 12-08), report 9:31 PM ET: about 1.3 hours, inside the 1 h 30 min push mark. Most of it was the machine:
+the 192-file run 53 min, the lock 25 min (beside it), drawcheck 19 min alone. get_session shows no dollar cost for this session; cost
+is not known to me. Opus 5.5, xhigh.
