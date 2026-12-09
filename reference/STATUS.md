@@ -75,7 +75,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   eye hollows + shut/open eye overlays (the moods), tip, root body (mirror-tiled), border, lantern, moss curtain, leaf strip, tangle.
   Sent to 35H and 35G 3:51 PM. NEXT: the 35 merge box ~5:15-6:00 PM (xhigh), DIRECT-35 ~6:00-7:45 PM, the lead plays it by 8:12 PM.
   BRIEFS READY 3:57 PM: briefs-1209/eng-35z.txt (the merge box; joins a-f, f = a thrown pebble draws it) and direct35.txt (the level,
-  1 h 30, hard stop 2 h 15; its words wait on Matt's A/B/C, set A laid meanwhile in one table).
+  1 h 30, hard stop 2 h 15). 3-5'S WORDS: MATT SAID "A" 4:08 PM (the lead's whole proposed set, verbatim; in the brief).
 - ENDED: ENG-34Z ACCEPTED 3:31 PM, archived ($20.41; 12:59 to 3:30 PM, 2 h 31 min). 3-4'S PIECES FROZEN at t-eng-34
   c5d66fd1a (report-only after it, to c0d684ce8: 0 files outside its qa folder, CHECKED). CHECKED by the lead in its logs: full suite
   5102 / 5099 pass / 0 fail / 3 todo (exit 0, done 3:11 PM); lock 102/102 unchanged vs 857e84cf6; drawcheck ALONE PASS (1030 s, done

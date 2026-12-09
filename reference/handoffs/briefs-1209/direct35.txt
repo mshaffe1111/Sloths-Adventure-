@@ -36,8 +36,7 @@ decide. WATER: the engine has ONE water line per stage (waterY); any pool or gap
 raised one (a pool above it reads as a black pit upright: DIRECT-34, 4:05 PM). No find unless one is given below. Nothing from another game's names, characters, art or layout.
 
 THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel35.test.ts):
-PENDING MATT'S ANSWER (asked 3:35 PM). Until the lead's GO names the final set, lay these (set A, the lead's recommendation), in ONE text table so
-a change is one edit, and say nothing new:
+MATT SAID "A" (4:08 PM): this set, verbatim. Lay it in ONE text table and say nothing new:
 - Dot at the border: "Nope. I'll be right here. In the light. Where the light is."
 - Dot, whispering (the first time it drifts over): "Don't. Move."
 - Dot at the first lantern: "It stops at the light! ...Can we live here?"
