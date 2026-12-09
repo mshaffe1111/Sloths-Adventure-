@@ -1,0 +1,31 @@
+{
+ "note": "3-4 grotto shaft native pass, gridhdgpu.py, 12-09",
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "tile": 1024,
+ "items": [
+  {
+   "name": "grotto-hd-s25",
+   "src": "https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/c36cf48c3/reference/art/hf34/cut/grotto-shaft.webp",
+   "h": 3840,
+   "prompt": "slothadv style, painted storybook illustration, a tall narrow cave shaft seen from inside, deep blue and violet stone walls at both sides with mossy ledges and thin teal waterfalls, glowing teal glowworm threads hanging down, small golden lights drifting, an open dark middle, a still pool at the foot, crisp clean hand-painted gouache brushwork with fine detail, soft cel shading, thin dark outline",
+   "strength": 0.25,
+   "seed": 7,
+   "steps": 28
+  },
+  {
+   "name": "grotto-hd-s35",
+   "src": "https://raw.githubusercontent.com/mshaffe1111/Sloths-Adventure-/c36cf48c3/reference/art/hf34/cut/grotto-shaft.webp",
+   "h": 3840,
+   "prompt": "slothadv style, painted storybook illustration, a tall narrow cave shaft seen from inside, deep blue and violet stone walls at both sides with mossy ledges and thin teal waterfalls, glowing teal glowworm threads hanging down, small golden lights drifting, an open dark middle, a still pool at the foot, crisp clean hand-painted gouache brushwork with fine detail, soft cel shading, thin dark outline",
+   "strength": 0.35,
+   "seed": 7,
+   "steps": 28
+  }
+ ]
+}
