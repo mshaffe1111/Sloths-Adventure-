@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 11:21 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Wed 12-09, updated 12:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12-08), `2026-12-07-afternoon.md`, `-midday.md`,
@@ -30,19 +30,17 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (11:02 AM): TWO (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
-- ENG-34L, session_01FhBbYMyqrYM9fSyW7ch5BS, RESTARTED 10:58 AM (it had run 4 min at 12:30 AM), effort high, t-eng-34l from t-eng-34
-  857e84cf6; brief briefs-1209/eng-34l.txt. Dot in the light (3-4 piece F): she waits on lit things only, her wings flash the count-in
-  on the one clock, she flies the lit cave with the exit replay; the door's "Touch the door!" goes once he touched it.
-  CHECKPOINT 1 11:21 AM ACCEPTED 11:21 AM (69d8634d9; REPORTED, stills CHECKED: a-listen, b-one both, d-flight sideways, e-card upright: Dot
-  in the ledge's ring beside him, a gold flash on ONE at his size, the card clean). Built: dotLight.ts (placeOf, wingFlash, flightAt),
-  GuideView.light off on non-hum stages; RED on base 5/5, green on head. Base fact: today Dot is OFF SCREEN between lines
-  (DotGuide.tsx:1027). RULED: a soft-played thread is dark, not her place; no cap on how far behind (road gaps up to ~610 px, out of
-  view upright) but every line comes in view at the light's edge, proven in its lines trace. Push 1:15 PM.
+## Lanes (12:55 PM): ONE (four at most). The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - ENG-34P, session_01FhBbYMfx5PumY49dCvhe3s, started 11:01 AM, effort high, t-eng-34p from t-eng-34 857e84cf6; brief
   briefs-1209/eng-34p.txt. 3-4's painted pieces go in: the thread strip and knot (lit, asleep, gold, pale baked once), the drip (hang,
   fall, splash), the lit cap on capS (lit, dark, sunk), the ledge's floor glow on the beat, the grotto shaft behind the fall home (a
   lay.ts row). CHECKPOINT 1 11:46 AM, push 1:31 PM, hard stop 2:16 PM.
+- ENDED: ENG-34L ACCEPTED 12:51 PM, archived ($14.18; 1.4 h since 10:58 AM). t-eng-34l 1d4e93382 (code 4ea7ce9d). CHECKED by the lead in its logs:
+  dotLight.test RED on base 0/5, head 5/5 (count-in: 48 beats each flashed on k x B, 16 ONEs bigger, both settings); 206 whole files
+  1607 / 1605 pass / 0 fail / 2 todo with KEEP THE BEAT 160/160; 23 deeper importers 202 / 196 / 5 fail = validate.test's five, the same
+  names red alone on base (43/38/5); DotGuide importers and dot files 183/183; ciTests 4/4; lock 102/102 unchanged; drawcheck alone 48/48
+  PASS; clipcheck PASS (83 known); gen PASS. REPORTED: tsc, timecheck PASS; every hum-toy line on the card, gap lines at 537/289/573 px
+  behind him IN VIEW both orientations; sayspage 3-3 every line. Rough (named): upright the flight shows only a moment each way.
 - ENDED: ENG-HL1 ACCEPTED 11:02 AM, archived ($18.32, about 2 h 40 min of work). t-eng-help 318f8c806 (code 742d0e1e3) from main bdd0b7720.
   CHECKED by the lead in its logs: new tests on base 26 / pass 1 / fail 25 (the 1 = 1-1's no-rung guard); new + every 1-1 ladder test
   70/70; help/guide/lesson/story files and importers 418/418; full suite at 0557c5d6e 5008 / 5005 pass / 0 fail / 3 todo (742d0e1e3
