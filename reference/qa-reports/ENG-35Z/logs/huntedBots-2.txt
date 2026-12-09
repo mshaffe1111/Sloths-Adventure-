@@ -1,0 +1,23 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":20.8,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":26.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":3458,"what":"nothing in the way the bot can see"}]}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":22.1,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":27.1,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[{"x":3377,"what":"nothing in the way the bot can see"}]}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":false,"time":248,"hits":9,"lives":1,"catches":9,"hitBy":{"tangle":10},"rescues":1,"stuck":[{"x":2285,"what":"set down here 8 times"}]}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":50.6,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":40.7,"hits":1,"lives":0,"catches":1,"hitBy":{"tangle":1},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":27.6,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":22.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"careful","setting":"normal","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+kid normal: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 21 s
+kid easy: 1/1 passed to the door (no rescue), 1 strands, catches 0, lives lost 0, times 26 s
+adult normal: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 22 s
+adult easy: 1/1 passed to the door (no rescue), 1 strands, catches 0, lives lost 0, times 27 s
+child normal: 0/1 passed to the door (no rescue), 1 strands, catches 9, lives lost 1, times 248 s
+child easy: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 51 s
+middle normal: 1/1 passed to the door (no rescue), 0 strands, catches 1, lives lost 0, times 41 s
+middle easy: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 28 s
+expert normal: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 22 s
+careful normal: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 17 s
+careful easy: 1/1 passed to the door (no rescue), 0 strands, catches 0, lives lost 0, times 17 s
+EXIT 0

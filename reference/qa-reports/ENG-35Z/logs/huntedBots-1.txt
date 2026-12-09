@@ -1,0 +1,23 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":14.2,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":14.2,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":14.2,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":14.2,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":false,"time":336.5,"hits":0,"lives":3,"hitBy":{"pit":3},"stuck":[{"x":2333,"what":"set down here 8 times"}]}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":34,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":18.8,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":18.1,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":17.7,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"careful","setting":"normal","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+kid normal: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 14 s
+kid easy: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 14 s
+adult normal: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 14 s
+adult easy: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 14 s
+child normal: 1/1 to the door, 1 strands, tangles/put-backs 0, lives lost 3, times 337 s
+child easy: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 34 s
+middle normal: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 19 s
+middle easy: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 18 s
+expert normal: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 18 s
+careful normal: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 17 s
+careful easy: 1/1 to the door, 0 strands, tangles/put-backs 0, lives lost 0, times 17 s
+EXIT 0

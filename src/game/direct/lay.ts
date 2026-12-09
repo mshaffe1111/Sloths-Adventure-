@@ -10,6 +10,7 @@
  */
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
+import type { Anchor, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
@@ -145,6 +146,14 @@ export interface Beat {
   lanterns?: Spot[];
   leaves?: Array<{ x0: number; x1: number; floor: number }>;
   curtains?: Spot[];
+  /**
+   * PEBBLES (the puzzle kit's pebble, puzzleKit.ts ITEM.pebble: picked up with a punch, carried, thrown; noisy where it lands, and the
+   * cast hears that landing: engine.ts stepCast): a pile on a floor at `x`, `n` pebbles (default 1) out of it at once. It never runs out:
+   * a thrown pebble rests on the floor and is picked up again anywhere in the pile's reach (PEBBLE_REACH either side), and one lost off
+   * the floor comes back to the pile (the kit's source). `say`: Dot's line the first time he holds one here (the kit's RoomTips.hold).
+   * Laid as a kit room with no way on to open (a pile is all it is). Checked: on a floor, n 1..3
+   */
+  pebbles?: Array<Spot & { n?: number; say?: string }>;
 }
 
 export interface DirectLayout {
@@ -170,6 +179,7 @@ export interface DirectLevel { id: string; layouts: Array<Record<Setting, Direct
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
+  const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
@@ -246,6 +256,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
     for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false }); }
     for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
+    for (const q of b.pebbles ?? []) pebbleRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
@@ -302,6 +313,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
   const lures = lanterns.map(lanternPost);
+  const kit = pebbleKit(pebbleRows, platforms, config.id);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -313,6 +325,33 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
+    ...(kit ? { kit } : {}),
     direct: true, proto,
   } as GeneratedStage;
+}
+
+/** how far either side of its pile a pebble can be picked up again (px): past a forward throw from the pile's edge (THROW.fwd ~290 px) */
+export const PEBBLE_REACH = 520;
+
+/** the pebble rows as the kit's rooms (one a pile: a source and its pebbles, the floor its ground), or none; a bad row throws */
+function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: string }>, platforms: readonly Platform[], id: string): KitExtras | null {
+  if (!rows.length) return null;
+  const rooms: RoomSpec[] = rows.map((q, i) => {
+    const fl = platforms.find((p) => p.x <= q.x && p.x + p.width >= q.x && Math.abs(p.y - q.floor) < 1);
+    const n = q.n ?? 1;
+    const bad = [!fl && `x ${q.x} is on no floor at y ${q.floor}`, !(Number.isInteger(n) && n >= 1 && n <= 3) && `n ${n} (1..3)`].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: pebbles in beat '${q.beat}': ${bad.join('; ')}`);
+    const f = fl!;
+    const at = (x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
+    return {
+      id: `pebbles-${i + 1}`, left: at(q.x - PEBBLE_REACH), right: at(q.x + PEBBLE_REACH), above: 420, below: 40,
+      pieces: [
+        { kind: 'source', id: 'pile', variant: 'pebble', at: at(q.x), look: 'pile' },
+        ...Array.from({ length: n }, (_, k) => ({ kind: 'item' as const, id: `pebble${k + 1}`, variant: 'pebble' as const, source: 'pile' })),
+      ],
+      exit: 'pile', beyond: at(q.x), ground: [f.id],
+      ...(q.say ? { tips: { hold: q.say } } : {}),
+    };
+  });
+  return { rooms };
 }

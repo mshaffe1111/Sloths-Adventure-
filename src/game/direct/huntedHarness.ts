@@ -49,3 +49,12 @@ export function huntedToyLayout(_setting: Setting): DirectLayout {
     ],
   };
 }
+
+/** the toy with a PEBBLE pile on the moss short of the leaves (the pebble row, direct/lay.ts Beat.pebbles): the throw's own test toy
+ *  (pebbleRow.test.ts) and the bots' pebble skill's; 3-90 itself stays as its stills and draw check show it */
+export const HUNTED_PILE = 1550;
+export function huntedPebbleLayout(setting: Setting): DirectLayout {
+  const L = huntedToyLayout(setting);
+  L.beats[1].pebbles = [{ x: HUNTED_PILE, floor: HUNTED.y, n: 1, say: 'Throw a pebble past it. It goes to the sound.' }];
+  return L;
+}

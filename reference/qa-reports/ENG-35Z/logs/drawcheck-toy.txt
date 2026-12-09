@@ -1,0 +1,1 @@
+draw check: 3-90 at q0, upright and sideways, 4 spots each
