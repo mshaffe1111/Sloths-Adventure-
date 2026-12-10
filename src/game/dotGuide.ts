@@ -300,6 +300,7 @@ export const roomMaySay = (l: GuideLine): boolean => isUrgent(l) || !!l.step || 
  * 3-4's ending fell behind an aside until Dot's last line was queued at the shrine and lost: the lead's page traces, 12-09)
  */
 export const ownLine = (l: GuideLine): boolean => !!l.laid || !!l.stageTeach;
+const ownOf = (w: { line: GuideLine } | null | undefined): boolean => !!w && ownLine(w.line);
 /** a general line: neither the level's own nor urgent (a wayside line, a lesson, a stock tip, struggle help, the goal) */
 const general = (l: GuideLine): boolean => !ownLine(l) && !isUrgent(l);
 /** a first-time lesson: a move or a mechanic being taught (a lesson, the first-stage coach, the first line about a new thing). Cut by the
@@ -360,6 +361,8 @@ export class GuideQueue {
   events: GuideEvent[] = [];
   /** how many reading times a card left unread stays (FADE_K on the phone; 1: a reader who taps each card once read) */
   fadeK = 1;
+  /** (the phone) the view reports when each card is on screen (onScreen): a card not yet on screen has not been seen (ENG-DQ ownCutIn) */
+  seesScreen = false;
   /** the tap is still to be taught: Dot's first card that waits to be read carries TAP_HINT (once a stage) */
   tapHint = false;
   /** the cards waiting when he last cleared one with a tap (their seq): he asked for them, so they come after the breath alone */
@@ -456,7 +459,11 @@ export class GuideQueue {
    */
   private ownCutIn(now: number, env: TickEnv): boolean {
     const cur = this.cur;
-    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || now - cur.startedAt < GUIDE.minShowMs) return false;
+    // (on the phone a card not yet on screen, Dot still flying in with it, has not been seen: the level's line takes its place at once, and
+    //  it goes back to the front of the queue, unseen. 3-4 on the page: the dark card had the screen 0.6 s before 'Ooh. They hum...' was
+    //  due, and her flight plus its minimum put the level's line 701 px past its spot)
+    const unseen = this.seesScreen && !cur?.onScreen;
+    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (!unseen && now - cur.startedAt < GUIDE.minShowMs)) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
@@ -466,7 +473,14 @@ export class GuideQueue {
     this.waiting.splice(this.waiting.indexOf(w), 1);
     this.events.push({ type: 'end', show: cur, why: 'cut' });
     const l = cur.line;
-    if (firstTime(l) && !this.again.has(l.key)) {
+    // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
+    if (cur.hint) this.tapHint = true;
+    if (unseen) {
+      // (never on screen: not heard, not said; it is next after the level's line, as it was)
+      const h = this.heard.get(norm(l.text));
+      if (h) h.n = Math.max(0, h.n - 1);
+      this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
+    } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true });
     }
@@ -664,11 +678,15 @@ export class GuideQueue {
           const b = this.best(now, env);
           // (and a stock lesson's tip, read, for the stage's own teach line at its beat: it comes back once after, R-165.147)
           if (b && b.line.kind !== 'story' && (PRIORITY[b.line.kind] > PRIORITY[l.kind] || b.line.step === 'name' || (!!b.line.mech && !l.mech) || (!!b.line.stageTeach && !l.stageTeach && GuideQueue.lessonish(l)))) why = 'yield';
+          // (ENG-DQ: a move tip of the level's own, read, gives way to the level's next line: it has been read, and does not come back)
+          else if (ownLine(l) && ownOf(b)) why = 'read';
         }
       } else if (age >= this.holdFor(cur)) why = 'read';
       // (a card that has had its whole reading time and stays only because it was not tapped gives way to a story line the stage's
       //  data lays: it has been read, and that line is this moment's. It does not come back)
-      else if (!isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.best(now, env)?.line.laid) why = 'read';
+      // (ENG-DQ: and to the level's own teach line too: on the page 3-4's "Ooh. They hum..." card, unread, held its 3x and the next teach line
+      //  waited 15 s behind it, 1,228 px past its spot)
+      else if (!isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing

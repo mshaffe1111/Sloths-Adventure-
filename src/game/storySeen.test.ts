@@ -10,7 +10,7 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAIT_LEVEL, SAYS, SAYS_LEVEL } from './direct/gaitHarness.ts';
-import { FADE_K, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
 import { RACE_END_WAIT_MS, TEACH_WAIT_MS, engineGuideLine } from './dotLines.ts';
 import { storySeen } from '../../tools/engine/storySeen.ts';
 
@@ -75,7 +75,9 @@ function cards(q: GuideQueue, from: number, to: number): Array<[string, number]>
 const UP = 'A card that is up when the rest are said';
 const LAID = gl('laid', 'story', 'The words the level lays at this place', { waitMs: TEACH_WAIT_MS, laid: true });
 
-test('a line the stage lays goes before an aside and plain information waiting with it; the card up has its whole reading time first, and no more', () => {
+// (ENG-DQ, the lead's ruling 10:22 AM 12-10: the level's own line comes in over a general card once that card has had its 1.5 s minimum;
+//  before, it waited the card's whole reading time, and on the page 3-4's and 3-5's lines fell 1,000-3,300 px behind their spots)
+test('a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum time (1.5 s) first, and no more', () => {
   const q = phoneQueue();
   q.push(gl('up', 'info', UP), 3000);
   assert.deepEqual(cards(q, 3000, 3100).map((c) => c[0]), ['up']);
@@ -84,8 +86,8 @@ test('a line the stage lays goes before an aside and plain information waiting w
   q.push(LAID, 3400);
   const next = cards(q, 3400, 3000 + 3 * readMs(UP))[0];
   assert.equal(next?.[0], 'laid', 'the level\'s line is the next card');
-  assert.ok(next[1] >= 3000 + readMs(UP), `the card up was not cut short: it had ${next[1] - 3000} ms (its reading time ${readMs(UP)})`);
-  assert.ok(next[1] <= 3000 + readMs(UP) + 1000, `and the level's line came a breath after that reading time (${next[1] - 3000 - readMs(UP)} ms), not after the 3x an unread card stays`);
+  assert.ok(next[1] >= 3000 + GUIDE.minShowMs, `the card up was not cut before its minimum: it had ${next[1] - 3000} ms (${GUIDE.minShowMs})`);
+  assert.ok(next[1] <= 3000 + GUIDE.minShowMs + 100, `and the level's line came in then (${next[1] - 3000} ms), not after its reading time ${readMs(UP)} or the 3x an unread card stays`);
 });
 
 test('the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next', () => {

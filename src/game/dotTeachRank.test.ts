@@ -4,7 +4,7 @@
 // first trap, P13's first-timer bots). General: no stage id here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CALM, GuideQueue, TIPS_GAP_MS, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { CALM, GUIDE, GuideQueue, TIPS_GAP_MS, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { lessonDotLine } from './lessons.ts';
 
@@ -38,14 +38,16 @@ test('waiting: the stage teach line goes before stock lessons queued ahead of it
   }
 });
 
-test('up: a stock lesson\'s move tip, once read, steps aside for the stage teach line, and comes back once after it', () => {
+// (ENG-DQ, the lead's ruling 10:22 AM 12-10: the level's own line comes in over a general card once that card has had its 1.5 s minimum,
+//  a lesson's too; a first-time lesson so cut comes back once, right after, unless its move is done. Before: after its reading time)
+test('up: a stock lesson\'s move tip steps aside for the stage teach line at its 1.5 s minimum, and comes back once after it', () => {
   const q = new GuideQueue(true, TIPS_GAP_MS);
   const t0 = CALM.startMs;
   const gap = lessonDotLine('gap', 'screen')!;
   const tip = engineGuideLine(TIP, '9-9', { dot: true, teach: true })!;
   const rows = keysUp(q, t0, t0 + 40000, { [t0]: [gap], [t0 + 500]: [tip] });
   const at = firstAt(rows, tip.key);
-  assert.ok(at >= t0 + readMs(gap.text) && at <= t0 + readMs(gap.text) + 1000, `the teach at ${at - t0} ms: once the lesson has been up its reading time (${readMs(gap.text)})`);
+  assert.ok(at >= t0 + GUIDE.minShowMs && at <= t0 + GUIDE.minShowMs + 100, `the teach at ${at - t0} ms: once the lesson has been up its minimum (${GUIDE.minShowMs})`);
   const back = rows.filter((r) => r.t > at && r.key === gap.key);
   assert.ok(back.length > 0, 'the lesson (its move still not done) comes back after the teach line');
   // (the planted contrast: a plain line of the same words does not move the lesson)
@@ -55,11 +57,13 @@ test('up: a stock lesson\'s move tip, once read, steps aside for the stage teach
   assert.ok(rows2.filter((r) => r.t < t0 + 11000).every((r) => r.key === gap.key || r.key === null));
 });
 
-test('a stage teach line never makes a lesson give way before it has been read its reading time', () => {
+test('a stage teach line never makes a lesson give way before its minimum time (1.5 s); the lesson comes back once after it', () => {
   const q = new GuideQueue(true, TIPS_GAP_MS);
   const t0 = CALM.startMs;
   const gap = lessonDotLine('gap', 'screen')!;
   const tip = engineGuideLine(TIP, '9-9', { dot: true, teach: true })!;
   const rows = keysUp(q, t0, t0 + 20000, { [t0]: [gap], [t0 + 100]: [tip] });
-  assert.ok(rows.filter((r) => r.t < t0 + readMs(gap.text)).every((r) => r.key === gap.key));
+  assert.ok(rows.filter((r) => r.t < t0 + GUIDE.minShowMs).every((r) => r.key === gap.key), 'the lesson keeps the screen its minimum');
+  const runs = rows.map((r) => r.key).filter((k, i, a) => k !== null && k !== a[i - 1]);
+  assert.deepEqual(runs, [gap.key, tip.key, gap.key], 'then the teach line, then the lesson once more');
 });

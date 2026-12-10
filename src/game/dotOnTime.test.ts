@@ -269,3 +269,48 @@ test('3. what the clear card waits for at the door (GuideQueue.ownPending, DotGu
   old.push(own, T0 + 100);
   assert.equal(old.ownPending(T0 + 100 + 60000 + 1), false, 'a level line waiting past its wait (old news) is not waited for');
 });
+
+// ─────────────────────────── found on the page (the head's first plays, 3-4 kid Easy sideways, lessons off) ───────────────────────────
+
+test('1. the level\'s card, read and left unread, gives way to the level\'s next line (not its 3x): 3-4\'s "Ooh" card held "Stand still" 15 s', () => {
+  const q = phoneQueue();
+  const first = OWN_TEACH('Ooh. They hum when you bump them.'), next = OWN_TEACH("Stand still. They'll show you the tune.");
+  const rows = run(q, T0, T0 + 40000, [[T0, first], [T0 + 2000, next]]);
+  const at = firstStart(rows, next.key);
+  assert.ok(at >= T0 + readMs(first.text) && at <= T0 + readMs(first.text) + 1000, `the next level line at ${at - T0} ms (the first reads in ${readMs(first.text)}, its unread 3x is ${FADE_K * readMs(first.text)})`);
+});
+
+test('1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level\'s line takes its place at once, and it comes right after, unseen', () => {
+  const q = phoneQueue();
+  q.seesScreen = true;
+  const dark: GuideLine = { key: 'dark', text: 'So dark. Follow the fireflies.', kind: 'info', who: 'Dot', source: 'engine' };
+  const own = OWN_TEACH('Ooh. They hum when you bump them.');
+  const rows: Row[] = [];
+  // (as DotGuide.tsx: the card is on screen 600 ms after it starts, when she lands)
+  const shownAt = new Map<number, number>();
+  for (let t = T0; t <= T0 + 30000; t += STEP) {
+    if (Math.abs(t - T0) < 1) q.push(dark, t);
+    if (Math.abs(t - (T0 + 300)) < STEP / 2) q.push(own, t);
+    q.tick(t, ENV);
+    for (const ev of q.drain()) { rows.push({ t: Math.round(t), type: ev.type, key: ev.show.line.key }); if (ev.type === 'start') shownAt.set(ev.show.n, t + 600); }
+    const c = q.cur;
+    if (c && !c.onScreen && t >= (shownAt.get(c.n) ?? Infinity)) q.onScreen(t);
+  }
+  const at = firstStart(rows, own.key);
+  assert.ok(at >= T0 + 300 && at <= T0 + 300 + STEP + 1, `the level's line started ${at - T0 - 300} ms after it was said (the dark card was not yet on screen)`);
+  assert.deepEqual(startKeys(rows), ['dark', own.key, 'dark'], 'the dark card, never seen, comes right after it');
+});
+
+test('1. the tap\'s lesson rode on a card the level\'s line came in over: the next card that waits to be read carries it', async () => {
+  const { TAP_HINT } = await import('./dotGuide.ts');
+  const q = phoneQueue();
+  q.tapHint = true;
+  const card = FERN_CARD(), own = LAID();
+  q.push(card, T0);
+  q.tick(T0, ENV);
+  assert.equal(q.cur?.hint, TAP_HINT, 'the first card carries the tap\'s lesson');
+  q.push(own, T0 + 2000);
+  q.tick(T0 + 2000, ENV);
+  assert.equal(q.cur?.line.key, own.key, 'the level\'s line came in over it');
+  assert.equal(q.cur?.hint, TAP_HINT, 'and carries the tap\'s lesson now');
+});
