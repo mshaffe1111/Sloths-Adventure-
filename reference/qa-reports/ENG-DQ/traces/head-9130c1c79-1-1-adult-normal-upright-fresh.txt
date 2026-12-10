@@ -1,0 +1,8 @@
+# 1-1 adult Normal upright FRESH save on 9130c1c79, vite dev, pagebot2 (skips the prologue, as a tester does)
+{"stage":"1-1","bot":"adult","setting":"normal","orient":"upright","wall":62,"end":"shrine","g":45,"x":31942,"exitX":31973,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":16.3,"x":84,"y":1608,"stuck":"{\"x\":283,\"y\":1310,\"t\":16.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[140,140],"endText":"WORLD 1 · EMERALD CANOPY SKIP The squirrels who lived under the old vine had put up a sign years ago, the day Pokey sat on that vine for two days without moving"}
+  SAID ?s: SKIP INTRO
+  SAID 19.3s x26076: DotFlick up onto the mushroom to bounce.
+  SAID 46.9s x31942: EXIT SCENE (the clear card or the world's scene; Dot's guide off) 3.9 s (wall) after the door
+  CARD 18.8s x26020 start #1 teach lesson:bounce:0 | Flick up onto the mushroom to bounce.
+  CARD 31.43s x28329 end:cap #1 teach lesson:bounce:0 | Flick up onto the mushroom to bounce.
+EXIT 0
