@@ -431,6 +431,19 @@
    card's height: the sideways card's last buttons stay on a 390 px screen, ENG-36Z) */
 .clr-chip.things { grid-column: 1 / -1; order: -1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; row-gap: 2px; }
 .clr-chip.things span.wrap { max-width: none; }
+/* (a card with a things bar keeps its height: its rows and chips sit tighter, never its words under 12 px or its pictures under 28 px.
+   Upright the bar's words and count take one line and its pictures the next, all seven in one row; sideways the bar is one flush line. The stage-cleared card
+   with medals keeps every button inside the phone's safe area, 1 to 7 things, ENG-36Z cardfit.mjs) */
+.clr-chips.has-things { row-gap: 4px; }
+.clr-chips.has-things .clr-chip { padding-top: 3px; padding-bottom: 3px; }
+.clr-chips.has-things .clr-chip-icons { gap: 4px; }
+.clr-chips.has-things:not(.sm) .clr-chip b { font-size: 20px; }
+.clr-chips.has-things:not(.sm) .clr-chip.things .clr-chip-icons { flex-basis: 100%; }
+.clr-chips.has-things.sm { row-gap: 2px; }
+.clr-chips.has-things.sm .clr-chip:not(.things) { gap: 0; }
+.clr-chips.has-things.sm .clr-chip span { line-height: 1.1; }
+.clr-chips.has-things.sm .clr-chip b { line-height: 1.3; }
+.clr-chips.has-things.sm .clr-chip.things { padding-top: 0; padding-bottom: 0; }
 .clr-chip-icons { display: flex; gap: 6px; justify-content: center; flex-wrap: nowrap; font-style: normal; }
 .clr-chip-icons img { height: 28px; width: auto; }
 .clr-chip-icons img.dim { opacity: .35; filter: grayscale(.8); }
