@@ -1,6 +1,6 @@
 # ENG-36Z: 3-6's pieces on one line, joined, then frozen (the merge box)
 
-**FROZEN HEAD: @@FROZEN@@** The code is a108699ae; the commits after it are this report, its logs and its pictures. Nothing changes on
+**FROZEN HEAD: @@FROZEN@@** The code is a8f7e6d27; the commits after it are this report, its logs and its pictures. Nothing changes on
 t-eng-36z after it except a fault that stops the level (the lead decides).
 
 Branch `t-eng-36z` from main 717888b01, forward only, every commit [skip ci], pushed only to t-eng-36z. Brief: briefs-1210/eng-36z.txt on the
@@ -19,6 +19,7 @@ or REPORTED (by whom).
 | fix outside the join (the lead's call B, 12:05 PM): no text under 12 px | | fa27f1bbd | |
 | fix outside the join (the lead, 12:13 PM): the end card with 1 to 7 things | | b935ca9eb | |
 | fix outside the join (the lead, 12:38 PM): a find's words read whole with Dot carrying the light | | a108699ae | |
+| the card fix finished (the lead, 12:58 PM): every button inside the safe area, 1 to 7 things, with and without medals | | a8f7e6d27 | |
 
 ## Each conflict and how it was settled (both lanes' behaviour kept; CHECKED: tsc EXIT 0 after each)
 1. `src/game/engine.ts:15-17` (imports): 36F's fernPiece and fernArt lines (with its final's `drawFoundThing`) + 36L's dotTips line
@@ -74,6 +75,14 @@ merge, and my output filter hid the refusal. I saw HEAD unchanged, cleared it (`
    other chips alone): its words, its count and every picture in one line at 28 px (upright, the pictures take a line of their own).
    Upright it is never one of the six chips (`StageCleared.tsx:65`). It replaces fa27f1bbd's column rule. The DEV-only `__win` card takes
    an optional `found` (App.tsx), for the stills.
+   **b935ca9eb FAILED clipcheck** (`FAIL: 4 new breach(es) (83 known)`): on the stage-cleared card WITH MEDALS, its buttons sat inside
+   the bottom inset, sideways at 844x390 and upright. The bar's own row made the card taller. My card measure had judged the screen's
+   edge, not the safe area, and not the medals card. That was my miss; the measure (`cardfit.mjs`) now judges clipcheck's four phone
+   sizes with their insets, with and without medals.
+   **a8f7e6d27 finishes it.** Only a card with a things bar changes (`ClrParts.tsx` `has-things`), and every number stays (upright still all
+   six chips). Rows sit 4 px apart and chips have 3 px top and bottom. Upright, the bar's words and count share one line, and all its
+   pictures fit the next line, 4 px apart (the seven in one row); the chips' numbers are 20 px. Sideways, the bar is one flush line and the
+   small chips' gaps and label lines close up (`index.css:432-447`). Words stay 12 px or more and pictures 28 px.
 3. **a108699ae, a find's words read whole with Dot carrying the light.** Cause: carrying the lamp, Dot rests over his front shoulder (36L,
    dotLamp.ts), right where a find's words rise (36F, "GRANDMA'S LOCKET!", `engine.ts` addFloatingText). She is a DOM sprite over the
    canvas, so she covered their start ("...DMA'S LOCKET!": the door-open stills on fa27f1bbd). Now `drawPopups` lifts any floating word
@@ -130,6 +139,8 @@ The tools: the trace runs are the lead's LEAD-1209 pagebot.mjs + says/says34.mts
    were left on this box and used up its file watchers; I stopped them by PID. My scripts now kill by port.
 
 ## Learned
+- A layout check judges the phone's safe area, not the screen's edge, and the fullest card (medals on) as well as the plain one.
+  cardfit.mjs does it as clipcheck does; I should have run clipcheck before calling the first card fix done.
 - A query that only a draw fills cannot be proven headless. Give the fill one method that render calls, and let the test call it. The
   same hash before and after is the proof that the move is pure.
 - In a merge box, check `git status` and HEAD after every merge and cherry-pick, not a filtered log: a refused merge prints no conflict.

@@ -1,0 +1,61 @@
+# clipcheck on a108699ae, started 12:55 PM
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+
+✓ no breaches
+
+could not open:
+  fresh up: walk: browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id C8DB86C1984ACE66ED5B0CC326427C66
+  fresh side: walk: browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 7EC3D87AB49EB55F31031F46A65824B8
+  old up: walk: browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id 5A3A220F240989BD2F41195B49FB21D5
+  old side: walk: browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id C201BAAE86EFE3DC26107803AD9D2781
+  done up: walk: browserContext.close: Target page, context or browser has been closed
+  done side: walk: browserContext.close: Protocol error (Target.disposeBrowserContext): Failed to find context with id B45D3061634C318265C1D22394C78437
+
+✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Crocus Rex. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face General Iron-Claw. Watch for the warning before each attack, then"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Magma Drake. Watch for the warning before each attack, then hit b"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Marsh Reaver. Watch for the warning before each attack, then hit "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Night-Wing Monarch. Watch for the warning before each attack, the"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Shadow Prowler. Watch for the warning before each attack, then hi"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Stone Idol Golem. Watch for the warning before each attack, then "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Venom Fang. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Fly Meeca's note through the General's iron netting, to the one gap as"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Run the high branches of the kapok trees and reach the shrine."
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "The night Meeca got away. Learn each rule the hard way, and carve it o"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Crocus Rex's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "General Iron-Claw's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Magma Drake's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Marsh Reaver's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Night-Wing Monarch's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Shadow Prowler's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Stone Idol Golem's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Venom Fang's Lair"
+  inset .wm.fixed > .relative.z-10 > .map-node.done "1"
+  inset .wm.fixed > .relative.z-10 > .map-node.locked "Stage 1-10: Venom Fang's Lair, Boss, locked"
+  inset .wm.fixed > .relative.z-10 > .map-node.ready "1"
+  small .pm-sound > .pm-row > .pm-vol ""
+  small .pm-sound > .pm-sound-h > .pm-mute "Mute all"
+  small .pm-sound > .pm-sound-h > .pm-mute.pm-polish "Off"
+  small .pm-sound-h > .flex.items-center > input "Touch sensitivity"
+  small .pm-sound-h > .pm-seg > button "Easy"
+  small .ui-panel.ui-saveload > .ui-tabs > button "Save"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Orchid Sanctuary"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Stormy Highlands Fortress"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Twilight Treetops"
+  small .fr-card.fr-note > .fr-foot > .fr-btn.fr-close "Close"
+  small .sc-page > .sc-words > .sc-read "What it looks like"
+  inset .jr-main > .jr-grid > .jr-tile "Duck"
+  inset .jr-split > .jr-chapters > .jr-ch "Moving 3/6"
+  inset .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
+  inset .ui-panel.jr > .jr-head > .nv-x.nv-inline "Close"
+  small .jr-split > .jr-chapters > .jr-ch "Dangers 0/5"
+  small .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
+  cut .nv-card.nv-confirm > .kit-plaque.nv-plaque > span "Start a new game?"
+  overflow .st-row > .st-row-t > small "Created and made by Matt"
+  overflow .st-rows > .st-row > .st-row-t "Sloths Rainforest Adventures"
+  overflow .st-rows > .st-row > .st-row-t "This version"
+  small .st-row-t > small > .title-credit-btn "Shaffer"
+
+FAIL: 44 stale known entries (46 s; contact sheet and breaches.json in /tmp/clipcheck-yDpxcE)
+STOPPED by me at 12:56 PM: the card breaches found on b935ca9eb apply here too; re-run after the fix
