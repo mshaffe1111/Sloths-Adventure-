@@ -1,0 +1,11 @@
+castBots 3-5, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 287 s (min 247); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+kid    easy   PASS 40/40; under the floor 0; time median 351.7 s (min 275.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  normal PASS 40/40; under the floor 0; time median 247 s (min 246.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  easy   PASS 40/40; under the floor 0; time median 274.7 s (min 272.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  normal PASS 40/40; under the floor 0; time median 515.7 s (min 468.8); hits 21 lives 0 (tangle 21); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  easy   PASS 40/40; under the floor 0; time median 384.5 s (min 366); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle normal PASS 40/40; under the floor 0; time median 321.5 s (min 252.5); hits 7 lives 0 (tangle 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle easy   PASS 40/40; under the floor 0; time median 359.8 s (min 284.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+expert normal PASS 40/40; under the floor 0; time median 292.7 s (min 249.6); hits 1 lives 0 (tangle 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+EXIT 0
