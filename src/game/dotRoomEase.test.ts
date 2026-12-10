@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxFade, easeRoomTop, GUIDE_GONE_MS, publishRoom, ROOM_CLEAR_PX, roomPush, roomSettled, ROOM_EASE_MS } from './dotRoomEase.ts';
+import { boxFade, easeRoomTop, glideCard, GUIDE_GONE_MS, newCardGlide, publishRoom, ROOM_CLEAR_PX, roomPush, roomSettled, ROOM_EASE_MS, type CardGlide } from './dotRoomEase.ts';
 import { centreGeo, centrePlace, chipRect, chipW, counterW, dotRoom, hudMode, type Insets } from '../components/hud/hudLayout.ts';
 import { BUBBLE_TAG_H } from './dotGuidePerch.ts';
 
@@ -139,4 +139,52 @@ test("the box asks her guide: a room she has not seen yet, or not reached, waits
   assert.equal(roomSettled(9, 1400 + GUIDE_GONE_MS + 1), true, 'no guide running');
   assert.equal(boxFade(0.5, false, 33), 0);
   assert.equal(boxFade(0.9, true, 33), 1);
+});
+
+// ENG-36K: her card, up already and placed again (the find strip: the score's pill came in under it and it was put ~90 px left and
+// ~60 px down in one frame), glides to its new place at her rest ease
+type Glide = (g: CardGlide, key: number, x: number, y: number, dt: number, held?: boolean) => CardGlide;
+function glideFaults(glide: Glide): string[] {
+  const bad: string[] = [];
+  for (const dt of [1000 / 30, 1000 / 60, 100]) {
+    const step = 1 - Math.exp(-dt / ROOM_EASE_MS);
+    // (a) placed again, the strip's move, and twice over (placed again while still gliding): every frame's move within her rest
+    // ease's step of what is left, settled exactly on its place
+    {
+      const g = newCardGlide();
+      glide(g, 1, 112, 105, dt);
+      let px = g.x, py = g.y, settled = -1;
+      for (let i = 1; i * dt <= 1500; i++) {
+        const [tx, ty] = i * dt < 200 ? [20, 163] : [60, 140];
+        glide(g, 1, tx, ty, dt);
+        const moved = Math.hypot(g.x - px, g.y - py), left = Math.hypot(tx - px, ty - py);
+        if (moved > left * step + 0.71 + 1e-9) bad.push(`dt ${dt.toFixed(1)}: moved ${moved.toFixed(1)} px in a frame, ${left.toFixed(1)} left (ease step ${(left * step).toFixed(1)})`);
+        if (settled < 0 && g.x === 60 && g.y === 140) settled = i * dt;
+        px = g.x;
+        py = g.y;
+      }
+      if (settled < 0 || settled > 1300) bad.push(`dt ${dt.toFixed(1)}: not settled on its new place by 1.3 s (${settled})`);
+    }
+    // (b) a new card is put at its place at once; (c) a pressed card stays under his finger, then goes on once let go
+    {
+      const g = newCardGlide();
+      glide(g, 3, 50, 50, dt);
+      glide(g, 4, 200, 300, dt);
+      if (g.x !== 200 || g.y !== 300) bad.push(`dt ${dt.toFixed(1)}: a new card was not put at its place at once`);
+      glide(g, 4, 10, 10, dt, true);
+      if (g.x !== 200 || g.y !== 300) bad.push(`dt ${dt.toFixed(1)}: a pressed card moved out from under his finger`);
+      glide(g, 4, 10, 10, dt);
+      if (!(g.x < 200 && g.x > 10)) bad.push(`dt ${dt.toFixed(1)}: let go, it did not glide on`);
+    }
+  }
+  return bad;
+}
+
+test('her card placed again glides to its new place at her rest ease, never a jump; a new card goes straight to its place (ENG-36K)', () => {
+  assert.deepEqual(glideFaults(glideCard), []);
+});
+
+test('the check catches a planted jump: a card placed again shown at its new place at once', () => {
+  const snap: Glide = (g, key, x, y) => Object.assign(g, { key, x, y });
+  assert.ok(glideFaults(snap).some((s) => /moved .* in a frame/.test(s)), 'the snap is caught');
 });

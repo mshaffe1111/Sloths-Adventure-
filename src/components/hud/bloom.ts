@@ -59,6 +59,14 @@ export interface BloomTrack {
 
 export type PieceState = 'hidden' | 'small' | 'bloom';
 
+/**
+ * Does Dot's card keep off this HUD piece's place now (VineHud.tsx data-hud-keepout, read by DotGuide.tsx safeNow)? The pieces that
+ * bloom in the band under the top row on a change (the score's pill with its +N, the lives medallion): shown or not. Kept off only
+ * while they showed, a card already up under the score's place had the pill and its "+500" drawn over it when a find bloomed it, then
+ * was placed again clear of it in one frame, ~60 px (ENG-36K, the find strip). A piece kept off at all times is never under a card.
+ */
+export const cardKeepsOff = (_piece: 'score' | 'lives', _state: PieceState): boolean => true;
+
 export interface BloomView {
   hearts: PieceState;
   goal: PieceState;
