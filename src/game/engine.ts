@@ -500,12 +500,15 @@ const FAIL_LIMIT = 20;
 /** s a piece's "the camera is showing this" (PieceHost.show) lasts past the step that asked it */
 const SHOW_HOLD_S = 0.15;
 const TEACH_LINE = { teach: true } as const;
+/** the longest the clear card waits at the door for the level's closing lines (s): a long line's reading time, Dot's flight in and a
+ *  breath (ENG-DQ, engine.linesHold); a new tap ends it sooner */
+export const EXIT_LINES_MAX_S = 10;
 const LOCK_LINE = { lock: true } as const;
 const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number }
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -1073,6 +1076,18 @@ export class GameEngine {
   private exitOn = false;
   private exitTap = false;
   private exitHeld = 0;
+  /**
+   * ENG-DQ (ENG-33N): the level's closing lines are an exit moment too. Dot's guide (DotGuide.tsx) sets this: true while one of the
+   * level's own lines (a story line its data lays, its own teach line) is still to be said or has not had its reading time. At the door
+   * the clear card waits for it, as for a piece's exit moment: he stands at the door, a new tap ends it, at most EXIT_LINES_MAX_S, and
+   * the wait is kept out of the stage's time. Unset (the tools, the bots): nothing waits. On a fresh save 3-4's last line ("That was
+   * YOU?") was queued at the shrine and the clear card took the screen before it showed (the lead's trace, 12-09)
+   */
+  public linesHold: (() => boolean) | null = null;
+  /** the seconds the clear card has waited for the level's lines; whether a tap was down a step ago (only a new one ends it); ended */
+  private linesWait = 0;
+  private linesTap = false;
+  private linesDone = false;
   /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
   /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
@@ -1958,6 +1973,12 @@ export class GameEngine {
       const tap = this.exitTapDown();
       if (tap && !this.exitTap) skipPieces(this.pieces);
       this.exitTap = tap;
+    }
+    // (and the wait for the level's closing lines at the door: a new tap ends it, read here too, ENG-DQ)
+    if (this.exitTotemReached && !this.linesDone && !this.isGameOver) {
+      const tap = this.exitTapDown();
+      if (tap && !this.linesTap) this.linesDone = true;
+      this.linesTap = tap;
     }
     this.clock.step(dt);
     this.drumStep();
@@ -3609,10 +3630,11 @@ export class GameEngine {
           if (!taught && !tipHeard(stageId, 'fern:near')) {
             markTipHeard(stageId, 'fern:near');
             const mode = lessonInputMode();
-            this.guide(mode === 'screen' ? 'That fern looks different! Stand beside it and slide your thumb down to crouch and search it' : 'That fern looks different! Stand beside it and hold down to crouch and search it', 4.2);
+            // (with the fern's place: once it is behind him the tip is old news, ENG-DQ; 3-5's came on screen 2,000 px past it)
+            this.guide(mode === 'screen' ? 'That fern looks different! Stand beside it and slide your thumb down to crouch and search it' : 'That fern looks different! Stand beside it and hold down to crouch and search it', 4.2, { pastX: c.x });
           } else if (taught && (c.fernPasses ?? 0) >= 2 && !tipHeard(stageId, 'fern:hmm')) {
             markTipHeard(stageId, 'fern:hmm');
-            this.guide(FERN_HMM, 3);
+            this.guide(FERN_HMM, 3, { pastX: c.x });
           }
         }
         if (close && p.ducking) c.search = Math.min(1, (c.search ?? 0) + dt / FIND_SEARCH_SECONDS);
@@ -3830,6 +3852,8 @@ export class GameEngine {
           this.exitTotemReached = true;
           // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
           if (this.exitItemRef) this.exitItemRef.touched = true;
+          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
+          this.linesTap = this.exitTapDown();
           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
           sound.playExitChime();
           buzz('clear');
@@ -3888,6 +3912,16 @@ export class GameEngine {
     if (isWin && !this.isGameOver && this.exitTotemReached && this.exitOn) {
       if (piecesHold(this.pieces)) {
         if (!cheering) this.exitHeld += dt;
+        cheering = true;
+        p.vx = 0;
+      }
+    }
+    // (ENG-DQ: the level's closing line still to be read: the clear card waits for it, at most EXIT_LINES_MAX_S; a new tap ends it)
+    if (isWin && !this.isGameOver && this.exitTotemReached && !cheering && !this.linesDone && this.linesHold) {
+      if (this.linesWait >= EXIT_LINES_MAX_S || !this.linesHold()) this.linesDone = true;
+      if (!this.linesDone) {
+        this.linesWait += dt;
+        this.exitHeld += dt;
         cheering = true;
         p.vx = 0;
       }

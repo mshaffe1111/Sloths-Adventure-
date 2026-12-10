@@ -15,6 +15,7 @@ import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
+import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
   bubbleMaxW,
@@ -87,7 +88,9 @@ export interface GuideFeed {
   warn?: true;
   /** `who`'s line is one the stage's data lays at a place (engine.ts GuideOpts `laid`, StageHint.story): it is seen, GuideLine.laid */
   laid?: true;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true }>;
+  /** where the thing the line is about stands (engine.ts GuideOpts `pastX`): once it is behind him the tip is old news, GuideLine.pastX */
+  pastX?: number;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -278,6 +281,10 @@ class GuideRun {
     return !!id && lessonStale(id, this.view);
   };
   gone = (l: GuideLine): boolean => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, this.view);
+  /** one of the level's own lines is still to be said or read: the clear card waits for it at the door (engine.ts linesHold; ENG-DQ) */
+  linesHold = (): boolean => this.queue.ownPending(this.clock);
+  /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
+  behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
   /** when she last landed (ms of play): she says her line from then */
   landedAt = 0;
   lastBx = 16;
@@ -325,7 +332,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -334,7 +341,7 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid });
+    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX });
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -564,7 +571,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (g.passed) run.passedLine(g.text);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -971,6 +978,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const P = latest.current;
       const e = P.engine();
       if (e) e.guideView(v);
+      // (the clear card waits at the door for a line of the level's own still to be said or read: ENG-DQ, engine.ts linesHold)
+      if (e && e.linesHold !== run.linesHold) e.linesHold = run.linesHold;
       const live = !!e && v.live && P.playing && v.cssW > 0;
       if (!live) {
         if (!off && rootRef.current) rootRef.current.dataset.off = '1';
@@ -1031,7 +1040,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.queue.push(l, run.clock);
       }
       run.wasReveal = v.reveal;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1529,7 +1538,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               if (!m) return undefined;
               return { key: `${storyKey(due.flag)}:${i + 1}`, text: swapLine(m.text)?.text ?? m.text, kind: 'story', who: m.who, source: 'story', waitMs: 60000, next: reply(i + 1) };
             };
-            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', waitMs: due.flag === 'H' ? 9000 : 60000, next: reply(0) });
+            // (the fern card is about the stage's hidden find: once its fern is behind him the card is old news, ENG-DQ)
+            const fernX = due.flag === 'F' ? hiddenFindX(v.collectibles) : undefined;
+            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', waitMs: due.flag === 'H' ? 9000 : 60000, next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
           }
         }
       }

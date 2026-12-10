@@ -17,8 +17,9 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FADE_K, GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
 import { engineGuideLine } from './dotLines.ts';
+import { lessonDotLine } from './lessons.ts';
 
 /** the phone's queue (DotGuide.tsx GuideRun): calm, a card left unread stays FADE_K x its reading time, read means its whole reading time */
 const phoneQueue = (gapMs?: number) => {
@@ -70,35 +71,66 @@ test('1. waiting together: the line the level lays goes before a general tip que
   }
 });
 
-test('1. up: a general tip that has been read gives way to the line the level lays (its reading time, not its 12 s cap), and is not said again', () => {
+/** a plain stock tip of the game's (no new mechanic, not a lesson): a general move tip */
+const PLAIN_TIP = (): GuideLine => ({ key: 'engine:plain', text: 'Flick up onto the stump to hop up.', kind: 'teach', who: 'Dot', move: 'jump', source: 'engine' });
+
+test('1. up: the level\'s line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen', () => {
   for (const own of [LAID(), OWN_TEACH()]) {
     const q = phoneQueue();
-    const tip = FERN_TIP();
-    const rows = run(q, T0, T0 + 60000, [[T0, tip], [T0 + 2000, own]]);
+    const tip = PLAIN_TIP();
+    const rows = run(q, T0, T0 + 60000, [[T0, tip], [T0 + 300, own]]);
     const at = firstStart(rows, own.key);
-    assert.ok(at >= T0 + readMs(tip.text), `${own.laid ? 'laid' : 'teach'}: the tip had its reading time first (${at - T0} ms of ${readMs(tip.text)})`);
-    assert.ok(at <= T0 + readMs(tip.text) + 1000, `${own.laid ? 'laid' : 'teach'}: and the level's line came a breath after it, at ${at - T0} ms (the tip's cap is 12 s)`);
-    assert.deepEqual(startsOf(rows, tip.key), [T0], 'the tip was on screen once: it is not said again');
+    assert.ok(at >= T0 + GUIDE.minShowMs && at <= T0 + GUIDE.minShowMs + STEP + 1, `${own.laid ? 'laid' : 'teach'}: the level's line came at ${at - T0} ms (the card's minimum ${GUIDE.minShowMs}; its cap is 12 s)`);
+    assert.deepEqual(startsOf(rows, tip.key), [T0], `${own.laid ? 'laid' : 'teach'}: the plain tip was on screen once: it is not said again`);
   }
 });
 
-test('1. the wayside fern card up and the fern tip waiting: the line the level lays comes next, after the card\'s reading time, not after its 3x and the tip\'s 12 s', () => {
+test('1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip\'s 12 s', () => {
   const q = phoneQueue();
   const card = FERN_CARD(), tip = FERN_TIP(), own = LAID("Nope. I'll stay right here, where it's warm.");
   const rows = run(q, T0, T0 + 60000, [[T0, card], [T0 + 1000, tip], [T0 + 3000, own]]);
   const at = firstStart(rows, own.key);
-  assert.ok(at >= T0 + readMs(card.text) && at <= T0 + readMs(card.text) + 1000, `the level's line at ${at - T0} ms: the card's reading time is ${readMs(card.text)} ms`);
+  assert.ok(at >= T0 + 3000 && at <= T0 + 3000 + STEP + 1, `the level's line at ${at - T0} ms (said at 3000)`);
   const tipAt = firstStart(rows, tip.key);
   assert.ok(tipAt < 0 || tipAt > at, `the fern tip came after it (${tipAt - T0} ms), never before`);
+  assert.deepEqual(startsOf(rows, card.key), [T0], 'the wayside card was on screen once');
 });
 
-test('1. the fair minimum: the level\'s line never cuts a general card short before its reading time', () => {
+test('1. the fair minimum: the level\'s line never cuts a general card short before its minimum time (1.5 s)', () => {
   const q = phoneQueue();
   const card = FERN_CARD(), own = LAID();
   const rows = run(q, T0, T0 + 30000, [[T0, card], [T0 + 200, own]]);
   const end = rows.find((r) => r.type === 'end' && r.key === card.key)!;
-  assert.ok(end.t >= T0 + readMs(card.text), `the card was up ${end.t - T0} ms (its reading time ${readMs(card.text)})`);
-  assert.deepEqual(startsOf(rows, card.key), [T0], 'and it is not said again');
+  assert.ok(end.t >= T0 + GUIDE.minShowMs, `the card was up ${end.t - T0} ms (its minimum ${GUIDE.minShowMs})`);
+  assert.equal(firstStart(rows, own.key), end.t, 'and the level\'s line came in then');
+});
+
+test('1. a FIRST-TIME lesson the level\'s line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)', () => {
+  for (const jumps of [false, true]) {
+    const q = phoneQueue();
+    const lesson = lessonDotLine('gap', 'screen')!;
+    const own = LAID();
+    let n = 0;
+    const env = (t: number): TickEnv => ({ ...ENV, moveCount: (m) => (m === 'jump' ? n : 0), ...(jumps && t >= T0 + 4000 && n === 0 ? (n = 1, {}) : {}) });
+    const rows = run(q, T0, T0 + 60000, [[T0, lesson], [T0 + 2000, own]], env);
+    const ks = startKeys(rows);
+    if (jumps) assert.deepEqual(ks, [lesson.key, own.key], `he jumped while the level's line was up: the gap lesson is not said again (cards: ${ks.join(', ')})`);
+    else assert.deepEqual(ks, [lesson.key, own.key, lesson.key], `the gap lesson comes once more, right after the level's line (cards: ${ks.join(', ')})`);
+  }
+  // (and the same for a tip about a new thing, the first line of a mechanic: the hidden find's fern tip)
+  const q = phoneQueue();
+  const tip = FERN_TIP(), own = LAID();
+  const ks = startKeys(run(q, T0, T0 + 60000, [[T0, tip], [T0 + 2000, own]]));
+  assert.deepEqual(ks, [tip.key, own.key, tip.key], `the fern tip (a new mechanic) once more, right after (cards: ${ks.join(', ')})`);
+});
+
+test('1. the reverse: a general line, even a hazard\'s lesson, never cuts the level\'s card short before its reading time; read, it gives way (not its 3x)', () => {
+  const q = phoneQueue();
+  const own = LAID(), lesson = lessonDotLine('gap', 'screen')!;
+  const rows = run(q, T0, T0 + 40000, [[T0, own], [T0 + 500, lesson]]);
+  const at = firstStart(rows, lesson.key);
+  assert.ok(at >= T0 + readMs(own.text) && at <= T0 + readMs(own.text) + 1000, `the lesson came at ${at - T0} ms (the level's line reads in ${readMs(own.text)})`);
+  assert.deepEqual(startsOf(rows, own.key), [T0], 'and the level\'s line was on screen once, read in full');
 });
 
 test('1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays', () => {
@@ -215,4 +247,25 @@ test('3. the level\'s closing lines behind a wayside aside: each comes up at its
     const lag = Math.round(xAt(at) - SPOT[name]);
     assert.ok(lag <= 600, `${name}: on screen at x${Math.round(xAt(at))}, ${lag} px past its spot x${SPOT[name]}`);
   }
+});
+
+test('3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else', () => {
+  const q = phoneQueue();
+  const own = LAID(), tip = PLAIN_TIP();
+  assert.equal(q.ownPending(T0), false, 'nothing queued: nothing to wait for');
+  q.push(tip, T0);
+  q.tick(T0, ENV);
+  assert.equal(q.ownPending(T0 + 100), false, 'a general tip up: the clear card does not wait for it');
+  q.push(own, T0 + 200);
+  assert.equal(q.ownPending(T0 + 200), true, 'the level\'s line waiting: it waits');
+  run(q, T0 + 200, T0 + GUIDE.minShowMs + 100, []);
+  assert.equal(q.cur?.line.key, own.key, 'it came in over the tip');
+  const up = q.cur!.startedAt;
+  assert.equal(q.ownPending(up + readMs(own.text) - 50), true, 'up, not yet read: it waits');
+  assert.equal(q.ownPending(up + readMs(own.text) + 50), false, 'read: the clear card comes (the line is still up; the shrine does not hold for its 3x)');
+  const old = phoneQueue();
+  old.push({ key: 'x', text: 'A plain line that holds the screen.', kind: 'must', who: 'Dot', source: 'engine' }, T0);
+  old.tick(T0, ENV);
+  old.push(own, T0 + 100);
+  assert.equal(old.ownPending(T0 + 100 + 60000 + 1), false, 'a level line waiting past its wait (old news) is not waited for');
 });
