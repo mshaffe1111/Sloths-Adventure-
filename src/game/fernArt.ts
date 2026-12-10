@@ -170,18 +170,20 @@ const covers: Partial<Record<Hollow['cover'], HTMLCanvasElement>> = {};
 function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
   if (covers[look]) return covers[look]!;
   if (typeof document === 'undefined') return null;
+  // (256 x 128, its edges fading over 10 px: stretched over a room plus 40 px round it, the fade lies outside the room, so the room's
+  //  painted back wall never shows at the cover's edge)
   const c = document.createElement('canvas');
-  c.width = c.height = 64;
+  c.width = 256;
+  c.height = 128;
   const g = c.getContext('2d');
   if (!g) return null;
   const col = look === 'rock' ? '22, 22, 17' : '14, 20, 14';
-  // (solid in the middle, fading out over the outer 10 px of each side, and solid down to the floor: the bottom edge is the ground)
-  for (let x = 0; x < 64; x++) {
-    const ex = Math.min(1, Math.min(x, 63 - x) / 10);
-    for (let y = 0; y < 64; y += 2) {
+  for (let x = 0; x < 256; x += 2) {
+    const ex = Math.min(1, Math.min(x, 254 - x) / 10);
+    for (let y = 0; y < 128; y += 2) {
       const ey = Math.min(1, y / 10);
       g.fillStyle = `rgba(${col}, ${(ex * ey).toFixed(3)})`;
-      g.fillRect(x, y, 1, 2);
+      g.fillRect(x, y, 2, 2);
     }
   }
   return (covers[look] = c);
