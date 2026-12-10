@@ -5,14 +5,16 @@
  *        it) and settles 2 s, WALKS to it on the arrow key, stands settled 2 s, then crouches (the down key); any card up is tapped away first, as a reader does. Lessons
  *        on and lessons off. PASS: the fern's line on screen within 1 s of the crouch.
  * strip: her card up (the dew line), he is put beside the thimble and settles 2 s, crouches; from the find an in-page sampler records
- *        every frame for 2 s (her card's box with its tag, Dot's sprite, every HUD piece showing); stills 0.1 s apart. PASS: (2) no
- *        frame-to-frame move of her card over her rest ease's step (1 - exp(-dt/160)) of what it has left to go, +1 px; (3) no HUD
+ *        every frame for 2 s (her card's box with its tag, Dot's sprite, every HUD piece showing, the game's clock); stills about 0.1-0.3 s
+ *        apart (a still takes that long). PASS: (2) no frame-to-frame move of her card over her rest ease's step (1 - exp(-dt/160), dt on
+ *        the game's clock: her guide's) of what it has left to go, +1 px; (3) no HUD
  *        piece showing (opacity > 0.05) over her card or her in any frame.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { judge } from './judge36k.mjs';
 
 const [root, outDir, portArg, which = 'both'] = process.argv.slice(2);
 const require = createRequire(path.join(root, 'package.json'));
@@ -26,6 +28,10 @@ vite.stdout.on('data', (d) => (vout += d));
 vite.stderr.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+// (its own vite is stopped however the probe ends: a crash left one holding the port, and the next run's page never loaded)
+const stopVite = () => { try { process.kill(-vite.pid); } catch { /* */ } };
+process.on('exit', stopVite);
+process.on('uncaughtException', (e) => { console.log(`probe error: ${e.message.slice(0, 300)}`); console.log('EXIT 2'); stopVite(); process.exit(2); });
 const L36 = '/src/game/direct/level36.ts';
 const ORIENTS = [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }];
 let fails = 0;
@@ -116,7 +122,7 @@ if (which === 'strip' || which === 'both') for (const orient of ORIENTS) {
           const r = el.getBoundingClientRect();
           if (r.width > 0) hud.push({ k: el.className.split(' ').slice(0, 2).join('.'), o: +o.toFixed(2), x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, text: (el.textContent || '').slice(0, 30) });
         }
-        S.rows.push({ t: now - S.t0, card: bub && vis(bub) > 0.05 ? box(bub) : null, dot, hud });
+        S.rows.push({ t: now - S.t0, g: e.gameTime * 1000, card: bub && vis(bub) > 0.05 ? box(bub) : null, dot, hud });
       }
       if (S.t0 < 0 || now - S.t0 < 2000) requestAnimationFrame(tick);
     };
@@ -139,29 +145,10 @@ if (which === 'strip' || which === 'both') for (const orient of ORIENTS) {
   const rows = await page.evaluate(() => window.__strip.rows);
   fs.writeFileSync(path.join(outDir, `strip-${orient.id}.json`), JSON.stringify(rows));
   say(`strip ${orient.id}: ${rows.length} frames sampled over ${rows.length ? Math.round(rows.at(-1).t) : 0} ms; stills: ${shots.join(', ')}`);
-  // (2) her card's moves, frame to frame, against her rest ease's step of what it has left (to where it ends)
-  const cards = rows.filter((r) => r.card);
-  const end = cards.at(-1)?.card;
-  let worst = { over: -Infinity }, jumps = 0, maxMove = 0;
-  for (let i = 1; i < cards.length; i++) {
-    const a = cards[i - 1], b = cards[i], dt = b.t - a.t;
-    const moved = Math.hypot(b.card.x0 - a.card.x0, b.card.y0 - a.card.y0);
-    const left = Math.hypot(end.x0 - a.card.x0, end.y0 - a.card.y0);
-    const step = left * (1 - Math.exp(-dt / 160)) + 1;
-    maxMove = Math.max(maxMove, moved);
-    if (moved > step) { jumps++; if (moved - step > worst.over) worst = { over: moved - step, moved, step, t: Math.round(b.t), from: [Math.round(a.card.x0), Math.round(a.card.y0)], to: [Math.round(b.card.x0), Math.round(b.card.y0)] }; }
-  }
-  // the 0.1 s strip, as the brief reads it: her card at 0, 100 .. 500 ms
-  const at = (ms) => cards.reduce((p, r) => (Math.abs(r.t - ms) < Math.abs(p.t - ms) ? r : p), cards[0]);
-  const strip = [0, 100, 200, 300, 400, 500].map((ms) => { const r = at(ms); return `${ms}ms:(${Math.round(r.card.x0)},${Math.round(r.card.y0)})`; });
-  say(`strip ${orient.id} (2) card: ${cards.length} frames with her card; largest frame move ${maxMove.toFixed(1)} px; frames over her rest ease's step: ${jumps}${jumps ? ` worst ${JSON.stringify(worst)}` : ''}; at 0.1 s: ${strip.join(' ')} ${jumps ? 'FAIL' : 'PASS'}`);
-  if (jumps || !cards.length) fails++;
-  // (3) any HUD piece showing over her card or her
-  const meet = (a, b) => a && b && a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-  const over = [];
-  for (const r of rows) for (const h of r.hud) { if (meet(h, r.card)) over.push(`${Math.round(r.t)}ms ${h.k} "${h.text}" over her card`); if (meet(h, r.dot)) over.push(`${Math.round(r.t)}ms ${h.k} over Dot`); }
-  say(`strip ${orient.id} (3) HUD over her card or her: ${over.length} frame-pieces${over.length ? `: ${over.slice(0, 6).join('; ')}${over.length > 6 ? ' ...' : ''}` : ''} ${over.length ? 'FAIL' : 'PASS'}`);
-  if (over.length) fails++;
+  // (2) and (3): judge36k.mjs
+  const J = judge(rows);
+  for (const l of J.lines) say(`strip ${orient.id} ${l}`);
+  fails += J.fails;
   await ctx.close();
 }
 await browser.close();

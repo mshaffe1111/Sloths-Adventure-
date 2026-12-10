@@ -11,3 +11,9 @@ strip upright: her card up before the find: true
 strip upright: 102 frames sampled over 2017 ms; stills: strip-0-upright.png at 34 ms, strip-1-upright.png at 333 ms, strip-2-upright.png at 557 ms, strip-3-upright.png at 759 ms, strip-4-upright.png at 926 ms, strip-5-upright.png at 1163 ms
 strip upright (2) card: 102 frames with her card; largest frame move 1.6 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(16,139) 100ms:(16,139) 200ms:(16,139) 300ms:(16,139) 400ms:(16,140) 500ms:(16,144) PASS
 strip upright (3) HUD over her card or her: 0 frame-pieces PASS
+strip sideways: her card up before the find: true
+strip sideways: 104 frames sampled over 2017 ms; stills: strip-0-sideways.png at 34 ms, strip-1-sideways.png at 339 ms, strip-2-sideways.png at 533 ms, strip-3-sideways.png at 765 ms, strip-4-sideways.png at 1006 ms, strip-5-sideways.png at 1263 ms
+strip sideways (2) card: 104 frames with her card; largest frame move 8.4 px; frames over her rest ease's step: 4 worst {"over":2.171603088167739,"moved":6.70001220703125,"step":4.528409118863511,"t":233,"from":[16,109],"to":[16,116]}; at 0.1 s: 0ms:(16,101) 100ms:(16,101) 200ms:(16,109) 300ms:(16,126) 400ms:(16,135) 500ms:(16,140) FAIL
+strip sideways (3) HUD over her card or her: 0 frame-pieces PASS
+fails 1
+EXIT 1
