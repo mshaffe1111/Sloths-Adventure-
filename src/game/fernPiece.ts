@@ -53,6 +53,39 @@ export interface Hollow {
   cover: 'rock' | 'curtain';
   /** which end he goes in by (a fern door's is its left, x0) */
   mouth: 'left' | 'right';
+  /** its painted back wall (ENG-36G): 'grotto' the glowworm grotto (the last, biggest hollow: glowworm lights over a dark pool);
+   *  unset, the small hollow */
+  back?: 'grotto';
+}
+
+/**
+ * GLOWING MUSHROOMS (ENG-36G; direct/lay.ts Dark.mushrooms, the trail that leads off the path to a secret): each stands on its dark's
+ * floor, painted ~0.4 Pokey tall (fernArt.ts), and adds a small light to its dark (a zone light like a floor pool, no id: never a
+ * glowworm). The light is centred `up` px over the floor with ring `r`: it hugs the mushroom (its top 22 px over the light's middle)
+ * and only a lip of the ground under it (a bigger ring centred lower lit the earth under the floor in lumps: ENG-36G's first stills),
+ * and never reaches his middle (zones.ts litRing reads LIT_MID, 50 px over his feet: 50 - 14 > 34): a trail never lights him.
+ */
+export const MUSHROOM = { h: 36, r: 34, up: 14 } as const;
+/** a soft light's hole drifts this far about its place as it breathes (lightField.ts placeHole: 8 px across, 6 up and down) */
+const DRIFT = 10;
+/** the light a mushroom adds to its dark (world px) */
+export const mushroomLight = (x: number, floor: number): { x: number; y: number; r: number } => ({ x, y: floor - MUSHROOM.up, r: MUSHROOM.r });
+/**
+ * the lead's rule (12-10): a mushroom's light must never give a search fern away (the ferns glint by the veil's light, FERN.litAt), so no
+ * mushroom's ring, at the farthest its hole drifts, may reach a search fern's heart at all (stricter than FERN.litAt: added to any other
+ * dim light, a part of one could tip a glint). Returns each fault in words (empty: none)
+ */
+export function mushroomFernFaults(mushrooms: ReadonlyArray<{ x: number; floor: number }>, ferns: ReadonlyArray<Pick<SearchFern, 'x' | 'y'>>): string[] {
+  const out: string[] = [];
+  for (const m of mushrooms) {
+    const l = mushroomLight(m.x, m.floor);
+    for (const f of ferns) {
+      const h = fernHeart(f);
+      const d = Math.hypot(h.x - l.x, h.y - l.y);
+      if (d < l.r + DRIFT) out.push(`the mushroom at x ${m.x} lights the search fern at x ${f.x} (its ring reaches ${Math.round(l.r + DRIFT - d)} px past the fern's heart: no secret is given away by a mushroom)`);
+    }
+  }
+  return out;
 }
 
 /** what the light shows at a world point, 0..1 (1: no dark or fully lit, 1 - the veil's strength at its darkest). THE JOIN (ENG-36Z):

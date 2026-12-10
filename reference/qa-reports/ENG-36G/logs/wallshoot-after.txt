@@ -1,0 +1,8 @@
+shot reference/qa-reports/ENG-36G/walls/wall-after-port-a-grotto-3-6box.jpg HELD {"pokey":1250,"cam":[1117.87,47.79,440,952.21],"zoom":0.8863636363636364,"css":[390,844],"covers":[0,1,1],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+shot reference/qa-reports/ENG-36G/walls/wall-after-port-b-grotto-toybox.jpg HELD {"pokey":2800,"cam":[2656.98,47.79,440,952.21],"zoom":0.8863636363636364,"css":[390,844],"covers":[1,0,1],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+shot reference/qa-reports/ENG-36G/walls/wall-after-port-c-small-toybox.jpg HELD {"pokey":3900,"cam":[3756.97,47.79,440,952.21],"zoom":0.8863636363636364,"css":[390,844],"covers":[1,1,0],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+shot reference/qa-reports/ENG-36G/walls/wall-after-land-a-grotto-3-6box.jpg HELD {"pokey":1250,"cam":[813.87,460,1168.62,540],"zoom":0.7222222222222222,"css":[844,390],"covers":[0,1,1],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+shot reference/qa-reports/ENG-36G/walls/wall-after-land-b-grotto-toybox.jpg HELD {"pokey":2800,"cam":[2335.33,460,1168.62,540],"zoom":0.7222222222222222,"css":[844,390],"covers":[1,0,1],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+shot reference/qa-reports/ENG-36G/walls/wall-after-land-c-small-toybox.jpg HELD {"pokey":3900,"cam":[3435.33,460,1168.62,540],"zoom":0.7222222222222222,"css":[844,390],"covers":[1,1,0],"hollows":[[400,2100,470,770],[2500,3100,580,770],[3600,4200,580,770]],"lamp":true}
+PASS: 6 stills, normal
+EXIT 0

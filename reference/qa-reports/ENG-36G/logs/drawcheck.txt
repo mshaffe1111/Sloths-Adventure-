@@ -1,0 +1,22 @@
+197153ab132cf62a503ceae1e7d1d2929151b8d2
+draw check: 3-88, 3-89 at q0, upright and sideways, 4 spots each
+[port 19:12:49] 3-88 port 49s 4 spots, 31 counted frames, 96 sites 
+[land 19:12:50] 3-88 land 50s 4 spots, 32 counted frames, 105 sites 
+[land 19:13:36] 3-89 land 47s 4 spots, 34 counted frames, 116 sites 
+[port 19:13:37] 3-89 port 48s 4 spots, 32 counted frames, 107 sites 
+
+✓ 3-88 port
+✓ 3-89 port
+✓ 3-88 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 2200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-89 land
+  note shrunkOver2_5x 6.00 at spot 2 (x 2155) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.21/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.24/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (118 s; raw results in /tmp/drawcheck-2jYX7f)
+EXIT 0

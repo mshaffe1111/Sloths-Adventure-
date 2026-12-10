@@ -179,6 +179,8 @@ export interface GeneratedStage {
    *  count is said in ("Grandma's things": the counter and the end card) */
   searchFerns?: import('./fernPiece.ts').SearchFern[];
   hollows?: import('./fernPiece.ts').Hollow[];
+  /** GLOWING MUSHROOMS (ENG-36G; direct/lay.ts Dark.mushrooms): where each stands (x, its floor's y); fernArt.ts draws them */
+  glowMushrooms?: Array<{ x: number; y: number }>;
   countWords?: { one: string; many: string };
   /** what the generator built (for tests and debugging) */
   meta?: {

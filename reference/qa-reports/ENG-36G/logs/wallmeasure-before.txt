@@ -1,0 +1,6 @@
+wall-before-port-a-grotto-3-6box.jpg: wall mean 37, floor under it 51, lit floor beside out of view; edges inside/outside: top 36/65 step -29
+wall-before-port-b-grotto-toybox.jpg: wall mean 43, floor under it 50, lit floor beside out of view; edges inside/outside: top 41/66 step -25
+wall-before-port-c-small-toybox.jpg: wall mean 49, floor under it 51, lit floor beside out of view; edges inside/outside: top 40/64 step -24
+wall-before-land-a-grotto-3-6box.jpg: wall mean 35, floor under it 46, lit floor beside out of view; edges inside/outside: top 43/37 step +6
+wall-before-land-b-grotto-toybox.jpg: wall mean 48, floor under it 60, lit floor beside 39; edges inside/outside: left 19/18 step +1, right 41/26 step +15, top 50/74 step -24
+wall-before-land-c-small-toybox.jpg: wall mean 56, floor under it 61, lit floor beside 40; edges inside/outside: left 19/18 step +1, right 43/20 step +22, top 51/68 step -18
