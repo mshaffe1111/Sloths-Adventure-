@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { easeRoomTop, roomPush } from '../../game/dotRoomEase.ts';
+import { easeRoomTop, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
@@ -1037,7 +1037,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       // her room's top, eased (dotRoomEase.ts, ENG-36H): when the HUD's band grows for a moment (the count's box after a find) she and
       // her card glide down under it at her rest ease and back up after it, never a jump; held while he presses her card
-      run.roomTop = easeRoomTop(run.roomTop, safeNow().rect.y0, dt, cardDown.current);
+      const roomY0 = safeNow().rect.y0;
+      run.roomTop = easeRoomTop(run.roomTop, roomY0, dt, cardDown.current);
+      // (the HUD's count box waits for her: which room she has seen, and how far her eased top still has to go; dotRoomEase.ts)
+      publishRoom(guideSafeVersion(), roomY0 - run.roomTop, performance.now());
       let roomDy = 0;
 
       // the queue

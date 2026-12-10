@@ -55,7 +55,7 @@ for (let t = Date.now(); Date.now() - t < 60000 && !card; ) {
 console.log('card up', card);
 await sleep(1200);
 const rect = (s) => `(() => { const el = document.querySelector('${s}'); if (!el) return null; const b = el.getBoundingClientRect(); return b.width ? [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)] : null; })()`;
-const probe = () => page.evaluate(`({ t: Math.round(performance.now()), box: ${rect('.vh-count-chip')}, card: ${rect('.dg-bub')}, dot: ${rect('.dg-dot.on .dg-spr')}, perch: ${rect('.dg-perch.on')} })`);
+const probe = () => page.evaluate(`({ t: Math.round(performance.now()), box: ${rect('.vh-count-chip')}, boxOpacity: (() => { const el = document.querySelector('.vh-count-chip'); return el ? +getComputedStyle(el).opacity : null; })(), card: ${rect('.dg-bub')}, dot: ${rect('.dg-dot.on .dg-spr')}, perch: ${rect('.dg-perch.on')} })`);
 console.log('before', JSON.stringify(await probe()));
 await page.evaluate(() => { window.__engine().player.fruitsCollected++; });
 const t0 = Date.now();
