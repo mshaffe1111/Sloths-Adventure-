@@ -43,51 +43,51 @@ export const THINGS_36 = { thimble: 'thimble', spectacles: 'spectacles', buttont
  *  Pokey's after the dew line) is laid where Dot's queue first shows it, never sooner: her queue keeps 3-7 s between cards (the lines
  *  trace, DIRECT-36 3:05 PM: laid 60 px after its first, the second card showed 650-960 px on) */
 export const X = {
-  width: 37500, spawn: 160, exit: 37100,
+  width: 34950, spawn: 160, exit: 34550,
   /** beat 1: the boot-dark doorway: the dark starts; the glowworm that climbs onto Dot; her light from lampFrom to the end; her line once she
    *  has it (the lead's ruling 2, 1:53 PM) */
-  dark: 2000, glowworm: 2250, lampFrom: 2350, sayLamp: 2500, sayLamp2: 2750,
+  dark: 1200, glowworm: 1450, lampFrom: 1550, sayLamp: 1700, sayLamp2: 1950,
   /** beat 2: the wrong fern on the way (her line at the crouch), then the clearing's five, the thimble the one that glints */
-  wrong1: 4300, clearing: [5300, 5550, 5800, 6050, 6300] as const, thimble: 5800,
+  wrong1: 3200, clearing: [4200, 4450, 4700, 4950, 5200] as const, thimble: 4700,
   /** beat 3: the first fern door (the spectacles) and its hollow, the way on: a dead end until it is found */
-  door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7850,
+  door1: 5736, hollow1: { x0: 5800, x1: 6400 }, sayDoorPokey: 5900, sayDoorDot: 6750,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
-  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9800, 9880, 9960] as const,
-  highStep: [10900, 12400] as const, highFern: 11250,
+  cliff1: 7500, cliff2: 8400, nookVine: 8900, nook: { x0: 8924, x1: 9300 }, brooch: 9150, trail: [8700, 8780, 8860] as const,
+  highStep: [9800, 10900] as const, highFern: 10150,
   /** beat 5: down to the pool; the dew decoy: a wrong fern under a sleeping glowworm; her dew line past it */
-  drop1: 13000, pool: 13400, heart: 13800, dew: 14200, sayDew: 14400,
+  drop1: 11500, pool: 11900, heart: 12300, dew: 12700, sayDew: 12900,
   /** beat 6: the ferns run: ledges every 700 px (up 50, down 50), Pokey's line, wrong and rude ferns (the first rude one says hers), then the
    *  curtain hollow (the fern toy's, flown: a stair onto its roof, its mouth facing back behind the curtain; the locket) */
-  sayPokey: 15700, ledges: [15500, 16200, 16900, 17600, 18300, 19000, 19700, 20400, 21100, 21800, 22500, 23300, 24100] as const,
+  sayPokey: 13900, ledges: [13700, 14400, 15100, 15800, 16500, 17200, 17900, 18600, 19300, 20000, 20700, 21500, 22300] as const,
   run: [
-    { x: 15600, holds: 'wrong' }, { x: 16000, holds: 'wrong' }, { x: 16800, holds: 'rude' }, { x: 17100, holds: 'wrong' }, { x: 17400, holds: 'rude' },
-    { x: 17900, holds: 'wrong' }, { x: 18600, holds: 'wrong' }, { x: 19200, holds: 'rude' }, { x: 19500, holds: 'wrong' }, { x: 20000, holds: 'wrong' },
-    { x: 20800, holds: 'rude' }, { x: 21000, holds: 'wrong' }, { x: 21450, holds: 'wrong' }, { x: 22150, holds: 'rude' }, { x: 22800, holds: 'wrong' }, { x: 23600, holds: 'wrong' },
+    { x: 13800, holds: 'wrong' }, { x: 14200, holds: 'wrong' }, { x: 15000, holds: 'rude' }, { x: 15300, holds: 'wrong' }, { x: 15600, holds: 'rude' },
+    { x: 16100, holds: 'wrong' }, { x: 16800, holds: 'wrong' }, { x: 17400, holds: 'rude' }, { x: 17700, holds: 'wrong' }, { x: 18200, holds: 'wrong' },
+    { x: 19000, holds: 'rude' }, { x: 19200, holds: 'wrong' }, { x: 19650, holds: 'wrong' }, { x: 20350, holds: 'rude' }, { x: 21000, holds: 'wrong' }, { x: 21800, holds: 'wrong' },
   ] as const,
-  rude1: 16800, stair: [{ x0: 24580, x1: 24690, up: 55 }, { x0: 24690, x1: 24800, up: 105 }] as const,
-  hollow2: { x0: 24800, x1: 25400 }, curtain: 25462, locket: 25060,
-  /** beat 7: the root bridge over soft water (its ends ROPE_OVERLAP, 44, over each lip: levelCheck's join), a glowworm awake over the gap */
-  gap: [26200, 26700] as const, root: [26200 - 44, 26700 + 44] as const,
+  rude1: 15000, stair: [{ x0: 22780, x1: 22890, up: 55 }, { x0: 22890, x1: 23000, up: 105 }] as const,
+  hollow2: { x0: 23000, x1: 23600 }, curtain: 23662, locket: 23260,
+  /** beat 7: the root bridge over soft water, 900 px (its ends ROPE_OVERLAP, 44, over each lip: levelCheck's join), a glowworm awake over it */
+  gap: [24000, 24900] as const, root: [24000 - 44, 24900 + 44] as const,
   /** beat 8: the crumble taught over solid floor; then the crumbling climb: three runs of three shelves level with the ground (the lamp
    *  toy's, flown: 140 wide, 60 apart; four in a run drowned the child and middle tiers, DIRECT-36 2:10 PM), a solid pillar between runs
    *  (a flag on the first), a ledge, and a vine up the cliff to the high landing. Under each run a dip, 90 px down (the toy's: a fall is
    *  time, never a life; over water, three runs drowned every tier but the adult, castBots seeds 1-8, DIRECT-36 2:12 PM); on the high
    *  landing the toy's pit, 110 px, its rims glowing (lampHarness D), soft moss under it (Easy: a floor) */
-  teach: [27300, 27440] as const, pit: [27700, 30220] as const,
-  runs: [[27700, 28360], [28700, 29360], [29560, 30220]] as const, pillars: [[28360, 28700], [29360, 29560]] as const,
-  shelves: [[27760, 27900], [27960, 28100], [28160, 28300], [28760, 28900], [28960, 29100], [29160, 29300], [29620, 29760], [29820, 29960], [30020, 30160]] as const,
-  cliff3: 30400, highPit: [30800, 30910] as const,
+  teach: [25500, 25640] as const, pit: [25900, 28420] as const,
+  runs: [[25900, 26560], [26900, 27560], [27760, 28420]] as const, pillars: [[26560, 26900], [27560, 27760]] as const,
+  shelves: [[25960, 26100], [26160, 26300], [26360, 26500], [26960, 27100], [27160, 27300], [27360, 27500], [27820, 27960], [28020, 28160], [28220, 28360]] as const,
+  cliff3: 28600, highPit: [29000, 29110] as const,
   /** beat 9: down twice to the ground; the last fern door (the button tin) and the biggest hollow, the glowworm grotto: the way on */
-  drop2: 31500, drop3: 32700, door2: 33736, hollow3: { x0: 33800, x1: 35500 },
+  drop2: 29700, drop3: 30550, door2: 31586, hollow3: { x0: 31650, x1: 33350 },
   /** beat 10: out; her last line, the shrine */
-  sayExit: 35900,
+  sayExit: 33750,
   /** DITCHES (DITCH: 80 px wide, 40 deep, a drop in and a hop out; nothing hurts): the small ups that keep a walk from going quiet (the
    *  inspector's deadTime, STAGE-RULES.md:160: no quiet stretch over about 4 s), each clear of every fern, flag, petal and heart; in the
    *  ferns run one at the foot of every step down (the down step's 40 px hop back up) */
-  ditches: [940, 1390, 2740, 3360, 4160, 4900, 7600, 8860, 10640, 11840, 12240, 13630, 14340, 14860, 16240, 17640, 19040, 20440, 21840, 23060, 23340, 23760, 25840, 27100, 27580, 32010, 33020, 34330, 34860, 35960, 36400] as const,
+  ditches: [2260, 3060, 10740, 12460, 13480, 14440, 15840, 17240, 18640, 20040, 21540, 21960, 29860, 30800, 33810] as const,
   /** flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax */
-  flags: [1700, 3500, 5050, 6550, 8050, 9600, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23150, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
+  flags: [900, 2400, 3950, 5450, 6950, 8500, 10000, 11700, 13200, 14750, 16450, 18050, 19850, 21350, 23200, 25000, 26750, 28640, 30150, 31850, 33550] as const,
 } as const;
 
 /** the floor under x on the main path (y): what the flags, ferns and petals stand on */
@@ -108,9 +108,9 @@ export function pathY(x: number): number {
 
 /** petal rows (x, how many; 200 px apart), at most 1,600 px apart along the path, none on a fern, a door or an Easy heart */
 const PETALS: ReadonlyArray<readonly [number, number]> = [
-  [600, 2], [2100, 2], [3800, 2], [4600, 2], [6420, 1], [7100, 2], [8100, 2], [9000, 2], [10500, 1], [11700, 1], [12550, 2],
-  [13450, 1], [14550, 1], [16330, 1], [17760, 1], [18750, 1], [20150, 1], [21220, 1], [22450, 1], [23900, 1], [24200, 1], [25700, 1],
-  [27190, 1], [29460, 1], [31050, 2], [31600, 2], [33300, 1], [34600, 1], [35300, 2], [36700, 1],
+  [600, 2], [1300, 2], [2700, 2], [3500, 2], [5320, 1], [6000, 2], [7000, 2], [7900, 2], [9400, 1], [10600, 1], [11050, 2],
+  [11950, 1], [14530, 1], [15960, 1], [16950, 1], [18350, 1], [19420, 1], [20650, 1], [22100, 1], [22400, 1], [23900, 1],
+  [25390, 1], [27660, 1], [29250, 2], [29620, 1], [31150, 1], [32450, 1], [33150, 2], [34150, 1],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -118,41 +118,41 @@ function layout(s: Setting): DirectLayout {
   const at = (x: number) => ({ x, floor: pathY(x) });
   const beats: Beat[] = [
     {
-      name: '1 the boot-dark doorway', x0: 0, x1: 2800,
+      name: '1 the boot-dark doorway', x0: 0, x1: 2000,
       // (one ground from the start to the first cliff: the door rooms stand on it, their reach measured on the one floor)
       floors: [fl(0, X.cliff1, Y.low)],
       lamp: { x0: X.lampFrom },
       dark: [
         // (the glade before the doorway is lit; from the doorway the dark, each band its own row by the floors it covers)
-        { x0: X.dark, x1: 8000, floor: Y.low, glows: [{ x: X.glowworm, y: Y.low - 60, awake: true }, { x: 4300, y: Y.low - 150 }, { x: 5800, y: Y.low - 170 }, { x: 7200, y: Y.low - 120, awake: true }] },
-        { x0: 8000, x1: X.cliff2, floor: Y.mid + 150, glows: [{ x: 9000, y: Y.mid - 150 }] },
+        { x0: X.dark, x1: 6900, floor: Y.low, glows: [{ x: X.glowworm, y: Y.low - 60, awake: true }, { x: 3200, y: Y.low - 150 }, { x: 4700, y: Y.low - 170 }, { x: 6100, y: Y.low - 120, awake: true }] },
+        { x0: 6900, x1: X.cliff2, floor: Y.mid + 150, glows: [{ x: 7900, y: Y.mid - 150 }] },
         // (the trail: glowing mushrooms on the high floor, leading off the path to the nook's vine (ENG-36G); the nook its own band)
         { x0: X.cliff2, x1: X.drop1, floor: Y.high, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }], mushrooms: [...X.trail] },
         { x0: X.nook.x0 - 60, x1: X.nook.x1 + 60, floor: Y.nook, glows: [{ x: X.brooch, y: Y.nook - 80, awake: true }] },
-        { x0: X.drop1, x1: 27000, floor: Y.mid, glows: [{ x: 13200, y: Y.mid - 150, awake: true }, { x: 13550, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 17700, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 26450, y: Y.mid - 260, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
+        { x0: X.drop1, x1: 25200, floor: Y.mid, glows: [{ x: 11700, y: Y.mid - 150, awake: true }, { x: 12050, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 15900, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 24450, y: Y.mid - 260, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
         // (a glowworm awake high over each crumbling run: the gap is lit (levelCheck), and the cracks glow on their own)
-        { x0: 27000, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }] },
+        { x0: 25200, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }] },
         // (the grotto behind the last door: its glowworms awake)
-        { x0: X.drop2, x1: X.width, floor: Y.low - 150, glows: [{ x: 34200, y: Y.low - 230, awake: true }, { x: 34650, y: Y.low - 250, awake: true }, { x: 35100, y: Y.low - 230, awake: true }, { x: 36200, y: Y.low - 150 }] },
+        { x0: X.drop2, x1: X.width, floor: Y.low - 150, glows: [{ x: 32050, y: Y.low - 230, awake: true }, { x: 32500, y: Y.low - 250, awake: true }, { x: 32950, y: Y.low - 230, awake: true }, { x: 33650, y: Y.low - 150 }] },
       ],
       // (Matt's line 1 as two cards, his words unchanged: one card is 12 words at most (dotLines.test); the lead's ruling A, 2:32 PM)
       says: [{ x: X.sayLamp, text: LINES_36.lamp, story: 'Dot' }, { x: X.sayLamp2, text: LINES_36.lamp2, story: 'Dot' }],
     },
     {
-      name: '2 the confession clearing', x0: 2800, x1: 6700,
+      name: '2 the confession clearing', x0: 2000, x1: 5600,
       searchFerns: [
         { x: X.wrong1, floor: Y.low, holds: 'wrong', say: LINES_36.wrong },
         ...X.clearing.map((x) => (x === X.thimble ? { x, floor: Y.low, holds: 'thing' as const, thing: THINGS_36.thimble, name: THINGS_36.thimble } : { x, floor: Y.low, holds: 'wrong' as const })),
       ],
     },
     {
-      name: '3 the first fern door', x0: 6700, x1: 8000,
+      name: '3 the first fern door', x0: 5600, x1: 6900,
       searchFerns: [{ x: X.door1, floor: Y.low, holds: 'thing', thing: THINGS_36.spectacles, name: THINGS_36.spectacles, door: true }],
       hollows: [{ x0: X.hollow1.x0, x1: X.hollow1.x1, floor: Y.low, top: Y.low - 190, roof: Y.low - 440, way: 'fern' }],
       says: [{ x: X.sayDoorPokey, text: LINES_36.doorPokey, story: 'Pokey' }, { x: X.sayDoorDot, text: LINES_36.doorDot, story: 'Dot' }],
     },
     {
-      name: '4 vines up into the dark', x0: 8000, x1: X.drop1,
+      name: '4 vines up into the dark', x0: 6900, x1: X.drop1,
       floors: [
         fl(X.cliff1, X.cliff2, Y.mid), fl(X.cliff2, X.highStep[0], Y.high), fl(X.highStep[0], X.highStep[1], Y.high - 50), fl(X.highStep[1], X.drop1, Y.high),
         fl(X.nook.x0, X.nook.x1, Y.nook, { thin: 30 }),
@@ -161,14 +161,14 @@ function layout(s: Setting): DirectLayout {
       searchFerns: [{ x: X.brooch, floor: Y.nook, holds: 'thing', thing: THINGS_36.brooch, name: THINGS_36.brooch }, { x: X.highFern, floor: Y.high - 50, holds: 'wrong' }],
     },
     {
-      name: '5 the glowworm pool', x0: X.drop1, x1: 14800,
+      name: '5 the glowworm pool', x0: X.drop1, x1: 13000,
       floors: [fl(X.drop1, X.ledges[0], Y.mid)],
       hearts: [{ x: X.heart, floor: Y.mid }],
       searchFerns: [{ x: X.dew, floor: Y.mid, holds: 'wrong' }],
       says: [{ x: X.sayDew, text: LINES_36.dew, story: 'Dot' }],
     },
     {
-      name: '6 all ferns look alike', x0: 14800, x1: 26000,
+      name: '6 all ferns look alike', x0: 13000, x1: 24200,
       // (the ledges: one every 700 px, up 50 and down 50 by turns, each a single press's step; then the ground to the gap, the stair on it)
       floors: [...X.ledges.slice(0, -1).map((x0, k) => fl(x0, X.ledges[k + 1], pathY(x0))), fl(X.ledges.at(-1)!, X.gap[0], Y.mid), ...X.stair.map((q) => fl(q.x0, q.x1, Y.mid - q.up))],
       searchFerns: [
@@ -180,13 +180,13 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayPokey, text: LINES_36.steady, story: 'Pokey' }],
     },
     {
-      name: '7 the root bridge', x0: 26000, x1: 27000,
+      name: '7 the root bridge', x0: 24200, x1: 25200,
       floors: [fl(X.gap[1], X.pit[0], Y.mid)],
       roots: [{ x0: X.root[0], x1: X.root[1], floor: Y.mid, up: ROOT_UP[s], required: true, petals: 3 }],
       softWater: [{ x0: X.gap[0], x1: X.gap[1], back: { x: X.gap[0] - 100, floor: Y.mid } }],
     },
     {
-      name: '8 the crumbling climb', x0: 27000, x1: X.drop2,
+      name: '8 the crumbling climb', x0: 25200, x1: X.drop2,
       floors: [
         fl(X.teach[0], X.teach[1], Y.mid - 50, { thin: 30, crumble: true }),
         ...X.shelves.map(([x0, x1]) => fl(x0, x1, Y.mid, { thin: 30, crumble: true })),

@@ -1,71 +1,24 @@
 upright normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
-shot 01a-doorway-dark-upright.png {"t":4.47,"px":2100,"py":1400,"found":0,"hp":5}
-shot 01b-doorway-her-light-upright.png {"t":11.97,"px":2548,"py":1400,"found":0,"hp":5}
-shot 02-clearing-glint-upright.png {"t":16.33,"px":5693,"py":1400,"found":0,"hp":5}
-shot 03a-first-door-opening-upright.png {"t":21.73,"px":6836,"py":1400,"found":1,"hp":5}
-shot 03b-door-line-upright.png {"t":25.17,"px":7050,"py":1400,"found":1,"hp":5}
-shot 04a-trail-upright.png {"t":29.67,"px":9814,"py":800,"found":1,"hp":5}
-shot 04b-nook-fern-upright.png {"t":33,"px":10130,"py":500,"found":1,"hp":5}
-shot 05a-dew-flash-upright.png {"t":35.47,"px":14029,"py":1100,"found":1,"hp":5}
-shot 05b-dew-line-upright.png {"t":48.17,"px":14361,"py":1140,"found":1,"hp":5}
-shot 06a-ferns-run-upright.png {"t":52,"px":15440,"py":1100,"found":1,"hp":5}
-shot 06b-rude-fern-upright.png {"t":55.67,"px":16800,"py":1100,"found":1,"hp":5}
-shot 06c-root-curtain-upright.png {"t":58.47,"px":25622,"py":1100,"found":1,"hp":5}
-shot 06d-hollow-locket-upright.png {"t":61.27,"px":25150,"py":1100,"found":1,"hp":5}
-shot 07-root-bridge-upright.png {"t":63.6,"px":26050,"py":1100,"found":1,"hp":5}
-shot 08a-crumble-teach-upright.png {"t":65.87,"px":27150,"py":1100,"found":1,"hp":5}
-shot 08b-crumbling-climb-upright.png {"t":68.17,"px":27580,"py":1140,"found":1,"hp":5}
-shot 08c-landing-pit-upright.png {"t":70.47,"px":30640,"py":800,"found":1,"hp":5}
-shot 09a-last-door-upright.png {"t":76.17,"px":33736,"py":1400,"found":2,"hp":5}
-shot 09b-grotto-upright.png {"t":79.47,"px":34500,"py":1400,"found":2,"hp":5}
-shot 10a-exit-line-upright.png {"t":84,"px":35981,"py":1440,"found":2,"hp":5}
-shot 11-card
-sideways normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
-shot 01a-doorway-dark-sideways.png {"t":4.97,"px":2100,"py":1400,"found":0,"hp":5}
-shot 01b-doorway-her-light-sideways.png {"t":12.47,"px":2548,"py":1400,"found":0,"hp":5}
-shot 02-clearing-glint-sideways.png {"t":16.83,"px":5693,"py":1400,"found":0,"hp":5}
-shot 03a-first-door-opening-sideways.png {"t":22.23,"px":6836,"py":1400,"found":1,"hp":5}
-shot 03b-door-line-sideways.png {"t":25.63,"px":7050,"py":1400,"found":1,"hp":5}
-shot 04a-trail-sideways.png {"t":30.17,"px":9814,"py":800,"found":1,"hp":5}
-shot 04b-nook-fern-sideways.png {"t":33.47,"px":10130,"py":500,"found":1,"hp":5}
-shot 05a-dew-flash-sideways.png {"t":36,"px":14037,"py":1100,"found":1,"hp":5}
-shot 05b-dew-line-sideways.png {"t":48.7,"px":14361,"py":1140,"found":1,"hp":5}
-shot 06a-ferns-run-sideways.png {"t":52.5,"px":15440,"py":1100,"found":1,"hp":5}
-shot 06b-rude-fern-sideways.png {"t":56.2,"px":16800,"py":1100,"found":1,"hp":5}
-shot 06c-root-curtain-sideways.png {"t":59,"px":25622,"py":1100,"found":1,"hp":5}
-shot 06d-hollow-locket-sideways.png {"t":61.8,"px":25150,"py":1100,"found":1,"hp":5}
-shot 07-root-bridge-sideways.png {"t":64.1,"px":26050,"py":1100,"found":1,"hp":5}
-shot 08a-crumble-teach-sideways.png {"t":66.4,"px":27150,"py":1100,"found":1,"hp":5}
-shot 08b-crumbling-climb-sideways.png {"t":68.7,"px":27580,"py":1140,"found":1,"hp":5}
-shot 08c-landing-pit-sideways.png {"t":71,"px":30640,"py":800,"found":1,"hp":5}
-shot 09a-last-door-sideways.png {"t":76.7,"px":33736,"py":1400,"found":2,"hp":5}
-shot 09b-grotto-sideways.png {"t":80,"px":34500,"py":1400,"found":2,"hp":5}
-shot 10a-exit-line-sideways.png {"t":84.53,"px":35981,"py":1440,"found":2,"hp":5}
-shot 11-card
-upright easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
-shot 01a-doorway-dark-upright-easy.png {"t":4.77,"px":2100,"py":1400,"found":0,"hp":5}
-shot 01b-doorway-her-light-upright-easy.png {"t":12.27,"px":2556,"py":1400,"found":0,"hp":5}
-shot 02-clearing-glint-upright-easy.png {"t":16.63,"px":5693,"py":1400,"found":0,"hp":5}
-shot 03a-first-door-opening-upright-easy.png {"t":22.03,"px":6836,"py":1400,"found":1,"hp":5}
-shot 03b-door-line-upright-easy.png {"t":25.47,"px":7050,"py":1400,"found":1,"hp":5}
-shot 04a-trail-upright-easy.png {"t":29.97,"px":9814,"py":800,"found":1,"hp":5}
-shot 04b-nook-fern-upright-easy.png {"t":33.27,"px":10130,"py":500,"found":1,"hp":5}
-shot 05a-dew-flash-upright-easy.png {"t":35.77,"px":14037,"py":1100,"found":1,"hp":5}
-shot 05b-dew-line-upright-easy.png {"t":48.47,"px":14361,"py":1140,"found":1,"hp":5}
-shot 06a-ferns-run-upright-easy.png {"t":52.3,"px":15440,"py":1100,"found":1,"hp":5}
-shot 06b-rude-fern-upright-easy.png {"t":56,"px":16800,"py":1100,"found":1,"hp":5}
-shot 06c-root-curtain-upright-easy.png {"t":58.8,"px":25622,"py":1100,"found":1,"hp":5}
-shot 06d-hollow-locket-upright-easy.png {"t":61.6,"px":25150,"py":1100,"found":1,"hp":5}
-shot 07-root-bridge-upright-easy.png {"t":63.9,"px":26050,"py":1100,"found":1,"hp":5}
-shot 08a-crumble-teach-upright-easy.png {"t":66.17,"px":27150,"py":1100,"found":1,"hp":5}
-shot 08b-crumbling-climb-upright-easy.png {"t":68.47,"px":27580,"py":1140,"found":1,"hp":5}
-shot 08c-landing-pit-upright-easy.png {"t":70.8,"px":30640,"py":800,"found":1,"hp":5}
-shot 09a-last-door-upright-easy.png {"t":76.47,"px":33736,"py":1400,"found":2,"hp":5}
-shot 09b-grotto-upright-easy.png {"t":79.77,"px":34500,"py":1400,"found":2,"hp":5}
-shot 10a-exit-line-upright-easy.png {"t":84.33,"px":35981,"py":1440,"found":2,"hp":5}
-shot 11-card
-sideways easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
-shot 01a-doorway-dark-sideways-easy.png {"t":4.97,"px":2100,"py":1400,"found":0,"hp":5}
+shot 01a-doorway-dark-upright.png {"t":4.87,"px":2100,"py":1400,"found":0,"hp":5}
+shot 01b-doorway-her-light-upright.png {"t":12.37,"px":2548,"py":1400,"found":0,"hp":5}
+shot 02-clearing-glint-upright.png {"t":16.73,"px":5693,"py":1400,"found":0,"hp":5}
+shot 03a-first-door-opening-upright.png {"t":22.13,"px":6836,"py":1400,"found":1,"hp":5}
+shot 03b-door-line-upright.png {"t":25.57,"px":7050,"py":1400,"found":1,"hp":5}
+shot 04a-trail-upright.png {"t":30.07,"px":9814,"py":800,"found":1,"hp":5}
+shot 04b-nook-fern-upright.png {"t":33.4,"px":10130,"py":500,"found":1,"hp":5}
+shot 05a-dew-flash-upright.png {"t":35.87,"px":14029,"py":1100,"found":1,"hp":5}
+shot 05b-dew-line-upright.png {"t":48.57,"px":14361,"py":1140,"found":1,"hp":5}
+shot 06a-ferns-run-upright.png {"t":52.4,"px":15740,"py":1050,"found":1,"hp":5}
+shot 06b-rude-fern-upright.png {"t":56.07,"px":16800,"py":1100,"found":1,"hp":5}
+shot 06c-root-curtain-upright.png {"t":58.87,"px":25622,"py":1100,"found":1,"hp":5}
+shot 06d-hollow-locket-upright.png {"t":61.67,"px":25150,"py":1100,"found":1,"hp":5}
+shot 07-root-bridge-upright.png {"t":64,"px":26050,"py":1100,"found":1,"hp":5}
+shot 08a-crumble-teach-upright.png {"t":66.27,"px":27150,"py":1100,"found":1,"hp":5}
+shot 08b-crumbling-climb-upright.png {"t":68.57,"px":27580,"py":1140,"found":1,"hp":5}
+shot 08c-landing-pit-upright.png {"t":70.87,"px":30640,"py":800,"found":1,"hp":5}
+shot 09a-last-door-upright.png {"t":76.57,"px":33736,"py":1400,"found":2,"hp":5}
+shot 09b-grotto-upright.png {"t":79.87,"px":34500,"py":1400,"found":2,"hp":5}
+shot 10a-exit-line-upright.png {"t":84.4,"px":35981,"py":1440,"found":2,"hp":5}
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
@@ -74,7 +27,7 @@ page.evaluate: Execution context was destroyed, most likely because of a navigat
     at read (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-36/shoot36.mjs:66:38)
     at until (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-36/shoot36.mjs:73:91)
     at async walk (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-36/shoot36.mjs:84:86)
-    at async file:///home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-36/shoot36.mjs:92:77 {
+    at async file:///home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-36/shoot36.mjs:141:7 {
   log: [],
   name: 'Error'
 }
