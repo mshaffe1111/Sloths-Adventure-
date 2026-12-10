@@ -177,7 +177,7 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   // (a stage that counts in its own words: "Grandma's things 1/2", everything it holds, fernPiece.ts)
   if (stats?.found) {
     const icons = (stats.found.things ?? []).flatMap((q) => (q.id ? [{ src: thingUrl(q.id), alt: q.found ? q.name : `${q.name}, not found`, dim: !q.found }] : []));
-    extra.push({ label: stats.found.words, value: `${stats.found.got}/${stats.found.of}`, colour: stats.found.got >= stats.found.of ? '#fde68a' : undefined, ...(icons.length ? { icons } : {}) });
+    extra.push({ label: stats.found.words, value: `${stats.found.got}/${stats.found.of}`, colour: stats.found.got >= stats.found.of ? '#fde68a' : undefined, wrap: true, ...(icons.length ? { icons } : {}) });
   }
   if (stats) extra.push({ label: 'Foes', value: String(totalKills(stats)) });
   // hits are the hearts knocked off him; a fall into a pit or the water costs a life with no hit, so lives lost get their own chip
