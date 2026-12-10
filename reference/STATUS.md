@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -53,6 +53,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   WORDS FAULT found by DIRECT-36's full suite at 662dd33bb (dotLines.test.ts:13, story lines at most 12 words): proposed line 1 is 13 words.
   The lead's miss (he proposed it without running the cap). RULED 2:32 PM: two cards, Matt's words unchanged ("I'm holding the light." / "Not
   because I'm brave. Because then I can see."), 60 px apart like the door pair. Tell Matt with his words answer. Merged ENG-36G (2e61b059f).
+  LOOK 9 (2:35 PM): the branch still at 0c4828abf (the merge and the suite run local only): asked to push now and after each fix. One lane runs.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
@@ -60,7 +61,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   luma. The lead LOOKED at the after-stills both ways (the 3-6 box, the toy box, the small wall: they sit in the cave) and READ the r2 logs
   (each names e6c3ca175): shape test RED on 197153ab1, GREEN after, planted stretch caught; touched 371/371; tsc 0; veil sha 863029bd3c23ba94
   (same); lock 102/102; drawcheck 3-88/3-89 PASS; generality PASS; and RAN fernArt.test.ts on d6a4cddeb himself: 3/3. DIRECT-36 merges it.
-  New toy 3-87 'the wall hall'. Archive once idle.
+  New toy 3-87 'the wall hall'. Archived 2:35 PM, $10.23.
 - DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $34.99 final. Archived.
   FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
   RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
