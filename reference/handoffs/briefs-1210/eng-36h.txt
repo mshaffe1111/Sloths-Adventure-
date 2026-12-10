@@ -1,0 +1,31 @@
+ENG-36H: 3-6'S GOAL PLAQUE SHOWS 3-6'S OWN THINGS. Role engine, effort high.
+Base: a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46 (ENG-36Z's frozen code head; `git fetch origin t-eng-36z`). Branch t-eng-36h from it
+(checked free), forward only, every commit [skip ci], never force-push. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority
+now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`. Read your message queue after every checkpoint and before
+every long run.
+
+WHY (found by the lead in DIRECT-36's stills of 3-6, t-direct-36 reference/qa-reports/DIRECT-36/stills/04a-trail-upright.png and
+06a-ferns-run-sideways.png): the wooden goal plaque at the top of the screen shows a LOCKET and a RATTLE, World 3's old keepsakes
+(stagePlan.ts:201 relicArt: locket, rattle, teddy, bell, read by src/components/hud/goalInfo.ts:135-138 by slot number). 3-6's things are
+the fern piece's (fernPiece.ts THINGS: thimble, spectacles, button tin on the path; brooch, locket hidden), shown right on the count pop-up
+"Grandma's things N of 5" and the end card (ENG-36F). So two pictures on one screen disagree, and the plaque shows a rattle that is not in
+the level. 3-6's goal is relic_hunt 2 (any two of its things; the first two he meets are the thimble and the spectacles).
+
+THE JOB (the HUD and drawing only; no layout, physics, bot, line or word change):
+1. On a stage whose things come from search ferns (GeneratedStage.searchFerns with holds 'thing'), each plaque slot shows the picture of the
+   thing he found for it, in the order found, from the same data and pictures the pop-up uses (never a name or picture of your own).
+2. An empty slot gives nothing away and looks finished: your call (for example a dim plain silhouette shared by every slot, or the fern
+   mark); say why. No code-drawn stand-in for a major look; a small drawn touch is fine.
+3. Sweep every other place relicArt draws a World 3 keepsake (vectorArt.ts:1156 and any other) and make sure none shows on a fern-things
+   stage. Stages without fern things (3-2's hunt and the rest) draw exactly as today.
+
+THE BAR (evidence each, logs under reference/qa-reports/ENG-36H/):
+a. A test first, RED before / GREEN after: on a fern-things stage the plaque's slots name only that stage's things, filled in find order,
+   matching the pop-up's; on 3-2 (or another World 3 relic_hunt stage) the slots are exactly as before. Plant one fault and show it caught.
+b. tsc; the touched test files whole; the lock `lock: 102/102 stages unchanged`; drawcheck 3-88 both ways PASS; clipcheck PASS; generality PASS.
+c. Stills from the real game on toy 3-88 (or a toy row of your own), 390x844 and 844x390 at 2x: the plaque with no finds, one find, and full,
+   each with the pop-up on screen; and 3-2's plaque unchanged. Look at them yourself; say plainly what looks rough.
+CHECKPOINTS: (a) 15 min: the plan (files:lines) and go on without waiting unless something is unclear; (b) final. Budget 45 min, hard stop
+1 h 30. REPORT: reference/qa-reports/ENG-36H/REPORT.md, one page: start and end from date, minutes against 45, every counts line, the stills,
+Found-not-mine, Learned.
+NOT YOURS: the level 3-6 (DIRECT-36 lays it and merges your branch when you are final), any other piece, any line or word.
