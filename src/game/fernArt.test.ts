@@ -46,13 +46,13 @@ class FakeImage {
 g.Image = FakeImage;
 g.document = { createElement: () => canvas() };
 
-const { warmFernArt, drawHollowBack, drawGlowMushrooms, fernArtReady } = await import('./fernArt.ts');
+const { warmFernArt, drawHollowBack, drawGlowMushrooms, fernArtReady, wallTiles, WALL } = await import('./fernArt.ts');
 const { MUSHROOM } = await import('./fernPiece.ts');
 warmFernArt();
 const screen = (log: Call[]) => canvas(log).getContext as () => CanvasRenderingContext2D;
 const file = (from: string) => from.split('/').pop()!.split('?')[0];
 
-test('a hollow laid back: grotto draws the glowworm grotto over its box; one without draws the small hollow, fitted the same way', () => {
+test('a hollow laid back: grotto draws the glowworm grotto over its box; one without draws the small hollow, each over its box', () => {
   assert.ok(fernArtReady('grotto') && fernArtReady('hollow'), 'both backdrops baked');
   const box = { x0: 1300, x1: 1900, top: 580, floor: 770, cover: 'rock' as const, mouth: 'left' as const };
   const a: Call[] = [], b: Call[] = [];
@@ -84,4 +84,30 @@ test('the glowing mushrooms: each drawn where laid (~0.4 Pokey tall, its foot on
   const none: Call[] = [];
   drawGlowMushrooms(screen(none)(), [], 0, 5000, 4);
   assert.equal(none.length, 0, 'none laid: nothing drawn');
+});
+
+test('ENG-36G round 2, a wall\'s fit: for any box, every copy keeps the picture\'s shape (never stretched), the copies cover the box edge to edge, its floor on the floor, its ceiling kept, mirrored joins meet', () => {
+  const PW = 1344, PH = 768;
+  // (the toy's pocket room, 3-6's last hollow, a near-square, the painting's own shape, a very wide and a narrow box)
+  const boxes = [[600, 194], [1700, 304], [400, 380], [1344, 768], [672, 384], [3000, 200], [300, 260], [900, 194]];
+  for (const [W, H] of boxes) {
+    const tiles = wallTiles(W, H, PW, PH);
+    const tag = `${W} x ${H}`;
+    assert.ok(tiles.length >= 1, `${tag}: drawn`);
+    let at = 0;
+    for (const t of tiles) {
+      assert.ok(Math.abs(t.sw / t.sh - t.dw / H) < 1e-9, `${tag}: a copy keeps the picture's shape (source ${(t.sw / t.sh).toFixed(4)}, drawn ${(t.dw / H).toFixed(4)})`);
+      assert.ok(Math.abs(t.sy + t.sh - PH) < 1e-9, `${tag}: its floor on the room's floor (source bottom ${t.sy + t.sh})`);
+      assert.ok(t.sh >= WALL.keep * PH - 1e-9, `${tag}: at least ${WALL.keep} of its height shows (${(t.sh / PH).toFixed(3)}): the ceiling kept`);
+      assert.ok(t.sx >= -1e-9 && t.sx + t.sw <= PW + 1e-9 && t.sy >= -1e-9, `${tag}: inside the picture`);
+      assert.ok(Math.abs(t.dx - at) < 1e-6, `${tag}: no gap or overlap at x ${at.toFixed(2)} (next copy at ${t.dx.toFixed(2)})`);
+      at = t.dx + t.dw;
+    }
+    assert.ok(Math.abs(at - W) < 1e-6, `${tag}: covered to its right edge (${at.toFixed(2)})`);
+    // (a mirrored join: the picture's column at the join is the same on both sides)
+    const edge = (t: typeof tiles[number], side: 'l' | 'r') => ((side === 'r') !== t.flip ? t.sx + t.sw : t.sx);
+    for (let i = 1; i < tiles.length; i++) assert.ok(Math.abs(edge(tiles[i - 1], 'r') - edge(tiles[i], 'l')) < 1e-6, `${tag}: join ${i} meets itself`);
+    if (tiles.length === 1) assert.ok(!tiles[0].flip, `${tag}: a single copy is the picture, not its mirror`);
+    else assert.ok(tiles.some((t) => !t.flip && t.sx === 0 && Math.abs(t.sw - PW) < 1e-6), `${tag}: the whole picture once, in the middle`);
+  }
 });

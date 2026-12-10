@@ -74,3 +74,33 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
     ],
   };
 }
+
+/**
+ * THE WALL HALL (ENG-36G, the lead 2:16 PM): the hollows' painted back walls at the boxes the levels lay, `window.__play('3-87')`, DEV only,
+ * in no world's list. In the dark under Dot's lamp, three hollows behind moss curtains (walk in: the cover fades), each with an awake
+ * glowworm of its own: A 3-6's last hollow's box (t-direct-36 level36.ts hollow3: 1700 x 300) with the grotto, B the fern toy's door
+ * hollow's box (600 x 190) with the grotto, C the same box with the small hollow. Read by the wall stills (qa-reports/ENG-36G) only.
+ */
+export const WALL_TOY = '3-87';
+export const WALLS = {
+  y: 770, width: 4700, spawn: 120, exit: 4600,
+  a: { x0: 400, x1: 2100, top: 470, roof: 220, back: 'grotto' as const },
+  b: { x0: 2500, x1: 3100, top: 580, roof: 330, back: 'grotto' as const },
+  c: { x0: 3600, x1: 4200, top: 580, roof: 330 },
+} as const;
+
+export function wallToyLayout(_setting: Setting): DirectLayout {
+  const T = WALLS, y = T.y;
+  const rooms = [T.a, T.b, T.c] as const;
+  return {
+    width: T.width, height: 1000, spawn: { x: T.spawn, floor: y }, exit: { x: T.exit, floor: y },
+    beats: [{
+      name: 'the wall hall', x0: 0, x1: T.width,
+      floors: [{ x0: 0, x1: T.width, y, style: 'moss_stone' }],
+      lamp: { x0: 0 },
+      dark: [{ x0: 0, x1: T.width, floor: y, glows: rooms.map((h) => ({ x: (h.x0 + h.x1) / 2, y: h.top + 40, awake: true })) }],
+      hollows: rooms.map((h) => ({ x0: h.x0, x1: h.x1, floor: y, top: h.top, roof: h.roof, way: 'curtain' as const, ...('back' in h ? { back: h.back } : {}) })),
+      curtains: rooms.map((h) => ({ x: h.x0, floor: y })),
+    }],
+  };
+}

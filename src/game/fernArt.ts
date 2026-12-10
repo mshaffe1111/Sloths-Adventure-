@@ -25,6 +25,8 @@ export type FernPiece = 'fern' | 'mouth' | 'puff' | 'puffWarm' | 'hollow' | 'gro
 type Loaded = Exclude<FernPiece, 'puffWarm'>;
 export const FERN_ART_H: Record<Loaded, number> = { fern: 80, mouth: 115, puff: 60, hollow: 240, grotto: 240, mushroom: MUSHROOM.h };
 const baked: Record<FernPiece, Pic | null> = { fern: null, mouth: null, puff: null, puffWarm: null, hollow: null, grotto: null, mushroom: null };
+/** the two back walls' own pictures, as loaded (each hollow's wall is baked from these at its box's size: wallBake) */
+const walls: Partial<Record<'hollow' | 'grotto', HTMLImageElement>> = {};
 const U = (n: string) => new URL(`../assets/w3-36/${n}`, import.meta.url).href;
 /** the pictures (the catalog's rows w3-36#*: the lead's Hugging Face cut, reference/art/hf36/cut) */
 const URLS: Record<Loaded, string> = {
@@ -75,6 +77,7 @@ export function warmFernArt(): void {
       if (!g) return;
       g.drawImage(img, 0, 0, w, h);
       baked[k] = c;
+      if (k === 'hollow' || k === 'grotto') walls[k] = img;
       if (k === 'puff') {
         // (the rude fern's sneeze: the same puff, warmer, baked once)
         const wc = document.createElement('canvas');
@@ -200,11 +203,100 @@ export function drawHollowMouth(ctx: CanvasRenderingContext2D, x: number, foot: 
   return blit(ctx, 'mouth', x, foot + 6);
 }
 
-/** a pocket room's back wall, painted (the small hollow; the glowworm grotto for a hollow laid `back: 'grotto'`: the same 1344 x 768
- *  shape), stretched over its box: drawn behind him and the room's things */
+/**
+ * A HOLLOW'S BACK WALL (ENG-36G round 2, the lead 2:16 PM: never stretched, no hard edge, no glow of its own). Both walls (the small
+ * hollow, the glowworm grotto) are 1344 x 768 paintings; a room's box can be anything from about 3:1 (a pocket room) to 6:1 (3-6's last
+ * hollow, 1700 x 300). How it is fitted, in world px:
+ *   - its FLOOR on the room's floor (the painting's foreground ground is its bottom edge): every fit is anchored to the bottom;
+ *   - its CEILING kept: at least `keep` of the painting's height shows (its top 12% is bare rock over the first row of lights), so the
+ *     glowworm roof and the floor line both show in any box;
+ *   - a box the painting covers keeping that much: one picture, scaled to cover, centred across, the overflow cropped;
+ *   - a wider box: the picture scaled so `keep` of it fills the height, repeated across MIRRORED from the middle out (the original in
+ *     the middle; each neighbour its mirror, so every join meets itself: no seam), each copy keeping the picture's shape;
+ *   - then darkened once by `shade` (it sits in the cave's light: the veil, Dot's lamp and the room's glowworms light it, it does not
+ *     glow), and its four sides feathered (`feather` px; the floor's `floorFeather`) into the dark round it.
+ * Baked once a room (and again if its picture changes), at up to 2x for a phone's screen, never wider than 4096 px.
+ */
+export const WALL = { keep: 0.88, shade: 0.46, feather: 48, floorFeather: 10 } as const;
+/** one copy of the painting in a wall: its source rect (picture px) and where it lands across the box (world px; every copy fills the
+ *  box's height), mirrored or not */
+export interface WallTile { sx: number; sy: number; sw: number; sh: number; dx: number; dw: number; flip: boolean }
+/** how a picture `picW` x `picH` fills a box `boxW` x `boxH` (WALL; pure: the tests read it) */
+export function wallTiles(boxW: number, boxH: number, picW: number, picH: number): WallTile[] {
+  const cover = Math.max(boxW / picW, boxH / picH);
+  if (boxH / (picH * cover) >= WALL.keep - 1e-9) {
+    const sw = boxW / cover, sh = boxH / cover;
+    return [{ sx: (picW - sw) / 2, sy: picH - sh, sw, sh, dx: 0, dw: boxW, flip: false }];
+  }
+  const sh = picH * WALL.keep, s = boxH / sh, tw = picW * s, sy = picH - sh;
+  const out: WallTile[] = [];
+  const mid = (boxW - tw) / 2;
+  const n = Math.ceil((boxW / 2 - tw / 2) / tw) + 1;
+  for (let i = -n; i <= n; i++) {
+    const dx = mid + i * tw, d0 = Math.max(0, dx), d1 = Math.min(boxW, dx + tw);
+    if (d1 - d0 < 0.5) continue;
+    const flip = Math.abs(i) % 2 === 1;
+    // (a mirrored copy shows its source right to left: the box's d0 is the picture's (dx + tw - d0) / s from its left)
+    const sx = flip ? (dx + tw - d1) / s : (d0 - dx) / s;
+    out.push({ sx, sy, sw: (d1 - d0) / s, sh, dx: d0, dw: d1 - d0, flip });
+  }
+  return out;
+}
+
+const wallBakes = new WeakMap<Hollow, { c: HTMLCanvasElement; src: HTMLImageElement }>();
+/** a room's wall, baked: its copies, darkened, its edges feathered (once a room) */
+function wallBake(h: Hollow): HTMLCanvasElement | null {
+  const src = walls[h.back === 'grotto' ? 'grotto' : 'hollow'];
+  if (!src) return null;
+  const had = wallBakes.get(h);
+  if (had && had.src === src) return had.c;
+  if (typeof document === 'undefined') return null;
+  const W = h.x1 - h.x0, H = h.floor - h.top + 4, k = Math.min(2, 4096 / W);
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(W * k);
+  c.height = Math.ceil(H * k);
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.scale(k, k);
+  const pw = src.naturalWidth || src.width, ph = src.naturalHeight || src.height;
+  for (const t of wallTiles(W, H, pw, ph)) {
+    if (!t.flip) g.drawImage(src, t.sx, t.sy, t.sw, t.sh, t.dx, 0, t.dw, H);
+    else {
+      g.save();
+      g.translate(t.dx + t.dw, 0);
+      g.scale(-1, 1);
+      g.drawImage(src, t.sx, t.sy, t.sw, t.sh, 0, 0, t.dw, H);
+      g.restore();
+    }
+  }
+  // (in the cave's light, not a light of its own)
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = `rgba(3, 9, 12, ${WALL.shade})`;
+  g.fillRect(0, 0, W, H);
+  // (the four edges feathered into the dark: each side's band faded out to nothing at the box's edge)
+  g.globalCompositeOperation = 'destination-out';
+  const F = Math.min(WALL.feather, W / 4, H / 3), B = WALL.floorFeather;
+  const band = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    gr.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = gr;
+    g.fillRect(rx, ry, rw, rh);
+  };
+  band(0, 0, F, 0, 0, 0, F, H);
+  band(W, 0, W - F, 0, W - F, 0, F, H);
+  band(0, 0, 0, F, 0, 0, W, F);
+  band(0, H, 0, H - B, 0, H - B, W, B);
+  g.globalCompositeOperation = 'source-over';
+  wallBakes.set(h, { c, src });
+  return c;
+}
+
+/** a pocket room's back wall, painted (the small hollow; the glowworm grotto for a hollow laid `back: 'grotto'`), fitted to its box
+ *  (WALL): drawn behind him and the room's things */
 export function drawHollowBack(ctx: CanvasRenderingContext2D, h: Hollow): void {
-  const p = baked[h.back === 'grotto' ? 'grotto' : 'hollow'];
-  if (p) ctx.drawImage(p, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
+  const c = wallBake(h);
+  if (c) ctx.drawImage(c, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
 }
 
 /** a glowing mushroom's own warm halo (a code touch, STAGE-RULES §4): across, and its strength; under the veil, its light opens on it */
