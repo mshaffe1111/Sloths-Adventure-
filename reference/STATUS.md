@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -21,8 +21,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Evidence: reference/qa-reports/LEAD-1209/3-5-trace-50c78ed41-*.txt, 3-4-trace-*.txt (the lead's page plays and traces).
 
 ## Today, Thu 12-10: what reaches Matt, and by when
-- Dot's lines on time (ENG-DQ): on Matt's test link THIS AFTERNOON, after the lead plays 3-4 and 3-5 to the exit with every line's
-  trace ok. It ships with 3-6's release (or alone, if Matt wants it sooner).
+- Dot's lines on time (ENG-DQ): ON MATT'S TEST LINK since 12:11 PM (EnK5 version 1796922670-8919, built from 6deb66932 in wtrel; 424 files;
+  smoke OK; dist-published updated). The lead's four page plays first, all SHRINE, 0 lives, BAR PASS 7/7 (reference/qa-reports/LEAD-1210/
+  trace-6deb66932-*.txt): 3-4 adult N upright lessons-off and fresh; 3-5 kid E sideways fresh; 3-5 adult N upright lessons-off.
+  It ships with 3-6's release (or alone, if Matt wants it sooner). DQ's whole suite still to report (~12:30 PM).
 - 3-6 "All Ferns Look Alike": its pieces built and proven TODAY (two engine lanes + the lead's painted art), then merged and frozen,
   then the level. No date for 3-6 itself goes to Matt until its pieces pass (rule 1). Its new words go to him as one question.
 - How Dot holds the light (the board left it open): DECIDED by the lead 10:00 AM: a glowworm riding on her back (the board's lean;

@@ -1,0 +1,9 @@
+# r35-6deb-ke-side-fresh2 on 6deb66932 (ENG-DQ's code head), vite dev in wtrel, the lead's pagebot; {"stage":"3-5","bot":"kid","setting":"easy","orient":"sideways","wall":234,"end":"shrine","g":226.3,"x":28762,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+ok         3950 -> x4019   lag    69 @  15.3s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x7369   lag   119 @  27.5s  teach  In the moss! Hold still!
+ok        10500 -> x10535  lag    35 @  45.0s  Dot    Don't. Move.
+ok        14350 -> x14504  lag   154 @  92.4s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17102  lag   392 @ 109.9s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24417  lag    17 @ 210.3s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27924  lag   274 @ 223.2s  Dot    Nearly right is a terrible kind of right
+BAR PASS

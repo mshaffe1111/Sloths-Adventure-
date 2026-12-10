@@ -1,0 +1,9 @@
+# r34-6deb-an-up-fresh on 6deb66932 (ENG-DQ's code head), vite dev in wtrel, the lead's pagebot; {"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154,"x":24510,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3 Dot +1 That was YOU? I thought it was them."}
+ok          480 -> x628    lag   148 @   2.6s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1727   lag   127 @   7.8s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5375   lag   125 @  37.5s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x10087  lag   147 @  74.2s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20468  lag    78 @ 138.5s  Pokey  They were humming it the whole time.
+ok        21900 -> x22134  lag   234 @ 145.2s  Pokey  I didn't hurry once.
+ok        23400 -> x23580  lag   180 @ 150.4s  Dot    That was YOU? I thought it was them.
+BAR PASS
