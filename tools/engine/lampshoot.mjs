@@ -102,6 +102,12 @@ try {
         await page.keyboard.down('ArrowUp');
         await until(() => window.__engine().player.y <= 600, 120);
         await shot('2-vine-climb', { x: ROW.vine, y: ROW.up - 10 });
+        // (where her light is and where her sprite is drawn, in screen px: the light must be on her)
+        console.log('dot-vs-lamp', JSON.stringify(await read(() => {
+          const e = window.__engine(); const lp = e.pieces.find((q) => q.kind === 'lamp'); const st = lp && lp.st;
+          const z = e.zoom || 1; const el = document.querySelector('.dg-dot'); const b = el && el.getBoundingClientRect();
+          return { lamp: st ? { x: Math.round((st.x - e.camera.x) * z), y: Math.round((st.y - e.camera.y) * z) } : null, dot: b ? { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2), on: el.classList.contains('on') } : null, hero: { x: Math.round((e.player.x + 22 - e.camera.x) * z), top: Math.round((e.player.y - 48 - e.camera.y) * z) } };
+        })));
         await page.keyboard.up('ArrowUp');
         // 3: the pit: he stands 200 px short of its rim (its moss glows; and it is in her full light)
         await stand(ROW.pit - 200 - 44, ROW.up);

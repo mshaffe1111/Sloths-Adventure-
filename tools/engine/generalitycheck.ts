@@ -37,6 +37,8 @@ export const ENGINE_FILES = [
   // (World 3's kit pieces that every later level reuses, ENG-33A: the glowworm thread and its handed beat, the amber eye pair)
   'src/game/thread.ts', 'src/game/threadArt.ts', 'src/game/footBeat.ts', 'src/game/eyes.ts', 'src/game/pieces/threadPiece.ts',
   'src/game/pieces/eyesPiece.ts', 'src/game/pieces/darkLights.ts',
+  // (Dot carries the light, ENG-36L: the light query, the lamp, its no-blind-jump check, its painted pieces and its stage piece)
+  'src/game/lightField.ts', 'src/game/dotLamp.ts', 'src/game/lampCheck.ts', 'src/game/lampArt.ts', 'src/game/pieces/lampPiece.ts',
   // (the frog line and the walker with no body that writes a footfall beat, K7)
   'src/game/frogLine.ts', 'src/game/frogLineArt.ts', 'src/game/beatScript.ts', 'src/game/pieces/frogLinePiece.ts', 'src/game/pieces/beatScriptPiece.ts',
 ];
