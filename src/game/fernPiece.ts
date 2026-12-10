@@ -17,8 +17,6 @@
  *      right ferns (the relic_hunt goal, unchanged).
  */
 
-import { LIT_MID } from './zones.ts';
-
 /** Grandma's things that have a painted icon (reference/art/hf36/cut/thing-*.webp): a level names its things by these ids; their words
  *  are the level's own (Matt's), never these ids */
 export const THINGS = ['thimble', 'spectacles', 'buttontin', 'brooch', 'locket', 'yarn', 'hairpin'] as const;
@@ -57,11 +55,21 @@ export interface Hollow {
   mouth: 'left' | 'right';
 }
 
-/** what the light shows at a world point, 0..1 (1: no dark or fully lit). ENG-36L's PieceHost.lightAt plugs in here (the merge box) */
+/** what the light shows at a world point, 0..1 (1: no dark or fully lit, 1 - the veil's strength at its darkest). THE JOIN (ENG-36Z):
+ *  the engine plugs ENG-36L's PieceHost.lightAt in here (engine.ts fernLight: the veil as last drawn, lightField.ts) */
 export type LightQuery = (x: number, y: number) => number;
 
 export const FERN = {
-  /** lit at or over this much of the light (0..1) */
+  /**
+   * LIT at or over this much of the light query (0..1): the one threshold of the join (ENG-36Z). Why 0.5: in Dot's stretch the veil
+   * reads 0.15 at its darkest (LAMP.ambient) and 1.0 inside her shape (her hole is clear there); her edge falls from 1.0 to 0.15 across
+   * the hole's outer fifth (her shape x1 to x1.25: 43 px upright, 65 sideways on Normal), and 0.5 is crossed at x1.15, the middle of that
+   * soft edge, so the fern glints where the screen shows her light's edge (any value from 0.3 to 0.9 moves it a few px; 0.5 is the
+   * middle). A sleeping glowworm's glimmer (r 12) adds nothing at a fern's heart; a woken one reads about 0.8 there, so its glowworm
+   * shows a fern too. His own small glow (r 125) reads 0.5 about 95 px from his middle, inside her light wherever she carries it (her
+   * least reach, behind him upright, is 120 px from her): in her stretch, on his floor, it never shows a fern her light does not
+   * (fernLamp.test.ts)
+   */
   litAt: 0.5,
   /** the light is read at the fern's heart: this far over its floor (px; the painted fern is about 1.3 Pokey tall) */
   mid: 40,
@@ -186,9 +194,3 @@ export function stepCover(shown: number, inside: boolean, dt: number): number {
 
 /** the fern's heart (world px): where its light is read */
 export const fernHeart = (f: Pick<SearchFern, 'x' | 'y'>): { x: number; y: number } => ({ x: f.x, y: f.y - FERN.mid });
-
-/**
- * the default light until ENG-36L's light field (the merge box): 1 where a lit light's ring (zones.ts litRing: woken glowworms, a root's
- * patches, pools, shine, lanterns; a moon band) reaches the point, else 0. `ring(x, feet)` is litRing bound to the stage and the clock
- */
-export const ringLight = (ring: (x: number, feet: number) => boolean): LightQuery => (x, y) => (ring(x, y + LIT_MID) ? 1 : 0);

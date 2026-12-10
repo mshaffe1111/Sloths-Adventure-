@@ -3,8 +3,9 @@
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. Laid only with the lay rows a level uses
  * (direct/lay.ts searchFerns, hollows, curtains, dark), a relic hunt of one thing (the path's), with the count's own words:
  *
- *   A 'the fern hall'    three ferns alike: a wrong one and a rude one under sleeping glowworms (a stop wakes them: each one's dew
- *                        flashes as the light comes over it), and the right one under a lit glowworm, glinting: a FERN DOOR on the path
+ *   A 'the fern hall'    three ferns alike, each under a sleeping glowworm, in DOT'S LIGHT (ENG-36L's lamp from `lampFrom` to the
+ *                        end; the join, ENG-36Z): the wrong one's and the rude one's dew flashes as her light (or a woken glowworm's)
+ *                        comes over it; the right one GLINTS while her light is on it and not before: a FERN DOOR on the path
  *   B 'the door hollow'  the low passage behind the door fern into a hollow under the rock (its cover fades as he goes in): the way on
  *   C 'the curtain'      a stair up onto a hollow's roof; its mouth, behind a moss curtain, faces back the way he came: an optional
  *                        hollow with a second thing in a fern (the count's "2")
@@ -18,6 +19,8 @@ export const FERN_TOY = '3-88';
 export const FERNS = {
   y: 770, width: 4400, spawn: 160, exit: 4150,
   wrong: 780, rude: 1010, door: 1236,
+  /** Dot carries the light from here to the end (dotLamp.ts; past the spawn's glowworm, before the hall's first fern) */
+  lampFrom: 400,
   /** the door's hollow: its mouth (x0), its end, its ceiling and the rock over it */
   hollowA: { x0: 1300, x1: 1900, top: 580, roof: 330 },
   /** the optional hollow: a step up onto its roof; its mouth at x1, behind the curtain */
@@ -40,9 +43,10 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'A the fern hall', x0: 0, x1: A.x0,
         floors: [{ x0: 0, x1: T.width, y, style: 'moss_stone' }],
+        lamp: { x0: T.lampFrom },
         dark: [{
           x0: 0, x1: T.width, floor: y,
-          glows: [{ x: 300, y: y - 150, awake: true }, { x: T.wrong, y: y - 130 }, { x: T.rude, y: y - 130 }, { x: T.door, y: y - 130, awake: true }, { x: 2200, y: y - 150, awake: true }, { x: T.inner, y: B.top - 10, awake: true }, { x: 3700, y: y - 150, awake: true }],
+          glows: [{ x: 300, y: y - 150, awake: true }, { x: T.wrong, y: y - 130 }, { x: T.rude, y: y - 130 }, { x: T.door, y: y - 130 }, { x: 2200, y: y - 150, awake: true }, { x: T.inner, y: B.top - 10, awake: true }, { x: 3700, y: y - 150, awake: true }],
         }],
         searchFerns: [
           { x: T.wrong, floor: y, holds: 'wrong', say: FERN_TOY_SAYS.wrong },
