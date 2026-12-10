@@ -70,6 +70,8 @@ import { scares } from '../../src/game/dropTrap.ts';
 import { engageOf, speedOf } from '../../src/game/predators/core.ts';
 import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
 import type { LurePost } from '../../src/game/predators/lure.ts';
+import { HUSH } from '../../src/game/hush.ts';
+import { hearOf } from '../../src/game/predators/rail.ts';
 import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
 import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
@@ -1106,7 +1108,12 @@ const RAIL_PEBBLE_GAP = 170;
 const RAIL_PEBBLE_AGAIN = 12;
 /** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
 const RAIL_COVER_IN = 40;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
+/** waiting out a sleeping head (railPlan, ENG-RAIL): he holds still on the leaves while a sleeping head is within its hearing of his creep
+ *  (HUSH.leaves.creep x hearOf) and this much more (px: his next tap's travel and its drift toward him before the step sounds); at most
+ *  this many of its loop's drift periods (a head parked on his way could hold him for ever) */
+const RAIL_WAIT_MARGIN = 40;
+const RAIL_WAIT_PERIODS = 2;
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
  * ends it) is over the frame he holds the trunk, its hold and its second press with it; the climb is his. With it off the jump runs on
@@ -2025,6 +2032,12 @@ export class FirstTimerRun {
   private rearSeen: { m: unknown; at: number } | null = null;
   /** the roof-rail hunter (railPlan): the mood he last saw it in, and when his thumb answers it (his reaction) */
   private railSeen: { mood: 'hunting' | 'awake' | 'asleep'; at: number } | null = null;
+  /** his last rail answer (railPlan): held still, a creep, a run one way, or none; his reaction delay carries it on (ENG-RAIL b) */
+  private railLast: { kind: 'still' | 'creep' | 'run'; pad: Pad } | null = null;
+  /** waiting out a sleeping head (ENG-RAIL a): which head, and since when; and his seconds held so in this run (a toy reads them) */
+  private railWait: { head: unknown; since: number } | null = null;
+  railHeld = 0;
+  railHeldLongest = 0;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -5720,14 +5733,41 @@ export class FirstTimerRun {
     const near = rs.filter((m) => m.s.phase !== 'gone' && m.s.rail && Math.abs(m.s.x - p.x) <= RAIL_NEAR);
     if (!near.length || eng.tangle) {
       this.railSeen = null;
+      this.railLast = null;
+      this.railWait = null;
       return null;
     }
     const mood = near.some((m) => m.s.rail!.mood === 'hunting') ? 'hunting' : near.some((m) => m.s.rail!.mood !== 'asleep') ? 'awake' : 'asleep';
     if (!this.railSeen || this.railSeen.mood !== mood) this.railSeen = { mood, at: t + (mood === 'asleep' ? 0 : this.who.stopReact + Math.max(0, gauss(this.r, this.who.thumb))) };
-    if (t < this.railSeen.at) return null;
+    // (ENG-RAIL b: through his reaction delay his thumb does what it was doing: held still stays still (a sleeper near: the wait), a creep
+    //  stays a creep, a run for the light runs on; never his ordinary walk, which took him 70-80 px on under a waking head (3-5 roll 32,
+    //  middle Easy, f1930 and f2292). Nothing new is answered before the delay is out: a walk it wakes over walks on)
+    if (t < this.railSeen.at) {
+      const l = SKILLS.railReact ? this.railLast : null;
+      if (!l) return null;
+      this.steady = true;
+      if (l.kind === 'creep') {
+        this.figTap = true;
+        return Math.abs(p.vx) < RAIL_CREEP_PRESS ? l.pad : {};
+      }
+      return l.pad;
+    }
+    this.railLast = null;
+    const out = this.railAnswer(near, fdir);
+    return out;
+  }
+
+  /** railPlan's answer once his reaction is out (ENG-RAIL: it notes what it chose, so the next delay carries it on) */
+  private railAnswer(near: Array<{ def: PredatorDef; s: PredatorState }>, fdir: -1 | 1): Pad | null {
+    type R = { def: PredatorDef; s: PredatorState };
+    const eng = this.e as unknown as { cast: { railers?: R[]; lures?: readonly LurePost[] } | null; currentStage: { hush?: { leaves?: Array<{ x0: number; x1: number; y: number }> } } };
+    const p = this.sim.p, t = this.t;
+    const mood = near.some((m) => m.s.rail!.mood === 'hunting') ? 'hunting' : near.some((m) => m.s.rail!.mood !== 'asleep') ? 'awake' : 'asleep';
+    const note = (kind: 'still' | 'creep' | 'run', pad: Pad): Pad => ((this.railLast = { kind, pad }), pad);
+    if (mood !== 'asleep') this.railWait = null;
     const lights = (eng.cast?.lures ?? []).filter((l) => near.some((m) => m.def.fears?.includes(l.fear)));
     if (mood === 'hunting') {
-      if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return {};
+      if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return note('still', {});
       const by = (a: LurePost, b: LurePost) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x);
       const go = lights.filter((l) => (l.x - p.x) * fdir > 0).sort(by)[0] ?? [...lights].sort(by)[0];
       // (a ground cover nearer than that lantern (a moss curtain, a fern: stillness.ts Cover, on his ground): into it, thumb off, and
@@ -5743,31 +5783,63 @@ export class FirstTimerRun {
       const cover = covers.filter((c) => Math.abs(mid(c) - p.x) <= c.w / 2 || (mid(c) - p.x) * away > 0)
         .sort((a, b) => Math.abs(mid(a) - p.x) - Math.abs(mid(b) - p.x))[0];
       if (cover && (!go || Math.abs(mid(cover) - p.x) < Math.abs(go.x - p.x))) {
-        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return {};
+        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return note('still', {});
         this.steady = true;
-        return mid(cover) > p.x ? { right: true } : { left: true };
+        return note('run', mid(cover) > p.x ? { right: true } : { left: true });
       }
       if (!go) return null;
       // (a run for the light is one steady hold: none of his walk's own pauses, rhythm)
       this.steady = true;
-      return go.x > p.x ? { right: true } : { left: true };
+      return note('run', go.x > p.x ? { right: true } : { left: true });
     }
     // (a pebble thrown past it: while it goes to the sound, away from him and not too near, he goes on)
     if (this.pebble?.phase === 'thrown') {
       const m = near.find((q) => q.s === this.pebble!.head);
       if (!m || t - this.pebble.t > 8 || m.s.rail!.mood === 'asleep' && t - this.pebble.t > 1) this.pebble = null;
       else if ((m.s.x - p.x) * fdir > RAIL_PEBBLE_GAP) return null;
-      else return {};
+      else return note('still', {});
     }
-    if (mood === 'awake') return {};
+    if (mood === 'awake') return note('still', {});
     const pb = this.pebblePlan(near, fdir);
     if (pb) return pb;
-    const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - 40 && p.x < l.x1 : p.x <= l.x1 + 40 && p.x > l.x0));
-    if (!on) return null;
+    // (ENG-RAIL: the lead-in grows with his speed, so a walk brakes to a creep before its first step sounds: the first step onto a strip
+    //  sounds at once, and at a walk it carries the walk's reach (3-5 roll 32, middle Easy: in from 9999 at 285 px/s, his first step at
+    //  10153 at 173 px/s woke a head 136 px on). His stop from a walk is ~30 px and his late lift-off up to 3 frames: 0.3 s of his speed)
+    const lead = 40 + (SKILLS.waitOutSleeper ? Math.abs(p.vx) * 0.3 : 0);
+    const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - lead && p.x < l.x1 : p.x <= l.x1 + lead && p.x > l.x0));
+    if (!on) {
+      this.railWait = null;
+      return null;
+    }
+    // (ENG-RAIL a, waiting it out: a sleeping head within its hearing of his creep (HUSH.leaves.creep, x hearOf on Easy) and a margin is
+    //  one his next step would wake, whichever way it drifts. He holds still (asleep, it sees nothing, even passing over him) until it is
+    //  out of that reach: past him, it drifts on away and his creep outpaces it; ahead, drifting away, he follows at the reach's edge.
+    //  Going the moment it slept, 160 px short of it, his creep (~50 px/s) caught its drift (23 px/s, Easy) inside the 105 px it hears:
+    //  3-5 roll 32, middle Easy, woken at f3287 and f3670, the hunt, back to cover, and round again to a rescue. At most
+    //  RAIL_WAIT_PERIODS of its loop's drift (a parked head is waited no longer). Any stage by its heads' data)
+    const easy = this.who.setting === 'easy';
+    const hold = SKILLS.waitOutSleeper ? near.find((m) => m.s.rail!.mood === 'asleep' &&
+      Math.abs(m.s.x - p.x) <= HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN) : undefined;
+    if (hold) {
+      if (!this.railWait || this.railWait.head !== hold.s) this.railWait = { head: hold.s, since: t };
+      const [a, b] = hold.s.rail!.loop;
+      const v = hold.def.speed.rest * speedOf(hold.def, easy);
+      const cap = v > 0 ? RAIL_WAIT_PERIODS * 2 * Math.max(0, b - a) / v : 0;
+      if (t - this.railWait.since <= cap) {
+        this.railHeld += 1 / 30;
+        this.railHeldLongest = Math.max(this.railHeldLongest, t - this.railWait.since);
+        // (held as a tap ends: no late lift-off runs his last creep tap on into a second frame, 173 px/s, over the creep's speed and so a
+        //  walk's step, its reach 225 px on Easy: f2520, woken 128 px on)
+        this.steady = true;
+        this.figTap = true;
+        return note('still', {});
+      }
+    } else this.railWait = null;
     // (the creep: a press only while he is near standing, so his speed stays under the leaves' creep speed; each press a tap, kept as it
     //  is (tapped: no late lift-off running taps together), and none of his walk's pauses)
     this.steady = true;
     this.figTap = true;
+    note('creep', fdir > 0 ? { right: true } : { left: true });
     return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (fdir > 0 ? { right: true } : { left: true }) : {};
   }
 
