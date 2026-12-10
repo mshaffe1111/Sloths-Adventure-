@@ -1,6 +1,6 @@
 # ENG-DQ: Dot's queue puts the level's own lines on time (every stage)
 
-**NEXT STEP:** @@NEXT@@
+**NEXT STEP:** ENG-36Z merges t-eng-dq's code head 6deb66932 (the commits after it are this folder only). Nothing of ENG-DQ is left to build. When 3-6 is laid, its lines trace with this folder's tools/pagebot2.mjs (it logs every card from Dot's queue and when the exit scene takes the screen).
 
 Branch t-eng-dq from main 717888b01, forward only, every commit [skip ci]; code head 6deb66932 (the commits after it touch only this folder). Brief: briefs-1210/eng-dq.txt on the
 lead's branch. Started 10:05 AM ET (Thu 12-10). The lead's rulings used: B with a first-time lesson coming back once (10:22 AM); 1-1's
@@ -115,4 +115,8 @@ x4666), and the fern tip never came after the fern (base: x4738).
   left unread holding the next level line, Dot's flight eating the minimum, the tap's lesson lost on a cut card).
 
 ## Minutes and cost
-@@TIME@@
+- Started 10:05 AM ET; CP1 10:22 AM (17 min); the fix and its tests by about 10:35 AM; the 12 plays done 11:14 AM; the head re-plays, 3-3
+  sayspage and the lock on the final head by 11:45 AM; the whole suite on the final head ended @@SUITEEND@@. Total @@TOTAL@@ against the 2 h budget
+  (over by the suite's own run time on a loaded 4-core container: its gen2 bot files take 25-40 min each; the lead's 11:35 AM call: "take
+  the time to do it right"; hard stop 2:02 PM).
+- Cost: get_session shows no dollar figure for this session (model and effort only: xhigh); the lead reads it from the account.
