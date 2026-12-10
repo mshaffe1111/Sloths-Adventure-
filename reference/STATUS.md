@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -98,6 +98,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
   DIRECT-36 on 9520d035f (READ its pushed log 939d9fc0d): castBots 1-40 360/360, 0 lives, quick median 153.4 s; drawcheck 3-6 and the
   lock running; ~35 min left after the hash (merge, tsc, traces, stills with the find strip, full suite, REPORT).
+  FOUND by the lead (3:42 PM) in the castBots ROWS (939d9fc0d; the same at 0c4828abf and 44d5292de): all 360 runs go over ~10 rims with the
+  landing dark (dark.unlit; x 14400-21500 every 1,400 at y 1050, 23600, 29700, 30550 every run; 10900 in 328; four more on Easy). Breaks
+  STAGE-RULES:211-212 (every gap read 1 s ahead Normal, 1.6 s Easy); darkRims already skips a rim lit by Dot's lamp (dark.ts:279), so these
+  are not. The PASS line does not read dark.unlit (tool gap; live 3-4 has 27/360). The lead's miss: at (b) he read the summary, not the rows.
+  SENT to DIRECT-36: name three landings and why the lamp misses them; fix in data (a sleeping glowworm, or a shallower step); bar: dark.unlit
+  empty every run both settings; STOP with a still if the check is wrong.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
@@ -141,7 +147,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 ## Next, in order
 1. 3-6: DIRECT-36 (ENG-36G merged in) -> the lead plays 3-6 to the exit himself, upright and sideways -> one release session (xhigh)
    on t-direct-36 + t-eng-headdrift (DRIFT 6080db08e) runs the full set once on the release head -> Matt's "push".
-2. Tools: the dead-time measure (tools/inspect/deadProbe.ts, analyze.ts deadTime) does not count World 3's own actions (crouch searches,
+2. Tools: castBots' PASS line must read the rows' dark.unlit (every gap lit 1 s ahead) and fail on it; the live 3-4 has 27/360 runs
+   with one: trace them. Then: the dead-time measure (tools/inspect/deadProbe.ts, analyze.ts deadTime) does not count World 3's own actions (crouch searches,
    glowworm waits): the live 3-4 and 3-5 read 15.7 s and 43.8 s longest. Make it count them, then hold World 3 to it.
 3. Speed: a reference with the builder's memory profile fitted to the CI pairs (ENG-SPD's follow-up); the wall-clock tests
    meecaMusic.test.ts:25, darkHarness.test.ts:47, stageSheets.test.ts:187, seedListLoad.test.ts:~176.
