@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -149,6 +149,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   finishes the suite and the REPORT, idles, then merges 36K and re-runs what it touches (30 min).
   The lead READ the four lines traces at abdfe5c61 (5:09 PM), each headed d6b1aec89: shrine, 0 hits, 0 rescues, 0 page errors, BAR PASS x4
   (adult Normal upright and kid Easy sideways, fresh and lessons off; 154.9-157.8 s).
+  5:37 PM: its full suite was CUT by its own timeout at 2,933 of ~5,215 results (one 'not ok' = main's TODO R-165.312, w1Arc19.test.ts:191);
+  its miss (ran beside the stills and traces). Restarted alone, no timeout, on d5b8b8a41 (code 6c0887576); 40-60 min. The 36K re-runs go
+  after it ends, never beside it. The lead LOOKED at 11-card both ways (its tool now stands him before the shrine): 'STAGE CLEARED!',
+  'Stage 3-6 . Grandma's Things' (the game's name for it; the map calls it 'all ferns look alike'), GRANDMA'S THINGS 2/5 with the five
+  pictures, the buttons inside the card both ways. Time 0:29 and petals 1/42 there are the tool's short run, not a player's.
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
