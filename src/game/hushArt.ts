@@ -9,6 +9,7 @@
  * hush's cool tint and edge vignette (the vignette baked once per view size; drawn with one drawImage and one fillRect a frame).
  */
 import { HUSH } from './hush.ts';
+import { FONT_UI } from './fonts.ts';
 
 type Pic = HTMLCanvasElement | HTMLImageElement;
 
@@ -76,7 +77,7 @@ function devOutline(ctx: CanvasRenderingContext2D, x: number, y: number, w: numb
   ctx.strokeRect(x, y, w, h);
   ctx.setLineDash([]);
   ctx.fillStyle = color;
-  ctx.font = '700 12px sans-serif';
+  ctx.font = `700 12px ${FONT_UI}`;
   ctx.fillText(name, x + 4, y + 14);
   ctx.restore();
 }
