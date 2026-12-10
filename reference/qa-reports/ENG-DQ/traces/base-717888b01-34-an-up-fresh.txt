@@ -1,0 +1,78 @@
+# 3-4 adult Normal upright, FRESH save, on 717888b01 (the base), vite dev, pagebot2 (the lead's pagebot + every card start/end from Dot's queue)
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":159,"end":"shrine","g":151.1,"x":24511,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3"}
+  SAID 2.5s x637: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.5s x914: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1494: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.1s x1632: Dot+2So dark. Follow the fireflies.Skip tips
+  SAID 7.7s x1823: DotFlick up to hop up or over.
+  SAID 8.2s x1866: Dot+2Flick up to hop up or over.
+  SAID 10.3s x2044: DotStand still. They'll show you the tune.
+  SAID 10.8s x2087: Dot+1Stand still. They'll show you the tune.
+  SAID 25.7s x3359: Dot+2Stand still. They'll show you the tune.
+  SAID 26.7s x3444: DotSlide your thumb to creep along.
+  SAID 27.3s x3492: Dot+1Slide your thumb to creep along.
+  SAID 34.5s x5350: Dot+3Slide your thumb to creep along.
+  SAID 41.1s x6407: DotLit ones hold. Dim ones don't.
+  SAID 42.1s x6692: Dot+2Lit ones hold. Dim ones don't.
+  SAID 43.7s x7134: Dot+1Lit ones hold. Dim ones don't.
+  SAID 46.3s x7843: Dot+2Lit ones hold. Dim ones don't.
+  SAID 54.9s x8549: Dot+1Lit ones hold. Dim ones don't.
+  SAID 56s x8637: DotSo dark. Follow the fireflies.
+  SAID 62.6s x9559: DotFlick up into the trunk to grab it.
+  SAID 65.7s x9674: DotSlide your thumb up to climb.
+  SAID 70.8s x9939: DotSlide your thumb down to climb down.
+  SAID 71.3s x10077: Dot+1Slide your thumb down to climb down.
+  SAID 79.5s x12362: Dot+2Slide your thumb down to climb down.
+  SAID 87.2s x13827: DotDrips! Wait for the plop, then go.
+  SAID 87.7s x13875: Dot+1Drips! Wait for the plop, then go.
+  SAID 95.8s x14563: Dot+2Drips! Wait for the plop, then go.
+  SAID 105s x16216: DotFlick up as you swing forward to leap.
+  SAID 105.5s x16354: Dot+1Flick up as you swing forward to leap.
+  SAID 135.2s x20339: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 135.7s x20486: +1He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 141.9s x22005: +2He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 142.4s x22143: Pokey+1They were humming it the whole time.
+  SAID 146.9s x23405: Pokey+2They were humming it the whole time.
+  SAID 148s x23709: Pokey+1I didn't hurry once.
+  SAID 150.1s x24271: Pokey+2I didn't hurry once.
+  CARD 2.5s x628 start #1 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 4.6s x1208 end:tapped #1 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 5.23s x1383 start #2 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 7.37s x1798 end:cut #2 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 7.37s x1798 start #3 teach lesson:gap:0 | Flick up to hop up or over.
+  CARD 9.47s x1976 end:done #3 teach lesson:gap:0 | Flick up to hop up or over.
+  CARD 10.07s x2027 start #4 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 25.67s x3353 end:read #4 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 26.27s x3404 start #5 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 40.4s x6214 end:read #5 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 41.03s x6389 start #6 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 55.17s x8569 end:read #6 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 55.8s x8623 start #7 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 62.6s x9550 end:cut #7 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 62.6s x9550 start #8 teach lesson:climb:0 | Flick up into the trunk to grab it.
+  CARD 64.77s x9639 end:done #8 teach lesson:climb:0 | Flick up into the trunk to grab it.
+  CARD 65.4s x9639 start #9 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 69.8s x9674 end:done #9 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 70.43s x9847 start #10 teach lesson:climbdown:0 | Slide your thumb down to climb down.
+  CARD 86.07s x13733 end:read #10 teach lesson:climbdown:0 | Slide your thumb down to climb down.
+  CARD 86.7s x13787 start #11 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 104.07s x15948 end:read #11 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 104.7s x16124 start #12 teach lesson:swing:1 | Flick up as you swing forward to leap.
+  CARD 117.33s x17416 end:cap #12 teach lesson:swing:1 | Flick up as you swing forward to leap.
+  CARD 134.73s x20163 start #13 story story:L | He thanks the glowworm. It glows brighter and pretends it di
+  CARD 141.73s x21968 end:read #13 story story:L | He thanks the glowworm. It glows brighter and pretends it di
+  CARD 142.33s x22134 start #14 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 147.33s x23516 end:read #14 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 147.93s x23682 start #15 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 151.93s x24511 end:read #15 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 152.53s x24511 start #16 story engine:That was YOU? I thought it was th | That was YOU? I thought it was them.
+EXIT 0
+# trace.py vs says34.mts spots (normal)
+ok          480 -> x637    lag   157 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x2044   lag   444 @  10.3s  teach  Stand still. They'll show you the tune.
+LATE       5250 -> x6407   lag  1157 @  41.1s  teach  Lit ones hold. Dim ones don't.
+LATE       9940 -> x13827  lag  3887 @  87.2s  teach  Drips! Wait for the plop, then go.
+LATE      20390 -> x22143  lag  1753 @ 142.4s  Pokey  They were humming it the whole time.
+LATE      21900 -> x23709  lag  1809 @ 148.0s  Pokey  I didn't hurry once.
+MISSING   23400  Dot    That was YOU? I thought it was them.
+BAR FAIL (5)
