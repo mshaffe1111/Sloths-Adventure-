@@ -34,7 +34,7 @@ Base 6c0887576; branch t-eng-36k; final code head 39708af4b (its last src change
 | b tsc | `EXIT 0` on 39708af4b | tsc-final.txt |
 | b touched tests whole | `# tests 91 # pass 91 # fail 0` (fernPiece, directLevel36, dotRoomEase, cardKeepsOff, bloom, chipRoom, dotLines, dotGuide) | touched-tests-final.txt |
 | b clipcheck | CLIP_LINE | clipcheck-final.txt |
-| b lock vs base record | LOCK_LINE | lock-record-base.txt, lock-check-fix.txt |
+| b lock vs base record | `lock: 102/102 stages unchanged`, `EXIT 0` (16 layouts x both settings; run on b38bd4fd0, whose code is the final head's: the only src change after it is a test file's data) | lock-record-base.txt, lock-check-fix.txt |
 | b lines trace | TRACE_LINE | trace-final/trace-3-6-adult-normal-upright-loff.txt |
 | unit suite (CLAUDE.md list) | SUITE_LINE | unit-suite.txt |
 
