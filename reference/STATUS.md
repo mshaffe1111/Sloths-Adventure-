@@ -299,6 +299,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - LEAD PLAY 3-5 FINAL 627fbf902 (7:54 PM, CHECKED on the page): adult N upright SHRINE 232.1 s, kid E sideways SHRINE 226.5 s, 0 lives/hits/
   rescues/errors; lines trace PASS both; the keepsake card opens at x ~2,680 and closes. The hidden-by-fern keepsake (2f842ed92) is for the
   release's page plays. child N sideways still running.
+- REL-0109 7:57 PM on 2f842ed92 (finds kit fix: lay.ts hidden from the find's kind): finds/findsPlaced/directLevel33/35 31/31; castBots
+  3-3 1-12 all 12/12; castBots 3-5 1-40: 8 of 9 lines 40/40 (lives 0 everywhere), middle E 39/40, seed 32: TRACED inside castBots: railPlan
+  creeps on head 3's leaves (now wholly under its loop), wakes it, runs back to the 13000 curtain, creeps out again as soon as it sleeps;
+  20 s no progress -> rescue at 13086. A BOT POLICY gap (never waits for a sleeping head to drift past a creep's reach; moves during its
+  reaction delay in the light). RULED 7:57 PM: accepted for 0.10.9 with the trace; FOLLOW-UP (engine): railPlan waits for drift and stays
+  still through its reaction delay. Check untouched. Next: the lock, What's New + version, FREEZE.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
