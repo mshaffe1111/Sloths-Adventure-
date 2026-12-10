@@ -1,0 +1,71 @@
+REL-1210: THE CANDIDATE FOR 0.10.10 (3-6 "All Ferns Look Alike", Dot's lines on time, the sleeping rail head that never jumps).
+Release work, Opus 5.5 xhigh. You make the candidate head and run the full set once on it. You open no PR: the lead does, only on
+Matt's word "push". The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md. They win over older files.
+`git fetch --unshallow origin` if the clone is shallow. Your model is yesterday's release report:
+reference/qa-reports/REL-0109/REPORT.md and PR-BODY.md (on origin/main since PR #85).
+
+WHY: the work below was accepted by the lead piece by piece on its own logs, and 3-6 on the lead's own plays of the real page
+(reference/qa-reports/LEAD-1210 on ccr-30301e37-pzupmq: both shapes to the shrine, 0 hits, every laid line on time).
+
+FACTS (CHECKED by the lead, 12-10): main is 717888b01 (0.10.9, PR #85 merged). Every branch below was built on it. t-direct-36 holds
+the frozen 3-6 pieces (ENG-36Z a8f7e6d27: ENG-SPD, ENG-36L, ENG-36F, ENG-RAIL, ENG-DQ), ENG-36G, ENG-36H and (at its final hash)
+ENG-36K. t-eng-headdrift holds ENG-RAIL's commits too (the same hashes; git sees them once). NEVER dispatch deploy.yml: its publish
+job has no main-only guard. candidate.yml runs the full set on every release-* push.
+
+THE CANDIDATE: branch release-0.10.10 from origin/main 717888b01. Merges are --no-ff, by hash, never rebased, never force-pushed.
+`npx tsc --noEmit -p .` after each.
+  PHASE 1 (now):
+    1. origin/t-direct-36 d5b8b8a41 (3-6 as data on the frozen pieces; code 6c0887576)
+    2. origin/t-eng-headdrift 6080db08e (ENG-DRIFT: a rail head asleep outside its loop drifts back, never jumps; fix 00091bd64)
+  PHASE 2 (only when the lead sends the hash): origin/t-direct-36 at the lead's hash (DIRECT-36 merges ENG-36K 39708af4b and re-runs
+    its checks; that hash adds the 36K code and reports only).
+CONFLICTS: a union conflict in a list (the level registry, the art inventory, the catalog, dotLinesData rows, test lists) is resolved
+keeping both sides, then the list's own test is run. Any other conflict, or one you cannot explain: stop and tell the lead.
+
+THE JOB, in order:
+1. After phase 1: `npx tsx tools/engine/registrycheck.ts`, tsc, and the files each conflict touched. Tell the lead (checkpoint 1).
+2. LOCK against main 717888b01 (release.md's way, two runs and lockdiff). EXPECTED: 3-6 moves, NOTHING ELSE (DIRECT-36's lock vs
+   a8f7e6d27: 101/102, only 3-6; ENG-36Z, ENG-36K and ENG-DRIFT each reported 102/102 unchanged). Anything else moved: STOP, tell the lead.
+   Run it again after phase 2: the same answer.
+3. While you wait for phase 2: on the phase-1 head, the checks your merges can affect (not the full set), so damage shows early:
+   the test files of every conflicted file, railHunter.test.ts and castBots.test.ts (ENG-DRIFT's), directLevel36.test.ts, castBots 3-5 and
+   3-6 seeds 1-12 both settings. Report counts lines. For castBots READ THE ROWS, not only the PASS line: its PASS does not yet read
+   dark.unlit (a known tool gap); every 3-6 row must have dark.unlit empty, 0 lives, 0 rescues.
+4. VERSION AND WHAT'S NEW (after phase 2): package.json 0.10.9 -> 0.10.10 (and wherever release.md says the version lives); a
+   src/game/whatsNew.ts 0.10.10 entry dated from `date`, in the 0.10.9 entry's voice (Pokey's "I", short, plain), 2-3 lines: Grandma's
+   things hidden among the ferns in the dark, and Dot carrying the light; Dot's words come when they should. Each line checked against
+   the code (file:line). SEND the lead the lines and WAIT for his word.
+   3-6's story lines are Matt's PROPOSED words (his answer is still open). If the lead sends Matt's changes, they are a text edit in
+   3-6's line rows only; then run dotLines.test.ts, directLevel36.test.ts and the 3-6 page plays again before the freeze.
+5. FREEZE: commit and push; send the lead the head and the candidate.yml run id. Every check below runs on that exact head.
+6. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run on the freeze push: its head_sha IS the frozen head; every job's result; each test shard's '# tests /
+      # pass / # fail' lines; the total and a name-by-name diff against 0.10.9's: every added or removed test named, each in a file
+      a merged branch changed. main's TODO R-165.312 (w1Arc19.test.ts:191) is a 'not ok # TODO', not a fail.
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b). Never cut it with a timeout.
+   c. release.md step 6's pinned-roll list, the files CI does not run, run here (gaitBare, gaitLearn, gaitBots and any other it names),
+      plus castBots 3-5 and 3-6 seeds 1-40 both settings, every tier (rows read as in step 3), and huntedBots.ts.
+   d. `node tools/engine/sayspage.mjs 3-6`, `3-5` and `all` (if it cannot run a stage, say so and why: not a pass).
+   e. `node tools/perf/drawcheck.mjs` ALONE (nothing else running).
+   f. clipcheck; `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6,
+      each line: checked how, or not touched by this release and why.
+7. A red: fix it at its root on the candidate if it is small and yours (then step 5's rule); otherwise stop and tell the lead with
+   the log. Never loosen, skip or re-pin.
+8. The test page: `python3 tools/testlink/build.py "0.10.10 candidate: 3-6"`, `node tools/testlink/smoke.mjs` ('smoke: OK').
+   Then the lead's page player reference/qa-reports/LEAD-1209/pagebot.mjs and trace tools reference/qa-reports/DIRECT-36/trace/
+   (on ccr-30301e37-pzupmq), on vite dev at the frozen head, for 3-6 and 3-5. Four shapes each: adult Normal upright, adult Normal
+   sideways, kid Easy upright, middle Easy sideways, fresh saves. Each must reach the shrine with 0 rescues, 0 page errors and 0 console
+   errors, every laid line within the lag bar (BAR PASS); lives and hits reported. A still each. Do NOT publish the test page: the lead does.
+9. PR-BODY: reference/qa-reports/REL-1210/PR-BODY.md in REL-0109's shape (what is new for a player in plain words; the check table).
+
+CHECKPOINTS to the lead (priority now always): after step 1, after step 2 (the moved-stage list), step 3's counts, step 4 (the lines;
+wait), step 5 (the head and the run id), every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE between steps.
+REPORT: reference/qa-reports/REL-1210/REPORT.md on release-0.10.10, one page, the exact next step at the top: the check table (each
+check, its counts line, EXIT n or the job's result), the head, the stills. Every log's first line names the exact head it ran on.
+Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+CLOCK: phase 1 within 45 minutes; the frozen head within 30 minutes of the phase-2 hash (after the lead's word on step 4); the report
+within 2 hours of the freeze; hard stop 4.5 hours from your start. No foreground wait over 4 minutes: long runs go in the background,
+never two long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
