@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:09 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:10 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -35,22 +35,23 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Fix A-E + the lead's change (a cut first-time lesson comes back once). READ by the lead: 4 rewritten old tests (tighter, kept); page
   traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (7/7 ok each; 3-5's border line 124-133 px, was 2,100-3,300; "That was YOU?" said).
   To come: the 12th play, the suite, the lock, 1-1 fresh base vs head, 3-3 sayspage, REPORT.
-- ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd. 10:02 AM, over budget 11:02 AM, hard stop 12:02 PM.
-  CI line READ (job 149281344013): EPYC 9V45 x4, ref 43.0 ms vs REF 58 (26% off, not adjusted), raw p90 175, scaled 260; the reference
-  does not track the builder across CPU types (EPYC 4.1x, Xeon 6.3-6.7x). DECIDED: ship the scaling (spread 2.9x raw -> ~1.5x scaled;
-  never easier than raw on a fast runner), keep the CPU/ref/raw/scaled print as data, say plainly it is NOT machine-independent.
-  Follow-up job: a reference with the builder's memory profile fitted to the CI pairs.
 - ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f. 10:04 AM, budget to ~12:34 PM. ACCEPTED by the lead on its
   stills: glint, dew, rude puff, parting door, count chip, the hollow inside; the door cover now the lead's painted ROCK FACE (was a hard
   dark rectangle). Its own words, NOT done: Grandma's things shown as WORDS -> told 11:09 AM to wire the seven painted icons (pop-up, chip,
   end card), names from data (Matt's answer pending). Plug for the light: fernPiece.ts:52 (36Z joins it).
 - ENG-RAIL (bots), session_01FhBbYLQGycNSAVgwNd7pr8, high, t-eng-rail, brief briefs-1210/eng-rail.txt. Started 11:07 AM. Budget 1 h,
   hard stop 2 h. railPlan waits out a sleeping head and holds still through its reaction (3-5 middle Easy seed 32, 39/40).
+- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z, brief briefs-1210/eng-36z.txt. Started 11:10 AM. Budget
+  1 h 30, hard stop 3 h. Merging SPD and 36L now; DQ and 36F when the lead names their final heads.
+- DONE: ENG-SPD (the speed test) 10:02-11:10 AM (67 min of 1 h), ~$5.6+, final 8f6043934 (code 177ee3955). The lead READ its final log
+  (tsc 0; stageQuality 26/26; the planted slowdown caught; lock 102/102; only the test file changed) and the CI line (job 149281344013).
+  DECIDED 11:05 AM: ship the scaling (spread 2.9x raw -> ~1.5x scaled across CPU types; never easier than raw on a fast runner; REF 58 kept
+  though EPYC measured 43), with the CPU/ref/raw/scaled print as data; NOT machine-independent, said in the test, gates.md, the REPORT.
+  Follow-up job: a reference with the builder's memory profile fitted to the CI pairs. Found, not its: wall-clock tests in
+  meecaMusic.test.ts:25 (under 50 ms), darkHarness.test.ts:47, stageSheets.test.ts:187, seedListLoad.test.ts:~176.
 - DONE: ENG-36L (Dot carries the light) 10:04-11:08 AM (1 h 04 of 2 h 30), $20.29, final 4cb2c271c (code b9408518d). The lead READ: veil
   calls hashed same as base with no lamp (planted change caught), lock 102/102, flight byte-identical, lampBots 3/3 every tier; stills
   looked at, two redos done (ground glare under the floor halved by 60 px; rim moss only as a short lip). Archived.
-- NEXT LANE when 36F ends: ENG-36Z, the merge box (brief briefs-1210/eng-36z.txt: SPD, DQ, 36L, 36F merged; 36F's glint plugged into
-  36L's lightAt with one stated threshold; the lamp in the fern toy; every lane's bar re-run merged; stills; FROZEN head). xhigh.
 - 3-6 PAINTED ART: round 1 16 pieces (dbfeac683; white flecks re-cleaned 7ea379be3); round 2 the rock face (88c12a804). HF ~$1.65 today.
 
 ## Next, in order
