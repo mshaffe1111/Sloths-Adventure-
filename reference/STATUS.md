@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:38 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:41 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -27,6 +27,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   then the level. No date for 3-6 itself goes to Matt until its pieces pass (rule 1). Its new words go to him as one question.
 - How Dot holds the light (the board left it open): DECIDED by the lead 10:00 AM: a glowworm riding on her back (the board's lean;
   the most animal-friend, the least like 8-4's jar). Told Matt.
+- 3-6's words ASKED of Matt 10:41 AM as ONE question (7 new lines + the things' names; picture reference/qa-reports/LEAD-1210/3-6-things.png):
+  thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq from main 717888b01, brief briefs-1210/eng-dq.txt.
@@ -56,7 +58,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
 - 3-6's PAINTED ART LANDED 10:35 AM (dbfeac683, reference/art/hf36/, README): 16 pieces (the fern, the hollow's mouth, a leaf puff,
   the glowworm, two hollow backdrops, glowing rim moss, a crumbling shelf, glowing mushrooms, seven of Grandma's things). CHECKED by
-  the lead on the cave colour: rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
+  the lead on the cave colour (and again at 10:41 AM: white shut inside the fern, the shelf, the hollow mouth, the button tin's edge,
+  cleared with derim36.py --pockets/--outer, 7ea379be3; both lanes told to take that commit): rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
   face painted in; the pale sticker rims cleared (derim36.py). Sandbox 6b1ac089 10:09-10:33 AM, ~$1.10. Sent to 36L and 36F 10:38 AM.
 - LOOK 10:38 AM (the lead read the branches; next look 11:04 AM, set):
   DQ 9130c1c79: fix A-E + the lead's change in dotGuide.ts; it rewrote 4 older tests (dotTeach, dotTeachRank x2, storySeen) to the
