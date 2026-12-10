@@ -6,7 +6,7 @@ Yesterday's logs: `reference/archive/status/2026-12-07-night.md` (to 12:49 AM 12
 
 ## Matt's rulings (standing)
 - World 3 goes one level at a time, each released when ready (pieces, then the level, then its release). Levels built direct.
-- Every new Dot/Pokey line needs Matt's word. "Just make decisions"; "100% urgency"; "solve the WHY". Only "push" is his.
+- Every new Dot/Pokey line needs Matt's word, unless he hands the choice over: 8:21 PM 12-09 he did for tonight's open choices ("I give u permission to make these decisions"); the lead decides and tells him what it chose. "Just make decisions"; "100% urgency"; "solve the WHY". Only "push" is his.
 - Every builder on Opus 5.5 (engine role `engine`, high; xhigh for the hardest); Fable 5.2 an ADVISOR only (role `advisor`).
 - "We don't draw art." Painted art only (HF first); a code-drawn stand-in for a major look never ships.
 - The HF rule is in project settings (58f06af2b). The HF server still asks a person to approve its sandbox calls.
@@ -317,6 +317,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   TZ=America/New_York date, like its time.
 - REL-0109 REFROZEN 8:19 PM (its line, push 8:19:56): head aaa906c41; candidate run 48447473319. The lead read the diff at 8:20 PM: against
   f2cbcdb88 only REPORT.md:126 12-10 -> 12-09; against 634363850 nothing outside reference/. timecheck PASS locally (its line).
+- MEDAL CLUE DECIDED 8:22 PM by the lead (Matt 8:21 PM: "I give u permission to make these decisions"): A, finds.ts DOT_HINTS w3_keepsake =
+  'Sleeping Vines: where the glowworms are still awake.' True at level35.ts:124 (the warm hollow's glowworms 300-3100 awake; keepsake 2700,
+  fern 2620). Sent to REL-0109: one commit, the finds/hint tests, REFREEZE, every local step not yet run on the new head; a finished
+  step stands only with a git grep proof that it never reads the hint text.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
