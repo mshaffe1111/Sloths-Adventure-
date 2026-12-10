@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -66,8 +66,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   phones with insets, medals or not). 1:21 PM: the lead LOOKED at the 5-thing medals card upright and sideways: ACCEPTED pending clipcheck
   (running since 1:16 PM): clipcheck PASS (83 known) on a8f7e6d27 (the lead READ its log). CODE HEAD TO FREEZE a8f7e6d27 (full
   a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46); after it only its report folder (CHECKED). Waiting only on its whole suite's last files.
-- DIRECT-36 READY TO START at the freeze (1:32 PM decision): the brief holds the seven PROPOSED lines, pending Matt (laid in one place each,
-  so his answer is a text edit; nothing ships without it). Base: 36Z's frozen tip, filled at the freeze. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+- 36Z 1:40 PM: its "12 files left" was wrong (it corrected itself): ~140 of 792 files not yet printed, ETA 2:05-2:25 PM. RULED (B): the suite
+  finishes past 2:30 PM if it must (freeze only, nothing new); any new red goes to the lead at once.
+- DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's code head). Started 1:41 PM: READ
+  AND PLAN ONLY; checkpoint (a) at 15 min; GO waits for 36Z's suite (rule 2: no laying before the pieces pass). The seven lines in its brief are
+  PROPOSED pending Matt (decided 1:32 PM; one place each, so his answer is a text edit; nothing ships without it). Budget 2 h, hard stop 4 h,
+  counted from GO. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DQ (Dot's queue) 10:05 AM-1:22 PM (3 h 16 of 2 h; the extra was its whole suite's runtime, 110 min), final b7e29fcba, CODE
