@@ -13,8 +13,9 @@
  */
 import { drawSearchHint } from './findArt.ts';
 import { glowPic } from './glow.ts';
-import { dewShow, puffShow, type FernRun, type Hollow, type SearchFern } from './fernPiece.ts';
+import { dewShow, foundShow, puffShow, THINGS, type FernRun, type Hollow, type SearchFern, type ThingId } from './fernPiece.ts';
 import type { Collectible } from './types.ts';
+import { thingUrl } from './thingArt.ts';
 
 type Pic = HTMLCanvasElement;
 /** the painted pieces, by name; their drawn height (world px, the lead's README: fern ~0.9 Pokey, mouth ~1.3, puff ~0.7), and the
@@ -32,6 +33,10 @@ const URLS: Record<Loaded, string> = {
   hollow: U('hollow-small.webp'),
 };
 let started = false;
+/** Grandma's things, painted (the lead's hf36 cut, 128 px tall): their url (the counter's chip and the end card show them as pictures),
+ *  and each baked once for the find's pop-up at THING_H world px */
+export const THING_H = 34;
+const things: Partial<Record<ThingId, Pic>> = {};
 /** the rock face (the lead's round 2, rock-face.webp, 512 x 395 opaque): drawn once into each cover's outline, scaled to cover it */
 const FACE_URL = U('rock-face.webp');
 
@@ -39,6 +44,18 @@ const FACE_URL = U('rock-face.webp');
 export function warmFernArt(): void {
   if (started || typeof Image === 'undefined' || typeof document === 'undefined') return;
   started = true;
+  for (const id of THINGS) {
+    const img = new Image();
+    img.onload = () => {
+      const h = THING_H * 2, w = Math.max(1, Math.round((img.naturalWidth / Math.max(1, img.naturalHeight)) * h));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d')?.drawImage(img, 0, 0, w, h);
+      things[id] = c;
+    };
+    img.src = thingUrl(id);
+  }
   const face = new Image();
   face.onload = () => setCoverFace(face);
   face.src = FACE_URL;
@@ -138,6 +155,17 @@ export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: 
     ctx.globalAlpha = d;
     ctx.drawImage(glowPic('#ffffff'), f.x - 60, f.y - 100, 120, 120);
     for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 5 + 6 * d, '#ffffff');
+  }
+  // the found thing: its painted icon pops up out of the fern and rises over the find's words (engine.ts: "GRANDMA'S <NAME>!")
+  const rise = foundShow(r, t);
+  const pic = f.thing ? things[f.thing] : undefined;
+  if (rise >= 0 && pic) {
+    const pop = Math.min(1, rise / 0.12), k = 0.6 + 0.4 * pop + 0.08 * Math.sin(Math.min(1, rise / 0.25) * Math.PI);
+    ctx.globalAlpha = rise > 0.75 ? (1 - rise) / 0.25 : 1;
+    const ph = THING_H * k, pw = (pic.width / pic.height) * ph;
+    const y = f.y - 96 - rise * 40;
+    ctx.drawImage(glowPic('#ffe7a0'), f.x - ph, y - ph * 1.5, ph * 2, ph * 2);
+    ctx.drawImage(pic, f.x - pw / 2, y - ph, pw, ph);
   }
   ctx.restore();
   if (r.part > 0) return;

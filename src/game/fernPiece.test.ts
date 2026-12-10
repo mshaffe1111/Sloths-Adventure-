@@ -21,10 +21,10 @@ import { emptyGuideView } from './dotGuideView.ts';
 
 const Y = FERNS.y;
 const SETTINGS: Setting[] = ['normal', 'easy'];
-type Run = { glint: number; dewAt: number; puffAt: number; part: number; passes: number };
+type Run = { glint: number; dewAt: number; puffAt: number; part: number; passes: number; foundAt: number };
 type Eng = {
   fernRuns: Run[]; fernThings: Array<{ collected: boolean } | undefined>; covers: number[]; fernHelp: { x: number; y: number }; gameTime: number;
-  countChip(): { words: string; of: number } | null; liveStats(): { found?: { words: string; got: number; of: number } };
+  countChip(): unknown; liveStats(): { found?: unknown };
   currentStage: { searchFerns: SearchFern[] };
 };
 
@@ -167,6 +167,9 @@ test('c. the cover\'s step and box, and the lay\'s checks: a door fern needs its
   const low = L();
   low.beats[1].hollows![0].top = Y - 100;
   assert.throws(() => layDirect(cfg, low, 'normal'), /px inside/);
+  const odd = L();
+  (odd.beats[0].searchFerns![2] as { thing?: string }).thing = 'rattle';
+  assert.throws(() => layDirect(cfg, odd, 'normal'), /no painted thing 'rattle'/);
   // (the toy itself lays: one kit room, the door's gate latched on its fern)
   const st = layDirect(cfg, L(), 'normal');
   const room = st.kit!.rooms.find((r) => r.id === st.searchFerns!.find((f) => f.door)!.door)!;
@@ -198,11 +201,14 @@ test('d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row\'
 
 test('e. the count: the stage\'s own words and everything it holds, on the counter\'s chip and the end card', () => {
   withToy('normal', (sim, e) => {
-    assert.deepEqual(e.countChip(), { words: "Grandma's things", of: 2 });
-    assert.deepEqual(e.liveStats().found, { words: "Grandma's things", got: 0, of: 2 });
+    const things = (got: boolean) => [{ id: 'locket', name: 'locket', found: got }, { id: 'thimble', name: 'thimble', found: false }];
+    assert.deepEqual(e.countChip(), { words: "Grandma's things", of: 2, things: things(false) });
+    assert.deepEqual(e.liveStats().found, { words: "Grandma's things", got: 0, of: 2, things: things(false) });
     sim.stand(FERNS.door - 40, Y);
     run(sim, 45, { down: true });
-    assert.deepEqual(e.liveStats().found, { words: "Grandma's things", got: 1, of: 2 }, 'one found: 1 of 2 (the goal is the path\'s 1)');
+    assert.deepEqual(e.liveStats().found, { words: "Grandma's things", got: 1, of: 2, things: things(true) }, 'one found: 1 of 2 (the goal is the path\'s 1), the locket\'s icon lit');
+    // (its icon rises out of the fern as it is found)
+    assert.ok(e.fernRuns[idx(e, FERNS.door)].foundAt > 0, 'the found thing\'s pop-up started');
   });
   // (a stage with no words of its own has no chip)
   const plain = fernToyLayout('normal');

@@ -756,7 +756,7 @@ export default function App() {
       setClearTime(154);
       setScore(4210);
       setNewBest(true);
-      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: { words: "Grandma's things", got: 1, of: 2 } } as StageStats);
+      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] } } as StageStats);
       setFreshBadges(medals ? BADGES.filter((b) => medals.includes(b.id)) : []);
       setScreen('victory');
     };

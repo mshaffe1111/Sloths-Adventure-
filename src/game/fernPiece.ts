@@ -19,6 +19,11 @@
 
 import { LIT_MID } from './zones.ts';
 
+/** Grandma's things that have a painted icon (reference/art/hf36/cut/thing-*.webp): a level names its things by these ids; their words
+ *  are the level's own (Matt's), never these ids */
+export const THINGS = ['thimble', 'spectacles', 'buttontin', 'brooch', 'locket', 'yarn', 'hairpin'] as const;
+export type ThingId = (typeof THINGS)[number];
+
 /** what a search fern holds: one of the stage's things (a hidden relic, counted), nothing, or nothing and a sneeze */
 export type FernHolds = 'thing' | 'wrong' | 'rude';
 
@@ -30,6 +35,9 @@ export interface SearchFern {
   holds: FernHolds;
   /** 'thing': the hidden relic's collectible id (the search, the find and the count are the relic's own: engine.ts) */
   relic?: number;
+  /** a 'thing' fern: which of Grandma's things (its painted icon, THINGS) and its name (the level's words) */
+  thing?: ThingId;
+  name?: string;
   /** a wrong or rude fern: the line Dot says the first time he crouches at it (the level's words) */
   say?: string;
   /** a fern door: the kit room whose gate it opens (puzzleKit.ts, laid by direct/lay.ts) */
@@ -94,8 +102,10 @@ export interface FernRun {
   helped: boolean;
   /** 0..1 parted (a found fern door) */
   part: number;
+  /** game time its thing was found (-9: not yet): the thing's icon rises out of it */
+  foundAt: number;
 }
-export const newFernRun = (): FernRun => ({ glint: 0, lit: false, dewAt: -9, puffAt: -9, crouched: false, by: false, passes: 0, helped: false, part: 0 });
+export const newFernRun = (): FernRun => ({ glint: 0, lit: false, dewAt: -9, puffAt: -9, crouched: false, by: false, passes: 0, helped: false, part: 0, foundAt: -9 });
 
 /** what he is doing, as the step reads it (his feet) */
 export interface FernView {
@@ -125,6 +135,7 @@ export function stepFern(f: SearchFern, r: FernRun, light: number, found: boolea
   const want = right && lit && !found ? 1 : 0;
   r.glint = want > r.glint ? Math.min(want, r.glint + k) : Math.max(want, r.glint - k);
   // c: a found fern door parts
+  if (right && found && r.foundAt < 0) r.foundAt = t;
   if (right && found && f.door) r.part = Math.min(1, r.part + dt / FERN.part);
   const at = atFern(f, p);
   const crouch = at && p.ducking;
@@ -154,6 +165,10 @@ export function stepFern(f: SearchFern, r: FernRun, light: number, found: boolea
   }
   return null;
 }
+
+/** the found thing's icon, how far through its rise (0..1), or -1 when it is not showing */
+export const FOUND_RISE = 1.8;
+export const foundShow = (r: FernRun, t: number): number => (r.foundAt >= 0 && t - r.foundAt < FOUND_RISE ? (t - r.foundAt) / FOUND_RISE : -1);
 
 /** the dew's flash now, 0..1 (1 the moment it starts) */
 export const dewShow = (r: FernRun, t: number): number => (t - r.dewAt >= 0 && t - r.dewAt < FERN.dew ? 1 - (t - r.dewAt) / FERN.dew : 0);

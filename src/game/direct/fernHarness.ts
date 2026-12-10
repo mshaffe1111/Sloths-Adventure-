@@ -47,7 +47,7 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
         searchFerns: [
           { x: T.wrong, floor: y, holds: 'wrong', say: FERN_TOY_SAYS.wrong },
           { x: T.rude, floor: y, holds: 'rude', say: FERN_TOY_SAYS.rude },
-          { x: T.door, floor: y, holds: 'thing', thing: 'locket', door: true },
+          { x: T.door, floor: y, holds: 'thing', thing: 'locket', name: 'locket', door: true },
         ],
       },
       {
@@ -59,7 +59,7 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
         floors: T.stair.map((q) => ({ ...q, style: 'moss_stone' as const })),
         hollows: [{ x0: B.x0, x1: B.x1, floor: y, top: B.top, roof: B.roof, way: 'curtain', shut: true, mouth: 'right' }],
         curtains: [{ x: T.curtain, floor: y }],
-        searchFerns: [{ x: T.inner, floor: y, holds: 'thing', thing: 'rattle' }],
+        searchFerns: [{ x: T.inner, floor: y, holds: 'thing', thing: 'thimble', name: 'thimble' }],
       },
     ],
   };

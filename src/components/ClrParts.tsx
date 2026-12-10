@@ -29,6 +29,8 @@ export interface ChipSpec {
   colour?: string;
   /** the value has just arrived: it pops (the "New!" best after the count) */
   pop?: boolean;
+  /** pictures under the value (a stage's own things, fernPiece.ts): each with its words, dim when not found */
+  icons?: Array<{ src: string; alt: string; dim?: boolean }>;
 }
 
 /** a row of small result chips; the row sizes itself to however many there are */
@@ -38,6 +40,11 @@ export const ClrChips: React.FC<{ chips: ChipSpec[]; small?: boolean; /** column
       <div className="clr-chip" key={c.label}>
         <span>{c.label}</span>
         <b className={c.pop ? 'pop' : undefined} style={c.colour ? { color: c.colour } : undefined}>{c.value}</b>
+        {c.icons?.length ? (
+          <i className="clr-chip-icons">
+            {c.icons.map((q, i) => <img key={i} src={q.src} alt={q.alt} className={q.dim ? 'dim' : undefined} />)}
+          </i>
+        ) : null}
       </div>
     ))}
   </div>

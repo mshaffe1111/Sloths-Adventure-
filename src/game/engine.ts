@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN, inHollow, newFernRun, ringLight, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
+import { FERN, inHollow, newFernRun, type ThingId, ringLight, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
@@ -5537,7 +5537,7 @@ export class GameEngine {
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
-      ...(this.countChip() ? { found: { words: this.countChip()!.words, got: this.player.relicsFound, of: this.countChip()!.of } } : {}),
+      ...(this.countChip() ? { found: { words: this.countChip()!.words, got: this.player.relicsFound, of: this.countChip()!.of, things: this.countChip()!.things } } : {}),
       timeSec: this.gameTime - this.exitHeld,
       timeLimit: this.currentStage.config.timeLimit,
       maxStompChain: this.statMaxStompChain,
@@ -7673,10 +7673,12 @@ export class GameEngine {
    *  guardian, no minion); undefined with none */
   /** a stage that counts in its own words (fernPiece.ts: "Grandma's things"): the words and how many things it holds (its right search
    *  ferns), for the counter's chip and the end card; null elsewhere */
-  public countChip(): { words: string; of: number } | null {
+  public countChip(): { words: string; of: number; things: Array<{ id?: ThingId; name: string; found: boolean }> } | null {
     const w = this.currentStage.countWords;
-    const of = this.currentStage.searchFerns?.filter((f) => f.holds === 'thing').length ?? 0;
-    return w && of ? { words: of === 1 ? w.one : w.many, of } : null;
+    const ferns = this.currentStage.searchFerns ?? [];
+    const things: Array<{ id?: ThingId; name: string; found: boolean }> = [];
+    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: f.name ?? f.thing ?? '', found: !!this.fernThings[i]?.collected }); });
+    return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things } : null;
   }
 
   public goalCreature(): string | undefined {

@@ -32,7 +32,7 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
-import type { FernHolds, Hollow, SearchFern } from '../fernPiece.ts';
+import { THINGS, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -164,7 +164,7 @@ export interface Beat {
    * the first crouch (a wrong or rude fern; the level's words). `door`: a 'thing' fern is a FERN DOOR: the hollow whose mouth (x0) is just
    * past it (FERN_DOOR.gap) opens once it is found. Checked: on a floor; a door's fern holds a thing and has its hollow
    */
-  searchFerns?: Array<Spot & { holds: FernHolds; thing?: string; say?: string; door?: true }>;
+  searchFerns?: Array<Spot & { holds: FernHolds; /** which of Grandma's things (its painted icon: fernPiece.ts THINGS) */ thing?: ThingId; /** its name, the level's words (the find's pop-up, the chip, the card) */ name?: string; say?: string; door?: true }>;
   /**
    * HOLLOWS (fernPiece.ts): a pocket room, x0..x1, its floor (a floor row lays the ground under it) and its ceiling `top`; the rock over it
    * is laid from `roof` (y) down to `top`. `way`: 'fern' (a fern door at x0: a search fern with `door` stands just before it) or 'curtain'
@@ -288,8 +288,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  engine's; the fern row keeps what the fern itself does: fernPiece.ts)
     for (const f of b.searchFerns ?? []) {
       const relic = f.holds === 'thing' ? cid : undefined;
-      if (relic !== undefined) pick({ type: 'relic', hidden: true, x: f.x, y: f.floor - 26, ...(f.thing ? { thing: f.thing } : {}) });
-      searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
+      if (f.thing && !THINGS.includes(f.thing)) throw new Error(`direct level ${config.id}: search fern in beat '${b.name}': no painted thing '${f.thing}' (${THINGS.join(', ')})`);
+      const words = f.name ?? f.thing;
+      if (relic !== undefined) pick({ type: 'relic', hidden: true, x: f.x, y: f.floor - 26, ...(words ? { thing: words } : {}) });
+      searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.thing ? { thing: f.thing } : {}), ...(f.name ? { name: f.name } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });

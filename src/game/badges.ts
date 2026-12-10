@@ -53,7 +53,7 @@ export interface StageStats {
   floraGoal?: { cur: number; target: number };
   /** a stage that counts in its own words (fernPiece.ts countWords: "Grandma's things"): how many it holds and how many were found (the
    *  end card's count chip) */
-  found?: { words: string; got: number; of: number };
+  found?: { words: string; got: number; of: number; /** each thing: its painted icon's id (fernPiece.ts THINGS), its name, found */ things?: Array<{ id?: string; name: string; found: boolean }> };
   timeSec: number;
   timeLimit: number;
   /** longest stomp chain and combo this stage */
