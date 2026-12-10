@@ -98,7 +98,9 @@ try {
       await stand(X.ditches[1] - 170, 1500); await clear(); await step(300); await shot('02b-ditch-plain-walk');
       // the thimble found with Dot's card up (the wrong fern's line): the find's box comes in and her card eases down under it (ENG-36H):
       // upright, a strip of 6 frames 0.1 s apart from the find; then the find still (the box up, the plaque 1 of 2)
-      await stand(X.wrong1 - 30, 600); await crouch(1500); await step(300);
+      await stand(X.wrong1 - 30, 600); await crouch(1500);
+      // (her card must be up before the find: wait for the wrong fern's line on screen, up to 8 s of game time)
+      { const words = LINES.find((t) => t.startsWith('Nope')); let up = false; for (let k = 0; k < 40 && !up; k++) { up = await page.getByText(words, { exact: false }).first().isVisible().catch(() => false); if (!up) await step(200); } console.log('her card up before the find:', up); }
       await stand(X.thimble - 30, 300);
       await page.keyboard.down('ArrowDown');
       await until(() => window.__engine().currentStage.collectibles.some((c) => c.type === 'relic' && c.collected), 150);
