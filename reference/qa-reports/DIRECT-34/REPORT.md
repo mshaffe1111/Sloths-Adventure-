@@ -122,3 +122,25 @@ Every claim is CHECKED by me (DIRECT-34) on 6cac4fcd unless it says otherwise. L
 3. **Never edit src/ while the still probe runs.** Vite reloads the page mid-run. That lost one still run.
 4. **The plan should list the checks that stand between the brief and the layout**: the phrase reach, the 2,300 px flags, and no way from a root to a climb. All three bent the design; finding them at the plan saved the build.
 5. **A still probe that measures** (framing in screen px, the lines trace, an end-of-level stand) found four rough spots no bot sees: the framing, the dark drips, Dot's queued line and the deep pits. Worth making it a shared tool for every direct level.
+
+## Reopened 7:00 PM 12-10 by the lead: petals.test.ts:55 (Matt's 2026-10-30 rule, at most 2 screens without a petal)
+Fix (data only, level34.ts, b6e45cbb): petals where his paws already pass:
+- along the still pool's, the answer's and phrase 4's roots;
+- on the banks between the cap rows and between the two lianas;
+- on the floor after the caps;
+- before the together and top ledges.
+None on a cap, a ledge or in a swing. stageSheets.ts and the test's `open` list are untouched.
+Longest petal-free run: 1,900 px of 2,080 (was 5,460 from 12740), on both settings and layouts 1, 2 and none.
+CHECKED on b6e45cbb (logs/fix-petals/):
+- petals.test.ts: 3/3.
+- directLevel34.test.ts: 9/9.
+- Every test file that builds every stage (86 files, grep generateAllLevels|generateStage): tests 764, pass 761, fail 3.
+  - stageQuality "stages grow": the known red, ENG-GROW's.
+  - stageSheets.test.ts:76: 3-4's preload row, fixed by the release in 1bb8f0e12; left alone as ruled.
+  - **thread.test.ts:219, MY MISS since the first build**: "no direct level but 3-3 lays a thread". 3-4 lays its hum threads by design.
+    The fix is in the test (hold 3-4 to laying its threads, as 3-3 is held), not in data: left for the lead's ruling.
+- castBots 3-4, seeds 1-12, both settings: every tier 12/12, lives 0, hits 0.
+- The lock vs 0.10.8 (6cfa973e, recorded there; my head recorded and compared, probes/lockdiff.py): 101/102 unchanged, only 3-4 moved.
+  (0.10.8 with 3-4 applied on top does not build: it lacks the 3-4 engine pieces, e.g. phraseCheck.ts, so that check is head against the 0.10.8 record.)
+- drawcheck 3-4 alone: PASS, port and land.
+- Stills, upright: stills/petals-still-pool-root-upright.png, stills/petals-chain-bank-upright.png.
