@@ -22,6 +22,7 @@ import { PROTO2_URL, warmProto2 } from './protoArt.ts';
 import { warmSprites } from './spriteSheets.ts';
 import { giantArtReady } from './giantArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
+import { railArtReady, thornUrls } from './railArt.ts';
 
 /** a creature's clip sheet name: a snake draws the golden snake's clips, a royal turtle the guard's */
 export function animOf(type: string, royal?: boolean): string {
@@ -32,7 +33,8 @@ export function animOf(type: string, royal?: boolean): string {
 
 /** the parts of a stage that say what it draws */
 export interface StageDraws {
-  enemies: ReadonlyArray<{ type: string; royal?: boolean }>;
+  /** its animals; one laid on a roof rail (`kitRail`, predators/rail.ts) is drawn by railArt.ts from its own painted pieces, not a sheet */
+  enemies: ReadonlyArray<{ type: string; royal?: boolean; kitRail?: unknown }>;
   /** walking giants (gait.ts): the painted giant, its prints, its ring and the wall it breaks (giantArt.ts) */
   gaits?: readonly unknown[];
   vines?: ReadonlyArray<{ vineType?: string; rope?: boolean }>;
@@ -55,12 +57,16 @@ export interface StageDraws {
 /** every creature clip sheet name the stage can draw (with a sheet or not: the caller keeps the ones that have one) */
 export function stageAnims(st: StageDraws): string[] {
   const out = new Set<string>();
-  for (const e of st.enemies) out.add(animOf(e.type, e.royal));
+  // (a roof-rail hunter has no clip or sprite sheet: its painted pieces are the stage's 'rail' key, stageRails)
+  for (const e of st.enemies) if (!e.kitRail) out.add(animOf(e.type, e.royal));
   for (const w of st.proto?.ring?.waves ?? []) for (const d of w) out.add(animOf(d.kind));
   // (engine.ts: a follow stage steps and draws its herons in the watcher's place, updateFollow / drawHerons; no eagle, BUILD-23b)
   if (st.proto?.watch?.length && !st.proto.follow) out.add('eagle');
   return [...out];
 }
+
+/** does the stage hold a roof-rail hunter (predators/rail.ts)? Its painted pieces (railArt.ts) are then drawn: the preload's 'rail' key */
+export const stageRails = (st: StageDraws): boolean => st.enemies.some((e) => !!e.kitRail);
 
 /**
  * the other sheets drawn only in some stages: Pokey hanging from a liana (any swing vine), the second World 1 sheet (bushes, hollows),
@@ -103,6 +109,11 @@ export function warmStageSheets(st: StageDraws): string[] {
   if (st.gaits?.length) {
     giantArtReady();
     urls.push(...GIANT_URLS);
+  }
+  // (a roof-rail hunter: its painted head, eyes, tip and body, railArt.ts)
+  if (stageRails(st)) {
+    railArtReady();
+    urls.push(...thornUrls());
   }
   // (a rope drawn as a vine between living trees: World 1's trap sheet holds both)
   if (x.vineRope) {

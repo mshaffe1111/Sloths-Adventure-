@@ -8,7 +8,7 @@ import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, dotStageConfig } from './extraStages.ts';
 import { generateStage, listedRoll, setLayoutVariant } from './stageGenerator.ts';
-import { stageAnims, stageExtras } from './sheetWarm.ts';
+import { stageAnims, stageExtras, stageRails } from './sheetWarm.ts';
 import { SPRITES } from './spriteSheets.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { isGen2Stage } from './gen2/game.ts';
@@ -101,9 +101,10 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           // (and World 2's new sheet where its dressing lays a piece from it: riverArt.ts drawW2Decor `nw`, w2NewArt.ts; 2-3's post, BUILD-23b)
           const w2New = ((st as { proto?: { decor?: Array<{ nw?: string }> } }).proto?.decor ?? []).some((q) => !!q.nw);
           // (and a walking giant: its painted pictures, giantArt.ts, ENG-33T)
+          // (and a roof-rail hunter: its painted head, eyes, tip and body, railArt.ts, the 'rail' key; it has no creature sheet, REL-0109)
           // (and World 3's painted hum pieces, humArt.ts, ENG-34P: a thread, a drip (a pod with no vine), a backdrop; a lit cap is World 3's cap)
           const hum = [...(st.threads?.length ? ['hum-thread'] : []), ...((st.pods ?? []).some((q) => q.vine === undefined) ? ['hum-drip'] : []), ...(st.backdrops?.length ? ['hum-grotto'] : []), ...(st.platforms.some((q) => q.pad?.look === 'cap') ? ['w3-caps'] : [])];
-          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : []), ...hum];
+          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : []), ...(stageRails(st) ? ['rail'] : []), ...hum];
           for (const k of keys) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k}`);
           // the painted hazards (zoneArt.ts, w4Play.ts): spore mushrooms on World 3's sheet, web bridges on World 5's and web patches on Dot's, 4-3's pool log on the kit, World 4's falls on its sheet
           const hazards = new Set<string>();
