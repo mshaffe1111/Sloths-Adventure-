@@ -145,7 +145,7 @@ CHECKED on b6e45cbb (logs/fix-petals/):
 - drawcheck 3-4 alone: PASS, port and land.
 - Stills, upright: stills/petals-still-pool-root-upright.png, stills/petals-chain-bank-upright.png.
 
-## Reopened 8:41 PM 12-10 by the lead: the ending lost Matt's words on the page (data only, level34.ts; base release-0.10.9 50c78ed41, a fast-forward of f880f81f)
+## Reopened 8:41 PM 12-09 by the lead: the ending lost Matt's words on the page (data only, level34.ts; base release-0.10.9 50c78ed41, a fast-forward of f880f81f)
 Found by the lead on the page: Dot's guide shows a card about 5.6 s after the last, and he comes down the fall home at about 245 px/s, so
 about 1,370 px a card. My three ending lines were laid inside 20390-20900, with the shrine at 22400: "I didn't hurry once." came late, and
 Dot's "That was YOU? I thought it was them." was lost, still queued at the shrine.

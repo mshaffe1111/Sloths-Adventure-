@@ -109,7 +109,7 @@ export const X = {
   floorEdge: 19850,
   /** beat 10: the top ledge, the drop, the grotto, the shrine */
   home: [20350, 20650], drop: 20650, grotto: 20950,
-  /** the ending's lines, each about 1,500 px after the one before (the lead, 8:41 PM 12-10, found on the page: Dot's guide shows a card
+  /** the ending's lines, each about 1,500 px after the one before (the lead, 8:41 PM 12-09, found on the page: Dot's guide shows a card
    *  about 5.6 s after the last, and he comes down the fall home at about 245 px/s, so about 1,370 px a card; laid closer, a line still
    *  queued at the shrine is lost): Pokey's on the top ledge (home[0] + 40), his second on the grotto floor, Dot's last; the shrine 1,150
    *  px after hers (3-5's pair, which shows whole). A plain flag on the grotto floor between them: the shrine is under 2,000 px past the

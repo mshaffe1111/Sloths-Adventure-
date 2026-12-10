@@ -75,7 +75,7 @@ test("Matt's words, verbatim (his answer \"A\", 3:33 PM 12-09): the stage's name
     assert.deepEqual([at(LINES_34.top).story, at(LINES_34.hurry).story, at(LINES_34.them).story], ['Pokey', 'Pokey', 'Dot']);
     assert.ok(at(LINES_34.top).x >= X.home[0] && at(LINES_34.top).x <= X.home[1], 'Pokey on the top ledge, before the fall home');
     assert.ok(at(LINES_34.hurry).x > X.drop && at(LINES_34.them).x > at(LINES_34.hurry).x && X.exit - at(LINES_34.hurry).x >= 1600, 'the exit pair after the fall, with 1,600 px of quiet floor to read it before the shrine (PIECES.md 1d)');
-    // (the lead, 8:41 PM 12-10, found on the page: Dot's guide shows a card about 1,370 px of the fall home after the last, so the ending's
+    // (the lead, 8:41 PM 12-09, found on the page: Dot's guide shows a card about 1,370 px of the fall home after the last, so the ending's
     //  three lines stand 1,500 px or more apart and the shrine 1,150 px or more past the last: none is still queued at the shrine)
     assert.ok(at(LINES_34.hurry).x - at(LINES_34.top).x >= 1500 && at(LINES_34.them).x - at(LINES_34.hurry).x >= 1500 && X.exit - at(LINES_34.them).x >= 1150, `${s}: the ending's lines are laid too close for the guide's cards`);
   }
