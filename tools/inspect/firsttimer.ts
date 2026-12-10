@@ -2045,6 +2045,8 @@ export class FirstTimerRun {
   private railWait: { head: unknown; since: number } | null = null;
   railHeld = 0;
   railHeldLongest = 0;
+  /** this frame he waits out a sleeping head (its pass): the no-progress clock holds, as for a watcher's pass (ENG-WATCH) */
+  private railWaiting = false;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -5764,6 +5766,13 @@ export class FirstTimerRun {
     return out;
   }
 
+  /** the longest he waits out one head: RAIL_WAIT_PERIODS of its loop's drift there and back */
+  private railWaitCap(m: { def: PredatorDef; s: PredatorState }, easy: boolean): number {
+    const [a, b] = m.s.rail!.loop;
+    const v = m.def.speed.rest * speedOf(m.def, easy);
+    return v > 0 ? RAIL_WAIT_PERIODS * 2 * Math.max(0, b - a) / v : 0;
+  }
+
   /** railPlan's answer once his reaction is out (ENG-RAIL: it notes what it chose, so the next delay carries it on) */
   private railAnswer(near: Array<{ def: PredatorDef; s: PredatorState }>, fdir: -1 | 1): Pad | null {
     type R = { def: PredatorDef; s: PredatorState };
@@ -5859,6 +5868,7 @@ export class FirstTimerRun {
     if (band && Math.abs(band.s.x - p.x) > HUSH.leaves.creep * hearOf(band.def, easy) + RAIL_WAIT_MARGIN && Math.abs(band.s.x - p.x) > 200) {
       // (back out of the band at a creep, quiet while it is well out of reach and he goes away from it)
       if (!this.railWait || this.railWait.head !== band.s) this.railWait = { head: band.s, since: t };
+      this.railWaiting = t - this.railWait.since <= this.railWaitCap(band, easy);
       this.steady = true;
       this.figTap = true;
       const back: Pad = fdir > 0 ? { left: true } : { right: true };
@@ -5867,10 +5877,8 @@ export class FirstTimerRun {
     }
     if (hold) {
       if (!this.railWait || this.railWait.head !== hold.s) this.railWait = { head: hold.s, since: t };
-      const [a, b] = hold.s.rail!.loop;
-      const v = hold.def.speed.rest * speedOf(hold.def, easy);
-      const cap = v > 0 ? RAIL_WAIT_PERIODS * 2 * Math.max(0, b - a) / v : 0;
-      if (t - this.railWait.since <= cap) {
+      if (t - this.railWait.since <= this.railWaitCap(hold, easy)) {
+        this.railWaiting = true;
         this.railHeld += 1 / 30;
         this.railHeldLongest = Math.max(this.railHeldLongest, t - this.railWait.since);
         // (held as a tap ends: no late lift-off runs his last creep tap on into a second frame, 173 px/s, over the creep's speed and so a
@@ -7054,6 +7062,7 @@ export class FirstTimerRun {
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
+    this.railWaiting = false;
     this.rootHeld = false;
     const intended = this.intend();
     if (TRACE_FRAMES) this.meantPad = intended;
@@ -7494,8 +7503,9 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
-      // (holding still for a watcher, its glance or its pass: he is waiting, not stuck. The clock HOLDS, it does not start over, so a spot
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+      // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
+      //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
     } else {
       this.noProg += DT;
