@@ -563,21 +563,22 @@ function refCpu(): number {
 }
 /** each stage's best of `runs` builds in this thread's CPU ms, raw and scaled to the reference machine. A reference run before and after
  *  every build (alternating, so both see the same load at the same moment); each stage is scaled by the median of the reference runs
- *  around its own builds, so a load that comes and goes during the test is matched where it lands */
+ *  around its own builds and its two neighbours' on each side (15 runs: one run alone is too noisy, and a load that comes and goes
+ *  during the test is still matched where it lands) */
 function buildCpu(sample: (typeof levels)[number][], runs: number): { raw: number[]; scaled: number[]; ref: number[]; scale: number } {
-  const ref: number[] = [];
-  const scaled: number[] = [];
+  const around: number[][] = [];
   const raw = sample.map((l) => {
     let best = Infinity;
-    const around = [refCpu()];
+    const r = [refCpu()];
     for (let k = 0; k < runs; k++) {
       const c0 = cpuMs(); stage(l, null); best = Math.min(best, cpuMs() - c0);
-      around.push(refCpu());
+      r.push(refCpu());
     }
-    ref.push(...around);
-    scaled.push((best * REF.ms) / median(around));
+    around.push(r);
     return best;
   });
+  const scaled = raw.map((m, i) => (m * REF.ms) / median(around.slice(Math.max(0, i - 2), i + 3).flat()));
+  const ref = around.flat();
   return { raw, scaled, ref, scale: REF.ms / median(ref) };
 }
 /** what is wrong with these timings against SPEED ('' when they pass) */
@@ -598,8 +599,9 @@ test('generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thr
   console.log(`speed: machine ${cpu[0]?.model ?? '?'} x${cpu.length}; reference ${median(ref).toFixed(1)} ms median of ${ref.length} (min ${pct(ref, 0)}, ` +
     `max ${pct(ref, 1)}; ${REF.ms} ms on ${REF.machine}), scale ${scale.toFixed(2)}; raw thread CPU p90 ${pct(raw, 0.9)} ms, max ${pct(raw, 1)} ms; ` +
     `scaled p90 ${pct(scaled, 0.9)} ms, max ${pct(scaled, 1)} ms (${raw.length} stages)`);
-  // a reference that moved this far is not the machine but the workload or a broken clock: say so rather than judge by it
-  assert.ok(scale > 0.25 && scale < 4, `the reference workload took ${median(ref).toFixed(1)} ms against ${REF.ms} ms on the reference machine`);
+  // a reference 8 times off is not a machine but a changed workload or a broken clock: say so rather than judge by it (V8 with its
+  // optimiser off, 6 times slower for the builder, read scale 0.24 and was judged right)
+  assert.ok(scale > 1 / 8 && scale < 8, `the reference workload took ${median(ref).toFixed(1)} ms against ${REF.ms} ms on the reference machine`);
   assert.equal(speedFault(scaled), '', `scaled CPU ms per stage: ${scaled.map((m) => m.toFixed(0)).join(' ')} (raw ${raw.map((m) => m.toFixed(0)).join(' ')})`);
 });
 
