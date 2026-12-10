@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -111,6 +111,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   DIRECT-36's finding (REPORTED, its probe _rims36.ts): the LEVEL'S SHAPE: 50 px steps/dips (her light shows 40 under: LAMP_SEEN_UNDER),
   two 300 px drops, and the root cap 331 px across with no light. ACCEPTED ({T}): steps and Easy dips 50 -> 40 (ditches stay); an awake
   glowworm over the root cap and each drop's foot; castBots rows dark.unlit empty; stills of a step and a drop foot both ways.
+  FIXED (3:49 PM), head dde46e1aa (rows at 70ab64dc1): the lead READ the rows: 360/360 shrine, dark.unlit empty in all, 0 lives, 0 rescues,
+  0 give-ups (dark crossings 4,466 -> 1,440: the lamp-lit rims are no dark rims now). Two more found by its re-run: the first drop's
+  glowworm moved over its foot (+1 in the high row); the roof stair 55 -> three 40s. directLevel36.test 13 (every crossed rim lit). ACCEPTED.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
