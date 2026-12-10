@@ -1,3 +1,4 @@
+# castBots 3-6 seeds 1-40 both settings on 145d24199
 castBots 3-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
 kid    normal PASS 40/40; under the floor 0; time median 156 s (min 153.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 kid    easy   PASS 40/40; under the floor 0; time median 153.9 s (min 148.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
@@ -8,3 +9,8 @@ child  easy   PASS 40/40; under the floor 0; time median 285.6 s (min 249.3); hi
 middle normal PASS 40/40; under the floor 0; time median 206.5 s (min 196.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 middle easy   PASS 40/40; under the floor 0; time median 188.8 s (min 178); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 expert normal PASS 40/40; under the floor 0; time median 177.8 s (min 169); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+# runs 360; dark.unlit 0; rescues 0; lives 0
+# quick median (kid+adult) normal 153.3 s (min 150.2)
+# quick median (kid+adult) easy 150.9 s (min 146.5)
+# finds per-run medians: kid normal 3.0, kid easy 3.0, adult normal 3.0, adult easy 3.0, child normal 3.0, child easy 3.0, middle normal 3.0, middle easy 3.0, expert normal 3.0
