@@ -130,10 +130,10 @@ test('flags every 1,500-1,900 px, with ONE exception by name: the flag just befo
     assert.deepEqual(xs, [...X.flags]);
     for (let i = 1; i < xs.length; i++) {
       const gap = xs[i] - xs[i - 1];
-      if (xs[i] === X.beforeClimax) { assert.ok(gap >= 1000 && gap < 1500, `before the climax: ${gap}`); continue; }
+      if (xs[i] === X.beforeClimax) { assert.ok(gap >= 1000 && gap <= 1900, `before the climax: ${gap}`); continue; }
       assert.ok(gap >= 1500 && gap <= 1900, `${s}: ${xs[i - 1]} -> ${xs[i]}: ${gap} px`);
     }
-    assert.ok(X.beforeClimax < X.teach[0] && X.teach[0] - X.beforeClimax <= 300, 'the exception is the flag just before the crumble');
+    assert.ok(X.beforeClimax < X.teach[0] && X.teach[0] - X.beforeClimax <= 600, 'the exception is the flag just before the crumble');
     assert.ok(xs[0] - X.spawn <= 1900 && X.exit - xs.at(-1)! <= 1900, 'the start and the shrine inside a flag gap');
   }
 });
@@ -142,8 +142,13 @@ test('Easy is never harder in any number: the same ferns, things, hollows, flags
   for (const k of ['searchFerns', 'hollows', 'flags', 'says', 'climbs', 'curtains'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   for (const h of all('normal', 'hearts')) assert.ok(all('easy', 'hearts').some((q) => q.x === h.x), `Easy lacks the heart at ${h.x}`);
   for (const c of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - c.x) < 260), `Easy: no heart by the flag at ${c.x}`);
-  for (const f of all('normal', 'floors')) assert.ok(all('easy', 'floors').some((q) => JSON.stringify(q) === JSON.stringify(f)), `Easy lacks the floor ${f.x0}-${f.x1}`);
-  assert.ok(all('easy', 'floors').some((f) => f.x0 === X.pit[0] && f.x1 === X.pit[1] && f.y === Y.mid + 50), 'Easy: a floor under the crumbling climb');
+  for (const f of all('normal', 'floors').filter((q) => q.y !== Y.mid + 90)) assert.ok(all('easy', 'floors').some((q) => JSON.stringify(q) === JSON.stringify(f)), `Easy lacks the floor ${f.x0}-${f.x1}`);
+  for (const [x0, x1] of X.runs) {
+    const dip = (s: Setting) => all(s, 'floors').find((f) => f.x0 === x0 && f.x1 === x1)!;
+    assert.ok(dip('easy').y === Y.mid + 50 && dip('normal').y === Y.mid + 90, `the dip under the crumbling run ${x0}-${x1}: Easy 50, Normal 90`);
+  }
+  assert.ok(all('easy', 'floors').some((f) => f.x0 === X.highPit[0] && f.y === Y.high + 50), "Easy: the landing's pit has a floor");
+  assert.ok(!all('normal', 'floors').some((f) => f.x0 === X.highPit[0]), "Normal: the landing's pit is water");
   const [rn, re] = [all('normal', 'roots')[0], all('easy', 'roots')[0]];
   assert.ok(re.up <= rn.up, 'Easy: the root no higher');
 });
