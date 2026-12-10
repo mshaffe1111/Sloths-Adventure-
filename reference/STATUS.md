@@ -61,7 +61,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the door open with the rock cover: Dot sits over the find's words ("...DMA'S LOCKET!"). RULED 12:38 PM: fixed in the merge box (the words
   read whole with Dot near), stills both ways, drawcheck 3-88/3-89, lock unchanged.
   Look 5 (12:41 PM): 36Z pushed a108699ae (engine.ts drawPopups lifts any floating words off Dot's box; findWords.test RED before, GREEN
-  after); its stills not yet in. DQ's whole suite still running past ~3,200 tests (no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  after); its stills not yet in. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
