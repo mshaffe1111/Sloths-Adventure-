@@ -32,11 +32,16 @@ const URLS: Record<Loaded, string> = {
   hollow: U('hollow-small.webp'),
 };
 let started = false;
+/** the rock face (the lead's round 2, rock-face.webp, 512 x 395 opaque): tiled inside each cover's outline at half its size (world px) */
+const FACE_URL = U('rock-face.webp');
 
 /** load and bake every piece (once a page; a piece that fails to load stays undrawn) */
 export function warmFernArt(): void {
   if (started || typeof Image === 'undefined' || typeof document === 'undefined') return;
   started = true;
+  const face = new Image();
+  face.onload = () => setCoverFace(face);
+  face.src = FACE_URL;
   for (const [k, url] of Object.entries(URLS) as Array<[Loaded, string]>) {
     const img = new Image();
     img.onload = () => {
