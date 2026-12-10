@@ -111,7 +111,7 @@ test('no blind jump: the toy lays clean on both settings; its pits and crumbling
     const st = buildThreadFixtureStage(threadFixtureLevel(LAMP_TOY), setting);
     assert.deepEqual(st.lamp, [{ x0: LAMP_ROW.lampFrom, x1: LAMP_ROW.width }]);
     const hz = lampHazards({ ...st, width: LAMP_ROW.width });
-    assert.equal(hz.filter((h) => h.kind === 'pit').length, 5);
+    assert.equal(hz.filter((h) => h.kind === 'pit').length, 1);
     assert.equal(hz.filter((h) => h.kind === 'crumble').length, 3);
     assert.ok(hz.every(selfGlows));
     assert.deepEqual(lampFaults({ ...st, width: LAMP_ROW.width }, setting === 'easy'), []);

@@ -16,6 +16,7 @@
  * darkFlags names one where standing still lights no glow within DARK_FLAG_LIT s, or none over his first landing.
  * No stage, seed or x lives here: every fact is the laid stage's.
  */
+import { inLampFull, lampPlace, lampShape } from '../dotLamp.ts';
 import type { Zone } from '../zones.ts';
 import { SKY, type GlowSky } from '../glowSky.ts';
 import { clockLitAt, GLOW_REACH, GLOW_STILL, glowReaches, keepsClear } from '../zones.ts';
@@ -268,7 +269,20 @@ const inBox = (z: Zone, x: number, y: number) => x >= z.x0 && x <= z.x1 && y >= 
 
 /** what the dark's reads take: the pieces and zones, and the LAID stage's own walls (`config.levelWidth`: the engine holds his middle
  *  inside [20, W - 20], stageModes.ts level/walls). The lay's own passes (awakeLights, glowBox) pass no config: no light moves */
-export type DarkStage = { platforms: readonly Platform[]; zones?: readonly Zone[]; config?: object };
+export type DarkStage = { platforms: readonly Platform[]; zones?: readonly Zone[]; config?: object; lamp?: ReadonlyArray<{ x0: number; x1: number }> };
+
+/**
+ * DOT CARRIES THE LIGHT (dotLamp.ts; ENG-36L): in a stage's lamp stretch a rim whose landing is in her FULL light from him standing at
+ * it (both ways the phone is held; Normal's lamp, the smaller) is no dark rim: nothing to stop and wait for, its landing is seen. The
+ * bots' dark stop, the rim watch and every dark check read darkRims, so they all know the lamp
+ */
+export function lampLightsRim(stage: DarkStage, x: number, y: number, dir: -1 | 1, land: { x: number; y: number }): boolean {
+  if (!stage.lamp?.some((s) => x >= s.x0 && x <= s.x1)) return false;
+  const left = dir > 0 ? x - LAMP_HERO.width : x;
+  const spot = lampPlace({ x: left, y, width: LAMP_HERO.width, height: LAMP_HERO.height, facing: dir, vy: 0, climbing: false });
+  return [true, false].every((up) => inLampFull(lampShape(up, false), spot.x, spot.y, dir, land.x, land.y));
+}
+const LAMP_HERO = { width: 44, height: 48 } as const;
 /**
  * Every rim of every dark zone on the stage that lights a gap or rim (any zone with lights), each with its landing and the light over it.
  * On the laid stage (its config given) the judge shares the TOWER'S WALL LINE (R-165.648, KIT-W3a-ag 11-30): an end within offEnd's
@@ -291,6 +305,7 @@ export function darkRims(stage: DarkStage): DarkRim[] {
         if (held(stage.platforms, p, dir, x, W)) continue;
         const land = landingOf(stage.platforms, p, dir, z);
         if (!land) continue;
+        if (lampLightsRim(stage, x, p.y, dir, land)) continue;
         // (the light nearest the landing that reaches it, preferring one lit for this rim: awake, clocked, or woken by a stop on its own
         //  piece facing it (stopWakes); a neighbour's nearer light no stop here wakes is never borrowed (R-165.601))
         let light: Light | null = null;

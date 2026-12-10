@@ -6,8 +6,9 @@
  *   - the veil: her light is one oval hole cut in the existing dark (`veil`, zoneArt.ts drawDarkness), and while she lights the veil is
  *     never more than 1 - LAMP.ambient (the grotto's faint glow: never fully black);
  *   - Dot herself (the DOM guide) rests at the lamp between lines (`dotLight`, as 3-4's hum and 3-5's lanterns place her);
- *   - 'glow', over the veil: the glowworm's own warm glow at her, and what hurts glowing on its own (lampCheck.ts selfGlows): the moss on
- *     every pit's rims, the cracks of every crumbling shelf in the stretch.
+ *   - 'glow', over the veil: what hurts glowing on its own (lampCheck.ts selfGlows): the moss on every pit's rims, the cracks of every
+ *     crumbling shelf in the stretch. (The glowworm and its own glow are drawn ON Dot, with her sprite, when its painting lands: a glow
+ *     drawn here at the lamp parted from her whenever she flew to say a line.)
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -15,7 +16,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
 import type { DotLight } from '../dotLight.ts';
-import { glowPic } from '../glow.ts';
+import { glowCopies, glowScaleNow, pickGlow } from '../glow.ts';
 import { LAMP, lampLight, lampShape, leash, newLamp, stepLamp, type LampState } from '../dotLamp.ts';
 import { pitsIn, selfGlows } from '../lampCheck.ts';
 
@@ -23,14 +24,15 @@ import { pitsIn, selfGlows } from '../lampCheck.ts';
 export const LAMP_GLOW = {
   moss: '#7cf2c4',
   crack: '#ffcf7a',
-  lamp: '#ffe29a',
   /** the moss glow along a rim: this wide (px) and this tall over the lip */
   rimW: 84,
   rimH: 26,
-  /** the glowworm's halo at her (px across) and its hot core */
-  halo: 92,
-  core: 14,
 } as const;
+
+/** the moss beads on a rim (px from the lip, inward; px under its top; size; strength): along the edge and drooping over it */
+const RIM_BEADS: ReadonlyArray<readonly [number, number, number, number]> = [
+  [2, 0, 20, 0.95], [12, -1, 16, 0.8], [24, 0, 13, 0.6], [38, -1, 10, 0.45], [-1, 7, 12, 0.75], [1, 14, 8, 0.55],
+];
 
 interface Rim {
   x: number;
@@ -39,14 +41,25 @@ interface Rim {
   side: 1 | -1;
 }
 
-/** each crumbling shelf's crack lines, made once from its own size: a few short zigzags across its top (world px from its left top) */
+/** each crumbling shelf's cracks, made once from its own size and id: a few jagged lines from its top down its face, drifting one way with
+ *  a short branch (world px from its left top) */
 function cracksOf(p: Platform): Array<Array<[number, number]>> {
-  const n = Math.max(2, Math.min(5, Math.round(p.width / 70)));
+  const n = Math.max(2, Math.min(5, Math.round(p.width / 60)));
+  const depth = Math.min(26, Math.max(14, p.height * 0.75));
   const out: Array<Array<[number, number]>> = [];
+  const r = (k: number) => (((p.id * 97 + k * 131) % 23) / 23) * 2 - 1;
   for (let i = 0; i < n; i++) {
-    const x = ((i + 0.5) * p.width) / n + ((p.id * 37 + i * 53) % 17) - 8;
-    const dir = (p.id + i) % 2 ? 1 : -1;
-    out.push([[x, 0], [x + 5 * dir, 7], [x - 3 * dir, 13], [x + 6 * dir, Math.min(22, Math.max(14, p.height * 0.4))]]);
+    const x0 = ((i + 0.5) * p.width) / n + r(i) * 10;
+    const dir = r(i + 7) > 0 ? 1 : -1;
+    const pts: Array<[number, number]> = [[x0, 0]];
+    let x = x0;
+    for (let k = 1; k <= 4; k++) {
+      x += dir * (3 + Math.abs(r(i * 5 + k)) * 5) + r(i * 3 + k) * 2;
+      pts.push([x, (depth * k) / 4]);
+    }
+    out.push(pts);
+    // (a short branch off its second joint)
+    out.push([pts[2], [pts[2][0] - dir * 7, pts[2][1] + depth * 0.3]]);
   }
   return out;
 }
@@ -111,20 +124,22 @@ class LampPiece implements StagePiece {
     const t = host.t;
     ctx.save();
     // what hurts glows on its own: the moss on each pit's lips
-    const moss = glowPic(LAMP_GLOW.moss);
+    // (each glow from the baked copy nearest its size on screen: never a big one squeezed small, PERFORMANCE-RULES §8.1)
+    const beads = glowCopies(LAMP_GLOW.moss, 'fly');
+    const px = glowScaleNow(ctx);
     for (let i = 0; i < this.rims.length; i++) {
       const r = this.rims[i];
       if (r.x < x0 || r.x > x1) continue;
-      const b = 0.78 + 0.22 * Math.sin(t * 2.1 + i * 1.7);
+      const b = 0.8 + 0.2 * Math.sin(t * 2.1 + i * 1.7);
       const sx = r.x - v.x, sy = r.y - v.y;
-      ctx.globalAlpha = 0.55 * b;
-      ctx.drawImage(moss, sx - r.side * LAMP_GLOW.rimW * 0.35 - LAMP_GLOW.rimW / 2, sy - LAMP_GLOW.rimH / 2, LAMP_GLOW.rimW, LAMP_GLOW.rimH);
-      // (tufts of glowing moss hanging over the lip, brightest at the edge)
-      ctx.fillStyle = LAMP_GLOW.moss;
-      for (let k = 0; k < 5; k++) {
-        const kx = sx - r.side * (4 + k * 11);
-        ctx.globalAlpha = (0.95 - k * 0.15) * b;
-        ctx.fillRect(kx - 2, sy - 3, 4, 3 + ((k * 7 + i) % 3) * 2);
+      // (a soft band of glow on the lip's top, then beads of glowing moss along its edge and drooping over it, biggest at the edge)
+      ctx.globalAlpha = 0.35 * b;
+      ctx.drawImage(pickGlow(beads, LAMP_GLOW.rimW * px), sx - r.side * LAMP_GLOW.rimW * 0.3 - LAMP_GLOW.rimW / 2, sy - LAMP_GLOW.rimH / 2, LAMP_GLOW.rimW, LAMP_GLOW.rimH);
+      for (let k = 0; k < RIM_BEADS.length; k++) {
+        const [dx, dy, d, a] = RIM_BEADS[k];
+        const tw = 0.85 + 0.15 * Math.sin(t * 3.1 + k * 2.3 + i);
+        ctx.globalAlpha = a * b * tw;
+        ctx.drawImage(pickGlow(beads, d * px), sx - r.side * dx - d / 2, sy + dy - d / 2, d, d);
       }
     }
     // and the cracks of every crumbling shelf, a warm line in each
@@ -135,7 +150,7 @@ class LampPiece implements StagePiece {
       if (p.broken || p.x + p.width < x0 || p.x > x1) continue;
       const shake = p.fragileTimer && p.fragileTimer > 0 ? 0.3 + 0.7 * Math.abs(Math.sin(t * 22)) : 0.75 + 0.25 * Math.sin(t * 2.6 + i);
       ctx.strokeStyle = LAMP_GLOW.crack;
-      for (const [w, a] of [[5, 0.22], [1.8, 0.95]] as const) {
+      for (const [w, a] of [[4.5, 0.2], [1.5, 0.9]] as const) {
         ctx.lineWidth = w;
         ctx.globalAlpha = a * shake;
         ctx.beginPath();
@@ -145,16 +160,6 @@ class LampPiece implements StagePiece {
         }
         ctx.stroke();
       }
-    }
-    // the glowworm on her back: its own warm glow (the painted glowworm is drawn with Dot when its art lands)
-    if (this.st) {
-      const sx = this.st.x - v.x, sy = this.st.y - v.y;
-      const b = 0.85 + 0.15 * Math.sin(t * 3.3);
-      const lamp = glowPic(LAMP_GLOW.lamp);
-      ctx.globalAlpha = 0.45 * b;
-      ctx.drawImage(lamp, sx - LAMP_GLOW.halo / 2, sy - LAMP_GLOW.halo / 2, LAMP_GLOW.halo, LAMP_GLOW.halo);
-      ctx.globalAlpha = 0.9 * b;
-      ctx.drawImage(lamp, sx - LAMP_GLOW.core / 2, sy + 4 - LAMP_GLOW.core / 2, LAMP_GLOW.core, LAMP_GLOW.core);
     }
     ctx.restore();
   }

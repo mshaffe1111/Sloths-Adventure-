@@ -7,7 +7,7 @@
  *   B 'the dark ledges'     a few hundred px of steps in the dark, only her light
  *   C 'the vine'            a cliff and its vine: she goes one step up it, lighting the next grip
  *   D 'the pit'             a pit whose rims glow on their own
- *   E 'the crumbling shelves' three crumbling shelves over the dark, their cracks glowing; then the door
+ *   E 'the crumbling shelves' three crumbling shelves over a dip in the dark, their cracks glowing; then the door
  *
  * Read by lampRow.test.ts (the piece, both settings and ways up), tools/engine/lampshoot.mjs (the stills) and drawcheck
  * (DRAWCHECK_SCENARIOS=lamp).
@@ -25,13 +25,16 @@ export const LAMP_ROW = {
   ledges: [700, 1000] as const,
   /** the cliff and its vine */
   cliff: 1300, vine: 1276,
-  /** the pit: from the lip to the far floor */
-  pit: [1900, 2040] as const,
+  /** the pit: from the lip to the far floor (110 px: inside a single jump pressed even 70 px early, flight.ts [dist] 137) */
+  pit: [1900, 2010] as const,
   flag: 2200,
   /** the crumbling shelves (x0, x1), over the dark between the far floor's end and the last floor */
   lip: 2300,
-  crumbles: [[2390, 2490], [2570, 2670], [2750, 2850]] as const,
-  last: 2940,
+  /** (gaps of 60 px between shelves of 140: each a short hop, as a taught crumbling run should be) */
+  crumbles: [[2360, 2500], [2560, 2700], [2760, 2900]] as const,
+  last: 2960,
+  /** the dip under the shelves (a shelf that breaks drops him 90 px onto it, a hop back up at the far end: time, never a life) */
+  dip: 560,
 } as const;
 
 export function lampToyLayout(_setting: Setting): DirectLayout {
@@ -63,6 +66,7 @@ export function lampToyLayout(_setting: Setting): DirectLayout {
         name: 'E the crumbling shelves', x0: T.lip, x1: T.width,
         floors: [
           ...T.crumbles.map(([x0, x1]) => ({ x0, x1, y: T.up, thin: 30, style: 'moss_stone' as const, crumble: true as const })),
+          { x0: T.lip, x1: T.last, y: T.dip, style: 'moss_stone' },
           { x0: T.last, x1: T.width, y: T.up, style: 'moss_stone' },
         ],
       },
