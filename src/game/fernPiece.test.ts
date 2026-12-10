@@ -178,7 +178,7 @@ test('d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row\'
   const RUDE: SearchFern = { ...WRONG, holds: 'rude' };
   assert.equal(stepFern(WRONG, w, 0, false, view(WRONG.x - 20, { ducking: true }), 1, 1 / 30, 'normal'), 'puff');
   assert.equal(stepFern(WRONG, w, 0, false, view(WRONG.x - 20, { ducking: true }), 1.1, 1 / 30, 'normal'), null, 'one puff a crouch');
-  assert.equal(stepFern(RUDE, r, 0, false, view(RUDE.x + 20, { ducking: true }), 1, 1 / 30, 'normal'), 'sneeze');
+  assert.equal(stepFern(RUDE, r, 0, false, view(RUDE.x + 20, { ducking: true }), 1, 1 / 30, 'normal'), 'rudePuff');
   for (const s of SETTINGS) withToy(s, (sim, e) => {
     const hp = sim.p.hp, lives = (sim.e as unknown as { lives: number }).lives;
     for (const [x, words] of [[FERNS.wrong, FERN_TOY_SAYS.wrong], [FERNS.rude, FERN_TOY_SAYS.rude]] as const) {

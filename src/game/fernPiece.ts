@@ -104,7 +104,7 @@ export interface FernView {
 }
 
 /** something a step asks the engine to show or say this frame */
-export type FernBeat = null | 'dew' | 'puff' | 'sneeze' | 'help';
+export type FernBeat = null | 'dew' | 'puff' | 'rudePuff' | 'help';
 
 /** is he at it (close enough to search) */
 export const atFern = (f: Pick<SearchFern, 'x' | 'y'>, p: FernView): boolean => Math.abs(p.x - f.x) < FERN.reach && Math.abs(p.feet - f.y) < FERN.band && p.grounded;
@@ -132,7 +132,7 @@ export function stepFern(f: SearchFern, r: FernRun, light: number, found: boolea
     // d: a crouch at a wrong or rude fern: a puff (never a cost)
     if (start) {
       r.puffAt = t;
-      return f.holds === 'rude' ? 'sneeze' : 'puff';
+      return f.holds === 'rude' ? 'rudePuff' : 'puff';
     }
     // b: the dew's one flash as a light comes over it
     if (edge) {
