@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (7:00 PM): THREE (four at most): DIRECT-35, REL-0109, DIRECT-34 (reopened 7:00 PM for 3-4's petals). ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (7:35 PM): TWO (four at most): DIRECT-35 (leaves + keepsake, hard stop 8:10 PM), REL-0109. DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -269,6 +269,16 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   past it): a perfect player ~118-122 s, ON the line. RULED 7:30 PM: (3) both: REL builds the strict rail floor in the model (no tuning, only
   3-5 moves); DIRECT-35 makes the script hold a perfect player clearly past 2:00 (target: the floor >= 130 s), existing heads and leaves
   first (close the bare gaps), no new length; castBots 1-40 0 rescues; HARD STOP MOVED TO 8:10 PM for this fix alone.
+- DIRECT-34 PETALS ACCEPTED 7:35 PM: t-direct-34 f880f81f8 (code b6e45cbb6, level34.ts +12/-6, data only): petals on the roots, banks and
+  floor where his paws pass (none on a cap, ledge or swing); longest petal-free run 1,900 of 2,080 px both settings (two more hidden gaps
+  closed); petals 3/3, directLevel34 9/9, castBots 3-4 1-12 both 12/12 0 lives, lock only 3-4, drawcheck PASS; every builds-all-stages file
+  761/764 (the 3 are fixed on the candidate or known). Still read: a petal at paw height on the root by a drip. Sent to REL-0109 to merge.
+  ARCHIVED again ($32.22 total; this reopen ~$8.50, 7:00 to 7:35 PM, 35 min of 30 + hard stop 7:50).
+- 3-5 KEEPSAKE: findsPlaced/finds red ('3-5 ... 0 finds'): 3-5 is W3's keepsake stage, level35 lays no `finds`. RULED 7:35 PM: DIRECT-35 lays
+  w3_keepsake in the warm hollow beside a fern (next push). The finds.ts hint ('Sleeping Vines: after a log, just before the bell room.')
+  is now false: asked Matt A/B/C (A "Sleeping Vines: where the glowworms are still awake." recommended); REL applies his words.
+  The child N sideways rerun on 2413f4448: SHRINE 460.1 s, 0 lives, 0 rescues, 0 errors, trace PASS (an approved way.3.hurt2 line after
+  one heart).
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
