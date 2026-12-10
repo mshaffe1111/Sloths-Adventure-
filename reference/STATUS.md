@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -51,7 +51,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Done 12:11 PM in fa27f1bbd (12 px; the chip's column grows to its longest word); the lead LOOKED at its stills: fine at 2 things. FOUND by
   36Z and SEEN by the lead (card-chip-widest-12px-sideways.jpg): with 7 things, sideways, the icons wrap 3 rows and push the card's buttons
   off the bottom (36F's, same at 10.5 px). RULED 12:13 PM: fixed in the merge box: every button row on screen at 844x390 for 1-7 things,
-  icons ~28 px or more; stills for 5 and 7 both ways. Lane DRIFT archived ($3.14). THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  icons ~28 px or more; stills for 5 and 7 both ways. DONE 12:27 PM in b935ca9eb: the things are a bar of their own over the chips row.
+  The lead LOOKED at card-5-things-sideways and card-7-things-upright and READ cardbar-measure.txt: 1-7 things both ways, last button 375/390
+  sideways, 752/844 upright, icons 28 px, text 12 px: ACCEPTED. New frozen time ~1:30-1:45 PM (inside the 2:10 PM hard stop). RULED: freeze on
+  the whole suite on 9ac967d17 + a re-run of every test file the two card commits touch, textSize and clipcheck on the final head (the full
+  set runs again on the release head). REPORTED: lock 102/102, drawcheck 14/14, lampBots/fernBots 3/3 every tier, fern stills 18/18. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
