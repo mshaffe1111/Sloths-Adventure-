@@ -193,6 +193,24 @@ test("played: each of 3-6's says lines is said once, where the file put it, on b
   } finally { setDifficulty('normal'); }
 });
 
+test("played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)", () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const sim = new RealPlay('3-6', 1, cfg());
+      for (const [x, words] of [[X.wrong1, WORDS.wrong], [X.rude1, WORDS.rude]] as const) {
+        for (let k = 0; k < 2; k++) {
+          sim.stand(x - 30, pathY(x));
+          for (let i = 0; i < 30; i++) sim.frame({ down: true });
+          for (let i = 0; i < 10; i++) sim.frame();
+        }
+        assert.equal(sim.said.filter((l) => l.text === words).length, 1, `${s}: "${words}" said once at the fern at ${x}`);
+      }
+      assert.equal(sim.p.relicsFound, 0, `${s}: nothing found in them`);
+    }
+  } finally { setDifficulty('normal'); }
+});
+
 test('played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things', () => {
   try {
     const bad: string[] = [];

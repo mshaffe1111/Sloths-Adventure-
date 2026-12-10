@@ -102,7 +102,7 @@ try {
       }
       // 4 the trail off the path to the nook, and the nook's fern (the brooch)
       if (want('04')) {
-      await stand(X.cliff2 + 40, 1500); await walk(X.trail[0] - 40); await step(1200); await clear(); await step(300); await shot('04a-trail');
+      await stand(X.cliff2 + 40, 1500); await walk(X.trail[0]); await step(1200); await clear(); await step(300); await shot('04a-trail');
       await stand(X.brooch - 120, 2500, Y.nook); await clear(); await step(300); await shot('04b-nook-fern');
       }
       // 5 the dew decoy: her light comes over it, its dew flashes; her line past it

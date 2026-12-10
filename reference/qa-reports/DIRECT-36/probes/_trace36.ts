@@ -15,3 +15,8 @@ for (const l of r.loops.slice(0, 8)) console.log('  loop', JSON.stringify(l));
 console.log('  puzzles', JSON.stringify(r.puzzles));
 console.log('  x/10s', (r.xTrace ?? []).filter((_, i) => i % 20 === 0).map(Math.round).join(' '));
 console.log('  dot', r.dot.lines.map((l) => `${l.t}:${l.text.slice(0, 28)}`).join(' | '));
+// (each life lost: his jumps in the 2 s before it)
+for (const h of r.harms.filter((q) => q.kind === 'life')) {
+  const before = r.tries.filter((t) => t.t0 >= h.t - 2 && t.t0 <= h.t).map((t) => `${t.kind}${t.running ? ' running' : ' standing'} from x ${Math.round(t.x)} y ${Math.round(t.y)} dir ${t.dir} ok ${t.ok}${t.land ? ` land ${t.land.x},${t.land.y}` : ''}`);
+  console.log(`  LIFE t ${h.t.toFixed(1)} x ${Math.round(h.x)} y ${Math.round(h.y)}: ${before.join(' | ') || 'no jump in the 2 s before (walked off)'}`);
+}

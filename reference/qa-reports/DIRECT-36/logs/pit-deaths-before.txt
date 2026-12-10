@@ -1,0 +1,16 @@
+== child normal 19
+  LIFE t 373.7 x 30891 y 1484: single standing from x 30771 y 800 dir 1 ok false
+  LIFE t 381.0 x 30891 y 1499: double standing from x 30778 y 800 dir 1 ok false
+  LIFE t 386.9 x 30891 y 1484: double standing from x 30759 y 800 dir 1 ok false
+== middle normal 9
+  LIFE t 180.1 x 30891 y 1501: single standing from x 30766 y 800 dir 1 ok false
+  LIFE t 183.6 x 30891 y 1499: double standing from x 30759 y 800 dir 1 ok false
+== expert normal 30
+  LIFE t 153.0 x 30891 y 1478: single standing from x 30749 y 800 dir 1 ok false
+  LIFE t 156.1 x 30891 y 1492: single standing from x 30891 y 953 dir 1 ok false
+== kid normal 35
+  LIFE t 132.0 x 30891 y 1501: single running from x 30752 y 800 dir 1 ok false
+== kid normal 37
+  LIFE t 131.2 x 30891 y 1501: single running from x 30752 y 800 dir 1 ok false
+== middle normal 2
+  LIFE t 167.8 x 30891 y 1503: single standing from x 30757 y 800 dir 1 ok false

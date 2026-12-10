@@ -51,7 +51,7 @@ export const X = {
   door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7400,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
-  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9700, 9800, 9900] as const,
+  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9800, 9880, 9960] as const,
   highStep: [10900, 12400] as const, highFern: 11250,
   /** beat 5: down to the pool; the dew decoy: a wrong fern under a sleeping glowworm; her dew line past it */
   drop1: 13000, pool: 13400, heart: 13800, dew: 14200, sayDew: 14400,
