@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:35 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:38 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -58,13 +58,15 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the glowworm, two hollow backdrops, glowing rim moss, a crumbling shelf, glowing mushrooms, seven of Grandma's things). CHECKED by
   the lead on the cave colour: rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
   face painted in; the pale sticker rims cleared (derim36.py). Sandbox 6b1ac089 10:09-10:33 AM, ~$1.10. Sent to 36L and 36F 10:38 AM.
-- LOOKS (the lead read the branches): 36L CP2 10:23 AM 396ecaaa2 (dotLamp 8/8 REPORTED; lampbots.txt READ: every tier 3/3, 0 strands,
-  but every Normal tier lost lives at the pit) -> asked; ANSWER 10:34 AM: the toy's pit was 140 px vs a flown 137, the lamp changes
-  nothing (NOLAMP byte-identical); relaid; a bot skill added (a rim lit by the lamp is not a dark rim). Asked to prove live dark
-  stages unchanged on screen (veil before/after, 3-1 and 3-4) and to gate the dark fallback tip in a lamp stretch. 36F CP2 10:28 AM
-  991a5e2ef (fernPiece 8/8, fernBots 3/3, every tier through the fern door, REPORTED); asked to fly the 160 px step at x2581.
-  SPD CP2 10:28 AM (12 local runs scaled p90 261-323; nothing here moves raw CPU but JIT switches): told to shape the reference like
-  the builder and push its head ONCE without [skip ci] so candidate.yml measures it on GitHub's runners.
+- LOOK 10:38 AM (the lead read the branches; next look 11:04 AM, set):
+  DQ 9130c1c79: fix A-E + the lead's change in dotGuide.ts; it rewrote 4 older tests (dotTeach, dotTeachRank x2, storySeen) to the
+  lead's 1.5 s ruling. READ: tighter, not looser (the level line must come within 100 ms of the 1.5 s minimum; the lesson coming back
+  once is now asserted). Accepted. CP2 counts and the 12 page traces still to come. SPD 969d2ecdd: a fixed reference workload (no
+  builder code) runs around each build; each stage is scaled by it; the bar stays 500/1500; REF 40 ms = 25.1 x 296/184 (derived, not
+  yet measured on GitHub). No CI run on its branch yet. 36L dcdc3f895: toy relaid (pit 110), rims and cracks redrawn, veilsame and
+  trace tools in; CP3 (painted pieces wired, veil-same pictures, dark tip gated) to come. 36F b0117afb1: hollow cover soft-edged,
+  count chip under the +1, glint and dew sized for a phone; CP3 (painted pieces wired, the x2581 step flown) to come.
+  Earlier looks today (CP2s; 36L's pit was 140 px vs a flown 137, the lamp changed nothing): each branch's logs hold the detail.
 
 ## Next, in order
 1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
