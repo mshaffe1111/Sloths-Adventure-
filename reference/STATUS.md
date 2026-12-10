@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -65,6 +65,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   LOOK 10 (3:06 PM), branch 44d5292de READ: castBots after the pit: 360/360, 0 lives anywhere; quick median ~2:50 (kid 173, adult 166 s);
   child Normal 451 s vs Easy 300 s STILL unexplained (asked again). The lead LOOKED at 04a-trail-sideways (the trail reads, the nook vine shows)
   and 09b-grotto-upright (the grotto sits right). (c) may run past 4:00 PM for the ENG-36H merge (the engine line's time); hard stop 6:00 PM.
+  3:09 PM report, branch efbce0aac (code 71b5f365c) READ: 2,550 px of plain walk cut (34,950 wide); 15 of 31 ditches kept (7 at the foot
+  of each step down in the ferns run, 8 on plain walks); root gap 500 -> 900; seeds 1-8 quick median ~154 s (2:34), 0 lives. Child Normal
+  426 vs Easy 290 s: the bot's Normal profile, the same 1.3-1.5x in every beat, 0 falls/loops/stuck; 3-5 the same (467/344): no change.
+  The lead LOOKED at 06e (sideways), 02b (upright), 06a, 02 (sideways): the ditches read as shallow dips, not hazards. ACCEPTED 3:10 PM.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
