@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -93,6 +93,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   SECOND FAULT (found by DIRECT-36, CHECKED by the lead 3:37 PM): tsc on b02077a8c EXIT 1, fernPiece.test.ts(211,37) 'order' not on '{}';
   on 6d9caa47e EXIT 0: its 'tsc clean' was run before its last test commit, with no log. Sent back: fix it; every named check on the exact
   reported head, its log naming the head. DIRECT-36 had merged b02077a8c (9520d035f); merges the follow-up on top.
+  CHECKPOINT (3:47 PM): head c2bc363bc: its first strip (a4ca0d22e) showed the card easing 114->141 px by 0.53 s and back, and Dot's name
+  tag on the box's pictures; the room now leaves room for the tag (hudLayout BUBBLE_TAG_H; chipRoom and dotRoomEase count it; RED on
+  a4ca0d22e REPORTED). The lead RAN on c2bc363bc (clean worktree): tsc EXIT 0; dotRoomEase+chipRoom+fernPiece 15/15. Clipcheck and the
+  6-frame strip on that head: pending (FINAL then). Its message typed '3:53' at a real 3:46: told again, no typed times.
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
