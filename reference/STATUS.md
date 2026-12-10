@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -50,6 +50,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   top, rim reads; else fix in data, or STOP if the piece misbehaves; (2) deadTime on 3-6: no quiet stretch over ~4 s, the 2:20 met by beats not
   walks (25,600 -> 37,500 px); (3) the flag exception removed; (4) the trail reshot with the mushrooms once 36G is final. Also to read at (c):
   child Normal 475 s vs Easy 302 s (the 22 lives alone do not explain 173 s).
+  WORDS FAULT found by DIRECT-36's full suite at 662dd33bb (dotLines.test.ts:13, story lines at most 12 words): proposed line 1 is 13 words.
+  The lead's miss (he proposed it without running the cap). RULED 2:32 PM: two cards, Matt's words unchanged ("I'm holding the light." / "Not
+  because I'm brave. Because then I can see."), 60 px apart like the door pair. Tell Matt with his words answer. Merged ENG-36G (2e61b059f).
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
