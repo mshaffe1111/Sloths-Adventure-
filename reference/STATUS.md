@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -79,6 +79,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   reaches the page (prove first without teleport, lessons on and off); (2) her card and she never jump, whatever moves them; (3) the score
   pill and its pops never over her card. Bar: page RED/GREEN for each on 3-6 both ways, unit tests with planted faults, tsc, touched
   tests, clipcheck, lock 102/102 vs base, one lines trace. DIRECT-36 merges it.
+  CHECKPOINT (a) 5:13 PM, CAUSE of fault 1 (CHECKED by the lead in the code): the fern's line goes as guide(f.say, 3) with no options; its row
+  is kind 'story' from source 'engine'; dotGuideHelp.ts:118 passes a story line only from source 'story' or on Help; Normal's default is
+  Tips (:38): so on NORMAL both crouch lines are dropped every time (Easy shows them). Not lessons, not the teleport. Plan ACCEPTED: one
+  helper sends any piece's stage-data line as engine.ts:3584 does ({who, laid}); test through engineGuideLine + helpAllows, RED on base.
+  ADDED: list every such caller; a lines trace on each live stage whose lines now show on Tips (or the grep showing none).
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
