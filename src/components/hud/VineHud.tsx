@@ -435,9 +435,9 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
         {chip && (
           // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it)
           <span className="vh-count-chip" style={{ top: cg.height + 8 + Math.round(cg.num * 0.6) }}>
-            {chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}
+            <span>{chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}</span>
             {/* (each thing's painted icon, dim until found; its name is its words, for the reader) */}
-            {chip.things.map((q, i) => (q.id ? <img key={i} className={q.found ? 'got' : ''} src={thingUrl(q.id)} alt={q.found ? q.name : `${q.name}, not found yet`} /> : null))}
+            {chip.things.some((q) => q.id) && <i>{chip.things.map((q, i) => (q.id ? <img key={i} className={q.found ? 'got' : ''} src={thingUrl(q.id)} alt={q.found ? q.name : `${q.name}, not found yet`} /> : null))}</i>}
           </span>
         )}
         {view.goalDelta > 0 && ckind !== 'distance' && (

@@ -13,7 +13,7 @@ import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, type ThingId, ringLight, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
-import { drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
+import { drawFoundThing, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -8635,6 +8635,8 @@ export class GameEngine {
     if (this.proto?.bushes) this.drawBushes(ctx);
     // (a hollow's cover, in front of him: it fades as he goes in, fernPiece.ts)
     if (this.currentStage.hollows) for (let i = 0; i < this.currentStage.hollows.length; i++) drawHollowCover(ctx, this.currentStage.hollows[i], this.covers[i]);
+    // (a found thing's icon rising out of its fern, over the rock: fernArt.ts)
+    if (this.currentStage.searchFerns) for (let i = 0; i < this.currentStage.searchFerns.length; i++) drawFoundThing(ctx, this.currentStage.searchFerns[i], this.fernRuns[i], this.gameTime);
     if (this.tangle) drawTangle(ctx, this.player.x, this.player.y, Math.min(1, this.tangle.t / HUSH.tangle.curl));
     if (this.rings.length) this.drawRings(ctx);
     // (and over him, with the bushes: layer 'front')

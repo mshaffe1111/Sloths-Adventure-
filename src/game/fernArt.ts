@@ -156,17 +156,6 @@ export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: 
     ctx.drawImage(glowPic('#ffffff'), f.x - 60, f.y - 100, 120, 120);
     for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 5 + 6 * d, '#ffffff');
   }
-  // the found thing: its painted icon pops up out of the fern and rises over the find's words (engine.ts: "GRANDMA'S <NAME>!")
-  const rise = foundShow(r, t);
-  const pic = f.thing ? things[f.thing] : undefined;
-  if (rise >= 0 && pic) {
-    const pop = Math.min(1, rise / 0.12), k = 0.6 + 0.4 * pop + 0.08 * Math.sin(Math.min(1, rise / 0.25) * Math.PI);
-    ctx.globalAlpha = rise > 0.75 ? (1 - rise) / 0.25 : 1;
-    const ph = THING_H * k, pw = (pic.width / pic.height) * ph;
-    const y = f.y - 96 - rise * 40;
-    ctx.drawImage(glowPic('#ffe7a0'), f.x - ph, y - ph * 1.5, ph * 2, ph * 2);
-    ctx.drawImage(pic, f.x - pw / 2, y - ph, pw, ph);
-  }
   ctx.restore();
   if (r.part > 0) return;
   hint.search = search;
@@ -174,6 +163,22 @@ export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: 
   ctx.save();
   ctx.translate(f.x, f.y - 26);
   drawSearchHint(ctx, hint, t);
+  ctx.restore();
+}
+
+/** the found thing: its painted icon pops up out of its fern and rises over the find's words (engine.ts "GRANDMA'S <NAME>!"); drawn in
+ *  front of everything but the veil, so a hollow's rock never hides it */
+export function drawFoundThing(ctx: CanvasRenderingContext2D, f: SearchFern, r: FernRun, t: number): void {
+  const rise = foundShow(r, t);
+  const pic = f.thing ? things[f.thing] : undefined;
+  if (rise < 0 || !pic) return;
+  ctx.save();
+  const pop = Math.min(1, rise / 0.12), k = 0.6 + 0.4 * pop + 0.08 * Math.sin(Math.min(1, rise / 0.25) * Math.PI);
+  ctx.globalAlpha = rise > 0.75 ? (1 - rise) / 0.25 : 1;
+  const ph = THING_H * k, pw = (pic.width / pic.height) * ph;
+  const y = f.y - 96 - rise * 40;
+  ctx.drawImage(glowPic('#ffe7a0'), f.x - ph, y - ph * 1.5, ph * 2, ph * 2);
+  ctx.drawImage(pic, f.x - pw / 2, y - ph, pw, ph);
   ctx.restore();
 }
 

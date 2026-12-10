@@ -423,6 +423,7 @@
 .clr-chip span { font-family: var(--font-ui); font-size: 12px; letter-spacing: 1px; color: #a7f3d0; text-transform: uppercase; }
 .clr-chip b { font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
 /* (a stage's own things under its count, fernPiece.ts: painted icons, dim until found) */
+.clr-chip span { text-align: center; max-width: 100%; line-height: 1.15; }
 .clr-chip-icons { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; font-style: normal; }
 .clr-chip-icons img { height: 20px; width: auto; }
 .clr-chip-icons img.dim { opacity: .35; filter: grayscale(.8); }
