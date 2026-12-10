@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:05 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:09 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -30,56 +30,28 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6's words ASKED of Matt 10:41 AM as ONE question (7 new lines + the things' names; picture reference/qa-reports/LEAD-1210/3-6-things.png):
   thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
 
-## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq from main 717888b01, brief briefs-1210/eng-dq.txt.
-  Started 10:02 AM. Budget 2 h (to ~12:02 PM), hard stop 4 h. CP1 10:22 AM ACCEPTED (REPORTED: dotOnTime.test.ts 13 tests, 8 red on
-  717888b01; its base page play 3-4 adult N up fresh: BAR FAIL (5), "That was YOU?" MISSING). WHY: a laid line ranks 20.5, under every
-  general tip (40) (dotGuide.ts:286); a read move tip holds to its 12 s cap (:580-589); no tip knows where its thing is; onVictory
-  fires at once (engine.ts:3888). CORRECTION to the lead's 12-09 reading: the fern card "at x848, 983, 2564, 4058" was ONE card up
-  16.4 s (pagebot logs each +N change). FIX A-E: laid lines rank above tips; a level line cuts a general card after 1.5 s; a tip
-  >500 px behind him is dropped; the clear card waits for an unread level line. The lead's change: a cut FIRST-TIME LESSON comes
-  back once after the level line unless the move is done (every mechanic still taught).
-- ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd from 717888b01, brief briefs-1210/eng-spd.txt.
-  Started 10:02 AM. Budget 1 h (to ~11:02 AM), hard stop 2 h. CP1 10:11 AM, ACCEPTED 10:10 AM (REPORTED, from its gh api reads of
-  test (4) in the four runs): THE MACHINE. Every test in the shard ran 1.5-1.7x slower on the two slow runners (machine index 1.54,
-  1.65), tracking the speed test within ~5%; no CPU model is logged. Fix: a reference workload in the same test, INTERLEAVED with the
-  builds and shaped like the builder's work (the lead's two conditions); the bar = 500 ms x (ref / ref on the reference machine).
-- ENG-36L (Dot carries the light), session_01FhBbYNGLJ3dSnnA6uy6KNF, high, t-eng-36l from 717888b01, brief briefs-1210/eng-36l.txt.
-  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 10:13 AM ACCEPTED 10:14 AM (REPORTED, read in the code): the
-  dark is one half-res veil (zoneArt.ts:692 drawDarkness) cut by a light list built at engine.ts:8711-8761; the only lit test today is
-  a boolean (zones.ts:177 litRing). Plan: lightField.ts lightAt (0..1, one hole profile shared with the veil), dotLamp.ts (the shape,
-  the leash), a lamp piece, lampCheck in layDirect, toy 3-89. Told: bake the lamp hole once; the lock must stay 102/102.
-- ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f from 717888b01, brief briefs-1210/eng-36f.txt.
-  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 10:12 AM ACCEPTED 10:14 AM (REPORTED, read in the code): the
-  hidden relic fern exists (engine.ts:3624-3640, laid only by the old builder), no glint/dew/door; the fern hint is for 'find' only
-  and Dot never flies to a hidden fern; the kit gate holds the door; no bot can search a fern. Plan: fernPiece.ts, lay.ts rows
-  searchFerns + hollows, the door as a kit gate + a 'fern' kit piece, Dot perched on the right fern, a FERN bot skill, toy 3-88.
-  Given 36L's light query (lightAt 0..1) at 10:14 AM: glint above a stated threshold.
-- FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
-- 3-6's PAINTED ART LANDED 10:35 AM (dbfeac683, reference/art/hf36/, README): 16 pieces (the fern, the hollow's mouth, a leaf puff,
-  the glowworm, two hollow backdrops, glowing rim moss, a crumbling shelf, glowing mushrooms, seven of Grandma's things). CHECKED by
-  the lead on the cave colour (and again at 10:41 AM: white shut inside the fern, the shelf, the hollow mouth, the button tin's edge,
-  cleared with derim36.py --pockets/--outer, 7ea379be3; both lanes told to take that commit): rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
-  face painted in; the pale sticker rims cleared (derim36.py). Sandbox 6b1ac089 10:09-10:33 AM, ~$1.10. Sent to 36L and 36F 10:38 AM.
-- LOOK 11:00 AM (the lead opened the branches' logs and pictures):
-  DQ 28aa80400: 3-4 lessons-off page traces on 9130c1c79, adult N up / kid E side / middle E side: every line ok (lag 28-309 px), BAR
-  PASS x3 (READ in its trace files; base was BAR FAIL 5). Its 4 rewritten tests READ: tighter, kept. Fresh-save and 3-5 traces to come.
-  SPD CI LINE 11:05 AM (READ in job 149281344013's log): AMD EPYC 9V45 x4, reference 43.0 ms (REF.ms 58: 26% off, not adjusted), raw
-  p90 175, scaled 260. Across CPU types the reference does not track the builder (EPYC 4.1x, the Xeon container 6.3-6.7x): scaled spans
-  260-387 vs raw 175-507. DECIDED 11:05 AM: ship the scaling (narrows 2.9x to ~1.5x, never easier than raw on a fast runner, REF kept at 58),
-  keep the CPU/ref/raw/scaled print as data; said plainly as NOT machine-independent; follow-up job: a reference with the builder's
-  memory profile fitted to the CI pairs.
-  DQ 11:05 AM: 11 of 12 page plays BAR PASS (3-5 adult fresh / loff, kid fresh READ by the lead: 7/7 ok, the border line 124-133 px, was
-  2,100-3,300). The wayside aside yielding to a level line (said on a later play) ACCEPTED.
-  SPD 1198e9e8b: a 15-run reference window (scaled was noisier than raw on a 3-run window); its own sanity guard 1/8-8; the bar 500/1500
-  unchanged. CI run 48582926401 (on 68984eaae) running: its 'speed:' line is the proof. Over its 1 h budget 11:02 AM; hard stop 12:02 PM.
-  36L CP3 d7a971958: veil proof by recorded draw calls (600 veils, sha256 same as base; a planted 0.97->0.96 caught), lock 102/102,
-  flight byte-identical, lampBots 3/3 every tier, dotLamp 9/9, 502/502 related tests (REPORTED counts; pictures READ). REDO sent: the
-  oval lights a big pale stone area under the floor (the brightest thing on screen): half by 60 px below his feet; rim moss only over
-  the last 60-80 px of a lip. Accepted as is: Dot ~30 px over him on a short vine, the sideways oval, the light staying with him.
-  36F CP3 dfdb78ace: glint, dew, rude puff, parting, chip, the hollow's inside ACCEPTED (stills READ). NOT accepted: the door cover, a
-  hard dark rectangle at phone size. The lead painted a ROCK FACE (HF round 2, sandbox 6b1ac959 10:46-10:58 AM, ~$0.55, 88c12a804);
-  sent to 36F to draw tiled with a feathered edge; re-shoot to come.
+## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:09 AM:
+- ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq, brief briefs-1210/eng-dq.txt. 10:02 AM, budget to ~12:02 PM.
+  Fix A-E + the lead's change (a cut first-time lesson comes back once). READ by the lead: 4 rewritten old tests (tighter, kept); page
+  traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (7/7 ok each; 3-5's border line 124-133 px, was 2,100-3,300; "That was YOU?" said).
+  To come: the 12th play, the suite, the lock, 1-1 fresh base vs head, 3-3 sayspage, REPORT.
+- ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd. 10:02 AM, over budget 11:02 AM, hard stop 12:02 PM.
+  CI line READ (job 149281344013): EPYC 9V45 x4, ref 43.0 ms vs REF 58 (26% off, not adjusted), raw p90 175, scaled 260; the reference
+  does not track the builder across CPU types (EPYC 4.1x, Xeon 6.3-6.7x). DECIDED: ship the scaling (spread 2.9x raw -> ~1.5x scaled;
+  never easier than raw on a fast runner), keep the CPU/ref/raw/scaled print as data, say plainly it is NOT machine-independent.
+  Follow-up job: a reference with the builder's memory profile fitted to the CI pairs.
+- ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f. 10:04 AM, budget to ~12:34 PM. ACCEPTED by the lead on its
+  stills: glint, dew, rude puff, parting door, count chip, the hollow inside; the door cover now the lead's painted ROCK FACE (was a hard
+  dark rectangle). Its own words, NOT done: Grandma's things shown as WORDS -> told 11:09 AM to wire the seven painted icons (pop-up, chip,
+  end card), names from data (Matt's answer pending). Plug for the light: fernPiece.ts:52 (36Z joins it).
+- ENG-RAIL (bots), session_01FhBbYLQGycNSAVgwNd7pr8, high, t-eng-rail, brief briefs-1210/eng-rail.txt. Started 11:07 AM. Budget 1 h,
+  hard stop 2 h. railPlan waits out a sleeping head and holds still through its reaction (3-5 middle Easy seed 32, 39/40).
+- DONE: ENG-36L (Dot carries the light) 10:04-11:08 AM (1 h 04 of 2 h 30), $20.29, final 4cb2c271c (code b9408518d). The lead READ: veil
+  calls hashed same as base with no lamp (planted change caught), lock 102/102, flight byte-identical, lampBots 3/3 every tier; stills
+  looked at, two redos done (ground glare under the floor halved by 60 px; rim moss only as a short lip). Archived.
+- NEXT LANE when 36F ends: ENG-36Z, the merge box (brief briefs-1210/eng-36z.txt: SPD, DQ, 36L, 36F merged; 36F's glint plugged into
+  36L's lightAt with one stated threshold; the lamp in the fern toy; every lane's bar re-run merged; stills; FROZEN head). xhigh.
+- 3-6 PAINTED ART: round 1 16 pieces (dbfeac683; white flecks re-cleaned 7ea379be3); round 2 the rock face (88c12a804). HF ~$1.65 today.
 
 ## Next, in order
 1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
