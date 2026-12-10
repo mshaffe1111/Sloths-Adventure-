@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -102,6 +102,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   91/91 headed 39708af4b; clipcheck PASS (83 known) headed 39708af4b; lock 102/102 vs the base's record (headed b38bd4fd0, code-identical);
   3-6 trace adult Normal upright headed 39708af4b: shrine, 0 hits, 0 page errors. Its unit suite still running. Hash SENT to DIRECT-36:
   merge after its own suite ends, then tsc, its tests, 4 traces, the crouch probe walked, find stills and strip both ways (30 min).
+  THE LEAD PLAYED 3-6 (6:47 PM) on 39708af4b (= 3-6's level code + 36K; t-direct-36 has no src change after 6c0887576: CHECKED), his
+  pagebot, fresh saves: adult Normal upright and kid Easy sideways: both to the shrine, 0 hits, 0 rescues, 0 page errors, every laid line
+  ok (lags 37-448 px), BAR PASS x2; LOOKED at both sheets (the lamp's dark, the count box, the tips, the end line at the shrine). The two
+  crouch lines: the bot never crouches at a wrong fern (held by 36K's walked page probe 8/8 and directLevel36 test 12). The lead RAN the
+  registration check: registrycheck PASS (its 18 listed stages; 3-6 is hand-made) and directLevel36.test 13/13 (test 1 = the registry).
+  Files: reference/qa-reports/LEAD-1210/trace-39708af4b-*, *-39708af4b-sheet.jpg, registry-39708af4b.txt, dl36-39708af4b.txt.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.

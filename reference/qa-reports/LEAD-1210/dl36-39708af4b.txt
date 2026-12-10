@@ -1,0 +1,18 @@
+39708af4be8140d74c9252c56381bec3a3d0793e
+ok 1 - the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+ok 2 - Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+ok 3 - Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+ok 4 - Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+ok 5 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 6 - flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+ok 7 - the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+ok 8 - Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+ok 9 - Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+ok 10 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 11 - played: each of 3-6's says lines is said once, where the file put it, on both settings
+ok 12 - played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+ok 13 - played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+# tests 13
+# pass 13
+# fail 0
+EXIT 0
