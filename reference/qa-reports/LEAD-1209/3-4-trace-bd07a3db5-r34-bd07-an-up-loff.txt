@@ -1,0 +1,24 @@
+# r34-bd07-an-up-loff: 3-4 adult Normal upright, lessons=off, on bd07a3db5 (vite dev)
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":159,"end":"shrine","g":151.2,"x":24511,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3 Dot That was YOU? I thought it was them."}
+  SAID 2.5s x656: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.5s x932: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1512: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.1s x1651: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 7.7s x1823: DotStand still. They'll show you the tune.
+  SAID 8.2s x1866: Dot+1Stand still. They'll show you the tune.
+  SAID 24s x3209: DotSo dark. Follow the fireflies.
+  SAID 34.2s x5267: DotLit ones hold. Dim ones don't.
+  SAID 70.8s x9958: DotDrips! Wait for the plop, then go.
+  SAID 79.5s x12362: Dot+1Drips! Wait for the plop, then go.
+  SAID 102.9s x15582: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 136s x20551: PokeyThey were humming it the whole time.
+  SAID 142.6s x22198: PokeyI didn't hurry once.
+  SAID 147.7s x23617: DotThat was YOU? I thought it was them.
+ok          480 -> x656    lag   176 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1823   lag   223 @   7.7s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5267   lag    17 @  34.2s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x9958   lag    18 @  70.8s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20551  lag   161 @ 136.0s  Pokey  They were humming it the whole time.
+ok        21900 -> x22198  lag   298 @ 142.6s  Pokey  I didn't hurry once.
+ok        23400 -> x23617  lag   217 @ 147.7s  Dot    That was YOU? I thought it was them.
+BAR PASS

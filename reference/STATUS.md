@@ -383,6 +383,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
 - REL-0109 REFROZEN 9:07 PM (its line, push 9:07:14): head bd07a3db5 (3-4's ending merged); candidate run 48453927816. The lead
   read it at 9:07 PM: outside reference/, 50c78ed41..bd07a3db5 = level34.ts + directLevel34.test.ts only. The 3-4 reruns run on this
   head. The lead builds Matt's test page at bd07a3db5 in its own worktree (wtrel) to play it to the exit and republish.
+- MATT'S TEST LINK REPUBLISHED 9:16 PM (CHECKED by the lead): built in the lead's own worktree at bd07a3db5 (424 files, 56 free);
+  smoke OK; 3-4 and 3-5 on the BUILT page, upright and sideways: load under 0.9 s, 0 problems, walked 20 s, art on screen
+  (LEAD-1209/testlink-bd07a3db5-*.jpg). tapeplay cannot play direct stages ('no proven plan'), so the play to the exit is on the
+  same head's dev page: 3-4 adult N upright lessons off SHRINE 151.2 s, 0 lives/hits/rescues/errors, trace BAR PASS, Dot's last
+  line on screen at the shrine (LEAD-1209/3-4-trace-bd07a3db5-*). 3-5's code is unchanged since 50c78ed41 (played 3 shapes there).
+  Published 21 files, removed 14: version 1796868983-7c99; dist-published updated.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
