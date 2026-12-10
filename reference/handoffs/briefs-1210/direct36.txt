@@ -1,0 +1,55 @@
+DIRECT-36: 3-6 "ALL FERNS LOOK ALIKE", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. Base: t-eng-36z at
+<FROZEN HEAD, the lead fills in> (ENG-36Z's frozen head: Dot's light, the ferns, Dot's queue on time, joined and proven together;
+`git fetch origin t-eng-36z`, then `git rev-parse <hash>`). Branch t-direct-36 from that hash (check it is free), never force-push.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+THE CLOCK IS THE POINT. YOU HAVE 2 h; hard stop 4 h. Checkpoint (a) at 15 minutes: the plan, then WAIT FOR GO. DIRECT-35 (3-5) was built
+the same way: copy what worked (its report on t-direct-35).
+
+READ FIRST (nothing else unless the build needs it): `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf36/README.md. The design: `git show
+origin/t-board-36:reference/design/v2/3-6.md` section 6 (THE RECOMMENDATION and its beats) and Pitch 3's "f. Rules and numbers". On your
+base: src/game/direct/lay.ts (rows `lamp`, `searchFerns`, `hollows`, the count words; each with its checks), level34.ts / level35.ts (how a
+direct level is written), toys 3-88 and 3-89, and the reports by their "how a level lays it" and EXACT NEXT STEP lines only: ENG-36L,
+ENG-36F, ENG-36Z (on t-eng-36z).
+
+THE LEVEL (the board's mix with the lead's change, Matt 12-04: the right fern GLINTS IN DOT'S LIGHT; about 2:30-2:45 quick on Normal,
+main path only, NEVER under 2:20 quick median; Easy never harder in any number; one straight line with secrets beside it):
+1 the boot-dark doorway: Dot won't go in; he stands still, a glowworm crawls onto her back and stays; from here her light follows him
+  (the lamp row). Calm, nothing hurts.
+2 the confession clearing: the story beat word for word (dotLinesData, already Matt's); six ferns alike on safe moss; in her light ONE
+  glints; crouch: GRANDMA'S THIMBLE. A wrong fern first, on the way: crouch, a leaf puff, Dot's wrong-fern line.
+3 the first fern door (required, taught at a dead end): the glinting fern holds GRANDMA'S SPECTACLES; found, it parts and the hollow's
+  low passage is the way on. The door line here.
+4 vines up into the dark: each ledge comes into her light as he gets there (go first time); a trail of glowing mushrooms off the path up
+  to a lonely fern in a side nook: SECRET 1, GRANDMA'S BROOCH.
+5 breather: the glowworm pool, a flag, a heart; THE DEW DECOY taught safe (a wrong fern's dew flashes as its glowworm wakes; the right
+  one's glint is steady). The dew line here.
+6 all ferns look alike: a long run of ledges lined with ferns; rude ferns (the leaf puff at Dot; costs nothing; the rude line on the
+  first); Pokey's "hold it steady" line; a hanging-root curtain on one ledge to a hidden hollow: SECRET 2, GRANDMA'S LOCKET.
+7 a short root bridge (one reprise, no beat of its own).
+8 climax: the crumbling climb, cracks glowing in her light, taught first with one low crumble shelf over solid ground; pit rims glow on
+  their own; never blind (the lamp check).
+9 the last fern door: the biggest hollow, the glowworm grotto (painted backdrop), GRANDMA'S BUTTON TIN.
+10 out: "Hello?" in small voices (the story's closing picture); Dot's exit line; the end card's count "Grandma's things N of 5".
+Flags every 1,500-1,900 px, one just before the climax. Every first appearance is SAFE and TAUGHT by its line, with time to read.
+UPRIGHT: what he must decide on is in view. The yarn and the hairpin are NOT in 3-6 (kept for later levels). Nothing from another game's
+names, characters, art or layout.
+
+THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel36.test.ts):
+<PENDING MATT'S ANSWER: the lead fills this in. The question sent 10:42 AM: seven new lines + the things' names.>
+Kept as they are: the story beat, the closing "Hello?", the name, its goal, its journal, the approved hints.
+THE JOB (data only): src/game/direct/level36.ts, its line in direct/registry.ts, directLevel36.test.ts (the bots to the door both
+settings, every line on her card, the things' ids and names), and the text rows THE WORDS name (dotLinesData.ts). An engine or piece fault
+STOPS you: tell the lead in one line with the log; never patch it in the level.
+
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 10 beats, x ranges, every fern and what it holds, each door and hollow, the lamp's
+stretch, each flag, where each line is said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; directLevel36.test.ts all green; castBots 3-6 seeds 1-40 both settings, every tier to the exit, the
+quick median >= 2:20, 0 strands, finds per tier as per-run medians; the lock vs the base: ONLY 3-6 moved; drawcheck 3-6 ALONE both ways;
+the lines trace on 3-6 (says.mts + trace.py, lessons off AND a fresh save: every line ok); the lamp check (no blind jump) passes; stills of
+every beat from the real game, 390x844 and 844x390 (the doorway, the clearing's glint, the first door opening, the trail, the dew, the
+rude fern, the root curtain, the crumbling climb, the grotto, the card). Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-36/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 2 h, cost, every counts line,
+the stills, "Learned". Done only when the lead has played it to the exit.
