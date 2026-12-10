@@ -13,7 +13,7 @@ import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, FERN_DOOR, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEVEL_36, LINES_36, LINE_IDS_36, pathY, X, Y } from './direct/level36.ts';
+import { DITCH, LEVEL_36, LINES_36, LINE_IDS_36, pathY, X, Y } from './direct/level36.ts';
 import { THINGS } from './fernPiece.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -138,6 +138,19 @@ test('flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just bef
     const before = xs.filter((x) => x < X.teach[0]).at(-1)!;
     assert.ok(X.teach[0] - before <= 600, `a flag just before the climax: ${before}`);
     assert.ok(xs[0] - X.spawn <= 1900 && X.exit - xs.at(-1)! <= 1900, 'the start and the shrine inside a flag gap');
+  }
+});
+
+test('the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px', () => {
+  for (const s of SETTINGS) {
+    const floors = all(s, 'floors');
+    for (const c of X.ditches) {
+      const d = floors.find((f) => f.x0 <= c && f.x1 >= c && !f.thin)!;
+      const side = (x: number) => floors.find((f) => f.x0 <= x && f.x1 >= x && !f.thin && f.y === d.y - DITCH.deep);
+      assert.ok(d.x1 - d.x0 <= DITCH.w && side(c - DITCH.w / 2 - 1) !== undefined || side(c + DITCH.w / 2 + 1) !== undefined, `${s}: the ditch at ${c}`);
+      for (const k of ['flags', 'searchFerns', 'hearts'] as const) for (const q of all(s, k) as Array<{ x: number }>) assert.ok(Math.abs(q.x - c) > 60, `${s}: ${k} at ${q.x} in the ditch at ${c}`);
+      for (const p of all(s, 'petals')) for (let i = 0; i < p.n; i++) assert.ok(Math.abs(p.x + i * (p.apart ?? 170) - c) > 60, `${s}: a petal in the ditch at ${c}`);
+    }
   }
 });
 

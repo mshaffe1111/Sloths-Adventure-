@@ -17,6 +17,8 @@ import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the floors (y of a top): the ground, a cliff up (300 px, a vine), a cliff up again; the secret nook's shelf, one vine more */
 export const Y = { low: 1400, mid: 1100, high: 800, nook: 500, height: 1600 } as const;
+/** a ditch's width and depth (px): he drops in and hops out (40 px: a single press's step, flight.ts), never a fall */
+export const DITCH = { w: 80, deep: 40 } as const;
 /** a root's height over its floor on each setting (3-4's: a held jump catches it on Normal, a tap on Easy) */
 const ROOT_UP = { normal: 190, easy: 170 } as const;
 /** how far under the ground a crumbling run's dip lies (px): the lamp toy's 90 on Normal; Easy 50, a single hop back up */
@@ -78,8 +80,12 @@ export const X = {
   drop2: 31500, drop3: 32700, door2: 33736, hollow3: { x0: 33800, x1: 35500 },
   /** beat 10: out; her last line, the shrine */
   sayExit: 35900,
+  /** DITCHES (DITCH: 80 px wide, 40 deep, a drop in and a hop out; nothing hurts): the small ups that keep a walk from going quiet (the
+   *  inspector's deadTime, STAGE-RULES.md:160: no quiet stretch over about 4 s), each clear of every fern, flag, petal and heart; in the
+   *  ferns run one at the foot of every step down (the down step's 40 px hop back up) */
+  ditches: [940, 1390, 2740, 3360, 4160, 4900, 7600, 8860, 10640, 11840, 12240, 13630, 14340, 14860, 16240, 17640, 19040, 20440, 21840, 23060, 23340, 23760, 25840, 27100, 27580, 32010, 33020, 34330, 34860, 35960, 36400] as const,
   /** flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax */
-  flags: [1700, 3500, 5050, 6550, 8050, 9600, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23200, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
+  flags: [1700, 3500, 5050, 6550, 8050, 9600, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23150, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
 } as const;
 
 /** the floor under x on the main path (y): what the flags, ferns and petals stand on */
@@ -100,9 +106,9 @@ export function pathY(x: number): number {
 
 /** petal rows (x, how many; 200 px apart), at most 1,600 px apart along the path, none on a fern, a door or an Easy heart */
 const PETALS: ReadonlyArray<readonly [number, number]> = [
-  [600, 2], [2100, 2], [3800, 2], [4600, 2], [4950, 1], [6420, 1], [7100, 2], [8100, 2], [9000, 2], [10500, 1], [11700, 1], [12550, 2],
-  [14000, 1], [14550, 1], [16300, 2], [17700, 1], [18750, 1], [20150, 1], [21220, 1], [22450, 1], [23900, 1], [24200, 1], [25700, 1],
-  [27500, 1], [29460, 1], [31050, 2], [31600, 2], [33300, 1], [34300, 2], [35000, 2], [36700, 1],
+  [600, 2], [2100, 2], [3800, 2], [4600, 2], [6420, 1], [7100, 2], [8100, 2], [9000, 2], [10500, 1], [11700, 1], [12550, 2],
+  [13450, 1], [14550, 1], [16330, 1], [17760, 1], [18750, 1], [20150, 1], [21220, 1], [22450, 1], [23900, 1], [24200, 1], [25700, 1],
+  [27190, 1], [29460, 1], [31050, 2], [31600, 2], [33300, 1], [34600, 1], [35300, 2], [36700, 1],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -203,6 +209,13 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayExit, text: LINES_36.exit, story: 'Dot' }],
     },
   ];
+  // (the ditches: each floor it falls on is cut there, and the ditch's own floor laid DITCH.deep under it, in the same beat)
+  for (const c of X.ditches) {
+    const [a, z] = [c - DITCH.w / 2, c + DITCH.w / 2];
+    const b = beats.find((q) => (q.floors ?? []).some((f) => !f.thin && f.x0 < z && f.x1 > a))!;
+    const f = b.floors!.find((q) => !q.thin && q.x0 < z && q.x1 > a)!;
+    b.floors = b.floors!.flatMap((q) => (q !== f ? [q] : [...(f.x0 < a ? [{ ...f, x1: a }] : []), fl(Math.max(f.x0, a), Math.min(f.x1, z), f.y + DITCH.deep), ...(f.x1 > z ? [{ ...f, x0: z }] : [])]));
+  }
   const beatAt = (x: number) => beats.find((b) => x >= b.x0 && x < b.x1)!;
   for (const x of X.flags) (beatAt(x).flags ??= []).push(at(x));
   for (const [x, n] of PETALS) (beatAt(x).petals ??= []).push({ ...at(x), n, apart: 200 });
