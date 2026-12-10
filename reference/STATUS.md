@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (6:19 PM): TWO (four at most): DIRECT-35, REL-0109. DIRECT-34 done 5:56 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (7:00 PM): THREE (four at most): DIRECT-35, REL-0109, DIRECT-34 (reopened 7:00 PM for 3-4's petals). ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -227,6 +227,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   generator's fork population FIXED (every id built through the old builder, even a direct one), thresholds unchanged, the shipped mix
   printed; (6) w3Puzzles' two awake-vine tests re-pointed at buildProtoStage of HAND_STAGES['3-5'] (the piece stays tested; removal with
   the dead-proto follow-up). DIRECT-35 leaves them red on its branch, owned by REL-0109.
+- REL-0109 7:00 PM, early run 48428370277 test (4) 939/942: stageSheets (fixed, 1bb8f0e12) and a NEW 3-4 DATA red: petals.test:55 (Matt
+  10-30, at most 2 screens without a petal, 2080 px): '3-4: 5460 px from 12740' (phrase 3 into phrase 4). Shards 2, 3, 5 green; 6 = the two
+  fixed; 1 running; every gate finished so far green. REL-0109 trial-merged 1c3746363 (624e7de21, tsc 0), red (4) as a 'rail' preload key.
+  RULED 7:00 PM: DIRECT-34 (session_01FhBbYMyMa9a6HnaTBc1vxR, unarchived) lays 3-4's petals, data only, no stageSheets change, bar: petals.test
+  + every builds-all-stages test, directLevel34, castBots 3-4 1-12, lock only 3-4, drawcheck, a still; report ~7:30, hard stop 7:50 PM.
+  REL-0109 pushes the trial merge with its three fixes WITHOUT [skip ci] (candidate.yml = the early full signal for 3-4 + 3-5). DIRECT-35
+  runs petals.test + every builds-all-stages test before its final head.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
