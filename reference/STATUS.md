@@ -442,6 +442,7 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   own spread (296-507 ms p90 for one code): measure against the runner's speed, never loosen the bar. (3) Bots: railPlan waits
   for drift and holds still through its reaction (3-5 middle E seed 32). (4) Tools: sayspage for stages without a giant; the
   dead hand-built plans of direct ids. (5) The level lines start from main 717888b01.
+- MATT 12:14 AM 12-10: "I'll let you know when to start tomorrow." Nothing starts until he says so; no lane, no scheduled look.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
