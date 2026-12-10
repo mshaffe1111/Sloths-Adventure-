@@ -56,6 +56,8 @@ export const X = {
   leaves5: [13450, 13900] as const,
   /** beat 5: the crossing before the chase, a step from a curtain (watched: a creep keeps it asleep) */
   leaves5a: [12800, 13050] as const, c5: 12680,
+  /** beat 5: a curtain a step before the chase's leaves (a hiding place within a second of where it first sees him, on his side) */
+  c5b: 13300,
   /** beat 6: the heart in hollow B */
   heart: 15300,
   /** beat 7: the only gap on (water), under its head: 90 px, a hop from a standing start (a stand-still jump carries about 120 px) */
@@ -146,7 +148,7 @@ function layout(s: Setting): DirectLayout {
       name: '5 the first chase', x0: 12400, x1: 14600,
       floors: [floor(12400, 14600)],
       rails: [RAILS.r3],
-      ...curtains([X.c5]),
+      ...curtains([X.c5, X.c5b]),
       leaves: [{ x0: X.leaves5a[0], x1: X.leaves5a[1], floor: FLOOR }, { x0: X.leaves5[0], x1: X.leaves5[1], floor: FLOOR }],
       lanterns: [{ x: X.stopsAt, floor: FLOOR }],
       says: [{ x: X.stopsAt, text: LINES_35.stops, story: 'Dot' }],
