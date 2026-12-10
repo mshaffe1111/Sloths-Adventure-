@@ -1,0 +1,13 @@
+PLANT a glint off: not ok 1 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings not ok 2 - the careful player searches the glinting fern and walks through its door, never stuck, both settings not ok 4 - a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints not ok 5 - a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do # pass 7 # fail 4 
+PLANT a help Easy needs 2: not ok 6 - a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern # pass 10 # fail 1 
+PLANT a perch not on the fern: not ok 6 - a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern # pass 10 # fail 1 
+PLANT b dew never: not ok 7 - b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never # pass 10 # fail 1 
+PLANT c door opens never: not ok 1 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings not ok 2 - the careful player searches the glinting fern and walks through its door, never stuck, both settings not ok 8 - c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading # pass 8 # fail 3 
+PLANT c cover never fades: not ok 8 - c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading not ok 9 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in # pass 9 # fail 2 
+PLANT c lay check off: not ok 9 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in # pass 10 # fail 1 
+PLANT d no line: not ok 10 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing # pass 10 # fail 1 
+PLANT d rude puffs as wrong: not ok 10 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing # pass 10 # fail 1 
+PLANT e no chip: not ok 11 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card # pass 10 # fail 1 
+PLANT bot fern skill off: not ok 1 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings # pass 10 # fail 1 
+PLANT-DONE
+EXIT 0
