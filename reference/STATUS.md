@@ -419,6 +419,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   test link rebuilt from main, every live line takes main.
 - MATT 10:16 PM: "once we release everything, we'll call it a night." The lead finishes After the merge (runs, APK, live title, test
   link from main), writes STATUS's next steps, and starts no new lane tonight.
+- AFTER THE MERGE, 10:47 PM (CHECKED by the lead): APK 'Build Sloths Adventure Android APK' 48462640050 success; Releases has v0.10.9-53
+  'Sloths Adventure v0.10.9 (Dec 9, 2026)' with app-debug.apk. Publish run 48462639832: every gate job success; test shards 1 and 3
+  success, 2/4/5/6 still running at 33 min (the candidate's slowest shard took 35 min; runners slower tonight). main's tree equals
+  85f6de557 exactly. Matt's test link rebuilt from main 717888b01: smoke OK, 3-4 and 3-5 on the built page both ways 0 problems;
+  published 13 files, removed 12: version 1796874437-43bf. Matt asked what was taking so long (10:46 PM); told: the test shards.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
