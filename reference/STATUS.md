@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -54,6 +54,16 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   The lead's miss (he proposed it without running the cap). RULED 2:32 PM: two cards, Matt's words unchanged ("I'm holding the light." / "Not
   because I'm brave. Because then I can see."), 60 px apart like the door pair. Tell Matt with his words answer. Merged ENG-36G (2e61b059f).
   LOOK 9 (2:35 PM): the branch still at 0c4828abf (the merge and the suite run local only): asked to push now and after each fix. One lane runs.
+  2:58 PM report, branch b43c97a1f READ: pit = soft moss on Normal (it broke the over-water gap rule, 110 of a 137 jump): 0 lives every tier
+  and setting, ACCEPTED. 31 ditches (80x40) added for dead time (longest 3.8 s; Normal total 91 s); quick median rose to ~2:50. The lead ran the
+  same probe on the LIVE levels: 3-4 longest 15.7 s, 3-5 43.8 s (it does not count crouch searches or glowworm waits): the lead's 2:21 push
+  over-fit a bar World 3 does not meet. RULED 3:01 PM: trim ~2,000 px of plain walking (target ~2:35-2:45); keep only ditches a player feels
+  (the foot of a step down, a walk with nothing else); two ditch stills both ways; a ditch that reads as a hazard goes. Flags, trail, two cards,
+  lock 101/102 (only 3-6): accepted on report, read at (c).
+  FOUND by the lead in its stills (3:01 PM): the HUD goal plaque shows World 3's old keepsakes (a locket and a rattle: stagePlan.ts:201 relicArt via
+  goalInfo.ts:135), not 3-6's things, disagreeing with the 'N of 5' pop-up. Engine fault (rule 3): ENG-36H below.
+- ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
+  Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
