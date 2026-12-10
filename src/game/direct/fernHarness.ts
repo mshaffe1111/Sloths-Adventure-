@@ -3,10 +3,12 @@
  * world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. Laid only with the lay rows a level uses
  * (direct/lay.ts searchFerns, hollows, curtains, dark), a relic hunt of one thing (the path's), with the count's own words:
  *
- *   A 'the fern hall'    three ferns alike, each under a sleeping glowworm, in DOT'S LIGHT (ENG-36L's lamp from `lampFrom` to the
+ *   A 'the fern hall'    a trail of glowing mushrooms in the dark before Dot's light (ENG-36G: they show on their own light), then
+ *                        three ferns alike, each under a sleeping glowworm, in DOT'S LIGHT (ENG-36L's lamp from `lampFrom` to the
  *                        end; the join, ENG-36Z): the wrong one's and the rude one's dew flashes as her light (or a woken glowworm's)
  *                        comes over it; the right one GLINTS while her light is on it and not before: a FERN DOOR on the path
- *   B 'the door hollow'  the low passage behind the door fern into a hollow under the rock (its cover fades as he goes in): the way on
+ *   B 'the door hollow'  the low passage behind the door fern into a hollow under the rock (its cover fades as he goes in): the way on;
+ *                        its back wall the glowworm grotto (ENG-36G, `back: 'grotto'`; hollow C keeps the small hollow's)
  *   C 'the curtain'      a stair up onto a hollow's roof; its mouth, behind a moss curtain, faces back the way he came: an optional
  *                        hollow with a second thing in a fern (the count's "2")
  *
@@ -26,6 +28,9 @@ export const FERNS = {
   /** the optional hollow: a step up onto its roof; its mouth at x1, behind the curtain */
   hollowB: { x0: 2600, x1: 3200, top: 628, roof: 610 },
   curtain: 3262, inner: 2860,
+  /** the glowing mushrooms' trail (ENG-36G): on the hall's floor past the spawn glowworm's light (x 300) and short of Dot's lamp and the
+   *  wrong fern's heart (their lights reach none: lay.ts refuses one that lights a search fern) */
+  mushrooms: [470, 532, 590, 652, 706],
   /** the stair up to its roof: two steps of 55 and 50 px, then 55 onto the roof (each in a single press's worst reach, 84 px: flight.ts
    *  rise, both settings; the roof's 160 px in one step wanted a double jump) */
   stair: [{ x0: 2380, x1: 2490, y: 715 }, { x0: 2490, x1: 2600, y: 665 }],
@@ -46,6 +51,7 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
         lamp: { x0: T.lampFrom },
         dark: [{
           x0: 0, x1: T.width, floor: y,
+          mushrooms: [...T.mushrooms],
           glows: [{ x: 300, y: y - 150, awake: true }, { x: T.wrong, y: y - 130 }, { x: T.rude, y: y - 130 }, { x: T.door, y: y - 130 }, { x: 2200, y: y - 150, awake: true }, { x: T.inner, y: B.top - 10, awake: true }, { x: 3700, y: y - 150, awake: true }],
         }],
         searchFerns: [
@@ -56,7 +62,7 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
       },
       {
         name: 'B the door hollow', x0: A.x0, x1: A.x1,
-        hollows: [{ x0: A.x0, x1: A.x1, floor: y, top: A.top, roof: A.roof, way: 'fern' }],
+        hollows: [{ x0: A.x0, x1: A.x1, floor: y, top: A.top, roof: A.roof, way: 'fern', back: 'grotto' }],
       },
       {
         name: 'C the curtain', x0: A.x1, x1: T.width,

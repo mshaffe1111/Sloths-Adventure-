@@ -3,7 +3,8 @@
  *
  * PAINTED (Hugging Face, the lead's cut pieces, reference/art/hf36; each baked ONCE at load, sized against Pokey, 89 px): the fern (ONE
  * picture for right, wrong and rude ferns: all ferns look alike), the hollow's mouth (the low black hole behind a fern door), the leaf
- * puff (a wrong fern's crouch; a warmer copy, baked once, for the rude fern's sneeze) and the small hollow (a pocket room's back wall).
+ * puff (a wrong fern's crouch; a warmer copy, baked once, for the rude fern's sneeze), the small hollow (a pocket room's back wall), the
+ * glowworm grotto (the back wall of a hollow laid `back: 'grotto'`, ENG-36G) and the glowing mushrooms (a dark's trail, ENG-36G).
  * Until a piece's picture is in, its painter draws nothing: no code-drawn stand-in ships.
  *
  * CODE TOUCHES (small, STAGE-RULES §4): the glint (warm gold, steady, while the fern is lit), the dew's one white flash on a wrong fern,
@@ -13,17 +14,17 @@
  */
 import { drawSearchHint } from './findArt.ts';
 import { glowPic } from './glow.ts';
-import { dewShow, foundShow, puffShow, THINGS, type FernRun, type Hollow, type SearchFern, type ThingId } from './fernPiece.ts';
+import { dewShow, foundShow, MUSHROOM, puffShow, THINGS, type FernRun, type Hollow, type SearchFern, type ThingId } from './fernPiece.ts';
 import type { Collectible } from './types.ts';
 import { thingUrl } from './thingArt.ts';
 
 type Pic = HTMLCanvasElement;
 /** the painted pieces, by name; their drawn height (world px, the lead's README: fern ~0.9 Pokey, mouth ~1.3, puff ~0.7), and the
  *  backdrop's bake height (it is stretched over a room's back wall) */
-export type FernPiece = 'fern' | 'mouth' | 'puff' | 'puffWarm' | 'hollow';
+export type FernPiece = 'fern' | 'mouth' | 'puff' | 'puffWarm' | 'hollow' | 'grotto' | 'mushroom';
 type Loaded = Exclude<FernPiece, 'puffWarm'>;
-export const FERN_ART_H: Record<Loaded, number> = { fern: 80, mouth: 115, puff: 60, hollow: 240 };
-const baked: Record<FernPiece, Pic | null> = { fern: null, mouth: null, puff: null, puffWarm: null, hollow: null };
+export const FERN_ART_H: Record<Loaded, number> = { fern: 80, mouth: 115, puff: 60, hollow: 240, grotto: 240, mushroom: MUSHROOM.h };
+const baked: Record<FernPiece, Pic | null> = { fern: null, mouth: null, puff: null, puffWarm: null, hollow: null, grotto: null, mushroom: null };
 const U = (n: string) => new URL(`../assets/w3-36/${n}`, import.meta.url).href;
 /** the pictures (the catalog's rows w3-36#*: the lead's Hugging Face cut, reference/art/hf36/cut) */
 const URLS: Record<Loaded, string> = {
@@ -31,6 +32,8 @@ const URLS: Record<Loaded, string> = {
   mouth: U('hollow-mouth.webp'),
   puff: U('leaf-puff.webp'),
   hollow: U('hollow-small.webp'),
+  grotto: U('grotto.webp'),
+  mushroom: U('glow-mushrooms.webp'),
 };
 let started = false;
 /** Grandma's things, painted (the lead's hf36 cut, 128 px tall): their url (the counter's chip and the end card show them as pictures),
@@ -197,10 +200,35 @@ export function drawHollowMouth(ctx: CanvasRenderingContext2D, x: number, foot: 
   return blit(ctx, 'mouth', x, foot + 6);
 }
 
-/** a pocket room's back wall (the small hollow, painted), stretched over its box: drawn behind him and the room's things */
+/** a pocket room's back wall, painted (the small hollow; the glowworm grotto for a hollow laid `back: 'grotto'`: the same 1344 x 768
+ *  shape), stretched over its box: drawn behind him and the room's things */
 export function drawHollowBack(ctx: CanvasRenderingContext2D, h: Hollow): void {
-  const p = baked.hollow;
+  const p = baked[h.back === 'grotto' ? 'grotto' : 'hollow'];
   if (p) ctx.drawImage(p, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
+}
+
+/** a glowing mushroom's own warm halo (a code touch, STAGE-RULES §4): across, and its strength; under the veil, its light opens on it */
+const SPORE = { size: 46, a: 0.5, up: 16 } as const;
+/**
+ * the glowing mushrooms (ENG-36G; GeneratedStage.glowMushrooms): each painted ~0.4 Pokey tall, its foot on its floor, a small warm halo
+ * behind it, a slow breath each its own (by its x); only those between `x0` and `x1` (the view, world px). Drawn behind him, under the
+ * veil: its own light in the veil (fernPiece.ts mushroomLight) is what shows it in the dark
+ */
+export function drawGlowMushrooms(ctx: CanvasRenderingContext2D, list: ReadonlyArray<{ x: number; y: number }>, x0: number, x1: number, t: number): void {
+  const p = baked.mushroom;
+  if (!p) return;
+  const halo = glowPic('#7fe8e0');
+  const h = p.height / 2, w = p.width / 2;
+  ctx.save();
+  for (const m of list) {
+    if (m.x + w < x0 || m.x - w > x1) continue;
+    const breath = 0.85 + 0.15 * Math.sin(t * 1.3 + m.x * 0.05);
+    ctx.globalAlpha = SPORE.a * breath;
+    ctx.drawImage(halo, m.x - SPORE.size / 2, m.y - SPORE.up - SPORE.size / 2, SPORE.size, SPORE.size);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(p, m.x - w / 2, m.y - h + 2, w, h);
+  }
+  ctx.restore();
 }
 
 /** the rock face's picture (the lead's rock-face.webp, when it lands), and a cover's own bake: its outline follows the room */

@@ -13,7 +13,7 @@ import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
-import { drawFoundThing, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
+import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -8527,6 +8527,8 @@ export class GameEngine {
     this.lanternRun?.drawBack(ctx, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime);
     // (a pocket room's painted back wall, behind him, its things and the kit's pieces (a fern door's painted mouth): fernArt.ts)
     if (this.currentStage.hollows) for (const h of this.currentStage.hollows) if (this.onScreen((h.x0 + h.x1) / 2, h.floor, (h.x1 - h.x0) / 2 + 200)) drawHollowBack(ctx, h);
+    // (a dark's glowing mushrooms, behind him and under the veil: their own light in the veil shows them, fernArt.ts)
+    if (this.currentStage.glowMushrooms) drawGlowMushrooms(ctx, this.currentStage.glowMushrooms, this.camera.x - 60, this.camera.x + this.camera.viewportWidth + 60, this.gameTime);
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
@@ -10596,7 +10598,7 @@ export class GameEngine {
     this.fernThings = ferns.map((f) => (f.relic === undefined ? undefined : this.collectibles.find((c) => c.id === f.relic)));
     for (const c of this.fernThings) if (c) c.searchFern = true;
     this.covers = (this.currentStage.hollows ?? []).map(() => 1);
-    if (ferns.length || this.currentStage.hollows?.length) warmFernArt();
+    if (ferns.length || this.currentStage.hollows?.length || this.currentStage.glowMushrooms?.length) warmFernArt();
     this.fernHelp.x = this.fernHelp.y = NaN;
     this.fernSaid.clear();
   }

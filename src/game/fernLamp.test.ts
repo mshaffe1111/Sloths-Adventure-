@@ -19,7 +19,7 @@ import { GameEngine } from './engine.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FERNS, FERN_TOY, fernToyLayout } from './direct/fernHarness.ts';
-import { FERN, type SearchFern } from './fernPiece.ts';
+import { FERN, MUSHROOM, type SearchFern } from './fernPiece.ts';
 import { lightAt, type VeilLight } from './lightField.ts';
 import type { Setting } from './direct/lay.ts';
 
@@ -142,5 +142,47 @@ test('planted: a threshold of 2 (no light is ever enough) and the join fails: th
     assert.ok(bad.some((b) => /never reached the door fern|glints only|glint is 0/.test(b)), bad.join(' | ') || '(it passed)');
   } finally {
     (FERN as { litAt: number }).litAt = was;
+  }
+});
+
+/**
+ * ENG-36G: the glowing mushrooms read LIT in the dark on their own light, on the real engine's veil (fillVeil, lightAt), both ways up:
+ * him at the cave mouth before Dot's lamp, the veil's lights without her lamp and his own glow; and the same points with no mushrooms
+ * laid read dark (so it is their light that shows them). `layout` lets the planted run swap the toy's rows.
+ */
+function trailLight(upright: boolean, withTrail: boolean): number[] {
+  const id = FERN_TOY;
+  const L = (s: Setting) => {
+    const l = fernToyLayout(s);
+    if (!withTrail) delete l.beats[0].dark![0].mushrooms;
+    return l;
+  };
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: L('normal'), easy: L('easy') }] };
+  setDifficulty('normal');
+  try {
+    return withFixtureConfig(threadFixtureLevel(id), () => {
+      const sim = new RealPlay(id, 1);
+      const e = sim.e as unknown as Eng;
+      e.canvas.getBoundingClientRect = () => (upright ? { width: 390, height: 844, left: 0, top: 0 } : { width: 844, height: 390, left: 0, top: 0 });
+      e.resizeCanvas();
+      e.updateCamera = (GameEngine.prototype as unknown as { updateCamera: unknown }).updateCamera;
+      // (facing back, as the join's walk: no stop of his wakes the hall's glowworms, so only the trail lights it)
+      sim.stand(220, Y);
+      sim.frame({ left: true });
+      for (let i = 0; i < 60; i++) { sim.frame({}); e.fillVeil(); }
+      const v = e.veil;
+      const own = v.lights.filter((l) => l.edge !== 'lamp');
+      return FERNS.mushrooms.map((x) => lightAt(x - v.cx0, Y - MUSHROOM.h / 2 - v.cy0, own, v.strength, v.t));
+    });
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+}
+
+test('ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark', () => {
+  for (const up of [true, false]) {
+    const lit = trailLight(up, true), dark = trailLight(up, false);
+    lit.forEach((l, i) => assert.ok(l >= FERN.litAt, `${up ? 'upright' : 'sideways'}: the mushroom at x ${FERNS.mushrooms[i]} reads ${l.toFixed(2)} (under ${FERN.litAt})`));
+    dark.forEach((l, i) => assert.ok(l < 0.3, `${up ? 'upright' : 'sideways'}: with no mushroom, x ${FERNS.mushrooms[i]} reads ${l.toFixed(2)} (not dark)`));
   }
 });

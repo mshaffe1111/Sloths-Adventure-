@@ -33,7 +33,7 @@ import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStri
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
-import { THINGS, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
+import { mushroomFernFaults, mushroomLight, THINGS, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -73,6 +73,9 @@ export interface Dark {
   x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }>;
   /** small pools of glow ON the floor (their x): they show what walks the floor and never reach a sloth hanging over it (POOL) */
   pools?: number[];
+  /** GLOWING MUSHROOMS on its floor (their x; fernPiece.ts MUSHROOM, ENG-36G): a trail that leads off the path to a secret. Each is
+   *  painted ~0.4 Pokey tall and adds a small light of its own (it shows in the dark, never lights him, never a search fern's heart) */
+  mushrooms?: number[];
   /** a plain lit place with nothing hanging in it (water catching the glow): where, and its ring */
   shine?: Array<{ x: number; y: number; r: number }>;
 }
@@ -176,7 +179,7 @@ export interface Beat {
    * face, or the dark behind the curtain) hides it from outside and fades as he goes in. Checked: a floor under it, room for him to stand
    * (FERN_DOOR.room), and its way in
    */
-  hollows?: Array<{ x0: number; x1: number; floor: number; top: number; roof: number; way: 'fern' | 'curtain'; shut?: true; /** a curtain's hollow may face back the way he came (its mouth at x1: an optional room he turns back for); a fern door's mouth is x0 */ mouth?: 'left' | 'right' }>;
+  hollows?: Array<{ x0: number; x1: number; floor: number; top: number; roof: number; way: 'fern' | 'curtain'; shut?: true; /** its painted back wall: 'grotto' the glowworm grotto (the last, biggest hollow); unset, the small hollow */ back?: 'grotto'; /** a curtain's hollow may face back the way he came (its mouth at x1: an optional room he turns back for); a fern door's mouth is x0 */ mouth?: 'left' | 'right' }>;
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -218,6 +221,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const backdrops: Backdrop[] = [];
   const lamp: Array<{ x0: number; x1: number }> = [];
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
+  const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
@@ -253,8 +257,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
           ...(d.patches ?? []).map((p) => ({ x: p.x, y: p.root + PATCH_HANG, r: p.r, id: lid++ })),
           ...(d.pools ?? []).map((x) => ({ x, y: d.floor - POOL.up, r: POOL.r })),
           ...(d.shine ?? []).map((l) => ({ x: l.x, y: l.y, r: l.r })),
+          ...(d.mushrooms ?? []).map((x) => mushroomLight(x, d.floor)),
         ],
       } as Zone);
+      for (const x of d.mushrooms ?? []) mushrooms.push({ x, floor: d.floor, beat: b.name });
     }
     for (const a of b.animals ?? []) {
       const body = BODY[a.kind];
@@ -363,6 +369,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
   const lures = lanterns.map(lanternPost);
   const ferned = fernRooms(searchFerns, hollowRows, curtains, platforms, config.id, () => pid++);
+  // (the glowing mushrooms: each on its dark's floor, and none whose light gives a search fern away, fernPiece.ts mushroomFernFaults)
+  for (const m of mushrooms) {
+    const bad = [
+      !platforms.some((p) => p.x <= m.x && p.x + p.width >= m.x && Math.abs(p.y - m.floor) < 1) && `x ${m.x} is on no floor at y ${m.floor}`,
+      ...mushroomFernFaults([m], searchFerns),
+    ].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${config.id}: glowing mushroom in beat '${m.beat}': ${bad.join('; ')}`);
+  }
   const pebbled = pebbleKit(pebbleRows, platforms, config.id);
   const kit = pebbled || ferned.rooms.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms] } : null;
   // (a fern door's gate: its door and the wall over it, laid once, so the game and the check see the same ground; a pile adds none)
@@ -381,6 +395,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(kit ? { kit } : {}),
     ...(searchFerns.length ? { searchFerns: searchFerns.map(({ beat: _b, doorRow: _d, ...f }) => f) } : {}),
     ...(ferned.hollows.length ? { hollows: ferned.hollows } : {}),
+    ...(mushrooms.length ? { glowMushrooms: mushrooms.map((m) => ({ x: m.x, y: m.floor })) } : {}),
     ...(L.count ? { countWords: { ...L.count } } : {}),
     direct: true, proto,
   } as GeneratedStage;
@@ -437,12 +452,13 @@ function fernRooms(
       !(h.roof < h.top) && `its roof (${h.roof}) is not over its ceiling (${h.top})`,
       h.way === 'fern' && !door && `no door fern (a 'thing' fern with door) ${FERN_DOOR.gap} px before its mouth`,
       h.way === 'fern' && h.mouth === 'right' && 'a fern door\'s mouth is its left end (x0)',
+      h.back !== undefined && h.back !== 'grotto' && `no painted back wall '${h.back}' (grotto, or unset: the small hollow)`,
       h.way === 'curtain' && !curtains.some((c) => Math.abs(c.x - (h.mouth === 'right' ? h.x1 : h.x0)) <= HUSH.curtain.w && Math.abs(c.y - h.floor) < 1) && 'no moss curtain at its mouth',
     ].filter(Boolean);
     if (bad.length) throw new Error(`direct level ${id}: hollow in beat '${h.beat}': ${bad.join('; ')}`);
     platforms.push({ id: nextPid(), x: h.x0, y: h.roof, width: h.x1 - h.x0, height: h.top - h.roof, type: 'solid', style: 'moss_stone' } as Platform);
     if (h.shut) platforms.push({ id: nextPid(), x: h.mouth === 'right' ? h.x0 : h.x1 - FERN_DOOR.wall, y: h.top, width: FERN_DOOR.wall, height: h.floor - h.top, type: 'solid', style: 'moss_stone' } as Platform);
-    hollows.push({ x0: h.x0, x1: h.x1, top: h.top, floor: h.floor, cover: h.way === 'fern' ? 'rock' : 'curtain', mouth: h.mouth ?? 'left' });
+    hollows.push({ x0: h.x0, x1: h.x1, top: h.top, floor: h.floor, cover: h.way === 'fern' ? 'rock' : 'curtain', mouth: h.mouth ?? 'left', ...(h.back ? { back: h.back } : {}) });
     if (!door) continue;
     const f = fl!;
     const at = (x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
