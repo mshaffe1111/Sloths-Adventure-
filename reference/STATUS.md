@@ -389,6 +389,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   same head's dev page: 3-4 adult N upright lessons off SHRINE 151.2 s, 0 lives/hits/rescues/errors, trace BAR PASS, Dot's last
   line on screen at the shrine (LEAD-1209/3-4-trace-bd07a3db5-*). 3-5's code is unchanged since 50c78ed41 (played 3 shapes there).
   Published 21 files, removed 14: version 1796868983-7c99; dist-published updated.
+- MATT 9:25 PM (after the test link at bd07a3db5): "Both ate good" (read as: both are good, 3-4 and 3-5 on his link). Not a
+  "push". The 0.10.9 PR waits for REL's full set on bd07a3db5 and his "push"; #84 (0.10.8) is still his to merge first.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
