@@ -30,7 +30,9 @@ const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 
 /** Matt's words for 3-6, verbatim (PROPOSED, his answer pending, asked 10:42 AM 12-10): the one place a test holds them */
 const WORDS = {
-  lamp: "I'm holding the light. Not because I'm brave. Because then I can see.",
+  // (line 1 as two cards, his words unchanged: the lead's ruling A, 2:32 PM)
+  lamp: "I'm holding the light.",
+  lamp2: "Not because I'm brave. Because then I can see.",
   wrong: "Nope. That one's just a fern. Probably.",
   rude: 'See? Rude. I told you.',
   dew: 'That was just dew. Dew is a liar.',
@@ -69,11 +71,12 @@ test("Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where t
   assert.deepEqual(DOT_LINES.filter((r) => r[1] === '3-6' && !r[0].startsWith('say.3-6.')).map((r) => r[0]).sort(), ['hint.3-6.dark', 'hint.3-6.search', 'way.3-6']);
   for (const s of SETTINGS) {
     const said = all(s, 'says');
-    assert.deepEqual(said.map((x) => x.text).sort(), [WORDS.lamp, WORDS.doorPokey, WORDS.doorDot, WORDS.dew, WORDS.steady, WORDS.exit].sort(), `${s}: the lines laid as says`);
+    assert.deepEqual(said.map((x) => x.text).sort(), [WORDS.lamp, WORDS.lamp2, WORDS.doorPokey, WORDS.doorDot, WORDS.dew, WORDS.steady, WORDS.exit].sort(), `${s}: the lines laid as says`);
     const at = (t: string) => said.find((x) => x.text === t)!;
-    assert.deepEqual([WORDS.lamp, WORDS.doorPokey, WORDS.doorDot, WORDS.dew, WORDS.steady, WORDS.exit].map((t) => at(t).story), ['Dot', 'Pokey', 'Dot', 'Dot', 'Pokey', 'Dot']);
+    assert.deepEqual([WORDS.lamp, WORDS.lamp2, WORDS.doorPokey, WORDS.doorDot, WORDS.dew, WORDS.steady, WORDS.exit].map((t) => at(t).story), ['Dot', 'Dot', 'Pokey', 'Dot', 'Dot', 'Pokey', 'Dot']);
     // (ruling 2: she says she holds the light once the glowworm is on her back)
     assert.ok(at(WORDS.lamp).x > X.lampFrom && at(WORDS.lamp).x - X.lampFrom <= 250, 'the doorway line just past where she takes the light');
+    assert.equal(at(WORDS.lamp2).x - at(WORDS.lamp).x, 60, 'its second card 60 px on, as the door pair');
     assert.ok(at(WORDS.doorPokey).x > X.hollow1.x0 && at(WORDS.doorDot).x > at(WORDS.doorPokey).x && at(WORDS.doorDot).x < X.hollow1.x1, 'the door lines inside the first hollow, so after it opens');
     assert.ok(at(WORDS.dew).x > X.dew && at(WORDS.dew).x - X.dew <= 300, 'the dew line just past the dew decoy');
     assert.ok(at(WORDS.steady).x < X.run[0].x, "Pokey's line at the start of the ferns run");
@@ -124,16 +127,16 @@ test('the ten beats in order, end to end with no hole, both settings the same st
   }
 });
 
-test('flags every 1,500-1,900 px, with ONE exception by name: the flag just before the climax (the lead, 1:53 PM)', () => {
+test('flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax', () => {
   for (const s of SETTINGS) {
     const xs = all(s, 'flags').map((f) => f.x).sort((a, b) => a - b);
     assert.deepEqual(xs, [...X.flags]);
     for (let i = 1; i < xs.length; i++) {
       const gap = xs[i] - xs[i - 1];
-      if (xs[i] === X.beforeClimax) { assert.ok(gap >= 1000 && gap <= 1900, `before the climax: ${gap}`); continue; }
       assert.ok(gap >= 1500 && gap <= 1900, `${s}: ${xs[i - 1]} -> ${xs[i]}: ${gap} px`);
     }
-    assert.ok(X.beforeClimax < X.teach[0] && X.teach[0] - X.beforeClimax <= 600, 'the exception is the flag just before the crumble');
+    const before = xs.filter((x) => x < X.teach[0]).at(-1)!;
+    assert.ok(X.teach[0] - before <= 600, `a flag just before the climax: ${before}`);
     assert.ok(xs[0] - X.spawn <= 1900 && X.exit - xs.at(-1)! <= 1900, 'the start and the shrine inside a flag gap');
   }
 });
@@ -148,7 +151,8 @@ test('Easy is never harder in any number: the same ferns, things, hollows, flags
     assert.ok(dip('easy').y === Y.mid + 50 && dip('normal').y === Y.mid + 90, `the dip under the crumbling run ${x0}-${x1}: Easy 50, Normal 90`);
   }
   assert.ok(all('easy', 'floors').some((f) => f.x0 === X.highPit[0] && f.y === Y.high + 50), "Easy: the landing's pit has a floor");
-  assert.ok(!all('normal', 'floors').some((f) => f.x0 === X.highPit[0]), "Normal: the landing's pit is water");
+  assert.ok(!all('normal', 'floors').some((f) => f.x0 === X.highPit[0]), "Normal: the landing's pit has no floor");
+  assert.ok(all('normal', 'softWater').some((w) => w.x0 === X.highPit[0] && w.x1 === X.highPit[1]), "Normal: soft moss under the landing's pit (STAGE-RULES.md:362)");
   const [rn, re] = [all('normal', 'roots')[0], all('easy', 'roots')[0]];
   assert.ok(re.up <= rn.up, 'Easy: the root no higher');
 });

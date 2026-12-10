@@ -205,7 +205,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.3-5", "3-5", "wayside", "story", "I used to be good at quiet. In here, quiet is a thing that listens back.", "I was good at quiet, I was, just never this quiet, ever.", null, null, null],
   ["way.3-6", "3-6", "wayside", "story", "Grandma rang a bell when somebody was coming home. Mostly me.", "Grandma rang a bell when somebody was coming home. Mostly me.", null, null, null],
   // (3-6's own lines, said where direct/level36.ts lays them (LINE_IDS_36): Matt's words, PROPOSED 10:42 AM 12-10, his answer pending; one row each)
-  ["say.3-6.lamp", "3-6", "stage hint", "story", "I'm holding the light. Not because I'm brave. Because then I can see.", "I'm holding the light. Not because I'm brave. Because then I can see.", null, null, null],
+  ["say.3-6.lamp", "3-6", "stage hint", "story", "I'm holding the light.", "I'm holding the light.", null, null, null],
+  ["say.3-6.lamp2", "3-6", "stage hint", "story", "Not because I'm brave. Because then I can see.", "Not because I'm brave. Because then I can see.", null, null, null],
   ["say.3-6.wrong", "3-6", "stage hint", "story", "Nope. That one's just a fern. Probably.", "Nope. That one's just a fern. Probably.", null, null, null],
   ["say.3-6.rude", "3-6", "stage hint", "story", "See? Rude. I told you.", "See? Rude. I told you.", null, null, null],
   ["say.3-6.dew", "3-6", "stage hint", "story", "That was just dew. Dew is a liar.", "That was just dew. Dew is a liar.", null, null, null],

@@ -24,7 +24,7 @@ const DIP = { normal: 90, easy: 50 } as const;
 
 /** the level's lines by their dotLinesData id (Matt's words, PROPOSED 10:42 AM 12-10: a change from him is a text edit in that one row) */
 export const LINE_IDS_36 = {
-  lamp: 'say.3-6.lamp', wrong: 'say.3-6.wrong', rude: 'say.3-6.rude', dew: 'say.3-6.dew',
+  lamp: 'say.3-6.lamp', lamp2: 'say.3-6.lamp2', wrong: 'say.3-6.wrong', rude: 'say.3-6.rude', dew: 'say.3-6.dew',
   doorPokey: 'say.3-6.door.pokey', doorDot: 'say.3-6.door.dot', steady: 'say.3-6.steady', exit: 'say.3-6.exit',
 } as const;
 const line = (id: string): string => {
@@ -42,14 +42,14 @@ export const X = {
   width: 37500, spawn: 160, exit: 37100,
   /** beat 1: the boot-dark doorway: the dark starts; the glowworm that climbs onto Dot; her light from lampFrom to the end; her line once she
    *  has it (the lead's ruling 2, 1:53 PM) */
-  dark: 2000, glowworm: 2250, lampFrom: 2350, sayLamp: 2500,
+  dark: 2000, glowworm: 2250, lampFrom: 2350, sayLamp: 2500, sayLamp2: 2560,
   /** beat 2: the wrong fern on the way (her line at the crouch), then the clearing's five, the thimble the one that glints */
   wrong1: 4300, clearing: [5300, 5550, 5800, 6050, 6300] as const, thimble: 5800,
   /** beat 3: the first fern door (the spectacles) and its hollow, the way on: a dead end until it is found */
   door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7400,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
-  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9750, 9880] as const,
+  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9700, 9800, 9900] as const,
   highStep: [10900, 12400] as const, highFern: 11250,
   /** beat 5: down to the pool; the dew decoy: a wrong fern under a sleeping glowworm; her dew line past it */
   drop1: 13000, pool: 13400, heart: 13800, dew: 14200, sayDew: 14400,
@@ -69,7 +69,7 @@ export const X = {
    *  toy's, flown: 140 wide, 60 apart; four in a run drowned the child and middle tiers, DIRECT-36 2:10 PM), a solid pillar between runs
    *  (a flag on the first), a ledge, and a vine up the cliff to the high landing. Under each run a dip, 90 px down (the toy's: a fall is
    *  time, never a life; over water, three runs drowned every tier but the adult, castBots seeds 1-8, DIRECT-36 2:12 PM); on the high
-   *  landing the toy's pit, 110 px over water, its rims glowing (lampHarness D) */
+   *  landing the toy's pit, 110 px, its rims glowing (lampHarness D), soft moss under it (Easy: a floor) */
   teach: [27300, 27440] as const, pit: [27700, 30220] as const,
   runs: [[27700, 28360], [28700, 29360], [29560, 30220]] as const, pillars: [[28360, 28700], [29360, 29560]] as const,
   shelves: [[27760, 27900], [27960, 28100], [28160, 28300], [28760, 28900], [28960, 29100], [29160, 29300], [29620, 29760], [29820, 29960], [30020, 30160]] as const,
@@ -78,9 +78,8 @@ export const X = {
   drop2: 31500, drop3: 32700, door2: 33736, hollow3: { x0: 33800, x1: 35500 },
   /** beat 10: out; her last line, the shrine */
   sayExit: 35900,
-  /** flags every 1,500-1,900 px; THE ONE EXCEPTION (the lead, 1:53 PM): the flag just before the climax may be nearer the one before it */
+  /** flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax */
   flags: [1700, 3500, 5050, 6550, 8050, 9600, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23200, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
-  beforeClimax: 26800,
 } as const;
 
 /** the floor under x on the main path (y): what the flags, ferns and petals stand on */
@@ -119,14 +118,17 @@ function layout(s: Setting): DirectLayout {
         // (the glade before the doorway is lit; from the doorway the dark, each band its own row by the floors it covers)
         { x0: X.dark, x1: 8000, floor: Y.low, glows: [{ x: X.glowworm, y: Y.low - 60, awake: true }, { x: 4300, y: Y.low - 150 }, { x: 5800, y: Y.low - 170 }, { x: 7200, y: Y.low - 120, awake: true }] },
         { x0: 8000, x1: X.cliff2, floor: Y.mid + 150, glows: [{ x: 9000, y: Y.mid - 150 }] },
-        { x0: X.cliff2, x1: X.drop1, floor: Y.high - 100, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }, { x: X.brooch, y: Y.nook - 80, awake: true }], pools: [...X.trail] },
+        // (the trail: glowing mushrooms on the high floor, leading off the path to the nook's vine (ENG-36G); the nook its own band)
+        { x0: X.cliff2, x1: X.drop1, floor: Y.high, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }], mushrooms: [...X.trail] },
+        { x0: X.nook.x0 - 60, x1: X.nook.x1 + 60, floor: Y.nook, glows: [{ x: X.brooch, y: Y.nook - 80, awake: true }] },
         { x0: X.drop1, x1: 27000, floor: Y.mid, glows: [{ x: 13200, y: Y.mid - 150, awake: true }, { x: 13550, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 17700, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 26450, y: Y.mid - 260, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
         // (a glowworm awake high over each crumbling run: the gap is lit (levelCheck), and the cracks glow on their own)
         { x0: 27000, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }] },
         // (the grotto behind the last door: its glowworms awake)
         { x0: X.drop2, x1: X.width, floor: Y.low - 150, glows: [{ x: 34200, y: Y.low - 230, awake: true }, { x: 34650, y: Y.low - 250, awake: true }, { x: 35100, y: Y.low - 230, awake: true }, { x: 36200, y: Y.low - 150 }] },
       ],
-      says: [{ x: X.sayLamp, text: LINES_36.lamp, story: 'Dot' }],
+      // (Matt's line 1 as two cards, his words unchanged: one card is 12 words at most (dotLines.test); the lead's ruling A, 2:32 PM)
+      says: [{ x: X.sayLamp, text: LINES_36.lamp, story: 'Dot' }, { x: X.sayLamp2, text: LINES_36.lamp2, story: 'Dot' }],
     },
     {
       name: '2 the confession clearing', x0: 2800, x1: 6700,
@@ -185,13 +187,16 @@ function layout(s: Setting): DirectLayout {
         ...X.runs.map(([x0, x1]) => fl(x0, x1, Y.mid + DIP[s])),
         ...(s === 'easy' ? [fl(X.highPit[0], X.highPit[1], Y.high + 50)] : []),
       ],
+      // (Normal: the landing's pit is soft moss over the water, a splash and back on its near lip: a gap in the dark over water keeps soft
+      //  moss below (STAGE-RULES.md:362); 110 px is no third of a jump, and the first-timers fell short at it, DIRECT-36 2:30 PM)
+      ...(s === 'normal' ? { softWater: [{ x0: X.highPit[0], x1: X.highPit[1], back: { x: X.highPit[0] - 90, floor: Y.high } }] } : {}),
       climbs: [{ x: X.cliff3 - 24, top: Y.high, bottom: Y.mid }],
     },
     {
       name: '9 the last fern door', x0: X.drop2, x1: X.hollow3.x1,
       floors: [fl(X.drop2, X.drop3, Y.mid), fl(X.drop3, X.width, Y.low)],
       searchFerns: [{ x: X.door2, floor: Y.low, holds: 'thing', thing: THINGS_36.buttontin, name: THINGS_36.buttontin, door: true }],
-      hollows: [{ x0: X.hollow3.x0, x1: X.hollow3.x1, floor: Y.low, top: Y.low - 300, roof: Y.low - 550, way: 'fern' }],
+      hollows: [{ x0: X.hollow3.x0, x1: X.hollow3.x1, floor: Y.low, top: Y.low - 300, roof: Y.low - 550, way: 'fern', back: 'grotto' }],
     },
     {
       name: '10 out', x0: X.hollow3.x1, x1: X.width,
