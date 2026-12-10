@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -37,6 +37,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Told Matt in a line: 3-6 is on his link with the PROPOSED words; his words answer is still the one open question.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
+- REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
+  brief briefs-1210/rel-1210.txt. Started 6:54 PM, early on purpose: PHASE 1 now = t-direct-36 d5b8b8a41 (code 6c0887576) then
+  t-eng-headdrift 6080db08e; PHASE 2 = DIRECT-36's final hash (adds 36K 39708af4b and reports). Expected lock: only 3-6 moves.
+  Clock: phase 1 in 45 min; freeze 30 min after the phase-2 hash and the lead's word on What's New; report 2 h after the freeze;
+  hard stop 4.5 h. 'push' still needs Matt's words answer on 3-6 too.
 - DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's frozen code head). Read and plan
   from 1:41 PM; checkpoint (a) plan READ 1:50 PM; GO 2:00 PM by the clock (the lead's GO message typed "2:02"; corrected to the lane at once).
   Budget 2 h -> 4:00 PM, hard stop 6:00 PM. RULED at (a): relic_hunt target 5 -> 2 (the two door things; the exit is never locked, the
