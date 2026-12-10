@@ -23,7 +23,8 @@ import { pitsIn, selfGlows } from '../lampCheck.ts';
 /** how a pit's lip and a crumbling shelf glow on their own (world px): the painted rim moss's length at each lip, and each one's glow in
  *  the veil (a soft oval, strength `a`): the moss's over its lip, a shelf's over its cracks */
 export const LAMP_GLOW = {
-  rimLen: 64,
+  /** the rim moss's end hangs this far past the lip (px) */
+  rimOver: 6,
   rimGlow: { r: 46, ry: 26, a: 0.6 },
   shelfOver: 6,
   shelfGlow: { ry: 30, a: 0.5 },
@@ -104,15 +105,15 @@ class LampPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     const v = host.view;
     const x0 = v.x - 200, x1 = v.x + v.w / Math.max(0.01, v.zoom) + 200;
-    // the glowing moss on each pit's lip: the painted strip's end at the lip, hanging over its edge (world px)
+    // the glowing moss on each pit's lip: the whole painted strip (its own rounded ends: a cut through it read as a slab), at its drawn
+    // size, its end at the lip and a little over it, the rest along the ground he stands on
     const rim = lampArt('rim');
     if (rim) {
-      const k = rim.height / LAMP_ART.rim.h;
-      const sw = Math.min(rim.width, LAMP_GLOW.rimLen * k);
+      const w = (rim.width / rim.height) * LAMP_ART.rim.h;
       for (const r of this.rims) {
         if (r.x < x0 || r.x > x1) continue;
-        const dx = r.side > 0 ? r.x - LAMP_GLOW.rimLen + 4 : r.x - 4;
-        ctx.drawImage(rim, r.side > 0 ? rim.width - sw : 0, 0, sw, rim.height, dx, r.y - LAMP_ART.rim.top, LAMP_GLOW.rimLen, LAMP_ART.rim.h);
+        const dx = r.side > 0 ? r.x + LAMP_GLOW.rimOver - w : r.x - LAMP_GLOW.rimOver;
+        ctx.drawImage(rim, dx, r.y - LAMP_ART.rim.top, w, LAMP_ART.rim.h);
       }
     }
     // each crumbling shelf painted whole (its two ends from the picture's two ends), shivering as it is about to go
