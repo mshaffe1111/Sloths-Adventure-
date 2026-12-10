@@ -1,6 +1,6 @@
 # DIRECT-35: 3-5 "Sleeping Vines", the whole level as data (report)
 
-**Start 5:40 PM ET, end 7:52 PM ET (12-09): 132 min against my 1 h 30 (90 min): **42 min OVER**; the lead moved the hard stop to 8:10 PM for the last fixes** (hard stop 2 h 15, moved by the lead).
+**Start 5:40 PM ET, end 7:52 PM ET (12-09): 132 min against my 1 h 30 (90 min), 42 min OVER.** The hard stop was 2 h 15 (7:55 PM); the lead moved it to 8:10 PM for the last fixes.
 **Cost:** get_session for this session gives no cost or usage figure (CHECKED 6:36 PM), so it is **not reported here**.
 **Branch:** t-direct-35, from 710135d8e, with t-eng-35 merged at 24fcbbe7e, 426d681e8 and bc9f07dc6 (the frozen pieces).
 **Code head 627fbf902.** The commits after it are this report and its logs.
