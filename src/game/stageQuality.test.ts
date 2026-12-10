@@ -37,12 +37,16 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
 }
 
 /**
- * THE OLD GENERATOR'S FORK POPULATION, FIXED (the lead's ruling 6:55 PM 12-09, REL-0109): every horizontal stage the old generator
- * lays, the ids that have since become direct levels (direct/registry.ts) included, each built through the old generator as it always
- * was here. The fork mix measures the generator (stageForks.ts planFork), so a level leaving for a direct file must not change it
- * (3-5 leaving took away one ordinary lone fork: 5 of 9 reversed). The direct file is set aside for that one synchronous build only.
+ * THE OLD GENERATOR'S FORK POPULATION, FIXED (the lead's rulings 6:55 and 7:04 PM 12-09, REL-0109): the horizontal stages the old
+ * generator laid as of 0.10.7 (main bdd0b7720: this file's `oldGen` there, 31 ids), each built through the old generator as it was laid
+ * then. The fork mix measures the generator (stageForks.ts planFork), so a level leaving for a direct file must not move it either way
+ * (3-5 leaving took away one ordinary lone fork: 5 of 9 reversed), and an id whose row changed when it went direct (3-4: an ascent
+ * then) adds no stage the old generator never laid. A listed id that is now a direct level (direct/registry.ts) has its file set aside
+ * for that one synchronous build only.
  */
-const forkPop = horizontal.filter((l) => !builtOnGen2(l));
+const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
+  '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
+const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
 function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
   const own = direct[l.id];
@@ -276,6 +280,8 @@ test('both lanes of every fork can be crossed on their own, and the lanes differ
  * reference/qa-reports/ENG-31FIX/logs/stageQuality-forks-PLANTED.txt.
  */
 test('some forks run the other way round: a quick hollow below, the scenic high lane the long way', () => {
+  // (the fixed population is still what it was: every id a horizontal old-generator stage, none moved to gen2)
+  for (const [i, l] of forkPop.entries()) assert.ok(l && !builtOnGen2(l), `${FORK_POP_0107[i]}: no longer a horizontal old-generator stage`);
   let reversed = 0;
   let ordinary = 0;
   for (const l of forkPop.filter((x) => x.miniIndex % 2 === 1)) for (const f of oldStage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
@@ -291,7 +297,7 @@ test('some forks run the other way round: a quick hollow below, the scenic high 
     if (lanes.length >= 2) { many++; if (lanes.some((f, i) => f.reversed !== (i % 2 === 1))) off++; }
   }
   console.log(`FORKS counts: the old population, designed layouts: odd stages ordinary ${ordinary} reversed ${reversed}; every old-generator stage ordinary ${all.ordinary} reversed ${all.reversed}. `
-    + `${forkPop.length} old-generator stages (the fixed population, ${forkPop.filter((l) => DIRECT_LEVELS[l.id]).map((l) => l.id).join(', ')} now direct, built here as the old generator lays them) x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
+    + `${forkPop.length} old-generator stages (the fixed 0.10.7 population; ${forkPop.filter((l) => DIRECT_LEVELS[l.id]).map((l) => l.id).join(', ')} now direct, built here as the old generator laid it) x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
   // (THE CEILING, the lead's ruling 12-05 12:20 PM ET: the title bites both ways. Of every fork the old generator lays on its designed
   //  layouts, at most 60% run the other way round (36 of 71 today); planted, planFork always reversing: red here)
   const total = all.ordinary + all.reversed;
