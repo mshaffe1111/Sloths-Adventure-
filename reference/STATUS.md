@@ -358,6 +358,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   untaught), which holds the card to ~22 s. ACCEPTED for 0.10.9 as a rough spot: a late line that still reads is not a stop; a LOST line
   is (3-4). Follow-up (engine, Dot's queue): a line the level lays at a spot outranks a wayside or tip line. Traces LEAD-1209/3-5-trace-50c78ed41-*.
   The lead typed three stamps tonight (8:38, 8:39, 8:50) and corrected each to REL; every stamp now comes from date in the same step.
+- DIRECT-34 ENDING DONE 9:01 PM (its line): t-direct-34 6149645c6 (code 08107bf10, ff of 50c78ed41). The lead read it at 9:02 PM: level34.ts
+  hurry 21900, them 23400, exit 24550, width 25000, a plain flag at 22600, petals along the floor, a lit thread behind each line;
+  directLevel34.test +4/-1. Logs: trace BAR PASS adult N up (20541/22115/23626, Dot's line on screen at the shrine), kid E side,
+  child N side; castBots 3-4 1-40 9/9 40/40, 0 lives, quick medians 150.9-156.4 s; lock 101/102, only 3-4; drawcheck 3-4 PASS;
+  tests 51/51 (its line). ACCEPTED, but sent back once: it dated the reopen '12-10' in REPORT.md:148 and the level34.ts:112 comment
+  (timecheck would fail again); one commit to 12-09, then REL merges and refreezes.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
