@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -50,19 +50,14 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   top, rim reads; else fix in data, or STOP if the piece misbehaves; (2) deadTime on 3-6: no quiet stretch over ~4 s, the 2:20 met by beats not
   walks (25,600 -> 37,500 px); (3) the flag exception removed; (4) the trail reshot with the mushrooms once 36G is final. Also to read at (c):
   child Normal 475 s vs Easy 302 s (the 22 lives alone do not explain 173 s).
-- ENG-36G (the grotto wall + the mushroom trail), session_01FhBbYJm9n3iEa5uz7wEtYj, high, t-eng-36g from a8f7e6d27, brief eng-36g.txt.
-  Started 1:52 PM; budget 45 min -> 2:37 PM, hard stop 1 h 30 -> 3:22 PM. Drawing and data only; toy 3-88; lock unchanged; veil hash
-  unchanged where no mushrooms are laid. Checkpoint (a) plan READ by the lead: mushroom light (r 44, ~4 px over the floor) never lights
-  Pokey, accepted; ADDED: lay.ts refuses a mushroom whose light reaches a search fern's heart at >= FERN.litAt, with a test.
-  LOOK 8 (2:06 PM): pushed 8deff8b66 (17 files: the two painted files into src/assets/w3-36 and the inventory; fernArt draws both; lay.ts
-  refuses a mushroom off its floor or giving a fern away; engine.ts only a draw call; tests in fernArt/fernPiece/fernLamp). READ by the lead.
-  Reported FINAL 2:15 PM (19 min), code 197153ab1. The lead READ its logs (each names 197153ab1): red on base 0/4; touched 352/352; tsc 0;
-  veil sha 863029bd3c23ba94 (same); lock 102/102; drawcheck PASS; artcheck, generality PASS; 5 plants each failing. The lead LOOKED at its
-  stills: the mushroom trail reads right both ways, ACCEPTED. The grotto NOT accepted: a bright hard-edged rectangle pasted on the cave,
-  squashed (1.75:1 painting in a 600x190 box). hollow-small has the same fault; the lead let it through in ENG-36F (his miss).
-  RULED 2:17 PM: one engine packet for both walls (rule 3, not the level's box): keep the picture's shape (cover, crop, floor on floor, ceiling
-  and floor visible), feathered edges, never brighter than the lit floor beside it (a number for the edge step), stills before/after at the toy's
-  box and 3-6's last hollow's, a RED/GREEN aspect test. Budget 30 min (about 2:46 PM), hard stop 3:22 PM unchanged.
+- ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
+  a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
+  cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
+  mirrored copies across a wide room, floor on floor, >= 88% of its height), darkened 0.46, four sides feathered; edge steps +15/+22 -> +4/+8
+  luma. The lead LOOKED at the after-stills both ways (the 3-6 box, the toy box, the small wall: they sit in the cave) and READ the r2 logs
+  (each names e6c3ca175): shape test RED on 197153ab1, GREEN after, planted stretch caught; touched 371/371; tsc 0; veil sha 863029bd3c23ba94
+  (same); lock 102/102; drawcheck 3-88/3-89 PASS; generality PASS; and RAN fernArt.test.ts on d6a4cddeb himself: 3/3. DIRECT-36 merges it.
+  New toy 3-87 'the wall hall'. Archive once idle.
 - DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $34.99 final. Archived.
   FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
   RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
