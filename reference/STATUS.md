@@ -330,6 +330,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   40/40 + middle E 39/40 (seed 32, accepted, same as 2f842ed92); 3-3 1-12 9/9; huntedBots 11/11 3/3, --pebbles 11/11 3/3 (1 catch, 0 lives).
   Running: sayspage, validate + world1, test page + smoke, pagebot x8. The lead read run 48448210839 at 8:32 PM: in progress, no job failed
   (seedplan, rolledplan, rolled 5 and 8 success). REPORTED, not yet read in logs; the lead reads the logs at the release's end.
+- LANE LOOK 8:34 PM (the lead read final/ at 84d8c619b): castBots 3-4 1-40 9/9 40/40, 0 lives; 3-5 8 lines 40/40 + middle E 39/40 seed 32, 0 lives;
+  build + chunkcheck PASS; store passed. REL's 8:32 line MISSTATED the hunted bots: the logs say toy child-N 7 catches, 1 life lost;
+  pebbles child-N 3, middle-N 1; all 3/3, 0 strands. These are ENG-35Z's shipped numbers at c6b0867b (the known Normal race vs the child
+  tier, ruled not a stop 6:11 PM). Sent back: correct the report, and name castBots 3-5's 'left 240' (6 per run, castPlay.ts:59).
+  The lead typed '8:38 PM' on that message while date said 8:34; corrected to REL. PR #84 open, not merged. Next look 9:05 PM.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
