@@ -4,7 +4,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPredator, tellOf, TELL_MIN } from './predators/core.ts';
+import { checkPredator, speedOf, tellOf, TELL_MIN } from './predators/core.ts';
 import { OLD_THORN, WORLD3 } from './predators/world3.ts';
 import { castDef } from './predators/registry.ts';
 import { resetRail, chaseOf, checkRail, hearOf, inLight, newRail, pulseOf, railFaults, railHurt, railY, searchOf, shadowOf, stepRail, hearRail, HERO_BODY, POKEY_H } from './predators/rail.ts';
@@ -274,5 +274,67 @@ test('after a catch (the tangle), the hunter is reset: asleep on its loop, its t
     assert.equal(s.x, 1400, 'the nearest point of its loop');
     assert.ok(Math.abs(s.y - railY(RAIL, s.x)) < 1e-9);
     assert.ok(s.cool >= OLD_THORN.cool);
+  }
+});
+
+/**
+ * ENG-DRIFT: a head that falls asleep OUTSIDE its loop (it slept where it looked) drifts back to its loop at its rest speed, facing that
+ * way, and joins its loop's drift there. Never a jump (the old rest clamp set it to the loop's end in one frame: 3-5 roll 32, 13014 to
+ * 13200 at f3600). `step` is the hunter's step; the checker returns what is wrong, every frame checked.
+ */
+type Step = typeof stepRail;
+function driftFaults(step: Step, easy: boolean, from: 'left' | 'right'): string[] {
+  const bad: string[] = [];
+  const loop: [number, number] = [560, 1400];
+  // (the real way in: a noise past its loop's end wakes it WARY; it goes there, looks, sees nobody and sleeps where it looked)
+  const s = hunter(from === 'left' ? 600 : 1360, loop);
+  const spot = from === 'left' ? 300 : 1700;
+  if (hearRail(OLD_THORN, s, thrownNoise(spot, FLOOR, 0), easy) !== 'woke') return [`the noise at ${spot} did not wake it`];
+  const away = prey({ x: 3300, still: true, moving: false });
+  let t = 0;
+  for (let i = 0; i < 30 * 30 && s.phase !== 'rest'; i++) step(OLD_THORN, s, { t: (t += DT), dt: DT, easy, hero: away }, [LANTERN]);
+  if (s.phase !== 'rest' || !s.asleep) return ['it never slept again'];
+  if (s.x >= loop[0] && s.x <= loop[1]) return [`it slept inside its loop (${s.x.toFixed(1)}): the case is not made`];
+  const v = OLD_THORN.speed.rest * speedOf(OLD_THORN, easy) * DT;
+  const toLoop = from === 'left' ? 1 : -1;
+  let back = -1;
+  for (let i = 0; i < 30 * 60; i++) {
+    const x0 = s.x;
+    step(OLD_THORN, s, { t: (t += DT), dt: DT, easy, hero: away }, [LANTERN]);
+    const dx = s.x - x0;
+    if (Math.abs(dx) > v + 1e-6) bad.push(`frame ${i}: it moved ${dx.toFixed(1)} px (${x0.toFixed(1)} to ${s.x.toFixed(1)}); one frame of rest drift is ${v.toFixed(2)}`);
+    if (Math.abs(s.y - railY(RAIL, s.x)) > 1e-9) bad.push(`frame ${i}: off its rail`);
+    if (!s.asleep || s.phase !== 'rest') bad.push(`frame ${i}: it woke (${s.phase})`);
+    const inLoop = s.x >= loop[0] && s.x <= loop[1];
+    if (!inLoop && (s.facing !== toLoop || Math.sign(dx) !== toLoop)) bad.push(`frame ${i}: outside its loop at ${s.x.toFixed(1)} it is not drifting toward it`);
+    if (inLoop && back < 0) back = i;
+    if (bad.length > 3) break;
+    if (back >= 0 && i > back + 30) break;
+  }
+  if (back < 0) bad.push('it never got back to its loop');
+  else if (!(s.x > loop[0] && s.x < loop[1])) bad.push(`it did not join its loop's drift (at ${s.x.toFixed(1)} a second after)`);
+  return bad;
+}
+
+test('asleep outside its loop it drifts back at its rest speed, every frame, both settings; a planted copy of the old clamp is caught', () => {
+  for (const easy of [false, true]) for (const from of ['left', 'right'] as const) {
+    assert.deepEqual(driftFaults(stepRail, easy, from), [], `${easy ? 'Easy' : 'Normal'}, from the ${from}`);
+  }
+  // (the plant: the old rest, clamping the head onto its loop's end in one frame)
+  const oldClamp: Step = (def, s, sc, posts) => {
+    const r = s.rail!;
+    const [a, b] = r.loop;
+    if (s.phase === 'rest' && s.asleep && (s.x < a || s.x > b) && sc.t >= s.stunUntil) {
+      let nx = s.x + s.facing * def.speed.rest * speedOf(def, sc.easy) * sc.dt;
+      if (nx <= a) { nx = a; s.facing = 1; } else if (nx >= b) { nx = b; s.facing = -1; }
+      s.x = nx;
+      s.y = railY(r.pts, s.x);
+      s.t += sc.dt;
+      return {};
+    }
+    return stepRail(def, s, sc, posts);
+  };
+  for (const easy of [false, true]) for (const from of ['left', 'right'] as const) {
+    assert.match(driftFaults(oldClamp, easy, from).join(' | '), /one frame of rest drift/, `the plant is caught (${easy ? 'Easy' : 'Normal'}, ${from})`);
   }
 });
