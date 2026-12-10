@@ -416,7 +416,7 @@ export const DOT_HINTS: Record<string, string> = {
   w2_book: 'Look along the banks in Before the Water Rises. Hurry!',
   w2_snail: 'Stuck in the Reeds? So is a certain slow friend.',
   w3_note: 'Glowworm Path. She left it right on your way.',
-  w3_keepsake: 'Sleeping Vines: after a log, just before the bell room.',
+  w3_keepsake: 'Sleeping Vines: where the glowworms are still awake.',
   w3_book: 'Between the thorn-vine swings, past the third flag. Rest there.',
   w3_snail: 'Footprints in a Circle? Some of those prints are very slow.',
   w4_note: 'First Glide. Look down while you float. Pink bells!',
