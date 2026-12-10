@@ -1,6 +1,6 @@
 # ENG-36G — 3-6's last two drawn pieces: the glowworm grotto wall and the glowing mushroom trail
 
-Start 1:56 PM ET, end 2:15 PM ET (from `date`): about 24 minutes against 45. Branch `t-eng-36g` from a8f7e6d27, every commit [skip ci].
+Start 1:56 PM ET, end 2:15 PM ET (from `date`): 19 minutes against 45. Branch `t-eng-36g` from a8f7e6d27, every commit [skip ci].
 Code head 197153ab1 (code and stills; this report and the still rename are on top). Cost: one Opus 5.5 session at high (get_session), no Hugging Face spend.
 
 ## The data shapes as built (both exactly the brief's)
