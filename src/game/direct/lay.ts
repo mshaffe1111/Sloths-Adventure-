@@ -30,6 +30,7 @@ import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
+import { FIND_BY_ID } from '../finds.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -112,7 +113,7 @@ export interface Beat {
   says?: Say[];
   /** water under these stretches that costs nothing: a splash, and back on the ground at `back` */
   softWater?: Array<{ x0: number; x1: number; back: Spot }>;
-  /** a story find laid in plain sight (finds.ts id) */
+  /** a story find (finds.ts id): hidden by a fern unless it is a note or the snail, by its own kind (as every generated stage lays it) */
   finds?: Array<Spot & { id: string }>;
   /** the giants that walk this beat (gait.ts): move while one walks, be still when it stops */
   giants?: Giant[];
@@ -260,7 +261,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
-    for (const f of b.finds ?? []) pick({ type: 'find', findId: f.id, hidden: false, x: f.x, y: f.floor - 26 });
+    // (a keepsake or a book is hidden, crouched for beside a fern; a note or the snail lies in plain sight: the find's own kind, the same
+    //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
+    for (const f of b.finds ?? []) {
+      const kind = FIND_BY_ID[f.id]?.kind;
+      pick({ type: 'find', findId: f.id, hidden: kind !== undefined && kind !== 'note' && kind !== 'snail', x: f.x, y: f.floor - 26 });
+    }
     for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
