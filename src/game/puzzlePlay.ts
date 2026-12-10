@@ -7,6 +7,7 @@
  */
 import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
+import { drawHollowMouth, drawSoftRock } from './fernArt.ts';
 import {
   anchorAt, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
   aimUp, seesawDy, seesawTilt, setDownX, sluiceFlow, stepBeetle, stepFlow, throwStart, THROW, tradeTakes, useReach, isLit, type BeetleState, type Body,
@@ -2139,20 +2140,9 @@ export class KitPlay {
    */
   private drawFernPassage(ctx: CanvasRenderingContext2D, g: GateRun) {
     const w = g.wall, d = g.door;
-    ctx.save();
-    ctx.fillStyle = '#1d1c16';
-    ctx.fillRect(w.x - 4, w.y, w.width + 8, d.y - w.y + 6);
-    // (the mouth: darker toward its middle, a rounded top)
-    const r = d.width / 2;
-    ctx.beginPath();
-    ctx.moveTo(d.x, d.y + d.height);
-    ctx.lineTo(d.x, d.y + r);
-    ctx.arc(d.x + r, d.y + r, r, Math.PI, 0);
-    ctx.lineTo(d.x + d.width, d.y + d.height);
-    ctx.closePath();
-    ctx.fillStyle = g.open ? '#0d0b08' : '#15110c';
-    ctx.fill();
-    ctx.restore();
+    // (the rock's shadow over the passage, soft at its edges, then the painted mouth: a mossy rock with the low black hole: fernArt.ts)
+    drawSoftRock(ctx, w.x, w.y, w.width, d.y - w.y + 6);
+    drawHollowMouth(ctx, g.x, d.y + d.height);
   }
 
   private drawGate(ctx: CanvasRenderingContext2D, g: GateRun, room: RoomRun) {

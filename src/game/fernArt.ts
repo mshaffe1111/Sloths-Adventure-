@@ -1,54 +1,125 @@
 /**
- * fernArt — how THE FERNS look (fernPiece.ts, ENG-36F). Every search fern is World 3's painted grotto fern, the same picture (w3Art.ts
- * drawW3Fern): right and wrong look alike. The small code touches are the glint (warm gold, steady, while the fern is lit), the dew's
- * one white flash on a wrong fern, the puff's shake, the door's PARTING (until the painted parted frame lands, reference/art/hf36: the
- * fern drawn in two halves pushed apart), and a hollow's cover (until the painted interiors land: a plain rock face, or the dark behind
- * a curtain). The search ring and HOLD DOWN are the Hush Fern's (findArt.ts), on every search fern alike.
+ * fernArt — how THE FERNS look (fernPiece.ts, ENG-36F).
+ *
+ * PAINTED (Hugging Face, the lead's cut pieces, reference/art/hf36; each baked ONCE at load, sized against Pokey, 89 px): the fern (ONE
+ * picture for right, wrong and rude ferns: all ferns look alike), the hollow's mouth (the low black hole behind a fern door), the leaf
+ * puff (a wrong fern's crouch; a warmer copy, baked once, for the rude fern's sneeze) and the small hollow (a pocket room's back wall).
+ * Until a piece's picture is in, its painter draws nothing: no code-drawn stand-in ships.
+ *
+ * CODE TOUCHES (small, STAGE-RULES §4): the glint (warm gold, steady, while the fern is lit), the dew's one white flash on a wrong fern,
+ * the shake of a puff or a search, the door's PARTING (the fern's two halves swung apart from its middle), and a hollow's cover (a soft
+ * shadow over the room, made once and stretched: it fades as he goes in). The search ring and HOLD DOWN are the Hush Fern's (findArt.ts),
+ * on every search fern alike.
  */
-import { drawW3Fern } from './w3Art.ts';
 import { drawSearchHint } from './findArt.ts';
 import { glowPic } from './glow.ts';
 import { dewShow, puffShow, type FernRun, type Hollow, type SearchFern } from './fernPiece.ts';
 import type { Collectible } from './types.ts';
 
-/** the painted fern's width (px; as the old builder's thing fern, w3Art.ts drawThingFern) */
-export const FERN_ART_W = 150;
+type Pic = HTMLCanvasElement;
+/** the painted pieces, by name; their drawn height (world px, the lead's README: fern ~0.9 Pokey, mouth ~1.3, puff ~0.7), and the
+ *  backdrop's bake height (it is stretched over a room's back wall) */
+export type FernPiece = 'fern' | 'mouth' | 'puff' | 'puffWarm' | 'hollow';
+type Loaded = Exclude<FernPiece, 'puffWarm'>;
+export const FERN_ART_H: Record<Loaded, number> = { fern: 80, mouth: 115, puff: 60, hollow: 240 };
+const baked: Record<FernPiece, Pic | null> = { fern: null, mouth: null, puff: null, puffWarm: null, hollow: null };
+const U = (n: string) => new URL(`../assets/w3-36/${n}`, import.meta.url).href;
+/** the pictures (the catalog's rows w3-36#*: the lead's Hugging Face cut, reference/art/hf36/cut) */
+const URLS: Record<Loaded, string> = {
+  fern: U('fern.webp'),
+  mouth: U('hollow-mouth.webp'),
+  puff: U('leaf-puff.webp'),
+  hollow: U('hollow-small.webp'),
+};
+let started = false;
+
+/** load and bake every piece (once a page; a piece that fails to load stays undrawn) */
+export function warmFernArt(): void {
+  if (started || typeof Image === 'undefined' || typeof document === 'undefined') return;
+  started = true;
+  for (const [k, url] of Object.entries(URLS) as Array<[Loaded, string]>) {
+    const img = new Image();
+    img.onload = () => {
+      // (baked once to its drawn size, x2 for a sharp phone: never scaled from the big cut every frame)
+      const h = FERN_ART_H[k] * 2;
+      const w = Math.max(1, Math.round((img.naturalWidth / Math.max(1, img.naturalHeight)) * h));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const g = c.getContext('2d');
+      if (!g) return;
+      g.drawImage(img, 0, 0, w, h);
+      baked[k] = c;
+      if (k === 'puff') {
+        // (the rude fern's sneeze: the same puff, warmer, baked once)
+        const wc = document.createElement('canvas');
+        wc.width = w;
+        wc.height = h;
+        const wg = wc.getContext('2d');
+        if (!wg) return;
+        wg.drawImage(c, 0, 0);
+        wg.globalCompositeOperation = 'source-atop';
+        wg.fillStyle = 'rgba(232, 170, 96, 0.45)';
+        wg.fillRect(0, 0, w, h);
+        baked.puffWarm = wc;
+      }
+    };
+    img.src = url;
+  }
+}
+export const fernArtReady = (k: FernPiece): boolean => !!baked[k];
+
+/** a piece drawn at its world size (x `scale`), centred on x, its foot at `foot` */
+function blit(ctx: CanvasRenderingContext2D, k: FernPiece, x: number, foot: number, scale = 1): boolean {
+  const p = baked[k];
+  if (!p) return false;
+  const h = (p.height / 2) * scale, w = (p.width / 2) * scale;
+  ctx.drawImage(p, x - w / 2, foot - h, w, h);
+  return true;
+}
+
 /** where the glint sits on the fern (px from its foot): high in its fronds */
-const GLINT = { dx: 10, up: 66, size: 96, star: 12 } as const;
+const GLINT = { dx: 6, up: 54, size: 84, star: 11 } as const;
 /** the dew's sparkles (px from its foot) */
-const DEW: ReadonlyArray<readonly [number, number]> = [[-34, 40], [6, 70], [38, 34], [-8, 52]];
+const DEW: ReadonlyArray<readonly [number, number]> = [[-26, 30], [4, 58], [26, 26], [-6, 44]];
 
 /** a reused search-hint view (drawSearchHint reads only `search` and `near`): nothing allocated a frame */
 const hint = { search: 0, near: false } as unknown as Collectible;
 
-function fern(ctx: CanvasRenderingContext2D, x: number, foot: number, rustle: number, t: number): void {
-  if (drawW3Fern(ctx, { x: x - FERN_ART_W / 2, w: FERN_ART_W, y: foot - 6 }, false, rustle, t)) return;
-  // (before the World 3 sheet has loaded: a plain green mound, the same for every fern)
-  ctx.fillStyle = '#2f5a2c';
-  ctx.beginPath();
-  ctx.ellipse(x, foot - 34, FERN_ART_W / 2 - 10, 38, 0, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-/** one search fern: its picture (parted once a found door), its glint or dew, and the search hint. `search`/`near`: the relic's own */
+/** one search fern: its picture (parted once a found door), its puff, its glint or dew, and the search hint (`search`/`near`: the relic's) */
 export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: FernRun, search: number, near: boolean, t: number): void {
-  const shake = Math.max(puffShow(r, t), search > 0 ? 0.6 : 0);
+  const p = baked.fern;
+  if (!p) return;
+  const h = p.height / 2, w = p.width / 2;
+  const puff = puffShow(r, t);
+  const shake = Math.max(puff, search > 0 ? 0.6 : 0);
   ctx.save();
   if (r.part > 0) {
-    // the door's fern parts: its two halves pushed apart and leaning out, the dark passage between them
-    const push = r.part * 34, lean = r.part * 0.16;
+    // the door's fern parts: its two halves swung apart from its middle, about its foot, the passage between them
+    const swing = r.part * 0.42;
     for (const side of [-1, 1] as const) {
       ctx.save();
+      ctx.translate(f.x + side * r.part * 10, f.y);
+      ctx.rotate(side * swing);
       ctx.beginPath();
-      ctx.rect(side < 0 ? f.x - FERN_ART_W : f.x, f.y - 200, FERN_ART_W, 210);
+      ctx.rect(side < 0 ? -w / 2 : 0, -h, w / 2, h);
       ctx.clip();
-      ctx.translate(f.x + side * push, f.y);
-      ctx.transform(1, 0, side * lean, 1, 0, 0);
-      ctx.translate(-f.x, -f.y);
-      fern(ctx, f.x, f.y, 0, t);
+      ctx.drawImage(p, -w / 2, -h, w, h);
       ctx.restore();
     }
-  } else fern(ctx, f.x, f.y, shake, t);
+  } else {
+    // (a shake: the fronds shiver about the foot)
+    ctx.translate(f.x, f.y);
+    if (shake > 0) ctx.transform(1, 0, Math.sin(t * 24) * 0.1 * shake, 1 + Math.sin(t * 31) * 0.03 * shake, 0, 0);
+    ctx.drawImage(p, -w / 2, -h, w, h);
+  }
+  ctx.restore();
+  ctx.save();
+  if (puff > 0) {
+    // the puff: a wrong fern's leaves, a rude fern's warmer sneeze; up and out as it fades
+    ctx.globalAlpha = puff;
+    blit(ctx, f.holds === 'rude' ? 'puffWarm' : 'puff', f.x + (f.holds === 'rude' ? 14 : 0), f.y - 20 - (1 - puff) * 26, 0.8 + (1 - puff) * 0.5);
+  }
   if (r.glint > 0.01) {
     // the glint: warm gold, steady while the light is on it
     ctx.globalAlpha = r.glint;
@@ -60,10 +131,9 @@ export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: 
   if (d > 0) {
     // the dew: one white flash, brief
     ctx.globalAlpha = d;
-    ctx.drawImage(glowPic('#ffffff'), f.x - 70, f.y - 122, 140, 140);
+    ctx.drawImage(glowPic('#ffffff'), f.x - 60, f.y - 100, 120, 120);
     for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 5 + 6 * d, '#ffffff');
   }
-  ctx.globalAlpha = 1;
   ctx.restore();
   if (r.part > 0) return;
   hint.search = search;
@@ -84,6 +154,17 @@ function star(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, co
   ctx.fill();
 }
 
+/** a fern door's passage: the painted mouth (the low black hole) at the door, its foot on the floor (puzzlePlay.ts drawFernPassage) */
+export function drawHollowMouth(ctx: CanvasRenderingContext2D, x: number, foot: number): boolean {
+  return blit(ctx, 'mouth', x, foot + 6);
+}
+
+/** a pocket room's back wall (the small hollow, painted), stretched over its box: drawn behind him and the room's things */
+export function drawHollowBack(ctx: CanvasRenderingContext2D, h: Hollow): void {
+  const p = baked.hollow;
+  if (p) ctx.drawImage(p, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
+}
+
 /** a hollow's cover, made once a look (a small soft-edged block, stretched over the hollow: its edges fade, nothing made a frame) */
 const covers: Partial<Record<Hollow['cover'], HTMLCanvasElement>> = {};
 function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
@@ -93,7 +174,7 @@ function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
   c.width = c.height = 64;
   const g = c.getContext('2d');
   if (!g) return null;
-  const col = look === 'rock' ? '29, 28, 22' : '17, 24, 17';
+  const col = look === 'rock' ? '22, 22, 17' : '14, 20, 14';
   // (solid in the middle, fading out over the outer 10 px of each side, and solid down to the floor: the bottom edge is the ground)
   for (let x = 0; x < 64; x++) {
     const ex = Math.min(1, Math.min(x, 63 - x) / 10);
@@ -106,17 +187,20 @@ function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
   return (covers[look] = c);
 }
 
-/** a hollow's cover, `shown` 0..1: the rock face (or the dark behind a curtain) over the room, in front of him; soft at its edges */
+/** a block of the hollows' rock shadow, soft at its edges (over a fern door's passage: puzzlePlay.ts drawFernPassage) */
+export function drawSoftRock(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
+  const pic = coverPic('rock');
+  if (pic) ctx.drawImage(pic, x - 24, y - 24, w + 48, h + 24);
+}
+
+/** a hollow's cover, `shown` 0..1: the shadow over the room, in front of him; soft at its edges */
 export function drawHollowCover(ctx: CanvasRenderingContext2D, h: Hollow, shown: number): void {
   if (shown <= 0.01) return;
   const pic = coverPic(h.cover);
+  if (!pic) return;
   ctx.save();
   ctx.globalAlpha = shown;
   // (a little past its box each side and over its ceiling, so the faded rim lies on the rock round it, not inside the room)
-  if (pic) ctx.drawImage(pic, h.x0 - 40, h.top - 40, h.x1 - h.x0 + 80, h.floor - h.top + 42);
-  else {
-    ctx.fillStyle = h.cover === 'rock' ? '#1d1c16' : '#111811';
-    ctx.fillRect(h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 2);
-  }
+  ctx.drawImage(pic, h.x0 - 40, h.top - 40, h.x1 - h.x0 + 80, h.floor - h.top + 42);
   ctx.restore();
 }

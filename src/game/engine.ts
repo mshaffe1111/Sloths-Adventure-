@@ -13,7 +13,7 @@ import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, ringLight, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
-import { drawHollowCover, drawSearchFern } from './fernArt.ts';
+import { drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -8397,6 +8397,8 @@ export class GameEngine {
       drawRopes(ctx, this.ropes, this.gameTime, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     }
 
+    // (a pocket room's painted back wall, behind him and its things: fernArt.ts)
+    if (this.currentStage.hollows) for (const h of this.currentStage.hollows) if (this.onScreen((h.x0 + h.x1) / 2, h.floor, (h.x1 - h.x0) / 2 + 200)) drawHollowBack(ctx, h);
     if (this.currentStage.searchFerns) this.drawFerns(ctx);
     // Render Collectibles
     this.collectibles.forEach((item) => {
@@ -10477,6 +10479,7 @@ export class GameEngine {
     this.fernThings = ferns.map((f) => (f.relic === undefined ? undefined : this.collectibles.find((c) => c.id === f.relic)));
     for (const c of this.fernThings) if (c) c.searchFern = true;
     this.covers = (this.currentStage.hollows ?? []).map(() => 1);
+    if (ferns.length || this.currentStage.hollows?.length) warmFernArt();
     this.fernHelp.x = this.fernHelp.y = NaN;
     this.fernSaid.clear();
     const setting = this.easy ? 'easy' : 'normal';
@@ -10511,14 +10514,9 @@ export class GameEngine {
         continue;
       }
       // a crouch at a wrong fern: a leaf puff; at a rude one, a sneeze (a puff of dust): never a cost. Its line once a stage
-      if (beat === 'puff') {
-        this.spawnDebrisBurst(f.x, f.y - 44, '#4f8a3a');
-        sound.playLeafPickup();
-      } else {
-        this.emit({ x: f.x + 18, y: f.y - 60, vx: 70, vy: -20, color: '', size: 48, life: 0.55, maxLife: 0.55, type: 'puff' });
-        this.emit({ x: f.x - 10, y: f.y - 50, vx: -40, vy: -10, color: '', size: 30, life: 0.45, maxLife: 0.45, type: 'puff' });
-        sound.playWhoosh();
-      }
+      // (the painted puff is the fern's own, fernArt.ts: here only its sound)
+      if (beat === 'puff') sound.playLeafPickup();
+      else sound.playWhoosh();
       if (f.say && !this.fernSaid.has(i)) {
         this.fernSaid.add(i);
         this.guide(f.say, 3);
