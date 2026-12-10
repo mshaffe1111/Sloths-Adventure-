@@ -424,6 +424,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   success, 2/4/5/6 still running at 33 min (the candidate's slowest shard took 35 min; runners slower tonight). main's tree equals
   85f6de557 exactly. Matt's test link rebuilt from main 717888b01: smoke OK, 3-4 and 3-5 on the built page both ways 0 problems;
   published 13 files, removed 12: version 1796874437-43bf. Matt asked what was taking so long (10:46 PM); told: the test shards.
+- DEPLOY RED, 10:51 PM (CHECKED by the lead in the job log): publish run 48462639832 FAILED on test (4) only: stageQuality.test.ts:509
+  'generating a stage is quick' p90 507 ms vs the 500 ms bar (max 817); test (6) was cancelled with it, publish skipped. The live site
+  stays on the old build (safe). The same code measured p90 296 ms (candidate 48453927816) and 456 ms (48448210839): a timing test
+  on a slow runner. release.md: 're-run a timing test alone before calling it red': the lead re-ran the failed jobs (attempt 2)
+  and runs the test alone here. Follow-up named: the speed test's bar sits inside the runners' own spread (296-507 ms for one
+  code); make it measure against the runner's own speed, never loosen the bar.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
