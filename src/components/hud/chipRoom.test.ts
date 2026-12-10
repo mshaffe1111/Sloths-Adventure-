@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { centreGeo, centrePlace, chipRect, chipW, counterW, dotRoom, hudMode, type Insets, type LaneRect } from './hudLayout.ts';
-import type { Rect } from '../../game/dotGuidePerch.ts';
+import { BUBBLE_TAG_H, type Rect } from '../../game/dotGuidePerch.ts';
 
 const SIZES: Array<{ w: number; h: number; ins: Insets }> = [
   // (clipcheck: tools/perf/clipcheck.mjs)
@@ -24,7 +24,8 @@ const SIZES: Array<{ w: number; h: number; ins: Insets }> = [
 // (the counts a fern-things stage shows: 1 to 7 things, a goal of 1 to 5 slots; the longest words today)
 const WORDS = ["Grandma's thing", "Grandma's things"];
 
-const meets = (a: LaneRect, r: Rect) => a.x < r.x1 && a.x + a.w > r.x0 && a.y < r.y1 && a.y + a.h > r.y0;
+// (her card goes inside the room, its name tag BUBBLE_TAG_H over its top: the tag is part of the card)
+const meets = (a: LaneRect, r: Rect) => a.x < r.x1 && a.x + a.w > r.x0 && a.y < r.y1 && a.y + a.h > r.y0 - BUBBLE_TAG_H;
 
 /** every count box at every size, against Dot's room as the HUD gives it with the box (shown) or without it (`planted`) */
 function overlaps(planted: boolean): string[] {

@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { easeRoomTop, roomPush, ROOM_EASE_MS } from './dotRoomEase.ts';
 import { centreGeo, centrePlace, chipRect, chipW, counterW, dotRoom, hudMode, type Insets } from '../components/hud/hudLayout.ts';
+import { BUBBLE_TAG_H } from './dotGuidePerch.ts';
 
 const SIZES: Array<{ w: number; h: number; ins: Insets }> = [
   { w: 390, h: 844, ins: { top: 47, bottom: 34, left: 0, right: 0 } },
@@ -55,7 +56,8 @@ function faults(f: Frame[], w: number, h: number): string[] {
     // never a snap: no frame moves her or her card more than her rest ease would (plus a pixel for the settle)
     for (const key of ['card', 'dot'] as const) if (Math.abs(b[key] - a[key]) > jump * k + 0.6) bad.push(`${w}x${h} t ${b.t.toFixed(0)}: ${key} jumped ${(b[key] - a[key]).toFixed(1)} px`);
     // within 0.5 s of the box appearing, both are clear of it; by 1 s, on or under the room's top
-    if (b.t >= 500 && b.boxBottom >= 0 && (b.card < b.boxBottom || b.dot < b.boxBottom)) bad.push(`${w}x${h} t ${b.t.toFixed(0)}: under the box (card ${b.card.toFixed(1)}, Dot ${b.dot.toFixed(1)}, box to ${b.boxBottom})`);
+    // (her card's top is under its name tag: the tag is part of the card)
+    if (b.t >= 500 && b.boxBottom >= 0 && (b.card - BUBBLE_TAG_H < b.boxBottom || b.dot < b.boxBottom)) bad.push(`${w}x${h} t ${b.t.toFixed(0)}: under the box (card ${b.card.toFixed(1)}, Dot ${b.dot.toFixed(1)}, box to ${b.boxBottom})`);
     if (b.t >= 1000 && b.t < SHOW_MS && (b.card < b.roomY0 - 0.01 || b.dot < b.roomY0 - 0.01)) bad.push(`${w}x${h} t ${b.t.toFixed(0)}: above her room`);
   }
   // and back where they were placed, 1 s after the box leaves
