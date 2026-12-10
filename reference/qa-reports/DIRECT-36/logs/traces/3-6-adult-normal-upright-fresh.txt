@@ -1,30 +1,31 @@
-{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":179,"end":"shrine","g":171.3,"x":37067,"exitX":37100,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[109,109],"endText":"WORLD 3 · STAGE 3-6 Grandma's Things ×3"}
-  SAID 5.1s x160: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
-  SAID 6.1s x343: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
-  SAID 7.1s x629: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
-  SAID 12.3s x1789: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
-  SAID 15.4s x2646: DotI'm holding the light.Tap here when you've read it. I'll wait!
-  SAID 15.9s x2761: Dot+2I'm holding the light.Tap here when you've read it. I'll wait!
-  SAID 18.7s x3376: DotNot because I'm brave. Because then I can see.
-  SAID 19.2s x3381: Dot+1Not because I'm brave. Because then I can see.
-  SAID 21.3s x3944: DotNot because I'm brave. Because then I can see.
-  SAID 36.3s x7205: Pokey+1It's a door.
-  SAID 39.4s x7935: Pokey+2It's a door.
-  SAID 41s x8368: DotA fern AND a door? Ferns are worse than I thought.
-  SAID 41.5s x8506: Dot+2A fern AND a door? Ferns are worse than I thought.
-  SAID 45.7s x9223: Dot+3A fern AND a door? Ferns are worse than I thought.
-  SAID 47.3s x9476: Dot+4A fern AND a door? Ferns are worse than I thought.
-  SAID 48.3s x9612: DotFlick up to hop up or over.Skip tips
-  SAID 48.8s x9750: Dot+3Flick up to hop up or over.Skip tips
-  SAID 51.5s x10487: DotSlide your thumb up to climb.
-  SAID 52s x10635: Dot+2Slide your thumb up to climb.
-  SAID 69.6s x14518: DotThat was just dew. Dew is a liar.
-  SAID 75s x15804: Dot+1That was just dew. Dew is a liar.
-  SAID 76s x16090: PokeyHold it steady. I'll do the crouching.
-  SAID 116.9s x26129: DotFlick up by the post to grab on.
-  SAID 119.5s x26415: DotSlide your thumb to creep along.
-  SAID 125s x27121: Dot+1Slide your thumb to creep along.
-  SAID 142.8s x30512: DotSlide your thumb down to climb down.
-  SAID 166.3s x35981: DotSome! Of... however many. I didn't count. I was busy being fast.
-  SAID 170.8s x36947: Dot+1Some! Of... however many. I didn't count. I was busy being fast.
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":164,"end":"shrine","g":156.2,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[77,77],"endText":"×3 Grandma's things 3 of 5 Dot +1 Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 5s x224: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 5.6s x371: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
+  SAID 6.6s x647: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.6s x1771: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12.2s x2213: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 13.8s x2502: DotNot because I'm brave. Because then I can see.
+  SAID 14.3s x2649: Dot+1Not because I'm brave. Because then I can see.
+  SAID 23s x4674: DotNot because I'm brave. Because then I can see.
+  SAID 29.2s x6022: Pokey+1It's a door.
+  SAID 32.8s x7007: Pokey+2It's a door.
+  SAID 33.8s x7284: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 34.3s x7431: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 37.9s x8073: Dot+3A fern AND a door? Ferns are worse than I thought.
+  SAID 39.9s x8376: Dot+4A fern AND a door? Ferns are worse than I thought.
+  SAID 41.4s x8724: DotFlick up to hop up or over.Skip tips
+  SAID 42.5s x9028: Dot+3Flick up to hop up or over.Skip tips
+  SAID 44.6s x9590: DotSlide your thumb up to climb.
+  SAID 45.1s x9728: Dot+2Slide your thumb up to climb.
+  SAID 46.6s x10095: Dot+1Slide your thumb up to climb.
+  SAID 58.3s x12943: DotThat was just dew. Dew is a liar.
+  SAID 64.4s x14376: Dot+1That was just dew. Dew is a liar.
+  SAID 65.5s x14661: PokeyHold it steady. I'll do the crouching.
+  SAID 101.2s x23760: DotFlick up by the post to grab on.
+  SAID 104.4s x24210: DotSlide your thumb to creep along.
+  SAID 114.5s x25366: Dot+1Slide your thumb to creep along.
+  SAID 119.2s x26458: DotShaky branches drop. Don't stop on them!
+  SAID 131.9s x28684: DotSlide your thumb down to climb down.
+  SAID 153.1s x33831: DotSome! Of... however many. I didn't count. I was busy being fast.
+  SAID 155.1s x34311: Dot+1Some! Of... however many. I didn't count. I was busy being fast.
 EXIT 0
