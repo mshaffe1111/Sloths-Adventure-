@@ -56,7 +56,7 @@ On 739b3ffd9 the same run does not reach the fault (the bots now wait). The base
 | middle E | 359.8 → 360 | 0 / 0 | 0 / 0 | 113.7/131.4 → same | 13.4/13.4 → same | 2 |
 | expert N | 292.7 → 314.2 | 0 / 0 | 0 / 0 | 56.2/75.4 → 55.8/77.2 | 9.6/18.1 → same | 21 (worst 318.5 → 317.3) |
 
-The runs that moved are on Normal, where heads wake, look and fall asleep outside their loops most. That is where the old jump happened.
+**Did any line's median move more than 10 s? One line did: expert N, +21.5 s (292.7 → 314.2). The next largest is child N, −9.5 s (515.7 → 506.2). Every other line moved 1.1 s or less.** The runs that moved are on Normal, where heads wake, look and fall asleep outside their loops most. That is where the old jump happened.
 Expert N's median jump is a split, not a slowdown. Its runs fall in two groups: 10 under 280 s and 30 over, the same count on both. The
 40-run median sits in the slow group (292.6/292.7 → 303.8/314.2), and the worst run fell (318.5 → 317.3). The shortest run is 246.9 s,
 so the 2-minute floor is never close.
