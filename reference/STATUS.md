@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -47,13 +47,17 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
   RED in the suite: textSize.test (no text under 12 px): 36F's ab12f1a41 set the end card chip's two-line label to 10.5 px (36F's own head fails
   it, base passes; CHECKED by 36Z on both). RULED (B) 12:05 PM: fixed in the merge box at 12 px or more, the chip made to fit, never the test;
-  stills of the chip both ways to the lead. New time ACCEPTED: frozen head + REPORT by 1:30 PM (the whole suite is the long pole; no cut). THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  stills of the chip both ways to the lead. New time ACCEPTED: frozen head + REPORT by 1:30 PM (the whole suite is the long pole; no cut).
+  Done 12:11 PM in fa27f1bbd (12 px; the chip's column grows to its longest word); the lead LOOKED at its stills: fine at 2 things. FOUND by
+  36Z and SEEN by the lead (card-chip-widest-12px-sideways.jpg): with 7 things, sideways, the icons wrap 3 rows and push the card's buttons
+  off the bottom (36F's, same at 10.5 px). RULED 12:13 PM: fixed in the merge box: every button row on screen at 844x390 for 1-7 things,
+  icons ~28 px or more; stills for 5 and 7 both ways. Lane DRIFT archived ($3.14). THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
   the diff and the report and re-counted its castBots rows: 3-5 1-40 all 9 lines PASS 40/40, 0 rescues, 0 lives, base and fix; expert N's
   runs sit in three groups (~250/290/315 s), two seeds moved up a group (mean +1.6 s, worst fell): ACCEPTED. Test base RED, fix 13/13, planted
-  old clamp caught; lock byte-identical; drawcheck 3-5 PASS. Ships with 3-6's release (merged there, not in 36Z). Archived.
+  old clamp caught; lock byte-identical; drawcheck 3-5 PASS. Ships with 3-6's release (merged there, not in 36Z). Archived, $3.14.
 - DONE: ENG-RAIL (bots) 11:07-11:41 AM (34 min of 1 h), final 739b3ffd9, tools only. The lead READ fix3-35.txt: castBots 3-5 1-40
   all 9 lines PASS 40/40, lives 0, none under the floor (medians 247-516 s; the waits cost +21 to +117 s, RULED accepted); castBots.test
   29/29 with the plant failing as it should; 3-3 identical; no check reading bot times got worse. Merged into ENG-36Z.
