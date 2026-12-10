@@ -1,0 +1,47 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "rockface-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game texture, flat front view, a solid wall of dark blue-grey cave rock filling the whole picture from edge to edge, big rounded rock slabs with clean dark outlines and soft painted cracks, a few small patches of green moss, dark teal and deep blue shadows, even soft light, the same rock as a mossy blue boulder, no opening, flat and even all over",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "hole, cave entrance, opening, doorway, tunnel, arch, sky, stars, horizon, floor, ground line, scenery, landscape, perspective, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, glow, light source, sloth, animal, people, creature, face, gore"
+  },
+  {
+   "name": "rockface-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game texture, flat front view, a solid wall of dark blue-grey cave rock filling the whole picture from edge to edge, big rounded rock slabs with clean dark outlines and soft painted cracks, a few small patches of green moss, dark teal and deep blue shadows, even soft light, the same rock as a mossy blue boulder, no opening, flat and even all over",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "hole, cave entrance, opening, doorway, tunnel, arch, sky, stars, horizon, floor, ground line, scenery, landscape, perspective, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, glow, light source, sloth, animal, people, creature, face, gore"
+  },
+  {
+   "name": "rockface-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game texture, flat front view, a solid wall of dark blue-grey cave rock filling the whole picture from edge to edge, big rounded rock slabs with clean dark outlines and soft painted cracks, a few small patches of green moss, dark teal and deep blue shadows, even soft light, the same rock as a mossy blue boulder, no opening, flat and even all over",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "hole, cave entrance, opening, doorway, tunnel, arch, sky, stars, horizon, floor, ground line, scenery, landscape, perspective, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, glow, light source, sloth, animal, people, creature, face, gore"
+  },
+  {
+   "name": "rockface-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game texture, flat front view, a solid wall of dark blue-grey cave rock filling the whole picture from edge to edge, big rounded rock slabs with clean dark outlines and soft painted cracks, a few small patches of green moss, dark teal and deep blue shadows, even soft light, the same rock as a mossy blue boulder, no opening, flat and even all over",
+   "seed": 53,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "hole, cave entrance, opening, doorway, tunnel, arch, sky, stars, horizon, floor, ground line, scenery, landscape, perspective, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, glow, light source, sloth, animal, people, creature, face, gore"
+  }
+ ]
+}

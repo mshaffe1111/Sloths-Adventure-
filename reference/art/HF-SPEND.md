@@ -139,3 +139,8 @@ seven of Grandma's things as icons (names the lead's pick, going to Matt with 3-
 |---|---|---|---|---|
 | 10:09 AM | sandbox 6b1ac089a2c5a64bfd8c9077 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 40 min), created 10:09 AM ET, terminated 10:33 AM ET (~24 min): spec-36a 43 takes, 36b 7 (the grotto without a sky, the shelf flat), 36c 9 (three keepsakes as objects alone) | the lead | ~$1.10 (24 min x $2.75/60) | 16 cut pieces in reference/art/hf36/cut (README): **~$0.07 a piece**. Rejected: the sky-roofed grottos, the top-down shelves, grandma faces painted into three keepsakes. |
 3-6 round 1 total ~$1.10 of its $3 cap. Balance ~$25.9 (from ~$27.0). Logged 10:35 AM ET.
+
+## 2026-12-10 (3-6's painted pieces, round 2: the LEAD, one sandbox, cap $1.50)
+Decided by the lead (10:45 AM ET): 36F's fern-door cover drawn in code read as a hard dark rectangle at phone size (its CP3 stills). PAINT a
+flat-on wall of the hollow mouth's blue cave rock, opaque, to be drawn stretched or tiled with a feathered edge. Spec
+reference/art/hf36/spec-36d.json: 4 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 25 min. Balance before: ~$25.9.
