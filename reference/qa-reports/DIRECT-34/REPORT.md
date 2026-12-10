@@ -123,7 +123,7 @@ Every claim is CHECKED by me (DIRECT-34) on 6cac4fcd unless it says otherwise. L
 4. **The plan should list the checks that stand between the brief and the layout**: the phrase reach, the 2,300 px flags, and no way from a root to a climb. All three bent the design; finding them at the plan saved the build.
 5. **A still probe that measures** (framing in screen px, the lines trace, an end-of-level stand) found four rough spots no bot sees: the framing, the dark drips, Dot's queued line and the deep pits. Worth making it a shared tool for every direct level.
 
-## Reopened 7:00 PM 12-10 by the lead: petals.test.ts:55 (Matt's 2026-10-30 rule, at most 2 screens without a petal)
+## Reopened 7:00 PM 12-09 by the lead: petals.test.ts:55 (Matt's 2026-10-30 rule, at most 2 screens without a petal)
 Fix (data only, level34.ts, b6e45cbb): petals where his paws already pass:
 - along the still pool's, the answer's and phrase 4's roots;
 - on the banks between the cap rows and between the two lianas;
