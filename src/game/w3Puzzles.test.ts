@@ -7,11 +7,11 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProtoStage, G, W3_PUZZLES } from './protoStage.ts';
+import { buildProtoStage, G, HAND_STAGES, W3_PUZZLES } from './protoStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { anchorAt, isLit, ITEM, kitPlatId, ledgeLit, roomBox, type PieceSpec, type RoomSpec } from './puzzleKit.ts';
 import { inReach, vinePhase, vineSees } from './thornVine.ts';
-import { RealPlay } from './realPlay.ts';
+import { levelConfig, RealPlay } from './realPlay.ts';
 import type { KitPlay } from './puzzlePlay.ts';
 import type { LevelConfig } from './types.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -20,6 +20,10 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 //  (direct/registry.ts, which the loader asks first), so here the old build is asked for by taking 3-2 out of the registry for this
 //  file's own process. The old build and these 3-2 cases are deleted together: reference/qa-reports/DIRECT-32/REPORT.md)
 delete DIRECT_LEVELS['3-2'];
+// (and 3-5 the same way: it ships as its direct file (direct/level35.ts, DIRECT-35), and its two awake-vine cases below play the OLD
+//  hand-built 3-5 (HAND_STAGES['3-5'], buildProtoStage) in the real engine, each held to that build by its rooms (oldBuild35). The lead's
+//  ruling 6:55 PM 12-09, REL-0109: the dead protos, their pieces and their tests are removed together in the named engine follow-up)
+delete DIRECT_LEVELS['3-5'];
 
 type W3 = '3-2' | '3-5' | '3-7';
 const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-2': 'stealth', '3-5': 'stealth', '3-7': 'relic_hunt' };
@@ -165,6 +169,17 @@ const withRoom = (id: W3, prefix: string) => {
   for (let s = 1; s < 400; s++) if (build(id, s).kit?.rooms.some((q) => q.id.startsWith(`${prefix}-`))) return s;
   throw new Error(`no roll of ${id} has a ${prefix} room`);
 };
+/** the engine is playing the OLD builder's 3-5 (buildProtoStage of HAND_STAGES['3-5'], that roll): the same rooms, in the same places */
+const oldBuild35 = (r: RealPlay, seed: number) => {
+  const old = buildProtoStage(levelConfig('3-5'), seed, HAND_STAGES['3-5']);
+  // (its rooms, whole, and its old thorn vines where they hang: the direct 3-5 has neither)
+  const of = (st: unknown) => {
+    const q = st as { kit?: { rooms: readonly unknown[] }; proto?: { thorns?: ReadonlyArray<{ x: number; awake?: boolean }> } };
+    return { rooms: q.kit?.rooms ?? [], thorns: (q.proto?.thorns ?? []).map((v) => `${Math.round(v.x)}${v.awake ? ' awake' : ''}`) };
+  };
+  assert.ok(of(old).rooms.length > 0 && of(old).thorns.length > 0, 'the old 3-5 has rooms and thorn vines');
+  assert.deepEqual(of(r.stage), of(old), "the engine plays the old builder's 3-5");
+};
 const roomRun = (r: RealPlay, prefix: string) => kitOf(r).rooms.find((q) => q.spec.id.startsWith(`${prefix}-`))!;
 const walkTo = (r: RealPlay, x: number, max = 600) => {
   for (let i = 0; i < max && Math.abs(r.p.x - x) > 8; i++) r.frame(r.p.x < x ? { right: true } : { left: true });
@@ -228,6 +243,7 @@ test('3-2 in play: the high room\'s last ledge stays dark from the floor, and li
 
 test('3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by', () => {
   const r = new RealPlay('3-5', 1);
+  oldBuild35(r, 1);
   r.safe = false;
   const vineIn = (prefix: string) => {
     const box = roomRun(r, prefix).box;
@@ -273,7 +289,9 @@ test('3-5 in play: the awake vine swats him back out of its reach and costs no h
 });
 
 test('3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair', () => {
-  const r = new RealPlay('3-5', withRoom('3-5', 'pebblesTwo'));
+  const seed = withRoom('3-5', 'pebblesTwo');
+  const r = new RealPlay('3-5', seed);
+  oldBuild35(r, seed);
   r.safe = false;
   const room = roomRun(r, 'pebblesTwo');
   const vs = r.e.proto.thorns.filter((v: { awake?: boolean; x: number }) => v.awake && v.x > room.box.x0 && v.x < room.box.x1);
