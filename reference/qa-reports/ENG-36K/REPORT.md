@@ -33,9 +33,9 @@ Base 6c0887576; branch t-eng-36k; final code head 39708af4b (its last src change
 | a unit, faults 2 and 3 + planted | dotRoomEase.test.ts 8 and 9 (a planted snap caught); cardKeepsOff.test.ts 1 and 2 (the old rule caught) | touched-tests-final.txt |
 | b tsc | `EXIT 0` on 39708af4b | tsc-final.txt |
 | b touched tests whole | `# tests 91 # pass 91 # fail 0` (fernPiece, directLevel36, dotRoomEase, cardKeepsOff, bloom, chipRoom, dotLines, dotGuide) | touched-tests-final.txt |
-| b clipcheck | CLIP_LINE | clipcheck-final.txt |
+| b clipcheck | `PASS (83 known) (1245 s)`, `EXIT 0` | clipcheck-final.txt |
 | b lock vs base record | `lock: 102/102 stages unchanged`, `EXIT 0` (16 layouts x both settings; run on b38bd4fd0, whose code is the final head's: the only src change after it is a test file's data) | lock-record-base.txt, lock-check-fix.txt |
-| b lines trace | TRACE_LINE | trace-final/trace-3-6-adult-normal-upright-loff.txt |
+| b lines trace | `BAR PASS` (7 of 7 laid lines on screen, lag 24 to 475 px; adult reached the shrine, 0 lives lost, 0 page errors). The two crouch lines: NOT counted: this bot never crouches at a wrong or rude fern (its x runs 3081, 3193, 3330 past the first wrong fern and 14968, 15116 past the first rude one, about 1 s each, no stop), so they cannot be said in this trace; the page probe above is their proof | trace-final/trace-3-6-adult-normal-upright-loff.txt |
 | unit suite (CLAUDE.md list) | SUITE_LINE | unit-suite.txt |
 
 How the page was run (probes/page36k.mjs, real time, Normal, 390x844 and 844x390): the ferns: he is put on the path before the fern,
