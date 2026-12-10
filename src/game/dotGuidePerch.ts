@@ -32,10 +32,14 @@ export interface SafeArea {
 
 type SafeFn = (w: number, h: number) => SafeArea;
 let safeFn: SafeFn | null = null;
+let safeVer = 0;
 /** the HUD registers where its pieces are (hearts, goal, Menu, boss bar), so Dot keeps clear of them */
 export function setGuideSafeArea(fn: SafeFn | null): void {
   safeFn = fn;
+  safeVer++;
 }
+/** how many times the HUD has handed Dot a new room (DotGuide.tsx reads her room again at once when it changes, not 400 ms later) */
+export const guideSafeVersion = (): number => safeVer;
 
 /** the phone's own insets (the notch, the camera hole, the gesture bar), in css px */
 export interface GuideInsets { top: number; right: number; bottom: number; left: number }

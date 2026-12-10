@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { easeRoomTop, roomPush } from '../../game/dotRoomEase.ts';
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
@@ -25,6 +26,7 @@ import {
   dangerRects,
   findTarget,
   guideSafeArea,
+  guideSafeVersion,
   hoverOrder,
   hoverSpot,
   landingRects,
@@ -293,6 +295,8 @@ class GuideRun {
   /** the card the touch layer's trail holds (dotCardHit.ts): a trail tap is for this one, not one that has just replaced it */
   trailN = -1;
   lastBy = 80;
+  /** her room's top, eased (dotRoomEase.ts): she and her card stay under it; NaN until the first frame */
+  roomTop = NaN;
 
   constructor(level: LevelConfig, guideN: number) {
     this.world = level.worldIndex;
@@ -723,9 +727,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     let safeAt = -1e9;
     /** the stage's own keep-outs among them (World 5's carvings): words to read, so her bubble keeps off them as hard as off Pokey */
     const stageKo: Rect[] = [];
+    let safeVerAt = -1;
     const safeNow = (): SafeArea => {
       const t = performance.now();
-      if (safeCache && t - safeAt < 400) return safeCache;
+      // (and at once when the HUD hands her a new room: the count's box after a find, ENG-36H)
+      if (safeCache && t - safeAt < 400 && safeVerAt === guideSafeVersion()) return safeCache;
+      safeVerAt = guideSafeVersion();
       const base = guideSafeArea(v.cssW, v.cssH);
       const keepOut = base.keepOut.slice();
       const never: Rect[] = [];
@@ -1028,6 +1035,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
+      // her room's top, eased (dotRoomEase.ts, ENG-36H): when the HUD's band grows for a moment (the count's box after a find) she and
+      // her card glide down under it at her rest ease and back up after it, never a jump; held while he presses her card
+      run.roomTop = easeRoomTop(run.roomTop, safeNow().rect.y0, dt, cardDown.current);
+      let roomDy = 0;
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
@@ -1258,7 +1269,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (a perched Dot stands on her spot; a flying one is centred on it)
         const ox = frame.w / 2;
         const oy = sitting ? frame.h - 4 : frame.h / 2;
-        dotRef.current.style.transform = `translate3d(${(run.dsx - ox).toFixed(1)}px, ${(run.dsy - oy).toFixed(1)}px, 0)`;
+        // (kept under her eased room's top: dotRoomEase.ts)
+        roomDy = roomPush(run.dsy - oy, run.roomTop);
+        dotRef.current.style.transform = `translate3d(${(run.dsx - ox).toFixed(1)}px, ${(run.dsy + roomDy - oy).toFixed(1)}px, 0)`;
         // 3-4's hum: her wings flash the count-in on the stage's beat, bigger on ONE (dotLight.ts wingFlash; Quiet does not stop it: it
         // is the beat, not a tip). A glow behind her wings: written only when it changes
         const wg = wingRef.current;
@@ -1306,7 +1319,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const f = DOT_PERCH_FRAMES[pose];
         const flipR = run.face > 0 ? 1 : 0;
         const fx = flipR ? f.w - f.fx : f.fx;
-        pe.style.transform = `translate3d(${(run.dsx - fx * perchK).toFixed(1)}px, ${(run.dsy + 3 - f.fy * perchK).toFixed(1)}px, 0)${flipR ? ' scaleX(-1)' : ''}`;
+        pe.style.transform = `translate3d(${(run.dsx - fx * perchK).toFixed(1)}px, ${(run.dsy + roomDy + 3 - f.fy * perchK).toFixed(1)}px, 0)${flipR ? ' scaleX(-1)' : ''}`;
       }
 
       // the sparkle trail she flies in on
@@ -1369,7 +1382,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         let by = p.mode === 'perch' ? run.dsy + p.bubDy : p.bub.y;
         const safe = safeNow().rect;
         bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, bx));
-        by = Math.max(safe.y0, Math.min(safe.y1 - run.bh, by));
+        // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
+        // jumps: dotRoomEase.ts, ENG-36H)
+        by = Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, by));
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
         // carried him there, it moves to the half of the screen away from him (at most twice a second)
         const pr = pokeyRect(v, 4);

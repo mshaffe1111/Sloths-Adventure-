@@ -16,7 +16,7 @@
  *   --hud-band-bottom                                        the bottom of everything the HUD has at the top (px from the top)
  * and `data-hud="vine"` plus `data-hud-mode="port|land|short"` (and `data-hud-boss` in a boss fight) on <html>.
  */
-import { clearOfInsets, fallbackSafeArea, type SafeArea } from '../../game/dotGuidePerch.ts';
+import { BUBBLE_TAG_H, clearOfInsets, fallbackSafeArea, type SafeArea } from '../../game/dotGuidePerch.ts';
 
 export type HudMode = 'port' | 'land' | 'short';
 
@@ -195,7 +195,9 @@ export function hudSafeRect(
   const counter = place ? { x: place.x, y: place.y, w: place.w, h: place.h } : null;
   // (the count's box, while it shows (`chip`: its width), is the HUD's too: Dot's room starts under it, ENG-36H)
   const chip = place && opts.chip ? chipRect(place, opts.boss ? centreGeo('short', 320) : centreGeo(mode, h), opts.chip) : null;
-  const bandBottom = Math.max(ins.top + g.band, boss ? boss.y + boss.h : 0, place ? place.y + place.h : 0, chip ? chip.y + chip.h : 0);
+  // (her card's name tag stands BUBBLE_TAG_H over its top, and her room is where its top may go: under the box, the tag too; the
+  // strip, 12-10: the "Dot" tag sat on the box's pictures)
+  const bandBottom = Math.max(ins.top + g.band, boss ? boss.y + boss.h : 0, place ? place.y + place.h : 0, chip ? chip.y + chip.h + BUBBLE_TAG_H : 0);
   if (mode === 'port') {
     const x = ins.left + g.gutter;
     return { mode, x, y: bandBottom + 6, w: w - ins.left - ins.right - 2 * g.gutter, h: 76, bandBottom, leftEnd, rightStart, counter, chip };
