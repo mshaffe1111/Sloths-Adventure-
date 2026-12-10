@@ -2,6 +2,21 @@
 
 Branch `t-eng-36l` from main 717888b01 (forward only, every commit [skip ci]). Engine builder. Report written 10:58 AM ET, Thu 12-10.
 
+## Redo after the lead's look (10:59 AM ET), done at 11:05 AM ET on b9408518d
+1. **Ground glare**: her light now has a floor at his feet (`LAMP.feet` 74 px under her; `lightField.ts` `floorFall`, `FLOOR_FALL`
+   {half 60, at 0.35, gone 160}): 60 px under the floor line it is 0.35 of itself, so the light there reads 0.45 against 1.0 at his feet
+   (the test checks it is at most half). The up and ahead reach are unchanged. The dark is cut from one baked picture per lamp shape
+   (`zoneArt.ts` `fallPic`: the lamp's fall-off times a straight-line gradient, the light query's `floorFall` exactly). The full-light
+   test for hazards (`inLampFull`) does not count anything under his floor line. The bots' rim test allows a landing up to 40 px under
+   it, where her light is still over half. The pit's far lip still reads 1.0 in the pit still.
+2. **Rim moss**: only the painted strip's own rounded end, 72 px before each pit's edge and 6 px over it, with its inner 26 px faded so the
+   lip's grass shows behind it (`lampArt.ts` `RIM_END`, `rimEnd`: baked once per side).
+Proof after the redo: dotLamp.test.ts `# tests 9 # pass 9 # fail 0`, now also checking that 60 px under his feet is at most half of
+his feet (logs/dotLamp-head.txt). lampBots --seeds 1-3: the same as before, every tier to the door, 0 strands, careful 6/6
+(logs/lampbots5.txt). drawcheck 3-89 alone, both ways: `PASS (54 s)` EXIT 0 (logs/drawcheck5.txt). The veil-calls hash with no lamp is still
+`863029bd3c23ba94`. tsc EXIT 0. New stills: pics/1-light-shape-{upright,sideways}-after, pics/3-pit-rim-{upright,sideways}-after
+(logs/shoot5.txt: darkest 0.15, the pit's far lip 1.0).
+
 ## The exact next step
 **The lead looks at the stills in `pics/`** (both ways up, before/after, both settings) and the open points under "Rough, named" below,
 then merges the piece into the engine line. For 3-6's level builder: lay `lamp: { x0 }` on the beat after the doorway (example below),
@@ -94,12 +109,11 @@ first crumble 0.875 upright: its glow plus her edge).
 - **Crumble**: the painted shelves, cracks glowing; the dip under them visible.
 
 ## Rough, named (not hidden)
-1. **Rim moss reads as a long flat teal band** on the lip (the painting's straight bright top edge, 144 px long). Better than the cut
-   slab it was, but it covers the lip's own grass. A shorter painted lip piece (an end cap) would sit better: the lead's call.
-2. **On a short climb she sits near his head, not a full step up**: she eases (9/s) and the toy's vine is short (246 px). The tests
+1. ~~Rim moss read as a long flat teal band~~: fixed in the redo (the strip's own end, 72 px, faded into the grass).
+2. (ACCEPTED by the lead) **On a short climb she sits near his head, not a full step up**: she eases (9/s) and the toy's vine is short (246 px). The tests
    prove the place is a step up; on screen it is about 30 px over his head when he has just started.
-3. **The light oval's edge is visible as an oval** sideways (by design: full light inside, the faint glow outside), worth Matt's eye.
-4. **When she flies off to say a line, her light stays at her resting place** (her rest is the lamp; a line's spot is the guide's).
+3. (ACCEPTED) **The light oval's edge is visible as an oval** sideways (by design: full light inside, the faint glow outside), worth Matt's eye.
+4. (ACCEPTED: the light never leaves him) **When she flies off to say a line, her light stays at her resting place** (her rest is the lamp; a line's spot is the guide's).
    Small, but the light and Dot can part for a line's length.
 5. Not seen at drawn size: the pale dotted line the lead named on rim-moss's bottom edge.
 6. Pokey's own "Seems to me we've been here." shows in a crumble still: the shoot teleports him back and forth (not in play).
