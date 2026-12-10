@@ -2,6 +2,12 @@
 
 Branch `t-eng-36l` from main 717888b01 (forward only, every commit [skip ci]). Engine builder. Report written 10:58 AM ET, Thu 12-10.
 
+**DONE (the lead's acceptance, 11:07 AM ET). Final code head b9408518d; this report's commit follows it.** Counts lines on the final code
+(CHECKED by me): tsc EXIT 0; dotLamp.test.ts `# tests 9 # pass 9 # fail 0`; lampBots seeds 1-3: every tier both settings 3/3 to the
+door, 0 strands, careful 6/6; drawcheck 3-89 alone both ways `PASS (54 s)`; veil calls with no lamp `sha256 863029bd3c23ba94` (= base);
+lock `102/102 stages unchanged` (dcdc3f895; nothing since builds stages); flight.ts byte-identical; related tests `502/502` (43b350a48);
+generalitycheck `97 engine files ... 26 known PASS`; artcheck PASS. Logs in `logs/`.
+
 ## Redo after the lead's look (10:59 AM ET), done at 11:05 AM ET on b9408518d
 1. **Ground glare**: her light now has a floor at his feet (`LAMP.feet` 74 px under her; `lightField.ts` `floorFall`, `FLOOR_FALL`
    {half 60, at 0.35, gone 160}): 60 px under the floor line it is 0.35 of itself, so the light there reads 0.45 against 1.0 at his feet
