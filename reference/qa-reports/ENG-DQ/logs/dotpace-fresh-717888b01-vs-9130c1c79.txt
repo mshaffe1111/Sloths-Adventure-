@@ -1,0 +1,4 @@
+dotPace --fresh (Tips, the quick route, Worlds 1-6, every stage on one fresh save): 55/55 stages say the same lines in the same order on 717888b01 and 9130c1c79
+1-1 base: [(2.6, 'lesson:gap:0'), (24.3, 'engine:hint.1-1.double'), (43.8, 'lesson:bounce:0'), (149.2, 'lesson:shrine:0')]
+1-1 head: [(2.6, 'lesson:gap:0'), (24.3, 'engine:hint.1-1.double'), (43.8, 'lesson:bounce:0'), (149.2, 'lesson:shrine:0')]
+and at the same times: 55/55; moved: []

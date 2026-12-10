@@ -686,7 +686,8 @@ export class GuideQueue {
       //  data lays: it has been read, and that line is this moment's. It does not come back)
       // (ENG-DQ: and to the level's own teach line too: on the page 3-4's "Ooh. They hum..." card, unread, held its 3x and the next teach line
       //  waited 15 s behind it, 1,228 px past its spot)
-      else if (!isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
+      // (and a must-know card too, once read: it came in at once, and on the phone, unread, it held 3-3's next line 19 s, sayspage)
+      else if ((!isUrgent(l) || l.kind === 'must') && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing

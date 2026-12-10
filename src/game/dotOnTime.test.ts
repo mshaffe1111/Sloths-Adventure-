@@ -314,3 +314,13 @@ test('1. the tap\'s lesson rode on a card the level\'s line came in over: the ne
   assert.equal(q.cur?.line.key, own.key, 'the level\'s line came in over it');
   assert.equal(q.cur?.hint, TAP_HINT, 'and carries the tap\'s lesson now');
 });
+
+test('1. a must-know card, read and left unread, gives way to the level\'s next line too (3-3 on the page: "I\'m not hiding..." waited 19 s behind the warning card\'s 3x)', () => {
+  const q = phoneQueue();
+  const must = engineGuideLine('When it walks, we walk. When it stops, we freeze.', '9-9', { dot: true, warn: true })!;
+  const own = LAID("I'm not hiding. I'm keeping you warm.");
+  assert.equal(must.kind, 'must', 'the level\'s warning is a must');
+  const rows = run(q, T0, T0 + 40000, [[T0, must], [T0 + 1500, own]]);
+  const at = firstStart(rows, own.key);
+  assert.ok(at >= T0 + readMs(must.text) && at <= T0 + readMs(must.text) + 1000, `the level's line at ${at - T0} ms (the warning reads in ${readMs(must.text)}; its unread 3x is ${FADE_K * readMs(must.text)})`);
+});
