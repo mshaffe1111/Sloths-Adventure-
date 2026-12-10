@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (8:04 PM): ONE (four at most): REL-0109 (refrozen aaa906c41 at 8:19 PM; full set running). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (8:04 PM): ONE (four at most): REL-0109 (refrozen 50c78ed41 at 8:25 PM, the medal clue in; full set running). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -321,6 +321,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   'Sleeping Vines: where the glowworms are still awake.' True at level35.ts:124 (the warm hollow's glowworms 300-3100 awake; keepsake 2700,
   fern 2620). Sent to REL-0109: one commit, the finds/hint tests, REFREEZE, every local step not yet run on the new head; a finished
   step stands only with a git grep proof that it never reads the hint text.
+- REL-0109 REFROZEN 8:25 PM (its line, push 8:25:08): head 50c78ed41 (the medal clue); candidate run 48448210839 is the one that counts.
+  The lead read it at 8:26 PM: outside reference/, 634363850..50c78ed41 is finds.ts:419 only; the hint text is read only by Satchel menus
+  (FindsTab, sceneList), never in stage play, so the drawcheck alone on 634363850 (PASS 48/48) stands; clipcheck runs in CI on the head.
+  Hint tests 114/114 on 50c78ed41 (its line). Every other local step runs on 50c78ed41.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
