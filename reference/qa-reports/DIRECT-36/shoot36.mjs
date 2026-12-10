@@ -96,8 +96,17 @@ try {
       await stand(X.thimble - 260, 1500); await walk(X.thimble - 120); await step(1500); await clear(); await step(300); await shot('02-clearing-glint');
       // a ditch on a plain walk (the doorway walk): he drops in and hops out; it must not read as a pit
       await stand(X.ditches[1] - 170, 1500); await clear(); await step(300); await shot('02b-ditch-plain-walk');
+      // the thimble found with Dot's card up (the wrong fern's line): the find's box comes in and her card eases down under it (ENG-36H):
+      // upright, a strip of 6 frames 0.1 s apart from the find; then the find still (the box up, the plaque 1 of 2)
+      await stand(X.wrong1 - 30, 600); await crouch(1500); await step(300);
+      await stand(X.thimble - 30, 300);
+      await page.keyboard.down('ArrowDown');
+      await until(() => window.__engine().currentStage.collectibles.some((c) => c.type === 'relic' && c.collected), 150);
+      await page.keyboard.up('ArrowDown');
+      if (orient.id === 'upright') for (let i = 0; i < 6; i++) { await shot(`02d-find-strip-${i}`); await step(100); }
+      await step(600); await shot('02c-thimble-find');
       }
-      // 3 the first fern door: crouched at it, found; it parts, the way on
+      // 3 the first fern door: crouched at it, found (the second find: the plaque 2 of 2 and its tick, no goal line); it parts, the way on
       if (want('03')) {
       await stand(X.door1, 1200); await crouch(3000); await step(1200); await shot('03a-first-door-opening');
       await stand(X.hollow1.x0 + 60, 600); await walk(X.sayDoorPokey + 40); await step(2500); await shot('03b-door-line');
