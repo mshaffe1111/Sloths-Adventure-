@@ -1040,6 +1040,8 @@ export function drawCollectible(
   world = 1,
   mini = 1
 ) {
+  // (a thing in a search fern is drawn by its fern and its find, fernArt.ts: never World 3's old keepsakes (relicArt) or the idol, ENG-36H)
+  if (item.searchFern) return;
   // (the snail stays where he is once touched: he never stops)
   if (item.collected && item.type !== 'thorn_gate' && !item.findId?.endsWith('_snail')) return;
   // (a petal is drawn only as Meeca's petal: until its picture is in, nothing, rim included. It used to fall through to a painted

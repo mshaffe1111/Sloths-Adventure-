@@ -16,6 +16,7 @@
  *   --hud-band-bottom                                        the bottom of everything the HUD has at the top (px from the top)
  * and `data-hud="vine"` plus `data-hud-mode="port|land|short"` (and `data-hud-boss` in a boss fight) on <html>.
  */
+import { clearOfInsets, fallbackSafeArea, type SafeArea } from '../../game/dotGuidePerch.ts';
 
 export type HudMode = 'port' | 'land' | 'short';
 
@@ -142,6 +143,21 @@ export function centrePlace(w: number, h: number, cw: number, opts: { hearts?: n
   return { cx, x: cx - cw / 2, y: ins.top + g.band - 6, w: cw, h: c.height, row: 2 };
 }
 
+/**
+ * The count's box under the counter ("Grandma's things 1 of 5" and the things' pictures, VineHud.tsx .vh-count-chip; hud.css): it hangs
+ * this far under the counter's foot, over the counter's middle. Its height: 2 x 4 px padding, 2 x 1.5 px border, the 13 px words, a
+ * 3 px gap and the 18 px pictures. Its width follows its words and its pictures (chipW).
+ */
+export const CHIP = { gap: 8, h: 45 } as const;
+/** the count box's width (px): the wider of its words (13 px bold, about 0.6 em a letter) and its pictures (18 px tall, 4 px apart) */
+export const chipW = (words: string, pics: number): number => Math.round(Math.max(words.length * 7.8, pics * 24) + 21);
+/** the count box's rect on the screen, from the counter's place and geometry (VineHud.tsx sets its top the same way) */
+export function chipRect(place: Pick<CentrePlace, 'cx' | 'y'>, cg: Pick<CentreGeo, 'height' | 'num'>, w: number): LaneRect {
+  return { x: Math.round(place.cx - w / 2), y: place.y + chipTop(cg), w, h: CHIP.h };
+}
+/** the count box's top, px under the counter's top (under the counter's "+1", which shows at its height + 2 for a moment) */
+export const chipTop = (cg: Pick<CentreGeo, 'height' | 'num'>): number => cg.height + CHIP.gap + Math.round(cg.num * 0.6);
+
 export interface HudSafe extends LaneRect {
   mode: HudMode;
   /** the bottom of everything the HUD has at the top (hearts row, centre counter, boss block), px from the viewport top */
@@ -151,6 +167,8 @@ export interface HudSafe extends LaneRect {
   rightStart: number;
   /** the centre counter's box, when there is one */
   counter: LaneRect | null;
+  /** the count's box under it, while it shows */
+  chip?: LaneRect | null;
 }
 
 /**
@@ -163,7 +181,7 @@ export interface HudSafe extends LaneRect {
 export function hudSafeRect(
   w: number,
   h: number,
-  opts: { boss?: boolean; hearts?: number; counter?: number; insets?: Insets } = {},
+  opts: { boss?: boolean; hearts?: number; counter?: number; insets?: Insets; chip?: number } = {},
 ): HudSafe {
   const mode = hudMode(w, h);
   const g = hudGeo(mode, h);
@@ -175,13 +193,28 @@ export function hudSafeRect(
   const boss = opts.boss ? bossRect(w, h, ins) : null;
   const place = cw > 0 ? centrePlace(w, h, cw, { hearts, insets: ins, underBoss: boss ?? undefined }) : null;
   const counter = place ? { x: place.x, y: place.y, w: place.w, h: place.h } : null;
-  const bandBottom = Math.max(ins.top + g.band, boss ? boss.y + boss.h : 0, place ? place.y + place.h : 0);
+  // (the count's box, while it shows (`chip`: its width), is the HUD's too: Dot's room starts under it, ENG-36H)
+  const chip = place && opts.chip ? chipRect(place, opts.boss ? centreGeo('short', 320) : centreGeo(mode, h), opts.chip) : null;
+  const bandBottom = Math.max(ins.top + g.band, boss ? boss.y + boss.h : 0, place ? place.y + place.h : 0, chip ? chip.y + chip.h : 0);
   if (mode === 'port') {
     const x = ins.left + g.gutter;
-    return { mode, x, y: bandBottom + 6, w: w - ins.left - ins.right - 2 * g.gutter, h: 76, bandBottom, leftEnd, rightStart, counter };
+    return { mode, x, y: bandBottom + 6, w: w - ins.left - ins.right - 2 * g.gutter, h: 76, bandBottom, leftEnd, rightStart, counter, chip };
   }
   const lw = Math.round(w * 0.46);
-  return { mode, x: Math.round((w - lw) / 2), y: bandBottom + 6, w: lw, h: mode === 'short' ? 46 : 56, bandBottom, leftEnd, rightStart, counter };
+  return { mode, x: Math.round((w - lw) / 2), y: bandBottom + 6, w: lw, h: mode === 'short' ? 46 : 56, bandBottom, leftEnd, rightStart, counter, chip };
+}
+
+/**
+ * Dot's room on the screen (her card and her perch go inside it: dotGuidePerch.ts setGuideSafeArea), as the HUD gives it: the fallback's
+ * room, from under everything the HUD has at the top (hudSafeRect bandBottom, the count's box included while it shows), clear of the
+ * phone's insets. VineHud.tsx hands exactly this to Dot.
+ */
+export function dotRoom(w: number, h: number, opts: Parameters<typeof hudSafeRect>[2] = {}): SafeArea {
+  const f = fallbackSafeArea(w, h);
+  const s = hudSafeRect(w, h, opts);
+  // (and clear of the phone's own insets, the notch and the gesture bar: sideways the bubble's Skip tips sat inside the right 48 px,
+  // clipcheck's testers walk, 11-06; the fallback's 16 px gutter knows nothing of them)
+  return { rect: clearOfInsets({ ...f.rect, y0: Math.max(16, s.bandBottom + 6) }, opts?.insets ?? NO_INSETS, w, h), keepOut: f.keepOut };
 }
 
 /** the boss block's box: top centre, at most 46% wide sideways, nearly full width upright (under the hearts row) */

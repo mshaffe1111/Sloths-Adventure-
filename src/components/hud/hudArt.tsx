@@ -4,6 +4,7 @@
  * Pokey's face is his portrait (HeroFaceIcon). The rest is drawn here as clean stand-ins, in the sprites' dark-brown ink:
  *   the hearts, the vine and its threads, the Menu's three lines, the power-up pod, and the foe, cage, idol and door goal icons.
  */
+import { thingUrl } from '../../game/thingArt.ts';
 import { PaintedIcon, preloadPainted, type PaintedName } from '../icons/PaintedIcon.tsx';
 import React from 'react';
 import { LEAF_ATLAS_SIZE, LEAF_FRAMES } from '../../game/leafAtlasData.ts';
@@ -83,6 +84,19 @@ export const GoalPic: React.FC<{ icon: GoalIcon; size: number; className?: strin
     const url = pickupUrl(icon.name);
     if (url) return <img src={url} alt="" aria-hidden="true" draggable={false} className={className} style={{ width: size, height: size, objectFit: 'contain', ...style }} />;
     return <span className={className} style={style}><Drawn name="idol" size={size} /></span>;
+  }
+  if (icon.kind === 'thing') {
+    // (one of the stage's own things, the chip's and the end card's picture, thingArt.ts; an empty slot one plain hollow, the same for
+    // every slot so it names nothing: a small drawn dent, worn as the empty slots' silhouette by .vh-slot:not(.on), ENG-36H)
+    if (icon.id) return <img src={thingUrl(icon.id)} alt="" aria-hidden="true" draggable={false} className={className} style={{ width: size, height: size, objectFit: 'contain', ...style }} />;
+    const r = Math.round(size * 0.3);
+    return (
+      <span className={className} aria-hidden="true" style={{ display: 'inline-flex', width: size, height: size, alignItems: 'center', justifyContent: 'center', ...style }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+          <ellipse cx={size / 2} cy={size / 2 + 1} rx={r} ry={r * 0.82} fill="#3a2414" opacity={0.85} />
+        </svg>
+      </span>
+    );
   }
   if (icon.kind === 'flower') {
     const f = FLOWER_FRAMES['f' + icon.num];
