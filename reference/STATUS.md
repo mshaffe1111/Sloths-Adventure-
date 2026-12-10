@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:10 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:35 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -30,19 +30,23 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6's words ASKED of Matt 10:41 AM as ONE question (7 new lines + the things' names; picture reference/qa-reports/LEAD-1210/3-6-things.png):
   thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
 
-## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:09 AM:
-- ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq, brief briefs-1210/eng-dq.txt. 10:02 AM, budget to ~12:02 PM.
-  Fix A-E + the lead's change (a cut first-time lesson comes back once). READ by the lead: 4 rewritten old tests (tighter, kept); page
-  traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (7/7 ok each; 3-5's border line 124-133 px, was 2,100-3,300; "That was YOU?" said).
-  To come: the 12th play, the suite, the lock, 1-1 fresh base vs head, 3-3 sayspage, REPORT.
-- ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f. 10:04 AM, budget to ~12:34 PM. ACCEPTED by the lead on its
-  stills: glint, dew, rude puff, parting door, count chip, the hollow inside; the door cover now the lead's painted ROCK FACE (was a hard
-  dark rectangle). Its own words, NOT done: Grandma's things shown as WORDS -> told 11:09 AM to wire the seven painted icons (pop-up, chip,
-  end card), names from data (Matt's answer pending). Plug for the light: fernPiece.ts:52 (36Z joins it).
-- ENG-RAIL (bots), session_01FhBbYLQGycNSAVgwNd7pr8, high, t-eng-rail, brief briefs-1210/eng-rail.txt. Started 11:07 AM. Budget 1 h,
-  hard stop 2 h. railPlan waits out a sleeping head and holds still through its reaction (3-5 middle Easy seed 32, 39/40).
-- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z, brief briefs-1210/eng-36z.txt. Started 11:10 AM. Budget
-  1 h 30, hard stop 3 h. Merging SPD and 36L now; DQ and 36F when the lead names their final heads.
+## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:35 AM:
+- ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq. 10:02 AM, budget ~12:02 PM, hard stop 2:02 PM. READ by the
+  lead: 4 rewritten old tests (tighter, kept); page traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (3-5's border line 124-133 px, was
+  2,100-3,300; "That was YOU?" said). Since: 6deb66932, the level's own warning once read gives way (3-3 sayspage); ACCEPTED as a rule,
+  told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head.
+- ENG-RAIL (bots), session_01FhBbYLQGycNSAVgwNd7pr8, high, t-eng-rail. 11:07 AM, budget 12:07 PM, hard stop 1:07 PM. CP2 (REPORTED, its
+  logs): castBots 3-5 1-40 every line 40/40, 0 rescues, 0 lives (base: middle E 39/40); tangles fewer. COST, RULED ACCEPTED 11:35 AM: medians
+  +21 to +117 s a run (waits out heads drifting 23-40 px/s; worst single wait 25 s; shortest run 247 s, far over the floor); the
+  no-progress clock HOLDS while he waits (ENG-WATCH's rule), capped at two drift periods. Asked: run every check that reads bot times or
+  stillness on 3-5, base vs head; stop if one fails.
+- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. Merged SPD
+  (7cbbb58ff), 36L (a87dfbd88); 36F named final 11:35 AM; DQ when final. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
+  her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
+- DONE: ENG-36F (the ferns) 10:04-11:34 AM (1 h 30 of 2 h 30), $32.85, final b58f78c57 (code ab12f1a41). The lead looked at its stills:
+  glint, dew, rude puff, parting door, the hollow; the cover the lead's painted rock face; Grandma's seven things as PICTURES on the
+  pop-up, the chip and the end card (names from data). clipcheck, artcheck, drawcheck 3-88, lock 102/102, 14 planted faults (REPORTED).
 - DONE: ENG-SPD (the speed test) 10:02-11:10 AM (67 min of 1 h), ~$5.6+, final 8f6043934 (code 177ee3955). The lead READ its final log
   (tsc 0; stageQuality 26/26; the planted slowdown caught; lock 102/102; only the test file changed) and the CI line (job 149281344013).
   DECIDED 11:05 AM: ship the scaling (spread 2.9x raw -> ~1.5x scaled across CPU types; never easier than raw on a fast runner; REF 58 kept
