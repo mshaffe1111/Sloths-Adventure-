@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (7:35 PM): TWO (four at most): DIRECT-35 (leaves + keepsake, hard stop 8:10 PM), REL-0109. DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (7:53 PM): ONE (four at most): REL-0109. DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -286,6 +286,16 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   warm hollow, a curtain at 9980 (child E seed 2 traced); directLevel35+findsPlaced+levels 22/22; REL scratch-merge: rollGuard 3-5 136.89 s.
   RULED 7:43 PM: merge 64f660fe2 TRIAL; FINAL after the lead's page play (3 shapes running), its castBots 1-40, and Matt's hint words.
   Candidate 48436214662 finished: every red fixed on the candidate or routed. DIRECT-34's petals merged (37fdc3d7f): petals green.
+- 3-5 FINAL 627fbf902 (7:53 PM): DIRECT-35's last moves 6c561ccc9 (head 4's loop over the gap: bots waited at the pile for a head that never
+  heard the pebble) and 627fbf902 (beat 5's near curtain 13000, before the leaves: child N 14 traced). REPORT 2b601e81b: castBots 3-5 1-40
+  both settings every tier 40/40 except middle E 39/40 (seed 32 rescued once, no WHY: not reproduced in a firstTimer run; only put-back a
+  soft-water splash at the gap), 0 lives every tier; quick medians N 225.9 s, E 238.3 s; directLevel35 8/8; lock vs bc9f07dc6 101/102;
+  drawcheck PASS; stills from 369eb79d6 (NOT the final; the lead's page stills cover the final). ARCHIVED ($19.74+ at its last result; 5:40
+  to 7:52 PM, 132 min of 90, 42 over). REL-0109 0029c62a8 = 627fbf902 merged: rollGuard GREEN, findsPlaced GREEN; ONE KIT RED: finds.test
+  "3-5: a fern hides it" (lay.ts lays every direct find hidden:false). RULED 7:53 PM: REL fixes lay.ts at the root (hidden from the find's kind,
+  stageGenerator's rule), then finds/findsPlaced/directLevel33/35, castBots 3-5 1-40 + 3-3 1-12, lock; then FREEZE; middle E 32 read in
+  castBots on the freeze head. validate+world1 12 fails = 0.10.8's exactly. What's New 3-5 lines approved (title "Glowworms and sleeping
+  vines"; line 7 edited). pagebot.mjs now closes a find's card after 2 s (the keepsake card paused the stage).
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
