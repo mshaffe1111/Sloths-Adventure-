@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -39,10 +39,17 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   board's rule, 3-6.md row 20; map words '...Find 2 of them.'; end card still 'N of 5'); line 1 at 2,500 after the lamp (2,350); flag gaps
   1,500-1,900 with only the pre-climax exception; world ~1,600 tall; the grotto and mushrooms come from ENG-36G (merged when final; the
   level adds `back: 'grotto'` and the mushroom xs). Checkpoint (b): the whole level playable, castBots' counts line, the trail stills both ways.
+  LOOK 8 (2:06 PM): first lay pushed 71791bcfd (level36.ts, registry, 8 line rows, goal 2; READ: the eight rows are the proposed words exactly,
+  one row each). It drafted in its scratchpad before GO and applied after GO (its events: CHECKED). Since then, unpushed: bots short of
+  the 2:20 floor and drowning on Normal at the crumbling climb, so it is lengthening the level to ~32,300 and making the crumble two runs of four
+  shelves level with the ground with a solid pillar between (Easy: a floor under each run). Watch at (b): the climb still reads as the board's beat 8.
 - ENG-36G (the grotto wall + the mushroom trail), session_01FhBbYJm9n3iEa5uz7wEtYj, high, t-eng-36g from a8f7e6d27, brief eng-36g.txt.
   Started 1:52 PM; budget 45 min -> 2:37 PM, hard stop 1 h 30 -> 3:22 PM. Drawing and data only; toy 3-88; lock unchanged; veil hash
   unchanged where no mushrooms are laid. Checkpoint (a) plan READ by the lead: mushroom light (r 44, ~4 px over the floor) never lights
   Pokey, accepted; ADDED: lay.ts refuses a mushroom whose light reaches a search fern's heart at >= FERN.litAt, with a test.
+  LOOK 8 (2:06 PM): pushed 8deff8b66 (17 files: the two painted files into src/assets/w3-36 and the inventory; fernArt draws both; lay.ts
+  refuses a mushroom off its floor or giving a fern away; engine.ts only a draw call; tests in fernArt/fernPiece/fernLamp). READ by the lead.
+  Now running its planted faults, touched tests, the lock record on a8f7e6d27 and its five stills on the toy. Stills not yet seen.
 - DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $34.99 final. Archived.
   FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
   RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
