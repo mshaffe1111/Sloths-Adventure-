@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -93,6 +93,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   SECOND FAULT (found by DIRECT-36, CHECKED by the lead 3:37 PM): tsc on b02077a8c EXIT 1, fernPiece.test.ts(211,37) 'order' not on '{}';
   on 6d9caa47e EXIT 0: its 'tsc clean' was run before its last test commit, with no log. Sent back: fix it; every named check on the exact
   reported head, its log naming the head. DIRECT-36 had merged b02077a8c (9520d035f); merges the follow-up on top.
+  LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
+  her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
+  The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
+  DIRECT-36 on 9520d035f (READ its pushed log 939d9fc0d): castBots 1-40 360/360, 0 lives, quick median 153.4 s; drawcheck 3-6 and the
+  lock running; ~35 min left after the hash (merge, tsc, traces, stills with the find strip, full suite, REPORT).
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
