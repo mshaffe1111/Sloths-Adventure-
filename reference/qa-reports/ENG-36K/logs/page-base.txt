@@ -1,0 +1,6 @@
+# head 6c0887576ec6018c1aeb71c74a68ee5367018d69 (the base), page36k.mjs both
+fern upright lessons=on wrong x 3200: walked to 3171, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern upright lessons=on rude x 15000: walked to 14985, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+fern upright lessons=off wrong x 3200: walked to 3160, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern upright lessons=off rude x 15000: walked to 14977, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+fern sideways lessons=on wrong x 3200: walked to 3171, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL

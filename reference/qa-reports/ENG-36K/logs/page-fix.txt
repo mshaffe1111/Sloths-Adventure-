@@ -1,0 +1,3 @@
+# head 454a9c246bcac6d5fb68709af3f620be34490b99 (the fix), page36k.mjs both
+fern upright lessons=on wrong x 3200: walked to 3160, crouch counted true, "Nope. That one's just a fern. Probably." on screen after 781 ms PASS
+fern upright lessons=on rude x 15000: walked to 14977, crouch counted true, "See? Rude. I told you." on screen after 735 ms PASS
