@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:09 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -37,9 +37,16 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   1.65), tracking the speed test within ~5%; no CPU model is logged. Fix: a reference workload in the same test, INTERLEAVED with the
   builds and shaped like the builder's work (the lead's two conditions); the bar = 500 ms x (ref / ref on the reference machine).
 - ENG-36L (Dot carries the light), session_01FhBbYNGLJ3dSnnA6uy6KNF, high, t-eng-36l from 717888b01, brief briefs-1210/eng-36l.txt.
-  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 (how the dark is lit today; the light query's signature) ~10:34 AM.
+  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 10:13 AM ACCEPTED 10:14 AM (REPORTED, read in the code): the
+  dark is one half-res veil (zoneArt.ts:692 drawDarkness) cut by a light list built at engine.ts:8711-8761; the only lit test today is
+  a boolean (zones.ts:177 litRing). Plan: lightField.ts lightAt (0..1, one hole profile shared with the veil), dotLamp.ts (the shape,
+  the leash), a lamp piece, lampCheck in layDirect, toy 3-89. Told: bake the lamp hole once; the lock must stay 102/102.
 - ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f from 717888b01, brief briefs-1210/eng-36f.txt.
-  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 (what exists at file:line, the plan) ~10:34 AM.
+  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 10:12 AM ACCEPTED 10:14 AM (REPORTED, read in the code): the
+  hidden relic fern exists (engine.ts:3624-3640, laid only by the old builder), no glint/dew/door; the fern hint is for 'find' only
+  and Dot never flies to a hidden fern; the kit gate holds the door; no bot can search a fern. Plan: fernPiece.ts, lay.ts rows
+  searchFerns + hollows, the door as a kit gate + a 'fern' kit piece, Dot perched on the right fern, a FERN bot skill, toy 3-88.
+  Given 36L's light query (lightAt 0..1) at 10:14 AM: glint above a stated threshold.
 - FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
 - The lead: 3-6's painted art round 1 on HF (cap $3): the fern (idle, parted, puff), the glowworm on Dot's back, hollow interiors,
   glowing pit-rim moss and crumble cracks, the glowing mushroom trail, Grandma's things' icons (names: the lead's pick, in Matt's
