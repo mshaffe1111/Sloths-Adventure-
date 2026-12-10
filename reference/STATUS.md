@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:35 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:42 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -35,15 +35,18 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   lead: 4 rewritten old tests (tighter, kept); page traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (3-5's border line 124-133 px, was
   2,100-3,300; "That was YOU?" said). Since: 6deb66932, the level's own warning once read gives way (3-3 sayspage); ACCEPTED as a rule,
   told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head.
-- ENG-RAIL (bots), session_01FhBbYLQGycNSAVgwNd7pr8, high, t-eng-rail. 11:07 AM, budget 12:07 PM, hard stop 1:07 PM. CP2 (REPORTED, its
-  logs): castBots 3-5 1-40 every line 40/40, 0 rescues, 0 lives (base: middle E 39/40); tangles fewer. COST, RULED ACCEPTED 11:35 AM: medians
-  +21 to +117 s a run (waits out heads drifting 23-40 px/s; worst single wait 25 s; shortest run 247 s, far over the floor); the
-  no-progress clock HOLDS while he waits (ENG-WATCH's rule), capped at two drift periods. Asked: run every check that reads bot times or
-  stillness on 3-5, base vs head; stop if one fails.
+- ENG-DRIFT (rail head), session_01FhBbYLxBbq1otSMtHpUgZW, high, t-eng-headdrift from t-eng-rail 739b3ffd9, brief eng-drift.txt.
+  Started 11:42 AM. Budget 45 min, hard stop 1 h 30. A LIVE 3-5 fault ENG-RAIL found: a head asleep outside its loop jumps to the loop end
+  in one frame (rail.ts:261, 186 px on roll 32). Fix: it drifts back at rest speed. Ships with 3-6's release.
+  (The first try at 11:42 AM failed to start: a short commit id; restarted with the full hash. A brief named t-eng-snap clashed with an old
+  branch: renamed. Both caught by the lead before any work.)
 - ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. Merged SPD
-  (7cbbb58ff), 36L (a87dfbd88); 36F named final 11:35 AM; DQ when final. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  (7cbbb58ff), 36L (a87dfbd88); 36F named final 11:35 AM, RAIL 11:41 AM; DQ when final. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
+- DONE: ENG-RAIL (bots) 11:07-11:41 AM (34 min of 1 h), final 739b3ffd9, tools only. The lead READ fix3-35.txt: castBots 3-5 1-40
+  all 9 lines PASS 40/40, lives 0, none under the floor (medians 247-516 s; the waits cost +21 to +117 s, RULED accepted); castBots.test
+  29/29 with the plant failing as it should; 3-3 identical; no check reading bot times got worse. Merged into ENG-36Z.
 - DONE: ENG-36F (the ferns) 10:04-11:34 AM (1 h 30 of 2 h 30), $32.85, final b58f78c57 (code ab12f1a41). The lead looked at its stills:
   glint, dew, rude puff, parting door, the hollow; the cover the lead's painted rock face; Grandma's seven things as PICTURES on the
   pop-up, the chip and the end card (names from data). clipcheck, artcheck, drawcheck 3-88, lock 102/102, 14 planted faults (REPORTED).
