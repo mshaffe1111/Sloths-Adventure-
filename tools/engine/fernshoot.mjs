@@ -39,12 +39,12 @@ const F = { wrong: 780, rude: 1010, door: 1236, x0: 1300, y: 770 };
 const run = (x) => `e.fernRuns[e.currentStage.searchFerns.findIndex((f) => f.x === ${x})]`;
 const SHOTS = [
   // (the stop at the start wakes the hall's glowworms out of view: put them back to sleep first, so the shot sees one wake)
-  { id: '1-dew-and-glint', pin: F.rude + 150, init: 'e.glowWake.clear(); for (const r of e.fernRuns) r.lit = false;', when: `e.gameTime - ${run(F.rude)}.dewAt > 0.04 && e.gameTime - ${run(F.rude)}.dewAt < 0.12 && ${run(F.door)}.glint > 0.9` },
-  { id: '2-glint-steady', pin: F.rude + 150, when: `e.gameTime - ${run(F.rude)}.dewAt > 1.2` },
+  { id: '1-dew-and-glint', pin: F.rude + 70, init: 'e.glowWake.clear(); for (const r of e.fernRuns) r.lit = false;', when: `e.gameTime - ${run(F.rude)}.dewAt > 0.04 && e.gameTime - ${run(F.rude)}.dewAt < 0.12 && ${run(F.door)}.glint > 0.9` },
+  { id: '2-glint-steady', pin: F.rude + 70, when: `e.gameTime - ${run(F.rude)}.dewAt > 1.2` },
   { id: '3-rude-sneeze', pin: F.rude - 30, duck: true, when: `e.gameTime - ${run(F.rude)}.puffAt > 0.1 && e.gameTime - ${run(F.rude)}.puffAt < 0.2` },
   { id: '4-door-parting', pin: F.door - 48, duck: true, when: `${run(F.door)}.part > 0.4 && ${run(F.door)}.part < 0.65` },
   { id: '5-door-open', pin: F.door - 110, when: `${run(F.door)}.part >= 1 && e.covers[0] > 0.99` },
-  { id: '6-hollow-entering', walkFrom: F.x0 - 60, when: `e.player.x > ${F.x0 + 30} && e.covers[0] > 0.6` },
+  { id: '6-hollow-entering', walkFrom: F.x0 - 60, when: `e.player.x > ${F.x0 + 6} && e.covers[0] > 0.75` },
   { id: '7-hollow-inside', pin: F.x0 + 260, when: `e.covers[0] === 0` },
 ];
 
@@ -108,6 +108,13 @@ for (const o of ORIENTS) {
       if (!held) await sleep(50);
     }
     if (sh.duck) await page.keyboard.up('ArrowDown');
+    // (Dot's card: tapped away, as a player reads it and taps)
+    for (let k = 0; k < 3; k++) {
+      const card = page.getByText(/Tap here when you/);
+      if (!(await card.count().catch(() => 0))) break;
+      await card.first().click({ timeout: 3000 }).catch(() => {});
+      await sleep(600);
+    }
     await sleep(300);
     const at = await page.evaluate(() => {
       const e = window.__engine();

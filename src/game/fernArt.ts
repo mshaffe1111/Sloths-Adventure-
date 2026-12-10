@@ -14,7 +14,7 @@ import type { Collectible } from './types.ts';
 /** the painted fern's width (px; as the old builder's thing fern, w3Art.ts drawThingFern) */
 export const FERN_ART_W = 150;
 /** where the glint sits on the fern (px from its foot): high in its fronds */
-const GLINT = { dx: 10, up: 66, size: 54, star: 8 } as const;
+const GLINT = { dx: 10, up: 66, size: 96, star: 12 } as const;
 /** the dew's sparkles (px from its foot) */
 const DEW: ReadonlyArray<readonly [number, number]> = [[-34, 40], [6, 70], [38, 34], [-8, 52]];
 
@@ -51,18 +51,17 @@ export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: 
   } else fern(ctx, f.x, f.y, shake, t);
   if (r.glint > 0.01) {
     // the glint: warm gold, steady while the light is on it
-    ctx.globalAlpha = r.glint * 0.9;
-    ctx.drawImage(glowPic('#ffcf6b', 'fly'), f.x + GLINT.dx - GLINT.size / 2, f.y - GLINT.up - GLINT.size / 2, GLINT.size, GLINT.size);
     ctx.globalAlpha = r.glint;
-    star(ctx, f.x + GLINT.dx, f.y - GLINT.up, GLINT.star, '#fff1c2');
+    ctx.drawImage(glowPic('#ffc95a', 'fly'), f.x + GLINT.dx - GLINT.size / 2, f.y - GLINT.up - GLINT.size / 2, GLINT.size, GLINT.size);
+    star(ctx, f.x + GLINT.dx, f.y - GLINT.up, GLINT.star, '#fff3c8');
+    star(ctx, f.x + GLINT.dx, f.y - GLINT.up, GLINT.star * 0.45, '#ffffff');
   }
   const d = dewShow(r, t);
   if (d > 0) {
     // the dew: one white flash, brief
     ctx.globalAlpha = d;
-    for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 3 + 4 * d, '#ffffff');
-    ctx.globalAlpha = d * 0.55;
-    ctx.drawImage(glowPic('#ffffff'), f.x - 40, f.y - 92, 80, 80);
+    ctx.drawImage(glowPic('#ffffff'), f.x - 70, f.y - 122, 140, 140);
+    for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 5 + 6 * d, '#ffffff');
   }
   ctx.globalAlpha = 1;
   ctx.restore();
@@ -90,7 +89,7 @@ export function drawHollowCover(ctx: CanvasRenderingContext2D, h: Hollow, shown:
   if (shown <= 0.01) return;
   ctx.save();
   ctx.globalAlpha = shown;
-  ctx.fillStyle = h.cover === 'rock' ? '#342c20' : '#141c12';
+  ctx.fillStyle = h.cover === 'rock' ? '#1d1c16' : '#111811';
   ctx.fillRect(h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 2);
   ctx.restore();
 }

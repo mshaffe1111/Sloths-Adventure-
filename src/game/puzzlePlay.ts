@@ -2140,7 +2140,7 @@ export class KitPlay {
   private drawFernPassage(ctx: CanvasRenderingContext2D, g: GateRun) {
     const w = g.wall, d = g.door;
     ctx.save();
-    ctx.fillStyle = '#2b2419';
+    ctx.fillStyle = '#1d1c16';
     ctx.fillRect(w.x - 4, w.y, w.width + 8, d.y - w.y + 6);
     // (the mouth: darker toward its middle, a rounded top)
     const r = d.width / 2;
