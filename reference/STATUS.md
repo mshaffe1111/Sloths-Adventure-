@@ -119,7 +119,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Files: reference/qa-reports/LEAD-1210/trace-39708af4b-*, *-39708af4b-sheet.jpg, registry-39708af4b.txt, dl36-39708af4b.txt.
   ENG-36K FINAL 6:55 PM (report head 50a45c1b3; CODE 39708af4b): the lead READ the REPORT and its unit-suite log (on b38bd4fd0, STOPPED by
   it at the hard-stop rule after 75 min, EXIT 143, in gen2/worlds; the only not-ok is main's TODO R-165.312; the rest of gen2/worlds and
-  src/game/art did not run: the release's full set covers them). ACCEPTED 6:56 PM. 5:10-6:55 PM (1 h 45 of 1 h; under the 2 h stop), $12.71.
+  src/game/art did not run: the release's full set covers them). ACCEPTED 6:56 PM. 5:10-6:55 PM (1 h 45 of 1 h; under the 2 h stop). ARCHIVED, $13.57 final.
   Rough, to watch in the release stills: sideways her card sits low-middle while she hovers right, and glides ~110 px left after a find
   (her usual placement; smooth); upright, on the right, her card starts lower (y 139 vs 103) under the score pill. Its first commit
   00bab1602 carries the lead's session id in its Claude-Session line (not rewritten).
