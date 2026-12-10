@@ -37,7 +37,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head. The lead's OWN page plays on
   6deb66932 (wtrel, vite 5231), CHECKED: 3-4 adult N upright lessons-off and fresh, each SHRINE, 0 lives/hits/rescues/errors, BAR PASS 7/7
   (lags 110-290 px); on the fresh save Dot's last line is ON SCREEN at the door (end still read; was lost). 3-5 kid E sideways fresh: lines 1-5 ok,
-  then the page's clock stalled at 151 s under three parallel plays (a tool limit, not seen alone); re-run alone started 11:58 AM.
+  then the page's clock stalled at 151 s with three plays at once (the tool or the game: NOT YET KNOWN); re-run alone started 12:00 PM.
   DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
   6deb66932 named to ENG-36Z at 12:01 PM.
 - ENG-DRIFT (rail head), session_01FhBbYLxBbq1otSMtHpUgZW, high, t-eng-headdrift from t-eng-rail 739b3ffd9, brief eng-drift.txt.
