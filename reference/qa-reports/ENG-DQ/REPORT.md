@@ -110,7 +110,7 @@ x4666), and the fern tip never came after the fern (base: x4738).
 
 ## Learned
 - A queue rule is not proven until a page play is traced with the queue's own events (card number, start, end, why): the SAID rows
-  alone made one card look like four showings. pagebot2.mjs (in this folder's logs as used) logs every card event; use it.
+  alone made one card look like four showings. tools/pagebot2.mjs in this folder logs every card event and when the exit scene comes; use it.
 - Fix the rank and the cut-in together, then play: my first head plays found three more holds the unit tests did not have (a level card
   left unread holding the next level line, Dot's flight eating the minimum, the tap's lesson lost on a cut card).
 
