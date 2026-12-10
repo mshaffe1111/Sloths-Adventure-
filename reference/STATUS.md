@@ -371,6 +371,15 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   test page smoke OK (title, 1-1, 2-5, 0 problems). REL merged 36f5f1036 locally as bd07a3db5 (outside reference/: level34.ts +
   directLevel34.test.ts only, its line), refreeze held for the lead's 3-5 middle-Easy ruling; the 3-4 reruns started on bd07a3db5.
   DIRECT-34 archived 9:03 PM, $41.25 in all (this reopen about $9). PR #84 open, not merged.
+- 3-5 MIDDLE-EASY RULED 9:06 PM: REL's fresh-save middle E sideways had the border line AFTER the moss line (x10005 vs x8245), which
+  broke the lead's condition. The lead's own run, middle E sideways with lessons off and the fern search untaught (a real player):
+  SHRINE 271.6 s, 0 lives/hits/rescues; border line LATE at x7208 (lag 3258) but BEFORE the moss line (x7452); every other line ok.
+  Also seen: the fern tip 'Slide down beside the fern' comes at x4738, 2,100 px past the fern (2620), held behind the start's fern
+  line. Both are how every keepsake stage's start already behaves (the fern line and the tip are engine lines, unchanged this release),
+  made visible here by the now-hidden keepsake. RULED: accepted for 0.10.9, not a stop; the fresh-save order break goes in the
+  report as the worst case. FIRST engine job after the release: Dot's queue (a line the level lays at a spot outranks a wayside or
+  tip line; a tip about a thing he has passed is dropped). REL refreezes now. (The lead's 5891dd948 subject says '9:06 PM'; it was
+  typed: the stamp in STATUS, from date, is 9:05 PM.)
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.

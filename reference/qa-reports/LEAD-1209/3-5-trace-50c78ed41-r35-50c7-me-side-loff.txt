@@ -1,0 +1,27 @@
+# r35-50c7-me-side-loff (middle Easy sideways, lessons=off, fern search untaught) on 50c78ed41: SHRINE 271.6 s, 0 lives/hits/rescues
+  SAID 2.5s x347: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.6s x530: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.7s x848: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.2s x983: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 14.5s x2564: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 22.1s x4058: Dot+3One of these plants isn't like the others. Hmm.Skip tips
+  SAID 24.6s x4738: DotSlide down beside the fern to search it.
+  SAID 25.1s x4738: Dot+2Slide down beside the fern to search it.
+  SAID 37.9s x7208: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 38.5s x7300: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 40s x7452: DotIn the moss! Hold still!
+  SAID 40.5s x7587: Dot+2In the moss! Hold still!
+  SAID 45.2s x8347: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 46.2s x8632: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 58.1s x10710: DotDon't. Move.
+  SAID 59.1s x10985: Dot+1Don't. Move.
+LATE       3950 -> x7208   lag  3258 @  37.9s  Dot    Nope. I'll be right here. In the light.   again x8347
+ok         7250 -> x7452   lag   202 @  40.0s  teach  In the moss! Hold still!
+ok        10500 -> x10710  lag   210 @  58.1s  Dot    Don't. Move.
+ok        14350 -> x14466  lag   116 @ 115.4s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17096  lag   386 @ 130.2s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24499  lag    99 @ 248.7s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27880  lag   230 @ 265.5s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)
+
+[exited with code 0]
