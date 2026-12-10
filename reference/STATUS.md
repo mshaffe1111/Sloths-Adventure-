@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:41 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:00 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -8,7 +8,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - Every new Dot/Pokey line needs Matt's word (one question per level), unless he hands the choice over (he did for 12-09's open
   choices, 8:21 PM). "Just make decisions"; "100% urgency"; "solve the WHY". Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
-- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$27.0 (keep ~$10 in reserve).
+- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$25.35 (keep ~$10 in reserve).
 - 12-04 (archive 2026-12-04-log.md:20-37): 3-6 = the board's mix WITH THE LEAD'S CHANGE: the right fern GLINTS IN DOT'S LIGHT (not
   stillness). The page: `git show origin/t-board-36:reference/design/v2/3-6.md` section 6. 3-7, 3-8, 3-9 picked the same day.
 - 12-10 9:55 AM, Matt: "You can go ahead and start."
@@ -61,15 +61,18 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the lead on the cave colour (and again at 10:41 AM: white shut inside the fern, the shelf, the hollow mouth, the button tin's edge,
   cleared with derim36.py --pockets/--outer, 7ea379be3; both lanes told to take that commit): rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
   face painted in; the pale sticker rims cleared (derim36.py). Sandbox 6b1ac089 10:09-10:33 AM, ~$1.10. Sent to 36L and 36F 10:38 AM.
-- LOOK 10:38 AM (the lead read the branches; next look 11:04 AM, set):
-  DQ 9130c1c79: fix A-E + the lead's change in dotGuide.ts; it rewrote 4 older tests (dotTeach, dotTeachRank x2, storySeen) to the
-  lead's 1.5 s ruling. READ: tighter, not looser (the level line must come within 100 ms of the 1.5 s minimum; the lesson coming back
-  once is now asserted). Accepted. CP2 counts and the 12 page traces still to come. SPD 969d2ecdd: a fixed reference workload (no
-  builder code) runs around each build; each stage is scaled by it; the bar stays 500/1500; REF 40 ms = 25.1 x 296/184 (derived, not
-  yet measured on GitHub). No CI run on its branch yet. 36L dcdc3f895: toy relaid (pit 110), rims and cracks redrawn, veilsame and
-  trace tools in; CP3 (painted pieces wired, veil-same pictures, dark tip gated) to come. 36F b0117afb1: hollow cover soft-edged,
-  count chip under the +1, glint and dew sized for a phone; CP3 (painted pieces wired, the x2581 step flown) to come.
-  Earlier looks today (CP2s; 36L's pit was 140 px vs a flown 137, the lamp changed nothing): each branch's logs hold the detail.
+- LOOK 11:00 AM (the lead opened the branches' logs and pictures):
+  DQ 28aa80400: 3-4 lessons-off page traces on 9130c1c79, adult N up / kid E side / middle E side: every line ok (lag 28-309 px), BAR
+  PASS x3 (READ in its trace files; base was BAR FAIL 5). Its 4 rewritten tests READ: tighter, kept. Fresh-save and 3-5 traces to come.
+  SPD 1198e9e8b: a 15-run reference window (scaled was noisier than raw on a 3-run window); its own sanity guard 1/8-8; the bar 500/1500
+  unchanged. CI run 48582926401 (on 68984eaae) running: its 'speed:' line is the proof. Over its 1 h budget 11:02 AM; hard stop 12:02 PM.
+  36L CP3 d7a971958: veil proof by recorded draw calls (600 veils, sha256 same as base; a planted 0.97->0.96 caught), lock 102/102,
+  flight byte-identical, lampBots 3/3 every tier, dotLamp 9/9, 502/502 related tests (REPORTED counts; pictures READ). REDO sent: the
+  oval lights a big pale stone area under the floor (the brightest thing on screen): half by 60 px below his feet; rim moss only over
+  the last 60-80 px of a lip. Accepted as is: Dot ~30 px over him on a short vine, the sideways oval, the light staying with him.
+  36F CP3 dfdb78ace: glint, dew, rude puff, parting, chip, the hollow's inside ACCEPTED (stills READ). NOT accepted: the door cover, a
+  hard dark rectangle at phone size. The lead painted a ROCK FACE (HF round 2, sandbox 6b1ac959 10:46-10:58 AM, ~$0.55, 88c12a804);
+  sent to 36F to draw tiled with a feathered edge; re-shoot to come.
 
 ## Next, in order
 1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
