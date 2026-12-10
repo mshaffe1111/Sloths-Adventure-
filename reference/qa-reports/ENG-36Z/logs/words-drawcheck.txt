@@ -1,0 +1,22 @@
+# drawcheck 3-88,3-89 both ways on a108699ae, started 12:40 PM
+draw check: 3-88, 3-89 at q0, upright and sideways, 4 spots each
+[port 17:41:48] 3-88 port 66s 4 spots, 32 counted frames, 94 sites 
+[land 17:42:00] 3-88 land 78s 4 spots, 32 counted frames, 101 sites 
+[port 17:43:00] 3-89 port 72s 4 spots, 32 counted frames, 107 sites 
+[land 17:43:12] 3-89 land 72s 4 spots, 32 counted frames, 116 sites 
+
+✓ 3-88 port
+✓ 3-89 port
+✓ 3-88 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 2200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-89 land
+  note shrunkOver2_5x 6.00 at spot 2 (x 2155) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 2.25/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (187 s; raw results in /tmp/drawcheck-UB3mlb)
+EXIT 0

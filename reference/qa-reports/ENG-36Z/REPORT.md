@@ -1,6 +1,6 @@
 # ENG-36Z: 3-6's pieces on one line, joined, then frozen (the merge box)
 
-**FROZEN HEAD: @@FROZEN@@** The code is b935ca9eb; the commits after it are this report, its logs and its pictures. Nothing changes on
+**FROZEN HEAD: @@FROZEN@@** The code is a108699ae; the commits after it are this report, its logs and its pictures. Nothing changes on
 t-eng-36z after it except a fault that stops the level (the lead decides).
 
 Branch `t-eng-36z` from main 717888b01, forward only, every commit [skip ci], pushed only to t-eng-36z. Brief: briefs-1210/eng-36z.txt on the
@@ -18,6 +18,7 @@ or REPORTED (by whom).
 | t-eng-dq | f337282ea (6deb66932; after it only its report folder: CHECKED, `git diff --name-only`) | 9ac967d17 | none |
 | fix outside the join (the lead's call B, 12:05 PM): no text under 12 px | | fa27f1bbd | |
 | fix outside the join (the lead, 12:13 PM): the end card with 1 to 7 things | | b935ca9eb | |
+| fix outside the join (the lead, 12:38 PM): a find's words read whole with Dot carrying the light | | a108699ae | |
 
 ## Each conflict and how it was settled (both lanes' behaviour kept; CHECKED: tsc EXIT 0 after each)
 1. `src/game/engine.ts:15-17` (imports): 36F's fernPiece and fernArt lines (with its final's `drawFoundThing`) + 36L's dotTips line
@@ -73,6 +74,14 @@ merge, and my output filter hid the refusal. I saw HEAD unchanged, cleared it (`
    other chips alone): its words, its count and every picture in one line at 28 px (upright, the pictures take a line of their own).
    Upright it is never one of the six chips (`StageCleared.tsx:65`). It replaces fa27f1bbd's column rule. The DEV-only `__win` card takes
    an optional `found` (App.tsx), for the stills.
+3. **a108699ae, a find's words read whole with Dot carrying the light.** Cause: carrying the lamp, Dot rests over his front shoulder (36L,
+   dotLamp.ts), right where a find's words rise (36F, "GRANDMA'S LOCKET!", `engine.ts` addFloatingText). She is a DOM sprite over the
+   canvas, so she covered their start ("...DMA'S LOCKET!": the door-open stills on fa27f1bbd). Now `drawPopups` lifts any floating word
+   that would be drawn on her box to just over her, and the words' own stacking carries on from there. The box is `DOT_WORDS_CLEAR`, 34 x 30
+   screen px each way: her sprite and her glowworm's glow. Her place comes from the lamp piece's `dotLight`. Only Dot carrying the light
+   moves a word. `src/game/findWords.test.ts` (new) runs on the real engine, 3-88 with the lamp, both ways up: he finds the door fern's
+   thing and every word drawn is checked against her box. RED before the fix (`upright: frame 0: "GRANDMA'S LOCKET!" drawn at y 702 over
+   Dot (1229, 696 ...)`, 34 frames), GREEN after.
 
 ## The proof (CHECKED by me in clean worktrees; logs in `logs/`, pictures in `pics/`)
 @@PROOF@@
@@ -85,8 +94,7 @@ merge, and my output filter hid the refusal. I saw HEAD unchanged, cleared it (`
    probe: the door fern read 0.91 at the toy's start and fell to 0.15 as the dark came. So every right fern starts a glint that fades, and
    (REPORTED from stepFern's code: its `lit` starts false) every wrong fern's dew flashes once at the start. Off screen in 3-88; a level
    that opens with a fern on screen in its dark would show it. That is the fern piece's to change.
-3. **Dot over the find's words.** Carrying the lamp, Dot rests over his front shoulder (36L), right where the find's words rise (36F). In
-   the door-open stills she covers the start of "GRANDMA'S LOCKET!", so it reads "...DMA'S LOCKET!" (pics/fern-door-open-rock-cover-*.jpg).
+3. (Dot over the find's words: found here, then fixed at the lead's call, a108699ae above.)
 4. Sideways, her light already covers the hall's first wrong fern where she takes the lamp (x 400), so the sideways `0a` still shows that
    fern at her light's BACK edge (upright it is the front edge).
 5. `tools/engine/fernshoot.mjs` (and my own card script, the first time) kill the `npx` wrapper and leave the vite server running. Nine

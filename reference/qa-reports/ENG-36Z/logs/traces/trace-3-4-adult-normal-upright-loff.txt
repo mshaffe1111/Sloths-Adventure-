@@ -1,0 +1,11 @@
+# 3-4-adult-normal-upright-loff on b935ca9eb (vite dev, the lead's pagebot.mjs, save: loff)
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":163,"end":"shrine","g":153.9,"x":24510,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3 Dot That was YOU? I thought it was them."}
+EXIT 0
+ok          480 -> x637    lag   157 @   2.8s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1727   lag   127 @   8.0s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5375   lag   125 @  37.5s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x9967   lag    27 @  73.7s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20541  lag   151 @ 138.8s  Pokey  They were humming it the whole time.
+ok        21900 -> x22088  lag   188 @ 145.0s  Pokey  I didn't hurry once.
+ok        23400 -> x23681  lag   281 @ 150.8s  Dot    That was YOU? I thought it was them.
+BAR PASS
