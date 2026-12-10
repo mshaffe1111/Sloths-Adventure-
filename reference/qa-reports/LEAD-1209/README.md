@@ -43,3 +43,9 @@ CHECKED on the page (wt35p, vite 5198, fresh save). adult Normal upright SHRINE 
 within 600 px of its spot except the curtain line (1,254 / 1,611 px, behind the rope lesson, allowed). FOUND: Dot's closing reply is on
 screen ~1 s before the shrine scene replaces it (cut off in effect); sent back: exit out ~700 px. Asked: the pebble line shows twice.
 Files: 3-5-plays-038358544.jsonl, 3-5-trace-038358544.txt.
+
+## 3-5 at 83b431809, played 7:09 PM
+CHECKED on the page: adult Normal upright SHRINE 210.6 s; kid Easy sideways SHRINE 222.3 s; each 0 lives/hits/rescues/errors. Lines trace
+PASS both; Dot's reply ~3.5 s on screen before the shrine (fixed). FOUND: Dot's first card is now ZONE_LINE.dark "So dark. Follow the
+fireflies." (no fireflies on screen; the still at 3 s shows awake glowworms) where it was darkStill: from 1c3746363's zone split. Sent back.
+TOOL NOTE: after a checkout in wt35p, restart vite: a stale module instance left the bot unhooked (`{"none":true}`) twice.

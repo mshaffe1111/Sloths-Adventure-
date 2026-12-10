@@ -241,6 +241,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   35/70 reversed (cap 60%); lone 5/12 (cap half): PASS; as shipped printed 35/69, lone 5/9. I read the diffs: thresholds unchanged.
   Candidate run 48436214662 on 1e3d3ab80 (pushed without skip). The lock and the 94-file set restarted on caadf0f8a (a container restart
   cut them at ~7:04 PM). LEAD PAGEBOT NOTE: after a checkout in wt35p restart vite (a stale module instance left the bot unhooked).
+- LEAD PLAY of DIRECT-35 83b431809 (7:09 PM, CHECKED on the page): adult N upright SHRINE 210.6 s, kid E sideways SHRINE 222.3 s, 0 lives/hits/
+  rescues/errors; lines trace PASS both; Dot's reply ~3.5 s before the shrine. FOUND: the first card became "So dark. Follow the fireflies."
+  (no fireflies; was darkStill) from 1c3746363's zone split: sent back (first zone's lights sleep, data only). REL-0109 7:10 PM red:
+  paintcheck (0) "3-5|moss_stone|h52|pillar" FIXED but still listed (old 3-5's breach gone): RULED (a) delete on the candidate.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
