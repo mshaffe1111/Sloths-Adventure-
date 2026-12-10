@@ -127,6 +127,10 @@ Every gate in the table, in order. Run the full unit suite in the background (it
   - stageQuality's speed test: wall time -> this thread's CPU time (`process.threadCpuUsage`: p90 103 ms alone, 105-109 beside 8 busy
     processes, while the wall clock read 284-327). The bar is unchanged (p90 500, max 1500); the next test plants a doubled loop
     (`setBuildRepeatForTest`) sized from the same run's p90 and must see it fail, every run.
+  - 2026-12-10 (ENG-SPD): thread CPU still moves with the runner (same code: p90 296, 456, 507 FAILED the 0.10.9 deploy, 319 ms; every
+    other test in those jobs ran 1.00/1.54/1.65/1.05x as long). Each stage's time is now scaled by the runner's own speed: a fixed
+    reference workload (no stage-builder code) runs beside every build, scale = REF.ms (40, the runner of run 48453927816) / its median.
+    The line prints the CPU, the reference, raw and scaled; the bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
 
 ## Tried and didn't work
 - Hard-coding unsafe-inset bands and ignoring CSS: headless Chrome's `env(safe-area-inset-*)` is 0, so the game placed things in the bands and every screen "failed". Chrome's CDP `Emulation.setSafeAreaInsetsOverride` (Chromium 153 here) makes `env()` real; use it.

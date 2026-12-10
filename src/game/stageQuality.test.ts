@@ -534,21 +534,24 @@ function refCpu(): number {
   if (refWork() < 0) throw new Error('reference workload checksum');
   return cpuMs() - c0;
 }
-/** each stage's best of `runs` builds in this thread's CPU ms, raw and scaled to the reference machine; a reference run beside every build
- *  (alternating, so both see the same load at the same moment), the scale from their median */
+/** each stage's best of `runs` builds in this thread's CPU ms, raw and scaled to the reference machine. A reference run before and after
+ *  every build (alternating, so both see the same load at the same moment); each stage is scaled by the median of the reference runs
+ *  around its own builds, so a load that comes and goes during the test is matched where it lands */
 function buildCpu(sample: (typeof levels)[number][], runs: number): { raw: number[]; scaled: number[]; ref: number[]; scale: number } {
   const ref: number[] = [];
+  const scaled: number[] = [];
   const raw = sample.map((l) => {
     let best = Infinity;
+    const around = [refCpu()];
     for (let k = 0; k < runs; k++) {
-      ref.push(refCpu());
       const c0 = cpuMs(); stage(l, null); best = Math.min(best, cpuMs() - c0);
+      around.push(refCpu());
     }
-    ref.push(refCpu());
+    ref.push(...around);
+    scaled.push((best * REF.ms) / median(around));
     return best;
   });
-  const scale = REF.ms / median(ref);
-  return { raw, scaled: raw.map((m) => m * scale), ref, scale };
+  return { raw, scaled, ref, scale: REF.ms / median(ref) };
 }
 /** what is wrong with these timings against SPEED ('' when they pass) */
 function speedFault(ms: number[]): string {
