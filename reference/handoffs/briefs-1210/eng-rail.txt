@@ -1,0 +1,33 @@
+ENG-RAIL: THE BOTS WAIT OUT A SLEEPING HEAD AND HOLD STILL THROUGH THEIR REACTION. Role engine (tools only), effort high. Base: main at
+717888b01 (`git fetch origin main`, `git rev-parse 717888b01`). Branch t-eng-rail from that hash (checked free 12-10), forward only, every
+commit [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
+
+BUDGET 1 h, hard stop 2 h. CHECKPOINT 1 at 20 minutes: the WHY (below), traced, with frame numbers. Message the lead at each checkpoint.
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief. Then tools/inspect/firsttimer.ts: railPlan (~:5714) and its
+constants (~:1095-1108), the pebble plan beside it, its state (~:2026-2030); tools/inspect/castBots.ts; tools/inspect/huntedBots.ts;
+src/game/hush.ts (HUSH.leaves) and rail.ts (inLight) for what the bot must answer.
+
+THE FAULT (found by REL-0109, 12-09 7:57 PM, accepted for 0.10.9 with the trace): castBots on 3-5 "Sleeping Vines", seeds 1-40: 8 of 9
+lines 40/40, middle Easy 39/40. Seed 32, traced inside castBots: railPlan creeps on head 3's leaves (now wholly under its loop), wakes it,
+runs back to the 13000 curtain, creeps out again as soon as it sleeps; 20 s without progress, then a rescue at x13086. A BOT POLICY gap,
+not a stage fault: (a) it never waits for a sleeping head to drift on past the reach of a creep before going; (b) it moves during its own
+reaction delay while it stands in the light.
+1. FIND WHY FIRST (CHECKPOINT 1): reproduce seed 32 middle Easy; show the frames: where the head is, its mood, his x, his press, at each
+   wake. Say whether (a), (b) or both cause the loop, with numbers.
+2. THE FIX, in the bot only (never the stage, never the hunter): a sleeping head whose reach covers his way on is waited out (he holds
+   still, out of its light, until it has drifted past or a pebble moves it, as a person would); through his reaction delay in a light he
+   holds still. Any stage by its data: no stage id in the code (generalitycheck).
+THE BAR (each with its counts line and log path):
+a. castBots 3-5 seeds 1-40, every line: 40/40, no rescue, lives lost stated per line (0 expected). Seed 32 middle Easy on its own: to the
+   door, no rescue, with its time.
+b. A planted check: the old policy restored on seed 32 fails again (a test or a logged run), so the bar sees the fault.
+c. No other stage got worse: castBots 3-3 1-12 (12/12 every line, as on 717888b01), huntedBots on 3-90 seeds 1-3 both settings (every tier
+   to the door, 0 strands, as ENG-35Z logged), and the whole of firsttimer.test.ts and castBots.test.ts. Base numbers from 717888b01 beside
+   yours, same seeds.
+d. tsc; generalitycheck. The bots do not build stages: the lock is not needed (say so).
+Not in this job: the hunter's own rules, 3-5's layout, any other bot skill (name others you see under "Found, not mine").
+REPORT: reference/qa-reports/ENG-RAIL/REPORT.md on t-eng-rail: the exact next step at the top, the WHY with frames, what changed
+(file:line), the proof table with counts lines, minutes against 1 h, cost. CHECKED vs REPORTED on every claim. Never put a model name
+in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
