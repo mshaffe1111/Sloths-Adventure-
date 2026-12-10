@@ -139,7 +139,7 @@ import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
-import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
+import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
 import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
@@ -513,6 +513,11 @@ const WARN_LINE = { warn: true } as const;
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
 export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number }
 
+/** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
+ *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
+ *  over her). She is a DOM sprite over the canvas, so the words cannot be drawn above her: they go clear of her */
+export const DOT_WORDS_CLEAR = { w: 34, h: 30 } as const;
+
 export class GameEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -723,6 +728,8 @@ export class GameEngine {
   private readonly veilDraw = { lights: null as VeilLight[] | null, dark: undefined as Parameters<typeof drawDarkness>[7] | undefined };
   /** the pieces' own veil lights this frame (world px; Dot's lamp), reused */
   private readonly pieceVeil: VeilLight[] = [];
+  /** where Dot rests while she carries the light, read by drawPopups (DOT_WORDS_CLEAR); reused */
+  private readonly popDot: DotLight = offLight();
   /** the QA visibility check (tools/qa/meecaVisible.cjs): leave Meeca out of the next frames drawn */
   qaHideHero = false;
   /** World 3's glowworms (zones.ts): how long he has stood still in the dark, and when each sleeping light woke (game time, by id) */
@@ -9350,12 +9357,19 @@ export class GameEngine {
     ctx.lineJoin = 'round';
     const cam = this.camera;
     const placed: Array<{ x0: number; x1: number; y: number }> = [];
+    // (Dot carrying the light rests where a find's words rise: no word is drawn on her or her glowworm's glow; one that would be is
+    //  lifted over her, DOT_WORDS_CLEAR. ENG-36Z: 36L's lamp over 36F's words)
+    const dot = this.popDot;
+    if (this.pieces.length) piecesLight(this.pieces, this.pieceHost, dot);
+    else dot.on = false;
+    const dotOn = dot.on && dot.lamp, dw = DOT_WORDS_CLEAR.w / this.zoom, dh = DOT_WORDS_CLEAR.h / this.zoom;
     // (newest last, so the newest climbs above the older ones)
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
       const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, ft.x));
       let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, ft.y));
+      if (dotOn && x - half < dot.x + dw && x + half > dot.x - dw && y > dot.y - dh && y - fs < dot.y + dh) y = dot.y - dh - 2;
       for (let k = 0; k < 6; k++) {
         const hit = placed.find((q) => x - half < q.x1 && x + half > q.x0 && Math.abs(y - q.y) < fs + 2);
         if (!hit) break;
