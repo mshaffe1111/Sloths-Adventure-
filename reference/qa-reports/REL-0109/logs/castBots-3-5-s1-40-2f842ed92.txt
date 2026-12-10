@@ -1,0 +1,14 @@
+Wed Dec  9 19:53:45 EST 2026
+castBots 3-5, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 224.3 s (min 220); hits 11 lives 0 (tangle 11); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+kid    easy   PASS 40/40; under the floor 0; time median 233.7 s (min 223.5); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  normal PASS 40/40; under the floor 0; time median 227.5 s (min 221.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  easy   PASS 40/40; under the floor 0; time median 242.9 s (min 241.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  normal PASS 40/40; under the floor 0; time median 467.4 s (min 414.6); hits 37 lives 0 (tangle 37); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  easy   PASS 40/40; under the floor 0; time median 343.8 s (min 301.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle normal PASS 40/40; under the floor 0; time median 261.8 s (min 241.8); hits 5 lives 0 (tangle 5); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle easy   PASS 39/40; under the floor 0; time median 275.5 s (min 259.3); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+        fail 1: shrine rescued x1  (seeds 32)
+expert normal PASS 40/40; under the floor 0; time median 252 s (min 231.6); hits 8 lives 0 (tangle 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+EXIT 0
+Wed Dec  9 19:55:24 EST 2026

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: every find is well formed
+ok 1 - every find is well formed
+  ---
+  duration_ms: 0.686459
+  type: 'test'
+  ...
+# Subtest: finds never share a stage with a boss or the Thorn Gate
+ok 2 - finds never share a stage with a boss or the Thorn Gate
+  ---
+  duration_ms: 0.284165
+  type: 'test'
+  ...
+# Subtest: each find sits in its own stage, on ground the player can reach, clear of the start and exit
+not ok 3 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+  ---
+  duration_ms: 20351.928817
+  type: 'test'
+  location: '/tmp/claude-0/s/142822886437/scratchpad/wt-m5/src/game/finds.test.ts:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-5: a fern hides it, unless it is a note or the snail
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/142822886437/scratchpad/wt-m5/src/game/finds.test.ts:48:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: random layouts still place the find almost every time and stay beatable
+ok 4 - random layouts still place the find almost every time and stay beatable
+  ---
+  duration_ms: 7720.369749
+  type: 'test'
+  ...
+# Subtest: what has been found is read back safely
+ok 5 - what has been found is read back safely
+  ---
+  duration_ms: 0.961935
+  type: 'test'
+  ...
+# Subtest: the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+ok 6 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+  ---
+  duration_ms: 0.421849
+  type: 'test'
+  ...
+EXIT 143

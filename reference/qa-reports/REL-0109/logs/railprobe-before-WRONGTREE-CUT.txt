@@ -1,0 +1,23 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error: Transform failed with 3 errors:
+/tmp/claude-0/s/142822886437/scratchpad/tools/railprobe.ts:4:30: ERROR: Top-level await is currently not supported with the "cjs" output format
+/tmp/claude-0/s/142822886437/scratchpad/tools/railprobe.ts:5:44: ERROR: Top-level await is currently not supported with the "cjs" output format
+/tmp/claude-0/s/142822886437/scratchpad/tools/railprobe.ts:6:25: ERROR: Top-level await is currently not supported with the "cjs" output format
+    at failureErrorWithLog (/home/user/sloths-adventure-/node_modules/tsx/node_modules/esbuild/lib/main.js:1752:15)
+    at /home/user/sloths-adventure-/node_modules/tsx/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/home/user/sloths-adventure-/node_modules/tsx/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/home/user/sloths-adventure-/node_modules/tsx/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/home/user/sloths-adventure-/node_modules/tsx/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
+  name: 'TransformError'
+}
+
+Node.js v22.23.5
+EXIT 1

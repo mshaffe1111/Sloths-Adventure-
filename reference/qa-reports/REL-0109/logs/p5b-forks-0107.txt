@@ -1,0 +1,20 @@
+TAP version 13
+# FORKS counts: the old population, designed layouts: odd stages ordinary 21 reversed 20; every old-generator stage ordinary 35 reversed 35. 31 old-generator stages (the fixed 0.10.7 population; 3-5 now direct, built here as the old generator laid it) x 3 variants: 12 builds with one fork, 5 of them reversed (at most half); 81 builds with 2+ forks, 16 of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)
+# FORKS counts: the reversed share 35 of 70 = 50% (at most 60%)
+# FORKS counts, AS SHIPPED (printed, not a rule): 30 old-generator stages: designed layouts ordinary 34 reversed 35; 9 builds with one fork, 5 of them reversed
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 1 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 3602.687489
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4473.602164
+EXIT 0

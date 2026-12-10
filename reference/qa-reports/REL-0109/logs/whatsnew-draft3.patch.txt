@@ -1,0 +1,38 @@
+diff --git a/package.json b/package.json
+index 9afd31f64..7a1b1e39b 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "name": "sloths-rainforest-adventures",
+   "private": true,
+-  "version": "0.10.8",
++  "version": "0.10.9",
+   "type": "module",
+   "scripts": {
+     "dev": "vite --port=3000 --host=0.0.0.0",
+diff --git a/src/game/whatsNew.ts b/src/game/whatsNew.ts
+index 76812cfff..1a8166b7b 100644
+--- a/src/game/whatsNew.ts
++++ b/src/game/whatsNew.ts
+@@ -19,6 +19,20 @@ export interface Release {
+ }
+ 
+ export const WHATS_NEW: Release[] = [
++  {
++    version: '0.10.9',
++    date: '2026-12-09',
++    title: 'Glowworms and sleeping vines',
++    items: [
++      'New stage: The Humming Glowworms. They hum when I bump them.',
++      'I stand still on a glowing ledge, and they show me their tune.',
++      'Then I creep along and play it back. Hum it right and they turn gold.',
++      'New stage: Sleeping Vines. An old thorn vine sleeps on the cave roof.',
++      'I hide in the moss, creep over dry leaves and run to the light.',
++      'I toss a pebble, and it goes to look where the pebble landed.',
++      'If I slip up three times in one spot, Dot reminds me how to get past it.',
++    ],
++  },
+   {
+     version: '0.10.8',
+     date: '2026-12-08',

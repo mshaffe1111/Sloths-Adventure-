@@ -1,0 +1,3 @@
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 101/102
+  3-4: 32 builds moved (normal 16, easy 16); parts: backdrops, checkpoints, clocks, collectibles, direct, enemies, exitTotemX, exitTotemY, ledges, platforms, pods, proto.beats, proto.dress, proto.hints, proto.hollows, proto.movedPickups, proto.ownPetals, proto.thorns, proto.w3decor, ropes, safeWater, size, spawnX, spawnY, tempo, threads, trees, vines, waterY, zones

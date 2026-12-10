@@ -1,0 +1,8 @@
+REL-0109: paintcheck.known.json loses 3-5|moss_stone|h52|pillar: the old 3-5's breach is gone with 3-5 shipping as its direct file (the lead's ruling (a), 7:09 PM) [skip ci]
+
+candidate run 48436214662 (1e3d3ab80), gates / paintcheck (0): 'FIXED, still listed (take it off paintcheck.known.json):
+3-5|moss_stone|h52|pillar'; 0 new breach lines. A shrink-only list losing a fixed entry, as it is built to.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FhBbYKE5Ga9Yqo4dGpnbgp
+
