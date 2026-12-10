@@ -38,7 +38,38 @@ machine (a slower or shared-core runner), not GC or JIT inside the thread: that 
 - `reference/methods/gates.md` (the GATE-FLAKE entry): one bullet on what the speed test measures now.
 
 ## Proof (logs in `reference/qa-reports/ENG-SPD/logs/`)
-__PROOF__
+All CHECKED by me in a clean worktree at the head named. The speed test's own line is quoted as "ref / raw p90 / scaled p90".
+
+| bar | result | counts line | log |
+|---|---|---|---|
+| a. the planted slowdown still fails | every run of the planted test passed (it saw the slowdown fail): 14/14 on 1198e9e8b, 10/10 on 68984eaae, and in the whole file | `# tests 2 # pass 2 # fail 0` each; whole file `ok 26 - the speed test fails on a planted slowdown` | `logs/final2-head-1198e9e8b.txt`, `logs/whole-stageQuality-1198e9e8b.txt` |
+| b. quiet, alone (5 runs, 1198e9e8b) | ref 35.7-38.8 ms; raw p90 173-190; **scaled p90 279/280/281/288/292** | `# pass 2 # fail 0` x5 | `logs/final2-head-1198e9e8b.txt` |
+| b. beside 8 busy processes (3) | raw 179-197; **scaled 278/290/302** | `# pass 2 # fail 0` x3 | same |
+| b. 4 memory-thrash processes (2) | raw 178/201; **scaled 280/314** | `# pass 2 # fail 0` x2 | same |
+| b. one shared core: taskset -c 0 + a busy loop (2) | raw 176/195; **scaled 274/292** | `# pass 2 # fail 0` x2 | same |
+| b. SLOWED: V8 optimiser off (`node --no-opt`) | ref 236.7 ms; **raw 1095 (x6)**; **scaled 265** | `# pass 2 # fail 0` | same |
+| b. SLOWED: interpreter only (`node --jitless`) | ref 284.9 ms; **raw 1298 (x7)**; **scaled 263** | `# pass 2 # fail 0` | same |
+| b. summary | 14 runs: scaled 263-314 (quiet median 281: -6% to +12%); raw moved up to 7x and scaled held within 10% | | |
+| c. tsc | `npx tsc --noEmit -p .` exit 0 on 1198e9e8b | `tsc 0` | (run inline) |
+| c. the whole of stageQuality.test.ts (nothing imports a test file) | 1198e9e8b, run beside the lock record (loaded) | `# tests 26 # pass 26 # fail 0` | `logs/whole-stageQuality-1198e9e8b.txt` |
+| c. the lock vs 717888b01 | recorded on 717888b01, checked on 1198e9e8b: **102/102 unchanged**. Cut to `--layouts 2` (408 builds: 102 stages x 2 layouts x both settings), not 16: at 16, one run took about 2 min a stage here (~3 h a run). The branch diff touches only `src/game/stageQuality.test.ts` and `reference/`, no code the builder runs | `lock: wrote 408 builds of 102 stages` / `lock: 102/102 stages unchanged` | `logs/lock-717888b01-vs-1198e9e8b-layouts2.txt` |
+| d. gates.md | one bullet under GATE-FLAKE: what the speed test measures now | | `reference/methods/gates.md` |
+| CI (68984eaae: the same reference and REF.ms; only the 15-run window is newer) | __CI__ | | Candidate run 48582926401 |
+
+How the fix got here (each a run on this container, logs kept):
+- v1, the built-in reference, one scale for the run (`logs/barb-v1.txt`): quiet scaled 315/317/328, but one beside-8-busy run read 396 (+23%).
+- v2, each stage scaled by its own 3 reference runs (`logs/barb-v2.txt`, `logs/barb2.txt`): loads 261-323; `--jitless` moved the reference
+  x2.6 and the builder x6.8 (scaled 823/837, FAILED). The reference was built-in-heavy where the builder is JIT code.
+- v3, a hand-written sweep added (`logs/cal.txt`): with the optimiser off, ref x6.1 and builder x5.4; scaled held. But the per-stage window of 3 made
+  scaled noisier than raw (quiet 249/290/339 on 68984eaae, `logs/final-68984eaae.txt`). Then the window went to 15 and the head is above.
+
+Not proven here: a slower CPU. In this container, busy processes, a shared core and memory thrash do not move thread CPU at all (raw p90
+stayed 173-218). Only V8 flags move it, and they change the code's speed, not the machine's. The CI line is the real cross-machine proof.
+
+Open finding (CHECKED once, not yet explained): in the whole-file run, raw p90 was 234 ms against ~180 alone, while the reference read
+38.6 (~36-39 alone), so scaled read 363. That run had the lock record running beside it, and it builds after 24 other tests have filled the heap.
+If the whole file inflates raw by ~1.25x everywhere, REF.ms 58 (derived from isolated runs) makes the bar ~15% STRICTER than before on
+the reference runner (39.8 x 296/234 = 50 would match it), never looser. The CI line settles it: compare its reference time with 58.
 
 ## Found, not mine (the same fault: a wall-clock bar that moves with the machine)
 - `src/audio/meecaMusic.test.ts:25`: `performance.now()` with a bar of 50 ms on the main thread. This is the tightest one.
