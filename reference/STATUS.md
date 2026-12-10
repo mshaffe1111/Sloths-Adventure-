@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:04 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:09 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -32,7 +32,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq from main 717888b01, brief briefs-1210/eng-dq.txt.
   Started 10:02 AM. Budget 2 h (to ~12:02 PM), hard stop 4 h. CP1 (faults at file:line + red tests) due ~10:32 AM.
 - ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd from 717888b01, brief briefs-1210/eng-spd.txt.
-  Started 10:02 AM. Budget 1 h (to ~11:02 AM), hard stop 2 h. CP1 (the WHY with numbers) due ~10:22 AM.
+  Started 10:02 AM. Budget 1 h (to ~11:02 AM), hard stop 2 h. CP1 10:11 AM, ACCEPTED 10:10 AM (REPORTED, from its gh api reads of
+  test (4) in the four runs): THE MACHINE. Every test in the shard ran 1.5-1.7x slower on the two slow runners (machine index 1.54,
+  1.65), tracking the speed test within ~5%; no CPU model is logged. Fix: a reference workload in the same test, INTERLEAVED with the
+  builds and shaped like the builder's work (the lead's two conditions); the bar = 500 ms x (ref / ref on the reference machine).
 - ENG-36L (Dot carries the light), session_01FhBbYNGLJ3dSnnA6uy6KNF, high, t-eng-36l from 717888b01, brief briefs-1210/eng-36l.txt.
   Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 (how the dark is lit today; the light query's signature) ~10:34 AM.
 - ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f from 717888b01, brief briefs-1210/eng-36f.txt.
@@ -40,7 +43,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
 - The lead: 3-6's painted art round 1 on HF (cap $3): the fern (idle, parted, puff), the glowworm on Dot's back, hollow interiors,
   glowing pit-rim moss and crumble cracks, the glowing mushroom trail, Grandma's things' icons (names: the lead's pick, in Matt's
-  one 3-6 question with the lines).
+  one 3-6 question with the lines). Spec reference/art/hf36/spec-36a.json (43 takes; commit 5db8f8949). SANDBOX
+  6b1ac089a2c5a64bfd8c9077 (rtx-pro-6000, limit 40 min) created 10:09 AM; run a36 started (the model downloading first).
 
 ## Next, in order
 1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
