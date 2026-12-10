@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -49,7 +49,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Pokey, accepted; ADDED: lay.ts refuses a mushroom whose light reaches a search fern's heart at >= FERN.litAt, with a test.
   LOOK 8 (2:06 PM): pushed 8deff8b66 (17 files: the two painted files into src/assets/w3-36 and the inventory; fernArt draws both; lay.ts
   refuses a mushroom off its floor or giving a fern away; engine.ts only a draw call; tests in fernArt/fernPiece/fernLamp). READ by the lead.
-  Now running its planted faults, touched tests, the lock record on a8f7e6d27 and its five stills on the toy. Stills not yet seen.
+  Reported FINAL 2:15 PM (19 min), code 197153ab1. The lead READ its logs (each names 197153ab1): red on base 0/4; touched 352/352; tsc 0;
+  veil sha 863029bd3c23ba94 (same); lock 102/102; drawcheck PASS; artcheck, generality PASS; 5 plants each failing. The lead LOOKED at its
+  stills: the mushroom trail reads right both ways, ACCEPTED. The grotto NOT accepted: a bright hard-edged rectangle pasted on the cave,
+  squashed (1.75:1 painting in a 600x190 box). hollow-small has the same fault; the lead let it through in ENG-36F (his miss).
+  RULED 2:17 PM: one engine packet for both walls (rule 3, not the level's box): keep the picture's shape (cover, crop, floor on floor, ceiling
+  and floor visible), feathered edges, never brighter than the lit floor beside it (a number for the edge step), stills before/after at the toy's
+  box and 3-6's last hollow's, a RED/GREEN aspect test. Budget 30 min (about 2:46 PM), hard stop 3:22 PM unchanged.
 - DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $34.99 final. Archived.
   FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
   RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
