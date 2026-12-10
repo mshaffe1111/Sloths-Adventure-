@@ -16,6 +16,7 @@ import { layDirect, FERN_DOOR, type Beat, type DirectLayout, type Setting } from
 import { DITCH, LEVEL_36, LINES_36, LINE_IDS_36, pathY, X, Y } from './direct/level36.ts';
 import { THINGS } from './fernPiece.ts';
 import { validateStage } from './levelCheck.ts';
+import { darkRims } from './gen2/dark.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -155,6 +156,16 @@ test('the ditches: each 80 px wide and 40 deep, solid ground both sides, clear o
   }
 });
 
+test("Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings", () => {
+  for (const s of SETTINGS) {
+    const rims = darkRims(generateStage(cfg(), s) as never).filter((r) => r.dir > 0);
+    for (const x of [...X.ledges.filter((_, i) => i % 2 === 1), X.highStep[1], X.drop2, X.drop3, X.hollow2.x1, ...X.runs.map(([a]) => a), X.highPit[0]]) {
+      const r = rims.find((q) => Math.abs(q.x - x) <= 1);
+      assert.ok(!r || (r.light && !r.light.sleep), `${s}: the rim at ${x} lands at ${r?.land.x},${r?.land.y} unseen and unlit`);
+    }
+  }
+});
+
 test('Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower', () => {
   for (const k of ['searchFerns', 'hollows', 'flags', 'says', 'climbs', 'curtains'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
   for (const h of all('normal', 'hearts')) assert.ok(all('easy', 'hearts').some((q) => q.x === h.x), `Easy lacks the heart at ${h.x}`);
@@ -162,9 +173,9 @@ test('Easy is never harder in any number: the same ferns, things, hollows, flags
   for (const f of all('normal', 'floors').filter((q) => q.y !== Y.mid + 90)) assert.ok(all('easy', 'floors').some((q) => JSON.stringify(q) === JSON.stringify(f)), `Easy lacks the floor ${f.x0}-${f.x1}`);
   for (const [x0, x1] of X.runs) {
     const dip = (s: Setting) => all(s, 'floors').find((f) => f.x0 === x0 && f.x1 === x1)!;
-    assert.ok(dip('easy').y === Y.mid + 50 && dip('normal').y === Y.mid + 90, `the dip under the crumbling run ${x0}-${x1}: Easy 50, Normal 90`);
+    assert.ok(dip('easy').y === Y.mid + 40 && dip('normal').y === Y.mid + 90, `the dip under the crumbling run ${x0}-${x1}: Easy 40, Normal 90`);
   }
-  assert.ok(all('easy', 'floors').some((f) => f.x0 === X.highPit[0] && f.y === Y.high + 50), "Easy: the landing's pit has a floor");
+  assert.ok(all('easy', 'floors').some((f) => f.x0 === X.highPit[0] && f.y === Y.high + 40), "Easy: the landing's pit has a floor");
   assert.ok(!all('normal', 'floors').some((f) => f.x0 === X.highPit[0]), "Normal: the landing's pit has no floor");
   assert.ok(all('normal', 'softWater').some((w) => w.x0 === X.highPit[0] && w.x1 === X.highPit[1]), "Normal: soft moss under the landing's pit (STAGE-RULES.md:362)");
   const [rn, re] = [all('normal', 'roots')[0], all('easy', 'roots')[0]];

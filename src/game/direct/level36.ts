@@ -19,10 +19,13 @@ import { DOT_LINES } from '../dotLinesData.ts';
 export const Y = { low: 1400, mid: 1100, high: 800, nook: 500, height: 1600 } as const;
 /** a ditch's width and depth (px): he drops in and hops out (40 px: a single press's step, flight.ts), never a fall */
 export const DITCH = { w: 80, deep: 40 } as const;
+/** a ledge's step (px): up 40, down 40, a single press's hop, and a step down she shows from its rim (40 under at most: lampLightsRim) */
+export const STEP = 40;
 /** a root's height over its floor on each setting (3-4's: a held jump catches it on Normal, a tap on Easy) */
 const ROOT_UP = { normal: 190, easy: 170 } as const;
-/** how far under the ground a crumbling run's dip lies (px): the lamp toy's 90 on Normal; Easy 50, a single hop back up */
-const DIP = { normal: 90, easy: 50 } as const;
+/** how far under the ground a crumbling run's dip lies (px): the lamp toy's 90 on Normal; Easy 40, a single hop back up, and in Dot's light
+ *  from the rim (dark.ts lampLightsRim: a landing at most 40 px under the rim's floor is seen) */
+const DIP = { normal: 90, easy: 40 } as const;
 
 /** the level's lines by their dotLinesData id (Matt's words, PROPOSED 10:42 AM 12-10: a change from him is a text edit in that one row) */
 export const LINE_IDS_36 = {
@@ -94,13 +97,13 @@ export const X = {
 export function pathY(x: number): number {
   if (x < X.cliff1) return Y.low;
   if (x < X.cliff2) return Y.mid;
-  if (x < X.drop1) return x >= X.highStep[0] && x < X.highStep[1] ? Y.high - 50 : Y.high;
+  if (x < X.drop1) return x >= X.highStep[0] && x < X.highStep[1] ? Y.high - STEP : Y.high;
   if (x >= X.hollow2.x0 && x < X.hollow2.x1) return Y.mid - 160;
   for (const q of X.stair) if (x >= q.x0 && x < q.x1) return Y.mid - q.up;
   const k = X.ledges.findIndex((l, i) => x >= l && x < (X.ledges[i + 1] ?? l));
-  if (k >= 0) return k % 2 ? Y.mid : Y.mid - 50;
+  if (k >= 0) return k % 2 ? Y.mid : Y.mid - STEP;
   if (x < X.cliff3) return Y.mid;
-  if (x >= X.highPit[0] && x < X.highPit[1]) return Y.high + 50;
+  if (x >= X.highPit[0] && x < X.highPit[1]) return Y.high + DIP.easy;
   if (x < X.drop2) return Y.high;
   if (x < X.drop3) return Y.mid;
   return Y.low;
@@ -129,11 +132,13 @@ function layout(s: Setting): DirectLayout {
         // (the trail: glowing mushrooms on the high floor, leading off the path to the nook's vine (ENG-36G); the nook its own band)
         { x0: X.cliff2, x1: X.drop1, floor: Y.high, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }], mushrooms: [...X.trail] },
         { x0: X.nook.x0 - 60, x1: X.nook.x1 + 60, floor: Y.nook, glows: [{ x: X.brooch, y: Y.nook - 80, awake: true }] },
-        { x0: X.drop1, x1: 25200, floor: Y.mid, glows: [{ x: 11700, y: Y.mid - 150, awake: true }, { x: 12050, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 15900, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 24450, y: Y.mid - 260, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
+        { x0: X.drop1, x1: 25200, floor: Y.mid, glows: [{ x: 11700, y: Y.mid - 150, awake: true }, { x: 12050, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 15900, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 24450, y: Y.mid - 260, awake: true }, { x: X.root[0], y: Y.mid - 300, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
         // (a glowworm awake high over each crumbling run: the gap is lit (levelCheck), and the cracks glow on their own)
-        { x0: 25200, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }] },
+        { x0: 25200, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }, { x: X.drop2 + 60, y: Y.mid - 140, awake: true }] },
         // (the grotto behind the last door: its glowworms awake)
-        { x0: X.drop2, x1: X.width, floor: Y.low - 150, glows: [{ x: 32050, y: Y.low - 230, awake: true }, { x: 32500, y: Y.low - 250, awake: true }, { x: 32950, y: Y.low - 230, awake: true }, { x: 33650, y: Y.low - 150 }] },
+        // (an awake glowworm over the foot of each drop, 300 px down, past her light from the rim (dark.ts lampLightsRim): the second's here, the
+        //  first's in the climb's row, the row its rim is read in)
+        { x0: X.drop2, x1: X.width, floor: Y.low - 150, glows: [{ x: X.drop3 + 70, y: Y.low - 140, awake: true }, { x: 32050, y: Y.low - 230, awake: true }, { x: 32500, y: Y.low - 250, awake: true }, { x: 32950, y: Y.low - 230, awake: true }, { x: 33650, y: Y.low - 150 }] },
       ],
       // (Matt's line 1 as two cards, his words unchanged: one card is 12 words at most (dotLines.test); the lead's ruling A, 2:32 PM)
       says: [{ x: X.sayLamp, text: LINES_36.lamp, story: 'Dot' }, { x: X.sayLamp2, text: LINES_36.lamp2, story: 'Dot' }],
@@ -154,11 +159,11 @@ function layout(s: Setting): DirectLayout {
     {
       name: '4 vines up into the dark', x0: 6900, x1: X.drop1,
       floors: [
-        fl(X.cliff1, X.cliff2, Y.mid), fl(X.cliff2, X.highStep[0], Y.high), fl(X.highStep[0], X.highStep[1], Y.high - 50), fl(X.highStep[1], X.drop1, Y.high),
+        fl(X.cliff1, X.cliff2, Y.mid), fl(X.cliff2, X.highStep[0], Y.high), fl(X.highStep[0], X.highStep[1], Y.high - STEP), fl(X.highStep[1], X.drop1, Y.high),
         fl(X.nook.x0, X.nook.x1, Y.nook, { thin: 30 }),
       ],
       climbs: [{ x: X.cliff1 - 24, top: Y.mid, bottom: Y.low }, { x: X.cliff2 - 24, top: Y.high, bottom: Y.mid }, { x: X.nookVine, top: Y.nook, bottom: Y.high }],
-      searchFerns: [{ x: X.brooch, floor: Y.nook, holds: 'thing', thing: THINGS_36.brooch, name: THINGS_36.brooch }, { x: X.highFern, floor: Y.high - 50, holds: 'wrong' }],
+      searchFerns: [{ x: X.brooch, floor: Y.nook, holds: 'thing', thing: THINGS_36.brooch, name: THINGS_36.brooch }, { x: X.highFern, floor: Y.high - STEP, holds: 'wrong' }],
     },
     {
       name: '5 the glowworm pool', x0: X.drop1, x1: 13000,
@@ -193,7 +198,7 @@ function layout(s: Setting): DirectLayout {
         ...X.pillars.map(([x0, x1]) => fl(x0, x1, Y.mid)), fl(X.pit[1], X.cliff3, Y.mid), fl(X.cliff3, X.highPit[0], Y.high), fl(X.highPit[1], X.drop2, Y.high),
         // (each run's dip: solid ground at both its ends, a hop up (Easy 50 px, Normal the toy's 90); Easy's pit on the landing has a floor too)
         ...X.runs.map(([x0, x1]) => fl(x0, x1, Y.mid + DIP[s])),
-        ...(s === 'easy' ? [fl(X.highPit[0], X.highPit[1], Y.high + 50)] : []),
+        ...(s === 'easy' ? [fl(X.highPit[0], X.highPit[1], Y.high + DIP.easy)] : []),
       ],
       // (Normal: the landing's pit is soft moss over the water, a splash and back on its near lip: a gap in the dark over water keeps soft
       //  moss below (STAGE-RULES.md:362); 110 px is no third of a jump, and the first-timers fell short at it, DIRECT-36 2:30 PM)
