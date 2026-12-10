@@ -127,3 +127,13 @@ takes, style 0.8, through tools/art/w6to10/stillsgpu.py. Sandbox limit 35 min. B
 |---|---|---|---|---|
 | 3:17 PM | sandbox 6b19bac8521aa6716e04ede7 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 35 min), created 20:32 UTC = 3:32 PM ET (the create was cut off three times by restarts and messages first), spec-35a 29 takes started 3:33 PM | the lead | ~$0.73 (created 20:32, terminated 20:48 UTC, ~16 min x $2.75/60) | spec-35a 29 takes + 35b 4 (the shut eye again) + 35c 3 (the curtain again): 10 cut pieces in reference/art/hf35/cut (README): **~$0.07 a piece**. Rejected: sleeping-sloth eyes, cloth curtains, roof-slab heads. |
 3-5 round 1 total ~$0.73 of its $3 cap. Balance ~$27.0 (from ~$27.7). Logged 3:52 PM ET.
+
+## 2026-12-10 (3-6's painted pieces, round 1: the LEAD, one sandbox, cap $3)
+Decided by the lead (10:06 AM ET) for 3-6 "All Ferns Look Alike" (Matt 12-04: the board's mix, the right fern glints in Dot's light): PAINT
+the grotto fern (one picture: right and wrong ferns are the same; parting and the glint are code), the hollow's low entrance, a leaf
+puff (wrong and rude ferns), the glowworm that rides on Dot's back, two hollow interiors (a small hollow, the big glowworm grotto:
+backdrops, not keyed), glowing pit-rim moss, a crumbling shelf with glowing cracks, glowing mushrooms (the trail to a secret), and
+seven of Grandma's things as icons (names the lead's pick, going to Matt with 3-6's words). Spec reference/art/hf36/spec-36a.json:
+43 takes, style 0.8, tools/art/w6to10/stillsgpu.py; cut by tools/art/hf36/cut36.py. Sandbox limit 40 min. Balance before: ~$27.0.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
