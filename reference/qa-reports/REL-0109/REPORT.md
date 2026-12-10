@@ -9,8 +9,8 @@ or this PR carries 0.10.8 too.
 `6cfa973e8` (0.10.8 = main `bdd0b7720` + ENG-33V; PR #84 open; main was still `bdd0b7720` when I branched at 6:07 PM). Every commit after it on
 the branch is report-only (`reference/qa-reports/REL-0109`, `[skip ci]`; CHECKED: no workflow run started for them).
 Freezes in order (each refreeze on the lead's ruling): `634363850` 8:02 PM (run 48445060448: gates red on timecheck only, DIRECT-34's report
-dated 12-10; cancelled by the next push) -> `aaa906c41` 8:19 PM (that date fixed; run 48447473319 cancelled) -> `50c78ed41` 8:25 PM (Matt's medal
-clue; **run 48448210839 success 30/30**) -> **`bd07a3db5` 9:07 PM** (DIRECT-34's ending fix, the lead's ruling 8:42 PM).
+dated 12-10; cancelled by the next push) -> `aaa906c41` 8:19 PM (that date fixed; run 48447473319 cancelled) -> `50c78ed41` 8:25 PM (the medal clue, chosen by the lead with
+Matt's permission; **run 48448210839 success 30/30**) -> **`bd07a3db5` 9:07 PM** (DIRECT-34's ending fix, the lead's ruling 8:42 PM).
 Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8:02 PM; last freeze 9:07 PM; this report {{NOW}}.
 
 ## What is in it (merges --no-ff by hash, never rebased; conflicts only list unions, both sides kept)
@@ -22,7 +22,7 @@ Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8
 - Fixed on the candidate at the root, one commit each, every one on the lead's ruling (PR-BODY's table): `f9b19f639` thread.test, `4564bafaf`
   realPlay.test, `1bb8f0e12` 3-4's preload row, `db8963488` the `rail` preload key, `1da030ebc` + `caadf0f8a` the fork population (0.10.7's 31
   ids), `1e3d3ab80` w3Puzzles, `9b79720d9` paintcheck.known, `13186c5aa` hushArt's font, `313ab41db` the coverage row, `bc559954f` `railTime.ts`,
-  `2f842ed92` a direct-level find by its kind, `aaa906c41` DIRECT-34's report date; `634363850` version + What's New; `50c78ed41` the medal clue.
+  `2f842ed92` a direct-level find by its kind, `aaa906c41` DIRECT-34's report date; `634363850` version + What's New; `50c78ed41` the medal clue (chosen by the lead with Matt's permission).
 
 ## The check table (on bd07a3db5 unless a row names another head; "stands" rows carry their proof)
 | Check | Counts line | Result |

@@ -16,7 +16,7 @@ The freeze before it (`50c78ed41`; only 3-4's data and its test differ) had its 
 - **New stage 3-5, Sleeping Vines.** An old thorn vine sleeps along the cave roof. Its head drifts along its rail with its eyes shut; a
   noise wakes it. Pokey hides in moss curtains, creeps over dry leaves (every step on them is a noise), runs for the lanterns (it will not
   come into their light) and tosses a pebble to send it to look somewhere else. Matt's lines, word for word. A keepsake hides by a fern in
-  the warm hollow; its clue (Matt's): "Sleeping Vines: where the glowworms are still awake." (`src/game/direct/level35.ts`; the head
+  the warm hollow; its clue (chosen by the lead with Matt's permission): "Sleeping Vines: where the glowworms are still awake." (`src/game/direct/level35.ts`; the head
   `predators/rail.ts`, `railArt.ts`; the hunted ground `hush.ts`, `hushArt.ts`.)
 - **Dot helps when you're stuck, on every stage.** If Pokey is set back three times at the same spot (a fall, a splash, a lost life),
   Dot says, once, the line the game already teaches for that move. No new words. (`helpRung.ts`; 1-1 keeps its own help ladder.)
@@ -40,7 +40,7 @@ Matt played both stages on his test link, built from this frozen head (the lead'
   `369eb79d6` -> `b9ec0b2a3`, `64f660fe2` -> `3cdcaaa0b`, `6c561ccc9` -> `4592d9ad2`, **`627fbf902` (FINAL)** -> `0029c62a8`
 - Conflicts: only list unions, both sides kept (`direct/registry.ts` 3-4 and 3-5 rows; `stageSheets.ts` 3-4 and 3-5 rows).
   `tools/inspect/firsttimer.ts` auto-merged each time; CHECKED it is the other side's file plus exactly 0.10.8's one ENG-33V hunk.
-- Version 0.10.9 and What's New (`634363850`); the keepsake's clue, Matt's words (`50c78ed41`).
+- Version 0.10.9 and What's New (`634363850`); the keepsake's clue, chosen by the lead with Matt's permission (`50c78ed41`).
 
 ## Fixed on the candidate, each at its root, one commit each (each a red a check found; the lead's rulings)
 | Commit | What | Found by |
