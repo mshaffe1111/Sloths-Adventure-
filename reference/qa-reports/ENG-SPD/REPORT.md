@@ -11,7 +11,10 @@ NOT adjusted. With 58, scaled reads above raw on every machine seen, so it is ne
 only where the reference itself measured a slow machine. The worst scaled number seen (387) has room under 500. The planted slowdown fails in
 every run.
 
-Head: 1198e9e8b (code); the report commits follow on `t-eng-spd` (base main 717888b01). One push without [skip ci] (68984eaae, Candidate run 48582926401, at the lead's word);
+**Final head 177ee3955** (CHECKED by me, 11:06-11:09 AM, `logs/final-head-177ee3955.txt`): tsc `exit 0`; the whole of
+stageQuality.test.ts `# tests 26 # pass 26 # fail 0`, with `ok 26 - the speed test fails on a planted slowdown` (`speed: ... reference 39.1 ms ...
+raw thread CPU p90 228 ms ... scaled p90 339 ms`); the lock vs 717888b01 `lock: 102/102 stages unchanged` (2 layouts x both settings).
+The code of 177ee3955 differs from 1198e9e8b (where the bar runs below were made) only in comments. Branch on `t-eng-spd` (base main 717888b01). One push without [skip ci] (68984eaae, Candidate run 48582926401, at the lead's word);
 every other commit [skip ci].
 
 ## Why it failed (CHECKED: me, `gh api` job logs of test (4) in each run; `logs/ci-machine-index.txt`, `logs/ci-machine-index.py`)
@@ -32,18 +35,18 @@ machine (a slower or shared-core runner), not GC or JIT inside the thread: that 
 
 ## What changed
 - `src/game/stageQuality.test.ts:7` imports `os` (to print the CPU).
-- `:494-501` the why, and `REF` = { ms 58 on the reference machine = the runner of run 48453927816 (raw p90 296 ms, where the bar is unchanged) }.
+- `:492-507` the why, what it is not (machine-independent), and `REF` = { ms 58 on the reference machine = the runner of run 48453927816 (raw p90 296 ms, where the bar is unchanged) }.
   58 is DERIVED, not measured there: this container (Xeon @ 2.30GHz x4) measured the reference at 39.8 ms (median of 5 runs' medians,
   37.3-40.7, `logs/cal.txt`) with raw p90 202 ms (188-213), and 39.8 x 296/202 = 58. Every run prints its own reference time.
-- `:503-` `refWork()`: a fixed workload with no stage-builder code. Part one is objects and arrays, string-keyed Map, sort, filter/map/spread
+- `:510-` `refWork()`: a fixed workload with no stage-builder code. Part one is objects and arrays, string-keyed Map, sort, filter/map/spread
   and JSON (built-ins). Part two is a hand-written insertion order and a pair-by-pair overlap sweep (JIT code), so the whole slows like the
   builder: with V8's optimiser off it moves x6.1 against the builder's x5.4. Part one alone moved x2.6, so scaled moved +250%.
-- `buildCpu()`: ref, build, ref, build, ref per stage, interleaved so both see the same load at the same moment. Each stage is scaled by
+- `:574` `buildCpu()`: ref, build, ref, build, ref per stage, interleaved so both see the same load at the same moment. Each stage is scaled by
   REF.ms / (the median of the 15 reference runs around its own builds and its two neighbours' on each side).
-- The speed test prints the machine, the reference (median/min/max), the scale, and raw and scaled p90/max. It judges **scaled** against the
+- `:605` the speed test prints the machine, the reference (median/min/max), the scale, and raw and scaled p90/max. It judges **scaled** against the
   unchanged bar (p90 500, max 1500). A new sanity line fails a reference more than 8x off REF.ms, which is a changed workload or a broken
   clock, not a machine.
-- The planted-slowdown test is unchanged; it judges the scaled times (`.scaled`).
+- `:624` the planted-slowdown test is unchanged; it judges the scaled times (`.scaled`).
 - `reference/methods/gates.md` (the GATE-FLAKE entry): one bullet on what the speed test measures now.
 
 ## Proof (logs in `reference/qa-reports/ENG-SPD/logs/`)
@@ -102,4 +105,4 @@ and context, not the lock beside it, explain the earlier 234. And the runners ra
   `--jitless`) slow it, so use them to check that a reference slows like the code it stands for.
 
 ## Time and cost
-Start 10:02 AM (session created), report at 11:05 AM (about 62 min against 1 h). Budget 1 h, hard stop 2 h. Cost: get_session does not report it.
+Start 10:02 AM (session created), finished at 11:10 AM (about 67 min against 1 h: over the hour because of the CI run and the cross-CPU finding, inside the 2 h stop). Budget 1 h, hard stop 2 h. Cost: get_session does not report it.
