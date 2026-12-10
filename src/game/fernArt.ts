@@ -239,7 +239,16 @@ function coverBake(h: Hollow): { c: HTMLCanvasElement; ver: number; x: number; y
   if (rockFace && h.cover === 'rock') {
     g.globalCompositeOperation = 'source-atop';
     const fw = (rockFace as { width: number }).width / 2, fh = (rockFace as { height: number }).height / 2;
-    for (let ty = 0; ty < c.height; ty += fh) for (let tx = 0; tx < c.width; tx += fw) g.drawImage(rockFace, tx, ty, fw, fh);
+    // (every other tile mirrored, across and down: each tile's edge meets its own mirror, so no seam shows)
+    for (let j = 0, ty = 0; ty < c.height; j++, ty += fh) {
+      for (let i = 0, tx = 0; tx < c.width; i++, tx += fw) {
+        g.save();
+        g.translate(tx + (i % 2 ? fw : 0), ty + (j % 2 ? fh : 0));
+        g.scale(i % 2 ? -1 : 1, j % 2 ? -1 : 1);
+        g.drawImage(rockFace, 0, 0, fw, fh);
+        g.restore();
+      }
+    }
     g.globalCompositeOperation = 'source-over';
   }
   const out = { c, ver: faceVer, x, y };
