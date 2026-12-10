@@ -20,3 +20,12 @@ for (const h of r.harms.filter((q) => q.kind === 'life')) {
   const before = r.tries.filter((t) => t.t0 >= h.t - 2 && t.t0 <= h.t).map((t) => `${t.kind}${t.running ? ' running' : ' standing'} from x ${Math.round(t.x)} y ${Math.round(t.y)} dir ${t.dir} ok ${t.ok}${t.land ? ` land ${t.land.x},${t.land.y}` : ''}`);
   console.log(`  LIFE t ${h.t.toFixed(1)} x ${Math.round(h.x)} y ${Math.round(h.y)}: ${before.join(' | ') || 'no jump in the 2 s before (walked off)'}`);
 }
+// (seconds in each beat, from his x every 0.5 s: where the time goes)
+{
+  const { LEVEL_36 } = await import('../../../../src/game/direct/level36.ts');
+  const beats = LEVEL_36.layouts[0][set].beats;
+  const per = beats.map((b) => [b.name.split(' ')[0], (r.xTrace ?? []).filter((x) => x >= b.x0 && x < b.x1).length / 2]);
+  console.log('  per beat (s): ' + per.map(([n, t]) => `${n}:${t}`).join(' '));
+  const sf = r.softFallXs ?? [];
+  console.log(`  soft falls ${sf.length}: ${sf.map(Math.round).join(' ')}`);
+}

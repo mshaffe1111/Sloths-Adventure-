@@ -94,6 +94,8 @@ try {
       // 2 the clearing: six ferns alike, the thimble glints in her light
       if (want('02')) {
       await stand(X.thimble - 260, 1500); await walk(X.thimble - 120); await step(1500); await clear(); await step(300); await shot('02-clearing-glint');
+      // a ditch on a plain walk (the doorway walk): he drops in and hops out; it must not read as a pit
+      await stand(X.ditches[1] - 170, 1500); await clear(); await step(300); await shot('02b-ditch-plain-walk');
       }
       // 3 the first fern door: crouched at it, found; it parts, the way on
       if (want('03')) {
@@ -113,6 +115,8 @@ try {
       // 6 the ferns run; the first rude fern's sneeze and her line
       if (want('06')) {
       await stand(X.sayPokey + 40, 3000); await clear(); await step(300); await shot('06a-ferns-run');
+      // a ditch at the foot of a step down in the ferns run
+      await stand(X.ditches[5] - 190, 1500); await clear(); await step(300); await shot('06e-ditch-ferns-run');
       await stand(X.rude1, 1000); await crouch(1500); await step(1200); await shot('06b-rude-fern');
       }
       // 6 the curtain over the hollow's mouth, and the hollow inside (the locket)

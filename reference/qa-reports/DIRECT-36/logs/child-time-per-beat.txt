@@ -1,0 +1,24 @@
+== child normal 1
+child normal 1: shrine t 426.5 x 34513 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:21.5 2:49.5 3:21.5 4:55 5:20 6:134.5 7:14 8:50.5 9:47 10:13
+  soft falls 0: 
+== child normal 2
+child normal 2: shrine t 425.7 x 34516 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:28.5 2:47 3:19 4:61 5:17.5 6:130 7:13 8:49 9:44.5 10:16
+  soft falls 0: 
+== child normal 3
+child normal 3: shrine t 427.0 x 34519 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:22.5 2:47.5 3:17.5 4:57 5:21 6:137 7:13 8:58.5 9:38.5 10:14.5
+  soft falls 0: 
+== child easy 1
+child easy 1: shrine t 305.4 x 34517 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:18.5 2:40.5 3:12.5 4:48.5 5:14 6:95 7:9.5 8:28 9:28.5 10:10
+  soft falls 0: 
+== child easy 2
+child easy 2: shrine t 282.3 x 34519 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:20 2:23.5 3:9.5 4:35 5:12.5 6:95 7:11 8:35.5 9:33 10:7
+  soft falls 0: 
+== child easy 3
+child easy 3: shrine t 287.0 x 34511 goal {"got":3,"need":2} rescues 0 at  softFalls 
+  per beat (s): 1:12.5 2:29.5 3:10.5 4:43 5:8.5 6:95.5 7:9.5 8:40.5 9:31 10:6
+  soft falls 0: 
