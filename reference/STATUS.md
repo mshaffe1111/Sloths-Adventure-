@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -71,7 +71,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's code head). Started 1:41 PM: READ
   AND PLAN ONLY; checkpoint (a) at 15 min; GO waits for 36Z's suite (rule 2: no laying before the pieces pass). The seven lines in its brief are
   PROPOSED pending Matt (decided 1:32 PM; one place each, so his answer is a text edit; nothing ships without it). Budget 2 h, hard stop 4 h,
-  counted from GO. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  counted from GO.
+  Checkpoint (a) 1:49 PM: the plan (25,000 x 2,900; 10 beats; 14 flags; 8 line rows by id) READ by the lead at 1:50 PM. RULED: 3-6's relic_hunt
+  target 3 -> 2 (the two door things), so the exit is never locked (the board's own rule, 3-6.md: never locked; row 20); line 1 after she
+  has the light; flag gaps 1,500-1,900 with only the pre-climax exception (two gaps in beats 8-10 to fix); a still of the trail to secret 1.
+  GO waits for 36Z's suite. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DQ (Dot's queue) 10:05 AM-1:22 PM (3 h 16 of 2 h; the extra was its whole suite's runtime, 110 min), final b7e29fcba, CODE
