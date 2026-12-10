@@ -33,7 +33,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Started 10:02 AM. Budget 2 h (to ~12:02 PM), hard stop 4 h. CP1 (faults at file:line + red tests) due ~10:32 AM.
 - ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd from 717888b01, brief briefs-1210/eng-spd.txt.
   Started 10:02 AM. Budget 1 h (to ~11:02 AM), hard stop 2 h. CP1 (the WHY with numbers) due ~10:22 AM.
-- ENG-36L (Dot carries the light) and ENG-36F (the ferns): briefs written 10:04 AM (briefs-1210/eng-36l.txt, eng-36f.txt), starting now.
+- ENG-36L (Dot carries the light), session_01FhBbYNGLJ3dSnnA6uy6KNF, high, t-eng-36l from 717888b01, brief briefs-1210/eng-36l.txt.
+  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 (how the dark is lit today; the light query's signature) ~10:34 AM.
+- ENG-36F (the ferns), session_01FhBbYNhLCkF3bTRc9AEGrS, high, t-eng-36f from 717888b01, brief briefs-1210/eng-36f.txt.
+  Started 10:04 AM. Budget 2 h 30 (to ~12:34 PM), hard stop 4 h. CP1 (what exists at file:line, the plan) ~10:34 AM.
+- FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
 - The lead: 3-6's painted art round 1 on HF (cap $3): the fern (idle, parted, puff), the glowworm on Dot's back, hollow interiors,
   glowing pit-rim moss and crumble cracks, the glowing mushroom trail, Grandma's things' icons (names: the lead's pick, in Matt's
   one 3-6 question with the lines).
@@ -46,7 +50,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
    code): measure against the runner's own speed; never loosen the bar; the planted-slowdown test still fails.
 3. 3-6's pieces (section 6's honest cost): ENG-36L Dot's light (M: lantern.ts's ring, followed, no drain; taller upright, longer
    sideways; never fully black; no blind jump) and ENG-36F the fern pieces (the glint in a light, the fern door to a pocket room, the
-   wind decoy, wrong and rude ferns, the count); the lead's HF art round 1. Then ENG-36Z (merge box, frozen) -> DIRECT-36 -> the
+   dew decoy (replaces the wind decoy), wrong and rude ferns, the count); the lead's HF art round 1. Then ENG-36Z (merge box, frozen) -> DIRECT-36 -> the
    lead plays it -> the release.
 4. Bots: railPlan waits for drift and holds still through its reaction (3-5 middle Easy seed 32, 39/40).
 5. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids.
