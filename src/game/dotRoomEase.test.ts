@@ -6,7 +6,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxFade, easeRoomTop, GUIDE_GONE_MS, publishRoom, roomPush, roomSettled, ROOM_EASE_MS } from './dotRoomEase.ts';
+import { boxFade, easeRoomTop, GUIDE_GONE_MS, publishRoom, ROOM_CLEAR_PX, roomPush, roomSettled, ROOM_EASE_MS } from './dotRoomEase.ts';
 import { centreGeo, centrePlace, chipRect, chipW, counterW, dotRoom, hudMode, type Insets } from '../components/hud/hudLayout.ts';
 import { BUBBLE_TAG_H } from './dotGuidePerch.ts';
 
@@ -44,7 +44,7 @@ function frames(w: number, h: number, ins: Insets, ease: Ease = easeRoomTop, pus
     const y0 = up ? during : before;
     const held = !!press && t >= press[0] && t < press[1];
     top = ease(top, y0, DT, held);
-    box = boxRule(box, up, Math.abs(y0 - top) <= 0.5, DT);
+    box = boxRule(box, up, y0 - top <= ROOM_CLEAR_PX, DT);
     out.push({ t, roomY0: y0, boxBottom: up ? chip.y + chip.h : -1, card: Math.max(Number.isFinite(top) ? top : y0, cardNat), dot: dotNat + push(dotNat, top), top, box });
   }
   return out;
@@ -114,7 +114,8 @@ test('the box waits for her: never seen over her card or its tag, and fades in o
     assert.deepEqual(faults(f, w, h).filter((b) => /the box/.test(b)), []);
     const first = f.find((q) => q.box > 0)!;
     const full = f.find((q) => q.box >= 1)!;
-    assert.ok(first.t > 300 && first.t < 900, `${w}x${h}: the box first shows at ${first.t}`);
+    // (once she is clear: about the glide's first 0.3-0.5 s)
+    assert.ok(first.t > 150 && first.t < 600, `${w}x${h}: the box first shows at ${first.t}`);
     assert.ok(full.t - first.t >= 100 && full.t - first.t <= 200, `${w}x${h}: its fade took ${full.t - first.t} ms`);
   }
 });
@@ -131,7 +132,9 @@ test("the box asks her guide: a room she has not seen yet, or not reached, waits
   assert.equal(roomSettled(5, 1010), false, 'a room she has not seen');
   publishRoom(5, 30, 1040);
   assert.equal(roomSettled(5, 1050), false, 'seen, not reached');
-  publishRoom(5, 0.3, 1400);
+  publishRoom(5, ROOM_CLEAR_PX + 0.1, 1100);
+  assert.equal(roomSettled(5, 1110), false, 'not yet clear');
+  publishRoom(5, ROOM_CLEAR_PX, 1400);
   assert.equal(roomSettled(5, 1410), true);
   assert.equal(roomSettled(9, 1400 + GUIDE_GONE_MS + 1), true, 'no guide running');
   assert.equal(boxFade(0.5, false, 33), 0);
