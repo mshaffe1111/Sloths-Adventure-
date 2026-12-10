@@ -260,6 +260,15 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   not a rail head's; the real engine takes ~210 s): a rail-head floor from the piece's own constants; only 3-5 may move; STOP if a head
   forces no wait (then 3-5's data). On c38d1a11a: registrycheck PASS; petals+stageSheets 10/11 (only 3-4's petals); lock on caadf0f8a
   100/102 unchanged (3-4 + 3-5 moved); the 94 importers 954/956, 2 todo known.
+- DIRECT-35 7:27 PM: castBots 1-40 on 2413f4448: kid/adult N+E 40/40 0 lives; 10 of 360 rescued (child N 6/23/35, child E 17/31, middle N
+  9, middle E 16/31, expert N 8/27): WHY (middle N 9 traced) the only curtain on his side was 780 px back; FIX 369eb79d6, a curtain at 13300:
+  9 of 10 now pass; child E seed 31 left (does not reproduce in one run). Lock 101/102 (3-5 intended); drawcheck PASS. REL merged it
+  (b9ec0b2a3). REL (A) fonts 13186c5aa 2/2, (C) coverage row 313ab41db PASS.
+- (B) rollGuard 3-5: REL-0109 STOPPED as told (7:31 PM): from the constants, an asleep head wakes only to noise; floor is silent, leaves
+  heard even creeping; only the GALLERY's two heads lie wholly over leaves (heads 2, 3 have bare gaps under their loops; 4's leaves start
+  past it): a perfect player ~118-122 s, ON the line. RULED 7:30 PM: (3) both: REL builds the strict rail floor in the model (no tuning, only
+  3-5 moves); DIRECT-35 makes the script hold a perfect player clearly past 2:00 (target: the floor >= 130 s), existing heads and leaves
+  first (close the bare gaps), no new length; castBots 1-40 0 rescues; HARD STOP MOVED TO 8:10 PM for this fix alone.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
