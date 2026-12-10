@@ -9,6 +9,7 @@ import { HeroPose } from './HeroPose.tsx';
 import { getStageClue } from './stageClue.ts';
 import type { StageStats } from '../game/badges.ts';
 import { ClrChips, ClrRibbon, useShortScreen, type ChipSpec } from './ClrParts.tsx';
+import { thingUrl } from '../game/thingArt.ts';
 import { floraChip, praiseFor, totalKills } from './stageSummary.ts';
 import { ModeChip } from './ModeChip.tsx';
 import { confettiPieces, type ConfettiPiece } from './fx/confetti.ts';
@@ -173,6 +174,11 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   // (the flowers chip means the same on every card: stageSummary.ts floraChip, UI-10; the count goes up with the score)
   const flora = floraChip(stats);
   if (flora) extra.push({ label: flora.label, value: `${countValue(flora.cur, p)}/${flora.of}`, colour: counted && flora.full ? '#f9a8d4' : undefined });
+  // (a stage that counts in its own words: "Grandma's things 1/2", everything it holds, fernPiece.ts)
+  if (stats?.found) {
+    const icons = (stats.found.things ?? []).flatMap((q) => (q.id ? [{ src: thingUrl(q.id), alt: q.found ? q.name : `${q.name}, not found`, dim: !q.found }] : []));
+    extra.push({ label: stats.found.words, value: `${stats.found.got}/${stats.found.of}`, colour: stats.found.got >= stats.found.of ? '#fde68a' : undefined, wrap: true, ...(icons.length ? { icons } : {}) });
+  }
   if (stats) extra.push({ label: 'Foes', value: String(totalKills(stats)) });
   // hits are the hearts knocked off him; a fall into a pit or the water costs a life with no hit, so lives lost get their own chip
   // ("Hits taken 0" after three falls read as a lie, 2026-10-25), and the green "clean run" colour only shows when neither happened

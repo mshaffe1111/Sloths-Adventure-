@@ -65,7 +65,9 @@ export type PieceSpec =
   | { kind: 'source'; id: string; variant: ItemVariant; at: Anchor; look?: 'tree' | 'pile' }
   | { kind: 'plate'; id: string; at: Anchor; w?: number; need?: number }
   /** `look`: the wall over the door: the root wall (World 1's, the default) or bundled reeds (World 2's court) */
-  | { kind: 'gate'; id: string; at: Anchor; open: Wire; latch?: boolean; h?: number; look?: 'roots' | 'reeds' | 'woven' | 'butler' }
+  /** (`look` 'fern': a FERN DOOR, ENG-36F: the low passage behind a search fern; the fern piece in front of it is the door's picture, so
+   *  the gate draws only the dark of the passage and the rock over it; fernPiece.ts) */
+  | { kind: 'gate'; id: string; at: Anchor; open: Wire; latch?: boolean; h?: number; look?: 'roots' | 'reeds' | 'woven' | 'butler' | 'fern' }
   /** `looks`: the world's own pictures for this lever, one picked by its place (World 6's sluice wheels, w6WheelArt.ts); unset: the kit's lever */
   | { kind: 'lever'; id: string; at: Anchor; on?: boolean; looks?: readonly string[] }
   | { kind: 'basket'; id: string; at: Anchor; mouth: number; need?: number; drop?: number }
@@ -117,7 +119,10 @@ export type PieceSpec =
   /** a light that goes with him through the room (Flicker, the firefly): radius `r`, over his head */
   | { kind: 'glow'; id: string; r: number }
   /** a moonflower bud: a light that reaches it opens it (its output, for good), and open it lights `r` px round it */
-  | { kind: 'moonflower'; id: string; at: Anchor; r: number };
+  | { kind: 'moonflower'; id: string; at: Anchor; r: number }
+  /** a SEARCH FERN that holds one of the stage's hidden things (a hidden relic or find, by its collectible id `find`): its output is on
+   *  once that thing has been found (crouched for beside it), for good. Wired to a latching gate it is a fern door (ENG-36F, fernPiece.ts) */
+  | { kind: 'fern'; id: string; at: Anchor; find: number };
 export type PieceKind = PieceSpec['kind'];
 
 /** a line said in a room: Dot's words (a plain string), or a line with its speaker (Meeca's stage: her thoughts, the Butler, Flicker) */

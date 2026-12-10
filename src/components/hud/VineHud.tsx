@@ -20,6 +20,7 @@ import { BossHud } from '../BossHud.tsx';
 import { bloomUpdate, bloomView, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
 import { bossRect, centreGeo, centrePlace, counterW, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
+import { thingUrl } from '../../game/thingArt.ts';
 import { clearOfInsets, fallbackSafeArea, setGuideSafeArea } from '../../game/dotGuidePerch.ts';
 import { Bolt, GoalPic, Heart, Leaf, MenuLines, Star, Tick, Vine, vineY } from './hudArt.tsx';
 import { GoalCard } from './GoalCard.tsx';
@@ -52,6 +53,8 @@ export interface VineHudProps {
   heroPoint?: () => { x: number; y: number } | null;
   /** the stage's own animal, for a purge's goal card (engine.ts goalCreature) */
   goalCreature?: () => string | undefined;
+  /** a stage that counts in its own words (engine.ts countChip, fernPiece.ts): the chip under the counter, "Grandma's things 1 of 2" */
+  countChip?: () => { words: string; of: number; things: Array<{ id?: string; name: string; found: boolean }> } | null;
   /** a new number each time the stage (re)starts */
   runKey?: number;
   /** on a stage whose little ones follow him home: each one's face for the goal slots (engine.ts lineFaces); null elsewhere */
@@ -115,6 +118,9 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
     [levelConfig, dotStage, targetObjectiveCount, props.runKey],
   );
   const target = info.kind === 'count' ? targetObjectiveCount : 0;
+  // (the stage's own count, in its own words: everything it holds, found so far; read once the engine has the stage)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const chip = React.useMemo(() => props.countChip?.() ?? null, [levelConfig, targetObjectiveCount, currentObjectiveCount, props.runKey]);
   // (App sends 0 until the engine has counted what the stage holds; the plan's number can be wrong, 2-3 planned 3 of 5 cages: the goal
   // card and the counter wait for the real one, so the card never flips its number: UI-22)
   const counting = info.kind === 'count' && targetObjectiveCount <= 0;
@@ -424,6 +430,14 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             <span className="vh-far-fill" style={{ width: `${fr * 100}%` }} />
             <span className="vh-far-end" />
             <span className="vh-far-dot" style={{ left: `calc(${(fr * 100).toFixed(1)}% - 4px)` }} />
+          </span>
+        )}
+        {chip && (
+          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it)
+          <span className="vh-count-chip" style={{ top: cg.height + 8 + Math.round(cg.num * 0.6) }}>
+            <span>{chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}</span>
+            {/* (each thing's painted icon, dim until found; its name is its words, for the reader) */}
+            {chip.things.some((q) => q.id) && <i>{chip.things.map((q, i) => (q.id ? <img key={i} className={q.found ? 'got' : ''} src={thingUrl(q.id)} alt={q.found ? q.name : `${q.name}, not found yet`} /> : null))}</i>}
           </span>
         )}
         {view.goalDelta > 0 && ckind !== 'distance' && (

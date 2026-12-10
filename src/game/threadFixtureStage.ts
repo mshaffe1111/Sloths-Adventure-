@@ -22,6 +22,7 @@ import { THORN_TOY, thornToyLayout, thornToyLures } from './direct/railHarness.t
 import type { LurePost } from './predators/lure.ts';
 import type { ProtoExtras } from './protoStage.ts';
 import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
+import { FERN_TOY, fernToyLayout } from './direct/fernHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 
@@ -224,11 +225,11 @@ function devBuild(): boolean {
 
 /** a toy's config: 3-2's (a hand-made World 3 stage), renamed, in no world's list */
 export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig {
-  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id, miniIndex: 9, unlocked: true } as LevelConfig;
+  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id, miniIndex: 9, unlocked: true, ...toyOf(id)?.cfg } as LevelConfig;
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[] }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's */ cfg?: Partial<LevelConfig> }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -237,6 +238,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   hush: { id: HUSH_FIXTURE_ID, layout: hushToyLayout },
   hunted: { id: HUNTED_TOY, layout: huntedToyLayout },
   lamp: { id: LAMP_TOY, layout: lampToyLayout },
+  ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

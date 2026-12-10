@@ -1,0 +1,295 @@
+/**
+ * fernArt — how THE FERNS look (fernPiece.ts, ENG-36F).
+ *
+ * PAINTED (Hugging Face, the lead's cut pieces, reference/art/hf36; each baked ONCE at load, sized against Pokey, 89 px): the fern (ONE
+ * picture for right, wrong and rude ferns: all ferns look alike), the hollow's mouth (the low black hole behind a fern door), the leaf
+ * puff (a wrong fern's crouch; a warmer copy, baked once, for the rude fern's sneeze) and the small hollow (a pocket room's back wall).
+ * Until a piece's picture is in, its painter draws nothing: no code-drawn stand-in ships.
+ *
+ * CODE TOUCHES (small, STAGE-RULES §4): the glint (warm gold, steady, while the fern is lit), the dew's one white flash on a wrong fern,
+ * the shake of a puff or a search, the door's PARTING (the fern's two halves swung apart from its middle), and a hollow's cover (a soft
+ * shadow over the room, made once and stretched: it fades as he goes in). The search ring and HOLD DOWN are the Hush Fern's (findArt.ts),
+ * on every search fern alike.
+ */
+import { drawSearchHint } from './findArt.ts';
+import { glowPic } from './glow.ts';
+import { dewShow, foundShow, puffShow, THINGS, type FernRun, type Hollow, type SearchFern, type ThingId } from './fernPiece.ts';
+import type { Collectible } from './types.ts';
+import { thingUrl } from './thingArt.ts';
+
+type Pic = HTMLCanvasElement;
+/** the painted pieces, by name; their drawn height (world px, the lead's README: fern ~0.9 Pokey, mouth ~1.3, puff ~0.7), and the
+ *  backdrop's bake height (it is stretched over a room's back wall) */
+export type FernPiece = 'fern' | 'mouth' | 'puff' | 'puffWarm' | 'hollow';
+type Loaded = Exclude<FernPiece, 'puffWarm'>;
+export const FERN_ART_H: Record<Loaded, number> = { fern: 80, mouth: 115, puff: 60, hollow: 240 };
+const baked: Record<FernPiece, Pic | null> = { fern: null, mouth: null, puff: null, puffWarm: null, hollow: null };
+const U = (n: string) => new URL(`../assets/w3-36/${n}`, import.meta.url).href;
+/** the pictures (the catalog's rows w3-36#*: the lead's Hugging Face cut, reference/art/hf36/cut) */
+const URLS: Record<Loaded, string> = {
+  fern: U('fern.webp'),
+  mouth: U('hollow-mouth.webp'),
+  puff: U('leaf-puff.webp'),
+  hollow: U('hollow-small.webp'),
+};
+let started = false;
+/** Grandma's things, painted (the lead's hf36 cut, 128 px tall): their url (the counter's chip and the end card show them as pictures),
+ *  and each baked once for the find's pop-up at THING_H world px */
+export const THING_H = 34;
+const things: Partial<Record<ThingId, Pic>> = {};
+/** the rock face (the lead's round 2, rock-face.webp, 512 x 395 opaque): drawn once into each cover's outline, scaled to cover it */
+const FACE_URL = U('rock-face.webp');
+
+/** load and bake every piece (once a page; a piece that fails to load stays undrawn) */
+export function warmFernArt(): void {
+  if (started || typeof Image === 'undefined' || typeof document === 'undefined') return;
+  started = true;
+  for (const id of THINGS) {
+    const img = new Image();
+    img.onload = () => {
+      const h = THING_H * 2, w = Math.max(1, Math.round((img.naturalWidth / Math.max(1, img.naturalHeight)) * h));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d')?.drawImage(img, 0, 0, w, h);
+      things[id] = c;
+    };
+    img.src = thingUrl(id);
+  }
+  const face = new Image();
+  face.onload = () => setCoverFace(face);
+  face.src = FACE_URL;
+  for (const [k, url] of Object.entries(URLS) as Array<[Loaded, string]>) {
+    const img = new Image();
+    img.onload = () => {
+      // (baked once to its drawn size, x2 for a sharp phone: never scaled from the big cut every frame)
+      const h = FERN_ART_H[k] * 2;
+      const w = Math.max(1, Math.round((img.naturalWidth / Math.max(1, img.naturalHeight)) * h));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const g = c.getContext('2d');
+      if (!g) return;
+      g.drawImage(img, 0, 0, w, h);
+      baked[k] = c;
+      if (k === 'puff') {
+        // (the rude fern's sneeze: the same puff, warmer, baked once)
+        const wc = document.createElement('canvas');
+        wc.width = w;
+        wc.height = h;
+        const wg = wc.getContext('2d');
+        if (!wg) return;
+        wg.drawImage(c, 0, 0);
+        wg.globalCompositeOperation = 'source-atop';
+        wg.fillStyle = 'rgba(232, 170, 96, 0.45)';
+        wg.fillRect(0, 0, w, h);
+        baked.puffWarm = wc;
+      }
+    };
+    img.src = url;
+  }
+}
+export const fernArtReady = (k: FernPiece): boolean => !!baked[k];
+
+/** a piece drawn at its world size (x `scale`), centred on x, its foot at `foot` */
+function blit(ctx: CanvasRenderingContext2D, k: FernPiece, x: number, foot: number, scale = 1): boolean {
+  const p = baked[k];
+  if (!p) return false;
+  const h = (p.height / 2) * scale, w = (p.width / 2) * scale;
+  ctx.drawImage(p, x - w / 2, foot - h, w, h);
+  return true;
+}
+
+/** where the glint sits on the fern (px from its foot): high in its fronds */
+const GLINT = { dx: 6, up: 54, size: 84, star: 11 } as const;
+/** the dew's sparkles (px from its foot) */
+const DEW: ReadonlyArray<readonly [number, number]> = [[-26, 30], [4, 58], [26, 26], [-6, 44]];
+
+/** a reused search-hint view (drawSearchHint reads only `search` and `near`): nothing allocated a frame */
+const hint = { search: 0, near: false } as unknown as Collectible;
+
+/** one search fern: its picture (parted once a found door), its puff, its glint or dew, and the search hint (`search`/`near`: the relic's) */
+export function drawSearchFern(ctx: CanvasRenderingContext2D, f: SearchFern, r: FernRun, search: number, near: boolean, t: number): void {
+  const p = baked.fern;
+  if (!p) return;
+  const h = p.height / 2, w = p.width / 2;
+  const puff = puffShow(r, t);
+  const shake = Math.max(puff, search > 0 ? 0.6 : 0);
+  ctx.save();
+  if (r.part > 0) {
+    // the door's fern parts: its two halves swung apart from its middle, about its foot, the passage between them
+    const swing = r.part * 0.42;
+    for (const side of [-1, 1] as const) {
+      ctx.save();
+      ctx.translate(f.x + side * r.part * 10, f.y);
+      ctx.rotate(side * swing);
+      ctx.beginPath();
+      ctx.rect(side < 0 ? -w / 2 : 0, -h, w / 2, h);
+      ctx.clip();
+      ctx.drawImage(p, -w / 2, -h, w, h);
+      ctx.restore();
+    }
+  } else {
+    // (a shake: the fronds shiver about the foot)
+    ctx.translate(f.x, f.y);
+    if (shake > 0) ctx.transform(1, 0, Math.sin(t * 24) * 0.1 * shake, 1 + Math.sin(t * 31) * 0.03 * shake, 0, 0);
+    ctx.drawImage(p, -w / 2, -h, w, h);
+  }
+  ctx.restore();
+  ctx.save();
+  if (puff > 0) {
+    // the puff: a wrong fern's leaves, a rude fern's warmer sneeze; up and out as it fades
+    ctx.globalAlpha = puff;
+    blit(ctx, f.holds === 'rude' ? 'puffWarm' : 'puff', f.x + (f.holds === 'rude' ? 14 : 0), f.y - 20 - (1 - puff) * 26, 0.8 + (1 - puff) * 0.5);
+  }
+  if (r.glint > 0.01) {
+    // the glint: warm gold, steady while the light is on it
+    ctx.globalAlpha = r.glint;
+    ctx.drawImage(glowPic('#ffc95a', 'fly'), f.x + GLINT.dx - GLINT.size / 2, f.y - GLINT.up - GLINT.size / 2, GLINT.size, GLINT.size);
+    star(ctx, f.x + GLINT.dx, f.y - GLINT.up, GLINT.star, '#fff3c8');
+    star(ctx, f.x + GLINT.dx, f.y - GLINT.up, GLINT.star * 0.45, '#ffffff');
+  }
+  const d = dewShow(r, t);
+  if (d > 0) {
+    // the dew: one white flash, brief
+    ctx.globalAlpha = d;
+    ctx.drawImage(glowPic('#ffffff'), f.x - 60, f.y - 100, 120, 120);
+    for (const [dx, up] of DEW) star(ctx, f.x + dx, f.y - up, 5 + 6 * d, '#ffffff');
+  }
+  ctx.restore();
+  if (r.part > 0) return;
+  hint.search = search;
+  hint.near = near;
+  ctx.save();
+  ctx.translate(f.x, f.y - 26);
+  drawSearchHint(ctx, hint, t);
+  ctx.restore();
+}
+
+/** the found thing: its painted icon pops up out of its fern and rises over the find's words (engine.ts "GRANDMA'S <NAME>!"); drawn in
+ *  front of everything but the veil, so a hollow's rock never hides it */
+export function drawFoundThing(ctx: CanvasRenderingContext2D, f: SearchFern, r: FernRun, t: number): void {
+  const rise = foundShow(r, t);
+  const pic = f.thing ? things[f.thing] : undefined;
+  if (rise < 0 || !pic) return;
+  ctx.save();
+  const pop = Math.min(1, rise / 0.12), k = 0.6 + 0.4 * pop + 0.08 * Math.sin(Math.min(1, rise / 0.25) * Math.PI);
+  ctx.globalAlpha = rise > 0.75 ? (1 - rise) / 0.25 : 1;
+  const ph = THING_H * k, pw = (pic.width / pic.height) * ph;
+  const y = f.y - 96 - rise * 40;
+  ctx.drawImage(glowPic('#ffe7a0'), f.x - ph, y - ph * 1.5, ph * 2, ph * 2);
+  ctx.drawImage(pic, f.x - pw / 2, y - ph, pw, ph);
+  ctx.restore();
+}
+
+function star(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, col: string): void {
+  const k = s * 0.3;
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  ctx.moveTo(x, y - s); ctx.lineTo(x + k, y - k); ctx.lineTo(x + s, y); ctx.lineTo(x + k, y + k);
+  ctx.lineTo(x, y + s); ctx.lineTo(x - k, y + k); ctx.lineTo(x - s, y); ctx.lineTo(x - k, y - k);
+  ctx.closePath();
+  ctx.fill();
+}
+
+/** a fern door's passage: the painted mouth (the low black hole) at the door, its foot on the floor (puzzlePlay.ts drawFernPassage) */
+export function drawHollowMouth(ctx: CanvasRenderingContext2D, x: number, foot: number): boolean {
+  return blit(ctx, 'mouth', x, foot + 6);
+}
+
+/** a pocket room's back wall (the small hollow, painted), stretched over its box: drawn behind him and the room's things */
+export function drawHollowBack(ctx: CanvasRenderingContext2D, h: Hollow): void {
+  const p = baked.hollow;
+  if (p) ctx.drawImage(p, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
+}
+
+/** the rock face's picture (the lead's rock-face.webp, when it lands), and a cover's own bake: its outline follows the room */
+let rockFace: CanvasImageSource | null = null;
+let faceVer = 0;
+/** a painted face for the covers (tiled inside each cover's outline); each cover is baked again the next time it is drawn */
+export function setCoverFace(pic: CanvasImageSource | null): void {
+  rockFace = pic;
+  faceVer++;
+}
+/** the fern door's mouth as the cover leaves it open: the painted mouth's half width past the door's middle, and its height (world px) */
+const MOUTH_OPEN = { right: 30, up: 108 } as const;
+/** how far a cover's outline reaches over the rock round the room, and its feather (world px) */
+const COVER = { over: 26, feather: 9 } as const;
+const coverBakes = new WeakMap<Hollow, { c: HTMLCanvasElement; ver: number; x: number; y: number }>();
+
+/** a wobble along an edge: the same for the same place every time (no random), 0..1 */
+const wob = (k: number): number => 0.5 + 0.3 * Math.sin(k * 0.071) + 0.2 * Math.sin(k * 0.19 + 1.3);
+
+/**
+ * the cover's outline (world px), round the room and over its ceiling's rock, never past its mouth: a fern door's mouth stays open (the
+ * painted mouth is drawn there), and over the door the cover reaches back over the gate's rock to the door's own top
+ */
+function coverPath(g: CanvasRenderingContext2D, h: Hollow, ox: number, oy: number): void {
+  const o = COVER.over;
+  const left = h.x0 - o, right = h.x1 + o, top = h.top - o;
+  const pts: Array<[number, number]> = [];
+  // (up the left side, along the top, down the right side; each edge wobbles inward up to 12 px)
+  const leftFoot = h.cover === 'rock' && h.mouth === 'left' ? h.x0 + MOUTH_OPEN.right : left;
+  if (h.cover === 'rock' && h.mouth === 'left') {
+    pts.push([leftFoot, h.floor], [leftFoot, h.floor - MOUTH_OPEN.up]);
+    pts.push([h.x0 - 90 - o * 0.5, h.floor - MOUTH_OPEN.up - 4]);
+  } else pts.push([left + 6, h.floor]);
+  for (let y = h.floor - MOUTH_OPEN.up - 30; y > top; y -= 22) pts.push([left + 12 * wob(y) - (h.cover === 'rock' && h.mouth === 'left' ? 90 - o : 0), y]);
+  for (let x = left; x < right; x += 26) pts.push([x, top + 12 * wob(x)]);
+  for (let y = top; y < h.floor; y += 22) pts.push([right - 12 * wob(y + 400), y]);
+  pts.push([right - 6, h.floor]);
+  g.beginPath();
+  g.moveTo(pts[0][0] - ox, pts[0][1] - oy);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0] - ox, pts[i][1] - oy);
+  g.closePath();
+}
+
+/** a cover baked once (and again when the rock face lands): its outline filled, the face tiled in it, its edge feathered */
+function coverBake(h: Hollow): { c: HTMLCanvasElement; ver: number; x: number; y: number } | null {
+  const had = coverBakes.get(h);
+  if (had && had.ver === faceVer) return had;
+  if (typeof document === 'undefined') return null;
+  const pad = 120 + COVER.feather * 2;
+  const x = h.x0 - pad, y = h.top - pad;
+  const c = had?.c ?? document.createElement('canvas');
+  c.width = Math.ceil(h.x1 - h.x0 + pad * 2);
+  c.height = Math.ceil(h.floor - h.top + pad + 4);
+  const g = c.getContext('2d');
+  if (!g) return null;
+  g.clearRect(0, 0, c.width, c.height);
+  // (the feather: the outline drawn blurred once, at the bake; then the face kept only inside it)
+  g.filter = `blur(${COVER.feather}px)`;
+  g.fillStyle = h.cover === 'rock' ? '#161611' : '#0e140e';
+  coverPath(g, h, x, y);
+  g.fill();
+  g.filter = 'none';
+  // (the bottom edge is the ground: solid to the floor, not feathered)
+  g.save();
+  coverPath(g, h, x, y);
+  g.clip();
+  g.fillRect(0, h.floor - y - COVER.feather * 2, c.width, COVER.feather * 2 + 4);
+  g.restore();
+  if (rockFace && h.cover === 'rock') {
+    g.globalCompositeOperation = 'source-atop';
+    // (one picture over the whole cover, scaled to cover it and centred: no tile seam and no mirrored pattern; the face is never drawn
+    //  smaller than its own pixels, about 512 world px across)
+    const fw = (rockFace as { width: number }).width, fh = (rockFace as { height: number }).height;
+    const k = Math.max(1, c.width / fw, c.height / fh);
+    g.drawImage(rockFace, (c.width - fw * k) / 2, (c.height - fh * k) / 2, fw * k, fh * k);
+    g.globalCompositeOperation = 'source-over';
+  }
+  const out = { c, ver: faceVer, x, y };
+  coverBakes.set(h, out);
+  return out;
+}
+
+/** a hollow's cover, `shown` 0..1: in front of him, its outline following the room, faded as he goes in */
+export function drawHollowCover(ctx: CanvasRenderingContext2D, h: Hollow, shown: number): void {
+  if (shown <= 0.01) return;
+  const b = coverBake(h);
+  if (!b) return;
+  ctx.save();
+  ctx.globalAlpha = shown;
+  ctx.drawImage(b.c, b.x, b.y);
+  ctx.restore();
+}

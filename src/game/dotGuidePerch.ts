@@ -156,6 +156,11 @@ export function findTarget(topic: TopicId | undefined, v: GuideView): Target | n
       break;
     case 'bush':
     case 'fern':
+      // (the help for a search fern: on the right fern itself, fernPiece.ts)
+      if (topic === 'fern' && Number.isFinite(v.fernHelp?.x)) {
+        consider(v.fernHelp.x, v.fernHelp.y, 40);
+        break;
+      }
       for (const b of v.bushes) if (topic === 'bush' ? b.kind !== 'fern' && b.kind !== 'grotto' : b.kind === 'fern' || b.kind === 'grotto') consider(b.x, b.y - 30, Math.max(30, Math.min(56, b.w / 2)));
       break;
     case 'flag':
