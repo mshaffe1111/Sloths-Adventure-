@@ -1,0 +1,23 @@
+upright {"stage":"3-4","zoom":0.8863636363636364,"vw":440}
+shot ending-1-top-line-upright.png {"t":4.5,"x":20464,"y":2120}
+shot ending-2-fall-upright.png {"t":6.5,"x":20783,"y":2398}
+shot ending-3-hurry-upright.png {"t":9.4,"x":21967,"y":2700}
+shot ending-4-them-upright.png {"t":12.6,"x":23467,"y":2700}
+shot ending-5-replay-upright.png {"t":15.83,"x":24511,"y":2700}
+LINES TRACE upright: said ["Drips! Wait for the plop, then go.","They were humming it the whole time.","I didn't hurry once.","That was YOU? I thought it was them."]
+LINES TRACE upright: "Drips! Wait for the plop, then go." (Dot) seen 89 frames, bubble wholly on screen 89, Dot on screen 89
+LINES TRACE upright: "They were humming it the whole time." (Pokey) seen 332 frames, bubble wholly on screen 332, Dot on screen 332
+LINES TRACE upright: "I didn't hurry once." (Pokey) seen 269 frames, bubble wholly on screen 269, Dot on screen 203
+LINES TRACE upright: "That was YOU? I thought it was them." (Dot) seen 31 frames, bubble wholly on screen 31, Dot on screen 8
+sideways {"stage":"3-4","zoom":0.7222222222222222,"vw":1168.6153846153845}
+shot ending-1-top-line-sideways.png {"t":4.4,"x":20464,"y":2120}
+shot ending-2-fall-sideways.png {"t":6.4,"x":20793,"y":2430}
+shot ending-3-hurry-sideways.png {"t":9.27,"x":21974,"y":2700}
+shot ending-4-them-sideways.png {"t":12.47,"x":23474,"y":2700}
+shot ending-5-replay-sideways.png {"t":15.67,"x":24511,"y":2700}
+LINES TRACE sideways: said ["Drips! Wait for the plop, then go.","They were humming it the whole time.","I didn't hurry once.","That was YOU? I thought it was them."]
+LINES TRACE sideways: "Drips! Wait for the plop, then go." (Dot) seen 89 frames, bubble wholly on screen 89, Dot on screen 89
+LINES TRACE sideways: "They were humming it the whole time." (Pokey) seen 331 frames, bubble wholly on screen 331, Dot on screen 331
+LINES TRACE sideways: "I didn't hurry once." (Pokey) seen 269 frames, bubble wholly on screen 269, Dot on screen 186
+LINES TRACE sideways: "That was YOU? I thought it was them." (Dot) seen 30 frames, bubble wholly on screen 30, Dot on screen 30
+errors []

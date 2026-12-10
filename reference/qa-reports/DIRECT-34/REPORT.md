@@ -144,3 +144,25 @@ CHECKED on b6e45cbb (logs/fix-petals/):
   (0.10.8 with 3-4 applied on top does not build: it lacks the 3-4 engine pieces, e.g. phraseCheck.ts, so that check is head against the 0.10.8 record.)
 - drawcheck 3-4 alone: PASS, port and land.
 - Stills, upright: stills/petals-still-pool-root-upright.png, stills/petals-chain-bank-upright.png.
+
+## Reopened 8:41 PM 12-10 by the lead: the ending lost Matt's words on the page (data only, level34.ts; base release-0.10.9 50c78ed41, a fast-forward of f880f81f)
+Found by the lead on the page: Dot's guide shows a card about 5.6 s after the last, and he comes down the fall home at about 245 px/s, so
+about 1,370 px a card. My three ending lines were laid inside 20390-20900, with the shrine at 22400: "I didn't hurry once." came late, and
+Dot's "That was YOU? I thought it was them." was lost, still queued at the shrine.
+Fix (08107bf1), same words, same order, same beats:
+- Pokey on the top ledge (20390), Pokey on the grotto floor (21900), Dot (23400): 1,500 px apart; the shrine 1,150 px after hers (24550; 3-5's pair).
+- The grotto floor laid longer (width 25000).
+- A plain flag at 22600: the shrine is under 2,000 px past the last flag (levels.test). directLevel34.test's plain-flag list holds it, and a new assertion holds the spacing.
+- Petals along the floor (longest petal-free run still 1,900 px).
+- A lit thread high behind each floor line, so Dot waits in light there.
+CHECKED on 08107bf1 (logs/fix-ending/):
+- **The page** (the lead's pagebot.mjs, `PB_Q='&lessons=off'`, says34.mts spots, trace.py), every line shown, each first card within 600 px:
+  - adult Normal upright: BAR PASS; the ending at x20541, x22115, x23626; shrine reached.
+  - kid Easy sideways: BAR PASS; x20486, x22155, x23588; shrine, 0 hits, 0 rescues.
+  - child Normal sideways: BAR PASS; x20414, x21904, x23404; shrine, 0 hits, 0 rescues.
+- directLevel34, petals, levels.test and stageQuality: # tests 51, # pass 51, # fail 0 (on this base the growth line passes: World 3 -> 4 191.2 -> 224.0).
+- castBots 3-4, seeds 1-40, both settings: 9/9 lines PASS 40/40, lives 0, hits 0. Quick medians 150.9-156.4 s.
+- drawcheck 3-4 alone: ✓ port, ✓ land, PASS.
+- Stills (stills/ending-*-upright.png and -sideways.png): the top line, the fall, the two floor lines, the replay.
+  The probe steps between line spots faster than a walk, so each still shows the card before the one laid there. The pace is the page bots' measure above.
+- The lock vs 50c78ed41 (recorded on a worktree of it and on 08107bf1, compared by probes/lockdiff.py): 101/102 stages unchanged, moved: 3-4 (checkpoints, collectibles, exitTotemX, platforms, proto.beats, proto.hints, size, threads).

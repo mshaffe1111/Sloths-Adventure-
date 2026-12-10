@@ -1,0 +1,2 @@
+lock vs 50c78ed41: 101/102 stages unchanged; moved: 3-4
+  3-4: checkpoints, collectibles, exitTotemX, platforms, proto.beats, proto.hints, size, threads

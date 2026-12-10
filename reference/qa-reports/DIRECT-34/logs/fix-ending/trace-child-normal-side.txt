@@ -1,0 +1,8 @@
+ok          480 -> x483    lag     3 @   6.9s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1629   lag    29 @  23.4s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5252   lag     2 @  69.4s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x10046  lag   106 @ 125.5s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20414  lag    24 @ 242.7s  Pokey  They were humming it the whole time.
+ok        21900 -> x21904  lag     4 @ 255.9s  Pokey  I didn't hurry once.
+ok        23400 -> x23404  lag     4 @ 275.2s  Dot    That was YOU? I thought it was them.
+BAR PASS
