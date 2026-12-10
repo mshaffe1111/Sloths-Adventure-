@@ -43,7 +43,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
   6deb66932 named to ENG-36Z at 12:01 PM.
 - ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. All FIVE merged by
-  12:06 PM, head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
+  12:02 PM (36Z first wrote 12:06 PM without the clock; corrected by it), head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
   REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
   RED in the suite: textSize.test (no text under 12 px): 36F's ab12f1a41 set the end card chip's two-line label to 10.5 px (36F's own head fails
   it, base passes; CHECKED by 36Z on both). RULED (B) 12:05 PM: fixed in the merge box at 12 px or more, the chip made to fit, never the test;
