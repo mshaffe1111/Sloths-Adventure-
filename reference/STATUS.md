@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -42,7 +42,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   226.3 s, 0/0/0/0, BAR PASS 7/7 (lags 17-392 px). The first try stalled at 151 s with three plays at once: the tool's load, not the game.
   DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
   6deb66932 named to ENG-36Z at 12:01 PM.
-- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. All FIVE merged by
+- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM, moved 12:58 PM to 2:30 PM (the card fix). All FIVE merged by
   12:02 PM (36Z first wrote 12:06 PM without the clock; corrected by it), head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
   REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
   RED in the suite: textSize.test (no text under 12 px): 36F's ab12f1a41 set the end card chip's two-line label to 10.5 px (36F's own head fails
@@ -63,7 +63,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Look 5 (12:41 PM): 36Z pushed a108699ae (engine.ts drawPopups lifts any floating words off Dot's box; findWords.test RED before, GREEN
   after). 12:45 PM: the lead LOOKED at its stills (fern-find-words-whole-upright, fern-door-open-rock-cover-sideways): the words whole: ACCEPTED.
   REPORTED on a108699ae: lock 102/102, drawcheck 3-88/3-89 PASS, 47/47 piece tests; lessons-off traces 3-4 and 3-5 BAR PASS 7/7. Freeze when
-  the whole suite on 9ac967d17 ends (darkBots the last file). DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  the whole suite on 9ac967d17 ends (darkBots the last file).
+  12:56 PM REPORTED by 36Z: clipcheck on b935ca9eb FAILS, 4 new breaches: the cleared card WITH MEDALS puts its buttons inside the bottom
+  inset (844x390, 412x915, 390x844); cause its own things bar (the card grew); its measure missed the insets and the medals card (named).
+  RULED 12:56 PM: NO revert (3-6 shows five things: the old chip would overflow on 3-6 itself); fixed in place keeping every number the card
+  shows, 12 px / 28 px, 1-7 things, medals or not, inside the insets; clipcheck PASS + the extended measure + medals stills. RULE 9 RE-DECIDED:
+  the hard stop moves to 2:30 PM for this fix and the freeze only. Frozen ~1:45-2:00 PM (36Z's estimate). DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
