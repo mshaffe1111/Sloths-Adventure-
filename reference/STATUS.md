@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -70,7 +70,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   shows, 12 px / 28 px, 1-7 things, medals or not, inside the insets; clipcheck PASS + the extended measure + medals stills. RULE 9 RE-DECIDED:
   the hard stop moves to 2:30 PM for this fix and the freeze only. Frozen ~1:45-2:00 PM (36Z's estimate).
   Look 6 (1:10 PM): the lead READ 36Z's REPORT draft (merges, conflicts, the join, the fixes outside it); no card-fix push yet. Both whole
-  suites still running (36Z's on 9ac967d17, DQ's on 6deb66932); no red beyond the fixed UI-14. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  suites still running (36Z's on 9ac967d17, DQ's on 6deb66932); no red beyond the fixed UI-14.
+  1:16 PM: the medals card fixed in a8f7e6d27 (every number kept; tighter rows); REPORTED its measure 56/56 (1-7 things, clipcheck's four
+  phones with insets, medals or not). 1:21 PM: the lead LOOKED at the 5-thing medals card upright and sideways: ACCEPTED pending clipcheck
+  (running since 1:16 PM). DQ 1:16 PM: 2,917 tests, 0 fail, three slow w* files still running; it names any unrun at 1:50 PM. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
