@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -62,10 +62,16 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   lock 101/102 (only 3-6): accepted on report, read at (c).
   FOUND by the lead in its stills (3:01 PM): the HUD goal plaque shows World 3's old keepsakes (a locket and a rattle: stagePlan.ts:201 relicArt via
   goalInfo.ts:135), not 3-6's things, disagreeing with the 'N of 5' pop-up. Engine fault (rule 3): ENG-36H below.
+  LOOK 10 (3:06 PM), branch 44d5292de READ: castBots after the pit: 360/360, 0 lives anywhere; quick median ~2:50 (kid 173, adult 166 s);
+  child Normal 451 s vs Easy 300 s STILL unexplained (asked again). The lead LOOKED at 04a-trail-sideways (the trail reads, the nook vine shows)
+  and 09b-grotto-upright (the grotto sits right). (c) may run past 4:00 PM for the ENG-36H merge (the engine line's time); hard stop 6:00 PM.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
   RULED (A, general): the goal-met line only when the target equals everything the stage hides; otherwise nothing (no new words). Budget 1 h.
+  ADDED 3:08 PM (found by the lead in DIRECT-36's stills 09b upright and 04a sideways at 44d5292de): two counters on screen (the plaque
+  and the 'N of 5' box), and the box covers Dot's card upright and Dot sideways. RULED: one counter during play; no HUD box over Dot or her
+  card, a check in code with a planted overlap. Packet budget 1 h 15 (4:16 PM), hard stop 2 h (5:01 PM).
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
