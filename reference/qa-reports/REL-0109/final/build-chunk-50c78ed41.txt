@@ -1,0 +1,30 @@
+Wed Dec  9 20:27:40 EST 2026
+head 50c78ed4180323a9c4faed09eb72c5f9b6b79a0b
+precache  1189 entries (186703.08 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 6.0s. The build took 3.9s. Callbacks such as `closeBundle` run after the build ends, so callback time can be more than build time.
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin vite-plugin-pwa:build closeBundle (75%, 2.9s, 1 call)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (903 calls)
+  - plugin vite:asset-import-meta-url transform (149 calls)
+  - plugin vite:css transform (10 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+vite EXIT 0
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,801,791 B    2,192,513 spare  assets/cast-BEv42KVq.js
+  ok       941,284 B    3,053,020 spare  assets/stagekit-BuyUKP42.js
+  ok       929,992 B    3,064,312 spare  assets/oldgen-BvU2YoVN.js
+  ok       844,597 B    3,149,707 spare  assets/index-BcLAtamp.js
+  ok       402,581 B    3,591,723 spare  assets/sheets-CcZMJxxm.js
+  ok       292,437 B    3,701,867 spare  assets/world-1-parts-CBwJSfPN.js
+  ok       290,032 B    3,704,272 spare  assets/story-DUJZLnTd.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+chunkcheck EXIT 0
+Wed Dec  9 20:27:47 EST 2026

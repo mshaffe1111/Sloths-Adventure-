@@ -1,0 +1,5 @@
+Wed Dec  9 20:21:06 EST 2026
+head 6343638506820624b85b673fd4953e6755bd1798
+draw check: 3-4, 3-5 at q0, upright and sideways, 4 spots each
+[port 01:22:05] 3-4 port 42s 4 spots, 32 counted frames, 110 sites 
+[land 01:22:07] 3-4 land 44s 4 spots, 32 counted frames, 148 sites 
