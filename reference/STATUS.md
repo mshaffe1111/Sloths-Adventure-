@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -23,35 +23,27 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 ## Today, Thu 12-10: what reaches Matt, and by when
 - Dot's lines on time (ENG-DQ): ON MATT'S TEST LINK since 12:11 PM (EnK5 version 1796922670-8919, built from 6deb66932 in wtrel; 424 files;
   smoke OK; dist-published updated). The lead's four page plays first, all SHRINE, 0 lives, BAR PASS 7/7 (reference/qa-reports/LEAD-1210/
-  trace-6deb66932-*.txt): 3-4 adult N upright lessons-off and fresh; 3-5 kid E sideways fresh; 3-5 adult N upright lessons-off.
-  It ships with 3-6's release (or alone, if Matt wants it sooner). DQ's whole suite still to report (~12:30 PM).
-- 3-6 "All Ferns Look Alike": its pieces built and proven TODAY (two engine lanes + the lead's painted art), then merged and frozen,
-  then the level. No date for 3-6 itself goes to Matt until its pieces pass (rule 1). Its new words go to him as one question.
-- How Dot holds the light (the board left it open): DECIDED by the lead 10:00 AM: a glowworm riding on her back (the board's lean;
-  the most animal-friend, the least like 8-4's jar). Told Matt.
+  trace-6deb66932-*.txt). DQ's whole suite READ by the lead (5193, 0 fail). It ships with 3-6's release (or alone, if Matt wants it sooner).
+- 3-6 "All Ferns Look Alike": its pieces PASSED and were FROZEN at 2:00 PM (ENG-36Z, accepted by the lead on its suite log and stills).
+  The level started 2:00 PM (DIRECT-36; budget 4:00 PM, hard stop 6:00 PM), with ENG-36G's grotto wall and mushroom trail beside it.
+  No date for 3-6 goes to Matt until the level is built and the lead has played it to the exit (rule 1). Told Matt 2:02 PM.
+- How Dot holds the light: DECIDED by the lead 10:00 AM: a glowworm riding on her back. Told Matt.
 - 3-6's words ASKED of Matt 10:41 AM as ONE question (7 new lines + the things' names; picture reference/qa-reports/LEAD-1210/3-6-things.png):
-  thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
+  thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. NO ANSWER YET. The level lays
+  them as PROPOSED, each in one place, so his answer is a text edit; nothing ships without it.
 
-## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:35 AM:
-- 36Z 1:40 PM: its "12 files left" was wrong (it corrected itself): ~140 of 792 files not yet printed, ETA 2:05-2:25 PM. RULED (B): the suite
-  finishes past 2:30 PM if it must (freeze only, nothing new); any new red goes to the lead at once.
-- DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's code head). Started 1:41 PM: READ
-  AND PLAN ONLY; checkpoint (a) at 15 min; GO given 2:00 PM (36Z frozen); budget 4:02 PM, hard stop 6:02 PM. The seven lines in its brief are
-  PROPOSED pending Matt (decided 1:32 PM; one place each, so his answer is a text edit; nothing ships without it). Budget 2 h, hard stop 4 h,
-  counted from GO.
-  Checkpoint (a) 1:49 PM: the plan (25,000 x 2,900; 10 beats; 14 flags; 8 line rows by id) READ by the lead at 1:50 PM. RULED: 3-6's relic_hunt
-  target 3 -> 2 (the two door things), so the exit is never locked (the board's own rule, 3-6.md: never locked; row 20); line 1 after she
-  has the light; flag gaps 1,500-1,900 with only the pre-climax exception (two gaps in beats 8-10 to fix); a still of the trail to secret 1.
-  GO waits for 36Z's suite.
-  FOUND by DIRECT-36 1:52 PM (CHECKED by the lead: the files exist, no piece draws them): the painted grotto.webp and glow-mushrooms.webp have
-  no piece. RULED: they are pieces, so the engine line builds them (ENG-36G below) while DIRECT-36 lays the rest; DIRECT-36 merges ENG-36G
-  when final and adds `back: 'grotto'` and the mushroom xs (shapes fixed in the brief). World ~1,600 tall (no shaft). Goal row 5 -> 2 (the
-  map words unchanged, '...Find 2 of them.'; stagePlanGoals stays green; the end card still 'N of 5').
+## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
+- DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's frozen code head). Read and plan
+  from 1:41 PM; checkpoint (a) plan READ 1:50 PM; GO 2:00 PM by the clock (the lead's GO message typed "2:02"; corrected to the lane at once).
+  Budget 2 h -> 4:00 PM, hard stop 6:00 PM. RULED at (a): relic_hunt target 5 -> 2 (the two door things; the exit is never locked, the
+  board's rule, 3-6.md row 20; map words '...Find 2 of them.'; end card still 'N of 5'); line 1 at 2,500 after the lamp (2,350); flag gaps
+  1,500-1,900 with only the pre-climax exception; world ~1,600 tall; the grotto and mushrooms come from ENG-36G (merged when final; the
+  level adds `back: 'grotto'` and the mushroom xs). Checkpoint (b): the whole level playable, castBots' counts line, the trail stills both ways.
 - ENG-36G (the grotto wall + the mushroom trail), session_01FhBbYJm9n3iEa5uz7wEtYj, high, t-eng-36g from a8f7e6d27, brief eng-36g.txt.
-  Started 1:52 PM. Budget 45 min, hard stop 1 h 30. Drawing and data only; toy 3-88; lock unchanged; veil hash unchanged with no mushrooms. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
-  edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
-  her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
-- DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $30.89+ at 1:30 PM.
+  Started 1:52 PM; budget 45 min -> 2:37 PM, hard stop 1 h 30 -> 3:22 PM. Drawing and data only; toy 3-88; lock unchanged; veil hash
+  unchanged where no mushrooms are laid. Checkpoint (a) plan READ by the lead: mushroom light (r 44, ~4 px over the floor) never lights
+  Pokey, accepted; ADDED: lay.ts refuses a mushroom whose light reaches a search fern's heart at >= FERN.litAt, with a test.
+- DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $34.99 final. Archived.
   FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
   RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
   the end card, 1-7 things inside the insets, medals or not; a find's words lifted clear of Dot). The lead READ its whole suite log: 5215 tests,
@@ -61,7 +53,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   6deb66932 (src unchanged after it: CHECKED). The lead READ its suite log: 5193 tests, 0 fail, 3 todo (main's), EXIT 0; and ran his own four
   page plays on 6deb66932 (all BAR PASS). REPORTED: lock 102/102, 385/385 Dot-related tests, dotPace --fresh 55/55 identical, 3-3 sayspage
   PASS (6.2 s vs 19.2). NOT CHECKED: 1-1's touch coach on the page (the bot sticks at 1-1's opening on base and head alike). On Matt's link
-  since 12:11 PM; merged in ENG-36Z. Accepted 1:22 PM; archive once idle. Cost: not shown by get_session.
+  since 12:11 PM; merged in ENG-36Z. Accepted 1:22 PM; archived, $30.52.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
   the diff and the report and re-counted its castBots rows: 3-5 1-40 all 9 lines PASS 40/40, 0 rescues, 0 lives, base and fix; expert N's
   runs sit in three groups (~250/290/315 s), two seeds moved up a group (mean +1.6 s, worst fell): ACCEPTED. Test base RED, fix 13/13, planted
@@ -84,18 +76,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6 PAINTED ART: round 1 16 pieces (dbfeac683; white flecks re-cleaned 7ea379be3); round 2 the rock face (88c12a804). HF ~$1.65 today.
 
 ## Next, in order
-1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
-   passed is dropped; a line queued at the exit is not lost (ENG-33N). Bar: the lead's lessons-off and fresh-save traces of 3-4 and
-   3-5 every line ok; 3-3's sayspage; the lock unchanged.
-2. ENG-SPD (engine, high, ~1 h): stageQuality.test.ts:509's speed bar sits inside CI runners' own spread (p90 277-507 ms for one
-   code): measure against the runner's own speed; never loosen the bar; the planted-slowdown test still fails.
-3. 3-6's pieces (section 6's honest cost): ENG-36L Dot's light (M: lantern.ts's ring, followed, no drain; taller upright, longer
-   sideways; never fully black; no blind jump) and ENG-36F the fern pieces (the glint in a light, the fern door to a pocket room, the
-   dew decoy (replaces the wind decoy), wrong and rude ferns, the count); the lead's HF art round 1. Then ENG-36Z (merge box, frozen) -> DIRECT-36 -> the
-   lead plays it -> the release.
-4. Bots: railPlan waits for drift and holds still through its reaction (3-5 middle Easy seed 32, 39/40).
-5. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids.
-6. Follow-ups carried (detail in the 12-09 archive, "Next" item 6): water per pool at its own surface; deploy.yml test jobs need a time
+1. 3-6: DIRECT-36 (ENG-36G merged in) -> the lead plays 3-6 to the exit himself, upright and sideways -> one release session (xhigh)
+   on t-direct-36 + t-eng-headdrift (DRIFT 6080db08e) runs the full set once on the release head -> Matt's "push".
+2. Speed: a reference with the builder's memory profile fitted to the CI pairs (ENG-SPD's follow-up); the wall-clock tests
+   meecaMusic.test.ts:25, darkHarness.test.ts:47, stageSheets.test.ts:187, seedListLoad.test.ts:~176.
+3. Rail (found by ENG-DRIFT): a lantern between a head's sleep spot and its loop; resetRail snaps.
+4. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids; 1-1's touch coach checked on the page.
+5. Follow-ups carried (detail in the 12-09 archive, "Next" item 6): water per pool at its own surface; deploy.yml test jobs need a time
    limit; 4-7 as played unproven; no climb is bot-proven; 3-3's upright framing; drawcheck time (~19 min); scratch worktrees.
 
 ## Scoreboard (levels live / hours per level / dollars per level)
