@@ -310,6 +310,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   48445060448 started on 634363850. Its last checks on 2f842ed92 (its line): lock 100/102, only 3-4 and 3-5; finds/findsPlaced/directLevel33/35
   31/31; castBots 3-3 1-12 all 12/12; 3-5 1-40 8 lines 40/40 + middle E 39/40 (seed 32, accepted); whatsNew + playerText 86/86. Matt's
   medal-clue words are not in (held text patch). Full set now running on the freeze head.
+- REL-0109 FREEZE RED 8:19 PM (its line): run 48445060448 on 634363850, gates job, timecheck only: DIRECT-34 REPORT.md:126 says "Reopened
+  7:00 PM 12-10"; the reopen was 7:00 PM 12-09 ET (its commit f880f81f8 is 7:35 PM 12-09). The lead read the line at 8:19 PM and RULED: the
+  text is wrong, not the check. One commit changing that heading to 12-09, REFREEZE, candidate.yml again; local checks on 634363850 stand
+  with the diff proof (reference/ only). Cause: the day was taken from UTC. Lesson for the level card: a stamp's day comes from
+  TZ=America/New_York date, like its time.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
