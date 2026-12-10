@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:21 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:35 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -54,10 +54,17 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   searchFerns + hollows, the door as a kit gate + a 'fern' kit piece, Dot perched on the right fern, a FERN bot skill, toy 3-88.
   Given 36L's light query (lightAt 0..1) at 10:14 AM: glint above a stated threshold.
 - FOUR LANES: none more until one ends. Next to start when ENG-SPD ends: railPlan (bots).
-- The lead: 3-6's painted art round 1 on HF (cap $3): the fern (idle, parted, puff), the glowworm on Dot's back, hollow interiors,
-  glowing pit-rim moss and crumble cracks, the glowing mushroom trail, Grandma's things' icons (names: the lead's pick, in Matt's
-  one 3-6 question with the lines). Spec reference/art/hf36/spec-36a.json (43 takes; commit 5db8f8949). SANDBOX
-  6b1ac089a2c5a64bfd8c9077 (rtx-pro-6000, limit 40 min) created 10:09 AM; run a36 started (the model downloading first).
+- 3-6's PAINTED ART LANDED 10:35 AM (dbfeac683, reference/art/hf36/, README): 16 pieces (the fern, the hollow's mouth, a leaf puff,
+  the glowworm, two hollow backdrops, glowing rim moss, a crumbling shelf, glowing mushrooms, seven of Grandma's things). CHECKED by
+  the lead on the cave colour: rejected and repainted the sky-roofed grotto, the top-down shelf, three keepsakes with a grandma's
+  face painted in; the pale sticker rims cleared (derim36.py). Sandbox 6b1ac089 10:09-10:33 AM, ~$1.10. Sent to 36L and 36F 10:38 AM.
+- LOOKS (the lead read the branches): 36L CP2 10:23 AM 396ecaaa2 (dotLamp 8/8 REPORTED; lampbots.txt READ: every tier 3/3, 0 strands,
+  but every Normal tier lost lives at the pit) -> asked; ANSWER 10:34 AM: the toy's pit was 140 px vs a flown 137, the lamp changes
+  nothing (NOLAMP byte-identical); relaid; a bot skill added (a rim lit by the lamp is not a dark rim). Asked to prove live dark
+  stages unchanged on screen (veil before/after, 3-1 and 3-4) and to gate the dark fallback tip in a lamp stretch. 36F CP2 10:28 AM
+  991a5e2ef (fernPiece 8/8, fernBots 3/3, every tier through the fern door, REPORTED); asked to fly the 160 px step at x2581.
+  SPD CP2 10:28 AM (12 local runs scaled p90 261-323; nothing here moves raw CPU but JIT switches): told to shape the reference like
+  the builder and push its head ONCE without [skip ci] so candidate.yml measures it on GitHub's runners.
 
 ## Next, in order
 1. ENG-DQ (engine, xhigh): Dot's queue. A line the level lays at its spot outranks a wayside or tip line; a tip about a thing he has
