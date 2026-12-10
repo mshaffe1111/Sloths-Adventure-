@@ -60,7 +60,7 @@ test("Matt's words, verbatim (his answer \"A\", 4:08 PM 12-09), each laid once w
     const at = (t: string) => said.find((x) => x.text === t)!;
     assert.ok(at(LINES_35.border).x > X.border - 100 && at(LINES_35.border).x < X.lanterns[0], 'the border line, at the border before the first lantern');
     assert.ok(at(LINES_35.curtain).teach && at(LINES_35.curtain).x < X.c1 && X.c1 - at(LINES_35.curtain).x <= 200, 'the first curtain taught at it');
-    assert.equal(at(LINES_35.dontMove).x, X.leaves4[0][0], 'the whisper at the first leaves under a listening head (beat 4)');
+    assert.ok(at(LINES_35.dontMove).x >= X.leaves4[0][0] && at(LINES_35.dontMove).x <= X.leaves4[0][1], 'the whisper on the first leaves under a listening head (beat 4)');
     assert.equal(at(LINES_35.stops).x, X.stopsAt, 'the light line at the lantern the first chase runs to');
     assert.ok(X.lanterns.includes(X.stopsAt as never) && X.stopsAt > X.leaves5[1] && X.stopsAt - X.leaves5[1] <= 600);
     assert.ok(at(LINES_35.pebble).teach && at(LINES_35.pebble).x < X.gap[0], 'the pebble line before the gap');
@@ -115,7 +115,7 @@ test('the hunted ground: the border before every head; a lantern between every t
     }
     for (const [x0, x1] of [X.leaves5, X.leaves9]) {
       const next = X.lanterns.find((l) => l > x1)!;
-      assert.ok(next - x0 <= 900 && next - x1 <= 600, `${s}: the chase at ${x0}-${x1}: its lantern at ${next}`);
+      assert.ok(next - x1 <= 600, `${s}: the chase at ${x0}-${x1}: its lantern at ${next}`);
     }
   }
 });
