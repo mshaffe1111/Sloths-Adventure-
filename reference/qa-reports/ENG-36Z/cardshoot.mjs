@@ -13,7 +13,8 @@ const THINGS = ['thimble', 'spectacles', 'buttontin', 'brooch', 'locket', 'yarn'
 const counts = countsArg.split(',').map(Number);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const vite = spawn('npx', ['vite', '--port', port, '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+// (its own process group: the end stops the server itself, not only npx)
+const vite = spawn('npx', ['vite', '--port', port, '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
@@ -64,6 +65,6 @@ for (const [o, vp] of [['upright', { width: 390, height: 844 }], ['sideways', { 
   await ctx.close();
 }
 await b.close();
-vite.kill();
+try { process.kill(-vite.pid, 'SIGTERM'); } catch { vite.kill(); }
 console.log(bad ? `FAIL (${bad})` : 'PASS');
 process.exit(bad ? 1 : 0);

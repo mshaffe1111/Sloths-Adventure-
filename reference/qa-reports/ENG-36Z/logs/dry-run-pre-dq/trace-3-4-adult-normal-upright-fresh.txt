@@ -1,0 +1,11 @@
+# 3-4-adult-normal-upright-fresh on 2f4285c90 (vite dev, the lead's pagebot.mjs, fresh save: lessons on)
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154.2,"x":24510,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3"}
+EXIT 0
+ok          480 -> x609    lag   129 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1795   lag   195 @  10.2s  teach  Stand still. They'll show you the tune.
+LATE       5250 -> x6678   lag  1428 @  43.2s  teach  Lit ones hold. Dim ones don't.
+LATE       9940 -> x13843  lag  3903 @  90.3s  teach  Drips! Wait for the plop, then go.
+LATE      20390 -> x22079  lag  1689 @ 145.0s  Pokey  They were humming it the whole time.
+LATE      21900 -> x23635  lag  1735 @ 150.6s  Pokey  I didn't hurry once.
+MISSING   23400  Dot    That was YOU? I thought it was them.
+BAR FAIL (5)
