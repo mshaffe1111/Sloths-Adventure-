@@ -75,6 +75,9 @@ export const X = {
   /** beat 10: Pokey's line as the last head settles behind him, Dot's reply about 12 s of walk later (the guide's own gap), and the shrine
    *  1,150 px on, so her reply has 3 s and more on screen with the shrine in view (the lead's page play at 038358544: 1 s before) */
   sayPokey: 24400, sayDot: 27650,
+  /** petal rows (two, 200 px apart) along the path, at most 1,600 px apart (petals.test: at most 2 screens without a petal, Matt 10-30);
+   *  none at beat 7's pile and gap */
+  petals: [500, 2100, 3700, 5300, 6900, 8500, 10100, 11700, 13300, 14900, 16300, 17700, 19000, 20600, 22200, 23950, 25400, 27000, 28300] as const,
 } as const;
 
 /** the six heads, one per hunted stretch between lanterns, their sleeping loops 2,000 px or more apart: never two on one screen */
@@ -108,9 +111,11 @@ function layout(s: Setting): DirectLayout {
       // (three dark stretches, as World 3's recipe asks two or more: the warm hollow, its glowworms awake and humming; the hunted ground,
       //  a few sleeping ones so the floor reads under the hush; the walk out, warm again)
       dark: [
-        { x0: 0, x1: X.border, floor: FLOOR, glows: awake([300, 700, 1100, 1500, 1900, 2300, 2700, 3100, 3500]) },
+        // (one asleep at the hollow's end, by the border: a dark zone with a sleeping light is the one whose card is 3.dark.fallback,
+        //  "Too dark? Stand still...", the start's card the line spacing is laid around (the lead's page play, 7:09 PM))
+        { x0: 0, x1: X.border, floor: FLOOR, glows: [...awake([300, 700, 1100, 1500, 1900, 2300, 2700, 3100]), { x: 3600, y: FLOOR - 150 }] },
         { x0: X.border, x1: X.lanterns[6], floor: FLOOR, glows: [5600, 9000, 12900, 17000, 19600, 20900, 22600, 23700].map((x) => ({ x, y: FLOOR - 120 })) },
-        { x0: X.lanterns[6], x1: X.width, floor: FLOOR, glows: awake([25300, 26100, 26900, 27700]) },
+        { x0: X.lanterns[6], x1: X.width, floor: FLOOR, glows: [...awake([25300, 26100, 26900, 27700]), { x: 28100, y: FLOOR - 150 }] },
       ],
     },
     {
@@ -188,6 +193,8 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayPokey, text: LINES_35.sleepPokey, story: 'Pokey' }, { x: X.sayDot, text: LINES_35.sleepDot, story: 'Dot' }],
     },
   ];
+  // (the petal rows, each in the beat it stands in)
+  for (const x of X.petals) (beats.find((b) => x >= b.x0 && x < b.x1)!.petals ??= []).push({ x, floor: FLOOR, n: 2, apart: 200 });
   // (Easy: a heart by every checkpoint, lantern or flag, 120 px past it (easyMode.test: every stage that costs anything keeps one at each))
   if (s === 'easy') for (const b of beats) for (const c of [...(b.lanterns ?? []), ...(b.flags ?? [])]) (b.hearts ??= []).push({ x: c.x + 120, floor: FLOOR });
   return { width: X.width, height: HEIGHT, spawn: { x: X.spawn, floor: FLOOR }, exit: { x: X.exit, floor: FLOOR }, waterY: FLOOR + 50, border: { x: X.border }, beats };
