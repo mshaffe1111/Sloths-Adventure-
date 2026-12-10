@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -104,6 +104,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   are not. The PASS line does not read dark.unlit (tool gap; live 3-4 has 27/360). The lead's miss: at (b) he read the summary, not the rows.
   SENT to DIRECT-36: name three landings and why the lamp misses them; fix in data (a sleeping glowworm, or a shallower step); bar: dark.unlit
   empty every run both settings; STOP with a still if the check is wrong.
+  DIRECT-36's finding (REPORTED, its probe _rims36.ts): the LEVEL'S SHAPE: 50 px steps/dips (her light shows 40 under: LAMP_SEEN_UNDER),
+  two 300 px drops, and the root cap 331 px across with no light. ACCEPTED ({T}): steps and Easy dips 50 -> 40 (ditches stay); an awake
+  glowworm over the root cap and each drop's foot; castBots rows dark.unlit empty; stills of a step and a drop foot both ways.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
