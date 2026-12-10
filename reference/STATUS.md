@@ -325,6 +325,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   The lead read it at 8:26 PM: outside reference/, 634363850..50c78ed41 is finds.ts:419 only; the hint text is read only by Satchel menus
   (FindsTab, sceneList), never in stage play, so the drawcheck alone on 634363850 (PASS 48/48) stands; clipcheck runs in CI on the head.
   Hint tests 114/114 on 50c78ed41 (its line). Every other local step runs on 50c78ed41.
+- REL-0109 COUNTS 8:32 PM (its line, on 50c78ed41 unless named): drawcheck 3-4+3-5 4/4 PASS; full drawcheck 48/48 PASS (634363850, stands);
+  vite build + chunkcheck PASS (index 844,597 B, 0.10.8 803,837); build:store passed; gait 23/23; castBots 3-4 1-40 9/9 40/40; 3-5 1-40 8 lines
+  40/40 + middle E 39/40 (seed 32, accepted, same as 2f842ed92); 3-3 1-12 9/9; huntedBots 11/11 3/3, --pebbles 11/11 3/3 (1 catch, 0 lives).
+  Running: sayspage, validate + world1, test page + smoke, pagebot x8. The lead read run 48448210839 at 8:32 PM: in progress, no job failed
+  (seedplan, rolledplan, rolled 5 and 8 success). REPORTED, not yet read in logs; the lead reads the logs at the release's end.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
