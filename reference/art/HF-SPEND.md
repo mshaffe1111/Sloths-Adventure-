@@ -137,3 +137,5 @@ seven of Grandma's things as icons (names the lead's pick, going to Matt with 3-
 43 takes, style 0.8, tools/art/w6to10/stillsgpu.py; cut by tools/art/hf36/cut36.py. Sandbox limit 40 min. Balance before: ~$27.0.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+| 10:09 AM | sandbox 6b1ac089a2c5a64bfd8c9077 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 40 min), created 10:09 AM ET, terminated 10:33 AM ET (~24 min): spec-36a 43 takes, 36b 7 (the grotto without a sky, the shelf flat), 36c 9 (three keepsakes as objects alone) | the lead | ~$1.10 (24 min x $2.75/60) | 16 cut pieces in reference/art/hf36/cut (README): **~$0.07 a piece**. Rejected: the sky-roofed grottos, the top-down shelves, grandma faces painted into three keepsakes. |
+3-6 round 1 total ~$1.10 of its $3 cap. Balance ~$25.9 (from ~$27.0). Logged 10:35 AM ET.

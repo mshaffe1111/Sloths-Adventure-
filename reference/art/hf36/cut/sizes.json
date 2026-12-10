@@ -1,0 +1,98 @@
+{
+ "fern": {
+  "w": 243,
+  "h": 220,
+  "take": "a-fern-s53",
+  "kb": 57.0
+ },
+ "hollow-mouth": {
+  "w": 436,
+  "h": 300,
+  "take": "a-entrance-s23",
+  "kb": 101.7
+ },
+ "leaf-puff": {
+  "w": 174,
+  "h": 180,
+  "take": "a-puff-s37",
+  "kb": 32.6
+ },
+ "glowworm": {
+  "w": 163,
+  "h": 96,
+  "take": "a-glowworm-s37",
+  "kb": 17.8
+ },
+ "hollow-small": {
+  "w": 1344,
+  "h": 768,
+  "take": "a-hollow-s11",
+  "kb": 71.5
+ },
+ "rim-moss": {
+  "w": 433,
+  "h": 90,
+  "take": "a-rimmoss-s23",
+  "kb": 42.4
+ },
+ "glow-mushrooms": {
+  "w": 107,
+  "h": 100,
+  "take": "a-mushrooms-s37",
+  "kb": 13.5
+ },
+ "thing-buttontin": {
+  "w": 116,
+  "h": 128,
+  "take": "a-thing-buttontin-s11",
+  "kb": 18.1
+ },
+ "thing-brooch": {
+  "w": 129,
+  "h": 128,
+  "take": "a-thing-brooch-s23",
+  "kb": 20.5
+ },
+ "thing-thimble": {
+  "w": 127,
+  "h": 128,
+  "take": "a-thing-thimble-s11",
+  "kb": 12.9
+ },
+ "thing-yarn": {
+  "w": 106,
+  "h": 128,
+  "take": "a-thing-yarn-s23",
+  "kb": 16.6
+ },
+ "grotto": {
+  "w": 1344,
+  "h": 768,
+  "take": "b-grotto2-s11",
+  "kb": 82.2
+ },
+ "crumble-shelf": {
+  "w": 869,
+  "h": 150,
+  "take": "b-crumble2-s11",
+  "kb": 98.4
+ },
+ "thing-hairpin": {
+  "w": 233,
+  "h": 128,
+  "take": "c-thing2-hairpin-s23",
+  "kb": 11.5
+ },
+ "thing-locket": {
+  "w": 123,
+  "h": 128,
+  "take": "c-thing2-locket-s11",
+  "kb": 18.3
+ },
+ "thing-spectacles": {
+  "w": 186,
+  "h": 128,
+  "take": "c-thing2-spectacles-s37",
+  "kb": 19.0
+ }
+}
