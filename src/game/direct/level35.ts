@@ -96,7 +96,7 @@ const RAILS: Record<'r1' | 'r2' | 'r3' | 'r4' | 'r5' | 'r6', RailRow> = {
   /** beat 5: asleep over the leaves he must cross */
   r3: { kind: 'oldThorn', pts: [up(12600), up(13500, -6), up(14100)], at: 13400, loop: [13200, 13700] },
   /** beat 7: over the only gap on */
-  r4: { kind: 'oldThorn', pts: [up(15600), up(17000, 6), up(17700)], at: 17025, loop: [16800, 17200] },
+  r4: { kind: 'oldThorn', pts: [up(15600), up(17000, 6), up(17700)], at: 16995, loop: [16900, 17090] },
   /** beat 8: the gallery's first half */
   r5: { kind: 'oldThorn', pts: [up(18800), up(19800, -6), up(21150)], at: 19400, loop: [19300, 20500] },
   /** beats 8-10: the gallery's second half, the run home, and its sleep behind him */
