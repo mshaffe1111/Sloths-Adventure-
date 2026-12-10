@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -93,6 +93,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the '500' plate and '+500' over her card in 6 frame-pieces; FIX 454a9c246 both ways PASS (upright max 2.3 px a frame, sideways 20.5 within
   her ease's step; 0 HUD over her card). The lead RAN on 454a9c246 (clean worktree): tsc 0; its 5 touched test files + dotLines + dotGuide
   70/70. Still due from it: the callers list and any live-stage traces, clipcheck, lock, one 3-6 trace, the REPORT. At its 1 h budget now.
+  6:10 PM report: callers: engine.ts sayLaid (:10750) sends a fern's say as {who:'Dot', laid:true}; StageHint.story uses the same helper
+  (no change). Only 3-6 (and toy 3-88) have a fern say; the other bare stage lines (1-1, 3-3, 3-5, 3-9, 4-9 hints, 4-10 boss end) stay
+  Help-only chatter by design (dotGuideHelp.ts:117): no other stage changes on Tips. ACCEPTED. Card: glideCard eases her card's PLACE;
+  the score pill (+N held) and lives medal are keep-outs (bloom.ts cardKeepsOff), not a band (a band would bob her at every berry).
+  Running: suite, lock, clipcheck, one 3-6 trace. Hard stop 7:08 PM.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
