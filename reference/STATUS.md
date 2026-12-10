@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -85,6 +85,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   only at goalInfo.ts and vectorArt.ts:1156 (a fern relic never draws it); goalDoneSaid(target, hides); the plaque the one counter in play, the
   'N of 5' chip ~3 s at a find with Dot's room under it (hudLayout test vs clipcheck sizes, planted overlap). ACCEPTED; Dot eases, never snaps.
   Its message said '3:17 PM (start 3:05)' at a real 3:07 PM (session made 3:01): asked for its `date` lines.
+  FINAL 3:35 PM, b02077a8c (code 6d9caa47e), 30 min: the lead READ red-base (1/6 pass), planted slots (2/4), touched 99/99, lock 102/102,
+  drawcheck 3-88 PASS, clipcheck PASS (83 known), generality PASS; LOOKED at the toy stills both ways (the plain dent; the locket with the
+  tick; the box 3.5 s) and 3-7's control (unchanged). Accepted, then REOPENED at once: it found that a card ALREADY UP does not move when the
+  box appears (she can sit under it for 3.5 s); its clock is right ('3:17' was typed). RULED 3:36 PM: an eased push, a RED/GREEN test with a
+  planted fault, a 6-frame strip; DIRECT-36 holds the merge for the new hash.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
