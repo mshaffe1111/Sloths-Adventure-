@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -98,6 +98,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Help-only chatter by design (dotGuideHelp.ts:117): no other stage changes on Tips. ACCEPTED. Card: glideCard eases her card's PLACE;
   the score pill (+N held) and lives medal are keep-outs (bloom.ts cardKeepsOff), not a band (a band would bob her at every berry).
   Running: suite, lock, clipcheck, one 3-6 trace. Hard stop 7:08 PM.
+  LOOK 17 (6:36 PM), branch 72e75ec8b READ: CODE HEAD 39708af4b (only cardKeepsOff.test.ts after 454a9c246, CHECKED). Logs: tsc 0 and touched
+  91/91 headed 39708af4b; clipcheck PASS (83 known) headed 39708af4b; lock 102/102 vs the base's record (headed b38bd4fd0, code-identical);
+  3-6 trace adult Normal upright headed 39708af4b: shrine, 0 hits, 0 page errors. Its unit suite still running. Hash SENT to DIRECT-36:
+  merge after its own suite ends, then tsc, its tests, 4 traces, the crouch probe walked, find stills and strip both ways (30 min).
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
