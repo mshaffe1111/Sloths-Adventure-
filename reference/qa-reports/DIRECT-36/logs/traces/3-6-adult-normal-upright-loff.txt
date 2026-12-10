@@ -1,0 +1,2 @@
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":600,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"Error: page.evaluate: Target page, context or browser has been closed","endText":""}
+  SAID ?s x?: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
