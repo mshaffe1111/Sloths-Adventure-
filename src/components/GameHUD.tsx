@@ -29,6 +29,8 @@ interface GameHUDProps {
   heroPoint?: () => { x: number; y: number } | null;
   /** the stage's own animal, for a purge's goal card (engine.ts goalCreature) */
   goalCreature?: () => string | undefined;
+  /** a stage that counts in its own words (engine.ts countChip: "Grandma's things" and how many it holds), or null */
+  countChip?: () => { words: string; of: number } | null;
   /** a new number each time the stage (re)starts: the new HUD plays its short goal card again */
   runKey?: number;
   /** on a stage whose little ones follow him home: each one's face for the goal slots (engine.ts lineFaces) */

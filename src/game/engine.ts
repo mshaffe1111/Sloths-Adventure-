@@ -5537,6 +5537,7 @@ export class GameEngine {
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
+      ...(this.countChip() ? { found: { words: this.countChip()!.words, got: this.player.relicsFound, of: this.countChip()!.of } } : {}),
       timeSec: this.gameTime - this.exitHeld,
       timeLimit: this.currentStage.config.timeLimit,
       maxStompChain: this.statMaxStompChain,
@@ -7670,6 +7671,14 @@ export class GameEngine {
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */
   /** the stage's own animal, for its goal card (hud/goalInfo.ts): its cast's first kind, else the kind most of its animals are (no
    *  guardian, no minion); undefined with none */
+  /** a stage that counts in its own words (fernPiece.ts: "Grandma's things"): the words and how many things it holds (its right search
+   *  ferns), for the counter's chip and the end card; null elsewhere */
+  public countChip(): { words: string; of: number } | null {
+    const w = this.currentStage.countWords;
+    const of = this.currentStage.searchFerns?.filter((f) => f.holds === 'thing').length ?? 0;
+    return w && of ? { words: of === 1 ? w.one : w.many, of } : null;
+  }
+
   public goalCreature(): string | undefined {
     const k = this.proto?.cast?.kinds?.[0];
     if (k) return k;

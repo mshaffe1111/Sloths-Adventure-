@@ -173,6 +173,8 @@ export const StageCleared: React.FC<StageClearedProps> = ({ levelConfig, starsEa
   // (the flowers chip means the same on every card: stageSummary.ts floraChip, UI-10; the count goes up with the score)
   const flora = floraChip(stats);
   if (flora) extra.push({ label: flora.label, value: `${countValue(flora.cur, p)}/${flora.of}`, colour: counted && flora.full ? '#f9a8d4' : undefined });
+  // (a stage that counts in its own words: "Grandma's things 1/2", everything it holds, fernPiece.ts)
+  if (stats?.found) extra.push({ label: stats.found.words, value: `${stats.found.got}/${stats.found.of}`, colour: stats.found.got >= stats.found.of ? '#fde68a' : undefined });
   if (stats) extra.push({ label: 'Foes', value: String(totalKills(stats)) });
   // hits are the hearts knocked off him; a fall into a pit or the water costs a life with no hit, so lives lost get their own chip
   // ("Hits taken 0" after three falls read as a lie, 2026-10-25), and the green "clean run" colour only shows when neither happened
