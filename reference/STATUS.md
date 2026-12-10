@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 10:21 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -30,7 +30,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq from main 717888b01, brief briefs-1210/eng-dq.txt.
-  Started 10:02 AM. Budget 2 h (to ~12:02 PM), hard stop 4 h. CP1 (faults at file:line + red tests) due ~10:32 AM.
+  Started 10:02 AM. Budget 2 h (to ~12:02 PM), hard stop 4 h. CP1 10:22 AM ACCEPTED (REPORTED: dotOnTime.test.ts 13 tests, 8 red on
+  717888b01; its base page play 3-4 adult N up fresh: BAR FAIL (5), "That was YOU?" MISSING). WHY: a laid line ranks 20.5, under every
+  general tip (40) (dotGuide.ts:286); a read move tip holds to its 12 s cap (:580-589); no tip knows where its thing is; onVictory
+  fires at once (engine.ts:3888). CORRECTION to the lead's 12-09 reading: the fern card "at x848, 983, 2564, 4058" was ONE card up
+  16.4 s (pagebot logs each +N change). FIX A-E: laid lines rank above tips; a level line cuts a general card after 1.5 s; a tip
+  >500 px behind him is dropped; the clear card waits for an unread level line. The lead's change: a cut FIRST-TIME LESSON comes
+  back once after the level line unless the move is done (every mechanic still taught).
 - ENG-SPD (the speed test), session_01FhBbYLkV9agDhCNYV1p9e1, high, t-eng-spd from 717888b01, brief briefs-1210/eng-spd.txt.
   Started 10:02 AM. Budget 1 h (to ~11:02 AM), hard stop 2 h. CP1 10:11 AM, ACCEPTED 10:10 AM (REPORTED, from its gh api reads of
   test (4) in the four runs): THE MACHINE. Every test in the shard ran 1.5-1.7x slower on the two slow runners (machine index 1.54,
