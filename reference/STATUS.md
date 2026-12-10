@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -137,6 +137,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   REPORTED on d6b1aec89: tsc 0; directLevel36 13/13; lines trace 4/4 BAR PASS; every still both settings (124 files); suite running.
   DECIDED 5:08 PM: a new engine lane ENG-36K (below). DIRECT-36's 6:00 PM hard stop does not count the wait (the engine line's time): it
   finishes the suite and the REPORT, idles, then merges 36K and re-runs what it touches (30 min).
+  The lead READ the four lines traces at abdfe5c61 (5:09 PM), each headed d6b1aec89: shrine, 0 hits, 0 rescues, 0 page errors, BAR PASS x4
+  (adult Normal upright and kid Easy sideways, fresh and lessons off; 154.9-157.8 s).
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
