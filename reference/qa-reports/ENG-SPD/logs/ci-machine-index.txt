@@ -1,0 +1,8 @@
+48453927816/a1 (296): 256 tests >200ms, median ratio 1.00, total 3006s vs 3006s = 1.00
+48448210839/a1 (456): 256 tests >200ms, median ratio 1.54, total 4992s vs 3006s = 1.66
+48462639832/a1 (507 FAIL): 256 tests >200ms, median ratio 1.65, total 5205s vs 3006s = 1.73
+48462639832/a2 (319): 256 tests >200ms, median ratio 1.05, total 3548s vs 3006s = 1.18
+148836867369 speed: thread CPU p90 296 ms, max 679 ms (25 stages)
+148817482787 speed: thread CPU p90 456 ms, max 1076 ms (25 stages)
+148866595045 speed: thread CPU p90 507 ms, max 817 ms (25 stages)
+148883132752 speed: thread CPU p90 319 ms, max 516 ms (25 stages)
