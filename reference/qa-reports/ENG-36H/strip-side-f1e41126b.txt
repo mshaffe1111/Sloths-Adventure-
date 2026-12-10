@@ -1,0 +1,15 @@
+# strip side on f1e41126b4de3a8f92e1befc30c19afcce369df8
+card up true
+before {"t":30088,"box":null,"boxOpacity":null,"card":[432,88,371,89],"dot":[21,150,42,35],"perch":null}
+frame 0 +104ms {"t":30092,"box":null,"boxOpacity":null,"card":[432,88,371,89],"dot":[21,150,42,35],"perch":null}
+frame 1 +168ms {"t":30197,"box":[343,91,158,44],"boxOpacity":0,"card":[432,102,371,89],"dot":[21,146,42,35],"perch":null}
+frame 2 +252ms {"t":30296,"box":[343,91,158,44],"boxOpacity":0,"card":[432,127,371,89],"dot":[19,145,42,35],"perch":null}
+frame 3 +365ms {"t":30395,"box":[343,91,158,44],"boxOpacity":0,"card":[432,141,371,89],"dot":[21,144,42,35],"perch":null}
+frame 4 +464ms {"t":30493,"box":[343,91,158,44],"boxOpacity":0,"card":[432,148,371,89],"dot":[21,146,42,35],"perch":null}
+frame 5 +582ms {"t":30594,"box":[343,91,158,44],"boxOpacity":0.333,"card":[432,152,371,89],"dot":[21,150,42,35],"perch":null}
+frame 6 +678ms {"t":30695,"box":[343,91,158,44],"boxOpacity":1,"card":[432,154,371,89],"dot":[21,152,42,35],"perch":null}
+frame 7 +765ms {"t":30797,"box":[343,91,158,44],"boxOpacity":1,"card":[432,155,371,89],"dot":[21,153,42,35],"perch":null}
+frame 8 +867ms {"t":30896,"box":[343,91,158,44],"boxOpacity":1,"card":[432,155,371,89],"dot":[19,153,42,35],"perch":null}
+after the box {"t":34469,"box":null,"boxOpacity":null,"card":[432,88,371,89],"dot":[21,147,42,35],"perch":null}
+DONE
+EXIT 0

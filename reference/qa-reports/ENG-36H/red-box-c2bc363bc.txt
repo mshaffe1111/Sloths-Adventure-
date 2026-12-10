@@ -1,0 +1,33 @@
+# RED: dotRoomEase.test.ts (the box waits) on c2bc363bc56fe97779584a41de2e86fc91da8cef
+TAP version 13
+# /tmp/claude-0/s/929013822321/scratchpad/zc/src/game/dotRoomEase.test.ts:9
+# import { boxFade, easeRoomTop, GUIDE_GONE_MS, publishRoom, roomPush, roomSettled, ROOM_EASE_MS } from './dotRoomEase.ts';
+#                                ^
+# SyntaxError: The requested module './dotRoomEase.ts' does not provide an export named 'GUIDE_GONE_MS'
+#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/dotRoomEase.test.ts
+not ok 1 - src/game/dotRoomEase.test.ts
+  ---
+  duration_ms: 187.65998
+  type: 'test'
+  location: '/tmp/claude-0/s/929013822321/scratchpad/zc/src/game/dotRoomEase.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 194.270025
+EXIT 1

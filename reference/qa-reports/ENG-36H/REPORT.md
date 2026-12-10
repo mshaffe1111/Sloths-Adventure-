@@ -94,7 +94,26 @@ The strip's stage: the fern toy never shows Dot (`.dg-dot` 0x0). So the strip pl
 harness (stripshoot.mjs, TEST ONLY) hands the engine a stand-in count chip in the page so the HUD shows the real box. Its frames are
 1x JPEG, because 2x PNG takes over 0.15 s a frame. DIRECT-36 shoots it again on 3-6.
 
+## Reopened (the lead, after the sideways sheet): the box waits for her, and draws under her
+The fault (the lead, CHECKED on the sideways sheet): in frames 1-2 the box was drawn over her card's words and its "Dot" tag. The box
+showed at once while she was still gliding, and the HUD's layer (z 35) is over hers (z 34).
+- `dotRoomEase.ts`: `publishRoom` / `roomSettled` / `boxFade` (BOX_FADE_MS 150, GUIDE_GONE_MS 250). `DotGuide.tsx` publishes each frame
+  which room it has seen (guideSafeVersion) and how far its eased top still has to go. `VineHud.tsx` holds the box at opacity 0 until
+  the room it handed her is reached, then fades it in over 150 ms. With no guide running, nothing waits.
+- `VineHud.tsx`: the box is rendered in its own layer (a portal, z 33), under Dot's (z 34), so her card always draws over it.
+- clipcheck on f1e41126b: see clipcheck-f1e41126b.txt (the lead asked for it: the box now has a layer of its own).
+
+| Bar | Result | Log (first line names the head) |
+|---|---|---|
+| RED before | on c2bc363bc: `does not provide an export named 'GUIDE_GONE_MS'`, `# pass 0  # fail 1` | red-box-c2bc363bc.txt |
+| no frame with the box seen over her card or tag, 4 sizes; planted "box at once" caught; it first shows after the glide and its fade takes 100-200 ms | dotRoomEase.test 7/7 (inside the touched run); the box first shows when her tag is clear (within ROOM_CLEAR_PX, 6 px: her room starts 6 px under the band), not when her glide settles (that was ~0.86 s at aa6da3dbd: the first try, strip-up-aa6da3dbd.txt) | tests-touched-f1e41126b.txt |
+| tsc | `EXIT 0` | tsc-f1e41126b.txt |
+| touched tests whole (54 files) | `# tests 404  # pass 404  # fail 0  EXIT 0` | tests-touched-f1e41126b.txt |
+| strip upright | 9 frames +56..+838 ms: box opacity 0 through frame 4 (card top 115..152, tag clear of the box bottom 138 at frame 4), 0.555 at +542 ms, 1 from +661 ms; never over her card or tag (sheet strip-1-2-up-sheet.jpg); back to 114 after | strip-up-f1e41126b.txt |
+| strip sideways | 9 frames +104..+867 ms: box opacity 0 through frame 4 (card top 102..148), 0.333 at +582 ms with the tag at 138, clear of the box bottom 135; 1 from +678 ms; never over her card or tag (sheet strip-1-2-side-sheet.jpg); back to 88 after. The first sideways run lost its log when an old chain started over it; this log is a clean re-run on the same head | strip-side-f1e41126b.txt |
+
 ## Learned
+- A shooter that spawns `npx vite` must `process.exit` at its end: `vite.kill()` leaves npx's child alive, and the run hangs (stripshoot.mjs fixed).
 - `lockall --layouts 16` takes far over an hour; the packets use `--layouts 2` (ENG-36Z final-fast.sh). Say the layouts in the brief.
 - Every check runs on the exact head it is reported for, with a log whose first line is `git rev-parse HEAD`. My first tsc ran before
   a test commit and was reported clean; it was not.

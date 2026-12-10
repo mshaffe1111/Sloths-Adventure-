@@ -1,0 +1,16 @@
+# strip up on f1e41126b4de3a8f92e1befc30c19afcce369df8
+card up true
+before {"t":21737,"box":null,"boxOpacity":null,"card":[16,114,340,97],"dot":[34,387,49,42],"perch":null}
+frame 0 +56ms {"t":21742,"box":null,"boxOpacity":null,"card":[16,114,340,97],"dot":[33,387,49,42],"perch":null}
+frame 1 +140ms {"t":21846,"box":[160,94,158,44],"boxOpacity":0,"card":[16,115,340,97],"dot":[33,389,49,42],"perch":null}
+frame 2 +239ms {"t":21944,"box":[160,94,158,44],"boxOpacity":0,"card":[16,135,340,97],"dot":[33,385,49,42],"perch":null}
+frame 3 +338ms {"t":22043,"box":[160,94,158,44],"boxOpacity":0,"card":[16,146,340,97],"dot":[34,384,49,42],"perch":null}
+frame 4 +440ms {"t":22146,"box":[160,94,158,44],"boxOpacity":0,"card":[16,152,340,97],"dot":[31,384,49,42],"perch":null}
+frame 5 +542ms {"t":22246,"box":[160,94,158,44],"boxOpacity":0.555,"card":[16,155,340,97],"dot":[34,382,49,42],"perch":null}
+frame 6 +661ms {"t":22347,"box":[160,94,158,44],"boxOpacity":1,"card":[16,157,340,97],"dot":[33,382,49,42],"perch":null}
+frame 7 +741ms {"t":22445,"box":[160,94,158,44],"boxOpacity":1,"card":[16,158,340,97],"dot":[33,384,49,42],"perch":null}
+frame 8 +838ms {"t":22545,"box":[160,94,158,44],"boxOpacity":1,"card":[16,158,340,97],"dot":[33,381,49,42],"perch":null}
+after the box {"t":26080,"box":null,"boxOpacity":null,"card":[16,114,340,97],"dot":[34,383,49,42],"perch":null}
+DONE
+Terminated
+EXIT 143

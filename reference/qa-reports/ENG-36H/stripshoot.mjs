@@ -1,5 +1,5 @@
 /**
- * ENG-36H strip: 6 frames 0.1 s apart, upright 390x844 at 1x JPEG (2x PNG takes over 0.15 s a frame), across the count's box appearing with Dot's card up.
+ * ENG-36H strip: 9 frames 0.1 s apart (0 to 0.8 s: the glide, then the box fading in), upright 390x844 at 1x JPEG (2x PNG takes over 0.15 s a frame), across the count's box appearing with Dot's card up.
  *   node stripshoot.mjs <repoRoot> <outDir> <port> [stage] [up|side]
  * The fern toy never shows Dot, so this plays a stage where she talks (1-1, lessons on) and, as a TEST HARNESS ONLY, gives the engine a
  * stand-in count chip (engine.countChip patched in the page: "Grandma's things", 5 things, the thimble found) so the HUD shows the real
@@ -59,7 +59,7 @@ const probe = () => page.evaluate(`({ t: Math.round(performance.now()), box: ${r
 console.log('before', JSON.stringify(await probe()));
 await page.evaluate(() => { window.__engine().player.fruitsCollected++; });
 const t0 = Date.now();
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 9; i++) {
   const due = t0 + i * 100;
   while (Date.now() < due) await sleep(5);
   const at = await probe();
@@ -72,3 +72,5 @@ await page.screenshot({ path: path.join(outDir, `strip-${stage}-${orient}-after.
 await browser.close();
 vite.kill();
 console.log('DONE');
+// (npx's vite child outlives vite.kill(): exit, or the process waits on it forever)
+process.exit(0);
