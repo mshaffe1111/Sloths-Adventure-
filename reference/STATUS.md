@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:48 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -35,7 +35,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   lead: 4 rewritten old tests (tighter, kept); page traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (3-5's border line 124-133 px, was
   2,100-3,300; "That was YOU?" said). Since: 6deb66932, the level's own warning once read gives way (3-3 sayspage); ACCEPTED as a rule,
   told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head. The lead's OWN page plays on
-  6deb66932 started 11:48 AM (wtrel, vite 5231): 3-4 adult N upright lessons-off and fresh, 3-5 kid E sideways fresh; then the test link.
+  6deb66932 (wtrel, vite 5231), CHECKED: 3-4 adult N upright lessons-off and fresh, each SHRINE, 0 lives/hits/rescues/errors, BAR PASS 7/7
+  (lags 110-290 px); on the fresh save Dot's last line is ON SCREEN at the door (end still read; was lost). 3-5 kid E sideways fresh: lines 1-5 ok,
+  then the page's clock stalled at 151 s under three parallel plays (a tool limit, not seen alone); re-run alone started 11:58 AM.
+  DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
+  6deb66932 named to ENG-36Z at 12:01 PM.
 - ENG-DRIFT (rail head), session_01FhBbYLxBbq1otSMtHpUgZW, high, t-eng-headdrift from t-eng-rail 739b3ffd9, brief eng-drift.txt.
   Started 11:42 AM. Budget 45 min, hard stop 1 h 30. CP1 11:48 AM: the lead READ 00091bd64's rail.ts diff (outside its loop it faces the
   loop and glides at rest speed; inside unchanged) and its test (base RED 260 px in a frame, fix 13/13, planted old clamp caught); castBots running. A LIVE 3-5 fault ENG-RAIL found: a head asleep outside its loop jumps to the loop end
