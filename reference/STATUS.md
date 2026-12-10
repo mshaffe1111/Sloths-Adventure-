@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (7:53 PM): ONE (four at most): REL-0109. DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (8:04 PM): ONE (four at most): REL-0109 (frozen 634363850 at 8:02 PM; full set running). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -305,6 +305,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   20 s no progress -> rescue at 13086. A BOT POLICY gap (never waits for a sleeping head to drift past a creep's reach; moves during its
   reaction delay in the light). RULED 7:57 PM: accepted for 0.10.9 with the trace; FOLLOW-UP (engine): railPlan waits for drift and stays
   still through its reaction delay. Check untouched. Next: the lock, What's New + version, FREEZE.
+- REL-0109 FROZEN 8:02 PM (its line, push at 8:02:51 from date): head 634363850 on release-0.10.9 = 2f842ed92 + package.json 0.10.9 + whatsNew.ts.
+  The lead read the diff at 8:04 PM: version and the seven What's New lines are exactly the approved words (6:26 and 7:44 PM). Candidate run
+  48445060448 started on 634363850. Its last checks on 2f842ed92 (its line): lock 100/102, only 3-4 and 3-5; finds/findsPlaced/directLevel33/35
+  31/31; castBots 3-3 1-12 all 12/12; 3-5 1-40 8 lines 40/40 + middle E 39/40 (seed 32, accepted); whatsNew + playerText 86/86. Matt's
+  medal-clue words are not in (held text patch). Full set now running on the freeze head.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
