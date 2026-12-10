@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -140,7 +140,8 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
@@ -174,7 +175,7 @@ import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
-import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness } from './zoneArt.ts';
+import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
   drawHeroSloth,
   drawTreeSnake,
@@ -710,6 +711,11 @@ export class GameEngine {
   private dragJump = 1;
   /** World 8: how dark it is on screen, 0..1 */
   private darkShow = 0;
+  /** the dark veil as last drawn (lightField.ts; the light query, lightAt): its lights in screen px, the view's left and top they were
+   *  made from, its strength (0: no veil), the game time, his own light and a sky's shade. Reused frame to frame */
+  private readonly veil = { lights: [] as VeilLight[], cx0: 0, cy0: 0, strength: 0, t: 0, hero: { x: 0, y: 0, r: 0 } as VeilLight, shade: undefined as VeilShade | undefined, recut: [] as VeilLight[] };
+  /** the pieces' own veil lights this frame (world px; Dot's lamp), reused */
+  private readonly pieceVeil: VeilLight[] = [];
   /** the QA visibility check (tools/qa/meecaVisible.cjs): leave Meeca out of the next frames drawn */
   qaHideHero = false;
   /** World 3's glowworms (zones.ts): how long he has stood still in the dark, and when each sleeping light woke (game time, by id) */
@@ -832,6 +838,7 @@ export class GameEngine {
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
+    lightAt: (x, y) => e.lightAt(x, y),
     view: {
       get x() { return e.camera.x; },
       get y() { return e.camera.y; },
@@ -2208,6 +2215,8 @@ export class GameEngine {
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+        // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
+        if (zoneLineHushed(z, this.currentStage.lamp)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
@@ -7786,6 +7795,13 @@ export class GameEngine {
     return out;
   }
 
+  /** THE LIGHT QUERY (PieceHost.lightAt, lightField.ts): how lit the world point (x, y) is in the veil last drawn, 0..1 */
+  lightAt(x: number, y: number): number {
+    const v = this.veil;
+    if (v.strength <= 0) return 1;
+    return veilLightAt(x - v.cx0, y - v.cy0, v.lights, v.strength, v.t, v.shade, v.hero);
+  }
+
   /** is it safe to stop the stage for a card right now? (lessons.ts cardSafe) */
   /** `swinging`: a swinging vine counts as holding on (for the swing's own lesson) */
   private safeToStop(swinging = false): boolean {
@@ -8708,10 +8724,12 @@ export class GameEngine {
       this.w5.drawWarnings(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, zoom: this.zoom });
       ctx.restore();
     }
+    // (no veil drawn: the light query reads everything as lit)
+    this.veil.strength = 0;
     if (this.darkShow > 0.01) {
       const cx0 = this.camera.x;
       const cy0 = this.camera.y;
-      const lights: Array<{ x: number; y: number; r: number; a?: number }> = [];
+      const lights: VeilLight[] = [];
       for (const z of this.currentStage.zones ?? []) {
         if (z.kind !== 'dark' || !z.lights || z.x1 < cx0 - 300 || z.x0 > cx0 + this.camera.viewportWidth + 300) continue;
         for (const l of z.lights) {
@@ -8761,7 +8779,32 @@ export class GameEngine {
       // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
       const grotto = this.currentStage.config.worldIndex === 3;
       if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
-      const dark = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
+      // (the pieces' own lights: Dot's carried lamp, pieces/lampPiece.ts; and the faint glow its stretch keeps, never fully black)
+      this.pieceVeil.length = 0;
+      const cap = this.pieces.length ? piecesVeil(this.pieces, this.pieceHost, this.pieceVeil) : undefined;
+      for (const l of this.pieceVeil) lights.push({ ...l, x: l.x - cx0, y: l.y - cy0 });
+      const dark0 = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
+      const dark = cap !== undefined ? { ...dark0, depth: Math.min((dark0 as { depth?: number } | undefined)?.depth ?? 0.9, cap) } : dark0;
+      // (the veil as drawn, for the light query: lightAt)
+      {
+        const v = this.veil;
+        const o = (dark ?? {}) as { heroR?: number; ring?: boolean; depth?: number };
+        v.lights.length = 0;
+        for (const l of lights) v.lights.push(l);
+        v.cx0 = cx0;
+        v.cy0 = cy0;
+        v.t = this.gameTime;
+        v.strength = (o.depth ?? 0.9) * this.darkShow;
+        heroLight(this.player.x - cx0, this.player.y - 30 - cy0, o.heroR ?? 210, !!o.ring, this.gameTime, v.hero);
+        v.recut.length = 0;
+        v.shade = undefined;
+        if (shade && shade.a > 0.01 && shade.y < this.camera.viewportHeight) {
+          v.recut.push(v.hero);
+          const keep = shade.keep;
+          if (keep) for (let i = 0; i < (shade.keepN ?? keep.length); i++) v.recut.push({ x: keep[i].x, y: keep[i].y, r: keep[i].r, a: keep[i].a ?? 0.6, still: true });
+          v.shade = { y: shade.y, a: shade.a, edge: VEIL_SHADE_EDGE, recut: v.recut };
+        }
+      }
       drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);

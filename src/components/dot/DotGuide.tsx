@@ -47,6 +47,7 @@ import {
 import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, markShown, wasShown, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
+import { GLOWWORM_URL } from '../../game/lampArt.ts';
 import { COACH_TEXT } from '../CoachOverlay.tsx';
 import { fadeCovered, measurePieces, type FadePiece } from '../hud/seeThrough.ts';
 import { DOT_PERCH_FRAMES, DOT_PERCH_URL, TAIL_H, TAIL_W, drawBubble, perchArtReady, perchStyle, pieceStyle, useHudArt, type PerchPose } from '../hud/painted.tsx';
@@ -432,6 +433,9 @@ const MOVE_IDS: MoveId[] = ['run', 'jump', 'double', 'grab', 'climb', 'leap', 'g
 /** the goals with a count to fill */
 const QUOTA = new Set(['harvest', 'relic_hunt', 'purge', 'gauntlet', 'rescue']);
 
+/** the glowworm on her back (css px; its painting 163 x 96): its size, and where its middle sits in her frame (shares of the frame) */
+const WORM = { w: 24, h: 14, x: 0.46, y: 0.3 } as const;
+
 export const DotGuide: React.FC<DotGuideProps> = (props) => {
   const { level, guide, coachStep, lesson } = props;
   const [run] = useState(() => {
@@ -454,6 +458,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
   const flipRef = useRef<HTMLDivElement>(null);
   /** her wings' count-in glow (3-4's hum, dotLight.ts) */
   const wingRef = useRef<HTMLSpanElement>(null);
+  /** the glowworm riding on her back while she carries the light (dotLamp.ts; DotLight.lamp) */
+  const wormRef = useRef<HTMLSpanElement>(null);
   const sprRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sparkRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const bubRef = useRef<HTMLDivElement>(null);
@@ -654,6 +660,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     // her wings' count-in glow, as last written (3-4's hum: a frame writes it only when it changes)
     let wingO = -1;
     let wingS = '';
+    let worm = false;
+    let wormT = '';
     /** her rest in the light between lines (3-4's hum), made once */
     const restPlan: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target: null, bub: null, bubDx: 0, bubDy: 0, placedAt: 0, lit: true, rest: true };
     const lightAt = { x: 0, y: 0 };
@@ -1254,6 +1262,18 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           wingS = ws;
           wg.style.transform = ws;
         }
+        // Dot carries the light (dotLamp.ts): the glowworm rides on her back, its tail light glowing; in her flipped box, so it turns
+        // with her (painted facing right: mirrored on a frame painted facing left)
+        const wm = wormRef.current;
+        const wormOn = !!L?.lamp && vis && !perched;
+        worm = toggle(wm, 'on', wormOn, worm);
+        if (wm && wormOn) {
+          const wt = `translate3d(${(frame.w * WORM.x - WORM.w / 2).toFixed(1)}px, ${(frame.h * WORM.y - WORM.h / 2).toFixed(1)}px, 0)${frame.f < 0 ? ' scaleX(-1)' : ''}`;
+          if (wt !== wormT) {
+            wormT = wt;
+            wm.style.transform = wt;
+          }
+        }
       }
       const pe = perchRef.current;
       perchOn = toggle(pe, 'on', perched, perchOn);
@@ -1580,6 +1600,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               style={{ backgroundImage: `url(${DOT_ATLAS_URL})`, transform: i === 1 ? 'translate(-3px,-2px)' : i === 2 ? 'translate(-2px,3px)' : undefined }}
             />
           ))}
+          <span ref={wormRef} className="dg-worm" aria-hidden="true" style={{ backgroundImage: `url(${GLOWWORM_URL})`, width: WORM.w, height: WORM.h }} />
         </div>
       </div>
       {l && (
