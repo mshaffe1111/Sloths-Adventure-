@@ -1,0 +1,12 @@
+shot 3-88-up-1-none.png {"slots":["hollow"],"chip":null,"plate":[166,0,72,70],"card":null,"dot":[-127,-119,0,0],"found":0}
+dot classes dg-root,dg-spark,dg-perch,dg-dot,dg-wing,dg-spr,dg-worm
+shot 3-88-up-2-find-dot.png {"slots":["thing-locket.webp:on"],"chip":[123,94,159,44],"plate":[166,0,72,70],"card":null,"dot":[-126,-121,0,0],"found":1}
+shot 3-88-up-3-full.png {"slots":["thing-locket.webp:on"],"chip":[122,94,161,44],"plate":[166,0,72,70],"card":null,"dot":[-127,-119,0,0],"found":2}
+shot 3-88-up-4-after.png {"slots":["thing-locket.webp:on"],"chip":null,"plate":[166,0,72,70],"card":null,"dot":[-127,-122,0,0],"found":2}
+shot 3-88-side-1-none.png {"slots":["hollow"],"chip":null,"plate":[387,0,70,68],"card":null,"dot":[-122,-118,0,0],"found":0}
+dot classes dg-root,dg-spark,dg-perch,dg-dot,dg-wing,dg-spr,dg-worm
+shot 3-88-side-2-find-dot.png {"slots":["thing-locket.webp:on"],"chip":[343,91,159,44],"plate":[387,0,70,68],"card":null,"dot":[-121,-118,0,0],"found":1}
+shot 3-88-side-3-full.png {"slots":["thing-locket.webp:on"],"chip":[342,91,161,44],"plate":[387,0,70,68],"card":null,"dot":[-123,-118,0,0],"found":2}
+shot 3-88-side-4-after.png {"slots":["thing-locket.webp:on"],"chip":null,"plate":[387,0,70,68],"card":null,"dot":[-122,-118,0,0],"found":2}
+DONE
+EXIT 0

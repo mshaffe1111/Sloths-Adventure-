@@ -18,10 +18,10 @@ import { HeroFaceIcon } from '../HeroFaceIcon.tsx';
 import { DotFace } from '../DotFace.tsx';
 import { BossHud } from '../BossHud.tsx';
 import { bloomUpdate, bloomView, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
-import { bossRect, centreGeo, centrePlace, counterW, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
+import { bossRect, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
 import { thingUrl } from '../../game/thingArt.ts';
-import { clearOfInsets, fallbackSafeArea, setGuideSafeArea } from '../../game/dotGuidePerch.ts';
+import { setGuideSafeArea } from '../../game/dotGuidePerch.ts';
 import { Bolt, GoalPic, Heart, Leaf, MenuLines, Star, Tick, Vine, vineY } from './hudArt.tsx';
 import { GoalCard } from './GoalCard.tsx';
 import { PaintedVine, PlateArt, Piece, Tendril, fillStyle, useHudArt, vineEndW } from './painted.tsx';
@@ -54,7 +54,7 @@ export interface VineHudProps {
   /** the stage's own animal, for a purge's goal card (engine.ts goalCreature) */
   goalCreature?: () => string | undefined;
   /** a stage that counts in its own words (engine.ts countChip, fernPiece.ts): the chip under the counter, "Grandma's things 1 of 2" */
-  countChip?: () => { words: string; of: number; things: Array<{ id?: string; name: string; found: boolean }> } | null;
+  countChip?: () => { words: string; of: number; things: Array<{ id?: string; name: string; found: boolean }>; order?: Array<string | undefined> } | null;
   /** a new number each time the stage (re)starts */
   runKey?: number;
   /** on a stage whose little ones follow him home: each one's face for the goal slots (engine.ts lineFaces); null elsewhere */
@@ -104,23 +104,48 @@ const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia
 /** the lower-row counter's own short vine is drawn this much thinner than the hearts' vine (its curls rise this much less) */
 const STRIP_K = 0.6;
 
+/** how long the count's box shows after a find (ms): long enough to read its words and see the thing lit among the rest */
+export const CHIP_SHOW = 3500;
+
 export const VineHud: React.FC<VineHudProps> = (props) => {
   const { levelConfig, hp, maxHp, currentObjectiveCount, targetObjectiveCount, distanceRatio = 0, score, onMenu, activePowerUp, powerUpTimer, lives = 3, heroPoint } = props;
   const isBoss = props.bossHp !== undefined && props.bossMaxHp !== undefined;
   const dotStage = levelConfig.id === DOT_STAGE_ID;
   // Meeca's stage: no hearts, lives or score (nothing can hurt her), the count plate only ("M. 1/5"), and her title card instead of the goal card
   const meeca = levelConfig.id === MEECA_STAGE_ID;
-  // (the count the engine sends wins over the stage's planned one: an easier layout can ask for a different number)
-  const info = React.useMemo(
-    () => goalInfo({ ...levelConfig, targetCount: targetObjectiveCount || levelConfig.targetCount }, dotStage, props.goalCreature?.()),
-    // (the stage's animal: its own data, once the engine has the stage, engine.ts goalCreature)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [levelConfig, dotStage, targetObjectiveCount, props.runKey],
-  );
-  const target = info.kind === 'count' ? targetObjectiveCount : 0;
   // (the stage's own count, in its own words: everything it holds, found so far; read once the engine has the stage)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const chip = React.useMemo(() => props.countChip?.() ?? null, [levelConfig, targetObjectiveCount, currentObjectiveCount, props.runKey]);
+  // (a stage whose things are in search ferns: the plaque's slots show what he found, in find order, the chip's own pictures, ENG-36H)
+  const fern = React.useMemo(() => (chip ? { things: chip.things.map((q) => q.id), found: chip.order ?? [] } : null), [chip]);
+  // (the count the engine sends wins over the stage's planned one: an easier layout can ask for a different number)
+  const info = React.useMemo(
+    () => goalInfo({ ...levelConfig, targetCount: targetObjectiveCount || levelConfig.targetCount }, dotStage, props.goalCreature?.(), fern),
+    // (the stage's animal: its own data, once the engine has the stage, engine.ts goalCreature)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [levelConfig, dotStage, targetObjectiveCount, props.runKey, fern],
+  );
+  const target = info.kind === 'count' ? targetObjectiveCount : 0;
+  // ONE COUNTER (ENG-36H; the lead 12-10: two counters telling different things, and the count's box sat on Dot's card upright and on
+  // Dot sideways): in play the plaque is the stage's one counter. The count's box ("Grandma's things 1 of 5", everything the stage
+  // holds) shows for CHIP_SHOW ms after a find only, and while it shows Dot's room starts under it (hudSafeRect chip). The end card
+  // keeps it whole.
+  const [chipUp, setChipUp] = React.useState(false);
+  const chipFrom = React.useRef(currentObjectiveCount);
+  React.useEffect(() => {
+    const was = chipFrom.current;
+    chipFrom.current = currentObjectiveCount;
+    if (!chip || currentObjectiveCount <= was) {
+      if (currentObjectiveCount < was) setChipUp(false);
+      return;
+    }
+    setChipUp(true);
+    const t = window.setTimeout(() => setChipUp(false), CHIP_SHOW);
+    return () => window.clearTimeout(t);
+    // (on a count change only: the chip is read in the same render; a new find restarts the time)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentObjectiveCount]);
+  const chipWide = chip && chipUp ? chipW(`${chip.words} ${Math.min(currentObjectiveCount, chip.of)} of ${chip.of}`, chip.things.filter((q) => q.id).length) : 0;
   // (App sends 0 until the engine has counted what the stage holds; the plan's number can be wrong, 2-3 planned 3 of 5 cages: the goal
   // card and the counter wait for the real one, so the card never flips its number: UI-22)
   const counting = info.kind === 'count' && targetObjectiveCount <= 0;
@@ -255,7 +280,7 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
   const ckind = (isBoss && !underBoss) || counting ? 'none' : info.kind === 'count' ? (slots ? 'slots' : 'count') : info.kind === 'distance' ? 'distance' : 'none';
   const cw = counterW(cg, ckind, target, ckind === 'count' ? info.word : '');
   const place = cw > 0 ? centrePlace(vp.w, vp.h, cw, { hearts: nHearts, insets: ins, underBoss: underBoss && boss ? boss : undefined }) : null;
-  const safe = hudSafeRect(vp.w, vp.h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins });
+  const safe = hudSafeRect(vp.w, vp.h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins, chip: chipWide });
   React.useLayoutEffect(() => {
     const r = document.documentElement;
     r.dataset.hud = 'vine';
@@ -272,15 +297,10 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
   // Dot's bubbles go under everything the HUD has at the top (the counter, the boss bar), not just under a fixed band: it was
   // drawn into the counter's curl on the shortest screens
   React.useEffect(() => {
-    setGuideSafeArea((w, h) => {
-      const f = fallbackSafeArea(w, h);
-      const s = hudSafeRect(w, h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins });
-      // (and clear of the phone's own insets, the notch and the gesture bar: sideways the bubble's Skip tips sat inside the right 48 px,
-      // clipcheck's testers walk, 11-06; the fallback's 16 px gutter knows nothing of them)
-      return { rect: clearOfInsets({ ...f.rect, y0: Math.max(16, s.bandBottom + 6) }, ins, w, h), keepOut: f.keepOut };
-    });
+    // (hudLayout.ts dotRoom: the count's box, while it shows, is above her room: chipRoom.test.ts)
+    setGuideSafeArea((w, h) => dotRoom(w, h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins, chip: chipWide }));
     return () => setGuideSafeArea(null);
-  }, [isBoss, nHearts, cw, ins]);
+  }, [isBoss, nHearts, cw, ins, chipWide]);
   React.useEffect(
     () => () => {
       const r = document.documentElement;
@@ -432,9 +452,9 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             <span className="vh-far-dot" style={{ left: `calc(${(fr * 100).toFixed(1)}% - 4px)` }} />
           </span>
         )}
-        {chip && (
-          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it)
-          <span className="vh-count-chip" style={{ top: cg.height + 8 + Math.round(cg.num * 0.6) }}>
+        {chip && chipUp && (
+          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it; hudLayout.ts chipTop)
+          <span className="vh-count-chip" style={{ top: chipTop(cg) }}>
             <span>{chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}</span>
             {/* (each thing's painted icon, dim until found; its name is its words, for the reader) */}
             {chip.things.some((q) => q.id) && <i>{chip.things.map((q, i) => (q.id ? <img key={i} className={q.found ? 'got' : ''} src={thingUrl(q.id)} alt={q.found ? q.name : `${q.name}, not found yet`} /> : null))}</i>}

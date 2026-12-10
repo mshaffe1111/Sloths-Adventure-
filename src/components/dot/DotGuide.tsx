@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
 import type { GameEngine } from '../../game/engine.ts';
@@ -1570,7 +1571,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the last one of the goal's count is in: Dot closes the loop (research D9)
       const cnt = latest.current.count;
-      if (!run.goalDone && cnt && cnt.target > 1 && cnt.cur >= cnt.target && QUOTA.has(latest.current.level.objectiveType ?? '')) {
+      // (only when the goal is all the stage hides for it: goals.ts goalDoneSaid, ENG-36H)
+      if (!run.goalDone && cnt && goalDoneSaid(cnt.cur, cnt.target, latest.current.engine()?.goalHides()) && QUOTA.has(latest.current.level.objectiveType ?? '')) {
         run.goalDone = true;
         // (a "Still {n}" line still waiting, or up, is old news now)
         q.clear((l) => !!l.counted, run.clock, true);

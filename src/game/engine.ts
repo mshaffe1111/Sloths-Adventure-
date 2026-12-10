@@ -743,6 +743,8 @@ export class GameEngine {
    *  the light they read (the merge box: ENG-36L's light field), the fern Dot's help perches on, and the ferns whose line was said */
   private fernRuns: FernRun[] = [];
   private fernThings: Array<Collectible | undefined> = [];
+  /** the right ferns' relic ids in the order he found them (the plaque's slots fill in find order: ENG-36H) */
+  private fernOrder: number[] = [];
   private covers: number[] = [];
   /** THE JOIN (ENG-36Z): the ferns read ENG-36L's light query, PieceHost.lightAt (0..1, the veil last drawn: a step reads last frame's,
    *  and the glint's 0.3 s fade hides a frame); lit at FERN.litAt (fernPiece.ts, where its value is argued) */
@@ -3684,6 +3686,7 @@ export class GameEngine {
         else if ((c.search ?? 0) > 0) c.search = Math.max(0, (c.search ?? 0) - dt * 1.6);
         if ((c.search ?? 0) >= 1) {
           c.collected = true;
+          if (c.searchFern) this.fernOrder.push(c.id);
           p.relicsFound++;
           this.runScore += 500;
           sound.playRelicFound();
@@ -7727,12 +7730,21 @@ export class GameEngine {
    *  guardian, no minion); undefined with none */
   /** a stage that counts in its own words (fernPiece.ts: "Grandma's things"): the words and how many things it holds (its right search
    *  ferns), for the counter's chip and the end card; null elsewhere */
-  public countChip(): { words: string; of: number; things: Array<{ id?: ThingId; name: string; found: boolean }> } | null {
+  public countChip(): { words: string; of: number; things: Array<{ id?: ThingId; name: string; found: boolean }>; order: Array<ThingId | undefined> } | null {
     const w = this.currentStage.countWords;
     const ferns = this.currentStage.searchFerns ?? [];
     const things: Array<{ id?: ThingId; name: string; found: boolean }> = [];
     ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: f.name ?? f.thing ?? '', found: !!this.fernThings[i]?.collected }); });
-    return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things } : null;
+    // (what he found, in the order he found it: the plaque's slots, ENG-36H)
+    const order = this.fernOrder.map((id) => ferns.find((f) => f.relic === id)?.thing);
+    return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things, order } : null;
+  }
+
+  /** how many things the stage hides for its goal, where it says (its right search ferns: fernPiece.ts); undefined elsewhere (the
+   *  goal's count is all there is). Dot's "That's all of them!" waits for all of them (goals.ts goalDoneSaid, ENG-36H) */
+  public goalHides(): number | undefined {
+    const n = (this.currentStage.searchFerns ?? []).filter((f) => f.holds === 'thing').length;
+    return n > 0 ? n : undefined;
   }
 
   public goalCreature(): string | undefined {
@@ -10597,6 +10609,7 @@ export class GameEngine {
     this.fernRuns = ferns.map(newFernRun);
     this.fernThings = ferns.map((f) => (f.relic === undefined ? undefined : this.collectibles.find((c) => c.id === f.relic)));
     for (const c of this.fernThings) if (c) c.searchFern = true;
+    this.fernOrder = [];
     this.covers = (this.currentStage.hollows ?? []).map(() => 1);
     if (ferns.length || this.currentStage.hollows?.length || this.currentStage.glowMushrooms?.length) warmFernArt();
     this.fernHelp.x = this.fernHelp.y = NaN;
