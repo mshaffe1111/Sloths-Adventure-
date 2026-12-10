@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -31,6 +31,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6's words ASKED of Matt 10:41 AM as ONE question (7 new lines + the things' names; picture reference/qa-reports/LEAD-1210/3-6-things.png):
   thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. NO ANSWER YET. The level lays
   them as PROPOSED, each in one place, so his answer is a text edit; nothing ships without it.
+- MATT'S TEST LINK now has 3-6 (6:52 PM): EnK5 version 1796946719-93be, built from 39708af4b (3-6's level code + ENG-36K) in the
+  wtplay worktree (dist-published is there now); 426 files; smoke OK plus 3-6 and 3-5 booted from the build, 0 problems (the lead LOOKED
+  at 3-6's opening still). The lead had played 3-6 to the shrine both ways on that code first. Not in it: ENG-DRIFT (ships with the release).
+  Told Matt in a line: 3-6 is on his link with the PROPOSED words; his words answer is still the one open question.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's frozen code head). Read and plan
