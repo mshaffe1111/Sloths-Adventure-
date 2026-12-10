@@ -225,14 +225,14 @@ test('ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: th
   assert.equal(st.hollows![1].back, undefined, 'the curtain hollow (no back) keeps the small hollow');
   assert.deepEqual(st.glowMushrooms, FERNS.mushrooms.map((x) => ({ x, y: Y })), 'each mushroom where written, on its dark\'s floor');
   const dark = st.zones!.find((z) => z.kind === 'dark')!;
-  for (const x of FERNS.mushrooms) assert.ok(dark.lights!.some((l) => l.x === x && l.y === Y + MUSHROOM.down && l.r === MUSHROOM.r && l.id === undefined), `a light at the mushroom at x ${x} (no id: never a glowworm)`);
+  for (const x of FERNS.mushrooms) assert.ok(dark.lights!.some((l) => l.x === x && l.y === Y - MUSHROOM.up && l.r === MUSHROOM.r && l.id === undefined), `a light at the mushroom at x ${x} (no id: never a glowworm)`);
   // (none laid: no list, and the dark's lights exactly the rest)
   const bare = fernToyLayout('normal');
   delete bare.beats[0].dark![0].mushrooms;
   const sb = layDirect(cfg, bare, 'normal');
   assert.equal(sb.glowMushrooms, undefined, 'no mushrooms laid: none on the stage');
   const darkB = sb.zones!.find((z) => z.kind === 'dark')!;
-  assert.deepEqual(darkB.lights, dark.lights!.filter((l) => !(FERNS.mushrooms as readonly number[]).includes(l.x) || l.y !== Y + MUSHROOM.down), 'its dark\'s lights are the rest, unchanged');
+  assert.deepEqual(darkB.lights, dark.lights!.filter((l) => !(FERNS.mushrooms as readonly number[]).includes(l.x) || l.y !== Y - MUSHROOM.up), 'its dark\'s lights are the rest, unchanged');
   // (a bad back wall, a mushroom on no floor)
   const odd = fernToyLayout('normal');
   (odd.beats[1].hollows![0] as { back?: string }).back = 'cavern';
@@ -254,13 +254,13 @@ test('ENG-36G the lead\'s rule: no mushroom\'s light reaches a search fern\'s he
   }
   // (the rule's own edge: its ring and its drift, measured to the fern's heart)
   const heart = { x: 1000, y: Y };
-  const reach = Math.sqrt((MUSHROOM.r + 10) ** 2 - (FERN.mid + MUSHROOM.down) ** 2);
+  const reach = Math.sqrt((MUSHROOM.r + 10) ** 2 - (FERN.mid - MUSHROOM.up) ** 2);
   assert.equal(mushroomFernFaults([{ x: 1000 + Math.ceil(reach) + 1, floor: Y }], [heart]).length, 0);
   assert.equal(mushroomFernFaults([{ x: 1000 + Math.floor(reach) - 1, floor: Y }], [heart]).length, 1);
 });
 
 test('ENG-36G a mushroom\'s light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it', () => {
-  const lights = FERNS.mushrooms.map((x) => ({ x, y: Y + MUSHROOM.down, r: MUSHROOM.r }));
+  const lights = FERNS.mushrooms.map((x) => ({ x, y: Y - MUSHROOM.up, r: MUSHROOM.r }));
   const zones = [{ kind: 'dark', x0: 0, x1: FERNS.width, top: Y - 320, bottom: Y + 260, lights }] as unknown as Parameters<typeof litRing>[0];
   for (let x = FERNS.mushrooms[0] - 80; x <= FERNS.mushrooms[FERNS.mushrooms.length - 1] + 80; x += 2) {
     for (const s of ['normal', 'easy'] as const) assert.equal(litRing(zones, x, Y, 5, () => undefined, s), false, `standing at x ${x} he is not lit`);

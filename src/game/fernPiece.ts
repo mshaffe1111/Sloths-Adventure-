@@ -61,14 +61,15 @@ export interface Hollow {
 /**
  * GLOWING MUSHROOMS (ENG-36G; direct/lay.ts Dark.mushrooms, the trail that leads off the path to a secret): each stands on its dark's
  * floor, painted ~0.4 Pokey tall (fernArt.ts), and adds a small light to its dark (a zone light like a floor pool, no id: never a
- * glowworm). The light is centred `down` px UNDER the floor with ring `r`, so it shows the mushroom and the floor round it and never
- * reaches his middle (zones.ts litRing reads LIT_MID, 50 px over his feet: 50 + 8 > 56): a trail never lights him for a hunter.
+ * glowworm). The light is centred `up` px over the floor with ring `r`: it hugs the mushroom (its top 22 px over the light's middle)
+ * and only a lip of the ground under it (a bigger ring centred lower lit the earth under the floor in lumps: ENG-36G's first stills),
+ * and never reaches his middle (zones.ts litRing reads LIT_MID, 50 px over his feet: 50 - 14 > 34): a trail never lights him.
  */
-export const MUSHROOM = { h: 36, r: 56, down: 8 } as const;
+export const MUSHROOM = { h: 36, r: 34, up: 14 } as const;
 /** a soft light's hole drifts this far about its place as it breathes (lightField.ts placeHole: 8 px across, 6 up and down) */
 const DRIFT = 10;
 /** the light a mushroom adds to its dark (world px) */
-export const mushroomLight = (x: number, floor: number): { x: number; y: number; r: number } => ({ x, y: floor + MUSHROOM.down, r: MUSHROOM.r });
+export const mushroomLight = (x: number, floor: number): { x: number; y: number; r: number } => ({ x, y: floor - MUSHROOM.up, r: MUSHROOM.r });
 /**
  * the lead's rule (12-10): a mushroom's light must never give a search fern away (the ferns glint by the veil's light, FERN.litAt), so no
  * mushroom's ring, at the farthest its hole drifts, may reach a search fern's heart at all (stricter than FERN.litAt: added to any other
