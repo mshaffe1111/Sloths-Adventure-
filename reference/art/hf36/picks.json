@@ -66,5 +66,11 @@
  "thing-spectacles": {
   "take": "c-thing2-spectacles-s37",
   "h": 128
+ },
+ "rock-face": {
+  "take": "d-rockface-s37",
+  "bg": true,
+  "crop": "top 790 of 1024 (the floor strip cut off)",
+  "w": 512
  }
 }

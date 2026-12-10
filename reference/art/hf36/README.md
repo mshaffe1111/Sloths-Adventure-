@@ -21,3 +21,7 @@ below are WORLD px to aim for; the files are shipped larger (about 2.5x) for a 2
 Rejected: the grotto's round 1 (a night sky through the roof), the crumble shelf's round 1 (seen from above), the spectacles, hairpin
 and locket of round 1 (the style model painted a grandma's face into each), the thimble seed 23 (an old man). Every piece is new: no
 other game's art. Sheet: 36-art-round1-raw.jpg (before the rim clean).
+
+Round 2 (10:58 AM, spec-36d.json, 4 takes): **rock-face.webp** (512x395, opaque, lossy q86): a flat-on wall of the hollow mouth's blue cave
+rock, the top 790 px of take s37 (its floor strip cut off). For 36F's fern-door cover and the rock over a door: drawn stretched or tiled,
+with a feathered edge, under the veil. Rejected: s53 (a sky behind the rocks), s11 and s23 (a floor ledge and a bright boulder).

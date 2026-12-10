@@ -144,3 +144,5 @@ seven of Grandma's things as icons (names the lead's pick, going to Matt with 3-
 Decided by the lead (10:45 AM ET): 36F's fern-door cover drawn in code read as a hard dark rectangle at phone size (its CP3 stills). PAINT a
 flat-on wall of the hollow mouth's blue cave rock, opaque, to be drawn stretched or tiled with a feathered edge. Spec
 reference/art/hf36/spec-36d.json: 4 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 25 min. Balance before: ~$25.9.
+| 10:46 AM | sandbox 6b1ac959a2c5a64bfd8cbf76 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min), created 10:46 AM ET, terminated 10:58 AM ET (~12 min): spec-36d 4 takes | the lead | ~$0.55 (12 min x $2.75/60) | rock-face.webp (36F's door cover). Rejected: a sky behind the rocks, two with a floor ledge. |
+3-6 round 2 total ~$0.55 of its $1.50 cap. Balance ~$25.35 (from ~$25.9). Logged 10:58 AM ET.

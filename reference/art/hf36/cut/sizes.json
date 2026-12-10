@@ -94,5 +94,12 @@
   "h": 128,
   "take": "c-thing2-spectacles-s37",
   "kb": 19.0
+ },
+ "rock-face": {
+  "w": 512,
+  "h": 395,
+  "take": "d-rockface-s37",
+  "kb": 20.5,
+  "bg": true
  }
 }
