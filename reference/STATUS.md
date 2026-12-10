@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -74,6 +74,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   late: the pool trim cut the dew-to-Pokey spacing); fixed in data. The two crouch lines (wrong, rude) are held by a played test. Waits on ENG-36H.
   TRUTH: the lead's messages to lanes this afternoon carried TYPED times (off by up to 2 min, e.g. '3:12' at a real 3:10). From now on lane
   messages carry no typed time; STATUS times come from date only.
+- ENG-36K (Dot's lines and card on the page at a fern and a find), session_01FhBbYNC8myxZHGC8tuck9F, high, t-eng-36k from 6c0887576
+  (t-direct-36 with 36H merged), brief eng-36k.txt. Started 5:08 PM. Budget 1 h, hard stop 2 h. Jobs: (1) a piece's guide(text, 3) line
+  reaches the page (prove first without teleport, lessons on and off); (2) her card and she never jump, whatever moves them; (3) the score
+  pill and its pops never over her card. Bar: page RED/GREEN for each on 3-6 both ways, unit tests with planted faults, tsc, touched
+  tests, clipcheck, lock 102/102 vs base, one lines trace. DIRECT-36 merges it.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
@@ -126,6 +131,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   crouch lines ('Nope. That one's just a fern. Probably.' / 'See? Rude. I told you.') NEVER reach the page in 8 s, though the crouch counts
   (the fern puffs). engine.ts:10651 says them as guide(f.say, 3) with no options. Not yet known: the teleport (Dot far off) or lessons off,
   or a real fault. Waiting for its report.
+  DIRECT-36's report: an ENGINE/HUD fault (it lays nothing). Also (its corrected strip line; the lead LOOKED at 02d-find-strip 0-5
+  upright): her card (the dew line) DROPS ~60 px between frames 1 and 2 when the score pill '600' and '+500' appear (sideways ~12 px), and
+  in frames 0-1 the '+500' sits over the card's right end. 36H eased only the room's top pushing a card; a card placed again still jumps.
+  REPORTED on d6b1aec89: tsc 0; directLevel36 13/13; lines trace 4/4 BAR PASS; every still both settings (124 files); suite running.
+  DECIDED 5:08 PM: a new engine lane ENG-36K (below). DIRECT-36's 6:00 PM hard stop does not count the wait (the engine line's time): it
+  finishes the suite and the REPORT, idles, then merges 36K and re-runs what it touches (30 min).
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
