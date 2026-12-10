@@ -1,0 +1,11 @@
+# 3-6-kid-easy-sideways-fresh on b43c97a1f (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-6","bot":"kid","setting":"easy","orient":"sideways","wall":185,"end":"shrine","g":177.4,"x":37067,"exitX":37100,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[110,110],"endText":"STAGE CLEARED! Stage 3-6 · Grandma's Things Easy NEW MEDALS Not a scratch! TIME 2:57 SCORE 7,200 BEST New! PETALS 42/44 GRANDMA'S THINGS 3/5 FOES 0 HITS TAKEN 0"}
+EXIT 0
+ok         2500 -> x2573   lag    73 @  14.7s  Dot    I'm holding the light.
+LATE       2560 -> x3250   lag   690 @  17.8s  Dot    Not because I'm brave. Because then I ca
+ok         7000 -> x7195   lag   195 @  37.2s  Pokey  It's a door.
+LATE       7400 -> x8294   lag   894 @  41.8s  Dot    A fern AND a door? Ferns are worse than 
+ok        14400 -> x14583  lag   183 @  71.9s  Dot    That was just dew. Dew is a liar.
+LATE      15400 -> x16099  lag   699 @  78.5s  Pokey  Hold it steady. I'll do the crouching.
+ok        35900 -> x35939  lag    39 @ 171.8s  Dot    Some! Of... however many. I didn't count
+BAR FAIL (3)

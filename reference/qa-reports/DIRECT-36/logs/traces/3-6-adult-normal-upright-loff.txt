@@ -1,0 +1,16 @@
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":178,"end":"shrine","g":170.9,"x":37067,"exitX":37100,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[109,109],"endText":"STAGE CLEARED! Stage 3-6 · Grandma's Things Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:51 SCORE 7,000 BEST New! PETALS 41/"}
+  SAID 5s x251: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 14.2s x2517: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 15.2s x2761: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 17.3s x3195: DotNot because I'm brave. Because then I can see.
+  SAID 35.1s x7076: PokeyIt's a door.
+  SAID 35.6s x7214: Pokey+1It's a door.
+  SAID 36.7s x7499: Pokey+2It's a door.
+  SAID 40.2s x8359: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 40.7s x8497: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 44.9s x9195: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 68.7s x14491: DotThat was just dew. Dew is a liar.
+  SAID 72.8s x15462: Dot+1That was just dew. Dew is a liar.
+  SAID 75.4s x16117: PokeyHold it steady. I'll do the crouching.
+  SAID 165.4s x35959: DotSome! Of... however many. I didn't count. I was busy being fast.
+EXIT 0

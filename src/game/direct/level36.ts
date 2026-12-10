@@ -39,16 +39,18 @@ export const LINES_36 = Object.fromEntries(Object.entries(LINE_IDS_36).map(([k, 
 /** Grandma's things in 3-6 (fernPiece.ts THINGS; names from its THINGS, the brief: the yarn and the hairpin are kept for later levels) */
 export const THINGS_36 = { thimble: 'thimble', spectacles: 'spectacles', buttontin: 'buttontin', brooch: 'brooch', locket: 'locket' } as const;
 
-/** where each piece stands (x), beat by beat: the tests and the stills read them here */
+/** where each piece stands (x), beat by beat: the tests and the stills read them here. A line that follows another (the second of a pair,
+ *  Pokey's after the dew line) is laid where Dot's queue first shows it, never sooner: her queue keeps 3-7 s between cards (the lines
+ *  trace, DIRECT-36 3:05 PM: laid 60 px after its first, the second card showed 650-960 px on) */
 export const X = {
   width: 37500, spawn: 160, exit: 37100,
   /** beat 1: the boot-dark doorway: the dark starts; the glowworm that climbs onto Dot; her light from lampFrom to the end; her line once she
    *  has it (the lead's ruling 2, 1:53 PM) */
-  dark: 2000, glowworm: 2250, lampFrom: 2350, sayLamp: 2500, sayLamp2: 2560,
+  dark: 2000, glowworm: 2250, lampFrom: 2350, sayLamp: 2500, sayLamp2: 2750,
   /** beat 2: the wrong fern on the way (her line at the crouch), then the clearing's five, the thimble the one that glints */
   wrong1: 4300, clearing: [5300, 5550, 5800, 6050, 6300] as const, thimble: 5800,
   /** beat 3: the first fern door (the spectacles) and its hollow, the way on: a dead end until it is found */
-  door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7400,
+  door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7850,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
   cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9800, 9880, 9960] as const,
@@ -57,7 +59,7 @@ export const X = {
   drop1: 13000, pool: 13400, heart: 13800, dew: 14200, sayDew: 14400,
   /** beat 6: the ferns run: ledges every 700 px (up 50, down 50), Pokey's line, wrong and rude ferns (the first rude one says hers), then the
    *  curtain hollow (the fern toy's, flown: a stair onto its roof, its mouth facing back behind the curtain; the locket) */
-  sayPokey: 15400, ledges: [15500, 16200, 16900, 17600, 18300, 19000, 19700, 20400, 21100, 21800, 22500, 23300, 24100] as const,
+  sayPokey: 15700, ledges: [15500, 16200, 16900, 17600, 18300, 19000, 19700, 20400, 21100, 21800, 22500, 23300, 24100] as const,
   run: [
     { x: 15600, holds: 'wrong' }, { x: 16000, holds: 'wrong' }, { x: 16800, holds: 'rude' }, { x: 17100, holds: 'wrong' }, { x: 17400, holds: 'rude' },
     { x: 17900, holds: 'wrong' }, { x: 18600, holds: 'wrong' }, { x: 19200, holds: 'rude' }, { x: 19500, holds: 'wrong' }, { x: 20000, holds: 'wrong' },
