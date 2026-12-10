@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (9:45 PM): NONE running. 0.10.9 MERGED (#85, 10:12 PM); deploy running; DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (11:27 PM): NONE running. 0.10.9 LIVE (main 717888b01, gh-pages 083dd1bab); DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -430,6 +430,18 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   on a slow runner. release.md: 're-run a timing test alone before calling it red': the lead re-ran the failed jobs (attempt 2)
   and runs the test alone here. Follow-up named: the speed test's bar sits inside the runners' own spread (296-507 ms for one
   code); make it measure against the runner's own speed, never loosen the bar.
+- 0.10.9 IS LIVE (11:27 PM, CHECKED by the lead): the re-run (attempt 2) of publish run 48462639832 passed every job (test (4) speed
+  p90 319 ms this time; test (6) success), publish success, 'pages build and deployment' 48471974836 success. gh-pages head 083dd1bab
+  'Publish 717888b' at 11:26 PM: its main JS assets/index-C-n9BQ6X.js is 844,597 B (the candidate's exact size) and holds '0.10.9' and
+  'Glowworms and sleeping vines'. The github.io host is not reachable from this container, so the page itself was read through
+  the gh-pages branch, not a browser. APK v0.10.9-53 on Releases. Test link = main's build (1796874437-43bf). Matt taps Refresh
+  on his phone. The night ends here (Matt 10:16 PM).
+- NEXT SESSION, in order: (1) ENGINE: Dot's queue: a line the level lays at a spot outranks a wayside or tip line; a tip about a
+  thing he has passed is dropped (evidence: 3-5's border line late on every save, 3-4's last line lost on a fresh save; REL-0109
+  REPORT and LEAD-1209 traces); it also covers ENG-33N. (2) TEST: stageQuality.test.ts:509's speed bar sits inside CI runners'
+  own spread (296-507 ms p90 for one code): measure against the runner's speed, never loosen the bar. (3) Bots: railPlan waits
+  for drift and holds still through its reaction (3-5 middle E seed 32). (4) Tools: sayspage for stages without a giant; the
+  dead hand-built plans of direct ids. (5) The level lines start from main 717888b01.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
