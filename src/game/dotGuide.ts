@@ -101,6 +101,9 @@ export interface GuideLine {
    * the gaps between lines: two laid one after the other are said one after the other, as a scene's are
    */
   laid?: true;
+  /** the stage's own warning before what costs a life (StageHint.warn, a `says` warn entry; dotLines.ts engineGuideLine): a must, and the
+   *  level's own line (ownLine): read, its card gives way to the level's next line (ENG-DQ) */
+  stageWarn?: true;
   /** the way on from where he stands (lessons.ts WAY_ON_LESSONS: the climb down at a way-down trunk's top, the only move that takes him
    *  on from there): it may come in over the stage's own teach line once that line has been up its whole reading time, and the cut card
    *  counts as heard (R-165.664, the lead's ruling A: 3-1's start tip 'Stand still...' held the climb down about 13 s on the phone).
@@ -299,7 +302,7 @@ export const roomMaySay = (l: GuideLine): boolean => isUrgent(l) || !!l.step || 
  * warning or a must line comes in over it at once. (3-5's border line, laid at x3950, came at x6089-7208 behind the fern card and tip;
  * 3-4's ending fell behind an aside until Dot's last line was queued at the shrine and lost: the lead's page traces, 12-09)
  */
-export const ownLine = (l: GuideLine): boolean => !!l.laid || !!l.stageTeach;
+export const ownLine = (l: GuideLine): boolean => !!l.laid || !!l.stageTeach || !!l.stageWarn;
 const ownOf = (w: { line: GuideLine } | null | undefined): boolean => !!w && ownLine(w.line);
 /** a general line: neither the level's own nor urgent (a wayside line, a lesson, a stock tip, struggle help, the goal) */
 const general = (l: GuideLine): boolean => !ownLine(l) && !isUrgent(l);
@@ -686,8 +689,9 @@ export class GuideQueue {
       //  data lays: it has been read, and that line is this moment's. It does not come back)
       // (ENG-DQ: and to the level's own teach line too: on the page 3-4's "Ooh. They hum..." card, unread, held its 3x and the next teach line
       //  waited 15 s behind it, 1,228 px past its spot)
-      // (and a must-know card too, once read: it came in at once, and on the phone, unread, it held 3-3's next line 19 s, sayspage)
-      else if ((!isUrgent(l) || l.kind === 'must') && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
+      // (and the level's own warning too, once read: it came in at once, and on the phone, unread, it held 3-3's next line 19 s, sayspage.
+      //  A must-know card of the game's own, the locked exit's, still stays: storySeen.test)
+      else if ((!isUrgent(l) || ownLine(l)) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing

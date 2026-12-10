@@ -306,6 +306,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     ...(sw && SOON_TIPS.has(sw.line.id) ? { soon: true } : {}),
     // (where the thing it is about stands, when the engine knows it (a hidden find's fern): behind him, the tip is old news, ENG-DQ)
     ...(o.pastX !== undefined ? { pastX: o.pastX } : {}),
+    // (the stage's own warning is the level's own line too, ENG-DQ dotGuide.ts ownLine)
+    ...(o.warn && !o.lock ? { stageWarn: true as const } : {}),
     said: text,
     source: 'engine',
   };
