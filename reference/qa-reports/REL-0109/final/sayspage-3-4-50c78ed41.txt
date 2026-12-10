@@ -1,3 +1,10 @@
 Wed Dec  9 20:32:06 EST 2026
 head 50c78ed4180323a9c4faed09eb72c5f9b6b79a0b
 3-4 normal its default (Tips): no engine, or the stage's last giant is no closing
+3-4 normal Skip tips: no engine, or the stage's last giant is no closing
+3-4 easy its default (Help): no engine, or the stage's last giant is no closing
+3-4 easy Skip tips: no engine, or the stage's last giant is no closing
+
+FAIL: 4 fault(s)
+EXIT 1
+Wed Dec  9 20:34:39 EST 2026
