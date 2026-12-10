@@ -145,6 +145,8 @@ try {
       }
       // 9 the last fern door, and the grotto behind it
       if (want('09')) {
+      // the foot of the HIGH to MID drop, its awake glowworm over the landing (her light does not reach 300 px down)
+      await stand(X.drop2 - 120, 1500); await walk(X.drop2 + 80); await step(800); await clear(); await step(300); await shot('09c-drop-foot');
       await stand(X.door2, 1200); await crouch(3000); await step(1500); await shot('09a-last-door');
       await stand(X.hollow3.x0 + 700, 3000); await clear(); await step(300); await shot('09b-grotto');
       }
