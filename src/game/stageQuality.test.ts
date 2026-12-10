@@ -497,6 +497,12 @@ const cpuMs = (): number => { const u = process.threadCpuUsage(); return (u.user
 // fastest of the four, the bar unchanged there). REF.ms is its reference time, derived (12-10): a 4-core Xeon @ 2.30GHz cloud container
 // measured the reference at 39.8 ms (median of 5 runs' medians: 37.3-40.7) and raw p90 202 ms (188-213), so the runner's is 39.8 x 296/202.
 // Every run prints its own reference time, so a CI runner's line checks that figure.
+// NOT machine-independent (CHECKED 12-10): on one CPU type the scaled p90 held within 10% under every load and V8 slowdown tried, but across
+// CPU types the reference does not track the builder. CI job 149281344013 (AMD EPYC 9V45 x4): reference 43.0 ms, raw p90 175, scaled 260;
+// the Xeon container, the whole file alone: reference 35.9/38.9, raw 225/259, scaled 366/387. That runner's 43.0 is 26% off REF.ms 58, NOT
+// adjusted. So it narrows the runner spread from ~2.9x raw (175-507) to ~1.5x scaled (260-387) across the CPU types seen. REF.ms 58 reads
+// scaled above raw on every machine seen, so it is never easier than before where the runner is fast. Every run prints the CPU, the
+// reference, raw and scaled, so CI collects the pairs a better reference (the builder's memory profile) will be fitted to.
 const SPEED = { p90: 500, max: 1500 };
 const REF = { ms: 58, machine: 'the CI runner of run 48453927816 (raw p90 296 ms)' };
 /** the reference workload: the builder's kind of work (objects and arrays, string-keyed Map lookups, sorting, filters), fixed in size and

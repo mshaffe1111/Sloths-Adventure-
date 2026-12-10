@@ -1,11 +1,15 @@
 # ENG-SPD: the stage speed test measures the code, not the runner (12-10)
 
-**NEXT STEP (pending the lead's choice, sent 11:05 AM):** do NOT merge the scaled verdict yet. The CI line (below) shows that the reference does
-not track the builder ACROSS CPU TYPES (AMD EPYC runner: builder/ref 4.1; Xeon container: 6.3-6.7, so scaled 260 vs 366-387, a 1.45x gap).
-My pick (A): keep the new print (CPU, reference, raw, scaled), judge RAW against the unchanged bar for now, collect (CPU, ref, raw) from
-every CI run across runner types, then build a reference with the builder's memory profile (a working set of tens of MB, pointer chasing,
-retained heap) and fit it against that data. Option B: try that reference now with one more CI run. Option C: ship as is, but not as
-machine-independent.
+**NEXT STEP (its own job, later):** a reference workload with the stage builder's memory profile (a working set of tens of MB, pointer
+chasing, retained heap), fitted to the (CPU, reference, raw) pairs that every CI run now prints. Until then:
+
+**THE LEAD'S DECISION (11:05 AM): ship the scaling (C) and collect A's data.** REF.ms stays 58 and the print stays. In plain words: the scaled
+verdict narrows the runner spread from ~2.9x (raw p90 175-507 across the runners seen) to ~1.5x (scaled 260-387 across the CPU types seen).
+**It is not machine-independent.** The reference tracks the builder on one CPU type (within 10% under every load and slowdown tried) but not
+across CPU types: AMD EPYC (CI) builder/ref 4.1, Intel Xeon (container) 6.3-6.7. The EPYC runner's reference read 43.0 ms, 26% off REF.ms 58,
+NOT adjusted. With 58, scaled reads above raw on every machine seen, so it is never easier than before where the runner is fast. It gives way
+only where the reference itself measured a slow machine. The worst scaled number seen (387) has room under 500. The planted slowdown fails in
+every run.
 
 Head: 1198e9e8b (code); the report commits follow on `t-eng-spd` (base main 717888b01). One push without [skip ci] (68984eaae, Candidate run 48582926401, at the lead's word);
 every other commit [skip ci].

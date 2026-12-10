@@ -131,7 +131,9 @@ Every gate in the table, in order. Run the full unit suite in the background (it
     other test in those jobs ran 1.00/1.54/1.65/1.05x as long). Each stage's time is now scaled by the runner's own speed: a fixed
     reference workload (no stage-builder code) runs beside every build, scale = REF.ms (58, the runner of run 48453927816) / their median; a
     part of it is a hand-written sweep so it slows like the builder (V8 optimiser off: ref x6.1, builder x5.4; scaled held within 9%).
-    The line prints the CPU, the reference, raw and scaled; the bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
+    This narrows the runner spread from ~2.9x (raw 175-507) to ~1.5x (scaled 260-387) across the CPU types seen; it is NOT
+    machine-independent (AMD EPYC CI runner: ref 43.0 ms, 26% off REF.ms, not adjusted). It prints CPU, reference, raw and scaled, so CI
+    collects the pairs for a reference with the builder's memory profile. The bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
 
 ## Tried and didn't work
 - Hard-coding unsafe-inset bands and ignoring CSS: headless Chrome's `env(safe-area-inset-*)` is 0, so the game placed things in the bands and every screen "failed". Chrome's CDP `Emulation.setSafeAreaInsetsOverride` (Chromium 153 here) makes `env()` real; use it.
