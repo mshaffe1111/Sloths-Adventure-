@@ -1,5 +1,5 @@
-ENG-SNAP: A SLEEPING RAIL HEAD NEVER JUMPS. Role engine, effort high. Base: t-eng-rail at 739b3ffd9 (main 717888b01 + ENG-RAIL's bots,
-tools only; `git fetch origin t-eng-rail`, `git rev-parse 739b3ffd9`). Branch t-eng-snap from that hash (checked free 12-10), forward only,
+ENG-DRIFT: A SLEEPING RAIL HEAD NEVER JUMPS. Role engine, effort high. Base: t-eng-rail at 739b3ffd9 (main 717888b01 + ENG-RAIL's bots,
+tools only; `git fetch origin t-eng-rail`, `git rev-parse 739b3ffd9`). Branch t-eng-headdrift from that hash (checked free 12-10; t-eng-snap is an old job's, never touch it), forward only,
 every commit [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
 `TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
 
@@ -22,6 +22,6 @@ c. The hunter's other tests and the hunted toy (huntedBots on 3-90 seeds 1-3 bot
 d. The lock vs 739b3ffd9: 102/102 unchanged (the hunter is not stage building; say so if the lock cannot see it); drawcheck 3-5 alone both
    ways; tsc; generalitycheck.
 Not in this job: any other hunter behaviour; ENG-RAIL's second find (another skill's hop onto the leaves).
-REPORT: reference/qa-reports/ENG-SNAP/REPORT.md on t-eng-snap: the exact next step at the top, the WHY with the frame, what changed
+REPORT: reference/qa-reports/ENG-DRIFT/REPORT.md on t-eng-headdrift: the exact next step at the top, the WHY with the frame, what changed
 (file:line), the proof table with counts lines, minutes against 45, cost. CHECKED vs REPORTED on every claim. Never put a model name in a
 commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
