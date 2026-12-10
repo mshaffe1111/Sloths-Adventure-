@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -75,7 +75,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Checkpoint (a) 1:49 PM: the plan (25,000 x 2,900; 10 beats; 14 flags; 8 line rows by id) READ by the lead at 1:50 PM. RULED: 3-6's relic_hunt
   target 3 -> 2 (the two door things), so the exit is never locked (the board's own rule, 3-6.md: never locked; row 20); line 1 after she
   has the light; flag gaps 1,500-1,900 with only the pre-climax exception (two gaps in beats 8-10 to fix); a still of the trail to secret 1.
-  GO waits for 36Z's suite. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+  GO waits for 36Z's suite.
+  FOUND by DIRECT-36 1:52 PM (CHECKED by the lead: the files exist, no piece draws them): the painted grotto.webp and glow-mushrooms.webp have
+  no piece. RULED: they are pieces, so the engine line builds them (ENG-36G below) while DIRECT-36 lays the rest; DIRECT-36 merges ENG-36G
+  when final and adds `back: 'grotto'` and the mushroom xs (shapes fixed in the brief). World ~1,600 tall (no shaft). Goal row 5 -> 2 (the
+  map words unchanged, '...Find 2 of them.'; stagePlanGoals stays green; the end card still 'N of 5').
+- ENG-36G (the grotto wall + the mushroom trail), session_01FhBbYJm9n3iEa5uz7wEtYj, high, t-eng-36g from a8f7e6d27, brief eng-36g.txt.
+  Started 1:52 PM. Budget 45 min, hard stop 1 h 30. Drawing and data only; toy 3-88; lock unchanged; veil hash unchanged with no mushrooms. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
 - DONE: ENG-DQ (Dot's queue) 10:05 AM-1:22 PM (3 h 16 of 2 h; the extra was its whole suite's runtime, 110 min), final b7e29fcba, CODE
