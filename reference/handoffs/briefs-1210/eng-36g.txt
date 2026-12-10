@@ -1,0 +1,35 @@
+ENG-36G: 3-6'S LAST TWO DRAWN PIECES: THE GLOWWORM GROTTO WALL AND THE GLOWING MUSHROOM TRAIL. Role engine, effort high.
+Base: a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46 (ENG-36Z's code head; `git fetch origin t-eng-36z`, `git rev-parse a8f7e6d27`). Branch
+t-eng-36g from it (checked free), forward only, every commit [skip ci], never force-push. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`. Read your message queue after
+every checkpoint and before every long run.
+
+WHY: DIRECT-36 (building 3-6 now, on the same base) found two of the lead's painted pieces that no piece draws:
+- reference/art/hf36/cut/grotto.webp (1344 x 768, opaque): "fills the last, biggest hollow: a closed cave, its roof full of glowworm lights
+  over a dark pool" (reference/art/hf36/README.md). Every hollow today draws hollow-small.webp as its back wall (fernArt.ts:33, :201).
+- reference/art/hf36/cut/glow-mushrooms.webp (107 x 100, alpha): "~0.4 Pokey (~36): the trail that leads off the path to a secret". No lay
+  row draws it.
+
+THE JOB (drawing and data only; no layout, physics, bot or line change):
+1. A hollow can name its back wall. The DATA SHAPE IS FIXED (DIRECT-36 lays against it): lay.ts Beat.hollows rows get `back?: 'grotto'`
+   (absent = today's small wall); it is carried onto fernPiece's Hollow and fernArt's drawHollowBack draws grotto.webp for 'grotto', fitted
+   the same way hollow-small is (same 1344 x 768 shape). The asset goes in like hollow-small did (src/assets/w3-36/, the art inventory
+   src/game/art/inventory.ts, sized against Pokey).
+2. A trail of glowing mushrooms. The DATA SHAPE IS FIXED: lay.ts Dark rows get `mushrooms?: number[]` (their x; each stands on that Dark
+   row's floor, like `pools`). Drawn at ~0.4 Pokey high, and they must READ IN THE DARK: each one adds a small light the way pools do
+   (lightField / the veil), or is drawn self-lit above the veil: your call, the smallest change that keeps the veil-calls hash unchanged
+   where no mushroom is laid (tools/engine/veilcalls.ts: 863029bd3c23ba94).
+3. Put both in toy 3-88 (the fern toy): its hollow with `back: 'grotto'` (or a second hollow), and a short trail of 4-5 mushrooms off its
+   path. Nothing in any real stage changes.
+
+THE BAR (evidence each, logs under reference/qa-reports/ENG-36G/):
+a. A test first, RED before / GREEN after: a hollow with back 'grotto' draws grotto.webp and one without still draws hollow-small; a Dark
+   row's mushrooms are drawn where laid and read lit in a dark zone (and none drawn where none are laid). Plant one fault each and show it caught.
+b. tsc; the touched test files whole (fernPiece, fernArt/fernLamp, dotLamp, lay tests); the veil-calls hash unchanged with no mushrooms.
+c. The lock: `lock: 102/102 stages unchanged`. drawcheck 3-88 and 3-89 both ways PASS. artcheck PASS. generality PASS.
+d. Stills from the real game, toy 3-88 with Dot's lamp, 390x844 and 844x390 at 2x: the grotto hollow open (its wall seen through the
+   door), and the mushroom trail in the dark. Look at them yourself; say plainly what looks rough.
+CHECKPOINTS: (a) 15 min: the plan (files:lines) and go on without waiting unless something is unclear; (b) final. Budget 45 min, hard stop
+1 h 30. REPORT: reference/qa-reports/ENG-36G/REPORT.md, one page: start and end from date, minutes against 45, every counts line, the
+stills, the data shape as built (it must match the two shapes above exactly), Found-not-mine, Learned.
+NOT YOURS: the level 3-6 (DIRECT-36 lays it and merges your branch when you are final), any other piece, any line or word.
