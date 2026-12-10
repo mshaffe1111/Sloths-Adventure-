@@ -1,0 +1,74 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "grotto2-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground inside a big closed cave grotto, rock walls and a low rocky roof on every side, the whole rock roof dotted with hundreds of tiny glowing blue-green glowworm lights and their hanging silk threads, a calm dark pool on the cave floor reflecting the glowworm lights, mossy rocks and stalactites, dark teal and deep blue shadows, wonder and calm, no characters",
+   "seed": 11,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "grotto2-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground inside a big closed cave grotto, rock walls and a low rocky roof on every side, the whole rock roof dotted with hundreds of tiny glowing blue-green glowworm lights and their hanging silk threads, a calm dark pool on the cave floor reflecting the glowworm lights, mossy rocks and stalactites, dark teal and deep blue shadows, wonder and calm, no characters",
+   "seed": 23,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "grotto2-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground inside a big closed cave grotto, rock walls and a low rocky roof on every side, the whole rock roof dotted with hundreds of tiny glowing blue-green glowworm lights and their hanging silk threads, a calm dark pool on the cave floor reflecting the glowworm lights, mossy rocks and stalactites, dark teal and deep blue shadows, wonder and calm, no characters",
+   "seed": 37,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "grotto2-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground inside a big closed cave grotto, rock walls and a low rocky roof on every side, the whole rock roof dotted with hundreds of tiny glowing blue-green glowworm lights and their hanging silk threads, a calm dark pool on the cave floor reflecting the glowworm lights, mossy rocks and stalactites, dark teal and deep blue shadows, wonder and calm, no characters",
+   "seed": 53,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "crumble2-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a crumbling stone ledge platform seen flat from the front like a 2D game tile, a long thin slab of old mossy stone, moss along its flat top edge, its front face cracked with bright glowing golden-green crack lines, a few small pebbles falling from its underside, wide and thin, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, top surface visible, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "crumble2-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a crumbling stone ledge platform seen flat from the front like a 2D game tile, a long thin slab of old mossy stone, moss along its flat top edge, its front face cracked with bright glowing golden-green crack lines, a few small pebbles falling from its underside, wide and thin, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, top surface visible, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "crumble2-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, a crumbling stone ledge platform seen flat from the front like a 2D game tile, a long thin slab of old mossy stone, moss along its flat top edge, its front face cracked with bright glowing golden-green crack lines, a few small pebbles falling from its underside, wide and thin, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, top surface visible, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  }
+ ]
+}
