@@ -32,7 +32,7 @@ const URLS: Record<Loaded, string> = {
   hollow: U('hollow-small.webp'),
 };
 let started = false;
-/** the rock face (the lead's round 2, rock-face.webp, 512 x 395 opaque): tiled inside each cover's outline at half its size (world px) */
+/** the rock face (the lead's round 2, rock-face.webp, 512 x 395 opaque): drawn once into each cover's outline, scaled to cover it */
 const FACE_URL = U('rock-face.webp');
 
 /** load and bake every piece (once a page; a piece that fails to load stays undrawn) */
@@ -238,17 +238,11 @@ function coverBake(h: Hollow): { c: HTMLCanvasElement; ver: number; x: number; y
   g.restore();
   if (rockFace && h.cover === 'rock') {
     g.globalCompositeOperation = 'source-atop';
-    const fw = (rockFace as { width: number }).width / 2, fh = (rockFace as { height: number }).height / 2;
-    // (every other tile mirrored, across and down: each tile's edge meets its own mirror, so no seam shows)
-    for (let j = 0, ty = 0; ty < c.height; j++, ty += fh) {
-      for (let i = 0, tx = 0; tx < c.width; i++, tx += fw) {
-        g.save();
-        g.translate(tx + (i % 2 ? fw : 0), ty + (j % 2 ? fh : 0));
-        g.scale(i % 2 ? -1 : 1, j % 2 ? -1 : 1);
-        g.drawImage(rockFace, 0, 0, fw, fh);
-        g.restore();
-      }
-    }
+    // (one picture over the whole cover, scaled to cover it and centred: no tile seam and no mirrored pattern; the face is never drawn
+    //  smaller than its own pixels, about 512 world px across)
+    const fw = (rockFace as { width: number }).width, fh = (rockFace as { height: number }).height;
+    const k = Math.max(1, c.width / fw, c.height / fh);
+    g.drawImage(rockFace, (c.width - fw * k) / 2, (c.height - fh * k) / 2, fw * k, fh * k);
     g.globalCompositeOperation = 'source-over';
   }
   const out = { c, ver: faceVer, x, y };
