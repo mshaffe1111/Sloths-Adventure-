@@ -1,6 +1,7 @@
 # ENG-36Z: 3-6's pieces on one line, joined, then frozen (the merge box)
 
-**FROZEN HEAD: @@FROZEN@@** The code is a8f7e6d27; the commits after it are this report, its logs and its pictures. Nothing changes on
+**FROZEN HEAD: a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46** (frozen 2:00 PM ET, the lead's acceptance 1:23 PM). The commits after it
+touch only this folder (CHECKED, `git diff --name-only`): this report, its logs and its pictures. Nothing changes on
 t-eng-36z after it except a fault that stops the level (the lead decides).
 
 Branch `t-eng-36z` from main 717888b01, forward only, every commit [skip ci], pushed only to t-eng-36z. Brief: briefs-1210/eng-36z.txt on the
@@ -100,7 +101,7 @@ Where a check ran on an earlier head, the line says what changed after it.
 | bar | head | counts line (copied from the log) | log |
 |---|---|---|---|
 | a. tsc | 9ac967d17, then each fix | `EXIT 0` (every commit; the last on a108699ae) | logs/tsc.txt |
-| a. the whole unit suite | 9ac967d17 | @@SUITE@@ | logs/unit-suite.txt |
+| a. the whole unit suite (792 files) | 9ac967d17 | `# tests 5215 # pass 5211 # fail 1 # todo 3` (started 12:04, ended 1:59 PM). The one fail is `not ok 335 - no text under 12 px on a phone (UI-14)`: 36F's 10.5 px, fixed in fa27f1bbd and green on the code head (the next row); the three todo lines are the base's own TODO tests. No other red | logs/unit-suite.txt |
 | a. ...and every test file the fixes touch (the lead's plan, 12:29 PM) | a8f7e6d27 / a108699ae | card, on the code head a8f7e6d27: textSize + exitSting, humTally, iconRegister, fonts, humReplay `# tests 19 # pass 19 # fail 0`; words, on a108699ae (nothing after it touches them): findWords, fernLamp, fernPiece, fernBots, dotLamp, dotOnTime, dotOnTimeEngine `# tests 47 # pass 47 # fail 0` | logs/final-cardtests.txt, logs/words-tests.txt |
 | a. the lock vs 717888b01 (2 layouts x both settings) | 9ac967d17 and a108699ae | `lock: 102/102 stages unchanged` (both) | logs/lock.txt, logs/words-lock.txt, logs/lock-record-717888b01.txt |
 | b. dotOnTime + dotOnTimeEngine | 9ac967d17 (and a108699ae) | `# tests 24 # pass 24 # fail 0` (inside the 47 on a108699ae) | logs/dotOnTime.txt |
@@ -147,7 +148,7 @@ The tools: the trace runs are the lead's LEAD-1209 pagebot.mjs + says/says34.mts
 - In a merge box, check `git status` and HEAD after every merge and cherry-pick, not a filtered log: a refused merge prints no conflict.
 
 ## Minutes and cost
-Started 11:15 AM ET; frozen @@FREEZETIME@@. Budget 1 h 30, hard stop 3 h; the lead moved the hard stop to 2:30 PM at 12:58 PM for the card fix
+Started 11:15 AM ET; frozen 2:00 PM ET (2 h 45). Budget 1 h 30, hard stop 3 h; the lead moved the hard stop to 2:30 PM at 12:58 PM for the card fix
 and the freeze only. The time went on, in order: the whole suite on this 4-core box (about 1 h 45, the long pole: gen2/darkBots.test.ts
 alone ran about 40 min); the three fixes outside the join (the card twice, after my first card fix failed clipcheck); the join itself
 (about 20 min). Cost (get_session, this session): $30.89 at 1:30 PM.
