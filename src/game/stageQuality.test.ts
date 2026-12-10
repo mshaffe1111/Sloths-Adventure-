@@ -526,6 +526,32 @@ function refWork(): number {
     const wide = items.filter((it) => it.w > 120).map((it) => ({ ...it, area: it.w * 24 }));
     sum += wide.length + JSON.stringify(wide.slice(0, 200)).length + byCell.size;
   }
+  // and the builder's own hand-written kind of loop (ENG-SPD 12-10: the part above leans on built-ins, sort/JSON/Map, which slowed 2.6x
+  // with V8's optimiser off where the builder slowed 5.8x; this part slows ~10x, so the whole tracks the builder's mix): pieces ordered
+  // by hand and swept pair by pair for overlaps and near-touches, as a spacing check does
+  for (let round = 0; round < 14; round++) {
+    const pieces: { x: number; y: number; w: number; h: number; kind: string; hits: number; tags: string[] }[] = [];
+    for (let i = 0; i < 1500; i++) {
+      pieces.push({ x: Math.floor(rnd() * 20000), y: Math.floor(rnd() * 900), w: 20 + Math.floor(rnd() * 200), h: 10 + Math.floor(rnd() * 60), kind: kinds[i % kinds.length], hits: 0, tags: [] });
+    }
+    for (let i = 1; i < pieces.length; i++) {
+      const v = pieces[i];
+      let j = i - 1;
+      while (j >= 0 && pieces[j].x > v.x) { pieces[j + 1] = pieces[j]; j--; }
+      pieces[j + 1] = v;
+    }
+    for (let i = 0; i < pieces.length; i++) {
+      const a = pieces[i];
+      for (let j = i + 1; j < pieces.length && pieces[j].x < a.x + a.w + 60; j++) {
+        const b = pieces[j];
+        const dy = a.y > b.y ? a.y - b.y : b.y - a.y;
+        if (dy < a.h + b.h + 30) { a.hits++; b.hits++; if (a.tags.length < 4) a.tags.push(b.kind); }
+      }
+    }
+    let line = '';
+    for (let i = 0; i < pieces.length; i++) { const q = pieces[i]; sum += q.hits + q.tags.length; if (i < 100) line += q.kind + q.hits + ','; }
+    sum += line.length;
+  }
   return sum;
 }
 /** one timed run of the reference workload, in this thread's CPU ms */
