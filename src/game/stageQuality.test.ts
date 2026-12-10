@@ -495,9 +495,10 @@ const cpuMs = (): number => { const u = process.threadCpuUsage(); return (u.user
 // is never hidden by it) runs interleaved with the stage builds, and each stage's time is scaled by REF.ms / (this run's median reference
 // time). SPEED keeps the meaning it had on CI: the reference machine is the GitHub runner of run 48453927816 test (4) (raw p90 296 ms, the
 // fastest of the four, the bar unchanged there). REF.ms is its reference time, derived (12-10): a 4-core Xeon @ 2.30GHz cloud container
-// measured the reference at 25.1 ms (median of 5 runs' medians: 23.8-27.5) and raw p90 184 ms (177-197), so the runner's is 25.1 x 296/184.
+// measured the reference at 39.8 ms (median of 5 runs' medians: 37.3-40.7) and raw p90 202 ms (188-213), so the runner's is 39.8 x 296/202.
+// Every run prints its own reference time, so a CI runner's line checks that figure.
 const SPEED = { p90: 500, max: 1500 };
-const REF = { ms: 40, machine: 'the CI runner of run 48453927816 (raw p90 296 ms)' };
+const REF = { ms: 58, machine: 'the CI runner of run 48453927816 (raw p90 296 ms)' };
 /** the reference workload: the builder's kind of work (objects and arrays, string-keyed Map lookups, sorting, filters), fixed in size and
  *  seed, sharing no code with the stage builder; returns a checksum so it cannot be optimised away */
 function refWork(): number {
@@ -529,7 +530,7 @@ function refWork(): number {
   // and the builder's own hand-written kind of loop (ENG-SPD 12-10: the part above leans on built-ins, sort/JSON/Map, which slowed 2.6x
   // with V8's optimiser off where the builder slowed 5.8x; this part slows ~10x, so the whole tracks the builder's mix): pieces ordered
   // by hand and swept pair by pair for overlaps and near-touches, as a spacing check does
-  for (let round = 0; round < 14; round++) {
+  for (let round = 0; round < 10; round++) {
     const pieces: { x: number; y: number; w: number; h: number; kind: string; hits: number; tags: string[] }[] = [];
     for (let i = 0; i < 1500; i++) {
       pieces.push({ x: Math.floor(rnd() * 20000), y: Math.floor(rnd() * 900), w: 20 + Math.floor(rnd() * 200), h: 10 + Math.floor(rnd() * 60), kind: kinds[i % kinds.length], hits: 0, tags: [] });

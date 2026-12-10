@@ -129,7 +129,8 @@ Every gate in the table, in order. Run the full unit suite in the background (it
     (`setBuildRepeatForTest`) sized from the same run's p90 and must see it fail, every run.
   - 2026-12-10 (ENG-SPD): thread CPU still moves with the runner (same code: p90 296, 456, 507 FAILED the 0.10.9 deploy, 319 ms; every
     other test in those jobs ran 1.00/1.54/1.65/1.05x as long). Each stage's time is now scaled by the runner's own speed: a fixed
-    reference workload (no stage-builder code) runs beside every build, scale = REF.ms (40, the runner of run 48453927816) / its median.
+    reference workload (no stage-builder code) runs beside every build, scale = REF.ms (58, the runner of run 48453927816) / their median; a
+    part of it is a hand-written sweep so it slows like the builder (V8 optimiser off: ref x6.1, builder x5.4; scaled held within 9%).
     The line prints the CPU, the reference, raw and scaled; the bar (scaled p90 500, max 1500) and the planted slowdown are unchanged.
 
 ## Tried and didn't work
