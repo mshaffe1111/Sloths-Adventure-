@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (9:05 PM): ONE (four at most): REL-0109 (refrozen bd07a3db5 at 9:07 PM with 3-4's ending; reruns and CI running); DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (9:45 PM): NONE running. REL-0109 done 9:44 PM (0.10.9 ready, bd07a3db5; waits for Matt's push); DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -401,6 +401,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   3-4+3-5 PASS; lock vs 0.10.8 100/102 (3-4, 3-5), vs 2f842ed92 101/102 (3-4); build + chunkcheck PASS; store passed; smoke OK;
   tsc EXIT 0. CI 48453927816: 28 success, 2 in progress. PR-BODY matches the logs except one wrong attribution: it calls the medal
   clue Matt's words; sent back (chosen by the lead with Matt's permission). PR #84 open, not merged. Next look 10:07 PM.
+- 0.10.9 READY FOR MATT'S "PUSH" (9:45 PM, CHECKED by the lead): REL-0109 DONE 9:44 PM (its line). The lead read: run 48453927816 on
+  the frozen head bd07a3db5 completed SUCCESS 30/30; every commit after bd07a3db5 (to 85f6de557) touches only
+  reference/qa-reports/REL-0109/; PR-BODY.md has no placeholders, the clue credited as the lead's choice with Matt's permission;
+  suite 5,169 tests, 0 fail (its line, from the run's logs). REL-0109 ARCHIVED: 6:05-9:44 PM, $73.06, xhigh. The lead's lessons
+  tonight: check every laid line on the page, not only the first (5:55 PM miss); stamps and days from date, never typed (the lead
+  slipped four times; two builders dated from UTC). On "push": a NON-draft PR release-0.10.9 -> main with PR-BODY.md; #84 first.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
