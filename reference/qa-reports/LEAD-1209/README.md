@@ -49,3 +49,11 @@ CHECKED on the page: adult Normal upright SHRINE 210.6 s; kid Easy sideways SHRI
 PASS both; Dot's reply ~3.5 s on screen before the shrine (fixed). FOUND: Dot's first card is now ZONE_LINE.dark "So dark. Follow the
 fireflies." (no fireflies on screen; the still at 3 s shows awake glowworms) where it was darkStill: from 1c3746363's zone split. Sent back.
 TOOL NOTE: after a checkout in wt35p, restart vite: a stale module instance left the bot unhooked (`{"none":true}`) twice.
+
+## 3-5 FINAL 2413f4448 (DIRECT-35's final head), played to the exit 7:18 PM
+CHECKED on the page (fresh save, vite restarted after the checkout): adult Normal upright SHRINE 210.5 s; kid Easy sideways SHRINE 224.1 s;
+each 0 lives, 0 hits, 0 rescues, 0 page errors, 0 console errors; the end scene "World 3 · All Ferns Look Alike". First card is darkStill
+("Too dark? Stand still. The glowworms will wake.") again. Lines trace PASS both (3-5-trace-2413f4448.txt): every Matt line within 600 px
+of its spot (curtain line 1,301 / 1,685 px behind the rope lesson, allowed); Dot's reply ~3 s on screen before the shrine. Sheets:
+3-5-adult-normal-upright-sheet.jpg, 3-5-kid-easy-sideways-sheet.jpg (read: heads, curtains, petals, Easy hearts, Dot's cards; dark by
+design). child Normal sideways was cut at 420.8 s (x 25,144, one heart down, 0 lives) by a container restart; rerun started.

@@ -251,6 +251,15 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   a card cut short is shown again (dotGuide.ts:640), cut as head 4 woke; not traced frame by frame. Quick medians seeds 1-3 (038358544):
   kid N 200.7 / E 224.1, adult N 211.9 / E 226.3 (~3:26 N, ~3:45 E: the bots wait at every listening head). castBots 1-40, lock,
   drawcheck, stills still running on it. 7:14 PM: sent to REL-0109 as TRIAL; the lead plays it on the page (adult N up, kid E side, child N side).
+- 3-5 PLAYED TO THE EXIT BY THE LEAD 7:18 PM (4 h 06 of the 5 h from 3:12 PM), FINAL 2413f4448, CHECKED on the page: adult N upright SHRINE
+  210.5 s, kid E sideways SHRINE 224.1 s, 0 lives/hits/rescues/errors; first card darkStill; lines trace PASS both; Dot's reply ~3 s
+  before the shrine (LEAD-1209/3-5-*-2413f4448, sheets read). child N sideways cut by a container restart at 420.8 s (0 lives); rerun.
+  STILL RED before the freeze (REL-0109 7:23 PM, candidate 48436214662): (A) fonts.test hushArt.ts:79 bare sans-serif in a dev-only
+  label; (C) coveragecheck: no meter-coverage row for creature:oldThorn; (B) rollGuard 3-5 "107 s for a quick player (needs 120)".
+  RULED 7:24 PM: all three REL-0109's on the candidate; (B) is the TIME MODEL's fault (eraRoll counts a walking giant's script via gaitFloor,
+  not a rail head's; the real engine takes ~210 s): a rail-head floor from the piece's own constants; only 3-5 may move; STOP if a head
+  forces no wait (then 3-5's data). On c38d1a11a: registrycheck PASS; petals+stageSheets 10/11 (only 3-4's petals); lock on caadf0f8a
+  100/102 unchanged (3-4 + 3-5 moved); the 94 importers 954/956, 2 todo known.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
