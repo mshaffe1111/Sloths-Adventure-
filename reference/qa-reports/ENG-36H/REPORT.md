@@ -101,7 +101,7 @@ showed at once while she was still gliding, and the HUD's layer (z 35) is over h
   which room it has seen (guideSafeVersion) and how far its eased top still has to go. `VineHud.tsx` holds the box at opacity 0 until
   the room it handed her is reached, then fades it in over 150 ms. With no guide running, nothing waits.
 - `VineHud.tsx`: the box is rendered in its own layer (a portal, z 33), under Dot's (z 34), so her card always draws over it.
-- clipcheck on f1e41126b: see clipcheck-f1e41126b.txt (the lead asked for it: the box now has a layer of its own).
+- clipcheck on f1e41126b (the lead asked for it: the box now has a layer of its own): `PASS (83 known) (464 s)` EXIT 0, clipcheck-f1e41126b.txt.
 
 | Bar | Result | Log (first line names the head) |
 |---|---|---|
