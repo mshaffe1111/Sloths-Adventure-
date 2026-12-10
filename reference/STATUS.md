@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (8:04 PM): ONE (four at most): REL-0109 (refrozen 50c78ed41 at 8:25 PM, the medal clue in; full set running). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (8:42 PM): TWO (four at most): REL-0109 (frozen 50c78ed41; full set running; refreezes for 3-4's ending); DIRECT-34 (reopened 8:42 PM, 3-4's ending, hard stop 9:41 PM). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -343,6 +343,15 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   it plays only a stage whose last gait run is a closing (3-3's tool). Not applicable to 3-4/3-5, not loosened; the plan named it in error.
   Its question goes to the pagebot SAID trace, 4 shapes per stage (3-5 trace.py BAR PASS; 3-4 each laid line within 600 px). Follow-up:
   sayspage for stages without a giant.
+- 3-4 ENDING RED, RULED 8:42 PM: REL's pagebot (fresh save) lost 3-4's closing pair. The lead played 50c78ed41 itself with &lessons=off
+  (the real case: lessons are remembered per save, lessons.ts:7), adult N upright and kid E sideways: all teach lines on time, but
+  'I didn't hurry once.' LATE (x21876/x21943 for 20800) and Dot's 'That was YOU? I thought it was them.' MISSING in both (traces in
+  LEAD-1209/3-4-trace-r34-50c7-*.txt). Why: three lines in 20390-20900, exit 22400; the guide spaces cards ~5.6 s at ~245 px/s; a line
+  queued at the exit is lost (ENG-33N). The lead's 5:55 PM play of 3-4 MISSED it: it wrote 'Pokey's closing line was on screen' and
+  did not check the pair. RULING: DIRECT-34 (session_01FhBbYMyMa9a6HnaTBc1vxR) reopened 8:41 PM, data only, 45 min, hard stop
+  9:41 PM: lay the ending with the three lines ~1,500 px apart (longer floor, exit and width moved); bar: trace PASS on the page for adult
+  N up, kid E side, child N side (lessons off); directLevel34, petals, levels, stageQuality; castBots 3-4 1-40; lock only 3-4; drawcheck
+  3-4. REL merges it, refreezes, reruns what 3-4 touches. Fresh-save shapes stay in REL's report as the worst case.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.

@@ -1,0 +1,24 @@
+# r34-50c7-an-up-loff (lessons=off) on 50c78ed41
+  SAID 2.5s x646: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.5s x923: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1503: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.1s x1641: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 7.7s x1823: DotStand still. They'll show you the tune.
+  SAID 8.2s x1866: Dot+1Stand still. They'll show you the tune.
+  SAID 24s x3215: DotSo dark. Follow the fireflies.
+  SAID 34.2s x5276: DotLit ones hold. Dim ones don't.
+  SAID 71s x9995: DotDrips! Wait for the plop, then go.
+  SAID 76.1s x11413: Dot+1Drips! Wait for the plop, then go.
+  SAID 102.7s x15492: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 135.8s x20505: PokeyThey were humming it the whole time.
+  SAID 137.8s x20890: Pokey+1They were humming it the whole time.
+  SAID 138.4s x21038: Pokey+2They were humming it the whole time.
+  SAID 141.4s x21876: Pokey+1I didn't hurry once.
+ok          480 -> x646    lag   166 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1823   lag   223 @   7.7s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5276   lag    26 @  34.2s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x9995   lag    55 @  71.0s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20505  lag   115 @ 135.8s  Pokey  They were humming it the whole time.
+LATE      20800 -> x21876  lag  1076 @ 141.4s  Pokey  I didn't hurry once.
+MISSING   20900  Dot    That was YOU? I thought it was them.
+BAR FAIL (2)
