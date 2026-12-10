@@ -1,7 +1,7 @@
 # 3-6's painted pieces (round 1, the lead, 12-10 10:09-10:33 AM ET; HF-SPEND.md "2026-12-10 (3-6's painted pieces")
 
 Painted on Hugging Face (Qwen-Image + the style model; specs spec-36a/b/c.json here; picks picks.json; cut by tools/art/hf36/cut36.py
-in the sandbox; the pale "sticker" outline cleared locally by tools/art/hf36/derim36.py, the thimble with --outer 2). Keyed RGBA,
+in the sandbox; the pale "sticker" outline cleared locally by tools/art/hf36/derim36.py, the thimble and button tin with --outer 2; the white shut inside the fern, the crumbling shelf and the hollow mouth with --pockets). Keyed RGBA,
 lossless WebP; the two backdrops opaque, lossy. All in `cut/` (sizes in `cut/sizes.json`). Pokey is about 89 world px tall. Sizes
 below are WORLD px to aim for; the files are shipped larger (about 2.5x) for a 2x screen: draw them scaled, bake each state ONCE.
 

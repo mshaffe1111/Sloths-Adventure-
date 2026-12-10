@@ -3,13 +3,13 @@
   "w": 243,
   "h": 220,
   "take": "a-fern-s53",
-  "kb": 57.0
+  "kb": 56.3
  },
  "hollow-mouth": {
   "w": 436,
   "h": 300,
   "take": "a-entrance-s23",
-  "kb": 101.7
+  "kb": 101.5
  },
  "leaf-puff": {
   "w": 174,
@@ -45,7 +45,7 @@
   "w": 116,
   "h": 128,
   "take": "a-thing-buttontin-s11",
-  "kb": 18.1
+  "kb": 16.3
  },
  "thing-brooch": {
   "w": 129,
@@ -75,7 +75,7 @@
   "w": 869,
   "h": 150,
   "take": "b-crumble2-s11",
-  "kb": 98.4
+  "kb": 98.5
  },
  "thing-hairpin": {
   "w": 233,
