@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 4:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 4:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -115,6 +115,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   dotRoomEase+chipRoom+fernPiece 18/18; src diff since c2bc363bc = DotGuide, VineHud, dotRoomEase(.test) only (DOM/HUD), so DIRECT-36's
   castBots/lock/drawcheck on 145d24199 stand. PENDING: clipcheck on f1e41126b (VineHud moved the box to a fixed layer) and the sideways
   strip; the lead looks at both sheets. DIRECT-36 told to merge f1e41126b and start tsc, full suite, trace, every still. Hard stop 6:00 PM.
+  4:41 PM: pushed a4eb27db9 (reference only past f1e41126b: CHECKED). The lead READ its logs headed f1e41126b (tsc 0, touched 404/404, both
+  strips) and LOOKED at both sheets: the card glides first, the box fades in above it, clear of her words and the tag, upright and
+  sideways (the box sits a few px over the tag sideways: tight, clear). ACCEPTED pending its clipcheck on f1e41126b.
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
