@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -117,6 +117,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   crouch lines: the bot never crouches at a wrong fern (held by 36K's walked page probe 8/8 and directLevel36 test 12). The lead RAN the
   registration check: registrycheck PASS (its 18 listed stages; 3-6 is hand-made) and directLevel36.test 13/13 (test 1 = the registry).
   Files: reference/qa-reports/LEAD-1210/trace-39708af4b-*, *-39708af4b-sheet.jpg, registry-39708af4b.txt, dl36-39708af4b.txt.
+  ENG-36K FINAL 6:55 PM (report head 50a45c1b3; CODE 39708af4b): the lead READ the REPORT and its unit-suite log (on b38bd4fd0, STOPPED by
+  it at the hard-stop rule after 75 min, EXIT 143, in gen2/worlds; the only not-ok is main's TODO R-165.312; the rest of gen2/worlds and
+  src/game/art did not run: the release's full set covers them). ACCEPTED 6:56 PM. 5:10-6:55 PM (1 h 45 of 1 h; under the 2 h stop), $12.71.
+  Rough, to watch in the release stills: sideways her card sits low-middle while she hovers right, and glides ~110 px left after a find
+  (her usual placement; smooth); upright, on the right, her card starts lower (y 139 vs 103) under the score pill. Its first commit
+  00bab1602 carries the lead's session id in its Claude-Session line (not rewritten).
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
