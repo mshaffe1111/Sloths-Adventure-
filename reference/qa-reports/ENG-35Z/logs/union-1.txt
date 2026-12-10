@@ -1,0 +1,13 @@
+lane 35H changed lines 18071, lane 35G 11245, union 29316, merged 29314
+in the union, not in the merge: 6
+  LOST x1 src/game/castPlay.ts: +import { hearRail, newRail, railHurt, railY, stepRail } from './predators/rail.ts';
+  LOST x1 src/game/predators/types.ts: +  /** what its catch does (ENG-35G builds it: 'tangle', the thorns curl round him and he is back at the last lantern). Absent: the hurt */
+  LOST x1 src/game/predators/types.ts: +  catch?: 'tangle';
+  LOST x1 src/game/threadFixtureStage.ts: +/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=hush`), or null (always null in a shipped build) */
+  LOST x1 src/game/threadFixtureStage.ts: +/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`), or null (always null in a shipped build) */
+  LOST x1 src/game/threadFixtureStage.ts: -/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`), or null (always null in a shipped build) */
+in the merge, not in the union: 4
+  NEW  x1 src/game/castPlay.ts: +      // (a roof-rail hunter's own reset too: asleep on its loop, its tip up, no search, a full beat before it may tell; predators/rail.ts)
+  NEW  x1 src/game/castPlay.ts: +      if (m.s.rail) resetRail(m.def, m.s, easy);
+  NEW  x1 src/game/castPlay.ts: +import { hearRail, newRail, railHurt, railY, resetRail, stepRail } from './predators/rail.ts';
+  NEW  x1 src/game/threadFixtureStage.ts: +/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`), or null (always null in a shipped build) 

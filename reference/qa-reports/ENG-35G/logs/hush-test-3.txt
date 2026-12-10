@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+ok 1 - dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
+  ---
+  duration_ms: 1.245281
+  type: 'test'
+  ...
+# Subtest: the border: the hush is 0 before its x, 1 past it, and goes back over it
+ok 2 - the border: the hush is 0 before its x, 1 past it, and goes back over it
+  ---
+  duration_ms: 0.224101
+  type: 'test'
+  ...
+# Subtest: the last lantern and the edge glow
+ok 3 - the last lantern and the edge glow
+  ---
+  duration_ms: 0.860558
+  type: 'test'
+  ...
+# Subtest: each row is checked in lay.ts (a planted fault each)
+ok 4 - each row is checked in lay.ts (a planted fault each)
+  ---
+  duration_ms: 3.483597
+  type: 'test'
+  ...
+# Subtest: the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+ok 5 - the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
+  ---
+  duration_ms: 1.063953
+  type: 'test'
+  ...
+# Subtest: the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+ok 6 - the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+  ---
+  duration_ms: 31.796606
+  type: 'test'
+  ...
+# Subtest: the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+ok 7 - the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+  ---
+  duration_ms: 6.69922
+  type: 'test'
+  ...
+# Subtest: on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+ok 8 - on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curtain covers; Dot at the lantern
+  ---
+  duration_ms: 14.291095
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1000.419972
+EXIT 0

@@ -1,0 +1,19 @@
+upright normal {"stage":"3-91","railers":1,"easy":false}
+shot 1-asleep-upright.png {"t":4.63,"px":560,"head":1005,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":428,"hp":5,"easy":false}
+shot 2-wary-eyelight-upright.png {"t":6.93,"px":560,"head":1250,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":428,"hp":5,"easy":false}
+shot 3-hunting-tell-upright.png {"t":8.17,"px":1181,"head":1250,"phase":"tell","mood":"hunting","tip":"none","still":false,"cam":1053,"hp":5,"easy":false}
+shot 4-chase-upright.png {"t":10.7,"px":1309,"head":1174,"phase":"tell","mood":"hunting","tip":"none","still":false,"cam":1172,"hp":5,"easy":false}
+shot 5-tip-shadow-upright.png {"t":12.03,"px":1316,"head":1316,"phase":"act","mood":"hunting","tip":"shadow","still":true,"cam":1186,"hp":5,"easy":false}
+shot 6-tip-touch-upright.png {"t":12.4,"px":1311,"head":1316,"phase":"recover","mood":"hunting","tip":"up","still":false,"cam":1184,"hp":4,"easy":false}
+shot 7-edge-pulse-asleep-upright.png {"t":16.1,"px":2004,"head":1337,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":1872,"hp":5,"easy":false}
+shot 8-edge-pulse-wary-upright.png {"t":16.7,"px":2004,"head":1397,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":1872,"hp":5,"easy":false}
+sideways normal {"stage":"3-91","railers":1,"easy":false}
+shot 1-asleep-sideways.png {"t":4.4,"px":560,"head":996,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":124,"hp":5,"easy":false}
+shot 2-wary-eyelight-sideways.png {"t":6.77,"px":560,"head":1250,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":124,"hp":5,"easy":false}
+shot 3-hunting-tell-sideways.png {"t":8,"px":1181,"head":1250,"phase":"tell","mood":"hunting","tip":"none","still":false,"cam":744,"hp":5,"easy":false}
+shot 4-chase-sideways.png {"t":10.53,"px":1309,"head":1174,"phase":"tell","mood":"hunting","tip":"none","still":false,"cam":841,"hp":5,"easy":false}
+shot 5-tip-shadow-sideways.png {"t":11.83,"px":1316,"head":1316,"phase":"act","mood":"hunting","tip":"shadow","still":true,"cam":880,"hp":5,"easy":false}
+shot 7-edge-pulse-asleep-sideways.png {"t":17.6,"px":2368,"head":1337,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":1932,"hp":5,"easy":false}
+shot 8-edge-pulse-wary-sideways.png {"t":18.2,"px":2368,"head":1397,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":1932,"hp":5,"easy":false}
+no page errors
+EXIT 0

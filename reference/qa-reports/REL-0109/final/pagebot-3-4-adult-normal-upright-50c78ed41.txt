@@ -1,0 +1,37 @@
+Wed Dec  9 20:33:13 EST 2026
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":151,"end":"shrine","g":143.6,"x":22364,"exitX":22400,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3"}
+  SAID 2.5s x646: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.6s x932: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1522: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.2s x1660: Dot+2So dark. Follow the fireflies.Skip tips
+  SAID 7.7s x1829: DotFlick up to hop up or over.
+  SAID 8.2s x1872: Dot+2Flick up to hop up or over.
+  SAID 10.3s x2044: DotStand still. They'll show you the tune.
+  SAID 10.8s x2087: Dot+1Stand still. They'll show you the tune.
+  SAID 25.6s x3345: Dot+2Stand still. They'll show you the tune.
+  SAID 26.6s x3430: DotSlide your thumb to creep along.
+  SAID 27.1s x3475: Dot+1Slide your thumb to creep along.
+  SAID 34.2s x5286: Dot+2Slide your thumb to creep along.
+  SAID 34.8s x5375: Dot+3Slide your thumb to creep along.
+  SAID 41.4s x6490: DotLit ones hold. Dim ones don't.
+  SAID 41.9s x6628: Dot+2Lit ones hold. Dim ones don't.
+  SAID 43.5s x7070: Dot+1Lit ones hold. Dim ones don't.
+  SAID 46s x7770: Dot+2Lit ones hold. Dim ones don't.
+  SAID 55.2s x8569: Dot+1Lit ones hold. Dim ones don't.
+  SAID 56.2s x8657: DotSo dark. Follow the fireflies.
+  SAID 62.8s x9614: DotFlick up into the trunk to grab it.
+  SAID 65.4s x9639: DotSlide your thumb up to climb.
+  SAID 70.5s x9856: DotSlide your thumb down to climb down.
+  SAID 71.5s x10132: Dot+1Slide your thumb down to climb down.
+  SAID 76.1s x11413: Dot+2Slide your thumb down to climb down.
+  SAID 86.8s x13798: DotDrips! Wait for the plop, then go.
+  SAID 87.4s x13849: Dot+1Drips! Wait for the plop, then go.
+  SAID 96.1s x14583: Dot+2Drips! Wait for the plop, then go.
+  SAID 104.8s x16142: DotFlick up as you swing forward to leap.
+  SAID 105.8s x16419: Dot+1Flick up as you swing forward to leap.
+  SAID 134.9s x20244: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 135.4s x20403: +1He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 138s x20937: +3He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 142.6s x22198: Pokey+3They were humming it the whole time.
+EXIT 0
+Wed Dec  9 20:35:54 EST 2026

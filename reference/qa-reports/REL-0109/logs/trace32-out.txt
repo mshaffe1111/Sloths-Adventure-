@@ -1,0 +1,6 @@
+end shrine time 306 rescues 1 rescueXs [13086]
+STUCK {"x":11079,"y":770,"t":67.1,"dur":9.2,"what":"nothing in the way the bot can see","step":null,"dip":null,"puzzle":false,"rescued":false}
+STUCK {"x":11644,"y":770,"t":78.3,"dur":10.5,"what":"nothing in the way the bot can see","step":null,"dip":null,"puzzle":false,"rescued":false}
+STUCK {"x":13038,"y":770,"t":109.6,"dur":20,"what":"nothing in the way the bot can see","step":null,"dip":null,"puzzle":false,"rescued":true}
+softFalls 0
+harms []

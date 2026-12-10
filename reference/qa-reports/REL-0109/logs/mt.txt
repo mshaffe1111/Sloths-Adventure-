@@ -1,0 +1,8 @@
+a953651fcf0c1a7684d30631f18f2f80b0832727
+100644 61b7dd3d516aac12afba6cfaec932dd8e5f81d24 1	src/game/direct/registry.ts
+100644 99948e2a56664667afd8183c18242d658fef075b 2	src/game/direct/registry.ts
+100644 33c62d46dd2c10b68d3ba65768f7bf0d5c05e21e 3	src/game/direct/registry.ts
+
+Auto-merging src/game/direct/registry.ts
+CONFLICT (content): Merge conflict in src/game/direct/registry.ts
+Auto-merging tools/inspect/firsttimer.ts

@@ -297,6 +297,13 @@
     "4"
    ]
   },
+  "creature:oldThorn": {
+   "bot": null,
+   "channel": null,
+   "rows": [
+    "4"
+   ]
+  },
   "creature:snake": {
    "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.intend",
    "channel": "tools/difficulty/score.ts#creatureBits",

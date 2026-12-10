@@ -1,0 +1,18 @@
+Wed Dec  9 20:27:47 EST 2026
+dist/assets/story-CNhMCZXT.js                                             289.60 kB │ gzip: 100.56 kB
+dist/assets/world-1-parts-IL1M0Ury.js                                     292.40 kB │ gzip:  90.24 kB
+dist/assets/sheets-Cg8-PnAA.js                                            401.06 kB │ gzip: 130.65 kB
+dist/assets/index-Cc6TcyyU.js                                             842.82 kB │ gzip: 286.77 kB
+dist/assets/oldgen-BHdZQFv4.js                                            929.99 kB │ gzip: 302.13 kB
+dist/assets/stagekit-Dj-S9bmL.js                                          939.57 kB │ gzip: 321.10 kB
+dist/assets/cast-BEv42KVq.js                                            1,801.79 kB │ gzip: 104.35 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.86s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+Wed Dec  9 20:27:52 EST 2026

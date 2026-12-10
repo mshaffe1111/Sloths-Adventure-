@@ -42,6 +42,9 @@
  *   gate:<w>       the world's painted exit gate, shut and open (stageArt.ts): every stage
  *   pit-water:<w>  Worlds 1, 3, 4 and 5's painted pit water (stageArt.ts): every stage in those worlds
  *   rocks:<w>      the sheets beyond the kit a world's painted hop rocks are cut from (rockLooks.ts: World 2's river stones), with its kit
+ *   hum-<part>     World 3's painted hum pieces (humArt.ts: 'thread' the glowworm thread and its knot, 'drip' the drip hanging, falling and
+ *                  splashing, 'grotto' the fall home's backdrop), for a stage that lays them (STAGE_DRAWS; their pieces also ask for them
+ *                  as a stage starts: the thread, the pods' field, the backdrop piece)
  *   giant          the painted walking giant (giantArt.ts): its body frames and legs, lying asleep, its prints, its ring and the mud
  *                  wall its stamp breaks, for a stage that lays one (STAGE_DRAWS; the engine also asks for them for any built stage with
  *                  a giant, sheetWarm.ts)
@@ -95,10 +98,15 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   '2-9': ['foe:guard', 'foe:turtle'],
   // (3-2 the direct level, direct/level32.ts: its ocelots and its ferns (props2); the old hand-built 3-2's eagle is no longer drawn)
   '3-2': ['foe:ocelot', 'props2'],
-  // (3-3 is the direct level direct/level33.ts: its walking giant, its prints, its ring and the mud wall are painted (giantArt.ts); its
-  //  frogs and threads are drawn in code)
-  '3-3': ['giant'],
-  '3-4': ['props2'],
+  // (3-3 is the direct level direct/level33.ts: its walking giant, its prints, its ring and the mud wall are painted (giantArt.ts), and its
+  //  glowworm threads (humArt.ts, ENG-34P); its frogs are drawn in code)
+  '3-3': ['giant', 'hum-thread'],
+  // (3-4 is the direct level direct/level34.ts: its hum threads, its drips and its grotto backdrop are painted (humArt.ts, ENG-34P), and
+  //  its lit caps are World 3's caps sheet (w3CapsArt.ts; W3_CAP_STAGES); the old hand-built 3-4's props2 sheet is no longer drawn)
+  '3-4': ['hum-thread', 'hum-drip', 'hum-grotto', 'w3-caps'],
+  // (3-5 the direct level, direct/level35.ts: its moss curtains (props2: the hush's bushes), and the Old Thorn on its roof rail, drawn from
+  //  its own painted pieces by railArt.ts ('rail': no sprite sheet, so sheetWarm.ts stageAnims does not name it as a creature))
+  '3-5': ['props2', 'rail'],
   '3-7': ['foe:eagle', 'props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
@@ -150,7 +158,7 @@ export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-3', '4-5', '4-8',
 /** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
  *  down tower's trunk goes through a floor). The sheet was asked for by every built World 3 stage, so the seven hand-built stages with
  *  neither loaded it for nothing (ENG-REDS 12-04; stageSheets.test.ts holds this set to exactly the stages that draw from it) */
-export const W3_CAP_STAGES: ReadonlySet<string> = new Set(['3-1', '3-2']);
+export const W3_CAP_STAGES: ReadonlySet<string> = new Set(['3-1', '3-2', '3-4']);
 
 /** World 1's stages with puzzle rooms or kit decor: 1-4's nest door (gen2 w1Arc14.ts); 1-6's seesaws and 1-7's acorn meadow left with
  *  their hand-built stages (R-165.238, BUILD-17): stageSheets.test holds this to the stages that build rooms */

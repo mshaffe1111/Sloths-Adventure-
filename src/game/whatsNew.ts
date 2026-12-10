@@ -20,6 +20,30 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.9',
+    date: '2026-12-09',
+    title: 'Glowworms and sleeping vines',
+    items: [
+      'New stage: The Humming Glowworms. They hum when I bump them.',
+      'I stand still on a glowing ledge, and they show me their tune.',
+      'Then I creep along and play it back. Hum it right and they turn gold.',
+      'New stage: Sleeping Vines. An old thorn vine sleeps on the cave roof.',
+      'I hide in the moss, creep over dry leaves and run to the light.',
+      'I toss a pebble, and the vine goes to look where it landed.',
+      'If I slip up three times in one spot, Dot reminds me how to get past it.',
+    ],
+  },
+  {
+    version: '0.10.8',
+    date: '2026-12-08',
+    title: 'Right behind it',
+    items: [
+      'In Footprints in a Circle, I stay right behind the huge thing in the dark.',
+      'When it walks, I walk behind it. When it stops, I wait by its back foot.',
+      'If it walks my way and I kept still, it holds its foot up high so I can walk under.',
+    ],
+  },
+  {
     version: '0.10.7',
     date: '2026-12-08',
     title: 'Something huge in the dark',

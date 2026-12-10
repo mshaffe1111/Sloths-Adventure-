@@ -1,0 +1,36 @@
+== 3-5 adult normal upright (fresh save)
+LATE       3950 -> x6285   lag  2335 @  23.0s  Dot    Nope. I'll be right here. In the light.   again x9951
+ok         7250 -> x8551   lag  1301 @  31.2s  teach  In the moss! Hold still!
+ok        10500 -> x10540  lag    40 @  46.5s  Dot    Don't. Move.
+ok        14350 -> x14406  lag    56 @  95.0s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17083  lag   373 @ 110.3s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24511  lag   111 @ 221.1s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27882  lag   232 @ 233.3s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)
+== 3-5 adult normal sideways (fresh save)
+LATE       3950 -> x6275   lag  2325 @  24.1s  Dot    Nope. I'll be right here. In the light.   again x10144
+ok         7250 -> x8854   lag  1604 @  33.5s  teach  In the moss! Hold still!
+ok        10500 -> x10529  lag    29 @  47.5s  Dot    Don't. Move.
+ok        14350 -> x14399  lag    49 @  95.4s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17097  lag   387 @ 110.4s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24471  lag    71 @ 213.4s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27870  lag   220 @ 225.7s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)
+== 3-5 kid-easy-upright (fresh save)
+LATE       3950 -> x6089   lag  2139 @  23.5s  Dot    Nope. I'll be right here. In the light.   again x9920
+ok         7250 -> x8502   lag  1252 @  32.2s  teach  In the moss! Hold still!
+ok        10500 -> x10682  lag   182 @  46.1s  Dot    Don't. Move.
+ok        14350 -> x14364  lag    14 @  91.1s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17025  lag   315 @ 109.6s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24428  lag    28 @ 211.9s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27916  lag   266 @ 224.7s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)
+== 3-5 middle-easy-sideways (fresh save)
+LATE       3950 -> x10005  lag  6055 @  54.0s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x8245   lag   995 @  44.8s  teach  In the moss! Hold still!
+LATE      10500 -> x11101  lag   601 @  62.7s  Dot    Don't. Move.
+ok        14350 -> x14365  lag    15 @ 115.1s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17096  lag   386 @ 130.5s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24545  lag   145 @ 248.8s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27895  lag   245 @ 265.7s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (2)

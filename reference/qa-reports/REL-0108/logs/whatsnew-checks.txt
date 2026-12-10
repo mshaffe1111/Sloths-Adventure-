@@ -1,0 +1,34 @@
+REL-0108 step 3: What's New 0.10.8, each line against the code on 1dd2e361c (file:line by grep at that head), 10:25 PM ET Tue 12-08
+Lines: the lead's, word for word (9:56 PM ET); date 2026-12-08 = TZ=America/New_York date's day at the freeze (Tue Dec 8 22:05 EST).
+whatsNew.test + playerText.test on that tree: logs/whatsnew-tests-1dd2e361c.txt (86/86; run on the files that became 1dd2e361c, before the commit's message was fixed: same tree)
+
+1. "In Footprints in a Circle, I stay right behind the huge thing in the dark." (74)
+380:      this.keepBehind(r, host, xWas, dt);
+450:  private keepBehind(r: GaitRun, host: PieceHost, xWas: number, dt: number): void {
+460:    const at = behindOf(r.def, r.s, rear, gap, p.y);
+466:      p.x = at;
+498:export function behindOf(def: GaitDef, s: GaitState, rear: number, gap: number, y: number): number | null {
+499:  if (def.closing || def.dir !== travelOf(def) || walkingIn(s)) return null;
+
+2. "When it walks, I walk behind it. When it stops, I wait by its back foot." (72)
+501:  if (ph !== 'walk' && ph !== 'stop' && ph !== 'tell' && ph !== 'stamp' && ph !== 'stand' && ph !== 'rise' && ph !== 'home') return null;
+504:  return rear - def.dir * gap;
+454:    const step = PHYS.maxRun * dt, p = host.player, gap = FOOT_HALF * r.tall + HERO_CORE + 2 + step;
+459:    for (let i = 0; i < FEET.length; i++) if (i !== air && (Number.isNaN(rear) || (r.feet[i] - rear) * d0 < 0)) rear = r.feet[i];
+
+3. "If it walks my way and I kept still, it holds its foot up high so I can walk under." (83)
+486:export const HOLD_U = 0.6;
+488:export const towardHim = (def: GaitDef, s: GaitState): boolean => !def.closing && def.dir !== travelOf(def) && !walkingIn(s);
+687:      if (towardHim(def, s) && s.obeyed !== false && !!link?.lands && !s.still && !s.whole && strideNow(def, set, s) > 0 && s.t > HOLD_U * set.stepS) {
+689:        if (!h.moving && hb && hb.stop > 0 && s.step + 1 >= hb.steps) s.upNext = true;
+702:          s.up = true;
+738:      } else if (s.carried === false && s.t >= s.listenFrom - EPS && s.t < s.stopLen - set.shut - EPS && h.moving && onStretch(def, h) && !outOfView(link)) {
+754:      if (s.t >= s.stopLen - EPS) { s.obeyed = s.misses === s.stopMiss; nextBeat(def, set, s, s.t - s.stopLen); }
+1036:  if (s.up) { s.up = false; s.lifts = false; s.t = HOLD_U * set.stepS + t; }
+301:      r.link.lands = Math.abs(host.player.y - r.def.y) <= 40 && (gapX <= tread || (toward > 5 && (gapX - tread) / toward < r.set.stepS - r.s.t + dt));
+158:  const up = !!s.up && (s.phase === 'stop' || s.phase === 'tell' || s.phase === 'stamp');
+160:  const u = up ? HOLD_U : walks ? Math.min(s.upNext ? HOLD_U : 1, Math.max(0, s.t / set.stepS)) : 0;
+   limit: a pause under the held foot is waited out a step's time at most (gait.ts paused), then it lands:
+690:        else if (h.moving || (s.paused ?? 0) < set.stepS) {
+
+Title "Right behind it"; every line <= 90 chars, no workshop word (whatsNew.test).

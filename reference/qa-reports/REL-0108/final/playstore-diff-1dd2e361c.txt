@@ -1,0 +1,19 @@
+REL-0108 Play Store §6 static check: the release diff vs main (git diff bdd0b7720 1dd2e361cdc66ea4e3939df3c08ff04f6932093f -- src tools public index.html android capacitor.config.*), 9:58 PM ET Tue 12-08
+== files:
+package.json
+src/game/directLevel33.test.ts
+src/game/gait.test.ts
+src/game/gait.ts
+src/game/gaitDraw.ts
+src/game/gaitRow.test.ts
+src/game/pieces/gaitPiece.ts
+src/game/whatsNew.ts
+tools/inspect/firsttimer.ts
+tools/inspect/gaitBare.test.ts
+tools/inspect/gaitBots.test.ts
+== components / App.tsx / screens touched:
+0
+== added lines matching fetch|XMLHttpRequest|sendBeacon|WebSocket|https?://|AudioContext|wakeLock|visibilitychange|localStorage|sessionStorage|indexedDB|playSound|sound\.|new URL|import\.meta:
+(0 hits)
+== new assets (public/, src/assets) added:
+(none)

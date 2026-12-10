@@ -1,0 +1,27 @@
+Wed Dec  9 20:44:11 EST 2026
+{"stage":"3-5","bot":"adult","setting":"normal","orient":"upright","wall":245,"end":"shrine","g":236.9,"x":28766,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.5s x638: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x914: Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 9.7s x2619: DotSlide down beside the fern to search it.Skip tips
+  SAID 10.2s x2756: Dot+2Slide down beside the fern to search it.Skip tips
+  SAID 14.8s x4037: Dot+3Slide down beside the fern to search it.Skip tips
+  SAID 16.9s x4599: Dot+2Slide down beside the fern to search it.Skip tips
+  SAID 23s x6285: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 23.5s x6422: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 26.5s x7270: DotFlick up by the post to grab on.
+  SAID 27.1s x7427: Dot+3Flick up by the post to grab on.
+  SAID 31.2s x8551: DotIn the moss! Hold still!
+  SAID 31.7s x8688: Dot+2In the moss! Hold still!
+  SAID 36.2s x9951: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 36.8s x10098: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 46.5s x10540: DotDon't. Move.
+  SAID 47s x10560: Dot+1Don't. Move.
+  SAID 95s x14406: DotIt stops at the light! ...Can we live here?
+  SAID 110.3s x17083: DotIt goes where the noise goes. So give it one.
+  SAID 110.8s x17221: Dot+1It goes where the noise goes. So give it one.
+  SAID 120.1s x18214: DotIt goes where the noise goes. So give it one.
+  SAID 221.1s x24511: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 233.3s x27882: DotNearly right is a terrible kind of right.
+  SAID 235.9s x28582: Dot+1Nearly right is a terrible kind of right.
+EXIT 0
+Wed Dec  9 20:48:19 EST 2026

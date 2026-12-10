@@ -13,6 +13,8 @@ import { isGen2Stage } from './gen2/game.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
+import { asPlayed } from './extraStages.ts';
+import { modelPlayed } from './climbTime.ts';
 
 const levels = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair');
 const horizontal = levels.filter((l) => l.objectiveType !== 'ascent');
@@ -32,6 +34,24 @@ const VARIANTS = [null, 371001, 664213];
 function stage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   setLayoutVariant(variant);
   try { return generateStage(l); } finally { setLayoutVariant(null); }
+}
+
+/**
+ * THE OLD GENERATOR'S FORK POPULATION, FIXED (the lead's rulings 6:55 and 7:04 PM 12-09, REL-0109): the horizontal stages the old
+ * generator laid as of 0.10.7 (main bdd0b7720: this file's `oldGen` there, 31 ids), each built through the old generator as it was laid
+ * then. The fork mix measures the generator (stageForks.ts planFork), so a level leaving for a direct file must not move it either way
+ * (3-5 leaving took away one ordinary lone fork: 5 of 9 reversed), and an id whose row changed when it went direct (3-4: an ascent
+ * then) adds no stage the old generator never laid. A listed id that is now a direct level (direct/registry.ts) has its file set aside
+ * for that one synchronous build only.
+ */
+const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
+  '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
+const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
+function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
+  const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
+  const own = direct[l.id];
+  if (own) delete direct[l.id];
+  try { return stage(l, variant); } finally { if (own) direct[l.id] = own; }
 }
 
 // ---- time ----------------------------------------------------------------------------------------------------------------------------
@@ -97,9 +117,30 @@ function growthBreaks(worlds: Timed[][], say?: (line: string) => void): string[]
   return out;
 }
 
-test('stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five', () => {
-  const worlds: Timed[][] = Array.from({ length: 10 }, (_, i) =>
-    levels.filter((l) => l.worldIndex === i + 1).map((l) => (builtOnGen2(l) ? { gen2: true, t: gen2Model(stage(l, null), MODEL_TYPICAL) } : { gen2: false, t: modelStage(stage(l, null), MODEL_TYPICAL).total })));
+/**
+ * Every world's stages AS PLAYED (ENG-GROW, the lead's ruling B, 12-09): each stage built through the game's own build in a browser's
+ * order (extraStages.ts asPlayed: a direct level, a hand-built one, World 2's, gen2, Dot's and Meeca's stages, the old builder only where
+ * the game uses it), the extra stages in their worlds, the designed layout, each timed by its own builder's model (gen2Model for a gen2
+ * stage; climbTime.ts modelPlayed for the rest: a laid climb along its route, any other by modelStage). Until 12-09 this read every
+ * hand-built stage (3-5..3-9, Worlds 4 and 5's, 2-8, 6-8, 7-4, 8-4) through the old builder, which the game has not played for them
+ * since 10-24: World 4's red there was the read, not the game.
+ */
+let playedCache: Array<Array<Timed & { id: string }>> | null = null;
+function playedWorlds(): Array<Array<Timed & { id: string }>> {
+  return (playedCache ??= asPlayed(() => {
+    const all = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && !l.secret);
+    return Array.from({ length: 10 }, (_, i) => all.filter((l) => l.worldIndex === i + 1).map((l) => {
+      const st = stage(l, null);
+      return builtOnGen2(l) ? { id: l.id, gen2: true, t: gen2Model(st, MODEL_TYPICAL) } : { id: l.id, gen2: false, t: modelPlayed(st, MODEL_TYPICAL) };
+    }));
+  }));
+}
+
+test('the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five', () => {
+  const worlds = playedWorlds();
+  for (const [i, w] of worlds.entries()) console.log(`PLAYED World ${i + 1}: ${w.map((q) => `${q.id} ${q.t.toFixed(1)}${q.gen2 ? ' gen2' : ''}`).join(' | ')}`);
+  // (every stage timed: a stage the model cannot time is a failure, never a stage left out)
+  assert.deepEqual(worlds.flat().filter((q) => !Number.isFinite(q.t) || q.t <= 0).map((q) => q.id), [], 'a played stage the model cannot time');
   const med = (w: number) => median(worlds[w - 1].map((q) => q.t));
   const m1 = med(1);
   const m10 = med(10);
@@ -109,8 +150,16 @@ test('stages grow from about two and a quarter minutes in World 1 to about four 
   assert.ok(m1 >= 135, `World 1 median ${m1.toFixed(0)} s`);
   assert.ok(m10 >= 215 && m10 <= 255, `World 10 median ${m10.toFixed(0)} s`);
   assert.ok(m1 <= m10, `World 1 median ${m1.toFixed(0)} s is past World 10's ${m10.toFixed(0)} s`);
-  assert.deepEqual(growthBreaks(worlds, (line) => console.log(line)), []);
-  for (const l of levels.filter((x) => x.worldIndex === 10)) assert.ok(modelStage(stage(l, null), MODEL_TYPICAL).total <= 300, `${l.id} runs past five minutes`);
+  assert.deepEqual(growthBreaks(worlds, (line) => console.log(`${line} (as played)`)), []);
+  for (const q of worlds[9]) assert.ok(q.t <= 300, `${q.id} runs past five minutes`);
+});
+
+test('the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)', () => {
+  const worlds = playedWorlds();
+  const m3 = median(worlds[2].map((q) => q.t));
+  const w4 = (under: number) => worlds.map((w, i) => (i === 3 ? w.map((q) => ({ ...q, t: Math.min(q.t, m3 - under) })) : w));
+  assert.deepEqual(growthBreaks(w4(7)), ['World 4 is shorter than World 3'], 'World 4 shortened to 7 s under World 3, read as played');
+  assert.deepEqual(growthBreaks(w4(6)), [], 'six seconds under: inside the line');
 });
 
 test('two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)', () => {
@@ -231,26 +280,36 @@ test('both lanes of every fork can be crossed on their own, and the lanes differ
  * reference/qa-reports/ENG-31FIX/logs/stageQuality-forks-PLANTED.txt.
  */
 test('some forks run the other way round: a quick hollow below, the scenic high lane the long way', () => {
+  // (the fixed population is still what it was: every id a horizontal old-generator stage, none moved to gen2)
+  for (const [i, l] of forkPop.entries()) assert.ok(l && !builtOnGen2(l), `${FORK_POP_0107[i]}: no longer a horizontal old-generator stage`);
   let reversed = 0;
   let ordinary = 0;
-  for (const l of horizontal.filter((x) => x.miniIndex % 2 === 1)) for (const f of stage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
+  for (const l of forkPop.filter((x) => x.miniIndex % 2 === 1)) for (const f of oldStage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
   assert.ok(reversed >= 8, `only ${reversed} reversed forks`);
   assert.ok(ordinary >= 8, `only ${ordinary} ordinary forks`);
   const lone = { builds: 0, reversed: 0 };
   const all = { ordinary: 0, reversed: 0 };
   let many = 0, off = 0;
-  for (const l of oldGen) for (const v of VARIANTS) {
-    const lanes = [...(stage(l, v).lanes ?? [])].sort((a, b) => a.x0 - b.x0);
+  for (const l of forkPop) for (const v of VARIANTS) {
+    const lanes = [...(oldStage(l, v).lanes ?? [])].sort((a, b) => a.x0 - b.x0);
     if (v === null) for (const f of lanes) f.reversed ? all.reversed++ : all.ordinary++;
     if (lanes.length === 1) { lone.builds++; if (lanes[0].reversed) lone.reversed++; }
     if (lanes.length >= 2) { many++; if (lanes.some((f, i) => f.reversed !== (i % 2 === 1))) off++; }
   }
   console.log(`FORKS counts: the old population, designed layouts: odd stages ordinary ${ordinary} reversed ${reversed}; every old-generator stage ordinary ${all.ordinary} reversed ${all.reversed}. `
-    + `${oldGen.length} old-generator stages x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
+    + `${forkPop.length} old-generator stages (the fixed 0.10.7 population; ${forkPop.filter((l) => DIRECT_LEVELS[l.id]).map((l) => l.id).join(', ')} now direct, built here as the old generator laid it) x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
   // (THE CEILING, the lead's ruling 12-05 12:20 PM ET: the title bites both ways. Of every fork the old generator lays on its designed
   //  layouts, at most 60% run the other way round (36 of 71 today); planted, planFork always reversing: red here)
   const total = all.ordinary + all.reversed;
   console.log(`FORKS counts: the reversed share ${all.reversed} of ${total} = ${Math.round((100 * all.reversed) / total)}% (at most 60%)`);
+  // (the game's real mix, printed, not a rule: the same counts over the stages as SHIPPED, a direct level's file as built (it lays no lanes))
+  const shipped = { lone: 0, loneRev: 0, ordinary: 0, reversed: 0 };
+  for (const l of oldGen) for (const v of VARIANTS) {
+    const lanes = stage(l, v).lanes ?? [];
+    if (v === null) for (const f of lanes) f.reversed ? shipped.reversed++ : shipped.ordinary++;
+    if (lanes.length === 1) { shipped.lone++; if (lanes[0].reversed) shipped.loneRev++; }
+  }
+  console.log(`FORKS counts, AS SHIPPED (printed, not a rule): ${oldGen.length} old-generator stages: designed layouts ordinary ${shipped.ordinary} reversed ${shipped.reversed}; ${shipped.lone} builds with one fork, ${shipped.loneRev} of them reversed`);
   assert.ok(all.reversed * 100 <= total * 60, `${all.reversed} of ${total} forks are reversed: over 60%`);
   assert.ok(lone.builds >= 6, `only ${lone.builds} builds with a lone fork: the half proves nothing`);
   assert.ok(lone.reversed * 2 <= lone.builds, `${lone.reversed} of the ${lone.builds} lone forks are reversed: more than half`);

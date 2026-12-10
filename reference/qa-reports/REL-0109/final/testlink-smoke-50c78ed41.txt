@@ -1,0 +1,7 @@
+Wed Dec  9 20:32:28 EST 2026
+title: load 608 ms, 34 requests, 47.5 MB by load, 51.9 MB in all, 11 <img> decoded, 0 problems
+1-1: load 726 ms, 80 requests, 47.5 MB by load, 82.3 MB in all, 7 <img> decoded, 0 problems
+2-5: load 968 ms, 61 requests, 60.0 MB by load, 74.7 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/142822886437/scratchpad/wt-freeze/tools/testlink/smoke-out)
+EXIT 0
+Wed Dec  9 20:33:12 EST 2026

@@ -1,0 +1,43 @@
+castBots 4-1, seeds 1-5; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/5; under the floor 0; time median - s (min -); hits 43 lives 7 (rock 36, foe:snake 14); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x6  (seeds 3,2,1,5)
+        fail 1: shrine rescued x11  (seeds 4)
+kid    easy   PASS 0/5; under the floor 0; time median - s (min -); hits 30 lives 2 (rock 27, foe:snake 5); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x6  (seeds 2,5)
+        fail 1: shrine rescued x12  (seeds 4)
+        fail 1: shrine rescued x4  (seeds 3)
+        fail 1: shrine rescued x7  (seeds 1)
+adult  normal PASS 0/5; under the floor 0; time median - s (min -); hits 94 lives 19 (rock 112, foe:snake 1); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x16  (seeds 4,5)
+        fail 1: shrine rescued x15  (seeds 3)
+        fail 1: shrine rescued x10  (seeds 2)
+        fail 1: shrine rescued x14  (seeds 1)
+adult  easy   PASS 0/5; under the floor 0; time median - s (min -); hits 69 lives 9 (rock 75, foe:snake 3); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x8  (seeds 2,1)
+        fail 1: shrine rescued x7  (seeds 4)
+        fail 1: shrine rescued x6  (seeds 3)
+        fail 1: shrine rescued x10  (seeds 5)
+child  normal PASS 0/5; under the floor 0; time median - s (min -); hits 121 lives 22 (rock 135, foe:snake 8); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x12  (seeds 4,5)
+        fail 2: shrine rescued x13  (seeds 2,1)
+        fail 1: shrine rescued x5  (seeds 3)
+child  easy   PASS 0/5; under the floor 0; time median - s (min -); hits 64 lives 8 (rock 67, foe:snake 5); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 1: stranded goal 0/1 rescued x6  (seeds 4)
+        fail 1: shrine rescued x4  (seeds 3)
+        fail 1: shrine rescued x7  (seeds 2)
+        fail 1: shrine rescued x3  (seeds 1)
+        fail 1: shrine rescued x8  (seeds 5)
+middle normal PASS 0/5; under the floor 0; time median - s (min -); hits 92 lives 16 (rock 99, foe:snake 9); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x7  (seeds 2,5)
+        fail 1: shrine rescued x3  (seeds 4)
+        fail 1: shrine rescued x4  (seeds 3)
+        fail 1: shrine rescued x6  (seeds 1)
+middle easy   PASS 0/5; under the floor 0; time median - s (min -); hits 62 lives 7 (rock 66, foe:snake 3); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x2  (seeds 4,3)
+        fail 2: shrine rescued x3  (seeds 2,1)
+        fail 1: shrine rescued x5  (seeds 5)
+expert normal PASS 0/5; under the floor 0; time median - s (min -); hits 68 lives 11 (rock 72, foe:snake 7); cleared none; told of traps 0/5; first trap sprung 0/5; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x5  (seeds 3,1,5)
+        fail 1: shrine rescued x4  (seeds 4)
+        fail 1: shrine rescued x3  (seeds 2)
+EXIT 0

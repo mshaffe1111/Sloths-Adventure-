@@ -54,6 +54,7 @@ import { RIDE } from '../../src/game/ride.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
+import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
@@ -97,6 +98,8 @@ import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
 import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
+import { HUM, threadHang } from '../../src/game/thread.ts';
+import { climbReach } from '../../src/game/vinePair.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -210,6 +213,9 @@ export const PAD_SKILL = { keepHopping: true, waitRise: true, breath: true, outB
 /** OFF-BEFORE-FOUR's hop: the spread of a single's air (s) from a tap (13 frames, 2-5.md's flight through InputEngine) to his held press,
  *  and how long he stands on a stone before the next hop leaves it (s) */
 const SNAP_HOP = [0.3, 0.5] as const;
+/** BAR_SKILL.dripWait's numbers: how far ahead a drip is read (px), the margin beyond the pod's reach (px), the fall's span widened before
+ *  and after (s: a thumb a little early or late), and the room to spare in his stop (px) */
+const DRIP_WAIT = { look: 520, margin: 10, early: 0.15, late: 0.15, stop: 24 } as const;
 const SNAP_STAND = 0.15;
 /** he presses for a snap stone within this far of his floor's lip (px): the short hop the plan counts on */
 const SNAP_PRESS = 50;
@@ -285,6 +291,26 @@ const GLOW_JUMP = 200;
  * is a spot he cannot pass, named as one. Off: he jumps at the wall until the light or the rescue (the plant: src/game/thread.test.ts).
  */
 export const THREAD_SKILL = { fuseWait: true };
+/**
+ * KEEP THE BEAT (3-4's hum thread, ENG-34B; thread.ts `note`, pieces/threadPiece.ts): a hum thread is TRUE when he plays it on its beat of
+ * the stage's bar (the one clock, PieceHost.bar). His creep on a root is one speed, so his only say is WHEN: hanging on a rope with a
+ * phrase's thread ahead of him on his creep, he stops still and sets off at the moment that brings his middle to that thread's line on its
+ * beat (a person counts the beat in from the drum and goes on it); set off, he creeps on steadily (not stopped since) through the phrase,
+ * and only if he is stopped again (a slip of his thumb) does he stop and wait for the next thread's beat. At the foot of a knotted hum
+ * CLIMB of a phrase he walks into his grab's reach (no jump at it: HUM_CLIMB_NEAR), stands still and takes it on its beat (a knot a beat
+ * after that is the climb's own speed).
+ * `rush` (s; the plant, 0 in play):
+ * he sets off this long after his moment, the same steady creep a step out of time (src/game/hum.test.ts: TRUE kept, then SOFT).
+ */
+export const HUM_SKILL = { keepBeat: true, rush: 0 };
+/** px from a hum climb's line (on its floor) inside which he walks to its foot to take it on the beat, rather than jump at it */
+const HUM_CLIMB_NEAR = 240;
+/** ENG-34A, the bar's rows in a direct level (barRows.ts). `dripWait`: a DRIP on the floor (a pod with no vine, podfall.ts): he stands
+ *  short of one whose fall his run would meet, and goes once it has fallen (dripWait). `inStep`: on a pad that keeps the stage bar
+ *  (Pad.bar, a lit cap) IN STEP with the next (one clock, one stagger), the next one's shiver is his own pad's, so WAIT-FOR-THE-RISE
+ *  does not wait it out (padRead).
+ *  Off: the plants (tools/inspect/barBots.test.ts) */
+export const BAR_SKILL = { dripWait: true, inStep: true };
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -1066,7 +1092,21 @@ export interface DotReport {
  */
 /** the log a racing hop wants on each side of where it lands (px): the flights' careful middle player (2-7.md FLOWN) */
 const RACE_MARGIN = 50;
-export const SKILLS = { trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
+/** the roof-rail hunter skill (railPlan): a hunter this near (px along the way) is the one he answers; his creep presses only under this
+ *  speed (px/s), one frame's push (~87 px/s) over it stays under the leaves' creep speed (hush.ts HUSH.leaves.creepV 120) */
+const RAIL_NEAR = 900;
+const RAIL_CREEP_PRESS = 30;
+/** the pebble (pebblePlan): a sleeping head this far ahead is one he throws past; a pebble this far from him he fetches; he throws from
+ *  this far short of the head (outside its light at the floor: rail.ts inLight, ~116 px); he goes on while it is this far ahead of him;
+ *  one try each this many s */
+const RAIL_PEBBLE_AHEAD = 700;
+const RAIL_PEBBLE_FETCH = 600;
+const RAIL_THROW = 150;
+const RAIL_PEBBLE_GAP = 170;
+const RAIL_PEBBLE_AGAIN = 12;
+/** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
+const RAIL_COVER_IN = 40;
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
  * ends it) is over the frame he holds the trunk, its hold and its second press with it; the climb is his. With it off the jump runs on
@@ -1164,6 +1204,8 @@ export interface FTRun {
   goal: { got: number; need: number } | null;
   /** holding the way on from the first frame, no jumps: the first hit and life lost in 5 s */
   holdOn: { hit: Harm | null; life: Harm | null };
+  /** a tangle kind's catches this run (hush.ts; absent: none) */
+  catches?: number;
   /** hits and lives lost in the bot's own first 5 s */
   opening: Harm[];
   harms: Harm[];
@@ -1981,6 +2023,15 @@ export class FirstTimerRun {
   private glanceAt = -1;
   /** a rear he has seen start (freezePlan): which animal, and when his thumb comes off (his reaction) */
   private rearSeen: { m: unknown; at: number } | null = null;
+  /** the roof-rail hunter (railPlan): the mood he last saw it in, and when his thumb answers it (his reaction) */
+  private railSeen: { mood: 'hunting' | 'awake' | 'asleep'; at: number } | null = null;
+  /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
+  private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
+  /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
+  private pebbleAt = -Infinity;
+  /** a tangle under way (a tangle kind's catch, hush.ts): a life it costs is filed under 'tangle'; and how many catches this run */
+  private tangleOpen = false;
+  catches = 0;
   /** the dark's rims (gen2/dark.ts darkRims, read once), the stop he is making at one, and the rims whose light he waited out unlit */
   private glowRims: DarkRim[] | null = null;
   /** the stage's moonflowers on his setting (waitForLight), read once; when his wait for the next one began (-1: not waiting) */
@@ -2185,9 +2236,21 @@ export class FirstTimerRun {
         this.harms.push(h);
       }
     };
+    // (a tangle kind's catch (hush.ts tangleStart): no hurt pose; on Normal a heart at its end, on a last heart a life: filed as 'tangle')
+    const tangleStart = (proto as unknown as { tangleStart: () => void }).tangleStart;
+    (e as unknown as { tangleStart: () => void }).tangleStart = () => {
+      const eng = e as unknown as { tangle: { heart: boolean } | null };
+      const was = !!eng.tangle;
+      tangleStart.call(e);
+      if (was || !eng.tangle) return;
+      this.tangleOpen = true;
+      this.catches++;
+      if (eng.tangle.heart) this.harms.push({ kind: 'hit', t: this.sim.t, x: this.sim.p.x, y: this.sim.p.y, cause: 'tangle', onScreen: true, hiding: this.hiding });
+    };
     e.loseLife = (reason: 'water' | 'pit' | 'hurt') => {
       const p = this.sim.p;
-      this.harms.push({ kind: 'life', t: this.sim.t, x: p.x, y: p.y, cause: reason === 'hurt' ? this.lastCause : reason, onScreen: null });
+      this.harms.push({ kind: 'life', t: this.sim.t, x: p.x, y: p.y, cause: this.tangleOpen ? 'tangle' : reason === 'hurt' ? this.lastCause : reason, onScreen: null });
+      this.tangleOpen = false;
       const j = this.jump;
       if (j) this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: this.t, kind: j.kind, ok: false, hurt: true, running: j.running, hold: j.hold });
       if (TRACE) process.stderr.write(`  ${this.t.toFixed(2)} ${j ? `${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} run ${j.running}` : `no jump, ground ${Math.round(this.ground.x)},${Math.round(this.ground.y)}`} -> LIFE LOST\n`);
@@ -3608,6 +3671,9 @@ export class FirstTimerRun {
     // a walking giant's stretch: he moves only while it walks (gaitWait). Any stage by its gaits
     const gs = this.gaitWait(fdir);
     if (gs) return gs;
+    // a drip on the floor ahead (a pod with no vine) whose fall his run would meet: he stands short of it till it has fallen (dripWait)
+    const dw = this.dripWait(fdir);
+    if (dw) return dw;
     // the moon's stair: on stone or a flower, the next flower not yet open long enough for the steps left, he stands (waitForLight)
     const mw = this.moonWait(dir);
     if (mw) return mw;
@@ -3626,6 +3692,9 @@ export class FirstTimerRun {
     for (const room of e.kit?.rooms ?? []) {
       // (a room he comes back to after a fall, its lift wound back down: worked again, as a person works it again, round 5 2026-10-29;
       // counted once)
+      // (a room with nothing to open, a pile of pebbles (direct/lay.ts Beat.pebbles: its exit is its source): no puzzle; his pebble is
+      //  railPlan's)
+      if (room.spec.pieces.find((q: { id: string }) => q.id === room.spec.exit)?.kind === 'source') continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -4193,6 +4262,8 @@ export class FirstTimerRun {
     }
     // a stage's cast: a hunter rearing at him, once told to freeze (freezePlan); a drop trap whose load hangs over an animal ahead, once
     // he has been told of it (castPlan). Any stage by its data
+    const rh = this.railPlan(fdir);
+    if (rh) return rh;
     const bt = this.baitPlan(fdir);
     if (bt) return bt;
     const rt = this.rootTake(fdir);
@@ -5284,7 +5355,10 @@ export class FirstTimerRun {
           const gap = this.gaitGap?.run === r ? this.gaitGap : (this.gaitGap = { run: r, x: 0, d: way, walks: false, moving: false, still: false });
           const left = ph === 'walk' ? Math.max(0, r.set.stepS - r.s.t) + r.set.grace : ph === 'stop' ? r.s.listenFrom - r.s.t : 0;
           if (gap.walks) {
-            if (left > 0.1 && this.gaitOff(gap.x, gap.d).go) return side(gap.d);
+            // (on only while he can still be AT REST there before it listens, as when he chose it: a plan made before a back-step off a
+            //  shadowed print ran on into the listen window from further back, heard (EXPERT toy seed 8, ENG-33V))
+            const on = this.gaitOff(gap.x, gap.d);
+            if (on.go && on.s + 0.1 <= left) return side(gap.d);
             gap.walks = false;
             return {};
           }
@@ -5628,6 +5702,120 @@ export class FirstTimerRun {
    * fears (1-9's roost) it leaves in its first rear frame (lure.ts), before any reaction, so he walks on: no reading of the post is
    * needed (boaBots.test's roost toy, planted with the post removed).
    */
+  /**
+   * THE ROOF-RAIL HUNTER (predators/rail.ts; 3-5's Old Thorn; the lead's ruling 12-09, ENG-35Z). Any stage by its cast's data:
+   *   - it HUNTS (both eyes: its tell, its chase): after his reaction he runs to a lantern (a lure post of a kind it fears: its light ends
+   *     the hunt and the chase never enters it), the nearest the way on, else the nearest; in its light he stands;
+   *   - it is AWAKE, not hunting (wary at a noise, searching): after his reaction he holds still until it sleeps (a still sloth is not seen,
+   *     and its tip reaches only while it hunts);
+   *   - ASLEEP, he on a strip of dry leaves (hush.ts) near it: he creeps (under the leaves' creep speed), so a step carries less far.
+   * Each tier answers on its own reaction (stopReact, then its thumb's lag): the child stays slow.
+   */
+  private railPlan(fdir: -1 | 1): Pad | null {
+    type R = { def: PredatorDef; s: PredatorState };
+    const eng = this.e as unknown as { tangle: unknown; cast: { railers?: R[]; lures?: readonly LurePost[] } | null; currentStage: { hush?: { leaves?: Array<{ x0: number; x1: number; y: number }> } } };
+    if (this.tangleOpen && !eng.tangle) this.tangleOpen = false;
+    const rs = SKILLS.railHunter ? eng.cast?.railers ?? [] : [];
+    const p = this.sim.p, t = this.t;
+    const near = rs.filter((m) => m.s.phase !== 'gone' && m.s.rail && Math.abs(m.s.x - p.x) <= RAIL_NEAR);
+    if (!near.length || eng.tangle) {
+      this.railSeen = null;
+      return null;
+    }
+    const mood = near.some((m) => m.s.rail!.mood === 'hunting') ? 'hunting' : near.some((m) => m.s.rail!.mood !== 'asleep') ? 'awake' : 'asleep';
+    if (!this.railSeen || this.railSeen.mood !== mood) this.railSeen = { mood, at: t + (mood === 'asleep' ? 0 : this.who.stopReact + Math.max(0, gauss(this.r, this.who.thumb))) };
+    if (t < this.railSeen.at) return null;
+    const lights = (eng.cast?.lures ?? []).filter((l) => near.some((m) => m.def.fears?.includes(l.fear)));
+    if (mood === 'hunting') {
+      if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return {};
+      const by = (a: LurePost, b: LurePost) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x);
+      const go = lights.filter((l) => (l.x - p.x) * fdir > 0).sort(by)[0] ?? [...lights].sort(by)[0];
+      // (a ground cover nearer than that lantern (a moss curtain, a fern: stillness.ts Cover, on his ground): into it, thumb off, and
+      //  hidden there until the head has gone (the lead's ruling, 12-09 5:52 PM: "In the moss! Hold still!"); still and covered, it loses
+      //  him (hunted.test.ts b))
+      const covers = ((this.e as unknown as { proto?: { bushes?: Array<{ x: number; w: number; y: number; hanging?: boolean; secret?: boolean }> } }).proto?.bushes ?? [])
+        .filter((c) => !c.secret && !c.hanging && Math.abs(c.y - p.y) < 14);
+      const mid = (c: { x: number; w: number }) => c.x + c.w / 2;
+      // (only one he reaches without passing under the head: on his side of it, away from it (the way on when it is over him), or the
+      //  one he is in)
+      const hx = near.find((m) => m.s.rail!.mood === 'hunting')!.s.x;
+      const away: -1 | 1 = Math.abs(p.x - hx) < 30 ? fdir : p.x > hx ? 1 : -1;
+      const cover = covers.filter((c) => Math.abs(mid(c) - p.x) <= c.w / 2 || (mid(c) - p.x) * away > 0)
+        .sort((a, b) => Math.abs(mid(a) - p.x) - Math.abs(mid(b) - p.x))[0];
+      if (cover && (!go || Math.abs(mid(cover) - p.x) < Math.abs(go.x - p.x))) {
+        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return {};
+        this.steady = true;
+        return mid(cover) > p.x ? { right: true } : { left: true };
+      }
+      if (!go) return null;
+      // (a run for the light is one steady hold: none of his walk's own pauses, rhythm)
+      this.steady = true;
+      return go.x > p.x ? { right: true } : { left: true };
+    }
+    // (a pebble thrown past it: while it goes to the sound, away from him and not too near, he goes on)
+    if (this.pebble?.phase === 'thrown') {
+      const m = near.find((q) => q.s === this.pebble!.head);
+      if (!m || t - this.pebble.t > 8 || m.s.rail!.mood === 'asleep' && t - this.pebble.t > 1) this.pebble = null;
+      else if ((m.s.x - p.x) * fdir > RAIL_PEBBLE_GAP) return null;
+      else return {};
+    }
+    if (mood === 'awake') return {};
+    const pb = this.pebblePlan(near, fdir);
+    if (pb) return pb;
+    const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - 40 && p.x < l.x1 : p.x <= l.x1 + 40 && p.x > l.x0));
+    if (!on) return null;
+    // (the creep: a press only while he is near standing, so his speed stays under the leaves' creep speed; each press a tap, kept as it
+    //  is (tapped: no late lift-off running taps together), and none of his walk's pauses)
+    this.steady = true;
+    this.figTap = true;
+    return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (fdir > 0 ? { right: true } : { left: true }) : {};
+  }
+
+  /**
+   * THE PEBBLE (the lead's ruling 12-09, ENG-35Z): a roof-rail head ASLEEP over the way on (ahead, within RAIL_PEBBLE_AHEAD px) and a
+   * pebble at rest within his reach behind it (a pile's, direct/lay.ts Beat.pebbles; the puzzle kit's item): he fetches it (a punch beside
+   * it), carries it on (creeping on leaves) to RAIL_THROW px short of the head, outside its light, and throws it forward, past the head;
+   * then he goes when it moves to the sound (railPlan). Any stage by its data.
+   */
+  private pebblePlan(near: Array<{ s: PredatorState }>, fdir: -1 | 1): Pad | null {
+    const kit = (this.e as unknown as { kit: { holding: boolean; rooms: Array<{ items: Array<{ variant: string; mode: string; x: number; y: number }> }> } | null }).kit;
+    const p = this.sim.p, t = this.t;
+    if (!kit || !p.grounded) return null;
+    const head = near.filter((m) => m.s.rail!.mood === 'asleep' && (m.s.x - p.x) * fdir > 0 && (m.s.x - p.x) * fdir <= RAIL_PEBBLE_AHEAD)
+      .sort((a, b) => Math.abs(a.s.x - p.x) - Math.abs(b.s.x - p.x))[0];
+    if (!head) {
+      if (this.pebble?.phase !== 'carry') this.pebble = null;
+      return null;
+    }
+    const tap = (d: number): Pad => {
+      this.steady = true;
+      this.figTap = true;
+      return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (d > 0 ? { right: true } : { left: true }) : {};
+    };
+    if (kit.holding) {
+      this.pebble = { phase: 'carry', t, head: head.s };
+      const short = (head.s.x - p.x) * fdir - RAIL_THROW;
+      if (short > 12) return tap(fdir);
+      if (Math.abs(p.vx) > 20 || (p.facing >= 0 ? 1 : -1) !== fdir) return fdir > 0 && p.facing < 0 ? { right: true } : fdir < 0 && p.facing > 0 ? { left: true } : {};
+      this.pebble = { phase: 'thrown', t, head: head.s };
+      this.pebbleAt = t;
+      return { kick: fdir };
+    }
+    if (t - this.pebbleAt < RAIL_PEBBLE_AGAIN) return null;
+    const it = kit.rooms.flatMap((r) => r.items).filter((q) => q.variant === 'pebble' && q.mode === 'rest' && Math.abs(q.y - p.y) < 24 &&
+      Math.abs(q.x - p.x) <= RAIL_PEBBLE_FETCH && (head.s.x - q.x) * fdir > RAIL_THROW).sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0];
+    if (!it) return null;
+    this.pebble = { phase: 'fetch', t, head: head.s };
+    const d = it.x - p.x;
+    // (beside it, facing it: a punch picks it up)
+    if (Math.abs(d) > 30) return tap(Math.sign(d));
+    const toward: -1 | 1 = d >= 0 ? 1 : -1;
+    if (Math.abs(p.vx) > 20) return {};
+    if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
+    this.steady = true;
+    return { punch: true };
+  }
+
   private freezePlan(): Pad | null {
     const c = this.e.cast as { members: Array<{ def: PredatorDef; s: { phase: string; x: number; y: number; leaving?: boolean } }> } | null;
     if (!c || this.who.noFreeze || !this.learned.has('freeze')) {
@@ -6024,7 +6212,12 @@ export class FirstTimerRun {
     // (WAIT-FOR-THE-RISE: a pad down, or still shivering, is no pad to hop for)
     if (next.pad && PAD_SKILL.waitRise) {
       const s = shows(next);
-      if (!s.solid || s.tell > 0) ready = false;
+      // (BAR_SKILL.inStep, ENG-34A: on a pad that keeps the stage bar (Pad.bar, a lit cap) in step with the next, its shiver is his own
+      //  pad's: waiting it out waited his own pad under, barBots kid Normal seed 8 on the lit caps. Bar pads only: a breathing row is
+      //  turned to meet him just risen (breathAim.ts) and its wait is tuned to that; on 2-2 the same read cost the child (padRide.test's
+      //  waitRise plant, seed 1: as many lives with the skill as without))
+      const inStep = BAR_SKILL.inStep && !!here.pad?.bar && !!next.pad.bar && here.pad.clock === next.pad.clock && (here.pad.shift ?? 0) === (next.pad.shift ?? 0);
+      if (!s.solid || (s.tell > 0 && !inStep)) ready = false;
     }
     // (CROSS-ON-THE-BREATH: from a floor that stays, the run of beat pads to the next floor that stays, and the breath left to cross it)
     // (read at the rise; once he has seen it ready he is going, through his reaction: padSeen)
@@ -6471,6 +6664,74 @@ export class FirstTimerRun {
     return false;
   }
 
+  /** KEEP THE BEAT (HUM_SKILL): he hangs still on a rope until his moment to set off for the next hum thread ahead, then creeps on; at a
+   *  hum climb he walks to its foot and stands still until its beat (true: the skill has his thumb this frame) */
+  humWaiting = false;
+  /** set off on this rope at this game time, and not stopped since (null: not set off) */
+  private humGo: { rope: number; at: number } | null = null;
+  /** frames he has been stopped since he set off */
+  private humStill = 0;
+  private humHold(): Pad | null {
+    const p = this.sim.p;
+    const e = this.e as unknown as { ropes: Rope[]; ropeId: number; gameTime: number; pieceHost: { bar: import('../../src/game/phrase.ts').StageBar | null }; pieces?: Array<{ kind: string }> };
+    const bar = e.pieceHost?.bar;
+    const rope = p.hanging && bar ? e.ropes.find((q) => q.id === e.ropeId) : undefined;
+    const tp = bar ? (e.pieces?.find((q) => q.kind === 'thread') as import('../../src/game/pieces/threadPiece.ts').ThreadPiece | undefined) : undefined;
+    // (the moment to play beat `b` of the bar arriving `lead` s after he sets off: the first from now, any bar, a moment up to half a step
+    //  gone being now, so a bar a whole number of steps long is never skipped; true: wait for it)
+    const wait = (b: number, lead: number): boolean => {
+      const at = (((b % bar!.beats) + bar!.beats) % bar!.beats) * bar!.beat, t = e.gameTime;
+      const due = Math.ceil((t + lead - HUM_SKILL.rush - DT / 2 - at) / bar!.bar - 1e-9) * bar!.bar + at;
+      return due - lead + HUM_SKILL.rush - t > DT / 2 + 1e-9;
+    };
+    if (tp && bar && p.grounded && !p.climbing && !this.jump && !this.pending) {
+      // (near the foot of a hum climb of a phrase: he walks into his grab's reach, then takes it on its beat)
+      for (const r of tp.runs) {
+        const h = r.hum, v = r.vine;
+        if (!h || !h.armed || !r.th.climb || !r.th.note?.phrase || h.beats[0] === undefined || !v || v.off) continue;
+        if (!(Math.abs(p.x - v.x) < HUM_CLIMB_NEAR && v.topY <= p.y - 60 && v.bottomY >= p.y - 12)) continue;
+        if (Math.abs(p.x - v.x) >= climbReach(v, false) - 8) return v.x > p.x ? { right: true } : { left: true };
+        // (on its beat he takes it: up, the grab itself, not left to the way's steering, which may walk him past its foot first)
+        return wait(h.beats[0], 0) ? {} : { up: true };
+      }
+    }
+    if (!rope || !tp || !bar) {
+      this.humGo = null;
+      return null;
+    }
+    // (the next thread of a phrase ahead on his creep, on this rope, low enough to meet him and not yet played this pass)
+    const dir = this.way || 1, reach = p.y - HUM.tall;
+    let next: (typeof tp.runs)[number] | undefined, d = Infinity;
+    for (const r of tp.runs) {
+      const h = r.hum, th = r.th;
+      if (!h || !h.armed || !th.note?.phrase || h.beats[0] === undefined || th.x < rope.x0 || th.x > rope.x1) continue;
+      if (!(th.top - threadHang(th) <= p.y && th.bottom >= reach - HUM.under)) continue;
+      const dx = (th.x - p.x) * dir;
+      if (dx > 0 && dx < d) {
+        d = dx;
+        next = r;
+      }
+    }
+    if (!next) {
+      this.humGo = null;
+      return null;
+    }
+    const t = e.gameTime;
+    if (this.humGo?.rope === rope.id) {
+      // set off: creep on, unless he has stopped since (his thumb slipped for more than a moment): then he times the next thread again
+      this.humStill = Math.abs(this.moveX) < 0.5 && t - this.humGo.at > 3 * DT ? this.humStill + 1 : 0;
+      if (this.humStill < 3) return null;
+      this.humGo = null;
+    }
+    // his moment: the first time from now that brings his middle to its line on its beat of the bar (any bar: the judge is bar-relative)
+    if (!wait(next.hum!.beats[0]!, d / ropeSpeed(rope))) {
+      this.humGo = { rope: rope.id, at: t };
+      this.humStill = 0;
+      return null;
+    }
+    return {};
+  }
+
   /** WAIT BEHIND THE FUSE (THREAD_SKILL): he stands at a dark thread's foot, the climb up from his feet, while its lit fuse runs to it */
   fuseWaiting = false;
   private fuseHold(): boolean {
@@ -6485,6 +6746,60 @@ export class FirstTimerRun {
       if (Math.abs(v.x - p.x) <= 60 && v.topY <= p.y - 60 && v.bottomY >= p.y - 12) return true;
     }
     return false;
+  }
+
+  /**
+   * BAR_SKILL.dripWait (ENG-34A): on the ground, the nearest drip ahead (a pod down no vine: podfall.ts) that his run on would meet as it
+   * falls. He reads its creak as anyone reads a tell, on the stage's beat (the pod's clock: beatAt, as the engine reads it): his run is
+   * flown frame by frame (groundStep, the engine's own ground tick; from a stand his thumb's lag first, hopAim), and the span he is in
+   * its column (POD.body either side of it, a margin more) is held against each fall's span (its letting go to its burst, a margin either
+   * side). If they meet, he stands: once he is within the distance he needs to stop (frontStandPx, his late lift-off included), so he
+   * stops short of the column and never in it. Standing, he goes as soon as the run he would make now meets no fall: the one that was
+   * coming has fallen. Inside the column already with a fall to come: on, out of it, his steer held (`steady`: no pause of his own
+   * there; the child's pause stood him under one as it fell, ENG-34A barBots child Easy seed 4). Past it: no wait.
+   */
+  private dripWait(dir: -1 | 1): Pad | null {
+    if (!BAR_SKILL.dripWait) return null;
+    const p = this.sim.p;
+    if (!p.grounded || this.jump || this.pending || p.climbing || p.isVineSwinging) return null;
+    const st = this.sim.stage;
+    const pods = (st.pods ?? []).filter((q) => q.vine === undefined && Math.abs(q.land - p.y) <= 8);
+    if (!pods.length) return null;
+    const zone = POD.body + DRIP_WAIT.margin;
+    if (pods.some((q) => Math.abs(q.x - p.x) <= zone)) {
+      this.steady = true;
+      return dir > 0 ? { right: true } : { left: true };
+    }
+    let pod: (typeof pods)[number] | undefined;
+    for (const q of pods) {
+      const d = dir * (q.x - p.x);
+      if (d <= zone || d > DRIP_WAIT.look) continue;
+      if (!pod || d < dir * (pod.x - p.x)) pod = q;
+    }
+    if (!pod) return null;
+    const def = (st.clocks ?? []).find((c) => c.id === pod!.clock);
+    if (!def) return null;
+    const b = beatOf(def, this.who.setting === 'easy');
+    const now = (this.e as unknown as { gameTime: number }).gameTime;
+    const r = beatAt(b, now, pod.shift ?? 0);
+    const fallT = fallSeconds(pod);
+    const first = r.phase === 'on' ? now - r.into : now + r.toOn;
+    const falls = [0, 1, 2].map((k) => first + k * b.period).map((s0) => [s0 - DRIP_WAIT.early, s0 + fallT + DRIP_WAIT.late] as const);
+    // (his run from here, flown: from a stand his thumb's lag before it moves him)
+    const run = { x: p.x, y: p.y, vx: p.vx, vy: 0 };
+    let f = 0, enter = NaN, leave = NaN;
+    if (Math.abs(p.vx) < 30) for (let i = Math.round(hopAim(this.who.thumb[0]).off / DT); i > 0; i--) { groundStep(run, DT, 0); f++; }
+    for (; f < 240 && Number.isNaN(leave); f++) {
+      groundStep(run, DT, dir);
+      const d = dir * (pod.x - run.x);
+      if (Number.isNaN(enter) && d < zone) enter = now + (f + 1) * DT;
+      if (d < -zone) leave = now + (f + 1) * DT;
+    }
+    if (Number.isNaN(enter)) return null;
+    if (Number.isNaN(leave)) leave = now + f * DT;
+    if (!falls.some(([a, z]) => enter < z && leave > a)) return null;
+    // (it would meet a fall: he stands, once the column's edge is within his stop)
+    return dir * (pod.x - p.x) - zone <= frontStandPx(this.who) + DRIP_WAIT.stop ? {} : null;
   }
 
   /** the climbing vine within 60 px across that leads up from his feet (its foot at or under them, its top a hop over them), nearest first */
@@ -6616,6 +6931,9 @@ export class FirstTimerRun {
   private pad(): Pad {
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return {};
+    const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
+    this.humWaiting = !!hum;
+    if (hum) return hum;
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
@@ -7362,6 +7680,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     progress: +run.prog.share.toFixed(3),
     goal: run.goalNow(),
     holdOn: hold,
+    ...(run.catches ? { catches: run.catches } : {}),
     opening: harms.filter((h) => h.t < 5),
     harms,
     perMin: { hits: +(harms.filter((h) => h.kind === 'hit').length / mins).toFixed(2), lives: +(harms.filter((h) => h.kind === 'life').length / mins).toFixed(2) },

@@ -1,0 +1,57 @@
+1-1 easy default upright: after the 3rd put-back her card reads: "Dot+1Jump, then flick up again in the air!Tap here when you've read it. I'll wait!" (the rung's line "Jump, then flick up again in the air!", on the card 0 ms after the respawn wait, 0 taps)
+  still a: card reads "Dot+1Jump, then flick up again in the air!Tap here when you've read it. I'll wait!"
+  still b: card reads "Dot+1Jump, then flick up again in the air!Tap here when you've read it. I'll wait!"
+1-1 easy default upright: put-backs 4; piece gap from 26; lives/x now 9:6038
+  SAID (2):
+         1 Flick up again in the air to jump twice
+      13.7 Jump, then flick up again in the air!
+  STORY CARDS (0): none
+  CARDS (7):
+       3.7 "DotFlick up again midair to jump twice."
+       4.9 "Dot+1Flick up again midair to jump twice."
+      13.8 "DotJump, then flick up again in the air!Tap here when you've read it. I'll wait!"
+      14.4 "Dot+1Jump, then flick up again in the air!Tap here when you've read it. I'll wait!"
+      22.8 (none)
+      23.8 "DotFlick up and forward to jump."
+      37.3 (none)
+1-1 easy quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-1 easy quiet upright: put-backs 4; piece gap from 26; lives/x now 9:6038
+  SAID (3):
+       1.1 Flick up again in the air to jump twice
+      13.5 Jump, then flick up again in the air!
+      67.3 Jump, then flick up again in the air!
+  STORY CARDS (0): none
+  CARDS (0):
+1-1 normal default upright: after the 3rd put-back her card reads: "Dot+1Run first, then flick up and forward!Tap here when you've read it. I'll wait!" (the rung's line "Run first, then flick up and forward!", on the card 0 ms after the respawn wait, 0 taps)
+  still a: card reads "Dot+1Run first, then flick up and forward!Tap here when you've read it. I'll wait!"
+  still b: card reads "Dot+1Run first, then flick up and forward!Tap here when you've read it. I'll wait!"
+1-1 normal default upright: put-backs 4; piece gap from 8; lives/x now 9:2099
+  SAID (3):
+       0.9 Touch anywhere and slide to run. You do not have to touch Pokey. Put your thumb down anywhere on the
+       1.3 Slide up and across to jump. Keep running and slide your thumb up and forward in one quick move.
+      13.2 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (8):
+       3.8 "DotSlide your thumb to run. Keep it down."
+       4.4 "Dot+2Slide your thumb to run. Keep it down."
+      13.3 "DotRun first, then flick up and forward!Tap here when you've read it. I'll wait!"
+      13.8 "Dot+2Run first, then flick up and forward!Tap here when you've read it. I'll wait!"
+      14.6 "Dot+1Run first, then flick up and forward!Tap here when you've read it. I'll wait!"
+      22.2 (none)
+      37.4 "DotFlick up and forward to jump."
+        51 (none)
+1-1 normal quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-1 normal quiet upright: put-backs 4; piece gap from 8; lives/x now 9:2099
+  SAID (4):
+       4.5 Touch anywhere and slide to run. You do not have to touch Pokey. Put your thumb down anywhere on the
+       4.9 Slide up and across to jump. Keep running and slide your thumb up and forward in one quick move.
+      16.9 Run first, then flick up and forward!
+        69 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (0):
+EXIT 0
+EXIT 0

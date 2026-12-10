@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import { DOUBLE_RISE, reachGlide, reachJump, setTimedSwing, swingClockAt, TIMED } from './physics.ts';
 import { buildProtoStage, HAND_STAGES, PIT_CLIMB, PIT_ESCAPE } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
+import { DIRECT_LEVELS, directStage } from './direct/registry.ts';
+import { generateStage, type GeneratedStage } from './stageGenerator.ts';
 import { levelConfig } from './realPlay.ts';
 import { validateStage } from './levelCheck.ts';
 import { PAST_SHRINE, SHRINE_STOP } from './rules.ts';
@@ -146,13 +148,23 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies 
   sim.stand(exitX - 400, floor.y);
   for (let f = 0; f < 120; f++) sim.frame({ right: true });
   assert.ok(sim.p.x <= exitX + SHRINE_STOP + 0.5, `${sim.p.x}`);
-  // and every hand-built stage that is not a climb, every roll
-  for (const [id, plan] of [...Object.entries(HAND_STAGES), ...Object.entries(W2_STAGES)]) {
-    for (const s of SEEDS) {
-      const st = id.startsWith('2-') ? buildW2Stage(levelConfig(id), s, plan as never) : buildProtoStage(levelConfig(id), s, plan as never);
+  // and every hand-built stage that is not a climb, every roll: each one BUILT AS THE GAME BUILDS IT (REL-0109). A direct level
+  // (direct/registry.ts) is its own file, asked first by generateStage, so its stage is read on both settings and every layout it has,
+  // never the old proto plan HAND_STAGES still names for its id (the game no longer builds that one)
+  const builds = (id: string, plan: string): Array<[string, GeneratedStage]> => {
+    const level = DIRECT_LEVELS[id];
+    if (!level) return SEEDS.map((s) => [`seed ${s}`, id.startsWith('2-') ? buildW2Stage(levelConfig(id), s, plan as never) : buildProtoStage(levelConfig(id), s, plan as never)]);
+    return (['normal', 'easy'] as const).flatMap((setting) => level.layouts.map((_, i): [string, GeneratedStage] => [`${setting} layout ${i + 1}`,
+      i === 0 ? generateStage(levelConfig(id), setting) : directStage(levelConfig(id), setting, { [id]: { ...level, layouts: [level.layouts[i]] } })!]));
+  };
+  const directSeen = new Set<string>();
+  for (const [id, plan] of [...Object.entries(HAND_STAGES), ...Object.entries(W2_STAGES), ...Object.keys(DIRECT_LEVELS).map((d) => [d, d])]) {
+    if (DIRECT_LEVELS[id] && directSeen.has(id)) continue;
+    if (DIRECT_LEVELS[id]) directSeen.add(id);
+    for (const [s, st] of builds(id, plan)) {
       if (st.config.objectiveType === 'ascent' || !(st.exitTotemX > 0)) continue;
       const past = st.collectibles.filter((c) => c.type !== 'exit_totem' && c.x > st.exitTotemX + PAST_SHRINE);
-      assert.equal(past.length, 0, `${id} seed ${s}: ${past.map((c) => `${c.type} at ${Math.round(c.x)}`).join(', ')} past the shrine at ${Math.round(st.exitTotemX)}`);
+      assert.equal(past.length, 0, `${id} ${s}: ${past.map((c) => `${c.type} at ${Math.round(c.x)}`).join(', ')} past the shrine at ${Math.round(st.exitTotemX)}`);
     }
   }
   // the level check says so when one is

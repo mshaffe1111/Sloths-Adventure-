@@ -1,0 +1,39 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { RealPlay, DT, withFixtureConfig } from '/home/user/Sloths-Adventure-/src/game/realPlay.ts';
+import { InputEngine } from '/home/user/Sloths-Adventure-/src/game/inputEngine.ts';
+import { setDifficulty } from '/home/user/Sloths-Adventure-/src/game/difficulty.ts';
+import { DIRECT_LEVELS } from '/home/user/Sloths-Adventure-/src/game/direct/registry.ts';
+import { HUM_FIXTURE_ID, humToyLayout, humToyWater, threadFixtureLevel } from '/home/user/Sloths-Adventure-/src/game/threadFixtureStage.ts';
+DIRECT_LEVELS[HUM_FIXTURE_ID] = { id: HUM_FIXTURE_ID, layouts: [{ normal: humToyLayout('normal'), easy: humToyLayout('easy') }] };
+withFixtureConfig(threadFixtureLevel(HUM_FIXTURE_ID), () => {
+for (const s of ['normal', 'easy'] as const) {
+  setDifficulty(s);
+  const end = humToyWater(s)[0];
+  const fly = (p1: number | null, d2: number | null) => {
+    const sim = new RealPlay(HUM_FIXTURE_ID, 1);
+    sim.stand(end - 300, 770);
+    const inp = new InputEngine(); inp.source = 'pad'; sim.e.input = inp; inp.clearAll(); inp.triggerTouchMove('right');
+    let lastG = -1, gone = false, hold = NaN;
+    for (let f = 0; f < 220; f++) {
+      if (p1 !== null && f === p1) inp.triggerTouchUp(0, 220);
+      if (p1 !== null && d2 !== null && f === p1 + d2) inp.triggerTouchUp(0, 220);
+      sim.p.invincibleTimer = 1e9; sim.e.update(DT);
+      if (!gone && sim.p.grounded) lastG = f;
+      if (!sim.p.grounded && sim.p.x > end) gone = true;
+      if (sim.p.hanging) { hold = sim.p.x - end; break; }
+      if (gone && sim.p.x < end - 100) break;
+    }
+    return { lastG, hold };
+  };
+  const g = fly(null, null).lastG;
+  let best = { v: -Infinity, k: 0, d: 0 as number | null };
+  const single: string[] = [];
+  for (let k = 0; k <= 8; k++) {
+    for (const d of [null, ...Array.from({ length: 70 }, (_, i) => i + 1)]) {
+      const h = fly(g + k, d).hold;
+      if (!Number.isNaN(h) && h > best.v) best = { v: h, k, d };
+    }
+  }
+  console.log(s, 'floor end', end, 'most', best.v.toFixed(1), 'first press', best.k, 'second after', best.d);
+}
+});

@@ -1,0 +1,80 @@
+PLANT (11:28 PM ET): engine.ts startHum back to the merged line 'onHum(st, (e) => m.hear(e, this.gameTime))' (no routing); the committed humJoin.test.ts
+TAP version 13
+# NO HUM 3-93 normal: threads 0 (with a note 0), tempo true; ring calls 0, hear 0, replayed 0, tally none
+# NO HUM 3-96 normal: threads 7 (with a note 0), tempo false; ring calls 0, hear 0, replayed 0, tally none
+# NO HUM 3-93 easy: threads 0 (with a note 0), tempo true; ring calls 0, hear 0, replayed 0, tally none
+# NO HUM 3-96 easy: threads 7 (with a note 0), tempo false; ring calls 0, hear 0, replayed 0, tally none
+# Subtest: THE JOIN, the toy played to the door by the bots, both settings, clean and soft: the replay's ring calls are his judged notes, in order, same marks, at the replay's times; hear never gets one; the band's layers stand still; the tally counts each note once
+not ok 1 - THE JOIN, the toy played to the door by the bots, both settings, clean and soft: the replay's ring calls are his judged notes, in order, same marks, at the replay's times; hear never gets one; the band's layers stand still; the tally counts each note once
+  ---
+  duration_ms: 149.132894
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:158:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ADULT normal: hear was handed a replayed note
+    
+    10 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 10
+  operator: 'strictEqual'
+  stack: |-
+    throughReplay (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:118:10)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:167:23)
+    spy (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:77:12)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:164:11)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:120:16)
+    withToy (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:40:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:159:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+  ...
+# Subtest: a BAR-LATE set-off (he catches the root a moment after a ONE and creeps at once: the phrase's ONE is the next bar): the creep is judged true, the replay rings its six notes and the tally counts them, each once; the climb never played counts in its total, never as true; to the door at once (the creep's layer may still be due) or after a bar
+not ok 2 - a BAR-LATE set-off (he catches the root a moment after a ONE and creeps at once: the phrase's ONE is the next bar): the creep is judged true, the replay rings its six notes and the tally counts them, each once; the climb never played counts in its total, never as true; to the door at once (the creep's layer may still be due) or after a bar
+  ---
+  duration_ms: 23.589797
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:182:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    bar-late normal, the door 2.0 s after the creep: hear was handed a replayed note
+    
+    6 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 6
+  operator: 'strictEqual'
+  stack: |-
+    throughReplay (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:118:10)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:215:19)
+    spy (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:77:12)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:185:7)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:120:16)
+    withToy (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:40:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/humJoin.test.ts:183:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+  ...
+# Subtest: a stage with NO hum thread: no hum music, no ring call, no replay, no tally (the bar toy: a tempo and no thread; the thread toy: threads, none with a note), the bots to the door
+ok 3 - a stage with NO hum thread: no hum music, no ring call, no replay, no tally (the bar toy: a tempo and no thread; the thread toy: threads, none with a note), the bots to the door
+  ---
+  duration_ms: 260.93985
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1061.93034
+EXIT 1

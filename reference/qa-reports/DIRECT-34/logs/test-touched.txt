@@ -1,0 +1,1877 @@
+TAP version 13
+# Subtest: the registry: 3-2 is its hand-made file on both settings, the same stage on every build
+ok 1 - the registry: 3-2 is its hand-made file on both settings, the same stage on every build
+  ---
+  duration_ms: 7.725775
+  type: 'test'
+  ...
+# Subtest: a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)
+ok 2 - a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)
+  ---
+  duration_ms: 3462.825306
+  type: 'test'
+  ...
+# Subtest: the words are the story keeper's, verbatim (the same lines World 3's kit holds), and each is said once
+ok 3 - the words are the story keeper's, verbatim (the same lines World 3's kit holds), and each is said once
+  ---
+  duration_ms: 0.218736
+  type: 'test'
+  ...
+# Subtest: the design's 12 beats, in order, end to end with no hole (both settings the same stretches)
+ok 4 - the design's 12 beats, in order, end to end with no hole (both settings the same stretches)
+  ---
+  duration_ms: 0.554541
+  type: 'test'
+  ...
+# Subtest: the design's flown numbers: roots 190 Normal / 170 Easy, patches r 90 / r 60, the prowlers as its table says
+ok 5 - the design's flown numbers: roots 190 Normal / 170 Easy, patches r 90 / r 60, the prowlers as its table says
+  ---
+  duration_ms: 0.343379
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number
+ok 6 - Easy is never harder in any number
+  ---
+  duration_ms: 0.393416
+  type: 'test'
+  ...
+# Subtest: each first thing is taught 800+ px before it, nothing new that hurts between; the first prowler walks AWAY
+ok 7 - each first thing is taught 800+ px before it, nothing new that hurts between; the first prowler walks AWAY
+  ---
+  duration_ms: 0.40088
+  type: 'test'
+  ...
+# Subtest: flags before beats 5 and 9, the heart after 9, flags under 2300 px apart from the start and the last under 2000 from the shrine (the hand-built rule, levels.test.ts), never on a floor a prowler watches; on Easy a heart by every flag
+ok 8 - flags before beats 5 and 9, the heart after 9, flags under 2300 px apart from the start and the last under 2000 from the shrine (the hand-built rule, levels.test.ts), never on a floor a prowler watches; on Easy a heart by every flag
+  ---
+  duration_ms: 0.448297
+  type: 'test'
+  ...
+# Subtest: no place he can be stranded: every rise is a plain jump or has a climb, every gap is soft water under a root he can reach from both banks
+ok 9 - no place he can be stranded: every rise is a plain jump or has a climb, every gap is soft water under a root he can reach from both banks
+  ---
+  duration_ms: 1.662418
+  type: 'test'
+  ...
+# Subtest: played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad's shortest tap catches it too
+ok 10 - played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad's shortest tap catches it too
+  ---
+  duration_ms: 43.585835
+  type: 'test'
+  ...
+# Subtest: played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out
+ok 11 - played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out
+  ---
+  duration_ms: 18.675692
+  type: 'test'
+  ...
+# Subtest: played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)
+ok 12 - played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)
+  ---
+  duration_ms: 58.559669
+  type: 'test'
+  ...
+# Subtest: played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)
+ok 13 - played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)
+  ---
+  duration_ms: 17.224599
+  type: 'test'
+  ...
+# Subtest: played: Dot says each of 3-2's four lines once, where the file put it, on both settings
+ok 14 - played: Dot says each of 3-2's four lines once, where the file put it, on both settings
+  ---
+  duration_ms: 30.37151
+  type: 'test'
+  ...
+# Subtest: each root is sized by its seconds at the engine's creep: the teach 7 s, the first prowler 16 s, none over 24 s; every root but the teach is the only way on
+ok 15 - each root is sized by its seconds at the engine's creep: the teach 7 s, the first prowler 16 s, none over 24 s; every root but the teach is the only way on
+  ---
+  duration_ms: 0.65314
+  type: 'test'
+  ...
+# Subtest: every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root's end, or where he is when it turns back
+ok 16 - every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root's end, or where he is when it turns back
+  ---
+  duration_ms: 0.302244
+  type: 'test'
+  ...
+# Subtest: no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump's reach
+ok 17 - no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump's reach
+  ---
+  duration_ms: 1.426859
+  type: 'test'
+  ...
+# Subtest: played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)
+ok 18 - played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)
+  ---
+  duration_ms: 174.723086
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault and reaches the shrine, and every petal keeps the petal rules (both settings)
+ok 19 - the game's own checks on the stage as built: the level check finds no fault and reaches the shrine, and every petal keeps the petal rules (both settings)
+  ---
+  duration_ms: 4.788227
+  type: 'test'
+  ...
+# Subtest: played: no jump crosses a channel: a double jump at a full run off every channel's near edge, the second press at every moment, ends in a splash and back (both settings)
+ok 20 - played: no jump crosses a channel: a double jump at a full run off every channel's near edge, the second press at every moment, ends in a splash and back (both settings)
+  ---
+  duration_ms: 141.957252
+  type: 'test'
+  ...
+# Subtest: played: beat 7's drop: where the first root ends he is in the dark, and letting go there with the prowler's back turned is never noticed, into the fern, on both settings
+ok 21 - played: beat 7's drop: where the first root ends he is in the dark, and letting go there with the prowler's back turned is never noticed, into the fern, on both settings
+  ---
+  duration_ms: 98.671874
+  type: 'test'
+  ...
+# Subtest: played: the level cannot be finished faster than 2 minutes without its idea: with the one optional root taken out, the quickest bots still take 120 s or more (both settings)
+ok 22 - played: the level cannot be finished faster than 2 minutes without its idea: with the one optional root taken out, the quickest bots still take 120 s or more (both settings)
+  ---
+  duration_ms: 918.037908
+  type: 'test'
+  ...
+# Subtest: the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 23 - the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 10.822648
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+ok 24 - Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+  ---
+  duration_ms: 2.250097
+  type: 'test'
+  ...
+# Subtest: played: each of 3-3's lines is said once, where the file put it, on both settings
+ok 25 - played: each of 3-3's lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 121.110182
+  type: 'test'
+  ...
+# Subtest: the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+ok 26 - the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+  ---
+  duration_ms: 0.499133
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+ok 27 - Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+  ---
+  duration_ms: 0.551296
+  type: 'test'
+  ...
+# Subtest: the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+ok 28 - the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+  ---
+  duration_ms: 0.347712
+  type: 'test'
+  ...
+# Subtest: one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+ok 29 - one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+  ---
+  duration_ms: 2.944816
+  type: 'test'
+  ...
+# Subtest: its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+ok 30 - its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+  ---
+  duration_ms: 1.168495
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+ok 31 - the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 21.719519
+  type: 'test'
+  ...
+# Subtest: played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+ok 32 - played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+  ---
+  duration_ms: 5586.367685
+  type: 'test'
+  ...
+# Subtest: played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+ok 33 - played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+  ---
+  duration_ms: 3275.802079
+  type: 'test'
+  ...
+# Subtest: can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+ok 34 - can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+  ---
+  duration_ms: 2449.138996
+  type: 'test'
+  ...
+# Subtest: without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+ok 35 - without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+  ---
+  duration_ms: 215.917797
+  type: 'test'
+  ...
+# Subtest: played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+ok 36 - played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+  ---
+  duration_ms: 373.684169
+  type: 'test'
+  ...
+# Subtest: flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+ok 37 - flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+  ---
+  duration_ms: 2157.687106
+  type: 'test'
+  ...
+# Subtest: flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+ok 38 - flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+  ---
+  duration_ms: 363.330016
+  type: 'test'
+  ...
+# phrase check normal: 19 notes on their beats from 6 ledges; latest slack -0.03 s
+# phrase check easy: 19 notes on their beats from 6 ledges; latest slack -0.03 s
+# bots to the shrine: 20/20; the quickest 142.9 s
+# KEEP THE BEAT and the drips: 80/80 runs reach the shrine with no drip landing on him
+# PLANT (drip read off): 6/20 runs found by a drip
+# Subtest: the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 39 - the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 19.130109
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+ok 40 - Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+  ---
+  duration_ms: 0.498953
+  type: 'test'
+  ...
+# Subtest: played: each of 3-4's lines is said once, where the file put it, on both settings
+ok 41 - played: each of 3-4's lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 116.582623
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches
+ok 42 - the ten beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.267628
+  type: 'test'
+  ...
+# Subtest: the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+ok 43 - the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+  ---
+  duration_ms: 4.268132
+  type: 'test'
+  ...
+# Subtest: one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+ok 44 - one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+  ---
+  duration_ms: 1.757019
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+ok 45 - Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+  ---
+  duration_ms: 0.270949
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+ok 46 - played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+  ---
+  duration_ms: 8200.797127
+  type: 'test'
+  ...
+# Subtest: the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+ok 47 - the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+  ---
+  duration_ms: 30406.180651
+  type: 'test'
+  ...
+# Subtest: Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+ok 48 - Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+  ---
+  duration_ms: 5.426046
+  type: 'test'
+  ...
+# Subtest: Matt's lines use touch words only: no keys, buttons or sides of the screen
+ok 49 - Matt's lines use touch words only: no keys, buttons or sides of the screen
+  ---
+  duration_ms: 0.654742
+  type: 'test'
+  ...
+# Subtest: every id is unique, and every gesture named is one the guide knows
+ok 50 - every id is unique, and every gesture named is one the guide knows
+  ---
+  duration_ms: 0.257256
+  type: 'test'
+  ...
+# Subtest: a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+ok 51 - a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+  ---
+  duration_ms: 0.411227
+  type: 'test'
+  ...
+# Subtest: the goal lines fill their holes: the verb, the count and the noun
+ok 52 - the goal lines fill their holes: the verb, the count and the noun
+  ---
+  duration_ms: 0.406232
+  type: 'test'
+  ...
+# Subtest: 4-9's goal says guards, as its counter does
+ok 53 - 4-9's goal says guards, as its counter does
+  ---
+  duration_ms: 0.209739
+  type: 'test'
+  ...
+# Subtest: every story aside the stages say has its approved line (or is cut on purpose)
+ok 54 - every story aside the stages say has its approved line (or is cut on purpose)
+  ---
+  duration_ms: 0.52322
+  type: 'test'
+  ...
+# Subtest: the move a tip waits for comes from its gesture and what it points at
+ok 55 - the move a tip waits for comes from its gesture and what it points at
+  ---
+  duration_ms: 4.786192
+  type: 'test'
+  ...
+# Subtest: Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+ok 56 - Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+  ---
+  duration_ms: 0.269973
+  type: 'test'
+  ...
+# Subtest: every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+ok 57 - every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+  ---
+  duration_ms: 0.49154
+  type: 'test'
+  ...
+# Subtest: 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+ok 58 - 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+  ---
+  duration_ms: 2.696812
+  type: 'test'
+  ...
+# Subtest: Dot's goal lines read right for every goal, every world and any count (2-3 said "Free 3 animals freed")
+ok 59 - Dot's goal lines read right for every goal, every world and any count (2-3 said "Free 3 animals freed")
+  ---
+  duration_ms: 3.41433
+  type: 'test'
+  ...
+# Subtest: every listed stage's late goal line is counted when read, whoever owns its words: its goal as the engine counts it and as its data names it, any count, Dot there or away (R-165.569)
+ok 60 - every listed stage's late goal line is counted when read, whoever owns its words: its goal as the engine counts it and as its data names it, any count, Dot there or away (R-165.569)
+  ---
+  duration_ms: 8.465761
+  type: 'test'
+  ...
+# Subtest: a late goal line whose words carry no {n} cannot be counted: it is refused by name, never laid (R-165.569)
+ok 61 - a late goal line whose words carry no {n} cannot be counted: it is refused by name, never laid (R-165.569)
+  ---
+  duration_ms: 0.653111
+  type: 'test'
+  ...
+# Subtest: nothing close, nothing to say
+ok 62 - nothing close, nothing to say
+  ---
+  duration_ms: 0.915144
+  type: 'test'
+  ...
+# Subtest: the first foe gets the fighting lesson, whatever it is
+ok 63 - the first foe gets the fighting lesson, whatever it is
+  ---
+  duration_ms: 0.187624
+  type: 'test'
+  ...
+# Subtest: a foe far off screen, behind a wall of distance, or already beaten is not "here"
+ok 64 - a foe far off screen, behind a wall of distance, or already beaten is not "here"
+  ---
+  duration_ms: 0.234456
+  type: 'test'
+  ...
+# Subtest: after the fighting lesson, each new kind of foe teaches its own thing once
+ok 65 - after the fighting lesson, each new kind of foe teaches its own thing once
+  ---
+  duration_ms: 0.263889
+  type: 'test'
+  ...
+# Subtest: a trunk to climb, a vine to swing on, and the special platforms each get their lesson
+ok 66 - a trunk to climb, a vine to swing on, and the special platforms each get their lesson
+  ---
+  duration_ms: 0.229677
+  type: 'test'
+  ...
+# Subtest: a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)
+ok 67 - a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)
+  ---
+  duration_ms: 0.826132
+  type: 'test'
+  ...
+# Subtest: at a way-down trunk's top the lesson is the climb DOWN, never the grab: its thing, a trunk to flick up into, is not there (R-165.664)
+ok 68 - at a way-down trunk's top the lesson is the climb DOWN, never the grab: its thing, a trunk to flick up into, is not there (R-165.664)
+  ---
+  duration_ms: 0.254655
+  type: 'test'
+  ...
+# Subtest: a gap in the ground ahead gets its lesson, but a step or a join does not
+ok 69 - a gap in the ground ahead gets its lesson, but a step or a join does not
+  ---
+  duration_ms: 0.195301
+  type: 'test'
+  ...
+# Subtest: pick-ups and the exit: one lesson each, the cage before the fruit beside it
+ok 70 - pick-ups and the exit: one lesson each, the cage before the fruit beside it
+  ---
+  duration_ms: 0.432964
+  type: 'test'
+  ...
+# Subtest: every lesson has words for all three kinds of controls, and what has been shown stays on the device
+ok 71 - every lesson has words for all three kinds of controls, and what has been shown stays on the device
+  ---
+  duration_ms: 0.672744
+  type: 'test'
+  ...
+# Subtest: a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling
+ok 72 - a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling
+  ---
+  duration_ms: 0.152492
+  type: 'test'
+  ...
+# Subtest: the heart card says what really happens: a heart is for when you are hurt
+ok 73 - the heart card says what really happens: a heart is for when you are hurt
+  ---
+  duration_ms: 0.113479
+  type: 'test'
+  ...
+# Subtest: the heart lesson only when he is hurt: at 5 of 5 hearts it waits for the next heart after a hit (QA 2026-10-29, 1-7 and 3-1)
+ok 74 - the heart lesson only when he is hurt: at 5 of 5 hearts it waits for the next heart after a hit (QA 2026-10-29, 1-7 and 3-1)
+  ---
+  duration_ms: 0.171099
+  type: 'test'
+  ...
+# Subtest: a lesson whose thing he has done already is not said: 5 flowers picked, no "Run through flowers" (QA 2026-10-29, 2-2)
+ok 75 - a lesson whose thing he has done already is not said: 5 flowers picked, no "Run through flowers" (QA 2026-10-29, 2-2)
+  ---
+  duration_ms: 0.295069
+  type: 'test'
+  ...
+# Subtest: a lesson is said by whoever is with Pokey: Dot, or his own thought while she is away (all of World 7)
+ok 76 - a lesson is said by whoever is with Pokey: Dot, or his own thought while she is away (all of World 7)
+  ---
+  duration_ms: 3.980268
+  type: 'test'
+  ...
+# Subtest: every shipped level passes the reachability validator
+ok 77 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 19410.243055
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 78 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.549701
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 79 - generation is deterministic
+  ---
+  duration_ms: 212.803711
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 80 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.564486
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 81 - ascent stages get taller by world
+  ---
+  duration_ms: 0.144879
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 82 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 10657.50829
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 83 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 14.86209
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 84 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 32.545153
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 85 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 224.64744
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 86 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 6.032333
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 87 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 36458.898008
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 88 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 61.071125
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 89 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 3374.811282
+  type: 'test'
+  ...
+# \# phrase check, the toys: hum normal: laid; bar normal: laid; bar pit normal: laid; hum easy: laid; bar easy: laid; bar pit easy: laid
+# \# plant, a note a beat too far (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 2221, beat 6 is reached 6.65 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 5.70 s: 0.95 s late, 81 px too far
+# \# plant, the count-in cut to a beat (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 1 is reached 3.68 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 0.95 s: 2.73 s late, 232 px too far; the listening ledge 'creep' (Normal): the note of the thread at x 2060, beat 2 is reached 4.63 s after the phrase's ONE at the earliest (set off on ONE, at f
+# \# plant, a note a beat too far (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2311, beat 6 is reached 7.70 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 6.60 s: 1.10 s late, 94 px too far
+# \# plant, the count-in cut to a beat (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 1 is reached 4.28 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 1.10 s: 3.18 s late, 271 px too far; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 2 is reached 5.38 s after the phrase's ONE at the earliest (set off on ONE, at full 
+# \# the toy (normal): the water 1700.0-2500.0, the last creep note at x 2382.8
+# \# the toy (easy): the water 1700.0-2529.0, the last creep note at x 2497.5
+# \# plant, the creep's tails low (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-1979) reaches it (a standing reach, 31.5 px; its tail at y 692): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1979 under its root flies 69 px before he holds (0 px to the note): end that floor 78.7 px short of it
+# \# plant, dea7feea9's floor end (normal): direct level 3-93: the listening ledge 'creep' (Normal): the note of the thread at x 1979, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1948 under its root flies 69 px before he holds (32 px to the note): end that floor 78.7 px short of it
+# \# plant, the creep's tails low (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; a standing body on the floor at y 770 (x 0-2030) reaches it (a standing reach, 31.5 px; its tail at y 712): end that floor short of it, or its tail over y 601; the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 2030 under its root flies 55 px before he holds (0 px to the note): end that floor 64.8 px short of it
+# \# plant, dea7feea9's floor end (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 4: a crept note is met only hanging: no standing body on a floor under the root, and no on-time running lip jump's flight from that floor before he holds, reaches it; an on-time running lip jump from the floor ending at x 1999 under its root flies 55 px before he holds (32 px to the note): end that floor 64.8 px short of it
+# \# flown carry (normal): the most 69.2 px past the floor's end before he holds; by phase (the most over presses -10f..0f): 0 px back 61.3, 1 px back 69.2, 2 px back 68.2, 3 px back 67.2, 4 px back 66.2, 5 px back 65.2, 6 px back 64.2, 7 px back 63.2, 8 px back 62.2, 9 px back 61.2
+# \# flown carry (easy): the most 55.3 px past the floor's end before he holds; by phase (the most over presses -10f..0f): 0 px back 51.8, 1 px back 50.8, 2 px back 49.8, 3 px back 48.8, 4 px back 47.8, 5 px back 46.8, 6 px back 55.3, 7 px back 54.3, 8 px back 53.3, 9 px back 52.3
+# \# the registry (3-2, 3-3, 3-4): no putBack
+# \# plant, a registered stage naming a putBack: direct level x-planted (layout 1, normal): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage; direct level x-planted (layout 1, easy): the listening ledge 'start' names a put-back stretch: putBack is for toys only, never a shipped stage
+# \# plant, a cap row in reach (normal): direct level 3-93: the listening ledge 'start' (Normal): a cap row at x 1300, 1500, 1700 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a cap gone dark under him puts him back on the ledge; move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a cap row in reach (easy): direct level 3-93: the listening ledge 'start' (Easy): a cap row at x 1300, 1500, 1700 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a cap gone dark under him puts him back on the ledge; move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (normal): direct level 3-93: the listening ledge 'start' (Normal): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (normal, pit): direct level 3-93: the listening ledge 'start' (Normal): a fall gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a fall puts him back on the ledge; move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a stale put-back name (normal): direct level 3-93: the listening ledge 'start' (Normal): its put-back stretch x 5000-5080 is not ahead of it inside its phrase's reach in time (x 620-2245): a stale name, refused; the listening ledge 'start' (Normal): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1625 px, to x 2245): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2245, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (easy): direct level 3-93: the listening ledge 'start' (Easy): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, no named put-back (easy, pit): direct level 3-93: the listening ledge 'start' (Easy): a fall gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a fall puts him back on the ledge; move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# plant, a stale put-back name (easy): direct level 3-93: the listening ledge 'start' (Easy): its put-back stretch x 5000-5080 is not ahead of it inside its phrase's reach in time (x 620-2501): a stale name, refused; the listening ledge 'start' (Easy): a soft-water gap at x 1000-1080 lies within its phrase's reach in time (2 bars at a full run: 1881 px, to x 2501): a splash puts him back on the ledge, not at its own spot (x 880); move it past x 2501, or name the put-back as the intent (the ledge's putBack)
+# \# flown stand (normal, run): his middle at most 14.73 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (normal, nudge): his middle at most 14.89 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (easy, run): his middle at most 14.73 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown stand (easy, nudge): his middle at most 14.89 px past the floor's end standing; half his body 22; STAND_SHORT 31.5
+# \# flown run (normal, 1 bar): 1564.8 px in 5.70 s from a stand; the check's reach 1624.5 px
+# \# flown run (normal, 4 bars): 3932.3 px in 14.25 s from a stand; the check's reach 4061.3 px
+# \# flown run (easy, 1 bar): 1813.8 px in 6.60 s from a stand; the check's reach 1881.0 px
+# \# flown run (easy, 4 bars): 4549.2 px in 16.50 s from a stand; the check's reach 4702.5 px
+# \# flown creep (normal, jump at x 1660): catch 0.267 s (credited 0.4); flown 3.063, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 3.682, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (normal, jump at x 1695): catch 0.267 s (credited 0.4); flown 2.763, 0.950, 0.950, 0.950, 0.950, 0.950 s; credited 3.682, 0.950, 0.950, 0.950, 0.950, 0.950 s
+# \# flown creep (easy, jump at x 1660): catch 0.200 s (credited 0.4); flown 3.813, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 4.282, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown creep (easy, jump at x 1695): catch 0.200 s (credited 0.4); flown 3.513, 1.100, 1.100, 1.100, 1.100, 1.100 s; credited 4.282, 1.100, 1.100, 1.100, 1.100, 1.100 s
+# \# flown climb (normal): grab, knot, knot, knot; flown 0.000, 0.950, 0.950, 0.950 s; credited 0.000, 0.950, 0.950, 0.950 s
+# \# flown climb (easy): grab, knot, knot, knot; flown 0.000, 1.100, 1.100, 1.100 s; credited 0.000, 1.100, 1.100, 1.100 s
+# Subtest: GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
+ok 90 - GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as the start ledge's put-back)
+  ---
+  duration_ms: 8.04536
+  type: 'test'
+  ...
+# Subtest: PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the creep's count-in cut from 4 beats to 1 (its first note late from the ledge): refused by name, each setting
+ok 91 - PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the creep's count-in cut from 4 beats to 1 (its first note late from the ledge): refused by name, each setting
+  ---
+  duration_ms: 10.275533
+  type: 'test'
+  ...
+# Subtest: NO RULE 0 (the lead, 10:27 PM 12-08): the toy's creep, caught by a jump off the ledge's lip over the water (as at fc3980127), lays on both settings; Easy's far bank starts a standing reach past its last creep note
+ok 92 - NO RULE 0 (the lead, 10:27 PM 12-08): the toy's creep, caught by a jump off the ledge's lip over the water (as at fc3980127), lays on both settings; Easy's far bank starts a standing reach past its last creep note
+  ---
+  duration_ms: 0.910294
+  type: 'test'
+  ...
+# Subtest: PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
+ok 93 - PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, refused by name (0b), each setting
+  ---
+  duration_ms: 1.86196
+  type: 'test'
+  ...
+# Subtest: FLOWN: REACH.carry is the flight's: from the hum toy's floor end (the lip) at a full run, a held press from 10 frames before his last grounded frame up to it (on time: the lead, 10:27 PM 12-08), over every phase of his last step against the lip, the furthest he gets past the end before he holds the root (69.2 px Normal, 55.3 Easy), each setting
+ok 94 - FLOWN: REACH.carry is the flight's: from the hum toy's floor end (the lip) at a full run, a held press from 10 frames before his last grounded frame up to it (on time: the lead, 10:27 PM 12-08), over every phase of his last step against the lip, the furthest he gets past the end before he holds the root (69.2 px Normal, 55.3 Easy), each setting
+  ---
+  duration_ms: 435.375527
+  type: 'test'
+  ...
+# Subtest: putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
+ok 95 - putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the bar toy under another id): refused by name
+  ---
+  duration_ms: 0.891679
+  type: 'test'
+  ...
+# Subtest: PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
+ok 96 - PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, each setting
+  ---
+  duration_ms: 1.615703
+  type: 'test'
+  ...
+# Subtest: PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
+ok 97 - PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap; and a STALE name (a stretch outside the reach) is refused; each setting
+  ---
+  duration_ms: 2.933211
+  type: 'test'
+  ...
+# Subtest: FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
+ok 98 - FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, running up to it or nudging, each setting (STAND_SHORT's ground)
+  ---
+  duration_ms: 539.371367
+  type: 'test'
+  ...
+# Subtest: FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
+ok 99 - FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check holds hazards in, each setting
+  ---
+  duration_ms: 284.504632
+  type: 'test'
+  ...
+# Subtest: FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
+ok 100 - FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than the check credits (the catch within REACH.catch; each note after the one before within its credited creep), each setting
+  ---
+  duration_ms: 28.160629
+  type: 'test'
+  ...
+# Subtest: FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
+ok 101 - FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one before, as credited, each setting
+  ---
+  duration_ms: 15.416778
+  type: 'test'
+  ...
+# Subtest: the first clear is kept as it happened; later runs only count
+ok 102 - the first clear is kept as it happened; later runs only count
+  ---
+  duration_ms: 0.768986
+  type: 'test'
+  ...
+# Subtest: a record survives a round trip, and junk reads as never played
+ok 103 - a record survives a round trip, and junk reads as never played
+  ---
+  duration_ms: 0.782021
+  type: 'test'
+  ...
+# Subtest: play records travel in save files, and a save without them still loads
+ok 104 - play records travel in save files, and a save without them still loads
+  ---
+  duration_ms: 1.539858
+  type: 'test'
+  ...
+# Subtest: a stage's entry is built from how it was played, and reads the same each time
+ok 105 - a stage's entry is built from how it was played, and reads the same each time
+  ---
+  duration_ms: 1.332361
+  type: 'test'
+  ...
+# Subtest: a stage cleared before the journal kept records gets a plain entry, and a guardian ends with the approved world line
+ok 106 - a stage cleared before the journal kept records gets a plain entry, and a guardian ends with the approved world line
+  ---
+  duration_ms: 0.560544
+  type: 'test'
+  ...
+# Subtest: a world's review sums the stages and finds the best moments
+ok 107 - a world's review sums the stages and finds the best moments
+  ---
+  duration_ms: 0.46586
+  type: 'test'
+  ...
+# Subtest: a world's totals are not shown when some cleared stages have no record (a save older than the records): audit C things-11
+ok 108 - a world's totals are not shown when some cleared stages have no record (a save older than the records): audit C things-11
+  ---
+  duration_ms: 0.257126
+  type: 'test'
+  ...
+# Subtest: the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+ok 109 - the dark zone's words: darkStill is the keeper's 3.dark.fallback word for word, and the retired zone and glow lines are gone
+  ---
+  duration_ms: 5.010908
+  type: 'test'
+  ...
+# Subtest: the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+ok 110 - the retired "listen" hints: the hand-built 3-2 says no "Stand still and listen" line, and keeps its other hints
+  ---
+  duration_ms: 769.158945
+  type: 'test'
+  ...
+# Subtest: player text: every known entry names a real check (a renamed list must not hide one)
+ok 111 - player text: every known entry names a real check (a renamed list must not hide one)
+  ---
+  duration_ms: 0.643227
+  type: 'test'
+  ...
+# Subtest: player text: every list has lines in it
+ok 112 - player text: every list has lines in it
+  ---
+  duration_ms: 0.139689
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): Dot lines: exact duplicates
+ok 113 - player text (known, to fix): Dot lines: exact duplicates
+  ---
+  duration_ms: 0.072164
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: differ only in a number or name
+ok 114 - player text: Dot lines: differ only in a number or name
+  ---
+  duration_ms: 0.054119
+  type: 'test'
+  ...
+# Subtest: player text: Dot lines: banned filler
+ok 115 - player text: Dot lines: banned filler
+  ---
+  duration_ms: 0.080278
+  type: 'test'
+  ...
+# Subtest: player text: find hints: exact duplicates
+ok 116 - player text: find hints: exact duplicates
+  ---
+  duration_ms: 0.038766
+  type: 'test'
+  ...
+# Subtest: player text: find hints: differ only in a number or name
+ok 117 - player text: find hints: differ only in a number or name
+  ---
+  duration_ms: 0.162023
+  type: 'test'
+  ...
+# Subtest: player text: find hints: banned filler
+ok 118 - player text: find hints: banned filler
+  ---
+  duration_ms: 0.236391
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): find titles: exact duplicates
+ok 119 - player text (known, to fix): find titles: exact duplicates
+  ---
+  duration_ms: 0.066916
+  type: 'test'
+  ...
+# Subtest: player text: find titles: differ only in a number or name
+ok 120 - player text: find titles: differ only in a number or name
+  ---
+  duration_ms: 0.029731
+  type: 'test'
+  ...
+# Subtest: player text: find titles: banned filler
+ok 121 - player text: find titles: banned filler
+  ---
+  duration_ms: 0.024471
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: exact duplicates
+ok 122 - player text: creature cards: exact duplicates
+  ---
+  duration_ms: 0.019171
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: differ only in a number or name
+ok 123 - player text: creature cards: differ only in a number or name
+  ---
+  duration_ms: 0.079591
+  type: 'test'
+  ...
+# Subtest: player text: creature cards: banned filler
+ok 124 - player text: creature cards: banned filler
+  ---
+  duration_ms: 0.02105
+  type: 'test'
+  ...
+# Subtest: player text: creature names: exact duplicates
+ok 125 - player text: creature names: exact duplicates
+  ---
+  duration_ms: 0.019723
+  type: 'test'
+  ...
+# Subtest: player text: creature names: differ only in a number or name
+ok 126 - player text: creature names: differ only in a number or name
+  ---
+  duration_ms: 0.016697
+  type: 'test'
+  ...
+# Subtest: player text: creature names: banned filler
+ok 127 - player text: creature names: banned filler
+  ---
+  duration_ms: 0.019313
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: exact duplicates
+ok 128 - player text: creature stories: exact duplicates
+  ---
+  duration_ms: 0.018355
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: differ only in a number or name
+ok 129 - player text: creature stories: differ only in a number or name
+  ---
+  duration_ms: 0.01855
+  type: 'test'
+  ...
+# Subtest: player text: creature stories: banned filler
+ok 130 - player text: creature stories: banned filler
+  ---
+  duration_ms: 0.017355
+  type: 'test'
+  ...
+# Subtest: player text: medal names: exact duplicates
+ok 131 - player text: medal names: exact duplicates
+  ---
+  duration_ms: 0.01828
+  type: 'test'
+  ...
+# Subtest: player text: medal names: differ only in a number or name
+ok 132 - player text: medal names: differ only in a number or name
+  ---
+  duration_ms: 1.345124
+  type: 'test'
+  ...
+# Subtest: player text: medal names: banned filler
+ok 133 - player text: medal names: banned filler
+  ---
+  duration_ms: 0.04456
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: exact duplicates
+ok 134 - player text: medal descriptions: exact duplicates
+  ---
+  duration_ms: 0.022984
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): medal descriptions: differ only in a number or name
+ok 135 - player text (known, to fix): medal descriptions: differ only in a number or name
+  ---
+  duration_ms: 0.021494
+  type: 'test'
+  ...
+# Subtest: player text: medal descriptions: banned filler
+ok 136 - player text: medal descriptions: banned filler
+  ---
+  duration_ms: 0.019713
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: exact duplicates
+ok 137 - player text: journal lines: exact duplicates
+  ---
+  duration_ms: 0.02044
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: differ only in a number or name
+ok 138 - player text: journal lines: differ only in a number or name
+  ---
+  duration_ms: 0.016493
+  type: 'test'
+  ...
+# Subtest: player text: journal lines: banned filler
+ok 139 - player text: journal lines: banned filler
+  ---
+  duration_ms: 0.020554
+  type: 'test'
+  ...
+# Subtest: player text (known, to fix): story beats: exact duplicates
+ok 140 - player text (known, to fix): story beats: exact duplicates
+  ---
+  duration_ms: 0.017646
+  type: 'test'
+  ...
+# Subtest: player text: story beats: differ only in a number or name
+ok 141 - player text: story beats: differ only in a number or name
+  ---
+  duration_ms: 0.018313
+  type: 'test'
+  ...
+# Subtest: player text: story beats: banned filler
+ok 142 - player text: story beats: banned filler
+  ---
+  duration_ms: 0.017994
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: exact duplicates
+ok 143 - player text: What's New items: exact duplicates
+  ---
+  duration_ms: 0.047725
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: differ only in a number or name
+ok 144 - player text: What's New items: differ only in a number or name
+  ---
+  duration_ms: 0.026224
+  type: 'test'
+  ...
+# Subtest: player text: What's New items: banned filler
+ok 145 - player text: What's New items: banned filler
+  ---
+  duration_ms: 0.017066
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): repeated lines
+ok 146 - player text: journal page World 1 (old save): repeated lines
+  ---
+  duration_ms: 0.016399
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (old save): banned filler
+ok 147 - player text: journal page World 1 (old save): banned filler
+  ---
+  duration_ms: 0.01489
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): repeated lines
+ok 148 - player text: journal page World 2 (old save): repeated lines
+  ---
+  duration_ms: 0.017074
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (old save): banned filler
+ok 149 - player text: journal page World 2 (old save): banned filler
+  ---
+  duration_ms: 0.016531
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): repeated lines
+ok 150 - player text: journal page World 3 (old save): repeated lines
+  ---
+  duration_ms: 0.019246
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (old save): banned filler
+ok 151 - player text: journal page World 3 (old save): banned filler
+  ---
+  duration_ms: 0.017703
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): repeated lines
+ok 152 - player text: journal page World 4 (old save): repeated lines
+  ---
+  duration_ms: 0.019145
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (old save): banned filler
+ok 153 - player text: journal page World 4 (old save): banned filler
+  ---
+  duration_ms: 0.017029
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): repeated lines
+ok 154 - player text: journal page World 5 (old save): repeated lines
+  ---
+  duration_ms: 0.015393
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (old save): banned filler
+ok 155 - player text: journal page World 5 (old save): banned filler
+  ---
+  duration_ms: 0.015933
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): repeated lines
+ok 156 - player text: journal page World 6 (old save): repeated lines
+  ---
+  duration_ms: 0.015174
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (old save): banned filler
+ok 157 - player text: journal page World 6 (old save): banned filler
+  ---
+  duration_ms: 0.053647
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): repeated lines
+ok 158 - player text: journal page World 7 (old save): repeated lines
+  ---
+  duration_ms: 0.019567
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (old save): banned filler
+ok 159 - player text: journal page World 7 (old save): banned filler
+  ---
+  duration_ms: 0.01705
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): repeated lines
+ok 160 - player text: journal page World 8 (old save): repeated lines
+  ---
+  duration_ms: 0.015029
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (old save): banned filler
+ok 161 - player text: journal page World 8 (old save): banned filler
+  ---
+  duration_ms: 0.015626
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): repeated lines
+ok 162 - player text: journal page World 9 (old save): repeated lines
+  ---
+  duration_ms: 0.013369
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (old save): banned filler
+ok 163 - player text: journal page World 9 (old save): banned filler
+  ---
+  duration_ms: 0.057773
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): repeated lines
+ok 164 - player text: journal page World 10 (old save): repeated lines
+  ---
+  duration_ms: 0.054962
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (old save): banned filler
+ok 165 - player text: journal page World 10 (old save): banned filler
+  ---
+  duration_ms: 0.023665
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): repeated lines
+ok 166 - player text: journal page World 1 (save with records): repeated lines
+  ---
+  duration_ms: 0.019703
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 1 (save with records): banned filler
+ok 167 - player text: journal page World 1 (save with records): banned filler
+  ---
+  duration_ms: 0.019339
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): repeated lines
+ok 168 - player text: journal page World 2 (save with records): repeated lines
+  ---
+  duration_ms: 0.018614
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 2 (save with records): banned filler
+ok 169 - player text: journal page World 2 (save with records): banned filler
+  ---
+  duration_ms: 0.017252
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): repeated lines
+ok 170 - player text: journal page World 3 (save with records): repeated lines
+  ---
+  duration_ms: 0.020246
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 3 (save with records): banned filler
+ok 171 - player text: journal page World 3 (save with records): banned filler
+  ---
+  duration_ms: 0.018333
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): repeated lines
+ok 172 - player text: journal page World 4 (save with records): repeated lines
+  ---
+  duration_ms: 0.018554
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 4 (save with records): banned filler
+ok 173 - player text: journal page World 4 (save with records): banned filler
+  ---
+  duration_ms: 0.017525
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): repeated lines
+ok 174 - player text: journal page World 5 (save with records): repeated lines
+  ---
+  duration_ms: 0.018859
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 5 (save with records): banned filler
+ok 175 - player text: journal page World 5 (save with records): banned filler
+  ---
+  duration_ms: 0.019035
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): repeated lines
+ok 176 - player text: journal page World 6 (save with records): repeated lines
+  ---
+  duration_ms: 0.018297
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 6 (save with records): banned filler
+ok 177 - player text: journal page World 6 (save with records): banned filler
+  ---
+  duration_ms: 0.031248
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): repeated lines
+ok 178 - player text: journal page World 7 (save with records): repeated lines
+  ---
+  duration_ms: 0.017763
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 7 (save with records): banned filler
+ok 179 - player text: journal page World 7 (save with records): banned filler
+  ---
+  duration_ms: 0.018666
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): repeated lines
+ok 180 - player text: journal page World 8 (save with records): repeated lines
+  ---
+  duration_ms: 0.021398
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 8 (save with records): banned filler
+ok 181 - player text: journal page World 8 (save with records): banned filler
+  ---
+  duration_ms: 0.01896
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): repeated lines
+ok 182 - player text: journal page World 9 (save with records): repeated lines
+  ---
+  duration_ms: 0.019631
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 9 (save with records): banned filler
+ok 183 - player text: journal page World 9 (save with records): banned filler
+  ---
+  duration_ms: 0.017361
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): repeated lines
+ok 184 - player text: journal page World 10 (save with records): repeated lines
+  ---
+  duration_ms: 0.016499
+  type: 'test'
+  ...
+# Subtest: player text: journal page World 10 (save with records): banned filler
+ok 185 - player text: journal page World 10 (save with records): banned filler
+  ---
+  duration_ms: 0.016597
+  type: 'test'
+  ...
+# Subtest: 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+ok 186 - 3-1's words: the stage card's mission, the Stage Cleared clue and Pokey's page are the keeper's lines word for word
+  ---
+  duration_ms: 1.615571
+  type: 'test'
+  ...
+# Subtest: the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+ok 187 - the Glowworms journal card: its tip and its lore are the keeper's lines word for word, on 3-1's and 3-2's road
+  ---
+  duration_ms: 0.243031
+  type: 'test'
+  ...
+# Subtest: 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+ok 188 - 3-1's Dot lines: the kit holds the keeper's words exactly, the three teaches are teach tips, the retired rows are gone
+  ---
+  duration_ms: 36.215781
+  type: 'test'
+  ...
+# Subtest: 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+ok 189 - 3-1's T: its own copy of the still brick holds 3-1.teach.drop on the second shelf, and the shared brick holds no tip
+  ---
+  duration_ms: 0.323332
+  type: 'test'
+  ...
+# Subtest: 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+ok 190 - 3-1's arrival: its own, it holds 3-1.teach.still, and World 3's shared ledge holds no tip
+  ---
+  duration_ms: 0.20613
+  type: 'test'
+  ...
+# Subtest: every released stage has its own line, and no two stages share one
+ok 191 - every released stage has its own line, and no two stages share one
+  ---
+  duration_ms: 0.938014
+  type: 'test'
+  ...
+# Subtest: stage lines are a beat long, never start with the name, and never comment on the journal
+ok 192 - stage lines are a beat long, never start with the name, and never comment on the journal
+  ---
+  duration_ms: 0.873831
+  type: 'test'
+  ...
+# Subtest: no filler anywhere: the unrecorded lines are gone, and no template or beat is filler
+ok 193 - no filler anywhere: the unrecorded lines are gone, and no template or beat is filler
+  ---
+  duration_ms: 0.31022
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for an old save with no records: no line twice, no filler, no empty slot, Dot only where she is
+ok 194 - every world page reads clean for an old save with no records: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 3.346955
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for a full set of records: no line twice, no filler, no empty slot, Dot only where she is
+ok 195 - every world page reads clean for a full set of records: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 8.272236
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for every stage a clean run with every flower: no line twice, no filler, no empty slot, Dot only where she is
+ok 196 - every world page reads clean for every stage a clean run with every flower: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 9.418742
+  type: 'test'
+  ...
+# Subtest: a record gives the most notable lines: a clean run, a find, a medal come before the time and the creatures
+ok 197 - a record gives the most notable lines: a clean run, a find, a medal come before the time and the creatures
+  ---
+  duration_ms: 0.326971
+  type: 'test'
+  ...
+# Subtest: at a real moment the joke doesn't come: a quiet stage gets one plain note, its line's first sentence
+ok 198 - at a real moment the joke doesn't come: a quiet stage gets one plain note, its line's first sentence
+  ---
+  duration_ms: 2.380459
+  type: 'test'
+  ...
+# Subtest: no flower line opens on a bare number (times and small counts read as words)
+ok 199 - no flower line opens on a bare number (times and small counts read as words)
+  ---
+  duration_ms: 0.393809
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for an old save
+ok 200 - no two lines in a row start the same way, read top to bottom, for an old save
+  ---
+  duration_ms: 0.67013
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for a full set of records
+ok 201 - no two lines in a row start the same way, read top to bottom, for a full set of records
+  ---
+  duration_ms: 2.423744
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for every stage a clean run
+ok 202 - no two lines in a row start the same way, read top to bottom, for every stage a clean run
+  ---
+  duration_ms: 7.996934
+  type: 'test'
+  ...
+# Subtest: every world has a closing line for its review page, and none repeats the world line or a filler phrase
+ok 203 - every world has a closing line for its review page, and none repeats the world line or a filler phrase
+  ---
+  duration_ms: 0.106757
+  type: 'test'
+  ...
+# Subtest: an old save's review page is full: its stages, its finds, and once the guardian is down the world line and the closing
+ok 204 - an old save's review page is full: its stages, its finds, and once the guardian is down the world line and the closing
+  ---
+  duration_ms: 0.369144
+  type: 'test'
+  ...
+# Subtest: a guardian's entry, world line and all, stays under five lines
+ok 205 - a guardian's entry, world line and all, stays under five lines
+  ---
+  duration_ms: 11.226725
+  type: 'test'
+  ...
+# Subtest: Thornbark's hollow reads on World 7's page after 7-10
+ok 206 - Thornbark's hollow reads on World 7's page after 7-10
+  ---
+  duration_ms: 0.179286
+  type: 'test'
+  ...
+# Subtest: property: for 50 random record sets per world, no page repeats a line (numbers masked), no two lines in a row open alike
+ok 207 - property: for 50 random record sets per world, no page repeats a line (numbers masked), no two lines in a row open alike
+  ---
+  duration_ms: 184.817944
+  type: 'test'
+  ...
+# Subtest: 1-3's line is the story keeper's (11-12): the drop traps, and nobody knocked off anything (R-165.141)
+ok 208 - 1-3's line is the story keeper's (11-12): the drop traps, and nobody knocked off anything (R-165.141)
+  ---
+  duration_ms: 0.167496
+  type: 'test'
+  ...
+# Subtest: watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 209 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+  ---
+  duration_ms: 0.909326
+  type: 'test'
+  ...
+# Subtest: 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 210 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+  ---
+  duration_ms: 981.569174
+  type: 'test'
+  ...
+# Subtest: 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 211 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+  ---
+  duration_ms: 1486.039728
+  type: 'test'
+  ...
+# Subtest: 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 212 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+  ---
+  duration_ms: 1013.052295
+  type: 'test'
+  ...
+# Subtest: the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 213 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+  ---
+  duration_ms: 1.52488
+  type: 'test'
+  ...
+# Subtest: 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 214 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+  ---
+  duration_ms: 821.1874
+  type: 'test'
+  ...
+# Subtest: every horizontal stage is built around a core idea
+ok 215 - every horizontal stage is built around a core idea
+  ---
+  duration_ms: 775.284832
+  type: 'test'
+  ...
+# Subtest: from the third mission on, every stage pays its core idea off
+ok 216 - from the third mission on, every stage pays its core idea off
+  ---
+  duration_ms: 582.35385
+  type: 'test'
+  ...
+# Subtest: fight stages are not wall-to-wall yards: terrain separates them
+ok 217 - fight stages are not wall-to-wall yards: terrain separates them
+  ---
+  duration_ms: 123.661441
+  type: 'test'
+  ...
+# Subtest: a flag always follows the first look at the idea within reach, and flags are never crowded
+ok 218 - a flag always follows the first look at the idea within reach, and flags are never crowded
+  ---
+  duration_ms: 619.467889
+  type: 'test'
+  ...
+# Subtest: random layouts with recipes are always beatable
+ok 219 - random layouts with recipes are always beatable
+  ---
+  duration_ms: 562.609945
+  type: 'test'
+  ...
+# Subtest: right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 220 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+  ---
+  duration_ms: 1.169077
+  type: 'test'
+  ...
+# Subtest: left: the mirror of right, and the exit on the left does not pin him at the start
+ok 221 - left: the mirror of right, and the exit on the left does not pin him at the start
+  ---
+  duration_ms: 0.249022
+  type: 'test'
+  ...
+# Subtest: up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 222 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+  ---
+  duration_ms: 0.373342
+  type: 'test'
+  ...
+# Subtest: the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+ok 223 - the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  ---
+  duration_ms: 1430.66186
+  type: 'test'
+  ...
+# Subtest: right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 224 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+  ---
+  duration_ms: 113.06925
+  type: 'test'
+  ...
+# Subtest: down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 225 - down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  ---
+  duration_ms: 46.187777
+  type: 'test'
+  ...
+# Subtest: up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 226 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+  ---
+  duration_ms: 369.380641
+  type: 'test'
+  ...
+# Subtest: left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 227 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+  ---
+  duration_ms: 115.223969
+  type: 'test'
+  ...
+# Subtest: the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 228 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+  ---
+  duration_ms: 4.861694
+  type: 'test'
+  ...
+# Subtest: UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+ok 229 - UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+  ---
+  duration_ms: 3363.206865
+  type: 'test'
+  ...
+# GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); old NaN (0) -> 164.8 (1); line: at most 6 s shorter
+# GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 180.5; gen2 225.4 (8) -> 169.7 (1); old 164.8 (1) -> 181.1 (8); line: at most 6 s shorter
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+9o): whole 180.5 -> 174.3 JUDGED; gen2 169.7 (1) -> NaN (0); old 181.1 (8) -> 174.3 (9); line: at most 6 s shorter
+# GROWTH World 4 -> 5 (old 0g+9o -> old 2g+7o): whole 174.3 -> 187.5 JUDGED; gen2 NaN (0) -> 219.8 (2); old 174.3 (9) -> 186.6 (7); line: at most 6 s shorter
+# GROWTH World 5 -> 6 (old 2g+7o -> gen2 8g+1o): whole 187.5 -> 197.0; gen2 219.8 (2) -> 198.6 (8); old 186.6 (7) -> 191.7 (1); line: at most 6 s shorter
+# GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; old 191.7 (1) -> 210.0 (3); line: at most 6 s shorter
+# GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; old 210.0 (3) -> 242.9 (2); line: at most 6 s shorter
+# GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); old 242.9 (2) -> 229.5 (9); line: at most 6 s shorter
+# GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); old 229.5 (9) -> 238.2 (9); line: at most 6 s shorter
+# FORKS counts: the old population, designed layouts: odd stages ordinary 21 reversed 20; every old-generator stage ordinary 35 reversed 35. 31 old-generator stages x 3 variants: 12 builds with one fork, 5 of them reversed (at most half); 81 builds with 2+ forks, 16 of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)
+# FORKS counts: the reversed share 35 of 70 = 50% (at most 60%)
+# speed: thread CPU p90 198 ms, max 422 ms (25 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 230 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 42790.618524
+  type: 'test'
+  ...
+# Subtest: stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 231 - stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 9300.566318
+  type: 'test'
+  location: '/home/user/sloths-adventure-/src/game/stageQuality.test.ts:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'World 4 is shorter than World 3'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 is shorter than World 3'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/sloths-adventure-/src/game/stageQuality.test.ts:112:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 232 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.273625
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 233 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.267997
+  type: 'test'
+  ...
+# Subtest: a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 234 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+  ---
+  duration_ms: 0.311066
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 235 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 884.860924
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 236 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 6822.606029
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 237 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 2088.942237
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 238 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 23901.734291
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 239 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 6860.234652
+  type: 'test'
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 240 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 11.390511
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 241 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 3262.419539
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 242 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 213.159195
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 243 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 1575.724646
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 244 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 273.822888
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 245 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 1410.26611
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 246 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 8610.963096
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 247 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 453.120065
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 248 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 442.678262
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 249 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 49.583299
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 250 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 2478.556346
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 251 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 6237.765789
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 252 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 7545.801867
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 253 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 6138.397894
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 254 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 3101.868101
+  type: 'test'
+  ...
+# Subtest: the General says a count in words, and past ninety-nine "more than a hundred"
+ok 255 - the General says a count in words, and past ninety-nine "more than a hundred"
+  ---
+  duration_ms: 0.529687
+  type: 'test'
+  ...
+# Subtest: the General counts the falls only once there are any, at the gates and before the fight (not on a retry)
+ok 256 - the General counts the falls only once there are any, at the gates and before the fight (not on a retry)
+  ---
+  duration_ms: 0.630145
+  type: 'test'
+  ...
+# Subtest: the world notices: Dot knows about the soup only if the World 6 note was found
+ok 257 - the world notices: Dot knows about the soup only if the World 6 note was found
+  ---
+  duration_ms: 0.137615
+  type: 'test'
+  ...
+# Subtest: the soldiers come back at the gates, and the finale pays off the pocket and the snail
+ok 258 - the soldiers come back at the gates, and the finale pays off the pocket and the snail
+  ---
+  duration_ms: 9.912023
+  type: 'test'
+  ...
+# Subtest: Dot's pocket is in the 6th stage of Worlds 4 to 9, and nowhere else
+ok 259 - Dot's pocket is in the 6th stage of Worlds 4 to 9, and nowhere else
+  ---
+  duration_ms: 0.185393
+  type: 'test'
+  ...
+# Subtest: the journal has a line for every world, written as each guardian falls
+ok 260 - the journal has a line for every world, written as each guardian falls
+  ---
+  duration_ms: 0.728189
+  type: 'test'
+  ...
+# Subtest: every life lost is counted for the General, across stages
+ok 261 - every life lost is counted for the General, across stages
+  ---
+  duration_ms: 0.414991
+  type: 'test'
+  ...
+# Subtest: the Under the Ruins note crosses out "I'm fine" like her World 7 note, and pays off at tea
+ok 262 - the Under the Ruins note crosses out "I'm fine" like her World 7 note, and pays off at tea
+  ---
+  duration_ms: 2.728434
+  type: 'test'
+  ...
+# Subtest: the style check sees the whole script
+ok 263 - the style check sees the whole script
+  ---
+  duration_ms: 0.545983
+  type: 'test'
+  ...
+# Subtest: no semicolons, spaced hyphens, or the single ellipsis character
+ok 264 - no semicolons, spaced hyphens, or the single ellipsis character
+  ---
+  duration_ms: 0.835844
+  type: 'test'
+  ...
+# Subtest: no line opens on an ellipsis, and none hides one at the start of a sentence
+ok 265 - no line opens on an ellipsis, and none hides one at the start of a sentence
+  ---
+  duration_ms: 5.475081
+  type: 'test'
+  ...
+# Subtest: an em dash only cuts speech off: never a space before it
+ok 266 - an em dash only cuts speech off: never a space before it
+  ---
+  duration_ms: 0.142137
+  type: 'test'
+  ...
+# Subtest: notes are signed "Love, M.", never with a dash and an initial
+ok 267 - notes are signed "Love, M.", never with a dash and an initial
+  ---
+  duration_ms: 0.169225
+  type: 'test'
+  ...
+# Subtest: a comma comes between "said" and the words said
+ok 268 - a comma comes between "said" and the words said
+  ---
+  duration_ms: 0.254175
+  type: 'test'
+  ...
+# Subtest: no doubled marks
+ok 269 - no doubled marks
+  ---
+  duration_ms: 0.218389
+  type: 'test'
+  ...
+# Subtest: stage missions end on a period
+ok 270 - stage missions end on a period
+  ---
+  duration_ms: 0.143943
+  type: 'test'
+  ...
+# Subtest: World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+ok 271 - World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+  ---
+  duration_ms: 1464.859617
+  type: 'test'
+  ...
+# Subtest: 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+ok 272 - 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+  ---
+  duration_ms: 914.126936
+  type: 'test'
+  ...
+# Subtest: 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+ok 273 - 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+  ---
+  duration_ms: 116.815977
+  type: 'test'
+  ...
+# Subtest: 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+ok 274 - 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+  ---
+  duration_ms: 217.62111
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+ok 275 - 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+  ---
+  duration_ms: 85.405281
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+ok 276 - 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+  ---
+  duration_ms: 165.554199
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+ok 277 - 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+  ---
+  duration_ms: 65.887789
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+ok 278 - 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+  ---
+  duration_ms: 45.941106
+  type: 'test'
+  ...
+# Subtest: 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+ok 279 - 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+  ---
+  duration_ms: 69.429655
+  type: 'test'
+  ...
+# Subtest: World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+ok 280 - World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+  ---
+  duration_ms: 7079.126195
+  type: 'test'
+  ...
+# Subtest: World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+ok 281 - World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+  ---
+  duration_ms: 89.819124
+  type: 'test'
+  ...
+# Subtest: every world has lines, in the right places and the right lengths
+ok 282 - every world has lines, in the right places and the right lengths
+  ---
+  duration_ms: 0.795704
+  type: 'test'
+  ...
+# Subtest: the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+ok 283 - the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+  ---
+  duration_ms: 0.58638
+  type: 'test'
+  ...
+# Subtest: no line is used twice, and none leans on the habits that read as machine-made
+ok 284 - no line is used twice, and none leans on the habits that read as machine-made
+  ---
+  duration_ms: 0.732774
+  type: 'test'
+  ...
+# Subtest: the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+ok 285 - the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+  ---
+  duration_ms: 0.291132
+  type: 'test'
+  ...
+# Subtest: the lines know which stage they are in: flowers, cages, sneaking
+ok 286 - the lines know which stage they are in: flowers, cages, sneaking
+  ---
+  duration_ms: 0.17479
+  type: 'test'
+  ...
+# Subtest: plants and payoffs are where the story needs them
+ok 287 - plants and payoffs are where the story needs them
+  ---
+  duration_ms: 0.193454
+  type: 'test'
+  ...
+# Subtest: a scripted line waits for its moment
+ok 288 - a scripted line waits for its moment
+  ---
+  duration_ms: 0.161096
+  type: 'test'
+  ...
+# Subtest: a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+ok 289 - a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+  ---
+  duration_ms: 0.167432
+  type: 'test'
+  ...
+# Subtest: a fall is answered a beat later, once, and before the scripted line
+ok 290 - a fall is answered a beat later, once, and before the scripted line
+  ---
+  duration_ms: 0.186706
+  type: 'test'
+  ...
+# Subtest: the same stage always says the same thing
+ok 291 - the same stage always says the same thing
+  ---
+  duration_ms: 2.626997
+  type: 'test'
+  ...
+# Subtest: lines stay up long enough to read, but not forever
+ok 292 - lines stay up long enough to read, but not forever
+  ---
+  duration_ms: 0.187612
+  type: 'test'
+  ...
+# Subtest: what has been heard is remembered per stage, and the switch is a device setting
+ok 293 - what has been heard is remembered per stage, and the switch is a device setting
+  ---
+  duration_ms: 0.250563
+  type: 'test'
+  ...
+# Subtest: a saved game carries what was heard, but the switch stays on the device
+ok 294 - a saved game carries what was heard, but the switch stays on the device
+  ---
+  duration_ms: 0.406875
+  type: 'test'
+  ...
+# Subtest: only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+ok 295 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+  ---
+  duration_ms: 0.391638
+  type: 'test'
+  ...
+# Subtest: the fern hint comes first at the start, once, and only while the fern is still waiting
+ok 296 - the fern hint comes first at the start, once, and only while the fern is still waiting
+  ---
+  duration_ms: 0.095423
+  type: 'test'
+  ...
+# Subtest: where Dot is away, the thought is Pokey's own
+ok 297 - where Dot is away, the thought is Pokey's own
+  ---
+  duration_ms: 0.039539
+  type: 'test'
+  ...
+# Subtest: a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+ok 298 - a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+  ---
+  duration_ms: 0.046491
+  type: 'test'
+  ...
+1..298
+# tests 298
+# suites 0
+# pass 297
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174909.980539

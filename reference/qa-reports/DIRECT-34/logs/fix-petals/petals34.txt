@@ -1,0 +1,7 @@
+upright {"stage":"3-4","zoom":0.8863636363636364,"vw":440}
+shot petals-still-pool-root-upright.png {"t":3.97,"x":13652,"y":2603}
+shot petals-chain-bank-upright.png {"t":5.43,"x":15160,"y":2700}
+shot petals-before-together-upright.png {"t":6.93,"x":15280,"y":2700}
+LINES TRACE upright: said ["Drips! Wait for the plop, then go."]
+LINES TRACE upright: "Drips! Wait for the plop, then go." (Dot) seen 278 frames, bubble wholly on screen 278, Dot on screen 278
+errors []

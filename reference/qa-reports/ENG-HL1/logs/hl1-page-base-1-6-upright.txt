@@ -1,0 +1,38 @@
+1-6 easy default upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 easy default upright: put-backs 4; piece gap from 2; lives/x now 9:850
+  SAID (0):
+  STORY CARDS (0): none
+  CARDS (4):
+       5.6 "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+      37.1 (none)
+      69.1 "DotThis way, Pokey! Try over here.Skip tips"
+      85.4 (none)
+1-6 easy quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 easy quiet upright: put-backs 4; piece gap from 2; lives/x now 9:850
+  SAID (0):
+  STORY CARDS (0): none
+  CARDS (0):
+1-6 normal default upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 normal default upright: put-backs 4; piece gap from 2; lives/x now 5:140
+  SAID (0):
+  STORY CARDS (0): none
+  CARDS (4):
+       5.1 "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+      11.2 "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!"
+      30.1 "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+      38.9 (none)
+1-6 normal quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 normal quiet upright: put-backs 4; piece gap from 2; lives/x now 5:140
+  SAID (0):
+  STORY CARDS (0): none
+  CARDS (0):
+EXIT 0
+EXIT 0

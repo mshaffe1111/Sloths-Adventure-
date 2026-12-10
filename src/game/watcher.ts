@@ -16,8 +16,9 @@ export interface Bush {
   w: number;
   y: number;
   /** 'grotto': World 3's fern (w3Art.ts); 'moss' a moss carpet, 'mossPatch' a moss mound, 'mossHang' hanging moss (World 1's 1-7, w17Art.ts);
-   *  'reeds' World 2's reed clump (2-3's little ones hide in it: riverArt.ts drawReedClump) */
-  kind: 'tall' | 'wide' | 'fern' | 'grotto' | 'moss' | 'mossPatch' | 'mossHang' | 'reeds';
+   *  'reeds' World 2's reed clump (2-3's little ones hide in it: riverArt.ts drawReedClump); 'curtain' World 3's hanging moss curtain (3-5,
+   *  hush.ts: a cover on the ground, drawn in the front layer, hushArt.ts) */
+  kind: 'tall' | 'wide' | 'fern' | 'grotto' | 'moss' | 'mossPatch' | 'mossHang' | 'reeds' | 'curtain';
   hanging?: boolean;
   /** the bush in front of the hidden hollow: not a hiding place (there is no ground under it) */
   secret?: boolean;

@@ -38,7 +38,8 @@ export function breathsAhead(platforms: readonly Platform[], fromX: number, reac
   for (const q of platforms) {
     // (a snap stone, pad { by: 'beat', on: 'bites' } (rideLay.ts, ENG-25b), is a floor that stays and bites on four, never a row that
     // breathes: its bar is the stage's own, read by its creak, and is never moved: INT-13b, breathAim.test.ts 'a SNAP STONE row')
-    if (q.pad?.by !== 'beat' || q.pad.on === 'bites') continue;
+    // (nor a pad that keeps the stage bar, Pad.bar: a lit cap on a tempo stage is on the stage's ONE, never re-aligned at a put-back, ENG-34A)
+    if (q.pad?.by !== 'beat' || q.pad.on === 'bites' || q.pad.bar) continue;
     const dist = q.x - fromX;
     if (dist < 0 || dist > reach) continue;
     const had = near.get(q.pad.clock);

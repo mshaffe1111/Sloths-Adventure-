@@ -1,0 +1,4 @@
+bare33-normal-upright: [run 2] 'it walks: go' x10 (first: t 72.77 x 6596 phases asleep,walk,wait,wait); [run 3] x3 (first: t 118.3 x 9726 phases asleep,gone,walk,wait)
+bare33-normal-sideways: [run 2] 'it walks: go' x10 (first: t 72.27 x 6596 phases asleep,walk,wait,wait); [run 3] x3 (first: t 117.8 x 9726 phases asleep,gone,walk,wait)
+bare33-easy-upright: [run 2] 'it walks: go' x8 (first: t 78.37 x 6554 phases asleep,walk,wait,wait); [run 3] x3 (first: t 121.7 x 9726 phases asleep,gone,walk,wait)
+bare33-easy-sideways: [run 2] 'it walks: go' x8 (first: t 78.6 x 6554 phases asleep,walk,wait,wait); [run 3] x3 (first: t 121.93 x 9726 phases asleep,gone,walk,wait)

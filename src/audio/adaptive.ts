@@ -31,9 +31,15 @@ export interface MusicState {
   /** 0 = no boss; 1..3 = the fight's phase */
   boss: number;
   mood: Mood | null;
+  /** a HUM stage (3-4, ENG-34C: its threads play the tune): the layers of the live band under him (game/humMusic.ts), 0 the hum alone.
+   *  The recorded piece rests there (every part 0: its key is not the tune's), the band is his. null (and unset): any other stage */
+  band?: number | null;
 }
 
-export const CALM: MusicState = { danger: 0, dark: 0, exit: 0, puzzle: 0, boss: 0, mood: null };
+export const CALM: MusicState = { danger: 0, dark: 0, exit: 0, puzzle: 0, boss: 0, mood: null, band: null };
+
+/** the stage is a hum stage: its own music is the live band (game/humMusic.ts), and the recorded piece rests */
+export const humBand = (s: MusicState): boolean => s.band !== null && s.band !== undefined;
 
 /** what a part does in the piece */
 export type Role = 'lead' | 'counter' | 'perc' | 'low' | 'bed' | 'stab' | 'color' | 'drive' | 'shine' | 'boss' | 'dark';
@@ -60,6 +66,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /** how loud (0..1) a part of each role plays in a state: multiplied into the part's own level, on the bar line */
 export function layerMix(role: Role, s: MusicState): number {
+  if (humBand(s)) return 0;
   let m = 1;
   // the layers come in with their state
   if (role === 'drive') m = Math.max(s.danger, s.boss >= 2 ? 1 : 0, s.mood === 'tense' ? 0.55 : 0);
@@ -120,6 +127,7 @@ export function stepState(cur: MusicState, target: MusicState): MusicState {
     puzzle: ease(cur.puzzle, target.puzzle),
     boss: target.boss,
     mood: target.mood,
+    band: target.band ?? null,
   };
 }
 

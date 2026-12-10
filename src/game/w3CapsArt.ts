@@ -14,9 +14,34 @@
 import { trackAtlas } from './atlasLoader.ts';
 import type { Platform } from './types.ts';
 import { W3CAPS_CPU, W3CAPS_FRAMES, W3CAPS_URL, type W3CapFrame } from './w3CapsData.ts';
+import { capDarkPx } from './humArtData.ts';
 
 let img: HTMLImageElement | null = null;
 let ready = false;
+/** the sheet DIMMED (a lit cap's warning and its sunk look: capDarkPx), baked once as the sheet comes in, never in a frame */
+let darkSheet: HTMLCanvasElement | null = null;
+function bakeDark(im: HTMLImageElement): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  const cv = document.createElement('canvas');
+  cv.width = im.naturalWidth || im.width;
+  cv.height = im.naturalHeight || im.height;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  c.drawImage(im, 0, 0);
+  try {
+    const d = c.getImageData(0, 0, cv.width, cv.height);
+    const a = d.data;
+    for (let i = 0; i < a.length; i += 4) {
+      if (!a[i + 3]) continue;
+      const [r, g, b] = capDarkPx(a[i], a[i + 1], a[i + 2]);
+      a[i] = r; a[i + 1] = g; a[i + 2] = b;
+    }
+    c.putImageData(d, 0, 0);
+  } catch {
+    return null;
+  }
+  return cv;
+}
 
 /** start the sheet loading (stagePreload 'w3-caps'); true once it is in */
 export function w3CapsReady(): boolean {
@@ -24,7 +49,7 @@ export function w3CapsReady(): boolean {
     const im = new Image();
     img = im;
     // (and the hollow's glow is baked as the sheet comes in, with the stage's load: never in a frame of play, holeGlowPics)
-    trackAtlas(im, W3CAPS_URL, () => { ready = true; holeGlowPics(); }, () => { img = null; }, () => { img = null; ready = false; });
+    trackAtlas(im, W3CAPS_URL, () => { ready = true; holeGlowPics(); darkSheet = bakeDark(im); }, () => { img = null; }, () => { img = null; ready = false; darkSheet = null; });
   }
   return ready && !!img;
 }
@@ -53,7 +78,7 @@ export function capBox(p: Pick<Platform, 'x' | 'y' | 'width'>): { k: (typeof CAP
 }
 
 /** a stalk's three slices drawn from `top` down to `bottom` (world px), centred on `cx`; squashed head and foot when the drop is short */
-function drawStalk(ctx: CanvasRenderingContext2D, f: W3CapFrame, cx: number, top: number, bottom: number, s: number): void {
+function drawStalk(ctx: CanvasRenderingContext2D, f: W3CapFrame, cx: number, top: number, bottom: number, s: number, src: CanvasImageSource = img!): void {
   const [h0, t0, f0] = f.slices!;
   const w = (f.w / W3CAPS_CPU) * s;
   const x = cx - w / 2;
@@ -62,20 +87,20 @@ function drawStalk(ctx: CanvasRenderingContext2D, f: W3CapFrame, cx: number, top
   const head = (h0 / W3CAPS_CPU) * s, tile = (t0 / W3CAPS_CPU) * s, foot = (f0 / W3CAPS_CPU) * s;
   if (L <= head + foot) {
     const k = L / (head + foot);
-    ctx.drawImage(img!, f.x, f.y, f.w, h0, x, top, w, head * k);
-    ctx.drawImage(img!, f.x, f.y + h0 + t0, f.w, f0, x, top + head * k, w, foot * k);
+    ctx.drawImage(src, f.x, f.y, f.w, h0, x, top, w, head * k);
+    ctx.drawImage(src, f.x, f.y + h0 + t0, f.w, f0, x, top + head * k, w, foot * k);
     return;
   }
-  ctx.drawImage(img!, f.x, f.y, f.w, h0, x, top, w, head);
+  ctx.drawImage(src, f.x, f.y, f.w, h0, x, top, w, head);
   // (the tile repeated down, the last one cropped from its top so the foot meets the surface whole)
   let y = top + head;
   const end = bottom - foot;
   while (y < end - 0.5) {
     const part = Math.min(tile, end - y);
-    ctx.drawImage(img!, f.x, f.y + h0, f.w, t0 * (part / tile), x, y, w, part + 0.5);
+    ctx.drawImage(src, f.x, f.y + h0, f.w, t0 * (part / tile), x, y, w, part + 0.5);
     y += part;
   }
-  ctx.drawImage(img!, f.x, f.y + h0 + t0, f.w, f0, x, end, w, foot);
+  ctx.drawImage(src, f.x, f.y + h0 + t0, f.w, f0, x, end, w, foot);
 }
 
 /**
@@ -92,6 +117,65 @@ export function drawW3Cap(ctx: CanvasRenderingContext2D, p: Pick<Platform, 'x' |
   const bottom = floor !== undefined && floor > top ? floor + 4 : top + most;
   drawStalk(ctx, st, b.stalkX, top, bottom, 1);
   ctx.drawImage(img!, f.x, f.y, f.w, f.h, b.x, b.y, b.w, b.h);
+  return true;
+}
+
+/** a lit cap's numbers: how far a SUNK cap is drawn under its place (px: under the water line, its rim just showing), how far its shiver
+ *  shakes it at its warning's end (px), and how long the dim takes to come in over the warning (a share of it) */
+export const LIT_CAP = { sink: 18, shake: 2.2 } as const;
+
+/** what a lit cap shows (3-4's lit cap: barRows.ts 'caps', a beat pad that keeps the stage bar; padPiece.ts brickNow): LIT while it holds
+ *  and its clock is quiet; DIMMING to dark through its warning ('the dim is the warning': lit caps hold, dim ones don't), shivering; SUNK
+ *  while its clock is on ('gone'). `dark`: the dim's share (0 lit, 1 dark) */
+export function litCapLook(now: { solid: boolean; tell: number }): { state: 'lit' | 'dark' | 'sunk'; dark: number } {
+  if (!now.solid) return { state: 'sunk', dark: 1 };
+  if (now.tell <= 0) return { state: 'lit', dark: 0 };
+  return { state: now.tell >= 0.999 ? 'dark' : 'lit', dark: Math.min(1, now.tell) };
+}
+
+/**
+ * A LIT CAP over its beat pad `p` (world px), drawn with World 3's painted cap (the cap nearest its width, as 3-1 draws its shelf hops:
+ * capBox), its stalk down to the water (`water`: the stage's water line under it; none: the stalk stops `most` px down). LIT as painted;
+ * through its warning it DIMS (its baked dark sheet laid over it, coming in by the tell) and shivers; SUNK, the dark cap drawn LIT_CAP.sink
+ * px lower, cut at the water line, with `ripple` drawn where it went under (World 2's pad ripple, riverArt.ts). False until the sheet is in.
+ */
+export function drawLitCap(ctx: CanvasRenderingContext2D, p: Pick<Platform, 'x' | 'y' | 'width'>, water: number | undefined, now: { solid: boolean; tell: number }, t: number, ripple: (cx: number, surfaceY: number, w: number) => void, most = 700): boolean {
+  if (!w3CapsReady()) return false;
+  const b = capBox(p);
+  const f = W3CAPS_FRAMES[b.k];
+  const st = W3CAPS_FRAMES[`${b.k}Stalk`];
+  const look = litCapLook(now);
+  const dark = darkSheet;
+  const lay = (src: CanvasImageSource, dx: number, dy: number) => {
+    const top = b.y + b.h - 2 + dy;
+    const bottom = water !== undefined && water > top ? water + 4 : top + most;
+    drawStalk(ctx, st, b.stalkX + dx, top, bottom, 1, src);
+    ctx.drawImage(src, f.x, f.y, f.w, f.h, b.x + dx, b.y + dy, b.w, b.h);
+  };
+  if (look.state === 'sunk') {
+    // (cut at the water line: a rect clip, one a sunk cap; under no water, cut at its own walk line)
+    const line = water ?? p.y + LIT_CAP.sink;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(b.x - 20, b.y - 40, b.w + 40, line - (b.y - 40));
+    ctx.clip();
+    ctx.globalAlpha = 0.85;
+    lay(dark ?? img!, 0, LIT_CAP.sink);
+    ctx.restore();
+    if (water !== undefined) ripple(p.x + p.width / 2, water, p.width * 1.1);
+    return true;
+  }
+  const shake = look.dark > 0 ? Math.sin(t * 38 + p.x) * LIT_CAP.shake * look.dark : 0;
+  if (look.dark >= 0.999 && dark) lay(dark, shake, 0);
+  else {
+    lay(img!, shake, 0);
+    if (look.dark > 0 && dark) {
+      ctx.save();
+      ctx.globalAlpha = look.dark;
+      lay(dark, shake, 0);
+      ctx.restore();
+    }
+  }
   return true;
 }
 

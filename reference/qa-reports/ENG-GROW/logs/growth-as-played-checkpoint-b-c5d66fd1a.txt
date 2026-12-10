@@ -1,0 +1,20 @@
+W1: 1-1 189.2 gen2 | 1-2 212.6 gen2 | 1-3 240.5 gen2 | 1-4 299.7 gen2 | 1-5 261.2 gen2 | 1-6 277.0 gen2 | 1-7 204.6 gen2 | 1-8 206.4 gen2 | 1-9 194.0 gen2
+W2: 2-1 223.7 gen2 | 2-2 257.3 gen2 | 2-3 179.0 gen2 | 2-4 245.7 gen2 | 2-5 225.4 gen2 | 2-6 172.0 gen2 | 2-7 207.7 gen2 | 2-8 185.1 w2hand | 2-9 245.1 gen2
+W3: 3-1 169.7 gen2 | 3-2 173.0 direct | 3-3 160.2 direct | 3-4 1.2 hand/CLIMB-UNTIMED | 3-5 153.5 hand | 3-6 191.2 hand | 3-7 211.7 hand | 3-8 219.3 hand | 3-9 337.4 hand
+W4: 4-1 1.2 hand/CLIMB-UNTIMED | 4-2 232.5 hand | 4-3 1.2 hand/CLIMB-UNTIMED | 4-4 324.1 hand | 4-5 199.3 hand | 4-D 126.1 old | 4-6 10.2 hand/CLIMB-UNTIMED | 4-7 103.9 hand | 4-8 303.0 hand | 4-9 291.5 hand
+W5: 5-M 32.5 old | 5-1 247.0 hand | 5-2 316.5 hand | 5-3 243.8 hand | 5-4 350.1 hand | 5-5 251.7 hand | 5-6 197.2 old | 5-7 189.4 gen2 | 5-8 186.6 old | 5-9 219.8 gen2
+W6: 6-1 196.9 gen2 | 6-2 195.8 gen2 | 6-3 192.3 gen2 | 6-4 201.6 gen2 | 6-5 207.2 gen2 | 6-6 198.6 gen2 | 6-7 197.0 gen2 | 6-8 16.2 hand/CLIMB-UNTIMED | 6-9 251.6 gen2
+W7: 7-1 211.3 gen2 | 7-2 210.0 old | 7-3 227.8 gen2 | 7-4 40.4 hand/CLIMB-UNTIMED | 7-5 205.5 gen2 | 7-6 193.3 gen2 | 7-7 211.8 gen2 | 7-8 213.6 old | 7-9 219.0 gen2
+W8: 8-1 217.9 gen2 | 8-2 218.2 gen2 | 8-3 206.9 gen2 | 8-4 231.1 hand | 8-5 224.0 gen2 | 8-6 200.7 gen2 | 8-7 242.9 old | 8-8 218.3 gen2 | 8-9 287.5 gen2
+W9: 9-1 215.9 old | 9-2 229.5 old | 9-3 220.2 old | 9-4 234.7 old | 9-5 225.0 old | 9-6 234.7 old | 9-7 221.8 old | 9-8 244.5 old | 9-9 242.5 old
+W10: 10-1 230.7 old | 10-2 234.5 old | 10-3 238.2 old | 10-4 238.5 old | 10-5 220.7 old | 10-6 223.4 old | 10-7 241.5 old | 10-8 257.3 old | 10-9 255.7 old
+GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); non-gen2 NaN (0) -> 185.1 (1) 
+GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 173.0; gen2 225.4 (8) -> 169.7 (1); non-gen2 185.1 (1) -> 191.2 (8) 
+GROWTH World 3 -> 4 (old 1g+8o -> old 0g+10o): whole 173.0 -> 199.3 JUDGED; gen2 169.7 (1) -> NaN (0); non-gen2 191.2 (8) -> 199.3 (10) 
+GROWTH World 4 -> 5 (old 0g+10o -> old 2g+8o): whole 199.3 -> 243.8 JUDGED; gen2 NaN (0) -> 219.8 (2); non-gen2 199.3 (10) -> 247.0 (8) 
+GROWTH World 5 -> 6 (old 2g+8o -> gen2 8g+1o): whole 243.8 -> 197.0; gen2 219.8 (2) -> 198.6 (8); non-gen2 247.0 (8) -> 16.2 (1) 
+GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; non-gen2 16.2 (1) -> 210.0 (3) 
+GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; non-gen2 210.0 (3) -> 242.9 (2) 
+GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); non-gen2 242.9 (2) -> 229.5 (9) 
+GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); non-gen2 229.5 (9) -> 238.2 (9) 
+EXIT 0

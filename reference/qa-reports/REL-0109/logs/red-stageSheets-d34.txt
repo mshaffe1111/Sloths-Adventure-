@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 1 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+  ---
+  duration_ms: 1.312018
+  type: 'test'
+  ...
+# Subtest: every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code
+ok 2 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code
+  ---
+  duration_ms: 1.034132
+  type: 'test'
+  ...
+# Subtest: every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 3 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+  ---
+  duration_ms: 15.701574
+  type: 'test'
+  ...
+# Subtest: Dot's flight gets her own sheets only (it draws no platforms)
+ok 4 - Dot's flight gets her own sheets only (it draws no platforms)
+  ---
+  duration_ms: 0.098698
+  type: 'test'
+  ...
+# Subtest: a boss lair and a generated stage get only what they draw
+ok 5 - a boss lair and a generated stage get only what they draw
+  ---
+  duration_ms: 0.52134
+  type: 'test'
+  ...
+# Subtest: every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+not ok 6 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  ---
+  duration_ms: 77612.489788
+  type: 'test'
+  location: '/tmp/claude-0/s/142822886437/scratchpad/wt-d34/src/game/stageSheets.test.ts:76:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '3-4 roll 1 normal: hum-thread',
+    +   '3-4 roll 1 normal: hum-drip',
+    +   '3-4 roll 1 normal: hum-grotto',
+    +   '3-4 roll 1 normal: w3-caps',
+    +   '3-4 roll 1 normal: w3-caps',
+    +   '3-4 roll 2 normal: hum-thread',
+    +   '3-4 roll 2 normal: hum-drip',
+    +   '3-4 roll 2 normal: hum-grotto',
+    +   '3-4 roll 2 normal: w3-caps',
+    +   '3-4 roll 2 normal: w3-caps',
+    +   '3-4 roll 3 normal: hum-thread',
+    +   '3-4 roll 3 normal: hum-drip',
+    +   '3-4 roll 3 normal: hum-grotto',
+    +   '3-4 roll 3 normal: w3-caps',
+    +   '3-4 roll 3 normal: w3-caps'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '3-4 roll 1 normal: hum-thread'
+    1: '3-4 roll 1 normal: hum-drip'
+    2: '3-4 roll 1 normal: hum-grotto'
+    3: '3-4 roll 1 normal: w3-caps'
+    4: '3-4 roll 1 normal: w3-caps'
+    5: '3-4 roll 2 normal: hum-thread'
+    6: '3-4 roll 2 normal: hum-drip'
+    7: '3-4 roll 2 normal: hum-grotto'
+    8: '3-4 roll 2 normal: w3-caps'
+    9: '3-4 roll 2 normal: w3-caps'
+    10: '3-4 roll 3 normal: hum-thread'
+    11: '3-4 roll 3 normal: hum-drip'
+    12: '3-4 roll 3 normal: hum-grotto'
+    13: '3-4 roll 3 normal: w3-caps'
+    14: '3-4 roll 3 normal: w3-caps'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/142822886437/scratchpad/wt-d34/src/game/stageSheets.test.ts:143:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 7 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+  ---
+  duration_ms: 1.222089
+  type: 'test'
+  ...
+# Subtest: waiting gives up after its time
+ok 8 - waiting gives up after its time
+  ---
+  duration_ms: 60.829777
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78414.596203
+EXIT 1

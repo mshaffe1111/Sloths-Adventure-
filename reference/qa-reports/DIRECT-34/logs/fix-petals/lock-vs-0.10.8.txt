@@ -1,0 +1,2 @@
+lock vs 0.10.8: 101/102 stages unchanged; moved: 3-4
+  3-4: backdrops, checkpoints, clocks, collectibles, direct, enemies, exitTotemX, exitTotemY, ledges, platforms, pods, proto.beats, proto.dress, proto.hints, proto.hollows, proto.movedPickups, proto.ownPetals, proto.thorns, proto.w3decor, ropes, safeWater, size, spawnX, spawnY, tempo, threads, trees, vines

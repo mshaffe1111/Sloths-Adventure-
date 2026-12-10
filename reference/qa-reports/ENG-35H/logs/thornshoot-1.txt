@@ -1,0 +1,24 @@
+upright normal {"stage":"3-91","railers":1,"easy":false}
+shot 1-asleep-upright.png {"t":4.4,"px":560,"head":996,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":428,"hp":5,"easy":false}
+shot 2-wary-eyelight-upright.png {"t":6.77,"px":560,"head":1250,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":428,"hp":5,"easy":false}
+shot 4-chase-upright.png {"t":16.1,"px":2565,"head":1264,"phase":"rest","mood":"asleep","tip":"none","still":false,"cam":2428,"hp":5,"easy":false}
+shot 7-edge-pulse-asleep-upright.png {"t":28.63,"px":1503,"head":763,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":1371,"hp":5,"easy":false}
+shot 8-edge-pulse-wary-upright.png {"t":29.23,"px":1503,"head":823,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":1371,"hp":5,"easy":false}
+sideways normal {"stage":"3-91","railers":1,"easy":false}
+shot 1-asleep-sideways.png {"t":4.4,"px":560,"head":996,"phase":"rest","mood":"asleep","tip":"none","still":true,"cam":124,"hp":5,"easy":false}
+shot 2-wary-eyelight-sideways.png {"t":6.77,"px":560,"head":1250,"phase":"hunt","mood":"wary","tip":"none","still":true,"cam":124,"hp":5,"easy":false}
+shot 4-chase-sideways.png {"t":16.1,"px":2565,"head":1264,"phase":"rest","mood":"asleep","tip":"none","still":false,"cam":2097,"hp":5,"easy":false}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Execution context was destroyed, most likely because of a navigation
+    at read (/home/user/sloths-adventure-/tools/engine/thornshoot.mjs:68:38)
+    at until (/home/user/sloths-adventure-/tools/engine/thornshoot.mjs:78:91)
+    at async file:///home/user/sloths-adventure-/tools/engine/thornshoot.mjs:110:23 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.23.5
+EXIT 1

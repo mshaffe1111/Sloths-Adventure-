@@ -17,6 +17,7 @@ import { bellNoise, landingNoise, newFall, stepFall, type Sound } from './heroNo
 import { DROWSY, GONE_AFTER, beat, coolOf, foodChain, hear, hurt, landed, newPredator, reachBox, sparedPass, stepPredator, tellOf, touches, FLEE_OFF } from './predators/core.ts';
 import { castDef } from './predators/registry.ts';
 import { lureGates, stepLures, type LurePost } from './predators/lure.ts';
+import { hearRail, newRail, railHurt, railY, resetRail, stepRail } from './predators/rail.ts';
 import { TAUGHT } from './predators/roster.ts';
 import type { Box, PredatorDef, PredatorState, Prey, Scene, Way } from './predators/types.ts';
 import { STILLNESS, calm, inCover, isStill, moving, newStill, stepStill, type Cover } from './stillness.ts';
@@ -57,6 +58,8 @@ export interface CastMember {
   foot: number;
   /** it has left for good (chased off, knocked off its branch): counted once */
   cleared: boolean;
+  /** how it was laid (newPredator's own row): what a tangle puts it back to (tangled) */
+  born: Parameters<typeof newPredator>[1];
 }
 
 /** what happened on a step, for the engine's sounds, sparks and counts. One record, reused: read it before the next step */
@@ -66,8 +69,8 @@ export interface CastStep {
   struck: Enemy[];
   /** a sweeper whose act began on its free pass (core.ts sparedPass): it dives and pulls up short, no box hurts (once an act) */
   spared: Enemy[];
-  /** the boxes that hurt this step, each with its animal */
-  hurts: Array<{ e: Enemy; box: Box }>;
+  /** the boxes that hurt this step, each with its animal, and what its catch does (PredatorDef.catch: ENG-35G's 'tangle'; absent, the hurt) */
+  hurts: Array<{ e: Enemy; box: Box; catch?: 'tangle' }>;
   /** animals that just left for good */
   cleared: Enemy[];
   /** traps that came down this step */
@@ -140,15 +143,20 @@ export class CastPlay {
       const kind = data.kinds.includes(e.type) ? castDef(e.type, world) : undefined;
       if (!kind || e.defeated) continue;
       // (an animal laid on a stage clock keeps it: the kind run on the beat, by the animal's data, never by its kind; the lead's 11-15 rule)
-      const def: PredatorDef = e.kitBeat ? { ...kind, onBeat: true } : kind;
-      const ground = groundUnder(platforms, e);
+      // (a kind the stage plays with the tangle catch, CastData.tangle: hush.ts)
+      const def: PredatorDef = { ...kind, ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
+      // (a roof-rail hunter's ground is its rail: its head is on it, at the rail's y for its x, predators/rail.ts)
+      const rail = def.rail && e.kitRail?.length ? e.kitRail : undefined;
+      const ground = rail ? railY(rail, e.x) : groundUnder(platforms, e);
       // (a perched sweeper sits on its snag's branch, SNAG_PERCH over the ground under it: its body's post; 1-7 beat 12)
       const perched = !!e.kitPerch && def.habit === 'sweep';
       // (the one piece of floor under it: where a bell's call may walk it, past its round, core.ts drawn)
       const fl = platforms.find((p) => p.x <= e.x && p.x + p.width >= e.x && Math.abs(p.y - ground) < 1);
-      const s = newPredator(def, { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, ...(fl && !perched ? { floorMinX: fl.x, floorMaxX: fl.x + fl.width } : {}), facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) });
+      const born: CastMember['born'] = { x: e.x, y: perched ? ground - SNAG_PERCH : ground, minX: e.patrolMinX, maxX: e.patrolMaxX, ...(fl && !perched ? { floorMinX: fl.x, floorMaxX: fl.x + fl.width } : {}), facing: e.facing, asleep: !!e.asleep, cool: e.kitCool, free: e.kitFree, ...(perched ? { perched } : {}), ...(e.kitPasses !== undefined ? { passes: e.kitPasses } : {}), ...(e.kitGlance !== undefined ? { glance: e.kitGlance } : {}) };
+      const s = newPredator(def, born);
+      if (rail) s.rail = newRail({ minX: e.patrolMinX, maxX: e.patrolMaxX, rail });
       e.kit = s;
-      const m: CastMember = { e, def, s, foot: ground - e.y, cleared: false };
+      const m: CastMember = { e, def, s, foot: ground - e.y, cleared: false, born };
       this.members.push(m);
       this.sync(m, 0, 0, false);
     }
@@ -170,6 +178,11 @@ export class CastPlay {
     return sparedPass(m.def, m.s, easy);
   }
 
+  /** the cast's roof-rail hunters (predators/rail.ts): drawn on their rail (railArt.ts), not as an animal on the ground */
+  get railers(): CastMember[] {
+    return this.members.filter((m) => !!m.s.rail);
+  }
+
   /** is he hidden-still right now (the calm has come all the way in)? For the art */
   isStill(easy: boolean): boolean {
     return isStill(this.still, STILLNESS[easy ? 'easy' : 'normal']);
@@ -189,6 +202,8 @@ export class CastPlay {
     o.noticed.length = o.told.length = o.struck.length = o.spared.length = o.hurts.length = o.cleared.length = o.fell.length = o.froze.length = o.heard.length = 0;
     o.landed = null;
     o.woke = 0;
+    // (the setting, before anything is heard: a roof-rail hunter hears less far on Easy, predators/rail.ts hearRail)
+    this.scene.easy = easy;
     const set = STILLNESS[easy ? 'easy' : 'normal'];
     stepStill(this.still, hero, dt, set);
     const prey = this.prey;
@@ -244,7 +259,7 @@ export class CastPlay {
         // onBeat kind in play never told nor acted: the beat was proven only on the kit's own fixtures, predators/fixtures.ts)
         const kb = m.e.kitBeat;
         sc.beat = kb && clock ? clock.read(kb.clock, kb.shift ?? 0) : undefined;
-        const ev = stepPredator(m.def, m.s, sc);
+        const ev = m.s.rail ? stepRail(m.def, m.s, sc, this.lures) : stepPredator(m.def, m.s, sc);
         if (ev.notice) o.noticed.push(m.e);
         if (ev.tell) o.told.push(m.e);
         if (ev.beaten === 'still' && m.def.habit !== 'sweep' && (this.teachStill || touches(reachBox(m.def, m.s), hero))) {
@@ -254,8 +269,8 @@ export class CastPlay {
         // (a sweeper's free pass: the dive comes, and pulls up short of him; no box hurts. watcher.ts freeFirst, in the kit)
         const spare = sparedPass(m.def, m.s, easy);
         if (ev.act) (spare ? o.spared : o.struck).push(m.e);
-        const box = spare ? null : hurt(m.def, m.s);
-        if (box) o.hurts.push({ e: m.e, box });
+        const box = spare ? null : m.s.rail ? railHurt(m.def, m.s) : hurt(m.def, m.s);
+        if (box) o.hurts.push({ e: m.e, box, ...(m.def.catch ? { catch: m.def.catch } : {}) });
       }
       if (!m.cleared && (m.s.leaving || m.s.phase === 'gone')) {
         m.cleared = true;
@@ -279,7 +294,7 @@ export class CastPlay {
   private hearAll(n: Sound): void {
     const o = this.out;
     o.heard.push(n);
-    for (const m of this.members) if (hear(m.def, m.s, n) === 'woke') o.woke++;
+    for (const m of this.members) if ((m.s.rail ? hearRail(m.def, m.s, n, this.scene.easy) : hear(m.def, m.s, n)) === 'woke') o.woke++;
   }
 
   /**
@@ -324,6 +339,27 @@ export class CastPlay {
    */
   hums(i: number): boolean {
     return (this.called.get(i) ?? []).some((m) => m.s.drawn || (m.s.phase !== 'rest' && m.s.phase !== 'gone'));
+  }
+
+  /** how this animal's catch plays (PredatorDef.catch): 'tangle' (hush.ts), or undefined (its act hurts as every act does) */
+  catchOf(e: Enemy): PredatorDef['catch'] {
+    return this.members.find((q) => q.e === e)?.def.catch;
+  }
+
+  /**
+   * THE TANGLE'S HOOK (hush.ts, ENG-35G; a tangle kind's own reset, ENG-35H): he was caught by a tangle and goes back to his last lantern.
+   * Every member whose catch is the tangle is put back as it was laid, at its post and at rest (the hunter reset), and the rest stand down
+   * as at any put-back (calm). The engine calls it once a catch, before he is put back
+   */
+  tangled(easy: boolean): void {
+    for (const m of this.members) {
+      if (m.def.catch !== 'tangle' || m.s.phase === 'gone') continue;
+      Object.assign(m.s, newPredator(m.def, m.born));
+      // (a roof-rail hunter's own reset too: asleep on its loop, its tip up, no search, a full beat before it may tell; predators/rail.ts)
+      if (m.s.rail) resetRail(m.def, m.s, easy);
+      this.sync(m, 0, 0, false);
+    }
+    this.calm(easy);
   }
 
   /** this animal's act just took a heart (the engine's hurt): one act, one heart, it pulls up (core.ts landed) */

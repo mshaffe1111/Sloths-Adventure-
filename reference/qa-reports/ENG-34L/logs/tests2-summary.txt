@@ -1,0 +1,12 @@
+head 4ea7ce9d 11:32 AM
+not ok 175 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 199 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 200 - route: a jump down past ground in between lands on that ground first
+not ok 201 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 202 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# tests 202
+# pass 196
+# fail 5
+# todo 1
+EXIT 1
+11:40 AM

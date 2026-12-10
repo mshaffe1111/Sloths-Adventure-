@@ -1,0 +1,49 @@
+1-6 easy default upright: after the 3rd put-back her card reads: "DotRun first, then flick up and forward!Skip tips" (the rung's line "Run first, then flick up and forward!", on the card 13870 ms after the respawn wait, 0 taps)
+  still a: card reads "DotRun first, then flick up and forward!Skip tips"
+  still b: card reads "DotRun first, then flick up and forward!Skip tips"
+1-6 easy default upright: put-backs 4; piece gap from 2; lives/x now 9:850
+  SAID (1):
+        18 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (7):
+       5.3 "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+      18.1 "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!"
+      36.5 "DotRun first, then flick up and forward!Skip tips"
+      38.6 "Dot+1Run first, then flick up and forward!Skip tips"
+      45.5 (none)
+      52.8 "DotThis way, Pokey! Try over here."
+      67.2 (none)
+1-6 easy quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 easy quiet upright: put-backs 4; piece gap from 2; lives/x now 9:850
+  SAID (2):
+      18.2 Run first, then flick up and forward!
+      69.7 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (0):
+1-6 normal default upright: after the 3rd put-back her card reads: "DotRun first, then flick up and forward!Skip tips" (the rung's line "Run first, then flick up and forward!", on the card 18229 ms after the respawn wait, 0 taps)
+  still a: card reads "DotRun first, then flick up and forward!Skip tips"
+  still b: card reads "DotRun first, then flick up and forward!Skip tips"
+1-6 normal default upright: put-backs 4; piece gap from 2; lives/x now 5:140
+  SAID (1):
+      16.6 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (6):
+       5.3 "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!"
+      11.4 "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!"
+      16.8 "Dot+2Run through petals to pick them up.Tap here when you've read it. I'll wait!"
+      30.4 "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!"
+      38.9 "DotRun first, then flick up and forward!Skip tips"
+      47.9 (none)
+1-6 normal quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+  still a: card reads ""
+  still b: card reads ""
+1-6 normal quiet upright: put-backs 4; piece gap from 2; lives/x now 5:140
+  SAID (2):
+      16.6 Run first, then flick up and forward!
+      66.3 Run first, then flick up and forward!
+  STORY CARDS (0): none
+  CARDS (0):
+EXIT 0
+EXIT 0

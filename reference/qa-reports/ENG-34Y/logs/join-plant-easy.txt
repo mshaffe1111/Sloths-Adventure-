@@ -1,0 +1,11 @@
+PLANT 2 (measure only, not a test; 11:27 PM ET): engine.ts back to the unrouted line 'onHum(st, (e) => m.hear(e, this.gameTime))', and a copy of humJoin.test.ts that prints what reached the sound after the door instead of asserting
+# PLANT ADULT normal: hear handed 10 replayed; band cues after the door 0; his voices after the door 10 of 10 replayed
+# PLANT KID normal: hear handed 10 replayed; band cues after the door 0; his voices after the door 10 of 10 replayed
+# PLANT ADULT normal rushed half a beat: hear handed 10 replayed; band cues after the door 0; his voices after the door 10 of 10 replayed
+# PLANT ADULT easy: hear handed 10 replayed; band cues after the door 5; his voices after the door 5 of 10 replayed
+# PLANT KID easy: hear handed 10 replayed; band cues after the door 5; his voices after the door 5 of 10 replayed
+# PLANT ADULT easy rushed half a beat: hear handed 10 replayed; band cues after the door 5; his voices after the door 5 of 10 replayed
+# tests 1
+# pass 1
+# fail 0
+EXIT 0

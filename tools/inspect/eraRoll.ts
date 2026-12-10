@@ -15,6 +15,9 @@ import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
+import { railFloor, type RailHead } from '../../src/game/railTime.ts';
+import { castDef } from '../../src/game/predators/registry.ts';
+import type { LeafStrip } from '../../src/game/hush.ts';
 import { along, stretchLen, type GaitDef } from '../../src/game/gait.ts';
 import { STAGE_SECONDS, EXPERT_SECONDS, G as GROUND } from '../../src/game/protoStage.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
@@ -165,6 +168,19 @@ function goalTargets(type: string, st: Stage): Array<{ x: number; y: number }> {
   return [...pts].sort((a, b) => a.x - b.x);
 }
 
+/** the stage's roof-rail heads (an animal laid on a rail, direct/lay.ts: kitRail, its sleeping loop patrolMinX..patrolMaxX), with its kind's data */
+function railHeads(st: Stage): RailHead[] {
+  const world = (st as { config: { worldIndex: number } }).config.worldIndex;
+  const out: RailHead[] = [];
+  for (const e of (st as { enemies: Array<{ type: string; kitRail?: unknown[]; patrolMinX: number; patrolMaxX: number }> }).enemies) {
+    const def = e.kitRail?.length ? castDef(e.type, world) : undefined;
+    if (def?.rail) out.push({ def, loop: [e.patrolMinX, e.patrolMaxX] });
+  }
+  return out;
+}
+/** the stage's dry-leaf strips (hush.ts; direct/lay.ts) */
+const leafStrips = (st: Stage): LeafStrip[] => (st as { hush?: { leaves: LeafStrip[] } }).hush?.leaves ?? [];
+
 function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   const route = findRoute(st, targets);
   const samples = sampleRoute(route);
@@ -176,7 +192,11 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
     const a = samples.find((p) => along(g, p.x) >= 0), b = samples.find((p) => along(g, p.x) >= stretchLen(g));
     return a && b ? Math.max(0, b.base - a.base) : 0;
   };
-  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own);
+  // (and under a roof-rail head asleep over dry leaves, no quicker than its script, railTime.ts: over each such head's creep band, the
+  //  longer of the route's own time there and the head's; a head over bare floor holds him nothing)
+  const at = (x: number) => samples.find((p) => p.x >= x);
+  const ownX = (x0: number, x1: number) => { const a = at(x0), b = at(x1); return a && b ? Math.max(0, b.base - a.base) : NaN; };
+  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX);
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 

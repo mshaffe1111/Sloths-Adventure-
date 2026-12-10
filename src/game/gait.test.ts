@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  GAIT_REST, TELL_MIN, along, checkGait, footOfStart, gaitX, gaitsFaults, lying, usedPrints, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
+  GAIT_REST, HOLD_U, TELL_MIN, along, checkGait, footOfStart, gaitX, gaitsFaults, lying, usedPrints, headUp, knockTo, listening, newGait, printsOf, respawnGait, setOf, stepGait, walking,
   type GaitDef, type GaitEvent, type GaitHero, type GaitLink, type GaitPhase, type GaitSet, type GaitState,
 } from './gait.ts';
 
@@ -427,4 +427,61 @@ test('gaitsFaults refuses an impossible chain in words, each planted once; check
   assert.ok(checkGait({ ...CLOSING, sleeps: true }).some((b) => /it sleeps and it has a closing/.test(b)));
   assert.ok(checkGait({ ...TWO, after: 2 }).some((b) => /never its own/.test(b)));
   assert.deepEqual(checkGait(ONE).concat(checkGait(TWO)), []);
+});
+
+/** ONE WHO OBEYS IS NEVER TROD (ENG-33V; the lead's ruling 8:36 PM 12-08): a giant walking TOWARD him (its way against his stretch's) */
+const TOWARD: GaitDef = { ...DEF, dir: -1, x: 2000 };
+function runLinked(def: GaitDef, n: number, hero: (f: number, s: GaitState) => Partial<GaitHero>, link: (f: number, s: GaitState) => GaitLink) {
+  const set = setOf(def, false), prints = printsOf(def), out: GaitEvent[] = [], s = newGait(def, false), log: Frame[] = [];
+  for (let f = 0; f < n; f++) {
+    stepGait(def, set, s, { ...STILL, ...hero(f, s) }, DT, prints, out, link(f, s));
+    log.push({ f, phase: s.phase, ev: out.slice(), x: gaitX(def, s), listening: listening(set, s) });
+  }
+  return { s, log };
+}
+
+test('ONE WHO OBEYS IS NEVER TROD: walking toward him, a foot in the air due down within its reach of him (GaitLink.lands) HOLDS, up, while he walks on through having stood still through its last stop, and comes down the step he is clear; one who STANDS there is waited for a step\'s time at most (ENG-33U); one who moved in its last stop and was stamped is trod as before; a giant walking his way never holds', () => {
+  // (Normal: 3 steps, footfalls 23, 47, 71; the 2 s stop 71-131; the next walk lifts on 131, its footfalls 155 and 179)
+  const lands = (from: number, to: number) => (f: number): GaitLink => ({ lands: f >= from && f < to });
+  const walkOn = (from: number, to: number) => (f: number): Partial<GaitHero> => ({ moving: f >= from && f < to });
+  const falls = (log: Frame[], a: number, b: number) => at(log, 'footfall').filter((f) => f >= a && f < b);
+  const plain = runLinked(TOWARD, 182, () => ({}), () => ({}));
+  assert.deepEqual(falls(plain.log, 0, 182), [23, 47, 71, 155, 179], 'out of its reach: every foot lands as it always did');
+  // (he stood through the stop, sets off at 136 and is coming under the foot's print, or under it, from 136 to 160)
+  const ts: number[] = [];
+  const held = runLinked(TOWARD, 200, walkOn(136, 200), (f, s) => { if (f > 137 && f <= 160) ts.push(s.t); return { lands: f >= 136 && f < 160 }; });
+  const down = falls(held.log, 131, 200);
+  assert.ok(down[0] >= 160 && down[0] < 160 + frames(0.8 * (1 - HOLD_U)) + 2, `the foot due at 155 held up while he came through, down soon after he was clear (${down[0]})`);
+  assert.ok(Math.max(...ts) <= HOLD_U * 0.8 + 1e-6, `held high in its lift: never further through its step than HOLD_U while he was coming (${Math.max(...ts).toFixed(3)} s)`);
+  assert.equal(held.s.obeyed, true);
+  assert.equal(held.log[down[0]].x, 2000 - 4 * 100, 'it lands where it would have: on its line, a stride on');
+  // (he stands on its print the whole walk: waited for a step's time at most, then it comes down: no wait without end, ENG-33U)
+  const stands = runLinked(TOWARD, 230, () => ({}), lands(131, 230));
+  const fell = falls(stands.log, 131, 230)[0];
+  assert.ok(fell > 155 && fell <= 155 + frames(0.8) + 1, `standing on its print as it walks: a pause is waited out, a step's time at most (${fell})`);
+  // (he moves through the stop's listen window: heard (no spare), told, stamped; the stop goes on after the stamp, and he walks in)
+  const moved = runLinked(TOWARD, 400, (f) => ({ moving: (f >= 90 && f < 100) || f >= 200 }), (f, s) => ({ lands: s.phase === 'walk' && s.beat === 1 && s.step === 0 && s.t > 0.5 }));
+  assert.ok(moved.s.stamps >= 1, 'he moved in the stop and was stamped, as always');
+  assert.equal(moved.s.obeyed, false);
+  const resume = moved.log.findIndex((fr, i) => i > 71 && fr.phase === 'walk');
+  assert.equal(at(moved.log, 'footfall').find((f) => f > resume), resume + 24, 'stamped in its last stop: the first foot of the walk on lands on him as it always did');
+  const sameWay = runLinked(DEF, 182, walkOn(140, 182), lands(150, 160));
+  assert.deepEqual(falls(sameWay.log, 131, 182), [155, 179], 'a giant walking his way never holds (he keeps behind it, gaitPiece.ts keepBehind)');
+});
+
+test('ONE WHO OBEYS IS NEVER TROD, the walk\'s last foot: he froze within its reach as its head came up for the stop: it stops then, with that foot raised (GaitState.up), never down on him, and the foot finishes its step when it walks again, down on its line a stride on', () => {
+  // (Normal: footfalls 23, 47, then the walk's last foot is due at 71 and the 2 s stop follows; he stands in its reach from 60)
+  const ups: boolean[] = [];
+  // (he is clear of its print as it walks again)
+  const r = runLinked(TOWARD, 200, () => ({}), (f, s) => { ups.push(!!s.up); return { lands: f >= 60 && f < 115 }; });
+  const falls = at(r.log, 'footfall');
+  assert.deepEqual(falls.slice(0, 2), [23, 47]);
+  assert.ok(!falls.includes(71), 'the last foot did not come down on him');
+  const s0 = r.log.findIndex((fr) => fr.phase === 'stop'), s1 = r.log.findIndex((fr, i) => i > s0 && fr.phase === 'walk');
+  assert.ok(s0 > 47 + frames(0.8 * HOLD_U) - 2 && s0 <= 71, `it stopped as the foot reached its hold, no later than its own time (${s0})`);
+  assert.equal(s1 - s0, frames(2), 'the whole stop');
+  assert.ok(ups.slice(s0 + 1, s1).every(Boolean), 'with that foot raised through the stop');
+  const next = falls.find((f) => f > 71)!;
+  assert.ok(next > s1 && next <= s1 + frames(0.8 * (1 - HOLD_U)) + 1, `and down as it walked on, the rest of its step (${next})`);
+  assert.equal(r.log[next].x, 2000 - 3 * 100, 'on its line, a stride on');
 });

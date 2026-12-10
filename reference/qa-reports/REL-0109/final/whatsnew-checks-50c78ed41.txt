@@ -1,0 +1,34 @@
+REL-0109 What's New 0.10.9 on 50c78ed41: each line against the code (grep -n on the frozen tree)
+== title 'Glowworms and sleeping vines' (the lead, 7:44 PM)
+== 1 'New stage: The Humming Glowworms. They hum when I bump them.'
+98:    S('sprint', 'The Humming Glowworms', 'Stand still and listen. Then creep along to the hum.'),
+11: *   - it HUMS (3-4, ENG-34B): a thread laid with a `note` is PLAYED when he touches it, grabs it or creeps past under its end, once a
+36:  bump: 'Ooh. They hum when you bump them.',
+== 2 'I stand still on a glowing ledge, and they show me their tune.'
+14: *     its threads gold; a sloth who stands still on a phrase's listening ledge is shown its threads in order, one a beat (the score).
+2: * ledgeGlow — the LISTENING LEDGE's floor glow (3-4; phrase.ts ListeningLedge): a soft light on the ledge's floor, the width of the
+38:  listen: "Stand still. They'll show you the tune.",
+== 3 'Then I creep along and play it back. Hum it right and they turn gold.'
+5: * and his steady creep plays it back, one hum a step. Height follows the tune: UP three times (phrase 2's climb, and two climbs after
+13: *     only clock). A knotted hum climb is a note at the grab and one at each knot, climbed a knot a beat. A phrase played all TRUE turns
+== 4 'New stage: Sleeping Vines. An old thorn vine sleeps on the cave roof.'
+99:    S('stealth', 'Sleeping Vines', 'The old thorn vines are asleep. Do not wake them.'),
+2: * predators/rail — the ROOF-RAIL hunter (ENG-35H; 3-5's Old Thorn, reference/design/v2/3-5.md §6): a great vine's head that moves only
+5: *   ASLEEP   (rest, asleep)       eyes shut; it drifts its loop and sees nothing. A noise in reach wakes it to WARY (still sloths are safe).
+== 5 'I hide in the moss, creep over dry leaves and run to the light.'
+146:   *  silent) and moss CURTAINS (a cover on the floor, drawn in front of him: in one and still, he is hidden from every watcher) */
+28:  leaves: { step: 56, walk: 300, creep: 140, creepV: 120, still: 25 },
+62:  fears: ['lantern'],
+11: *   lost                          he is in cover and still (stillness.ts), or stands in a lantern's light (a lure post it fears: it never
+== 6 'I toss a pebble, and the vine goes to look where it landed.'
+151:   * PEBBLES (the puzzle kit's pebble, puzzleKit.ts ITEM.pebble: picked up with a punch, carried, thrown; noisy where it lands, and the
+6: *   WARY     (hunt, drawn)        one eye open: it goes along its rail to the noise's spot and looks there with its eye-light, a cone straight
+== 7 'If I slip up three times in one spot, Dot reminds me how to get past it.'
+2: * The help ladder's first rung on every stage but 1-1 (help.md §4, the 3 row; ENG-HL1): a player set back three times at ONE piece
+12: * NO NEW WORDS: every line here is one the game already teaches (dotLinesData.ts, LESSON_DOT in lessons.ts, the ladder's MOVE_LINES).
+1188:    // (every other stage: the ladder's first rung, helpRung.ts: Dot's taught line for a piece after 3 put-backs at it, both settings)
+== date 2026-12-09 = TZ=America/New_York date at the commit (634363850, 8:0x PM 12-09)
+23:    version: '0.10.9',
+24-    date: '2026-12-09',
+25-    title: 'Glowworms and sleeping vines',
+4:  "version": "0.10.9",

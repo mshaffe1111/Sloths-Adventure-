@@ -1,0 +1,11 @@
+old 564 tests [15, 54, 65, 50, 122, 67, 75, 54, 62, 0], new 572 tests [66, 15, 38, 64, 16, 125, 83, 37, 68, 60, 0]
+  + 1x PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+  + 1x THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  + 1x THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  + 1x THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  + 1x THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  + 1x planted: with dripWait off, drips find the bots (every bot, both settings, seeds 1-8)
+  + 1x the in-step case (set on the first cap a quarter second before the row shivers), every bot, both settings, seeds 1-16: with inStep no cap goes dark under a bot; planted, inStep off: they wait out the next cap's shiver and go down with it
+  + 1x with the skills, every bot on both settings over seeds 1-16: the exit, no life lost, no let-go into the water, no drip on him, no cap dark under him
+
+Located (git grep on bd07a3db5): tools/inspect/plainBots.test.ts (new file, ENG-34E e046f835f: the 4 player tests from one template + the PLANTED test), tools/inspect/barBots.test.ts (new file, ENG-34A 0855d93a1/d37517744: 3 tests). Both arrived with t-direct-34. vs 50c78ed41 (run 48448210839): identical by name, 572 = 572.

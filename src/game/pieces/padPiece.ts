@@ -22,7 +22,8 @@ import { beatOf, type Beat } from '../clock.ts';
 import { brickCount, brickNow, type BrickNow } from '../beatBrick.ts';
 import { drawSnapStone, warmSnapStone } from '../snapStoneArt.ts';
 import { newPad, padNow, stepPad, type PadState } from '../ride.ts';
-import { drawCrownLily, drawPad } from '../riverArt.ts';
+import { drawCrownLily, drawPad, drawPadRipple } from '../riverArt.ts';
+import { drawLitCap } from '../w3CapsArt.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceHurt, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { Platform } from '../types.ts';
@@ -52,7 +53,8 @@ export const crownOpen = (plat: Platform): boolean | undefined => OPEN.get(plat)
 class PadPiece implements StagePiece {
   readonly kind = 'pad';
   readonly layers: readonly PieceLayer[] = ['world'];
-  constructor(private readonly runs: Run[], private readonly crowns: Crown[] = []) {}
+  /** `water`: the stage's water line (a lit cap's stalk grows from it and a sunk one goes under it) */
+  constructor(private readonly runs: Run[], private readonly crowns: Crown[] = [], private readonly water?: number) {}
 
   step(dt: number, host: PieceHost) {
     const p = host.player;
@@ -117,6 +119,12 @@ class PadPiece implements StagePiece {
       const pl = r.plat;
       if (pl.x + pl.width < x0 || pl.x > x1) continue;
       if (r.bar) { drawSnapStone(ctx, pl.x, pl.y, pl.width, r.n, r.now.hurts, r.now.tell, r.into, r.u, host.t); continue; }
+      // (a LIT CAP, World 3's beat pad that keeps the bar (barRows.ts 'caps', look 'cap'): its painted cap, lit, dimming, sunk; w3CapsArt.ts)
+      if (pl.pad!.look === 'cap') {
+        const water = this.water !== undefined && this.water > pl.y ? this.water : undefined;
+        drawLitCap(ctx, pl, water, r.now, host.t, (cx, y, w) => drawPadRipple(ctx, cx, y, w, pl.id % 2 === 1));
+        continue;
+      }
       // (the painting's top is laid on the floor exactly: riverArt pondBox, FIX-284; it was drawn 1.15x the floor, its rim over the water)
       drawPad(ctx, pl.pad!.look, pl.x + pl.width / 2, pl.y + 8, pl.width, host.t, r.now, pl.id % 2 === 1);
     }
@@ -144,7 +152,7 @@ export const PAD_PIECE: PieceKind = {
       COUNT.set(plat, { count, beat });
       return { plat, beat, count, now: padNow(count, beat), bar: null, n: 1, into: 0, u: 0 };
     });
-    const piece = new PadPiece(runs, crowns);
+    const piece = new PadPiece(runs, crowns, stage.waterY);
     // (each pad as its clock has it now: a beat row may start down; the player may not be made yet, so no count is stepped here)
     for (const r of runs) {
       if (!r.count) piece.read(r, host);

@@ -8,7 +8,7 @@ import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, dotStageConfig } from './extraStages.ts';
 import { generateStage, listedRoll, setLayoutVariant } from './stageGenerator.ts';
-import { stageAnims, stageExtras } from './sheetWarm.ts';
+import { stageAnims, stageExtras, stageRails } from './sheetWarm.ts';
 import { SPRITES } from './spriteSheets.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { isGen2Stage } from './gen2/game.ts';
@@ -23,12 +23,12 @@ test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle 
   assert.deepEqual(stageSheets(lvl('4-3'), on).slice(0, 4), ['kit:1', 'kit:4', 'w4-props', 'w4-falls']);
 });
 
-test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and no creature sheet: its frogs and threads are drawn in code', () => {
+test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code', () => {
   for (let m = 1; m <= 9; m++) {
     const s = stageSheets(lvl(`3-${m}`), on);
     assert.deepEqual(s.slice(0, 3), ['kit:1', 'kit:3', 'w3-props'], `3-${m}`);
   }
-  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
+  assert.deepEqual(stageSheets(lvl('3-3'), on).slice(3), ['giant', 'hum-thread', 'kit-pieces', 'water-signs', 'dress:3', 'perch', ...everyStage(3)]);
 });
 
 test('every stage but Dot\'s flight gets the painted checkpoint, pickups and finds sheet, its world\'s gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)', () => {
@@ -101,7 +101,10 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           // (and World 2's new sheet where its dressing lays a piece from it: riverArt.ts drawW2Decor `nw`, w2NewArt.ts; 2-3's post, BUILD-23b)
           const w2New = ((st as { proto?: { decor?: Array<{ nw?: string }> } }).proto?.decor ?? []).some((q) => !!q.nw);
           // (and a walking giant: its painted pictures, giantArt.ts, ENG-33T)
-          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : [])];
+          // (and a roof-rail hunter: its painted head, eyes, tip and body, railArt.ts, the 'rail' key; it has no creature sheet, REL-0109)
+          // (and World 3's painted hum pieces, humArt.ts, ENG-34P: a thread, a drip (a pod with no vine), a backdrop; a lit cap is World 3's cap)
+          const hum = [...(st.threads?.length ? ['hum-thread'] : []), ...((st.pods ?? []).some((q) => q.vine === undefined) ? ['hum-drip'] : []), ...(st.backdrops?.length ? ['hum-grotto'] : []), ...(st.platforms.some((q) => q.pad?.look === 'cap') ? ['w3-caps'] : [])];
+          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : []), ...(stageRails(st) ? ['rail'] : []), ...hum];
           for (const k of keys) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k}`);
           // the painted hazards (zoneArt.ts, w4Play.ts): spore mushrooms on World 3's sheet, web bridges on World 5's and web patches on Dot's, 4-3's pool log on the kit, World 4's falls on its sheet
           const hazards = new Set<string>();

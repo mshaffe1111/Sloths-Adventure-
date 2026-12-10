@@ -1,0 +1,1 @@
+  164.97 single from 16996,798 hold 0.53 up 0.00 d2 0.45 2nd false -> 17087,716 ok

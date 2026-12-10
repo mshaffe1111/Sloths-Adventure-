@@ -125,8 +125,56 @@ export interface PredatorDef {
   first: Way;
   /** kinds it runs from (the food chain): one of them awake and near chases it off by its 'lure' outcome */
   fears?: readonly string[];
+  /** how its catch plays: 'tangle' (3-5, hush.ts): soft thorns, no hurt pose, back at the last lantern (Normal a heart, Easy none),
+   *  and the hunter is put back (castPlay.ts tangled). Absent: its act hurts as every act does */
+  catch?: 'tangle';
   /** a sweeper's glance between its passes (red light, green light): its head turns toward him on an uneven rhythm (Glance) */
   glance?: Glance;
+  /** a ROOF-RAIL hunter (predators/rail.ts): its head moves only along its roof path, in three moods, and its feeling tip is its act */
+  rail?: RailDials;
+}
+
+/**
+ * A roof-rail hunter's dials (predators/rail.ts; ENG-35H, 3-5's Old Thorn). Its head moves only along the rail a stage lays (direct/lay.ts
+ * `rails`). ASLEEP it drifts its loop at `speed.rest` and sees nothing; a noise in reach (x `easyHear` on Easy) makes it WARY: it goes to the
+ * noise's spot at `wary` px/s and looks there with its eye-light (`cone`) for `hears` s; HUNTING (seen moving in its light, after its tell) it
+ * chases at `speed.hunt` (Easy x easy.speed). It loses him in cover when he is still (stillness.ts), or in a lantern's light (a lure post it
+ * fears: it never enters one's reach), then SEARCHES the last seen spot for `search` s, goes back to wary, then to sleep. While it hunts its
+ * feeling tip finds a sloth still in the open: its shadow shows `shadow` s before the tip touches for the act's seconds
+ */
+export interface RailDials {
+  /** px/s going to a noise */
+  wary: number;
+  /** the eye-light: a cone straight down from the head, `deep` px long, `wide` px either side at its far end (and `near` at the head) */
+  cone: { deep: number; wide: number; near: number };
+  /** seconds it searches the last spot it saw him (Easy's own) */
+  search: { normal: number; easy: number };
+  /** seconds the tip's shadow shows before it touches (Easy's own) */
+  shadow: { normal: number; easy: number };
+  /** how far below the rail the tip reaches (px): about 2.5 Pokey heights */
+  tip: number;
+  /** its hearing on Easy, as a multiple of a noise's reach (never over 1) */
+  easyHear: number;
+  /** the edge pulse: it shows on the screen's edge while it is off screen and within this far (px; Easy's own) */
+  pulse: { normal: number; easy: number };
+}
+
+/** a roof-rail hunter's own state on top of the kit's (predators/rail.ts) */
+export interface RailState {
+  /** the rail's points, left to right */
+  pts: ReadonlyArray<{ x: number; y: number }>;
+  /** where its asleep loop runs (x) */
+  loop: [number, number];
+  /** the mood the art shows */
+  mood: 'asleep' | 'wary' | 'hunting';
+  /** where it last saw him (x) and seconds searching there (-1: not searching) */
+  lastX: number;
+  search: number;
+  /** the feeling tip: none, its shadow on the ground, touching, or drawing back up; where it feels (x, the ground's y), seconds in it */
+  tip: 'none' | 'shadow' | 'touch' | 'up';
+  tipT: number;
+  tipX: number;
+  tipY: number;
 }
 
 /**
@@ -198,6 +246,8 @@ export interface Post {
   passes?: number;
   /** this one's glance over its kind's (Glance), or false: it never glances (a stage's own dial, the still row's) */
   glance?: Glance | false;
+  /** a roof-rail hunter's rail (its points, left to right): its head is on it, its loop is minX..maxX */
+  rail?: ReadonlyArray<{ x: number; y: number }>;
 }
 
 export type Phase = 'rest' | 'hunt' | 'tell' | 'act' | 'recover' | 'stunned' | 'flee' | 'gone';
@@ -256,6 +306,8 @@ export interface PredatorState extends Listener {
   /** a sweeper's glance dials (Post.glance over PredatorDef.glance), and where its head is in it */
   glance?: Glance;
   gl?: GlanceState;
+  /** a roof-rail hunter's own state (predators/rail.ts) */
+  rail?: RailState;
 }
 
 /** what a predator reads of Pokey on a frame */

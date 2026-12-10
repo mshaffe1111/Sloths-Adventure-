@@ -1,0 +1,23 @@
+REL-0109: does a check finished on 634363850 read finds.ts's hint text? (the lead's rule 4, 8:24 PM)
+git diff --name-only 634363850 50c78ed41 outside reference/:
+src/game/finds.ts
+== every reader of a find's hint in src (git grep -nE '\.hint\b' -- src, tests out):
+src/components/dot/DotGuide.tsx:1049:          if (!v.flight && !ev.show.hint && offersSkip(ev.show.line, run.help, run.stageId)) {
+src/components/dot/DotGuide.tsx:1606:            {show!.hint && <p className="dg-hint">{show!.hint}</p>}
+src/components/satchel/FindsTab.tsx:36:        <div className="tr-ct">{has ? `World ${f.world}` : f.hint}</div>
+src/components/satchel/FindsTab.tsx:91:          <div className="tr-ct">{opened ? 'Quest bonus' : BONUS_FIND.hint}</div>
+src/components/satchel/ScenesTab.tsx:46:                        <small>{ok ? KIND_LABEL[e.kind] : e.hint}</small>
+src/components/satchel/ScenesTab.tsx:57:                  <small>{g.items[0].hint}</small>
+src/game/dotGuide.ts:350:    return Math.max(readMs(s.hint ? `${s.line.text} ${s.hint}` : s.line.text) * k, s.line.ms ?? 0);
+src/game/dotGuide.ts:371:    if (c.hint) this.tapHint = false;
+src/game/dotGuide.ts:494:      this.cur.hint = TAP_HINT;
+src/game/dotGuide.ts:593:      else if (!isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.best(now, env)?.line.laid) why = 'read';
+src/game/finds.ts:457:for (const f of ALL_FINDS) if (DOT_HINTS[f.id]) f.hint = DOT_HINTS[f.id];
+src/game/mixer/w1mix.ts:987:    if (n.hint && !n.hintAtEnd) L.hints.push({ x: c.x + 60, text: n.hint, pad: n.padHint ?? n.hint, keys: n.padHint ?? n.hint, ...(c.y >= 600 ? { belowY: c.y - 60 } : { aboveY: c.y + 60 }) } as StageHint);
+src/game/mixer/w1mix.ts:1126:    if (n.hint && n.hintAtEnd) L.hints.push({ x: c.x - 120, text: n.hint, pad: n.padHint ?? n.hint, keys: n.padHint ?? n.hint, ...(c.y >= 600 ? { belowY: c.y - 60 } : { aboveY: c.y + 60 }) } as StageHint);
+src/game/sceneList.ts:63:      out.push({ id: `mem_${m}`, world: w, kind: def.kind === 'memory' ? 'memory' : TOWER.has(m) ? 'tower' : 'turn', title: def.title, hint: def.hint, memory: m });
+src/game/w2Sections.ts:196:      k.hint(k.x + 10, tip[0], tip[1], tip[2]);
+src/game/w2Sections.ts:302:      k.hint(180, 'More little ones in the reeds! Free them before the water rises.');
+src/game/w2Sections.ts:304:      k.hint(k.x - 220, 'Back on the bank before the islands go under!');
+src/game/w2Sections.ts:311:      k.hint(k.x + 10, 'Deep water now. Be quick!');
+== verdict: the hint (FindDef.hint, set from DOT_HINTS at finds.ts:457) is read only by the Satchel's Finds tab (src/components/satchel/FindsTab.tsx:36, a DOM menu; sceneList.ts:63 is a memory's hint, not a find's). drawcheck plays stages and counts canvas work per frame (tools/perf/drawcheck.mjs scenarios: stages in play), and never opens the Satchel: drawcheck-634363850 (PASS 48/48, 1039 s) STANDS for 50c78ed41. clipcheck (menu screens) does read it: it runs in CI on 50c78ed41.

@@ -1,0 +1,49 @@
+REL-0108 5e: drawcheck's 3-3 scenes on 1dd2e361c (raw results /tmp/drawcheck-rbokN5/{land,port}.json; the head is named in drawcheck-1dd2e361c.txt): the giant's draw sites measured
+land: 159 draw sites, 23 in gaitDraw.ts/giantArt.ts; spots x 650, 3000, 5975, 13600
+   gaitDraw.ts:479 (drawPrint) n={'save': 290} | ctx.save();
+   gaitDraw.ts:482 (drawPrint) n={'drawImage': 290, 'src:img': 290} | ctx.drawImage(pic, -w / 2, -h, w, h);
+   gaitDraw.ts:484 (drawPrint) n={'restore': 290} | ctx.restore();
+   gaitDraw.ts:493 (drawFootShadow) n={'save': 12} | ctx.save();
+   gaitDraw.ts:497 (drawFootShadow) n={'fill': 12} | ctx.fill();
+   gaitDraw.ts:502 (drawFootShadow) n={'stroke': 12} | ctx.stroke();
+   gaitDraw.ts:503 (drawFootShadow) n={'restore': 12} | ctx.restore();
+   gaitDraw.ts:343 (drawGait) n={'save': 8} | ctx.save();
+   gaitDraw.ts:290 (drawLeg) n={'save': 16} | ctx.save();
+   gaitDraw.ts:296 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:297 (drawLeg) n={'restore': 16} | ctx.restore();
+   gaitDraw.ts:368 (drawGait) n={'drawImage': 8, 'src:img': 8} | if (p) ctx.drawImage(p, bx, by, B.w * k, B.h * k);
+   gaitDraw.ts:379 (drawGait) n={'restore': 8} | ctx.restore();
+   gaitDraw.ts:343 (drawGait) n={'save': 8} | ctx.save();
+   gaitDraw.ts:290 (drawLeg) n={'save': 16} | ctx.save();
+   gaitDraw.ts:296 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:297 (drawLeg) n={'restore': 16} | ctx.restore();
+   gaitDraw.ts:355 (drawGait) n={'restore': 8} | ctx.restore();
+   gaitDraw.ts:449 (drawWall) n={'save': 8} | ctx.save();
+   gaitDraw.ts:463 (drawWall) n={'drawImage': 24, 'src:img': 24} | for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.band, x0, -wall.h + 
+   gaitDraw.ts:464 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);
+   gaitDraw.ts:465 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, T, A.w, A.h - T, x0, -footH, W, footH);
+   gaitDraw.ts:466 (drawWall) n={'restore': 8} | ctx.restore();
+port: 139 draw sites, 23 in gaitDraw.ts/giantArt.ts; spots x 650, 3000, 5975, 13600
+   gaitDraw.ts:479 (drawPrint) n={'save': 60} | ctx.save();
+   gaitDraw.ts:482 (drawPrint) n={'drawImage': 60, 'src:img': 60} | ctx.drawImage(pic, -w / 2, -h, w, h);
+   gaitDraw.ts:484 (drawPrint) n={'restore': 60} | ctx.restore();
+   gaitDraw.ts:493 (drawFootShadow) n={'save': 12} | ctx.save();
+   gaitDraw.ts:497 (drawFootShadow) n={'fill': 12} | ctx.fill();
+   gaitDraw.ts:502 (drawFootShadow) n={'stroke': 12} | ctx.stroke();
+   gaitDraw.ts:503 (drawFootShadow) n={'restore': 12} | ctx.restore();
+   gaitDraw.ts:343 (drawGait) n={'save': 8} | ctx.save();
+   gaitDraw.ts:290 (drawLeg) n={'save': 16} | ctx.save();
+   gaitDraw.ts:296 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:297 (drawLeg) n={'restore': 16} | ctx.restore();
+   gaitDraw.ts:368 (drawGait) n={'drawImage': 8, 'src:img': 8} | if (p) ctx.drawImage(p, bx, by, B.w * k, B.h * k);
+   gaitDraw.ts:379 (drawGait) n={'restore': 8} | ctx.restore();
+   gaitDraw.ts:343 (drawGait) n={'save': 8} | ctx.save();
+   gaitDraw.ts:290 (drawLeg) n={'save': 16} | ctx.save();
+   gaitDraw.ts:296 (drawLeg) n={'drawImage': 16, 'src:img': 16} | ctx.drawImage(pic, -g.pivot[0], -g.pivot[1], g.w, g.h);
+   gaitDraw.ts:297 (drawLeg) n={'restore': 16} | ctx.restore();
+   gaitDraw.ts:355 (drawGait) n={'restore': 8} | ctx.restore();
+   gaitDraw.ts:449 (drawWall) n={'save': 8} | ctx.save();
+   gaitDraw.ts:463 (drawWall) n={'drawImage': 24, 'src:img': 24} | for (let i = n - 1; i >= 0; i--) ctx.drawImage(pic, 0, WALL_DRAW.band, A.w, T - WALL_DRAW.band, x0, -wall.h + 
+   gaitDraw.ts:464 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, 0, A.w, T, x0, -wall.h, W, topH + 0.5);
+   gaitDraw.ts:465 (drawWall) n={'drawImage': 8, 'src:img': 8} | ctx.drawImage(pic, 0, T, A.w, A.h - T, x0, -footH, W, footH);
+   gaitDraw.ts:466 (drawWall) n={'restore': 8} | ctx.restore();

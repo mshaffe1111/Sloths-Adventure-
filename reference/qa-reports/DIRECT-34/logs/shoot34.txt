@@ -1,0 +1,122 @@
+upright {"stage":"3-4","zoom":0.8863636363636364,"vw":440}
+shot 01-hum-bump-upright.png {"t":4.37,"x":554,"y":2700}
+shot 01-hum-thread-upright.png {"t":6.03,"x":661,"y":2700}
+shot 02-ledge-line-upright.png {"t":8.67,"x":1685,"y":2700}
+FRAMING upright ledge 'creep' (standing at its middle, x 1640): its first thread at x 1898, on screen at x 346, y [472,598] of 390x844: IN VIEW
+shot ledge-creep-upright.png {"t":14.57,"x":1640,"y":2700}
+FRAMING upright ledge 'creep' (standing at its lip, x 1680): its first thread at x 1898, on screen at x 310, y [472,598] of 390x844: IN VIEW
+shot ledge-creep-lip-upright.png {"t":19.87,"x":1680,"y":2700}
+shot 03-creep-mid-upright.png {"t":26,"x":2182,"y":2606}
+shot pool-creep-upright.png {"t":40.4,"x":2900,"y":2607}
+shot 04-caps-line-upright.png {"t":43,"x":5324,"y":2700}
+shot 04-caps-dip-upright.png {"t":45.1,"x":5390,"y":2700}
+shot 04-caps-water-upright.png {"t":46.6,"x":6180,"y":2700}
+shot pool-caps-upright.png {"t":47.5,"x":6300,"y":2734}
+FRAMING upright ledge 'answer' (standing at its middle, x 7740): its first thread at x 7998, on screen at x 346, y [472,598] of 390x844: IN VIEW
+shot ledge-answer-upright.png {"t":52.8,"x":7740,"y":2700}
+FRAMING upright ledge 'answer' (standing at its lip, x 7780): its first thread at x 7998, on screen at x 310, y [472,598] of 390x844: IN VIEW
+shot ledge-answer-lip-upright.png {"t":58.1,"x":7780,"y":2700}
+shot pool-answer-upright.png {"t":65.47,"x":8402,"y":2608}
+FRAMING upright ledge 'climb' (standing at its middle, x 9500): its first thread at x 9674, on screen at x 271, y [410,667] of 390x844: IN VIEW
+shot ledge-climb-upright.png {"t":70.77,"x":9500,"y":2700}
+shot 06-drips-line-upright.png {"t":73.37,"x":10014,"y":2410}
+shot 06-drip-taught-0-upright.png {"t":76.17,"x":10050,"y":2410}
+shot 06-drip-taught-1-upright.png {"t":78.07,"x":10050,"y":2410}
+shot 06-drip-taught-2-upright.png {"t":79.97,"x":10050,"y":2410}
+shot 06-drip-lip-0-upright.png {"t":82.17,"x":10760,"y":2410}
+shot 06-drip-lip-1-upright.png {"t":84.07,"x":10760,"y":2410}
+shot 06-drip-lip-2-upright.png {"t":85.97,"x":10760,"y":2410}
+shot 07-breather-upright.png {"t":87.47,"x":11100,"y":2410}
+FRAMING upright ledge 'swing' (standing at its middle, x 11450): its first thread at x 11608, on screen at x 257, y [445,614] of 390x844: IN VIEW
+shot ledge-swing-upright.png {"t":92.77,"x":11450,"y":2700}
+shot pool-still-upright.png {"t":94.27,"x":14128,"y":2608}
+shot 08-chain-upright.png {"t":95.77,"x":14640,"y":2700}
+shot 08-chain-swing-upright.png {"t":97.27,"x":14893,"y":2631}
+FRAMING upright ledge 'together' (standing at its middle, x 16050): its first thread at x 16208, on screen at x 257, y [445,614] of 390x844: IN VIEW
+shot ledge-together-upright.png {"t":105.27,"x":16050,"y":2700}
+shot pool-together-upright.png {"t":114.4,"x":17202,"y":2628}
+shot 09-floor-swing-upright.png {"t":115.87,"x":19700,"y":2120}
+shot 10-top-line-upright.png {"t":118.47,"x":20475,"y":2120}
+FRAMING upright ledge 'home' (standing at its middle, x 20500): its first thread at x 20610, on screen at x 214, y [243,411] of 390x844: IN VIEW
+shot ledge-home-upright.png {"t":124.4,"x":20500,"y":2120}
+shot 10-fall-a-upright.png {"t":125.37,"x":20783,"y":2398}
+shot 10-fall-b-upright.png {"t":125.87,"x":20922,"y":2700}
+shot 10-fall-land-upright.png {"t":126.17,"x":20929,"y":2700}
+shot 10-exit-hurry-upright.png {"t":128.8,"x":20874,"y":2700}
+shot 10-exit-them-card-upright.png {"t":138.4,"x":20874,"y":2700}
+shot 10-exit-them-upright.png {"t":140.97,"x":20967,"y":2700}
+shot 10-replay-a-upright.png {"t":143.83,"x":22369,"y":2700}
+shot 10-replay-b-upright.png {"t":146.33,"x":22369,"y":2700}
+shot 10-card-upright.png {"t":155.33,"x":22369,"y":2700}
+LINES TRACE upright: said ["Ooh. They hum when you bump them.","Stand still. They'll show you the tune.","Lit ones hold. Dim ones don't.","Drips! Wait for the plop, then go.","They were humming it the whole time.","I didn't hurry once.","That was YOU? I thought it was them."]
+LINES TRACE upright: "Ooh. They hum when you bump them." (Dot) seen 89 frames, bubble wholly on screen 89, Dot on screen 89
+LINES TRACE upright: "So dark. Follow the fireflies." (Dot) seen 964 frames, bubble wholly on screen 964, Dot on screen 945
+LINES TRACE upright: "Stand still. They'll show you the tune." (Dot) seen 994 frames, bubble wholly on screen 994, Dot on screen 994
+LINES TRACE upright: "Lit ones hold. Dim ones don't." (Dot) seen 902 frames, bubble wholly on screen 902, Dot on screen 878
+LINES TRACE upright: "Drips! Wait for the plop, then go." (Dot) seen 996 frames, bubble wholly on screen 996, Dot on screen 970
+LINES TRACE upright: "He thanks the glowworm. It glows brighter and pretends it di" () seen 961 frames, bubble wholly on screen 961, Dot on screen 500
+LINES TRACE upright: "They were humming it the whole time." (Pokey) seen 486 frames, bubble wholly on screen 486, Dot on screen 486
+LINES TRACE upright: "I didn't hurry once." (Pokey) seen 271 frames, bubble wholly on screen 271, Dot on screen 271
+LINES TRACE upright: "That was YOU? I thought it was them." (Dot) seen 1088 frames, bubble wholly on screen 1088, Dot on screen 738
+sideways {"stage":"3-4","zoom":0.7222222222222222,"vw":1168.6153846153845}
+shot 01-hum-bump-sideways.png {"t":4.57,"x":547,"y":2700}
+shot 01-hum-thread-sideways.png {"t":6.27,"x":661,"y":2700}
+shot 02-ledge-line-sideways.png {"t":8.83,"x":1674,"y":2700}
+FRAMING sideways ledge 'creep' (standing at its middle, x 1640): its first thread at x 1898, on screen at x 501, y [87,189] of 844x390: IN VIEW
+shot ledge-creep-sideways.png {"t":14.77,"x":1640,"y":2700}
+FRAMING sideways ledge 'creep' (standing at its lip, x 1680): its first thread at x 1898, on screen at x 472, y [87,189] of 844x390: IN VIEW
+shot ledge-creep-lip-sideways.png {"t":20.03,"x":1680,"y":2700}
+shot 03-creep-mid-sideways.png {"t":28.83,"x":2182,"y":2606}
+shot pool-creep-sideways.png {"t":43.23,"x":2900,"y":2607}
+shot 04-caps-line-sideways.png {"t":45.83,"x":5324,"y":2700}
+shot 04-caps-dip-sideways.png {"t":47.93,"x":5390,"y":2700}
+shot 04-caps-water-sideways.png {"t":49.43,"x":6180,"y":2700}
+shot pool-caps-sideways.png {"t":50.33,"x":6300,"y":2734}
+FRAMING sideways ledge 'answer' (standing at its middle, x 7740): its first thread at x 7998, on screen at x 501, y [87,189] of 844x390: IN VIEW
+shot ledge-answer-sideways.png {"t":55.63,"x":7740,"y":2700}
+FRAMING sideways ledge 'answer' (standing at its lip, x 7780): its first thread at x 7998, on screen at x 472, y [87,189] of 844x390: IN VIEW
+shot ledge-answer-lip-sideways.png {"t":60.93,"x":7780,"y":2700}
+shot pool-answer-sideways.png {"t":68.3,"x":8402,"y":2608}
+FRAMING sideways ledge 'climb' (standing at its middle, x 9500): its first thread at x 9674, on screen at x 440, y [133,342] of 844x390: IN VIEW
+shot ledge-climb-sideways.png {"t":73.6,"x":9500,"y":2700}
+shot 06-drips-line-sideways.png {"t":76.2,"x":10007,"y":2410}
+shot 06-drip-taught-0-sideways.png {"t":79,"x":10050,"y":2410}
+shot 06-drip-taught-1-sideways.png {"t":80.87,"x":10050,"y":2410}
+shot 06-drip-taught-2-sideways.png {"t":82.8,"x":10050,"y":2410}
+shot 06-drip-lip-0-sideways.png {"t":85,"x":10760,"y":2410}
+shot 06-drip-lip-1-sideways.png {"t":86.87,"x":10760,"y":2410}
+shot 06-drip-lip-2-sideways.png {"t":88.8,"x":10760,"y":2410}
+shot 07-breather-sideways.png {"t":90.3,"x":11100,"y":2410}
+FRAMING sideways ledge 'swing' (standing at its middle, x 11450): its first thread at x 11608, on screen at x 429, y [65,202] of 844x390: IN VIEW
+shot ledge-swing-sideways.png {"t":95.6,"x":11450,"y":2700}
+shot pool-still-sideways.png {"t":97.1,"x":14128,"y":2608}
+shot 08-chain-sideways.png {"t":98.6,"x":14640,"y":2700}
+shot 08-chain-swing-sideways.png {"t":100.07,"x":14876,"y":2626}
+FRAMING sideways ledge 'together' (standing at its middle, x 16050): its first thread at x 16208, on screen at x 429, y [65,202] of 844x390: IN VIEW
+shot ledge-together-sideways.png {"t":108.07,"x":16050,"y":2700}
+shot pool-together-sideways.png {"t":117.2,"x":17202,"y":2628}
+shot 09-floor-swing-sideways.png {"t":118.7,"x":19700,"y":2120}
+shot 10-top-line-sideways.png {"t":121.3,"x":20464,"y":2120}
+FRAMING sideways ledge 'home' (standing at its middle, x 20500): its first thread at x 20610, on screen at x 394, y [34,171] of 844x390: IN VIEW
+shot ledge-home-sideways.png {"t":127.2,"x":20500,"y":2120}
+shot 10-fall-a-sideways.png {"t":128.2,"x":20783,"y":2398}
+shot 10-fall-b-sideways.png {"t":128.7,"x":20922,"y":2700}
+shot 10-fall-land-sideways.png {"t":129,"x":20929,"y":2700}
+shot 10-exit-hurry-sideways.png {"t":131.6,"x":20874,"y":2700}
+shot 10-exit-them-card-sideways.png {"t":141.2,"x":20874,"y":2700}
+shot 10-exit-them-sideways.png {"t":143.8,"x":20974,"y":2700}
+shot 10-replay-a-sideways.png {"t":146.67,"x":22369,"y":2700}
+shot 10-replay-b-sideways.png {"t":149.17,"x":22369,"y":2700}
+shot 10-card-sideways.png {"t":158.17,"x":22369,"y":2700}
+LINES TRACE sideways: said ["Ooh. They hum when you bump them.","Stand still. They'll show you the tune.","Lit ones hold. Dim ones don't.","Drips! Wait for the plop, then go.","They were humming it the whole time.","I didn't hurry once.","That was YOU? I thought it was them."]
+LINES TRACE sideways: "Ooh. They hum when you bump them." (Dot) seen 89 frames, bubble wholly on screen 89, Dot on screen 89
+LINES TRACE sideways: "So dark. Follow the fireflies." (Dot) seen 970 frames, bubble wholly on screen 970, Dot on screen 970
+LINES TRACE sideways: "Stand still. They'll show you the tune." (Dot) seen 994 frames, bubble wholly on screen 994, Dot on screen 994
+LINES TRACE sideways: "Lit ones hold. Dim ones don't." (Dot) seen 902 frames, bubble wholly on screen 902, Dot on screen 879
+LINES TRACE sideways: "Drips! Wait for the plop, then go." (Dot) seen 996 frames, bubble wholly on screen 996, Dot on screen 996
+LINES TRACE sideways: "He thanks the glowworm. It glows brighter and pretends it di" () seen 961 frames, bubble wholly on screen 961, Dot on screen 783
+LINES TRACE sideways: "They were humming it the whole time." (Pokey) seen 486 frames, bubble wholly on screen 486, Dot on screen 486
+LINES TRACE sideways: "I didn't hurry once." (Pokey) seen 269 frames, bubble wholly on screen 269, Dot on screen 6
+LINES TRACE sideways: "That was YOU? I thought it was them." (Dot) seen 1088 frames, bubble wholly on screen 1088, Dot on screen 727
+errors []
+EXIT 0

@@ -1,0 +1,14 @@
+upright {"stage":"3-93","pieces":["thread"],"bar":true}
+at the door {"next":0,"of":10,"looks":""}
+shot 1-replay-door-upright.png {"t":30.4,"x":3661,"y":480,"hums":"d d d dr dr dr dr dr dr Gb","last":"knot true -17ms"}
+replay {"next":8,"of":10,"looks":"4:pale 5:pale 6:pale 7:pale 8:pale 9:pale 10:gold"}
+shot 2-replay-creep-upright.png {"x":3529.0496569095103,"y":0}
+shot 3-card-upright.png <div class="clr-hum" role="img" aria-label="0/6, 4/4"><span class="clr-hum-p pale" aria-hidden="true">0/6</span><span class="clr-hum-p gold" aria-hidden="true">4/4</span></div>
+sideways {"stage":"3-93","pieces":["thread"],"bar":true}
+at the door {"next":0,"of":10,"looks":""}
+shot 1-replay-door-sideways.png {"t":27.77,"x":3664,"y":480,"hums":"d d d dr dr dr dr dr dr Gb","last":"knot true 0ms"}
+replay {"next":8,"of":10,"looks":"4:pale 5:pale 6:pale 7:pale 8:pale 9:pale 10:gold"}
+shot 2-replay-creep-sideways.png {"x":3012,"y":183.00000000000006}
+shot 3-card-sideways.png <div class="clr-hum" role="img" aria-label="0/6, 4/4"><span class="clr-hum-p pale" aria-hidden="true">0/6</span><span class="clr-hum-p gold" aria-hidden="true">4/4</span></div>
+no page errors
+EXIT 0

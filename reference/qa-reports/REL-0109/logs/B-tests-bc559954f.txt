@@ -1,0 +1,287 @@
+TAP version 13
+# Subtest: gaitSeconds is read off the script: a closing is its walk in, his hold, its sniff and its steps to the wall; one that walks toward him holds him by no pace; one he follows holds him until its hindmost foot is past his stretch; a body that slept gets up first
+ok 1 - gaitSeconds is read off the script: a closing is its walk in, his hold, its sniff and its steps to the wall; one that walks toward him holds him by no pace; one he follows holds him until its hindmost foot is past his stretch; a body that slept gets up first
+  ---
+  duration_ms: 21.73776
+  type: 'test'
+  ...
+# Subtest: modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+ok 2 - modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+  ---
+  duration_ms: 26.233229
+  type: 'test'
+  ...
+# Subtest: the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+ok 3 - the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+  ---
+  duration_ms: 104.213561
+  type: 'test'
+  ...
+# Subtest: never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+ok 4 - never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+  ---
+  duration_ms: 1216.465631
+  type: 'test'
+  ...
+# Subtest: modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+ok 5 - modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+  ---
+  duration_ms: 17.697798
+  type: 'test'
+  ...
+# Subtest: the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+ok 6 - the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+  ---
+  duration_ms: 35.10278
+  type: 'test'
+  ...
+# Subtest: never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+ok 7 - never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+  ---
+  duration_ms: 735.854195
+  type: 'test'
+  ...
+# Subtest: a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+ok 8 - a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+  ---
+  duration_ms: 0.917175
+  type: 'test'
+  ...
+# Subtest: a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+ok 9 - a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+  ---
+  duration_ms: 0.88434
+  type: 'test'
+  ...
+# Subtest: the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+ok 10 - the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+  ---
+  duration_ms: 0.229213
+  type: 'test'
+  ...
+# Subtest: 1-1: every sampled roll is long enough and passes the level check
+ok 11 - 1-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1757.487409
+  type: 'test'
+  ...
+# Subtest: 1-2: every sampled roll is long enough and passes the level check
+ok 12 - 1-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1625.550267
+  type: 'test'
+  ...
+# Subtest: 1-3: every sampled roll is long enough and passes the level check
+ok 13 - 1-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 938.437274
+  type: 'test'
+  ...
+# Subtest: 1-4: every sampled roll is long enough and passes the level check
+ok 14 - 1-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2937.565472
+  type: 'test'
+  ...
+# Subtest: 1-5: every sampled roll is long enough and passes the level check
+ok 15 - 1-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1560.99608
+  type: 'test'
+  ...
+# Subtest: 1-6: every sampled roll is long enough and passes the level check
+ok 16 - 1-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 21538.748512
+  type: 'test'
+  ...
+# Subtest: 1-7: every sampled roll is long enough and passes the level check
+ok 17 - 1-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 5725.395132
+  type: 'test'
+  ...
+# Subtest: 1-8: every sampled roll is long enough and passes the level check
+ok 18 - 1-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1023.206741
+  type: 'test'
+  ...
+# Subtest: 1-9: every sampled roll is long enough and passes the level check
+ok 19 - 1-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 807.531879
+  type: 'test'
+  ...
+# Subtest: 2-1: every sampled roll is long enough and passes the level check
+ok 20 - 2-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 10635.012234
+  type: 'test'
+  ...
+# Subtest: 2-2: every sampled roll is long enough and passes the level check
+ok 21 - 2-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 577.929819
+  type: 'test'
+  ...
+# Subtest: 2-3: every sampled roll is long enough and passes the level check
+ok 22 - 2-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 529.753805
+  type: 'test'
+  ...
+# Subtest: 2-4: every sampled roll is long enough and passes the level check
+ok 23 - 2-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3774.015741
+  type: 'test'
+  ...
+# Subtest: 2-5: every sampled roll is long enough and passes the level check
+ok 24 - 2-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 459.910976
+  type: 'test'
+  ...
+# Subtest: 2-6: every sampled roll is long enough and passes the level check
+ok 25 - 2-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 759.750265
+  type: 'test'
+  ...
+# Subtest: 2-7: every sampled roll is long enough and passes the level check
+ok 26 - 2-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 609.836786
+  type: 'test'
+  ...
+# Subtest: 2-8: every sampled roll is long enough and passes the level check
+ok 27 - 2-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2019.447639
+  type: 'test'
+  ...
+# Subtest: 2-9: every sampled roll is long enough and passes the level check
+ok 28 - 2-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 897.351233
+  type: 'test'
+  ...
+# Subtest: 3-1: every sampled roll is long enough and passes the level check
+ok 29 - 3-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 13308.683612
+  type: 'test'
+  ...
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 30 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 34.68691
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 31 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 47.287826
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 32 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 55.050615
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 33 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 57.471619
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 34 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 936.331075
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 35 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1292.666685
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 36 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4389.621318
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 37 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 964.928336
+  type: 'test'
+  ...
+# Subtest: 4-1: every sampled roll is long enough and passes the level check
+ok 38 - 4-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1778.215664
+  type: 'test'
+  ...
+# Subtest: 4-2: every sampled roll is long enough and passes the level check
+ok 39 - 4-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2041.230061
+  type: 'test'
+  ...
+# Subtest: 4-3: every sampled roll is long enough and passes the level check
+ok 40 - 4-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1053.141151
+  type: 'test'
+  ...
+# Subtest: 4-4: every sampled roll is long enough and passes the level check
+ok 41 - 4-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6174.732673
+  type: 'test'
+  ...
+# Subtest: 4-5: every sampled roll is long enough and passes the level check
+ok 42 - 4-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 448.012974
+  type: 'test'
+  ...
+# Subtest: 4-6: every sampled roll is long enough and passes the level check
+ok 43 - 4-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 5970.365998
+  type: 'test'
+  ...
+# Subtest: 4-7: every sampled roll is long enough and passes the level check
+ok 44 - 4-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 824.764664
+  type: 'test'
+  ...
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+ok 45 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 5297.933976
+  type: 'test'
+  ...
+# Subtest: 4-9: every sampled roll is long enough and passes the level check
+ok 46 - 4-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3881.576556
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107871.266677
+EXIT 0

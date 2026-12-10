@@ -1,0 +1,9 @@
+src/game/humReplay.test.ts: # tests 9 # pass 9 # fail 0
+src/components/humTally.test.ts: # tests 2 # pass 2 # fail 0
+src/game/hum.test.ts: # tests 11 # pass 11 # fail 0
+src/game/thread.test.ts: # tests 18 # pass 18 # fail 0
+src/game/phrase.test.ts: # tests 10 # pass 10 # fail 0
+src/game/barRows.test.ts: # tests 8 # pass 8 # fail 0
+tools/inspect/barBots.test.ts: # tests 3 # pass 3 # fail 0
+src/game/stageBest.test.ts: # tests 1 # pass 1 # fail 0
+(each file alone on head 4d2c085ff, 11:11 PM; counts from node's own summary lines)

@@ -37,6 +37,7 @@ import { W2_NEXT_URL, w2NextReady } from './w2NextArt.ts';
 import { W3_PROPS_URL, w3ArtReady } from './w3Art.ts';
 import { giantArtReady } from './giantArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
+import { railArtReady, thornUrls } from './railArt.ts';
 import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
 import { W4_GRIT_URL, w4GritReady } from './w4Grit.ts';
 import { PETAL_SET_IDS, PETAL_SETS, petalsReady } from './petalSprites.ts';
@@ -84,6 +85,7 @@ import { VINE_SNAKE_URLS, vineSnakeArtReady } from './vineSnakeArt.ts';
 import { LIVE_POST_URL, livePostReady } from './livePostArt.ts';
 import { W1_CREEK_URL, W1_MUD_SPLASH_URL, w1CreekReady } from './w1Creek.ts';
 import type { LevelConfig } from './types.ts';
+import { humArtReady, humUrls, type HumPart } from './humArt.ts';
 
 type Cfg = Pick<LevelConfig, 'id' | 'worldIndex' | 'objectiveType' | 'secret'>;
 
@@ -136,9 +138,17 @@ export function start(keys: readonly string[]): string[] {
     } else if (k === 'faces810') {
       w810FaceReady();
       urls.push(FACE810_URL);
+    } else if (k.startsWith('hum-')) {
+      const part = k.slice(4) as HumPart;
+      humArtReady([part]);
+      urls.push(...humUrls([part]));
     } else if (k === 'giant') {
       giantArtReady();
       urls.push(...GIANT_URLS);
+    } else if (k === 'rail') {
+      // (a roof-rail hunter's painted head, eyes, tip and body, railArt.ts: baked as they come in, no sprite sheet)
+      railArtReady();
+      urls.push(...thornUrls());
     } else if (k === 'w3-caps') {
       w3CapsReady();
       urls.push(W3CAPS_URL);

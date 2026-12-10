@@ -1,0 +1,4 @@
+      world map: World 5 of 10 @ side/done
+
+PASS (83 known) (1032 s; contact sheet and breaches.json in /tmp/clipcheck-0lIsn9)
+EXIT 0

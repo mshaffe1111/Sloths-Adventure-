@@ -1,0 +1,34 @@
+Wed Dec  9 21:21:15 EST 2026
+{"stage":"3-4","bot":"kid","setting":"easy","orient":"upright","wall":159,"end":"shrine","g":152.5,"x":24519,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +1 That was YOU? I thought it was them."}
+  SAID 2.6s x444: DotSo dark. Follow the fireflies.Tap here when you've read it. I'll wait!
+  SAID 3.6s x720: Dot+1So dark. Follow the fireflies.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1291: DotOoh. They hum when you bump them.Skip tips
+  SAID 6.7s x1577: Dot+1Ooh. They hum when you bump them.Skip tips
+  SAID 7.2s x1716: Dot+2Ooh. They hum when you bump them.Skip tips
+  SAID 15.3s x2361: Dot+1Ooh. They hum when you bump them.Skip tips
+  SAID 21.9s x2910: DotStand still. They'll show you the tune.
+  SAID 27s x3341: Dot+1Stand still. They'll show you the tune.
+  SAID 35.6s x5275: Dot+3Stand still. They'll show you the tune.
+  SAID 36.1s x5366: Dot+2Stand still. They'll show you the tune.
+  SAID 38.2s x5822: DotLit ones hold. Dim ones don't.
+  SAID 38.7s x5959: Dot+1Lit ones hold. Dim ones don't.
+  SAID 44.8s x7294: DotLit ones hold. Dim ones don't.
+  SAID 46.3s x7708: Dot+1Lit ones hold. Dim ones don't.
+  SAID 52.9s x8285: DotA flag! Fall, and you start again here.
+  SAID 64s x9639: DotFlick up into the trunk to grab it.
+  SAID 66.6s x9674: DotSlide your thumb up to climb.
+  SAID 72.1s x10004: DotSlide your thumb down to climb down.
+  SAID 72.7s x10151: Dot+1Slide your thumb down to climb down.
+  SAID 80.8s x12408: Dot+2Slide your thumb down to climb down.
+  SAID 88.5s x13809: DotDrips! Wait for the plop, then go.
+  SAID 89s x13854: Dot+1Drips! Wait for the plop, then go.
+  SAID 97.6s x14582: Dot+2Drips! Wait for the plop, then go.
+  SAID 104.7s x16095: DotFlick up as you swing forward to leap.
+  SAID 105.2s x16233: Dot+1Flick up as you swing forward to leap.
+  SAID 125s x18089: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 137.8s x20597: PokeyThey were humming it the whole time.
+  SAID 143.9s x22183: PokeyI didn't hurry once.
+  SAID 149.5s x23680: DotThat was YOU? I thought it was them.
+  SAID 152s x24380: Dot+1That was YOU? I thought it was them.
+EXIT 0
+Wed Dec  9 21:23:57 EST 2026

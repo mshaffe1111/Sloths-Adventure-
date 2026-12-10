@@ -1,0 +1,52 @@
+3-6 easy default upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+3-6 easy default upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (1):
+         5 No moss down there. Jump true!
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (14):
+       5.1 "DotSlide down by a rustling fern to search.Skip tips"
+       5.3 "Dot+3Slide down by a rustling fern to search.Skip tips"
+       5.6 "Dot+4Slide down by a rustling fern to search.Skip tips"
+         6 "Dot+3Slide down by a rustling fern to search.Skip tips"
+      16.1 "Dot+2Slide down by a rustling fern to search.Skip tips"
+      16.5 "Dot+1Slide down by a rustling fern to search.Skip tips"
+      19.7 (none)
+      23.6 "DotWait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      24.3 "Dot+1Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      33.6 "Dot+2Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      50.6 "Dot+1Wait for the log, then flick up.Tap here when you've read it. I'll wait!"
+      53.5 (none)
+      61.3 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      72.1 (none)
+3-6 easy quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+3-6 easy quiet upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (1):
+       5.1 No moss down there. Jump true!
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (2):
+       5.1 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      31.9 (none)
+3-6 normal default upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+3-6 normal default upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (1):
+       4.9 No moss down there. Jump true!
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (8):
+         5 "DotSlide down by a rustling fern to search.Skip tips"
+       5.3 "Dot+3Slide down by a rustling fern to search.Skip tips"
+      11.5 "Dot+4Slide down by a rustling fern to search.Skip tips"
+      15.6 "Dot+3Slide down by a rustling fern to search.Skip tips"
+      18.2 "Dot+2Slide down by a rustling fern to search.Skip tips"
+      21.6 (none)
+      40.7 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      52.3 (none)
+3-6 normal quiet upright: after the 3rd put-back her card reads: "" (NO rung line on the card)
+3-6 normal quiet upright: put-backs 4; piece liana 1 from 52; lives/x now 5:140
+  SAID (1):
+       4.9 No moss down there. Jump true!
+  STORY CARDS (1): "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+  CARDS (2):
+       5.1 "PokeyGrandma rang a bell when somebody was coming home. Mostly me."
+      31.9 (none)
+EXIT 0
+EXIT 0

@@ -1049,7 +1049,9 @@ export default function App() {
       setNewBest(lvlScore > prevScore);
       setBestScore(Math.max(prevScore, lvlScore));
       // (each best is kept with the mode it was set on: stageBest.ts, LV-1)
-      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime }, runDifficulty());
+      // (a stage with a hum keeps each phrase's best too: the run's tally, filed a moment ago with its stats, ENG-34D)
+      const hum = pendingStats.current?.id === id ? pendingStats.current.hum : undefined;
+      const saved = mergeBest(prevStored, { stars, score: lvlScore, time: bestTime, ...(hum ? { hum } : {}) }, runDifficulty());
       localStorage.setItem(`sloth_lvl_${id}`, JSON.stringify(saved));
       askToKeepStorage();
       setNewSkills(newlyLearned(id, skillsBefore));

@@ -1,0 +1,8 @@
+old 4975 tests, new 4977 tests
+  + ONE WHO OBEYS IS NEVER TROD, the walk's last foot: he froze within its reach as its head came up for the stop: it stops then, with that foot raised (GaitState.up), never down on him, and the foot fini
+  + ONE WHO OBEYS IS NEVER TROD: walking toward him, a foot in the air due down within its reach of him (GaitLink.lands) HOLDS, up, while he walks on through having stood still through its last stop, and 
+
+Each name located at 1dd2e361c (git grep), every file one ENG-33V changed (git diff --name-only bdd0b7720 1dd2e361c -- '*.test.ts': directLevel33, gait, gaitRow, gaitBare, gaitBots):
+  + src/game/gait.test.ts:443 (ONE WHO OBEYS ... walking toward him)
+  + src/game/gait.test.ts:472 (ONE WHO OBEYS ..., the walk's last foot)
+Shards: 855/898/805/816/885/718 vs 0.10.7's 855/898/805/816/883/718: the +2 sit in shard 5; directLevel33 and gaitRow were edited in place (no count change).
