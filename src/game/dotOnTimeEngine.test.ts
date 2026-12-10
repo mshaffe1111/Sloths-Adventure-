@@ -11,7 +11,6 @@ import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from './realPlay.ts';
-import { EXIT_LINES_MAX_S } from './engine.ts';
 
 const STAGE = '3-5';
 type E = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -45,14 +44,15 @@ test('the exit: the clear card waits while the level\'s line is still to be read
   assert.equal(r.timeSec, Math.round(r.door), `the stage's time is the time at the door (${r.timeSec} s), not the wait`);
 });
 
-test('the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner', () => {
+test('the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner', async () => {
+  const { EXIT_LINES_MAX_S } = await import('./engine.ts');
   const always = toTheDoor(() => true, () => ({}), EXIT_LINES_MAX_S + 5);
   assert.ok(always.waited >= EXIT_LINES_MAX_S - 1e-6 && always.waited <= EXIT_LINES_MAX_S + 2 / 30, `a line that never ends: the card came after ${always.waited.toFixed(2)} s`);
   const tapped = toTheDoor(() => true, (t) => (t >= 1 && t < 1.1 ? { punch: true } : {}));
   assert.ok(tapped.waited >= 1 - 1e-6 && tapped.waited <= 1.2, `a tap 1 s in: the card came ${tapped.waited.toFixed(2)} s after the door`);
 });
 
-test('the hidden find\'s fern tip carries the fern\'s place (GuideOpts.pastX = the find\'s x), and so does the reminder after two passes', () => {
+test('the hidden find\'s fern tip carries the fern\'s place (GuideOpts.pastX = the find\'s x)', () => {
   try { localStorage.clear(); } catch { /* none */ }
   const sim = new RealPlay(STAGE, 1);
   const e = sim.e as unknown as E;

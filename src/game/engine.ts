@@ -3852,8 +3852,6 @@ export class GameEngine {
           this.exitTotemReached = true;
           // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
           if (this.exitItemRef) this.exitItemRef.touched = true;
-          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
-          this.linesTap = this.exitTapDown();
           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
           sound.playExitChime();
           buzz('clear');
@@ -3863,6 +3861,8 @@ export class GameEngine {
             this.exitOn = true;
             this.exitTap = this.exitTapDown();
           }
+          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
+          this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
         } else {
