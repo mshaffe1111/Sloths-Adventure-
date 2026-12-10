@@ -36,6 +36,20 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
   try { return generateStage(l); } finally { setLayoutVariant(null); }
 }
 
+/**
+ * THE OLD GENERATOR'S FORK POPULATION, FIXED (the lead's ruling 6:55 PM 12-09, REL-0109): every horizontal stage the old generator
+ * lays, the ids that have since become direct levels (direct/registry.ts) included, each built through the old generator as it always
+ * was here. The fork mix measures the generator (stageForks.ts planFork), so a level leaving for a direct file must not change it
+ * (3-5 leaving took away one ordinary lone fork: 5 of 9 reversed). The direct file is set aside for that one synchronous build only.
+ */
+const forkPop = horizontal.filter((l) => !builtOnGen2(l));
+function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
+  const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
+  const own = direct[l.id];
+  if (own) delete direct[l.id];
+  try { return stage(l, variant); } finally { if (own) direct[l.id] = own; }
+}
+
 // ---- time ----------------------------------------------------------------------------------------------------------------------------
 
 test('every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)', () => {
@@ -264,24 +278,32 @@ test('both lanes of every fork can be crossed on their own, and the lanes differ
 test('some forks run the other way round: a quick hollow below, the scenic high lane the long way', () => {
   let reversed = 0;
   let ordinary = 0;
-  for (const l of horizontal.filter((x) => x.miniIndex % 2 === 1)) for (const f of stage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
+  for (const l of forkPop.filter((x) => x.miniIndex % 2 === 1)) for (const f of oldStage(l, null).lanes ?? []) f.reversed ? reversed++ : ordinary++;
   assert.ok(reversed >= 8, `only ${reversed} reversed forks`);
   assert.ok(ordinary >= 8, `only ${ordinary} ordinary forks`);
   const lone = { builds: 0, reversed: 0 };
   const all = { ordinary: 0, reversed: 0 };
   let many = 0, off = 0;
-  for (const l of oldGen) for (const v of VARIANTS) {
-    const lanes = [...(stage(l, v).lanes ?? [])].sort((a, b) => a.x0 - b.x0);
+  for (const l of forkPop) for (const v of VARIANTS) {
+    const lanes = [...(oldStage(l, v).lanes ?? [])].sort((a, b) => a.x0 - b.x0);
     if (v === null) for (const f of lanes) f.reversed ? all.reversed++ : all.ordinary++;
     if (lanes.length === 1) { lone.builds++; if (lanes[0].reversed) lone.reversed++; }
     if (lanes.length >= 2) { many++; if (lanes.some((f, i) => f.reversed !== (i % 2 === 1))) off++; }
   }
   console.log(`FORKS counts: the old population, designed layouts: odd stages ordinary ${ordinary} reversed ${reversed}; every old-generator stage ordinary ${all.ordinary} reversed ${all.reversed}. `
-    + `${oldGen.length} old-generator stages x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
+    + `${forkPop.length} old-generator stages (the fixed population, ${forkPop.filter((l) => DIRECT_LEVELS[l.id]).map((l) => l.id).join(', ')} now direct, built here as the old generator lays them) x ${VARIANTS.length} variants: ${lone.builds} builds with one fork, ${lone.reversed} of them reversed (at most half); ${many} builds with 2+ forks, ${off} of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)`);
   // (THE CEILING, the lead's ruling 12-05 12:20 PM ET: the title bites both ways. Of every fork the old generator lays on its designed
   //  layouts, at most 60% run the other way round (36 of 71 today); planted, planFork always reversing: red here)
   const total = all.ordinary + all.reversed;
   console.log(`FORKS counts: the reversed share ${all.reversed} of ${total} = ${Math.round((100 * all.reversed) / total)}% (at most 60%)`);
+  // (the game's real mix, printed, not a rule: the same counts over the stages as SHIPPED, a direct level's file as built (it lays no lanes))
+  const shipped = { lone: 0, loneRev: 0, ordinary: 0, reversed: 0 };
+  for (const l of oldGen) for (const v of VARIANTS) {
+    const lanes = stage(l, v).lanes ?? [];
+    if (v === null) for (const f of lanes) f.reversed ? shipped.reversed++ : shipped.ordinary++;
+    if (lanes.length === 1) { shipped.lone++; if (lanes[0].reversed) shipped.loneRev++; }
+  }
+  console.log(`FORKS counts, AS SHIPPED (printed, not a rule): ${oldGen.length} old-generator stages: designed layouts ordinary ${shipped.ordinary} reversed ${shipped.reversed}; ${shipped.lone} builds with one fork, ${shipped.loneRev} of them reversed`);
   assert.ok(all.reversed * 100 <= total * 60, `${all.reversed} of ${total} forks are reversed: over 60%`);
   assert.ok(lone.builds >= 6, `only ${lone.builds} builds with a lone fork: the half proves nothing`);
   assert.ok(lone.reversed * 2 <= lone.builds, `${lone.reversed} of the ${lone.builds} lone forks are reversed: more than half`);
