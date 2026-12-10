@@ -40,7 +40,7 @@ your weekly limit, resets 7am UTC" = 2:00 AM ET). Nothing restarted them after t
 lost (ENG-HL1's last commit was already pushed). Told Matt plainly 10:59 AM. The limit now shows "allowed" (next reset Wed 12-16).
 GUARD: when the lead is stopped by a limit, a send_later set for just after the reset restarts the work (set one at each warning).
 
-## Lanes (8:42 PM): TWO (four at most): REL-0109 (frozen 50c78ed41; full set running; refreezes for 3-4's ending); DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
+## Lanes (9:05 PM): ONE (four at most): REL-0109 (3-4's ending merged as bd07a3db5, refreeze held for the lead's 3-5 ruling); DIRECT-34 done again 9:02 PM (3-4's ending, 36f5f103). DIRECT-35 done 7:52 PM; DIRECT-34 done again 7:35 PM; ENG-35Z done 6:17 PM. The lead looks at each every 30 minutes, its branch and logs, not its summary.
 - 3-5 CLOCK STARTED 3:12 PM (the lead's first brief; plus ~5 min reading the board at 2:24 PM). TARGET: 3-5 at the exit by 8:12 PM.
 - DIRECT-34 (the level 3-4, data only), session_01FhBbYMyMa9a6HnaTBc1vxR, started 3:31 PM, high, t-direct-34 from c5d66fd1a;
   brief briefs-1209/direct34.txt. THE WORDS: MATT SAID "A" 3:34 PM (the lead's whole proposed set, verbatim); told DIRECT-34 3:34 PM.
@@ -366,6 +366,11 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   (timecheck would fail again); one commit to 12-09, then REL merges and refreezes.
 - DIRECT-34 DATE FIX 9:03 PM (its line): head 36f5f103; the lead read it at 9:02 PM: two comment lines 12-10 -> 12-09 (level34.ts,
   directLevel34.test.ts) and REPORT.md:148; no 12-10 left in those files. DIRECT-34 DONE again; archived. REL merges 36f5f103.
+- LANE LOOK 9:05 PM (the lead read, not summaries): candidate run 48448210839 on 50c78ed41 completed SUCCESS, 30/30 jobs (superseded by
+  the coming refreeze). validate fails = 0.10.8's exactly (diff of validate-0108-fails.txt vs final/validate-50c78ed41-fails.txt: SAME).
+  test page smoke OK (title, 1-1, 2-5, 0 problems). REL merged 36f5f1036 locally as bd07a3db5 (outside reference/: level34.ts +
+  directLevel34.test.ts only, its line), refreeze held for the lead's 3-5 middle-Easy ruling; the 3-4 reruns started on bd07a3db5.
+  DIRECT-34 archived 9:03 PM, $41.25 in all (this reopen about $9). PR #84 open, not merged.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
