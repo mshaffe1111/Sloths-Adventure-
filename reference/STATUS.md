@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:00 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 11:05 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -64,6 +64,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - LOOK 11:00 AM (the lead opened the branches' logs and pictures):
   DQ 28aa80400: 3-4 lessons-off page traces on 9130c1c79, adult N up / kid E side / middle E side: every line ok (lag 28-309 px), BAR
   PASS x3 (READ in its trace files; base was BAR FAIL 5). Its 4 rewritten tests READ: tighter, kept. Fresh-save and 3-5 traces to come.
+  SPD CI LINE 11:05 AM (READ in job 149281344013's log): AMD EPYC 9V45 x4, reference 43.0 ms (REF.ms 58: 26% off, not adjusted), raw
+  p90 175, scaled 260. Across CPU types the reference does not track the builder (EPYC 4.1x, the Xeon container 6.3-6.7x): scaled spans
+  260-387 vs raw 175-507. DECIDED 11:05 AM: ship the scaling (narrows 2.9x to ~1.5x, never easier than raw on a fast runner, REF kept at 58),
+  keep the CPU/ref/raw/scaled print as data; said plainly as NOT machine-independent; follow-up job: a reference with the builder's
+  memory profile fitted to the CI pairs.
+  DQ 11:05 AM: 11 of 12 page plays BAR PASS (3-5 adult fresh / loff, kid fresh READ by the lead: 7/7 ok, the border line 124-133 px, was
+  2,100-3,300). The wayside aside yielding to a level line (said on a later play) ACCEPTED.
   SPD 1198e9e8b: a 15-run reference window (scaled was noisier than raw on a 3-run window); its own sanity guard 1/8-8; the bar 500/1500
   unchanged. CI run 48582926401 (on 68984eaae) running: its 'speed:' line is the proof. Over its 1 h budget 11:02 AM; hard stop 12:02 PM.
   36L CP3 d7a971958: veil proof by recorded draw calls (600 veils, sha256 same as base; a planted 0.97->0.96 caught), lock 102/102,
