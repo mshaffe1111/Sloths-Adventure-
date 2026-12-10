@@ -391,6 +391,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   Published 21 files, removed 14: version 1796868983-7c99; dist-published updated.
 - MATT 9:25 PM (after the test link at bd07a3db5): "Both ate good" (read as: both are good, 3-4 and 3-5 on his link). Not a
   "push". The 0.10.9 PR waits for REL's full set on bd07a3db5 and his "push"; #84 (0.10.8) is still his to merge first.
+- REL-0109 RERUNS ON bd07a3db5 DONE 9:30 PM (its line): drawcheck 3-4+3-5 PASS; lock vs 0.10.8 100/102 (3-4, 3-5), vs 2f842ed92 only
+  3-4 moved; castBots 3-4 1-40 9/9 40/40, 0 lives; build + chunkcheck PASS; store passed; test page smoke OK; pagebot 3-4 x5 to the
+  shrine, 0 lives. Lessons-off adult N up BAR PASS; fresh-save adult N up and side still MISS Dot's last line (the wayside way.3-4
+  line pushed late by the lesson backlog). RULED 9:30 PM: accepted as the worst case, not a stop (a save reaches 3-4 only through
+  1-1..3-3, which teach those lessons; the real case shows it whole in 5 plays). Same Dot's-queue follow-up. CI 48453927816 18/30
+  success so far. REPORTED by REL, not yet read in logs by the lead.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
