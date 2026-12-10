@@ -417,6 +417,8 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   'Publish game to the gh-pages branch' 48462639832 and 'Build Sloths Adventure Android APK' 48462640050 in progress; then 'pages
   build and deployment'. After the merge (release.md): the three runs, the APK v0.10.9 on Releases, the live title 0.10.9, the
   test link rebuilt from main, every live line takes main.
+- MATT 10:16 PM: "once we release everything, we'll call it a night." The lead finishes After the merge (runs, APK, live title, test
+  link from main), writes STATUS's next steps, and starts no new lane tonight.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
