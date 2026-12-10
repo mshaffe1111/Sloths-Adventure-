@@ -55,7 +55,7 @@ for (const o of [{ id: 'up', viewport: { width: 390, height: 844 } }, { id: 'sid
     await page.screenshot({ path: f });
     const at = await page.evaluate(() => {
       const r = (s) => { const el = document.querySelector(s); if (!el) return null; const b = el.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
-      return { slots: [...document.querySelectorAll('.vh-slot')].map((s) => (s.querySelector('img')?.getAttribute('src') ?? 'hollow').split('/').pop().replace(/\?.*/, '') + (s.classList.contains('on') ? ':on' : '')), chip: r('.vh-count-chip'), plate: r('.vh-goal'), card: r('.dg-bub'), found: window.__engine().player.relicsFound };
+      return { slots: [...document.querySelectorAll('.vh-slot')].map((s) => (s.querySelector('img')?.getAttribute('src') ?? 'hollow').split('/').pop().replace(/\?.*/, '') + (s.classList.contains('on') ? ':on' : '')), chip: r('.vh-count-chip'), plate: r('.vh-goal'), card: r('.dg-bub'), dot: r('.dg-dot'), found: window.__engine().player.relicsFound };
     });
     console.log('shot', path.basename(f), JSON.stringify(at));
   };
@@ -63,8 +63,12 @@ for (const o of [{ id: 'up', viewport: { width: 390, height: 844 } }, { id: 'sid
   if (stage === '3-88') {
     const find = async (k) => page.evaluate((k) => { const e = window.__engine(); const f = e.currentStage.searchFerns.filter((q) => q.holds === 'thing')[k]; e.collectibles.find((c) => c.id === f.relic).search = 2; }, k);
     // (a find while Dot speaks: the wrong fern's own line, then the find)
-    await page.evaluate(() => { const e = window.__engine(); e.guide('Not that one.', 3); });
-    await sleep(900);
+    await page.evaluate(() => { const e = window.__engine(); e.guide('Not that one.', 6); });
+    for (let t = Date.now(); Date.now() - t < 8000; ) {
+      if (await page.locator('.dg-bub').count().catch(() => 0)) break;
+      await sleep(200);
+    }
+    console.log('dot classes', await page.evaluate(() => [...new Set([...document.querySelectorAll('[class*="dg-"]')].map((n) => n.className.toString().split(' ')[0]))].join(',')));
     await find(0);
     await sleep(900);
     await shoot('2-find-dot');

@@ -1,0 +1,4 @@
+shot 3-2-before-up-1-none.png {"slots":[],"chip":null,"plate":[109,46,172,70],"card":[16,136,303,76],"found":0}
+shot 3-2-before-side-1-none.png {"slots":[],"chip":null,"plate":[336,0,172,68],"card":[551,88,277,70],"found":0}
+DONE
+EXIT 0
