@@ -59,7 +59,10 @@ def main(picks_path, takes, outdir):
             im = im.resize((w, h), Image.LANCZOS)
         a = np.asarray(im).copy(); a[a[..., 3] == 0, :3] = 0
         im = Image.fromarray(a)
-        im.save(od / f'{name}.webp', lossless=True, method=6)
+        if p.get('bg'):
+            im.convert('RGB').save(od / f'{name}.webp', quality=86, method=6)  # a backdrop: opaque, lossy keeps it small
+        else:
+            im.save(od / f'{name}.webp', lossless=True, method=6)
         sizes[name] = {'w': im.width, 'h': im.height, 'take': p['take'], 'kb': round((od / f'{name}.webp').stat().st_size / 1024, 1)}
         tiles.append((name, im))
     (od / 'sizes.json').write_text(json.dumps(sizes, indent=1))

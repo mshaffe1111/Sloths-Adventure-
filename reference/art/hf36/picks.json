@@ -1,0 +1,70 @@
+{
+ "fern": {
+  "take": "a-fern-s53",
+  "h": 220
+ },
+ "hollow-mouth": {
+  "take": "a-entrance-s23",
+  "h": 300
+ },
+ "leaf-puff": {
+  "take": "a-puff-s37",
+  "h": 180,
+  "all": true
+ },
+ "glowworm": {
+  "take": "a-glowworm-s37",
+  "h": 96
+ },
+ "hollow-small": {
+  "take": "a-hollow-s11",
+  "h": 768,
+  "bg": true
+ },
+ "rim-moss": {
+  "take": "a-rimmoss-s23",
+  "h": 90,
+  "tile": true
+ },
+ "glow-mushrooms": {
+  "take": "a-mushrooms-s37",
+  "h": 100
+ },
+ "thing-buttontin": {
+  "take": "a-thing-buttontin-s11",
+  "h": 128
+ },
+ "thing-brooch": {
+  "take": "a-thing-brooch-s23",
+  "h": 128
+ },
+ "thing-thimble": {
+  "take": "a-thing-thimble-s11",
+  "h": 128
+ },
+ "thing-yarn": {
+  "take": "a-thing-yarn-s23",
+  "h": 128
+ },
+ "grotto": {
+  "take": "b-grotto2-s11",
+  "h": 768,
+  "bg": true
+ },
+ "crumble-shelf": {
+  "take": "b-crumble2-s11",
+  "h": 150
+ },
+ "thing-hairpin": {
+  "take": "c-thing2-hairpin-s23",
+  "h": 128
+ },
+ "thing-locket": {
+  "take": "c-thing2-locket-s11",
+  "h": 128
+ },
+ "thing-spectacles": {
+  "take": "c-thing2-spectacles-s37",
+  "h": 128
+ }
+}
