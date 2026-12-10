@@ -15,6 +15,7 @@ import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStag
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { offLight } from './dotLight.ts';
+import { zoneLine, zoneLineHushed } from './dotTips.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import type { StagePiece } from './stagePiece.types.ts';
 
@@ -163,10 +164,11 @@ test('on the engine (both settings): the lamp starts at its x, Dot rests at it, 
     for (let i = 0; i < 400 && sim.p.x < LAMP_ROW.vine - 60; i++) { sim.frame({ right: true }); near(); }
     const o = near();
     assert.ok(o.on, 'in the stretch: Dot carries the light');
+    assert.equal(o.lamp, true, 'the glowworm rides on her back (DotGuide reads DotLight.lamp)');
     const veil: VeilLight[] = [];
     const cap = lamp!.veil!(e.pieceHost, veil);
-    assert.equal(veil.length, 1);
-    assert.equal(veil[0].edge, 'lamp');
+    assert.equal(veil.filter((l) => l.edge === 'lamp').length, 1, 'one oval: hers');
+    assert.ok(veil.filter((l) => l.edge !== 'lamp').every((l) => l.still && (l.a ?? 1) <= 0.6), 'the rest: the pit and shelves glowing on their own, soft');
     assert.equal(cap, 1 - LAMP.ambient);
     // up the vine
     const vine = sim.vines.find((v) => Math.abs(v.x - LAMP_ROW.vine) < 2)!;
@@ -175,5 +177,20 @@ test('on the engine (both settings): the lamp starts at its x, Dot rests at it, 
     assert.ok(worst <= LAMP.leash + 1e-6, `${setting}: furthest ${worst.toFixed(1)}`);
     // headless, no veil is drawn: everything reads lit
     assert.equal(e.pieceHost.lightAt(sim.p.x, sim.p.y), 1);
+  });
+});
+
+test('a dark Dot\'s light runs through never says the fallback "stand still" line (the lamp is the light); other darks still do', () => {
+  const st = buildThreadFixtureStage(threadFixtureLevel(LAMP_TOY), 'normal');
+  const dark = st.zones!.find((z) => z.kind === 'dark')!;
+  assert.equal(zoneLine(dark, [], () => false)?.kind, 'darkStill', 'the toy\'s dark has sleeping glowworms: its line is the stand-still one');
+  assert.equal(zoneLineHushed(dark, st.lamp), true, 'the dark her light runs through: hushed');
+  assert.equal(zoneLineHushed(dark, [{ x0: dark.x1 + 10, x1: dark.x1 + 500 }]), false, 'a lamp stretch past this dark: its line still comes');
+  assert.equal(zoneLineHushed(dark, undefined), false, 'a stage with no lamp: unchanged');
+  assert.equal(zoneLineHushed({ ...dark, kind: 'spore' }, st.lamp), false, 'other zones\' lines are not hushed');
+  // on the engine: from the spawn, into the dark and on into her light, the line is never said
+  withToy('normal', (sim) => {
+    for (let i = 0; i < 300 && sim.p.x < LAMP_ROW.ledges[1]; i++) sim.frame({ right: true });
+    assert.ok(!sim.said.some((s) => /Stand still\. The glowworms will wake/.test(s.text)), sim.said.map((s) => s.text).join(' | '));
   });
 });

@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -2215,6 +2215,8 @@ export class GameEngine {
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+        // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
+        if (zoneLineHushed(z, this.currentStage.lamp)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)

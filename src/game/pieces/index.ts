@@ -86,6 +86,7 @@ export function piecesVeil(pieces: readonly StagePiece[], host: PieceHost, out: 
 /** what Dot reads of the light this frame (GuideView.light, dotLight.ts): off unless a piece makes her light (3-4's hum threads) */
 export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
   out.on = false;
+  out.lamp = false;
   for (const piece of pieces) piece.dotLight?.(host, out);
 }
 

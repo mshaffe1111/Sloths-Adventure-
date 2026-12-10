@@ -13,6 +13,9 @@
 .dg-spr.main { filter: drop-shadow(0 0 5px rgba(205, 255, 215, .85)) drop-shadow(0 0 12px rgba(120, 230, 170, .45)) drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
 .dg-spr.blur { filter: blur(2.2px); opacity: 0; transition: opacity .15s ease; }
 .dg-dot.wings .dg-spr.blur { opacity: .55; }
+.dg-worm { position: absolute; left: 0; top: 0; background-size: 100% 100%; background-repeat: no-repeat; opacity: 0; transition: opacity .3s ease;
+  filter: drop-shadow(0 0 4px rgba(214, 255, 120, .95)) drop-shadow(0 0 10px rgba(190, 255, 110, .55)); pointer-events: none; }
+.dg-worm.on { opacity: 1; }
 .dg-spark { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; opacity: 0; will-change: transform, opacity; }
 .dg-spark::before { content: ''; position: absolute; inset: 0; background: #fffbe0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); filter: drop-shadow(0 0 3px #fff3b0); }
 
