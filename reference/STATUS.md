@@ -234,6 +234,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   + every builds-all-stages test, directLevel34, castBots 3-4 1-12, lock only 3-4, drawcheck, a still; report ~7:30, hard stop 7:50 PM.
   REL-0109 pushes the trial merge with its three fixes WITHOUT [skip ci] (candidate.yml = the early full signal for 3-4 + 3-5). DIRECT-35
   runs petals.test + every builds-all-stages test before its final head.
+- REL-0109 7:02-7:09 PM: early run 48428370277 done: 5,119 tests, 4 fail, all 3-4's (3 fixed on the candidate, petals with DIRECT-34);
+  every gate green. TRIAL chain: 624e7de21 merge of t-direct-35 1c3746363 (unions; tsc 0; registrycheck PASS) -> db8963488 (4) 'rail'
+  preload key (probe: the thorn's pieces were never preloaded; stageSheets+sheetWarm+stageManifest 18/18; generality PASS) -> 1da030ebc
+  (5) -> 1e3d3ab80 (6) w3Puzzles 11/11 -> caadf0f8a (5) frozen to 0.10.8's 31 old-generator ids (no 3-2/3-3/3-4): odd ord 21 rev 20;
+  35/70 reversed (cap 60%); lone 5/12 (cap half): PASS; as shipped printed 35/69, lone 5/9. I read the diffs: thresholds unchanged.
+  Candidate run 48436214662 on 1e3d3ab80 (pushed without skip). The lock and the 94-file set restarted on caadf0f8a (a container restart
+  cut them at ~7:04 PM). LEAD PAGEBOT NOTE: after a checkout in wt35p restart vite (a stale module instance left the bot unhooked).
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
