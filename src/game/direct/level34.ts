@@ -197,6 +197,8 @@ function humming(s: Setting): DirectLayout {
       caps: [...capRow(X.dip, L0, 2, CAP_CLOCK.id), ...capRow(X.water, L0, 3, CAP_CLOCK_2.id)],
       softWater: [{ x0: X.water, x1: waterEnd, back: { x: X.water - 120, floor: L0 } }],
       flags: [{ x: X.capsFlag, floor: L0 }],
+      // (petals on the bank between the cap rows and on the floor after them, never on a cap: the game's rule, at most 2 screens without one)
+      petals: [{ x: dipEnd + 180, floor: L0, n: 1 }, { x: waterEnd + 300, floor: L0, n: 2 }],
       dark: [{ x0: 5200, x1: 7400, floor: L0, glows: [{ x: 5500, y: L0 - 120, awake: true }, { x: 6400, y: L0 - 120, awake: true }, { x: 7250, y: L0 - 120, awake: true }], shine: [{ x: (X.water + waterEnd) / 2, y: L0 + 30, r: 200 }] }],
     },
     {
@@ -204,7 +206,7 @@ function humming(s: Setting): DirectLayout {
       // (the second creep: its own ledge and its own score, a rising answer of four on a root over a soft pool, back on its ledge)
       ledges: [{ id: 'answer', x0: X.creep2[0], x1: X.creep2[1], floor: L0, bars: 3 }, { id: 'climb', x0: X.climb[0], x1: X.climb[1], floor: L0, bars: 2 }],
       flags: [{ x: X.creep2[0] + 60, floor: L0 }, { x: X.climb[0] + 60, floor: L0 }],
-      roots: [{ x0: X.root2, x1: X.pool2[1] + ROPE_OVERLAP, floor: L0, up: ROOT_UP[s], required: true }],
+      roots: [{ x0: X.root2, x1: X.pool2[1] + ROPE_OVERLAP, floor: L0, up: ROOT_UP[s], required: true, petals: 3 }],
       softWater: [{ x0: X.pool2[0], x1: X.pool2[1], back: { x: X.creep2[1] - 60, floor: L0 } }],
       // (a knotted thread climbed straight up, UP 1: the grab on ONE, knots on 1 and 2, the rest knot held through 3, the top knot on 4)
       threads: [
@@ -244,7 +246,9 @@ function humming(s: Setting): DirectLayout {
       ledges: [{ id: 'swing', x0: X.swing[0], x1: X.swing[1], floor: L0, bars: 1 }],
       flags: [{ x: X.swing[0] + 60, floor: L0 }, { x: X.chainFlag, floor: L0 }, { x: X.chainFlag2, floor: L0 }],
       // (the still pool: a long creep on a root under lone threads that hum as he passes, nothing to play on a beat)
-      roots: [{ x0: X.still[0] - ROPE_OVERLAP, x1: X.still[1] + ROPE_OVERLAP, floor: L0, up: ROOT_UP[s], required: true }],
+      // (petals along the still pool's root, where his paws pass, and on the floor he lands on between the two lianas: the game's rule,
+      //  at most 2 screens without a petal, petals.test.ts)
+      roots: [{ x0: X.still[0] - ROPE_OVERLAP, x1: X.still[1] + ROPE_OVERLAP, floor: L0, up: ROOT_UP[s], required: true, petals: 3 }],
       threads: [
         ...count3.map((x, i) => walked(x, L0, 'swing', i * 2)),
         ...[0, 1, 2].map((i) => ({ x: X.still[0] + 250 + i * 300, top: L0 - ROOT_UP[s] - 30, bottom: L0 - ROOT_UP[s] + 112, look: 'lit' as const, note: {} })),
@@ -253,7 +257,7 @@ function humming(s: Setting): DirectLayout {
       lianas: [lianaAt(e1, L0), lianaAt(e2, L0)],
       softWater: [{ x0: X.still[0], x1: X.still[1], back: { x: X.still[0] - 120, floor: L0 } }, { x0: e1, x1: far(e1), back: { x: e1 - 120, floor: L0 } }, { x0: e2, x1: far(e2), back: { x: e2 - 120, floor: L0 } }],
       dark: [{ x0: 11300, x1: 15850, floor: L0, glows: [{ x: 11450, y: L0 - 120, awake: true }, { x: 12800, y: L0 - 120, awake: true }, { x: 14200, y: L0 - 140, awake: true }, { x: e1 + LIANA.out, y: L0 - 300, awake: true }, { x: e2 + LIANA.out, y: L0 - 300, awake: true }], shine: [{ x: (X.still[0] + X.still[1]) / 2, y: L0 + 30, r: 300 }, { x: (e1 + far(e1)) / 2, y: L0 + 30, r: 180 }, { x: (e2 + far(e2)) / 2, y: L0 + 30, r: 180 }] }],
-      petals: [{ x: 12400, floor: L0, n: 3 }],
+      petals: [{ x: 12400, floor: L0, n: 3 }, { x: (far(e1) + e2) / 2, floor: L0, n: 1 }],
     },
     {
       name: '9 phrase 4, together', x0: 15850, x1: 20300,
@@ -268,7 +272,8 @@ function humming(s: Setting): DirectLayout {
         { x: X.wall2 - 26, top: L1, bottom: L0, look: 'lit', knots: 3, climb: true },
         { x: X.wall3 - 26, top: L2, bottom: L1, look: 'lit', knots: 3, climb: true },
       ],
-      roots: [{ x0: X.root4, x1: X.pool4[1] + ROPE_OVERLAP, floor: L0, up: ROOT4_UP, required: true }],
+      // (petals along phrase 4's root, where his paws pass, and one on the floor before its ledge)
+      roots: [{ x0: X.root4, x1: X.pool4[1] + ROPE_OVERLAP, floor: L0, up: ROOT4_UP, required: true, petals: 3 }],
       softWater: [{ x0: X.pool4[0], x1: X.pool4[1], back: { x: X.together[1] - 60, floor: L0 } }],
       floors: [
         { x0: far(e2), x1: X.pool4[0], y: L0, style: 'moss_stone' }, { x0: X.pool4[1], x1: X.wall2, y: L0, style: 'moss_stone' },
@@ -286,7 +291,7 @@ function humming(s: Setting): DirectLayout {
         { x0: 18400, x1: 19000, floor: L1, glows: [{ x: 18700, y: L1 - 120, awake: true }] },
         { x0: 19000, x1: 20300, floor: L2, glows: [{ x: 19100, y: L2 - 120, awake: true }, { x: 19450, y: L2 - 200, awake: true }, { x: fe + LIANA.out, y: L2 - 300, awake: true }], shine: [{ x: fe + 225, y: L2 + 60, r: 240 }] },
       ],
-      petals: [{ x: 18200, floor: L0, n: 1 }, { x: 18600, floor: L1, n: 2 }, { x: 19100, floor: L2, n: 1 }],
+      petals: [{ x: (far(e2) + X.together[0]) / 2, floor: L0, n: 1 }, { x: 18200, floor: L0, n: 1 }, { x: 18600, floor: L1, n: 2 }, { x: 19100, floor: L2, n: 1 }],
     },
     {
       name: '10 the fall home', x0: 20300, x1: X.width,
@@ -305,7 +310,8 @@ function humming(s: Setting): DirectLayout {
       ],
       floors: [{ x0: X.drop, x1: X.width, y: L0, style: 'moss_stone' }],
       backdrops: [{ kind: 'grotto', x: X.grotto, floor: L0 }],
-      petals: [{ x: 21300, floor: L0, n: 2 }, { x: 21900, floor: L0, n: 2 }],
+      // (a petal on the top line before the ledge, never on it; then the way to the shrine)
+      petals: [{ x: X.home[0] - 30, floor: L2, n: 1 }, { x: 21300, floor: L0, n: 2 }, { x: 21900, floor: L0, n: 2 }],
     },
   ];
   // (Easy: a heart by every flag that has none within reach already, the game's rule)

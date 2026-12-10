@@ -1,0 +1,14 @@
+draw check: 3-4 at q0, upright and sideways, 4 spots each
+[land 00:13:15] 3-4 land 65s 4 spots, 32 counted frames, 148 sites 
+[port 00:13:22] 3-4 port 72s 4 spots, 32 counted frames, 110 sites 
+
+✓ 3-4 port
+✓ 3-4 land
+  note shrunkOver2_5x 1.29 at spot 1 (x 10425) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.06/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (101 s; raw results in /tmp/drawcheck-G6FICH)
+EXIT 0
