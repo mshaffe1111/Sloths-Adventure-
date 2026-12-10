@@ -159,10 +159,13 @@ test('the ditches: each 80 px wide and 40 deep, solid ground both sides, clear o
 test("Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings", () => {
   for (const s of SETTINGS) {
     const rims = darkRims(generateStage(cfg(), s) as never).filter((r) => r.dir > 0);
-    for (const x of [...X.ledges.filter((_, i) => i % 2 === 1), X.highStep[1], X.drop2, X.drop3, X.hollow2.x1, ...X.runs.map(([a]) => a), X.highPit[0]]) {
+    for (const x of [...X.ledges.filter((_, i) => i % 2 === 1), X.highStep[1], X.drop1, X.drop2, X.drop3, X.hollow2.x1, ...X.runs.map(([a]) => a), X.highPit[0]]) {
       const r = rims.find((q) => Math.abs(q.x - x) <= 1);
       assert.ok(!r || (r.light && !r.light.sleep), `${s}: the rim at ${x} lands at ${r?.land.x},${r?.land.y} unseen and unlit`);
     }
+    // (turned back: the curtain hollow's roof down its stair, each step 40)
+    const back = darkRims(generateStage(cfg(), s) as never).filter((r) => r.dir < 0 && r.x >= X.stair[0].x0 && r.x <= X.hollow2.x0 + 1);
+    assert.ok(back.every((r) => r.light && !r.light.sleep), `${s}: turned back down the stair, a rim unseen: ${back.map((r) => r.x)}`);
   }
 });
 

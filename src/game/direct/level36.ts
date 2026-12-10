@@ -61,14 +61,15 @@ export const X = {
   /** beat 5: down to the pool; the dew decoy: a wrong fern under a sleeping glowworm; her dew line past it */
   drop1: 11500, pool: 11900, heart: 12300, dew: 12700, sayDew: 12900,
   /** beat 6: the ferns run: ledges every 700 px (up 50, down 50), Pokey's line, wrong and rude ferns (the first rude one says hers), then the
-   *  curtain hollow (the fern toy's, flown: a stair onto its roof, its mouth facing back behind the curtain; the locket) */
+   *  curtain hollow (the fern toy's, flown: a stair onto its roof (three steps of 40: each step down one she shows from its rim), its mouth
+   *  facing back behind the curtain; the locket) */
   sayPokey: 14300, ledges: [13700, 14400, 15100, 15800, 16500, 17200, 17900, 18600, 19300, 20000, 20700, 21500, 22300] as const,
   run: [
     { x: 13800, holds: 'wrong' }, { x: 14200, holds: 'wrong' }, { x: 15000, holds: 'rude' }, { x: 15300, holds: 'wrong' }, { x: 15600, holds: 'rude' },
     { x: 16100, holds: 'wrong' }, { x: 16800, holds: 'wrong' }, { x: 17400, holds: 'rude' }, { x: 17700, holds: 'wrong' }, { x: 18200, holds: 'wrong' },
     { x: 19000, holds: 'rude' }, { x: 19200, holds: 'wrong' }, { x: 19650, holds: 'wrong' }, { x: 20350, holds: 'rude' }, { x: 21000, holds: 'wrong' }, { x: 21800, holds: 'wrong' },
   ] as const,
-  rude1: 15000, stair: [{ x0: 22780, x1: 22890, up: 55 }, { x0: 22890, x1: 23000, up: 105 }] as const,
+  rude1: 15000, stair: [{ x0: 22670, x1: 22780, up: 40 }, { x0: 22780, x1: 22890, up: 80 }, { x0: 22890, x1: 23000, up: 120 }] as const,
   hollow2: { x0: 23000, x1: 23600 }, curtain: 23662, locket: 23260,
   /** beat 7: the root bridge over soft water, 900 px (its ends ROPE_OVERLAP, 44, over each lip: levelCheck's join), a glowworm awake over it */
   gap: [24000, 24900] as const, root: [24000 - 44, 24900 + 44] as const,
@@ -130,9 +131,9 @@ function layout(s: Setting): DirectLayout {
         { x0: X.dark, x1: 6900, floor: Y.low, glows: [{ x: X.glowworm, y: Y.low - 60, awake: true }, { x: 3200, y: Y.low - 150 }, { x: 4700, y: Y.low - 170 }, { x: 6100, y: Y.low - 120, awake: true }] },
         { x0: 6900, x1: X.cliff2, floor: Y.mid + 150, glows: [{ x: 7900, y: Y.mid - 150 }] },
         // (the trail: glowing mushrooms on the high floor, leading off the path to the nook's vine (ENG-36G); the nook its own band)
-        { x0: X.cliff2, x1: X.drop1, floor: Y.high, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }], mushrooms: [...X.trail] },
+        { x0: X.cliff2, x1: X.drop1, floor: Y.high, glows: [{ x: X.nookVine, y: Y.high - 100, awake: true }, { x: X.nookVine, y: Y.nook + 80, awake: true }, { x: X.drop1 + 60, y: Y.mid - 140, awake: true }], mushrooms: [...X.trail] },
         { x0: X.nook.x0 - 60, x1: X.nook.x1 + 60, floor: Y.nook, glows: [{ x: X.brooch, y: Y.nook - 80, awake: true }] },
-        { x0: X.drop1, x1: 25200, floor: Y.mid, glows: [{ x: 11700, y: Y.mid - 150, awake: true }, { x: 12050, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 15900, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 24450, y: Y.mid - 260, awake: true }, { x: X.root[0], y: Y.mid - 300, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
+        { x0: X.drop1, x1: 25200, floor: Y.mid, glows: [{ x: X.drop1 + 100, y: Y.mid - 130, awake: true }, { x: 12050, y: Y.mid - 170, awake: true }, { x: X.dew, y: Y.mid - 130 }, { x: 15900, y: Y.mid - 200 }, { x: X.locket, y: Y.mid - 152, awake: true }, { x: 24450, y: Y.mid - 260, awake: true }, { x: X.root[0], y: Y.mid - 300, awake: true }], shine: [{ x: X.pool, y: Y.mid - 10, r: 120 }] },
         // (a glowworm awake high over each crumbling run: the gap is lit (levelCheck), and the cracks glow on their own)
         { x0: 25200, x1: X.drop2, floor: Y.mid - 100, glows: [...X.runs.map(([a, b]) => ({ x: (a + b) / 2, y: Y.mid - 260, awake: true })), { x: (X.highPit[0] + X.highPit[1]) / 2, y: Y.high - 220, awake: true }, { x: X.drop2 + 60, y: Y.mid - 140, awake: true }] },
         // (the grotto behind the last door: its glowworms awake)
