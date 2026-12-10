@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 3:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -72,6 +72,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   ADDED 3:08 PM (found by the lead in DIRECT-36's stills 09b upright and 04a sideways at 44d5292de): two counters on screen (the plaque
   and the 'N of 5' box), and the box covers Dot's card upright and Dot sideways. RULED: one counter during play; no HUD box over Dot or her
   card, a check in code with a planted overlap. Packet budget 1 h 15 (4:16 PM), hard stop 2 h (5:01 PM).
+  Checkpoint (a) READ 3:07 PM: plaque slot i = the i-th thing found (engine fernOrder; the chip's picture); empty slot one plain dent; relicArt
+  only at goalInfo.ts and vectorArt.ts:1156 (a fern relic never draws it); goalDoneSaid(target, hides); the plaque the one counter in play, the
+  'N of 5' chip ~3 s at a find with Dot's room under it (hudLayout test vs clipcheck sizes, planted overlap). ACCEPTED; Dot eases, never snaps.
+  Its message said '3:17 PM (start 3:05)' at a real 3:07 PM (session made 3:01): asked for its `date` lines.
 - ENG-36G DONE (2:31 PM): the grotto wall + the mushroom trail, 1:52-2:28 PM (36 min of 45), $10.07, final d6a4cddeb (code e6c3ca175 +
   a fit-test line). Round 1 (code 197153ab1): the trail ACCEPTED on its stills; the grotto sent back (squashed, hard-edged, brighter than the
   cave; hollow-small the same: the lead's miss in ENG-36F). Round 2: both walls through one path: the picture's shape kept (one cover copy, or
