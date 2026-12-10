@@ -56,7 +56,7 @@ play is the rule working (11:05 AM).
 | tsc | CHECKED: `npx tsc --noEmit -p .` no output, exit 0, on 6deb66932 | (run in the tree) |
 | New tests RED on 717888b01 | CHECKED: `# tests 24 # pass 5 # fail 19` (the 5 that pass are the guards: urgent at once, spacing kept, a thing ahead untouched, own/urgent never dropped, no guide hooked = no wait) | red-on-717888b01.txt |
 | New tests GREEN on the head; every Dot / queue / lesson / help-ladder / wayside / direct-level test file whole | CHECKED: 38 files (the dot*, storySeen, lessons, wayside, helpLadder*, helpRung, w5*, stageStart, qaW123, sealedLine, vineFollowUps, climbDownWait, directLevel32-35, exitSting, the two new): `# tests 385 # pass 385 # fail 0`, EXIT 0 | logs/targeted-6deb66932.txt |
-| The whole src suite (every importer: engine.ts is imported by nearly every test) | @@SUITE@@ | logs/suite-6deb66932.txt |
+| The whole src suite (every importer: engine.ts is imported by nearly every test) | CHECKED on 6deb66932, a clean worktree: `# tests 5193 # pass 5190 # fail 0 # cancelled 0 # skipped 0 # todo 3` EXIT 0 (5,169 on 0.10.9 + the 24 new; the todos are main's R-165.312 and 4-3's boulder fixer). On 9130c1c79 the first run found exitSting.test.ts's source window (my door line pushed the chime out of its 400 characters): the line moved after the chime, fixed in bda06b499 | logs/suite-6deb66932.txt |
 | The lock vs 717888b01 | CHECKED: record on 717888b01 `lock: wrote 3264 builds of 102 stages`; check on 9130c1c79 `lock: 102/102 stages unchanged` EXIT=0; check on the final head 6deb66932 `lock: 102/102 stages unchanged` EXIT=0 | logs/lock-record-717888b01.txt, logs/lock-check-*.txt |
 | generalitycheck | CHECKED on 6deb66932: `92 engine files (309 exempt ...), 26 literals, 26 known PASS` EXIT 0 | logs/generality-6deb66932.txt |
 | The lead's re-plays on the FINAL head 6deb66932 (vite restarted on it) | CHECKED: 3-4 adult Normal upright fresh and 3-5 kid Easy sideways fresh, each `BAR PASS` 7/7, SHRINE, lives lost 0, hits 0, rescues 0, page errors 0, console errors 0 (lags in the table) | traces/head-6deb66932-*.txt |
@@ -116,7 +116,7 @@ x4666), and the fern tip never came after the fern (base: x4738).
 
 ## Minutes and cost
 - Started 10:05 AM ET; CP1 10:22 AM (17 min); the fix and its tests by about 10:35 AM; the 12 plays done 11:14 AM; the head re-plays, 3-3
-  sayspage and the lock on the final head by 11:45 AM; the whole suite on the final head ended @@SUITEEND@@. Total @@TOTAL@@ against the 2 h budget
+  sayspage and the lock on the final head by 11:45 AM; the whole suite on the final head ended 1:21 PM. Total 3 h 16 min against the 2 h budget
   (over by the suite's own run time on a loaded 4-core container: its gen2 bot files take 25-40 min each; the lead's 11:35 AM call: "take
   the time to do it right"; hard stop 2:02 PM).
 - Cost: get_session shows no dollar figure for this session (model and effort only: xhigh); the lead reads it from the account.
