@@ -6,7 +6,7 @@
  *   A 'the fern hall'    three ferns alike: a wrong one and a rude one under sleeping glowworms (a stop wakes them: each one's dew
  *                        flashes as the light comes over it), and the right one under a lit glowworm, glinting: a FERN DOOR on the path
  *   B 'the door hollow'  the low passage behind the door fern into a hollow under the rock (its cover fades as he goes in): the way on
- *   C 'the curtain'      a step up onto a hollow's roof; its mouth, behind a moss curtain, faces back the way he came: an optional
+ *   C 'the curtain'      a stair up onto a hollow's roof; its mouth, behind a moss curtain, faces back the way he came: an optional
  *                        hollow with a second thing in a fern (the count's "2")
  *
  * Read by fernPiece.test.ts, tools/inspect/fernBots.ts (the bots), tools/engine/fernshoot.mjs (the stills) and drawcheck.
@@ -23,6 +23,9 @@ export const FERNS = {
   /** the optional hollow: a step up onto its roof; its mouth at x1, behind the curtain */
   hollowB: { x0: 2600, x1: 3200, top: 628, roof: 610 },
   curtain: 3262, inner: 2860,
+  /** the stair up to its roof: two steps of 55 and 50 px, then 55 onto the roof (each in a single press's worst reach, 84 px: flight.ts
+   *  rise, both settings; the roof's 160 px in one step wanted a double jump) */
+  stair: [{ x0: 2380, x1: 2490, y: 715 }, { x0: 2490, x1: 2600, y: 665 }],
 } as const;
 
 /** the rude fern's line and the wrong fern's (test words: the level's words are Matt's) */
@@ -53,6 +56,7 @@ export function fernToyLayout(_setting: Setting): DirectLayout {
       },
       {
         name: 'C the curtain', x0: A.x1, x1: T.width,
+        floors: T.stair.map((q) => ({ ...q, style: 'moss_stone' as const })),
         hollows: [{ x0: B.x0, x1: B.x1, floor: y, top: B.top, roof: B.roof, way: 'curtain', shut: true, mouth: 'right' }],
         curtains: [{ x: T.curtain, floor: y }],
         searchFerns: [{ x: T.inner, floor: y, holds: 'thing', thing: 'rattle' }],
