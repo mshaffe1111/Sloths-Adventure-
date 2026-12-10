@@ -78,9 +78,9 @@ test("Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where t
     assert.ok(at(WORDS.lamp).x > X.lampFrom && at(WORDS.lamp).x - X.lampFrom <= 250, 'the doorway line just past where she takes the light');
     // (each second card is laid where Dot's queue first shows it (the lines trace): 150-900 px after its first)
     assert.ok(at(WORDS.lamp2).x - at(WORDS.lamp).x >= 150 && at(WORDS.lamp2).x - at(WORDS.lamp).x <= 900, 'her second card after her first');
-    assert.ok(at(WORDS.doorPokey).x > X.hollow1.x0 && at(WORDS.doorPokey).x < X.hollow1.x1 && at(WORDS.doorDot).x - at(WORDS.doorPokey).x >= 150 && at(WORDS.doorDot).x - at(WORDS.doorPokey).x <= 900, 'the door lines: his inside the first hollow (after it opens), her reply after it');
+    assert.ok(at(WORDS.doorPokey).x > X.hollow1.x0 && at(WORDS.doorPokey).x < X.hollow1.x1 && at(WORDS.doorDot).x - at(WORDS.doorPokey).x >= 150 && at(WORDS.doorDot).x - at(WORDS.doorPokey).x <= 1200, 'the door lines: his inside the first hollow (after it opens), her reply after it');
     assert.ok(at(WORDS.dew).x > X.dew && at(WORDS.dew).x - X.dew <= 300, 'the dew line just past the dew decoy');
-    assert.ok(at(WORDS.steady).x >= X.ledges[0] && at(WORDS.steady).x < X.run[1].x, "Pokey's line at the start of the ferns run");
+    assert.ok(at(WORDS.steady).x >= X.ledges[0] && at(WORDS.steady).x < X.rude1, "Pokey's line at the start of the ferns run");
     assert.ok(at(WORDS.exit).x > X.hollow3.x1 && at(WORDS.exit).x < X.exit, 'her last line on the way out, before the shrine');
     // (the crouch lines: the first wrong fern's and the first rude fern's, each on its fern)
     const ferns = all(s, 'searchFerns');

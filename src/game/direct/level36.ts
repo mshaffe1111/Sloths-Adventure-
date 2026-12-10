@@ -46,11 +46,11 @@ export const X = {
   width: 34950, spawn: 160, exit: 34550,
   /** beat 1: the boot-dark doorway: the dark starts; the glowworm that climbs onto Dot; her light from lampFrom to the end; her line once she
    *  has it (the lead's ruling 2, 1:53 PM) */
-  dark: 1200, glowworm: 1450, lampFrom: 1550, sayLamp: 1700, sayLamp2: 1950,
+  dark: 1200, glowworm: 1450, lampFrom: 1550, sayLamp: 1700, sayLamp2: 2100,
   /** beat 2: the wrong fern on the way (her line at the crouch), then the clearing's five, the thimble the one that glints */
   wrong1: 3200, clearing: [4200, 4450, 4700, 4950, 5200] as const, thimble: 4700,
   /** beat 3: the first fern door (the spectacles) and its hollow, the way on: a dead end until it is found */
-  door1: 5736, hollow1: { x0: 5800, x1: 6400 }, sayDoorPokey: 5900, sayDoorDot: 6750,
+  door1: 5736, hollow1: { x0: 5800, x1: 6400 }, sayDoorPokey: 5900, sayDoorDot: 6950,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
   cliff1: 7500, cliff2: 8400, nookVine: 8900, nook: { x0: 8924, x1: 9300 }, brooch: 9150, trail: [8700, 8780, 8860] as const,
@@ -59,7 +59,7 @@ export const X = {
   drop1: 11500, pool: 11900, heart: 12300, dew: 12700, sayDew: 12900,
   /** beat 6: the ferns run: ledges every 700 px (up 50, down 50), Pokey's line, wrong and rude ferns (the first rude one says hers), then the
    *  curtain hollow (the fern toy's, flown: a stair onto its roof, its mouth facing back behind the curtain; the locket) */
-  sayPokey: 13900, ledges: [13700, 14400, 15100, 15800, 16500, 17200, 17900, 18600, 19300, 20000, 20700, 21500, 22300] as const,
+  sayPokey: 14300, ledges: [13700, 14400, 15100, 15800, 16500, 17200, 17900, 18600, 19300, 20000, 20700, 21500, 22300] as const,
   run: [
     { x: 13800, holds: 'wrong' }, { x: 14200, holds: 'wrong' }, { x: 15000, holds: 'rude' }, { x: 15300, holds: 'wrong' }, { x: 15600, holds: 'rude' },
     { x: 16100, holds: 'wrong' }, { x: 16800, holds: 'wrong' }, { x: 17400, holds: 'rude' }, { x: 17700, holds: 'wrong' }, { x: 18200, holds: 'wrong' },
