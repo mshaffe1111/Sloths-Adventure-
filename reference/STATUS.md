@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 4:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 4:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -106,6 +106,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the 'Dot' tag (upright the card is on top). Breaks the rule. Sent back: the box waits until card and tag are clear, then fades in ~150 ms;
   her card always above the HUD box; a no-overlap-while-visible test, 4 sizes, planted 'box at once'; strip both ways. 20 min; stop 5:01 PM.
   DIRECT-36: castBots, lock, drawcheck now on its head (kept if 36H's diff is DOM/HUD only); tsc, suite, trace, stills on the final head.
+  LOOK 12 (4:06 PM): DIRECT-36 merged 36H 5a13798f1 as 7043a1b36; castBots on 145d24199 (log headed by it) READ by the lead: 360/360 shrine,
+  0 lives, 0 rescues, 0 unlit rims; drawcheck 3-6 running; REPORT draft 58a5d856b (rough: secrets taken by no bot, proven by stills and the
+  level check; three later cards laid where the queue shows them). ENG-36H on the box fix; no new head yet. Matt: no answer on the words.
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
