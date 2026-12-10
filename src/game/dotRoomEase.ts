@@ -23,3 +23,29 @@ export function easeRoomTop(cur: number, target: number, dt: number, held = fals
 
 /** how far down (px) a thing whose top is at `top` is moved so it sits under the eased room top; 0 when it is under it already */
 export const roomPush = (top: number, roomTop: number): number => (Number.isFinite(roomTop) ? Math.max(0, roomTop - top) : 0);
+
+/**
+ * THE BOX WAITS FOR HER (the lead, 12-10: the count's box was drawn over her card's words and its "Dot" tag while she glided): the
+ * HUD's box shows only once her eased room top has reached the room the box asks for (her card and its tag are then clear of it), then
+ * fades in over BOX_FADE_MS. DotGuide.tsx publishes, every frame it runs, which room it has seen (the HUD's guideSafeVersion) and how far
+ * its eased top still has to go; VineHud.tsx asks roomSettled for the room it handed her. With no guide running (no publish for
+ * GUIDE_GONE_MS) nothing waits.
+ */
+export const BOX_FADE_MS = 150;
+/** her room starts this far under the HUD's band (hudLayout.ts hudSafeRect: bandBottom + 6), so within it of her room's top her card,
+ *  its tag and she are clear of the box already (dotRoomEase.test.ts proves it at every size) */
+export const ROOM_CLEAR_PX = 6;
+export const GUIDE_GONE_MS = 250;
+const seen = { ver: -1, lag: 0, at: -1e9 };
+export function publishRoom(ver: number, lagPx: number, now: number): void {
+  seen.ver = ver;
+  seen.lag = lagPx;
+  seen.at = now;
+}
+/** her room as the HUD handed it (`ver`) is where she is now: her guide has seen it and its eased top is within ROOM_CLEAR_PX of it */
+export function roomSettled(ver: number, now: number): boolean {
+  if (now - seen.at > GUIDE_GONE_MS) return true;
+  return seen.ver >= ver && seen.lag <= ROOM_CLEAR_PX;
+}
+/** the box's opacity one frame on: 0 while she is not settled, then up to 1 over BOX_FADE_MS */
+export const boxFade = (prev: number, settled: boolean, dt: number): number => (settled ? Math.min(1, prev + Math.max(0, dt) / BOX_FADE_MS) : 0);

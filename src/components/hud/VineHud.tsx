@@ -21,7 +21,9 @@ import { bloomUpdate, bloomView, newBloom, nextBloomEdge, showsSlots, type HudVa
 import { bossRect, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
 import { thingUrl } from '../../game/thingArt.ts';
-import { setGuideSafeArea } from '../../game/dotGuidePerch.ts';
+import { guideSafeVersion, setGuideSafeArea } from '../../game/dotGuidePerch.ts';
+import { boxFade, roomSettled } from '../../game/dotRoomEase.ts';
+import { createPortal } from 'react-dom';
 import { Bolt, GoalPic, Heart, Leaf, MenuLines, Star, Tick, Vine, vineY } from './hudArt.tsx';
 import { GoalCard } from './GoalCard.tsx';
 import { PaintedVine, PlateArt, Piece, Tendril, fillStyle, useHudArt, vineEndW } from './painted.tsx';
@@ -301,6 +303,25 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
     setGuideSafeArea((w, h) => dotRoom(w, h, { boss: isBoss, hearts: nHearts, counter: cw, insets: ins, chip: chipWide }));
     return () => setGuideSafeArea(null);
   }, [isBoss, nHearts, cw, ins, chipWide]);
+  // THE BOX WAITS FOR HER (dotRoomEase.ts roomSettled; the lead 12-10): it shows once her eased room has reached the room handed to her
+  // just above (this effect runs after that one), then fades in over BOX_FADE_MS; never over her card or its tag while she glides
+  const chipRef = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (!chipUp) return;
+    const need = guideSafeVersion();
+    let op = 0;
+    let last = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      op = boxFade(op, roomSettled(need, now), now - last);
+      last = now;
+      const el = chipRef.current;
+      if (el) el.style.opacity = op.toFixed(3);
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [chipUp, chipWide]);
   React.useEffect(
     () => () => {
       const r = document.documentElement;
@@ -452,13 +473,15 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             <span className="vh-far-dot" style={{ left: `calc(${(fr * 100).toFixed(1)}% - 4px)` }} />
           </span>
         )}
-        {chip && chipUp && (
-          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it; hudLayout.ts chipTop)
-          <span className="vh-count-chip" style={{ top: chipTop(cg) }}>
+        {chip && chipUp && createPortal(
+          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it; hudLayout.ts chipTop. In a layer of its own
+          // UNDER Dot's (z 33; hers is 34, the HUD's 35): her card always draws over it. Hidden until she is clear of it: chipRef above)
+          <span ref={chipRef} className="vh-count-chip" style={{ position: 'fixed', zIndex: 33, left: place.cx, top: place.y + chipTop(cg), opacity: 0 }}>
             <span>{chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}</span>
             {/* (each thing's painted icon, dim until found; its name is its words, for the reader) */}
             {chip.things.some((q) => q.id) && <i>{chip.things.map((q, i) => (q.id ? <img key={i} className={q.found ? 'got' : ''} src={thingUrl(q.id)} alt={q.found ? q.name : `${q.name}, not found yet`} /> : null))}</i>}
-          </span>
+          </span>,
+          document.body,
         )}
         {view.goalDelta > 0 && ckind !== 'distance' && (
           <span className="vh-tag gold" style={{ left: cw / 2 - 10, top: cg.height + 2, fontSize: Math.round(cg.num * 0.6) }}>
