@@ -98,10 +98,14 @@ try {
       await stand(X.ditches[1] - 170, 1500); await clear(); await step(300); await shot('02b-ditch-plain-walk');
       // the thimble found with Dot's card up (the wrong fern's line): the find's box comes in and her card eases down under it (ENG-36H):
       // upright, a strip of 6 frames 0.1 s apart from the find; then the find still (the box up, the plaque 1 of 2)
-      await stand(X.wrong1 - 30, 600); await crouch(1500);
-      // (her card must be up before the find: wait for the wrong fern's line on screen, up to 8 s of game time)
-      { const words = LINES.find((t) => t.startsWith('Nope')); let up = false; for (let k = 0; k < 40 && !up; k++) { up = await page.getByText(words, { exact: false }).first().isVisible().catch(() => false); if (!up) await step(200); } console.log('her card up before the find:', up); }
-      await stand(X.thimble - 30, 300);
+      // the wrong fern's crouch line on the page, 3 s after the crouch
+      await stand(X.wrong1 - 30, 600); await crouch(1500); await step(1500); await shot('02e-wrong-fern-line');
+      { const up = await page.getByText(LINES.find((t) => t.startsWith('Nope')), { exact: false }).first().isVisible().catch(() => false); console.log('wrong fern line on screen:', up); }
+      console.log('wrong fern run:', JSON.stringify(await read((x) => { const e = window.__engine(); const i = e.currentStage.searchFerns.findIndex((f) => f.x === x); return { i, run: e.fernRuns?.[i], ducking: e.player.ducking ?? e.player.crouching }; }, X.wrong1)));
+      // her card up (the dew line, laid as a says row: stand past it), then the thimble found under it
+      await clear(); await stand(X.sayDew + 20, 300);
+      { const words = LINES.find((t) => t.startsWith('That was just dew')); let up = false; for (let k = 0; k < 40 && !up; k++) { up = await page.getByText(words, { exact: false }).first().isVisible().catch(() => false); if (!up) await step(200); } console.log('her card up before the find:', up); }
+      await stand(X.thimble - 30, 2000);
       await page.keyboard.down('ArrowDown');
       await until(() => window.__engine().currentStage.collectibles.some((c) => c.type === 'relic' && c.collected), 150);
       await page.keyboard.up('ArrowDown');
