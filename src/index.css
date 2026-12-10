@@ -426,11 +426,13 @@
 /* (a stage's own words for its count, "Grandma's things": may take two lines, never cut off; over the card's one-line rule) */
 .clr-chip span.wrap, .clr-won .clr-chip span.wrap, .clr-chips.sm .clr-chip span.wrap { white-space: normal; text-align: center; max-width: 100%; line-height: 1.15; letter-spacing: 0.2px; }
 @media (max-height: 520px) { .clr-chips.sm .clr-chip span.wrap, .clr-chip span.wrap { font-size: 12px; letter-spacing: 0; } }
-/* (a row with such words: a column may grow to its longest word, never the words shrink under 12 px, UI-14; the rest share what is left.
-   Rows of other cards keep equal columns: ClrParts.tsx adds `fit` only when a chip wraps) */
-.clr-chips.fit { grid-template-columns: repeat(var(--n, 3), minmax(min-content, 1fr)); }
-.clr-chip-icons { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; font-style: normal; }
-.clr-chip-icons img { height: 20px; width: auto; }
+/* (a stage's own things, ClrParts.tsx: one bar over the chips, the whole row wide: its words, its count and its pictures in one line, 28 px,
+   never wrapped into rows inside a narrow chip; a narrow card puts the pictures on a line of their own. Any count from 1 to 7 keeps the
+   card's height: the sideways card's last buttons stay on a 390 px screen, ENG-36Z) */
+.clr-chip.things { grid-column: 1 / -1; order: -1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; row-gap: 2px; }
+.clr-chip.things span.wrap { max-width: none; }
+.clr-chip-icons { display: flex; gap: 6px; justify-content: center; flex-wrap: nowrap; font-style: normal; }
+.clr-chip-icons img { height: 28px; width: auto; }
 .clr-chip-icons img.dim { opacity: .35; filter: grayscale(.8); }
 .clr-clue { display: flex; gap: 12px; align-items: flex-start; padding: 11px 16px; border-radius: 16px; background: #fef3c7; color: #422006; border: 2px solid #d97706; transform: rotate(-0.6deg); text-align: left; }
 .clr-clue h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; color: #9a3412; }

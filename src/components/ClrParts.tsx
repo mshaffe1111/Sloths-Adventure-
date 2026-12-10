@@ -35,11 +35,12 @@ export interface ChipSpec {
   wrap?: boolean;
 }
 
-/** a row of small result chips; the row sizes itself to however many there are */
+/** a row of small result chips; the row sizes itself to however many there are. A chip with pictures (a stage's own things) is a bar
+ *  of its own over the row, its pictures in one line (index.css .clr-chip.things): any count from 1 to 7 keeps the card's height */
 export const ClrChips: React.FC<{ chips: ChipSpec[]; small?: boolean; /** columns (default: all in one row) */ cols?: number }> = ({ chips, small, cols }) => (
-  <div className={`clr-chips${small ? ' sm' : ''}${chips.some((c) => c.wrap) ? ' fit' : ''}`} style={{ ['--n' as string]: cols ?? chips.length }}>
+  <div className={`clr-chips${small ? ' sm' : ''}`} style={{ ['--n' as string]: cols ?? Math.max(1, chips.filter((c) => !c.icons?.length).length) }}>
     {chips.map((c) => (
-      <div className="clr-chip" key={c.label}>
+      <div className={c.icons?.length ? 'clr-chip things' : 'clr-chip'} key={c.label}>
         <span className={c.wrap ? 'wrap' : undefined}>{c.label}</span>
         <b className={c.pop ? 'pop' : undefined} style={c.colour ? { color: c.colour } : undefined}>{c.value}</b>
         {c.icons?.length ? (
