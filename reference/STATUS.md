@@ -397,6 +397,10 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   line pushed late by the lesson backlog). RULED 9:30 PM: accepted as the worst case, not a stop (a save reaches 3-4 only through
   1-1..3-3, which teach those lessons; the real case shows it whole in 5 plays). Same Dot's-queue follow-up. CI 48453927816 18/30
   success so far. REPORTED by REL, not yet read in logs by the lead.
+- LANE LOOK 9:38 PM (the lead read final/*-bd07a3db5 and PR-BODY.md at d531de58c): castBots 3-4 1-40 9/9 40/40, 0 lives; drawcheck
+  3-4+3-5 PASS; lock vs 0.10.8 100/102 (3-4, 3-5), vs 2f842ed92 101/102 (3-4); build + chunkcheck PASS; store passed; smoke OK;
+  tsc EXIT 0. CI 48453927816: 28 success, 2 in progress. PR-BODY matches the logs except one wrong attribution: it calls the medal
+  clue Matt's words; sent back (chosen by the lead with Matt's permission). PR #84 open, not merged. Next look 10:07 PM.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
