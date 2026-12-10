@@ -1,1 +1,5 @@
 # head b38bd4fd023ebf6a35707db999b895fb8e26b230: the unit suite (CLAUDE.md's list)
+not ok 2764 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+  error: "raw seed 1 normal: the roost's boa 13300 in its roost's reach"
+EXIT 143
+# stopped by me at the lead's hard-stop rule (pids 4875 4906 4907 4929 and its three running files), Thu Dec 10 18:55:35 EST 2026

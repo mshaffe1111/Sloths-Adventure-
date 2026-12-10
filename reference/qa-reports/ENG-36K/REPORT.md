@@ -1,6 +1,6 @@
 # ENG-36K: Dot's lines and card on the page at a fern and a find (3-6). Engine line, Opus high.
 
-Start: Thu Dec 10 17:10:42 EST 2026 (`date`). End: END_TIME. Minutes: MINUTES against the 60 budget (hard stop 120).
+Start: Thu Dec 10 17:10:42 EST 2026 (`date`). End: Thu Dec 10 18:55:35 EST 2026 (`date`). Minutes: 105 against the 60 budget (hard stop 120): the page probe's two reruns (a stale vite, then the strip's clock) and the 75-minute suite took the extra time. Cost: $12.71 (get_session usage).
 Base 6c0887576; branch t-eng-36k; final code head 39708af4b (its last src change is a test file's data; the code is b38bd4fd0's).
 
 ## What changed
@@ -36,7 +36,7 @@ Base 6c0887576; branch t-eng-36k; final code head 39708af4b (its last src change
 | b clipcheck | `PASS (83 known) (1245 s)`, `EXIT 0` | clipcheck-final.txt |
 | b lock vs base record | `lock: 102/102 stages unchanged`, `EXIT 0` (16 layouts x both settings; run on b38bd4fd0, whose code is the final head's: the only src change after it is a test file's data) | lock-record-base.txt, lock-check-fix.txt |
 | b lines trace | `BAR PASS` (7 of 7 laid lines on screen, lag 24 to 475 px; adult reached the shrine, 0 lives lost, 0 page errors). The two crouch lines: NOT counted: this bot never crouches at a wrong or rude fern (its x runs 3081, 3193, 3330 past the first wrong fern and 14968, 15116 past the first rude one, about 1 s each, no stop), so they cannot be said in this trace; the page probe above is their proof | trace-final/trace-3-6-adult-normal-upright-loff.txt |
-| unit suite (CLAUDE.md list) | SUITE_LINE | unit-suite.txt |
+| unit suite (CLAUDE.md list) | NOT COMPLETE: stopped at the lead's rule after 75 min, on b38bd4fd0, inside src/game/gen2/worlds/w3Sig31v, w3Sig31w and w3Teach31 (`EXIT 143`). Up to there the only `not ok` is test 2764, marked `# TODO R-165.312` (the roost boa's flag placer, a known later job; node does not count a TODO as a failure). The files after those (the rest of gen2/worlds, src/game/art) did not run; the touched files did, on the final head (above). The release runs the full set | unit-suite.txt |
 
 How the page was run (probes/page36k.mjs, real time, Normal, 390x844 and 844x390): the ferns: he is put on the path before the fern,
 past the ditch before it, settles 2 s, walks to it on the arrow key (at the wrong fern he was already there: he stood 2 s), any card
