@@ -8367,6 +8367,8 @@ export class GameEngine {
     this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     this.drawCalmWater(ctx, false);
     this.lanternRun?.drawBack(ctx, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime);
+    // (a pocket room's painted back wall, behind him, its things and the kit's pieces (a fern door's painted mouth): fernArt.ts)
+    if (this.currentStage.hollows) for (const h of this.currentStage.hollows) if (this.onScreen((h.x0 + h.x1) / 2, h.floor, (h.x1 - h.x0) / 2 + 200)) drawHollowBack(ctx, h);
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
@@ -8397,8 +8399,6 @@ export class GameEngine {
       drawRopes(ctx, this.ropes, this.gameTime, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     }
 
-    // (a pocket room's painted back wall, behind him and its things: fernArt.ts)
-    if (this.currentStage.hollows) for (const h of this.currentStage.hollows) if (this.onScreen((h.x0 + h.x1) / 2, h.floor, (h.x1 - h.x0) / 2 + 200)) drawHollowBack(ctx, h);
     if (this.currentStage.searchFerns) this.drawFerns(ctx);
     // Render Collectibles
     this.collectibles.forEach((item) => {

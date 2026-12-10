@@ -174,7 +174,7 @@ export function setCoverFace(pic: CanvasImageSource | null): void {
   faceVer++;
 }
 /** the fern door's mouth as the cover leaves it open: the painted mouth's half width past the door's middle, and its height (world px) */
-const MOUTH_OPEN = { right: 38, up: 108 } as const;
+const MOUTH_OPEN = { right: 30, up: 108 } as const;
 /** how far a cover's outline reaches over the rock round the room, and its feather (world px) */
 const COVER = { over: 26, feather: 9 } as const;
 const coverBakes = new WeakMap<Hollow, { c: HTMLCanvasElement; ver: number; x: number; y: number }>();
