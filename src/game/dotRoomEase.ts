@@ -1,0 +1,25 @@
+/**
+ * dotRoomEase — Dot's room's top, eased (ENG-36H; the lead 12-10: "while the chip shows, Dot's room moves down. Make her ease out of it
+ * and back, never snap or jump"). The HUD's top band can grow for a moment (the count's box under the counter after a find: hudLayout.ts
+ * hudSafeRect chip), which moves her room's top (dotRoom) down. A card or a hover already up is not placed again for that, so DotGuide.tsx
+ * keeps her and her card under this eased top instead of the room's own: it glides down to the new top and back up after it, at her
+ * usual rest ease (ROOM_EASE_MS: the same 1 - exp(-dt / 160) she follows her place in the light with), never faster. While he is
+ * pressing her card it stays where it is (a card must not slide out from under his finger). Pure: no screen, tested in dotRoomEase.test.ts.
+ */
+
+/** her rest ease (DotGuide.tsx, 'there' at rest: 1 - exp(-dt / 160)): the room's top never moves her faster than this */
+export const ROOM_EASE_MS = 160;
+
+/**
+ * The eased top one frame on (px). `cur` NaN: the first frame, set straight to the room's top. `held`: he is pressing her card, it waits.
+ * Within half a pixel it settles on the target exactly.
+ */
+export function easeRoomTop(cur: number, target: number, dt: number, held = false): number {
+  if (!Number.isFinite(cur)) return target;
+  if (held) return cur;
+  const next = cur + (target - cur) * (1 - Math.exp(-Math.max(0, dt) / ROOM_EASE_MS));
+  return Math.abs(target - next) < 0.5 ? target : next;
+}
+
+/** how far down (px) a thing whose top is at `top` is moved so it sits under the eased room top; 0 when it is under it already */
+export const roomPush = (top: number, roomTop: number): number => (Number.isFinite(roomTop) ? Math.max(0, roomTop - top) : 0);

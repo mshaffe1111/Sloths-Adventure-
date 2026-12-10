@@ -208,7 +208,7 @@ test('e. the count: the stage\'s own words and everything it holds, on the count
     run(sim, 45, { down: true });
     assert.deepEqual(e.liveStats().found, { words: "Grandma's things", got: 1, of: 2, things: things(true) }, 'one found: 1 of 2 (the goal is the path\'s 1), the locket\'s icon lit');
     // (ENG-36H: what he found, in the order he found it, for the plaque's slots; a real crouch, the engine's own find)
-    assert.deepEqual(e.countChip()!.order, ['locket']);
+    assert.deepEqual((e.countChip() as { order: unknown }).order, ['locket']);
     // (its icon rises out of the fern as it is found)
     assert.ok(e.fernRuns[idx(e, FERNS.door)].foundAt > 0, 'the found thing\'s pop-up started');
   });
