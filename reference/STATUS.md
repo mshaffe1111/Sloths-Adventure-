@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -43,6 +43,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   one row each). It drafted in its scratchpad before GO and applied after GO (its events: CHECKED). Since then, unpushed: bots short of
   the 2:20 floor and drowning on Normal at the crumbling climb, so it is lengthening the level to ~32,300 and making the crumble two runs of four
   shelves level with the ground with a solid pillar between (Easy: a floor under each run). Watch at (b): the climb still reads as the board's beat 8.
+  CHECKPOINT (b) 2:19 PM, head 0c4828abf (code 05d94bcf1), 37,500 wide. The lead READ its castBots log: 360/360 to the shrine, 0 strands,
+  quick median Normal 153.1 s (2:33), finds 3 every tier; Easy 0 lives; Normal lives all water at ONE pit on the high landing: child 22, middle 12,
+  expert 7, kid 2 (World 3 so far: 0). Crumble = the lamp toy's runs over dips: ACCEPTED (the board's 'crumbling shelves over a chasm').
+  SENT BACK 2:20 PM: (1) trace every pit death; fair only if lit before he reaches it, the over-water gap rule (STAGE-RULES:357-363), not at a vine
+  top, rim reads; else fix in data, or STOP if the piece misbehaves; (2) deadTime on 3-6: no quiet stretch over ~4 s, the 2:20 met by beats not
+  walks (25,600 -> 37,500 px); (3) the flag exception removed; (4) the trail reshot with the mushrooms once 36G is final. Also to read at (c):
+  child Normal 475 s vs Easy 302 s (the 22 lives alone do not explain 173 s).
 - ENG-36G (the grotto wall + the mushroom trail), session_01FhBbYJm9n3iEa5uz7wEtYj, high, t-eng-36g from a8f7e6d27, brief eng-36g.txt.
   Started 1:52 PM; budget 45 min -> 2:37 PM, hard stop 1 h 30 -> 3:22 PM. Drawing and data only; toy 3-88; lock unchanged; veil hash
   unchanged where no mushrooms are laid. Checkpoint (a) plan READ by the lead: mushroom light (r 44, ~4 px over the floor) never lights
