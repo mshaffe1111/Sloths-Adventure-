@@ -1,18 +1,18 @@
 clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
-  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: 1 request(s) in flight: clip-meeca-
+  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
   planted never-opening screen (done side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
   planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
-  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
   planted never-opening screen (done up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
   planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
-  waits (old side): 141 settled still, 0 met 300 frames, 2856 frames waited
-  Dot's first tip (fresh side): game frame 1580, x 12911, 1 card tapped: "No vine? Walk him to the end of his branch."
-  waits (done side): 188 settled still, 0 met 300 frames, 3900 frames waited
-  waits (old up): 155 settled still, 0 met 300 frames, 3252 frames waited
-  Dot's first tip (fresh up): game frame 1668, x 13611, 1 card tapped: "No vine? Walk him to the end of his branch."
-  waits (done up): 237 settled still, 0 met 300 frames, 4884 frames waited
-  waits (fresh side): 111 settled still, 26 met 300 frames (the page changing), 10152 frames waited
-  waits (fresh up): 113 settled still, 26 met 300 frames (the page changing; 1 short timer(s) pending), 10368 frames waited
+  waits (old side): 145 settled still, 0 met 300 frames, 2592 frames waited
+  waits (done side): 192 settled still, 0 met 300 frames, 3648 frames waited
+  Dot's first tip (fresh side): game frame 1674, x 13658, 1 card tapped: "No vine? Walk him to the end of his branch."
+  Dot's first tip (fresh up): game frame 1614, x 13128, 1 card tapped: "No vine? Walk him to the end of his branch."
+  waits (old up): 157 settled still, 0 met 300 frames, 3276 frames waited
+  waits (done up): 239 settled still, 0 met 300 frames, 5064 frames waited
+  waits (fresh side): 115 settled still, 26 met 300 frames (the page changing), 10068 frames waited
+  waits (fresh up): 115 settled still, 26 met 300 frames (the page changing), 10176 frames waited
 
   known cut .nv-card.nv-confirm > .kit-plaque.nv-plaque > span  "Start a new game?"  (right cut by its own box (overflow hidden))
       settings: New Game question @ up/old; settings: New Game question (scrolled to the end) @ up/old; settings: New Game question @ up/done; settings: New Game question (scrolled to the end) @ up/done
@@ -181,5 +181,5 @@ clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a f
   known inset .wm.fixed > .relative.z-10 > .map-node.ready  "Stage 5-M: On the March North, Stealth"  (inside the left inset)
       world map: World 5 of 10 @ side/done
 
-PASS (83 known) (961 s; contact sheet and breaches.json in /tmp/clipcheck-2e1twS)
+PASS (83 known) (731 s; contact sheet and breaches.json in /tmp/clipcheck-BIAAHI)
 EXIT 0

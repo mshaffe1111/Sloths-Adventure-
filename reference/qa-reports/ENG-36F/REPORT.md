@@ -1,5 +1,12 @@
 # ENG-36F: THE FERNS (3-6's pieces 2-5) — report
 
+**FINAL CODE HEAD: `ab12f1a41`** (the branch's last commit adds only this report and its logs). Counts on it, CHECKED by ENG-36F:
+tsc clean · `fernPiece.test.ts` "# pass 8 / # fail 0" · `fernBots.test.ts` + hud tests + `artUse.test.ts` "# pass 40 / # fail 0" ·
+clipcheck "PASS (83 known)" · artcheck "PASS" · drawcheck 3-88 alone both orientations "PASS" (on the rock-face head; the later commits
+change only the HTML chip/card and the pop-up's layer) · lock "102/102 stages unchanged" (painted head; later commits draw only) ·
+fernBots seeds 1-3 every tier both settings "3/3 passed to the door, 3/3 through the path fern door, 0 strands" · 14 planted faults RED.
+The full unit suite (started on `ac0a547a6` for the record, not finished when this was written: 1622 tests in, 0 red) is the merge box's.
+
 **EXACT NEXT STEP (the 3-6 merge box with ENG-36L):** in `src/game/engine.ts` `startFerns()` (:10476) replace the default light
 `this.fernLight = ringLight(...)` with 36L's `PieceHost.lightAt(x, y)` (0..1, glint at >= `FERN.litAt` 0.5). 36L's value is this frame's
 only in the 'glow'-layer draw (in step it is last frame's): either read it there or accept a one-frame lag on the glint's edge (the glint
@@ -70,8 +77,8 @@ Easy: Dot's "Hmm, that fern..." (perched ON the right fern) after 1 walk-past; N
 | 3 lock vs 717888b01 | "lock: 102/102 stages unchanged" (16 layouts x 2 settings) on 72360328c and on the painted head | lock-72360328c.txt, lock-final.txt |
 | 3 drawcheck 3-88 alone, both orientations | "played 2 of 2 asked ... PASS" (first head, painted head, rock-face head) | drawcheck-3-88-*.txt |
 | 3 artcheck / generality | "PASS" / "92 engine files ..., 26 literals, 26 known ... PASS" | — |
-| 3 clipcheck | "PASS (83 known)" | clipcheck.txt |
-| full unit suite, final head | see the last line of this table when it lands | unit-final.txt |
+| 3 clipcheck | "PASS (83 known)" (final code head; the card carries the chip with its icons) | clipcheck.txt |
+| full unit suite | started on ac0a547a6 for the record; 1622 tests in, 0 red when this was written (the merge box runs it on the merged head) | — |
 
 ## Stills (`stills/`, upright 390x844 and sideways 844x390 at 2x; sheets `port-sheet.jpg`, `land-sheet.jpg`)
 `card-port.jpg` / `card-land.jpg`: the end card's chip with the two icons (locket found, thimble dim). 1 dew vs glint · 2 glint steady · 3 the rude fern's sneeze puff · 4 the door fern parting, the locket's icon rising · 5 parted, the painted mouth open, the chip
