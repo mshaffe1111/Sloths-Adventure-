@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -33,15 +33,6 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:35 AM:
-- ENG-DQ (Dot's queue), session_01FhBbYNqYp2eNSyXcngisof, xhigh, t-eng-dq. 10:02 AM, budget ~12:02 PM, hard stop 2:02 PM. READ by the
-  lead: 4 rewritten old tests (tighter, kept); page traces on 9130c1c79: 3-4 x6 and 3-5 x5 BAR PASS (3-5's border line 124-133 px, was
-  2,100-3,300; "That was YOU?" said). Since: 6deb66932, the level's own warning once read gives way (3-3 sayspage); ACCEPTED as a rule,
-  told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head. The lead's OWN page plays on
-  6deb66932 (wtrel, vite 5231), CHECKED: 3-4 adult N upright lessons-off and fresh, each SHRINE, 0 lives/hits/rescues/errors, BAR PASS 7/7
-  (lags 110-290 px); on the fresh save Dot's last line is ON SCREEN at the door (end still read; was lost). 3-5 kid E sideways fresh (re-run ALONE): SHRINE
-  226.3 s, 0/0/0/0, BAR PASS 7/7 (lags 17-392 px). The first try stalled at 151 s with three plays at once: the tool's load, not the game.
-  DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
-  6deb66932 named to ENG-36Z at 12:01 PM.
 - ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM, moved 12:58 PM to 2:30 PM (the card fix). All FIVE merged by
   12:02 PM (36Z first wrote 12:06 PM without the clock; corrected by it), head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
   REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
@@ -76,6 +67,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   (running since 1:16 PM). DQ 1:16 PM: 2,917 tests, 0 fail, three slow w* files still running; it names any unrun at 1:50 PM. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
+- DONE: ENG-DQ (Dot's queue) 10:05 AM-1:22 PM (3 h 16 of 2 h; the extra was its whole suite's runtime, 110 min), final b7e29fcba, CODE
+  6deb66932 (src unchanged after it: CHECKED). The lead READ its suite log: 5193 tests, 0 fail, 3 todo (main's), EXIT 0; and ran his own four
+  page plays on 6deb66932 (all BAR PASS). REPORTED: lock 102/102, 385/385 Dot-related tests, dotPace --fresh 55/55 identical, 3-3 sayspage
+  PASS (6.2 s vs 19.2). NOT CHECKED: 1-1's touch coach on the page (the bot sticks at 1-1's opening on base and head alike). On Matt's link
+  since 12:11 PM; merged in ENG-36Z. Accepted 1:22 PM; archive once idle. Cost: not shown by get_session.
 - DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
   the diff and the report and re-counted its castBots rows: 3-5 1-40 all 9 lines PASS 40/40, 0 rescues, 0 lives, base and fix; expert N's
   runs sit in three groups (~250/290/315 s), two seeds moved up a group (mean +1.6 s, worst fell): ACCEPTED. Test base RED, fix 13/13, planted
