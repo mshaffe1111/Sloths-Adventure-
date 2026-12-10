@@ -59,7 +59,19 @@ Also laid:
 5. **The goal is 2** (ruling A): the exit is never locked.
 
 ## Rough, named
-@@ROUGH@@
+- **Pace.** The quick median is 153.3 s on Normal and 150.9 s on Easy: over the 2:20 floor, at the bottom of the lead's 2:35-2:45 aim (2:34 and 2:31).
+- **The secrets.** No bot takes either of the two (the brooch's nook, the locket's hollow), so the castBots finds are the 3 path things in every tier. The secrets are proven only by the stills (04b, 06d) and the level check (reachable).
+- **Child Normal.** 430 s against 286 s on Easy. It is the same 1.3-1.5x in every beat (logs/child-time-per-beat.txt): the bot's Normal profile, as on 3-5 (467/344). It is not the dips: 0 soft falls, 0 loops.
+- **deadTime (inspector).** The longest quiet stretch was 3.8 s both ways before the trim. Normal's total (91 s) is over the probe's 36 s budget. The lead ruled the probe is not World 3's bar (it does not count crouches or glowworm waits).
+- **Ditch scenery.** World 3's ground flora draws tiny bones on some floors, one ditch included. It is not laid by me; the lead says leave it.
+- **The landing's pit** is no danger now (soft moss on Normal, a floor on Easy). The climax's crumbles fall into dips. 3-6 costs no life on either setting, as the lead accepted.
+- **The trace runs.** These are the adult on Normal upright and the kid on Easy sideways; the others are not traced.
+- **Three later cards** are laid where Dot's queue first shows them, not at the moment the lines belong to: lamp2 2100, door Dot 6950, Pokey 14300. The words are unchanged.
 
 ## Learned (what would have made this level faster)
-@@LEARNED@@
+1. **Run the lines against dotLines.test before laying them.** Matt's line 1 was 13 words against the 12-word cap. One `npx tsx --test src/game/dotLines.test.ts` right after adding the rows would have shown it in a second.
+2. **Read the lamp's rule (dark.ts lampLightsRim: a landing at most 40 px under the rim) before choosing step heights.** All my 50 px steps and dips, and the toy's 55 px stair, failed it. castBots' PASS line does not read dark.unlit, so it hid this. Sum the rows' dark.unlit on every run.
+3. **Never edit the working tree while a page run (vite dev) reads it.** One round of stills and traces ran on mixed files and had to be thrown away. Run page tools from a frozen worktree (`git worktree add`), as I did from then on.
+4. **Measure the second-card lag before laying a pair.** Dot's queue keeps 3-7 s between cards, so a pair 60 px apart shows its second card 600+ px on. Lay a reply where the queue shows it: about 400 px on at a walk.
+5. **Over water, only what the toy proved.** Crumbles were proven over dips, never over water; the toy's pit had no water under it. Both drowned the bots here. Copy the toy's ground, not just its shelves.
+6. **Trim against flag gaps.** Every interior cut shortens one flag gap; pick cut windows inside a gap of 1,800+.
