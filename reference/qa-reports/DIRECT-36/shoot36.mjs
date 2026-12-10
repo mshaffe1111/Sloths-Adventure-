@@ -103,7 +103,7 @@ try {
       await page.keyboard.down('ArrowDown');
       await until(() => window.__engine().currentStage.collectibles.some((c) => c.type === 'relic' && c.collected), 150);
       await page.keyboard.up('ArrowDown');
-      if (orient.id === 'upright') for (let i = 0; i < 6; i++) { await shot(`02d-find-strip-${i}`); await step(100); }
+      for (let i = 0; i < 6; i++) { await shot(`02d-find-strip-${i}`); await step(100); }
       await step(600); await shot('02c-thimble-find');
       }
       // 3 the first fern door: crouched at it, found (the second find: the plaque 2 of 2 and its tick, no goal line); it parts, the way on
