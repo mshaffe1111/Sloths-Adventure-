@@ -212,6 +212,8 @@ interface RoomRun {
   teapots: TeapotRun[];
   glows: GlowRun[];
   moons: MoonRun[];
+  /** search ferns (ENG-36F): each one's hidden thing, found or not, is its output */
+  ferns: Array<{ spec: Extract<PieceSpec, { kind: 'fern' }>; c: Collectible | undefined }>;
   /** the Butler's tea: how many cups he has poured her */
   cups: number;
   ground: Set<number>;
@@ -380,7 +382,7 @@ export class KitPlay {
       const room: RoomRun = {
         spec, ri, box: roomBox(spec, byId), beyond: anchorAt(spec.beyond, byId), items: [], plates: [], gates: [], levers: [], baskets: [], lifts: [], beetles: [], sources: [], resets: [],
         seesaws: [], bells: [], ledges: [], marks: [], shutters: [], pinwheels: [], sluices: [], traders: [],
-        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], cups: 0,
+        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], ferns: [], cups: 0,
         ground: new Set([...spec.ground, ...kitGround(spec, ri)]), changes: 0, calm: 0, turns: 0, fails: 0, lastDir: 0, easyHelped: false, helped: 0, told: new Set(),
       };
       for (const pc of spec.pieces) {
@@ -390,6 +392,7 @@ export class KitPlay {
         if (pc.kind === 'lever' && a) room.levers.push({ spec: pc, x: a.x, y: a.y, plat: pc.at.on, on: !!pc.on, show: pc.on ? 1 : 0 });
         if (pc.kind === 'basket' && a) room.baskets.push({ spec: pc, x: a.x, y: a.y, weight: 0, count: 0 });
         if (pc.kind === 'reset' && a) room.resets.push({ spec: pc, x: a.x, y: a.y, plat: pc.at.on });
+        if (pc.kind === 'fern') room.ferns.push({ spec: pc, c: world.collectibles?.find((c) => c.id === pc.find && c.hidden) });
         if (pc.kind === 'gate' && a) {
           const door = byId.get(kitPlatId(ri, pc.id, 0));
           const wall = byId.get(kitPlatId(ri, pc.id, 1));
@@ -558,6 +561,8 @@ export class KitPlay {
     if (la) return la.down;
     const tp = room.teapots.find((p) => p.spec.id === id);
     if (tp) return tp.tipped;
+    const fe = room.ferns.find((p) => p.spec.id === id);
+    if (fe) return !!fe.c?.collected;
     const mf = room.moons.find((p) => p.spec.id === id);
     if (mf) return mf.open;
     return false;
@@ -2128,10 +2133,33 @@ export class KitPlay {
     ctx.restore();
   }
 
+  /**
+   * a FERN DOOR's passage (ENG-36F): the rock over the door and the low dark mouth behind the fern. The fern in front of it (fernPiece.ts,
+   * drawn by the engine) is the door's own picture, idle and then parted; here only what stands behind it
+   */
+  private drawFernPassage(ctx: CanvasRenderingContext2D, g: GateRun) {
+    const w = g.wall, d = g.door;
+    ctx.save();
+    ctx.fillStyle = '#2b2419';
+    ctx.fillRect(w.x - 4, w.y, w.width + 8, d.y - w.y + 6);
+    // (the mouth: darker toward its middle, a rounded top)
+    const r = d.width / 2;
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y + d.height);
+    ctx.lineTo(d.x, d.y + r);
+    ctx.arc(d.x + r, d.y + r, r, Math.PI, 0);
+    ctx.lineTo(d.x + d.width, d.y + d.height);
+    ctx.closePath();
+    ctx.fillStyle = g.open ? '#0d0b08' : '#15110c';
+    ctx.fill();
+    ctx.restore();
+  }
+
   private drawGate(ctx: CanvasRenderingContext2D, g: GateRun, room: RoomRun) {
     const w = g.wall;
     const doorTop = g.door.y;
     if (g.spec.look === 'butler') return this.drawButler(ctx, g, room);
+    if (g.spec.look === 'fern') return this.drawFernPassage(ctx, g);
     // the root wall over the door (it never opens), then the vine gate in it, shut or open (World 2's court: a wall of bundled reeds)
     if (g.spec.look === 'reeds') drawReedWall(ctx, w.x - 6, w.y, doorTop + 14, w.width + 12);
     else if (!drawWallArt(ctx, w.x - 6, w.y, doorTop + 14, w.width + 12)) {

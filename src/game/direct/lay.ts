@@ -31,6 +31,8 @@ import { backdropFaults, type Backdrop } from '../backdrop.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
+import { addKitPlatforms, KIT } from '../puzzleKit.ts';
+import type { FernHolds, Hollow, SearchFern } from '../fernPiece.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -155,7 +157,26 @@ export interface Beat {
    * Laid as a kit room with no way on to open (a pile is all it is). Checked: on a floor, n 1..3
    */
   pebbles?: Array<Spot & { n?: number; say?: string }>;
+  /**
+   * SEARCH FERNS (fernPiece.ts, ENG-36F): ferns that all look alike. `holds` 'thing': one of the stage's things in it (a hidden relic,
+   * crouched for, counted by the relic_hunt goal; `thing` its name on its card), and it GLINTS while a light is on it; 'wrong': nothing,
+   * its dew flashes once as a light comes over it, a crouch gives a leaf puff; 'rude': the same, and a sneeze puff. `say`: Dot's line at
+   * the first crouch (a wrong or rude fern; the level's words). `door`: a 'thing' fern is a FERN DOOR: the hollow whose mouth (x0) is just
+   * past it (FERN_DOOR.gap) opens once it is found. Checked: on a floor; a door's fern holds a thing and has its hollow
+   */
+  searchFerns?: Array<Spot & { holds: FernHolds; thing?: string; say?: string; door?: true }>;
+  /**
+   * HOLLOWS (fernPiece.ts): a pocket room, x0..x1, its floor (a floor row lays the ground under it) and its ceiling `top`; the rock over it
+   * is laid from `roof` (y) down to `top`. `way`: 'fern' (a fern door at x0: a search fern with `door` stands just before it) or 'curtain'
+   * (a moss curtain row stands at its mouth: walk through). `shut`: a dead end (a rock wall at x1): an optional room. Its cover (the rock
+   * face, or the dark behind the curtain) hides it from outside and fades as he goes in. Checked: a floor under it, room for him to stand
+   * (FERN_DOOR.room), and its way in
+   */
+  hollows?: Array<{ x0: number; x1: number; floor: number; top: number; roof: number; way: 'fern' | 'curtain'; shut?: true; /** a curtain's hollow may face back the way he came (its mouth at x1: an optional room he turns back for); a fern door's mouth is x0 */ mouth?: 'left' | 'right' }>;
 }
+/** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
+ *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
+export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40 } as const;
 
 export interface DirectLayout {
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -172,6 +193,8 @@ export interface DirectLayout {
    *  and the picture cools; back over it, warm again */
   border?: { x: number; dir?: 1 | -1 };
   beats: Beat[];
+  /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
+  count?: { one: string; many: string };
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
@@ -190,6 +213,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
   const backdrops: Backdrop[] = [];
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
+  const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
   for (const b of L.beats) {
@@ -260,6 +284,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const q of b.pebbles ?? []) pebbleRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
+    // (a fern that holds a thing is a hidden relic, as the old builder's (protoStage.ts thingFern): its search, find and count are the
+    //  engine's; the fern row keeps what the fern itself does: fernPiece.ts)
+    for (const f of b.searchFerns ?? []) {
+      const relic = f.holds === 'thing' ? cid : undefined;
+      if (relic !== undefined) pick({ type: 'relic', hidden: true, x: f.x, y: f.floor - 26, ...(f.thing ? { thing: f.thing } : {}) });
+      searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
+    }
+    for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
     // (a keepsake or a book is hidden, crouched for beside a fern; a note or the snail lies in plain sight: the find's own kind, the same
     //  rule as stageGenerator.ts addFinds; REL-0109, 3-5's keepsake)
@@ -319,7 +351,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
   const lures = lanterns.map(lanternPost);
-  const kit = pebbleKit(pebbleRows, platforms, config.id);
+  const ferned = fernRooms(searchFerns, hollowRows, curtains, platforms, config.id, () => pid++);
+  const pebbled = pebbleKit(pebbleRows, platforms, config.id);
+  const kit = pebbled || ferned.rooms.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms] } : null;
+  // (a fern door's gate: its door and the wall over it, laid once, so the game and the check see the same ground; a pile adds none)
+  if (kit && ferned.rooms.length) addKitPlatforms(platforms, kit);
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -332,6 +368,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),
+    ...(searchFerns.length ? { searchFerns: searchFerns.map(({ beat: _b, doorRow: _d, ...f }) => f) } : {}),
+    ...(ferned.hollows.length ? { hollows: ferned.hollows } : {}),
+    ...(L.count ? { countWords: { ...L.count } } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }
@@ -360,4 +399,54 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
     };
   });
   return { rooms };
+}
+
+/**
+ * THE FERN DOORS and HOLLOWS (fernPiece.ts, ENG-36F): each hollow's rock (its roof, and a wall at its end when it is a dead end), and for
+ * a fern door a kit room: the kit's fern piece (its output: the fern's thing found) wired to a latching gate (look 'fern') at the hollow's
+ * mouth, its wall up to the hollow's ceiling. Each door's fern gets its room's id. A bad row throws, naming its beat
+ */
+function fernRooms(
+  ferns: Array<SearchFern & { beat: string; doorRow?: true }>, rows: ReadonlyArray<NonNullable<Beat['hollows']>[number] & { beat: string }>,
+  curtains: ReadonlyArray<{ x: number; y: number }>, platforms: Platform[], id: string, nextPid: () => number,
+): { rooms: RoomSpec[]; hollows: Hollow[] } {
+  const rooms: RoomSpec[] = [], hollows: Hollow[] = [];
+  const floorAt = (x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 1);
+  for (const f of ferns) {
+    const bad = [!floorAt(f.x, f.y) && `x ${f.x} is on no floor at y ${f.y}`, f.doorRow && f.holds !== 'thing' && 'a door fern holds no thing'].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: search fern in beat '${f.beat}': ${bad.join('; ')}`);
+  }
+  for (const h of rows) {
+    const fl = floorAt(h.mouth === 'right' ? h.x1 - 1 : h.x0 + 1, h.floor);
+    const door = h.way === 'fern' ? ferns.find((f) => f.doorRow && !f.door && f.y === h.floor && h.x0 - f.x >= FERN_DOOR.gap - 30 && h.x0 - f.x <= FERN_DOOR.gap + 30) : undefined;
+    const bad = [
+      !(h.x1 > h.x0) && `x1 ${h.x1} not past x0 ${h.x0}`,
+      !fl && `no floor under its mouth (y ${h.floor})`,
+      !(h.floor - h.top >= FERN_DOOR.room) && `${h.floor - h.top} px inside, under ${FERN_DOOR.room}`,
+      !(h.roof < h.top) && `its roof (${h.roof}) is not over its ceiling (${h.top})`,
+      h.way === 'fern' && !door && `no door fern (a 'thing' fern with door) ${FERN_DOOR.gap} px before its mouth`,
+      h.way === 'fern' && h.mouth === 'right' && 'a fern door\'s mouth is its left end (x0)',
+      h.way === 'curtain' && !curtains.some((c) => Math.abs(c.x - (h.mouth === 'right' ? h.x1 : h.x0)) <= HUSH.curtain.w && Math.abs(c.y - h.floor) < 1) && 'no moss curtain at its mouth',
+    ].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: hollow in beat '${h.beat}': ${bad.join('; ')}`);
+    platforms.push({ id: nextPid(), x: h.x0, y: h.roof, width: h.x1 - h.x0, height: h.top - h.roof, type: 'solid', style: 'moss_stone' } as Platform);
+    if (h.shut) platforms.push({ id: nextPid(), x: h.mouth === 'right' ? h.x0 : h.x1 - FERN_DOOR.wall, y: h.top, width: FERN_DOOR.wall, height: h.floor - h.top, type: 'solid', style: 'moss_stone' } as Platform);
+    hollows.push({ x0: h.x0, x1: h.x1, top: h.top, floor: h.floor, cover: h.way === 'fern' ? 'rock' : 'curtain' });
+    if (!door) continue;
+    const f = fl!;
+    const at = (x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
+    const room = `fern-door-${rooms.length + 1}`;
+    door.door = room;
+    rooms.push({
+      id: room, left: at(door.x - 220), right: at(h.x0 + 160), above: h.floor - h.top + 60, below: 40,
+      pieces: [
+        { kind: 'fern', id: 'fern', at: at(door.x), find: door.relic! },
+        { kind: 'gate', id: 'door', at: at(h.x0 - KIT.gateW / 2), open: 'fern', latch: true, h: h.floor - h.top, look: 'fern' },
+      ],
+      exit: 'door', beyond: at(Math.min(h.x0 + 120, f.x + f.width)), ground: [f.id],
+    });
+  }
+  const loose = ferns.find((f) => f.doorRow && !f.door);
+  if (loose) throw new Error(`direct level ${id}: search fern in beat '${loose.beat}': a door fern with no hollow ${FERN_DOOR.gap} px past it`);
+  return { rooms, hollows };
 }

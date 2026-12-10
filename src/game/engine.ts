@@ -12,6 +12,8 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
+import { FERN, inHollow, newFernRun, ringLight, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
+import { drawHollowCover, drawSearchFern } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
@@ -719,6 +721,15 @@ export class GameEngine {
   private moonSteps: Flower<Platform>[] = [];
   /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
   private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
+  /** THE FERNS (fernPiece.ts, ENG-36F): each search fern's run and its thing (a right fern's hidden relic), each hollow's cover shown,
+   *  the light they read (the merge box: ENG-36L's light field), the fern Dot's help perches on, and the ferns whose line was said */
+  private fernRuns: FernRun[] = [];
+  private fernThings: Array<Collectible | undefined> = [];
+  private covers: number[] = [];
+  private fernLight: LightQuery = () => 0;
+  private readonly fernView: FernView = { x: 0, feet: 0, grounded: false, ducking: false };
+  private readonly fernHelp = { x: NaN, y: NaN };
+  private readonly fernSaid = new Set<number>();
   /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
   private skyWoke = new Map<import('./zones.ts').Zone, SkyState>();
   private skyZ = 1;
@@ -1211,6 +1222,7 @@ export class GameEngine {
     } else this.bossHits = this.bossDef?.hits;
     this.collectibles = this.currentStage.collectibles;
     this.proto = (this.currentStage as GeneratedStage & { proto?: ProtoExtras }).proto ?? null;
+    this.startFerns();
     // moves the stage lends him (the control test's rope), and the test's mix, logged so the run can be built again
     for (const s of this.proto?.grant ?? []) this.skills.add(s);
     if (this.proto?.mix) recorder.event('mix', this.proto.mix);
@@ -3741,6 +3753,8 @@ export class GameEngine {
         this.callbacks.onCinematic?.(this.mc.cinematic);
       }
     }
+
+    if (this.currentStage.searchFerns || this.currentStage.hollows) this.stepFerns(dt);
 
     // --- Check Objective Completion ---
     let currentProgress = 0;
@@ -7755,6 +7769,7 @@ export class GameEngine {
     out.collectibles = this.collectibles;
     out.hazards = this.hazards;
     out.bushes = this.proto?.bushes ?? out.bushes;
+    out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
@@ -8373,9 +8388,12 @@ export class GameEngine {
       drawRopes(ctx, this.ropes, this.gameTime, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     }
 
+    if (this.currentStage.searchFerns) this.drawFerns(ctx);
     // Render Collectibles
     this.collectibles.forEach((item) => {
       if (!this.onScreen(item.x, item.y, 260)) return;
+      // (a thing in a search fern: the fern draws it, fernArt.ts)
+      if (item.searchFern) return;
       // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
       if (item.rides && this.riderHidden(item)) return;
       if (this.w5?.shut(item)) return;
@@ -8602,6 +8620,8 @@ export class GameEngine {
     // (inside a hollow log, walking through it low: the log over him, half see-through, so he reads as in it: w1NewArt.ts)
     if (this.paintKit) for (const pl of this.platforms) if (pl.hollow && this.onScreen(pl.x + pl.width / 2, pl.y, pl.width) && insideHollow(pl, this.player)) drawHollowLog(ctx, pl, 0.6);
     if (this.proto?.bushes) this.drawBushes(ctx);
+    // (a hollow's cover, in front of him: it fades as he goes in, fernPiece.ts)
+    if (this.currentStage.hollows) for (let i = 0; i < this.currentStage.hollows.length; i++) drawHollowCover(ctx, this.currentStage.hollows[i], this.covers[i]);
     if (this.tangle) drawTangle(ctx, this.player.x, this.player.y, Math.min(1, this.tangle.t / HUSH.tangle.curl));
     if (this.rings.length) this.drawRings(ctx);
     // (and over him, with the bushes: layer 'front')
@@ -10439,6 +10459,75 @@ export class GameEngine {
     });
     this.dragSpeed *= out.speed;
     if (p.grounded) this.windV += out.pull;
+  }
+
+  /** THE FERNS at the stage's start (fernPiece.ts): a run a fern, each right fern's thing found by its id, every cover shown */
+  private startFerns() {
+    const ferns = this.currentStage.searchFerns ?? [];
+    this.fernRuns = ferns.map(newFernRun);
+    this.fernThings = ferns.map((f) => (f.relic === undefined ? undefined : this.collectibles.find((c) => c.id === f.relic)));
+    for (const c of this.fernThings) if (c) c.searchFern = true;
+    this.covers = (this.currentStage.hollows ?? []).map(() => 1);
+    this.fernHelp.x = this.fernHelp.y = NaN;
+    this.fernSaid.clear();
+    const setting = this.easy ? 'easy' : 'normal';
+    // (the default light until ENG-36L's light field: a lit light's ring, zones.ts litRing; made once, nothing a frame)
+    this.fernLight = ringLight((x, feet) => litRing(this.currentStage.zones, x, feet, this.gameTime, this.wokeAt, setting));
+  }
+
+  /** THE FERNS, one frame (fernPiece.ts): each hollow's cover; each fern's glint, dew, puff, door and Dot's help */
+  private stepFerns(dt: number) {
+    const p = this.player, st = this.currentStage;
+    const hollows = st.hollows;
+    if (hollows) for (let i = 0; i < hollows.length; i++) this.covers[i] = stepCover(this.covers[i], inHollow(hollows[i], p.x, p.y), dt);
+    const ferns = st.searchFerns;
+    if (!ferns) return;
+    const v = this.fernView;
+    v.x = p.x;
+    v.feet = p.y;
+    v.grounded = p.grounded;
+    v.ducking = !!p.ducking;
+    const setting = this.easy ? 'easy' : 'normal';
+    for (let i = 0; i < ferns.length; i++) {
+      const f = ferns[i];
+      const found = !!this.fernThings[i]?.collected;
+      if (found && this.fernHelp.x === f.x) this.fernHelp.x = this.fernHelp.y = NaN;
+      const beat = stepFern(f, this.fernRuns[i], this.fernLight(f.x, f.y - FERN.mid), found, v, this.gameTime, dt, setting);
+      if (!beat || beat === 'dew') continue;
+      if (beat === 'help') {
+        // Dot's help: "Hmm, that fern...", perched ON the right fern (dotGuidePerch.ts 'fern')
+        this.fernHelp.x = f.x;
+        this.fernHelp.y = f.y - FERN.mid;
+        this.guide(FERN_HMM, 3);
+        continue;
+      }
+      // a crouch at a wrong fern: a leaf puff; at a rude one, a sneeze (a puff of dust): never a cost. Its line once a stage
+      if (beat === 'puff') {
+        this.spawnDebrisBurst(f.x, f.y - 44, '#4f8a3a');
+        sound.playLeafPickup();
+      } else {
+        this.emit({ x: f.x + 18, y: f.y - 60, vx: 70, vy: -20, color: '', size: 48, life: 0.55, maxLife: 0.55, type: 'puff' });
+        this.emit({ x: f.x - 10, y: f.y - 50, vx: -40, vy: -10, color: '', size: 30, life: 0.45, maxLife: 0.45, type: 'puff' });
+        sound.playWhoosh();
+      }
+      if (f.say && !this.fernSaid.has(i)) {
+        this.fernSaid.add(i);
+        this.guide(f.say, 3);
+      }
+    }
+  }
+
+  /** the search ferns, before the pickups (fernArt.ts): right and wrong alike, the glint and the dew the only tells */
+  private drawFerns(ctx: CanvasRenderingContext2D) {
+    const ferns = this.currentStage.searchFerns!;
+    const p = this.player;
+    for (let i = 0; i < ferns.length; i++) {
+      const f = ferns[i];
+      if (!this.onScreen(f.x, f.y - 40, 260)) continue;
+      const c = this.fernThings[i];
+      const at = Math.abs(p.x - f.x) < FERN.reach && Math.abs(p.y - f.y) < FERN.band && p.grounded;
+      drawSearchFern(ctx, f, this.fernRuns[i], c && !c.collected ? c.search ?? 0 : 0, at && !p.ducking && !c?.collected, this.gameTime);
+    }
   }
 
   /** how awake a sleeping light is: 0 asleep, rising to 1 over GLOW_REACH.fade once it wakes */

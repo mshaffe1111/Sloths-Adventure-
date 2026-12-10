@@ -32,6 +32,7 @@ import { podAt } from '../../src/game/podfall.ts';
 import { TIMED, vinePeriod } from '../../src/game/physics.ts';
 import { drawQ, flickHold, gauss, type FirstTimer } from './firsttimer.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
+import { FERN } from '../../src/game/fernPiece.ts';
 import { padShows } from '../../src/game/pieces/padPiece.ts';
 import type { Platform } from '../../src/game/types.ts';
 
@@ -142,7 +143,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       return `${how}; ${lastWhy}`;
     };
     /** what he does now and why */
-    const decide = (): { pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean }; why: string; hold?: number; lag?: boolean } => {
+    const decide = (): { pad: { right?: boolean; up?: boolean; down?: boolean; press?: boolean; jump?: boolean }; why: string; hold?: number; lag?: boolean } => {
       const p = sim.p, t = sim.t;
       // (a sign or Dot's card)
       if (sim.said.length > said) { said = sim.said.length; readUntil = t + PLAIN.read; }
@@ -191,6 +192,16 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
           const mine = tp.hums.filter((r) => r.th.note?.phrase === l.id && !r.hum.gold);
           if (mine.some((r) => !r.hum.woke)) return { pad: {}, why: `listens on the ledge '${l.id}': the score plays` };
         }
+        // (a search fern that GLINTS ahead at his height, its thing not found: to it, and he crouches till it is found (fernPiece.ts))
+        const ferns = sim.stage.searchFerns ?? [];
+        for (let k = 0; k < ferns.length; k++) {
+          const f = ferns[k];
+          if (f.holds !== 'thing' || e.fernThings[k]?.collected || !(e.fernRuns[k]?.glint > 0.5)) continue;
+          const ahead = f.x - p.x;
+          if (ahead < -40 || ahead > 200 || Math.abs(f.y - p.y) > 26) continue;
+          if (ahead > FERN.stand) return { pad: { right: true }, why: `a fern glints ahead at x ${f.x}: goes to it` };
+          return { pad: { down: true }, why: `searches the glinting fern at x ${f.x}` };
+        }
         const row = caps().filter((q) => q.x > p.x && q.x - p.x < 260);
         if (row.length && !caps().some((q) => p.x >= q.x - 4 && p.x <= q.x + q.width + 4) && row.some((q) => q.broken || (padShows(q)?.tell ?? 0) > 0)) {
           return { pad: {}, why: 'the caps ahead are dark or shiver: waits' };
@@ -208,7 +219,7 @@ export function plainPlay(toy: string, id: string, kind: PlainKind, setting: 'no
       return { pad: { right: true }, why: 'holds right' };
     };
     let end: PlainRun['end'] = 'time';
-    let pad: { right?: boolean; up?: boolean; press?: boolean; jump?: boolean } = {};
+    let pad: { right?: boolean; up?: boolean; down?: boolean; press?: boolean; jump?: boolean } = {};
     let next = 0;
     while (sim.t < cap) {
       if (sim.t >= next - 1e-9) {

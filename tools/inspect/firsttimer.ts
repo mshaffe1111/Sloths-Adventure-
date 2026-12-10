@@ -73,6 +73,7 @@ import type { LurePost } from '../../src/game/predators/lure.ts';
 import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
 import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
+import { FERN } from '../../src/game/fernPiece.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -324,6 +325,13 @@ export const FORK_READ = 300;
  * from the vine, then down. Any world's cage, by its data.
  */
 export const CAGE_SKILL = { punch: true, climb: true };
+/**
+ * The fern skill (ENG-36F; src/game/fernPiece.ts; fernBot.test.ts plants it off -> RED): a search fern that GLINTS (its glint shown: the
+ * light on it, what the screen shows) ahead of him at his height, its thing not yet found: he walks to it, his tier's own hesitation, and
+ * holds down beside it until it gives its thing up, then on (through its door when it is a fern door). A fern that does not glint he
+ * walks past. Any stage's search ferns, by their data.
+ */
+export const FERN_SKILL = { search: true };
 /**
  * A cage `dx` px across from him on a climbing vine (the way he faces) is in his blow's reach: the engine's airKick box (fight.ts MOVES,
  * p.x + 4 to p.x + 78 the way he faces) against the cage's 48 px box (engine.ts strike), 8 px inside it either side. A cage on a post's
@@ -2069,6 +2077,8 @@ export class FirstTimerRun {
   /** CAGE_SKILL: the cage he is opening (its id), when his next blow comes (Infinity: not stood at it yet), the climbing vine it hangs
    *  up (its x; null: at his height on the ground), and whether he is on his way back down that vine after it opened */
   private cageAim: { id: number; at: number; vineX: number | null; down: boolean } | null = null;
+  /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
+  private fernAim: { i: number; at: number } | null = null;
   /** LINE_SKILL.fetch: how long (s) he has stood stopped dead on his way back for a spooked little one */
   private fetchStill = 0;
   /** LINE_SKILL.fetch: on his way back for a spooked little one this frame; how many fetches since he last got further (FETCH-CLOCK) */
@@ -3476,6 +3486,30 @@ export class FirstTimerRun {
     return { punch: true };
   }
 
+  /** FERN_SKILL: a glinting fern ahead at his height, its thing not found: beside it, his hesitation, hold down till it is found */
+  private fernPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!FERN_SKILL.search) return null;
+    const e = this.e as unknown as { currentStage: { searchFerns?: Array<{ x: number; y: number; holds: string }> }; fernRuns: Array<{ glint: number }>; fernThings: Array<{ collected: boolean } | undefined> };
+    const ferns = e.currentStage.searchFerns;
+    if (!ferns?.length) return null;
+    let a = this.fernAim;
+    if (a && e.fernThings[a.i]?.collected) {
+      this.fernAim = null;
+      return null;
+    }
+    if (!p.grounded) return null;
+    if (!a) {
+      const i = ferns.findIndex((f, k) => f.holds === 'thing' && !e.fernThings[k]?.collected && e.fernRuns[k].glint > 0.5 && Math.abs(f.y - p.y) < 26 && (f.x - p.x) * fdir > -60 && (f.x - p.x) * fdir < 160);
+      if (i < 0) return null;
+      a = this.fernAim = { i, at: Infinity };
+    }
+    const dx = ferns[a.i].x - p.x;
+    if (Math.abs(dx) > FERN.stand && !p.ducking) return side(dx > 0 ? 1 : -1);
+    if (a.at === Infinity) a.at = t + this.who.hesitate;
+    if (t < a.at) return {};
+    return { down: true };
+  }
+
   /**
    * The little ones (followPlay.ts), LINE_SKILL: a spooked one hiding where it ran to, he goes back for; in the reeds on a watched
    * stretch he waits for the tail and goes right after a look. Null: nothing to do with them this frame (the route goes on).
@@ -3695,6 +3729,8 @@ export class FirstTimerRun {
       // (a room with nothing to open, a pile of pebbles (direct/lay.ts Beat.pebbles: its exit is its source): no puzzle; his pebble is
       //  railPlan's)
       if (room.spec.pieces.find((q: { id: string }) => q.id === room.spec.exit)?.kind === 'source') continue;
+      // (a fern door (fernPiece.ts): no puzzle to pass over: his fern skill finds its thing and he walks through it)
+      if (room.spec.pieces.some((q: { kind: string }) => q.kind === 'fern')) continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -3720,6 +3756,9 @@ export class FirstTimerRun {
     // it, middle Normal seed 1), never in a jump he has begun
     const cg = this.jump ? null : this.cagePlan(p, t, fdir, side);
     if (cg) return cg;
+    // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
+    const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
+    if (fn) return fn;
     // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
     if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)

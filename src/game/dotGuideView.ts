@@ -121,6 +121,8 @@ export interface GuideView {
   collectibles: readonly GuideCollectible[];
   hazards: readonly GuideThing[];
   bushes: readonly GuideBush[];
+  /** the right fern Dot's "Hmm, that fern..." perches on (fernPiece.ts help: world px), NaN with none */
+  fernHelp: { x: number; y: number };
   /** World 5's cocoons and closing orchids (empty elsewhere) */
   w5: readonly GuideW5[];
   /** in a puzzle room, the part of the puzzle that matters now (empty elsewhere) */
@@ -189,6 +191,7 @@ export function emptyGuideView(): GuideView {
     collectibles: NONE,
     hazards: NONE,
     bushes: NONE,
+    fernHelp: { x: NaN, y: NaN },
     kit: NONE,
     moments: NONE,
     w5: NONE,
