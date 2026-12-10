@@ -245,6 +245,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   rescues/errors; lines trace PASS both; Dot's reply ~3.5 s before the shrine. FOUND: the first card became "So dark. Follow the fireflies."
   (no fireflies; was darkStill) from 1c3746363's zone split: sent back (first zone's lights sleep, data only). REL-0109 7:10 PM red:
   paintcheck (0) "3-5|moss_stone|h52|pillar" FIXED but still listed (old 3-5's breach gone): RULED (a) delete on the candidate.
+- DIRECT-35 FINAL HEAD 2413f4448 (7:13 PM, its line): petals (3-5 had NONE: rows of two every <=1,600 px, none at beat 7; petals.test
+  green); the first dark zone's lights sleep again (engine's own zone-line pick: darkStill for all three zones, logs/zone-line-pick.txt);
+  petals/directLevel35/levels/easyMode/zones 57 pass; stageSheets red only on foe:oldThorn (REL-0109's 'rail' key). Pebble line twice:
+  a card cut short is shown again (dotGuide.ts:640), cut as head 4 woke; not traced frame by frame. Quick medians seeds 1-3 (038358544):
+  kid N 200.7 / E 224.1, adult N 211.9 / E 226.3 (~3:26 N, ~3:45 E: the bots wait at every listening head). castBots 1-40, lock,
+  drawcheck, stills still running on it. 7:14 PM: sent to REL-0109 as TRIAL; the lead plays it on the page (adult N up, kid E side, child N side).
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
