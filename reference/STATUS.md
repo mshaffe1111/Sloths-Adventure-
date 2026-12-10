@@ -279,6 +279,13 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   is now false: asked Matt A/B/C (A "Sleeping Vines: where the glowworms are still awake." recommended); REL applies his words.
   The child N sideways rerun on 2413f4448: SHRINE 460.1 s, 0 lives, 0 rescues, 0 errors, trace PASS (an approved way.3.hurt2 line after
   one heart).
+- (B) DONE: REL-0109 bc559954f railTime.ts floor beside gaitFloor (railTime.test 3/3): before/after over all 36 rollGuard stages, 10 rolls
+  N + roll 1 E: ONE line moved, 3-5 106.89 -> 121.89 (the two gallery heads, +7.5 s each, from the constants: band 600 px at 120 px/s,
+  look 2.5 s, drift 2.1 s, less the route's own); the other 35 identical. gaitTime + rollGuard + railTime 46/46. DIRECT-35 64f660fe2
+  (7:42 PM): leaves wholly under heads 2 and 3 (head 4 kept: the pile and the throw puzzle), w3_keepsake x 2700 by a fern at 2620 in the
+  warm hollow, a curtain at 9980 (child E seed 2 traced); directLevel35+findsPlaced+levels 22/22; REL scratch-merge: rollGuard 3-5 136.89 s.
+  RULED 7:43 PM: merge 64f660fe2 TRIAL; FINAL after the lead's page play (3 shapes running), its castBots 1-40, and Matt's hint words.
+  Candidate 48436214662 finished: every red fixed on the candidate or routed. DIRECT-34's petals merged (37fdc3d7f): petals green.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
