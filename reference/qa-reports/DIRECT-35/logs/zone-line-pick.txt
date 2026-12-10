@@ -1,0 +1,2 @@
+normal 0-3900:Too dark? Stand still. The glowworms will wake. | 3900-24350:Too dark? Stand still. The glowworms will wake. | 24350-29100:Too dark? Stand still. The glowworms will wake.
+easy 0-3900:Too dark? Stand still. The glowworms will wake. | 3900-24350:Too dark? Stand still. The glowworms will wake. | 24350-29100:Too dark? Stand still. The glowworms will wake.

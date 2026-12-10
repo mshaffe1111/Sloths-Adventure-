@@ -79,43 +79,53 @@ try {
       const headAt = (i, x) => read(([i, x]) => { const s = window.__engine().cast.railers[i].s; s.x = x; s.phase = 'rest'; s.asleep = true; }, [i, x]);
       const info = await read(() => { const e = window.__engine(); return e ? { stage: e.currentStage.config.id, railers: e.cast?.railers.length ?? 0, easy: e.easy } : null; });
       console.log(orient.id, setting, JSON.stringify(info));
-      if (!info || info.stage !== '3-5' || info.railers !== 4) throw new Error('3-5 did not load with its four heads');
+      if (!info || info.stage !== '3-5' || info.railers !== 6) throw new Error('3-5 did not load with its four heads');
 
       // 1 the warm hollow
-      await stand(700, 2500); await shot('01-warm-hollow');
+      await stand(1900, 4000); await shot('01-warm-hollow');
       // 2 the border and the first lantern, Dot's line
-      await stand(1700, 2500); await shot('02-border-lantern');
+      await stand(X.border - 150, 600); await stand(X.border + 100, 4000); await shot('02-border-lantern');
       // 3 asleep, it drifts over him in the first curtain
       await headAt(0, X.c1 + 120);
-      await stand(X.c1, 1500); await shot('03-asleep-over-curtain');
-      // 4 a step on the second crossing's leaves: wary at the spot, its eye-light sweeping; the curtain a step back
-      await headAt(0, X.leaves4[1][0] + 80);
-      await stand(X.leaves4[1][0] - 40, 600);
+      await stand(X.c1 - 200, 600); await stand(X.c1, 3500); await shot('03-asleep-over-curtain');
+      // 4 a step on the first crossing's leaves: wary at the spot, its eye-light down; the curtain a step back; Dot's whisper
+      await headAt(1, X.leaves4[0][0] + 120);
+      await stand(X.leaves4[0][0] - 40, 600);
       await page.keyboard.down('ArrowRight');
-      await until(() => window.__engine().cast.railers[0].s.rail.mood !== 'asleep', 90);
+      await until(() => window.__engine().cast.railers[1].s.rail.mood !== 'asleep', 90);
       await page.keyboard.up('ArrowRight');
-      await step(500); await shot('04-wary-at-leaves');
-      // 5 the first chase: over beat 5's leaves, both eyes, it comes; the lantern in sight
-      await headAt(1, X.leaves5[0] + 100);
+      await step(1500); await shot('04-wary-at-leaves');
+      // 5 the first chase: over beat 5's leaves, both eyes, it comes; the lantern in sight; then safe in its light
+      await headAt(2, X.leaves5[0] + 100);
       await stand(X.leaves5[0] - 40, 800);
       await page.keyboard.down('ArrowRight');
-      await until(() => window.__engine().cast.railers[1].s.rail.mood === 'hunting', 200);
-      await step(700); await shot('05a-first-chase');
-      await until(() => window.__engine().player.x >= X.lanterns[2] - 20, 300);
+      await until(() => window.__engine().cast.railers[2].s.rail.mood === 'hunting', 200);
+      await step(600); await shot('05a-first-chase');
+      await until((x) => window.__engine().player.x >= x, 300, X.stopsAt - 20);
       await page.keyboard.up('ArrowRight');
-      await step(900); await shot('05b-safe-at-lantern');
+      await step(2500); await shot('05b-safe-at-lantern');
       // 6 hollow B
-      await stand(X.heart - 150, 1500); await shot('06-hollow-b');
-      // 7 the pebble: the pile, the head over the gap
-      await stand(X.pile - 60, 1800); await shot('07-pebble-gap');
-      // 8 the gallery: it patrols over the curtains
-      await headAt(3, X.gallery[3] + 200);
-      await stand(X.gallery[2], 1500); await shot('08-gallery');
+      await stand(X.heart - 150, 2500); await shot('06-hollow-b');
+      // 7 the pebble: the pile, the head over the gap, Dot's line
+      await stand(X.pile - 200, 600); await stand(X.pile - 60, 3500); await shot('07-pebble-gap');
+      // 8 the gallery: it patrols over the curtains; then, hunted, he holds still in a curtain under it
+      await headAt(4, X.gallery[4] + 120);
+      await stand(X.gallery[3] - 160, 2000); await shot('08a-gallery');
+      await stand(X.gallery[4], 600);
+      await read(() => { const e = window.__engine(); e.cast.noise({ x: e.player.x + 40, y: 770, t: e.gameTime, r: 520, from: 'thrown' }); });
+      await step(1500); await shot('08b-gallery-hidden');
       // 9 the run home: the leaves across the floor, the last lantern in sight
-      await stand(X.leaves9[0] - 30, 1500); await shot('09-run-home');
-      // 10 the last lantern: the end lines
-      await stand(X.lanterns[4] + 300, 3000); await shot('10-last-lantern');
-      await stand(X.exit - 100, 2500); await shot('11-shrine');
+      await stand(X.leaves9[0] - 30, 2000); await shot('09-run-home');
+      // 10 it settles behind him; Pokey's line; Dot's reply with the shrine in view; the card
+      await headAt(5, X.leaves9[0] - 300);
+      await read(() => { const s = window.__engine().cast.railers[5].s; s.asleep = false; s.phase = 'hunt'; s.goalX = s.x; s.look = 0; });
+      await stand(X.lanterns[6] + 150, 1500); await shot('10a-it-settles');
+      await stand(X.sayPokey + 40, 4000); await shot('10b-pokey-line');
+      await stand(X.sayDot - 200, 600); await stand(X.sayDot + 60, 14000); await shot('10c-dot-reply-shrine-in-view');
+      await page.keyboard.down('ArrowRight');
+      await until(() => !window.__engine() || window.__engine().player.x > 28700, 600);
+      await page.keyboard.up('ArrowRight');
+      await step(4000); await page.screenshot({ path: path.join(outDir, `11-card-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`) }); console.log('shot 11-card');
       await ctx.close();
     }
   }

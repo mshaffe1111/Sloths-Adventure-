@@ -1,0 +1,23 @@
+{"stage":"3-5","bot":"kid","setting":"easy","orient":"sideways","wall":229,"end":"shrine","g":221.5,"x":28064,"exitX":28100,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.5s x592: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x877: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1458: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.1s x1596: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 8.1s x2149: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 15.7s x4249: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 16.2s x4387: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 17.3s x4672: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 26.3s x7148: DotFlick up by the post to grab on.
+  SAID 26.9s x7295: Dot+2Flick up by the post to grab on.
+  SAID 32.5s x8843: DotIn the moss! Hold still!
+  SAID 33s x8981: Dot+1In the moss! Hold still!
+  SAID 40.1s x10544: DotDon't. Move.
+  SAID 40.6s x10616: Dot+1Don't. Move.
+  SAID 60.4s x12115: PokeyI was good at quiet, I was, just never this quiet, ever.
+  SAID 85.1s x14412: DotIt stops at the light! ...Can we live here?
+  SAID 97.8s x17091: DotIt goes where the noise goes. So give it one.
+  SAID 98.3s x17209: Dot+1It goes where the noise goes. So give it one.
+  SAID 107.4s x18111: DotIt goes where the noise goes. So give it one.
+  SAID 208.4s x24527: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 220.4s x27861: DotNearly right is a terrible kind of right.
+  SAID 220.9s x28000: Dot+1Nearly right is a terrible kind of right.
