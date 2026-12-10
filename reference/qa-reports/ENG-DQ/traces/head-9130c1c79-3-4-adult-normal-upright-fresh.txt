@@ -1,0 +1,91 @@
+# 3-4-adult-normal-upright-fresh on 9130c1c79 (the head), vite dev, pagebot2 (the lead's pagebot + Dot's queue's own card events + the exit scene's moment); save: FRESH
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":168,"end":"shrine","g":154.1,"x":24510,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"STAGE CLEARED! Stage 3-4 · The Humming Glowworms Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:34 SCORE 6,800 BEST New! PETAL"}
+  SAID 2.6s x536: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.2s x693: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 6s x1466: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.5s x1604: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 7s x1727: Dot+2So dark. Follow the fireflies.Skip tips
+  SAID 8.1s x1727: DotStand still. They'll show you the tune.
+  SAID 8.6s x1727: Dot+1Stand still. They'll show you the tune.
+  SAID 24.2s x2988: DotSo dark. Follow the fireflies.
+  SAID 28.4s x3342: DotSlide your thumb to creep along.
+  SAID 28.9s x3387: Dot+1Slide your thumb to creep along.
+  SAID 37.3s x5332: DotLit ones hold. Dim ones don't.
+  SAID 37.8s x5402: Dot+3Lit ones hold. Dim ones don't.
+  SAID 46.4s x7544: Dot+2Lit ones hold. Dim ones don't.
+  SAID 47.4s x7830: Dot+3Lit ones hold. Dim ones don't.
+  SAID 52.1s x8063: DotSlide your thumb to creep along.
+  SAID 52.6s x8105: Dot+2Slide your thumb to creep along.
+  SAID 56.4s x8434: Dot+1Slide your thumb to creep along.
+  SAID 65.8s x9641: Dot+2Slide your thumb to creep along.
+  SAID 66.9s x9641: DotFlick up into the trunk to grab it.
+  SAID 67.4s x9641: Dot+1Flick up into the trunk to grab it.
+  SAID 69.5s x9674: DotSlide your thumb up to climb.
+  SAID 70s x9674: Dot+1Slide your thumb up to climb.
+  SAID 73.3s x9856: Dot+2Slide your thumb up to climb.
+  SAID 73.9s x10004: DotDrips! Wait for the plop, then go.
+  SAID 74.4s x10142: Dot+3Drips! Wait for the plop, then go.
+  SAID 79.6s x11593: DotSlide your thumb down to climb down.
+  SAID 80.1s x11732: Dot+2Slide your thumb down to climb down.
+  SAID 82.8s x12459: Dot+3Slide your thumb down to climb down.
+  SAID 95.8s x14311: DotSlide your thumb up to climb.
+  SAID 96.3s x14353: Dot+2Slide your thumb up to climb.
+  SAID 98.9s x14574: DotSo dark. Follow the fireflies.
+  SAID 99.4s x14620: Dot+2So dark. Follow the fireflies.
+  SAID 102.2s x14695: DotFlick up as you swing forward to leap.
+  SAID 102.7s x14784: Dot+2Flick up as you swing forward to leap.
+  SAID 109s x16470: DotSo dark. Follow the fireflies.
+  SAID 109.5s x16510: Dot+1So dark. Follow the fireflies.
+  SAID 138.9s x20578: Pokey+1They were humming it the whole time.
+  SAID 143.6s x21692: PokeyThey were humming it the whole time.
+  SAID 145.3s x22161: PokeyI didn't hurry once.
+  SAID 150.5s x23598: DotThat was YOU? I thought it was them.
+  SAID 153.1s x24308: Dot+1That was YOU? I thought it was them.
+  SAID 160s x24510: EXIT SCENE (the clear card or the world's scene; Dot's guide off) 6.0 s (wall) after the door
+  CARD 2.53s x517 start #1 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 4.93s x1181 end:tapped #1 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 5.53s x1346 start #2 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 7.67s x1727 end:cut #2 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 7.67s x1727 start #3 teach lesson:gap:0 | Flick up to hop up or over.
+  CARD 7.67s x1727 end:cut #3 teach lesson:gap:0 | Flick up to hop up or over.
+  CARD 7.67s x1727 start #4 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 23.3s x2909 end:read #4 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 23.9s x2960 start #5 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 28.2s x3325 end:cut #5 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 28.2s x3325 start #6 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 37s x5258 end:cut #6 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 37s x5258 start #7 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 51.17s x7986 end:read #7 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 51.8s x8040 start #8 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 65.97s x9641 end:read #8 teach lesson:rope:1 | Slide your thumb to creep along.
+  CARD 66.6s x9641 start #9 teach lesson:climb:0 | Flick up into the trunk to grab it.
+  CARD 68.73s x9674 end:done #9 teach lesson:climb:0 | Flick up into the trunk to grab it.
+  CARD 69.37s x9674 start #10 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 73.7s x9958 end:cut #10 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 73.7s x9958 start #11 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 79.33s x11511 end:cut #11 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 79.33s x11511 start #12 teach lesson:climbdown:0 | Slide your thumb down to climb down.
+  CARD 94.97s x14243 end:read #12 teach lesson:climbdown:0 | Slide your thumb down to climb down.
+  CARD 95.6s x14297 start #13 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 98.13s x14512 end:cap #13 teach lesson:climb:1 | Slide your thumb up to climb.
+  CARD 98.77s x14566 start #14 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 101.93s x14717 end:cut #14 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 101.93s x14717 start #15 teach lesson:swing:1 | Flick up as you swing forward to leap.
+  CARD 108.07s x16255 end:done #15 teach lesson:swing:1 | Flick up as you swing forward to leap.
+  CARD 108.7s x16430 start #16 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 121.37s x17515 end:read #16 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 138.43s x20440 start #17 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 144.4s x21913 end:read #17 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 145s x22079 start #18 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 149.8s x23405 end:read #18 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 150.4s x23571 start #19 story engine:That was YOU? I thought it was th | That was YOU? I thought it was them.
+EXIT 0
+# trace.py (normal)
+ok          480 -> x536    lag    56 @   2.6s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1727   lag   127 @   8.1s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5332   lag    82 @  37.3s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x10004  lag    64 @  73.9s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20578  lag   188 @ 138.9s  Pokey  They were humming it the whole time.
+ok        21900 -> x22161  lag   261 @ 145.3s  Pokey  I didn't hurry once.
+ok        23400 -> x23598  lag   198 @ 150.5s  Dot    That was YOU? I thought it was them.
+BAR PASS
