@@ -84,7 +84,36 @@ merge, and my output filter hid the refusal. I saw HEAD unchanged, cleared it (`
    Dot (1229, 696 ...)`, 34 frames), GREEN after.
 
 ## The proof (CHECKED by me in clean worktrees; logs in `logs/`, pictures in `pics/`)
-@@PROOF@@
+Heads: **9ac967d17** = all five lanes merged with the join; **b935ca9eb** = + the two card fixes (HTML/CSS and a DEV hook only);
+**a108699ae** = + the words fix (engine drawPopups only), the code head. Where a check ran on an earlier head, the line says what changed after.
+
+| bar | head | counts line (copied from the log) | log |
+|---|---|---|---|
+| a. tsc | 9ac967d17, then each fix | `EXIT 0` (every commit; the last on a108699ae) | logs/tsc.txt |
+| a. the whole unit suite | 9ac967d17 | @@SUITE@@ | logs/unit-suite.txt |
+| a. ...and every test file the three fixes touch | b935ca9eb / a108699ae | card: textSize + exitSting, humTally, iconRegister, fonts, humReplay `# tests 19 # pass 19 # fail 0`; words: findWords, fernLamp, fernPiece, fernBots, dotLamp, dotOnTime, dotOnTimeEngine `# tests 47 # pass 47 # fail 0` | logs/cardbar-tests.txt, logs/words-tests.txt |
+| a. the lock vs 717888b01 (2 layouts x both settings) | 9ac967d17 and a108699ae | `lock: 102/102 stages unchanged` (both) | logs/lock.txt, logs/words-lock.txt, logs/lock-record-717888b01.txt |
+| b. dotOnTime + dotOnTimeEngine | 9ac967d17 (and a108699ae) | `# tests 24 # pass 24 # fail 0` (inside the 47 on a108699ae) | logs/dotOnTime.txt |
+| b. stageQuality.test.ts whole | a108699ae | `# tests 26 # pass 26 # fail 0`; `speed: ... reference 37.1 ms median of 75 ... scale 1.56; raw thread CPU p90 225 ms, max 469 ms; scaled p90 332 ms, max 733 ms (25 stages)` (the box busy with the suite and clipcheck) | logs/stageQuality.txt |
+| b. dotLamp | 9ac967d17 (and a108699ae) | `# tests 9 # pass 9 # fail 0` | logs/dotLamp.txt |
+| b. lampBots seeds 1-3, both settings | 9ac967d17 | every tier (kid, adult, child, middle, expert, careful) both settings `3/3 passed to the door (no rescue), 0 strands`; middle normal lost 1 life in one run, the same as 36L's own log (lampbots5.txt) | logs/lampBots.txt |
+| b. fernPiece + fernBots tests | 9ac967d17 (and a108699ae) | `# tests 11 # pass 11 # fail 0` | logs/fernPiece.txt |
+| b. fernBots seeds 1-3, both settings, the lamp in 3-88 | 9ac967d17 | every tier both settings `3/3 passed to the door (no rescue), 3/3 through the path fern door, 0 strands`, lives lost 0 | logs/fernBots.txt |
+| b. veil calls with no lamp | 9ac967d17 | `veil calls: 600 veils drawn, 19455 calls recorded, sha256 863029bd3c23ba94` (= base, = 36L's) | logs/veilcalls.txt |
+| c. the join's test (fernLamp.test.ts) | 9ac967d17 (and a108699ae) | `# tests 2 # pass 2 # fail 0` (its second test plants FERN.litAt = 2 and sees it fail) | logs/fernLamp.txt |
+| d. drawcheck 3-88, 3-89, 3-1..3-5, both ways | 9ac967d17 | `played 14 of 14 asked (scenario x orientation)` `PASS (419 s)`; after the words fix, 3-88 + 3-89 both ways on a108699ae `PASS (187 s)` (the card fixes draw no canvas) | logs/drawcheck.txt, logs/words-drawcheck.txt |
+| d. artcheck | 9ac967d17 | `PASS` | logs/artcheck.txt |
+| d. clipcheck | fa27f1bbd; b935ca9eb | `PASS (83 known) (797 s)`; @@CLIP@@ | logs/clipcheck-fa27f1bbd.txt, logs/clipcheck-b935ca9eb.txt |
+| d. generalitycheck | 9ac967d17; a108699ae | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` (both) | logs/generality.txt, logs/words-generality.txt |
+| e. page trace 3-4 adult Normal upright fresh | b935ca9eb | `BAR PASS` (7/7 lines ok, largest lag 272 px; shrine, 0 hits, 0 rescues, 0 page errors) | logs/traces/trace-3-4-adult-normal-upright-fresh.txt |
+| e. page trace 3-5 kid Easy sideways fresh | b935ca9eb | `BAR PASS` (7/7 ok, largest lag 439 px; shrine, 0 lives lost) | logs/traces/trace-3-5-kid-easy-sideways-fresh.txt |
+| e. the same two, lessons off (the lead's ask) | b935ca9eb | 3-4 `BAR PASS` 7/7; 3-5 `BAR PASS` 7/7 | logs/traces/trace-*-loff.txt |
+| e. (red before: the two fresh traces on the head before DQ, 2f4285c90) | 2f4285c90 | 3-4 `BAR FAIL (5)`, 3-5 `BAR FAIL (1)` | logs/dry-run-pre-dq/ |
+| f. stills, the fern toy with Dot's lamp, 390x844 and 844x390 at 2x | a108699ae | `PASS: 18 stills, normal`; the bar's: pics/fern-lamp-glint-right-fern-{upright,sideways}.jpg (the right fern glinting in her light, no glowworm woken: its light 1.00, glint 1), pics/fern-lamp-edge-wrong-fern-{upright,sideways}.jpg (a wrong fern at her light's edge: 0.54 upright, front edge; 0.56 sideways, back edge), pics/fern-door-open-rock-cover-{upright,sideways}.jpg (the door open, the painted rock face over the hollow), pics/fern-find-words-whole-upright.jpg (the find's words whole over Dot) | logs/words-fernshoot.txt |
+| fix 2's measure: the end card with 1 to 7 things | b935ca9eb | `PASS` 14/14: sideways the last button row's bottom 375 of 390 for every count; upright 737 / 752 of 844; icons 28 px; text 12 px; nothing overflowing; pics/card-{5,7}-things-{upright,sideways}.jpg | logs/cardbar-measure.txt |
+
+The tools: the trace runs are the lead's LEAD-1209 pagebot.mjs + says/says34.mts + trace.py (copied unchanged to the scratch), driven by
+`final-traces.sh`; the quick proofs by `final-fast.sh`; the card by `cardshoot.mjs` (all three in this folder).
 
 ## Found, not mine (named, not fixed: not in this job)
 1. **The bots do not test the light; fernLamp.test and the stills do** (the lead's words). Headless the light query reads 1 everywhere, so
