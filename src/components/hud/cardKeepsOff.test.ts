@@ -14,9 +14,11 @@ import { placeBubble, BUBBLE_TAG_H, type Rect, type SafeArea } from '../../game/
 
 // (the score's pill with its +N, the page's own boxes at 390x844 and 844x390: page36k.mjs strip-*.json, the find's frames; +6 px as the
 // guide reads a keep-out)
+// (her card: the dew line's two-line card as measured there, 275 x 94 upright and 271 x 81 sideways with its name tag; the tag is added
+// back by `meets`)
 const SIZES = [
-  { w: 390, h: 844, pill: { x0: 287, y0: 70, x1: 388, y1: 131 }, card: { w: 262, h: 52 } },
-  { w: 844, h: 390, pill: { x0: 741, y0: 64, x1: 842, y1: 125 }, card: { w: 262, h: 52 } },
+  { w: 390, h: 844, pill: { x0: 281, y0: 67, x1: 393, y1: 130 }, card: { w: 275, h: 94 - BUBBLE_TAG_H } },
+  { w: 844, h: 390, pill: { x0: 735, y0: 60, x1: 847, y1: 123 }, card: { w: 271, h: 81 - BUBBLE_TAG_H } },
 ];
 const meets = (x: number, y: number, w: number, h: number, r: Rect) => x < r.x1 && x + w > r.x0 && y - BUBBLE_TAG_H < r.y1 && y + h > r.y0;
 
