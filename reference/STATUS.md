@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 4:48 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -120,7 +120,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   sideways (the box sits a few px over the tag sideways: tight, clear). ACCEPTED pending its clipcheck on f1e41126b.
   FINAL 4:48 PM: clipcheck on f1e41126b (log headed by it) PASS (83 known), EXIT 0, READ by the lead; tip 5463430fc reference only. ENG-36H
   DONE: 3:01-4:48 PM (1 h 47 of the 1 h 15 packet; under the 2 h stop), ~$12.0. Its misses: tsc claimed without a log on the wrong head;
-  typed times. Archive when idle.
+  typed times. ARCHIVED 5:06 PM, $15.36 final.
+  LOOK 14 (5:06 PM): DIRECT-36 merged f1e41126b as 6c0887576; tsc + directLevel36 on it (d6b1aec89); lines traces 4/4 BAR PASS on it (abdfe5c61,
+  REPORTED, to read); full suite running. NEW, found by DIRECT-36 (a92e483a7, its probe teleports him to each fern, lessons off): the two
+  crouch lines ('Nope. That one's just a fern. Probably.' / 'See? Rude. I told you.') NEVER reach the page in 8 s, though the crouch counts
+  (the fern puffs). engine.ts:10651 says them as guide(f.say, 3) with no options. Not yet known: the teleport (Dot far off) or lessons off,
+  or a real fault. Waiting for its report.
   LOOK 11 (3:39 PM): follow-up CODE pushed a4ca0d22e (dotRoomEase.ts: her room's top eased at her rest ease 1-exp(-dt/160), held while
   her card is pressed; Dot and her card kept under it; the room read again at once when the HUD changes it; fernPiece.test.ts:211 typed).
   The lead READ the diff and dotRoomEase.test.ts (4 sizes; planted no-push and planted snap must fail). Its checks on that head: not yet.
