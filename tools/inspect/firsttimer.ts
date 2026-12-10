@@ -1108,11 +1108,16 @@ const RAIL_PEBBLE_GAP = 170;
 const RAIL_PEBBLE_AGAIN = 12;
 /** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
 const RAIL_COVER_IN = 40;
-/** waiting out a sleeping head (railPlan, ENG-RAIL): he holds still on the leaves while a sleeping head is within its hearing of his creep
- *  (HUSH.leaves.creep x hearOf) and this much more (px: his next tap's travel and its drift toward him before the step sounds); at most
- *  this many of its loop's drift periods (a head parked on his way could hold him for ever) */
-const RAIL_WAIT_MARGIN = 40;
+/** waiting out a sleeping head (railPlan, ENG-RAIL): he holds still on the leaves while his creep, carried on, would come within a sleeping
+ *  head's hearing of it (HUSH.leaves.creep x hearOf) and this much more (px) in the next RAIL_WAIT_LOOK s, the head drifting its loop
+ *  as it does (its facing, turning at the loop's ends), he at any creep pace from RAIL_CREEP_PACE (px/s: his taps' measured pace is
+ *  41-50); at most RAIL_WAIT_PERIODS of its loop's drift (a head parked on his way could hold him for ever) */
+const RAIL_WAIT_MARGIN = 20;
+const RAIL_WAIT_LOOK = 0.6;
+const RAIL_CREEP_PACE = [25, 65] as const;
 const RAIL_WAIT_PERIODS = 2;
+/** ...and his creep's pace (px/s) when he judges going on in past a loop's near end before its head comes (the measured 41-50, rounded down) */
+const RAIL_ADVANCE_PACE = 40;
 export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
@@ -5813,15 +5818,53 @@ export class FirstTimerRun {
       this.railWait = null;
       return null;
     }
-    // (ENG-RAIL a, waiting it out: a sleeping head within its hearing of his creep (HUSH.leaves.creep, x hearOf on Easy) and a margin is
-    //  one his next step would wake, whichever way it drifts. He holds still (asleep, it sees nothing, even passing over him) until it is
-    //  out of that reach: past him, it drifts on away and his creep outpaces it; ahead, drifting away, he follows at the reach's edge.
+    // (ENG-RAIL a, waiting it out: a sleeping head his creep would come within its hearing of (HUSH.leaves.creep, x hearOf on Easy) in
+    //  the next few seconds, as it drifts its loop, is one his steps would wake. He holds still (asleep, it sees nothing, even passing over
+    //  him) until his creep would keep clear of it: once it has passed him and drifts on away, or turns back behind him slower than he
+    //  creeps, he goes; ahead and drifting away, he follows short of its reach. A plain distance (its reach and 40 px) held him at a loop's
+    //  end while the head passed, turned and passed again, 32 s still, to the no-progress rescue: 3-5 kid Easy 2 at x10379, 2 s each way.
     //  Going the moment it slept, 160 px short of it, his creep (~50 px/s) caught its drift (23 px/s, Easy) inside the 105 px it hears:
     //  3-5 roll 32, middle Easy, woken at f3287 and f3670, the hunt, back to cover, and round again to a rescue. At most
     //  RAIL_WAIT_PERIODS of its loop's drift (a parked head is waited no longer). Any stage by its heads' data)
     const easy = this.who.setting === 'easy';
-    const hold = SKILLS.waitOutSleeper ? near.find((m) => m.s.rail!.mood === 'asleep' &&
-      Math.abs(m.s.x - p.x) <= HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN) : undefined;
+    const wakes = (m: (typeof near)[number]): boolean => {
+      const [a, b] = m.s.rail!.loop;
+      const v = m.def.speed.rest * speedOf(m.def, easy), reach = HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN;
+      let hx = m.s.x, f = m.s.facing >= 0 ? 1 : -1;
+      for (let k = 0; k <= Math.round(RAIL_WAIT_LOOK * 10); k++) {
+        if (RAIL_CREEP_PACE.some((pace) => Math.abs(hx - (p.x + fdir * pace * k / 10)) <= reach)) return true;
+        if (b > a) {
+          hx += f * v / 10;
+          if (hx <= a) { hx = a; f = 1; } else if (hx >= b) { hx = b; f = -1; }
+        }
+      }
+      return false;
+    };
+    // (and where he waits: a head coming at him turns at its loop's near end (the one behind him). Waiting less than its reach past that
+    //  end, it passes, turns inside his hearing and passes again (3-5 kid Easy 2: 106 px past it, 20 s still to the rescue), so while it
+    //  comes he waits short of that end by its reach, stepping back there while it is still out of reach, and goes in behind it once it
+    //  has turned away. Waiting deeper in, it passes once and he goes)
+    const band = SKILLS.waitOutSleeper ? near.find((m) => {
+      if (m.s.rail!.mood !== 'asleep' || (m.s.x - p.x) * fdir <= 0 || (m.s.facing >= 0 ? 1 : -1) !== -fdir) return false;
+      const back = fdir > 0 ? m.s.rail!.loop[0] : m.s.rail!.loop[1];
+      const reach = HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN;
+      const into = (p.x - back) * fdir;
+      if (into >= reach) return false;
+      // (it is far enough that he creeps in past the band (its reach past that end) before it comes within its reach: he goes on in)
+      const need = reach - into, v = m.def.speed.rest * speedOf(m.def, easy);
+      if ((m.s.x - p.x) * fdir - need - v * need / RAIL_ADVANCE_PACE > reach + RAIL_WAIT_MARGIN) return false;
+      return into > -reach;
+    }) : undefined;
+    const hold = band ?? (SKILLS.waitOutSleeper ? near.find((m) => m.s.rail!.mood === 'asleep' && wakes(m)) : undefined);
+    if (band && Math.abs(band.s.x - p.x) > HUSH.leaves.creep * hearOf(band.def, easy) + RAIL_WAIT_MARGIN && Math.abs(band.s.x - p.x) > 200) {
+      // (back out of the band at a creep, quiet while it is well out of reach and he goes away from it)
+      if (!this.railWait || this.railWait.head !== band.s) this.railWait = { head: band.s, since: t };
+      this.steady = true;
+      this.figTap = true;
+      const back: Pad = fdir > 0 ? { left: true } : { right: true };
+      note('creep', back);
+      return Math.abs(p.vx) < RAIL_CREEP_PRESS ? back : {};
+    }
     if (hold) {
       if (!this.railWait || this.railWait.head !== hold.s) this.railWait = { head: hold.s, since: t };
       const [a, b] = hold.s.rail!.loop;
