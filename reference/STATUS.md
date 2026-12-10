@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 5:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -89,6 +89,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   (walked, settled, no teleport): BASE 6c0887576: all 8 fern rows NEVER (lessons on/off, both ways); upright strip 1 frame over her ease's
   step (11.1 px) and the '500' plate over her card: FAIL x10. FIX 454a9c246: 8/8 lines on screen in 0.68-0.78 s; upright strip largest
   move 1.6 px, 0 HUD over her card (sideways on the fix: not yet in the log). Tests RED on base 2 fail, GREEN 4/4. Final pending.
+  LOOK 16 (6:06 PM), b38bd4fd0 READ: strips judged on her guide's clock: BASE upright a 102 px jump in one frame ((99,103) -> (16,162)) and
+  the '500' plate and '+500' over her card in 6 frame-pieces; FIX 454a9c246 both ways PASS (upright max 2.3 px a frame, sideways 20.5 within
+  her ease's step; 0 HUD over her card). The lead RAN on 454a9c246 (clean worktree): tsc 0; its 5 touched test files + dotLines + dotGuide
+  70/70. Still due from it: the callers list and any live-stage traces, clipcheck, lock, one 3-6 trace, the REPORT. At its 1 h budget now.
 - ENG-36H (3-6's goal plaque shows its own things), session_01FhBbYLpE8fAmV5WW6kXMm7, high, t-eng-36h from a8f7e6d27, brief eng-36h.txt.
   Started 3:01 PM. Budget 45 min, hard stop 1 h 30. HUD and drawing only; other World 3 hunts unchanged. DIRECT-36 merges it when final.
   ADDED 3:03 PM (found by DIRECT-36 in still 09b at b43c97a1f): goal.done "That's all of them! The sanctuary's open." fires at 3-6's 2 of 5.
