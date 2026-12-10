@@ -1,15 +1,15 @@
-{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":164,"end":"shrine","g":156,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[77,77],"endText":"×3 Grandma's things 3 of 5 Dot Some! Of... however many. I didn't count. I was busy being fast."}
-  SAID 5.1s x242: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
-  SAID 10.7s x1790: DotI'm holding the light.Tap here when you've read it. I'll wait!
-  SAID 12.3s x2232: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
-  SAID 13.9s x2530: DotNot because I'm brave. Because then I can see.
-  SAID 29.2s x6031: Pokey+1It's a door.
-  SAID 32.8s x7016: Pokey+2It's a door.
-  SAID 33.8s x7293: DotA fern AND a door? Ferns are worse than I thought.
-  SAID 34.3s x7440: Dot+1A fern AND a door? Ferns are worse than I thought.
-  SAID 37.9s x8091: Dot+2A fern AND a door? Ferns are worse than I thought.
-  SAID 58.3s x12951: DotThat was just dew. Dew is a liar.
-  SAID 64.4s x14385: Dot+1That was just dew. Dew is a liar.
-  SAID 65.5s x14670: PokeyHold it steady. I'll do the crouching.
-  SAID 152.9s x33824: DotSome! Of... however many. I didn't count. I was busy being fast.
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":163,"end":"shrine","g":154.9,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 4.7s x160: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.8s x1808: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12.4s x2250: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 14.1s x2567: DotNot because I'm brave. Because then I can see.
+  SAID 29.2s x5985: PokeyIt's a door.
+  SAID 32.8s x6989: Pokey+1It's a door.
+  SAID 33.8s x7274: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 37.9s x8063: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 46.8s x10123: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 58.7s x12988: DotThat was just dew. Dew is a liar.
+  SAID 64.3s x14360: Dot+1That was just dew. Dew is a liar.
+  SAID 65.4s x14664: PokeyHold it steady. I'll do the crouching.
+  SAID 151.8s x33831: DotSome! Of... however many. I didn't count. I was busy being fast.
 EXIT 0
