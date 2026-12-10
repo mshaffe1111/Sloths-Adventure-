@@ -1,0 +1,18 @@
+HEAD 68984eaae
+QUIET 1: reference 39.2 ms median of 75 (min 34, max 68; scale 1.48; raw thread CPU p90 182 ms, max 423 ms; scaled p90 249 ms, max 666 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 2: reference 37.6 ms median of 75 (min 32, max 52; scale 1.54; raw thread CPU p90 179 ms, max 352 ms; scaled p90 290 ms, max 574 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 3: reference 35.9 ms median of 75 (min 32, max 74; scale 1.62; raw thread CPU p90 186 ms, max 363 ms; scaled p90 339 ms, max 588 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 1: reference 39.1 ms median of 75 (min 31, max 76; scale 1.48; raw thread CPU p90 201 ms, max 429 ms; scaled p90 311 ms, max 645 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 2: reference 40.4 ms median of 75 (min 33, max 71; scale 1.44; raw thread CPU p90 203 ms, max 403 ms; scaled p90 256 ms, max 565 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 3: reference 38.6 ms median of 75 (min 32, max 59; scale 1.50; raw thread CPU p90 218 ms, max 412 ms; scaled p90 307 ms, max 613 ms (25 stages) # tests 2 # pass 2 # fail 0 
+MEMTHRASH4 1: reference 35.4 ms median of 75 (min 30, max 45; scale 1.64; raw thread CPU p90 185 ms, max 413 ms; scaled p90 298 ms, max 680 ms (25 stages) # tests 2 # pass 2 # fail 0 
+MEMTHRASH4 2: reference 38.8 ms median of 75 (min 33, max 52; scale 1.50; raw thread CPU p90 190 ms, max 389 ms; scaled p90 291 ms, max 570 ms (25 stages) # tests 2 # pass 2 # fail 0 
+ONECORE+LOOP 1: reference 35.6 ms median of 75 (min 32, max 60; scale 1.63; raw thread CPU p90 185 ms, max 373 ms; scaled p90 301 ms, max 625 ms (25 stages) # tests 2 # pass 2 # fail 0 
+ONECORE+LOOP 2: reference 37.7 ms median of 75 (min 32, max 56; scale 1.54; raw thread CPU p90 176 ms, max 369 ms; scaled p90 268 ms, max 558 ms (25 stages) # tests 2 # pass 2 # fail 0 
+SLOWED --no-opt: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 239.8 ms median of 75 (min 222, max 262; scale 0.24; raw thread CPU p90 1079 ms, max 1989 ms; scaled p90 267 ms, max 498 ms (25 stages) not ok 1 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)   error: 'the reference workload took 239.8 ms against 58 ms on the reference machine' # pass 1 # fail 1 
+SLOWED --jitless: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 288.8 ms median of 75 (min 273, max 324; scale 0.20; raw thread CPU p90 1323 ms, max 2616 ms; scaled p90 271 ms, max 542 ms (25 stages) not ok 1 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)   error: 'the reference workload took 288.8 ms against 58 ms on the reference machine' # pass 1 # fail 1 
+TIMING DONE 10:46 AM
+== WHOLE stageQuality.test.ts
+Terminated
+whole exit 143
+== LOCK base 717888b01 record, head check

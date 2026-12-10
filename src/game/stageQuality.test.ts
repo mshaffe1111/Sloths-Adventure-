@@ -4,6 +4,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import os from 'node:os';
 import { generateAllLevels } from './worldsData.ts';
 import { buildStage, builtOnGen2, generateStage, setBuildRepeatForTest, setLayoutVariant } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -488,14 +489,103 @@ test('the same stage and layout number always give the same stage, byte for byte
 // box stretch the wall clock (p90 101 ms alone, 284-327 ms beside 8 busy processes on 4 cores) but hardly that (103 alone, 105-109
 // loaded). A real slowdown is more work on this thread, so it still shows: the next test plants one and must see it fail.
 const cpuMs = (): number => { const u = process.threadCpuUsage(); return (u.user + u.system) / 1000; };
+// ENG-SPD 12-10: thread CPU time still moves with the machine. The same code measured p90 296, 456, 507 (failed) and 319 ms on four CI
+// runners, and every other test in those jobs ran 1.00, 1.54, 1.65 and 1.05 times as long: a slower or shared-core runner, not the code.
+// So the bar is judged against the runner's own speed: a fixed reference workload (never the stage builder, so a slowdown in the builder
+// is never hidden by it) runs interleaved with the stage builds, and each stage's time is scaled by REF.ms / (this run's median reference
+// time). SPEED keeps the meaning it had on CI: the reference machine is the GitHub runner of run 48453927816 test (4) (raw p90 296 ms, the
+// fastest of the four, the bar unchanged there). REF.ms is its reference time, derived (12-10): a 4-core Xeon @ 2.30GHz cloud container
+// measured the reference at 39.8 ms (median of 5 runs' medians: 37.3-40.7) and raw p90 202 ms (188-213), so the runner's is 39.8 x 296/202.
+// Every run prints its own reference time, so a CI runner's line checks that figure.
+// NOT machine-independent (CHECKED 12-10): on one CPU type the scaled p90 held within 10% under every load and V8 slowdown tried, but across
+// CPU types the reference does not track the builder. CI job 149281344013 (AMD EPYC 9V45 x4): reference 43.0 ms, raw p90 175, scaled 260;
+// the Xeon container, the whole file alone: reference 35.9/38.9, raw 225/259, scaled 366/387. That runner's 43.0 is 26% off REF.ms 58, NOT
+// adjusted. So it narrows the runner spread from ~2.9x raw (175-507) to ~1.5x scaled (260-387) across the CPU types seen. REF.ms 58 reads
+// scaled above raw on every machine seen, so it is never easier than before where the runner is fast. Every run prints the CPU, the
+// reference, raw and scaled, so CI collects the pairs a better reference (the builder's memory profile) will be fitted to.
 const SPEED = { p90: 500, max: 1500 };
-/** each stage's best of `runs` builds, in this thread's CPU ms */
-function buildCpu(sample: (typeof levels)[number][], runs: number): number[] {
-  return sample.map((l) => {
+const REF = { ms: 58, machine: 'the CI runner of run 48453927816 (raw p90 296 ms)' };
+/** the reference workload: the builder's kind of work (objects and arrays, string-keyed Map lookups, sorting, filters), fixed in size and
+ *  seed, sharing no code with the stage builder; returns a checksum so it cannot be optimised away */
+function refWork(): number {
+  let seed = 12345;
+  const rnd = (): number => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const kinds = ['branch', 'vine', 'leaf', 'rock', 'log', 'pool', 'thorn', 'nest'];
+  let sum = 0;
+  for (let round = 0; round < 12; round++) {
+    const items: { x: number; y: number; w: number; kind: string; tags: string[] }[] = [];
+    for (let i = 0; i < 4000; i++) {
+      items.push({ x: Math.floor(rnd() * 20000), y: Math.floor(rnd() * 900), w: 20 + Math.floor(rnd() * 200), kind: kinds[i % kinds.length], tags: [] });
+    }
+    const byCell = new Map<string, typeof items>();
+    for (const it of items) {
+      const key = `${it.kind}:${Math.floor(it.x / 256)}:${Math.floor(it.y / 128)}`;
+      const list = byCell.get(key);
+      if (list) list.push(it); else byCell.set(key, [it]);
+    }
+    items.sort((a, b) => a.x - b.x || a.y - b.y);
+    for (let i = 1; i < items.length; i++) {
+      const a = items[i - 1], b = items[i];
+      if (b.x - (a.x + a.w) < 40 && Math.abs(a.y - b.y) < 60) a.tags.push(b.kind);
+      const near = byCell.get(`${b.kind}:${Math.floor(b.x / 256)}:${Math.floor(b.y / 128)}`);
+      if (near) sum += near.length;
+    }
+    const wide = items.filter((it) => it.w > 120).map((it) => ({ ...it, area: it.w * 24 }));
+    sum += wide.length + JSON.stringify(wide.slice(0, 200)).length + byCell.size;
+  }
+  // and the builder's own hand-written kind of loop (ENG-SPD 12-10: the part above leans on built-ins, sort/JSON/Map, which slowed 2.6x
+  // with V8's optimiser off where the builder slowed 5.8x; this part slows ~10x, so the whole tracks the builder's mix): pieces ordered
+  // by hand and swept pair by pair for overlaps and near-touches, as a spacing check does
+  for (let round = 0; round < 10; round++) {
+    const pieces: { x: number; y: number; w: number; h: number; kind: string; hits: number; tags: string[] }[] = [];
+    for (let i = 0; i < 1500; i++) {
+      pieces.push({ x: Math.floor(rnd() * 20000), y: Math.floor(rnd() * 900), w: 20 + Math.floor(rnd() * 200), h: 10 + Math.floor(rnd() * 60), kind: kinds[i % kinds.length], hits: 0, tags: [] });
+    }
+    for (let i = 1; i < pieces.length; i++) {
+      const v = pieces[i];
+      let j = i - 1;
+      while (j >= 0 && pieces[j].x > v.x) { pieces[j + 1] = pieces[j]; j--; }
+      pieces[j + 1] = v;
+    }
+    for (let i = 0; i < pieces.length; i++) {
+      const a = pieces[i];
+      for (let j = i + 1; j < pieces.length && pieces[j].x < a.x + a.w + 60; j++) {
+        const b = pieces[j];
+        const dy = a.y > b.y ? a.y - b.y : b.y - a.y;
+        if (dy < a.h + b.h + 30) { a.hits++; b.hits++; if (a.tags.length < 4) a.tags.push(b.kind); }
+      }
+    }
+    let line = '';
+    for (let i = 0; i < pieces.length; i++) { const q = pieces[i]; sum += q.hits + q.tags.length; if (i < 100) line += q.kind + q.hits + ','; }
+    sum += line.length;
+  }
+  return sum;
+}
+/** one timed run of the reference workload, in this thread's CPU ms */
+function refCpu(): number {
+  const c0 = cpuMs();
+  if (refWork() < 0) throw new Error('reference workload checksum');
+  return cpuMs() - c0;
+}
+/** each stage's best of `runs` builds in this thread's CPU ms, raw and scaled to the reference machine. A reference run before and after
+ *  every build (alternating, so both see the same load at the same moment); each stage is scaled by the median of the reference runs
+ *  around its own builds and its two neighbours' on each side (15 runs: one run alone is too noisy, and a load that comes and goes
+ *  during the test is still matched where it lands) */
+function buildCpu(sample: (typeof levels)[number][], runs: number): { raw: number[]; scaled: number[]; ref: number[]; scale: number } {
+  const around: number[][] = [];
+  const raw = sample.map((l) => {
     let best = Infinity;
-    for (let k = 0; k < runs; k++) { const c0 = cpuMs(); stage(l, null); best = Math.min(best, cpuMs() - c0); }
+    const r = [refCpu()];
+    for (let k = 0; k < runs; k++) {
+      const c0 = cpuMs(); stage(l, null); best = Math.min(best, cpuMs() - c0);
+      r.push(refCpu());
+    }
+    around.push(r);
     return best;
   });
+  const scaled = raw.map((m, i) => (m * REF.ms) / median(around.slice(Math.max(0, i - 2), i + 3).flat()));
+  const ref = around.flat();
+  return { raw, scaled, ref, scale: REF.ms / median(ref) };
 }
 /** what is wrong with these timings against SPEED ('' when they pass) */
 function speedFault(ms: number[]): string {
@@ -507,12 +597,18 @@ const speedSample = horizontal.filter((_, i) => i % 3 === 0);
 let speedSeen: { l: (typeof levels)[number]; ms: number }[] = [];
 
 test('generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread\'s CPU time, so the box\'s other jobs do not count)', () => {
-  for (const l of speedSample) { stage(l, null); } // warm-up (compilation, tables)
-  const ms = buildCpu(speedSample, 2);
-  speedSeen = speedSample.map((l, i) => ({ l, ms: ms[i] }));
-  const s = [...ms].sort((a, b) => a - b);
-  console.log(`speed: thread CPU p90 ${s[Math.floor(s.length * 0.9)].toFixed(0)} ms, max ${s[s.length - 1].toFixed(0)} ms (${s.length} stages)`);
-  assert.equal(speedFault(ms), '', `CPU ms per stage: ${ms.map((m) => m.toFixed(0)).join(' ')}`);
+  for (const l of speedSample) { stage(l, null); refCpu(); } // warm-up (compilation, tables), the reference's too
+  const { raw, scaled, ref, scale } = buildCpu(speedSample, 2);
+  speedSeen = speedSample.map((l, i) => ({ l, ms: scaled[i] }));
+  const pct = (xs: number[], q: number): string => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(s.length * q))].toFixed(0); };
+  const cpu = os.cpus();
+  console.log(`speed: machine ${cpu[0]?.model ?? '?'} x${cpu.length}; reference ${median(ref).toFixed(1)} ms median of ${ref.length} (min ${pct(ref, 0)}, ` +
+    `max ${pct(ref, 1)}; ${REF.ms} ms on ${REF.machine}), scale ${scale.toFixed(2)}; raw thread CPU p90 ${pct(raw, 0.9)} ms, max ${pct(raw, 1)} ms; ` +
+    `scaled p90 ${pct(scaled, 0.9)} ms, max ${pct(scaled, 1)} ms (${raw.length} stages)`);
+  // a reference 8 times off is not a machine but a changed workload or a broken clock: say so rather than judge by it (V8 with its
+  // optimiser off, 6 times slower for the builder, read scale 0.24 and was judged right)
+  assert.ok(scale > 1 / 8 && scale < 8, `the reference workload took ${median(ref).toFixed(1)} ms against ${REF.ms} ms on the reference machine`);
+  assert.equal(speedFault(scaled), '', `scaled CPU ms per stage: ${scaled.map((m) => m.toFixed(0)).join(' ')} (raw ${raw.map((m) => m.toFixed(0)).join(' ')})`);
 });
 
 test('the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)', () => {
@@ -525,6 +621,6 @@ test('the speed test fails on a planted slowdown (every stage built over, as a d
   const repeat = Math.ceil((SPEED.p90 * 1.25) / Math.max(5, three[0].ms));
   setBuildRepeatForTest(repeat);
   let fault = '';
-  try { fault = speedFault(buildCpu(three.map((x) => x.l), 1)); } finally { setBuildRepeatForTest(1); }
+  try { fault = speedFault(buildCpu(three.map((x) => x.l), 1).scaled); } finally { setBuildRepeatForTest(1); }
   assert.match(fault, /p90/, `built ${repeat} times over, the speed test still passed`);
 });

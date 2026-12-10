@@ -1,0 +1,5 @@
+NOOPT 1: 
+NOOPT 2: 
+JITLESS 1: # speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 66.4 ms median of 75 (min 59, max 96; 40 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 0.60; raw thread CPU p90 1302 ms, max 2674 ms; scaled p90 823 ms, max 1588 ms (25 stages) not ok 1 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count) # tests 2 # pass 1 # fail 1 
+JITLESS 2: # speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 65.9 ms median of 75 (min 59, max 107; 40 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 0.61; raw thread CPU p90 1317 ms, max 2621 ms; scaled p90 837 ms, max 1493 ms (25 stages) not ok 1 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count) # tests 2 # pass 1 # fail 1 
+EXIT 0
