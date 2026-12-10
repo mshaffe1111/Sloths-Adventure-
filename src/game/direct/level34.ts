@@ -109,11 +109,13 @@ export const X = {
   floorEdge: 19850,
   /** beat 10: the top ledge, the drop, the grotto, the shrine */
   home: [20350, 20650], drop: 20650, grotto: 20950,
-  /** the exit pair just past the landing, 100 px apart, then 1,600 px of quiet floor to the shrine (3-3's reveal, PIECES.md 1d: the
-   *  second line comes on the card after the first, so it is read before the door, not under the exit replay); the shrine under 2,000 px
-   *  past the last flag (levels.test) */
-  hurry: 20800, them: 20900, exit: 22400,
-  width: 22850,
+  /** the ending's lines, each about 1,500 px after the one before (the lead, 8:41 PM 12-09, found on the page: Dot's guide shows a card
+   *  about 5.6 s after the last, and he comes down the fall home at about 245 px/s, so about 1,370 px a card; laid closer, a line still
+   *  queued at the shrine is lost): Pokey's on the top ledge (home[0] + 40), his second on the grotto floor, Dot's last; the shrine 1,150
+   *  px after hers (3-5's pair, which shows whole). A plain flag on the grotto floor between them: the shrine is under 2,000 px past the
+   *  last flag (levels.test) */
+  hurry: 21900, endFlag: 22600, them: 23400, exit: 24550,
+  width: 25000,
 } as const;
 
 /** a creep's first note stands this far past its ledge's lip on both settings (px): Normal's count-in of three beats of his creep from the
@@ -296,7 +298,7 @@ function humming(s: Setting): DirectLayout {
     {
       name: '10 the fall home', x0: 20300, x1: X.width,
       ledges: [{ id: 'home', x0: X.home[0], x1: X.home[1], floor: L2, bars: 1 }],
-      flags: [{ x: X.home[0] + 60, floor: L2 }],
+      flags: [{ x: X.home[0] + 60, floor: L2 }, { x: X.endFlag, floor: L0 }],
       says: [
         { x: X.home[0] + 40, text: LINES_34.top, story: 'Pokey' },
         { x: X.hurry, text: LINES_34.hurry, story: 'Pokey' },
@@ -307,11 +309,14 @@ function humming(s: Setting): DirectLayout {
         walked(X.home[1] - 40, L2, 'home', 0),
         // (the cascade: four lit threads down the shaft, the lowest ending well over the floor)
         ...[0, 1, 2, 3].map((i) => ({ x: X.drop + 90 + i * 110, top: L2 + 40 + i * 90, bottom: L2 + 200 + i * 90, look: 'lit' as const, note: {} })),
+        // (a lit thread high just behind each line on the grotto floor: Dot waits in the light he is in, dotLight.ts, so she is on screen
+        //  for her line; too high to touch)
+        ...[X.hurry - 110, X.them - 110].map((x) => ({ x, top: L0 - 330, bottom: L0 - 200, look: 'lit' as const, note: {} })),
       ],
       floors: [{ x0: X.drop, x1: X.width, y: L0, style: 'moss_stone' }],
       backdrops: [{ kind: 'grotto', x: X.grotto, floor: L0 }],
       // (a petal on the top line before the ledge, never on it; then the way to the shrine)
-      petals: [{ x: X.home[0] - 30, floor: L2, n: 1 }, { x: 21300, floor: L0, n: 2 }, { x: 21900, floor: L0, n: 2 }],
+      petals: [{ x: X.home[0] - 30, floor: L2, n: 1 }, { x: 21300, floor: L0, n: 2 }, { x: 22100, floor: L0, n: 2 }, { x: 22900, floor: L0, n: 2 }, { x: 23700, floor: L0, n: 2 }],
     },
   ];
   // (Easy: a heart by every flag that has none within reach already, the game's rule)

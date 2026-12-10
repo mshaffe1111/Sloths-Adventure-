@@ -31,7 +31,7 @@ const whole = (s: Setting) => JSON.stringify(generateStage(cfg(), s));
 const floorAt = (s: Setting, x: number) => Math.min(...all(s, 'floors').filter((f) => !f.thin && x >= f.x0 && x <= f.x1).map((f) => f.y));
 const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 /** the plain flags the lead's ruling 2 allows (each at a cap or liana stretch): every other flag stands on a listening ledge */
-const PLAIN_FLAGS = [X.quietFlag, X.capsFlag, X.chainFlag, X.chainFlag2, X.floorFlag];
+const PLAIN_FLAGS = [X.quietFlag, X.capsFlag, X.chainFlag, X.chainFlag2, X.floorFlag, X.endFlag];
 
 test('the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine', () => {
   for (const s of SETTINGS) {
@@ -75,6 +75,9 @@ test("Matt's words, verbatim (his answer \"A\", 3:33 PM 12-09): the stage's name
     assert.deepEqual([at(LINES_34.top).story, at(LINES_34.hurry).story, at(LINES_34.them).story], ['Pokey', 'Pokey', 'Dot']);
     assert.ok(at(LINES_34.top).x >= X.home[0] && at(LINES_34.top).x <= X.home[1], 'Pokey on the top ledge, before the fall home');
     assert.ok(at(LINES_34.hurry).x > X.drop && at(LINES_34.them).x > at(LINES_34.hurry).x && X.exit - at(LINES_34.hurry).x >= 1600, 'the exit pair after the fall, with 1,600 px of quiet floor to read it before the shrine (PIECES.md 1d)');
+    // (the lead, 8:41 PM 12-09, found on the page: Dot's guide shows a card about 1,370 px of the fall home after the last, so the ending's
+    //  three lines stand 1,500 px or more apart and the shrine 1,150 px or more past the last: none is still queued at the shrine)
+    assert.ok(at(LINES_34.hurry).x - at(LINES_34.top).x >= 1500 && at(LINES_34.them).x - at(LINES_34.hurry).x >= 1500 && X.exit - at(LINES_34.them).x >= 1150, `${s}: the ending's lines are laid too close for the guide's cards`);
   }
 });
 
