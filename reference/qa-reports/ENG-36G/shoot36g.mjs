@@ -4,7 +4,8 @@
  *   1-trail-dark ....... walking in before Dot's lamp (his middle under x 400): the mushroom trail ahead in the dark, on its own light
  *   2-trail-near ....... walking along the trail under Dot's lamp
  *   3-door-found ....... crouched at the door fern: found, parting (needed to open the door hollow)
- *   4-grotto-entering .. stepping into the door hollow: its cover going, the grotto wall seen through the door
+ *   4-grotto-leaving ... walked through the door hollow (the window first matched on the way OUT): at its far end, the cover coming
+ *                        back, the grotto wall seen through the open end
  *   5-grotto-inside .... inside: the cover gone, the glowworm grotto's wall
  *   node reference/qa-reports/ENG-36G/shoot36g.mjs <outDir> [normal|easy] [port]
  */
@@ -37,7 +38,7 @@ const SHOTS = [
   { id: '1-trail-dark', walkFrom: 180, init: 'e.glowWake.clear();', when: `e.glowWake.size === 0 && e.player.x > 300` },
   { id: '2-trail-near', walkFrom: 430, when: `e.player.x > 560` },
   { id: '3-door-found', pin: F.door - 48, duck: true, when: `${run(F.door)}.part > 0.4 && ${run(F.door)}.part < 0.65` },
-  { id: '4-grotto-entering', walkFrom: F.x0 - 60, when: `e.player.x > ${F.x0 + 30} && e.covers[0] > 0.4 && e.covers[0] < 0.7` },
+  { id: '4-grotto-leaving', walkFrom: F.x0 - 60, when: `e.player.x > ${F.x0 + 30} && e.covers[0] > 0.4 && e.covers[0] < 0.7` },
   { id: '5-grotto-inside', pin: F.x0 + 300, when: `e.covers[0] === 0` },
 ];
 

@@ -1,62 +1,64 @@
+197153ab132cf62a503ceae1e7d1d2929151b8d2
+planted in src/game/fernPiece.ts:       if (d < l.r + DRIFT) out.push ->       if (d < 0) out.push
 TAP version 13
 # Subtest: a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
 ok 1 - a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
   ---
-  duration_ms: 1.735103
+  duration_ms: 0.891273
   type: 'test'
   ...
 # Subtest: a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
 ok 2 - a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
   ---
-  duration_ms: 64.800401
+  duration_ms: 51.277702
   type: 'test'
   ...
 # Subtest: a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
 ok 3 - a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
   ---
-  duration_ms: 5.318573
+  duration_ms: 4.988063
   type: 'test'
   ...
 # Subtest: b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
 ok 4 - b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
   ---
-  duration_ms: 6.210886
+  duration_ms: 6.51384
   type: 'test'
   ...
 # Subtest: c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
 ok 5 - c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
   ---
-  duration_ms: 35.355155
+  duration_ms: 50.858883
   type: 'test'
   ...
 # Subtest: c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
 ok 6 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
   ---
-  duration_ms: 2.540769
+  duration_ms: 2.940701
   type: 'test'
   ...
 # Subtest: d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
 ok 7 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
   ---
-  duration_ms: 18.779755
+  duration_ms: 21.724371
   type: 'test'
   ...
 # Subtest: e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
 ok 8 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
   ---
-  duration_ms: 5.623563
+  duration_ms: 8.258776
   type: 'test'
   ...
 # Subtest: ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a dark's mushrooms are laid where written, each with its light, and none where none are
 ok 9 - ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a dark's mushrooms are laid where written, each with its light, and none where none are
   ---
-  duration_ms: 1.500588
+  duration_ms: 2.161054
   type: 'test'
   ...
 # Subtest: ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail never gives a fern away); the toy's trail lays
 not ok 10 - ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail never gives a fern away); the toy's trail lays
   ---
-  duration_ms: 1.878526
+  duration_ms: 2.653826
   type: 'test'
   location: '/tmp/claude-0/s/584386472234/scratchpad/wt-base/src/game/fernPiece.test.ts:245:1'
   failureType: 'testCodeFailure'
@@ -77,7 +79,7 @@ not ok 10 - ENG-36G the lead's rule: no mushroom's light reaches a search fern's
 # Subtest: ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it
 ok 11 - ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it
   ---
-  duration_ms: 0.700031
+  duration_ms: 0.96289
   type: 'test'
   ...
 1..11
@@ -88,5 +90,5 @@ ok 11 - ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1091.530286
+# duration_ms 1048.094738
 EXIT 1

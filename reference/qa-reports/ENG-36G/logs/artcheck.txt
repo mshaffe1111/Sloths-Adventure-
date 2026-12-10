@@ -1,3 +1,4 @@
+197153ab132cf62a503ceae1e7d1d2929151b8d2
 art check: 1061 images in src/assets
 note: 2 clip sheet(s) over 2048 wide:
   src/assets/enemies/croc-anim.webp 4096x2056
