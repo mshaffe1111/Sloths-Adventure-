@@ -1,6 +1,7 @@
 DIRECT-36: 3-6 "ALL FERNS LOOK ALIKE", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, effort high. Base: t-eng-36z at
-<FROZEN HEAD, the lead fills in> (ENG-36Z's frozen head: Dot's light, the ferns, Dot's queue on time, joined and proven together;
-`git fetch origin t-eng-36z`, then `git rev-parse <hash>`). Branch t-direct-36 from that hash (check it is free), never force-push.
+a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46 (ENG-36Z's CODE head: Dot's light, the ferns, Dot's queue on time, joined and proven together;
+`git fetch origin t-eng-36z`, then `git rev-parse a8f7e6d27`; the commits after it on t-eng-36z are its report folder only). Its whole
+suite was still finishing when you started: the lead's GO at checkpoint (a) waits for it, so read and plan only until GO. Branch t-direct-36 from that hash (check it is free), never force-push.
 The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
 `TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
 
