@@ -1,8 +1,13 @@
 # ENG-SPD: the stage speed test measures the code, not the runner (12-10)
 
-**NEXT STEP:** __NEXT__
+**NEXT STEP (pending the lead's choice, sent 11:05 AM):** do NOT merge the scaled verdict yet. The CI line (below) shows that the reference does
+not track the builder ACROSS CPU TYPES (AMD EPYC runner: builder/ref 4.1; Xeon container: 6.3-6.7, so scaled 260 vs 366-387, a 1.45x gap).
+My pick (A): keep the new print (CPU, reference, raw, scaled), judge RAW against the unchanged bar for now, collect (CPU, ref, raw) from
+every CI run across runner types, then build a reference with the builder's memory profile (a working set of tens of MB, pointer chasing,
+retained heap) and fit it against that data. Option B: try that reference now with one more CI run. Option C: ship as is, but not as
+machine-independent.
 
-Head: __HEAD__ on `t-eng-spd` (base main 717888b01). One push without [skip ci] (68984eaae, Candidate run 48582926401, at the lead's word);
+Head: 1198e9e8b (code); the report commits follow on `t-eng-spd` (base main 717888b01). One push without [skip ci] (68984eaae, Candidate run 48582926401, at the lead's word);
 every other commit [skip ci].
 
 ## Why it failed (CHECKED: me, `gh api` job logs of test (4) in each run; `logs/ci-machine-index.txt`, `logs/ci-machine-index.py`)
@@ -54,7 +59,7 @@ All CHECKED by me in a clean worktree at the head named. The speed test's own li
 | c. the whole of stageQuality.test.ts (nothing imports a test file) | 1198e9e8b, run beside the lock record (loaded) | `# tests 26 # pass 26 # fail 0` | `logs/whole-stageQuality-1198e9e8b.txt` |
 | c. the lock vs 717888b01 | recorded on 717888b01, checked on 1198e9e8b: **102/102 unchanged**. Cut to `--layouts 2` (408 builds: 102 stages x 2 layouts x both settings), not 16: at 16, one run took about 2 min a stage here (~3 h a run). The branch diff touches only `src/game/stageQuality.test.ts` and `reference/`, no code the builder runs | `lock: wrote 408 builds of 102 stages` / `lock: 102/102 stages unchanged` | `logs/lock-717888b01-vs-1198e9e8b-layouts2.txt` |
 | d. gates.md | one bullet under GATE-FLAKE: what the speed test measures now | | `reference/methods/gates.md` |
-| CI (68984eaae: the same reference and REF.ms; only the 15-run window is newer) | __CI__ | | Candidate run 48582926401 |
+| CI (68984eaae: the same reference and REF.ms; only the 15-run window is newer) `logs/ci-48582926401-test4.txt` | **job 149281344013 test (4)**: `speed: machine AMD EPYC 9V45 96-Core Processor x4; reference 43.0 ms median of 75 (min 27, max 71; ...), scale 1.35; raw thread CPU p90 175 ms, max 623 ms; scaled p90 260 ms, max 771 ms`. The reference is **26% off REF.ms 58** (not adjusted). Passed: `ok 840`, `ok 841` (the planted slowdown failed), `# tests 996 # pass 995 # fail 0 # todo 1` | | Candidate run 48582926401 |
 
 How the fix got here (each a run on this container, logs kept):
 - v1, the built-in reference, one scale for the run (`logs/barb-v1.txt`): quiet scaled 315/317/328, but one beside-8-busy run read 396 (+23%).
@@ -66,10 +71,18 @@ How the fix got here (each a run on this container, logs kept):
 Not proven here: a slower CPU. In this container, busy processes, a shared core and memory thrash do not move thread CPU at all (raw p90
 stayed 173-218). Only V8 flags move it, and they change the code's speed, not the machine's. The CI line is the real cross-machine proof.
 
-Open finding (CHECKED once, not yet explained): in the whole-file run, raw p90 was 234 ms against ~180 alone, while the reference read
-38.6 (~36-39 alone), so scaled read 363. That run had the lock record running beside it, and it builds after 24 other tests have filled the heap.
-If the whole file inflates raw by ~1.25x everywhere, REF.ms 58 (derived from isolated runs) makes the bar ~15% STRICTER than before on
-the reference runner (39.8 x 296/234 = 50 would match it), never looser. The CI line settles it: compare its reference time with 58.
+**Across CPU types it does NOT hold (CHECKED: the CI line, plus the whole file run ALONE twice on 1198e9e8b at 11:04,
+`logs/whole-alone-*.txt`, `# pass 26 # fail 0` each):**
+
+| machine | context | ref median | raw p90 | raw / ref | scaled p90 |
+|---|---|---|---|---|---|
+| AMD EPYC 9V45 x4 (CI, 68984eaae) | the whole shard | 43.0 ms | 175 ms | 4.1 | 260 ms |
+| Intel Xeon @ 2.30GHz x4 (this container) | the whole file, alone | 35.9 / 38.9 ms | 225 / 259 ms | 6.3 / 6.7 | 366 / 387 ms |
+
+On the same CPU type, scaled holds within 10% under every load and slowdown I could make. Between these two CPU types it differs 1.45x, close
+to the 1.7x it was meant to remove. My read (REPORTED, not proven): the builder's large heap and working set gain more from the EPYC's large
+caches than the small reference does. Also: the whole file alone gives raw 225/259 against ~180 for the two tests alone, so the file's heap
+and context, not the lock beside it, explain the earlier 234. And the runners range wider than we knew: raw p90 175 (this EPYC) to 507 (2.9x).
 
 ## Found, not mine (the same fault: a wall-clock bar that moves with the machine)
 - `src/audio/meecaMusic.test.ts:25`: `performance.now()` with a bar of 50 ms on the main thread. This is the tightest one.
@@ -79,8 +92,10 @@ the reference runner (39.8 x 296/234 = 50 would match it), never looser. The CI 
 ## Learned
 - Thread CPU time is not machine-independent: the runners differ by 1.7x for the same code. Judge against a reference measured in the same
   run, and compare the speed test's ratio with the rest of the shard's tests before blaming the code.
+- A reference is only proven by a second CPU type. One machine, however loaded or slowed, cannot show that it tracks the code
+  across caches and microarchitectures. Ask for one CI run early, not at the end.
 - In a container, busy processes, one shared core and memory thrash do not move thread CPU at all. Only V8 flags (`--no-opt`,
   `--jitless`) slow it, so use them to check that a reference slows like the code it stands for.
 
 ## Time and cost
-Start 10:02 AM (session created), __END__. Budget 1 h, hard stop 2 h. Cost: get_session does not report it.
+Start 10:02 AM (session created), report at 11:05 AM (about 62 min against 1 h). Budget 1 h, hard stop 2 h. Cost: get_session does not report it.
