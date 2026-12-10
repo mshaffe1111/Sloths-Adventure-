@@ -203,6 +203,7 @@ test("played: each of 3-6's says lines is said once, where the file put it, on b
         const said = sim.said.filter((q) => q.text === l.text);
         assert.equal(said.length, 1, `${s}: "${l.text}" was said ${said.length} times`);
         assert.ok(Math.abs(said[0].x - l.x) < 30, `${s}: "${l.text}" said at x ${Math.round(said[0].x)}, laid at ${l.x}`);
+        for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(said[0], help), `${s}: "${l.text}" shows on ${help}`);
       }
     }
   } finally { setDifficulty('normal'); }
@@ -220,6 +221,9 @@ test("played: the crouch lines: at the first wrong fern and the first rude fern 
           for (let i = 0; i < 10; i++) sim.frame();
         }
         assert.equal(sim.said.filter((l) => l.text === words).length, 1, `${s}: "${words}" said once at the fern at ${x}`);
+        // (and on the page: her queue lets it up on Tips, Normal's default, and on Help, as the level's other laid lines: ENG-36K)
+        const line = sim.said.find((l) => l.text === words)!;
+        for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(line, help), `${s}: "${words}" shows on ${help}`);
       }
       assert.equal(sim.p.relicsFound, 0, `${s}: nothing found in them`);
     }

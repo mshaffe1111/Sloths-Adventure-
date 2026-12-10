@@ -1,0 +1,11 @@
+6c0887576ec6018c1aeb71c74a68ee5367018d69
+# on base engine.ts (fix not yet in): the new 'shows' asserts
+ok 1 - played: each of 3-6's says lines is said once, where the file put it, on both settings
+not ok 2 - played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+  error: `normal: "Nope. That one's just a fern. Probably." shows on reminders`
+ok 3 - a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+not ok 4 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+  error: 'normal: "Not that one." shows on reminders'
+# tests 4
+# pass 2
+# fail 2

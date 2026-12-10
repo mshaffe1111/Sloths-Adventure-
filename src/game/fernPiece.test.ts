@@ -193,6 +193,10 @@ test('d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row\'
       }
       assert.ok(e.fernRuns[idx(e, x)].puffAt > 0, `${s}: the fern at ${x} puffed`);
       assert.equal(sim.said.filter((l) => l.text === words).length, 1, `${s}: "${words}" said once`);
+      // (and it reaches the page: her queue lets it up on Tips, Normal's default, and on Help. The call alone was recorded while the
+      // queue dropped it on Tips as story chatter: ENG-36K)
+      const line = sim.said.find((l) => l.text === words)!;
+      for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(line, help), `${s}: "${words}" shows on ${help}`);
     }
     assert.equal(sim.p.hp, hp, `${s}: no heart lost`);
     assert.equal((sim.e as unknown as { lives: number }).lives, lives, `${s}: no life lost`);
