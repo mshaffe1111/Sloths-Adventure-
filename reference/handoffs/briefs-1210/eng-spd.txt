@@ -1,0 +1,29 @@
+ENG-SPD: THE STAGE SPEED TEST MEASURES THE CODE, NOT THE RUNNER. Role engine, effort high. Base: main at 717888b01
+(`git fetch origin main`, `git rev-parse 717888b01`). Branch t-eng-spd from that hash (checked free 12-10), forward only, every commit
+[skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
+
+BUDGET 1 h, hard stop 2 h. CHECKPOINT 1 at 20 minutes: the WHY (below), with the numbers. Message the lead at each checkpoint.
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief, reference/methods/gates.md (the speed test's entry, if any).
+
+THE FAULT: src/game/stageQuality.test.ts ~:486-540, 'generating a stage is quick' (p90 under 500 ms of this thread's CPU time). The SAME
+code (main 717888b01 and its candidates) measured p90 296 ms (CI run 48453927816), 456 ms (48448210839), 507 ms (48462639832 attempt 1:
+it FAILED the deploy of 0.10.9 on test (4)) and 319 ms (the same run, attempt 2); 277 ms on the lead's container. The bar sits inside
+the runners' own spread, so a deploy can fail on a slow machine with no change in the code.
+1. FIND WHY FIRST (CHECKPOINT 1): read those runs' job logs (`gh api` REST only; the 'speed:' line each prints). Which CPU did each
+   runner have (if the log does not say, that is a finding: the test should print it)? Is the spread the machine's speed, or something
+   the thread-CPU clock still counts (GC, JIT, other work in the same thread)? Say which, with numbers.
+2. THE FIX: the bar is judged against the runner's own speed, measured in the same run by a fixed reference workload that does NOT
+   run the stage builder (so a real slowdown in the builder is never hidden by it). Keep 500/1500 ms as their meaning on a reference
+   machine (state which one and its reference time); NEVER raise the bar or lower what it catches. The test prints raw and scaled.
+THE BAR (each with its counts line and log path):
+a. The planted-slowdown test (the next test in the file) still FAILS the planted slowdown, on your head.
+b. Your head's scaled p90 is stable on this container alone and beside 8 busy processes (say both numbers), and on a slowed run
+   (e.g. one core shared, `taskset` + a busy loop): raw moves, scaled holds within ~15%.
+c. tsc; the whole of stageQuality.test.ts and anything that imports what you change; the lock vs 717888b01 102/102 unchanged.
+d. reference/methods/gates.md updated in one or two lines (what the speed test measures now).
+Not in this job: making stages build faster; any other timing test (name others you see with the same fault under "Found, not mine").
+REPORT: reference/qa-reports/ENG-SPD/REPORT.md on t-eng-spd: the exact next step at the top, the WHY with numbers, what changed
+(file:line), the proof table with counts lines, minutes against 1 h, cost. CHECKED vs REPORTED on every claim. Never put a model name
+in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.

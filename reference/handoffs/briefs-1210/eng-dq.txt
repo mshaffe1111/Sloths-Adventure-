@@ -1,0 +1,42 @@
+ENG-DQ: DOT'S QUEUE PUTS THE LEVEL'S OWN LINES ON TIME (every stage). Role engine, effort xhigh. Base: main at 717888b01
+(`git fetch origin main`, then `git rev-parse 717888b01`). Branch t-eng-dq from that hash (checked free 12-10), forward only, every
+commit [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time; never take the day from UTC).
+
+BUDGET 2 h, hard stop 4 h. CHECKPOINT 1 at 30 minutes: each of the three faults below confirmed in the code (file:line) and its red
+test. CHECKPOINT 2: the fix, its tests green, tsc. CHECKPOINT 3: the page traces (bar 3). Message the lead at each, with counts lines.
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief, reference/STAGE-RULES.md section 6 (Dot's cards). The
+evidence and the lead's tools are on the lead's branch: `git fetch origin ccr-30301e37-pzupmq`, then read from FETCH_HEAD
+reference/qa-reports/LEAD-1209/README.md and its 3-5-trace-50c78ed41-*.txt and 3-4-trace-*.txt (each line's spot, when it showed, how late).
+
+THE FAULTS (what a player sees in the live 0.10.9; all three are the same queue, src/game/dotGuide.ts GuideQueue ~:288, push ~:399,
+the waits ~:126; DotSay src/game/dotSay.ts):
+1. A level's own line waits behind a general tip. 3-5's border line "Nope. I'll be right here..." is laid at x3950 and shows at
+   x6089-7208 on every save (lag 2,100-3,300 px), held by World 3's wayside fern line (wayside.ts:317 fernLine, :367) and the fern.near
+   tip (engine.ts ~:3322), each holding the card ~22 s. RULE: a line the level lays at its spot (a direct level's `says` entry, story or
+   teach) outranks a wayside line or a general tip; it comes in over one (after that card's fair minimum), never waits behind it.
+2. A tip about a thing he has passed keeps coming. "One of these plants isn't like the others. Hmm." shows at x848, 983, 2564 and 4058
+   (middle Easy). RULE: a tip about a thing that is behind him (or already seen once in this stage) is dropped from the queue.
+3. A line queued at the exit is lost (ENG-33N). On a fresh save Dot's last line in 3-4 ("That was YOU?...") never shows: the closing
+   pair is queued at the end and the shrine scene replaces the card. RULE: the level's closing lines are said before the exit scene
+   takes the screen (the exit waits for them, or they are placed so they finish first: find which the engine already intends).
+Fix it for every stage (no stage id, world, x or line text in engine code; generalitycheck). Keep the urgent rules (a warning or a must
+line still comes in at once) and STAGE-RULES section 6's spacing for everything else.
+
+THE BAR (each with its counts line and the log's path):
+1. tsc; the whole test file of every source you change and of every test that imports it (dotGuide*, dotSay, dotTips, wayside,
+   lessons, helpLadder, direct levels' tests at least). New tests: each rule above, RED on 717888b01 and green on your head.
+2. The lock vs 717888b01: 102/102 unchanged (lines are not layout; if a stage moves, stop and tell the lead). generalitycheck PASS.
+3. THE PAGE TRACES (the one change of the day: a queue change is proven on the real page, not only in unit tests). With vite dev on
+   your head and the lead's pagebot (copy pagebot.mjs, says.mts, says34.mts, trace.py from FETCH_HEAD's LEAD-1209 into a scratch
+   folder; usage in its README; `PB_Q='&lessons=off'` for a save that has had its lessons): 3-4 and 3-5, each as adult Normal
+   upright, kid Easy sideways, middle Easy sideways, each with lessons off AND with a fresh save (12 plays). Bar: trace.py prints
+   ok for every line on all 12 (the moss teach line's 1,800 px stays), nothing MISSING, SHRINE reached, 0 lives lost, 0 page errors.
+   3-3's sayspage (tools in the repo; it plays stages whose last gait run is a closing) as before.
+4. One play of 1-1 on a fresh save (the coach, the first lessons): every card it showed on 717888b01 still shows, in the same order.
+Not in this job: new words (no line text changes), stage data, the help ladder's rungs, Dot's flight or light.
+REPORT: reference/qa-reports/ENG-DQ/REPORT.md on t-eng-dq: the exact next step at the top, what changed (file:line), the proof table
+with every counts line and log path, the 12 traces committed beside it, "Found, not mine", "Learned", minutes against 2 h, cost.
+CHECKED vs REPORTED on every claim. Never put a model name in a commit, file or report. Never push to any other branch. Never
+dispatch deploy.yml.
