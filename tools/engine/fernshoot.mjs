@@ -3,6 +3,9 @@
  * stage on the real page at phone size, upright 390x844 and sideways 844x390 at 2x (JPEG). Pokey is PINNED where a shot wants him (the
  * engine's update runs, his place is set around it) and the frame a shot asks for is HELD (update not called), so each still is a frame
  * the game drew:
+ *   0a-lamp-edge ........ (ENG-36Z, the join) walking in under Dot's lamp: the wrong fern at the edge of her light (its heart 0.35-0.65),
+ *                         no glowworm woken, its dew flashing as her light comes over it
+ *   0b-lamp-glint ....... walking on: the right (door) fern glinting in her light, its glowworm still asleep (her light alone shows it)
  *   1-dew-and-glint ..... a stop wakes the glowworms over the wrong ferns: the rude fern's dew mid-flash, the door fern's gold glint
  *   2-glint-steady ...... a moment later: the dew gone, the glint as it was
  *   3-rude-sneeze ....... crouched at the rude fern: its sneeze puff
@@ -35,9 +38,12 @@ vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 
 // (x of each piece: direct/fernHarness.ts FERNS)
-const F = { wrong: 780, rude: 1010, door: 1236, x0: 1300, y: 770 };
+const F = { wrong: 780, rude: 1010, door: 1236, x0: 1300, y: 770, lampFrom: 400 };
 const run = (x) => `e.fernRuns[e.currentStage.searchFerns.findIndex((f) => f.x === ${x})]`;
 const SHOTS = [
+  // (ENG-36Z: her light alone: walking, so no stop wakes a glowworm; the hall's put back to sleep first)
+  { id: '0a-lamp-edge', walkFrom: F.lampFrom + 20, init: 'e.glowWake.clear(); for (const r of e.fernRuns) r.lit = false;', when: `e.glowWake.size === 0 && e.lightAt(${F.wrong}, ${F.y - 40}) > 0.35 && e.lightAt(${F.wrong}, ${F.y - 40}) < 0.65` },
+  { id: '0b-lamp-glint', walkFrom: F.door - 420, init: 'e.glowWake.clear();', when: `e.glowWake.size === 0 && ${run(F.door)}.glint > 0.99` },
   // (the stop at the start wakes the hall's glowworms out of view: put them back to sleep first, so the shot sees one wake)
   { id: '1-dew-and-glint', pin: F.rude + 70, init: 'e.glowWake.clear(); for (const r of e.fernRuns) r.lit = false;', when: `e.gameTime - ${run(F.rude)}.dewAt > 0.04 && e.gameTime - ${run(F.rude)}.dewAt < 0.12 && ${run(F.door)}.glint > 0.9` },
   { id: '2-glint-steady', pin: F.rude + 70, when: `e.gameTime - ${run(F.rude)}.dewAt > 1.2` },
@@ -119,7 +125,7 @@ for (const o of ORIENTS) {
     await sleep(300);
     const at = await page.evaluate(() => {
       const e = window.__engine();
-      return { pokey: Math.round(e.player.x), view: [Math.round(e.camera.x), Math.round(e.camera.x + e.camera.viewportWidth)], glint: e.fernRuns.map((r) => +r.glint.toFixed(2)), part: e.fernRuns.map((r) => +r.part.toFixed(2)), covers: e.covers.map((c) => +c.toFixed(2)), found: e.player.relicsFound };
+      return { pokey: Math.round(e.player.x), view: [Math.round(e.camera.x), Math.round(e.camera.x + e.camera.viewportWidth)], glint: e.fernRuns.map((r) => +r.glint.toFixed(2)), light: e.currentStage.searchFerns.map((f) => +e.lightAt(f.x, f.y - 40).toFixed(2)), woke: e.glowWake.size, part: e.fernRuns.map((r) => +r.part.toFixed(2)), covers: e.covers.map((c) => +c.toFixed(2)), found: e.player.relicsFound };
     });
     const f = path.join(outDir, `fern-${setting}-${o.id}-${sh.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 86 });
