@@ -11,3 +11,7 @@ PLANT e no chip: not ok 11 - e. the count: the stage's own words and everything 
 PLANT bot fern skill off: not ok 1 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings # pass 10 # fail 1 
 PLANT-DONE
 EXIT 0
+PLANT thing check off: not ok 6 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in # pass 7 # fail 1 
+PLANT found pop-up never: not ok 8 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card # pass 7 # fail 1 
+PLANT chip without icons: not ok 8 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card # pass 7 # fail 1 
+PLANT-DONE

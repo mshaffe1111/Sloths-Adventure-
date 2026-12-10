@@ -16,7 +16,7 @@ report is committed on it; the code head is `ac0a547a6` plus this report and its
 searchFerns: [
   { x: 780,  floor: 770, holds: 'wrong', say: 'Not that one.' },          // dew flashes as a light comes over it; crouch: a leaf puff + the line once
   { x: 1010, floor: 770, holds: 'rude',  say: 'Bless you, fern.' },       // the same, and a warm sneeze puff
-  { x: 1236, floor: 770, holds: 'thing', thing: 'locket', door: true },   // GLINTS while lit; found: it parts and its hollow opens
+  { x: 1236, floor: 770, holds: 'thing', thing: 'locket', name: 'locket', door: true }, // GLINTS while lit; found: it parts and its hollow opens
 ],
 hollows: [
   { x0: 1300, x1: 1900, floor: 770, top: 580, roof: 330, way: 'fern' },   // the door's pocket room (here the way on): mouth at x0, 64 px past the door fern
@@ -24,7 +24,8 @@ hollows: [
 ],
 // and on the layout:  count: { one: "Grandma's thing", many: "Grandma's things" }   (the counter's chip and the end card)
 ```
-A `'thing'` fern is a hidden relic: the relic_hunt goal counts it exactly as before (the goal's quota is the stage's `targetCount`; the chip
+`thing` is one of Grandma's seven painted things by id (`fernPiece.ts THINGS`: thimble, spectacles, buttontin, brooch, locket, yarn,
+hairpin; the lay refuses any other) and `name` its words (Matt's, not answered yet: the data carries them). A `'thing'` fern is a hidden relic: the relic_hunt goal counts it exactly as before (the goal's quota is the stage's `targetCount`; the chip
 and end card count EVERY thing on the stage, path and optional: "1 of 2"). `door: true` needs a hollow whose mouth is `FERN_DOOR.gap` (64) px
 past it. The lay refuses, naming the beat: a door fern with no hollow, a fern hollow with no door fern, a curtain hollow with no curtain at
 its mouth, a room under 142 px inside, a fern on no floor. The words in `say` and `count` are the level's (Matt's); the toy's are test words.
@@ -50,8 +51,12 @@ Easy: Dot's "Hmm, that fern..." (perched ON the right fern) after 1 walk-past; N
 - Bots: `tools/inspect/firsttimer.ts` `FERN_SKILL` :334 and `fernPlan` :3490 (a GLINTING fern ahead: beside it, crouch till found), fern
   door rooms no longer "placed past" :3733; the careful player `tools/inspect/plainBots.ts` :202; runner `tools/inspect/fernBots.ts`;
   stills `tools/engine/fernshoot.mjs`.
-- Art: `src/assets/w3-36/{fern,hollow-mouth,leaf-puff,hollow-small,rock-face}.webp` (the lead's hf36 at 7ea379be3 / 88c12a804), rows
-  `w3-36#*` in `reference/art/CATALOG-MASTER.csv`, inventory re-emitted. Grandma's seven things are NOT wired (see Not done).
+- Art: `src/assets/w3-36/{fern,hollow-mouth,leaf-puff,hollow-small,rock-face}.webp` and the seven `thing-*.webp` (the lead's hf36 at
+  7ea379be3 / 88c12a804), rows `w3-36#*` in `reference/art/CATALOG-MASTER.csv`, inventory re-emitted, artcheck PASS.
+- Grandma's things (the lead, 11:10 AM: words were a stand-in): `src/game/thingArt.ts` (each icon's url by id); the find's pop-up: the
+  icon rises out of its fern over "GRANDMA'S <NAME>!" (`fernArt.ts drawFoundThing`, drawn over the hollow's rock); the counter's chip:
+  the icons on a row under "Grandma's things 1 of 2", dim until found, each named for the reader; the end card: the same icons under the
+  count, the label on two lines where it must (`ClrParts.tsx` ChipSpec `icons`/`wrap`, `index.css` `.clr-chip-icons`, `span.wrap`).
 
 ## Proof (CHECKED by ENG-36F; logs in `reference/qa-reports/ENG-36F/logs/`)
 | bar | counts line | log |
@@ -59,7 +64,7 @@ Easy: Dot's "Hmm, that fern..." (perched ON the right fern) after 1 walk-past; N
 | 1 tsc | clean (no output), final head | — |
 | 1 tests a-e on head | `fernPiece.test.ts` "# pass 8 / # fail 0"; `fernBots.test.ts` "# pass 3 / # fail 0" | fernPiece-test.txt, fernBots-test.txt |
 | 1 RED on 717888b01 | "# tests 2 / # pass 0 / # fail 2" | red-on-base.txt |
-| 1 each check bites | 11 planted faults, each RED (glint off, help Easy 2, perch off, dew off, door never opens, cover never fades, lay check off, no line, rude as wrong, no chip, bot skill off) | planted.txt |
+| 1 each check bites | 14 planted faults, each RED (the last three: the thing-id lay check off, the pop-up never starting, the chip without icons) (glint off, help Easy 2, perch off, dew off, door never opens, cover never fades, lay check off, no line, rude as wrong, no chip, bot skill off) | planted.txt |
 | 2 toy: castBots every tier both settings, seeds 1-3 | every row "3/3 passed to the door (no rescue), 3/3 through the path fern door, 0 strands", 0 stuck-clock notes; careful both settings 3/3, never stuck | fernbots-1-3.txt |
 | 2 the toy's step, flown | the 160 px roof step wanted a double jump (flight.ts rise: single hold best 123, worst spot 84, both settings): now 55/50/55 | — |
 | 3 lock vs 717888b01 | "lock: 102/102 stages unchanged" (16 layouts x 2 settings) on 72360328c and on the painted head | lock-72360328c.txt, lock-final.txt |
@@ -69,16 +74,15 @@ Easy: Dot's "Hmm, that fern..." (perched ON the right fern) after 1 walk-past; N
 | full unit suite, final head | see the last line of this table when it lands | unit-final.txt |
 
 ## Stills (`stills/`, upright 390x844 and sideways 844x390 at 2x; sheets `port-sheet.jpg`, `land-sheet.jpg`)
-1 dew vs glint · 2 glint steady · 3 the rude fern's sneeze puff · 4 the door fern parting · 5 parted, the painted mouth open, the chip
-"Grandma's things 1 of 2" · 6 stepping in, the cover up · 7 inside, the cover gone, the painted small hollow. The lead opened port 2, port 5
+`card-port.jpg` / `card-land.jpg`: the end card's chip with the two icons (locket found, thimble dim). 1 dew vs glint · 2 glint steady · 3 the rude fern's sneeze puff · 4 the door fern parting, the locket's icon rising · 5 parted, the painted mouth open, the chip
+"Grandma's things 1 of 2" with its icons · 6 stepping in, the cover up · 7 inside, the cover gone, the painted small hollow. The lead opened port 2, port 5
 and land 5 and accepted them (REPORTED by the lead, 11:0x AM).
 **Rough, said plainly:** shot 1 has the stage's own Dot card up (the real game's; the lead: fine). The wrong ferns are dim until their
 glowworms wake (that is the decoy; Dot's lamp changes it). The parting is a code swing of the one painted fern, not a painted frame.
 
 ## Not done (and why)
-- Grandma's seven things (thing-*.webp) are not wired: the find pop-up, the chip and the end card still show words, not the icons; wiring
-  them means a find's icon on the pop-up and a row of icons on the chip and card (UI work past this brief's pieces). Not in src/assets
-  (an unwired file fails artUse).
+- The icons are each named for the reader (alt text), not printed under each icon on the chip and card (no room at 390 px); the pop-up
+  prints the name ("GRANDMA'S LOCKET!") under the rising icon.
 - The glowing mushrooms trail, rim moss, crumble shelf and the big grotto backdrop are not mine (36L / the level).
 
 ## Found, not mine
