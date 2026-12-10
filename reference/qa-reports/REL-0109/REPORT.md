@@ -1,6 +1,6 @@
 # REL-0109: the 0.10.9 candidate (3-4 The Humming Glowworms, 3-5 Sleeping Vines, Dot's help rung, the growth check as played)
 
-**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `bd07a3db5` (run {{RUN}}: {{RUN_RESULT}}). Matt has played it (your
+**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `bd07a3db5` (run 48453927816: {{RUN_RESULT}}). Matt has played it (your
 test link republished 9:16 PM from bd07a3db5: "Both ate good"), which is not "push". On Matt's word "push": open the PR from `release-0.10.9`
 to `main` with `reference/qa-reports/REL-0109/PR-BODY.md` (not a draft). If PR #84 (0.10.8) is still open, merge order matters: #84 first,
 or this PR carries 0.10.8 too.
@@ -27,14 +27,14 @@ Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8
 ## The check table (on bd07a3db5 unless a row names another head; "stands" rows carry their proof)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate run {{RUN}} (head_sha bd07a3db5) | {{RUN_JOBS}} | {{RUN_RESULT}} |
+| CI candidate run 48453927816 (head_sha bd07a3db5) | {{RUN_JOBS}} | {{RUN_RESULT}} |
 | CI test (1)-(6), the suite | {{SUITE}} | {{SUITE_RESULT}} |
 | the suite by name vs 0.10.8 (run 48218200099) | {{NAMEDIFF}} | every added/removed name located in a test file a merged branch changed (`final/suite-names-located-*.txt`) |
-| CI gates / gates: tsc, artcheck, vite build, chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, clipcheck, kbdcheck | {{GATES}} | {{GATES_RESULT}} |
-| CI drawcheck; paintcheck 0-2; rolled 1-10; seedplan + seedlists 1-7 | {{OTHERS}} | {{OTHERS_RESULT}} |
+| CI gates / gates: tsc, artcheck, vite build, chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, clipcheck, kbdcheck | tsc PASS; "art check: 1044 images" PASS (0.10.8: 1027, + the 17 new); "chunkcheck: PASS" (68 JS, 22 at the start); knowncheck PASS; "generality check: 92 engine files ... 26 literals, 26 known" PASS; "coveragecheck: PASS"; "roadmap: 507 open, 62 done" PASS; timecheck PASS; clipcheck "PASS (83 known) (491 s)"; kbdcheck "PASS (115 s)"; the job 14.8 of 30 min | success |
+| CI drawcheck; paintcheck 0-2; rolled 1-10; seedplan + seedlists 1-7 | drawcheck "played 48 of 48 asked", "PASS (1096 s)", 20.6 of 45 min; paintcheck "2218 / 2196 / 2096 builds", PASS, 0 new; rolledplan + rolled 1-10: 572 tests, 571 pass, 0 fail, 1 todo (0.10.8: 564; + 8 named, none removed, all from t-direct-34's two new files: `final/rolled-namediff-0.10.8-vs-bd07a3db5.txt`; identical by name to 50c78ed41's run); seedplan + seedlists 1-7 PASS, the slowest 24.8 of 50 min | success, 23 of 23 jobs; no job within 20% of its limit |
 | the same full set on 50c78ed41 (the freeze before; only level34.ts and its test differ) | run 48448210839: success, 30 of 30 jobs; suite 824/916/841/996/852/740 = 5,169, 0 fail, 3 todo | success |
 | lock vs 0.10.8 (`lockall --layouts 16`, lockdiff) | "builds: 3264 vs 3264 ... stages unchanged: 100/102": 3-4 and 3-5 (32 builds each); vs 2f842ed92's lock "101/102", only 3-4 | as intended |
-| registrycheck | "PASS (18 stages ...)" here on every trial head (151-196 s); on bd07a3db5 in CI's rolled job | PASS |
+| registrycheck | "PASS (18 stages ...)" here on every trial head (151-196 s); on bd07a3db5 in CI's rolled job: "registrycheck: PASS (18 stages ... 147 s)" | PASS |
 | What's New 0.10.9 (`final/whatsnew-checks-50c78ed41.txt`; whatsNew.test + playerText.test) | 7 lines + title, every claim at file:line (22 citations); "# tests 86 # pass 86"; dated 2026-12-09 from `date`; the lead's words (6:26 and 7:44 PM) | PASS |
 | the medal clue (finds, findsPlaced, findHints, story32, fixaWords, w3Stages, playerText, whatsNew) | "# tests 114 # pass 114 # fail 0" on 50c78ed41 | PASS |
 | drawcheck ALONE, full list (634363850; STANDS: the list holds neither 3-4 nor 3-5, and the hint is read only by the Satchel: `final/stands-proof-bd07a3db5.txt`, `final/hint-readers-proof-50c78ed41.txt`) | "played 48 of 48 asked"; "PASS (1039 s)" (0.10.8: 1016 s). During it a 1-second `timecheck` and git/gh calls ran (owned below) | EXIT 0 |

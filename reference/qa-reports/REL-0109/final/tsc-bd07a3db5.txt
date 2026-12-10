@@ -1,0 +1,2 @@
+npx tsc --noEmit -p . on bd07a3db5171a5ae66c82fbb8e6a8afabb0a0f48 (started 9:33:31 PM ET)
+EXIT 0 (ended 9:33:35 PM ET)
