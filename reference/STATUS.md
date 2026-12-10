@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 1:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 2:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -33,43 +33,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   thimble, spectacles, button tin on the path; brooch and locket hidden; yarn and hairpin kept for later. Waiting on his answer.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary). As of 11:35 AM:
-- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM, moved 12:58 PM to 2:30 PM (the card fix). All FIVE merged by
-  12:02 PM (36Z first wrote 12:06 PM without the clock; corrected by it), head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
-  REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
-  RED in the suite: textSize.test (no text under 12 px): 36F's ab12f1a41 set the end card chip's two-line label to 10.5 px (36F's own head fails
-  it, base passes; CHECKED by 36Z on both). RULED (B) 12:05 PM: fixed in the merge box at 12 px or more, the chip made to fit, never the test;
-  stills of the chip both ways to the lead. New time ACCEPTED: frozen head + REPORT by 1:30 PM (the whole suite is the long pole; no cut).
-  Done 12:11 PM in fa27f1bbd (12 px; the chip's column grows to its longest word); the lead LOOKED at its stills: fine at 2 things. FOUND by
-  36Z and SEEN by the lead (card-chip-widest-12px-sideways.jpg): with 7 things, sideways, the icons wrap 3 rows and push the card's buttons
-  off the bottom (36F's, same at 10.5 px). RULED 12:13 PM: fixed in the merge box: every button row on screen at 844x390 for 1-7 things,
-  icons ~28 px or more; stills for 5 and 7 both ways. DONE 12:27 PM in b935ca9eb: the things are a bar of their own over the chips row.
-  The lead LOOKED at card-5-things-sideways and card-7-things-upright and READ cardbar-measure.txt: 1-7 things both ways, last button 375/390
-  sideways, 752/844 upright, icons 28 px, text 12 px: ACCEPTED. New frozen time ~1:30-1:45 PM (inside the 2:10 PM hard stop). RULED: freeze on
-  the whole suite on 9ac967d17 + a re-run of every test file the two card commits touch, textSize and clipcheck on the final head (the full
-  set runs again on the release head). REPORTED: lock 102/102, drawcheck 14/14, lampBots/fernBots 3/3 every tier, fern stills 18/18.
-  12:35 PM REPORTED: bar e fresh traces on b935ca9eb 3-4 adult N up and 3-5 kid E side BAR PASS 7/7 (pre-DQ head FAILED both: the
-  tool proven); lessons-off running. The lead LOOKED at bar f: the right fern glints in her light alone (good), a wrong fern at her edge (good),
-  the door open with the rock cover: Dot sits over the find's words ("...DMA'S LOCKET!"). RULED 12:38 PM: fixed in the merge box (the words
-  read whole with Dot near), stills both ways, drawcheck 3-88/3-89, lock unchanged.
-  Look 5 (12:41 PM): 36Z pushed a108699ae (engine.ts drawPopups lifts any floating words off Dot's box; findWords.test RED before, GREEN
-  after). 12:45 PM: the lead LOOKED at its stills (fern-find-words-whole-upright, fern-door-open-rock-cover-sideways): the words whole: ACCEPTED.
-  REPORTED on a108699ae: lock 102/102, drawcheck 3-88/3-89 PASS, 47/47 piece tests; lessons-off traces 3-4 and 3-5 BAR PASS 7/7. Freeze when
-  the whole suite on 9ac967d17 ends (darkBots the last file).
-  12:56 PM REPORTED by 36Z: clipcheck on b935ca9eb FAILS, 4 new breaches: the cleared card WITH MEDALS puts its buttons inside the bottom
-  inset (844x390, 412x915, 390x844); cause its own things bar (the card grew); its measure missed the insets and the medals card (named).
-  RULED 12:56 PM: NO revert (3-6 shows five things: the old chip would overflow on 3-6 itself); fixed in place keeping every number the card
-  shows, 12 px / 28 px, 1-7 things, medals or not, inside the insets; clipcheck PASS + the extended measure + medals stills. RULE 9 RE-DECIDED:
-  the hard stop moves to 2:30 PM for this fix and the freeze only. Frozen ~1:45-2:00 PM (36Z's estimate).
-  Look 6 (1:10 PM): the lead READ 36Z's REPORT draft (merges, conflicts, the join, the fixes outside it); no card-fix push yet. Both whole
-  suites still running (36Z's on 9ac967d17, DQ's on 6deb66932); no red beyond the fixed UI-14.
-  1:16 PM: the medals card fixed in a8f7e6d27 (every number kept; tighter rows); REPORTED its measure 56/56 (1-7 things, clipcheck's four
-  phones with insets, medals or not). 1:21 PM: the lead LOOKED at the 5-thing medals card upright and sideways: ACCEPTED pending clipcheck
-  (running since 1:16 PM): clipcheck PASS (83 known) on a8f7e6d27 (the lead READ its log). CODE HEAD TO FREEZE a8f7e6d27 (full
-  a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46); after it only its report folder (CHECKED). Waiting only on its whole suite's last files.
 - 36Z 1:40 PM: its "12 files left" was wrong (it corrected itself): ~140 of 792 files not yet printed, ETA 2:05-2:25 PM. RULED (B): the suite
   finishes past 2:30 PM if it must (freeze only, nothing new); any new red goes to the lead at once.
 - DIRECT-36 (3-6 the level), session_01FhBbYJy58buGm2udUQ19df, high, t-direct-36 from a8f7e6d27 (36Z's code head). Started 1:41 PM: READ
-  AND PLAN ONLY; checkpoint (a) at 15 min; GO waits for 36Z's suite (rule 2: no laying before the pieces pass). The seven lines in its brief are
+  AND PLAN ONLY; checkpoint (a) at 15 min; GO given 2:00 PM (36Z frozen); budget 4:02 PM, hard stop 6:02 PM. The seven lines in its brief are
   PROPOSED pending Matt (decided 1:32 PM; one place each, so his answer is a text edit; nothing ships without it). Budget 2 h, hard stop 4 h,
   counted from GO.
   Checkpoint (a) 1:49 PM: the plan (25,000 x 2,900; 10 beats; 14 flags; 8 line rows by id) READ by the lead at 1:50 PM. RULED: 3-6's relic_hunt
@@ -84,6 +51,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Started 1:52 PM. Budget 45 min, hard stop 1 h 30. Drawing and data only; toy 3-88; lock unchanged; veil hash unchanged with no mushrooms. DQ's whole suite still running (at 12:36 PM DQ was waiting for it to pass 3,200 tests; no red reported); its hard stop 2:02 PM. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
+- DONE: ENG-36Z (the merge box) 11:15 AM-2:00 PM (2 h 45 of 1 h 30; hard stop re-decided to 2:30 for the card fix), $30.89+ at 1:30 PM.
+  FROZEN code head a8f7e6d2760b165ab3dfc5d98427e6c78c94cf46, tip 339957989 (report only after it: CHECKED). Five lanes merged (SPD, 36L, 36F,
+  RAIL, DQ) + the join (the ferns read lightAt, FERN.litAt 0.5) + three fixes outside the join the lead ruled (12 px text; the things bar on
+  the end card, 1-7 things inside the insets, medals or not; a find's words lifted clear of Dot). The lead READ its whole suite log: 5215 tests,
+  1 fail = UI-14 (fixed since; textSize and touched files 19/19 on a8f7e6d27), 3 todo (main's). The lead LOOKED at the card, chip, find-words,
+  glint and edge stills and READ clipcheck PASS. REPORTED: lock 102/102, drawcheck 14/14, four page traces BAR PASS, card measure 56/56.
 - DONE: ENG-DQ (Dot's queue) 10:05 AM-1:22 PM (3 h 16 of 2 h; the extra was its whole suite's runtime, 110 min), final b7e29fcba, CODE
   6deb66932 (src unchanged after it: CHECKED). The lead READ its suite log: 5193 tests, 0 fail, 3 todo (main's), EXIT 0; and ran his own four
   page plays on 6deb66932 (all BAR PASS). REPORTED: lock 102/102, 385/385 Dot-related tests, dotPace --fresh 55/55 identical, 3-3 sayspage
