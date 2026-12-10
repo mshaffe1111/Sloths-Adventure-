@@ -45,6 +45,8 @@ export interface Hollow {
   floor: number;
   /** the cover's look: the rock face of a fern door's hollow, or the dark behind a moss curtain */
   cover: 'rock' | 'curtain';
+  /** which end he goes in by (a fern door's is its left, x0) */
+  mouth: 'left' | 'right';
 }
 
 /** what the light shows at a world point, 0..1 (1: no dark or fully lit). ENG-36L's PieceHost.lightAt plugs in here (the merge box) */

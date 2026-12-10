@@ -431,7 +431,7 @@ function fernRooms(
     if (bad.length) throw new Error(`direct level ${id}: hollow in beat '${h.beat}': ${bad.join('; ')}`);
     platforms.push({ id: nextPid(), x: h.x0, y: h.roof, width: h.x1 - h.x0, height: h.top - h.roof, type: 'solid', style: 'moss_stone' } as Platform);
     if (h.shut) platforms.push({ id: nextPid(), x: h.mouth === 'right' ? h.x0 : h.x1 - FERN_DOOR.wall, y: h.top, width: FERN_DOOR.wall, height: h.floor - h.top, type: 'solid', style: 'moss_stone' } as Platform);
-    hollows.push({ x0: h.x0, x1: h.x1, top: h.top, floor: h.floor, cover: h.way === 'fern' ? 'rock' : 'curtain' });
+    hollows.push({ x0: h.x0, x1: h.x1, top: h.top, floor: h.floor, cover: h.way === 'fern' ? 'rock' : 'curtain', mouth: h.mouth ?? 'left' });
     if (!door) continue;
     const f = fl!;
     const at = (x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });

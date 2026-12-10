@@ -165,44 +165,90 @@ export function drawHollowBack(ctx: CanvasRenderingContext2D, h: Hollow): void {
   if (p) ctx.drawImage(p, h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 4);
 }
 
-/** a hollow's cover, made once a look (a small soft-edged block, stretched over the hollow: its edges fade, nothing made a frame) */
-const covers: Partial<Record<Hollow['cover'], HTMLCanvasElement>> = {};
-function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
-  if (covers[look]) return covers[look]!;
+/** the rock face's picture (the lead's rock-face.webp, when it lands), and a cover's own bake: its outline follows the room */
+let rockFace: CanvasImageSource | null = null;
+let faceVer = 0;
+/** a painted face for the covers (tiled inside each cover's outline); each cover is baked again the next time it is drawn */
+export function setCoverFace(pic: CanvasImageSource | null): void {
+  rockFace = pic;
+  faceVer++;
+}
+/** the fern door's mouth as the cover leaves it open: the painted mouth's half width past the door's middle, and its height (world px) */
+const MOUTH_OPEN = { right: 38, up: 108 } as const;
+/** how far a cover's outline reaches over the rock round the room, and its feather (world px) */
+const COVER = { over: 26, feather: 9 } as const;
+const coverBakes = new WeakMap<Hollow, { c: HTMLCanvasElement; ver: number; x: number; y: number }>();
+
+/** a wobble along an edge: the same for the same place every time (no random), 0..1 */
+const wob = (k: number): number => 0.5 + 0.3 * Math.sin(k * 0.071) + 0.2 * Math.sin(k * 0.19 + 1.3);
+
+/**
+ * the cover's outline (world px), round the room and over its ceiling's rock, never past its mouth: a fern door's mouth stays open (the
+ * painted mouth is drawn there), and over the door the cover reaches back over the gate's rock to the door's own top
+ */
+function coverPath(g: CanvasRenderingContext2D, h: Hollow, ox: number, oy: number): void {
+  const o = COVER.over;
+  const left = h.x0 - o, right = h.x1 + o, top = h.top - o;
+  const pts: Array<[number, number]> = [];
+  // (up the left side, along the top, down the right side; each edge wobbles inward up to 12 px)
+  const leftFoot = h.cover === 'rock' && h.mouth === 'left' ? h.x0 + MOUTH_OPEN.right : left;
+  if (h.cover === 'rock' && h.mouth === 'left') {
+    pts.push([leftFoot, h.floor], [leftFoot, h.floor - MOUTH_OPEN.up]);
+    pts.push([h.x0 - 90 - o * 0.5, h.floor - MOUTH_OPEN.up - 4]);
+  } else pts.push([left + 6, h.floor]);
+  for (let y = h.floor - MOUTH_OPEN.up - 30; y > top; y -= 22) pts.push([left + 12 * wob(y) - (h.cover === 'rock' && h.mouth === 'left' ? 90 - o : 0), y]);
+  for (let x = left; x < right; x += 26) pts.push([x, top + 12 * wob(x)]);
+  for (let y = top; y < h.floor; y += 22) pts.push([right - 12 * wob(y + 400), y]);
+  pts.push([right - 6, h.floor]);
+  g.beginPath();
+  g.moveTo(pts[0][0] - ox, pts[0][1] - oy);
+  for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0] - ox, pts[i][1] - oy);
+  g.closePath();
+}
+
+/** a cover baked once (and again when the rock face lands): its outline filled, the face tiled in it, its edge feathered */
+function coverBake(h: Hollow): { c: HTMLCanvasElement; ver: number; x: number; y: number } | null {
+  const had = coverBakes.get(h);
+  if (had && had.ver === faceVer) return had;
   if (typeof document === 'undefined') return null;
-  // (256 x 128, its edges fading over 10 px: stretched over a room plus 40 px round it, the fade lies outside the room, so the room's
-  //  painted back wall never shows at the cover's edge)
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 128;
+  const pad = 120 + COVER.feather * 2;
+  const x = h.x0 - pad, y = h.top - pad;
+  const c = had?.c ?? document.createElement('canvas');
+  c.width = Math.ceil(h.x1 - h.x0 + pad * 2);
+  c.height = Math.ceil(h.floor - h.top + pad + 4);
   const g = c.getContext('2d');
   if (!g) return null;
-  const col = look === 'rock' ? '22, 22, 17' : '14, 20, 14';
-  for (let x = 0; x < 256; x += 2) {
-    const ex = Math.min(1, Math.min(x, 254 - x) / 10);
-    for (let y = 0; y < 128; y += 2) {
-      const ey = Math.min(1, y / 10);
-      g.fillStyle = `rgba(${col}, ${(ex * ey).toFixed(3)})`;
-      g.fillRect(x, y, 2, 2);
-    }
+  g.clearRect(0, 0, c.width, c.height);
+  // (the feather: the outline drawn blurred once, at the bake; then the face kept only inside it)
+  g.filter = `blur(${COVER.feather}px)`;
+  g.fillStyle = h.cover === 'rock' ? '#161611' : '#0e140e';
+  coverPath(g, h, x, y);
+  g.fill();
+  g.filter = 'none';
+  // (the bottom edge is the ground: solid to the floor, not feathered)
+  g.save();
+  coverPath(g, h, x, y);
+  g.clip();
+  g.fillRect(0, h.floor - y - COVER.feather * 2, c.width, COVER.feather * 2 + 4);
+  g.restore();
+  if (rockFace && h.cover === 'rock') {
+    g.globalCompositeOperation = 'source-atop';
+    const fw = (rockFace as { width: number }).width / 2, fh = (rockFace as { height: number }).height / 2;
+    for (let ty = 0; ty < c.height; ty += fh) for (let tx = 0; tx < c.width; tx += fw) g.drawImage(rockFace, tx, ty, fw, fh);
+    g.globalCompositeOperation = 'source-over';
   }
-  return (covers[look] = c);
+  const out = { c, ver: faceVer, x, y };
+  coverBakes.set(h, out);
+  return out;
 }
 
-/** a block of the hollows' rock shadow, soft at its edges (over a fern door's passage: puzzlePlay.ts drawFernPassage) */
-export function drawSoftRock(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void {
-  const pic = coverPic('rock');
-  if (pic) ctx.drawImage(pic, x - 24, y - 24, w + 48, h + 24);
-}
-
-/** a hollow's cover, `shown` 0..1: the shadow over the room, in front of him; soft at its edges */
+/** a hollow's cover, `shown` 0..1: in front of him, its outline following the room, faded as he goes in */
 export function drawHollowCover(ctx: CanvasRenderingContext2D, h: Hollow, shown: number): void {
   if (shown <= 0.01) return;
-  const pic = coverPic(h.cover);
-  if (!pic) return;
+  const b = coverBake(h);
+  if (!b) return;
   ctx.save();
   ctx.globalAlpha = shown;
-  // (a little past its box each side and over its ceiling, so the faded rim lies on the rock round it, not inside the room)
-  ctx.drawImage(pic, h.x0 - 40, h.top - 40, h.x1 - h.x0 + 80, h.floor - h.top + 42);
+  ctx.drawImage(b.c, b.x, b.y);
   ctx.restore();
 }

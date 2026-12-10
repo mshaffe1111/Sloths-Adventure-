@@ -151,7 +151,7 @@ test('c. the fern door: shut until its fern is found; then it parts, the door op
 test('c. the cover\'s step and box, and the lay\'s checks: a door fern needs its hollow, a hollow its way in', () => {
   assert.equal(stepCover(1, true, FERN.cover), 0);
   assert.equal(stepCover(0, false, FERN.cover), 1);
-  const H = { x0: 100, x1: 400, top: 600, floor: 770, cover: 'rock' as const };
+  const H = { x0: 100, x1: 400, top: 600, floor: 770, cover: 'rock' as const, mouth: 'left' as const };
   assert.ok(inHollow(H, 200, 770) && !inHollow(H, 450, 770) && !inHollow(H, 200, 590));
   const cfg = threadFixtureLevel(FERN_TOY);
   const L = () => fernToyLayout('normal');

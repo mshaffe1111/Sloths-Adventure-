@@ -7,7 +7,7 @@
  */
 import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
-import { drawHollowMouth, drawSoftRock } from './fernArt.ts';
+import { drawHollowMouth } from './fernArt.ts';
 import {
   anchorAt, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
   aimUp, seesawDy, seesawTilt, setDownX, sluiceFlow, stepBeetle, stepFlow, throwStart, THROW, tradeTakes, useReach, isLit, type BeetleState, type Body,
@@ -2139,9 +2139,8 @@ export class KitPlay {
    * drawn by the engine) is the door's own picture, idle and then parted; here only what stands behind it
    */
   private drawFernPassage(ctx: CanvasRenderingContext2D, g: GateRun) {
-    const w = g.wall, d = g.door;
-    // (the rock's shadow over the passage, soft at its edges, then the painted mouth: a mossy rock with the low black hole: fernArt.ts)
-    drawSoftRock(ctx, w.x, w.y, w.width, d.y - w.y + 6);
+    const d = g.door;
+    // (the painted mouth: a mossy rock with the low black hole; the rock over it is the hollow's cover, fernArt.ts drawHollowCover)
     drawHollowMouth(ctx, g.x, d.y + d.height);
   }
 
