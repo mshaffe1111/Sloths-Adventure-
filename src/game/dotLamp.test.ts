@@ -50,8 +50,13 @@ test('the lamp\'s shape: upright 220/120/320/280 and sideways 360/160/200/220 fr
     assert.ok(Math.abs(cy - ry - (st.y - sh.up)) < 1e-9 && Math.abs(cy + ry - (st.y + sh.down)) < 1e-9, 'up/down');
     const at = (x: number, y: number) => lightAt(x, y, [L], 1 - LAMP.ambient);
     // full light just inside each end, the faint glow (never black) past a quarter more
-    for (const [dx, dy] of [[rx - 1, 0], [-(rx - 1), 0], [0, -(ry - 1)], [0, ry - 1]]) assert.equal(at(cx + dx, cy + dy), 1, `${up} ${easy} ${dx},${dy}`);
-    for (const [dx, dy] of [[rx * 1.26, 0], [0, ry * 1.26]]) assert.ok(Math.abs(at(cx + dx, cy + dy) - LAMP.ambient) < 1e-9);
+    for (const [dx, dy] of [[rx - 1, 0], [-(rx - 1), 0], [0, -(ry - 1)]]) assert.equal(at(cx + dx, cy + dy), 1, `${up} ${easy} ${dx},${dy}`);
+    for (const [dx, dy] of [[rx * 1.26, 0], [0, -ry * 1.26], [0, ry * 1.26]]) assert.ok(Math.abs(at(cx + dx, cy + dy) - LAMP.ambient) < 1e-9);
+    // (THE GROUND GLARE, the lead 12-10: under his feet her light falls off fast: 60 px under the floor line, under half of it at his feet)
+    const feet = st.y + LAMP.feet;
+    assert.equal(at(st.x, feet), 1, 'his feet: full light');
+    assert.ok(at(st.x, feet + 60) <= at(st.x, feet) / 2, `60 px under his feet: ${at(st.x, feet + 60).toFixed(3)}`);
+    assert.ok(Math.abs(at(st.x, feet + 200) - LAMP.ambient) < 1e-9, 'deep under him: the faint glow');
     assert.ok(inLampFull(sh, st.x, st.y, f, st.x + f * (sh.ahead - 1), cy) && !inLampFull(sh, st.x, st.y, f, st.x + f * (sh.ahead + 1), cy));
   }
 });

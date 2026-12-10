@@ -33,6 +33,9 @@ export const LAMP = {
   /** her place on the ground: this far ahead of his middle, this far over the top of his head (px) */
   side: 16,
   over: 26,
+  /** her light's floor: this far under her (px; his feet, when she rests over his shoulder): under it the light falls off fast
+   *  (lightField.ts FLOOR_FALL: under half by 60 px), so the ground he stands on never outshines the way on (the lead, 12-10) */
+  feet: 74,
   /** on a vine or a root, one step ahead of him (px): up or down the vine, along the root */
   step: 90,
   /** never further than this from his middle (px) */
@@ -131,11 +134,14 @@ export function lampLight(s: LampState, shape: LampShape, out: VeilLight = { x: 
   out.ry = ry / LAMP_FULL;
   out.a = 1;
   out.edge = 'lamp';
+  out.fall = s.y + LAMP.feet - out.y;
   return out;
 }
 
-/** is (x, y) inside the lamp's FULL light (its shape) with her at (lx, ly) and her light leaning `lean`? */
-export function inLampFull(shape: LampShape, lx: number, ly: number, lean: number, x: number, y: number): boolean {
+/** is (x, y) inside the lamp's FULL light (its shape, and no further under her floor than `under` px) with her at (lx, ly) and her light
+ *  leaning `lean`? */
+export function inLampFull(shape: LampShape, lx: number, ly: number, lean: number, x: number, y: number, under = 0): boolean {
+  if (y > ly + LAMP.feet + under) return false;
   const rx = (shape.ahead + shape.behind) / 2;
   const ry = (shape.up + shape.down) / 2;
   const dx = (x - (lx + ((shape.ahead - shape.behind) / 2) * lean)) / rx;

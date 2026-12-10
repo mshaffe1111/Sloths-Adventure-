@@ -25,6 +25,18 @@ export interface VeilLight {
   edge?: HoleEdge;
   /** drawn exactly where it is (his own light, a footing's keep): a soft light otherwise drifts and breathes a little */
   still?: boolean;
+  /** a FLOOR under it (Dot's lamp: his feet): this far under its middle (px) its light starts to fall off fast (FLOOR_FALL), so the
+   *  ground he stands on never outshines the way on */
+  fall?: number;
+}
+
+/** under a light's floor (VeilLight.fall): its share left `half` px under it, and gone by `gone` px (straight lines between) */
+export const FLOOR_FALL = { half: 60, at: 0.35, gone: 160 } as const;
+/** the share of a light left `d` px under its floor (1 at and over it) */
+export function floorFall(d: number): number {
+  if (d <= 0) return 1;
+  if (d <= FLOOR_FALL.half) return 1 - ((1 - FLOOR_FALL.at) * d) / FLOOR_FALL.half;
+  return Math.max(0, FLOOR_FALL.at * (1 - (d - FLOOR_FALL.half) / (FLOOR_FALL.gone - FLOOR_FALL.half)));
 }
 
 /** the lamp's hole is clear out to this share of its radius: the hole is drawn 1 / this times the lamp's shape, so the shape is full light */
@@ -82,7 +94,8 @@ export function holeAt(l: VeilLight, i: number, t: number, x: number, y: number)
   if (at.r <= 0 || at.ry <= 0) return 0;
   const dx = (x - at.x) / at.r, dy = (y - at.y) / at.ry;
   const n = Math.sqrt(dx * dx + dy * dy);
-  return (l.a ?? 0.97) * holeProfile(l.edge ?? 'soft', n);
+  const fall = l.fall === undefined ? 1 : floorFall(y - (at.y + l.fall));
+  return (l.a ?? 0.97) * holeProfile(l.edge ?? 'soft', n) * fall;
 }
 
 /** a woken sky's shade (glowSky.ts skyShade, zoneArt.ts drawDarkness `shade`): ink back under `y` (soft over `edge` px above it) at `a`,

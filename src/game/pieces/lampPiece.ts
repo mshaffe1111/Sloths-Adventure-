@@ -16,7 +16,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Platform } from '../types.ts';
 import type { VeilLight } from '../lightField.ts';
 import type { DotLight } from '../dotLight.ts';
-import { lampArt, LAMP_ART, warmLampArt } from '../lampArt.ts';
+import { lampArt, LAMP_ART, RIM_END, rimEnd, warmLampArt } from '../lampArt.ts';
 import { LAMP, lampLight, lampShape, leash, newLamp, stepLamp, type LampState } from '../dotLamp.ts';
 import { pitsIn, selfGlows } from '../lampCheck.ts';
 
@@ -105,16 +105,14 @@ class LampPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     const v = host.view;
     const x0 = v.x - 200, x1 = v.x + v.w / Math.max(0.01, v.zoom) + 200;
-    // the glowing moss on each pit's lip: the whole painted strip (its own rounded ends: a cut through it read as a slab), at its drawn
-    // size, its end at the lip and a little over it, the rest along the ground he stands on
-    const rim = lampArt('rim');
-    if (rim) {
-      const w = (rim.width / rim.height) * LAMP_ART.rim.h;
-      for (const r of this.rims) {
-        if (r.x < x0 || r.x > x1) continue;
-        const dx = r.side > 0 ? r.x + LAMP_GLOW.rimOver - w : r.x - LAMP_GLOW.rimOver;
-        ctx.drawImage(rim, dx, r.y - LAMP_ART.rim.top, w, LAMP_ART.rim.h);
-      }
+    // the glowing moss on each pit's lip: the painted strip's own rounded end, its last RIM_END.w px before the edge and a little over
+    // it, its inner end faded so the lip's grass shows behind it
+    for (const r of this.rims) {
+      if (r.x < x0 || r.x > x1) continue;
+      const pic = rimEnd(r.side > 0 ? 'R' : 'L');
+      if (!pic) continue;
+      const dx = r.side > 0 ? r.x + LAMP_GLOW.rimOver - RIM_END.w : r.x - LAMP_GLOW.rimOver;
+      ctx.drawImage(pic, dx, r.y - LAMP_ART.rim.top, RIM_END.w, LAMP_ART.rim.h);
     }
     // each crumbling shelf painted whole (its two ends from the picture's two ends), shivering as it is about to go
     const shelf = lampArt('crumble');

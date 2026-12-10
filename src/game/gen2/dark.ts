@@ -280,9 +280,12 @@ export function lampLightsRim(stage: DarkStage, x: number, y: number, dir: -1 | 
   if (!stage.lamp?.some((s) => x >= s.x0 && x <= s.x1)) return false;
   const left = dir > 0 ? x - LAMP_HERO.width : x;
   const spot = lampPlace({ x: left, y, width: LAMP_HERO.width, height: LAMP_HERO.height, facing: dir, vy: 0, climbing: false });
-  return [true, false].every((up) => inLampFull(lampShape(up, false), spot.x, spot.y, dir, land.x, land.y));
+  // (a landing a little under the rim's floor still shows: her light there is over half its own, FLOOR_FALL)
+  return [true, false].every((up) => inLampFull(lampShape(up, false), spot.x, spot.y, dir, land.x, land.y, LAMP_SEEN_UNDER));
 }
 const LAMP_HERO = { width: 44, height: 48 } as const;
+/** how far under the rim's floor a landing in her light is still seen (px): her light there over half of its own (FLOOR_FALL.half 60) */
+const LAMP_SEEN_UNDER = 40;
 /**
  * Every rim of every dark zone on the stage that lights a gap or rim (any zone with lights), each with its landing and the light over it.
  * On the laid stage (its config given) the judge shares the TOWER'S WALL LINE (R-165.648, KIT-W3a-ag 11-30): an end within offEnd's

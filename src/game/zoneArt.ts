@@ -6,7 +6,7 @@
  *   active - the cloud fills the box / the gust streams hard
  */
 import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
-import { heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
+import { FLOOR_FALL, heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
 import type { Platform } from './types.ts';
 import { drawBadWater } from './badWaterArt.ts';
 import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
@@ -666,6 +666,40 @@ function holePic(kind: HoleEdge): HTMLCanvasElement | null {
   return cv;
 }
 
+/**
+ * A hole with a FLOOR (lightField.ts VeilLight.fall: Dot's lamp over his feet): its baked fall-off, then faded out under the floor line
+ * by FLOOR_FALL (a straight-line gradient: the light query's floorFall exactly). One picture per floor place and height (a lamp's shape:
+ * the way up and the setting, four at most), baked once
+ */
+const fallPics = new Map<string, HTMLCanvasElement>();
+function fallPic(edge: HoleEdge, fall: number, ry: number): HTMLCanvasElement | null {
+  const key = `${edge}|${fall.toFixed(1)}|${ry.toFixed(1)}`;
+  const have = fallPics.get(key);
+  if (have) return have;
+  const base = holePic(edge);
+  if (!base || ry <= 0) return null;
+  const cv = document.createElement('canvas');
+  cv.width = 128;
+  cv.height = 256;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.drawImage(base, 0, 0, 128, 256);
+  // (the picture's height is 2 ry: its middle at 128; a px under the floor is 128 / ry of the picture)
+  const at = (d: number) => Math.max(0, Math.min(1, (128 + ((fall + d) / ry) * 128) / 256));
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, 'rgba(0,0,0,1)');
+  gr.addColorStop(at(0), 'rgba(0,0,0,1)');
+  gr.addColorStop(at(FLOOR_FALL.half), `rgba(0,0,0,${FLOOR_FALL.at})`);
+  gr.addColorStop(at(FLOOR_FALL.gone), 'rgba(0,0,0,0)');
+  gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 128, 256);
+  if (fallPics.size > 16) fallPics.clear();
+  fallPics.set(key, cv);
+  return cv;
+}
+
 /** his own light's hole, reused */
 const HERO_HOLE: VeilLight = { x: 0, y: 0, r: 0 };
 /** the shade's soft edge (px), for the light query (lightField.ts VeilShade.edge) */
@@ -740,7 +774,7 @@ export function drawDarkness(
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
     const edge = l.edge ?? 'soft';
-    const pic = edge === 'soft' ? soft : holePic(edge);
+    const pic = l.fall !== undefined ? fallPic(edge, l.fall, l.ry ?? l.r) : edge === 'soft' ? soft : holePic(edge);
     if (!pic) continue;
     placeHole(l, i, t, HOLE_AT);
     d.globalAlpha = l.a ?? 0.97;
