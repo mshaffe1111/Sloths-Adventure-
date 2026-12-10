@@ -49,7 +49,7 @@ export const X = {
   door1: 6836, hollow1: { x0: 6900, x1: 7500 }, sayDoorPokey: 7000, sayDoorDot: 7400,
   /** beat 4: the two cliffs up (each a vine 24 px before it), the nook's vine and shelf, its lonely fern (the brooch), the trail to it; then the
    *  high walk, a step up and a fern in it, each ledge coming into her light as he gets there */
-  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9700, 9850] as const,
+  cliff1: 8600, cliff2: 9500, nookVine: 10000, nook: { x0: 10024, x1: 10400 }, brooch: 10250, trail: [9750, 9880] as const,
   highStep: [10900, 12400] as const, highFern: 11250,
   /** beat 5: down to the pool; the dew decoy: a wrong fern under a sleeping glowworm; her dew line past it */
   drop1: 13000, pool: 13400, heart: 13800, dew: 14200, sayDew: 14400,
@@ -79,7 +79,7 @@ export const X = {
   /** beat 10: out; her last line, the shrine */
   sayExit: 35900,
   /** flags every 1,500-1,900 px; THE ONE EXCEPTION (the lead, 1:53 PM): the flag just before the climax may be nearer the one before it */
-  flags: [1700, 3500, 5050, 6550, 8300, 9800, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23200, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
+  flags: [1700, 3500, 5050, 6550, 8050, 9600, 11500, 13200, 15000, 16550, 18250, 19850, 21650, 23200, 25000, 26800, 28550, 30440, 32300, 34000, 35700] as const,
   beforeClimax: 26800,
 } as const;
 
