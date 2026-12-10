@@ -57,3 +57,9 @@ each 0 lives, 0 hits, 0 rescues, 0 page errors, 0 console errors; the end scene 
 of its spot (curtain line 1,301 / 1,685 px behind the rope lesson, allowed); Dot's reply ~3 s on screen before the shrine. Sheets:
 3-5-adult-normal-upright-sheet.jpg, 3-5-kid-easy-sideways-sheet.jpg (read: heads, curtains, petals, Easy hearts, Dot's cards; dark by
 design). child Normal sideways was cut at 420.8 s (x 25,144, one heart down, 0 lives) by a container restart; rerun started.
+
+## 3-5 FINAL 627fbf902, played 7:54 PM
+CHECKED on the page (wt35q, vite 5197): adult Normal upright SHRINE 232.1 s; kid Easy sideways SHRINE 226.5 s; each 0 lives, 0 hits,
+0 rescues, 0 page errors, 0 console errors. The keepsake card ("A tarnished medal") opened at x ~2,680 and paused the stage until closed
+(pagebot now closes a find's card after 2 s; before that all three runs sat on it). Lines trace PASS both (3-5-trace-627fbf902.txt).
+This head lays the keepsake in plain sight; REL-0109's lay.ts fix (2f842ed92) hides it by a fern: the release's page plays check that.
