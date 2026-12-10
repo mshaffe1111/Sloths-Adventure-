@@ -118,6 +118,8 @@ export interface GeneratedStage {
   rivers?: import('./river.ts').RiverZone[];
   /** Worlds 3 and 4: spore clouds and wind gusts that wake on a rhythm (see zones.ts) */
   zones?: import('./zones.ts').Zone[];
+  /** DOT CARRIES THE LIGHT in these stretches (world x; dotLamp.ts, pieces/lampPiece.ts; laid from a beat's row, direct/lay.ts Beat.lamp) */
+  lamp?: Array<{ x0: number; x1: number }>;
   /** World 8 Normal's swing and glide gaps (gen2 heartFalls): a fall there costs a heart and sets him back on the ledge he left; a
    *  `soft` one (a level block gap, World 1's double gaps) sets him back with nothing lost */
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is

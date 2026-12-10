@@ -6,6 +6,7 @@
  *   active - the cloud fills the box / the gust streams hard
  */
 import { zoneState, idleTime, type Zone, type ZoneState } from './zones.ts';
+import { heroLight, HOLE_STOPS, placeHole, type HoleEdge, type VeilLight } from './lightField.ts';
 import type { Platform } from './types.ts';
 import { drawBadWater } from './badWaterArt.ts';
 import { crumbleArtReady, drawCrumbleTile } from './crumbleArt.ts';
@@ -647,25 +648,33 @@ const DARK_RES = 0.5;
  * old per-frame gradient did; `ring` stays clear to near its edge and then closes in fast, so the lantern's light reads as a shaped ring
  * with real dark outside it (8-4's jar).
  */
-const holePics: Partial<Record<'soft' | 'ring', HTMLCanvasElement>> = {};
-function holePic(kind: 'soft' | 'ring'): HTMLCanvasElement | null {
+const holePics: Partial<Record<HoleEdge, HTMLCanvasElement>> = {};
+function holePic(kind: HoleEdge): HTMLCanvasElement | null {
   const have = holePics[kind];
   if (have) return have;
   const cv = document.createElement('canvas');
   cv.width = cv.height = 128;
   const g = cv.getContext('2d');
   if (!g) return null;
-  const gr = g.createRadialGradient(64, 64, kind === 'soft' ? 6.4 : 0, 64, 64, 64);
-  const stops: Array<[number, number]> = kind === 'soft' ? [[0, 1], [0.55, 0.75], [1, 0]] : [[0, 1], [0.72, 1], [0.86, 0.55], [1, 0]];
-  for (const [at, a] of stops) gr.addColorStop(at, `rgba(0,0,0,${a})`);
+  // (the stops are lightField.ts's HOLE_STOPS: the light query reads the same fall-off the picture is baked with)
+  const prof = HOLE_STOPS[kind];
+  const gr = g.createRadialGradient(64, 64, prof.from * 64, 64, 64, 64);
+  for (const [at, a] of prof.stops) gr.addColorStop(at, `rgba(0,0,0,${a})`);
   g.fillStyle = gr;
   g.fillRect(0, 0, 128, 128);
   holePics[kind] = cv;
   return cv;
 }
 
+/** his own light's hole, reused */
+const HERO_HOLE: VeilLight = { x: 0, y: 0, r: 0 };
+/** the shade's soft edge (px), for the light query (lightField.ts VeilShade.edge) */
+export const VEIL_SHADE_EDGE = 140;
+/** where a veil light's hole is cut this frame (lightField.ts placeHole), reused */
+const HOLE_AT = { x: 0, y: 0, r: 0, ry: 0 };
+
 /** the shade's soft top edge (px of the veil's space) and its picture, baked once per ink (clear at the top, the ink at the foot) */
-const SHADE_EDGE = 140;
+const SHADE_EDGE = VEIL_SHADE_EDGE;
 const shadeEdges = new Map<string, HTMLCanvasElement>();
 function shadeEdge(ink: string): HTMLCanvasElement | null {
   const have = shadeEdges.get(ink);
@@ -691,7 +700,7 @@ function shadeEdge(ink: string): HTMLCanvasElement | null {
  */
 export function drawDarkness(
   ctx: CanvasRenderingContext2D, vw: number, vh: number, level: number,
-  hero: { x: number; y: number }, lights: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>, t: number,
+  hero: { x: number; y: number }, lights: ReadonlyArray<VeilLight>, t: number,
   opts: {
     heroR?: number; ink?: string; fireflies?: boolean; depth?: number; ring?: boolean;
     shade?: { y: number; a: number; keep?: ReadonlyArray<{ x: number; y: number; r: number; a?: number }>; keepN?: number };
@@ -723,12 +732,19 @@ export function drawDarkness(
     d.globalAlpha = a;
     d.drawImage(pic, x - r, y - r, r * 2, r * 2);
   };
-  // Pokey's lantern
-  hole(ring, hero.x, hero.y, (opts.heroR ?? 210) + Math.sin(t * 3) * 6, 1);
+  // Pokey's lantern (lightField.ts heroLight: the light query reads the same)
+  const me = heroLight(hero.x, hero.y, opts.heroR ?? 210, !!opts.ring, t, HERO_HOLE);
+  hole(ring, me.x, me.y, me.r, 1);
+  // every light, placed and shaped as the light query reads it (lightField.ts placeHole: a soft one drifts a little; a carried lamp is an
+  // oval cut by its own baked fall-off)
   for (let i = 0; i < lights.length; i++) {
     const l = lights[i];
-    const bob = Math.sin(t * 1.7 + i * 2.1);
-    hole(soft, l.x + Math.cos(t * 0.9 + i) * 8, l.y + bob * 6, l.r * (0.94 + 0.06 * Math.sin(t * 4 + i)), l.a ?? 0.97);
+    const edge = l.edge ?? 'soft';
+    const pic = edge === 'soft' ? soft : holePic(edge);
+    if (!pic) continue;
+    placeHole(l, i, t, HOLE_AT);
+    d.globalAlpha = l.a ?? 0.97;
+    d.drawImage(pic, HOLE_AT.x - HOLE_AT.r, HOLE_AT.y - HOLE_AT.ry, HOLE_AT.r * 2, HOLE_AT.ry * 2);
   }
   d.globalAlpha = 1;
   d.globalCompositeOperation = 'source-over';
@@ -744,7 +760,7 @@ export function drawDarkness(
     d.fillRect(0, Math.max(0, sh.y), vw, vh - Math.max(0, sh.y));
     d.globalAlpha = 1;
     d.globalCompositeOperation = 'destination-out';
-    hole(ring, hero.x, hero.y, (opts.heroR ?? 210) + Math.sin(t * 3) * 6, 1);
+    hole(ring, me.x, me.y, me.r, 1);
     // (and the light every footing keeps, cut after the shade: no ledge goes darker than a lit dark beat's)
     const keep = sh.keep;
     if (keep) for (let i = 0; i < (sh.keepN ?? keep.length); i++) hole(soft, keep[i].x, keep[i].y, keep[i].r, keep[i].a ?? 0.6);

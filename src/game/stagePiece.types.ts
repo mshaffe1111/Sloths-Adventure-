@@ -95,6 +95,13 @@ export interface PieceHost {
   say?(text: string): void;
   /** shake the view (0..1 added to the camera's trauma, which dies away by itself; the player's shake setting scales it) */
   shake(n: number): void;
+  /**
+   * THE LIGHT QUERY (lightField.ts; ENG-36L): how lit the world point (x, y) is, 0..1, exactly as the dark veil shows it: 1 outside the
+   * dark or wholly lit, 1 - the veil's strength at its darkest (0.15 in Dot's lamp's stretch). Counts Dot's lamp and every other light
+   * (glowworms asleep and awake, clocked spore lights, lanterns, his own glow, the kit's, the flowers', a woken sky). It is the veil of the
+   * frame last drawn: read in a 'glow' draw it is this frame's; in a step, the last frame's. 1 before any frame is drawn (and headless)
+   */
+  lightAt(x: number, y: number): number;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }
@@ -135,6 +142,9 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
+  /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
+   *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
+  veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */
