@@ -38,7 +38,17 @@ UPRIGHT: what he must decide on is in view. The yarn and the hairpin are NOT in 
 names, characters, art or layout.
 
 THE WORDS (Matt's, verbatim; never a line of your own; held verbatim in directLevel36.test.ts):
-<PENDING MATT'S ANSWER: the lead fills this in. The question sent 10:42 AM: seven new lines + the things' names.>
+PROPOSED, MATT'S ANSWER PENDING (asked 10:42 AM). Lay them exactly as written, each held in ONE place (its dotLinesData row) and in
+directLevel36.test.ts, so a change from Matt is a text edit; the lead sends the answer the minute it comes. Nothing ships without it.
+1 the doorway, Dot: "I'm holding the light. Not because I'm brave. Because then I can see."
+2 a wrong fern (crouch, leaf puff), Dot: "Nope. That one's just a fern. Probably."
+3 the first rude fern, Dot: "See? Rude. I told you."
+4 the dew decoy, Dot: "That was just dew. Dew is a liar."
+5 the first fern door, Pokey: "It's a door." then Dot: "A fern AND a door? Ferns are worse than I thought."
+6 the ferns run, Pokey: "Hold it steady. I'll do the crouching."
+7 the exit, Dot: "Some! Of... however many. I didn't count. I was busy being fast."
+The things: Grandma's thimble, spectacles and button tin on the path; brooch and locket hidden (secrets 1 and 2); the yarn and the
+hairpin are NOT in 3-6. Names and pictures come from the fern piece's THINGS (fernPiece.ts); never a name of your own.
 Kept as they are: the story beat, the closing "Hello?", the name, its goal, its journal, the approved hints.
 THE JOB (data only): src/game/direct/level36.ts, its line in direct/registry.ts, directLevel36.test.ts (the bots to the door both
 settings, every line on her card, the things' ids and names), and the text rows THE WORDS name (dotLinesData.ts). An engine or piece fault
