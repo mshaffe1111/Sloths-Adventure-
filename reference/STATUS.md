@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 12:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -36,20 +36,22 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   2,100-3,300; "That was YOU?" said). Since: 6deb66932, the level's own warning once read gives way (3-3 sayspage); ACCEPTED as a rule,
   told to re-trace 3-4 adult fresh, 3-5 kid fresh and 3-3 sayspage + the whole suite on its FINAL head. The lead's OWN page plays on
   6deb66932 (wtrel, vite 5231), CHECKED: 3-4 adult N upright lessons-off and fresh, each SHRINE, 0 lives/hits/rescues/errors, BAR PASS 7/7
-  (lags 110-290 px); on the fresh save Dot's last line is ON SCREEN at the door (end still read; was lost). 3-5 kid E sideways fresh: lines 1-5 ok,
-  then the page's clock stalled at 151 s with three plays at once (the tool or the game: NOT YET KNOWN); re-run alone started 12:00 PM.
+  (lags 110-290 px); on the fresh save Dot's last line is ON SCREEN at the door (end still read; was lost). 3-5 kid E sideways fresh (re-run ALONE): SHRINE
+  226.3 s, 0/0/0/0, BAR PASS 7/7 (lags 17-392 px). The first try stalled at 151 s with three plays at once: the tool's load, not the game.
   DQ REPORTED 11:56 AM: its own final re-plays both PASS, lock 102/102, 3-3 sayspage PASS; the whole suite last (~12:30 PM). CODE head
   6deb66932 named to ENG-36Z at 12:01 PM.
-- ENG-DRIFT (rail head), session_01FhBbYLxBbq1otSMtHpUgZW, high, t-eng-headdrift from t-eng-rail 739b3ffd9, brief eng-drift.txt.
-  Started 11:42 AM. Budget 45 min, hard stop 1 h 30. CP1 11:48 AM: the lead READ 00091bd64's rail.ts diff (outside its loop it faces the
-  loop and glides at rest speed; inside unchanged) and its test (base RED 260 px in a frame, fix 13/13, planted old clamp caught); castBots running. A LIVE 3-5 fault ENG-RAIL found: a head asleep outside its loop jumps to the loop end
-  in one frame (rail.ts:261, 186 px on roll 32). Fix: it drifts back at rest speed. Ships with 3-6's release.
-  (The first try at 11:42 AM failed to start: a short commit id; restarted with the full hash. A brief named t-eng-snap clashed with an old
-  branch: renamed. Both caught by the lead before any work.)
-- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. Merged SPD
-  (7cbbb58ff), 36L (a87dfbd88); 36F named final 11:35 AM, RAIL 11:41 AM; DQ when final. THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
+- ENG-36Z (the merge box), session_01FhBbYNbnpMS1H4dCGPL4TQ, xhigh, t-eng-36z. 11:10 AM, budget 12:40 PM, hard stop 2:10 PM. All FIVE merged by
+  12:06 PM, head 9ac967d17 (SPD 7cbbb58ff, 36L a87dfbd88, 36F 8dfaf8f45, RAIL e2d876f19, the join 794b72ba7, DQ 9ac967d17); tsc 0;
+  REPORTED so far: dotOnTime 24/24, dotLamp 9/9, fernPiece+fernBots 11/11, fernLamp 2/2, veil hash same, generality and artcheck PASS.
+  RED in the suite: textSize.test (no text under 12 px): 36F's ab12f1a41 set the end card chip's two-line label to 10.5 px (36F's own head fails
+  it, base passes; CHECKED by 36Z on both). RULED (B) 12:05 PM: fixed in the merge box at 12 px or more, the chip made to fit, never the test;
+  stills of the chip both ways to the lead. New time ACCEPTED: frozen head + REPORT by 1:30 PM (the whole suite is the long pole; no cut). THE JOIN AGREED: the ferns read lightAt, FERN.litAt 0.5 (her
   edge crosses it mid-edge); render's veil block moved into fillVeil() unchanged (veil hash same); the toy's door-fern glowworm asleep so
   her light is what shows it; fernLamp.test 2/2 with two planted faults failing. Limit named: the bots read lit everywhere headless.
+- DONE: ENG-DRIFT (rail head) 11:44 AM-12:03 PM (19 of 45 min), final 6080db08e (fix 00091bd64: rail.ts:258-263 + its test). The lead READ
+  the diff and the report and re-counted its castBots rows: 3-5 1-40 all 9 lines PASS 40/40, 0 rescues, 0 lives, base and fix; expert N's
+  runs sit in three groups (~250/290/315 s), two seeds moved up a group (mean +1.6 s, worst fell): ACCEPTED. Test base RED, fix 13/13, planted
+  old clamp caught; lock byte-identical; drawcheck 3-5 PASS. Ships with 3-6's release (merged there, not in 36Z). Archived.
 - DONE: ENG-RAIL (bots) 11:07-11:41 AM (34 min of 1 h), final 739b3ffd9, tools only. The lead READ fix3-35.txt: castBots 3-5 1-40
   all 9 lines PASS 40/40, lives 0, none under the floor (medians 247-516 s; the waits cost +21 to +117 s, RULED accepted); castBots.test
   29/29 with the plant failing as it should; 3-3 identical; no check reading bot times got worse. Merged into ENG-36Z.
