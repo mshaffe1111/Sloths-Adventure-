@@ -352,6 +352,12 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   9:41 PM: lay the ending with the three lines ~1,500 px apart (longer floor, exit and width moved); bar: trace PASS on the page for adult
   N up, kid E side, child N side (lessons off); directLevel34, petals, levels, stageQuality; castBots 3-4 1-40; lock only 3-4; drawcheck
   3-4. REL merges it, refreezes, reruns what 3-4 touches. Fresh-save shapes stay in REL's report as the worst case.
+- 3-5 BORDER LINE RULED 8:54 PM: REL's fresh-save shape and the lead's lessons-off plays on 50c78ed41 (adult N up 236.6 s, kid E side
+  226.3 s; SHRINE, 0 lives/hits/rescues/errors): 6/7 lines ok; Dot's border line LATE (x6330 / x6089 for 3950), shown before the moss
+  line. Cause on every save: the keepsake is now hidden, so the start says the fern line (wayside.ts:317, or the fern.near tip when
+  untaught), which holds the card to ~22 s. ACCEPTED for 0.10.9 as a rough spot: a late line that still reads is not a stop; a LOST line
+  is (3-4). Follow-up (engine, Dot's queue): a line the level lays at a spot outranks a wayside or tip line. Traces LEAD-1209/3-5-trace-50c78ed41-*.
+  The lead typed three stamps tonight (8:38, 8:39, 8:50) and corrected each to REL; every stamp now comes from date in the same step.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.

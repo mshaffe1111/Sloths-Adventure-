@@ -1,0 +1,26 @@
+# r35-50c7-an-up-loff (lessons=off) on 50c78ed41
+  SAID 2.5s x638: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.6s x924: Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 9.8s x2637: DotSlide down beside the fern to search it.Skip tips
+  SAID 10.3s x2775: Dot+1Slide down beside the fern to search it.Skip tips
+  SAID 14.9s x4056: Dot+2Slide down beside the fern to search it.Skip tips
+  SAID 23.1s x6330: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 23.6s x6469: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 26.7s x7316: DotIn the moss! Hold still!
+  SAID 27.3s x7491: Dot+2In the moss! Hold still!
+  SAID 32s x8772: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 32.5s x8919: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 46.5s x10537: DotDon't. Move.
+  SAID 47s x10560: Dot+1Don't. Move.
+  SAID 95.2s x14470: DotIt stops at the light! ...Can we live here?
+  SAID 110.1s x17027: DotIt goes where the noise goes. So give it one.
+  SAID 221.3s x24548: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 233.5s x27937: DotNearly right is a terrible kind of right.
+LATE       3950 -> x6330   lag  2380 @  23.1s  Dot    Nope. I'll be right here. In the light.   again x8772
+ok         7250 -> x7316   lag    66 @  26.7s  teach  In the moss! Hold still!
+ok        10500 -> x10537  lag    37 @  46.5s  Dot    Don't. Move.
+ok        14350 -> x14470  lag   120 @  95.2s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17027  lag   317 @ 110.1s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24548  lag   148 @ 221.3s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27937  lag   287 @ 233.5s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)
