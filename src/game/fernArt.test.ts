@@ -89,7 +89,7 @@ test('the glowing mushrooms: each drawn where laid (~0.4 Pokey tall, its foot on
 test('ENG-36G round 2, a wall\'s fit: for any box, every copy keeps the picture\'s shape (never stretched), the copies cover the box edge to edge, its floor on the floor, its ceiling kept, mirrored joins meet', () => {
   const PW = 1344, PH = 768;
   // (the toy's pocket room, 3-6's last hollow, a near-square, the painting's own shape, a very wide and a narrow box)
-  const boxes = [[600, 194], [1700, 304], [400, 380], [1344, 768], [672, 384], [3000, 200], [300, 260], [900, 194]];
+  const boxes = [[600, 194], [1700, 304], [400, 380], [1344, 768], [672, 384], [740, 384], [700, 380], [3000, 200], [300, 260], [900, 194]];
   for (const [W, H] of boxes) {
     const tiles = wallTiles(W, H, PW, PH);
     const tag = `${W} x ${H}`;
