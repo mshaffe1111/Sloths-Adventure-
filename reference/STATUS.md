@@ -335,6 +335,14 @@ GUARD: when the lead is stopped by a limit, a send_later set for just after the 
   pebbles child-N 3, middle-N 1; all 3/3, 0 strands. These are ENG-35Z's shipped numbers at c6b0867b (the known Normal race vs the child
   tier, ruled not a stop 6:11 PM). Sent back: correct the report, and name castBots 3-5's 'left 240' (6 per run, castPlay.ts:59).
   The lead typed '8:38 PM' on that message while date said 8:34; corrected to REL. PR #84 open, not merged. Next look 9:05 PM.
+- REL-0109 8:35 PM (its line, CHECKED by the lead against firsttimer.ts): hunted-bot numbers corrected in its report as the logs say. castBots
+  3-5 'left 240' = cast members never cleared (firsttimer.ts:7729): the 6 roof-rail heads, still on the stage at the end of every run, as
+  a stealth stage should be. Test page built at 50c78ed41 in REL's container, smoke OK. The lead builds its own at 50c78ed41, plays it to
+  the exit, then republishes Matt's link.
+- SAYSPAGE RULED 8:35 PM: sayspage 3-4 EXIT 1 'no engine, or the stage's last giant is no closing' x4 (REL's line). The lead read sayspage.mjs:62-64:
+  it plays only a stage whose last gait run is a closing (3-3's tool). Not applicable to 3-4/3-5, not loosened; the plan named it in error.
+  Its question goes to the pagebot SAID trace, 4 shapes per stage (3-5 trace.py BAR PASS; 3-4 each laid line within 600 px). Follow-up:
+  sayspage for stages without a giant.
 - REL-0109 CHECKPOINT 2 6:22 PM (its line): lock 3264 builds each side, EXIT 0, "stages unchanged: 101/102; 3-4: 32 builds moved"
   (only 3-4, as expected; its 0.10.8 lock byte-identical to REL-0108's pushed one). stageQuality+climbTime 31/31; castBots 3-4 seeds
   1-12 all 9 lines 12/12, hits 0 lives 0; gaitBots+gaitLearn+gaitBare 23/23. Safe-keeping push started candidate.yml 48428370277.
