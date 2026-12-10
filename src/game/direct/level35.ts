@@ -51,9 +51,11 @@ export const X = {
   /** beat 3: the first curtain, which the head drifts over asleep as he comes to it */
   c1: 7400,
   /** beat 4: a curtain on the way in, then two leaf crossings, each a step from a curtain; Dot whispers at the first */
-  cIn: 9400, leaves4: [[10500, 10850], [11150, 11500]] as const, c4: [10350, 11000, 11650] as const,
-  /** beat 5: the first chase's leaves, across the whole floor, under its head's loop; the lantern 450 px on */
-  leaves5: [13450, 13900] as const,
+  /** (the leaves lie wholly under head 2's sleeping loop (10250-11200): no silent way under it, so even a perfect player must stop and creep:
+   *  the rail floor's model, REL-0109 7:36 PM) */
+  cIn: 9400, leaves4: [[10150, 11550]] as const, c4: [9980, 10350, 11000, 11650] as const, dontMoveAt: 10500,
+  /** beat 5: the first chase's leaves, across the whole floor, wholly under its head's loop (13200-13700); the lantern 450 px on */
+  leaves5: [13100, 13900] as const,
   /** beat 5: the crossing before the chase, a step from a curtain (watched: a creep keeps it asleep) */
   leaves5a: [12800, 13050] as const, c5: 12680,
   /** beat 5: a curtain a step before the chase's leaves (a hiding place within a second of where it first sees him, on his side) */
@@ -77,6 +79,8 @@ export const X = {
   /** beat 10: Pokey's line as the last head settles behind him, Dot's reply about 12 s of walk later (the guide's own gap), and the shrine
    *  1,150 px on, so her reply has 3 s and more on screen with the shrine in view (the lead's page play at 038358544: 1 s before) */
   sayPokey: 24400, sayDot: 27650,
+  /** World 3's keepsake (finds.ts w3_keepsake, hidden: 'Crouch beside a fern'): in the warm hollow, past the dark card's moment, by a fern */
+  fern: 2620, keepsake: 2700,
   /** petal rows (two, 200 px apart) along the path, at most 1,600 px apart (petals.test: at most 2 screens without a petal, Matt 10-30);
    *  none at beat 7's pile and gap */
   petals: [500, 2100, 3700, 5300, 6900, 8500, 10100, 11700, 13300, 14900, 16300, 17700, 19000, 20600, 22200, 23950, 25400, 27000, 28300] as const,
@@ -110,6 +114,8 @@ function layout(s: Setting): DirectLayout {
       name: '1 the last warm hollow', x0: 0, x1: 3800,
       floors: [floor(0, 3800)],
       flags: [{ x: X.hollowFlag, floor: FLOOR }],
+      ferns: [{ x: X.fern, floor: FLOOR }],
+      finds: [{ x: X.keepsake, floor: FLOOR, id: 'w3_keepsake' }],
       // (three dark stretches, as World 3's recipe asks two or more: the warm hollow, its glowworms awake and humming; the hunted ground,
       //  a few sleeping ones so the floor reads under the hush; the walk out, warm again)
       dark: [
@@ -142,7 +148,7 @@ function layout(s: Setting): DirectLayout {
       ...curtains([X.cIn, ...X.c4]),
       leaves: X.leaves4.map(([x0, x1]) => ({ x0, x1, floor: FLOOR })),
       flags: [{ x: X.flags[1], floor: FLOOR }],
-      says: [{ x: X.leaves4[0][0], text: LINES_35.dontMove, story: 'Dot' }],
+      says: [{ x: X.dontMoveAt, text: LINES_35.dontMove, story: 'Dot' }],
     },
     {
       name: '5 the first chase', x0: 12400, x1: 14600,
