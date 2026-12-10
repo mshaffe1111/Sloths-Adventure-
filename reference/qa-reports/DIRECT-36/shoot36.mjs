@@ -159,7 +159,7 @@ try {
       // 10 out: her last line; the shrine and the card
       if (want('10')) {
       await stand(X.sayExit - 200, 600); await walk(X.sayExit + 40); await step(3000); await shot('10a-exit-line');
-      await walk(X.exit - 40, 600);
+      await stand(X.exit - 220, 600); await walk(X.exit - 40, 300);
       }
       if (want('11')) {
       await page.keyboard.down('ArrowRight');
