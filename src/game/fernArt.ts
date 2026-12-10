@@ -84,12 +84,39 @@ function star(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, co
   ctx.fill();
 }
 
-/** a hollow's cover, `shown` 0..1: the rock face (or the dark behind a curtain) over the room, in front of him */
+/** a hollow's cover, made once a look (a small soft-edged block, stretched over the hollow: its edges fade, nothing made a frame) */
+const covers: Partial<Record<Hollow['cover'], HTMLCanvasElement>> = {};
+function coverPic(look: Hollow['cover']): HTMLCanvasElement | null {
+  if (covers[look]) return covers[look]!;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const col = look === 'rock' ? '29, 28, 22' : '17, 24, 17';
+  // (solid in the middle, fading out over the outer 10 px of each side, and solid down to the floor: the bottom edge is the ground)
+  for (let x = 0; x < 64; x++) {
+    const ex = Math.min(1, Math.min(x, 63 - x) / 10);
+    for (let y = 0; y < 64; y += 2) {
+      const ey = Math.min(1, y / 10);
+      g.fillStyle = `rgba(${col}, ${(ex * ey).toFixed(3)})`;
+      g.fillRect(x, y, 1, 2);
+    }
+  }
+  return (covers[look] = c);
+}
+
+/** a hollow's cover, `shown` 0..1: the rock face (or the dark behind a curtain) over the room, in front of him; soft at its edges */
 export function drawHollowCover(ctx: CanvasRenderingContext2D, h: Hollow, shown: number): void {
   if (shown <= 0.01) return;
+  const pic = coverPic(h.cover);
   ctx.save();
   ctx.globalAlpha = shown;
-  ctx.fillStyle = h.cover === 'rock' ? '#1d1c16' : '#111811';
-  ctx.fillRect(h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 2);
+  // (a little past its box each side and over its ceiling, so the faded rim lies on the rock round it, not inside the room)
+  if (pic) ctx.drawImage(pic, h.x0 - 40, h.top - 40, h.x1 - h.x0 + 80, h.floor - h.top + 42);
+  else {
+    ctx.fillStyle = h.cover === 'rock' ? '#1d1c16' : '#111811';
+    ctx.fillRect(h.x0, h.top, h.x1 - h.x0, h.floor - h.top + 2);
+  }
   ctx.restore();
 }

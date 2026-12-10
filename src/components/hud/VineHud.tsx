@@ -432,7 +432,8 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
           </span>
         )}
         {chip && (
-          <span className="vh-count-chip" style={{ top: cg.height + 4 }}>
+          // (under the counter's "+1", which shows at cg.height + 2 for a moment: never over it)
+          <span className="vh-count-chip" style={{ top: cg.height + 8 + Math.round(cg.num * 0.6) }}>
             {chip.words} {Math.min(currentObjectiveCount, chip.of)} of {chip.of}
           </span>
         )}

@@ -112,7 +112,8 @@ for (const o of ORIENTS) {
     for (let k = 0; k < 3; k++) {
       const card = page.getByText(/Tap here when you/);
       if (!(await card.count().catch(() => 0))) break;
-      await card.first().click({ timeout: 3000 }).catch(() => {});
+      const box = await card.first().boundingBox().catch(() => null);
+      if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
       await sleep(600);
     }
     await sleep(300);
