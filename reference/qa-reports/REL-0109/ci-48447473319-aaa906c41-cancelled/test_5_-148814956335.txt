@@ -1,0 +1,1694 @@
+﻿2026-12-10T01:20:19.2816526Z Current runner version: '2.338.2'
+2026-12-10T01:20:19.2835460Z ##[group]Runner Image Provisioner
+2026-12-10T01:20:19.2835992Z Hosted Compute Agent
+2026-12-10T01:20:19.2836356Z Version: 20261111.635
+2026-12-10T01:20:19.2836763Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T01:20:19.2837175Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T01:20:19.2837589Z Worker ID: {4ca80c92-cea2-48a5-a089-3c2aa03fd39b}
+2026-12-10T01:20:19.2837999Z Region: centralus
+2026-12-10T01:20:19.2838355Z Cloud: Azure
+2026-12-10T01:20:19.2838700Z ##[endgroup]
+2026-12-10T01:20:19.2839655Z ##[group]Operating System
+2026-12-10T01:20:19.2840037Z Ubuntu
+2026-12-10T01:20:19.2840352Z 26.04.1
+2026-12-10T01:20:19.2840681Z LTS
+2026-12-10T01:20:19.2841014Z ##[endgroup]
+2026-12-10T01:20:19.2841330Z ##[group]Runner Image
+2026-12-10T01:20:19.2841672Z Image: ubuntu-26.04
+2026-12-10T01:20:19.2842230Z Version: 20261129.15.1
+2026-12-10T01:20:19.2842992Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T01:20:19.2843876Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T01:20:19.2844661Z ##[endgroup]
+2026-12-10T01:20:19.2845389Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T01:20:19.2846695Z Contents: read
+2026-12-10T01:20:19.2847085Z Metadata: read
+2026-12-10T01:20:19.2847471Z ##[endgroup]
+2026-12-10T01:20:19.2848880Z Secret source: Actions
+2026-12-10T01:20:19.2849435Z Cache mode: write
+2026-12-10T01:20:19.2849875Z Prepare workflow directory
+2026-12-10T01:20:19.3070520Z Prepare all required actions
+2026-12-10T01:20:19.3112346Z Getting action download info
+2026-12-10T01:20:19.6573868Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T01:20:19.7203637Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T01:20:19.8722524Z Complete job name: test (5)
+2026-12-10T01:20:19.9226499Z ##[group]Run actions/checkout@v4
+2026-12-10T01:20:19.9226988Z with:
+2026-12-10T01:20:19.9227265Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-10T01:20:19.9229387Z   token: ***
+2026-12-10T01:20:19.9229642Z   ssh-strict: true
+2026-12-10T01:20:19.9229896Z   ssh-user: git
+2026-12-10T01:20:19.9230158Z   persist-credentials: true
+2026-12-10T01:20:19.9230448Z   clean: true
+2026-12-10T01:20:19.9230714Z   sparse-checkout-cone-mode: true
+2026-12-10T01:20:19.9231018Z   fetch-depth: 1
+2026-12-10T01:20:19.9231286Z   fetch-tags: false
+2026-12-10T01:20:19.9231551Z   show-progress: true
+2026-12-10T01:20:19.9231823Z   lfs: false
+2026-12-10T01:20:19.9232195Z   submodules: false
+2026-12-10T01:20:19.9232463Z   set-safe-directory: true
+2026-12-10T01:20:19.9232766Z   allow-unsafe-pr-checkout: false
+2026-12-10T01:20:19.9233144Z ##[endgroup]
+2026-12-10T01:20:20.1026570Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-10T01:20:20.1028384Z ##[group]Getting Git version info
+2026-12-10T01:20:20.1029094Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-10T01:20:20.1030240Z [command]/usr/bin/git version
+2026-12-10T01:20:20.1032872Z git version 2.56.1
+2026-12-10T01:20:20.1045477Z ##[endgroup]
+2026-12-10T01:20:20.1056854Z Temporarily overriding HOME='/home/runner/work/_temp/04888d1b-03a2-4087-8709-c841b912a1e8' before making global git config changes
+2026-12-10T01:20:20.1058183Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T01:20:20.1060237Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-10T01:20:20.1116361Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-10T01:20:20.1118638Z ##[group]Initializing the repository
+2026-12-10T01:20:20.1122289Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-10T01:20:20.1195939Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T01:20:20.1196635Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T01:20:20.1197411Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T01:20:20.1197836Z hint: call:
+2026-12-10T01:20:20.1198072Z hint:
+2026-12-10T01:20:20.1198380Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T01:20:20.1198763Z hint:
+2026-12-10T01:20:20.1199088Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T01:20:20.1199613Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T01:20:20.1200025Z hint:
+2026-12-10T01:20:20.1200263Z hint: 	git branch -m <name>
+2026-12-10T01:20:20.1200532Z hint:
+2026-12-10T01:20:20.1200887Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T01:20:20.1212246Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-10T01:20:20.1220592Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-10T01:20:20.1271930Z ##[endgroup]
+2026-12-10T01:20:20.1272907Z ##[group]Disabling automatic garbage collection
+2026-12-10T01:20:20.1273574Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T01:20:20.1320531Z ##[endgroup]
+2026-12-10T01:20:20.1321012Z ##[group]Setting up auth
+2026-12-10T01:20:20.1321484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T01:20:20.1349897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T01:20:20.1726363Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T01:20:20.1755204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T01:20:20.1971638Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T01:20:20.2000702Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T01:20:20.2214949Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T01:20:20.2247977Z ##[endgroup]
+2026-12-10T01:20:20.2248488Z ##[group]Fetching the repository
+2026-12-10T01:20:20.2254032Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aaa906c41055cec40ba698e847fd741abb847729:refs/remotes/origin/release-0.10.9
+2026-12-10T01:21:25.4612785Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-10T01:21:25.4613585Z  * [new ref]           aaa906c41055cec40ba698e847fd741abb847729 -> origin/release-0.10.9
+2026-12-10T01:21:25.4615755Z ##[endgroup]
+2026-12-10T01:21:25.4616225Z ##[group]Determining the checkout info
+2026-12-10T01:21:25.4616878Z ##[endgroup]
+2026-12-10T01:21:25.4624037Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T01:21:25.4664795Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T01:21:25.4691797Z ##[group]Checking out the ref
+2026-12-10T01:21:25.4695461Z [command]/usr/bin/git checkout --progress --force -B release-0.10.9 refs/remotes/origin/release-0.10.9
+2026-12-10T01:21:26.5381312Z Updating files:  10% (2808/26621)
+2026-12-10T01:21:26.6349856Z Updating files:  11% (2929/26621)
+2026-12-10T01:21:26.6975062Z Updating files:  12% (3195/26621)
+2026-12-10T01:21:26.7896268Z Updating files:  13% (3461/26621)
+2026-12-10T01:21:26.8743867Z Updating files:  14% (3727/26621)
+2026-12-10T01:21:26.9898807Z Updating files:  15% (3994/26621)
+2026-12-10T01:21:27.1098168Z Updating files:  16% (4260/26621)
+2026-12-10T01:21:27.2104324Z Updating files:  17% (4526/26621)
+2026-12-10T01:21:27.3819013Z Updating files:  18% (4792/26621)
+2026-12-10T01:21:27.4891359Z Updating files:  19% (5058/26621)
+2026-12-10T01:21:27.5690544Z Updating files:  19% (5176/26621)
+2026-12-10T01:21:27.7135861Z Updating files:  20% (5325/26621)
+2026-12-10T01:21:27.8028611Z Updating files:  21% (5591/26621)
+2026-12-10T01:21:27.8611131Z Updating files:  22% (5857/26621)
+2026-12-10T01:21:27.9412467Z Updating files:  23% (6123/26621)
+2026-12-10T01:21:27.9935359Z Updating files:  24% (6390/26621)
+2026-12-10T01:21:28.0371191Z Updating files:  25% (6656/26621)
+2026-12-10T01:21:28.1282665Z Updating files:  26% (6922/26621)
+2026-12-10T01:21:28.1836610Z Updating files:  27% (7188/26621)
+2026-12-10T01:21:28.2071987Z Updating files:  28% (7454/26621)
+2026-12-10T01:21:28.2959413Z Updating files:  29% (7721/26621)
+2026-12-10T01:21:28.3241491Z Updating files:  30% (7987/26621)
+2026-12-10T01:21:28.3906284Z Updating files:  31% (8253/26621)
+2026-12-10T01:21:28.4440489Z Updating files:  32% (8519/26621)
+2026-12-10T01:21:28.4893559Z Updating files:  33% (8785/26621)
+2026-12-10T01:21:28.5622857Z Updating files:  33% (8886/26621)
+2026-12-10T01:21:28.5833464Z Updating files:  34% (9052/26621)
+2026-12-10T01:21:28.5998348Z Updating files:  35% (9318/26621)
+2026-12-10T01:21:28.6557679Z Updating files:  36% (9584/26621)
+2026-12-10T01:21:28.6744411Z Updating files:  37% (9850/26621)
+2026-12-10T01:21:28.7005443Z Updating files:  38% (10116/26621)
+2026-12-10T01:21:28.7776621Z Updating files:  39% (10383/26621)
+2026-12-10T01:21:28.8361226Z Updating files:  40% (10649/26621)
+2026-12-10T01:21:28.9179512Z Updating files:  41% (10915/26621)
+2026-12-10T01:21:29.0021859Z Updating files:  42% (11181/26621)
+2026-12-10T01:21:29.0793519Z Updating files:  43% (11448/26621)
+2026-12-10T01:21:29.0986979Z Updating files:  44% (11714/26621)
+2026-12-10T01:21:29.1410358Z Updating files:  45% (11980/26621)
+2026-12-10T01:21:29.2082363Z Updating files:  46% (12246/26621)
+2026-12-10T01:21:29.2225237Z Updating files:  47% (12512/26621)
+2026-12-10T01:21:29.2426104Z Updating files:  48% (12779/26621)
+2026-12-10T01:21:29.2507372Z Updating files:  49% (13045/26621)
+2026-12-10T01:21:29.2779994Z Updating files:  50% (13311/26621)
+2026-12-10T01:21:29.3413114Z Updating files:  51% (13577/26621)
+2026-12-10T01:21:29.3775610Z Updating files:  52% (13843/26621)
+2026-12-10T01:21:29.4004103Z Updating files:  53% (14110/26621)
+2026-12-10T01:21:29.4491438Z Updating files:  54% (14376/26621)
+2026-12-10T01:21:29.4886555Z Updating files:  55% (14642/26621)
+2026-12-10T01:21:29.4987662Z Updating files:  55% (14855/26621)
+2026-12-10T01:21:29.5936401Z Updating files:  56% (14908/26621)
+2026-12-10T01:21:29.7943687Z Updating files:  57% (15174/26621)
+2026-12-10T01:21:29.8675579Z Updating files:  58% (15441/26621)
+2026-12-10T01:21:30.0571429Z Updating files:  59% (15707/26621)
+2026-12-10T01:21:30.4459320Z Updating files:  60% (15973/26621)
+2026-12-10T01:21:30.4885211Z Updating files:  61% (16239/26621)
+2026-12-10T01:21:30.4942365Z Updating files:  61% (16451/26621)
+2026-12-10T01:21:30.5109043Z Updating files:  62% (16506/26621)
+2026-12-10T01:21:30.5392799Z Updating files:  63% (16772/26621)
+2026-12-10T01:21:30.7493464Z Updating files:  64% (17038/26621)
+2026-12-10T01:21:30.7844854Z Updating files:  65% (17304/26621)
+2026-12-10T01:21:30.8881526Z Updating files:  66% (17570/26621)
+2026-12-10T01:21:30.9614623Z Updating files:  67% (17837/26621)
+2026-12-10T01:21:31.0687597Z Updating files:  68% (18103/26621)
+2026-12-10T01:21:31.2006644Z Updating files:  69% (18369/26621)
+2026-12-10T01:21:31.2953772Z Updating files:  70% (18635/26621)
+2026-12-10T01:21:31.4391406Z Updating files:  71% (18901/26621)
+2026-12-10T01:21:31.4884756Z Updating files:  72% (19168/26621)
+2026-12-10T01:21:31.5649465Z Updating files:  72% (19205/26621)
+2026-12-10T01:21:31.6595152Z Updating files:  73% (19434/26621)
+2026-12-10T01:21:31.7527246Z Updating files:  74% (19700/26621)
+2026-12-10T01:21:31.9608569Z Updating files:  75% (19966/26621)
+2026-12-10T01:21:32.2625030Z Updating files:  76% (20232/26621)
+2026-12-10T01:21:32.4975573Z Updating files:  77% (20499/26621)
+2026-12-10T01:21:32.5262468Z Updating files:  77% (20731/26621)
+2026-12-10T01:21:32.6790998Z Updating files:  78% (20765/26621)
+2026-12-10T01:21:32.8984320Z Updating files:  79% (21031/26621)
+2026-12-10T01:21:33.2555209Z Updating files:  80% (21297/26621)
+2026-12-10T01:21:33.3349940Z Updating files:  81% (21564/26621)
+2026-12-10T01:21:33.4986666Z Updating files:  82% (21830/26621)
+2026-12-10T01:21:33.5135589Z Updating files:  82% (22056/26621)
+2026-12-10T01:21:33.9642050Z Updating files:  83% (22096/26621)
+2026-12-10T01:21:34.2000464Z Updating files:  84% (22362/26621)
+2026-12-10T01:21:34.2327851Z Updating files:  85% (22628/26621)
+2026-12-10T01:21:34.2494755Z Updating files:  86% (22895/26621)
+2026-12-10T01:21:34.2681073Z Updating files:  87% (23161/26621)
+2026-12-10T01:21:34.2912038Z Updating files:  88% (23427/26621)
+2026-12-10T01:21:34.3074318Z Updating files:  89% (23693/26621)
+2026-12-10T01:21:34.3239216Z Updating files:  90% (23959/26621)
+2026-12-10T01:21:34.3404325Z Updating files:  91% (24226/26621)
+2026-12-10T01:21:34.3499034Z Updating files:  92% (24492/26621)
+2026-12-10T01:21:34.4995720Z Updating files:  93% (24758/26621)
+2026-12-10T01:21:34.7467858Z Updating files:  93% (24978/26621)
+2026-12-10T01:21:34.8353202Z Updating files:  94% (25024/26621)
+2026-12-10T01:21:34.9035553Z Updating files:  95% (25290/26621)
+2026-12-10T01:21:34.9133180Z Updating files:  96% (25557/26621)
+2026-12-10T01:21:34.9325674Z Updating files:  97% (25823/26621)
+2026-12-10T01:21:34.9756091Z Updating files:  98% (26089/26621)
+2026-12-10T01:21:34.9915483Z Updating files:  99% (26355/26621)
+2026-12-10T01:21:34.9915877Z Updating files: 100% (26621/26621)
+2026-12-10T01:21:34.9916141Z Updating files: 100% (26621/26621), done.
+2026-12-10T01:21:35.0487448Z Switched to a new branch 'release-0.10.9'
+2026-12-10T01:21:35.0488268Z branch 'release-0.10.9' set up to track 'origin/release-0.10.9'.
+2026-12-10T01:21:35.1036455Z ##[endgroup]
+2026-12-10T01:21:35.1079200Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T01:21:35.1100704Z aaa906c41055cec40ba698e847fd741abb847729
+2026-12-10T01:21:35.1417236Z ##[group]Run actions/setup-node@v4
+2026-12-10T01:21:35.1417405Z with:
+2026-12-10T01:21:35.1417532Z   node-version: 22
+2026-12-10T01:21:35.1417667Z   always-auth: false
+2026-12-10T01:21:35.1417795Z   check-latest: false
+2026-12-10T01:21:35.1419091Z   token: ***
+2026-12-10T01:21:35.1419214Z ##[endgroup]
+2026-12-10T01:21:35.2386843Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T01:21:35.2392998Z (node:2221) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T01:21:35.2393803Z ##[group]Environment details
+2026-12-10T01:21:35.2396275Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T01:21:35.6156804Z node: v22.23.5
+2026-12-10T01:21:35.6157085Z npm: 10.9.9
+2026-12-10T01:21:35.6157268Z yarn: 1.22.22
+2026-12-10T01:21:35.6158094Z ##[endgroup]
+2026-12-10T01:21:35.6305559Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-10T01:21:35.6305903Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-10T01:21:35.6347415Z shell: /usr/bin/bash -e {0}
+2026-12-10T01:21:35.6347595Z ##[endgroup]
+2026-12-10T01:21:38.6588839Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-10T01:21:39.7494510Z 
+2026-12-10T01:21:39.7514830Z added 459 packages in 4s
+2026-12-10T01:21:39.8113315Z ##[group]Run git fetch --no-tags --depth=1 origin art-director:refs/remotes/origin/art-director art-raw-2026-11-07:refs/remotes/origin/art-raw-2026-11-07 || echo "art branches not fetched"
+2026-12-10T01:21:39.8114436Z [36;1mgit fetch --no-tags --depth=1 origin art-director:refs/remotes/origin/art-director art-raw-2026-11-07:refs/remotes/origin/art-raw-2026-11-07 || echo "art branches not fetched"[0m
+2026-12-10T01:21:39.8144297Z shell: /usr/bin/bash -e {0}
+2026-12-10T01:21:39.8144630Z ##[endgroup]
+2026-12-10T01:21:45.7051133Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-10T01:21:45.7051625Z  * [new branch]        art-director       -> origin/art-director
+2026-12-10T01:21:45.7052050Z  * [new branch]        art-raw-2026-11-07 -> origin/art-raw-2026-11-07
+2026-12-10T01:21:45.7145504Z ##[group]Run npx tsx --test --test-shard=5/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts
+2026-12-10T01:21:45.7146239Z [36;1mnpx tsx --test --test-shard=5/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts[0m
+2026-12-10T01:21:45.7174370Z shell: /usr/bin/bash -e {0}
+2026-12-10T01:21:45.7174518Z ##[endgroup]
+2026-12-10T01:21:46.0759318Z TAP version 13
+2026-12-10T01:21:46.3278473Z # Subtest: drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+2026-12-10T01:21:46.3279336Z ok 1 - drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+2026-12-10T01:21:46.3279733Z   ---
+2026-12-10T01:21:46.3279968Z   duration_ms: 1.183849
+2026-12-10T01:21:46.3280194Z   type: 'test'
+2026-12-10T01:21:46.3280441Z   ...
+2026-12-10T01:21:46.3280929Z # Subtest: drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+2026-12-10T01:21:46.3281656Z ok 2 - drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+2026-12-10T01:21:46.3282241Z   ---
+2026-12-10T01:21:46.3282439Z   duration_ms: 4.16472
+2026-12-10T01:21:46.3282660Z   type: 'test'
+2026-12-10T01:21:46.3282852Z   ...
+2026-12-10T01:21:46.3283345Z # Subtest: drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+2026-12-10T01:21:46.3284066Z ok 3 - drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+2026-12-10T01:21:46.3284481Z   ---
+2026-12-10T01:21:46.3284665Z   duration_ms: 14.540207
+2026-12-10T01:21:46.3284881Z   type: 'test'
+2026-12-10T01:21:46.3285061Z   ...
+2026-12-10T01:21:46.3285653Z # Subtest: a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+2026-12-10T01:21:46.3286560Z ok 4 - a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+2026-12-10T01:21:46.3287134Z   ---
+2026-12-10T01:21:46.3287323Z   duration_ms: 24.360538
+2026-12-10T01:21:46.3287542Z   type: 'test'
+2026-12-10T01:21:46.3287737Z   ...
+2026-12-10T01:21:46.3288292Z # Subtest: drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+2026-12-10T01:21:46.3289006Z ok 5 - drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+2026-12-10T01:21:46.3289434Z   ---
+2026-12-10T01:21:46.3289622Z   duration_ms: 3.343957
+2026-12-10T01:21:46.3289830Z   type: 'test'
+2026-12-10T01:21:46.3290014Z   ...
+2026-12-10T01:21:46.3290563Z # Subtest: drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+2026-12-10T01:21:46.3291417Z ok 6 - drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+2026-12-10T01:21:46.3291893Z   ---
+2026-12-10T01:21:46.3292250Z   duration_ms: 1.022578
+2026-12-10T01:21:46.3292465Z   type: 'test'
+2026-12-10T01:21:46.3292653Z   ...
+2026-12-10T01:21:46.3353307Z # Subtest: drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+2026-12-10T01:21:46.3383240Z ok 7 - drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+2026-12-10T01:21:46.3415136Z   ---
+2026-12-10T01:21:46.3439681Z   duration_ms: 33.440767
+2026-12-10T01:21:46.3463985Z   type: 'test'
+2026-12-10T01:21:46.3466764Z   ...
+2026-12-10T01:21:46.7476946Z # Subtest: 5-M: choosing Meeca's music costs no more than any other stage's (no composing at run time)
+2026-12-10T01:21:46.7587770Z ok 8 - 5-M: choosing Meeca's music costs no more than any other stage's (no composing at run time)
+2026-12-10T01:21:46.7623477Z   ---
+2026-12-10T01:21:46.7624419Z   duration_ms: 1.860086
+2026-12-10T01:21:46.7624846Z   type: 'test'
+2026-12-10T01:21:46.7625233Z   ...
+2026-12-10T01:21:46.7626124Z # Subtest: 5-M: the fixed roll is still her song (the search it replaces: the first World 5 sneak roll with the lament on the clarinet, else the first with the lament)
+2026-12-10T01:21:46.7627462Z ok 9 - 5-M: the fixed roll is still her song (the search it replaces: the first World 5 sneak roll with the lament on the clarinet, else the first with the lament)
+2026-12-10T01:21:46.7628253Z   ---
+2026-12-10T01:21:46.7628641Z   duration_ms: 343.931654
+2026-12-10T01:21:46.7629007Z   type: 'test'
+2026-12-10T01:21:46.7629353Z   ...
+2026-12-10T01:21:46.8653926Z # Subtest: the stingers are in the music's key: every note and chord tone is a note of its scale
+2026-12-10T01:21:46.8666097Z ok 10 - the stingers are in the music's key: every note and chord tone is a note of its scale
+2026-12-10T01:21:46.8683323Z   ---
+2026-12-10T01:21:46.8683737Z   duration_ms: 2.023211
+2026-12-10T01:21:46.8684121Z   type: 'test'
+2026-12-10T01:21:46.8684490Z   ...
+2026-12-10T01:21:46.8685079Z # Subtest: the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+2026-12-10T01:21:46.8685847Z ok 11 - the checkpoint stinger is about a second, and bright (it climbs to the octave and above)
+2026-12-10T01:21:46.8686404Z   ---
+2026-12-10T01:21:46.8686727Z   duration_ms: 0.249525
+2026-12-10T01:21:46.8687055Z   type: 'test'
+2026-12-10T01:21:46.8687362Z   ...
+2026-12-10T01:21:46.8687880Z # Subtest: twelve puzzle sounds, and every puzzle event the stages fire has one of them
+2026-12-10T01:21:46.8688565Z ok 12 - twelve puzzle sounds, and every puzzle event the stages fire has one of them
+2026-12-10T01:21:46.8689168Z   ---
+2026-12-10T01:21:46.8697567Z   duration_ms: 3.311879
+2026-12-10T01:21:46.8698028Z   type: 'test'
+2026-12-10T01:21:46.8711948Z   ...
+2026-12-10T01:21:46.8713513Z # Subtest: every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+2026-12-10T01:21:46.8714098Z ok 13 - every puzzle sound has its recorded takes (sfxRec.ts recForPuzzle)
+2026-12-10T01:21:46.8714472Z   ---
+2026-12-10T01:21:46.8714667Z   duration_ms: 1.274766
+2026-12-10T01:21:46.8714886Z   type: 'test'
+2026-12-10T01:21:46.8715074Z   ...
+2026-12-10T01:21:46.8715600Z # Subtest: an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+2026-12-10T01:21:46.8716468Z ok 14 - an orchestra file names its loop exactly (SN-8): start in ms and, for a held note, length in samples
+2026-12-10T01:21:46.8716945Z   ---
+2026-12-10T01:21:46.8717175Z   duration_ms: 1.516739
+2026-12-10T01:21:46.8717402Z   type: 'test'
+2026-12-10T01:21:46.8717600Z   ...
+2026-12-10T01:21:46.8807237Z # Subtest: shiftChord moves the root and bass up and wraps around the octave
+2026-12-10T01:21:46.8808524Z ok 15 - shiftChord moves the root and bass up and wraps around the octave
+2026-12-10T01:21:46.8816877Z   ---
+2026-12-10T01:21:46.8842915Z   duration_ms: 1.260244
+2026-12-10T01:21:46.8845754Z   type: 'test'
+2026-12-10T01:21:46.8846170Z   ...
+2026-12-10T01:21:46.8846878Z # Subtest: the arrangement cycles through four passes and stages start on different ones
+2026-12-10T01:21:46.8847629Z ok 16 - the arrangement cycles through four passes and stages start on different ones
+2026-12-10T01:21:46.8848129Z   ---
+2026-12-10T01:21:46.8848442Z   duration_ms: 0.250937
+2026-12-10T01:21:46.8848814Z   type: 'test'
+2026-12-10T01:21:46.8849138Z   ...
+2026-12-10T01:21:46.8849543Z # Subtest: every stage gets its own seed and a gentle tempo
+2026-12-10T01:21:46.8861127Z ok 17 - every stage gets its own seed and a gentle tempo
+2026-12-10T01:21:46.8861608Z   ---
+2026-12-10T01:21:46.8861931Z   duration_ms: 118.537916
+2026-12-10T01:21:46.8862418Z   type: 'test'
+2026-12-10T01:21:46.8862719Z   ...
+2026-12-10T01:21:46.8863086Z # Subtest: hits know what they landed on
+2026-12-10T01:21:46.8863734Z ok 18 - hits know what they landed on
+2026-12-10T01:21:46.8864083Z   ---
+2026-12-10T01:21:46.8864387Z   duration_ms: 0.799832
+2026-12-10T01:21:46.8864734Z   type: 'test'
+2026-12-10T01:21:46.8865032Z   ...
+2026-12-10T01:21:46.8865471Z # Subtest: every enemy type has a number and every world a boss voice
+2026-12-10T01:21:46.8866554Z ok 19 - every enemy type has a number and every world a boss voice
+2026-12-10T01:21:46.8866847Z   ---
+2026-12-10T01:21:46.8867020Z   duration_ms: 0.198979
+2026-12-10T01:21:46.8867230Z   type: 'test'
+2026-12-10T01:21:46.8867406Z   ...
+2026-12-10T01:21:46.8867649Z # Subtest: combo sparkle steps up at 3, 5 and 8 hits
+2026-12-10T01:21:46.8867979Z ok 20 - combo sparkle steps up at 3, 5 and 8 hits
+2026-12-10T01:21:46.8868249Z   ---
+2026-12-10T01:21:46.8868421Z   duration_ms: 0.115534
+2026-12-10T01:21:46.8868607Z   type: 'test'
+2026-12-10T01:21:46.8868848Z   ...
+2026-12-10T01:21:46.8869269Z # Subtest: an effect never plays the same version twice in a row, and every version gets used
+2026-12-10T01:21:46.8869821Z ok 21 - an effect never plays the same version twice in a row, and every version gets used
+2026-12-10T01:21:46.8870152Z   ---
+2026-12-10T01:21:46.8870325Z   duration_ms: 0.396626
+2026-12-10T01:21:46.8870517Z   type: 'test'
+2026-12-10T01:21:46.8870690Z   ...
+2026-12-10T01:21:46.8870921Z # Subtest: the guardian card answers Back
+2026-12-10T01:21:46.8871212Z ok 22 - the guardian card answers Back
+2026-12-10T01:21:46.8871449Z   ---
+2026-12-10T01:21:46.8871611Z   duration_ms: 0.88467
+2026-12-10T01:21:46.8871752Z   type: 'test'
+2026-12-10T01:21:46.8871870Z   ...
+2026-12-10T01:21:46.8872282Z # Subtest: every screen of the game has a Back owner that handles Back
+2026-12-10T01:21:46.8872760Z ok 23 - every screen of the game has a Back owner that handles Back
+2026-12-10T01:21:46.8873149Z   ---
+2026-12-10T01:21:46.8873326Z   duration_ms: 2.337253
+2026-12-10T01:21:46.8873532Z   type: 'test'
+2026-12-10T01:21:46.8873707Z   ...
+2026-12-10T01:21:46.8874109Z # Subtest: the count starts at nothing, eases out and lands exactly on the final number
+2026-12-10T01:21:46.8874677Z ok 24 - the count starts at nothing, eases out and lands exactly on the final number
+2026-12-10T01:21:46.8875048Z   ---
+2026-12-10T01:21:46.8875219Z   duration_ms: 0.887034
+2026-12-10T01:21:46.8875423Z   type: 'test'
+2026-12-10T01:21:46.8875627Z   ...
+2026-12-10T01:21:46.8875971Z # Subtest: ticks every 50 ms, sixteen at most, and none for a count of nothing
+2026-12-10T01:21:46.8876461Z ok 25 - ticks every 50 ms, sixteen at most, and none for a count of nothing
+2026-12-10T01:21:46.8876787Z   ---
+2026-12-10T01:21:46.8876973Z   duration_ms: 0.676867
+2026-12-10T01:21:46.8877218Z   type: 'test'
+2026-12-10T01:21:46.8877406Z   ...
+2026-12-10T01:21:46.8877809Z # Subtest: the stars land after the counts, one by one, and the medals after the last star
+2026-12-10T01:21:46.8878388Z ok 26 - the stars land after the counts, one by one, and the medals after the last star
+2026-12-10T01:21:46.8878726Z   ---
+2026-12-10T01:21:46.8878925Z   duration_ms: 0.203316
+2026-12-10T01:21:46.8879138Z   type: 'test'
+2026-12-10T01:21:46.8879314Z   ...
+2026-12-10T01:21:47.0303906Z # Subtest: every <PaintedVine> in the HUD ends in a lead or curl on the left, a curl or the screen edge on the right
+2026-12-10T01:21:47.0305639Z ok 27 - every <PaintedVine> in the HUD ends in a lead or curl on the left, a curl or the screen edge on the right
+2026-12-10T01:21:47.0312959Z   ---
+2026-12-10T01:21:47.0336384Z   duration_ms: 0.874174
+2026-12-10T01:21:47.0337014Z   type: 'test'
+2026-12-10T01:21:47.0337412Z   ...
+2026-12-10T01:21:47.0338116Z # Subtest: the lower-row strip keeps its curls inside the plate width (its tiles stop where each curl begins)
+2026-12-10T01:21:47.0339558Z ok 28 - the lower-row strip keeps its curls inside the plate width (its tiles stop where each curl begins)
+2026-12-10T01:21:47.0340179Z   ---
+2026-12-10T01:21:47.0340555Z   duration_ms: 0.27926
+2026-12-10T01:21:47.0340971Z   type: 'test'
+2026-12-10T01:21:47.0352577Z   ...
+2026-12-10T01:21:47.0558346Z # Subtest: the trail pieces lie evenly along the path, turned with it, each on its own stretch
+2026-12-10T01:21:47.0579445Z ok 29 - the trail pieces lie evenly along the path, turned with it, each on its own stretch
+2026-12-10T01:21:47.0603383Z   ---
+2026-12-10T01:21:47.0607242Z   duration_ms: 1.518953
+2026-12-10T01:21:47.0607754Z   type: 'test'
+2026-12-10T01:21:47.0608083Z   ...
+2026-12-10T01:21:47.0608587Z # Subtest: a path going down turns the pieces down; a lone stage has no trail
+2026-12-10T01:21:47.0609211Z ok 30 - a path going down turns the pieces down; a lone stage has no trail
+2026-12-10T01:21:47.0609659Z   ---
+2026-12-10T01:21:47.0609968Z   duration_ms: 0.289294
+2026-12-10T01:21:47.0610345Z   type: 'test'
+2026-12-10T01:21:47.0610659Z   ...
+2026-12-10T01:21:47.0784274Z # Subtest: a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+2026-12-10T01:21:47.0823444Z ok 31 - a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+2026-12-10T01:21:47.0824238Z   ---
+2026-12-10T01:21:47.0852951Z   duration_ms: 0.71858
+2026-12-10T01:21:47.0878593Z   type: 'test'
+2026-12-10T01:21:47.0903028Z   ...
+2026-12-10T01:21:47.0914390Z # Subtest: every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+2026-12-10T01:21:47.0933266Z ok 32 - every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+2026-12-10T01:21:47.0962885Z   ---
+2026-12-10T01:21:47.0992885Z   duration_ms: 0.126931
+2026-12-10T01:21:47.1012867Z   type: 'test'
+2026-12-10T01:21:47.1013147Z   ...
+2026-12-10T01:21:47.1014029Z # Subtest: every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+2026-12-10T01:21:47.1015214Z ok 33 - every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+2026-12-10T01:21:47.1015976Z   ---
+2026-12-10T01:21:47.1016253Z   duration_ms: 0.449576
+2026-12-10T01:21:47.1016609Z   type: 'test'
+2026-12-10T01:21:47.1016881Z   ...
+2026-12-10T01:21:47.2188954Z # Subtest: every letter of the title has its carved strokes
+2026-12-10T01:21:47.2213395Z ok 34 - every letter of the title has its carved strokes
+2026-12-10T01:21:47.2233335Z   ---
+2026-12-10T01:21:47.2246181Z   duration_ms: 0.789236
+2026-12-10T01:21:47.2279375Z   type: 'test'
+2026-12-10T01:21:47.2279828Z   ...
+2026-12-10T01:21:47.2280619Z # Subtest: the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+2026-12-10T01:21:47.2281565Z ok 35 - the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+2026-12-10T01:21:47.2282265Z   ---
+2026-12-10T01:21:47.2282533Z   duration_ms: 0.632761
+2026-12-10T01:21:47.2282816Z   type: 'test'
+2026-12-10T01:21:47.2283089Z   ...
+2026-12-10T01:21:47.2283669Z # Subtest: a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+2026-12-10T01:21:47.2284492Z ok 36 - a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+2026-12-10T01:21:47.2285004Z   ---
+2026-12-10T01:21:47.2285261Z   duration_ms: 0.75149
+2026-12-10T01:21:47.2285552Z   type: 'test'
+2026-12-10T01:21:47.2285814Z   ...
+2026-12-10T01:21:47.2286364Z # Subtest: both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+2026-12-10T01:21:47.2287150Z ok 37 - both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+2026-12-10T01:21:47.2287645Z   ---
+2026-12-10T01:21:47.2287907Z   duration_ms: 0.365229
+2026-12-10T01:21:47.2288187Z   type: 'test'
+2026-12-10T01:21:47.2288814Z   ...
+2026-12-10T01:22:03.3545140Z # Subtest: every piece of the puzzle kit atlas is drawn somewhere in the game
+2026-12-10T01:22:03.3611188Z ok 38 - every piece of the puzzle kit atlas is drawn somewhere in the game
+2026-12-10T01:22:03.3642907Z   ---
+2026-12-10T01:22:03.3703785Z   duration_ms: 175.614311
+2026-12-10T01:22:03.3783818Z   type: 'test'
+2026-12-10T01:22:03.3883409Z   ...
+2026-12-10T01:22:03.3945449Z # Subtest: the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+2026-12-10T01:22:03.4044392Z ok 39 - the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+2026-12-10T01:22:03.4104496Z   ---
+2026-12-10T01:22:03.4173157Z   duration_ms: 8328.36335
+2026-12-10T01:22:03.4287008Z   type: 'test'
+2026-12-10T01:22:03.4325054Z   ...
+2026-12-10T01:22:03.4383707Z # Subtest: 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+2026-12-10T01:22:03.4453737Z ok 40 - 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+2026-12-10T01:22:03.4538122Z   ---
+2026-12-10T01:22:03.4543759Z   duration_ms: 2235.831297
+2026-12-10T01:22:03.4603098Z   type: 'test'
+2026-12-10T01:22:03.4693346Z   ...
+2026-12-10T01:22:03.4723468Z # Subtest: World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+2026-12-10T01:22:03.4746465Z ok 41 - World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+2026-12-10T01:22:03.4822198Z   ---
+2026-12-10T01:22:03.4853122Z   duration_ms: 2500.159655
+2026-12-10T01:22:03.4883005Z   type: 'test'
+2026-12-10T01:22:03.4896083Z   ...
+2026-12-10T01:22:03.4928907Z # Subtest: World 1's rooms: a petal bundle for every room
+2026-12-10T01:22:03.5000054Z ok 42 - World 1's rooms: a petal bundle for every room
+2026-12-10T01:22:03.5034130Z   ---
+2026-12-10T01:22:03.5062656Z   duration_ms: 0.396095
+2026-12-10T01:22:03.5092719Z   type: 'test'
+2026-12-10T01:22:03.5122923Z   ...
+2026-12-10T01:22:03.5153214Z # Subtest: the dressing sheets: every piece is in a set, every set piece is on the sheet
+2026-12-10T01:22:03.5183101Z ok 43 - the dressing sheets: every piece is in a set, every set piece is on the sheet
+2026-12-10T01:22:03.5212800Z   ---
+2026-12-10T01:22:03.5273092Z   duration_ms: 0.397507
+2026-12-10T01:22:03.5318954Z   type: 'test'
+2026-12-10T01:22:03.5385734Z   ...
+2026-12-10T01:22:03.5413842Z # Subtest: Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+2026-12-10T01:22:03.5423422Z ok 44 - Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+2026-12-10T01:22:03.5427443Z   ---
+2026-12-10T01:22:03.5453977Z   duration_ms: 804.235743
+2026-12-10T01:22:03.5504828Z   type: 'test'
+2026-12-10T01:22:03.5593030Z   ...
+2026-12-10T01:22:03.6346054Z # Subtest: every method on the sound's front door (game/audio.ts) is called by the game or its tools
+2026-12-10T01:22:03.6392829Z ok 45 - every method on the sound's front door (game/audio.ts) is called by the game or its tools
+2026-12-10T01:22:03.6433314Z   ---
+2026-12-10T01:22:03.6467944Z   duration_ms: 190.869262
+2026-12-10T01:22:03.6548097Z   type: 'test'
+2026-12-10T01:22:03.6582428Z   ...
+2026-12-10T01:22:03.6633640Z # Subtest: no no-op left standing in for a feature: the conductor has no setTempo
+2026-12-10T01:22:03.6683411Z ok 46 - no no-op left standing in for a feature: the conductor has no setTempo
+2026-12-10T01:22:03.6686506Z   ---
+2026-12-10T01:22:03.6693879Z   duration_ms: 0.133711
+2026-12-10T01:22:03.6694248Z   type: 'test'
+2026-12-10T01:22:03.6694528Z   ...
+2026-12-10T01:22:03.6695147Z # Subtest: a strip laid along a long bank keeps only the repeats on screen, each where the full strip has it
+2026-12-10T01:22:03.6695973Z ok 47 - a strip laid along a long bank keeps only the repeats on screen, each where the full strip has it
+2026-12-10T01:22:03.6696473Z   ---
+2026-12-10T01:22:03.6697328Z   duration_ms: 1.55043
+2026-12-10T01:22:03.6697634Z   type: 'test'
+2026-12-10T01:22:03.6697904Z   ...
+2026-12-10T01:22:03.6698514Z # Subtest: a long ground bank (3-3's) draws a handful of pieces a frame at a narrow phone's view, wherever the view is
+2026-12-10T01:22:03.6699582Z ok 48 - a long ground bank (3-3's) draws a handful of pieces a frame at a narrow phone's view, wherever the view is
+2026-12-10T01:22:03.6700101Z   ---
+2026-12-10T01:22:03.6700379Z   duration_ms: 108.718271
+2026-12-10T01:22:03.6700683Z   type: 'test'
+2026-12-10T01:22:03.6700967Z   ...
+2026-12-10T01:22:03.6701446Z # Subtest: there is a boss definition for every world, each with moves that make sense
+2026-12-10T01:22:03.6702262Z ok 49 - there is a boss definition for every world, each with moves that make sense
+2026-12-10T01:22:03.6702815Z   ---
+2026-12-10T01:22:03.6703086Z   duration_ms: 1.44378
+2026-12-10T01:22:03.6703379Z   type: 'test'
+2026-12-10T01:22:03.6703640Z   ...
+2026-12-10T01:22:03.6704081Z # Subtest: boss hit points grow with the world and phases fall at 70% and 35%
+2026-12-10T01:22:03.6704708Z ok 50 - boss hit points grow with the world and phases fall at 70% and 35%
+2026-12-10T01:22:03.6705118Z   ---
+2026-12-10T01:22:03.6705386Z   duration_ms: 0.180361
+2026-12-10T01:22:03.6705680Z   type: 'test'
+2026-12-10T01:22:03.6705956Z   ...
+2026-12-10T01:22:03.6706397Z # Subtest: a boss roars, walks, winds up, attacks, then gives you an opening
+2026-12-10T01:22:03.6706989Z ok 51 - a boss roars, walks, winds up, attacks, then gives you an opening
+2026-12-10T01:22:03.6707392Z   ---
+2026-12-10T01:22:03.6707656Z   duration_ms: 3.270567
+2026-12-10T01:22:03.6707956Z   type: 'test'
+2026-12-10T01:22:03.6708217Z   ...
+2026-12-10T01:22:03.6708747Z # Subtest: light hits bounce off an attacking boss; heavy ones break the attack; openings are open
+2026-12-10T01:22:03.6709500Z ok 52 - light hits bounce off an attacking boss; heavy ones break the attack; openings are open
+2026-12-10T01:22:03.6709983Z   ---
+2026-12-10T01:22:03.6710262Z   duration_ms: 0.263726
+2026-12-10T01:22:03.6710551Z   type: 'test'
+2026-12-10T01:22:03.6710809Z   ...
+2026-12-10T01:22:03.6711204Z # Subtest: the golem cannot be interrupted out of its fist slam
+2026-12-10T01:22:03.6711730Z ok 53 - the golem cannot be interrupted out of its fist slam
+2026-12-10T01:22:03.6712242Z   ---
+2026-12-10T01:22:03.6712516Z   duration_ms: 0.117206
+2026-12-10T01:22:03.6712819Z   type: 'test'
+2026-12-10T01:22:03.6713076Z   ...
+2026-12-10T01:22:03.6713556Z # Subtest: dropping hp across a threshold makes the boss roar and enter the next phase
+2026-12-10T01:22:03.6714230Z ok 54 - dropping hp across a threshold makes the boss roar and enter the next phase
+2026-12-10T01:22:03.6714670Z   ---
+2026-12-10T01:22:03.6714932Z   duration_ms: 0.475906
+2026-12-10T01:22:03.6715222Z   type: 'test'
+2026-12-10T01:22:03.6715479Z   ...
+2026-12-10T01:22:03.6715971Z # Subtest: the croc crashes into the wall at the end of its death roll and is left stunned
+2026-12-10T01:22:03.6716641Z ok 55 - the croc crashes into the wall at the end of its death roll and is left stunned
+2026-12-10T01:22:03.6717096Z   ---
+2026-12-10T01:22:03.6717356Z   duration_ms: 0.37959
+2026-12-10T01:22:03.6717641Z   type: 'test'
+2026-12-10T01:22:03.6717902Z   ...
+2026-12-10T01:22:03.6718382Z # Subtest: warnings come first: a column or a drop cannot hurt until its warning is over
+2026-12-10T01:22:03.6719043Z ok 56 - warnings come first: a column or a drop cannot hurt until its warning is over
+2026-12-10T01:22:03.6719488Z   ---
+2026-12-10T01:22:03.6719746Z   duration_ms: 0.360652
+2026-12-10T01:22:03.6720045Z   type: 'test'
+2026-12-10T01:22:03.6720303Z   ...
+2026-12-10T01:22:03.6720691Z # Subtest: spit lands as a puddle that slows but does not hurt
+2026-12-10T01:22:03.6721195Z ok 57 - spit lands as a puddle that slows but does not hurt
+2026-12-10T01:22:03.6721568Z   ---
+2026-12-10T01:22:03.6721833Z   duration_ms: 0.464818
+2026-12-10T01:22:03.6722248Z   type: 'test'
+2026-12-10T01:22:03.6722515Z   ...
+2026-12-10T01:22:03.6722900Z # Subtest: an hour of fighting every boss never breaks anything
+2026-12-10T01:22:03.6723848Z ok 58 - an hour of fighting every boss never breaks anything
+2026-12-10T01:22:03.6724213Z   ---
+2026-12-10T01:22:03.6724475Z   duration_ms: 285.41827
+2026-12-10T01:22:03.6724764Z   type: 'test'
+2026-12-10T01:22:03.6725032Z   ...
+2026-12-10T01:22:03.6725566Z # Subtest: hazards that leave the arena or run out are removed
+2026-12-10T01:22:03.6726080Z ok 59 - hazards that leave the arena or run out are removed
+2026-12-10T01:22:03.6726445Z   ---
+2026-12-10T01:22:03.6726702Z   duration_ms: 0.27282
+2026-12-10T01:22:03.6727064Z   type: 'test'
+2026-12-10T01:22:03.6727330Z   ...
+2026-12-10T01:22:03.6727797Z # Subtest: Thornbark has his own tougher move set, and the secret level picks him
+2026-12-10T01:22:03.6728416Z ok 60 - Thornbark has his own tougher move set, and the secret level picks him
+2026-12-10T01:22:03.6728837Z   ---
+2026-12-10T01:22:03.6729094Z   duration_ms: 2.400478
+2026-12-10T01:22:03.6730243Z   type: 'test'
+2026-12-10T01:22:03.6730516Z   ...
+2026-12-10T01:22:03.6730924Z # Subtest: the secret level builds an arena fight with Thornbark and no Daisy
+2026-12-10T01:22:03.6731727Z ok 61 - the secret level builds an arena fight with Thornbark and no Daisy
+2026-12-10T01:22:03.6732282Z   ---
+2026-12-10T01:22:03.6732563Z   duration_ms: 59.657631
+2026-12-10T01:22:03.6732849Z   type: 'test'
+2026-12-10T01:22:03.6733104Z   ...
+2026-12-10T01:22:03.6733536Z # Subtest: stage 7-7 hides a reachable Thorn Gate, and no other stage does
+2026-12-10T01:22:03.6734092Z ok 62 - stage 7-7 hides a reachable Thorn Gate, and no other stage does
+2026-12-10T01:22:03.6734488Z   ---
+2026-12-10T01:22:03.6734753Z   duration_ms: 991.890964
+2026-12-10T01:22:03.6735041Z   type: 'test'
+2026-12-10T01:22:03.6735305Z   ...
+2026-12-10T01:22:03.6735682Z # Subtest: hearts: five to start, six with the Thorn Heart
+2026-12-10T01:22:03.6736161Z ok 63 - hearts: five to start, six with the Thorn Heart
+2026-12-10T01:22:03.6736511Z   ---
+2026-12-10T01:22:03.6736775Z   duration_ms: 0.271188
+2026-12-10T01:22:03.6737078Z   type: 'test'
+2026-12-10T01:22:03.6737338Z   ...
+2026-12-10T01:22:03.6737900Z # Subtest: 1-10 sideways: the dazed head comes down where the hero dodged, so it is in reach from every refuge
+2026-12-10T01:22:03.6738706Z ok 64 - 1-10 sideways: the dazed head comes down where the hero dodged, so it is in reach from every refuge
+2026-12-10T01:22:03.6739193Z   ---
+2026-12-10T01:22:03.6739459Z   duration_ms: 321.064972
+2026-12-10T01:22:03.6739744Z   type: 'test'
+2026-12-10T01:22:03.6740006Z   ...
+2026-12-10T01:22:03.6740580Z # Subtest: 3-10 sideways: after the dash he turns his tail to the hero, even one who jumped it and stands at his head
+2026-12-10T01:22:03.6741421Z ok 65 - 3-10 sideways: after the dash he turns his tail to the hero, even one who jumped it and stands at his head
+2026-12-10T01:22:03.6741938Z   ---
+2026-12-10T01:22:03.6742354Z   duration_ms: 107.242749
+2026-12-10T01:22:03.6742674Z   type: 'test'
+2026-12-10T01:22:03.6742936Z   ...
+2026-12-10T01:22:03.6743498Z # Subtest: 1-10 upright: the dazed head comes down where the hero dodged, so it is in reach from every refuge
+2026-12-10T01:22:03.6744307Z ok 66 - 1-10 upright: the dazed head comes down where the hero dodged, so it is in reach from every refuge
+2026-12-10T01:22:03.6744804Z   ---
+2026-12-10T01:22:03.6745075Z   duration_ms: 124.583258
+2026-12-10T01:22:03.6745366Z   type: 'test'
+2026-12-10T01:22:03.6745635Z   ...
+2026-12-10T01:22:03.6746208Z # Subtest: 3-10 upright: after the dash he turns his tail to the hero, even one who jumped it and stands at his head
+2026-12-10T01:22:03.6747031Z ok 67 - 3-10 upright: after the dash he turns his tail to the hero, even one who jumped it and stands at his head
+2026-12-10T01:22:03.6747536Z   ---
+2026-12-10T01:22:03.6747792Z   duration_ms: 36.64586
+2026-12-10T01:22:03.6748087Z   type: 'test'
+2026-12-10T01:22:03.6748351Z   ...
+2026-12-10T01:22:03.6748919Z # Subtest: 1-10: the lunge stops just past the hero, and goes the full length only for a hero by the far fence
+2026-12-10T01:22:03.6750043Z ok 68 - 1-10: the lunge stops just past the hero, and goes the full length only for a hero by the far fence
+2026-12-10T01:22:03.6750524Z   ---
+2026-12-10T01:22:03.6750796Z   duration_ms: 2.006606
+2026-12-10T01:22:03.6751079Z   type: 'test'
+2026-12-10T01:22:03.6751345Z   ...
+2026-12-10T01:22:03.6752286Z # Subtest: 3-10: the pounce lands on the ring marked as he crouches: standing still is hit, running out after a 0.8 s reaction is not
+2026-12-10T01:22:03.6753130Z ok 69 - 3-10: the pounce lands on the ring marked as he crouches: standing still is hit, running out after a 0.8 s reaction is not
+2026-12-10T01:22:03.6753621Z   ---
+2026-12-10T01:22:03.6753866Z   duration_ms: 10.000492
+2026-12-10T01:22:03.6754129Z   type: 'test'
+2026-12-10T01:22:03.6754374Z   ...
+2026-12-10T01:22:03.6754864Z # Subtest: 1-10: no hiding place the head cannot reach, a short way down the tree, and a cradle at its top
+2026-12-10T01:22:03.6755529Z ok 70 - 1-10: no hiding place the head cannot reach, a short way down the tree, and a cradle at its top
+2026-12-10T01:22:03.6755996Z   ---
+2026-12-10T01:22:03.6756249Z   duration_ms: 1.135838
+2026-12-10T01:22:03.6756528Z   type: 'test'
+2026-12-10T01:22:03.6756789Z   ...
+2026-12-10T01:22:03.6757274Z # Subtest: every window covers the slowest first hit measured by touch, plus 0.6 s to hit
+2026-12-10T01:22:03.6757945Z ok 71 - every window covers the slowest first hit measured by touch, plus 0.6 s to hit
+2026-12-10T01:22:03.6758392Z   ---
+2026-12-10T01:22:03.6758658Z   duration_ms: 2.339266
+2026-12-10T01:22:03.6758949Z   type: 'test'
+2026-12-10T01:22:03.6759208Z   ...
+2026-12-10T01:22:03.6759861Z # Subtest: 1-10: his coils are a wall (no getting behind them, nor up the fence tree there), and holding up at the treetop is a safe perch
+2026-12-10T01:22:03.6760806Z ok 72 - 1-10: his coils are a wall (no getting behind them, nor up the fence tree there), and holding up at the treetop is a safe perch
+2026-12-10T01:22:03.6761382Z   ---
+2026-12-10T01:22:03.6761649Z   duration_ms: 14.991174
+2026-12-10T01:22:03.6761946Z   type: 'test'
+2026-12-10T01:22:03.6762367Z   ...
+2026-12-10T01:22:03.6763043Z # Subtest: 3-10: a ring never comes down where a hero at the fence cannot get out of it, and he lands with his back to a hero who dodged either way
+2026-12-10T01:22:03.6764414Z ok 73 - 3-10: a ring never comes down where a hero at the fence cannot get out of it, and he lands with his back to a hero who dodged either way
+2026-12-10T01:22:03.6765592Z   ---
+2026-12-10T01:22:03.6765871Z   duration_ms: 8.837685
+2026-12-10T01:22:03.6766164Z   type: 'test'
+2026-12-10T01:22:03.6766431Z   ...
+2026-12-10T01:22:03.6767019Z # Subtest: 3-10: the dash is taught, its path glows, and a double jump as he comes clears it (standing still does not)
+2026-12-10T01:22:03.6767863Z ok 74 - 3-10: the dash is taught, its path glows, and a double jump as he comes clears it (standing still does not)
+2026-12-10T01:22:03.6768380Z   ---
+2026-12-10T01:22:03.6768647Z   duration_ms: 26.850961
+2026-12-10T01:22:03.6768941Z   type: 'test'
+2026-12-10T01:22:03.6769219Z   ...
+2026-12-10T01:22:03.6769857Z # Subtest: the next play draws the seed built ahead and gets that very stage, once; a play on another setting builds afresh (planted)
+2026-12-10T01:22:03.6770831Z ok 75 - the next play draws the seed built ahead and gets that very stage, once; a play on another setting builds afresh (planted)
+2026-12-10T01:22:03.6771410Z   ---
+2026-12-10T01:22:03.6771688Z   duration_ms: 643.213104
+2026-12-10T01:22:03.6771986Z   type: 'test'
+2026-12-10T01:22:03.6772419Z   ...
+2026-12-10T01:22:03.6773111Z # Subtest: 1-1's Play: no proven entry repeats until the whole list has been played on this device, and the order survives a restart of the game
+2026-12-10T01:22:03.6774110Z ok 76 - 1-1's Play: no proven entry repeats until the whole list has been played on this device, and the order survives a restart of the game
+2026-12-10T01:22:03.6774708Z   ---
+2026-12-10T01:22:03.6774981Z   duration_ms: 14.833732
+2026-12-10T01:22:03.6775284Z   type: 'test'
+2026-12-10T01:22:03.6776113Z   ...
+2026-12-10T01:22:03.6776694Z # Subtest: upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+2026-12-10T01:22:03.6777566Z ok 77 - upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+2026-12-10T01:22:03.6778250Z   ---
+2026-12-10T01:22:03.6778533Z   duration_ms: 1161.635694
+2026-12-10T01:22:03.6778830Z   type: 'test'
+2026-12-10T01:22:03.6779090Z   ...
+2026-12-10T01:22:03.6779660Z # Subtest: sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+2026-12-10T01:22:03.6780491Z ok 78 - sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+2026-12-10T01:22:03.6781007Z   ---
+2026-12-10T01:22:03.6781284Z   duration_ms: 516.616244
+2026-12-10T01:22:03.6781588Z   type: 'test'
+2026-12-10T01:22:03.6781847Z   ...
+2026-12-10T01:22:03.6782565Z # Subtest: the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+2026-12-10T01:22:03.6783393Z ok 79 - the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+2026-12-10T01:22:03.6783915Z   ---
+2026-12-10T01:22:03.6784181Z   duration_ms: 0.240672
+2026-12-10T01:22:03.6784472Z   type: 'test'
+2026-12-10T01:22:03.6784754Z   ...
+2026-12-10T01:22:03.6785282Z # Subtest: the lead eases in with his speed and fades when he stops; backing up or standing takes none
+2026-12-10T01:22:03.6786038Z ok 80 - the lead eases in with his speed and fades when he stops; backing up or standing takes none
+2026-12-10T01:22:03.6786579Z   ---
+2026-12-10T01:22:03.6786839Z   duration_ms: 0.15981
+2026-12-10T01:22:03.6787135Z   type: 'test'
+2026-12-10T01:22:03.6787397Z   ...
+2026-12-10T01:22:03.6787917Z # Subtest: stopping after a run brings the view to rest: it does not carry on past him and swing back
+2026-12-10T01:22:03.6788652Z ok 81 - stopping after a run brings the view to rest: it does not carry on past him and swing back
+2026-12-10T01:22:03.6789123Z   ---
+2026-12-10T01:22:03.6789385Z   duration_ms: 135.73524
+2026-12-10T01:22:03.6789669Z   type: 'test'
+2026-12-10T01:22:03.6789928Z   ...
+2026-12-10T01:22:03.6790423Z # Subtest: every other screen keeps the plain framing: sideways phones, tablets and desktops
+2026-12-10T01:22:03.6791133Z ok 82 - every other screen keeps the plain framing: sideways phones, tablets and desktops
+2026-12-10T01:22:03.6791716Z   ---
+2026-12-10T01:22:03.6791978Z   duration_ms: 17.812836
+2026-12-10T01:22:03.6792407Z   type: 'test'
+2026-12-10T01:22:03.6792671Z   ...
+2026-12-10T01:22:03.6793233Z # Subtest: upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+2026-12-10T01:22:03.6794045Z ok 83 - upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+2026-12-10T01:22:03.6794530Z   ---
+2026-12-10T01:22:03.6794795Z   duration_ms: 462.505024
+2026-12-10T01:22:03.6795089Z   type: 'test'
+2026-12-10T01:22:03.6795356Z   ...
+2026-12-10T01:22:03.6795926Z # Subtest: sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+2026-12-10T01:22:03.6796749Z ok 84 - sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+2026-12-10T01:22:03.6797245Z   ---
+2026-12-10T01:22:03.6797509Z   duration_ms: 108.881226
+2026-12-10T01:22:03.6797804Z   type: 'test'
+2026-12-10T01:22:03.6798061Z   ...
+2026-12-10T01:22:03.6798538Z # Subtest: a thief grabs the petal when he comes close, runs to a post and teases there
+2026-12-10T01:22:03.6799180Z ok 85 - a thief grabs the petal when he comes close, runs to a post and teases there
+2026-12-10T01:22:03.6799623Z   ---
+2026-12-10T01:22:03.6799883Z   duration_ms: 1.51638
+2026-12-10T01:22:03.6800171Z   type: 'test'
+2026-12-10T01:22:03.6800446Z   ...
+2026-12-10T01:22:03.6800907Z # Subtest: catching up while it teases makes it drop the petal; a punch does too
+2026-12-10T01:22:03.6801539Z ok 86 - catching up while it teases makes it drop the petal; a punch does too
+2026-12-10T01:22:03.6802372Z   ---
+2026-12-10T01:22:03.6802635Z   duration_ms: 0.223055
+2026-12-10T01:22:03.6830141Z   type: 'test'
+2026-12-10T01:22:03.6830504Z   ...
+2026-12-10T01:22:03.6831245Z # Subtest: a thief nobody catches ends up in its den, still holding the petal
+2026-12-10T01:22:03.6831873Z ok 87 - a thief nobody catches ends up in its den, still holding the petal
+2026-12-10T01:22:03.6832415Z   ---
+2026-12-10T01:22:03.6832692Z   duration_ms: 0.487883
+2026-12-10T01:22:03.6832983Z   type: 'test'
+2026-12-10T01:22:03.6833246Z   ...
+2026-12-10T01:22:03.6833856Z # Subtest: at a post it waits for him to come in sight before it teases and runs on, so it always stops where he can catch it
+2026-12-10T01:22:03.6834741Z ok 88 - at a post it waits for him to come in sight before it teases and runs on, so it always stops where he can catch it
+2026-12-10T01:22:03.6835260Z   ---
+2026-12-10T01:22:03.6835520Z   duration_ms: 1.196248
+2026-12-10T01:22:03.6835805Z   type: 'test'
+2026-12-10T01:22:03.6836058Z   ...
+2026-12-10T01:22:03.6836487Z # Subtest: it runs faster than he walks, so he catches it at a post, not on the way
+2026-12-10T01:22:03.6837070Z ok 89 - it runs faster than he walks, so he catches it at a post, not on the way
+2026-12-10T01:22:03.6837477Z   ---
+2026-12-10T01:22:03.6837743Z   duration_ms: 0.17952
+2026-12-10T01:22:03.6838026Z   type: 'test'
+2026-12-10T01:22:03.6838289Z   ...
+2026-12-10T01:22:03.6838769Z # Subtest: a lookout stares before it screeches, and ducking back under cover in time stops it
+2026-12-10T01:22:03.6839461Z ok 90 - a lookout stares before it screeches, and ducking back under cover in time stops it
+2026-12-10T01:22:03.6839904Z   ---
+2026-12-10T01:22:03.6840163Z   duration_ms: 0.302545
+2026-12-10T01:22:03.6840459Z   type: 'test'
+2026-12-10T01:22:03.6840722Z   ...
+2026-12-10T01:22:03.6841116Z # Subtest: hidden, or outside its stretch, it sees nothing
+2026-12-10T01:22:03.6841584Z ok 91 - hidden, or outside its stretch, it sees nothing
+2026-12-10T01:22:03.6841949Z   ---
+2026-12-10T01:22:03.6842380Z   duration_ms: 0.220852
+2026-12-10T01:22:03.6842658Z   type: 'test'
+2026-12-10T01:22:03.6842929Z   ...
+2026-12-10T01:22:03.6843387Z # Subtest: a fruit nearby draws it off to eat, and while it eats it never screeches
+2026-12-10T01:22:03.6844009Z ok 92 - a fruit nearby draws it off to eat, and while it eats it never screeches
+2026-12-10T01:22:03.6844435Z   ---
+2026-12-10T01:22:03.6844696Z   duration_ms: 0.365951
+2026-12-10T01:22:03.6844983Z   type: 'test'
+2026-12-10T01:22:03.6845242Z   ...
+2026-12-10T01:22:03.6845625Z # Subtest: a guard paces its ledge and blocks the way
+2026-12-10T01:22:03.6846072Z ok 93 - a guard paces its ledge and blocks the way
+2026-12-10T01:22:03.6846427Z   ---
+2026-12-10T01:22:03.6846690Z   duration_ms: 0.457728
+2026-12-10T01:22:03.6846967Z   type: 'test'
+2026-12-10T01:22:03.6847232Z   ...
+2026-12-10T01:22:03.6847720Z # Subtest: a strong gust knocks a guard down; it stops blocking and climbs back later
+2026-12-10T01:22:03.6848382Z ok 94 - a strong gust knocks a guard down; it stops blocking and climbs back later
+2026-12-10T01:22:03.6848803Z   ---
+2026-12-10T01:22:03.6849072Z   duration_ms: 0.456406
+2026-12-10T01:22:03.6849351Z   type: 'test'
+2026-12-10T01:22:03.6849622Z   ...
+2026-12-10T01:22:03.6850145Z # Subtest: no punch, no line: a stage run starts with no moments, and walking and waiting make none
+2026-12-10T01:22:03.6850865Z ok 95 - no punch, no line: a stage run starts with no moments, and walking and waiting make none
+2026-12-10T01:22:03.6851317Z   ---
+2026-12-10T01:22:03.6851579Z   duration_ms: 274.314135
+2026-12-10T01:22:03.6851882Z   type: 'test'
+2026-12-10T01:22:03.6852291Z   ...
+2026-12-10T01:22:03.6852812Z # Subtest: the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+2026-12-10T01:22:03.6853524Z ok 96 - the first punch that sends a snake gliding: the moment, and Dot's "excuse me" is due
+2026-12-10T01:22:03.6853985Z   ---
+2026-12-10T01:22:03.6854259Z   duration_ms: 96.545742
+2026-12-10T01:22:03.6854798Z   type: 'test'
+2026-12-10T01:22:03.6855063Z   ...
+2026-12-10T01:22:03.6855501Z # Subtest: a punch that only shoves it (mid-branch) is no moment, and no line
+2026-12-10T01:22:03.6856099Z ok 97 - a punch that only shoves it (mid-branch) is no moment, and no line
+2026-12-10T01:22:03.6856759Z   ---
+2026-12-10T01:22:03.6857029Z   duration_ms: 84.429075
+2026-12-10T01:22:03.6857322Z   type: 'test'
+2026-12-10T01:22:03.6857586Z   ...
+2026-12-10T01:22:03.6858233Z # Subtest: a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+2026-12-10T01:22:03.6859199Z ok 98 - a trap is its own moment, never the punch's: the trap line stays the stage's own (castPlay said.trap), and "excuse me" waits
+2026-12-10T01:22:03.6859765Z   ---
+2026-12-10T01:22:03.6860029Z   duration_ms: 61.593835
+2026-12-10T01:22:03.6860322Z   type: 'test'
+2026-12-10T01:22:03.6860582Z   ...
+2026-12-10T01:22:03.6861232Z # Subtest: a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+2026-12-10T01:22:03.6862274Z ok 99 - a stage hint its data marks `teach` reaches Dot as the stage's own teach line (onGuide o.teach); a plain hint does not
+2026-12-10T01:22:03.6862797Z   ---
+2026-12-10T01:22:03.6863606Z   duration_ms: 55.98933
+2026-12-10T01:22:03.6863897Z   type: 'test'
+2026-12-10T01:22:03.6864160Z   ...
+2026-12-10T01:22:03.6864828Z # Subtest: the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+2026-12-10T01:22:03.6865617Z ok 100 - the engine fires no stock foe lesson at a snake under a set drop trap; with the trap gone, it does
+2026-12-10T01:22:03.6866108Z   ---
+2026-12-10T01:22:03.6866373Z   duration_ms: 153.028701
+2026-12-10T01:22:03.6866664Z   type: 'test'
+2026-12-10T01:22:03.6866921Z   ...
+2026-12-10T01:22:03.6867880Z # fixture: no still fork: still fork 0: its ground breaks at 20488 (the cover and the post stand on unbroken ground); still fork 0: no ground for its post within 420 px of the cover's start (on one upright screen with him)
+2026-12-10T01:22:03.6869397Z # fixture: no still fork: still fork 0: its ground breaks at 22173 (the cover and the post stand on unbroken ground); still fork 0: no ground for its post within 420 px of the cover's start (on one upright screen with him)
+2026-12-10T01:22:03.6870404Z # Subtest: chase fixture: never outside a dev build (no config, and generateStage never builds it)
+2026-12-10T01:22:03.6871148Z ok 101 - chase fixture: never outside a dev build (no config, and generateStage never builds it)
+2026-12-10T01:22:03.6871626Z   ---
+2026-12-10T01:22:03.6871885Z   duration_ms: 134.93926
+2026-12-10T01:22:03.6872280Z   type: 'test'
+2026-12-10T01:22:03.6872538Z   ...
+2026-12-10T01:22:03.6873335Z # Subtest: chase fixture: a real laid chase, both settings, three seeds: its nuts and fruit by its own ground, the teach pair before the crack, one hazard to a run
+2026-12-10T01:22:03.6874396Z ok 102 - chase fixture: a real laid chase, both settings, three seeds: its nuts and fruit by its own ground, the teach pair before the crack, one hazard to a run
+2026-12-10T01:22:03.6875024Z   ---
+2026-12-10T01:22:03.6875280Z   duration_ms: 5952.834632
+2026-12-10T01:22:03.6875567Z   type: 'test'
+2026-12-10T01:22:03.6875826Z   ...
+2026-12-10T01:22:03.6876252Z # Subtest: CI's commands run the four tools tests the t-int-engine merge added
+2026-12-10T01:22:03.6876845Z ok 103 - CI's commands run the four tools tests the t-int-engine merge added
+2026-12-10T01:22:03.6877250Z   ---
+2026-12-10T01:22:03.6877507Z   duration_ms: 2.410794
+2026-12-10T01:22:03.6877792Z   type: 'test'
+2026-12-10T01:22:03.6878056Z   ...
+2026-12-10T01:22:03.6878503Z # Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+2026-12-10T01:22:03.6879114Z ok 104 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+2026-12-10T01:22:03.6879524Z   ---
+2026-12-10T01:22:03.6879777Z   duration_ms: 2.809453
+2026-12-10T01:22:03.6880066Z   type: 'test'
+2026-12-10T01:22:03.6880550Z   ...
+2026-12-10T01:22:03.6881043Z # Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+2026-12-10T01:22:03.6881739Z ok 105 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+2026-12-10T01:22:03.6882334Z   ---
+2026-12-10T01:22:03.6882724Z   duration_ms: 21.658315
+2026-12-10T01:22:03.6883015Z   type: 'test'
+2026-12-10T01:22:03.6883272Z   ...
+2026-12-10T01:22:03.6883632Z # Subtest: the glob reader matches bash without globstar
+2026-12-10T01:22:03.6884098Z ok 106 - the glob reader matches bash without globstar
+2026-12-10T01:22:03.6884454Z   ---
+2026-12-10T01:22:03.6884706Z   duration_ms: 3.308784
+2026-12-10T01:22:03.6884992Z   type: 'test'
+2026-12-10T01:22:03.6885256Z   ...
+2026-12-10T01:22:03.6885947Z # Subtest: a climb whose top carries a perch ends at its top (no trunk above the walk line); every other climb keeps its 30 px tuck (R-165.687/.692)
+2026-12-10T01:22:03.6887038Z ok 107 - a climb whose top carries a perch ends at its top (no trunk above the walk line); every other climb keeps its 30 px tuck (R-165.687/.692)
+2026-12-10T01:22:03.6887620Z   ---
+2026-12-10T01:22:03.6887889Z   duration_ms: 218.569274
+2026-12-10T01:22:03.6888183Z   type: 'test'
+2026-12-10T01:22:03.6888442Z   ...
+2026-12-10T01:22:03.6888895Z # Subtest: a run continued after Game Over is counted once in the saved counters
+2026-12-10T01:22:03.6889507Z ok 108 - a run continued after Game Over is counted once in the saved counters
+2026-12-10T01:22:03.6889912Z   ---
+2026-12-10T01:22:03.6890172Z   duration_ms: 205.988923
+2026-12-10T01:22:03.6890464Z   type: 'test'
+2026-12-10T01:22:03.6890734Z   ...
+2026-12-10T01:22:03.6891138Z # Subtest: ik2 reaches a target in range and clamps one out of range
+2026-12-10T01:22:03.6891674Z ok 109 - ik2 reaches a target in range and clamps one out of range
+2026-12-10T01:22:03.6892057Z   ---
+2026-12-10T01:22:03.6892469Z   duration_ms: 0.91782
+2026-12-10T01:22:03.6892750Z   type: 'test'
+2026-12-10T01:22:03.6893008Z   ...
+2026-12-10T01:22:03.6893521Z # Subtest: gait stroll: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6894247Z ok 110 - gait stroll: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6894724Z   ---
+2026-12-10T01:22:03.6894993Z   duration_ms: 3.200751
+2026-12-10T01:22:03.6895278Z   type: 'test'
+2026-12-10T01:22:03.6895544Z   ...
+2026-12-10T01:22:03.6896054Z # Subtest: gait gallop: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6896780Z ok 111 - gait gallop: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6897248Z   ---
+2026-12-10T01:22:03.6897511Z   duration_ms: 1.311912
+2026-12-10T01:22:03.6897797Z   type: 'test'
+2026-12-10T01:22:03.6898056Z   ...
+2026-12-10T01:22:03.6898562Z # Subtest: gait stand: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6899269Z ok 112 - gait stand: planted feet never slide, one group swings at a time, reach is respected
+2026-12-10T01:22:03.6899728Z   ---
+2026-12-10T01:22:03.6899986Z   duration_ms: 1.705234
+2026-12-10T01:22:03.6900268Z   type: 'test'
+2026-12-10T01:22:03.6900534Z   ...
+2026-12-10T01:22:03.6901091Z # Subtest: bodyFor measures speed from position, ignores teleports, and keeps bosses apart from enemies
+2026-12-10T01:22:03.6901869Z ok 113 - bodyFor measures speed from position, ignores teleports, and keeps bosses apart from enemies
+2026-12-10T01:22:03.6902503Z   ---
+2026-12-10T01:22:03.6902760Z   duration_ms: 0.675696
+2026-12-10T01:22:03.6903050Z   type: 'test'
+2026-12-10T01:22:03.6903308Z   ...
+2026-12-10T01:22:03.6903625Z # Subtest: follow chain keeps its spacing
+2026-12-10T01:22:03.6904014Z ok 114 - follow chain keeps its spacing
+2026-12-10T01:22:03.6904334Z   ---
+2026-12-10T01:22:03.6904594Z   duration_ms: 2.075429
+2026-12-10T01:22:03.6904877Z   type: 'test'
+2026-12-10T01:22:03.6905140Z   ...
+2026-12-10T01:22:03.6905560Z # Subtest: spider gait at 0px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6906447Z ok 115 - spider gait at 0px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6906846Z   ---
+2026-12-10T01:22:03.6907105Z   duration_ms: 3.016695
+2026-12-10T01:22:03.6907392Z   type: 'test'
+2026-12-10T01:22:03.6907649Z   ...
+2026-12-10T01:22:03.6908202Z # Subtest: spider gait at 45px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6908774Z ok 116 - spider gait at 45px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6909183Z   ---
+2026-12-10T01:22:03.6909451Z   duration_ms: 4.584992
+2026-12-10T01:22:03.6909734Z   type: 'test'
+2026-12-10T01:22:03.6910000Z   ...
+2026-12-10T01:22:03.6910446Z # Subtest: spider gait at 95px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6911012Z ok 117 - spider gait at 95px/s: eight legs, no sliding, no over-stretch
+2026-12-10T01:22:03.6911407Z   ---
+2026-12-10T01:22:03.6911674Z   duration_ms: 1.324191
+2026-12-10T01:22:03.6911967Z   type: 'test'
+2026-12-10T01:22:03.6912394Z   ...
+2026-12-10T01:22:03.6912873Z # Subtest: bodies from an old stage are pruned after the next stage restarts the clock
+2026-12-10T01:22:03.6913537Z ok 118 - bodies from an old stage are pruned after the next stage restarts the clock
+2026-12-10T01:22:03.6914069Z   ---
+2026-12-10T01:22:03.6914339Z   duration_ms: 2.430804
+2026-12-10T01:22:03.6914630Z   type: 'test'
+2026-12-10T01:22:03.6914890Z   ...
+2026-12-10T01:22:03.6915440Z # Subtest: 5-8: no spot of the floor under the first stairs more than 300 px from a way back up, layouts 1-3
+2026-12-10T01:22:03.6916252Z ok 119 - 5-8: no spot of the floor under the first stairs more than 300 px from a way back up, layouts 1-3
+2026-12-10T01:22:03.6916755Z   ---
+2026-12-10T01:22:03.6917023Z   duration_ms: 542.797626
+2026-12-10T01:22:03.6917320Z   type: 'test'
+2026-12-10T01:22:03.6917584Z   ...
+2026-12-10T01:22:03.6918007Z # Subtest: calm: nothing in the first 2.5 s but a warning or the locked exit
+2026-12-10T01:22:03.6918594Z ok 120 - calm: nothing in the first 2.5 s but a warning or the locked exit
+2026-12-10T01:22:03.6919003Z   ---
+2026-12-10T01:22:03.6919269Z   duration_ms: 3.971019
+2026-12-10T01:22:03.6919563Z   type: 'test'
+2026-12-10T01:22:03.6919823Z   ...
+2026-12-10T01:22:03.6920480Z # Subtest: calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+2026-12-10T01:22:03.6921415Z ok 121 - calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+2026-12-10T01:22:03.6921966Z   ---
+2026-12-10T01:22:03.6922468Z   duration_ms: 4.195787
+2026-12-10T01:22:03.6922736Z   type: 'test'
+2026-12-10T01:22:03.6922925Z   ...
+2026-12-10T01:22:03.6923320Z # Subtest: calm: the same words at most twice a stage, and never again once their move is done
+2026-12-10T01:22:03.6923887Z ok 122 - calm: the same words at most twice a stage, and never again once their move is done
+2026-12-10T01:22:03.6924231Z   ---
+2026-12-10T01:22:03.6924410Z   duration_ms: 4.42426
+2026-12-10T01:22:03.6924630Z   type: 'test'
+2026-12-10T01:22:03.6924844Z   ...
+2026-12-10T01:22:03.6925370Z # Subtest: calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+2026-12-10T01:22:03.6926172Z ok 123 - calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+2026-12-10T01:22:03.6926614Z   ---
+2026-12-10T01:22:03.6926801Z   duration_ms: 22.355299
+2026-12-10T01:22:03.6927019Z   type: 'test'
+2026-12-10T01:22:03.6927203Z   ...
+2026-12-10T01:22:03.6927701Z # Subtest: a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+2026-12-10T01:22:03.6928466Z ok 124 - a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+2026-12-10T01:22:03.6928905Z   ---
+2026-12-10T01:22:03.6929089Z   duration_ms: 1.072623
+2026-12-10T01:22:03.6929297Z   type: 'test'
+2026-12-10T01:22:03.6929480Z   ...
+2026-12-10T01:22:03.6930352Z # Subtest: a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6931376Z ok 125 - a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6931867Z   ---
+2026-12-10T01:22:03.6932053Z   duration_ms: 4.924402
+2026-12-10T01:22:03.6932380Z   type: 'test'
+2026-12-10T01:22:03.6932563Z   ...
+2026-12-10T01:22:03.6933012Z # Subtest: a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6933723Z ok 126 - a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6934140Z   ---
+2026-12-10T01:22:03.6934318Z   duration_ms: 6.292087
+2026-12-10T01:22:03.6934525Z   type: 'test'
+2026-12-10T01:22:03.6934708Z   ...
+2026-12-10T01:22:03.6935282Z # Subtest: a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6936180Z ok 127 - a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6936668Z   ---
+2026-12-10T01:22:03.6936857Z   duration_ms: 0.355594
+2026-12-10T01:22:03.6937065Z   type: 'test'
+2026-12-10T01:22:03.6937259Z   ...
+2026-12-10T01:22:03.6937722Z # Subtest: a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6938419Z ok 128 - a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6938832Z   ---
+2026-12-10T01:22:03.6939014Z   duration_ms: 4.109677
+2026-12-10T01:22:03.6939223Z   type: 'test'
+2026-12-10T01:22:03.6939410Z   ...
+2026-12-10T01:22:03.6939978Z # Subtest: a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6940870Z ok 129 - a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6941362Z   ---
+2026-12-10T01:22:03.6941541Z   duration_ms: 0.502906
+2026-12-10T01:22:03.6941749Z   type: 'test'
+2026-12-10T01:22:03.6941942Z   ...
+2026-12-10T01:22:03.6942512Z # Subtest: a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6943208Z ok 130 - a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6943617Z   ---
+2026-12-10T01:22:03.6943806Z   duration_ms: 17.706105
+2026-12-10T01:22:03.6944029Z   type: 'test'
+2026-12-10T01:22:03.6944209Z   ...
+2026-12-10T01:22:03.6944768Z # Subtest: a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6945652Z ok 131 - a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+2026-12-10T01:22:03.6946148Z   ---
+2026-12-10T01:22:03.6946330Z   duration_ms: 0.439131
+2026-12-10T01:22:03.6946545Z   type: 'test'
+2026-12-10T01:22:03.6946727Z   ...
+2026-12-10T01:22:03.6956652Z # Subtest: a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6957459Z ok 132 - a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+2026-12-10T01:22:03.6957872Z   ---
+2026-12-10T01:22:03.6958066Z   duration_ms: 13.486382
+2026-12-10T01:22:03.6958297Z   type: 'test'
+2026-12-10T01:22:03.6958490Z   ...
+2026-12-10T01:22:03.6958995Z # Subtest: a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6959734Z ok 133 - a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6960160Z   ---
+2026-12-10T01:22:03.6960597Z   duration_ms: 7.970106
+2026-12-10T01:22:03.6960797Z   type: 'test'
+2026-12-10T01:22:03.6960977Z   ...
+2026-12-10T01:22:03.6961456Z # Subtest: a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6962489Z ok 134 - a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6962920Z   ---
+2026-12-10T01:22:03.6963117Z   duration_ms: 2.924065
+2026-12-10T01:22:03.6963339Z   type: 'test'
+2026-12-10T01:22:03.6963531Z   ...
+2026-12-10T01:22:03.6964016Z # Subtest: a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6964748Z ok 135 - a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6965176Z   ---
+2026-12-10T01:22:03.6965369Z   duration_ms: 0.208604
+2026-12-10T01:22:03.6965586Z   type: 'test'
+2026-12-10T01:22:03.6965775Z   ...
+2026-12-10T01:22:03.6966288Z # Subtest: a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6966965Z ok 136 - a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6967360Z   ---
+2026-12-10T01:22:03.6967554Z   duration_ms: 3.207742
+2026-12-10T01:22:03.6967768Z   type: 'test'
+2026-12-10T01:22:03.6967971Z   ...
+2026-12-10T01:22:03.6968462Z # Subtest: a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6969154Z ok 137 - a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6969549Z   ---
+2026-12-10T01:22:03.6969741Z   duration_ms: 1.03794
+2026-12-10T01:22:03.6969952Z   type: 'test'
+2026-12-10T01:22:03.6970146Z   ...
+2026-12-10T01:22:03.6970625Z # Subtest: a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6971332Z ok 138 - a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6971756Z   ---
+2026-12-10T01:22:03.6971940Z   duration_ms: 1.531952
+2026-12-10T01:22:03.6972299Z   type: 'test'
+2026-12-10T01:22:03.6972487Z   ...
+2026-12-10T01:22:03.6972987Z # Subtest: a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6973700Z ok 139 - a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6974134Z   ---
+2026-12-10T01:22:03.6974321Z   duration_ms: 4.554616
+2026-12-10T01:22:03.6974614Z   type: 'test'
+2026-12-10T01:22:03.6974804Z   ...
+2026-12-10T01:22:03.6975260Z # Subtest: a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6975966Z ok 140 - a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6976349Z   ---
+2026-12-10T01:22:03.6976531Z   duration_ms: 0.133641
+2026-12-10T01:22:03.6976739Z   type: 'test'
+2026-12-10T01:22:03.6976928Z   ...
+2026-12-10T01:22:03.6977411Z # Subtest: a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6978127Z ok 141 - a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6978553Z   ---
+2026-12-10T01:22:03.6978735Z   duration_ms: 0.420232
+2026-12-10T01:22:03.6978951Z   type: 'test'
+2026-12-10T01:22:03.6979139Z   ...
+2026-12-10T01:22:03.6979619Z # Subtest: a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6980379Z ok 142 - a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6980798Z   ---
+2026-12-10T01:22:03.6980985Z   duration_ms: 0.407583
+2026-12-10T01:22:03.6981474Z   type: 'test'
+2026-12-10T01:22:03.6981662Z   ...
+2026-12-10T01:22:03.6984590Z # Subtest: a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6985779Z ok 143 - a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6986218Z   ---
+2026-12-10T01:22:03.6986410Z   duration_ms: 0.391018
+2026-12-10T01:22:03.6986692Z   type: 'test'
+2026-12-10T01:22:03.6986888Z   ...
+2026-12-10T01:22:03.6987379Z # Subtest: a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6988115Z ok 144 - a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6988547Z   ---
+2026-12-10T01:22:03.6988731Z   duration_ms: 3.43982
+2026-12-10T01:22:03.6988947Z   type: 'test'
+2026-12-10T01:22:03.6989149Z   ...
+2026-12-10T01:22:03.6989646Z # Subtest: a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6990347Z ok 145 - a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6990763Z   ---
+2026-12-10T01:22:03.6990952Z   duration_ms: 0.12617
+2026-12-10T01:22:03.6991169Z   type: 'test'
+2026-12-10T01:22:03.6991367Z   ...
+2026-12-10T01:22:03.6991862Z # Subtest: a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6992756Z ok 146 - a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6993190Z   ---
+2026-12-10T01:22:03.6993373Z   duration_ms: 0.096645
+2026-12-10T01:22:03.6993577Z   type: 'test'
+2026-12-10T01:22:03.6993771Z   ...
+2026-12-10T01:22:03.6994240Z # Subtest: a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6994968Z ok 147 - a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6995394Z   ---
+2026-12-10T01:22:03.6995583Z   duration_ms: 0.092378
+2026-12-10T01:22:03.6995806Z   type: 'test'
+2026-12-10T01:22:03.6995992Z   ...
+2026-12-10T01:22:03.6996467Z # Subtest: a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6997199Z ok 148 - a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6997621Z   ---
+2026-12-10T01:22:03.6997810Z   duration_ms: 0.115904
+2026-12-10T01:22:03.6998032Z   type: 'test'
+2026-12-10T01:22:03.6998218Z   ...
+2026-12-10T01:22:03.6998703Z # Subtest: a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6999433Z ok 149 - a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.6999845Z   ---
+2026-12-10T01:22:03.7000036Z   duration_ms: 0.103135
+2026-12-10T01:22:03.7012985Z   type: 'test'
+2026-12-10T01:22:03.7013200Z   ...
+2026-12-10T01:22:03.7013709Z # Subtest: a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7014467Z ok 150 - a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7014907Z   ---
+2026-12-10T01:22:03.7015102Z   duration_ms: 0.117717
+2026-12-10T01:22:03.7015319Z   type: 'test'
+2026-12-10T01:22:03.7015510Z   ...
+2026-12-10T01:22:03.7016008Z # Subtest: a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7016780Z ok 151 - a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7017200Z   ---
+2026-12-10T01:22:03.7017395Z   duration_ms: 0.097567
+2026-12-10T01:22:03.7017886Z   type: 'test'
+2026-12-10T01:22:03.7018083Z   ...
+2026-12-10T01:22:03.7018563Z # Subtest: a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7019445Z ok 152 - a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+2026-12-10T01:22:03.7019873Z   ---
+2026-12-10T01:22:03.7020066Z   duration_ms: 0.120522
+2026-12-10T01:22:03.7020292Z   type: 'test'
+2026-12-10T01:22:03.7020486Z   ...
+2026-12-10T01:22:03.7020888Z # Subtest: a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+2026-12-10T01:22:03.7021459Z ok 153 - a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+2026-12-10T01:22:03.7021814Z   ---
+2026-12-10T01:22:03.7022014Z   duration_ms: 0.260892
+2026-12-10T01:22:03.7022359Z   type: 'test'
+2026-12-10T01:22:03.7022554Z   ...
+2026-12-10T01:22:03.7022968Z # Subtest: her state codes: waiting, flap, hover, sink, drinking, tired, through the gap
+2026-12-10T01:22:03.7023566Z ok 154 - her state codes: waiting, flap, hover, sink, drinking, tired, through the gap
+2026-12-10T01:22:03.7023948Z   ---
+2026-12-10T01:22:03.7024134Z   duration_ms: 3.247652
+2026-12-10T01:22:03.7024349Z   type: 'test'
+2026-12-10T01:22:03.7024539Z   ...
+2026-12-10T01:22:03.7025001Z # Subtest: the 'p' line is Dot (her x, y and speed, the thumb's direction), and the section is her beat
+2026-12-10T01:22:03.7025657Z ok 155 - the 'p' line is Dot (her x, y and speed, the thumb's direction), and the section is her beat
+2026-12-10T01:22:03.7026057Z   ---
+2026-12-10T01:22:03.7026245Z   duration_ms: 90.650348
+2026-12-10T01:22:03.7026464Z   type: 'test'
+2026-12-10T01:22:03.7026661Z   ...
+2026-12-10T01:22:03.7027022Z # Subtest: flap and hover intents, nectar every 5 s, and empty when it runs out
+2026-12-10T01:22:03.7027542Z ok 156 - flap and hover intents, nectar every 5 s, and empty when it runs out
+2026-12-10T01:22:03.7027900Z   ---
+2026-12-10T01:22:03.7028091Z   duration_ms: 4.699865
+2026-12-10T01:22:03.7028303Z   type: 'test'
+2026-12-10T01:22:03.7028493Z   ...
+2026-12-10T01:22:03.7029005Z # Subtest: flowers are checkpoints (drink, pass, respawn), a thorn is a scratch, and through the gap is the finish
+2026-12-10T01:22:03.7029764Z ok 157 - flowers are checkpoints (drink, pass, respawn), a thorn is a scratch, and through the gap is the finish
+2026-12-10T01:22:03.7030218Z   ---
+2026-12-10T01:22:03.7030406Z   duration_ms: 1.09813
+2026-12-10T01:22:03.7030618Z   type: 'test'
+2026-12-10T01:22:03.7030803Z   ...
+2026-12-10T01:22:03.7031192Z # Subtest: waiting: the stage teach line goes before stock lessons queued ahead of it
+2026-12-10T01:22:03.7031774Z ok 158 - waiting: the stage teach line goes before stock lessons queued ahead of it
+2026-12-10T01:22:03.7032454Z   ---
+2026-12-10T01:22:03.7032644Z   duration_ms: 5.892998
+2026-12-10T01:22:03.7032857Z   type: 'test'
+2026-12-10T01:22:03.7033047Z   ...
+2026-12-10T01:22:03.7033552Z # Subtest: up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes back once after it
+2026-12-10T01:22:03.7034304Z ok 159 - up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes back once after it
+2026-12-10T01:22:03.7034768Z   ---
+2026-12-10T01:22:03.7034959Z   duration_ms: 1.843661
+2026-12-10T01:22:03.7035184Z   type: 'test'
+2026-12-10T01:22:03.7035377Z   ...
+2026-12-10T01:22:03.7035835Z # Subtest: a stage teach line never makes a lesson give way before it has been read its reading time
+2026-12-10T01:22:03.7036524Z ok 160 - a stage teach line never makes a lesson give way before it has been read its reading time
+2026-12-10T01:22:03.7036945Z   ---
+2026-12-10T01:22:03.7037136Z   duration_ms: 0.889327
+2026-12-10T01:22:03.7037355Z   type: 'test'
+2026-12-10T01:22:03.7037548Z   ...
+2026-12-10T01:22:04.2818842Z # Subtest: doubleSpans: the mark's placed sections as spans, touching ones merged; a mark that lays nothing is named; no mark, no spans
+2026-12-10T01:22:04.2820149Z ok 161 - doubleSpans: the mark's placed sections as spans, touching ones merged; a mark that lays nothing is named; no mark, no spans
+2026-12-10T01:22:04.2821233Z   ---
+2026-12-10T01:22:04.2821567Z   duration_ms: 1.509369
+2026-12-10T01:22:04.2821912Z   type: 'test'
+2026-12-10T01:22:04.2822334Z   ...
+2026-12-10T01:22:04.2823372Z # Subtest: the real engine doubles the drum inside the twist's span, on both settings: every hit there within a frame of a half-beat, every half-beat struck; outside, whole beats only
+2026-12-10T01:22:04.2824647Z ok 162 - the real engine doubles the drum inside the twist's span, on both settings: every hit there within a frame of a half-beat, every half-beat struck; outside, whole beats only
+2026-12-10T01:22:04.2825376Z   ---
+2026-12-10T01:22:04.2825681Z   duration_ms: 1075.221808
+2026-12-10T01:22:04.2826023Z   type: 'test'
+2026-12-10T01:22:04.2826329Z   ...
+2026-12-10T01:22:04.3484005Z # Subtest: a game played on Normal from the start has no easing (nor a new game, a save or a test that sets the mode)
+2026-12-10T01:22:04.3523461Z ok 163 - a game played on Normal from the start has no easing (nor a new game, a save or a test that sets the mode)
+2026-12-10T01:22:04.3553383Z   ---
+2026-12-10T01:22:04.3583080Z   duration_ms: 0.878781
+2026-12-10T01:22:04.3643031Z   type: 'test'
+2026-12-10T01:22:04.3693784Z   ...
+2026-12-10T01:22:04.3694444Z # Subtest: Easy to Normal: the help fades over five stages, retries count once, the first card says so
+2026-12-10T01:22:04.3695158Z ok 164 - Easy to Normal: the help fades over five stages, retries count once, the first card says so
+2026-12-10T01:22:04.3695576Z   ---
+2026-12-10T01:22:04.3695783Z   duration_ms: 1.102858
+2026-12-10T01:22:04.3695998Z   type: 'test'
+2026-12-10T01:22:04.3696188Z   ...
+2026-12-10T01:22:04.3696455Z # Subtest: a switch back to Easy ends the easing
+2026-12-10T01:22:04.3696841Z ok 165 - a switch back to Easy ends the easing
+2026-12-10T01:22:04.3697115Z   ---
+2026-12-10T01:22:04.3697310Z   duration_ms: 0.127152
+2026-12-10T01:22:04.3697536Z   type: 'test'
+2026-12-10T01:22:04.3697749Z   ...
+2026-12-10T01:22:04.3698213Z # Subtest: a jump tap during the entrance is not played seconds later, when the fight starts
+2026-12-10T01:22:04.3704589Z ok 166 - a jump tap during the entrance is not played seconds later, when the fight starts
+2026-12-10T01:22:04.3705421Z   ---
+2026-12-10T01:22:04.3705734Z   duration_ms: 124.624465
+2026-12-10T01:22:04.3706046Z   type: 'test'
+2026-12-10T01:22:04.3706311Z   ...
+2026-12-10T01:22:04.3706939Z # Subtest: a punch tap during the entrance is not thrown seconds later, when the fight starts
+2026-12-10T01:22:04.3707634Z ok 167 - a punch tap during the entrance is not thrown seconds later, when the fight starts
+2026-12-10T01:22:04.3708119Z   ---
+2026-12-10T01:22:04.3708389Z   duration_ms: 28.092106
+2026-12-10T01:22:04.3708672Z   type: 'test'
+2026-12-10T01:22:04.3708923Z   ...
+2026-12-10T01:22:04.3709361Z # Subtest: a punch tap during the life-lost beat is not thrown when he respawns
+2026-12-10T01:22:04.3709947Z ok 168 - a punch tap during the life-lost beat is not thrown when he respawns
+2026-12-10T01:22:04.3710357Z   ---
+2026-12-10T01:22:04.3710600Z   duration_ms: 79.709683
+2026-12-10T01:22:04.3710886Z   type: 'test'
+2026-12-10T01:22:04.3711130Z   ...
+2026-12-10T01:22:04.3711551Z # Subtest: the control: with no tap he stands still when the fight starts
+2026-12-10T01:22:04.3712282Z ok 169 - the control: with no tap he stands still when the fight starts
+2026-12-10T01:22:04.3712878Z   ---
+2026-12-10T01:22:04.3713127Z   duration_ms: 10.744069
+2026-12-10T01:22:04.3713382Z   type: 'test'
+2026-12-10T01:22:04.3713583Z   ...
+2026-12-10T01:22:04.3714011Z # Subtest: every move has a wind-up, a strike and a follow-through, in that order
+2026-12-10T01:22:04.3714606Z ok 170 - every move has a wind-up, a strike and a follow-through, in that order
+2026-12-10T01:22:04.3714972Z   ---
+2026-12-10T01:22:04.3715170Z   duration_ms: 1.094065
+2026-12-10T01:22:04.3715397Z   type: 'test'
+2026-12-10T01:22:04.3715591Z   ...
+2026-12-10T01:22:04.3716027Z # Subtest: nothing can be hit during the wind-up or follow-through, only during the strike
+2026-12-10T01:22:04.3717100Z ok 171 - nothing can be hit during the wind-up or follow-through, only during the strike
+2026-12-10T01:22:04.3717491Z   ---
+2026-12-10T01:22:04.3717691Z   duration_ms: 0.280702
+2026-12-10T01:22:04.3718064Z   type: 'test'
+2026-12-10T01:22:04.3718258Z   ...
+2026-12-10T01:22:04.3718558Z # Subtest: the strike zone mirrors when he faces left
+2026-12-10T01:22:04.3718953Z ok 172 - the strike zone mirrors when he faces left
+2026-12-10T01:22:04.3719243Z   ---
+2026-12-10T01:22:04.3719441Z   duration_ms: 0.145529
+2026-12-10T01:22:04.3719665Z   type: 'test'
+2026-12-10T01:22:04.3719859Z   ...
+2026-12-10T01:22:04.3720260Z # Subtest: a slow frame rate can never skip over an enemy the claw passed through
+2026-12-10T01:22:04.3720834Z ok 173 - a slow frame rate can never skip over an enemy the claw passed through
+2026-12-10T01:22:04.3721184Z   ---
+2026-12-10T01:22:04.3721375Z   duration_ms: 0.680413
+2026-12-10T01:22:04.3721586Z   type: 'test'
+2026-12-10T01:22:04.3721776Z   ...
+2026-12-10T01:22:04.3722288Z # Subtest: strikes reach what is in front of him and nothing behind or far away
+2026-12-10T01:22:04.3722848Z ok 174 - strikes reach what is in front of him and nothing behind or far away
+2026-12-10T01:22:04.3723199Z   ---
+2026-12-10T01:22:04.3723400Z   duration_ms: 0.225869
+2026-12-10T01:22:04.3723630Z   type: 'test'
+2026-12-10T01:22:04.3723830Z   ...
+2026-12-10T01:22:04.3724261Z # Subtest: punches chain jab, cross, hook; a swing that missed must be played out in full
+2026-12-10T01:22:04.3724900Z ok 175 - punches chain jab, cross, hook; a swing that missed must be played out in full
+2026-12-10T01:22:04.3725296Z   ---
+2026-12-10T01:22:04.3725493Z   duration_ms: 0.176305
+2026-12-10T01:22:04.3725717Z   type: 'test'
+2026-12-10T01:22:04.3725909Z   ...
+2026-12-10T01:22:04.3726218Z # Subtest: the pose pulls back, thrusts out and settles
+2026-12-10T01:22:04.3726626Z ok 176 - the pose pulls back, thrusts out and settles
+2026-12-10T01:22:04.3726918Z   ---
+2026-12-10T01:22:04.3727157Z   duration_ms: 0.159149
+2026-12-10T01:22:04.3727398Z   type: 'test'
+2026-12-10T01:22:04.3727597Z   ...
+2026-12-10T01:22:04.3727969Z # Subtest: big animals take two or three hits, small ones one or two
+2026-12-10T01:22:04.3728488Z ok 177 - big animals take two or three hits, small ones one or two
+2026-12-10T01:22:04.3728854Z   ---
+2026-12-10T01:22:04.3729057Z   duration_ms: 0.103907
+2026-12-10T01:22:04.3729287Z   type: 'test'
+2026-12-10T01:22:04.3729500Z   ...
+2026-12-10T01:22:04.3729976Z # Subtest: a leaping jaguar shrugs off a jab but a heavy hit stops it; killing blows always land
+2026-12-10T01:22:04.3730684Z ok 178 - a leaping jaguar shrugs off a jab but a heavy hit stops it; killing blows always land
+2026-12-10T01:22:04.3731152Z   ---
+2026-12-10T01:22:04.3731350Z   duration_ms: 0.408825
+2026-12-10T01:22:04.3731584Z   type: 'test'
+2026-12-10T01:22:04.3731781Z   ...
+2026-12-10T01:22:04.3732465Z # Subtest: applying a hit changes hp, flinch, stagger and shove; a kill does not stagger
+2026-12-10T01:22:04.3733128Z ok 179 - applying a hit changes hp, flinch, stagger and shove; a kill does not stagger
+2026-12-10T01:22:04.3733547Z   ---
+2026-12-10T01:22:04.3733751Z   duration_ms: 0.444237
+2026-12-10T01:22:04.3733971Z   type: 'test'
+2026-12-10T01:22:04.3734165Z   ...
+2026-12-10T01:22:04.3734589Z # Subtest: stomps: from above only, never against the stomp-proof, and armor bounces
+2026-12-10T01:22:04.3735147Z ok 180 - stomps: from above only, never against the stomp-proof, and armor bounces
+2026-12-10T01:22:04.3735507Z   ---
+2026-12-10T01:22:04.3735685Z   duration_ms: 0.855676
+2026-12-10T01:22:04.3735880Z   type: 'test'
+2026-12-10T01:22:04.3736057Z   ...
+2026-12-10T01:22:04.3736372Z # Subtest: every kind of enemy has traits, and the big ones are armored
+2026-12-10T01:22:04.3736824Z ok 181 - every kind of enemy has traits, and the big ones are armored
+2026-12-10T01:22:04.3737130Z   ---
+2026-12-10T01:22:04.3737308Z   duration_ms: 0.123896
+2026-12-10T01:22:04.3737510Z   type: 'test'
+2026-12-10T01:22:04.3762901Z   ...
+2026-12-10T01:22:04.3763347Z # Subtest: predator bodies sit on their feet and the player hurt box shrinks when ducking
+2026-12-10T01:22:04.3763963Z ok 182 - predator bodies sit on their feet and the player hurt box shrinks when ducking
+2026-12-10T01:22:04.3764337Z   ---
+2026-12-10T01:22:04.3764737Z   duration_ms: 0.097617
+2026-12-10T01:22:04.3764959Z   type: 'test'
+2026-12-10T01:22:04.3765150Z   ...
+2026-12-10T01:22:04.3765573Z # Subtest: a stagger interrupts a leap, and the animal gets back to patrolling with a breather
+2026-12-10T01:22:04.3766193Z ok 183 - a stagger interrupts a leap, and the animal gets back to patrolling with a breather
+2026-12-10T01:22:04.3766590Z   ---
+2026-12-10T01:22:04.3766770Z   duration_ms: 0.148483
+2026-12-10T01:22:04.3766977Z   type: 'test'
+2026-12-10T01:22:04.3767159Z   ...
+2026-12-10T01:22:04.3767426Z # Subtest: defeated animals leave in their own way
+2026-12-10T01:22:04.3767784Z ok 184 - defeated animals leave in their own way
+2026-12-10T01:22:04.3768064Z   ---
+2026-12-10T01:22:04.3768242Z   duration_ms: 0.133961
+2026-12-10T01:22:04.3768448Z   type: 'test'
+2026-12-10T01:22:04.3768626Z   ...
+2026-12-10T01:22:04.3769168Z # Subtest: R-165.171: the first-jump lesson says hop up OR over (it fires at a raised step as well as a gap), in each input's words
+2026-12-10T01:22:04.3769991Z ok 185 - R-165.171: the first-jump lesson says hop up OR over (it fires at a raised step as well as a gap), in each input's words
+2026-12-10T01:22:04.3770469Z   ---
+2026-12-10T01:22:04.3770650Z   duration_ms: 1.16404
+2026-12-10T01:22:04.3770857Z   type: 'test'
+2026-12-10T01:22:04.3771043Z   ...
+2026-12-10T01:22:04.3771455Z # Subtest: R-165.165: 1-2's Keeper's Bell hint matches the screen (a low ledge, not a root)
+2026-12-10T01:22:04.3772030Z ok 186 - R-165.165: 1-2's Keeper's Bell hint matches the screen (a low ledge, not a root)
+2026-12-10T01:22:04.3772575Z   ---
+2026-12-10T01:22:04.3772755Z   duration_ms: 0.138879
+2026-12-10T01:22:04.3772964Z   type: 'test'
+2026-12-10T01:22:04.3773153Z   ...
+2026-12-10T01:22:04.3773698Z # Subtest: R-165.166: the snake is the Golden Eyelash Viper wherever a player reads its name; no "tree snake" left in player words
+2026-12-10T01:22:04.3774563Z ok 187 - R-165.166: the snake is the Golden Eyelash Viper wherever a player reads its name; no "tree snake" left in player words
+2026-12-10T01:22:04.3775032Z   ---
+2026-12-10T01:22:04.3775217Z   duration_ms: 95.917546
+2026-12-10T01:22:04.3775434Z   type: 'test'
+2026-12-10T01:22:04.3775617Z   ...
+2026-12-10T01:22:04.7890818Z # Subtest: a liana flight asked on Easy after Normal (and back) lands as it does asked alone
+2026-12-10T01:22:04.7891524Z ok 188 - a liana flight asked on Easy after Normal (and back) lands as it does asked alone
+2026-12-10T01:22:04.7891908Z   ---
+2026-12-10T01:22:04.7892240Z   duration_ms: 494.556301
+2026-12-10T01:22:04.7892466Z   type: 'test'
+2026-12-10T01:22:04.7892652Z   ...
+2026-12-10T01:22:04.8699975Z # Subtest: a walking little one swaps its two painted waddle frames once per stride of ground, never on the clock
+2026-12-10T01:22:04.8753530Z ok 189 - a walking little one swaps its two painted waddle frames once per stride of ground, never on the clock
+2026-12-10T01:22:04.8793003Z   ---
+2026-12-10T01:22:04.8887633Z   duration_ms: 1.579434
+2026-12-10T01:22:04.8913456Z   type: 'test'
+2026-12-10T01:22:04.8974236Z   ...
+2026-12-10T01:22:04.9023408Z # Subtest: paddling, hiding after a spook and home each have their own painted pose
+2026-12-10T01:22:04.9044222Z ok 190 - paddling, hiding after a spook and home each have their own painted pose
+2026-12-10T01:22:04.9044927Z   ---
+2026-12-10T01:22:04.9045248Z   duration_ms: 0.336867
+2026-12-10T01:22:04.9045532Z   type: 'test'
+2026-12-10T01:22:04.9045789Z   ...
+2026-12-10T01:22:04.9046389Z # Subtest: every pose is drawn at its Happy pose's scale (the Happy pose at FOLLOWER_W), and every pose is on the sheet
+2026-12-10T01:22:04.9047222Z ok 191 - every pose is drawn at its Happy pose's scale (the Happy pose at FOLLOWER_W), and every pose is on the sheet
+2026-12-10T01:22:04.9048257Z   ---
+2026-12-10T01:22:04.9048522Z   duration_ms: 0.293781
+2026-12-10T01:22:04.9048807Z   type: 'test'
+2026-12-10T01:22:04.9049056Z   ...
+2026-12-10T01:22:04.9049512Z # Subtest: the heron looks up while it warns and while it sweeps, and is plain while calm
+2026-12-10T01:22:04.9050500Z ok 192 - the heron looks up while it warns and while it sweeps, and is plain while calm
+2026-12-10T01:22:04.9050934Z   ---
+2026-12-10T01:22:04.9051187Z   duration_ms: 0.152459
+2026-12-10T01:22:04.9051451Z   type: 'test'
+2026-12-10T01:22:04.9051697Z   ...
+2026-12-10T01:22:04.9052705Z # Subtest: a heron in view that looks shows its gaze even while the place it looks is off screen (BUILD-23b: 2-3's first sweep began left of the view and the head-up heron stood with no gaze)
+2026-12-10T01:22:04.9053955Z ok 193 - a heron in view that looks shows its gaze even while the place it looks is off screen (BUILD-23b: 2-3's first sweep began left of the view and the head-up heron stood with no gaze)
+2026-12-10T01:22:04.9054644Z   ---
+2026-12-10T01:22:04.9054891Z   duration_ms: 0.131067
+2026-12-10T01:22:04.9055166Z   type: 'test'
+2026-12-10T01:22:04.9055415Z   ...
+2026-12-10T01:22:04.9055731Z # Subtest: a steady 30 fps never steps down
+2026-12-10T01:22:04.9056119Z ok 194 - a steady 30 fps never steps down
+2026-12-10T01:22:04.9056440Z   ---
+2026-12-10T01:22:04.9056694Z   duration_ms: 1.051731
+2026-12-10T01:22:04.9056961Z   type: 'test'
+2026-12-10T01:22:04.9057203Z   ...
+2026-12-10T01:22:04.9057654Z # Subtest: a screen stuck at ~20 fps steps down, and keeps stepping while it stays slow
+2026-12-10T01:22:04.9058278Z ok 195 - a screen stuck at ~20 fps steps down, and keeps stepping while it stays slow
+2026-12-10T01:22:04.9058698Z   ---
+2026-12-10T01:22:04.9058948Z   duration_ms: 0.148914
+2026-12-10T01:22:04.9059228Z   type: 'test'
+2026-12-10T01:22:04.9059483Z   ...
+2026-12-10T01:22:04.9059821Z # Subtest: the first second of a stage is not judged
+2026-12-10T01:22:04.9060257Z ok 196 - the first second of a stage is not judged
+2026-12-10T01:22:04.9060606Z   ---
+2026-12-10T01:22:04.9060862Z   duration_ms: 0.084017
+2026-12-10T01:22:04.9061139Z   type: 'test'
+2026-12-10T01:22:04.9061388Z   ...
+2026-12-10T01:22:04.9061733Z # Subtest: after a step it settles before judging again
+2026-12-10T01:22:04.9062336Z ok 197 - after a step it settles before judging again
+2026-12-10T01:22:04.9062712Z   ---
+2026-12-10T01:22:04.9062968Z   duration_ms: 0.081833
+2026-12-10T01:22:04.9063243Z   type: 'test'
+2026-12-10T01:22:04.9063516Z   ...
+2026-12-10T01:22:04.9063973Z # Subtest: one huge gap (the app was in the background) cannot trigger a step by itself
+2026-12-10T01:22:04.9064645Z ok 198 - one huge gap (the app was in the background) cannot trigger a step by itself
+2026-12-10T01:22:04.9065083Z   ---
+2026-12-10T01:22:04.9065334Z   duration_ms: 0.109334
+2026-12-10T01:22:04.9065600Z   type: 'test'
+2026-12-10T01:22:04.9065843Z   ...
+2026-12-10T01:22:04.9066202Z # Subtest: a hiccup in a healthy run does not step down
+2026-12-10T01:22:04.9066661Z ok 199 - a hiccup in a healthy run does not step down
+2026-12-10T01:22:04.9067002Z   ---
+2026-12-10T01:22:04.9067260Z   duration_ms: 0.116766
+2026-12-10T01:22:04.9067533Z   type: 'test'
+2026-12-10T01:22:04.9067781Z   ...
+2026-12-10T01:22:04.9068273Z # Subtest: the first four seconds of a stage are not judged (a slow start is start-up work)
+2026-12-10T01:22:04.9068920Z ok 200 - the first four seconds of a stage are not judged (a slow start is start-up work)
+2026-12-10T01:22:04.9069357Z   ---
+2026-12-10T01:22:04.9069608Z   duration_ms: 0.102364
+2026-12-10T01:22:04.9069868Z   type: 'test'
+2026-12-10T01:22:04.9070120Z   ...
+2026-12-10T01:22:04.9070709Z # Subtest: steady frames after a step down bring the sharper picture back, once; slow again after that and it stays down
+2026-12-10T01:22:04.9071559Z ok 201 - steady frames after a step down bring the sharper picture back, once; slow again after that and it stays down
+2026-12-10T01:22:04.9072244Z   ---
+2026-12-10T01:22:04.9072510Z   duration_ms: 0.283877
+2026-12-10T01:22:04.9073029Z   type: 'test'
+2026-12-10T01:22:04.9073283Z   ...
+2026-12-10T01:22:04.9073790Z # Subtest: a step up offered at full quality does not undo the next step down
+2026-12-10T01:22:04.9074337Z ok 202 - a step up offered at full quality does not undo the next step down
+2026-12-10T01:22:04.9074722Z   ---
+2026-12-10T01:22:04.9075144Z   duration_ms: 0.236215
+2026-12-10T01:22:04.9075428Z   type: 'test'
+2026-12-10T01:22:04.9075682Z   ...
+2026-12-10T01:22:05.1100698Z # Subtest: a hind foot lands an ODD number of strides behind the lead print, about its body's length: on a print a front foot has used
+2026-12-10T01:22:05.1101915Z ok 203 - a hind foot lands an ODD number of strides behind the lead print, about its body's length: on a print a front foot has used
+2026-12-10T01:22:05.1102857Z   ---
+2026-12-10T01:22:05.1103198Z   duration_ms: 1.426314
+2026-12-10T01:22:05.1103563Z   type: 'test'
+2026-12-10T01:22:05.1103882Z   ...
+2026-12-10T01:22:05.1104589Z # Subtest: every foot comes down on the one line of prints, a hind foot where a front foot stood; the foot in the air only moves forward
+2026-12-10T01:22:05.1161691Z ok 204 - every foot comes down on the one line of prints, a hind foot where a front foot stood; the foot in the air only moves forward
+2026-12-10T01:22:05.1283417Z   ---
+2026-12-10T01:22:05.1327992Z   duration_ms: 30.136419
+2026-12-10T01:22:05.1328571Z   type: 'test'
+2026-12-10T01:22:05.1328911Z   ...
+2026-12-10T01:22:05.1330164Z # Subtest: THE PROPERTY (the lead, 12-05), counted: once its hindmost foot has left a print, no foot lands on it again for the rest of the stretch: the walk, the look-back, the half-step and marking time, both ways, both settings
+2026-12-10T01:22:05.1331863Z ok 205 - THE PROPERTY (the lead, 12-05), counted: once its hindmost foot has left a print, no foot lands on it again for the rest of the stretch: the walk, the look-back, the half-step and marking time, both ways, both settings
+2026-12-10T01:22:05.1332891Z   ---
+2026-12-10T01:22:05.1333216Z   duration_ms: 55.906744
+2026-12-10T01:22:05.1333585Z   type: 'test'
+2026-12-10T01:22:05.1333907Z   ...
+2026-12-10T01:22:05.1334648Z # Subtest: its hips and shoulders ride at its own steady pace and never jump: under 3 px a frame, and every foot stays within a leg's reach of its joint
+2026-12-10T01:22:05.1335740Z ok 206 - its hips and shoulders ride at its own steady pace and never jump: under 3 px a frame, and every foot stays within a leg's reach of its joint
+2026-12-10T01:22:05.1336393Z   ---
+2026-12-10T01:22:05.1336722Z   duration_ms: 12.705077
+2026-12-10T01:22:05.1337088Z   type: 'test'
+2026-12-10T01:22:05.1337398Z   ...
+2026-12-10T01:22:05.1338053Z # Subtest: its head: low on the walk, lifting for the stop, up through it; back along its path for a look; down for a sniff
+2026-12-10T01:22:05.1338955Z ok 207 - its head: low on the walk, lifting for the stop, up through it; back along its path for a look; down for a sniff
+2026-12-10T01:22:05.1339524Z   ---
+2026-12-10T01:22:05.1339838Z   duration_ms: 6.129634
+2026-12-10T01:22:05.1340185Z   type: 'test'
+2026-12-10T01:22:05.1340486Z   ...
+2026-12-10T01:22:05.1341094Z # Subtest: the tell swings its head to HIM, whichever side he is on, and its leading front foot is raised for the stamp
+2026-12-10T01:22:05.1341951Z ok 208 - the tell swings its head to HIM, whichever side he is on, and its leading front foot is raised for the stamp
+2026-12-10T01:22:05.1342654Z   ---
+2026-12-10T01:22:05.1342972Z   duration_ms: 2.240778
+2026-12-10T01:22:05.1343310Z   type: 'test'
+2026-12-10T01:22:05.1343630Z   ...
+2026-12-10T01:22:05.1344245Z # Subtest: the pose is one record a giant, written in place: the same object and the same arrays every frame
+2026-12-10T01:22:05.1345092Z ok 209 - the pose is one record a giant, written in place: the same object and the same arrays every frame
+2026-12-10T01:22:05.1345646Z   ---
+2026-12-10T01:22:05.1345961Z   duration_ms: 0.612982
+2026-12-10T01:22:05.1346308Z   type: 'test'
+2026-12-10T01:22:05.1346629Z   ...
+2026-12-10T01:22:05.1347334Z # Subtest: it stands FIVE times his drawn height unless its data says otherwise, and that height is the inventory's measure of him
+2026-12-10T01:22:05.1348866Z ok 210 - it stands FIVE times his drawn height unless its data says otherwise, and that height is the inventory's measure of him
+2026-12-10T01:22:05.1349485Z   ---
+2026-12-10T01:22:05.1349981Z   duration_ms: 0.22652
+2026-12-10T01:22:05.1350332Z   type: 'test'
+2026-12-10T01:22:05.1350645Z   ...
+2026-12-10T01:22:05.1351505Z # Subtest: footStart, first foot given: the same four places as any stance, each foot a stride behind the one that landed after it, the first to lift the furthest back of its pair
+2026-12-10T01:22:05.1353785Z ok 211 - footStart, first foot given: the same four places as any stance, each foot a stride behind the one that landed after it, the first to lift the furthest back of its pair
+2026-12-10T01:22:05.1354553Z   ---
+2026-12-10T01:22:05.1354870Z   duration_ms: 0.398879
+2026-12-10T01:22:05.1355327Z   type: 'test'
+2026-12-10T01:22:05.1355666Z   ...
+2026-12-10T01:22:05.1356615Z # Subtest: seatFaults, one body: a frog line may sit on any print the body has marked, the stretches before it and after it too; with the stretches not joined the same seats are refused
+2026-12-10T01:22:05.1358062Z ok 212 - seatFaults, one body: a frog line may sit on any print the body has marked, the stretches before it and after it too; with the stretches not joined the same seats are refused
+2026-12-10T01:22:05.1358865Z   ---
+2026-12-10T01:22:05.1359195Z   duration_ms: 0.987844
+2026-12-10T01:22:05.1359575Z   type: 'test'
+2026-12-10T01:22:05.1359922Z   ...
+2026-12-10T01:22:05.1361296Z # Subtest: RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp's dust and a spared miss's rumble lines (code-drawn touches); every planted sole stands on its print
+2026-12-10T01:22:05.1363702Z ok 213 - RED ON THE BASE (code-drawn stand-in shapes): the giant is ITS PAINTED PICTURES, every frame, both ways: its body (or lying, its lying picture) and its legs, and no path but a stamp's dust and a spared miss's rumble lines (code-drawn touches); every planted sole stands on its print
+2026-12-10T01:22:05.1364860Z   ---
+2026-12-10T01:22:05.1365211Z   duration_ms: 157.83186
+2026-12-10T01:22:05.1365594Z   type: 'test'
+2026-12-10T01:22:05.1365905Z   ...
+2026-12-10T01:22:05.1367316Z # Subtest: RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall's painted face stands exactly on the face he walks up to, its top under the roof, its foot on the floor; the broken heap at its scale on the floor
+2026-12-10T01:22:05.1369690Z ok 214 - RED ON THE BASE (stand-ins): its prints, its ring and its wall are their painted pictures; the cave light on a held print and a lit ring is the one code-drawn touch; the whole wall's painted face stands exactly on the face he walks up to, its top under the roof, its foot on the floor; the broken heap at its scale on the floor
+2026-12-10T01:22:05.1370857Z   ---
+2026-12-10T01:22:05.1371169Z   duration_ms: 0.879803
+2026-12-10T01:22:05.1371545Z   type: 'test'
+2026-12-10T01:22:05.1371859Z   ...
+2026-12-10T01:22:05.1372873Z # Subtest: ONE HEAD AT A TIME: through every head-lift, look, sniff, tell and stamp (both ways, 40 s each), no frame paints two body frames both over 15% strong; the head states all came
+2026-12-10T01:22:05.1374179Z ok 215 - ONE HEAD AT A TIME: through every head-lift, look, sniff, tell and stamp (both ways, 40 s each), no frame paints two body frames both over 15% strong; the head states all came
+2026-12-10T01:22:05.1374930Z   ---
+2026-12-10T01:22:05.1375244Z   duration_ms: 40.91449
+2026-12-10T01:22:05.1375585Z   type: 'test'
+2026-12-10T01:22:05.1375883Z   ...
+2026-12-10T01:22:05.1377081Z # Subtest: HE READS AT ITS FEET: a near leg he stands at (12 px behind its sole, or on it) is see-through (LEG_SEE); 200 px off it is whole; walked past it 2 px at a time its strength never jumps more than 0.06 a step; its far legs and body are untouched; and up over its middle nothing changes
+2026-12-10T01:22:05.1379459Z ok 216 - HE READS AT ITS FEET: a near leg he stands at (12 px behind its sole, or on it) is see-through (LEG_SEE); 200 px off it is whole; walked past it 2 px at a time its strength never jumps more than 0.06 a step; its far legs and body are untouched; and up over its middle nothing changes
+2026-12-10T01:22:05.1380487Z   ---
+2026-12-10T01:22:05.1380808Z   duration_ms: 7.953445
+2026-12-10T01:22:05.1381143Z   type: 'test'
+2026-12-10T01:22:05.1381463Z   ...
+2026-12-10T01:22:06.2966101Z # frogs in the giant's prints (normal): 24 landings, 12 new prints, 1 half-steps, 22 hops of 2 frogs before the last print set them off to their pool; frames a frog was on the ground 1946, on one of its prints 1946; in the air 286
+2026-12-10T01:22:06.3284024Z # frogs in the giant's prints (easy): 23 landings, 12 new prints, 0 half-steps, 22 hops of 2 frogs before the last print set them off to their pool; frames a frog was on the ground 1796, on one of its prints 1796; in the air 286
+2026-12-10T01:22:06.3963811Z # Subtest: the toy row lays two giants and the wall, and both pass checkGait
+2026-12-10T01:22:06.3983292Z ok 217 - the toy row lays two giants and the wall, and both pass checkGait
+2026-12-10T01:22:06.4022749Z   ---
+2026-12-10T01:22:06.4113075Z   duration_ms: 6.237145
+2026-12-10T01:22:06.4223228Z   type: 'test'
+2026-12-10T01:22:06.4423277Z   ...
+2026-12-10T01:22:06.4493936Z # Subtest: the lay refuses what would break a beat, each planted once: two giants on one name whose stretches overlap; a giant and a script on one name; and the piece's claim throws on a beat another writer holds
+2026-12-10T01:22:06.4523603Z ok 218 - the lay refuses what would break a beat, each planted once: two giants on one name whose stretches overlap; a giant and a script on one name; and the piece's claim throws on a beat another writer holds
+2026-12-10T01:22:06.4552874Z   ---
+2026-12-10T01:22:06.4582545Z   duration_ms: 3.182904
+2026-12-10T01:22:06.4622672Z   type: 'test'
+2026-12-10T01:22:06.4652622Z   ...
+2026-12-10T01:22:06.4683035Z # Subtest: the walk and the stop on the engine's frames, and the beat the other pieces read: Normal a footfall every 24 frames, Easy every 27
+2026-12-10T01:22:06.4712993Z ok 219 - the walk and the stop on the engine's frames, and the beat the other pieces read: Normal a footfall every 24 frames, Easy every 27
+2026-12-10T01:22:06.4742473Z   ---
+2026-12-10T01:22:06.4752846Z   duration_ms: 103.106591
+2026-12-10T01:22:06.4753297Z   type: 'test'
+2026-12-10T01:22:06.4782733Z   ...
+2026-12-10T01:22:06.4800330Z # Subtest: a miss: the first of the stretch is spared (the beat flashes, nothing taken); the next turns its head 0.5 s (0.8 s Easy), then the stamp sets him back on the last firm print, no heart, no life
+2026-12-10T01:22:06.4809518Z ok 220 - a miss: the first of the stretch is spared (the beat flashes, nothing taken); the next turns its head 0.5 s (0.8 s Easy), then the stamp sets him back on the last firm print, no heart, no life
+2026-12-10T01:22:06.4811206Z   ---
+2026-12-10T01:22:06.4811744Z   duration_ms: 26.475826
+2026-12-10T01:22:06.4812393Z   type: 'test'
+2026-12-10T01:22:06.4812778Z   ...
+2026-12-10T01:22:06.4813563Z # Subtest: a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop's run
+2026-12-10T01:22:06.4814594Z ok 221 - a thumb held down gets nowhere: 60 s of it, and he is never past the print he held when the stop began by more than one stop's run
+2026-12-10T01:22:06.4815217Z   ---
+2026-12-10T01:22:06.4815538Z   duration_ms: 151.858711
+2026-12-10T01:22:06.4815883Z   type: 'test'
+2026-12-10T01:22:06.4816199Z   ...
+2026-12-10T01:22:06.4817189Z # Subtest: a follower's honest thumb (down while it walks and he is behind it, up when it stops) follows it to the end of its stretch: no miss, no foot on him, and every put-back print is one its hindmost foot has left
+2026-12-10T01:22:06.4818675Z ok 222 - a follower's honest thumb (down while it walks and he is behind it, up when it stops) follows it to the end of its stretch: no miss, no foot on him, and every put-back print is one its hindmost foot has left
+2026-12-10T01:22:06.4819957Z   ---
+2026-12-10T01:22:06.4820276Z   duration_ms: 147.644276
+2026-12-10T01:22:06.4820802Z   type: 'test'
+2026-12-10T01:22:06.4821132Z   ...
+2026-12-10T01:22:06.4822252Z # Subtest: UNDER a giant that walks toward him, step for step: an honest thumb passes between its feet with no miss and no foot on him; a foot's shadow shows 0.6 s (0.9 s Easy) before it lands, on a print of its one line
+2026-12-10T01:22:06.4823775Z ok 223 - UNDER a giant that walks toward him, step for step: an honest thumb passes between its feet with no miss and no foot on him; a foot's shadow shows 0.6 s (0.9 s Easy) before it lands, on a print of its one line
+2026-12-10T01:22:06.4824596Z   ---
+2026-12-10T01:22:06.4824927Z   duration_ms: 48.481874
+2026-12-10T01:22:06.4825272Z   type: 'test'
+2026-12-10T01:22:06.4825631Z   ...
+2026-12-10T01:22:06.4826602Z # Subtest: PLANTED: a thumb that ignores the shadow and walks into the next landing is put back by the foot, onto a print it has left or where he came in, no heart; and never onto a print a foot will reach
+2026-12-10T01:22:06.4828030Z ok 224 - PLANTED: a thumb that ignores the shadow and walks into the next landing is put back by the foot, onto a print it has left or where he came in, no heart; and never onto a print a foot will reach
+2026-12-10T01:22:06.4828821Z   ---
+2026-12-10T01:22:06.4829137Z   duration_ms: 98.438716
+2026-12-10T01:22:06.4829483Z   type: 'test'
+2026-12-10T01:22:06.4829797Z   ...
+2026-12-10T01:22:06.4830705Z # Subtest: the closing: he walks up, it walks in and stands; he holds still, it sniffs, walks off, its last stamp breaks the wall, and he walks out; nothing is taken, and no foot knocks him in it
+2026-12-10T01:22:06.4832051Z ok 225 - the closing: he walks up, it walks in and stands; he holds still, it sniffs, walks off, its last stamp breaks the wall, and he walks out; nothing is taken, and no foot knocks him in it
+2026-12-10T01:22:06.4832933Z   ---
+2026-12-10T01:22:06.4833255Z   duration_ms: 44.426222
+2026-12-10T01:22:06.4833616Z   type: 'test'
+2026-12-10T01:22:06.4833950Z   ...
+2026-12-10T01:22:06.4834693Z # Subtest: the closing's last footfall is the beat's stamp (weight 2) at the wall; the two giants are one creature on ONE beat, its count running on
+2026-12-10T01:22:06.4835753Z ok 226 - the closing's last footfall is the beat's stamp (weight 2) at the wall; the two giants are one creature on ONE beat, its count running on
+2026-12-10T01:22:06.4836396Z   ---
+2026-12-10T01:22:06.4836721Z   duration_ms: 28.52715
+2026-12-10T01:22:06.4837068Z   type: 'test'
+2026-12-10T01:22:06.4837378Z   ...
+2026-12-10T01:22:06.4838589Z # Subtest: THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-step are no hop; a line seated between prints is refused
+2026-12-10T01:22:06.4840518Z ok 227 - THE FROGS LIVE IN ITS PRINTS, with the real giant: every frame a frog sits still it sits on a print its feet made; one hop a frog for each NEW print; a hind foot's landing and the half-step are no hop; a line seated between prints is refused
+2026-12-10T01:22:06.4841665Z   ---
+2026-12-10T01:22:06.4851816Z   duration_ms: 102.432492
+2026-12-10T01:22:06.4852432Z   type: 'test'
+2026-12-10T01:22:06.4852788Z   ...
+2026-12-10T01:22:06.4853634Z # Subtest: a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
+2026-12-10T01:22:06.4854831Z ok 228 - a firm print is a respawn point: a life lost on its stretch puts him back on the last print he won, and it stands a moment before it listens again
+2026-12-10T01:22:06.4855547Z   ---
+2026-12-10T01:22:06.4855891Z   duration_ms: 38.862975
+2026-12-10T01:22:06.4856257Z   type: 'test'
+2026-12-10T01:22:06.4856588Z   ...
+2026-12-10T01:22:06.4857678Z # Subtest: a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace
+2026-12-10T01:22:06.4858963Z ok 229 - a lost life puts him back before its stretch and it starts over, waiting; on its stretch nothing is heard before the grace
+2026-12-10T01:22:06.4859633Z   ---
+2026-12-10T01:22:06.4859966Z   duration_ms: 18.969864
+2026-12-10T01:22:06.4860331Z   type: 'test'
+2026-12-10T01:22:06.4860665Z   ...
+2026-12-10T01:22:06.5723921Z # Subtest: the reuse band is the flown bounce-alone climb less SPARE, over one jump's climb plus SPARE, on every judged scope
+2026-12-10T01:22:06.5773957Z ok 230 - the reuse band is the flown bounce-alone climb less SPARE, over one jump's climb plus SPARE, on every judged scope
+2026-12-10T01:22:06.5833631Z   ---
+2026-12-10T01:22:06.5893158Z   duration_ms: 0.755155
+2026-12-10T01:22:06.5923033Z   type: 'test'
+2026-12-10T01:22:06.5953087Z   ...
+2026-12-10T01:22:06.6013676Z # Subtest: 1-8: a 150 px reused bounce is judged clean; a 240 px one still needs the combo (refused while untaught); 1-1 and a teach node keep the teach band (planted)
+2026-12-10T01:22:06.6073767Z ok 231 - 1-8: a 150 px reused bounce is judged clean; a 240 px one still needs the combo (refused while untaught); 1-1 and a teach node keep the teach band (planted)
+2026-12-10T01:22:06.6103074Z   ---
+2026-12-10T01:22:06.6133150Z   duration_ms: 1.716029
+2026-12-10T01:22:06.6193125Z   type: 'test'
+2026-12-10T01:22:06.6223322Z   ...
+2026-12-10T01:22:08.9902518Z # Subtest: floorRoll.catchStyles ['log', 'branch'] alternates the catches; absent, every catch is a branch (planted: all branch)
+2026-12-10T01:22:08.9933485Z ok 232 - floorRoll.catchStyles ['log', 'branch'] alternates the catches; absent, every catch is a branch (planted: all branch)
+2026-12-10T01:22:08.9958975Z   ---
+2026-12-10T01:22:08.9983202Z   duration_ms: 3513.646877
+2026-12-10T01:22:09.0009408Z   type: 'test'
+2026-12-10T01:22:09.0033769Z   ...
+2026-12-10T01:22:09.7361036Z # Subtest: column dress: one at the foot of every column on every roll and both settings, inside it, its foot sunk by the spec; nothing else moves
+2026-12-10T01:22:09.7362681Z ok 233 - column dress: one at the foot of every column on every roll and both settings, inside it, its foot sunk by the spec; nothing else moves
+2026-12-10T01:22:09.7363414Z   ---
+2026-12-10T01:22:09.7363781Z   duration_ms: 3517.947605
+2026-12-10T01:22:09.7364281Z   type: 'test'
+2026-12-10T01:22:09.7364706Z   ...
+2026-12-10T01:22:09.7366169Z # Subtest: column dress (planted RED): moved 60 px off its foot, or out of its column, or one missing, is found by name
+2026-12-10T01:22:09.7368260Z ok 234 - column dress (planted RED): moved 60 px off its foot, or out of its column, or one missing, is found by name
+2026-12-10T01:22:09.7368848Z   ---
+2026-12-10T01:22:09.7369180Z   duration_ms: 128.578607
+2026-12-10T01:22:09.7369540Z   type: 'test'
+2026-12-10T01:22:09.7369851Z   ...
+2026-12-10T01:22:09.7372585Z # Subtest: column dress (planted RED): a column narrower than the piece is refused by name, never laid over its walls
+2026-12-10T01:22:09.7374000Z ok 235 - column dress (planted RED): a column narrower than the piece is refused by name, never laid over its walls
+2026-12-10T01:22:09.7374614Z   ---
+2026-12-10T01:22:09.7374945Z   duration_ms: 115.200465
+2026-12-10T01:22:09.7375311Z   type: 'test'
+2026-12-10T01:22:09.7375630Z   ...
+2026-12-10T01:22:09.7384912Z # Subtest: column dress: the piece draws each one on layer back by its inventory id, in its box, only near the view; none without a dress
+2026-12-10T01:22:09.7385989Z ok 236 - column dress: the piece draws each one on layer back by its inventory id, in its box, only near the view; none without a dress
+2026-12-10T01:22:09.7386682Z   ---
+2026-12-10T01:22:09.7387065Z   duration_ms: 82.580925
+2026-12-10T01:22:09.7387441Z   type: 'test'
+2026-12-10T01:22:09.7387788Z   ...
+2026-12-10T01:22:09.7388450Z # Subtest: column dress: a stage that lays one asks for its sheet before its first frame; a stage without one does not
+2026-12-10T01:22:09.7389886Z ok 237 - column dress: a stage that lays one asks for its sheet before its first frame; a stage without one does not
+2026-12-10T01:22:09.7390511Z   ---
+2026-12-10T01:22:09.7390876Z   duration_ms: 117.355931
+2026-12-10T01:22:09.7391256Z   type: 'test'
+2026-12-10T01:22:09.7392552Z   ...
+2026-12-10T01:22:44.9400707Z # HOP RIM counts: found on Normal roll 4 (1 roll(s) tried): the rim at (821, 1572) facing right, its light asleep; rims gone over 1, dark 0
+2026-12-10T01:25:23.9697162Z ##[error]The operation was canceled.
+2026-12-10T01:25:23.9868895Z Post job cleanup.
+2026-12-10T01:25:24.1202965Z [command]/usr/bin/git version
+2026-12-10T01:25:24.1262949Z git version 2.56.1
+2026-12-10T01:25:24.1404804Z Temporarily overriding HOME='/home/runner/work/_temp/eb9eed18-df1d-4672-a78e-6fae02299c3a' before making global git config changes
+2026-12-10T01:25:24.1452875Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T01:25:24.1474232Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-10T01:25:24.1559713Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T01:25:24.1646434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T01:25:24.2463249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T01:25:24.2487756Z http.https://github.com/.extraheader
+2026-12-10T01:25:24.2553418Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T01:25:24.2640451Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T01:25:24.3113034Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T01:25:24.3130697Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T01:25:24.3996757Z Cleaning up orphan processes
+2026-12-10T01:25:24.4244957Z Terminate orphan process: pid (2307) (npm exec tsx --)
+2026-12-10T01:25:24.4330218Z Terminate orphan process: pid (2319) (sh)
+2026-12-10T01:25:24.4399589Z Terminate orphan process: pid (2320) (node)
+2026-12-10T01:25:24.4540019Z Terminate orphan process: pid (2331) (node)
+2026-12-10T01:25:24.4574755Z Terminate orphan process: pid (3170) (node)
+2026-12-10T01:25:24.4614340Z Terminate orphan process: pid (3178) (esbuild)
+2026-12-10T01:25:24.4646690Z Terminate orphan process: pid (3385) (node)
+2026-12-10T01:25:24.4668064Z Terminate orphan process: pid (3393) (esbuild)
+2026-12-10T01:25:24.4690007Z Terminate orphan process: pid (3652) (node)
+2026-12-10T01:25:24.4704841Z Terminate orphan process: pid (3660) (esbuild)
+2026-12-10T01:25:24.4742368Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

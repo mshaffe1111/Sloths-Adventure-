@@ -1,0 +1,18 @@
+The 22 names (16 distinct tails) the plain search did not find, each tail searched (fixed string, its words after the template part) in the test files changed 6cfa973e8..bd07a3db5:
+src/game/hunted.test.ts  <- "steps on the leaves in reach wake it WAR" (a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not)
+src/game/hunted.test.ts  <- "steps on the leaves in reach wake it WAR" (a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not)
+src/game/hunted.test.ts  <- "hunting, he steps into the moss curtain " (b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught)
+src/game/hunted.test.ts  <- "hunting, he steps into the moss curtain " (b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught)
+src/game/hunted.test.ts  <- "a lantern stops it: the chase never ente" (c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt)
+src/game/hunted.test.ts  <- "a lantern stops it: the chase never ente" (c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt)
+src/game/hunted.test.ts  <- "the catch is the tangle: back at the LAS" (d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-)
+src/game/hunted.test.ts  <- "the catch is the tangle: back at the LAS" (d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put)
+src/game/pebbleRow.test.ts  <- "picked up from the row and thrown, the p" (on the engine (easy): picked up from the row and thrown, the pebble lands with a noise and draws the head off )
+src/game/pebbleRow.test.ts  <- "picked up from the row and thrown, the p" (on the engine (normal): picked up from the row and thrown, the pebble lands with a noise and draws the head of)
+src/game/helpRungFlight.test.ts:192 <- "no taught words for a" (searched again: the first key was wrong) (the root's creep has no taught words for a keys: three drops say nothing, logged untaught)
+src/game/helpRungFlight.test.ts:192 <- "no taught words for a" (searched again: the first key was wrong) (the root's creep has no taught words for a pad: three drops say nothing, logged untaught)
+src/game/hush.test.ts:125 <- "a put-back, the hunter reset" (searched again: the first key was wrong) (the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset)
+src/game/hush.test.ts:125 <- "a put-back, the hunter reset" (searched again: the first key was wrong) (the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset)
+src/game/helpRungFlight.test.ts  <- "three drops off the root into the water," (three drops off the root into the water, the creep line once, at the 3rd)
+src/game/helpRungFlight.test.ts  <- "three falls short at a gap, the jump lin" (three falls short at a gap, the jump line once, at the 3rd)
+Every one of the 22 located in a test file changed by a merged branch.

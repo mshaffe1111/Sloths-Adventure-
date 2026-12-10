@@ -1,6 +1,6 @@
 # REL-0109: the 0.10.9 candidate (3-4 The Humming Glowworms, 3-5 Sleeping Vines, Dot's help rung, the growth check as played)
 
-**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `bd07a3db5` (run 48453927816: {{RUN_RESULT}}). Matt has played it (your
+**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `bd07a3db5` (run 48453927816: success, 30 of 30 jobs). Matt has played it (your
 test link republished 9:16 PM from bd07a3db5: "Both ate good"), which is not "push". On Matt's word "push": open the PR from `release-0.10.9`
 to `main` with `reference/qa-reports/REL-0109/PR-BODY.md` (not a draft). If PR #84 (0.10.8) is still open, merge order matters: #84 first,
 or this PR carries 0.10.8 too.
@@ -11,7 +11,7 @@ the branch is report-only (`reference/qa-reports/REL-0109`, `[skip ci]`; CHECKED
 Freezes in order (each refreeze on the lead's ruling): `634363850` 8:02 PM (run 48445060448: gates red on timecheck only, DIRECT-34's report
 dated 12-10; cancelled by the next push) -> `aaa906c41` 8:19 PM (that date fixed; run 48447473319 cancelled) -> `50c78ed41` 8:25 PM (the medal clue, chosen by the lead with
 Matt's permission; **run 48448210839 success 30/30**) -> **`bd07a3db5` 9:07 PM** (DIRECT-34's ending fix, the lead's ruling 8:42 PM).
-Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8:02 PM; last freeze 9:07 PM; this report {{NOW}}.
+Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8:02 PM; last freeze 9:07 PM; this report 9:43 PM.
 
 ## What is in it (merges --no-ff by hash, never rebased; conflicts only list unions, both sides kept)
 - `t-eng-help` `318f8c806` (ENG-HL1) -> `4901eef12`; `t-eng-grow` `39c9256e` (ENG-GROW) -> `61ebb307a`; `t-direct-34` `34833a217` -> `bcddfe1ce`,
@@ -27,9 +27,9 @@ Clock (all from `date`): started 6:05 PM; phase 1 merged 6:09 PM; first freeze 8
 ## The check table (on bd07a3db5 unless a row names another head; "stands" rows carry their proof)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate run 48453927816 (head_sha bd07a3db5) | {{RUN_JOBS}} | {{RUN_RESULT}} |
-| CI test (1)-(6), the suite | {{SUITE}} | {{SUITE_RESULT}} |
-| the suite by name vs 0.10.8 (run 48218200099) | {{NAMEDIFF}} | every added/removed name located in a test file a merged branch changed (`final/suite-names-located-*.txt`) |
+| CI candidate run 48453927816 (head_sha bd07a3db5) | "conclusion success"; 30 jobs, 30 success (test 1-6, gates, drawcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7); created 02:07:17Z, done 02:42:24Z (9:07-9:42 PM ET); logs in `ci-48453927816/` | success, 30 of 30 jobs |
+| CI test (1)-(6), the suite | "# tests" 824 / 916 / 841 / 996 / 852 / 740 = **5,169**; "# fail 0" in every shard; 3 todo (the committed three, as 0.10.8) | PASS |
+| the suite by name vs 0.10.8 (run 48218200099) | 0.10.8 4,977 -> 5,169: + 194 names, - 2 (both renamed: ENG-GROW's "AS PLAYED" growth check, stageSheets' World 3 test naming 3-4's threads) (`final/suite-namediff-0.10.8-vs-bd07a3db5.txt`, the same diff as 50c78ed41's); vs 50c78ed41 (run 48448210839) identical by name | every added/removed name located in a test file a merged branch changed (`final/suite-names-located-50c78ed41.txt`; the 22 template-built names by their fixed words, `final/unlocated-tails-located-bd07a3db5.txt`) |
 | CI gates / gates: tsc, artcheck, vite build, chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, clipcheck, kbdcheck | tsc PASS; "art check: 1044 images" PASS (0.10.8: 1027, + the 17 new); "chunkcheck: PASS" (68 JS, 22 at the start); knowncheck PASS; "generality check: 92 engine files ... 26 literals, 26 known" PASS; "coveragecheck: PASS"; "roadmap: 507 open, 62 done" PASS; timecheck PASS; clipcheck "PASS (83 known) (491 s)"; kbdcheck "PASS (115 s)"; the job 14.8 of 30 min | success |
 | CI drawcheck; paintcheck 0-2; rolled 1-10; seedplan + seedlists 1-7 | drawcheck "played 48 of 48 asked", "PASS (1096 s)", 20.6 of 45 min; paintcheck "2218 / 2196 / 2096 builds", PASS, 0 new; rolledplan + rolled 1-10: 572 tests, 571 pass, 0 fail, 1 todo (0.10.8: 564; + 8 named, none removed, all from t-direct-34's two new files: `final/rolled-namediff-0.10.8-vs-bd07a3db5.txt`; identical by name to 50c78ed41's run); seedplan + seedlists 1-7 PASS, the slowest 24.8 of 50 min | success, 23 of 23 jobs; no job within 20% of its limit |
 | the same full set on 50c78ed41 (the freeze before; only level34.ts and its test differ) | run 48448210839: success, 30 of 30 jobs; suite 824/916/841/996/852/740 = 5,169, 0 fail, 3 todo | success |

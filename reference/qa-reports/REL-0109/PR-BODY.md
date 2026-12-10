@@ -1,7 +1,7 @@
 # Release 0.10.9: two new World 3 stages, The Humming Glowworms (3-4) and Sleeping Vines (3-5), and Dot's help when you're stuck
 
 **Candidate:** `release-0.10.9` @ `bd07a3db5171a5ae66c82fbb8e6a8afabb0a0f48` (the frozen head). Commits after it on the branch are report-only
-(`reference/qa-reports/REL-0109`, `[skip ci]`). Its full candidate run, **48453927816, is {{CI_RESULT}}**, with head_sha = that commit.
+(`reference/qa-reports/REL-0109`, `[skip ci]`). Its full candidate run, **48453927816, is success: 30 of 30 jobs**, with head_sha = that commit.
 The freeze before it (`50c78ed41`; only 3-4's data and its test differ) had its own full run, 48448210839: success, 30 of 30 jobs.
 
 **Built on 0.10.8** (`release-0.10.8` @ `6cfa973e8`, PR #84). If #84 is merged first, this PR shows only 0.10.9's changes; if not, it carries
@@ -62,7 +62,7 @@ Matt played both stages on his test link, built from this frozen head (the lead'
 | # | Gate | Result |
 |---|---|---|
 | 1 | `npx tsc --noEmit -p .` | PASS (CI gates job; here on bd07a3db5, EXIT 0; and after every merge) |
-| 2 | the full suite, deploy.yml's 6 shards | {{SUITE_ROW}} |
+| 2 | the full suite, deploy.yml's 6 shards | PASS: 824 / 916 / 841 / 996 / 852 / 740 = **5,169 tests**, 0 fail, 3 committed TODOs (as before). 0.10.8's 4,977 + 194 names - 2 (the 2 renamed, their new names among the 194: ENG-GROW's growth check "AS PLAYED", stageSheets' World 3 test naming 3-4's threads), named test by test, each found in a test file a merged branch changed (`final/suite-namediff-0.10.8-vs-bd07a3db5.txt`, `final/suite-names-located-50c78ed41.txt`); identical by name to 50c78ed41's run |
 | 3 | `BASE_PATH=/Sloths-Adventure-/ npx vite build`, no asset over 4 MiB | PASS: largest file 2,814,618 B; index 844,597 B (0.10.8: 803,837); cast 1,801,791 B |
 | 4 | chunkcheck | PASS: 68 JS files, 22 at the start, every one under 3,994,304 B (CI and here) |
 | 5 | `npm run build:store` | PASS: "no tracking, ads, collector, service worker or outside addresses" |
