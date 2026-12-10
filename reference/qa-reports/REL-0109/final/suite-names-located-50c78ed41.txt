@@ -1,0 +1,199 @@
++ 1x OK  src/game/dotLight.test.ts | 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a
++ 1x OK  src/game/helpRungFlight.test.ts | 1-1 keeps its own ladder: no rung there
++ 1x OK  src/game/helpLineWait.test.ts | 1-1's ladder line comes as soon as he taps the card ahead
++ 1x OK  src/game/helpLineWait.test.ts | 1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past
++ 1x OK  src/game/helpLineWait.test.ts | 1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never
++ 1x OK  src/game/helpRungFlight.test.ts | 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put
++ 1x ??   | 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
++ 1x ??   | 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
++ 1x ??   | 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
++ 1x OK  src/game/helpRungFlight.test.ts | 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and com
++ 1x OK  src/game/helpRungFlight.test.ts | 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it
++ 1x OK  src/game/helpRungFlight.test.ts | 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not sa
++ 1x OK  src/game/helpRungFlight.test.ts | 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
++ 1x ??   | 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
++ 1x ??   | 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
++ 1x ??   | 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
++ 1x OK  src/game/dotLight.test.ts | 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (bot
++ 1x OK  src/game/dotLight.test.ts | 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's st
++ 1x OK  src/game/dotLight.test.ts | 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card;
++ 1x ??   | 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
++ 1x ??   | 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
++ 1x ??   | 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
++ 1x ??   | 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says no
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says not
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says 
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says 
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says n
++ 1x OK  src/game/helpRungFlight.test.ts | 3-6 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th say
++ 1x OK  src/game/dotLight.test.ts | 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no h
++ 1x OK  src/game/humMusic.test.ts | A NOTE YOU HEAR: a TRUE note rings clear, a SOFT one pale (the same pitch: never a wrong note), each voiced on
++ 1x OK  src/game/railHunter.test.ts | ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its
++ 1x OK  src/game/hum.test.ts | CONTACT, one note a pass: touched on his body, crept past under its end, never one hung too high; again on the
++ 1x OK  src/game/barRows.test.ts | DRIPS: a drip on its beat finds him standing under it as it falls (a heart on Normal, a knock on Easy), and ne
++ 1x OK  src/game/humMusic.test.ts | EASY: the band plays every other note for him (the weak beats only, from the phrase's ONE), so the tune still 
++ 1x OK  src/game/railHunter.test.ts | Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
++ 1x OK  src/game/directLevel34.test.ts | Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no m
++ 1x OK  src/game/directLevel35.test.ts | Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more
++ 1x OK  src/game/phraseCheck.test.ts | FLOWN: REACH.carry is the flight's: from the hum toy's floor end (the lip) at a full run, a held press from 10
++ 1x OK  src/game/phraseCheck.test.ts | FLOWN: from the creep ledge, a running jump catches the root and a held creep meets every note no later than t
++ 1x OK  src/game/phraseCheck.test.ts | FLOWN: his full run for a phrase's reach in time (a bar and its bars) never goes past the reach the check hold
++ 1x OK  src/game/phraseCheck.test.ts | FLOWN: on the climb ledge, the hum climb is grabbed where he stands and each knot comes a beat after the one b
++ 1x OK  src/game/phraseCheck.test.ts | FLOWN: standing, his middle never gets more than half his body (BODY_W / 2 = 22 px) past a floor's end, runnin
++ 1x OK  src/game/phraseCheck.test.ts | GREEN: both toys lay on both settings (the hum toy as laid; the bar toy and its pit row with the pool named as
++ 1x OK  src/game/hum.test.ts | JUDGED on the beat: set off on ONE and a steady creep plays every thread TRUE, each note off by exactly his se
++ 1x OK  src/game/hum.test.ts | KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and set
++ 1x OK  src/game/barRows.test.ts | LIANAS: laid swinging the bar on the tempo's lock, fitted to their neighbours at lay as the engine fits them, 
++ 1x OK  src/game/barRows.test.ts | LIT CAPS: beat pads that keep the bar: dark on their clock, never turned at a put-back; tempoFaults takes a ba
++ 1x OK  src/game/directLevel34.test.ts | Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the jo
++ 1x OK  src/game/directLevel35.test.ts | Matt's words, verbatim (his answer "A", 4:08 PM 12-09), each laid once where the file puts it, as its kind; th
++ 1x OK  src/game/humMusic.test.ts | NO NEW ALLOCATION PER STEP: the cue list and its cues are reused (the note path makes nothing a frame)
++ 1x OK  src/game/helpRung.test.ts | NO NEW WORDS: every rung line is a line the game already teaches
++ 1x OK  src/game/phraseCheck.test.ts | NO RULE 0 (the lead, 10:27 PM 12-08): the toy's creep, caught by a jump off the ledge's lip over the water (as
++ 1x OK  src/game/humMusic.test.ts | ON THE AUDIO CLOCK: a cue at game time g sounds at g's audio moment to within one frame, ahead or (the piece's
++ 1x OK  src/game/humMusic.test.ts | ON THE AUDIO CLOCK: game time standing (a lost life's down) cuts what has not sounded; going back cuts too
++ 1x OK  src/game/phraseCheck.test.ts | PLANT a cap row inside a phrase's reach (the bar toy's caps moved to just past its pool): refused by name, eac
++ 1x OK  src/game/phraseCheck.test.ts | PLANT a note a beat too far: one creep thread moved a beat of his creep on, and the creep's count-in cut from 
++ 1x OK  src/game/phraseCheck.test.ts | PLANT the bar toy without its named put-back: the pool is a soft-water gap in reach, the pit row's a fall gap;
++ 1x OK  src/game/phraseCheck.test.ts | PLANT the creep as it stood at 6ebf82223 (its floor run on to the first note): the first note is met on foot, 
++ 1x OK  src/game/barRows.test.ts | TEMPO: a direct layout's tempo is its stage's: the bar runs on the real engine, its length the setting's
++ 1x OK  src/game/humMusic.test.ts | THE BAND BUILDS: +1 layer on each clean phrase, entering on the next bar line (never mid-bar); back to the hum
++ 1x OK  src/game/humMusic.test.ts | THE BAND IS DRUMLESS and in the tune's key: every band cue is a pad, a bass or a figure on a step of the scale
++ 1x OK  src/game/humJoin.test.ts | THE JOIN, the toy played to the door by the bots, both settings, clean and soft: the replay's ring calls are h
++ 1x OK  src/game/barRows.test.ts | THE PHRASE on the real engine: it starts on the first ONE after he steps off the ledge; a respawn puts him bac
++ 1x OK  src/game/humReplay.test.ts | THE REPLAY at the door, both settings: his performance again, in his order, from the next beat, the same marks
++ 1x OK  src/game/barRows.test.ts | THE SOFT FALL (the lead's ruling): on Easy a fall during a phrase puts him back on ITS ledge, no heart, the ph
++ 1x OK  src/game/barRows.test.ts | THE SPLASH (the lead's ruling, 11:16 AM ET): in soft water during a phrase he is put back on ITS ledge, both s
++ 1x OK  src/game/humSound.test.ts | THE TOY, played on the engine, both settings: a clean creep rings the tune's first six notes TRUE on their bea
++ 1x OK  src/game/humMusic.test.ts | THE TUNE: its steps are the lullaby's, played in order across the stage's phrases (creep then climb); a lone t
++ 1x OK  src/game/railHunter.test.ts | WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full
++ 1x ??   | a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
++ 1x ??   | a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
++ 1x OK  src/game/humJoin.test.ts | a BAR-LATE set-off (he catches the root a moment after a ONE and creeps at once: the phrase's ONE is the next 
++ 1x OK  src/game/humArt.test.ts | a DRIP is its painted drop by its beat time: swelling through its tell, falling, splashing ~0.3 s where it lan
++ 1x OK  src/game/humArt.test.ts | a LIT CAP is lit while its clock is quiet, dims through its warning (the dim is the warning) and is sunk while
++ 1x OK  src/game/humReplay.test.ts | a RESPAWN keeps what he played: notes played before it are still in the record, and a phrase thread never play
++ 1x OK  src/game/hum.test.ts | a SKIPPED knot (the lead's ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phr
++ 1x OK  src/game/humReplay.test.ts | a SOFT performance replays PALE and tallies short: rushed half a beat, the creep notes replay soft (pale), the
++ 1x OK  src/game/humReplay.test.ts | a TAP (a punch: a still tap on the glass) ends the replay and brings the card: one press at the door, no note 
++ 1x OK  src/game/climbTime.test.ts | a climb the route does not reach reads NaN, never a short number (planted: the exit piece cut off)
++ 1x OK  src/game/humArt.test.ts | a fuse lights it as today: the stretch within the front's reach of its start is its woken tile, the rest aslee
++ 1x OK  src/game/railTime.test.ts | a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
++ 1x OK  src/game/railTime.test.ts | a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
++ 1x OK  src/game/hum.test.ts | a hum thread in words: its notes, its knots a set gap over his paws, the climb a knot a beat; the lay refuses 
++ 1x OK  src/game/climbTime.test.ts | a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s
++ 1x OK  src/audio/humBus.test.ts | a muted start, a context not running, or no audio core (headless): the hum plays nothing and makes no node
++ 1x OK  src/game/railHunter.test.ts | a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
++ 1x OK  src/game/hum.test.ts | a note's beat: with a phrase's start it is that beat of that phrase; without, the nearest time the stage's BAR
++ 1x OK  src/game/phrase.test.ts | a phrase starts on the first ONE after he steps off its ledge, never before, and runs its bars
++ 1x OK  src/game/helpRung.test.ts | a piece kind with no taught line for a control shape says nothing, and is listed for the lead
++ 1x OK  src/game/phrase.test.ts | a put-back at the ledge while its phrase plays: not started, listening at once, and it starts again on the nex
++ 1x OK  src/game/phrase.test.ts | a put-back somewhere else ends a phrase that is counting in or playing, and leaves a finished one as it ended
++ 1x OK  src/game/humMusic.test.ts | a replayed note (34D hands it in HumNote form) rings like a live one at the game time it is given
++ 1x OK  src/game/helpRung.test.ts | a rung line is help only once the rung says it (a lesson's own words stay a lesson's): struggle help, never on
++ 1x OK  src/game/humSound.test.ts | a stage that does not hum sounds as it did: 2-9 (the court drum) and 3-2 tick the drum as before, hear no hum 
++ 1x OK  src/game/humReplay.test.ts | a stage with NO hum thread: its exit starts no replay and files no tally (the thread toy, the bots to its door
++ 1x OK  src/game/humJoin.test.ts | a stage with NO hum thread: no hum music, no ring call, no replay, no tally (the bar toy: a tempo and no threa
++ 1x OK  src/components/humTally.test.ts | a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways a
++ 1x OK  src/game/phrase.test.ts | a step off exactly on a ONE starts the phrase on that ONE; a step later, on the next
++ 1x OK  src/game/phrase.test.ts | a time summed from 5,400 fixed steps (3 minutes) still reads its own bar and beat: float dust is never a beat 
++ 1x OK  src/game/railHunter.test.ts | after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
++ 1x OK  src/game/climbTime.test.ts | asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browse
++ 1x ??   | b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
++ 1x ??   | b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
++ 1x OK  src/game/phrase.test.ts | back on the ledge the phrase is not started; it starts again on the next ONE after he steps off (a new run)
++ 1x ??   | c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
++ 1x ??   | c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
++ 1x OK  src/game/helpRung.test.ts | counted per piece: three at three pieces say nothing
++ 1x ??   | d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-
++ 1x ??   | d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put
++ 1x OK  src/game/hush.test.ts | dry leaves: a sound every step walked, a creep quieter, standing none, off the leaves none
++ 1x OK  src/game/hunted.test.ts | e (easy): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and
++ 1x OK  src/game/hunted.test.ts | e (normal): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright a
++ 1x OK  src/game/hush.test.ts | each row is checked in lay.ts (a planted fault each)
++ 1x OK  src/game/barRows.test.ts | each row's check refuses a bad row, by name: the level is not laid
++ 1x OK  src/game/stageSheets.test.ts | every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its p
+- 1x OK  src/game/stageSheets.test.ts | every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its p
++ 1x OK  src/game/hunted.test.ts | f (easy): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from 
++ 1x OK  src/game/hunted.test.ts | f (normal): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away fro
++ 1x OK  src/game/phrase.test.ts | he steps off by taking hold of something over the ledge, by climbing past its height, or by dropping under it
++ 1x OK  src/game/dotLightRung.test.ts | hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 
++ 1x OK  src/game/dotLightRung.test.ts | hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3
++ 1x OK  src/game/dotLightClock.test.ts | hum toy easy: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ONE,
++ 1x OK  src/game/dotLightRung.test.ts | hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at th
++ 1x OK  src/game/dotLightRung.test.ts | hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the
++ 1x OK  src/game/dotLightClock.test.ts | hum toy normal: her wings' count-in and the breathing ledge's glow start the same beats, by index, ONE with ON
++ 1x OK  src/game/dotLightRung.test.ts | hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
++ 1x OK  src/game/humMusic.test.ts | humToyNotes is the toy the tests read (sanity)
++ 1x OK  src/audio/humBus.test.ts | layering: the hum's voices import nothing of the game (the audio chunk stays the audio's)
++ 1x OK  src/game/phrase.test.ts | ledgeFaults: a ledge needs the tempo, a name of its own, whole bars, room to stand and a floor that stays; eac
++ 1x OK  src/game/railHunter.test.ts | losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, the
++ 1x ??   | on the engine (easy): picked up from the row and thrown, the pebble lands with a noise and draws the head off 
++ 1x ??   | on the engine (normal): picked up from the row and thrown, the pebble lands with a noise and draws the head of
++ 1x OK  src/game/hush.test.ts | on the engine: the hush past the border only, the hum unsounded there; leaves make sounds and rings; the curta
++ 1x OK  src/game/directLevel34.test.ts | one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor 
++ 1x OK  src/game/hum.test.ts | one soft note spoils a try: he stops for a moment mid-phrase, the notes after it are SOFT, the tally says so a
++ 1x OK  src/game/phrase.test.ts | over three minutes with a respawn every phrase, every start is a whole bar and the same moment of a liana on t
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | played: each of 3-4's lines is said once, where the file put it, on both settings
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | played: each of 3-5's lines is said once, where the file put it, on both settings
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | played: every bot reaches the shrine on its own feet, both settings, no rescue
++ 1x OK  src/game/phraseCheck.test.ts | putBack is for TOYS ONLY: no stage in the shipping registry names one; PLANT a registered stage that does (the
+- 1x OK  src/game/stageQuality.test.ts | stages grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
++ 1x OK  src/game/helpRung.test.ts | standing past resets the count (a run, and a climb); standing short of it does not; the line is still once a r
++ 1x OK  src/game/helpRung.test.ts | the 3rd put-back at a piece says its line, a 4th does not; the rung is the ladder's own 3
++ 1x OK  src/game/humArt.test.ts | the GROTTO backdrop row: 1.8 x its painting, its pool row on the floor line, its checks; the toy lays it
++ 1x OK  src/game/humArt.test.ts | the LISTENING LEDGE breathes on the stage beat by index (THE ONE CLOCK): brightest on ONE for 16 bars, Normal 
++ 1x OK  src/game/hum.test.ts | the PHRASE: a clean try is told and turns its threads GOLD for good; a soft try is told and does not; a new tr
++ 1x OK  src/game/hum.test.ts | the SCORE: a sloth who stands still on a listening ledge is shown the phrase in order, one thread a beat from 
++ 1x OK  src/components/humTally.test.ts | the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks onl
++ 1x OK  src/game/humArt.test.ts | the baked grades: asleep is THREAD_GRADE.dark of its light and half its colour, gold leans to (255,210,110), a
++ 1x OK  src/game/phrase.test.ts | the bar: bar k starts at k x bar, its ONE; barOf and beatOf place any game time, on both settings
++ 1x OK  src/game/hush.test.ts | the border: the hush is 0 before its x, 1 past it, and goes back over it
++ 1x OK  src/audio/humBus.test.ts | the conductor's hum: notes to the effects (soft through its low-pass), the band to the music, each at its audi
++ 1x OK  src/game/railHunter.test.ts | the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it ne
++ 1x OK  src/game/railTime.test.ts | the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothin
++ 1x OK  src/game/directLevel35.test.ts | the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup 
++ 1x OK  src/game/stageQuality.test.ts | the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6
++ 1x OK  src/game/railFlight.test.ts | the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, ne
++ 1x OK  src/game/directLevel35.test.ts | the hunted ground: the border before every head; a lantern between every two heads, their sleeping loops more 
++ 1x OK  src/game/railHunter.test.ts | the kind is fair (checkPredator) and its world lists it; a planted fault is caught
++ 1x OK  src/game/hum.test.ts | the knotted hum climb: a note at the grab and one at each knot, a knot a BEAT on both settings (grabbed on ONE
++ 1x OK  src/game/hush.test.ts | the last lantern and the edge glow
++ 1x OK  src/game/railHunter.test.ts | the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as
++ 1x OK  src/game/ledgeSteady.test.ts | the ledge glow is steady from the first frame of the wings' count-in, never before (one definition: q.shownAt)
++ 1x OK  src/game/helpRung.test.ts | the line by control shape: a liana, a root, a gap, a crumble
++ 1x OK  src/game/directLevel34.test.ts | the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip
++ 1x OK  src/game/railFlight.test.ts | the other half: he stops in the OPEN mid-race; its tip finds him after its shadow, both settings
++ 1x OK  src/game/directLevel34.test.ts | the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat 
++ 1x OK  src/game/climbTime.test.ts | the played list is the game's: the extra stages (4-D, 5-M) and the hand-built ones, built by their own builder
++ 1x OK  src/game/railFlight.test.ts | the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board'
++ 1x OK  src/game/railHunter.test.ts | the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
++ 1x OK  src/game/humReplay.test.ts | the record: the LAST take of every phrase note, in the order he played those; a lone thread is no part of the 
++ 1x OK  src/audio/humBus.test.ts | the recorded piece rests on a hum stage only: band a number, every role and stem at 0; band null (every other 
++ 1x OK  src/game/directLevel34.test.ts | the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the 
++ 1x OK  src/game/directLevel35.test.ts | the registry: 3-5 is its hand-made file on both settings, the same stage on every build; its exit is just the 
++ 1x OK  src/game/humReplay.test.ts | the replay plan: from the first beat after the door, every note a space apart in his order, a rest between phr
++ 1x OK  src/game/climbTime.test.ts | the route model agrees with the old chain model on the old builder's own climbs: within 10% each, and reads sh
++ 1x OK  src/game/pebbleRow.test.ts | the row: a pile on a floor is a kit room (a pebble source and its pebbles, the floor its ground); a bad row th
++ 1x OK  src/game/helpRung.test.ts | the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.
++ 1x OK  src/game/humReplay.test.ts | the save: the best per phrase is kept with the stage's other bests (its most TRUE); an OLD save loads unchange
++ 1x OK  src/game/helpRung.test.ts | the stage ending clears every count and every line told
++ 1x OK  src/game/stageQuality.test.ts | the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none 
++ 1x OK  src/game/humArt.test.ts | the strand runs whole from its tie to its tail, tile rows from its tie, its top fading in out of the dark and 
++ 1x OK  src/game/humArt.test.ts | the swing and his weight still bend it: every slice is laid from the bent line at its top to the bent line at 
++ 1x OK  src/game/humReplay.test.ts | the tally: per phrase, the last takes TRUE of all its notes (one never played counts in the total); GOLD only 
++ 1x ??   | the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
++ 1x ??   | the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
++ 1x OK  src/game/hush.test.ts | the tangle on the last heart (Normal): a life lost, and still ONE put-back for the help ladder
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | the ten beats in order, end to end with no hole, both settings the same stretches
++ 1x OK  src/game/directLevel34.test.ts,src/game/directLevel35.test.ts | the ten beats in order, end to end with no hole, both settings the same stretches; one floor, water only under
++ 1x OK  src/game/humArt.test.ts | the thread is its PAINTED strip: each look picks its baked tile (asleep, lit, gold), pale is the lit tile at P
++ 1x OK  src/game/hush.test.ts | the toy as laid: lanterns are checkpoints and lantern posts, the curtain a cover, the ocelot a tangle kind
++ 1x OK  src/game/railHunter.test.ts | the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
++ 1x OK  src/game/railHunter.test.ts | the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
++ 1x OK  src/game/hum.test.ts | the window's edges on the engine, both settings: a set-off just inside it plays TRUE, just outside SOFT, early
+added 194, removed 2; names not located in a changed test file: 22
+
+== the 16 templated names located by their fixed parts (the setting or control comes from a loop): src/game/helpRungFlight.test.ts (1-2/3-2 x easy/normal x keys/pad/screen/touch), src/game/hunted.test.ts (a-d x easy/normal, the tangle), src/game/hush.test.ts (the tangle on easy/normal), src/game/pebbleRow.test.ts (on the engine x easy/normal): every one in a file a merged branch changed (git diff --name-only 6cfa973e8 50c78ed41)

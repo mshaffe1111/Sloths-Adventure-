@@ -1,0 +1,16 @@
+a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-
+d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put
+on the engine (easy): picked up from the row and thrown, the pebble lands with a noise and draws the head off 
+on the engine (normal): picked up from the row and thrown, the pebble lands with a noise and draws the head of
+the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+the tangle on easy: back at the last lantern, no heart, a put-back, the hunter reset
+the tangle on normal: back at the last lantern, a heart, a put-back, the hunter reset
+three drops off the root into the water, the creep line once, at the 3rd
+three falls short at a gap, the jump line once, at the 3rd

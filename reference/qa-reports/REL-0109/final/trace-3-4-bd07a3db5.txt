@@ -1,0 +1,45 @@
+== 3-4 adult normal upright (fresh save)
+ok          480 -> x481    lag     1 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1792   lag   192 @  10.2s  teach  Stand still. They'll show you the tune.
+LATE       5250 -> x6678   lag  1428 @  43.2s  teach  Lit ones hold. Dim ones don't.
+LATE       9940 -> x13823  lag  3883 @  90.0s  teach  Drips! Wait for the plop, then go.
+LATE      20390 -> x22069  lag  1679 @ 145.0s  Pokey  They were humming it the whole time.
+LATE      21900 -> x23626  lag  1726 @ 150.6s  Pokey  I didn't hurry once.
+MISSING   23400  Dot    That was YOU? I thought it was them.
+BAR FAIL (5)
+== 3-4 adult normal sideways (fresh save)
+ok          480 -> x527    lag    47 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1795   lag   195 @  10.2s  teach  Stand still. They'll show you the tune.
+LATE       5250 -> x6706   lag  1456 @  43.3s  teach  Lit ones hold. Dim ones don't.
+LATE       9940 -> x13840  lag  3900 @  90.2s  teach  Drips! Wait for the plop, then go.
+LATE      20390 -> x22134  lag  1744 @ 145.2s  Pokey  They were humming it the whole time.
+LATE      21900 -> x23700  lag  1800 @ 150.9s  Pokey  I didn't hurry once.
+MISSING   23400  Dot    That was YOU? I thought it was them.
+BAR FAIL (5)
+== 3-4 kid easy upright (fresh save)
+LATE        480 -> x1291   lag   811 @   5.6s  teach  Ooh. They hum when you bump them.
+LATE       1600 -> x2910   lag  1310 @  21.9s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5822   lag   572 @  38.2s  teach  Lit ones hold. Dim ones don't.
+LATE       9940 -> x13809  lag  3869 @  88.5s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20597  lag   207 @ 137.8s  Pokey  They were humming it the whole time.
+ok        21900 -> x22183  lag   283 @ 143.9s  Pokey  I didn't hurry once.
+ok        23400 -> x23680  lag   280 @ 149.5s  Dot    That was YOU? I thought it was them.
+BAR FAIL (3)
+== 3-4 middle easy sideways (fresh save)
+ok          480 -> x931    lag   451 @   5.6s  teach  Ooh. They hum when you bump them.
+LATE       1600 -> x2634   lag  1034 @  21.9s  teach  Stand still. They'll show you the tune.
+LATE       5250 -> x7636   lag  2386 @  52.4s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x10129  lag   189 @  80.0s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20442  lag    52 @ 157.3s  Pokey  They were humming it the whole time.
+ok        21900 -> x22197  lag   297 @ 164.5s  Pokey  I didn't hurry once.
+ok        23400 -> x23588  lag   188 @ 173.1s  Dot    That was YOU? I thought it was them.
+BAR FAIL (2)
+== 3-4 adult normal upright (lessons off)
+ok          480 -> x536    lag    56 @   2.5s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1727   lag   127 @   7.6s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5295   lag    45 @  37.1s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x9967   lag    27 @  73.7s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20523  lag   133 @ 138.7s  Pokey  They were humming it the whole time.
+ok        21900 -> x22171  lag   271 @ 145.3s  Pokey  I didn't hurry once.
+ok        23400 -> x23589  lag   189 @ 150.5s  Dot    That was YOU? I thought it was them.
+BAR PASS

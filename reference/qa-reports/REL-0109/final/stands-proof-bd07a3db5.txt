@@ -1,0 +1,10 @@
+REL-0109: what stands from 634363850 / 50c78ed41 for the frozen head bd07a3db5
+git diff --name-only 634363850 bd07a3db5, outside reference/:
+src/game/direct/level34.ts
+src/game/directLevel34.test.ts
+src/game/finds.ts
+git diff --name-only 50c78ed41 bd07a3db5, outside reference/:
+src/game/direct/level34.ts
+src/game/directLevel34.test.ts
+== the full drawcheck (alone, 634363850: PASS 48/48, 1039 s) plays the gate's list (tools/perf/limits.json scenarios), which holds neither 3-4 nor 3-5; finds.ts's hint is read only by the Satchel (final/hint-readers-proof-50c78ed41.txt): it STANDS. 3-4 + 3-5 were drawchecked alone on bd07a3db5 itself.
+== 3-5's local results on 50c78ed41 (castBots 3-5 1-40, huntedBots, the 3-5 pagebot shapes, validate + world1) STAND: lockdiff 2f842ed92 vs bd07a3db5 moves only 3-4 (final/lockdiff-2f842ed92-vs-bd07a3db5.txt: 101/102 unchanged; 3-5 identical), and level34.ts / directLevel34.test.ts are 3-4's alone.

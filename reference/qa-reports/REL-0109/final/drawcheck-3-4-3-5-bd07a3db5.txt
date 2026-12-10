@@ -1,0 +1,24 @@
+Wed Dec  9 21:03:55 EST 2026
+head bd07a3db5171a5ae66c82fbb8e6a8afabb0a0f48
+draw check: 3-4, 3-5 at q0, upright and sideways, 4 spots each
+[land 02:04:51] 3-4 land 39s 4 spots, 32 counted frames, 137 sites 
+[port 02:04:55] 3-4 port 42s 4 spots, 32 counted frames, 112 sites 
+[land 02:05:34] 3-5 land 43s 4 spots, 32 counted frames, 152 sites 
+[port 02:05:38] 3-5 port 43s 4 spots, 33 counted frames, 126 sites 
+
+✓ 3-4 port
+✓ 3-5 port
+✓ 3-4 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 22825) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 3-5 land
+  note shrunkOver2_5x 3.00 at spot 1 (x 10050) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (104 s; raw results in /tmp/drawcheck-WBRImG)
+EXIT 0
+Wed Dec  9 21:05:39 EST 2026

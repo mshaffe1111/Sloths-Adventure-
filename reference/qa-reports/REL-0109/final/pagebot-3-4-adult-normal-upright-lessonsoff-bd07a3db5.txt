@@ -1,0 +1,18 @@
+Wed Dec  9 21:27:06 EST 2026
+{"stage":"3-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154,"x":24510,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[35,35],"endText":"×3 Dot That was YOU? I thought it was them."}
+  SAID 2.5s x536: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 3.5s x822: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1393: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.6s x1669: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 7.6s x1727: DotStand still. They'll show you the tune.
+  SAID 8.1s x1727: Dot+1Stand still. They'll show you the tune.
+  SAID 23.9s x2960: DotSo dark. Follow the fireflies.
+  SAID 37.1s x5295: DotLit ones hold. Dim ones don't.
+  SAID 73.7s x9967: DotDrips! Wait for the plop, then go.
+  SAID 82.8s x12477: Dot+1Drips! Wait for the plop, then go.
+  SAID 105.2s x15428: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 138.7s x20523: PokeyThey were humming it the whole time.
+  SAID 145.3s x22171: PokeyI didn't hurry once.
+  SAID 150.5s x23589: DotThat was YOU? I thought it was them.
+EXIT 0
+Wed Dec  9 21:29:51 EST 2026
