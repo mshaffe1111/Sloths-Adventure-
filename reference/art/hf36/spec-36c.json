@@ -1,0 +1,92 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "thing2-spectacles-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, a pair of old round wire reading spectacles lying folded on their own, thin gold wire frame, two round glass lenses with a soft shine, centered, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-spectacles-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, a pair of old round wire reading spectacles lying folded on their own, thin gold wire frame, two round glass lenses with a soft shine, centered, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-spectacles-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, a pair of old round wire reading spectacles lying folded on their own, thin gold wire frame, two round glass lenses with a soft shine, centered, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-hairpin-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one long old-fashioned brass hairpin lying on its own, a thin straight pin with a small white pearl on its top end, centered, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-hairpin-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one long old-fashioned brass hairpin lying on its own, a thin straight pin with a small white pearl on its top end, centered, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-hairpin-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one long old-fashioned brass hairpin lying on its own, a thin straight pin with a small white pearl on its top end, centered, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-locket-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one small heart shaped gold locket on its own with a thin gold chain coiled around it, closed, centered, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-locket-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one small heart shaped gold locket on its own with a thin gold chain coiled around it, closed, centered, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  },
+  {
+   "name": "thing2-locket-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game icon, rich deep colour, clean dark outline, painterly detail, a single object alone, no one holding or wearing it, one small heart shaped gold locket on its own with a thin gold chain coiled around it, closed, centered, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "person, face, head, eyes, grandma, old woman, old man, sloth, character, animal, hands, wearing, portrait, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, cropped"
+  }
+ ]
+}
