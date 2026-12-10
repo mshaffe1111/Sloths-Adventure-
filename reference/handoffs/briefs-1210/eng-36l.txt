@@ -1,0 +1,40 @@
+ENG-36L: DOT CARRIES THE LIGHT (3-6's piece 1; any stage may use it). Role engine, effort high. Base: main at 717888b01
+(`git fetch origin main`, `git rev-parse 717888b01`). Branch t-eng-36l from that hash (checked free 12-10), forward only, every commit
+[skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
+
+BUDGET 2 h 30, hard stop 4 h. CHECKPOINT 1 at 30 minutes: how World 3's dark is drawn and lit today (file:line), your plan in ten lines,
+the light query's signature (the fern lane needs it: below). CHECKPOINT 2: the toy row and its tests. CHECKPOINT 3: stills + bar.
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief, reference/PERFORMANCE-RULES.md (a light that moves every frame),
+and the design: `git fetch origin t-board-36`, then `git show origin/t-board-36:reference/design/v2/3-6.md`: section 6 (the board's
+recommendation and its honest cost) and Pitch 3's "f. Rules and numbers". Matt's ruling (12-04): the right fern GLINTS IN DOT'S LIGHT
+(not stillness). The lead decided (12-10): Dot holds the light as A GLOWWORM RIDING ON HER BACK.
+
+THE PIECE: in a stage that turns it on (stage data from an x, e.g. after the doorway beat), a small glowworm rides on Dot's back and
+her light follows him: Dot keeps close (at his shoulder; on vines and roots she goes one step ahead, lighting the next grip). Build it
+on what exists, never a second darkness system: find how World 3's dark zones draw and cut light today (zones.ts dark, the glowworm
+lights, 3-4's "Dot in the light", 3-5's lantern stones) and 8-4's carried ring (lantern.ts, w8LanternRun.ts: no drain here).
+- Its shape (Pitch 3's numbers, world px): upright 220 ahead, 120 behind, 320 up, 280 down; sideways 360 ahead, 160 behind, 200 up,
+  220 down; the floor in front of his feet lit at least 160 px; Easy 25% bigger. A faint grotto glow (~15%) so it is never fully black.
+- NO BLIND JUMP: anything that hurts glows on its own (pit-rim moss, crumble cracks, spore clouds: a self-glow draw on those pieces)
+  and is inside Dot's full light at least 200 px before he touches it. A check a level can run (like phraseCheck): it names any hazard
+  in a Dot-light stretch that is neither self-glowing nor lit 200 px before it.
+- THE LIGHT QUERY (the join with ENG-36F, the fern lane, which builds the glint): one function the engine and pieces read, e.g.
+  `lightAt(x, y): number` 0..1, that counts Dot's light AND every existing light (lanterns, glowworm lights). Send its signature
+  and file to the lead at checkpoint 1; the lead passes it to ENG-36F.
+- The glowworm on her back: a painted piece the lead is making on Hugging Face today (reference/art/hf36/ on the lead's branch when it
+  lands); until then a placeholder in a test only, never on a drawn stage. Its glow is a small code touch.
+THE BAR (each with its counts line and log path):
+1. tsc; new tests RED on 717888b01, green on your head: the shape both orientations and Easy, never fully black, the no-blind-jump
+   check (plant a dark hazard: it must be named), Dot keeps close (never more than her leash from him, on vines too).
+2. A toy row (a free id, a few hundred px of dark ledges, a vine, a pit with glowing rim, crumbling shelves): castBots both settings
+   every tier to the door, 0 strands; gaitCareful never strands; the flight unchanged (no reach or timing changed).
+3. The lock vs 717888b01: 102/102 unchanged. drawcheck on the toy ALONE both orientations (DRAWCHECK_SCENARIOS=<toy>), PASS;
+   artcheck; generalitycheck; clipcheck if UI moved.
+4. LOOK AT IT: the toy on the real page, 390x844 and 844x390 at 2x: the light's shape, a vine climb, the pit rim, a crumble crack, the
+   darkest spot (never black). Before and after. Say plainly what looks rough.
+Not in this job: the ferns (ENG-36F), stage data for 3-6, new words, Dot's queue (ENG-DQ).
+REPORT: reference/qa-reports/ENG-36L/REPORT.md on t-eng-36l: the exact next step at the top, "how a level lays it" (the data, with an
+example), what changed (file:line), the proof table with counts lines and logs, stills, minutes against 2 h 30, cost. CHECKED vs
+REPORTED. Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.

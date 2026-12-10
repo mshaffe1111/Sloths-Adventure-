@@ -1,0 +1,45 @@
+ENG-36F: THE FERNS (3-6's pieces 2-5: the glint, the fern door, wrong and rude ferns, the count). Role engine, effort high. Base: main
+at 717888b01 (`git fetch origin main`, `git rev-parse 717888b01`). Branch t-eng-36f from that hash (checked free 12-10), forward only,
+every commit [skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
+
+BUDGET 2 h 30, hard stop 4 h. CHECKPOINT 1 at 30 minutes: what exists (the hidden relic in a fern engine.ts ~:3338, relicsFound, the
+relic_hunt goal, finds.ts's fern hint and Dot flying to it, puzzleKit's gates, 3-5's moss curtain), file:line, and your plan in ten
+lines. CHECKPOINT 2: the toy row and its tests. CHECKPOINT 3: stills + bar.
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief, and the design: `git fetch origin t-board-36`, then
+`git show origin/t-board-36:reference/design/v2/3-6.md`: section 5's table, section 6, Pitch 3's "f. Rules and numbers". Matt's ruling
+(12-04): the right fern GLINTS IN DOT'S LIGHT, not stillness (so no rustle-while-still; stillness is in nearly every World 3 level).
+
+THE PIECES (each for any stage; data lays them):
+a. THE GLINT: a hidden relic fern shows a steady warm glint while it is inside a light. It reads the light query ENG-36L is building
+   (Dot's light + every existing light); the lead sends you its signature after 36L's checkpoint 1. Until then code against an
+   interface and test with the existing World 3 lights; the two meet in a merge box. Right and wrong ferns are the SAME picture;
+   only the glint tells. Easy: the existing "Dot flies to the right fern" hint after 1 walk-past (Normal 2).
+b. THE DECOY (replaces the board's wind decoy, which was a rustle clue): a wrong fern's dew flashes once, white and brief, as the light
+   first passes over it; the right fern's glint is gold and stays. A stage can teach it at a breather.
+c. THE FERN DOOR: a right fern on the path, once found, PARTS (a parted frame) and opens a low passage into a pocket room (a hollow) in
+   the same stage: the way on, or an optional room. Inside, the hollow's cover (a foreground that hides it from outside) fades as he
+   enters, so the room is a surprise. Build it from puzzleKit's gate wired to the find if that holds (say so at checkpoint 1). The same
+   reveal works behind 3-5's moss curtain (a second kind of secret door: walk through).
+d. WRONG AND RUDE FERNS: crouch at a wrong fern: a leaf puff; at a rude one: a harmless sneeze puff. Each can queue a line whose words
+   come from the level's data (test text only here; the words are Matt's). Never a cost.
+e. THE COUNT: a HUD chip "Grandma's things n of N" (N from the stage's data; clear of the thumb, upright and sideways) and the end card's
+   count, on the existing relic_hunt goal.
+BOT SKILL (the level line cannot use a move the bots cannot make): castBots find a path fern by its glint, search it and go through its
+door; a careful player too. A stage whose way on is behind a fern door must be finishable by every tier.
+Art: the painted fern (idle, parted, puff), the hollow interiors and the dew/glint are being made by the lead on Hugging Face today
+(reference/art/hf36/ on the lead's branch when they land; the glint and the dew flash are small code touches). Until then placeholders
+in tests only, never on a drawn stage.
+THE BAR (each with its counts line and log path):
+1. tsc; new tests RED on 717888b01, green on your head, one per piece a-e (plant a fault for each check you add).
+2. A toy row (a free id: a fern hall with 3 alike, one door to a hollow on the path, one optional hollow behind a curtain, a rude fern):
+   castBots both settings every tier to the door, 0 strands, every tier through the path fern door; gaitCareful never strands.
+3. The lock vs 717888b01: 102/102 unchanged (3-5's curtains and every live relic stage must not move). drawcheck on the toy ALONE both
+   orientations, PASS; artcheck; generalitycheck; clipcheck (the count chip).
+4. LOOK AT IT: the toy on the real page, 390x844 and 844x390 at 2x: the glint vs a wrong fern's dew, the door parting, entering the
+   hollow (before/after the cover fades), the rude puff, the count chip. Say plainly what looks rough.
+Not in this job: Dot's light itself (ENG-36L), stage data for 3-6, new words, Dot's queue (ENG-DQ).
+REPORT: reference/qa-reports/ENG-36F/REPORT.md on t-eng-36f: the exact next step at the top, "how a level lays it" (the data, with an
+example), what changed (file:line), the proof table with counts lines and logs, stills, minutes against 2 h 30, cost. CHECKED vs
+REPORTED. Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
