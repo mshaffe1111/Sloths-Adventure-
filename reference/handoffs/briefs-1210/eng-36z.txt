@@ -1,0 +1,43 @@
+ENG-36Z: 3-6'S PIECES ON ONE LINE, JOINED, THEN FROZEN (the merge box). Role engine (merge), effort xhigh. Base: main at 717888b01
+(`git fetch origin main`, `git rev-parse 717888b01`). Branch t-eng-36z from that hash (checked free 12-10), forward only, every commit
+[skip ci]. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'` (today is Thu 12-10 in Eastern time).
+
+BUDGET 1 h 30, hard stop 3 h. CHECKPOINT 1 when all four are merged and tsc is clean (the conflicts you met and how each was settled).
+
+READ FIRST: reference/RULES.md, reference/cards/engine.md, this brief, and the four REPORT.md files below (their top sections only).
+
+MERGE, in this order, each with `git merge --no-ff` (never rebase, never squash), each lane's FINAL head as the lead names it:
+1. t-eng-spd (the speed test judged against the runner; reference/qa-reports/ENG-SPD/REPORT.md);
+2. t-eng-dq (Dot's queue: the level's own lines on time; ENG-DQ/REPORT.md);
+3. t-eng-36l at 4cb2c271c (Dot carries the light: lightField.ts, dotLamp.ts, the lamp piece, toy 3-89; ENG-36L/REPORT.md);
+4. t-eng-36f (the ferns: glint, dew decoy, fern door, rude ferns, count chip, toy 3-88; ENG-36F/REPORT.md).
+The lead sends the final heads of DQ, SPD and 36F as each finishes. Start with 36L, and with any lane already named final.
+Known overlaps (settle each by keeping BOTH lanes' behaviour, never by dropping one): engine.ts (all), DotGuide.tsx (DQ and 36L), App.tsx
+(DQ and 36F), direct/lay.ts, stageGenerator.ts, threadFixtureStage.ts (36L and 36F), the art inventory and CATALOG-MASTER (both add).
+A conflict you cannot settle without changing what a lane's tests prove: STOP and message the lead.
+
+THE JOIN (the reason this box exists): 36F's glint reads light through its plug at src/game/fernPiece.ts:52 (today a stand-in: 1 inside a
+litRing, else 0). Plug ENG-36L's PieceHost.lightAt (0..1) in, with ONE stated threshold (a named constant beside it; say why its value).
+The right fern glints when Dot's light reaches it and not when it does not; the dew decoy still reads; the wrong ferns stay dim until
+her light or their glowworm shows them. Put the lamp in the fern toy (3-88 laid with the lamp piece) so the two are proven together.
+
+THE BAR (each with its counts line and log path, on your FINAL head):
+a. tsc; the whole unit suite (`# tests N # pass N # fail 0`); the lock vs 717888b01: 102/102 unchanged.
+b. Each lane's own proof, re-run merged: dotOnTime + dotOnTimeEngine; stageQuality.test.ts whole (its 'speed:' line); dotLamp,
+   lampBots seeds 1-3 both settings; fernPiece, fernBots seeds 1-3 both settings (with the lamp in 3-88 now); the veil-calls hash with
+   no lamp still 863029bd3c23ba94 (ENG-36L's tools/engine/veilcalls.ts).
+c. The join's test: a fern in her light glints, the same fern out of it does not, at the stated threshold (and a planted threshold of 2
+   makes it fail).
+d. drawcheck: 3-88, 3-89, and 3-1 to 3-5, both ways up; artcheck; clipcheck; generalitycheck.
+e. Page traces with the DQ tools (reference/qa-reports/LEAD-1209 says.mts + trace.py, or ENG-DQ's): 3-4 adult Normal upright fresh and
+   3-5 kid Easy sideways fresh: BAR PASS each.
+f. Stills, upright 390x844 and sideways 844x390 at 2x: the fern toy with Dot's lamp: the right fern glinting in her light; a wrong fern
+   at the edge of it; the door open with the rock cover. The lead looks at every one.
+FROZEN: when the bar is green, the head is 3-6's pieces. Say its hash at the top of the REPORT; nothing changes on t-eng-36z after that
+except a fault that stops the level (the lead decides).
+Not in this job: laying 3-6 itself; new behaviour in any piece; any fix beyond making the four live together (name others under
+"Found, not mine").
+REPORT: reference/qa-reports/ENG-36Z/REPORT.md on t-eng-36z: the frozen head at the top, each conflict and how it was settled
+(file:line), the join (file:line, the threshold and why), the proof table with counts lines, minutes against 1 h 30, cost. CHECKED vs
+REPORTED on every claim. Never put a model name in a commit, file or report. Never push to any other branch. Never dispatch deploy.yml.
