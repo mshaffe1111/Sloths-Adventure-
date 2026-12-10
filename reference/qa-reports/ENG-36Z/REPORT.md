@@ -93,14 +93,15 @@ merge, and my output filter hid the refusal. I saw HEAD unchanged, cleared it (`
    Dot (1229, 696 ...)`, 34 frames), GREEN after.
 
 ## The proof (CHECKED by me in clean worktrees; logs in `logs/`, pictures in `pics/`)
-Heads: **9ac967d17** = all five lanes merged with the join; **b935ca9eb** = + the two card fixes (HTML/CSS and a DEV hook only);
-**a108699ae** = + the words fix (engine drawPopups only), the code head. Where a check ran on an earlier head, the line says what changed after.
+Heads: **9ac967d17** = all five lanes merged with the join; **fa27f1bbd / b935ca9eb** = + the card fixes (HTML/CSS and a DEV hook only);
+**a108699ae** = + the words fix (engine drawPopups only); **a8f7e6d27** = + the card fix finished (CSS and a class only), the code head.
+Where a check ran on an earlier head, the line says what changed after it.
 
 | bar | head | counts line (copied from the log) | log |
 |---|---|---|---|
 | a. tsc | 9ac967d17, then each fix | `EXIT 0` (every commit; the last on a108699ae) | logs/tsc.txt |
 | a. the whole unit suite | 9ac967d17 | @@SUITE@@ | logs/unit-suite.txt |
-| a. ...and every test file the three fixes touch | b935ca9eb / a108699ae | card: textSize + exitSting, humTally, iconRegister, fonts, humReplay `# tests 19 # pass 19 # fail 0`; words: findWords, fernLamp, fernPiece, fernBots, dotLamp, dotOnTime, dotOnTimeEngine `# tests 47 # pass 47 # fail 0` | logs/cardbar-tests.txt, logs/words-tests.txt |
+| a. ...and every test file the fixes touch (the lead's plan, 12:29 PM) | a8f7e6d27 / a108699ae | card, on the code head a8f7e6d27: textSize + exitSting, humTally, iconRegister, fonts, humReplay `# tests 19 # pass 19 # fail 0`; words, on a108699ae (nothing after it touches them): findWords, fernLamp, fernPiece, fernBots, dotLamp, dotOnTime, dotOnTimeEngine `# tests 47 # pass 47 # fail 0` | logs/final-cardtests.txt, logs/words-tests.txt |
 | a. the lock vs 717888b01 (2 layouts x both settings) | 9ac967d17 and a108699ae | `lock: 102/102 stages unchanged` (both) | logs/lock.txt, logs/words-lock.txt, logs/lock-record-717888b01.txt |
 | b. dotOnTime + dotOnTimeEngine | 9ac967d17 (and a108699ae) | `# tests 24 # pass 24 # fail 0` (inside the 47 on a108699ae) | logs/dotOnTime.txt |
 | b. stageQuality.test.ts whole | a108699ae | `# tests 26 # pass 26 # fail 0`; `speed: ... reference 37.1 ms median of 75 ... scale 1.56; raw thread CPU p90 225 ms, max 469 ms; scaled p90 332 ms, max 733 ms (25 stages)` (the box busy with the suite and clipcheck) | logs/stageQuality.txt |
@@ -112,14 +113,14 @@ Heads: **9ac967d17** = all five lanes merged with the join; **b935ca9eb** = + th
 | c. the join's test (fernLamp.test.ts) | 9ac967d17 (and a108699ae) | `# tests 2 # pass 2 # fail 0` (its second test plants FERN.litAt = 2 and sees it fail) | logs/fernLamp.txt |
 | d. drawcheck 3-88, 3-89, 3-1..3-5, both ways | 9ac967d17 | `played 14 of 14 asked (scenario x orientation)` `PASS (419 s)`; after the words fix, 3-88 + 3-89 both ways on a108699ae `PASS (187 s)` (the card fixes draw no canvas) | logs/drawcheck.txt, logs/words-drawcheck.txt |
 | d. artcheck | 9ac967d17 | `PASS` | logs/artcheck.txt |
-| d. clipcheck | fa27f1bbd; b935ca9eb | `PASS (83 known) (797 s)`; @@CLIP@@ | logs/clipcheck-fa27f1bbd.txt, logs/clipcheck-b935ca9eb.txt |
+| d. clipcheck | a8f7e6d27 (the code head) | `PASS (83 known) (816 s)`. Before it: fa27f1bbd `PASS (83 known)`; b935ca9eb `FAIL: 4 new breach(es)` (the medals card's buttons in the bottom inset: fixed by a8f7e6d27); a108699ae stopped by me (it would have failed the same way) | logs/clipcheck-a8f7e6d27.txt, logs/clipcheck-fa27f1bbd.txt, logs/clipcheck-b935ca9eb-FAIL.txt, logs/clipcheck-a108699ae-STOPPED.txt |
 | d. generalitycheck | 9ac967d17; a108699ae | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` (both) | logs/generality.txt, logs/words-generality.txt |
 | e. page trace 3-4 adult Normal upright fresh | b935ca9eb | `BAR PASS` (7/7 lines ok, largest lag 272 px; shrine, 0 hits, 0 rescues, 0 page errors) | logs/traces/trace-3-4-adult-normal-upright-fresh.txt |
 | e. page trace 3-5 kid Easy sideways fresh | b935ca9eb | `BAR PASS` (7/7 ok, largest lag 439 px; shrine, 0 lives lost) | logs/traces/trace-3-5-kid-easy-sideways-fresh.txt |
 | e. the same two, lessons off (the lead's ask) | b935ca9eb | 3-4 `BAR PASS` 7/7; 3-5 `BAR PASS` 7/7 | logs/traces/trace-*-loff.txt |
 | e. (red before: the two fresh traces on the head before DQ, 2f4285c90) | 2f4285c90 | 3-4 `BAR FAIL (5)`, 3-5 `BAR FAIL (1)` | logs/dry-run-pre-dq/ |
 | f. stills, the fern toy with Dot's lamp, 390x844 and 844x390 at 2x | a108699ae | `PASS: 18 stills, normal`; the bar's: pics/fern-lamp-glint-right-fern-{upright,sideways}.jpg (the right fern glinting in her light, no glowworm woken: its light 1.00, glint 1), pics/fern-lamp-edge-wrong-fern-{upright,sideways}.jpg (a wrong fern at her light's edge: 0.54 upright, front edge; 0.56 sideways, back edge), pics/fern-door-open-rock-cover-{upright,sideways}.jpg (the door open, the painted rock face over the hollow), pics/fern-find-words-whole-upright.jpg (the find's words whole over Dot) | logs/words-fernshoot.txt |
-| fix 2's measure: the end card with 1 to 7 things | b935ca9eb | `PASS` 14/14: sideways the last button row's bottom 375 of 390 for every count; upright 737 / 752 of 844; icons 28 px; text 12 px; nothing overflowing; pics/card-{5,7}-things-{upright,sideways}.jpg | logs/cardbar-measure.txt |
+| the card measure: 1 to 7 things, clipcheck's four phone sizes WITH their safe-area insets, with and without medals | a8f7e6d27 | `PASS` 56/56; with medals and 5 or 7 things, the last button / the safe bottom: upright 390x844 793/810, upright 412x915 875/891, sideways 844x390 355/369, sideways 915x412 369/391; icons 28 px; text 12 px; nothing overflowing. pics/card-5-things-{upright,sideways}-medals.jpg (the lead's), card-7-things-{upright412,sideways}-medals.jpg (the worst), card-{5,7}-things-{upright,sideways}.jpg. (The first measure, logs/cardbar-measure.txt on b935ca9eb, judged the screen's edge only.) | logs/cardfit-final.txt |
 
 The tools: the trace runs are the lead's LEAD-1209 pagebot.mjs + says/says34.mts + trace.py (copied unchanged to the scratch), driven by
 `final-traces.sh`; the quick proofs by `final-fast.sh`; the card by `cardshoot.mjs` (all three in this folder).
@@ -146,4 +147,7 @@ The tools: the trace runs are the lead's LEAD-1209 pagebot.mjs + says/says34.mts
 - In a merge box, check `git status` and HEAD after every merge and cherry-pick, not a filtered log: a refused merge prints no conflict.
 
 ## Minutes and cost
-@@COST@@
+Started 11:15 AM ET; frozen @@FREEZETIME@@. Budget 1 h 30, hard stop 3 h; the lead moved the hard stop to 2:30 PM at 12:58 PM for the card fix
+and the freeze only. The time went on, in order: the whole suite on this 4-core box (about 1 h 45, the long pole: gen2/darkBots.test.ts
+alone ran about 40 min); the three fixes outside the join (the card twice, after my first card fix failed clipcheck); the join itself
+(about 20 min). Cost (get_session, this session): $30.89 at 1:30 PM.
