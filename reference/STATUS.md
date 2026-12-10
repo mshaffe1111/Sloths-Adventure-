@@ -107,11 +107,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 ## Next, in order
 1. 3-6: DIRECT-36 (ENG-36G merged in) -> the lead plays 3-6 to the exit himself, upright and sideways -> one release session (xhigh)
    on t-direct-36 + t-eng-headdrift (DRIFT 6080db08e) runs the full set once on the release head -> Matt's "push".
-2. Speed: a reference with the builder's memory profile fitted to the CI pairs (ENG-SPD's follow-up); the wall-clock tests
+2. Tools: the dead-time measure (tools/inspect/deadProbe.ts, analyze.ts deadTime) does not count World 3's own actions (crouch searches,
+   glowworm waits): the live 3-4 and 3-5 read 15.7 s and 43.8 s longest. Make it count them, then hold World 3 to it.
+3. Speed: a reference with the builder's memory profile fitted to the CI pairs (ENG-SPD's follow-up); the wall-clock tests
    meecaMusic.test.ts:25, darkHarness.test.ts:47, stageSheets.test.ts:187, seedListLoad.test.ts:~176.
-3. Rail (found by ENG-DRIFT): a lantern between a head's sleep spot and its loop; resetRail snaps.
-4. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids; 1-1's touch coach checked on the page.
-5. Follow-ups carried (detail in the 12-09 archive, "Next" item 6): water per pool at its own surface; deploy.yml test jobs need a time
+4. Rail (found by ENG-DRIFT): a lantern between a head's sleep spot and its loop; resetRail snaps.
+5. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids; 1-1's touch coach checked on the page.
+6. Follow-ups carried (detail in the 12-09 archive, "Next" item 6): water per pool at its own surface; deploy.yml test jobs need a time
    limit; 4-7 as played unproven; no climb is bot-proven; 3-3's upright framing; drawcheck time (~19 min); scratch worktrees.
 
 ## Scoreboard (levels live / hours per level / dollars per level)
