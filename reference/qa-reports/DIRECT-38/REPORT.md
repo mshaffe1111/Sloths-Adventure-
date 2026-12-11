@@ -1,0 +1,75 @@
+# DIRECT-38: 3-8 "Throw the Light", the whole level as data
+
+**Read and plan 12:57 PM; GO 2:13 PM; this report LINES_PENDING (12-11, ET, from `date`).** Budget 2 h from GO (to 4:13 PM); the level's
+data was final at 27cf7712e (3:49 PM, 96 min); the 40-seed bots, lock, stills and the lines' proof ran past the budget: **MINUTES_TOTAL min
+against my 2 h** (about 30 min over, inside the lead's 3 h line, accepted at 3:06 PM). Cost: COST (get_session).
+**Head: HEAD_FINAL.** Every claim is CHECKED by me on the head its log names, unless it says REPORTED.
+
+## The level (src/game/direct/level38.ts; one bead room, the lead's ruling 1)
+One glow-bead from the drip to the last gate: 17,240 px wide, 2,290 px of climb, world 3,200 tall. 26 light-only ledges, 3 cradles.
+| beat | x | what he does |
+|---|---|---|
+| 1 lights out | 0-1500 | the dark from 500; an eye pair far back (1000); the drip (1250); Dot's start line; "Ooh, it's warm." the room's hold tip |
+| 2 set it down | 1500-3000 | the second card; cradle 1 on flat moss (the bead SET in it latches it), its gate lifts, the bead rolls home; the cradle line as two cards |
+| 3 toss up | 3000-3700 | the cliff 280 up: a toss onto the ledge on its face, a double jump, a toss onto the shelf |
+| 4 throw forward | 3700-9500 | the soft dip (one ledge); pit A (two ledges); pit B (one); pit D the rising pit (three ledges 50 up, the far shelf at their height); pit J the climb over the pit (two tosses up hung ledges over a deadly pit, a throw across) |
+| 5 breather | 9500-10950 | a heart; the book (w3_book) by a fern; a soft dip whose ledge lies under an eye pair: a bead there sends it away; "Did... the dark just blink?" |
+| 6 the twist | 10950-13290 | pit C 400 px, deadly; the cradle on a rock island in it: only a throw from the lip reaches it; a ledge the latched glow keeps lit; the island 120; the gate; the second toss stair; pit E (three ledges) on the high shelf |
+| 7 the shaft | 13290-14030 | 8 ledges (3-82's: rise 140, step 150, w 140), the painted shaft behind; two eye pairs leave as ledges 3 and 5 light; Dot's line and Pokey's |
+| 8 the top | 14030-16490 | pit H the long ledge (300 wide, carried along); pit F (a toss up onto a ledge hung over it, a throw across); cradle 3, its gate (the way on) |
+| 9 out | 16490-17240 | Pokey's line; the shrine 16940 |
+Flags 1500 3200 4600 6200 7840 9400 10920 12390 13900 14200 15700 (1,500-1,900 px of path each, a climb counted); Easy a heart by each.
+**The words** (the lead's, each one row in dotLinesData.ts, held in directLevel38.test.ts): all ten, the cradle line as two cards (12-word
+cap, the lead's ruling 1:20 PM), the miss line on the room's `roll` tip (ENG-38B). **Text rows:** stagePlan 3-8 'Throw the Light' (sprint);
+way.3-8 "It goes the speed it goes."; journal 3-8 (the lead's words); w3_book's hint (the lead's words); the clue 'Something Still' kept.
+**Cut, by ruling:** the look-down line (25-look-down: nothing lit below); the petal stair (no job, a bot trap); pit G (the bead bot has
+no throw down onto a ledge under the lip: engine line's list).
+
+## The bar (counts lines copied from the logs in logs/)
+- **tsc:** 0 (every head). **registrycheck 3-8:** "a hand-made level, its sheets registered" (logs/registrycheck-3-8.txt).
+- **validateStage 3-8, rooms ON:** [] both settings, nothing held (ENG-38C's bead-room gap rule and cradle check merged).
+- **beadCheck:** every ledge has a toss or throw landing on it, lit, both settings (layDirect runs it; the room test holds it).
+- **directLevel38.test.ts:** TEST_COUNTS
+- **castBots 3-8 seeds 1-40 both settings** on 27cf7712e (logs/castBots-3-8.txt, rows in -rows.jsonl):
+  - `kid    normal PASS 40/40; under the floor 0; time median 159 s (min 149.6); hits 0 lives 5 (water 5)`
+  - `kid    easy   PASS 40/40; under the floor 0; time median 162.2 s (min 156.3); hits 0 lives 0 (none)`
+  - `adult  normal PASS 40/40; under the floor 0; time median 148.9 s (min 145.7); hits 0 lives 0 (none)`
+  - `adult  easy   PASS 40/40; under the floor 0; time median 155.4 s (min 152); hits 0 lives 0 (none)`
+  - `child  normal PASS 39/40; under the floor 0; time median 374.8 s (min 341.5); hits 0 lives 2 (water 2)` (fail 1: rescued x1, seed 35)
+  - `child  easy   PASS 40/40; under the floor 0; time median 278.2 s (min 255.3); hits 0 lives 4 (water 4)`
+  - `middle normal PASS 40/40; under the floor 0; time median 194.5 s (min 186.2); hits 0 lives 0 (none)`
+  - `middle easy   PASS 40/40; under the floor 0; time median 192.7 s (min 181.9); hits 0 lives 0 (none)`
+  - `expert normal PASS 40/40; under the floor 0; time median 173.4 s (min 167.5); hits 0 lives 0 (none)`
+  - Quick median (kid and adult) about 157 s; no run under 2:00 (min 145.7). **The one rescue:** child Normal seed 35 at x 13329, in the
+    shaft (the 3-82 toy's numbers), retraced: shrine 390.7 s, rescueXs [13329]. **Pit C:** no rescue in any tier; cradle=3 in every
+    passing run; the kid's lives there fell from 66 to 5 (Normal) and 34 to 0 (Easy) when the island went from 80 to 120 wide.
+- **Planted skill-off FAILS:** PLANTED
+- **seedlist --check:** not run: "no listed stage 3-8" (a direct level has one fixed layout; accepted by the lead 3:06 PM).
+- **paintcheck 3-8 --known:** PASS, 0 known ids seen; the old 3-8's 9 ids came OFF paintcheck.known.json (shrink-only); knowncheck PASS.
+- **The lock vs the base** (the head minus 3-8's files): `lock: 101/102 stages unchanged`; only 3-8 moved, intended (logs/lock-check.txt).
+- **drawcheck 3-8 alone:** PASS both ways (note: shrunkOver2_5x 3.00, reported only: World 3's ground plants and props, and the glow-bead
+  drawn tiny at the drip: ENG-38A's known 0.25/frame).
+- **The whole unit suite:** SUITE
+- **The lines:** LINES
+
+## Stills (stills/, 89, Normal and Easy, 390x844 and 844x390, 2x JPEG; no page errors; logs/shoot38.txt)
+01 lights out, 02 the drip, 03 carried dim, 04-06 cradle 1 and its gate, 07-08 a toss up, 09-10 a throw forward, 11-13 a miss rolling
+home, 14 pit D, 14b-d pit J's two tosses, 15-17 the eyes watching and leaving, 18-20 pit C's throw and the island cradle latching,
+21 pit E, 22-24 the shaft from below, mid-climb, near the top, 25 the look-down spot (nothing lit: the line cut), 26 pit F, 27 cradle 3,
+28 the out line, 29 the card. **Rough, named:** the first gate draws as 3-6's round fern-door stone (ENG-38B's gate look in a bead room,
+accepted by the lead); 12 (a miss rolling home): the bead is below in the pit, off the upright frame for a moment; the stills tool
+places him by hand, so the card's 0:17 is not a play time.
+
+## Found, not mine
+- dotGuide.ts roomMaySay hushed every laid line inside a puzzle room, and 3-8 is one bead room: none of its lines showed on the page
+  (RealPlay's played test was green). The page probe proved it (3-6 control all seen). ENG-HUSH fixes it in the engine.
+- levelCheck's dark-gap rule did not know the bead's light (27 gaps): ENG-38C.
+- stageDrawKeys counted every backdrop as the grotto sheet: ENG-38B follow-up.
+- The bead bot: no throw into a cradle across a gap (ENG-38B follow-up); no throw down onto a ledge under the lip (pit G cut; on the list).
+- pagebot dropped every bead tap (REL-1211 fixed its copy; used here).
+
+## Learned
+- A check that reads the engine's says (RealPlay) is not the page: run a page probe on the lines the day they are laid.
+- Lay against the bead bot's reach first: it plays level, rising and up throws; it never throws down or carries down a step. A step he
+  can double-jump without the bead strands the bead under him (a bead under him never rolls home).
+- Time comes from throw cycles, about 3 s each; a light-only ledge costs one id, so ask for the id cap before the level grows.
