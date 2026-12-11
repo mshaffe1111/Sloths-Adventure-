@@ -1,9 +1,11 @@
 #!/bin/bash
 # REL-1211 step 3/4: on the merged head, the whole test files the merge can reach (tools/team/touched.ts vs the base, plus the D168
-# text-readers), concurrency 3; then castBots for the named stages, seeds 1-12, both settings, rows read. Usage: step3.sh <base> <tag> <stages>
+# text-readers), concurrency 3; then castBots for the named stages, seeds 1-12, both settings, rows read. Usage: step3.sh <base> <tag> "<stages>" <code-hash>
 cd /home/user/Sloths-Adventure-
 BASE=$1; TAG=$2; STAGES=$3
-R=reference/qa-reports/REL-1211; L=$R/logs; T=$R/tools; H=$(git rev-parse HEAD); h=${H:0:9}
+R=reference/qa-reports/REL-1211; L=$R/logs; T=$R/tools; H=$(git rev-parse HEAD); CODE=$4; h=${CODE:0:9}
+git diff --quiet $CODE HEAD -- . ":!$R" || { echo "HEAD $H differs from $CODE outside $R: stop"; exit 1; }
+H="$H (= merge $CODE outside $R, git diff --quiet)"
 LIST=$L/$TAG-touched-list-$h.txt
 { npx tsx tools/team/touched.ts $BASE | grep -v '^#'; git grep -l -E "readFileSync[(][^)]*(gen2|engine[.]ts|verdicts|pipeline|tower[.]ts|floor)" -- 'src/**/*.test.ts'; echo src/game/gen2/hurtFloor.test.ts; } | sort -u > $LIST
 F=$(cat $LIST); [ -n "$F" ] || { echo "EMPTY LIST"; exit 1; }
