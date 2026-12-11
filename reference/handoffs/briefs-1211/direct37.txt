@@ -3,7 +3,8 @@ session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you wr
 READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
 
 BASE, built by you as your FIRST step (no separate merge box): branch t-direct-37 (check it is free) from ENG-37B's final head, then
-`git merge --no-edit` ENG-37A's final head, then t-direct-36's final 28364721822e62f36b78c4f260afb18402d440cd (3-6 as it ships). The lead
+`git merge --no-edit` ENG-37A's final head, then the 3-6 release's frozen head on release-0.10.10, 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c (3-6 as it ships,
+with the paintcheck list fix; a later refreeze's hash comes in your start prompt). The lead
 gives both piece hashes (full 40 characters) in your start prompt. A merge conflict in engine code is an engine fault: STOP and tell the
 lead. If you start before ENG-37B's head is accepted, READ AND PLAN ONLY until GO.
 

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -60,7 +60,7 @@ Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss u
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
-light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. Both level briefs merge t-direct-36 too;
+light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
 the release that ships 3-7 and 3-8 together expects union conflicts in registry.ts / stagePlan.ts / wayside.ts / dotLinesData.ts (keep both).
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
@@ -122,6 +122,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   card, the root reads as a root. Asked: the lock re-run on the final head. NOTED for later: the other toys still say 3-9's aside; 3-7's
   own wayside line way.3-7 "Find the bell, don't ring it..." is an old relic-hunt line with no bell in the new 3-7: DIRECT-37 replaces it
   (the lead decides the words in its brief).
+  12:13 PM (b) late (it said so): touched run at file 140 of 256 after 47 min, 1100 subtests, 0 not ok; est. 12:50. STOPPED by the lead:
+  files 141-256 are its CI run 48824736577 on 65bef456a (the full set on its final code). CHECKED by the lead in that run so far: 2 reds,
+  BOTH from its old base 98be3f7e7, neither its own: paintcheck (1) 'FIXED, still listed 3-6|moss_stone|h52|pillar' (fixed on the release),
+  test (6) UI-22 '3-6 easy: the map says 2, the stage asks 1' (3-6's Easy goal is fixed on t-direct-36: UI-22 green there, REPORTED by
+  DIRECT-36). Both clear when DIRECT-37 merges the release head. Asked: lock on the head, report, final hash, [skip ci]; its lane -> ENG-38B.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
@@ -146,7 +151,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   that lays places/hum. Asked: a HOW-A-LEVEL-LAYS-IT block for DIRECT-37. Next: stills, touched, generality, lock, drawcheck.
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
-  DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + t-direct-36 28364721822e itself; may plan before GO.
+  DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + the 3-6 release head 5d5c2a2e8 itself; may plan before GO.
 - WAITING: ENG-38B (brief briefs-1211/eng-38b.txt,
   toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
 - ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
