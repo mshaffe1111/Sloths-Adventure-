@@ -1,7 +1,7 @@
 // The help ladder's first rung OFF 1-1 (ENG-HL1; help.md §4's 3 row), flown in the real engine at 30 fps on real stages: three put-backs
 // at one piece and Dot says, once, the line the game already teaches for that piece's move, in the player's control shape; a 4th says
 // nothing; standing past the piece resets its count; a piece with no taught line for the shape says nothing (logged `untaught`); 1-1
-// keeps its own ladder (no rung there). Every put-back here is a real one: a let-go off 3-6's liana into the water (a life lost, the
+// keeps its own ladder (no rung there). Every put-back here is a real one: a let-go off 3-4's liana into the water (a life lost, the
 // respawn at the flag), a drop off 3-2's root into its teaching water (back on the bank), a fall into a 1-2 gap (a soft fall on Easy, a
 // life lost to the pit on Normal). The words are read from the game's own data here, never copied: dotLinesData.ts, LESSON_DOT, MOVE_LINES.
 import test from 'node:test';
@@ -77,7 +77,9 @@ function settle(f: Flight, n0: number) {
 }
 
 // ───────────── the pieces, read from the stages as laid ─────────────
-/** 3-6's first liana over its water, and the ledge before it */
+/** 3-4's liana over its water, and the ledge before it (the hand-made 3-4, direct/level34.ts: its ONE liana chain over water, the lead's
+ *  ruling 1 there, laid the same on every play and both settings. Was 3-6's: the hand-made 3-6 has no liana over water, its pit is moss,
+ *  ruled 12-10; ENG-36R) */
 function lianaOverWater(e: Eng): { v: Vine; from: Platform } {
   const water = e.currentStage.waterY!;
   for (const v of e.vines) {
@@ -146,8 +148,8 @@ const CREEP = dotText('lesson.rope.creep');
 
 for (const setting of ['easy', 'normal'] as const) {
   for (const s of ['screen', 'pad', 'keys'] as const) {
-    test(`3-6 ${setting}, ${s}: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing`, () => {
-      const f = open('3-6', setting, s);
+    test(`3-4 ${setting}, ${s}: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing`, () => {
+      const f = open('3-4', setting, s);
       try {
         const p = lianaOverWater(f.e);
         const line = LEAP[s];
