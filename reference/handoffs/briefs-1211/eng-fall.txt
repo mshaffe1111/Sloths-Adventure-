@@ -1,0 +1,37 @@
+ENG-FALL (engine line; Opus high, tags engine). The lead, 12-11. One page.
+
+GOAL. No live stage lets Pokey walk off a floor into the side of a thin floating shelf whose BOTTOM is level with that floor and
+fall out under it (the "walk-under slot" ENG-SLOT's check found today). Fixed once where it is made (RULES 3), so the shrink-only
+list src/game/walkUnderSlot.known.json loses these entries and no live roll lays one again.
+
+THE FAULT (REPORTED by ENG-SLOT; 12 of them walked in RealPlay: reference/qa-reports/ENG-SLOT/REPORT.md, "Live faults the check
+found", on t-eng-slot 49edfce34). 32 slots in layouts 1-16, both settings: 1-1 x3 (the finale, x ~28000-28700; layoutMemory's 60
+rolls show ~1 in 10 1-1 rolls carry one), 4-1 x21, 4-6 x8. Shelves 22-26 deep; he walks under and falls 700-1900 px. Live since
+before today. Matt has been told; he was told "fixed next".
+
+FIRST: THE PLAN (25 min, sent to the lead before any code). For each shape (1-1's finale, 4-1, 4-6): the generator code that lays
+it (file:line), why the shelf's bottom lands level with a floor, your fix, and which live stages and layouts it moves. The lead rules
+before code. Prefer a fix where the shelf is placed (it never lands with its bottom level with a floor edge it meets: lift it, lower
+it, or carry the floor under it) over any change to the physics (that moves every live level's feel). A changed shelf keeps its
+painted art at its drawn size (sized against Pokey); no new art.
+
+BASE 0a859a1022f99e84c76820bcabb83c10df841cf8 (release-0.10.10 with ENG-SLOT, its two follow-ups and 3-7). Branch t-eng-fall (free;
+checked by the lead). It ships in the NEXT release, not tonight's (frozen ~7:30 PM).
+
+THE BAR.
+1. slotcheck (tools/engine/slotcheck.ts), layouts 1-16, both settings: 0 slots; walkUnderSlot.known.json drops every fixed entry
+   (shrink only; walkUnderSlot.test green).
+2. A wider scan: layouts 1-200, both settings, every live stage that lays the changed code: 0 slots (counts line in a log).
+3. lock: ONLY the stages the fix moves change (expected 1-1, 4-1, 4-6; name any other and why). For each moved stage: castBots
+   s1-40 both settings, every bot tier, every run to the exit, none under 2:00, rescues named and set beside main's; validateStage
+   [] both settings.
+4. Planted: the fix reverted -> slotcheck RED with the same entries.
+5. tsc 0; the touched set (tools/team/touched.ts vs the base) all green, its counts line in a log BEFORE you report a final (the
+   lead's rule today: no engine head is accepted before its touched run's counts line).
+6. Stills before/after, upright and sideways: 1-1 Normal L3 x28670, 1-1 Easy L4 x28602, one 4-1, one 4-6.
+7. Final code head pushed WITHOUT [skip ci]; every other push [skip ci]. Report reference/qa-reports/ENG-FALL/REPORT.md with the
+   logs. Paste every hash from git; read every time from `TZ=America/New_York date`.
+
+CHECKPOINTS. The plan in 25 min; then a counts line to the lead every 30 min. Budget 2 h, hard stop 3 h.
+NOT YOURS. Any direct level (level37.ts, level38.ts, ...); the release branch; the physics (unless the lead rules after the plan);
+art; World 8's fungus-trunk order (a separate next-list item).
