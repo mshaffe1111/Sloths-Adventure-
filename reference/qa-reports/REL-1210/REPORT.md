@@ -1,6 +1,6 @@
 # REL-1210: the 0.10.10 candidate (3-6 "Grandma's Things", Dot's lines on time, the sleeping rail head that never jumps)
 
-**NEXT STEP (the lead):** @@NEXT@@
+**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `5d5c2a2e8` (run 48829976904: success, 30 of 30 jobs) and every local check is run (table). Publish Matt's test link from the frozen head (I built it, `build.py` EXIT 0 + smoke OK, and did NOT publish it), play it, and on Matt's word "push" open the PR from `release-0.10.10` to `main` with `reference/qa-reports/REL-1210/PR-BODY.md` (not a draft). Nothing else is open against main (0.10.9 is merged as #85).
 
 **FROZEN HEAD: `5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c`** on `release-0.10.10` (pushed 11:52:58 AM ET 12-11, from `date`). Every commit after
 it on the branch is report-only (`reference/qa-reports/REL-1210`, `[skip ci]`; CHECKED: no workflow run started for them). Its run:
@@ -11,7 +11,7 @@ folder the two heads differ ONLY by `tools/engine/paintcheck.known.json`, 1 dele
 `git grep`). Checks finished on 92313b3e0 before 11:52 carry over on that diff (the lead accepted 11:57 AM); every check that had not
 started ran on 5d5c2a2e8 (castBots.test had started for a second on the old head: killed, kept as `*-CUT-moved-to-new-head.txt`).
 Clock (all from `date`): 12-10 started 6:57:55 PM, phase 1 merged 7:04 PM, paused 8:23 PM (about 1 h 30 used); 12-11 resumed 10:11 AM
-(What's New), phase-2 GO read 11:13 AM, merged 11:13:51 AM, first freeze 11:28:42 AM, refreeze 11:52:58 AM, this report @@REPORT_TIME@@.
+(What's New), phase-2 GO read 11:13 AM, merged 11:13:51 AM, first freeze 11:28:42 AM, refreeze 11:52:58 AM, this report 1:06 PM ET.
 
 ## What is in it (merges --no-ff by hash, never rebased; NO conflicts in any)
 - origin/main `717888b01` (0.10.9) -> `t-direct-36` `d5b8b8a41` -> `3bca5696d`; `t-eng-headdrift` `6080db08e` -> `8a56d1857` (phase 1);
@@ -23,7 +23,11 @@ Clock (all from `date`): 12-10 started 6:57:55 PM, phase 1 merged 7:04 PM, pause
 ## The check table (on 5d5c2a2e8 unless the row names 92313b3e0; each log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-@@CI_ROWS@@
+| CI candidate run 48829976904 (head_sha 5d5c2a2e8) | "completed success"; 30 jobs, 30 success (test 1-6, gates, drawcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7); created 16:53:00Z, done 18:03:04Z (11:53 AM-1:03 PM ET; GitHub's runners held most jobs queued until about 12:10); logs in `ci-48829976904/` | success, 30 of 30 jobs |
+| CI test (1)-(6), the suite | "# tests" 761 / 819 / 1003 / 879 / 902 / 896 = **5,260**; "# fail 0" in every shard; 3 todo, the same three names as 0.10.9 (R-165.312 w1Arc19 roost boa; the two boulder wall-check todos) | PASS |
+| the suite by name vs 0.10.9 (run 48453927816) | 5,169 -> 5,260: **+101 names, -10** (`final/suite-namediff-0.10.9-vs-5d5c2a2e8.txt`); every one located in a test file a merged branch changed (`final/suite-names-located-5d5c2a2e8.txt`: 111 of 111). The 10 removed: helpRungFlight's six 3-6 liana cases (ENG-36R job 2 moved the flight to 3-8: six 3-8 names added) and four Dot-teach names reworded with ENG-DQ (dotTeach, dotTeachRank x2, storySeen) | every name located |
+| CI gates: tsc, artcheck, vite build, chunkcheck, knowncheck, generalitycheck, coveragecheck, roadmapcheck, timecheck, clipcheck, kbdcheck | tsc PASS; "art check: 1061 images" PASS (0.10.9: 1044, + the 17 new); "chunkcheck: PASS"; knowncheck PASS ("paintcheck.known.json: 371 entries, 1 fewer than the base"); "generality check: 97 engine files ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 507 open, 62 done"; timecheck PASS (209 commits, 55 stamps); clipcheck "PASS (83 known) (704 s)"; kbdcheck "PASS (138 s)"; the job 18.8 of 30 min | success |
+| CI drawcheck; paintcheck 0-2; rolledplan + rolled 1-10; seedplan + seedlists 1-7 | drawcheck "played 48 of 48 asked", "PASS (1359 s)", 25.1 of 45 min; paintcheck "2218 / 2196 / 2096 builds", PASS, 168/101/102 known ids seen, 0 new; rolled: 573 tests, 572 pass, 0 fail, 1 todo (0.10.9: 572; + 1 name, none removed: castBots.test's re-founded ENG-RAIL plant, roll 26, `final/rolled-names-located-5d5c2a2e8.txt`); seedplan 6.5 of 10 min; seedlists 1-7 PASS, the slowest 24.6 of 50 min | success; no job within 20% of its limit (test shards have none) |
 | tsc (92313b3e0; and after each merge) | no output | EXIT 0 |
 | registrycheck (92313b3e0) | "PASS (18 stages ... each registered everywhere; 5 hand-made levels' sheets: 3-2, 3-3, 3-4, 3-5, 3-6; 18 lists checked in CI; 175 s)" | EXIT 0 |
 | lock vs main 717888b01 (`lockall --layouts 16 --check --intended 3-6`, lockdiff; 92313b3e0) | "101/102 stages unchanged"; lockdiff 3264 vs 3264, keys only in either 0, **3-6 only** (32 builds); vs phase-1 8a56d1857: 3-6 only (collectibles, kit, searchFerns, size) | EXIT 0, as intended |

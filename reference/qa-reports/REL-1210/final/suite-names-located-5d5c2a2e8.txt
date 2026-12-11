@@ -1,0 +1,112 @@
++ 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not -> src/game/dotOnTime.test.ts
++ 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen:  -> src/game/dotOnTime.test.ts
++ 1. the fair minimum: the level's line never cuts a general card short before its minimum t -> src/game/dotOnTime.test.ts
++ 1. the level's card, read and left unread, gives way to the level's next line (not its 3x) -> src/game/dotOnTime.test.ts
++ 1. the level's own warning (a must), read and left unread, gives way to the level's next l -> src/game/dotOnTime.test.ts
++ 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short  -> src/game/dotOnTime.test.ts
++ 1. the spacing stays for everything else: two general lines still keep the calm gap betwee -> src/game/dotOnTime.test.ts
++ 1. the tap's lesson rode on a card the level's line came in over: the next card that waits -> src/game/dotOnTime.test.ts
++ 1. the urgent rules stay: a warning and a must line still come in at once over the line th -> src/game/dotOnTime.test.ts
++ 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at  -> src/game/dotOnTime.test.ts
++ 1. up: the level's line comes in over a general tip once that card has had its minimum tim -> src/game/dotOnTime.test.ts
++ 1. waiting together: the line the level lays goes before a general tip queued ahead of it  -> src/game/dotOnTime.test.ts
++ 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels -> src/game/dotOnTime.test.ts
++ 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before -> src/game/dotOnTime.test.ts
++ 2. a card cut short by a warning about a thing he has since passed is not finished later ( -> src/game/dotOnTime.test.ts
++ 2. the level's own lines and the urgent ones are never dropped as behind him -> src/game/dotOnTime.test.ts
++ 2. up: a card about a thing he has passed goes once read (its reading time), not after its -> src/game/dotOnTime.test.ts
++ 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip -> src/game/dotOnTime.test.ts
++ 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt  -> src/components/hud/fernPlaque.test.ts
+- 3-6 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at th -> src/game/helpRungFlight.test.ts
+- 3-6 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the -> src/game/helpRungFlight.test.ts
+- 3-6 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
+- 3-6 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
+- 3-6 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at t -> src/game/helpRungFlight.test.ts
+- 3-6 normal, screen: three splashes off the liana over the water, Dot's let-go line once, a -> src/game/helpRungFlight.test.ts
++ 3-8 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at th -> src/game/helpRungFlight.test.ts
++ 3-8 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the -> src/game/helpRungFlight.test.ts
++ 3-8 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
++ 3-8 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
++ 3-8 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at t -> src/game/helpRungFlight.test.ts
++ 3-8 normal, screen: three splashes off the liana over the water, Dot's let-go line once, a -> src/game/helpRungFlight.test.ts
++ 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 -> src/game/dotOnTime.test.ts
++ 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engin -> src/game/dotOnTime.test.ts
++ Dot keeps close: never more than her leash from his middle (walking, turning, a drop, up a -> src/game/dotLamp.test.ts
++ Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing -> src/game/directLevel36.test.ts
++ Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm o -> src/game/directLevel36.test.ts
++ ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a tra -> src/game/fernPiece.test.ts
++ ENG-36G round 2, a wall's fit: for any box, every copy keeps the picture's shape (never st -> src/game/fernArt.test.ts
++ ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a  -> src/game/fernPiece.test.ts
++ ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail neve -> src/game/fernPiece.test.ts
++ ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no l -> src/game/fernLamp.test.ts
++ ENG-36R job 7, a rock cover's face: drawn at its own scale (max(1, height / its height)),  -> src/game/fernArt.test.ts
++ Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a he -> src/game/directLevel36.test.ts, src/game/railHunter.test.ts
++ Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden -> src/game/directLevel36.test.ts
++ Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, -> src/game/directLevel36.test.ts
++ THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not b -> src/game/fernLamp.test.ts
++ a card and a hover already up ease out from under the count box within 0.5 s, and back aft -> src/game/dotRoomEase.test.ts
++ a dark Dot's light runs through never says the fallback "stand still" line (the lamp is th -> src/game/dotLamp.test.ts
++ a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothi -> src/components/hud/chipRoom.test.ts, src/components/hud/fernPlaque.test.ts, src/game/goalDone.test.ts
++ a fern-things stage: the slots fill in find order with the things found, the chip's own id -> src/components/hud/fernPlaque.test.ts
++ a find's words are never drawn on Dot carrying the light (her glowworm's glow included), u -> src/game/findWords.test.ts
++ a hollow laid back: grotto draws the glowworm grotto over its box; one without draws the s -> src/game/fernArt.test.ts
++ a line the stage lays goes before an aside and plain information waiting with it; the card -> src/game/storySeen.test.ts
+- a line the stage lays goes before an aside and plain information waiting with it; the card -> src/game/storySeen.test.ts
+- a stage teach line never makes a lesson give way before it has been read its reading time -> src/game/dotTeachRank.test.ts
++ a stage teach line never makes a lesson give way before its minimum time (1.5 s); the less -> src/game/dotTeachRank.test.ts
+- a teach line comes as soon as the line up is done (a breath), not after Tips' 30 s gap: it -> src/game/dotTeach.test.ts
++ a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs  -> src/game/dotTeach.test.ts
++ a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern a -> src/components/hud/fernPlaque.test.ts
++ a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong -> src/game/fernPiece.test.ts
++ a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wro -> src/game/fernPiece.test.ts
++ a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the ri -> src/game/fernPiece.test.ts
++ asleep outside its loop it drifts back at its rest speed, every frame, both settings; a pl -> src/game/railHunter.test.ts
++ b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it -> src/game/fernPiece.test.ts
++ c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow  -> src/game/fernPiece.test.ts
++ c. the fern door: shut until its fern is found; then it parts, the door opens, and he walk -> src/game/fernPiece.test.ts
++ d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and  -> src/game/fernPiece.test.ts
++ e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's b -> src/game/fernPiece.test.ts
++ e. the count: the stage's own words and everything it holds, on the counter's chip and the -> src/game/fernPiece.test.ts
++ flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax -> src/game/directLevel36.test.ts
++ goal.done: said at the goal when the goal is all the stage hides, never when it hides more -> src/game/goalDone.test.ts
++ her card is never under the score's pill or its +N when it blooms: its place is kept off w -> src/components/hud/cardKeepsOff.test.ts
++ her card placed again glides to its new place at her rest ease, never a jump; a new card g -> src/game/dotRoomEase.test.ts
++ never faster than her rest ease; held while he presses her card; settles exactly -> src/game/dotRoomEase.test.ts
++ never fully black: with nothing else lit, the darkest point in the lamp's stretch is the g -> src/game/dotLamp.test.ts
++ no blind jump: a planted dark hazard (an animal under a drop, out of her reach 200 px befo -> src/game/dotLamp.test.ts
++ no blind jump: the toy lays clean on both settings; its pits and crumbling shelves glow on -> src/game/dotLamp.test.ts
++ on the engine (both settings): the lamp starts at its x, Dot rests at it, keeps close up t -> src/game/dotLamp.test.ts
++ planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her li -> src/game/fernLamp.test.ts
++ planted: the fern skill off, the kid is held at the shut fern door -> src/game/fernBots.test.ts
++ played: each of 3-6's says lines is said once, where the file put it, on both settings -> src/game/directLevel36.test.ts
++ played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds  -> src/game/directLevel36.test.ts
++ played: the crouch lines: at the first wrong fern and the first rude fern a crouch says he -> src/game/directLevel36.test.ts
++ the bots find the path fern by its glint, search it and go through its door: kid and middl -> src/game/fernBots.test.ts
++ the box asks her guide: a room she has not seen yet, or not reached, waits; with no guide  -> src/game/dotRoomEase.test.ts
++ the box waits for her: never seen over her card or its tag, and fades in once she is clear -> src/game/dotRoomEase.test.ts
++ the box's rect is where VineHud puts it: centred under the counter, under its "+1" -> src/components/hud/chipRoom.test.ts
++ the careful player searches the glinting fern and walks through its door, never stuck, bot -> src/game/fernBots.test.ts
++ the check catches a planted fault: no push (they stay under the box) -> src/components/hud/cardKeepsOff.test.ts, src/game/dotRoomEase.test.ts
++ the check catches a planted fault: the box at once -> src/components/hud/cardKeepsOff.test.ts, src/game/dotRoomEase.test.ts
++ the check catches a planted fault: the old rule, kept off only while it shows -> src/components/hud/cardKeepsOff.test.ts, src/game/dotRoomEase.test.ts
++ the check catches a planted jump: a card placed again shown at its new place at once -> src/game/dotRoomEase.test.ts
++ the check catches a planted overlap: the box left out of her room -> src/components/hud/chipRoom.test.ts
++ the check catches a planted snap: the room top set at once (the card jumps) -> src/game/dotRoomEase.test.ts
++ the count's box never meets Dot's room (her card) at any phone size, upright or sideways -> src/components/hud/chipRoom.test.ts
++ the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, fl -> src/game/directLevel36.test.ts
++ the engine says what a stage hides for its goal: its right search ferns, else nothing (the -> src/game/goalDone.test.ts
++ the exit: the clear card waits while the level's line is still to be read, then comes at o -> src/game/dotOnTimeEngine.test.ts
++ the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner -> src/game/dotOnTimeEngine.test.ts
++ the exit: with no guide hooked (the tools, the bots) the clear card is called the step he  -> src/game/dotOnTimeEngine.test.ts
++ the floor in front of his feet is in full light at least 160 px, both ways up, both settin -> src/game/dotLamp.test.ts
++ the game's own checks on the stage as built: the level check finds no fault, and every hea -> src/game/directLevel36.test.ts
++ the glowing mushrooms: each drawn where laid (~0.4 Pokey tall, its foot on its floor) with -> src/game/fernArt.test.ts, src/game/fernLamp.test.ts
++ the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x) -> src/game/dotOnTimeEngine.test.ts
++ the lamp's shape: upright 220/120/320/280 and sideways 360/160/200/220 from her, Easy 25%  -> src/game/dotLamp.test.ts
++ the light query: each hole profile is its baked picture's stops; no light leaves the veil  -> src/game/dotLamp.test.ts
++ the map card's goal number is the setting's own: every stage whose line names a count ({n} -> src/game/goalsEasy.test.ts
++ the registry: 3-6 is its hand-made file on both settings, the same stage on every build; t -> src/game/directLevel36.test.ts
++ the ten beats in order, end to end with no hole, both settings the same stretches -> src/game/directLevel36.test.ts
++ up: a stock lesson's move tip steps aside for the stage teach line at its 1.5 s minimum, a -> src/game/dotTeachRank.test.ts
+- up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes  -> src/game/dotTeachRank.test.ts
+# located 111, not located 0
