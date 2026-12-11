@@ -2,8 +2,8 @@
 
 Base: merge 75dc2f887 = t-eng-tests 2c04f866c + t-direct-38 5b81ec8953cd4e4556bffeffc1950622ba813400 (the lead's ruling A; the
 levelCheck CheckOptions both-add kept both `slots` and `beads`). Branch t-eng-beadline. Opus 5.5, high. Same session as ENG-SLOT,
-ENG-HUSH, ENG-TESTS. Start 5:11 PM ET (date). End: FILL. Hard stop 6:20 PM. Early head ca698acf6 (5:14 PM, fixes 1+2), then
-8da481fd5 (5:30 PM, fix 3). FINAL CODE HEAD: FILL.
+ENG-HUSH, ENG-TESTS. Start 5:11 PM ET (date). Final pushed 5:55 PM (date): about 45 min. Hard stop 6:20 PM. Early head ca698acf6 (5:14 PM, fixes 1+2), then
+8da481fd5 (5:30 PM, fix 3). FINAL CODE HEAD: 8da481fd5481eb8dcc5be3f27cab98b7099b9b56 (the final commit adds only this report and logs, without [skip ci]).
 
 ## What changed
 - (1) THE HOLD LINE. Cause (code): 3-8's bead row `say` ("Ooh, it's warm.") reaches the kit as RoomTips.hold; its switchboard row is a
@@ -36,9 +36,9 @@ ENG-HUSH, ENG-TESTS. Start 5:11 PM ET (date). End: FILL. Hard stop 6:20 PM. Earl
 | PAGE: 3-6 control adult Normal upright | all 7 laid lines in order, no firefly line, 0 page errors (no story-row room tip, no bead room: cannot move) | page-3-6-adult-normal-upright.txt |
 | (3) every stage's estimate before/after (stageQuality's three layouts) | 276 lines, only 3-8's three differ: typical 90.6 -> 148.6, fast 73.6 -> 120.7 | estimates-*.txt |
 | stageQuality's time test | `# pass 1 # fail 0`; PLANTED beadPiece 0 -> RED `3-8@null: typical 91 s` | stageQuality-time.txt, planted-bead-model-off.txt |
-| touched subset (the lead's ruling: importers of dotTips, dotLines, dotGuide, dotGuideWatch, dotGuideHelp + beadLine.test: 50 files; the rest of touched's 67 rides on REL-1211's phase-2 delta) | FILL | touched-subset-run.txt, touched-subset-list.txt |
-| stageTime's 17 importers | FILL | stageTime-importers-run.txt |
-| lock --layouts 16 vs 75dc2f887 | FILL | lock16-base.txt, lock16-head.txt |
+| touched subset (the lead's ruling: importers of dotTips, dotLines, dotGuide, dotGuideWatch, dotGuideHelp + beadLine.test: 50 files; the rest of touched's 67 rides on REL-1211's phase-2 delta) | `# tests 538 # pass 538 # fail 0` EXIT 0 | touched-subset-run.txt, touched-subset-list.txt |
+| stageTime's 17 importers | `# tests 207 # pass 207 # fail 0` EXIT 0 | stageTime-importers-run.txt |
+| lock --layouts 16 vs 75dc2f887, on 8da481fd5 | `lock: 102/102 stages unchanged` EXIT 0 (a first head check was garbled by a duplicate run of mine on the same log; stopped, re-run clean) | lock16-base.txt, lock16-head-8da481fd5.txt |
 | generality | `PASS` | generality.txt |
 
 Note: the touched subset ran in the worktree I moved from ca698acf6 to 8da481fd5 at 5:30 PM for the lock (the only code difference:
@@ -48,4 +48,5 @@ stageTime.ts), so files it loaded after that saw the final code.
 - A room's tip that is a story row must go out as the level's own line: the page's help setting and the room hush treat bare engine
   story lines as chatter. RealPlay's sim.said skips both, so only a page play shows it.
 
-Cost: FILL.
+Cost: ENG-SLOT, ENG-HUSH, ENG-TESTS and ENG-BEADLINE ran in one session: get_session usage.cost_usd $43.66 at 5:55 PM ($14.81 at
+ENG-SLOT's start); not split per job.
