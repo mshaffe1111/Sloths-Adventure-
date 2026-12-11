@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -83,6 +83,14 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   rock; parted: the hole open, 'GRANDMA'S SPECTACLES!', the chip 'Grandma's things 1 of 5', the plaque 2 slots), Easy parted (the plaque ONE
   slot, ticked) and the map card on Easy ('Dot hid Grandma's things in the ferns. Find 1 of them.'). Good. 95f66006e: withGoals keeps Normal's
   goal on a direct level's Easy build (its lock showed 3-6 Easy normalGoal 2 -> 1). Due: lock, castBots 3-6 1-12, touched set, final.
+  8:19 PM ENG-36R FINAL 401be144a (code 95f66006e), the lead READ: lock base 39708af4b vs head, 2-5 2-9 + World 3, 384 builds: 11/12
+  unchanged, only 3-6 (collectibles 42 px, its Easy goal); castBots 3-6 s1-12, 9 lines PASS 12/12, lives 0; goalsEasy+directLevel36+fernPiece+
+  pickups 32/32 on 95f66006e; touched 542 tests on 1393e1434, 541 pass, 1 fail = the inherited petal (DIRECT-36's fix). tsc ran on 1393e1434,
+  not on 95f66006e (asked again). Jobs 1-5 ACCEPTED. The lead LOOKED at door 2 parted (Normal sideways, Easy upright) and 3-88: TWO FAULTS:
+  (6) the find words print the thing's id: 'GRANDMA'S BUTTONTIN!' (engine.ts:3695; Matt's words 'button tin'); (7) a flat bright-lime shape
+  with a black outline (~250 x 210 px) at hollow3's mouth (x0 31650, cover rock, back grotto) before you go in: ALSO in DIRECT-36's own
+  09a-last-door stills from 5 PM (the lead's miss then); not in 3-88 or ENG-36G's harness. SENT to ENG-36R as jobs 6-7 (engine only, nothing in
+  level36.ts), hard stop 8:55 PM unchanged; job 7 stops at 8:40 if the cause is not found. DIRECT-36 told to keep waiting (hash ~9 PM).
   REL-1210 (8:02 PM, REPORTED): phase 1 done; validate+world1 50 tests, 12 fail = the same 12 names as 0.10.9 (CI does not run them);
   gait 23/23; castBots.test 28/29 (#29 to 36R). Its container restarted ~8:01 PM, files intact.
   DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
