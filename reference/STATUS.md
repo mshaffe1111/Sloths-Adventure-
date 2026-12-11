@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -679,6 +679,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the screen's right edge with the dark below (the world ends 60 px past the exit); not moved tonight (geometry). 'It came back!' unseen (bots never
   miss; RoomTips.roll proven by ENG-38B). SENT REL-1211: merge 8c84a38fe for phase 2b, then deltas, lock x2, castBots 3-8, freeze, full set; freeze
   hash + ETA asked. DIRECT-38 ARCHIVED; cost $54.01 (get_session). Active lanes 1: REL-1211.
+  6:28 PM: ENG-FALL STARTED (session_01FhBbYNtio6JQrDyNoiSh5f, t-eng-fall from 0a859a102, Opus high, brief briefs-1211/eng-fall.txt): the 32 live
+  walk-under slots (1-1 x3, 4-1 x21, 4-6 x8) fixed where they are laid; plan in 25 min before code; budget 2 h, hard stop 3 h; ships in the NEXT
+  release. CORRECTION TO MATT owed (the lead's miss): the 6 PM message said Pokey 'can't get under' a shelf; the truth (ENG-SLOT's RealPlay walks):
+  he walks out UNDER a thin shelf and FALLS 700-1900 px. Active lanes 2: REL-1211, ENG-FALL.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
