@@ -1,0 +1,3 @@
+registrycheck 3-8 on the working tree over cf48e0d51, 2:14 PM
+registrycheck 3-8: 1 missing
+  sheets      its builds draw sheets its preload list (stageSheets.ts) lacks: hum-grotto (seed 1 normal), hum-grotto (seed 1 easy)
