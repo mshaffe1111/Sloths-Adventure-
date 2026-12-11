@@ -119,7 +119,9 @@ for (const setting of ['easy', 'normal'] as const) {
     }
   });
 
-  for (const [what, d, latches] of [['in, 28 px from its middle', CRADLE.mouth - 2, true], ['just outside, 34 px', CRADLE.mouth + 4, false]] as const) {
+  // (the mouth is 30 px either side of its middle, the level's number (DIRECT-38): 28 px in latches, 34 px out does not, whatever the
+  //  constant says, so a wider or narrower mouth is caught here)
+  for (const [what, d, latches] of [['in, 28 px from its middle', 28, true], ['just outside, 34 px', 34, false]] as const) {
     test(`P4 ${setting}: a bead THROWN to drop through the cradle's mouth ${what}: ${latches ? 'latches it' : 'does not'}`, () => {
       const h = hall(setting);
       try {
