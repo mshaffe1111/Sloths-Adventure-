@@ -1,0 +1,16 @@
+drawcheck 3-86 alone on 38b892d29, Fri Dec 11 11:12:35 EST 2026
+draw check: 3-86 at q0, upright and sideways, 4 spots each
+[land 16:13:30] 3-86 land 38s 4 spots, 32 counted frames, 132 sites 
+[port 16:13:34] 3-86 port 42s 4 spots, 34 counted frames, 126 sites 
+
+✓ 3-86 port
+✓ 3-86 land
+  note shrunkOver2_5x 3.00 at spot 3 (x 4075) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.44/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (60 s; raw results in /tmp/drawcheck-4Sxdzy)
+EXIT 0
+ended Fri Dec 11 11:13:34 EST 2026
