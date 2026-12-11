@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -92,7 +92,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   FOUND by REL-1210: 3-6's old stage hints (dotLinesData.ts:175 hint.3-6.search 'Crouch beside one that rustles' / 'Slide down by a
   rustling fern to search.'; :183 hint.3-6.dark 'Stand still, and the glowworms help you look') were written for the old 3-6 and break
   Matt's 12-04 ruling (glint, not rustle). RULED: DIRECT-36 swaps rustles/rustling -> glints/glinting; retires hint.3-6.dark if untrue
-  (no new words); where and when each shows first. Both go to Matt with his words answer.
+  (no new words); where and when each shows first.
+  7:29 PM DIRECT-36 (REPORTED, three ways: code, the classifiers, its four page traces' SAID lines): NEITHER row is ever said in the new 3-6;
+  both are said only by protoStage.ts:2673/:2693 inside plan '3-6', the old generated stage the direct registry replaced. RE-RULED: change
+  nothing tonight (no player sees them; no words question); they go with Next item 5's dead plans of direct ids.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
   brief briefs-1210/rel-1210.txt. Started 6:54 PM, early on purpose: PHASE 1 now = t-direct-36 d5b8b8a41 (code 6c0887576) then
   t-eng-headdrift 6080db08e; PHASE 2 = DIRECT-36's final hash (adds 36K 39708af4b and reports). Expected lock: only 3-6 moves.
@@ -313,7 +316,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 3. Speed: a reference with the builder's memory profile fitted to the CI pairs (ENG-SPD's follow-up); the wall-clock tests
    meecaMusic.test.ts:25, darkHarness.test.ts:47, stageSheets.test.ts:187, seedListLoad.test.ts:~176.
 4. Rail (found by ENG-DRIFT): a lantern between a head's sleep spot and its loop; resetRail snaps.
-5. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids; 1-1's touch coach checked on the page.
+5. Tools: sayspage for stages without a giant; remove the dead hand-built plans of direct ids (with their dead hint rows, e.g. hint.3-6.search
+   'rustling fern' and hint.3-6.dark, protoStage.ts:2673/:2693); 1-1's touch coach checked on the page.
 6. Follow-ups carried (detail in the 12-09 archive, "Next" item 6): water per pool at its own surface; deploy.yml test jobs need a time
    limit; 4-7 as played unproven; no climb is bot-proven; 3-3's upright framing; drawcheck time (~19 min); scratch worktrees.
 
