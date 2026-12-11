@@ -87,12 +87,11 @@ try {
       console.log(orient.id, setting, JSON.stringify(info));
       if (!info || info.stage !== '3-7' || !info.lamp || !info.door) throw new Error('3-7 did not load with its lamp and door');
 
-      // FIX (12-11): the roof walk's ditch close (the shelves 80 deep, a wall either side), stood in it; and the deeper shelf from below,
-      // from the crawl's island under the 5200 ditch
+      // FIX (12-11, the lead's ruling C): the roof walk close where a ditch was (now one plain shelf), and the shelf from below, from the
+      // crawl's island under it
       if (want('F')) {
-      await stand(X.ditches[3] - 10, 1500, Y.roof + 40); await clear(); await step(300); await shot('F1-roof-ditch-close');
-      await stand(X.ditches[3] + 120, 1500, Y.roof); await clear(); await step(300); await shot('F2-roof-ditch-beside');
-      await stand(X.islands[3][0] + 100, 2000, Y.hub); await clear(); await step(300); await shot('F3-roof-shelf-from-the-crawl');
+      await stand(5200, 1500, Y.roof); await clear(); await step(300); await shot('F1-roof-walk-close');
+      await stand(X.islands[3][0] + 100, 2000, Y.hub); await clear(); await step(300); await shot('F2-roof-shelf-from-the-crawl');
       }
       // 1 the hub: the spawn beside the big knot, the start line
       if (want('01')) {
