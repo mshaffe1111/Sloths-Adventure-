@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -245,6 +245,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   unchanged ("It's heavy enough to hold a door." + "Like me. Okay, not like me."). (B) the cut level is SHORT: probe runs kid/adult 87-99 s.
   RULED: more rooms, 13,300 px wide / 1,820 up (over the brief's ~10,000, the 2:00 rule wins): pit D throws UP, a second toss stair to a
   high shelf with pit E, pit F on the top asking two jobs at once; no two added rooms the same shape; then longer carry legs if under 140 s.
+  1:27 PM draft times (throwaway, s1-3, the twist cradle at a timing-only probe spot): 27/27, 0 lives, 0 rescues; quick median kid N 130.5 /
+  adult N 124.2 s; child N 318 s. 14,850 wide, ~2,010 up, 10 flags. Short of 140 s by ~15 s; light-only ledges cap at 24 (lay.ts
+  BEAD_LEDGE_IDS). RULED 1:27 PM: (a) ENG-38B's follow-up raises it to 32 (with the cradle-throw bot skill; one head after its final);
+  DIRECT-38 lays within 24 at GO, adds 3 shaped rooms after the merge; child medians reported every run (a playable length for a 7-year-old).
+  ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
+  cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
+  validate/world1, loopBots, lock, drawcheck running.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
