@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -201,6 +201,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   3-83 107/108 (fixed, the seed passes alone; full re-run in flight); 'shaft' backdrop kind DONE; a thrown bead latches within ±28 (34 not),
   shaftHall.test.ts 10/10 DONE; the 'roll' tip next. NEW piece rule (accepted): a bead > BEAD.high 230 px above his ground for 2 s rolls
   home (DIRECT-38 told). On track for 2:34 (REPORTED). No 3-8 slip so far.
+  (c) 1:11 PM CODE FINAL b86576263 (local; told to push [skip ci]): (a) shaft backdrop, (b) thrown-in test, (c) RoomTips.roll / bead row
+  `rolled`, said once on a lost THROW only (quiet on a latch, a respawn, the out-of-reach roll). REPORTED: 3-82 108/108, 3-83 108/108, 0
+  put-pasts; tsc 0; generality PASS. Its clock: the lock (it records 98be3f7e7 itself, ~4 stages/min) + 283 touched files in series -> bar
+  ~2:45. RULED 1:12 PM: touched beside the lock (a fail under load is re-run alone before it counts); shard the lock if the tool allows;
+  touched.ts is on origin/release-0.10.10 (not its base): run it too. Aim bar ~2:20, report by 2:34.
 - DIRECT-38 session_01FhBbYKzfABD3oXpazGaSpq, started 12:52 PM in 37B's freed lane on 38A's final 34aa5e276 (4 active: REL-1210, DIRECT-37,
   ENG-38B, DIRECT-38). READ AND PLAN ONLY until GO (brief direct38.txt), so 38B's head is not waited on twice: plan (a) in ~30 min, marked
   where it leans on 38B rows unseen. At GO: t-direct-38 from 38B's final + 5d5c2a2e8 (or a refreeze); its 2 h clock from GO.
