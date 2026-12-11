@@ -116,7 +116,8 @@ for (const o of ORIENTS) {
       const z = e.currentStage.zones.find((q) => q.kind === 'dark');
       const ids = z.lights.filter((l) => l.sleep).map((l) => l.id);
       const lp = e.pieces.find((p) => p.kind === 'lost');
-      return { pokey: Math.round(e.player.x), view: [Math.round(e.camera.x), Math.round(e.camera.x + e.camera.viewportWidth)], lit: ids.filter((i) => e.glowWake.has(i) && e.glowWake.get(i) <= e.gameTime).length, of: ids.length, hum: +(e.pieces.find((p) => p.kind === 'hum')?.level ?? 0).toFixed(2), rungs: lp ? lp.said.map((r) => r.key) : [] };
+      const spr = document.querySelector('.dg-spr.main'); const r = spr?.getBoundingClientRect(); let op = 1; for (let n = spr; n && n !== document.body; n = n.parentElement) op *= Number(getComputedStyle(n).opacity); const dot = r ? { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), op: +op.toFixed(2) } : null;
+      return { dot, pokey: Math.round(e.player.x), view: [Math.round(e.camera.x), Math.round(e.camera.x + e.camera.viewportWidth)], lit: ids.filter((i) => e.glowWake.has(i) && e.glowWake.get(i) <= e.gameTime).length, of: ids.length, hum: +(e.pieces.find((p) => p.kind === 'hum')?.level ?? 0).toFixed(2), rungs: lp ? lp.said.map((r) => r.key) : [] };
     });
     const f = path.join(outDir, `door-${setting}-${o.id}-${sh.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 86 });

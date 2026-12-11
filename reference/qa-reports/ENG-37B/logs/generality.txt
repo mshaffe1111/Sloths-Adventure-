@@ -1,0 +1,4 @@
+ENG-37B generalitycheck, head 2bb2244cb, Fri Dec 11 11:34:59 EST 2026
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
