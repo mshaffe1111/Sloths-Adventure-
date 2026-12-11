@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:16 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:18 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -22,6 +22,18 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
   fixes: it still shows "BUTTONTIN" and the lime shape at the last hollow.
 
 ## Today, Fri 12-11: what reaches Matt, and by when
+- MATT 10:16 AM: "Need to get up to 3-8 done today. Im challenging your management skill and pushing you hard today to start figuring out
+  some of our issues." THE PLAN (the lead, 10:18 AM): 3-6 ready for push ~4 PM; 3-7 and 3-8 in ONE release tonight, ready ~9:30 PM if nothing
+  breaks (said to Matt as a target, not a promise; a slip is told the same hour, and by 3 PM if 3-8 will not make it).
+  HOW WE WORK TODAY (the issues 3-6 showed, each with its fix, tried today and kept only if the hours drop):
+  1. The next level's pieces run BESIDE the current level (ENG-37A and ENG-38A both started this morning), not after it.
+  2. No separate merge box: the level builder merges its accepted piece heads by hash as its first step; a conflict is an engine fault (stop).
+  3. Faults found at the end: the level runs the whole unit suite right after it is laid (cards/level.md step 3, 12-10).
+  4. Lanes miss tests that read what they changed (castBots.test 12-10, UI-22 today): the touched set is BUILT BY A TOOL from the importers of
+     every changed file (ENG-36R job 8), and the lead runs it before accepting any engine head.
+  5. Words held to the end: Matt's words for 3-7 and 3-8 are asked at the start of each level's build, one question each.
+  6. Scope: the lead cuts each board to what lands in a day (3-8's cut is in briefs-1211/eng-38a.txt); the cut is named to Matt.
+  7. Art waits on the lead: the lead paints each level's pictures on HF as soon as its plan gives the list and sizes.
 - 3-6 "Grandma's Things" in 0.10.10 (with Dot's lines on time and the rail head's drift). Words APPROVED 10:11 AM. The chain:
   ENG-36R job 7 (the rock cover at its own scale; GO 10:09 AM, budget 45 min, hard stop 11:40 AM) -> DIRECT-36 part 1 NOW (merged
   98be3f7e7: tsc, tests, castBots 1-40 rows, 4 traces, walked probe; budget 1 h 15 from 10:10 AM) and part 2 after job 7 (stills,
@@ -50,6 +62,12 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
   pieces P1-P6 (dark threads and ledges with faint glints, the let-down root, the hum compass, the waking line, the exit and loop camera,
   Dot's help when lost); checkpoint (a) the plan + the art list + a split into halves, within 25 min, BEFORE code. ENG-37B (half B)
   starts when ENG-36R is done (four lanes).
+- ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a from 98be3f7e7, high, started 10:18 AM, brief briefs-1211/eng-38a.txt: P0 the liana
+  tests off 3-8's generated roll onto a toy; 3-8's pieces with the lead's CUT (keep: the glow-bead carried dim, set down, toss up, throw
+  forward, the miss rolls back; the cradle; light-only ledges lit by the bead; the shaft; the eye pairs. Cut: the hook and fuse, the mushroom
+  bounce, the basket lift, the bud ledge); checkpoint (a) plan + art list + split within 25 min. ENG-38B (half B) when a lane frees.
+  LANE ORDER (four active at most; REL-1210 idle until phase 2): ~11:40 ENG-36R ends -> ENG-37B; ~12:15 DIRECT-36 ends -> REL-1210 runs;
+  ~1:15 ENG-37A ends -> ENG-38B; ~2 PM ENG-37B ends -> DIRECT-37 (merges 37A + 37B itself); ~3:30 REL-1210 ends -> DIRECT-38 when 38A/B land.
 
 ## Next, in order
 0. Before DIRECT-38: helpRungFlight's liana-over-water tests read 3-8's GENERATED roll 1 (ENG-36R, 12-10): move them to a toy row first.
