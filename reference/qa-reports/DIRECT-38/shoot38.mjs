@@ -109,7 +109,7 @@ try {
         b.body = throwStart(kind, e.player.x, e.player.y, facing); b.mode = 'fly'; b.acc = 0; b.knocked = new Set(); b.flipped = new Set(); b.thrown = true;
       }, [kind, facing]);
       // (the ledges in the room's order, as level38.ts lays them)
-      const LI = { toss: 0, soft1: 1, pitA: 2, pitB: 4, pitD: 5, soft2: 8, pitC: 9, toss2: 10, pitE: 11, shaft: 13, pitF: 21 };
+      const LI = { toss: 0, soft1: 1, pitA: 2, pitB: 4, pitG: 5, pitD: 6, soft2: 9, pitC: 10, toss2: 11, pitE: 12, shaft: 15, pitH: 23, pitF: 24 };
       await step(6000);
       await clear();
       if (want('1')) { await stand(X.dark + 300, Y.low); await step(1500); await shot('01-lights-out'); }
