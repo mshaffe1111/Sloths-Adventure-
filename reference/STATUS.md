@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -69,7 +69,7 @@ Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss u
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." (CUT 3:20 PM: nothing lit below the shaft's top) / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
-light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. The book find's hint (finds.ts DOT_HINTS w3_book, 2:40 PM): "Throw the Light: after the pits, rest where it's quiet." Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
+light.'); way.3-8 pokey('half', "It goes the speed it goes. So do I.") (CHANGED 4:49 PM: wayside.test wants Pokey in the first person and 4.5-7.6 s); the clue 'Something Still' kept. The book find's hint (finds.ts DOT_HINTS w3_book, 2:40 PM): "Throw the Light: after the pits, rest where it's quiet." Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
 the release that ships 3-7 and 3-8 together expects union conflicts in registry.ts / stagePlan.ts / wayside.ts / dotLinesData.ts (keep both).
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
