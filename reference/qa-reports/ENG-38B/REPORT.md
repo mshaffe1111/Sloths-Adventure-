@@ -99,3 +99,16 @@ names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM - 2:25
   light-only ledge solid, never only the target.
 - A bot's double hop must be flown with the steer it really sends: a "thumb up" mid-air is not airStep(0) in the engine (the touch
   layer's let-go lags); keep the steer held, and give the layout room for it.
+
+## Follow-up (the lead's GO 2:27 PM; accepted at 58385dfe0)
+- **(2)** `direct/lay.ts` `BEAD_LEDGE_IDS` 24 -> 32 (exported; plain words; a room's other ids drip, bead, cradle1-6, gate1-6):
+  `beadCheck.test.ts` lays 32 ledges + a cradle, every id distinct, a 33rd refused. Planted back to 24: RED. (followupA-planted.txt)
+- **(3)** `stageDrawKeys.ts:18` hum-grotto only for a 'grotto' backdrop; a 'shaft' keys nothing (backdropPiece.ts:43 bakes it at the piece's
+  start). `stageSheets.test.ts` new test; planted (the old any-backdrop line): RED. registrycheck (whole gate) PASS; touched.ts
+  e143ed46e..c18794439, 36 files: `# tests 345 # pass 345 # fail 0`; lock `102/102 stages unchanged`.
+- **(1)** `firsttimer.ts` the bead bot throws into an unlatched cradle ACROSS a gap ahead from the nearest spot on his ground whose
+  throw drops through the mouth within 26 px, before crossing. Toy 3-82's top: a 220 px deadly pit, a light-only ledge by its near lip,
+  the cradle on the far lip, the gate past it. castBots 3-82 and 3-83 seeds 1-12 both settings: 108/108 each; planted (the across-throw
+  off): `9 bot/setting lines FAIL`; 8 of those 108 planted runs still latch it without the skill (all Normal; not traced; accepted as named).
+- **On 3-8's own island shape** (side branch t-eng-38b-cradlegap 918dfd059, not merged): the bots latch beat 6 with or without the skill:
+  a bead sent on to the ground ahead lands on the island in the cradle's mouth. A forward throw reaches ~263 px out at mouth height.
