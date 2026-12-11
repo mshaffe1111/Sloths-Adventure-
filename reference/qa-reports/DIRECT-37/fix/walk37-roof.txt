@@ -1,0 +1,6 @@
+# head d06037956 + the six roof ditches cut (the lead's ruling C)
+normal east 584 -> 7878 in 26.5 s: feet 850..850, frames off the roof 0 PASS
+normal west 7870 -> 576 in 26.5 s: feet 850..850, frames off the roof 0 PASS
+easy east 584 -> 7878 in 26.5 s: feet 850..850, frames off the roof 0 PASS
+easy west 7870 -> 576 in 26.5 s: feet 850..850, frames off the roof 0 PASS
+walk37 roof: 4/4 walked end to end at 850 with no jump, east and west, both settings

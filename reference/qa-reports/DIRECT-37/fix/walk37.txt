@@ -1,0 +1,26 @@
+# head 09c55760f + the 80-deep roof shelves
+normal ditch 1700 right: held YES (feet 890 at x 1721, lowest 890), one hop out YES (at 2136,850) PASS
+normal ditch 1700 left : held YES (feet 890 at x 1679, lowest 890), one hop out YES (at 1264,850) PASS
+normal ditch 2700 right: held YES (feet 890 at x 2721, lowest 890), one hop out YES (at 3136,850) PASS
+normal ditch 2700 left : held YES (feet 890 at x 2679, lowest 890), one hop out YES (at 2264,850) PASS
+normal ditch 3700 right: held YES (feet 890 at x 3721, lowest 890), one hop out YES (at 4136,850) PASS
+normal ditch 3700 left : held YES (feet 890 at x 3679, lowest 890), one hop out YES (at 3264,850) PASS
+normal ditch 5200 right: held YES (feet 890 at x 5221, lowest 890), one hop out YES (at 5636,850) PASS
+normal ditch 5200 left : held YES (feet 890 at x 5179, lowest 890), one hop out YES (at 4764,850) PASS
+normal ditch 5900 right: held YES (feet 890 at x 5921, lowest 890), one hop out YES (at 6336,850) PASS
+normal ditch 5900 left : held YES (feet 890 at x 5879, lowest 890), one hop out YES (at 5464,850) PASS
+normal ditch 7200 right: held YES (feet 890 at x 7221, lowest 890), one hop out YES (at 7636,850) PASS
+normal ditch 7200 left : held YES (feet 890 at x 7179, lowest 890), one hop out YES (at 6764,850) PASS
+easy ditch 1700 right: held YES (feet 890 at x 1721, lowest 890), one hop out YES (at 2136,850) PASS
+easy ditch 1700 left : held YES (feet 890 at x 1679, lowest 890), one hop out YES (at 1264,850) PASS
+easy ditch 2700 right: held YES (feet 890 at x 2721, lowest 890), one hop out YES (at 3136,850) PASS
+easy ditch 2700 left : held YES (feet 890 at x 2679, lowest 890), one hop out YES (at 2264,850) PASS
+easy ditch 3700 right: held YES (feet 890 at x 3721, lowest 890), one hop out YES (at 4136,850) PASS
+easy ditch 3700 left : held YES (feet 890 at x 3679, lowest 890), one hop out YES (at 3264,850) PASS
+easy ditch 5200 right: held YES (feet 890 at x 5221, lowest 890), one hop out YES (at 5636,850) PASS
+easy ditch 5200 left : held YES (feet 890 at x 5179, lowest 890), one hop out YES (at 4764,850) PASS
+easy ditch 5900 right: held YES (feet 890 at x 5921, lowest 890), one hop out YES (at 6336,850) PASS
+easy ditch 5900 left : held YES (feet 890 at x 5879, lowest 890), one hop out YES (at 5464,850) PASS
+easy ditch 7200 right: held YES (feet 890 at x 7221, lowest 890), one hop out YES (at 7636,850) PASS
+easy ditch 7200 left : held YES (feet 890 at x 7179, lowest 890), one hop out YES (at 6764,850) PASS
+walk37: 24/24 held in the ditch with no jump, out with one hop, both settings

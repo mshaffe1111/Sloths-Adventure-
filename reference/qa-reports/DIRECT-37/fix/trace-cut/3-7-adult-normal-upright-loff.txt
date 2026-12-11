@@ -1,0 +1,13 @@
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":150.6,"x":15563,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +1 Okay, I take back some of what I said about the dark."}
+  SAID 2.6s x8273: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 69.4s x1670: DotIt was hanging there the whole time?!
+  SAID 73s x1124: Dot+1It was hanging there the whole time?!
+  SAID 81.7s x1435: DotIt was hanging there the whole time?!
+  SAID 99.5s x6354: DotI can still hear it humming. It's being very patient with us.
+  SAID 110.2s x8341: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 127.5s x10184: DotThat's our dead end. I hate it from up here too.
+  SAID 141.4s x13092: DotIt's a river. A glowing river.
+  SAID 145.4s x14216: Dot+1It's a river. A glowing river.
+  SAID 147s x14640: DotOkay, I take back some of what I said about the dark.
+  SAID 148.1s x14944: Dot+1Okay, I take back some of what I said about the dark.
+EXIT 0

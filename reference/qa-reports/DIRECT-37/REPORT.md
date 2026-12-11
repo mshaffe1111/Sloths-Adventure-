@@ -89,3 +89,50 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
 - Run the every-stage text and sheet tests (stageSheets, wayside, stagePlanGoals) right after the text rows, not at the end.
 - Rule proposals for level.md: (1) a river/backdrop picture starts where the tunnel wall ends (its hard edge hidden); (2) a direct level's
   last two cards are laid >= 1,150 px apart and the exit >= 1 card past the last; (3) the stills and traces run from a frozen worktree.
+
+## fix (12-11, after the release check: the roof walk's ditches)
+**Un-archived 3:30 PM ET (the lead's brief direct37-fix.txt). The cut ee0fbf787 (3:46 PM); then the flags and the river's edge (REL-1211's
+CI reds and the lead's look, 5:00-5:27 PM), then the tunnel 400 longer (stageQuality), level code aaf11ca77. Final: the commit adding this section (no [skip ci]), 6:02 PM ET. From
+un-archive 3:30 PM: about 2 h 35 min (budget 1 h 15, hard stop was 5:27 PM; the lead extended for REL-1211's reds).**
+- THE FAULT (the lead's, CHECKED in RealPlay on 09c55760f): the roof walk's six ditches were 40 deep in a 40-thin shelf, so in a ditch his
+  feet sat at the next shelf's bottom, and walking on with no jump took him out UNDER the shelf, ~750 px down to the crawl, both settings
+  (castBots kid N s36 'fell back 3x' x7476, kid N s7 310 s). My probe on 09c55760f: 24/24 fall (fix/walk37-before.txt).
+- TRIED FIRST (the brief): the shelves 80 deep (da068cfb6). It played (24/24 held in the ditch, one hop out: fix/walk37.txt), but the painter
+  draws a ledge 50+ deep as GROUND and the ditch then read as a dark shaft to the crawl (fix/stills-80deep-rejected/ vs
+  stills-before-09c55760f/). 48 and 49 deep still fell 24/24. I stopped and reported: the painter's slab line and the engine's wall line
+  are the same 50 px, so a ditch in a thin shelf is never safe in this engine.
+- THE LEAD'S RULING (C): CUT THE SIX DITCHES. The roof walk is one plain 40-thin dark shelf 524-7900 at 850 (ee0fbf787; level37.ts only:
+  X.ditches, DITCH and the ROOF_DEEP try gone; nothing else moved). The lead names the cut to Matt.
+- Proof on ee0fbf787: roof walk probe east and west, no jump, both settings: feet 850..850, 0 frames off (fix/walk37-roof.txt). tsc 0;
+  registrycheck 3-7 PASS; directLevel37 12/12 with validateStage [] both (fix/checks-cut.txt). castBots 40 all bots both (fix/bots-cut.txt):
+  every run to the exit, none under 2:00; medians kid 153.7/153.3 (min 150.8), adult 149.9/150.3 (min 148.6), child 295.0/225.1, middle
+  178.1/174.8, expert 163.2 (min 155.9); 15 rescues = 13 R2 miss + kid N s35 x5122 + kid N s36 x6022 (crawl roots; s36's roof fall gone,
+  s7 no longer slow). Nothing new at the stair's top. Stills: fix/stills-cut/ (the roof walk close and from the crawl, both ways): a plain
+  slab shelf. The 4 traces (fix/trace-cut/): in every run the start, first thread, big knot, over the dead end and both river
+  cards ok; the dead-end pair (west-first bots) and Pokey's (the shrine) as ruled before; Too-dark and So-dark 0. The lock vs 09c55760f
+  (fix/lock-check-cut.txt): "lock: 101/102 stages unchanged", 3-7 only (platforms, glints: the cut), EXIT 0.
+- ENG-SLOT d465c3eb7 merged (a982a3928): tsc 0, validateStage 3-7 [] both, walkUnderSlot + directLevel37 19/19; the rule RED on
+  09c55760f's level ("walk-under slot at x=7240", fix/eng-slot-red-on-09c55760f.txt). t-eng-tests FINAL 2c04f866c merged (9a0c03c87);
+  thread.test's LAYS map holds 3-7: threads, no fuse, no eye pair.
+- THE FLAG RULE IN MET ORDER (REL-1211's levels.test read, the lead 5:00 PM): three gaps were over (3350->800, 6400->9540, the last 3300
+  from the exit). Flags added: 2500 on the 2400-2600 island (between the roots' cap pillars, its Easy heart 50 past it; at 2450 the flag
+  hid behind a pillar), 7300 on the roof (at 7700 it hid behind R1's cap pillar), and one in the river room. FOUND (engine, the lead's
+  list): a flag INSIDE the river door's picture is in the stage and reached but NOT DRAWN, the picture paints over it (13900:
+  fix/stills-flags-rejected/). directLevel37.test holds the met-order gaps (each < 2300 from the spawn, the last < 2000 to the exit).
+- THE RIVER'S RIGHT EDGE (the lead's look, 5:21 PM: a hard picture edge on screen for the whole walk to the exit): the world now ENDS at the
+  picture's right edge (width 14400, the far floor to it, the exit 14280 inside it); the river-room flag is then not needed (12300 is 1980
+  from the exit); the river cards at 12500 / 13850, Pokey's at 14150 (the shrine, as ruled); a petal row past the edge gone. Stills
+  fix/stills-end/ (both ways): no hard picture edge; the shrine draws over the picture; at the very end only the far floor's rock lip.
+- THE TYPICAL-PLAYER FLOOR (stageQuality.test, every stage >= 125 s): the world end left 3-7 at 124 s; the tunnel runs 400 px longer
+  (13200), the river picture, the world end (14800) and the exit (14680) with it; the last flag 12700 (1980 from the exit); river cards
+  12900 / 14250, Pokey's 14550.
+- FINAL PROOF on aaf11ca77 (fix/*-final*): tsc 0; registrycheck 3-7 PASS; validateStage 3-7 [] both; levels + stageQuality + thread +
+  directLevel37 + walkUnderSlot 77/77 (fix/tests-final.txt). castBots 40 all bots both (fix/bots-final.txt): every run to the exit, none under
+  2:00 (min 145.3); medians kid 150.4/149.9, adult 146.6/147.0, child 283.6/218.1, middle 173.3/170.2, expert 158.8; 15 rescues = 13 R2
+  miss + kid N s35 x5122 + kid N s36 x6022. The 4 traces (fix/trace-final/): start, first thread, big knot, over the dead end, river 1
+  (lag 189-284) and river 2 (396-399) ok; the dead-end pair (west-first bots; the page probe saw it) and Pokey's (the shrine) as ruled;
+  Too-dark and So-dark 0. The lock vs 09c55760f (fix/lock-check-final.txt): 101/102 unchanged, only 3-7, EXIT 0. Stills
+  (fix/stills-final/, both ways): the island flag between the pillars, the roof flag, the river room's middle, by the shrine and at the
+  world's edge (no hard picture edge), the card.
+- Learned: a long level's last room needs its picture to reach the world's end (or a wall over its edge); a flag inside a backdrop's span
+  must be checked in a still (it can be painted over); and the met-order flag rule is checked in the level's own test from day one.

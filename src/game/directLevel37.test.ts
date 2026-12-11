@@ -94,7 +94,7 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
     assert.ok(at(WORDS.knot).x > X.letDown && at(WORDS.knot).x < X.roofM[0], 'the big-knot line on the root over the hub, past the knot');
     assert.ok(at(WORDS.above).x > X.roofM[1] && at(WORDS.above).x < X.chasm[0], "the dead-end-from-above line over the Hall's end");
     for (const t of [WORDS.dead, WORDS.dead2]) assert.ok(at(t).x > X.spawn && at(t).x < X.chasm[0] && at(t).band === BAND.hub, t);
-    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.tunnel && at(t).x < X.exit && at(t).band === BAND.far, t);
+    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.line.x1 && at(t).x < X.exit && at(t).band === BAND.far, t);
     // (each second card where Dot's queue first shows it)
     assert.ok(at(WORDS.dead2).x - at(WORDS.dead).x >= 300 && at(WORDS.dead2).x - at(WORDS.dead).x <= 900, 'the dead end second card');
     assert.ok(at(WORDS.river2).x - at(WORDS.river).x >= 1100 && at(WORDS.river2).x - at(WORDS.river).x <= 1400, 'her second river card where the queue shows it');
@@ -116,6 +116,10 @@ test("the loop: the flags in the order he meets them; each let-down's knot 8 px 
     assert.deepEqual(cps.map((c) => (c as { order?: number }).order), X.flags.map((_, i) => i), `${s}: each flag's order`);
     // (the start's flag is west of the spawn: met by a player who goes west first, and by one coming back from the Hall)
     assert.ok(X.flags[0].x < X.spawn && X.flags[0].x > X.hub[0]);
+    // (the flag rule read in met order, as the engine takes them: from the spawn each gap under 2,300 px, the last under 2,000 from the exit)
+    const pts = [X.spawn, ...X.flags.map((f) => f.x)];
+    pts.slice(1).forEach((x, i) => assert.ok(Math.abs(x - pts[i]) < 2300, `${s}: the met-order gap ${pts[i]} -> ${x} is ${Math.abs(x - pts[i])}`));
+    assert.ok(Math.abs(X.exit - X.flags.at(-1)!.x) < 2000, `${s}: the last flag ${X.flags.at(-1)!.x} is ${Math.abs(X.exit - X.flags.at(-1)!.x)} from the exit`);
     const [d, d2] = all(s, 'letDowns');
     assert.deepEqual(d2, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 });
     assert.ok(d2.x - X.roofM[1] === 24 && d2.knot > X.r1[0] + 150 && d2.knot < X.r1[1] && d2.knot < d2.x && d2.x < X.chasm[0], "the second let-down rolled at the middle ledge's lip over the Hall, its knot on R1, the far side from its roll: down on any catch of R1");
@@ -196,8 +200,8 @@ test('played: a missed R2 catch, the real engine: in the Hall at the second root
       for (; n < 300 && !(sim.p.climbing || sim.p.y <= Y.roof); n++) sim.frame({ up: true });
       assert.ok(sim.p.climbing || sim.p.y <= Y.roof, `${s}: he took the root`);
       for (; n < 600 && sim.p.y > Y.roof + 5; n++) sim.frame({ up: true });
-      for (let i = 0; i < 300 && !st.checkpoints![9].reached; i++) sim.frame({ left: true });
-      assert.ok(st.checkpoints![9].reached, `${s}: up the root and onto the middle ledge, its flag at ${X.flags[9].x} reached (he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)})`);
+      for (let i = 0; i < 300 && !st.checkpoints![11].reached; i++) sim.frame({ left: true });
+      assert.ok(st.checkpoints![11].reached, `${s}: up the root and onto the middle ledge, its flag at ${X.flags[11].x} reached (he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)})`);
     }
   } finally { setDifficulty('normal'); }
 });

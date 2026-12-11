@@ -87,6 +87,23 @@ try {
       console.log(orient.id, setting, JSON.stringify(info));
       if (!info || info.stage !== '3-7' || !info.lamp || !info.door) throw new Error('3-7 did not load with its lamp and door');
 
+      // FIX (12-11, the lead's ruling C): the roof walk close where a ditch was (now one plain shelf), and the shelf from below, from the
+      // crawl's island under it
+      if (want('F')) {
+      await stand(5200, 1500, Y.roof); await clear(); await step(300); await shot('F1-roof-walk-close');
+      await stand(X.islands[3][0] + 100, 2000, Y.hub); await clear(); await step(300); await shot('F2-roof-shelf-from-the-crawl');
+      }
+      // FLAGS (12-11, REL-1211): the three flags added in met order: on the 2400-2600 island, on the roof walk before the lip, in the river room
+      if (want('G')) {
+      await stand(2500 - 100, 1500, Y.hub); await clear(); await step(300); await shot('G1-flag-crawl-island');
+      await stand(7300 - 100, 1500, Y.roof); await clear(); await step(300); await shot('G2-flag-roof-before-the-lip');
+      }
+      // THE RIVER ROOM'S END (12-11, the lead's 5:21 PM): the world ends at the river picture's right edge: no hard edge anywhere he stands
+      if (want('H')) {
+      await stand(13700, 1500, Y.far); await clear(); await step(300); await shot('H1-river-room-middle');
+      await stand(X.exit - 150, 1500, Y.far); await clear(); await step(300); await shot('H2-river-room-end-by-the-shrine');
+      await stand(X.width - 40, 1500, Y.far); await clear(); await step(300); await shot('H3-river-room-world-edge');
+      }
       // 1 the hub: the spawn beside the big knot, the start line
       if (want('01')) {
       await step(3500); await shot('01a-hub-knot-start-line');
@@ -108,7 +125,7 @@ try {
       }
       // 5 the Thread Stair; 6 the fork and the nook's heart
       if (want('05')) {
-      await clear(); await stand(X.flags[4].x, 2000, Y.l1); await clear(); await step(300); await shot('05-thread-stair');
+      await clear(); await stand(X.flags[5].x, 2000, Y.l1); await clear(); await step(300); await shot('05-thread-stair');
       await stand(X.thread3 + 120, 2000, Y.roof); await clear(); await step(300); await shot('06a-fork');
       await stand(X.heart + 100, 2000, Y.nook); await clear(); await step(300); await shot('06b-nook-heart');
       }
@@ -130,7 +147,7 @@ try {
       await until((x) => window.__engine().player.x >= x, 600, X.say.above + 60); await page.keyboard.up('ArrowRight');
       await step(1500); await shot('08a-over-the-dead-end-line');
       await clear(); await stand(X.roofE[1] - 60, 2000, Y.roof); await clear(); await step(300); await shot('08b-east-ledge-thread-down');
-      await stand(X.flags[10].x + 60, 2500, Y.far); await clear(); await step(300); await shot('08c-far-side-of-the-dead-end');
+      await stand(X.flags[12].x + 60, 2500, Y.far); await clear(); await step(300); await shot('08c-far-side-of-the-dead-end');
       }
       // 9 the hidden door: the mouth; the glowworms waking down the tunnel; the river; her two cards, then Pokey's
       if (want('09')) {
