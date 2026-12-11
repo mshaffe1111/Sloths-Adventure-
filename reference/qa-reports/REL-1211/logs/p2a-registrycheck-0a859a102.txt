@@ -1,2 +1,5 @@
 head 0a859a1022f99e84c76820bcabb83c10df841cf8 (phase 2a: new 3-7 merged) registrycheck
 Fri Dec 11 18:09:08 EST 2026
+registrycheck: PASS (18 stages: 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, each registered everywhere; 6 hand-made levels' sheets: 3-2, 3-3, 3-4, 3-5, 3-6, 3-7; 18 lists checked in CI; 140 s)
+EXIT 0
+Fri Dec 11 18:11:29 EST 2026

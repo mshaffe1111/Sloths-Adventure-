@@ -11835,3 +11835,81 @@ ok 1918 - PLANTS: the pool without the shelves refuses the f node on every roll;
   duration_ms: 3975.09853
   type: 'test'
   ...
+# BUILT normal 1 w3-31-sig-pool-drop: 986-1186 y3098 | 774-976 y3313 | 438-761 y3560; drops 215, 247
+# BUILT normal 1 w3-31-sig-curtain-drop: 941-1147 y4607 | 688-930 y4892; drops 285
+# BUILT easy 1 w3-31-sig-pool-drop: 24-224 y3379 | 234-484 y3594 | 497-868 y3841; drops 215, 247
+# BUILT easy 1 w3-31-sig-curtain-drop: 63-269 y4888 | 280-570 y5173; drops 285
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 4 with, 6 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# PLANT easy 1: box s's bricks in S 2 with, 0 without; S short 8 with, 12 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 1919 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 410266.610396
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 1920 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.374451
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 1921 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.270661
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+ok 1922 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 202245.808616
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-puff-drop: 392-598 y3907 | 609-881 y4159 | 890-1101 y4260; drops 252, 101
+# BUILT normal 1 w3-31-sig-thorn-drop: 24-244 y5239 | 338-573 y5427 | 584-784 y5594; drops 188, 167
+# BUILT easy 1 w3-31-sig-puff-drop: 708-914 y4188 | 377-697 y4440 | 109-368 y4541; drops 252, 101
+# BUILT easy 1 w3-31-sig-thorn-drop: 1036-1256 y5520 | 659-942 y5708 | 400-648 y5875; drops 188, 167
+# BUILT normal 2 w3-31-sig-puff-drop: 24-243 y7908 | 251-514 y8167 | 524-733 y8277; drops 259, 110
+# BUILT normal 2 w3-31-sig-thorn-drop: 1039-1256 y8624 | 729-951 y8821 | 501-719 y8999; drops 197, 178
+# BUILT easy 2 w3-31-sig-puff-drop: 1037-1256 y8189 | 718-1029 y8448 | 451-708 y8558; drops 259, 110
+# BUILT easy 2 w3-31-sig-thorn-drop: 24-241 y8905 | 329-599 y9102 | 609-875 y9280; drops 197, 178
+# PLANT normal 1: signature slots short 4 with box t's two, 4 without; own bricks 9 vs 7; not its own 8 vs 8; slots 13 vs 11; filled as asked 9 vs 7
+# PLANT easy 1: signature slots short 8 with box t's two, 8 without; own bricks 9 vs 7; not its own 12 vs 12; slots 13 vs 11; filled as asked 9 vs 7
+# PUFF normal 1: b 609-881 y4159; spore 609-799; clocked in it 639,2661 704,4069 765,9682
+# PUFF easy 1: b 377-697 y4440; spore 473-697; clocked in it 585,4350
+# PUFF normal 2: b 251-514 y8167; spore 251-435; clocked in it 349,2360 343,8077
+# PUFF easy 2: b 718-1029 y8448; spore 811-1029; clocked in it 920,8358
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+ok 1923 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 413852.68369
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 1924 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.524365
+  type: 'test'
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 1925 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.283817
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+ok 1926 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 252421.14863
+  type: 'test'
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+ok 1927 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 0.623404
+  type: 'test'
+  ...
