@@ -184,7 +184,11 @@ export interface Beat {
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
-export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40 } as const;
+export const FERN_DOOR = { gap: 64, room: KIT.doorH + 24, wall: 40, clear: 16 } as const;
+/* (`clear`: a door fern's thing stands this far before its closed gate's near side (px, about half a pickup): the gate is the painted
+ *  rock with the hole (fernArt.ts drawHollowMouth, KIT.gateW wide, its far side the hollow's mouth), and the fern overlaps that rock, so
+ *  its thing, laid at the fern, sat inside the gate (pickups.test.ts: no pickup is ever inside a solid; ENG-36R, the lead's ruling 12-10).
+ *  The thing is placed clear of it, still in the fern's leaves, where he crouches against the closed rock and finds it) */
 
 export interface DirectLayout {
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
@@ -369,7 +373,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
   const lures = lanterns.map(lanternPost);
-  const ferned = fernRooms(searchFerns, hollowRows, curtains, platforms, config.id, () => pid++);
+  const ferned = fernRooms(searchFerns, hollowRows, curtains, platforms, collectibles, config.id, () => pid++);
   // (the glowing mushrooms: each on its dark's floor, and none whose light gives a search fern away, fernPiece.ts mushroomFernFaults)
   for (const m of mushrooms) {
     const bad = [
@@ -437,7 +441,7 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
  */
 function fernRooms(
   ferns: Array<SearchFern & { beat: string; doorRow?: true }>, rows: ReadonlyArray<NonNullable<Beat['hollows']>[number] & { beat: string }>,
-  curtains: ReadonlyArray<{ x: number; y: number }>, platforms: Platform[], id: string, nextPid: () => number,
+  curtains: ReadonlyArray<{ x: number; y: number }>, platforms: Platform[], collectibles: Collectible[], id: string, nextPid: () => number,
 ): { rooms: RoomSpec[]; hollows: Hollow[] } {
   const rooms: RoomSpec[] = [], hollows: Hollow[] = [];
   const floorAt = (x: number, y: number) => platforms.find((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 1);
@@ -467,6 +471,9 @@ function fernRooms(
     const at = (x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
     const room = `fern-door-${rooms.length + 1}`;
     door.door = room;
+    // (its thing clear of the closed gate, the gate's near side h.x0 - KIT.gateW: FERN_DOOR.clear)
+    const thing = collectibles.find((c) => c.id === door.relic);
+    if (thing) thing.x = Math.min(thing.x, h.x0 - KIT.gateW - FERN_DOOR.clear);
     rooms.push({
       id: room, left: at(door.x - 220), right: at(h.x0 + 160), above: h.floor - h.top + 60, below: 40,
       pieces: [
