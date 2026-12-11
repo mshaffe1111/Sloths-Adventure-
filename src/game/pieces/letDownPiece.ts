@@ -6,7 +6,9 @@
  *     a roof root (a rope) at `knot`. Its climb (a plain tree_climb on its line from `top` down to `bottom`, drawn by this piece: Vine.rope)
  *     is OFF while it is rolled: not there for the engine, the route or the bots (Vine.off).
  *   - His middle crossing the knot while he hangs from that root (either way) lets it down: it unrolls (LET_DOWN.unroll s) and its climb is
- *     there from that step on. It never hurts him.
+ *     there from that step on. So does a CATCH at or past the knot (his first hanging step on the root with his middle on the knot or on
+ *     its far side from the roll, the row's `x`; ENG-37C): a level hangs the root join-compliant (levelCheck 3b, its end 44 px over the
+ *     lip) with the knot just past that lip, and a running jump off the lip catches the root already past it. It never hurts him.
  *   - It STAYS DOWN after a respawn and on a flag: a respawn puts nothing back, and a run started at a flag (the phone's resume,
  *     engine.ts startAtFlag, which marks every flag up to it reached and then respawns him) finds it down when any flag laid after the
  *     root's beat is reached (`after`: he crossed the knot to get there). A FRESH start (from the map) lays it rolled again: a new run
@@ -46,6 +48,9 @@ export interface LetDown {
 
 /** did his middle cross the knot between two steps (either way)? */
 export const crossedKnot = (was: number, now: number, knot: number): boolean => (was - knot) * (now - knot) <= 0 && was !== now;
+
+/** is his middle at or past the knot: on it, or on its far side from the roll (`roll`, the row's x)? (a catch there lets it down) */
+export const pastKnot = (now: number, knot: number, roll: number): boolean => (now - knot) * Math.sign(knot - roll) >= 0;
 
 /** how far it has unrolled (0 rolled .. 1 hanging whole) at `t` s after it was let down */
 export const unrolled = (dtSince: number): number => Math.max(0, Math.min(1, dtSince / LET_DOWN.unroll));
@@ -88,7 +93,8 @@ export class LetDownPiece implements StagePiece {
       if (r.down) continue;
       const R = r.d.rope;
       const on = !!p.hanging && mid >= R.x0 - 4 && mid <= R.x1 + 4 && Math.abs(feet - (ropeYAt({ ...R, id: 0 } as never, mid) + HANG_DROP)) <= LET_DOWN.hangNear;
-      if (on && !Number.isNaN(r.was) && crossedKnot(r.was, mid, r.d.knot)) this.letDown(r, host.t);
+      // (a crossing between two hanging steps, either way; or his first hanging step, a catch, at or past the knot)
+      if (on && (Number.isNaN(r.was) ? pastKnot(mid, r.d.knot, r.d.x) : crossedKnot(r.was, mid, r.d.knot))) this.letDown(r, host.t);
       r.was = on ? mid : NaN;
     }
   }
