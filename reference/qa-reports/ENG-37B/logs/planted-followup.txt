@@ -1,0 +1,9 @@
+ENG-37B follow-up planted faults (the lead 12:46 PM), Fri Dec 11 12:47:01 EST 2026
+=== PLANT the narrowing undone: the d4a026445 rule (any pointing line points when its perch has no room, and is held): src/game/dotGuidePerch.ts
+not ok 4 - d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+# pass 3
+# fail 1
+=== PLANT the hum row's reach ignored (always HUM.reach): src/game/humPoint.ts
+not ok 2 - a2. the row's reach (the level's own number): a longer reach is heard further, still monotone, Easy still louder, never over 1
+# pass 4
+# fail 1

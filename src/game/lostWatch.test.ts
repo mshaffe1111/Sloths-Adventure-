@@ -5,7 +5,8 @@
  * a place reached moves "next" on; b. a WANDERER on the toy (pacing ground already seen) hears rung 1, then rung 2, with the place's own
  * words and a point toward it, through Dot's one queue (the engine's guide, struggle help in its own key); a quick walker never hears it;
  * c. one voice: the lines are struggle help that Tips and Help say and Quiet does not; the back-and-forth stuck watch keeps quiet where the
- * lost watch runs; the 1-1 help ladder never runs on such a stage.
+ * lost watch runs; the 1-1 help ladder never runs on such a stage; d. only the lost help points when its perch has no room (and is held):
+ * every other pointing line keeps the old way.
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
@@ -20,6 +21,7 @@ import { DOOR, DOOR_TOY, DOOR_TOY_SAYS, doorToyLayout } from './direct/doorHarne
 import { engineGuideLine } from './dotLines.ts';
 import { helpAllows } from './dotGuideHelp.ts';
 import { emptyGuideView } from './dotGuideView.ts';
+import { lostPointHolds, noRoomPoints } from './dotGuidePerch.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const DT = 1 / 30;
@@ -149,4 +151,24 @@ test('c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps 
     assert.equal((bare.e as unknown as { guideView(o: unknown): { lostWatch?: boolean } }).guideView(emptyGuideView()).lostWatch, false);
     void sim;
   });
+});
+
+test('d. only Dot\'s LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before', () => {
+  const lost1 = engineGuideLine('w', DOOR_TOY, { dot: true, lost: { key: 'struggle:lost:0:1' } })!;
+  const lost2 = engineGuideLine('w', DOOR_TOY, { dot: true, lost: { key: 'struggle:lost:3:2', at: { x: 1, y: 2 } } })!;
+  for (const l of [lost1, lost2]) {
+    assert.equal(noRoomPoints(l), true, `${l.key}: no room by its perch, she hovers by the place`);
+    assert.equal(lostPointHolds(l), true, `${l.key}: held there, not pulled back beside him`);
+  }
+  // (the live stages' pointing lines, unchanged today: the stuck watch's, a death's, a puzzle's nudge and move)
+  const others = [
+    { key: 'struggle:stuck:12', kind: 'struggle', source: 'struggle' },
+    { key: 'struggle:death:4', kind: 'struggle', source: 'struggle' },
+    { key: 'engine:room.log:nudge', kind: 'struggle', step: 'nudge', source: 'struggle' },
+    { key: 'engine:room.log:move', kind: 'struggle', step: 'move', source: 'struggle' },
+  ];
+  for (const l of others) {
+    assert.equal(noRoomPoints(l), false, `${l.key}: no room by its perch, she hovers beside him as before`);
+    assert.equal(lostPointHolds(l), false, `${l.key}: the follow pull as before`);
+  }
 });

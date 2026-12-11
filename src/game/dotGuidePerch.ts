@@ -244,6 +244,15 @@ function inRects(x: number, y: number, rs: readonly Rect[], m = 0): boolean {
  * The best perch near the target: a platform top or a vine's crown on screen, near the target, off Pokey's path (the strip ahead of him at
  * his height), away from animals and hazards, and with room above for her bubble. Null when there is none (she hovers instead).
  */
+/**
+ * DOT'S LOST HELP POINTS (lostWatch.ts, ENG-37B), and only it, today: rung 2 is her flying toward the place, so (a) when its perch has no
+ * room for her card she hovers by the place instead of beside him (`noRoomPoints`), and (b) hovering there she is held, not pulled back
+ * beside him after the settle (`lostPointHolds`). Every other pointing line (struggle help, a puzzle's nudge) keeps the old way: the
+ * general version is on the engine list, to be judged on live stages' pictures (the lead, 12-11)
+ */
+export const lostPointHolds = (l: { key?: string }): boolean => !!l.key?.startsWith('struggle:lost');
+export const noRoomPoints = lostPointHolds;
+
 export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | null {
   const z = v.zoom;
   const tx = toScreenX(v, t.x);
