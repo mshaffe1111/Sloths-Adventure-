@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -64,6 +64,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   WorldMap.tsx:332) fills {n} from spec.goal 2 on every setting, so Easy would read 'Find 2' while asking 1. RULED B: the card fills {n}
   with the played setting's goal (the words unchanged; the number honest), general: the list of every stage whose Easy card changes
   (live ones were wrong on Easy too), a planted-fault test, 3-6's card stills Easy and Normal. Not a words change for Matt.
+  7:23 PM ENG-36R progress (pushed a8e10a235): job 1 + B done: only 3-6's Easy card changes ('Find 2' -> 'Find 1'); 3-7, 7-3, 7-7, 9-8 ask
+  the same on Easy so stay; direct goals 3-2..3-5 unchanged 1/1; goalsEasy+directLevel36 17/17, planted lay fault 3 fails, planted card
+  fault 1 (REPORTED). Job 2: 3-4's liana water is teaching water (no life lost), so the tests fly on 3-8's generated roll 1 (deadly water):
+  22/22, planted 21 fails; ACCEPTED for tonight (3-8 is the next hand-made level: Next). Job 3 CHANGED: the gate IS the painted rock with the
+  hole (puzzlePlay.ts:2141), so the gate stays and the thing moves 42 px left, clear of it, still in the fern's leaves (reach 64); ACCEPTED.
   DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
   (its own count line 'dark.unlit 0' REPORTED: the rows are not in the log); the WALKED crouch probe (no teleport; the rude fern from flag
   13200): 'Nope...' on screen 1.69 s (upright) / 1.70 s (sideways) after the crouch; 'See? Rude...' 6.76 / 6.84 s, held behind Pokey's
@@ -285,6 +290,7 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6 PAINTED ART: round 1 16 pieces (dbfeac683; white flecks re-cleaned 7ea379be3); round 2 the rock face (88c12a804). HF ~$1.65 today.
 
 ## Next, in order
+0. Before DIRECT-38: helpRungFlight's liana-over-water tests read 3-8's GENERATED roll 1 (ENG-36R, 12-10): move them to a toy row first.
 0. After 3-6 ships: a REACTION line (a fern's crouch line) waits storyGapMs 8 s behind any card (dotGuide.ts:739): a reaction should land
    while he is still reacting. Engine job; 3-6 avoided it in data (12-10).
 1. 3-6: DIRECT-36 (ENG-36G merged in) -> the lead plays 3-6 to the exit himself, upright and sideways -> one release session (xhigh)
