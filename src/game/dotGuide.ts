@@ -287,8 +287,10 @@ export interface TickEnv {
   hush?(l: GuideLine): boolean;
 }
 
-/** inside a puzzle room: the lines that may still be said there (the rest wait, or are old news when he leaves) */
-export const roomMaySay = (l: GuideLine): boolean => isUrgent(l) || !!l.step || l.source === 'lesson' || !!l.mech || (l.kind === 'struggle' && l.source === 'struggle' && l.key.startsWith('struggle:death'));
+/** inside a puzzle room: the lines that may still be said there (the rest wait, or are old news when he leaves). The level's OWN line
+ *  (ownLine: laid, its teach and warn) is said too: the level put it there on purpose (ENG-HUSH, 3-8 is one bead room from x 300 to its
+ *  end); the World 8 rule keeps hushing general chatter */
+export const roomMaySay = (l: GuideLine): boolean => isUrgent(l) || !!l.step || l.source === 'lesson' || !!l.mech || ownLine(l) || (l.kind === 'struggle' && l.source === 'struggle' && l.key.startsWith('struggle:death'));
 
 /**
  * a line that must wait for now: a tip about jumping a gap in the ground while he swings on a liana. Its jump cannot be done from there,
