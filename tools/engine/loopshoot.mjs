@@ -46,6 +46,8 @@ try {
       const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await ctx.route(/script\.google\.com/, (r) => r.abort());
       if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
+      // (Dot on Quiet: her toy line about the fireflies (3-2's config) would sit over every shot)
+      await ctx.addInitScript(() => { try { localStorage.setItem('sloth_dot_help', 'quiet'); } catch { /* */ } });
       const page = await ctx.newPage();
       page.on('pageerror', (e) => errors.push(`${orient.id}: ${e.message.slice(0, 200)}`));
       const T0 = Date.UTC(2026, 11, 11, 16);
@@ -87,18 +89,18 @@ try {
       };
       const onVine = async (vx, y) => read(([vx, y]) => { const e = window.__engine(); const p = e.player; const v = e.vines.find((q) => Math.abs(q.x - vx) < 3 && !q.off); p.x = v.x; p.y = y; p.grounded = false; p.climbing = true; p.hanging = false; p.climbingVineId = v.id; p.vx = 0; p.vy = 0; }, [vx, y]);
       const onRoot = async (x) => read((x) => { const e = window.__engine(); const p = e.player; const r = e.ropes.find((q) => q.x0 < x && q.x1 > x); p.x = x; p.y = r.y + 86; p.grounded = false; p.climbing = false; p.hanging = true; e.ropeId = r.id; p.vx = 0; p.vy = 0; }, x);
-      // 1 P1 FROM AFAR: on the hub floor facing the west shaft: the dark threads and the mid ledge show only as their glints
-      await stand(1180, L.hub, 1800, -1);
-      await shot('1-glints-far', { x: L.threadA, y: L.hub - 300 });
+      // 1 P1 FROM AFAR (from below): on the hub floor under the shaft: the dark ledge 450 px over him and the thread up from it show as
+      //   their glints (upright: over him; sideways the view is too short for the ledge, so 1b is sideways' far shot)
+      await stand(700, L.hub, 1800, -1);
+      await shot('1-glints-far', { x: L.threadB, y: L.mid - 120 });
+      // 1b P1 FROM AFAR (from the top): on the east roof facing the chasm: the far thread (500 px off) and the chasm's hanging threads
+      await stand(2900, L.roof, 1800, 1);
+      await shot('1b-glints-far-roof', { x: L.threadC, y: L.roof + 120 });
       // 2 P1 IN HER LIGHT: at the foot of the first thread, the strand in her light shows plainly (no glints there), the rest glints on
       await stand(L.threadA + 40, L.hub, 1800, -1);
       await shot('2-thread-in-light', { x: L.threadA, y: L.hub - 60 });
-      // 3 P1 up the thread to the dark ledge (the real up key): the ledge's lip in her light
-      await onVine(L.threadA, L.hub - 60);
-      await page.keyboard.down('ArrowUp');
-      await until(() => window.__engine().player.y <= 1200, 150);
-      await page.keyboard.up('ArrowUp');
-      await step(400);
+      // 3 P1 on the dark ledge: its lip in her light (plain, no glints), the rest of it and the thread up from it glinting
+      await stand(560, L.mid, 1800, 1);
       await shot('3-ledge-in-light', { x: 600, y: L.mid + 3 });
       // 4 P1 FROM BELOW: the hall's end; the chasm's threads hang out of reach, the far ledge high across (the way on is not from here)
       await stand(L.hall - 60, L.hub, 1800, 1);
@@ -115,6 +117,9 @@ try {
       await shot('6-root-unrolling', { x: L.letDown, y: 1000 });
       await step(1200);
       await shot('7-root-down', { x: L.letDown, y: 1200 });
+      // 7b P2 DOWN, from the hub floor: it hangs from the roof's lip to the floor, a climb (straight up always climbs)
+      await stand(2470, L.hub, 1500, 1);
+      await shot('7b-root-down-from-hub', { x: L.letDown, y: 1400 });
       // 8 P1 DOWN THE THREAD: from the east roof's end, climbing down to the far ledge (the real down key)
       await onVine(L.threadC, L.roof + 20);
       await page.keyboard.down('ArrowDown');
