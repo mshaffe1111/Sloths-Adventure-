@@ -143,11 +143,11 @@ try {
         await stand(X.pitJLedges[0].x, X.pitJLedges[0].y); await bead({ ledge: LI.pitJ + 1 }); await step(1200); await shot('14d-pitJ-second-ledge');
       }
       if (want('9')) {
-        await stand(X.soft2Ledge - 286, Y.sh2); await step(1200); await shot('15-eyes-watching');
+        await stand(X.soft2Ledge - 286, Y.sh2b); await step(1200); await shot('15-eyes-watching');
         await bead({ held: true }); await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
       }
       if (want('10')) {
-        await stand(X.pitC[0] - 8, Y.sh2); await bead({ held: true }); await step(600); await shot('18-cradle-across-pitC');
+        await stand(X.pitC[0] - 8, Y.sh2b); await bead({ held: true }); await step(600); await shot('18-cradle-across-pitC');
         await send('fwd'); await step(600); await shot('19-cradle2-latched'); await step(1300); await shot('20-gate2-up');
       }
       if (want('11')) {
