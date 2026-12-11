@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -29,6 +29,14 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   DIRECT-36's hash to REL-1210 as PHASE 2 -> freeze, full set -> the lead plays the built page to the exit both ways -> Matt. (2) Ask Matt the
   3-6 words question again, one question (still unanswered since 10:41 AM), with the 12-word split of line 1. (3) Archive this page to
   reference/archive/status/2026-12-10.md and rewrite it short.
+  STOPPED, heads CHECKED by ls-remote: DIRECT-36 0860ea831 (REPORT 'WHERE IT STANDS' on top). ENG-36R FINAL 8:28 PM: 98be3f7e7 (code 934e38803,
+  tsc 0 REPORTED). JOB 6 ACCEPTED (the lead read the diff: fernPiece.ts THING_WORDS/thingWords in the find text, chip, plaque, end card;
+  green 33/33; planted red 1; lock 3-6: words only; LOOKED: door 2 parted upright reads "GRANDMA'S BUTTON TIN!"). JOB 7 cause FOUND, not
+  fixed: the rock COVER (fernArt.ts coverBake :392-399) stretches its one 512x395 face picture k = 3.86 over hollow3's 1976x442 bake, so the
+  picture's small lime moss tuft becomes the ~290x190 px flat shape at the mouth (LOOKED: with the cover skipped it is gone). RULED (a):
+  the face at its own scale, k = max(1, h/fh), mirrored copies across like the back walls. TOMORROW'S FIRST ENGINE JOB (ENG-36R, kept
+  open), bar: before/after stills of every rock cover (3-6's hollows, 3-88) closed and parted both ways, a test that fails on a stretch,
+  drawcheck 3-6 + 3-88, tsc, lock nothing laid moved. Then DIRECT-36 merges ENG-36R's final.
 - Dot's lines on time (ENG-DQ): ON MATT'S TEST LINK since 12:11 PM (EnK5 version 1796922670-8919, built from 6deb66932 in wtrel; 424 files;
   smoke OK; dist-published updated). The lead's four page plays first, all SHRINE, 0 lives, BAR PASS 7/7 (reference/qa-reports/LEAD-1210/
   trace-6deb66932-*.txt). DQ's whole suite READ by the lead (5193, 0 fail). It ships with 3-6's release (or alone, if Matt wants it sooner).
