@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:16 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -38,8 +38,14 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
 - DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36 at 0860ea831. GO 10:10 AM (budget 1 h 15, hard stop 2 h). Part 1: merge
   98be3f7e7; tsc, directLevel36 + touched, registrycheck 3-6, castBots 1-40 with rows, 4 traces, walked crouch probe; the approved-words
   comment (dotLinesData.ts:207). Part 2 after job 7: merge, tsc, drawcheck 3-6, every still (door 2 and the grotto mouth first).
+  10:16 AM: merged at 170b83f9e (the comment changed, no line text). REPORTED: tsc 0; registrycheck 3-6 PASS; 120 tests, 1 FAIL:
+  stagePlanGoals.test.ts:13 (UI-22) '3-6 easy: the map says 2, the stage asks 1': the test reads l.description, the map now shows
+  stageDescription(l, d) ('Find 1' on Easy). RULED (c): ENG-36R JOB 8 (with job 7, one hash) makes the test read the map as shown; planted
+  Normal's count on Easy -> RED; and re-runs its touched set by grep of every importer (its touched.txt missed this importer of worldsData.ts).
 - REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at 5abd5b4a3 (no freeze, 0 runs: CHECKED 12-10). Resumed 10:10 AM (~1 h 30
   used of 4.5 h): What's New in the code + version 0.10.10, [skip ci], then waits for PHASE 2.
+  DONE 10:13 AM at d0cdc534f: CHECKED by the lead: whatsNew.ts 0.10.10 '2026-12-11' 'Ferns in the dark', the three approved lines
+  verbatim; package.json:4 "0.10.10"; 0 workflow runs (no freeze). REPORTED: tsc 0, whatsNew+playerText 86/86. Waits for PHASE 2.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a from 98be3f7e7, high, started 10:13 AM, brief briefs-1211/eng-37a.txt: 3-7's
   pieces P1-P6 (dark threads and ledges with faint glints, the let-down root, the hum compass, the waking line, the exit and loop camera,
   Dot's help when lost); checkpoint (a) the plan + the art list + a split into halves, within 25 min, BEFORE code. ENG-37B (half B)
