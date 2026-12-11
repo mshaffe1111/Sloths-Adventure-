@@ -1,0 +1,30 @@
+ENG-38C: THE LEVEL CHECK KNOWS THE BEAD'S LIGHT (a check-vs-piece fault DIRECT-38 found in its 3-8 draft). Role engine, Opus 5.5
+high. Done by the ENG-37C session after its final (same session, its own branch and report). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`; never type one.
+
+BASE: branch t-eng-38c (check it is free) from ENG-38B's code head b86576263 (t-eng-38b; the cradle, the shaft, the light-only ledge,
+BEAD.high). Push [skip ci] on every push but your ONE final code head. READ, on that base: src/game/levelCheck.ts (the zones section, the
+dark-zone gap rule, ~1172), src/game/beadCheck.ts (the builder's toss check: every light-only ledge lit by a landed bead), the bead room
+rows in src/game/direct/lay.ts and puzzleKit.ts, toys 3-82 (shaft hall) and 3-83 (bead hall), and reference/qa-reports/ENG-38B/REPORT.md
+("how a level lays it").
+
+THE FAULT: validateStage's dark-zone rule ("every gap in the dark must have fireflies close enough to light it") reads only the zone's
+own lights (glowworms, pools, shine: r >= 150 within 120 px of the gap's middle). In a bead room the BEAD is how a gap is seen (3-8's
+whole idea; glowworms as the light were cut), so 3-8's draft fails it 27 times, both settings, exactly at the pits beside its light-only
+ledges. A level must not light the dark with glowworms to pass a check that does not know the piece.
+ALSO: validateStage THROWS on toys 3-82 and 3-83 ("Cannot read properties of undefined (reading 'startsWith')"): a check that throws is
+a fault; find where and why.
+
+THE FIX: a gap in a dark zone whose middle lies inside a bead room's box counts as LIT when the room's bead, landed where beadCheck says
+it can land (its toss and throw spots, the light-only ledges, the floor beside the gap), lights the gap's middle (the bead's light radius,
+ITEM/BEAD numbers, not a new constant). Outside bead rooms the rule is exactly as it is. A gap in a bead room the bead cannot light still
+fails. And validateStage runs on 3-82 and 3-83 without throwing and returns an EMPTY error list, both settings (their tests tightened to
+say so).
+TESTS: a bead-room gap the bead lights passes; one it cannot reach still fails; a dark-zone gap outside any bead room with no zone light
+still fails (as today); 3-82 and 3-83 validate [] both settings. PLANTED: the old zone-lights-only rule turns the bead-room test RED.
+
+THE BAR: tsc; the whole test file of what you changed; every test that imports levelCheck (concurrency 2-3; a fail re-run alone before
+it counts); validate + world1 base vs head (the fail names identical); your validation lock (all 102 live stages x 4 layouts x 2 settings,
+base vs head byte-compared); the lock vs b86576263 102/102 unchanged. REPORT: reference/qa-reports/ENG-38C/REPORT.md, one page: start and
+end from date, minutes, cost, counts lines, planted log, final hash. CLOCK: 40 minutes, hard stop 1 h. Send an EARLY [skip ci] hash when
+the fix + tests are green: DIRECT-38 merges it.
