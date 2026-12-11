@@ -12158,3 +12158,8 @@ ok 1956 - NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit
   duration_ms: 28339.637937
   type: 'test'
   ...
+# CUT by REL-1211 at 6:29:37 PM (the lead's (A) at 6:29 PM: the trial tree is superseded by the real phase-2b merge 3b7bca69b; the freeze's CI full suite and the 179-file delta cover the final head). Counts at the cut: 1953 ok, 3 not ok:
+not ok 369 - a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit
+not ok 372 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+not ok 1766 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+# = directLevel37's two slot reds (the OLD 3-7 in T3b; the new 3-7 cleared them, phase 2a 70/70) + R-165.312's TODO. NOT a full pass: ~128 of 527 files were not reached.
