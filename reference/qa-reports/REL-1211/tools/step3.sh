@@ -19,5 +19,5 @@ done
 O=$L/$TAG-touched-$h.txt
 { echo "head $H $TAG touched (vs $BASE) + text-readers: $(wc -l < $LIST) files, --test-concurrency=3"; TZ=America/New_York date
   npx tsx --test --test-concurrency=3 $F 2>&1; echo "EXIT $?"; TZ=America/New_York date; } > $O 2>&1
-grep -E "^not ok" $O > $L/$TAG-touched-notok-$h.txt
+grep -E "^\s*not ok" $O > $L/$TAG-touched-notok-$h.txt
 echo "step3 done $(TZ=America/New_York date)" > $L/$TAG-step3-done-$h.txt
