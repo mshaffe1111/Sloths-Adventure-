@@ -1,3 +1,4 @@
+# head 599fb2e10 (t-eng-36r with ENG-DRIFT 6080db08e merged) + a scratch probe (castRun 3-5, waitOutSleeper and railReact OFF then ON, seeds 25-40)
 kid easy seed 25: OFF shrine 225.3s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
 kid easy seed 26: OFF shrine 226.9s rescues 0 lives 0 | ON shrine 275.8s rescues 0 lives 0
 kid easy seed 27: OFF shrine 234.7s rescues 0 lives 0 | ON shrine 351.6s rescues 0 lives 0
