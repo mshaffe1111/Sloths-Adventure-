@@ -1,0 +1,9 @@
+SEEN    1700 1880 I'm holding the light.
+SEEN    2100 2281 Not because I'm brave. Because then I can see.
+SEEN    5900 6089 It's a door.
+SEEN    6950 7314 A fern AND a door? Ferns are worse than I thought.
+SEEN    12900 13246 That was just dew. Dew is a liar.
+SEEN    14300 14501 Hold it steady. I'll do the crouching.
+SEEN    33750 33831 Some! Of... however many. I didn't count. I was busy being fast.
+no page errors
+EXIT 0
