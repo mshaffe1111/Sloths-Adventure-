@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -418,6 +418,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   under 2:00, rescues 22 -> 10 (8 R2, kid N s35 x5122, kid N s36 x6022 crawl; s36's roof fall GONE; kid N s7 158.4 s, was 310). RULED (C): CUT
   the six roof ditches (data; back to the 40-thin shelf). WHY no depth works: the slab/ground paint line and the wall line are the same 50 px
   (stageMetrics isThin, terrain.ts isGround, WALL_H 50, engine.ts:3012), so a ditch in a thin shelf is never safe in this engine. Named to Matt.
+  3:46 PM: DIRECT-37 CUT HEAD ee0fbf787 [skip ci]: src diff vs 09c55760f READ by the lead = level37.ts only, the six ditches gone, one 40-thin
+  roof shelf 524-7900. REPORTED: roof walk both ways no jump 4/4 on 850; tsc 0; registrycheck PASS; directLevel37 12/12; castBots 40 all
+  bots both to the exit, none under 2:00 (adult median 149.9/150.3, min 148.6; kid 153.7/153.3); rescues 15 = 13 R2 + s35 + s36 crawl (the
+  allowed set). Traces, lock, stills (to push), ENG-SLOT merge next.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
