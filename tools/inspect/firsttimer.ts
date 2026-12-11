@@ -6268,7 +6268,7 @@ export class FirstTimerRun {
     const xs: number[] = [];
     for (let x = here.x + 8; x <= here.x + here.width - 8; x += 4) xs.push(x);
     xs.sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x));
-    let other: { x: number; kind: ThrowKind; ahead: number; land: number } | null = null;
+    let other: { x: number; kind: ThrowKind; ahead: number; land: number; inner: boolean } | null = null;
     // (a landing BEAD_IN px or more inside the target is taken first; an edge landing only when none is)
     let edge: { x: number; kind: ThrowKind } | null = null;
     for (const x of xs) for (const kind of ['up', 'fwd'] as const) {
@@ -6282,8 +6282,10 @@ export class FirstTimerRun {
       }
       const ahead = (end.x - (fdir > 0 ? here.x + here.width : here.x)) * fdir;
       // (never down onto lower ground: from a shaft's ledge that is back to its foot, ENG-38B)
-      const endY = plats.find((q) => q.id === end.plat)?.y ?? Infinity;
-      if (end.plat !== here.id && room.ground.has(end.plat) && endY <= here.y + 4 && ahead > 0 && (!other || ahead < other.ahead)) other = { x, kind, ahead, land: end.plat };
+      const endP = plats.find((q) => q.id === end.plat), endY = endP?.y ?? Infinity;
+      // (and well inside it, as a target is: a bead on a narrow ledge's lip is a follow hop that slides off it, ENG-38B)
+      const inner = !!endP && end.x >= endP.x + BEAD_IN && end.x <= endP.x + endP.width - BEAD_IN;
+      if (end.plat !== here.id && room.ground.has(end.plat) && endY <= here.y + 4 && ahead > 0 && (!other || (inner && !other.inner) || (inner === other.inner && ahead < other.ahead))) other = { x, kind, ahead, land: end.plat, inner };
     }
     if (edge) return { on: here.id, target: target.id, x: edge.x, kind: edge.kind };
     return other ? { on: here.id, target: target.id, x: other.x, kind: other.kind, land: other.land } : null;

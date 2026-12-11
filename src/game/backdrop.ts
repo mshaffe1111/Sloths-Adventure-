@@ -9,16 +9,23 @@
 import { GROTTO_ART } from './humArtData.ts';
 import type { Platform } from './types.ts';
 
-export type BackdropKind = 'grotto';
+export type BackdropKind = 'grotto' | 'shaft';
 /** a backdrop: its kind, the x of its middle and the floor line its foot stands on (a floor's top) */
 export interface Backdrop { kind: BackdropKind; x: number; floor: number }
 
 /** the grotto's open middle (a share of its width, from its left: the dark he falls down, clear of the walls) and the row of its height
  *  where its pool's front water is (that row stands on the floor line) */
 export const GROTTO_PLACE = { open: [0.3, 0.72] as const, poolRow: 0.86 } as const;
+/** THE SHAFT (3-8, ENG-38B; beadRoomArt.ts, w3-38#shaft): the back wall of a glow-bead climb, a tall wall of grotto rock drawn this wide
+ *  (world px, a little over its 522 painted px: never shrunk) at its own aspect, its foot on the floor line; all of it open (no walls) */
+export const SHAFT_PLACE = { w: 600, aspect: 1344 / 522 } as const;
 
 /** where a backdrop draws (world px): its box, and its open middle (x) */
 export function backdropBox(b: Backdrop): { x: number; y: number; w: number; h: number; open: [number, number] } {
+  if (b.kind === 'shaft') {
+    const sw = SHAFT_PLACE.w, sh = SHAFT_PLACE.w * SHAFT_PLACE.aspect, sx = b.x - sw / 2;
+    return { x: sx, y: b.floor - sh, w: sw, h: sh, open: [sx, sx + sw] };
+  }
   const w = GROTTO_ART.w, h = GROTTO_ART.h;
   const x = b.x - w / 2, y = b.floor - h * GROTTO_PLACE.poolRow;
   return { x, y, w, h, open: [x + w * GROTTO_PLACE.open[0], x + w * GROTTO_PLACE.open[1]] };
@@ -33,7 +40,7 @@ export function backdropFaults(rows: readonly Backdrop[], platforms: readonly Pi
   const out: string[] = [];
   rows.forEach((b, i) => {
     const at = `the ${b.kind} backdrop at x ${Math.round(b.x)}`;
-    if (b.kind !== 'grotto') { out.push(`${at}: no painting of that kind`); return; }
+    if (b.kind !== 'grotto' && b.kind !== 'shaft') { out.push(`${at}: no painting of that kind`); return; }
     const box = backdropBox(b);
     if (box.x < 0 || box.x + box.w > world.width) out.push(`${at}: it is ${Math.round(box.w)} px wide and runs past the world (x ${Math.round(box.x)} to ${Math.round(box.x + box.w)}, the world 0 to ${world.width})`);
     if (box.y < 0) out.push(`${at}: its top stands at y ${Math.round(box.y)}, over the world's top (its foot on y ${Math.round(b.floor)} needs ${Math.round(b.floor - box.y)} px of world over it)`);

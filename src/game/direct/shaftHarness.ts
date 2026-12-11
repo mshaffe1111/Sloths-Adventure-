@@ -30,7 +30,7 @@ export const SHAFT_ROW = {
   /** the top cradle and gate on the shelf, and the way out */
   topCradle: 2300, topGate: 2550, exit: 2850,
   /** the eye pairs: on the shaft's dark left side, low and high (each leaves as the bead lights the span under it) */
-  eyes: [{ x: 1250, y: LOW - 420 }, { x: 1250, y: LOW - 900 }],
+  eyes: [{ x: 1250, y: LOW - 420 }, { x: 1250, y: LOW - 800 }],
 } as const;
 
 export function shaftToyLayout(_setting: Setting): DirectLayout {
@@ -52,7 +52,8 @@ export function shaftToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'C the shaft', x0: 1150, x1: T.shelf0,
         dark: [{ x0: 1150, x1: T.shelf0, floor: T.low }],
-        eyes: T.eyes.map((e) => ({ x: e.x, y: e.y, lit: 160 })),
+        eyes: T.eyes.map((e) => ({ x: e.x, y: e.y, lit: 100 })),
+        backdrops: [{ kind: 'shaft', x: (T.ledges[3].x + T.ledges[7].x) / 2, floor: T.low }],
       },
       {
         name: 'D the top', x0: T.shelf0, x1: T.width,
