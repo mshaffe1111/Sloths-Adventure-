@@ -1,7 +1,7 @@
 # ENG-HUSH: a level's own lines are said inside a puzzle room
 
 Base f55b1115bb9a46461768f9b19358912cc3b1e89c. Branch t-eng-hush. Opus 5.5, high. Same session as ENG-SLOT (run alongside it).
-Start 4:03 PM ET (date). Report 4:42 PM (date): 39 min against 40. Budget 40 min, hard stop 1 h 20. Checkpoint 747efce35 at 4:04 PM. FINAL CODE HEAD: 747efce35 (code unchanged since; the final commit adds only the report and logs, without [skip ci]).
+Start 4:03 PM ET (date). Report 4:42 PM (date): 39 min against 40. Final pushed 4:46 PM (the lead's word: it does not wait on ENG-SLOT). Budget 40 min, hard stop 1 h 20. Checkpoint 747efce35 at 4:04 PM. FINAL CODE HEAD: 747efce35 (code unchanged since; the final commit adds only the report and logs, without [skip ci]).
 
 ## What changed
 - `src/game/dotGuide.ts:291` `roomMaySay` also passes `ownLine(l)` (laid, stageTeach, stageWarn). Nothing else. The page's room hush
