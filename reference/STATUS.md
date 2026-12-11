@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -251,6 +251,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   adult N 124.2 s; child N 318 s. 14,850 wide, ~2,010 up, 10 flags. Short of 140 s by ~15 s; light-only ledges cap at 24 (lay.ts
   BEAD_LEDGE_IDS). RULED 1:27 PM: (a) ENG-38B's follow-up raises it to 32 (with the cradle-throw bot skill; one head after its final);
   DIRECT-38 lays within 24 at GO, adds 3 shaped rooms after the merge; child medians reported every run (a playable length for a 7-year-old).
+  1:35 PM CHECK-VS-PIECE FAULT (DIRECT-38's draft): validateStage's dark-zone rule (levelCheck.ts ~1172) knows only the zone's own lights,
+  so 3-8's bead rooms fail it 27 times both settings (the pits beside light-only ledges); validateStage also THROWS on toys 3-82/3-83.
+  RULED 1:36 PM: engine line, ENG-38C (brief briefs-1211/eng-38c.txt), done by the ENG-37C session after its 3-7 final, branch t-eng-38c from
+  b86576263, early hash to DIRECT-38. No glowworms to pass the check; DIRECT-38's FINAL validateStage [] with nothing held as known.
+  ENG-38B 1:34 PM (REPORTED): lock 102/102 unchanged on b86576263; the full shaft; touched 283 running (~570 subtests, 0 fails); bar ~2:20-2:35.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
