@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -593,6 +593,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   as ruled); a petal row past the edge gone. STILLS LOOKED AT by the lead (e1fc0b09c, fix/stills-end/: H1, H2, H3 sideways, H3 upright):
   ACCEPTED: the glowing river behind him to the shrine, no hard edge either way, the far floor's rock lip at the world's edge reads as a
   cliff. Running: castBots 40 both (the exit moved), the 4 traces (lines moved), the lock; final by 6:15 PM. The lead replays 3-7 on it.
+  5:29 PM: LANE LOOK 14 (branches READ): t-direct-37 e1fc0b09c (the river-end stills, LOOKED AT and accepted); t-direct-38 4efb3a52c (report of the
+  five cards; waits on ENG-BEADLINE); t-eng-beadline 72fc9a8eb (page proof logs; code diff READ at ca698acf6); release 6f67692ad: the union log
+  at its push 332 ok, 0 not ok (CHECKED in the log). Active lanes 4: the engine session (ENG-BEADLINE), DIRECT-37, DIRECT-38, REL-1211.
+  Look 15 armed 5:58 PM.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
