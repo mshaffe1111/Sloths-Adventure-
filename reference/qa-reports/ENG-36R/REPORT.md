@@ -78,6 +78,38 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
 - **Fix.** The plant is re-founded on roll 26, with both arms and every assert kept. It runs against the real head, so no old-clamp switch went into rail.ts (told to the lead, 7:4x PM).
 - **Counts.** castBots.test.ts whole: tests 29, pass 29, fail 0 (`job5-castBots-green.txt`). Planted, the wait-out never holds (`job5-red-nowait.txt`): fail 1.
 
+## Job 6: "GRANDMA'S BUTTONTIN!" (an engine fault: the id was printed)
+- **Cause.** engine.ts:3695 printed `c.thing`, which is the fern's name or id (lay.ts:309). 3-6's data names its things by their ids
+  (level36.ts THINGS_36), and no words existed for an id.
+- **Fix.** fernPiece.ts `THING_WORDS` gives every THINGS id its words ('button tin', Matt's; the rest one word), and `thingWords(name)` turns an id
+  into its words while a level's own words pass through. It is used wherever a thing's name shows as text:
+  - the lay's find words and its fern names (lay.ts), which feed the find text, the chip, the plaque and the end card (engine.ts countChip);
+  - the find text itself (engine.ts:3695);
+  - the countChip names.
+- **Counts** (head 934e38803).
+  - fernPiece + directLevel36 + fernPlaque + pickups: tests 33, pass 33, fail 0 (`job6-green.txt`). fernPlaque.test.ts alone: 4/4 (`job6-plaque.txt`).
+  - The new test (fernPiece.test e.) checks that every id has words and that, in the real engine, the button tin is found as "GRANDMA'S BUTTON TIN!".
+  - Planted, the id put back: fail 1 (`job6-red.txt`).
+- **Lock** on 3-6, base 401be144a vs head 934e38803 (`job6-lock-compare.txt`): only `collectibles` and `searchFerns` move, i.e. the thing's
+  words and the fern's name. Nothing laid moved.
+- **Still:** door 2 parted, both ways (`stills/job6/`), reads "GRANDMA'S BUTTON TIN!".
+
+## Job 7: the lime shape at 3-6's last door: CAUSE FOUND, NOT FIXED (stopped by the clock)
+- **What draws it.** The hollow's ROCK COVER: fernArt.ts `coverBake` (:368-404), drawn by `drawHollowCover` (engine.ts render). Found by tracing every draw
+  over that pixel and switching each one off (`limeprobe.mjs`):
+  - cover skipped: the shape is gone (`stills/job7/cover-skipped.jpg`);
+  - grotto back, darkness or pool skipped: it stays (e.g. `back-skipped.jpg`).
+- **Why.** :392-399 draw ONE rock-face picture (rock-face.webp, 512 x 395) scaled to COVER the whole bake:
+  `k = max(1, c.width / fw, c.height / fh)`. hollow3 is 1700 wide, so its bake is 1976 x 442 and k = 3.86. The picture's small lime moss tuft at
+  its left edge (about 0-75 x 205-255 in the picture) becomes a 290 x 190 px flat lime shape at world 31512-31800, just at the mouth.
+  hollow1 (600 wide: k about 1.7) and the toys are narrower, so their scale-up is mild and no tuft lands in view.
+- **Fix options (the lead's call: the one-picture rule at :394 was the lead's round-2 ruling, "no tile seam and no mirrored pattern"):**
+  - (a) draw the face at its own scale, k = max(1, c.height / fh), repeated across MIRRORED as the back walls are (fernArt.ts wallTiles: each
+    join meets itself). This changes every rock cover's look, so stills are needed of 3-6's two doors and 3-88;
+  - (b) cap the scale (e.g. k <= 2) and centre the picture over the mouth;
+  - (c) a wider painted face (Hugging Face) so one picture covers 2,000 px at about 1x.
+  - I recommend (a): it is the piece's own rule ("never drawn smaller than its own pixels") applied the other way too. Not started: the clock.
+
 ## The rest of the bar
 - `npx tsc --noEmit -p .` EXIT 0 on 1393e1434; generalitycheck PASS (26 literals, 26 known).
 - **Lock** (lockall --layouts 16, the tool's own comparison: `lockcmp.mjs`, `lock-compare.txt`). Base 39708af4b vs head 95f66006e, on World 3
@@ -102,11 +134,11 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
 
 ## Found, not mine
 - 3-6's petal spacing ('3-6: 2580 px from 11950'), DIRECT-36's.
-- The find text reads "GRANDMA'S BUTTONTIN!" (no space): the thing's name in 3-6's data (`stills/3-6-normal-land-door2-c-parted.jpg`). The words are Matt's.
+- (Was: "GRANDMA'S BUTTONTIN!". The lead ruled it an engine fault; fixed in job 6.)
 
 ## Learned
 - A gate is only as good as the builds it can make: registrycheck's builder could not build a hand-made level and said "unchecked", not "fail".
   A check that cannot build a stage should FAIL loudly.
 - A plant built on an engine quirk dies with the quirk. Re-found it by measuring which rolls still show the fault, before adding a switch.
 
-Hours: 7:10 PM to 8:15 PM ET (about 1 h 5 m; budget 1 h, hard stop 1 h 45). The container restarted once (about 7:51 PM) and killed a lock run; it was rerun. Cost: get_session gives no cost figure; the lead reads it from the finished turn.
+Hours: 7:10 PM to 8:30 PM ET (jobs 1-5 by 8:15; jobs 6-7 after; hard stop moved to 8:50). The container restarted once (about 7:51 PM) and killed a lock run; it was rerun. Cost: get_session gives no cost figure; the lead reads it from the finished turn.
