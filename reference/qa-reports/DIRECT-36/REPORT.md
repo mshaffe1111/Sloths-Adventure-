@@ -10,7 +10,18 @@ Tools are in this folder:
 - `probes/_trace36.ts`: a run's lives, jumps before each, rescues and seconds per beat;
 - `probes/_dead36easy.ts`: deadProbe on Easy.
 
-## WHERE IT STANDS (8:23 PM ET, 12-10; Matt called it a night; nothing runs until tomorrow)
+## WHERE IT STANDS (12-11, 10:30 AM ET; GO for the day 10:11 AM)
+- **Matt approved 3-6's words at 12-11 10:11 AM, all as written:** the nine lines (the lamp line as two cards), and the five things' names. Only the comment at dotLinesData.ts:207 changed; no line text did.
+- **PART 1 DONE on 170b83f9e** (ENG-36R 98be3f7e7 merged). Every log names its head:
+  - tsc EXIT 0;
+  - registrycheck 3-6 EXIT 0;
+  - the touched tests 119/120 (the UI-22 fail below, ruled to ENG-36R);
+  - castBots 1-40: 360/360, dark.unlit 0, 0 lives, 0 rescues, every run's row in the log;
+  - the 4 traces: BAR PASS;
+  - the walked probe from 13200: the wrong line 1.7 s, the rude line during the crouch, both ways.
+- **PART 2 NEXT** (ENG-36R's final hash: job 7 the rock cover's scale, job 8 UI-22): merge, then tsc, stagePlanGoals, drawcheck 3-6, and the stills (every find, door 1 and door 2 closed and parted, the grotto mouth before he goes in, Easy's plaque, both ways).
+
+### Yesterday's close (8:23 PM ET, 12-10)
 - **NEXT:** merge ENG-36R's final hash (the lead sends it). Then, on the merged head, each log headed by it:
   - tsc, directLevel36.test and the files 36R touched;
   - castBots 3-6 1-40 with the rows (dark.unlit empty, 0 lives);
@@ -27,13 +38,13 @@ Tools are in this folder:
   - castBots 360/360 with 0 lives and 0 unlit rims;
   - the crouch lines on the page, both ways.
   The traces and stills there were stopped by a container restart; the lead held them for the 36R head (its doors move).
-- **THE FULL SUITE'S 10 FAILS** (on d5b8b8a41, code 6c0887576, logs/test-suite.txt: 5252 tests, 5239 pass, 10 fail, 3 todo), and who fixes each:
-  1. petals.test, two gaps over two screens: **mine, fixed** (0cf043008: petals at 13000 and 26620).
-  2. pickups.test, the things inside the fern-door gates: **ENG-36R** (the gate moves into the hollow's mouth).
-  3. goalsEasy R-165.336, 3-6 Easy must ask round(2 x 0.6) = 1: **ENG-36R** (it also changes my test 1's Easy expectation).
-  4-9. helpRungFlight's six 3-6 liana tests (written for the old generated 3-6): **ENG-36R** moves them to a stage with a liana over water.
-  10. main's TODO R-165.312 (w1Arc19.test.ts:191), as on main.
-  ENG-36R also adds 3-6's missing stageSheets STAGE_DRAWS row.
+- **THE FULL SUITE'S 10 FAILS** (12-10, on d5b8b8a41, code 6c0887576, logs/test-suite.txt: 5252 tests, 5239 pass, 10 fail, 3 todo). Who fixed each, and the log where it is green now (logs/tests-touched.txt, on 170b83f9e, ENG-36R 98be3f7e7 merged):
+  1. petals.test "spread out", two gaps over two screens: **me** (0cf043008, petals at 13000 and 26620). Now `ok 65`.
+  2. pickups.test "no pickup sits inside a platform", the things inside the fern-door gates: **ENG-36R** (the door's thing clear of its gate). Now `ok 66`.
+  3. goalsEasy R-165.336, 3-6 Easy asks round(2 x 0.6) = 1: **ENG-36R** (job 1; it also changed my test 1's Easy expectation). Now `ok 39`.
+  4-9. helpRungFlight, the six "three splashes off the liana over the water" tests (written for the old generated 3-6): **ENG-36R** moved them to 3-8. Now `ok 41`-`ok 46` (3-8 easy and normal, screen, pad, keys).
+  10. main's TODO R-165.312 (w1Arc19.test.ts:191): a TODO on main, not a fail of this work; not re-run here.
+  **New today, not one of the 10:** stagePlanGoals UI-22, `not ok 83`: "3-6 easy (roll null): the map says 2, the stage asks 1". It is the engine's test meeting ENG-36R's job 1. The map shows stageDescription(l, d), "Find 1" on Easy, but the test reads l.description. The lead ruled (c): ENG-36R fixes the test (job 8); it is re-run in part 2.
 - **Open on ENG-36R** (the lead, 8:19 PM): the find words print the thing's id ("GRANDMA'S BUTTONTIN!"), and a bright-lime shape sits behind the last door (09a-last-door). No change in level36.ts for either.
 - **Ruled, no change tonight:** the two old 3-6 hint rows (hint.3-6.search, hint.3-6.dark) are never said in the new 3-6. They are dead rows of the old generated plan (protoStage.ts:2673/:2693) and go on the Next list.
 - **Engine follow-up:** a fern's crouch line waits 8 s behind any card (dotGuide.ts:739, storyGapMs).
