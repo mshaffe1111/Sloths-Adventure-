@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -135,6 +135,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - DIRECT-37 session_01FhBbYJWQkbJePjEQrKJcLL, started 12:19 PM on 4cbd04c4a in 37A's freed lane, PLAN ONLY until GO (brief direct37.txt;
   start prompt: reads 37B's rows on t-eng-37b; at GO builds its base from 37B's final + 4cbd04c4a + release head 5d5c2a2e8; tells the lead at
   once if paintcheck/UI-22 stay red on the merged base). Checkpoint (a) by ~12:40. Its 2 h clock starts at GO.
+  (a) 12:27 PM READ by the lead 12:29 PM: width ~12,800; hub 6000-7200 (spawn 6850, the knot), Hall 7200-8600, chasm 8600-8950 soft water,
+  far ledge 1300 with the mouth 9400; Root Crawl 1500-6000 (5 roots over soft water); first thread x 1124; stair 200-1100 (1350/1100/850/
+  600); nook + heart; roof WALK over the crawl; KNOT FIRST at 6200 then R1 over the hub, R2 over the Hall; climb down 9024; door, tunnel,
+  river; exit 12400; 8 flags in met order; lines with band/beforeX. RULED: (1) the Hall WITHOUT sleeping vines (no scenery-only thorn row;
+  the rail thorn hunts), a rough spot named; (2) the roof walk, yes; (3) FAULT FOUND by the lead: HUM.reach 2600 (humPoint.ts) vs the
+  spawn ~2,750 px from the hum point: the start line would play in silence. ENG-37B adds `hum.reach?` (the level owns it); DIRECT-37 sets it
+  (~4500) and reports the hum's gain at the spawn, over the hub and at the mouth.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
@@ -186,6 +193,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+0. Scenery (engine line, after 3-7 ships): a scenery-only sleeping thorn vine row (asleep, never stirs, no hit box) for 3-7's Hall.
 0. Bots (engine line): `huntedBots --pebbles` child Easy strands 2 of 3 at the puzzle pebbles (x1607/x1704) since ENG-RAIL 739b3ffd9's
    wait-out-a-sleeping-head (tools only; main 3/3). Logs on release-0.10.10 reference/qa-reports/REL-1210/final/huntedBots-pebbles-*.txt.
 0. A CHECK IN CODE (candidate for today's one change): registrycheck (or addlevel.ts) fails when a direct stage still lists its old
