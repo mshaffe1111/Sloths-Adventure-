@@ -29,8 +29,12 @@ export const LOOP = {
   threadA: 452, midLedge: [476, 980] as const, threadB: 900,
   /** the roofs: west, and east over the hall to the chasm */
   roofW: [924, 1400] as const, roofE: [2600, 3376] as const,
-  /** the root over the hub (its ends over the two roofs), its height over them, the knot on it, the let-down's line (24 px off the east roof) */
-  root: [1356, 2644] as const, rootUp: 170, knot: 2500, letDown: 2576,
+  /** the root over the hub (its ends over the two roofs), its height over them, the knot on it, the let-down's line (24 px off the east roof).
+   *  (It starts 250 px in over the west roof and hangs 150 px over it: at 3-2's Easy 170 with only its 44 px end over the roof, castBots'
+   *  child missed the catch with a short flick at the roof's edge and fell the 900 px to the hub, the whole shaft again each time: Easy
+   *  seed 7 (logs/loopbots-1.txt) and, with it starting over the roof, Normal seed 7 (a child-only rerun) were rescued. A toy's number, not a level's: 3-7's own
+   *  roof root must make a missed catch cheap, the report's "Found") */
+  root: [1150, 2644] as const, rootUp: 150, knot: 2500, letDown: 2576,
   /** the thread he climbs down, at the east roof's end, its foot on the far ledge */
   threadC: 3400,
   /** the chasm's dark threads, hung from under the east roof: scenery, their tails out of reach from the hall floor */
