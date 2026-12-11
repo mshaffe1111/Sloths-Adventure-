@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -353,6 +353,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:51 PM: DIRECT-38 2:52 PM (REPORTED): merged 58385dfe0 (clean, tsc 0); the island top = the near floor (2270), so the skill fires. castBots 1-3 on
   a2a3eb8c5 (before the skill): every run rescued, mostly at pit G (a ledge 60 under both lips: the bead bot never throws DOWN onto a ledge).
   RULED: pit G OUT (a data cut, 24 ledges); any shape added for time must be one the bot already plays. castBots 1-3 on the skill head running.
+  2:53 PM: ENG-38C FINAL d39db564e (code a600daf4c) ACCEPTED. CHECKED: vs 524d498d8 only puzzleCheck.ts (flight lights for variant 'bead' only, the
+  comment names the 3-2 gap). REPORTED: 50/50 incl. w3Puzzles untouched; lock 102/102 vs e143ed46e; planted RED x4; 3-82/3-83 [] both; from
+  524d498d8: validation lock 816/816, validate+world1 12 identical. 48 min vs 40; the session's cost $13.69 = ENG-37C $6.24 + ENG-38C ~$7.45.
+  Sent to DIRECT-38. Session to be archived.
+  2:53 PM: DIRECT-38 2:58 PM castBots 1-3 on 958f65071 (skill in, pit G out): beat 6 latched in EVERY run (cradle 3/3), no rescue at pit C; kid/adult
+  rescues at the second toss stair = data, fixed (250 px more floor); adult trace on the fix 141.2 s, 0 rescues. Child N 373.5 s / E 282.5 s.
+  RULED: ADD MARGIN (STAGE-RULES: 2 minutes for a quick player on every roll, climbs count 20 s short; 5+ minutes fine): one more bot-playable
+  shape, +10-15 s, then castBots 40 both.
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
