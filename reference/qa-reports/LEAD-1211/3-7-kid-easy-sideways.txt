@@ -1,0 +1,24 @@
+# The lead's play of 3-7 on 09c55760f (vite dev, worktree; pagebot reference/qa-reports/DIRECT-36/trace/pagebot.mjs)
+{"stage":"3-7","bot":"kid","setting":"easy","orient":"sideways","wall":163,"end":"shrine","g":154.9,"x":15567,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[45,45],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.7s x8191: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.2s x8052: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 4.8s x7720: Dot+2Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 9.4s x7323: DotSlide your thumb up to climb.Skip tips
+  SAID 10s x7278: Dot+1Slide your thumb up to climb.Skip tips
+  SAID 11s x7187: Dot+2Slide your thumb up to climb.Skip tips
+  SAID 12.2s x7085: DotSlide your thumb to creep along.
+  SAID 22.1s x6160: Dot+1Slide your thumb to creep along.
+  SAID 26.9s x5685: DotFlick up to hop up or over.
+  SAID 70.4s x1656: DotIt was hanging there the whole time?!
+  SAID 73.6s x1225: Dot+1It was hanging there the whole time?!
+  SAID 75.7s x914: DotSlide your thumb down to climb down.
+  SAID 76.2s x776: Dot+1Slide your thumb down to climb down.
+  SAID 82.9s x1023: DotSlide your thumb down to climb down.
+  SAID 99.3s x5260: DotI can still hear it humming. It's being very patient with us.
+  SAID 114.2s x8318: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 131.9s x10198: DotThat's our dead end. I hate it from up here too.
+  SAID 145.5s x13064: DotIt's a river. A glowing river.
+  SAID 149.7s x14243: Dot+1It's a river. A glowing river.
+  SAID 151.3s x14667: DotOkay, I take back some of what I said about the dark.
+  SAID 152.3s x14913: Dot+1Okay, I take back some of what I said about the dark.
+  SAID 153.8s x15337: Dot+2Okay, I take back some of what I said about the dark.

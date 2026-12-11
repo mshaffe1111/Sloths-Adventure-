@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -377,6 +377,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   phase 1 = DIRECT-37 09c55760f (after the lead's play accepts it), phase 2 = DIRECT-38's final; lock: 3-6/3-7/3-8 move, nothing else; the
   whatsNew 0.10.10 entry gains a 3-7 and a 3-8 line (the lead's word); freeze push is the one CI run; xhigh; hard stop 6 h. Starts when 3-7 is
   accepted, so the merge and early checks run while DIRECT-38 finishes.
+  3:02 PM: 3-7 ACCEPTED at 09c55760f. THE LEAD'S PLAY (CHECKED, logs + stills in reference/qa-reports/LEAD-1211): vite dev on a worktree of
+  09c55760f, pagebot: adult Normal upright to the shrine 152.6 s, kid Easy sideways 154.9 s; 0 lives, 0 hits, 0 rescues, 0 page/console errors;
+  lines in order (start, first thread, big knot, over the dead end, river 1 + 2; Pokey's queued at the shrine as ruled); stills looked at.
+  DIRECT-37 told to STOP its 2-hour clean unit suite (the release's CI runs the whole suite on its frozen head: RULES 6) and stop.
+  3:02 PM: REL-1211 STARTED session_01FhBbYMngdnRBuxFMedjuz5 (xhigh, integration) on release-0.10.10 f55b1115b; phase 1 = 09c55760f now.
+  Active lanes: DIRECT-38, REL-1211 (DIRECT-37 closing).
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
