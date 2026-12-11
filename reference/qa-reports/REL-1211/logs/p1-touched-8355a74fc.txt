@@ -10518,3 +10518,28 @@ ok 1720 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dar
 # BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
 # BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
 # PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 4 with, 6 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# PLANT easy 1: box s's bricks in S 2 with, 0 without; S short 8 with, 12 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 1721 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 427087.41348
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 1722 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.429429
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 1723 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.293162
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+ok 1724 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 213707.957664
+  type: 'test'
+  ...
