@@ -11,6 +11,9 @@ import { countedGoal } from '../../game/goals.ts';
 export type GoalIcon =
   | { kind: 'pickup'; name: string }
   | { kind: 'flower'; num: number }
+  /** one of the stage's own things (thingArt.ts, the same picture the count's chip and the end card show); id null: a slot not yet
+   *  filled, one plain hollow shared by every slot, so it names nothing */
+  | { kind: 'thing'; id: string | null }
   | { kind: 'drawn'; name: 'idol' | 'foe' | 'cage' | 'door' | 'carving' };
 
 export interface GoalInfo {
@@ -92,7 +95,16 @@ export function creatureNoun(id: string, n: number): string {
  * `creature`: the stage's own animal (engine.ts goalCreature), for a purge's card, the story keeper's line (the lead, 11-12): "This
  * stage: send 13 snakes on their way" / "to open the shrine." ("send 1 boa on its way"). Before the stage has said which, "animals"
  */
-export function goalInfo(cfg: Cfg, dotStage = false, creature?: string): GoalInfo {
+/**
+ * A stage whose things come from search ferns (engine.ts countChip, fernPiece.ts): its things' ids in the stage's order, and the ids he
+ * has found in the order he found them. Its slots show what he found, in that order, never World 3's old keepsakes (relicArt).
+ */
+export interface FernFinds {
+  things: readonly (string | undefined)[];
+  found: readonly (string | undefined)[];
+}
+
+export function goalInfo(cfg: Cfg, dotStage = false, creature?: string, fern?: FernFinds | null): GoalInfo {
   // (a stage that gathers petals counts them as a harvest does, whatever its mission: goals.ts countedGoal, 1-6's vine run)
   const type = countedGoal(cfg);
   const w = cfg.worldIndex;
@@ -129,6 +141,12 @@ export function goalInfo(cfg: Cfg, dotStage = false, creature?: string): GoalInf
     // (the counter shows what the stage drops: its own petal where its plan row has one, StageSpec.looks, 2-2's lavender hyacinth)
     icon = w !== 8 ? { kind: 'pickup', name: stageLooks(w, cfg.miniIndex).petal ?? 'petal' } : { kind: 'flower', num: stageFlowers(w, cfg.miniIndex)[0] };
     slotIcon = () => icon;
+  } else if (type === 'relic_hunt' && fern) {
+    // (the stage's own things, ENG-36H: each slot the thing found for it, in find order; an empty slot a plain hollow. The card's and
+    // the count's one picture is the stage's first thing, the one on the path)
+    const first = fern.things.find((t) => t) ?? null;
+    icon = { kind: 'thing', id: first };
+    slotIcon = (i) => ({ kind: 'thing', id: fern.found[i] ?? null });
   } else if (type === 'relic_hunt') {
     // (her marks, World 1's search: Meeca's carved bark scrap, the painted 'carving', never the stone idol)
     const none: GoalIcon = w === 1 ? { kind: 'drawn', name: 'carving' } : { kind: 'drawn', name: 'idol' };

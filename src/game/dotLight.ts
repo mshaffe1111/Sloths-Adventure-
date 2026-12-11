@@ -52,6 +52,8 @@ export interface DotLight {
   home: number;
   /** he has touched the open door */
   door: boolean;
+  /** she carries the light (dotLamp.ts, pieces/lampPiece.ts): the glowworm rides on her back */
+  lamp?: boolean;
 }
 
 export const DOT_LIGHT = {
@@ -79,7 +81,7 @@ export const DOT_LIGHT = {
 } as const;
 
 export function offLight(): DotLight {
-  return { on: false, x: NaN, y: NaN, flash: 0, one: false, beatK: -1, beatAt: NaN, fly: false, fx: NaN, fy: NaN, home: 1, door: false };
+  return { on: false, x: NaN, y: NaN, flash: 0, one: false, beatK: -1, beatAt: NaN, fly: false, fx: NaN, fy: NaN, home: 1, door: false, lamp: false };
 }
 
 /** the lit thing nearest him AT or BEHIND him (`px`: his middle, `dir`: +1 the way on is to the right, -1 to the left), or null; the

@@ -1,0 +1,29 @@
+# dotOnTime.test.ts + dotOnTimeEngine.test.ts as on the head 1bdedf7c2, run on the base code 717888b01 (copied in, then removed), 11:21 AM ET
+not ok 1 - 1. waiting together: the line the level lays goes before a general tip queued ahead of it (3-5: the border line waited behind the fern tip)
+not ok 2 - 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+not ok 3 - 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip's 12 s
+not ok 4 - 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+not ok 5 - 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)
+not ok 6 - 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+ok 7 - 1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays
+ok 8 - 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+not ok 9 - 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip came on screen 2,000 px past the fern)
+not ok 10 - 2. up: a card about a thing he has passed goes once read (its reading time), not after its 3x or its 12 s cap
+not ok 11 - 2. a card cut short by a warning about a thing he has since passed is not finished later (seen once in this stage is enough)
+ok 12 - 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before
+ok 13 - 2. the level's own lines and the urgent ones are never dropped as behind him
+not ok 14 - 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find's fern
+not ok 15 - 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 px) and the last before he is at the exit
+not ok 16 - 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else
+not ok 17 - 1. the level's card, read and left unread, gives way to the level's next line (not its 3x): 3-4's "Ooh" card held "Stand still" 15 s
+not ok 18 - 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level's line takes its place at once, and it comes right after, unseen
+not ok 19 - 1. the tap's lesson rode on a card the level's line came in over: the next card that waits to be read carries it
+not ok 20 - 1. a must-know card, read and left unread, gives way to the level's next line too (3-3 on the page: "I'm not hiding..." waited 19 s behind the warning card's 3x)
+ok 21 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+not ok 22 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+not ok 23 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+not ok 24 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+# tests 24
+# pass 5
+# fail 19
+EXIT 1

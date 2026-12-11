@@ -1,0 +1,31 @@
+{"stage":"3-6","bot":"kid","setting":"easy","orient":"sideways","wall":166,"end":"shrine","g":157.8,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[79,79],"endText":"×3 Dot +1 Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 5.1s x224: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 5.6s x371: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
+  SAID 6.6s x647: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.8s x1808: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12s x2130: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 14.2s x2537: DotNot because I'm brave. Because then I can see.
+  SAID 14.7s x2675: Dot+1Not because I'm brave. Because then I can see.
+  SAID 30.3s x6077: Pokey+1It's a door.
+  SAID 34s x7032: Pokey+2It's a door.
+  SAID 35s x7318: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 35.5s x7476: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 37.1s x7557: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 39.1s x8119: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 41.3s x8383: Dot+3A fern AND a door? Ferns are worse than I thought.
+  SAID 42.3s x8678: DotFlick up to hop up or over.Skip tips
+  SAID 43.3s x8954: Dot+2Flick up to hop up or over.Skip tips
+  SAID 45.4s x9526: DotSlide your thumb up to climb.
+  SAID 45.9s x9673: Dot+1Slide your thumb up to climb.
+  SAID 59.9s x13007: DotThat was just dew. Dew is a liar.
+  SAID 65.6s x14328: Dot+1That was just dew. Dew is a liar.
+  SAID 66.6s x14604: PokeyHold it steady. I'll do the crouching.
+  SAID 103.4s x23849: DotFlick up by the post to grab on.
+  SAID 106s x24198: DotSlide your thumb to creep along.
+  SAID 116.4s x25378: Dot+1Slide your thumb to creep along.
+  SAID 121s x26560: DotShaky branches drop. Don't stop on them!
+  SAID 131.4s x28639: DotSlide your thumb down to climb down.
+  SAID 148s x32121: DotHmm, that fern...
+  SAID 154.2s x33831: DotSome! Of... however many. I didn't count. I was busy being fast.
+  SAID 156.8s x34338: Dot+1Some! Of... however many. I didn't count. I was busy being fast.
+EXIT 0

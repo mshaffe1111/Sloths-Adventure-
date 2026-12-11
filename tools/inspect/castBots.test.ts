@@ -8,7 +8,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FirstTimerRun, FT_MIDDLE, freshPhone, rng, stillCoverNear, type FirstTimer } from './firsttimer.ts';
 import { eagleOver } from '../../src/game/gen2/worlds/w1Cast.ts';
-import { floorSeconds, runHolds, stageFloor } from './castBots.ts';
+import { castRun, floorSeconds, runHolds, stageFloor } from './castBots.ts';
+import { SKILLS } from './firsttimer.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import type { Enemy, Platform } from '../../src/game/types.ts';
 
@@ -817,4 +818,27 @@ test('a fig whose vine stands far over his row (out of his hands\' reach): FigPu
   // (the other arm: a fig on a vine of his own row, a step over, is still gone for: across toward it)
   const near = run(vine(48, 500, 3800, 4700));
   assert.ok(near.sides > 0, 'a fig on a vine of his row (a step over): he no longer goes across for it');
+});
+
+test('a sleeping roof-rail head over his leaves is waited out, never crept into; with the wait off (the old policy) the hunt-and-hide loop comes back to a rescue (ENG-RAIL, 3-5 roll 32, middle Easy)', () => {
+  // (the old policy, planted: he crept out the moment the head slept, 160 px short of it; his creep (~50 px/s) caught its drift (23 px/s)
+  //  inside the 105 px it hears on Easy, it hunted, he hid, it slept over him, and round again, 20 s without progress to a rescue at
+  //  x13086. railReact (his reaction delay carries his last answer) goes off with it: both are the fix)
+  const was = { wait: SKILLS.waitOutSleeper, react: SKILLS.railReact };
+  try {
+    SKILLS.waitOutSleeper = false;
+    SKILLS.railReact = false;
+    const old = castRun('middle', 'easy', '3-5', 32);
+    assert.ok(old.rescues >= 1, `the old policy reaches the door unrescued (${old.end}, ${old.time} s): the plant no longer sees the fault`);
+    SKILLS.waitOutSleeper = true;
+    SKILLS.railReact = true;
+    const now = castRun('middle', 'easy', '3-5', 32);
+    assert.equal(now.end, 'shrine');
+    assert.equal(now.rescues, 0, `rescued x${now.rescues}`);
+    assert.equal(now.lives, 0);
+    assert.ok((now.railHeld?.total ?? 0) > 0, 'he never waited a head out');
+  } finally {
+    SKILLS.waitOutSleeper = was.wait;
+    SKILLS.railReact = was.react;
+  }
 });

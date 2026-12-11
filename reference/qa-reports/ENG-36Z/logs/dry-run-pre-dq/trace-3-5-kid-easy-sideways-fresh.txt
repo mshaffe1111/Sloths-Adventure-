@@ -1,0 +1,11 @@
+# 3-5-kid-easy-sideways-fresh on 2f4285c90 (vite dev, the lead's pagebot.mjs, fresh save: lessons on)
+{"stage":"3-5","bot":"kid","setting":"easy","orient":"sideways","wall":359,"end":"shrine","g":351.8,"x":28761,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+EXIT 0
+LATE       3950 -> x6061   lag  2111 @  22.6s  Dot    Nope. I'll be right here. In the light.   again x10115
+ok         7250 -> x8935   lag  1685 @  33.0s  teach  In the moss! Hold still!
+ok        10500 -> x10508  lag     8 @  73.2s  Dot    Don't. Move.
+ok        14350 -> x14404  lag    54 @ 168.6s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17131  lag   421 @ 182.0s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24533  lag   133 @ 336.4s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27941  lag   291 @ 348.7s  Dot    Nearly right is a terrible kind of right
+BAR FAIL (1)

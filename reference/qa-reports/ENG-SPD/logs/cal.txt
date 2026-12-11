@@ -1,0 +1,7 @@
+CAL 1: reference 37.3 ms median of 75 (min 32, max 67; scale 1.07; raw thread CPU p90 188 ms, max 395 ms; scaled p90 213 ms, max 425 ms (25 stages) # pass 2 # fail 0 
+CAL 2: reference 40.7 ms median of 75 (min 35, max 71; scale 0.98; raw thread CPU p90 213 ms, max 481 ms; scaled p90 181 ms, max 499 ms (25 stages) # pass 2 # fail 0 
+CAL 3: reference 39.9 ms median of 75 (min 35, max 72; scale 1.00; raw thread CPU p90 192 ms, max 385 ms; scaled p90 194 ms, max 389 ms (25 stages) # pass 2 # fail 0 
+CAL 4: reference 39.8 ms median of 75 (min 34, max 72; scale 1.01; raw thread CPU p90 202 ms, max 402 ms; scaled p90 204 ms, max 405 ms (25 stages) # pass 2 # fail 0 
+CAL 5: reference 38.3 ms median of 75 (min 32, max 64; scale 1.05; raw thread CPU p90 210 ms, max 358 ms; scaled p90 211 ms, max 380 ms (25 stages) # pass 2 # fail 0 
+--no-opt: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 241.8 ms median of 75 (min 223, max 355; scale 0.17; raw thread CPU p90 1081 ms, max 2043 ms; scaled p90 188 ms, max 324 ms (25 stages) # pass 1 # fail 1 
+--jitless: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 286.9 ms median of 75 (min 274, max 337; scale 0.14; raw thread CPU p90 1313 ms, max 2724 ms; scaled p90 186 ms, max 371 ms (25 stages) # pass 1 # fail 1 

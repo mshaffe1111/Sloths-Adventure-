@@ -422,6 +422,31 @@
 .clr-chip { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; border-radius: 15px; background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(167, 243, 208, 0.22); }
 .clr-chip span { font-family: var(--font-ui); font-size: 12px; letter-spacing: 1px; color: #a7f3d0; text-transform: uppercase; }
 .clr-chip b { font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* (a stage's own things under its count, fernPiece.ts: painted icons, dim until found) */
+/* (a stage's own words for its count, "Grandma's things": may take two lines, never cut off; over the card's one-line rule) */
+.clr-chip span.wrap, .clr-won .clr-chip span.wrap, .clr-chips.sm .clr-chip span.wrap { white-space: normal; text-align: center; max-width: 100%; line-height: 1.15; letter-spacing: 0.2px; }
+@media (max-height: 520px) { .clr-chips.sm .clr-chip span.wrap, .clr-chip span.wrap { font-size: 12px; letter-spacing: 0; } }
+/* (a stage's own things, ClrParts.tsx: one bar over the chips, the whole row wide: its words, its count and its pictures in one line, 28 px,
+   never wrapped into rows inside a narrow chip; a narrow card puts the pictures on a line of their own. Any count from 1 to 7 keeps the
+   card's height: the sideways card's last buttons stay on a 390 px screen, ENG-36Z) */
+.clr-chip.things { grid-column: 1 / -1; order: -1; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 10px; row-gap: 2px; }
+.clr-chip.things span.wrap { max-width: none; }
+/* (a card with a things bar keeps its height: its rows and chips sit tighter, never its words under 12 px or its pictures under 28 px.
+   Upright the bar's words and count take one line and its pictures the next, all seven in one row; sideways the bar is one flush line. The stage-cleared card
+   with medals keeps every button inside the phone's safe area, 1 to 7 things, ENG-36Z cardfit.mjs) */
+.clr-chips.has-things { row-gap: 4px; }
+.clr-chips.has-things .clr-chip { padding-top: 3px; padding-bottom: 3px; }
+.clr-chips.has-things .clr-chip-icons { gap: 4px; }
+.clr-chips.has-things:not(.sm) .clr-chip b { font-size: 20px; }
+.clr-chips.has-things:not(.sm) .clr-chip.things .clr-chip-icons { flex-basis: 100%; }
+.clr-chips.has-things.sm { row-gap: 2px; }
+.clr-chips.has-things.sm .clr-chip:not(.things) { gap: 0; }
+.clr-chips.has-things.sm .clr-chip span { line-height: 1.1; }
+.clr-chips.has-things.sm .clr-chip b { line-height: 1.3; }
+.clr-chips.has-things.sm .clr-chip.things { padding-top: 0; padding-bottom: 0; }
+.clr-chip-icons { display: flex; gap: 6px; justify-content: center; flex-wrap: nowrap; font-style: normal; }
+.clr-chip-icons img { height: 28px; width: auto; }
+.clr-chip-icons img.dim { opacity: .35; filter: grayscale(.8); }
 .clr-clue { display: flex; gap: 12px; align-items: flex-start; padding: 11px 16px; border-radius: 16px; background: #fef3c7; color: #422006; border: 2px solid #d97706; transform: rotate(-0.6deg); text-align: left; }
 .clr-clue h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; color: #9a3412; }
 .clr-clue p { margin: 0; font-family: var(--font-ui); font-size: 14.5px; line-height: 1.35; }

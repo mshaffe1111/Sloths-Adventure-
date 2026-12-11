@@ -1,0 +1,17 @@
+HEAD 1198e9e8b start 10:48 AM
+QUIET 1: reference 35.9 ms median of 75 (min 32, max 55; scale 1.62; raw thread CPU p90 178 ms, max 381 ms; scaled p90 288 ms, max 616 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 2: reference 38.8 ms median of 75 (min 34, max 55; scale 1.50; raw thread CPU p90 190 ms, max 421 ms; scaled p90 280 ms, max 640 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 3: reference 35.7 ms median of 75 (min 31, max 63; scale 1.62; raw thread CPU p90 180 ms, max 387 ms; scaled p90 279 ms, max 628 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 4: reference 35.8 ms median of 75 (min 31, max 53; scale 1.62; raw thread CPU p90 173 ms, max 384 ms; scaled p90 281 ms, max 614 ms (25 stages) # tests 2 # pass 2 # fail 0 
+QUIET 5: reference 35.8 ms median of 75 (min 32, max 44; scale 1.62; raw thread CPU p90 181 ms, max 353 ms; scaled p90 292 ms, max 572 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 1: reference 37.7 ms median of 75 (min 33, max 48; scale 1.54; raw thread CPU p90 197 ms, max 406 ms; scaled p90 302 ms, max 623 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 2: reference 39.5 ms median of 75 (min 33, max 53; scale 1.47; raw thread CPU p90 184 ms, max 412 ms; scaled p90 278 ms, max 603 ms (25 stages) # tests 2 # pass 2 # fail 0 
+BUSY8 3: reference 36.3 ms median of 75 (min 32, max 42; scale 1.60; raw thread CPU p90 179 ms, max 375 ms; scaled p90 290 ms, max 610 ms (25 stages) # tests 2 # pass 2 # fail 0 
+MEMTHRASH4 1: reference 36.1 ms median of 75 (min 31, max 56; scale 1.61; raw thread CPU p90 201 ms, max 369 ms; scaled p90 314 ms, max 593 ms (25 stages) # tests 2 # pass 2 # fail 0 
+MEMTHRASH4 2: reference 35.9 ms median of 75 (min 31, max 64; scale 1.61; raw thread CPU p90 178 ms, max 439 ms; scaled p90 280 ms, max 695 ms (25 stages) # tests 2 # pass 2 # fail 0 
+ONECORE+LOOP 1: reference 36.7 ms median of 75 (min 32, max 58; scale 1.58; raw thread CPU p90 195 ms, max 389 ms; scaled p90 292 ms, max 594 ms (25 stages) # tests 2 # pass 2 # fail 0 
+ONECORE+LOOP 2: reference 35.9 ms median of 75 (min 32, max 41; scale 1.62; raw thread CPU p90 176 ms, max 377 ms; scaled p90 274 ms, max 612 ms (25 stages) # tests 2 # pass 2 # fail 0 
+SLOWED --no-opt: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 236.7 ms median of 75 (min 225, max 284; scale 0.24; raw thread CPU p90 1095 ms, max 1984 ms; scaled p90 265 ms, max 484 ms (25 stages) # pass 2 # fail 0 
+SLOWED --jitless: speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 284.9 ms median of 75 (min 273, max 311; scale 0.20; raw thread CPU p90 1298 ms, max 2641 ms; scaled p90 263 ms, max 534 ms (25 stages) # pass 2 # fail 0 
+TIMING DONE 10:56 AM
+== WHOLE stageQuality.test.ts

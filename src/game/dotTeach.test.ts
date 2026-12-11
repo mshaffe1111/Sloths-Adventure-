@@ -4,7 +4,7 @@
 // snake under the first hive), or held back until it was old news: most first-timer bots never saw it. No stage id here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GuideQueue, CALM, TIPS_GAP_MS, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
+import { GuideQueue, CALM, GUIDE, TIPS_GAP_MS, readMs, type GuideLine, type TickEnv } from './dotGuide.ts';
 import { TEACH_WAIT_MS, engineGuideLine } from './dotLines.ts';
 import { lessonDotLine, pickLesson, type LessonScene } from './lessons.ts';
 import { scares } from './dropTrap.ts';
@@ -44,20 +44,25 @@ test('a teach line stays its full reading time: the stock lesson that comes 2 s 
   assert.ok(upFor(run(false), key) < readMs(TIP), 'a plain line is cut short: the defect');
 });
 
-test('a teach line comes as soon as the line up is done (a breath), not after Tips\' 30 s gap: it belongs to the beat just ahead', () => {
+// (ENG-DQ, the lead's ruling 10:22 AM 12-10: the level's own line comes in over a general card, a lesson's too, once that card has had its
+//  1.5 s minimum; a first-time lesson so cut comes back once, right after. Before: it waited the lesson's whole reading time)
+test('a teach line comes in at the lesson\'s 1.5 s minimum, not after Tips\' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it', () => {
   // (the "Tips" setting, the default: only a first-time hazard about to hit, a first move or a new thing's first line skip its gap)
   const q = new GuideQueue(true, TIPS_GAP_MS);
   // (a line it may not cut: a lesson's teach line, up its reading time; Tips holds anything else 30 s after it)
   const first: GuideLine = { key: 'first', text: 'Slide your thumb up to climb.', kind: 'teach', who: 'Dot', source: 'lesson' };
   const tip = engineGuideLine(TIP, '9-9', { dot: true, teach: true })!;
   let at = -1;
-  for (let t = CALM.startMs; t <= 60000 && at < 0; t += 100) {
+  const ups: string[] = [];
+  for (let t = CALM.startMs; t <= 60000; t += 100) {
     if (t === CALM.startMs) q.push(first, t);
     if (t === CALM.startMs + 500) q.push(tip, t);
-    if (q.tick(t, env())?.line.key === tip.key) at = t;
+    const k = q.tick(t, env())?.line.key;
+    if (k === tip.key && at < 0) at = t;
+    if (k && k !== ups[ups.length - 1]) ups.push(k);
   }
-  const firstEnd = CALM.startMs + readMs(first.text);
-  assert.ok(at >= firstEnd && at - firstEnd < 2000, `said at ${at} ms: a breath after the line up ends (${firstEnd}), not ${CALM.startMs + TIPS_GAP_MS}`);
+  assert.ok(at >= CALM.startMs + GUIDE.minShowMs && at - CALM.startMs <= GUIDE.minShowMs + 100, `said at ${at} ms: once the lesson up has had its minimum (${CALM.startMs + GUIDE.minShowMs}), not ${CALM.startMs + TIPS_GAP_MS}`);
+  assert.deepEqual(ups, ['first', tip.key, 'first'], 'and the lesson comes back once, right after it');
 });
 
 test('a stage teach line comes in over a stock information line (the flag\'s card) once that has had its minimum time', () => {

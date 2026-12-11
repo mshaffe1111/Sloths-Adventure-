@@ -1,0 +1,7 @@
+3-6 v1: played 178 s, dead 20.7 s (budget 35.7), longest 3.8
+  3.3 s  x 5681-6632  t 23  2 the confession clearing
+  3.2 s  x 10900-11800  t 59  4 vines up into the dark
+  3.0 s  x 24942-25800  t 118  6 all ferns look alike
+  3.7 s  x 28360-29360  t 137  8 the crumbling climb
+  3.8 s  x 32050-32980  t 156  9 the last fern door
+  3.6 s  x 34900-35920  t 170  9 the last fern door

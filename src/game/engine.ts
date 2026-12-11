@@ -12,7 +12,9 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN_HMM, zoneLine, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN, inHollow, newFernRun, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
+import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
+import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -137,10 +139,11 @@ import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
-import { DOT_LIGHT, offLight, placeOf, type LitThing } from './dotLight.ts';
+import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
@@ -174,7 +177,7 @@ import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
-import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness } from './zoneArt.ts';
+import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
   drawHeroSloth,
   drawTreeSnake,
@@ -500,12 +503,20 @@ const FAIL_LIMIT = 20;
 /** s a piece's "the camera is showing this" (PieceHost.show) lasts past the step that asked it */
 const SHOW_HOLD_S = 0.15;
 const TEACH_LINE = { teach: true } as const;
+/** the longest the clear card waits at the door for the level's closing lines (s): a long line's reading time, Dot's flight in and a
+ *  breath (ENG-DQ, engine.linesHold); a new tap ends it sooner */
+export const EXIT_LINES_MAX_S = 10;
 const LOCK_LINE = { lock: true } as const;
 const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number }
+
+/** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
+ *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
+ *  over her). She is a DOM sprite over the canvas, so the words cannot be drawn above her: they go clear of her */
+export const DOT_WORDS_CLEAR = { w: 34, h: 30 } as const;
 
 export class GameEngine {
   private canvas: HTMLCanvasElement;
@@ -710,6 +721,15 @@ export class GameEngine {
   private dragJump = 1;
   /** World 8: how dark it is on screen, 0..1 */
   private darkShow = 0;
+  /** the dark veil as last drawn (lightField.ts; the light query, lightAt): its lights in screen px, the view's left and top they were
+   *  made from, its strength (0: no veil), the game time, his own light and a sky's shade. Reused frame to frame */
+  private readonly veil = { lights: [] as VeilLight[], cx0: 0, cy0: 0, strength: 0, t: 0, hero: { x: 0, y: 0, r: 0 } as VeilLight, shade: undefined as VeilShade | undefined, recut: [] as VeilLight[] };
+  /** what fillVeil made for render to draw this frame: the lights (screen px) and the dark's look (null lights: no veil) */
+  private readonly veilDraw = { lights: null as VeilLight[] | null, dark: undefined as Parameters<typeof drawDarkness>[7] | undefined };
+  /** the pieces' own veil lights this frame (world px; Dot's lamp), reused */
+  private readonly pieceVeil: VeilLight[] = [];
+  /** where Dot rests while she carries the light, read by drawPopups (DOT_WORDS_CLEAR); reused */
+  private readonly popDot: DotLight = offLight();
   /** the QA visibility check (tools/qa/meecaVisible.cjs): leave Meeca out of the next frames drawn */
   qaHideHero = false;
   /** World 3's glowworms (zones.ts): how long he has stood still in the dark, and when each sleeping light woke (game time, by id) */
@@ -719,6 +739,19 @@ export class GameEngine {
   private moonSteps: Flower<Platform>[] = [];
   /** when a sleeping glowworm woke, by id (zones.ts litRing reads it; made once, nothing per frame) */
   private readonly wokeAt = (id: number): number | undefined => this.glowWake.get(id);
+  /** THE FERNS (fernPiece.ts, ENG-36F): each search fern's run and its thing (a right fern's hidden relic), each hollow's cover shown,
+   *  the light they read (the merge box: ENG-36L's light field), the fern Dot's help perches on, and the ferns whose line was said */
+  private fernRuns: FernRun[] = [];
+  private fernThings: Array<Collectible | undefined> = [];
+  /** the right ferns' relic ids in the order he found them (the plaque's slots fill in find order: ENG-36H) */
+  private fernOrder: number[] = [];
+  private covers: number[] = [];
+  /** THE JOIN (ENG-36Z): the ferns read ENG-36L's light query, PieceHost.lightAt (0..1, the veil last drawn: a step reads last frame's,
+   *  and the glint's 0.3 s fade hides a frame); lit at FERN.litAt (fernPiece.ts, where its value is argued) */
+  private readonly fernLight: LightQuery = (x, y) => this.pieceHost.lightAt(x, y);
+  private readonly fernView: FernView = { x: 0, feet: 0, grounded: false, ducking: false };
+  private readonly fernHelp = { x: NaN, y: NaN };
+  private readonly fernSaid = new Set<number>();
   /** the glowworm SKY (glowSky.ts, 3-1.md beat 9): each sky's stop clock and the moment it woke, by its dark; and the camera's pull for it */
   private skyWoke = new Map<import('./zones.ts').Zone, SkyState>();
   private skyZ = 1;
@@ -832,6 +865,7 @@ export class GameEngine {
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
+    lightAt: (x, y) => e.lightAt(x, y),
     view: {
       get x() { return e.camera.x; },
       get y() { return e.camera.y; },
@@ -1073,6 +1107,18 @@ export class GameEngine {
   private exitOn = false;
   private exitTap = false;
   private exitHeld = 0;
+  /**
+   * ENG-DQ (ENG-33N): the level's closing lines are an exit moment too. Dot's guide (DotGuide.tsx) sets this: true while one of the
+   * level's own lines (a story line its data lays, its own teach line) is still to be said or has not had its reading time. At the door
+   * the clear card waits for it, as for a piece's exit moment: he stands at the door, a new tap ends it, at most EXIT_LINES_MAX_S, and
+   * the wait is kept out of the stage's time. Unset (the tools, the bots): nothing waits. On a fresh save 3-4's last line ("That was
+   * YOU?") was queued at the shrine and the clear card took the screen before it showed (the lead's trace, 12-09)
+   */
+  public linesHold: (() => boolean) | null = null;
+  /** the seconds the clear card has waited for the level's lines; whether a tap was down a step ago (only a new one ends it); ended */
+  private linesWait = 0;
+  private linesTap = false;
+  private linesDone = false;
   /** the trunks whose top is a floor (vinePair.ts wayDownTrunk): each keeps a light at its top in the dark (R-165.662) */
   private wayDownTops?: Vine[];
   /** the stage's trunks whose top is a floor (vinePair.ts wayDownTrunk), found once a stage: the dark's light, a down tower's trunk tops */
@@ -1211,6 +1257,7 @@ export class GameEngine {
     } else this.bossHits = this.bossDef?.hits;
     this.collectibles = this.currentStage.collectibles;
     this.proto = (this.currentStage as GeneratedStage & { proto?: ProtoExtras }).proto ?? null;
+    this.startFerns();
     // moves the stage lends him (the control test's rope), and the test's mix, logged so the run can be built again
     for (const s of this.proto?.grant ?? []) this.skills.add(s);
     if (this.proto?.mix) recorder.event('mix', this.proto.mix);
@@ -1959,6 +2006,12 @@ export class GameEngine {
       if (tap && !this.exitTap) skipPieces(this.pieces);
       this.exitTap = tap;
     }
+    // (and the wait for the level's closing lines at the door: a new tap ends it, read here too, ENG-DQ)
+    if (this.exitTotemReached && !this.linesDone && !this.isGameOver) {
+      const tap = this.exitTapDown();
+      if (tap && !this.linesTap) this.linesDone = true;
+      this.linesTap = tap;
+    }
     this.clock.step(dt);
     this.drumStep();
     this.barStep();
@@ -2208,6 +2261,8 @@ export class GameEngine {
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+        // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
+        if (zoneLineHushed(z, this.currentStage.lamp)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
@@ -3609,10 +3664,11 @@ export class GameEngine {
           if (!taught && !tipHeard(stageId, 'fern:near')) {
             markTipHeard(stageId, 'fern:near');
             const mode = lessonInputMode();
-            this.guide(mode === 'screen' ? 'That fern looks different! Stand beside it and slide your thumb down to crouch and search it' : 'That fern looks different! Stand beside it and hold down to crouch and search it', 4.2);
+            // (with the fern's place: once it is behind him the tip is old news, ENG-DQ; 3-5's came on screen 2,000 px past it)
+            this.guide(mode === 'screen' ? 'That fern looks different! Stand beside it and slide your thumb down to crouch and search it' : 'That fern looks different! Stand beside it and hold down to crouch and search it', 4.2, { pastX: c.x });
           } else if (taught && (c.fernPasses ?? 0) >= 2 && !tipHeard(stageId, 'fern:hmm')) {
             markTipHeard(stageId, 'fern:hmm');
-            this.guide(FERN_HMM, 3);
+            this.guide(FERN_HMM, 3, { pastX: c.x });
           }
         }
         if (close && p.ducking) c.search = Math.min(1, (c.search ?? 0) + dt / FIND_SEARCH_SECONDS);
@@ -3630,6 +3686,7 @@ export class GameEngine {
         else if ((c.search ?? 0) > 0) c.search = Math.max(0, (c.search ?? 0) - dt * 1.6);
         if ((c.search ?? 0) >= 1) {
           c.collected = true;
+          if (c.searchFern) this.fernOrder.push(c.id);
           p.relicsFound++;
           this.runScore += 500;
           sound.playRelicFound();
@@ -3742,6 +3799,8 @@ export class GameEngine {
       }
     }
 
+    if (this.currentStage.searchFerns || this.currentStage.hollows) this.stepFerns(dt);
+
     // --- Check Objective Completion ---
     let currentProgress = 0;
     const objType = this.currentStage.config.objectiveType;
@@ -3839,6 +3898,8 @@ export class GameEngine {
             this.exitOn = true;
             this.exitTap = this.exitTapDown();
           }
+          // (a tap still down from the run in does not end the wait for the level's closing lines: only a new one, ENG-DQ)
+          this.linesTap = this.exitTapDown();
           this.spawnSparkBurst(this.currentStage.exitTotemX, p.y - 30, '#34d399');
           this.addFloatingText(SHRINE_LINE[this.currentStage.config.worldIndex] ?? 'Onward.', p.x, p.y - 60, '#34d399');
         } else {
@@ -3888,6 +3949,16 @@ export class GameEngine {
     if (isWin && !this.isGameOver && this.exitTotemReached && this.exitOn) {
       if (piecesHold(this.pieces)) {
         if (!cheering) this.exitHeld += dt;
+        cheering = true;
+        p.vx = 0;
+      }
+    }
+    // (ENG-DQ: the level's closing line still to be read: the clear card waits for it, at most EXIT_LINES_MAX_S; a new tap ends it)
+    if (isWin && !this.isGameOver && this.exitTotemReached && !cheering && !this.linesDone && this.linesHold) {
+      if (this.linesWait >= EXIT_LINES_MAX_S || !this.linesHold()) this.linesDone = true;
+      if (!this.linesDone) {
+        this.linesWait += dt;
+        this.exitHeld += dt;
         cheering = true;
         p.vx = 0;
       }
@@ -5523,6 +5594,7 @@ export class GameEngine {
       floraTotal,
       floraCollected,
       ...(countedGoal(this.currentStage.config) === 'harvest' ? { floraGoal: { cur: this.player.fruitsCollected, target: this.currentStage.config.targetCount } } : {}),
+      ...(this.countChip() ? { found: { words: this.countChip()!.words, got: this.player.relicsFound, of: this.countChip()!.of, things: this.countChip()!.things } } : {}),
       timeSec: this.gameTime - this.exitHeld,
       timeLimit: this.currentStage.config.timeLimit,
       maxStompChain: this.statMaxStompChain,
@@ -7656,6 +7728,25 @@ export class GameEngine {
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */
   /** the stage's own animal, for its goal card (hud/goalInfo.ts): its cast's first kind, else the kind most of its animals are (no
    *  guardian, no minion); undefined with none */
+  /** a stage that counts in its own words (fernPiece.ts: "Grandma's things"): the words and how many things it holds (its right search
+   *  ferns), for the counter's chip and the end card; null elsewhere */
+  public countChip(): { words: string; of: number; things: Array<{ id?: ThingId; name: string; found: boolean }>; order: Array<ThingId | undefined> } | null {
+    const w = this.currentStage.countWords;
+    const ferns = this.currentStage.searchFerns ?? [];
+    const things: Array<{ id?: ThingId; name: string; found: boolean }> = [];
+    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: f.name ?? f.thing ?? '', found: !!this.fernThings[i]?.collected }); });
+    // (what he found, in the order he found it: the plaque's slots, ENG-36H)
+    const order = this.fernOrder.map((id) => ferns.find((f) => f.relic === id)?.thing);
+    return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things, order } : null;
+  }
+
+  /** how many things the stage hides for its goal, where it says (its right search ferns: fernPiece.ts); undefined elsewhere (the
+   *  goal's count is all there is). Dot's "That's all of them!" waits for all of them (goals.ts goalDoneSaid, ENG-36H) */
+  public goalHides(): number | undefined {
+    const n = (this.currentStage.searchFerns ?? []).filter((f) => f.holds === 'thing').length;
+    return n > 0 ? n : undefined;
+  }
+
   public goalCreature(): string | undefined {
     const k = this.proto?.cast?.kinds?.[0];
     if (k) return k;
@@ -7755,6 +7846,7 @@ export class GameEngine {
     out.collectibles = this.collectibles;
     out.hazards = this.hazards;
     out.bushes = this.proto?.bushes ?? out.bushes;
+    out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
@@ -7784,6 +7876,108 @@ export class GameEngine {
       out.weakH = wr.h;
     }
     return out;
+  }
+
+  /**
+   * THE VEIL, filled for this frame (render calls it just before it draws the dark; the light query, lightAt, reads what it leaves): the
+   * lights in screen px, the dark's look, and the snapshot `veil`. Moved out of render unchanged (ENG-36Z) so a test with no canvas can fill
+   * the same veil the screen shows (fernLamp.test.ts). Returns false when no veil is drawn (everything reads lit)
+   */
+  private fillVeil(): boolean {
+    // (no veil drawn: the light query reads everything as lit)
+    this.veil.strength = 0;
+    this.veilDraw.lights = null;
+    if (this.darkShow <= 0.01) return false;
+    {
+      const cx0 = this.camera.x;
+      const cy0 = this.camera.y;
+      const lights: VeilLight[] = [];
+      for (const z of this.currentStage.zones ?? []) {
+        if (z.kind !== 'dark' || !z.lights || z.x1 < cx0 - 300 || z.x0 > cx0 + this.camera.viewportWidth + 300) continue;
+        for (const l of z.lights) {
+          // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out; a clocked one (a spore puff,
+          // ADR-004) opens on its own beat, over its warning and its cloud
+          const u0 = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
+          // (past the border the glowworms' light goes down with the hush: the picture only, never what lights him, hush.ts)
+          const u = u0 * (1 - 0.7 * this.hushK);
+          lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
+        }
+      }
+      // a woken sky lifts the dark over its roof band: wide soft holes on a grid over the screen's share of it (a dozen at most), and
+      // shades the grotto under the band evenly back toward the dark (glowSky.ts skyShade; zoneArt.ts drawDarkness)
+      let shade: ReturnType<typeof skyShade> | undefined;
+      for (const [z, st] of this.skyWoke) {
+        if (st.at === undefined || !z.sky) continue;
+        const bloom = skyBloom(this.gameTime - st.at);
+        skyHoles(z.sky, bloom, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
+        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) {
+          shade = skyShade(z.sky, bloom, cy0);
+          // (every standable footing in its box and on screen keeps a light of its own: pooled holes, reused frame to frame)
+          shade.keep = this.skyKeep;
+          shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
+        }
+      }
+      // a trunk whose top is a floor is a way DOWN (3-1's tower turns at its walls by them, 2 to 8 a roll; R-165.662, Matt: "No way down I
+      // could see"): a soft light breathes down the trunk's first stretch under the floor, so the shaft shows going down in the dark
+      for (const v of this.wayDownTrunks()) {
+        if (v.x < cx0 - 120 || v.x > cx0 + this.camera.viewportWidth + 120 || v.topY < cy0 - 320 || v.topY > cy0 + this.camera.viewportHeight + 80) continue;
+        const b = 0.5 + 0.5 * Math.sin(this.gameTime * 2.4 + v.id);
+        const len = Math.min(240, v.bottomY - v.topY);
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.3 - cy0, r: 66 + 10 * b, a: 0.55 + 0.3 * b });
+        lights.push({ x: v.x - cx0, y: v.topY + len * 0.8 - cy0, r: 56 + 8 * b, a: 0.4 + 0.3 * b });
+        // (and its top on the floor, where a down tower draws the snapped trunk top: its teal-lit hollow shows in the dark, w3CapsArt.ts)
+        if (this.mode.travel === 'down' && throughFloor(v, this.platforms)) lights.push({ x: v.x - cx0, y: trunkTopBox(v.x, v.topY).holeY - cy0, r: 46 + 6 * b, a: 0.6 + 0.25 * b });
+      }
+      // the puzzle kit's glowing things (World 3's mushroom), carried or set down
+      for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
+      // every flower and leaf glows a little, so a reward is never lost in the dark
+      for (const c of this.collectibles) {
+        if (c.collected || (c.type !== 'flower' && c.type !== 'leaf')) continue;
+        if (c.x < cx0 - 80 || c.x > cx0 + this.camera.viewportWidth + 80) continue;
+        lights.push({ x: c.x - cx0, y: c.y - cy0, r: 62 });
+      }
+      // (a roof-rail hunter's eye-light is light: railArt.ts railLights)
+      if (this.cast?.railers.length) for (const m of this.cast.railers) railLights(m.def, m.s, this.gameTime, cx0, cy0, this.camera.viewportWidth, lights, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
+      // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
+      const grotto = this.currentStage.config.worldIndex === 3;
+      if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
+      // (the pieces' own lights: Dot's carried lamp, pieces/lampPiece.ts; and the faint glow its stretch keeps, never fully black)
+      this.pieceVeil.length = 0;
+      const cap = this.pieces.length ? piecesVeil(this.pieces, this.pieceHost, this.pieceVeil) : undefined;
+      for (const l of this.pieceVeil) lights.push({ ...l, x: l.x - cx0, y: l.y - cy0 });
+      const dark0 = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
+      const dark = cap !== undefined ? { ...dark0, depth: Math.min((dark0 as { depth?: number } | undefined)?.depth ?? 0.9, cap) } : dark0;
+      // (the veil as drawn, for the light query: lightAt)
+      {
+        const v = this.veil;
+        const o = (dark ?? {}) as { heroR?: number; ring?: boolean; depth?: number };
+        v.lights.length = 0;
+        for (const l of lights) v.lights.push(l);
+        v.cx0 = cx0;
+        v.cy0 = cy0;
+        v.t = this.gameTime;
+        v.strength = (o.depth ?? 0.9) * this.darkShow;
+        heroLight(this.player.x - cx0, this.player.y - 30 - cy0, o.heroR ?? 210, !!o.ring, this.gameTime, v.hero);
+        v.recut.length = 0;
+        v.shade = undefined;
+        if (shade && shade.a > 0.01 && shade.y < this.camera.viewportHeight) {
+          v.recut.push(v.hero);
+          const keep = shade.keep;
+          if (keep) for (let i = 0; i < (shade.keepN ?? keep.length); i++) v.recut.push({ x: keep[i].x, y: keep[i].y, r: keep[i].r, a: keep[i].a ?? 0.6, still: true });
+          v.shade = { y: shade.y, a: shade.a, edge: VEIL_SHADE_EDGE, recut: v.recut };
+        }
+      }
+      this.veilDraw.lights = lights;
+      this.veilDraw.dark = dark;
+    }
+    return true;
+  }
+
+  /** THE LIGHT QUERY (PieceHost.lightAt, lightField.ts): how lit the world point (x, y) is in the veil last drawn, 0..1 */
+  lightAt(x: number, y: number): number {
+    const v = this.veil;
+    if (v.strength <= 0) return 1;
+    return veilLightAt(x - v.cx0, y - v.cy0, v.lights, v.strength, v.t, v.shade, v.hero);
   }
 
   /** is it safe to stop the stage for a card right now? (lessons.ts cardSafe) */
@@ -8343,6 +8537,10 @@ export class GameEngine {
     this.w5?.drawBack(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     this.drawCalmWater(ctx, false);
     this.lanternRun?.drawBack(ctx, this.camera.x, this.camera.x + this.camera.viewportWidth, this.gameTime);
+    // (a pocket room's painted back wall, behind him, its things and the kit's pieces (a fern door's painted mouth): fernArt.ts)
+    if (this.currentStage.hollows) for (const h of this.currentStage.hollows) if (this.onScreen((h.x0 + h.x1) / 2, h.floor, (h.x1 - h.x0) / 2 + 200)) drawHollowBack(ctx, h);
+    // (a dark's glowing mushrooms, behind him and under the veil: their own light in the veil shows them, fernArt.ts)
+    if (this.currentStage.glowMushrooms) drawGlowMushrooms(ctx, this.currentStage.glowMushrooms, this.camera.x - 60, this.camera.x + this.camera.viewportWidth + 60, this.gameTime);
     this.kit?.drawBack(ctx, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
     if (this.mc) drawMeecaBack(ctx, this.mc, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth }, this.gameTime);
     this.markKeepOuts();
@@ -8373,9 +8571,12 @@ export class GameEngine {
       drawRopes(ctx, this.ropes, this.gameTime, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     }
 
+    if (this.currentStage.searchFerns) this.drawFerns(ctx);
     // Render Collectibles
     this.collectibles.forEach((item) => {
       if (!this.onScreen(item.x, item.y, 260)) return;
+      // (a thing in a search fern: the fern draws it, fernArt.ts)
+      if (item.searchFern) return;
       // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
       if (item.rides && this.riderHidden(item)) return;
       if (this.w5?.shut(item)) return;
@@ -8602,6 +8803,10 @@ export class GameEngine {
     // (inside a hollow log, walking through it low: the log over him, half see-through, so he reads as in it: w1NewArt.ts)
     if (this.paintKit) for (const pl of this.platforms) if (pl.hollow && this.onScreen(pl.x + pl.width / 2, pl.y, pl.width) && insideHollow(pl, this.player)) drawHollowLog(ctx, pl, 0.6);
     if (this.proto?.bushes) this.drawBushes(ctx);
+    // (a hollow's cover, in front of him: it fades as he goes in, fernPiece.ts)
+    if (this.currentStage.hollows) for (let i = 0; i < this.currentStage.hollows.length; i++) drawHollowCover(ctx, this.currentStage.hollows[i], this.covers[i]);
+    // (a found thing's icon rising out of its fern, over the rock: fernArt.ts)
+    if (this.currentStage.searchFerns) for (let i = 0; i < this.currentStage.searchFerns.length; i++) drawFoundThing(ctx, this.currentStage.searchFerns[i], this.fernRuns[i], this.gameTime);
     if (this.tangle) drawTangle(ctx, this.player.x, this.player.y, Math.min(1, this.tangle.t / HUSH.tangle.curl));
     if (this.rings.length) this.drawRings(ctx);
     // (and over him, with the bushes: layer 'front')
@@ -8708,61 +8913,11 @@ export class GameEngine {
       this.w5.drawWarnings(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, zoom: this.zoom });
       ctx.restore();
     }
-    if (this.darkShow > 0.01) {
+    if (this.fillVeil()) {
       const cx0 = this.camera.x;
       const cy0 = this.camera.y;
-      const lights: Array<{ x: number; y: number; r: number; a?: number }> = [];
-      for (const z of this.currentStage.zones ?? []) {
-        if (z.kind !== 'dark' || !z.lights || z.x1 < cx0 - 300 || z.x0 > cx0 + this.camera.viewportWidth + 300) continue;
-        for (const l of z.lights) {
-          // a sleeping glowworm glimmers faintly (something is up there); awake, its light opens out; a clocked one (a spore puff,
-          // ADR-004) opens on its own beat, over its warning and its cloud
-          const u0 = l.clock ? clockGlow(l.clock, this.gameTime) : l.sleep ? this.glowLit(l.id ?? -1) : 1;
-          // (past the border the glowworms' light goes down with the hush: the picture only, never what lights him, hush.ts)
-          const u = u0 * (1 - 0.7 * this.hushK);
-          lights.push({ x: l.x - cx0, y: l.y - cy0, r: glowHoleR(l.r, u), a: glowHoleA(u) });
-        }
-      }
-      // a woken sky lifts the dark over its roof band: wide soft holes on a grid over the screen's share of it (a dozen at most), and
-      // shades the grotto under the band evenly back toward the dark (glowSky.ts skyShade; zoneArt.ts drawDarkness)
-      let shade: ReturnType<typeof skyShade> | undefined;
-      for (const [z, st] of this.skyWoke) {
-        if (st.at === undefined || !z.sky) continue;
-        const bloom = skyBloom(this.gameTime - st.at);
-        skyHoles(z.sky, bloom, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, lights);
-        if (z.sky.x1 > cx0 && z.sky.x0 < cx0 + this.camera.viewportWidth && z.sky.bottom > cy0 && z.sky.top < cy0 + this.camera.viewportHeight) {
-          shade = skyShade(z.sky, bloom, cy0);
-          // (every standable footing in its box and on screen keeps a light of its own: pooled holes, reused frame to frame)
-          shade.keep = this.skyKeep;
-          shade.keepN = skyFootings(z.sky, bloom, this.platforms, cx0, cy0, this.camera.viewportWidth, this.camera.viewportHeight, this.skyKeep);
-        }
-      }
-      // a trunk whose top is a floor is a way DOWN (3-1's tower turns at its walls by them, 2 to 8 a roll; R-165.662, Matt: "No way down I
-      // could see"): a soft light breathes down the trunk's first stretch under the floor, so the shaft shows going down in the dark
-      for (const v of this.wayDownTrunks()) {
-        if (v.x < cx0 - 120 || v.x > cx0 + this.camera.viewportWidth + 120 || v.topY < cy0 - 320 || v.topY > cy0 + this.camera.viewportHeight + 80) continue;
-        const b = 0.5 + 0.5 * Math.sin(this.gameTime * 2.4 + v.id);
-        const len = Math.min(240, v.bottomY - v.topY);
-        lights.push({ x: v.x - cx0, y: v.topY + len * 0.3 - cy0, r: 66 + 10 * b, a: 0.55 + 0.3 * b });
-        lights.push({ x: v.x - cx0, y: v.topY + len * 0.8 - cy0, r: 56 + 8 * b, a: 0.4 + 0.3 * b });
-        // (and its top on the floor, where a down tower draws the snapped trunk top: its teal-lit hollow shows in the dark, w3CapsArt.ts)
-        if (this.mode.travel === 'down' && throughFloor(v, this.platforms)) lights.push({ x: v.x - cx0, y: trunkTopBox(v.x, v.topY).holeY - cy0, r: 46 + 6 * b, a: 0.6 + 0.25 * b });
-      }
-      // the puzzle kit's glowing things (World 3's mushroom), carried or set down
-      for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
-      // every flower and leaf glows a little, so a reward is never lost in the dark
-      for (const c of this.collectibles) {
-        if (c.collected || (c.type !== 'flower' && c.type !== 'leaf')) continue;
-        if (c.x < cx0 - 80 || c.x > cx0 + this.camera.viewportWidth + 80) continue;
-        lights.push({ x: c.x - cx0, y: c.y - cy0, r: 62 });
-      }
-      // (a roof-rail hunter's eye-light is light: railArt.ts railLights)
-      if (this.cast?.railers.length) for (const m of this.cast.railers) railLights(m.def, m.s, this.gameTime, cx0, cy0, this.camera.viewportWidth, lights, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
-      // World 3 has no lantern: Pokey is dim, but steady (a small glow of his own), and the grotto's dark is green-black
-      const grotto = this.currentStage.config.worldIndex === 3;
-      if (this.watchShadowAt) lights.push({ x: this.watchShadowAt.x - cx0, y: this.player.y - 40 - cy0, r: 150 * this.watchShadowAt.a * 2 });
-      const dark = grotto ? { heroR: 125, ink: 'rgb(2, 12, 10)', fireflies: false, shade } : this.lanternRun ? { heroR: this.lanternRun.radius(), ...LANTERN_NIGHT } : this.currentStage.config.worldIndex === 8 ? W8_DARK : undefined;
-      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
+      const { lights, dark } = this.veilDraw;
+      drawDarkness(ctx, this.camera.viewportWidth, this.camera.viewportHeight, this.darkShow, { x: this.player.x - cx0, y: this.player.y - 30 - cy0 }, lights!, this.gameTime, veilVignette ? { ...dark, under: veilVignette } : dark);
       if (this.lanternRun) {
         this.lanternRun.drawOver(ctx, cx0, cy0, this.gameTime);
         // (the jar gauge under the lives, in screen px)
@@ -9216,12 +9371,19 @@ export class GameEngine {
     ctx.lineJoin = 'round';
     const cam = this.camera;
     const placed: Array<{ x0: number; x1: number; y: number }> = [];
+    // (Dot carrying the light rests where a find's words rise: no word is drawn on her or her glowworm's glow; one that would be is
+    //  lifted over her, DOT_WORDS_CLEAR. ENG-36Z: 36L's lamp over 36F's words)
+    const dot = this.popDot;
+    if (this.pieces.length) piecesLight(this.pieces, this.pieceHost, dot);
+    else dot.on = false;
+    const dotOn = dot.on && dot.lamp, dw = DOT_WORDS_CLEAR.w / this.zoom, dh = DOT_WORDS_CLEAR.h / this.zoom;
     // (newest last, so the newest climbs above the older ones)
     for (const ft of this.floatingTexts) {
       const half = ctx.measureText(ft.text).width / 2 + 6;
       const x0 = cam.x + half, x1 = cam.x + cam.viewportWidth - half;
       const x = x0 > x1 ? cam.x + cam.viewportWidth / 2 : Math.max(x0, Math.min(x1, ft.x));
       let y = Math.max(cam.y + 22, Math.min(cam.y + cam.viewportHeight - 8, ft.y));
+      if (dotOn && x - half < dot.x + dw && x + half > dot.x - dw && y > dot.y - dh && y - fs < dot.y + dh) y = dot.y - dh - 2;
       for (let k = 0; k < 6; k++) {
         const hit = placed.find((q) => x - half < q.x1 && x + half > q.x0 && Math.abs(y - q.y) < fs + 2);
         if (!hit) break;
@@ -10439,6 +10601,69 @@ export class GameEngine {
     });
     this.dragSpeed *= out.speed;
     if (p.grounded) this.windV += out.pull;
+  }
+
+  /** THE FERNS at the stage's start (fernPiece.ts): a run a fern, each right fern's thing found by its id, every cover shown */
+  private startFerns() {
+    const ferns = this.currentStage.searchFerns ?? [];
+    this.fernRuns = ferns.map(newFernRun);
+    this.fernThings = ferns.map((f) => (f.relic === undefined ? undefined : this.collectibles.find((c) => c.id === f.relic)));
+    for (const c of this.fernThings) if (c) c.searchFern = true;
+    this.fernOrder = [];
+    this.covers = (this.currentStage.hollows ?? []).map(() => 1);
+    if (ferns.length || this.currentStage.hollows?.length || this.currentStage.glowMushrooms?.length) warmFernArt();
+    this.fernHelp.x = this.fernHelp.y = NaN;
+    this.fernSaid.clear();
+  }
+
+  /** THE FERNS, one frame (fernPiece.ts): each hollow's cover; each fern's glint, dew, puff, door and Dot's help */
+  private stepFerns(dt: number) {
+    const p = this.player, st = this.currentStage;
+    const hollows = st.hollows;
+    if (hollows) for (let i = 0; i < hollows.length; i++) this.covers[i] = stepCover(this.covers[i], inHollow(hollows[i], p.x, p.y), dt);
+    const ferns = st.searchFerns;
+    if (!ferns) return;
+    const v = this.fernView;
+    v.x = p.x;
+    v.feet = p.y;
+    v.grounded = p.grounded;
+    v.ducking = !!p.ducking;
+    const setting = this.easy ? 'easy' : 'normal';
+    for (let i = 0; i < ferns.length; i++) {
+      const f = ferns[i];
+      const found = !!this.fernThings[i]?.collected;
+      if (found && this.fernHelp.x === f.x) this.fernHelp.x = this.fernHelp.y = NaN;
+      const beat = stepFern(f, this.fernRuns[i], this.fernLight(f.x, f.y - FERN.mid), found, v, this.gameTime, dt, setting);
+      if (!beat || beat === 'dew') continue;
+      if (beat === 'help') {
+        // Dot's help: "Hmm, that fern...", perched ON the right fern (dotGuidePerch.ts 'fern')
+        this.fernHelp.x = f.x;
+        this.fernHelp.y = f.y - FERN.mid;
+        this.guide(FERN_HMM, 3);
+        continue;
+      }
+      // a crouch at a wrong fern: a leaf puff; at a rude one, a sneeze (a puff of dust): never a cost. Its line once a stage
+      // (the painted puff is the fern's own, fernArt.ts: here only its sound)
+      if (beat === 'puff') sound.playLeafPickup();
+      else sound.playWhoosh();
+      if (f.say && !this.fernSaid.has(i)) {
+        this.fernSaid.add(i);
+        this.guide(f.say, 3);
+      }
+    }
+  }
+
+  /** the search ferns, before the pickups (fernArt.ts): right and wrong alike, the glint and the dew the only tells */
+  private drawFerns(ctx: CanvasRenderingContext2D) {
+    const ferns = this.currentStage.searchFerns!;
+    const p = this.player;
+    for (let i = 0; i < ferns.length; i++) {
+      const f = ferns[i];
+      if (!this.onScreen(f.x, f.y - 40, 260)) continue;
+      const c = this.fernThings[i];
+      const at = Math.abs(p.x - f.x) < FERN.reach && Math.abs(p.y - f.y) < FERN.band && p.grounded;
+      drawSearchFern(ctx, f, this.fernRuns[i], c && !c.collected ? c.search ?? 0 : 0, at && !p.ducking && !c?.collected, this.gameTime);
+    }
   }
 
   /** how awake a sleeping light is: 0 asleep, rising to 1 over GLOW_REACH.fade once it wakes */

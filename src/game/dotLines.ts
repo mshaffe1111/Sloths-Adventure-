@@ -191,7 +191,7 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  */
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
-export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean } = {}): GuideLine | null {
+export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number } = {}): GuideLine | null {
   // (a stage's own story moment, its speaker named by its data (engine.ts GuideOpts `who`: a race's end): a story line in those words,
   // on the story switch on every help setting, as the wayside's beats are (dotGuideHelp.ts helpAllows). Dot's words are never put in
   // Pokey's mouth: with her away, her line is not said)
@@ -304,6 +304,10 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     // (a control taught the first time it is needed, where the thing is right there: it may not wait out the busy cap. 5-5's silk line
     // came 255 px late once the spiders' and the threads' first lines named the danger instead of the move, the lead's sweep)
     ...(sw && SOON_TIPS.has(sw.line.id) ? { soon: true } : {}),
+    // (where the thing it is about stands, when the engine knows it (a hidden find's fern): behind him, the tip is old news, ENG-DQ)
+    ...(o.pastX !== undefined ? { pastX: o.pastX } : {}),
+    // (the stage's own warning is the level's own line too, ENG-DQ dotGuide.ts ownLine)
+    ...(o.warn && !o.lock ? { stageWarn: true as const } : {}),
     said: text,
     source: 'engine',
   };

@@ -32,10 +32,14 @@ export interface SafeArea {
 
 type SafeFn = (w: number, h: number) => SafeArea;
 let safeFn: SafeFn | null = null;
+let safeVer = 0;
 /** the HUD registers where its pieces are (hearts, goal, Menu, boss bar), so Dot keeps clear of them */
 export function setGuideSafeArea(fn: SafeFn | null): void {
   safeFn = fn;
+  safeVer++;
 }
+/** how many times the HUD has handed Dot a new room (DotGuide.tsx reads her room again at once when it changes, not 400 ms later) */
+export const guideSafeVersion = (): number => safeVer;
 
 /** the phone's own insets (the notch, the camera hole, the gesture bar), in css px */
 export interface GuideInsets { top: number; right: number; bottom: number; left: number }
@@ -156,6 +160,11 @@ export function findTarget(topic: TopicId | undefined, v: GuideView): Target | n
       break;
     case 'bush':
     case 'fern':
+      // (the help for a search fern: on the right fern itself, fernPiece.ts)
+      if (topic === 'fern' && Number.isFinite(v.fernHelp?.x)) {
+        consider(v.fernHelp.x, v.fernHelp.y, 40);
+        break;
+      }
       for (const b of v.bushes) if (topic === 'bush' ? b.kind !== 'fern' && b.kind !== 'grotto' : b.kind === 'fern' || b.kind === 'grotto') consider(b.x, b.y - 30, Math.max(30, Math.min(56, b.w / 2)));
       break;
     case 'flag':

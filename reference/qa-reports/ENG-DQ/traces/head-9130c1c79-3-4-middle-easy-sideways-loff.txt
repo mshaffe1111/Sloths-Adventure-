@@ -1,0 +1,45 @@
+# 3-4-middle-easy-sideways-loff on 9130c1c79 (the head), vite dev, pagebot2 (the lead's pagebot + Dot's queue's own card events + the exit scene's moment); save: lessons off (&lessons=off)
+{"stage":"3-4","bot":"middle","setting":"easy","orient":"sideways","wall":189,"end":"shrine","g":179.3,"x":24516,"exitX":24550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot That was YOU? I thought it was them."}
+  SAID 2.7s x337: DotSo dark. Follow the fireflies.Tap here when you've read it. I'll wait!
+  SAID 3.8s x596: Dot+1So dark. Follow the fireflies.Tap here when you've read it. I'll wait!
+  SAID 4.9s x683: DotOoh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 6.4s x1071: Dot+1Ooh. They hum when you bump them.Tap here when you've read it. I'll wait!
+  SAID 9.4s x1629: DotStand still. They'll show you the tune.Skip tips
+  SAID 10.8s x1698: Dot+1Stand still. They'll show you the tune.Skip tips
+  SAID 26s x2985: DotSo dark. Follow the fireflies.
+  SAID 42.2s x5332: DotLit ones hold. Dim ones don't.
+  SAID 78.9s x10059: DotDrips! Wait for the plop, then go.
+  SAID 90.4s x12326: Dot+1Drips! Wait for the plop, then go.
+  SAID 102.7s x14008: He thanks the glowworm. It glows brighter and pretends it didn't.
+  SAID 157.2s x20442: PokeyThey were humming it the whole time.
+  SAID 164.2s x22123: PokeyI didn't hurry once.
+  SAID 173s x23560: DotThat was YOU? I thought it was them.
+  CARD 2.53s x337 start #1 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 4.7s x683 end:cut #1 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 4.7s x683 start #2 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 8.73s x1492 end:tapped #2 teach engine:Ooh. They hum when you bump them. | Ooh. They hum when you bump them.
+  CARD 9.33s x1629 start #3 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 24.93s x2894 end:read #3 teach engine:Stand still. They'll show you the | Stand still. They'll show you the tune.
+  CARD 25.53s x2945 start #4 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 38.17s x4497 end:read #4 info engine:So dark. Follow the fireflies. | So dark. Follow the fireflies.
+  CARD 41.97s x5258 start #5 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 56.13s x8002 end:read #5 teach engine:Lit ones hold. Dim ones don't. | Lit ones hold. Dim ones don't.
+  CARD 78.57s x9958 start #6 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 94.23s x13094 end:read #6 teach engine:Drips! Wait for the plop, then go | Drips! Wait for the plop, then go.
+  CARD 102.27s x13972 start #7 story story:L | He thanks the glowworm. It glows brighter and pretends it di
+  CARD 124.33s x16595 end:read #7 story story:L | He thanks the glowworm. It glows brighter and pretends it di
+  CARD 156.87s x20425 start #8 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 163.4s x21902 end:read #8 story engine:They were humming it the whole ti | They were humming it the whole time.
+  CARD 164s x22068 start #9 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 172.3s x23406 end:read #9 story engine:I didn't hurry once. | I didn't hurry once.
+  CARD 172.9s x23542 start #10 story engine:That was YOU? I thought it was th | That was YOU? I thought it was them.
+EXIT 0
+# trace.py (easy)
+ok          480 -> x683    lag   203 @   4.9s  teach  Ooh. They hum when you bump them.
+ok         1600 -> x1629   lag    29 @   9.4s  teach  Stand still. They'll show you the tune.
+ok         5250 -> x5332   lag    82 @  42.2s  teach  Lit ones hold. Dim ones don't.
+ok         9940 -> x10059  lag   119 @  78.9s  teach  Drips! Wait for the plop, then go.
+ok        20390 -> x20442  lag    52 @ 157.2s  Pokey  They were humming it the whole time.
+ok        21900 -> x22123  lag   223 @ 164.2s  Pokey  I didn't hurry once.
+ok        23400 -> x23560  lag   160 @ 173.0s  Dot    That was YOU? I thought it was them.
+BAR PASS

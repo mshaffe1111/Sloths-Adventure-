@@ -173,6 +173,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   const sluices = kind('sluice');
   const traders = kind('trader');
   const chairs = kind('chair');
+  const fernPieces = kind('fern');
   const saplings = kind('sapling');
   const knots = kind('knot');
   const ladders = kind('ladder');
@@ -347,6 +348,8 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     knots.forEach((k, i) => o.set(k.spec.id, s.knots[i]));
     teapots.forEach((tp, i) => o.set(tp.spec.id, s.tipped[i]));
     moons.forEach((m, i) => o.set(m.spec.id, s.moons[i]));
+    // (a search fern: found by crouching beside it, so on while he stands on its ground; a gate it opens latches: fernPiece.ts)
+    fernPieces.forEach((f) => o.set(f.spec.id, s.pid === f.spec.at.on));
     // (a bell rings only for a moment: it is on only in the instant he rings it, long enough for a latching gate to latch: ringing)
     bells.forEach((b, i) => o.set(b.spec.id, ringing === i));
     // (a gate may listen to another gate, a pinwheel to a shutter, a lift to a pinwheel: settle a few times)

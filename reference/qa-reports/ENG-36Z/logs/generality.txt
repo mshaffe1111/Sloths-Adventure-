@@ -1,0 +1,4 @@
+# generality on 9ac967d17: npx tsx tools/engine/generalitycheck.ts
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
