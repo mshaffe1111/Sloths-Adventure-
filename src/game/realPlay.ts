@@ -13,6 +13,9 @@ import { headlessCanvas } from './headlessDom.ts';
 import { GameEngine } from './engine.ts';
 import { helpLineOnScreen } from './helpLadder.ts';
 import { guideShown } from './guideShown.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { helpAllows, type DotHelp } from './dotGuideHelp.ts';
+import type { GuideOpts } from './engine.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { EXTRA_STAGES } from './extraStages.ts';
 import { KIT_STAGE_ID, kitStageConfig } from './kitStage.ts';
@@ -143,7 +146,7 @@ export class RealPlay {
   /** a fall into the water, the mist or a pit happened since the last stand/hang */
   died = false;
   /** every line Dot said (the stage hints and the World 4 tips), in order, with where he was */
-  readonly said: Array<{ text: string; x: number; y: number; t: number }> = [];
+  readonly said: Array<{ text: string; x: number; y: number; t: number; o?: GuideOpts; s?: number }> = [];
   /** every line the engine said had passed (taken down, up or waiting: StageHint.passX, a scene walked away from), in order */
   readonly passed: Array<{ text: string; t: number }> = [];
   /** keep him from being hurt (default) */
@@ -168,8 +171,8 @@ export class RealPlay {
     //  none of it is, gait.ts KEEP_IN)
     for (const m of COSMETIC) if (!(m === 'updateCamera' && (e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
     const guide = e.guide.bind(e);
-    e.guide = (text: string, seconds: number, o?: { teach?: true; lock?: true }) => {
-      this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime });
+    e.guide = (text: string, seconds: number, o?: GuideOpts) => {
+      this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime, s: seconds, ...(o ? { o } : {}) });
       // (and what the line is, as the stage says: its own teach line, StageHint.teach)
       guide(text, seconds, o);
       // (no bubble here: a help ladder line counts as on screen at once, helpLadder.ts helpLineOnScreen; DotGuide.tsx reports it in play)
@@ -259,6 +262,18 @@ export class RealPlay {
   private placed = false;
 
   /** stand him at (x, y): his feet on the top of a platform there */
+  /**
+   * Would Dot's queue let this said line up on the page, on `help` (Tips 'reminders', Normal's default; Help 'teach', Easy's), with the
+   * story switch on? The line as the page queues it (DotGuide.tsx engineLine: dotLines.ts engineGuideLine with the engine's options)
+   * through her setting's gate (dotSay.ts allows: dotGuideHelp.ts helpAllows), nothing seen yet. `said` records the call; this is what
+   * the call becomes (ENG-36K: the fern's crouch lines were called and never shown on Tips)
+   */
+  shows(line: { text: string; s?: number; o?: GuideOpts }, help: DotHelp): boolean {
+    const o = line.o ?? {};
+    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX });
+    return !!l && helpAllows(l, help, new Set(), true);
+  }
+
   stand(x: number, y: number) {
     this.settle();
     Object.assign(this.p, { x, y, grounded: true });

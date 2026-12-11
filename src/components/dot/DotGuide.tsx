@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { easeRoomTop, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
+import { easeRoomTop, glideCard, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
@@ -152,6 +152,8 @@ const SPARKS = 7;
 
 /** perch: on the scenery by the thing; hover: beside Pokey; pokey: his own thought (no Dot); corner: a boss fight, out of the arena's middle */
 type Mode = 'perch' | 'hover' | 'pokey' | 'corner';
+/** each way of placing her card, for her card's glide (a card placed another way is a new place, not a glide: dotRoomEase.ts glideCard) */
+const MODE_KEY: Record<Mode, number> = { perch: 0, hover: 1, pokey: 2, corner: 3 };
 interface Plan {
   mode: Mode;
   /** perched on the thing itself (a log): she rides it, at this far from its left end */
@@ -297,6 +299,10 @@ class GuideRun {
   lastBy = 80;
   /** her room's top, eased (dotRoomEase.ts): she and her card stay under it; NaN until the first frame */
   roomTop = NaN;
+  /** her card's place, glided when it is placed again (dotRoomEase.ts glideCard, ENG-36K); a new plan or a new way of placing it is a new card */
+  glide = newCardGlide();
+  glidePlan: object | null = null;
+  glideN = 0;
 
   constructor(level: LevelConfig, guideN: number) {
     this.world = level.worldIndex;
@@ -1381,8 +1387,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.bubAt = now;
       }
       if (bub && cur && p?.bub && there && run.measuredN === cur.n) {
-        let bx = p.mode === 'perch' ? run.dsx + p.bubDx : p.bub.x;
-        let by = p.mode === 'perch' ? run.dsy + p.bubDy : p.bub.y;
+        // (its place, glided: placed again while up (off something that came under it, off Pokey) it eases there at her rest ease,
+        // never a jump; beside her perch the place is its offset from her, so the stage scrolling under her carries it with her as
+        // before. A new plan, or a new way of placing it, is put at once: dotRoomEase.ts glideCard, ENG-36K)
+        if (run.glidePlan !== p) {
+          run.glidePlan = p;
+          run.glideN++;
+        }
+        const perchCard = p.mode === 'perch';
+        const gl = glideCard(run.glide, run.glideN * 8 + MODE_KEY[p.mode], perchCard ? p.bubDx : p.bub.x, perchCard ? p.bubDy : p.bub.y, dt, cardDown.current);
+        let bx = perchCard ? run.dsx + gl.x : gl.x;
+        let by = perchCard ? run.dsy + gl.y : gl.y;
         const safe = safeNow().rect;
         bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, bx));
         // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
@@ -1396,11 +1411,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           const far = awayHalf(v, safeNow(), pr);
           hardNow();
           const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
-          bx = nb.x;
-          by = nb.y;
+          // (its new place: it glides there from the next frame, ENG-36K)
           if (p.mode === 'perch') {
-            p.bubDx = bx - run.dsx;
-            p.bubDy = by - run.dsy;
+            p.bubDx = nb.x - run.dsx;
+            p.bubDy = nb.y - run.dsy;
           } else p.bub = { ...nb };
         }
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;

@@ -1,0 +1,11 @@
+# head 454a9c246bcac6d5fb68709af3f620be34490b99 (the fix), page36k.mjs strip, judged by judge36k.mjs
+strip upright: her card up before the find: true
+strip upright: 60 frames sampled over 2033 ms; stills: strip-0-upright.png at 82 ms, strip-1-upright.png at 606 ms, strip-2-upright.png at 1003 ms, strip-3-upright.png at 1325 ms, strip-4-upright.png at 1717 ms, strip-5-upright.png at 2099 ms
+strip upright (2) card: 60 frames with her card; largest frame move 2.3 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(99,139) 100ms:(99,139) 200ms:(99,139) 300ms:(99,139) 400ms:(99,139) 500ms:(99,141) PASS
+strip upright (3) HUD over her card or her: 0 frame-pieces PASS
+strip sideways: her card up before the find: true
+strip sideways: 79 frames sampled over 2017 ms; stills: strip-0-sideways.png at 39 ms, strip-1-sideways.png at 401 ms, strip-2-sideways.png at 767 ms, strip-3-sideways.png at 1023 ms, strip-4-sideways.png at 1226 ms, strip-5-sideways.png at 1399 ms
+strip sideways (2) card: 79 frames with her card; largest frame move 20.5 px; frames over her rest ease's step: 1 worst {"over":2.2,"moved":3.2,"step":1,"gameDt":0,"t":17,"from":[406,269],"to":[409,271]}; at 0.1 s: 0ms:(406,269) 100ms:(414,273) 200ms:(418,274) 300ms:(419,275) 400ms:(421,276) 500ms:(384,277) FAIL
+strip sideways (3) HUD over her card or her: 0 frame-pieces PASS
+fails 1
+EXIT 1

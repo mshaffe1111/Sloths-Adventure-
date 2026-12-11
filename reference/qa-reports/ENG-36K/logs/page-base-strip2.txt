@@ -1,0 +1,11 @@
+# head 6c0887576ec6018c1aeb71c74a68ee5367018d69 (the base), page36k.mjs strip, the game's clock
+strip upright: her card up before the find: true
+strip upright: 116 frames sampled over 2000 ms; stills: strip-0-upright.png at 44 ms, strip-1-upright.png at 297 ms, strip-2-upright.png at 422 ms, strip-3-upright.png at 557 ms, strip-4-upright.png at 725 ms, strip-5-upright.png at 856 ms
+strip upright (2) card: 116 frames with her card; largest frame move 102.1 px; frames over her rest ease's step: 1 worst {"over":81.9179434291392,"moved":102.12369950212342,"step":20.205756072984222,"t":183,"from":[99,103],"to":[16,162]}; at 0.1 s: 0ms:(99,103) 100ms:(99,103) 200ms:(16,162) 300ms:(16,162) 400ms:(16,162) 500ms:(16,162) FAIL
+strip upright (3) HUD over her card or her: 6 frame-pieces: 83ms vh-plate.vh-nplate "500" over her card; 83ms vh-num.vh-delta "+500" over her card; 100ms vh-plate.vh-nplate "500" over her card; 100ms vh-num.vh-delta "+500" over her card; 150ms vh-plate.vh-nplate "500" over her card; 150ms vh-num.vh-delta "+500" over her card FAIL
+strip sideways: her card up before the find: true
+strip sideways: 115 frames sampled over 2017 ms; stills: strip-0-sideways.png at 33 ms, strip-1-sideways.png at 290 ms, strip-2-sideways.png at 428 ms, strip-3-sideways.png at 600 ms, strip-4-sideways.png at 787 ms, strip-5-sideways.png at 997 ms
+strip sideways (2) card: 115 frames with her card; largest frame move 8.3 px; frames over her rest ease's step: 10 worst {"over":7.29998779296875,"moved":8.29998779296875,"step":1,"t":183,"from":[16,101],"to":[16,109]}; at 0.1 s: 0ms:(16,101) 100ms:(16,101) 200ms:(16,109) 300ms:(16,126) 400ms:(16,135) 500ms:(16,140) FAIL
+strip sideways (3) HUD over her card or her: 0 frame-pieces PASS
+fails 3
+EXIT 1
