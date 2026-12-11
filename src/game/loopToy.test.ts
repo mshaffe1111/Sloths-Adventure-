@@ -15,7 +15,8 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { validateStage } from './levelCheck.ts';
 import { GLINT, glintShow, ledgeGlints, threadGlints } from './glint.ts';
 import { FERN } from './fernPiece.ts';
-import { crossedKnot, LET_DOWN, type LetDownPiece } from './pieces/letDownPiece.ts';
+import { crossedKnot, LET_DOWN, pastKnot, type LetDownPiece } from './pieces/letDownPiece.ts';
+import { ROPE_OVERLAP } from './rope.ts';
 import { setDifficulty } from './difficulty.ts';
 import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
 import { waysideApplies, stageLine } from './wayside.ts';
@@ -57,11 +58,23 @@ test('P5 a layout that does not declare its order keeps x, exactly as before (ev
   assert.equal(flagFurther(st, MODES.right, mid, { x: st.spawnX, y: st.spawnY }), false, 'by x, as every stage before');
 });
 
-test('P5 the level check reads a loop\'s flags in its met order (no "checkpoints are out of order")', () => {
+test('P5 the level check reads a loop\'s flags in its met order, and the toy (each end of its roof root over a roof, levelCheck 3b) is CLEAN', () => {
+  // (ENG-37C: an EMPTY error list, both settings, not one message absent: 37A's root started 250 px in over the roof and its
+  //  "rope does not join two ledges" and the unreachable exit and flags past it hid behind a check of one message)
   for (const s of SETTINGS) {
+    setDifficulty(s);
     const r = validateStage(layDirect(cfg, loopToyLayout(s), s));
-    assert.ok(!r.errors.includes('checkpoints are out of order'), `${s}: ${r.errors.join('; ')}`);
+    assert.deepEqual(r.errors, [], `${s}: ${r.errors.join('; ')}`);
   }
+  // (and the join it stands on: each end of the roof root at least ROPE_OVERLAP - 8 over a roof, the west one an easy catch ~200 in)
+  assert.ok(LOOP.roofW[1] - LOOP.root[0] >= 150, 'the west end ~200 in');
+  assert.equal(LOOP.root[1] - LOOP.roofE[0], ROPE_OVERLAP);
+});
+
+test('levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_OVERLAP - 8 (any further in); less is no join', () => {
+  const at = (x0: number) => validateStage(layDirect(cfg, { ...loopToyLayout('normal'), beats: loopToyLayout('normal').beats.map((b) => (b.roots ? { ...b, roots: b.roots.map((r) => ({ ...r, x0 })), letDowns: undefined } : b)) }, 'normal')).errors;
+  for (const x0 of [LOOP.roofW[1] - ROPE_OVERLAP, LOOP.roofW[1] - ROPE_OVERLAP + 6, LOOP.roofW[1] - 120, LOOP.roofW[1] - 400]) assert.deepEqual(at(x0), [], `west end ${LOOP.roofW[1] - x0} over the roof`);
+  for (const x0 of [LOOP.roofW[1] - 20, LOOP.roofW[1] + 40]) assert.ok(at(x0).some((e) => /rope #\d+ does not join two ledges/.test(e)), `west end ${LOOP.roofW[1] - x0} over the roof: no join`);
 });
 
 // ───────────── the run itself: every flag taken in turn, the root let down, the exit ─────────────
@@ -213,6 +226,16 @@ test('P2 the knot: crossed either way; not by standing on it', () => {
   assert.equal(crossedKnot(2500, 2500, 2500), false);
 });
 
+test('P2 a catch at or past the knot (its far side from the roll) counts; on the roll\'s side it does not, whichever side the roll lies', () => {
+  // (roll west of the knot, as the toy and 3-7 lay it: past is east)
+  assert.equal(pastKnot(1460, 1440, 1424), true);
+  assert.equal(pastKnot(1440, 1440, 1424), true, 'on the knot');
+  assert.equal(pastKnot(1420, 1440, 1424), false);
+  // (roll east of the knot: past is west)
+  assert.equal(pastKnot(2480, 2500, 2576), true);
+  assert.equal(pastKnot(2520, 2500, 2576), false);
+});
+
 const letDownOf = (rp: RealPlay) => (rp.e as unknown as { pieces: Array<{ kind: string }> }).pieces.find((p) => p.kind === 'letDown') as unknown as LetDownPiece;
 const HELD = { t: 0, lives: 3, score: 0, got: [], beat: [], n: {}, kills: {}, seen: [] };
 const respawn = (rp: RealPlay) => (rp.e as unknown as { respawnAtCheckpoint(r: string): void }).respawnAtCheckpoint('pit');
@@ -224,13 +247,44 @@ test('P2 hanging from the root, his crossing of the knot lets it down; it unroll
   const vine = rp.vines.find((v) => v.id === ld.runs[0].d.vineId)!;
   assert.equal(vine.off, true, 'rolled: no climb');
   rp.hang(rope, LOOP.knot - 80, rope.y + 86);
+  rp.frame({});
+  assert.equal(ld.runs[0].down, false, 'caught on the roll\'s side of the knot: still rolled');
   for (let f = 0; f < 60 && !ld.runs[0].down; f++) rp.frame({ right: true });
   assert.equal(ld.runs[0].down, true, 'down once he crept over the knot');
   assert.equal(vine.off, false);
   assert.ok(LET_DOWN.unroll <= 1);
 }));
 
+// (ENG-37C) the let-down on a CATCH: a running jump off the lip catches the root already past the knot (3-7 hangs its root join-compliant,
+// its end 44 px over the lip, with the knot just past the lip): his first hanging step there lets it down; on the roll's side it never does
+for (const s of SETTINGS) {
+  test(`P2 ${s}: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not`, () => {
+    setDifficulty(s);
+    inToy(() => {
+      const a = new RealPlay(id, 1);
+      const rope = a.ropes.find((r) => r.x0 < LOOP.knot && r.x1 > LOOP.knot)!;
+      const ld = letDownOf(a);
+      a.hang(rope, LOOP.knot + 40, rope.y + 86);
+      a.frame({});
+      assert.equal(ld.runs[0].down, true, `${s}: caught at ${LOOP.knot + 40}, past the knot ${LOOP.knot}: down`);
+      assert.equal(a.vines.find((v) => v.id === ld.runs[0].d.vineId)!.off, false);
+      // (caught on the roll's side, then hanging there or creeping back toward the lip: never down)
+      const c = new RealPlay(id, 1);
+      const lc = letDownOf(c);
+      c.hang(rope, LOOP.knot - 50, rope.y + 86);
+      for (let f = 0; f < 45; f++) c.frame(f < 15 ? {} : { left: true });
+      assert.equal(lc.runs[0].down, false, `${s}: caught on the roll's side, never crossed: rolled`);
+      assert.ok(c.p.x < LOOP.knot, `${s}: he stayed on the roll's side (x ${Math.round(c.p.x)})`);
+    });
+  });
+}
+
 test('P2 kept down after a respawn; a flag\'s resume past it finds it down; a fresh start (from the map) lays it rolled', () => inToy(() => {
+  // (a respawn before he ever hung from the root lets nothing down)
+  const z = new RealPlay(id, 1);
+  respawn(z);
+  z.frame({});
+  assert.equal(letDownOf(z).runs[0].down, false, 'a respawn on a fresh run: rolled');
   // (down, then a lost life: still down)
   const a = new RealPlay(id, 1);
   const rope = a.ropes.find((r) => r.x0 < LOOP.knot && r.x1 > LOOP.knot)!;
@@ -270,7 +324,9 @@ for (const s of SETTINGS) {
       let top = Infinity;
       for (let f = 0; f < 30 * 12; f++) {
         const mid = rp.p.x;
-        rp.frame(rp.p.climbing || Math.abs(mid - LOOP.letDown) < 14 ? { up: true, right: rp.p.y < LOOP.roof + 20 } : { right: mid < LOOP.letDown, left: mid > LOOP.letDown });
+        // (at its top he steps off onto the roof whose lip it hangs from: the west roof's, ENG-37C)
+        const toRoof = LOOP.letDown > LOOP.roofW[1] && LOOP.letDown < LOOP.roofE[0] && LOOP.letDown - LOOP.roofW[1] < LOOP.roofE[0] - LOOP.letDown ? 'left' : 'right';
+        rp.frame(rp.p.climbing || Math.abs(mid - LOOP.letDown) < 14 ? { up: true, [toRoof]: rp.p.y < LOOP.roof + 20 } : { right: mid < LOOP.letDown, left: mid > LOOP.letDown });
         if (rp.p.grounded) top = Math.min(top, rp.p.y);
       }
       assert.ok(Math.abs(top - LOOP.roof) < 4, `${s}: stood on the east roof (his feet at best ${top}, the roof ${LOOP.roof})`);

@@ -7,7 +7,8 @@
  *                        out of reach (scenery, glinting); across it the far ledge, high: the way on is NOT from here
  *   B 'the west shaft'   west, a DARK THREAD up to a dark ledge (a flag), a second up to the roof: straight up always climbs (P1)
  *   C 'the roof, west'   a dark ledge at the roof (a flag)
- *   D 'the root'         a roof root east over the hub; its KNOT lets the ROLLED ROOT down at the east roof's lip, a climb from the hub
+ *   D 'the root'         a roof root east over the hub (each end over a roof, the west ~200 in); its KNOT, just past the west
+ *                        roof's lip, lets the ROLLED ROOT down at that lip (as he catches or creeps past it), a climb from the hub
  *                        floor to the roof from then on, kept after a respawn and on a flag (P2)
  *   E 'the roof, east'   a dark ledge over the hall (a flag); at its end a dark thread he climbs DOWN to the far ledge (P1)
  *   F 'the far ledge'    across the chasm from where he turned back (a flag), and the exit: the start's far side (P5)
@@ -29,12 +30,12 @@ export const LOOP = {
   threadA: 452, midLedge: [476, 980] as const, threadB: 900,
   /** the roofs: west, and east over the hall to the chasm */
   roofW: [924, 1400] as const, roofE: [2600, 3376] as const,
-  /** the root over the hub (its ends over the two roofs), its height over them, the knot on it, the let-down's line (24 px off the east roof).
-   *  (It starts 250 px in over the west roof and hangs 150 px over it: at 3-2's Easy 170 with only its 44 px end over the roof, castBots'
-   *  child missed the catch with a short flick at the roof's edge and fell the 900 px to the hub, the whole shaft again each time: Easy
-   *  seed 7 (logs/loopbots-1.txt) and, with it starting over the roof, Normal seed 7 (a child-only rerun) were rescued. A toy's number, not a level's: 3-7's own
-   *  roof root must make a missed catch cheap, the report's "Found") */
-  root: [1150, 2644] as const, rootUp: 150, knot: 2500, letDown: 2576,
+  /** the root over the hub, its ends over the two roofs (levelCheck 3b: each end at least ROPE_OVERLAP - 8 over its ledge): its west end
+   *  ~200 px in over the west roof, an easy catch (ENG-37C: at a 44 px end castBots' child walked off the lip and fell the 900 px to the
+   *  hub, Easy seed 7), its east end 44 over the east roof; its height over them; the let-down's line 24 px off the WEST roof's lip (the
+   *  roll lies there) and the knot at roll + 16, so the root is down before any catch over the hub: a missed catch costs a climb back up
+   *  the let-down root, never the whole shaft */
+  root: [1200, 2644] as const, rootUp: 150, knot: 1440, letDown: 1424,
   /** the thread he climbs down, at the east roof's end, its foot on the far ledge */
   threadC: 3400,
   /** the hub's root knot (the painted landmark, backdrop.ts 'rootKnot'): its middle, under the roof root */

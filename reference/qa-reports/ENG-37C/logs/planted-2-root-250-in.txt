@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: P5 the level check reads a loop's flags in its met order, and the toy (its roof root join-compliant, as 3-7 hangs it) is CLEAN
+not ok 1 - P5 the level check reads a loop's flags in its met order, and the toy (its roof root join-compliant, as 3-7 hangs it) is CLEAN
+  ---
+  duration_ms: 37.721202
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: rope #1 does not join two ledges; exit platform 7 is not reachable; checkpoint at x=2900 is not on a reachable platform; checkpoint at x=3600 is not on a reachable platform
+    + actual - expected
+    
+    + [
+    +   'rope #1 does not join two ledges',
+    +   'exit platform 7 is not reachable',
+    +   'checkpoint at x=2900 is not on a reachable platform',
+    +   'checkpoint at x=3600 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'rope #1 does not join two ledges'
+    1: 'exit platform 7 is not reachable'
+    2: 'checkpoint at x=2900 is not on a reachable platform'
+    3: 'checkpoint at x=3600 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:67:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1021.304999
+EXIT 1
