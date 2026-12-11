@@ -97,7 +97,12 @@ try {
       if (want('G')) {
       await stand(2500 - 100, 1500, Y.hub); await clear(); await step(300); await shot('G1-flag-crawl-island');
       await stand(7300 - 100, 1500, Y.roof); await clear(); await step(300); await shot('G2-flag-roof-before-the-lip');
-      await stand(14500 - 100, 1500, Y.far); await clear(); await step(300); await shot('G3-flag-river-room'); await stand(14500 + 40, 1500, Y.far); await step(300); await shot('G3b-flag-river-room-at-it');
+      }
+      // THE RIVER ROOM'S END (12-11, the lead's 5:21 PM): the world ends at the river picture's right edge: no hard edge anywhere he stands
+      if (want('H')) {
+      await stand(13700, 1500, Y.far); await clear(); await step(300); await shot('H1-river-room-middle');
+      await stand(X.exit - 150, 1500, Y.far); await clear(); await step(300); await shot('H2-river-room-end-by-the-shrine');
+      await stand(X.width - 40, 1500, Y.far); await clear(); await step(300); await shot('H3-river-room-world-edge');
       }
       // 1 the hub: the spawn beside the big knot, the start line
       if (want('01')) {

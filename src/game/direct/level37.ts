@@ -53,7 +53,7 @@ export const LINES_37 = Object.fromEntries(Object.entries(LINE_IDS_37).map(([k, 
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 16000, spawn: 8650, exit: 15600,
+  width: 14400, spawn: 8650, exit: 14280,
   /** 1 the hub: its floor (the Hall's too) from the crawl's end to the chasm; the big knot (the painted rootKnot, its middle: he drops in
    *  in front of it, and two awake glowworms over it let it read from the roof in the dark) */
   hub: [7800, 10400] as const, knot: 8450,
@@ -83,26 +83,28 @@ export const X = {
    *  catch (with its knot on R2, the bots that missed R2 had never hung from it: bots r9, middle Normal seed 2). Rolled until he has
    *  hung from R1, so the Hall at the start still leads only to the dead end */
   roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 9300 + 100, roofE: [10400, 10800] as const, threadDown: 10824,
+  /** the world ENDS at the river picture's right edge (the lead, 12-11 5:21 PM): the camera never shows past it, so no hard picture edge is
+   *  on screen anywhere he stands (its left edge is behind the tunnel wall's end); the exit inside it */
   /** 8-9 the far ledge, the hidden door (the mouth, at the far ledge's lip: as near the Hall as it can stand), the tunnel wall's end (the
    *  dark ends there; the river picture starts there, its hard left edge behind the wall's end: 850 px short of it, the edge showed
    *  sideways), the river's middle; the waking line on the wall's specks, 100 apart, its last within GLOW_REACH.ahead of the lip */
-  far: [10780, 16000] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
+  far: [10780, 14400] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
    *  first as well as one coming back from the Hall), four on the crawl's islands, the stair's two ledges, four on the roof walk (the last
-   *  before R1's cap pillar), the roof over the Hall, the far ledge, two in the river room (the last past the river
-   *  picture: inside it the river door's picture covered the flag, the stills, 12-11 5:15 PM). In met order from the spawn every gap is under 2,300 px
+   *  before R1's cap pillar), the roof over the Hall, the far ledge, the river room (12300; a flag INSIDE the river
+   *  picture is covered by it: the stills, 12-11 5:15 PM, an engine draw-order fault on the lead's list). In met order from the spawn every gap is under 2,300 px
    *  and the last flag under 2,000 from the exit (levels.test.ts's flag rule, read in met order: the lead, REL-1211 5:00 PM) */
   flags: [
     { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 2500, floor: Y.hub, heart: 50 }, { x: 800, floor: Y.l1 },
     { x: 300, floor: Y.l2 }, { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 7300, floor: Y.roof }, { x: 9540, floor: Y.roof },
-    { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far }, { x: 14500, floor: Y.far },
+    { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
   hum: { x: 11150, y: 1230, reach: 4500 },
   /** the lines: each line's x (and beforeX for a line met going west). The river's three cards are laid where Dot's queue first shows
    *  each (a card stays ~5.7 s, ~1,150 px at a walk: the lines trace, adult Normal, 2ad6df1a2: laid 700 apart the second showed 1,566 px
    *  after the first and Pokey's never before the exit), the river under them */
-  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12850, river2: 14150, pokey: 14900 },
+  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12500, river2: 13850, pokey: 14150 },
 } as const;
 
 /** the height bands the lines are said in (his feet): the hub floor (and the crawl), the roof (its ledges and hanging from its roots),
@@ -120,7 +122,7 @@ export const lineXs = (): number[] => {
 /** petal rows (x, the floor's y, how many 200 apart); and the petals hung along each root (Root.petals) */
 const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [9100, Y.hub, 2], [1300, Y.hub, 1], [1020, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
-  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12700, Y.far, 2], [13600, Y.far, 2], [14700, Y.far, 2],
+  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12700, Y.far, 2], [13600, Y.far, 2],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -214,7 +216,7 @@ function layout(s: Setting): DirectLayout {
       // (an awake glowworm over the mouth: the hidden door seen across the chasm from the Hall, in the dark; then the sleeping line)
       dark: [{ x0: X.far[0], x1: X.tunnel, floor: Y.far, glows: [{ x: X.mouth - 60, y: Y.far - 250, awake: true }, ...lineXs().map((x) => ({ x, y: LINE_Y }))] }],
       says: [say(X.say.river, 'river', BAND.far), say(X.say.river2, 'river2', BAND.far), say(X.say.pokey, 'pokey', BAND.far, { story: 'Pokey' })],
-      flags: [{ ...X.flags[12] }, { ...X.flags[13] }, { ...X.flags[14] }],
+      flags: [{ ...X.flags[12] }, { ...X.flags[13] }],
     },
   ];
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;

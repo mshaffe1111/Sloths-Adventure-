@@ -94,7 +94,7 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
     assert.ok(at(WORDS.knot).x > X.letDown && at(WORDS.knot).x < X.roofM[0], 'the big-knot line on the root over the hub, past the knot');
     assert.ok(at(WORDS.above).x > X.roofM[1] && at(WORDS.above).x < X.chasm[0], "the dead-end-from-above line over the Hall's end");
     for (const t of [WORDS.dead, WORDS.dead2]) assert.ok(at(t).x > X.spawn && at(t).x < X.chasm[0] && at(t).band === BAND.hub, t);
-    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.tunnel && at(t).x < X.exit && at(t).band === BAND.far, t);
+    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.line.x1 && at(t).x < X.exit && at(t).band === BAND.far, t);
     // (each second card where Dot's queue first shows it)
     assert.ok(at(WORDS.dead2).x - at(WORDS.dead).x >= 300 && at(WORDS.dead2).x - at(WORDS.dead).x <= 900, 'the dead end second card');
     assert.ok(at(WORDS.river2).x - at(WORDS.river).x >= 1100 && at(WORDS.river2).x - at(WORDS.river).x <= 1400, 'her second river card where the queue shows it');
