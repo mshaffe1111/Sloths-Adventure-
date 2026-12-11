@@ -1,0 +1,6 @@
+# head cfd7dcfca (fix)
+3-2 stealth countSet undefined cfg 1 rawN 1 rawE 1 playN 1 playE 1 easyGoal undefined
+3-3 stealth countSet undefined cfg 1 rawN 1 rawE 1 playN 1 playE 1 easyGoal undefined
+3-4 sprint countSet undefined cfg 1 rawN 1 rawE 1 playN 1 playE 1 easyGoal undefined
+3-5 stealth countSet undefined cfg 1 rawN 1 rawE 1 playN 1 playE 1 easyGoal undefined
+3-6 relic_hunt countSet true cfg 2 rawN 2 rawE 1 playN 2 playE 1 easyGoal 1

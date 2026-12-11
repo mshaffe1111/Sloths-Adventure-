@@ -1,0 +1,4 @@
+# head 95f66006e: lockall --layouts 16 --stages 2-5,2-9,3-1,3-2,3-3,3-4,3-5,3-6,3-7,3-8,3-9,3-10 record
+2-5 2-9 3-1 3-2 3-3 3-4 3-5 3-6 3-7 3-8 3-9 3-10 
+lock: wrote 384 builds of 12 stages
+EXIT 0

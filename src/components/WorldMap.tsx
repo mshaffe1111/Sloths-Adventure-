@@ -3,10 +3,11 @@ import { newPlay11, setPick11 } from '../game/testlink1_1.ts';
 import { scheduleAhead } from '../game/buildAhead.ts';
 import { starsPossible } from './mapStars.ts';
 import { newLookSoon } from '../game/newLookSoon.ts';
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { testUnlockOn } from '../game/testUnlock.ts';
 import type { LevelConfig } from '../game/types.ts';
-import { WORLDS_DATA } from '../game/worldsData.ts';
+import { WORLDS_DATA, stageDescription } from '../game/worldsData.ts';
+import { difficulty, subscribeDifficulty } from '../game/difficulty.ts';
 import { WorldThumb, requestThumbs } from './VistaCanvas.tsx';
 import { SceneBackdrop } from './title/TitleScene.tsx';
 import { Plaque } from './KitParts.tsx';
@@ -101,6 +102,8 @@ export const WorldMap: React.FC<WorldMapProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeWorldId]);
   const picked = worldLevels.find((l) => l.id === pickId) ?? worldLevels[0];
+  // (the setting being played: the card's goal number is that setting's, and redrawn if it changes in Settings over the map)
+  const mode = useSyncExternalStore(subscribeDifficulty, difficulty, () => 'normal' as const);
   // once the card has stayed on a playable stage for a moment (not while flicking through worlds), get that stage's sheets ready
   const pickedOpen = !!picked && (picked.unlocked || firstOf(picked));
   // (1-1's next play built at idle while its card is up, so Play opens on a ready stage: buildAhead.ts)
@@ -329,7 +332,7 @@ export const WorldMap: React.FC<WorldMapProps> = ({
                 </span>
               </div>
               <div className="wm-card-name">{picked.name}</div>
-              {pickedOpen && <div className="wm-card-desc">{picked.description}</div>}
+              {pickedOpen && <div className="wm-card-desc">{stageDescription(picked, mode)}</div>}
               {pickedOpen ? (
                 <div className="wm-card-meta">
                   <span className="map-cstars" role="img" aria-label={`${picked.stars} of 3 stars`}>

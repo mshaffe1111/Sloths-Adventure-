@@ -8,7 +8,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FERN, MUSHROOM, mushroomFernFaults, newFernRun, stepFern, stepCover, inHollow, type FernView, type SearchFern } from './fernPiece.ts';
+import { FERN, MUSHROOM, mushroomFernFaults, newFernRun, stepFern, stepCover, inHollow, THING_WORDS, THINGS, thingWords, type FernView, type SearchFern } from './fernPiece.ts';
 import { litRing } from './zones.ts';
 import { layDirect, type Setting } from './direct/lay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -271,4 +271,28 @@ test('ENG-36G a mushroom\'s light never lights HIM (zones.ts litRing: no hunter 
   for (let x = FERNS.mushrooms[0] - 80; x <= FERNS.mushrooms[FERNS.mushrooms.length - 1] + 80; x += 2) {
     for (const s of ['normal', 'easy'] as const) assert.equal(litRing(zones, x, Y, 5, () => undefined, s), false, `standing at x ${x} he is not lit`);
   }
+});
+
+test("e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as \"GRANDMA'S BUTTON TIN!\" in the real engine (ENG-36R: it read BUTTONTIN)", () => {
+  for (const id of THINGS) {
+    assert.ok(THING_WORDS[id] && THING_WORDS[id].trim() === THING_WORDS[id], `${id}: no words`);
+    assert.equal(thingWords(id), THING_WORDS[id], id);
+  }
+  assert.equal(THING_WORDS.buttontin, 'button tin', "Matt's words (lines-3.md)");
+  assert.equal(thingWords('a thing of the level\'s own'), "a thing of the level's own", "a level's own words pass through");
+  setDifficulty('normal');
+  const r = new RealPlay('3-6', 1);
+  const e = r.e as unknown as { collectibles: Array<{ id: number; x: number; y: number; thing?: string; collected: boolean; hidden?: boolean }>; currentStage: { searchFerns?: SearchFern[] } };
+  const fern = e.currentStage.searchFerns!.find((f) => f.thing === 'buttontin')!;
+  assert.equal(fern.name, 'button tin', 'the chip, the plaque and the end card read the fern\'s name');
+  const c = e.collectibles.find((q) => q.id === fern.relic)!;
+  assert.equal(c.thing, 'button tin');
+  // (RealPlay leaves out the engine's floating text (it only paints): the words the engine asks it to paint are kept here)
+  const texts: string[] = [];
+  (r.e as unknown as { addFloatingText: (t: string) => void }).addFloatingText = (t: string) => { texts.push(t); };
+  r.stand(c.x, c.y + 26);
+  for (let i = 0; i < 150 && !c.collected; i++) r.frame({ down: true });
+  assert.ok(c.collected, 'found by crouching');
+  const said = texts.filter((t) => t.startsWith("GRANDMA'S"));
+  assert.deepEqual(said, ["GRANDMA'S BUTTON TIN!"]);
 });

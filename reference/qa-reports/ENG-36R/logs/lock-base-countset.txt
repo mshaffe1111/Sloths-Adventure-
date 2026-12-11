@@ -1,0 +1,4 @@
+# base 39708af4b: lockall --layouts 16 --stages 2-5,2-9 record (the other countSet stages)
+2-5 2-9 
+lock: wrote 64 builds of 2 stages
+EXIT 0
