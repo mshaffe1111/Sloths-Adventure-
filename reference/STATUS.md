@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -141,6 +141,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   planted RED. Next: lock, drawcheck 3-83/3-84, touched, report.
   (b) 11:33 AM (REPORTED): cc13b4d20 logs only: lock 102/102 unchanged; drawcheck 3-83/3-84 PASS both ways (CHECKED in its log: a note
   only, the drip's bead drawn 2-3x smaller than its baked picture). Touched run (272 files) since 11:22; then bots on/off, lock on the final.
+  (c) 12:17 PM DONE. FINAL 34aa5e276628e8e751d4a98b99bf129960177de7 (code e308f42f1; after it the report folder only, CHECKED by diff).
+  REPORTED: tsc 0; generality PASS; own tests 39/39; touched 272 files 2264/2273, the 5 fails all validate.test.ts and the same 5 on
+  98be3f7e7 (CHECKED: validate.test.ts is not in CI); castBots 3-83 108 rows 12/12 every line, 0 put-pasts, 0 rescues; skill off 9/9 FAIL;
+  planted P0/P1/P2/check/P7 RED; lock --layouts 16: 102/102 unchanged; drawcheck PASS; stills 1-7 both ways. ACCEPTED and ARCHIVED 12:17 PM;
+  cost $20.63 (get_session). Its one CI run is on 34aa5e276 (will show the same two old-base reds as 37A's).
+- ENG-38B session_01FhBbYKajVFR3zreLvb8ZjN, t-eng-38b from 34aa5e276 (38A's final: its merge step done), high, STARTED 12:17 PM in 38A's
+  lane (brief briefs-1211/eng-38b.txt + start prompt: art at c04d0d25b, words are the level's, [skip ci] but its final). Budget 2 h 15,
+  hard stop 3 h from its start. Then DIRECT-38 merges its head + the 3-6 release head.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
@@ -152,8 +160,6 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
   DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + the 3-6 release head 5d5c2a2e8 itself; may plan before GO.
-- WAITING: ENG-38B (brief briefs-1211/eng-38b.txt,
-  toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
 - ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
   file and its world size against Pokey), commit 9236948325d8. 3-7: root knot, glowing river, river mouth, tunnel wall, rolled root, let-down
   root. 3-8: glow-bead, cradle dead and lit, light-only ledge, shaft. Re-takes: the tunnel wall (a hole in every take: cropped clean) and the
