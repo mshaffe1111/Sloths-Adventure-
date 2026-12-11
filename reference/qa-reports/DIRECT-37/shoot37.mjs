@@ -73,7 +73,7 @@ try {
       const until = async (fn, n = 400, arg) => { for (let i = 0; i < n; i++) { if (await read(fn, arg)) return true; await frame(); } return false; };
       /** stand him at x, on the path's floor there (or the floor y given) */
       const stand = async (x, settle = 2000, y) => {
-        await read(async ([x, y, m]) => { const q = await import(m); const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; e.lives = 9; p.hp = p.maxHp ?? 3; }, [x, y, L36]);
+        await read(async ([x, y, m]) => { const q = await import(m); const e = window.__engine(); const p = e.player; p.hanging = false; p.climbing = false; e.ropeId = -1; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; e.lives = 9; p.hp = p.maxHp ?? 3; }, [x, y, L36]);
         await step(settle);
       };
       const want = (b) => !process.env.ONLY || process.env.ONLY.split(',').includes(b);

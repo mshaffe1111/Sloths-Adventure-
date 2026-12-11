@@ -149,7 +149,8 @@ test('the hidden door: the mouth on the far ledge, the tunnel within one stop of
     assert.deepEqual(st.riverDoors, [{ x: X.mouth, floor: Y.far, tunnel: X.tunnel, river: X.river }]);
     assert.ok(X.tunnel - X.mouth <= 1050, 'the whole line within one stop of the lip (GLOW_REACH.ahead)');
     const zone = all(s, 'dark').find((d) => d.x0 === X.far[0])!;
-    assert.deepEqual(zone.glows!.map((q) => [q.x, q.y, !!q.awake]), lineXs().map((x) => [x, LINE_Y, false]));
+    assert.deepEqual(zone.glows!.slice(1).map((q) => [q.x, q.y, !!q.awake]), lineXs().map((x) => [x, LINE_Y, false]));
+    assert.ok(zone.glows![0].awake && Math.abs(zone.glows![0].x - X.mouth) < 100, 'an awake glowworm over the mouth: seen from the Hall');
     assert.ok(X.exit > X.tunnel && X.exit < X.width);
   }
 });
