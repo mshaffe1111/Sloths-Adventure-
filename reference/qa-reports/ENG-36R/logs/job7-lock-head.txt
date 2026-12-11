@@ -1,0 +1,4 @@
+# head a75b70c1e: lockall --layouts 16 --stages 3-6,3-88
+3-6 
+lock: wrote 32 builds of 1 stages
+EXIT 0

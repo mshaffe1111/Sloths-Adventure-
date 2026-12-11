@@ -1,0 +1,8 @@
+# fernwalk.mjs FLAG=13200 on feb754027: walked to the wrong fern from the start; to the first rude fern (17400) from the flag at 13200, through Pokey's line at 14300
+upright: "Nope. That one's just a fern. Probably." at the fern at 3200: on screen 1714 ms after the crouch (he is at x 3182)
+upright: respawned at the flag at 13200
+upright: "See? Rude. I told you." at the fern at 17400: on screen 3 ms after the crouch (he is at x 17391)
+sideways: "Nope. That one's just a fern. Probably." at the fern at 3200: on screen 1703 ms after the crouch (he is at x 3182)
+sideways: respawned at the flag at 13200
+sideways: "See? Rude. I told you." at the fern at 17400: on screen 2 ms after the crouch (he is at x 17402)
+# (the probe polls after the 1.5 s crouch is released: a few ms means the line was already on screen during the crouch)

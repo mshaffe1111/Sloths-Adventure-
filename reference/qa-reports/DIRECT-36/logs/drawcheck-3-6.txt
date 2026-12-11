@@ -1,7 +1,7 @@
-# drawcheck 3-6 alone on 145d24199
+# drawcheck 3-6 alone on eaed109f2
 draw check: 3-6 at q0, upright and sideways, 4 spots each
-[land 21:01:22] 3-6 land 46s 4 spots, 32 counted frames, 143 sites 
-[port 21:01:23] 3-6 port 48s 4 spots, 31 counted frames, 128 sites 
+[port 15:39:47] 3-6 port 44s 4 spots, 32 counted frames, 128 sites 
+[land 15:39:48] 3-6 land 46s 4 spots, 32 counted frames, 143 sites 
 
 ✓ 3-6 port
 ✓ 3-6 land
@@ -10,5 +10,5 @@ draw check: 3-6 at q0, upright and sideways, 4 spots each
 
 played 2 of 2 asked (scenario x orientation)
 
-PASS (72 s; raw results in /tmp/drawcheck-84ybq7)
+PASS (100 s; raw results in /tmp/drawcheck-Zu4Q9M)
 EXIT 0

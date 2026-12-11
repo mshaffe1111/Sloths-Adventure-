@@ -1,0 +1,7 @@
+# probes/fernline.mjs on d6b1aec89 (code 6c0887576), real time, upright 390x844, lessons off; every waiting card tapped away before each crouch
+a card still up before the crouch: false
+fern at 3200: "Nope. That one's just a fern. Probably." on screen NEVER in 8 s
+a card still up before the crouch: false
+fern at 15000: "See? Rude. I told you." on screen NEVER in 8 s
+# (the first run, a waiting card left up: the same, NEVER in 8 s, both)
+# the stills run's probe (shoot36 ONLY=02): the wrong fern's run after the crouch: puffAt 8.53 (the crouch counted), the line not on screen

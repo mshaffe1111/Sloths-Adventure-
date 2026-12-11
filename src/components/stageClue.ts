@@ -41,7 +41,7 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   '3-3': C('The Circle', 'The big footprints go round in a circle again, and stop where you are standing.'),
   '3-4': C('The Last Note', 'The glowworms hum the tune once more as you leave. Slower this time. Like you.'),
   '3-5': C('A Dreaming Thorn', 'One thorn vine twitches as you pass, then settles. It is dreaming.'),
-  '3-6': C('A Rustling Fern', 'A fern rustles. It might be the wind.'),
+  '3-6': C('A Glinting Fern', 'One fern glints in the dark. The rest only look like it.'),
   '3-7': C('Rude Ferns', 'Dot points out the rude ferns. They look exactly like the polite ones.'),
   '3-8': C('Something Still', 'The dark ahead is very still. It is being still on purpose.'),
   '3-9': C('Claw Marks', 'Long claw marks on the rock, too high up to be friendly.'),
