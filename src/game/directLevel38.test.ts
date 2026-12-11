@@ -107,12 +107,12 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
     const room = rooms[0], ri = st.kit!.rooms.indexOf(room);
     assert.equal(room.pieces.filter((q) => q.kind === 'source').length, 1, `${s}: one drip`);
     assert.equal(room.pieces.filter((q) => q.kind === 'item').length, 1, `${s}: one bead`);
-    assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 24, `${s}: the ledges`);
+    assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 26, `${s}: the ledges`);
     assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), TWIST ? ['cradle1', 'cradle2', 'cradle3'] : ['cradle1', 'cradle2']);
     assert.equal(room.exit, TWIST ? 'gate3' : 'gate2', `${s}: the way on is the last gate`);
     const box = roomBox(room, st.platforms);
     for (const f of all(s, 'flags')) assert.ok(f.x > box.x0 && f.x < box.x1 && f.floor > box.y0 && f.floor < box.y1, `${s}: the flag at ${f.x} outside the room (a respawn there would lose the bead)`);
-    for (const y of [Y.low, Y.sh1, Y.sh2, Y.sh3, Y.top, Y.top2]) assert.ok(y > box.y0 && y < box.y1, `${s}: the floor at y ${y} outside the room`);
+    for (const y of [Y.low, Y.sh1, Y.sh2, Y.sh2b, Y.sh3, Y.top, Y.top2]) assert.ok(y > box.y0 && y < box.y1, `${s}: the floor at y ${y} outside the room`);
     // (the builder's toss check, as layDirect runs it: every ledge has a toss or throw that lands the bead on it, lit)
     assert.deepEqual(beadThrows(room, ri, st.platforms).none, [], `${s}: a ledge no throw reaches`);
   }

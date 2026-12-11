@@ -23,9 +23,9 @@ import { DOT_LINES } from '../dotLinesData.ts';
  *  height: a throw never has to come DOWN off a ledge onto a lower lip, and he never carries the bead down a step); the high shelf, the
  *  shaft's foot (a second toss stair, 280); the shaft's top (nine rises over it); the last shelf past pit F (140 over the top). No solid
  *  step on the way is one he can double-jump: he would leave the bead below him (a bead under him never rolls home: BEAD.high is over him) */
-export const Y = { low: 2600, sh1: 2320, sh2: 2270, sh3: 1990, top: 1990 - 9 * 140, top2: 1990 - 10 * 140, height: 2900 } as const;
+export const Y = { low: 2900, sh1: 2620, sh2: 2570, sh2b: 2290, sh3: 2010, top: 2010 - 9 * 140, top2: 2010 - 10 * 140, height: 3200 } as const;
 /** the shaft's ledges: each RISE over the last (a double jump; a toss lands +111 ahead at this rise), STEP across, W wide (3-82's) */
-export const SHAFT = { base: 13090, rise: 140, step: 150, w: 140 } as const;
+export const SHAFT = { base: 13790, rise: 140, step: 150, w: 140 } as const;
 const COLS = [0, -1, -2, -3, -2, -1, 0, 1].map((k) => SHAFT.base + k * SHAFT.step);
 /** beat 6's twist: the cradle on an island in pit C that only a throw reaches (true), or the fallback without it (false: the lead's
  *  2:34 PM order, swapped in only if the bot's throw-into-a-cradle skill misses its 3:45 PM stop) */
@@ -45,7 +45,7 @@ export const LINES_38 = Object.fromEntries(Object.entries(LINE_IDS_38).map(([k, 
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 16540, spawn: 160, exit: 16240,
+  width: 17240, spawn: 160, exit: 16940,
   /** beat 1: the dark starts; one eye pair, far back; the drip */
   dark: 500, sayStart: 450, eyes1: 1000, drip: 1250,
   /** beat 2: her second card; the cradle on flat moss (the bead SET DOWN into it latches it) and its gate, the way on */
@@ -61,31 +61,34 @@ export const X = {
   /** beat 5: the breather: a heart after the pits, a flag; a soft dip whose one ledge lies under an eye pair (a bead there sends it away);
    *  her line past it */
   /** World 3's book (finds.ts w3_book, hidden: a photo album in a fern): in the breather, by a fern, past the heart */
-  fern: 9100, book: 9180,
-  heart: 8850, soft2: [9800, 10060] as const, soft2Ledge: 9930, eyes2: { x: 9930, y: Y.sh2 - 190 }, sayBlink: 10160,
+  fern: 9800, book: 9880,
+  /** pit J, the climb over the pit (the end of beat 4): from the lip a toss up onto a ledge hung 140 over the pit, a toss up again onto
+   *  one 140 higher, then a throw across to the far shelf at that height (sh2b): two rises a double jump each, over a deadly pit */
+  pitJ: [8900, 9340] as const, pitJLedges: [{ x: 9000, y: Y.sh2 - 140 }, { x: 9150, y: Y.sh2 - 280 }] as const,
+  heart: 8790, soft2: [10500, 10760] as const, soft2Ledge: 10630, eyes2: { x: 10630, y: Y.sh2b - 190 }, sayBlink: 10860,
   /** beat 6, every job once more in a new order. THE TWIST (TWIST): pit C, 400 px (past any jump), the cradle on a rock island in it
    *  (only a throw reaches it: from the near lip a throw comes down through its mouth, ENG-38B's ~263 px at mouth height; a throw past it
    *  falls in the pit and rolls home), one light-only ledge between the lip and the island (shown by a landed bead, and by the cradle's
    *  own glow once it is latched), the far floor 95 past the island, the cradle's gate on it (the way on). Without the twist (the
    *  fallback, the lead's 2:34 PM order): pit C is the plain 240 px pit with its one ledge and no cradle. Then the second toss stair (a
    *  ledge on the cliff's face, then the high shelf) and pit E on the high shelf (two ledges) */
-  pitC: TWIST ? [10300, 10700] as const : [10300, 10540] as const, island: [10525, 10605] as const, cradle2: 10565,
-  pitCLedge: TWIST ? 10440 : 10420, gate2: 10790,
-  cliff2: 11350, tossLedge2: { x: 11240, y: Y.sh2 - 140 }, pitE: [11750, 12470] as const, pitELedges: [11870, 12110, 12350] as const,
+  pitC: TWIST ? [11000, 11400] as const : [11000, 11240] as const, island: [11225, 11305] as const, cradle2: 11265,
+  pitCLedge: TWIST ? 11140 : 11120, gate2: 11490,
+  cliff2: 12050, tossLedge2: { x: 11940, y: Y.sh2b - 140 }, pitE: [12450, 13170] as const, pitELedges: [12570, 12810, 13050] as const,
   /** beat 7: the shaft: Dot's line at its foot, Pokey's after; the eight ledges (SHAFT); the top's rock from shelf0; two eye pairs on
    *  its dark left side (each leaves as the bead lights the span under it: ledge 3, ledge 5); the painted shaft behind it */
-  sayShaft: 12650, sayShaftPokey: 12750, shelf0: SHAFT.base + SHAFT.step + SHAFT.w / 2 + 20,
-  eyesShaft: [{ x: 12540, y: Y.sh3 - 380 }, { x: 12660, y: Y.sh3 - 980 }] as const, shaftWall: 12940,
+  sayShaft: 13350, sayShaftPokey: 13450, shelf0: SHAFT.base + SHAFT.step + SHAFT.w / 2 + 20,
+  eyesShaft: [{ x: 13240, y: Y.sh3 - 380 }, { x: 13360, y: Y.sh3 - 980 }] as const, shaftWall: 13640,
   /** beat 8: the top: pit F, two jobs at once: a toss up onto the ledge hung over it (140 over the top), then a throw across from that
    *  ledge to the last shelf (as high as the ledge); the last cradle and its gate (the room's way on). Beat 9: Pokey's line, the exit */
   /** beat 8, pit H, the long ledge: one ledge 300 wide in it: a throw out onto it, carried along it (a shown ledge stays under his feet),
    *  a throw on from its far end */
-  pitH: [13590, 14090] as const, pitHLedge: { x: 13840, w: 300 },
-  pitF: [14590, 14890] as const, pitFLedge: 14710, cradle3: 15390, gate3: 15640, sayOut: 15940,
+  pitH: [14290, 14790] as const, pitHLedge: { x: 14540, w: 300 },
+  pitF: [15290, 15590] as const, pitFLedge: 15410, cradle3: 16090, gate3: 16340, sayOut: 16640,
   /** flags every 1,500-1,900 px of path (a climb counts as path: pathLen), each by a hard part; one just before the shaft, one at its
    *  top. Easy: a heart by each, on a floor (120 past it, or 120 before where past it is a pit or a gate) */
-  flags: [600, 2100, 3460, 4990, 6890, 8740, 10240, 11460, 13060, 13500, 15060] as const,
-  easyHearts: [720, 2220, 3580, 4870, 7010, 8970, 10120, 11580, 12940, 13380, 15180] as const,
+  flags: [1500, 3200, 4600, 6200, 7840, 9400, 10920, 12390, 13900, 14200, 15700] as const,
+  easyHearts: [1620, 3080, 4480, 6080, 7720, 9520, 10800, 12270, 13780, 14100, 15820] as const,
 } as const;
 
 /** the shaft's ledges (middle x, top y), from the foot */
@@ -93,14 +96,15 @@ export const SHAFT_LEDGES = COLS.map((x, k) => ({ x, y: Y.sh3 - SHAFT.rise * (k 
 
 /** how far along his path x is (px): across, plus every climb before it (the two toss stairs, the shaft) */
 export function pathLen(x: number): number {
-  return x + (x >= X.cliff1 ? Y.low - Y.sh1 : 0) + (x >= X.pitD[1] ? Y.sh1 - Y.sh2 : 0) + (x >= X.cliff2 ? Y.sh2 - Y.sh3 : 0) + (x >= X.shelf0 ? Y.sh3 - Y.top : 0) + (x >= X.pitF[1] ? Y.top - Y.top2 : 0);
+  return x + (x >= X.cliff1 ? Y.low - Y.sh1 : 0) + (x >= X.pitD[1] ? Y.sh1 - Y.sh2 : 0) + (x >= X.pitJ[1] ? Y.sh2 - Y.sh2b : 0) + (x >= X.cliff2 ? Y.sh2b - Y.sh3 : 0) + (x >= X.shelf0 ? Y.sh3 - Y.top : 0) + (x >= X.pitF[1] ? Y.top - Y.top2 : 0);
 }
 
 /** the floor under x on the main path (y): what the flags, hearts and petals stand on */
 export function pathY(x: number): number {
   if (x < X.cliff1) return Y.low;
   if (x < X.pitD[1]) return Y.sh1;
-  if (x < X.cliff2) return Y.sh2;
+  if (x < X.pitJ[1]) return Y.sh2;
+  if (x < X.cliff2) return Y.sh2b;
   if (x < X.shelf0) return Y.sh3;
   if (x < X.pitF[1]) return Y.top;
   return Y.top2;
@@ -118,7 +122,9 @@ function layout(s: Setting): DirectLayout {
       dark: [
         { x0: X.dark, x1: X.cliff1, floor: Y.low },
         { x0: X.cliff1 - 400, x1: X.pitD[1] + 100, floor: Y.sh1 },
-        { x0: X.pitD[1] - 100, x1: X.cliff2 + 100, floor: Y.sh2 },
+        { x0: X.pitD[1] - 100, x1: X.pitJ[1] + 100, floor: Y.sh2 },
+        { x0: X.pitJ[0] - 100, x1: X.pitJ[1] + 100, floor: Y.sh2 - 300 },
+        { x0: X.pitJ[1] - 100, x1: X.cliff2 + 100, floor: Y.sh2b },
         { x0: X.cliff2 - 100, x1: X.shelf0 + 100, floor: Y.sh3 },
         { x0: X.cliff2 - 100, x1: X.shelf0 + 100, floor: Y.sh3 - 520 },
         { x0: X.cliff2 - 100, x1: X.shelf0 + 100, floor: Y.sh3 - 1040 },
@@ -135,14 +141,14 @@ function layout(s: Setting): DirectLayout {
         rolled: LINES_38.miss,
         ledges: [
           ledge(X.tossLedge.x, X.tossLedge.y),
-          ledge(X.soft1Ledge, Y.sh1), ...X.pitALedges.map((x) => ledge(x, Y.sh1)), ledge(X.pitBLedge, Y.sh1), ...X.pitDLedges.map((q) => ledge(q.x, q.y)),
-          ledge(X.soft2Ledge, Y.sh2), ledge(X.pitCLedge, Y.sh2, 100), ledge(X.tossLedge2.x, X.tossLedge2.y), ...X.pitELedges.map((x) => ledge(x, Y.sh3)),
+          ledge(X.soft1Ledge, Y.sh1), ...X.pitALedges.map((x) => ledge(x, Y.sh1)), ledge(X.pitBLedge, Y.sh1), ...X.pitDLedges.map((q) => ledge(q.x, q.y)), ...X.pitJLedges.map((q) => ledge(q.x, q.y)),
+          ledge(X.soft2Ledge, Y.sh2b), ledge(X.pitCLedge, Y.sh2b, 100), ledge(X.tossLedge2.x, X.tossLedge2.y), ...X.pitELedges.map((x) => ledge(x, Y.sh3)),
           ...SHAFT_LEDGES,
           ledge(X.pitHLedge.x, Y.top, X.pitHLedge.w), ledge(X.pitFLedge, Y.top2),
         ],
         cradles: [
           { x: X.cradle1, floor: Y.low, gate: { x: X.gate1 } },
-          ...(TWIST ? [{ x: X.cradle2, floor: Y.sh2, gate: { x: X.gate2 } }] : []),
+          ...(TWIST ? [{ x: X.cradle2, floor: Y.sh2b, gate: { x: X.gate2 } }] : []),
           { x: X.cradle3, floor: Y.top2, gate: { x: X.gate3 } },
         ],
       }],
@@ -159,39 +165,39 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayToss, text: LINES_38.toss, story: 'Dot' }],
     },
     {
-      name: '4 throw forward', x0: 3700, x1: 8800,
+      name: '4 throw forward', x0: 3700, x1: 9500,
       floors: [fl(X.soft1[1], X.pitA[0], Y.sh1), fl(X.pitA[1], X.pitB[0], Y.sh1), fl(X.pitB[1], X.pitD[0], Y.sh1)],
       softWater: [{ x0: X.soft1[0], x1: X.soft1[1], back: { x: X.soft1[0] - 100, floor: Y.sh1 } }],
       says: [{ x: X.sayThrow, text: LINES_38.throw, story: 'Dot' }],
     },
     {
-      name: '5 breather', x0: 8800, x1: 10250,
-      floors: [fl(X.pitD[1], X.soft2[0], Y.sh2), fl(X.soft2[1], X.pitC[0], Y.sh2)],
+      name: '5 breather', x0: 9500, x1: 10950,
+      floors: [fl(X.pitD[1], X.pitJ[0], Y.sh2), fl(X.pitJ[1], X.soft2[0], Y.sh2b), fl(X.soft2[1], X.pitC[0], Y.sh2b)],
       hearts: [{ x: X.heart, floor: Y.sh2 }],
-      ferns: [{ x: X.fern, floor: Y.sh2 }],
-      finds: [{ x: X.book, floor: Y.sh2, id: 'w3_book' }],
-      softWater: [{ x0: X.soft2[0], x1: X.soft2[1], back: { x: X.soft2[0] - 100, floor: Y.sh2 } }],
+      ferns: [{ x: X.fern, floor: Y.sh2b }],
+      finds: [{ x: X.book, floor: Y.sh2b, id: 'w3_book' }],
+      softWater: [{ x0: X.soft2[0], x1: X.soft2[1], back: { x: X.soft2[0] - 100, floor: Y.sh2b } }],
       eyes: [{ x: X.eyes2.x, y: X.eyes2.y, lit: 160 }],
       says: [{ x: X.sayBlink, text: LINES_38.blink, story: 'Dot' }],
     },
     {
-      name: '6 the twist', x0: 10250, x1: 12590,
-      floors: [...(TWIST ? [fl(X.island[0], X.island[1], Y.sh2)] : []), fl(X.pitC[1], X.cliff2, Y.sh2), fl(X.cliff2, X.pitE[0], Y.sh3), fl(X.pitE[1], X.shelf0, Y.sh3)],
+      name: '6 the twist', x0: 10950, x1: 13290,
+      floors: [...(TWIST ? [fl(X.island[0], X.island[1], Y.sh2b)] : []), fl(X.pitC[1], X.cliff2, Y.sh2b), fl(X.cliff2, X.pitE[0], Y.sh3), fl(X.pitE[1], X.shelf0, Y.sh3)],
     },
     {
-      name: '7 the shaft', x0: 12590, x1: X.shelf0,
+      name: '7 the shaft', x0: 13290, x1: X.shelf0,
       eyes: X.eyesShaft.map((e) => ({ x: e.x, y: e.y, lit: 160 })),
       // (the painted shaft's back wall, its foot on the shaft's floor, behind the eight ledges: backdrop.ts 'shaft', SHAFT_PLACE)
       backdrops: [{ kind: 'shaft', x: X.shaftWall, floor: Y.sh3 }],
       says: [{ x: X.sayShaft, text: LINES_38.shaft, story: 'Dot' }, { x: X.sayShaftPokey, text: LINES_38.shaftPokey, story: 'Pokey' }],
     },
     {
-      name: '8 the top', x0: X.shelf0, x1: 15790,
+      name: '8 the top', x0: X.shelf0, x1: 16490,
       // (the top's rock is the shaft's right wall, down to the bed; pit F cut in it; the last shelf past it)
       floors: [fl(X.shelf0, X.pitH[0], Y.top), fl(X.pitH[1], X.pitF[0], Y.top), fl(X.pitF[1], X.width, Y.top2)],
     },
     {
-      name: '9 out', x0: 15790, x1: X.width,
+      name: '9 out', x0: 16490, x1: X.width,
       says: [{ x: X.sayOut, text: LINES_38.out, story: 'Pokey' }],
     },
   ];
