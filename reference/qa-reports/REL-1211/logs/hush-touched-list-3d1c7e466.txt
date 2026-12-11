@@ -1,0 +1,30 @@
+# touched.ts 79de75d4b7e9ea0422a0ae4737351e98b7252088..HEAD: 1 changed source files (dotGuide)
+src/game/dotCalm.test.ts
+src/game/dotCoachMarked.test.ts
+src/game/dotGuide.test.ts
+src/game/dotGuidePlace.test.ts
+src/game/dotGuideRoom.test.ts
+src/game/dotLines.test.ts
+src/game/dotOnTime.test.ts
+src/game/dotSaidHistory.test.ts
+src/game/dotStuckHelp.test.ts
+src/game/dotTapClear.test.ts
+src/game/dotTeach.test.ts
+src/game/dotTeachRank.test.ts
+src/game/dotTips.test.ts
+src/game/goalLine.test.ts
+src/game/helpLadderCadence.test.ts
+src/game/helpLadderGuide.test.ts
+src/game/helpLineWait.test.ts
+src/game/helpRung.test.ts
+src/game/qaW123.test.ts
+src/game/sealedLine.test.ts
+src/game/stageStart.test.ts
+src/game/storySeen.test.ts
+src/game/vineFollowUps.test.ts
+src/game/w5Order.test.ts
+src/game/w5QA5.test.ts
+src/game/w5Stage54.test.ts
+src/game/w5Stage55.test.ts
+src/game/w5Teach.test.ts
+# 28 test files
