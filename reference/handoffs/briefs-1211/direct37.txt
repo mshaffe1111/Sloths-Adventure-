@@ -1,0 +1,77 @@
+DIRECT-37: 3-7 "THE HIDDEN DOOR", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+BASE, built by you as your FIRST step (no separate merge box): branch t-direct-37 (check it is free) from ENG-37B's final head, then
+`git merge --no-edit` ENG-37A's final head, then t-direct-36's final 28364721822e62f36b78c4f260afb18402d440cd (3-6 as it ships). The lead
+gives both piece hashes (full 40 characters) in your start prompt. A merge conflict in engine code is an engine fault: STOP and tell the
+lead. If you start before ENG-37B's head is accepted, READ AND PLAN ONLY until GO.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf37/README.md. The design: `git show
+origin/t-board-37:reference/design/v2/3-7.md` section 6 (the recommendation and its beats) and pitch 1 (section 2). On your base:
+src/game/direct/lay.ts (rows flagsMet, letDowns, glints, hum, places, says with band and beforeX), level36.ts (how a direct level is
+written), toys 3-86 (direct/loopHarness.ts: a small 3-7) and 3-85 (the door), and the reports' "what changed" and "found" lines only:
+ENG-37A and ENG-37B (reference/qa-reports/ on your base).
+
+THE LEVEL (the board's spine WITH THE LEAD'S CHANGE, Matt 12-04: the threads and ledges are ALWAYS THERE, dark; FAINT GLINTS show them
+from afar and Dot's light shows them plainly; NOTHING depends on standing still). One loop round a hub; about 12,000-14,000 px of path.
+1 the hub: he drops in beside the big root knot (the painted rootKnot backdrop; call it "the big knot", never Grandfather Root); the hum
+  comes from the east. A flag. Dot's start line.
+2 the Sleeping Hall, the obvious way east: wide and easy; old thorn vines curled asleep as SCENERY only (never stir, both settings). It
+  ends at the chasm: across and high, the far ledge and the river's dark mouth (painted river-mouth), seen within about 30 s of the start;
+  the chasm threads hang far out of his reach (their glints show them). The chasm is soft water on both settings (a splash, back at the
+  Hall's end). Dot's dead-end line, two cards.
+3 the Root Crawl west, back past the hub: under roof roots over soft dark water. Calm. Nothing hurts.
+4 the first dark thread, over soft water: its glints first, then plain in Dot's light; it holds him (it always would have). Dot's
+  first-thread line HERE, placed with beforeX so it waits until he is west of it (it must not fire at the start).
+5 the Thread Stair: a tall shaft of dark threads and dark ledges, glints all the way up. Flags in it.
+6 the fork at the top: a quiet nook west with a heart (the hum fainter there); east, louder.
+7 the Roof Walk east over the hub: he crosses the let-down root's KNOT BEFORE any catch over the hub, so the root drops to the hub floor
+  and a missed catch costs a climb back up that root, never the whole west loop (ENG-37A's finding: on the toy a miss dropped him 900 px).
+  A flag on the roof. Dot's big-knot line on the roof (band: roof height only).
+8 over the Hall's dead end, seen from above (Dot's line, roof band); the chasm threads from the top: he climbs DOWN them to the far ledge.
+  The best thing lands: he stands on the far side of his own dead end.
+9 the hidden door: the river mouth; the glowworms wake in a line down the tunnel (painted tunnel wall); the glowworm river (painted
+  backdrop); Dot's two river cards, then Pokey's line; the exit.
+Every flag carries its met order (flagsMet), so the HUD bar rises all the way round. The hum (one hum row) sits at the door. Dot's
+light (3-6's lamp row: the glowworm on her back) is on from the start to the exit, and the lamp check (no blind jump) passes.
+UPRIGHT: what he must decide on is in view. RULED OUT: the still-look camera, the trail of lights, any stillness key, Grandma's things,
+Meeca's note, Dot scouting, enemies, waking vines, anything from another game's names, characters, art or layout.
+
+THE WORDS (decided by the lead under Matt's 12-11 hand-over; verbatim; held in ONE place each and in directLevel37.test.ts; "+" = a
+second card, laid as 3-6 laid its two-card line; Dot unless marked):
+ start: "Do you hear humming? I don't like humming I can't see."
+ dead end: "Dead end. Lovely." + "The humming's coming from over there. Across. Where we can't go."
+ first dark thread: "It was hanging there the whole time?!"
+ over the start (roof): "That's the big knot! We were down there! ...We are very high."
+ over the dead end (roof): "That's our dead end. I hate it from up here too."
+ the river: "It's a river. A glowing river." + "Okay, I take back some of what I said about the dark."
+ Pokey at the river: "We just weren't listening yet."
+ lost (ENG-37B's places rows, rung 1, one per place in loop order): to the dead end "The humming's this way. Past the sleepy vines.
+ Quietly." / to the west crawl "Can't go across. So... around? The long way? West?" / to the stair "Those little glints go up. Maybe we
+ do too." / along the roof "Do you hear that? It's louder this way." / down to the far ledge "Remember our dead end? I bet we're right
+ above it." / into the door "It's humming right in there. I'm not going first."
+ REPLACED (old relic-hunt 3-7): stagePlan.ts world 3 row 7 -> S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way
+ round.'); stageClue.ts '3-7' -> C('The Humming Dark', 'Something past the dead end is humming. Dead ends do not hum.'); the wayside
+ line way.3-7 (wayside.ts and its dotLinesData row) -> dot('half', "I can still hear it humming. It's being very patient with us.");
+ wayside.ts's list comment "7 Which Fern?" -> "7 The Hidden Door". The old hand-built 3-7 and its hint.3-7.* rows go dead as 3-6's did:
+ not yours to delete, but NONE may show in a still. A test that holds the OLD relic-hunt 3-7 (w3Puzzles.test.ts's 3-7 rows) is replaced
+ by what the new 3-7 is, named in your report; a check that reads every stage is never loosened.
+
+THE JOB (data only): src/game/direct/level37.ts, its line in direct/registry.ts, directLevel37.test.ts, and the text rows above. An engine
+or piece fault STOPS you: one line to the lead with the log; never patch it in the level.
+
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 9 beats with x and y ranges, each flag and its order, the knot, the dark threads
+and ledges, the heart, the hum, each place row, where each line is said and its band/beforeX) and WAIT FOR GO; (b) the whole level
+playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; registrycheck 3-7 PASS; the whole unit suite once in the background right after it is laid (every
+red read); directLevel37.test.ts green; castBots 3-7 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median
+>= 2:20, 0 strands, rescues named; ENG-37B's wanderer on 3-7 hears rung 1 then rung 2; seedlist --check both settings; the lock vs your
+merged base: ONLY 3-7 moved; drawcheck 3-7 ALONE both ways; the lines trace on 3-7 (says.mts + trace.py, lessons off AND a fresh save):
+every line ok AND said at its place (the roof lines on the roof, the first-thread line west, none at the start but the start line);
+stills of every beat from the real game, 390x844 and 844x390 (the hub and knot, the dead end with the mouth across, the first thread in
+Dot's light, the stair, the nook, the root letting down, the view over the hub, the climb down, the tunnel waking, the river, the card).
+Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-37/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 2 h, cost, every counts line,
+the stills, "Learned". CLOCK: budget 2 h from GO; the lead re-decides at 3 h. Done only when the lead has played it to the exit.

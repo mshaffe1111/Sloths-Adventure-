@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:25 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:32 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -49,7 +49,10 @@ Start: "Do you hear humming? I don't like humming I can't see." / Dead end: "Dea
 Across. Where we can't go." / First dark rope: "It was hanging there the whole time?!" / Over the start: "That's the big knot! We were down
 there! ...We are very high." / Over the dead end: "That's our dead end. I hate it from up here too." / The river: "It's a river. A glowing
 river." + "Okay, I take back some of what I said about the dark." / Pokey at the river: "We just weren't listening yet." / Lost (help rung 1):
-"Do you hear that? It's louder this way." and "Remember that humming wall? I bet it's above us now."
+"Do you hear that? It's louder this way." (the "humming wall" line REPLACED by the lead at 11:32 AM: this 3-7 has no wall). ADDED 11:32 AM in
+DIRECT-37's brief (briefs-1211/direct37.txt): a lost line per place in loop order (dead end, west crawl, stair, roof, far ledge, door);
+the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'); the clue 'The Humming Dark' /
+'Something past the dead end is humming. Dead ends do not hum.'; way.3-7 "I can still hear it humming. It's being very patient with us."
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r. CODE FINAL 3aa4ebf5c (job 7 the rock cover at its own scale, fernArt.ts; job 8
@@ -108,6 +111,9 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
+- 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
+  the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
+  DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + t-direct-36 28364721822e itself; may plan before GO.
 - WAITING: ENG-38B (brief briefs-1211/eng-38b.txt,
   toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
 - ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
