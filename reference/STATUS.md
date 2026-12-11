@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -235,6 +235,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the bead bot never throws into a cradle across a gap (firsttimer.ts ~6075, own ground only) = engine line: ENG-38B's follow-up after its
   final (tools only, toy-proved); DIRECT-38's final castBots wait for it; (5) WORDS: pokeyJournal STAGE_LINES['3-8'] -> "Threw a glow-bead
   up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting."; w3Stages.test TYPE '3-8' -> 'sprint' (named).
+  1:20 PM: (A) the cradle line is 13 words (the LEAD's miss: decided as 12; dotLines.test caps a card at 12): RULED two cards, words
+  unchanged ("It's heavy enough to hold a door." + "Like me. Okay, not like me."). (B) the cut level is SHORT: probe runs kid/adult 87-99 s.
+  RULED: more rooms, 13,300 px wide / 1,820 up (over the brief's ~10,000, the 2:00 rule wins): pit D throws UP, a second toss stair to a
+  high shelf with pit E, pit F on the top asking two jobs at once; no two added rooms the same shape; then longer carry legs if under 140 s.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
