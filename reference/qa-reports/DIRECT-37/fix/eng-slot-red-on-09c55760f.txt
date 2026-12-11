@@ -1,0 +1,3 @@
+# the rule on the OLD level (09c55760f's level37.ts, the six ditches) with ENG-SLOT's levelCheck (a982a3928)
+  '3-7: walk-under slot at x=7240: walking right on the floor x7160-7240 y890, he passes under the shelf x7240-7900 y850 (40 deep, no wall under 50) and falls'
+]

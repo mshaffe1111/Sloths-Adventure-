@@ -1,0 +1,8 @@
+# head a982a3928 (ENG-SLOT d465c3eb7 merged; level = ee0fbf787)
+tsc exit 0
+normal []
+easy []
+# bots to the exit: 8/8; the quickest 149.9 s
+# tests 19
+# pass 19
+# fail 0
