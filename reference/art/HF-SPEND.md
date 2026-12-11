@@ -155,4 +155,5 @@ blue-green glow inside), the tunnel's back band (512x300, opaque, tiles), the le
 style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 45 min. Balance before: ~$25.35.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 10:24 AM | sandbox 6b1c1596cc12545d6560fbe4 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 45 min), spec-37a 18 takes started | the lead | (running) | (picks to follow) |
+| 10:24 AM | sandbox 6b1c1596cc12545d6560fbe4 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 45 min): spec-37a 18 takes, then spec-38a 16 (3-8: bead, cradle dead/lit, ledge, shaft), spec-37c 3 (the tunnel wall again: every take had a hole), spec-38d 3 (the shaft again: every take had a sloth); cut in the sandbox; TERMINATED 10:42 AM (~18 min) | the lead | ~$0.85 (ESTIMATED from ~18 min at ~$2.75/hour; not read from the bill) | 11 pieces in reference/art/hf37/cut/ (README.md there): 6 for 3-7, 5 for 3-8; 40 takes |
+Balance after: ~$24.50 (estimated; ~$10 stays in reserve). Logged 10:44 AM.

@@ -47,5 +47,16 @@
  "light-ledge": {
   "take": "b-ledge-s11",
   "h": 120
+ },
+ "shaft": {
+  "take": "d-shaft2-s37",
+  "h": 1344,
+  "bg": true,
+  "box": [
+   0.0,
+   0.0,
+   0.68,
+   1.0
+  ]
  }
 }
