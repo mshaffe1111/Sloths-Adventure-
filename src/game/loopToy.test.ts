@@ -58,7 +58,7 @@ test('P5 a layout that does not declare its order keeps x, exactly as before (ev
   assert.equal(flagFurther(st, MODES.right, mid, { x: st.spawnX, y: st.spawnY }), false, 'by x, as every stage before');
 });
 
-test('P5 the level check reads a loop\'s flags in its met order, and the toy (its roof root join-compliant, as 3-7 hangs it) is CLEAN', () => {
+test('P5 the level check reads a loop\'s flags in its met order, and the toy (each end of its roof root over a roof, levelCheck 3b) is CLEAN', () => {
   // (ENG-37C: an EMPTY error list, both settings, not one message absent: 37A's root started 250 px in over the roof and its
   //  "rope does not join two ledges" and the unreachable exit and flags past it hid behind a check of one message)
   for (const s of SETTINGS) {
@@ -66,9 +66,15 @@ test('P5 the level check reads a loop\'s flags in its met order, and the toy (it
     const r = validateStage(layDirect(cfg, loopToyLayout(s), s));
     assert.deepEqual(r.errors, [], `${s}: ${r.errors.join('; ')}`);
   }
-  // (and the join it stands on: each end of the roof root 44 px over a roof's lip)
-  assert.equal(LOOP.roofW[1] - LOOP.root[0], ROPE_OVERLAP);
+  // (and the join it stands on: each end of the roof root at least ROPE_OVERLAP - 8 over a roof, the west one an easy catch ~200 in)
+  assert.ok(LOOP.roofW[1] - LOOP.root[0] >= 150, 'the west end ~200 in');
   assert.equal(LOOP.root[1] - LOOP.roofE[0], ROPE_OVERLAP);
+});
+
+test('levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_OVERLAP - 8 (any further in); less is no join', () => {
+  const at = (x0: number) => validateStage(layDirect(cfg, { ...loopToyLayout('normal'), beats: loopToyLayout('normal').beats.map((b) => (b.roots ? { ...b, roots: b.roots.map((r) => ({ ...r, x0 })), letDowns: undefined } : b)) }, 'normal')).errors;
+  for (const x0 of [LOOP.roofW[1] - ROPE_OVERLAP, LOOP.roofW[1] - ROPE_OVERLAP + 6, LOOP.roofW[1] - 120, LOOP.roofW[1] - 400]) assert.deepEqual(at(x0), [], `west end ${LOOP.roofW[1] - x0} over the roof`);
+  for (const x0 of [LOOP.roofW[1] - 20, LOOP.roofW[1] + 40]) assert.ok(at(x0).some((e) => /rope #\d+ does not join two ledges/.test(e)), `west end ${LOOP.roofW[1] - x0} over the roof: no join`);
 });
 
 // ───────────── the run itself: every flag taken in turn, the root let down, the exit ─────────────

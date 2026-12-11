@@ -905,10 +905,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       // (a rope hung over walkable floor its whole length, 3-2's roof root (gen2 place 'root'), crosses no gap: the floor under it already
       //  joins its ends, so it adds no edge and is no fault. Read from the floor, never the rope's look)
       if (floorUnder(plats, r.g0, r.x0, r.x1)) continue;
+      // (a rope joins ledge A and ledge B when each END lies over its ledge by AT LEAST ROPE_OVERLAP - 8: the end over walkable floor,
+      //  as far in as the level likes, so a level can hang a root an easy catch in from the lip (ENG-37C, the lead 12-11: the old
+      //  exact 44 +-8 forced every catch to a 44 px end, and castBots' child missed it). The ledge holds the end (it starts before the
+      //  end's overlap is over) and stops short of the rope's far end, so there is a gap to cross)
       const gapStart = r.x0 + ROPE_OVERLAP;
       const gapEnd = r.x1 - ROPE_OVERLAP;
-      const left = plats.filter((p) => Math.abs(p.y - r.g0) < 3 && Math.abs(ext(p)[1] - gapStart) < 8);
-      const right = plats.filter((p) => Math.abs(p.y - r.g1) < 3 && Math.abs(ext(p)[0] - gapEnd) < 8);
+      const left = plats.filter((p) => Math.abs(p.y - r.g0) < 3 && ext(p)[1] - gapStart > -8 && ext(p)[0] < gapStart + 8 && ext(p)[1] < gapEnd);
+      const right = plats.filter((p) => Math.abs(p.y - r.g1) < 3 && ext(p)[0] - gapEnd < 8 && ext(p)[1] > gapEnd - 8 && ext(p)[0] > gapStart);
       if (!left.length || !right.length) {
         if (firstWalk) errors.push(`rope #${r.id} does not join two ledges`);
         continue;
