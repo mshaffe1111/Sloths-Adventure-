@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -624,6 +624,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   '3-7: typical 124 s' (< 125; the world-end cut took ~1,600 px). RULED: data fix accepted: the tunnel 400 longer (to 13200), so the picture, the
   world end 14800, the exit 14680, the last flag 12700 and the cards all move 400 east; the check is not loosened. Bar again + a still inside the
   longer tunnel. Final ~6:15 PM.
+  5:56 PM: ENG-BEADLINE FINAL ACCEPTED 5a98beebe0e2a031401c70f2c1eb6f55f935e651 (code 8da481fd5; tip afa851f02e0f496df264548c765babd2c005bd9f = report cost line).
+  CHECKED: nothing outside reference/ after 8da481fd5; the counts lines in its logs: touched subset 538/538, stageTime importers 207/207, lock 16
+  102/102 (the new rule met: counts line before acceptance). The rest of its 67 touched rides on REL's phase-2 delta. SENT to DIRECT-38: merge
+  afa851f02, then the final bar (tsc, LAYS line, the three files + directLevel38/dotLines/beadLine, page lines trace both ways with the opening
+  bar passing, validateStage [] both, registrycheck, drawcheck). THE ENGINE SESSION (ENG-37C, 38C, SLOT, HUSH, TESTS, BEADLINE) ARCHIVED; cost
+  $53.11 for the whole session (get_session). Active lanes 3: DIRECT-37, DIRECT-38, REL-1211. REL 5:55 PM: union 1,666 ok, 2 not ok (old 3-7).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
