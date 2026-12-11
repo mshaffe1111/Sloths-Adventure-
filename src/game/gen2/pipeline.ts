@@ -4709,9 +4709,10 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
   // cannot mend it, and the swaps spent the pool: refuseNotThrow.test's rule), ENG-27)
   const legsLaid = (st as Partial<Gen2Stage>).gen2?.tower?.legs;
   const over = legsLaid ? legOverlaps(legsLaid) : [];
-  if (over.length) return { ...validateStage(held), ok: false, errors: over.map((e) => `legs: ${e}`) };
+  if (over.length) return { ...validateStage(held, { slots: false }), ok: false, errors: over.map((e) => `legs: ${e}`) };
   // (1-1 links level jumps by the flown arcs too, R-165.61; every other stage exactly as before)
-  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id) }) : validateStage(held);
+  // (the walk-under slot rule judges the finished stage only: slots false in the roll, levelCheck.ts CheckOptions.slots)
+  const res0 = judgedOnArcs(budget.id) ? validateStage(held, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(held, { slots: false });
   // (every log river is held to riverLay's fairness: logs a hop apart and evenly spaced, a beat he can count, a bank to board from and the
   // next log's tell in view; riverFaults, the same rule the hand-built World 2 is held to. A stage with no log river gets nothing)
   const wet = [...riverFaults(st, budget.difficulty).map((e) => `river: ${e}`), ...padFaults(st).map((e) => `pads: ${e}`), ...snapFaults(st, budget.difficulty).map((e) => `snap: ${e}`), ...beatCastFaults(st, budget.world).map((e) => `cast: ${e}`), ...wheelFaults(st, budget.difficulty).map((e) => `wheel: ${e}`)];
@@ -4721,7 +4722,7 @@ export function checkStage(st: GeneratedStage, budget: StageBudget): ReturnType<
   // (and a creaky limb laid before its lesson is over: creak.ts. One after it may be the way, Matt's rule)
   if (!st.platforms.some(needless)) return res;
   const bareSt = { ...held, platforms: held.platforms.filter((p) => !needless(p)) };
-  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id) }) : validateStage(bareSt);
+  const bare = judgedOnArcs(budget.id) ? validateStage(bareSt, { arcs: linkArcs(budget.difficulty, budget.id), slots: false }) : validateStage(bareSt, { slots: false });
   const need = bare.errors.filter((e) => !/^(flower|leaf|heart) #/.test(e)).map((e) => `crumbling tiles needed: ${e}`);
   return need.length ? { ...res, ok: false, errors: [...res.errors, ...need] } : res;
 }

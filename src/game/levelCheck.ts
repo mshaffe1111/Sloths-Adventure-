@@ -450,6 +450,12 @@ export interface CheckOptions {
    * by its room, so none is a reach error, and the room solver was most of a room stage's build (8-3 about 0.9 s of 1.1 s, 2026-10-31)
    */
   rooms?: boolean;
+  /**
+   * false: no walk-under slot rule (ENG-SLOT). The generator's own rolls and repairs pass it: they judge a stage before its finish
+   * (World 8's fungusTrunks lays the column under each step after the roll), and a new refusal there rerolls live layouts. The rule judges
+   * finished stages only: a level's own test and tools/engine/slotcheck.ts (CI). Unset: on
+   */
+  slots?: boolean;
   /** 1-1 only (R-165.61, gen2 checkStage): the flown arcs (gen2/reach.ts linkArcs). A level jump (the landing no more than 20 px up) is
    *  linked when a flown move crosses it, besides the closed form; every other stage passes none and links exactly as before */
   arcs?: JumpArcs;
@@ -524,7 +530,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
   const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
   // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)
-  if (!opts.walls) {
+  if (!opts.walls && opts.slots !== false) {
     const slots = walkUnderSlots(stage);
     if (slots.length) {
       res.errors.push(...slots);
