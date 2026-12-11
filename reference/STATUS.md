@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -683,6 +683,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   walk-under slots (1-1 x3, 4-1 x21, 4-6 x8) fixed where they are laid; plan in 25 min before code; budget 2 h, hard stop 3 h; ships in the NEXT
   release. CORRECTION TO MATT owed (the lead's miss): the 6 PM message said Pokey 'can't get under' a shelf; the truth (ENG-SLOT's RealPlay walks):
   he walks out UNDER a thin shelf and FALLS 700-1900 px. Active lanes 2: REL-1211, ENG-FALL.
+  6:29 PM: CORRECTION SENT TO MATT (session text) with the news that 3-7 and 3-8 are both played and accepted. REL-1211 PHASE 2b (REPORTED): 3-8
+  merged 8c84a38fe -> 3b7bca69b09477fbb99d5402f13dbc8259e00d65, tsc 0; rerere 14 replayed; 3 new conflicts (dotLinesData, wayside: 3-7 ours / 3-8's
+  shortened rows theirs; thread LAYS both lines); catalog 9,637 rows 0 dupes; union 1,953 ok, only the old 3-7's two + R-165.312 TODO. RULED (A):
+  freeze ~7:00 after lock x2, castBots 3-7/3-8 s1-12, registrycheck, What's New, the delta's critical files; CI's full suite on the frozen head
+  (~70 min) is the whole-tree proof; the 179-file delta runs beside it; any red refreezes. No other t-* CI tonight (ENG-FALL [skip ci] only).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
