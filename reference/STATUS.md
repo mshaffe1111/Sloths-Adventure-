@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -70,6 +70,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   'Hold it steady' card laid 700 px before that fern. RULED 7:20 PM: too late for a reaction line; DIRECT-36 lays the steady line so its card
   is done first (data), bar: within 2 s walked, both ways, the trace BAR PASS; STOP if no data place works (then the engine's). Its
   container restarted ~7:15 PM; its traces and stills wait for the 36R head anyway.
+  7:21 PM its cause (REPORTED, dotGuide.ts:739): a fern's crouch line waits GUIDE.storyGapMs 8,000 ms after the last card ENDS; no place for
+  Pokey's line clears it (the dew card 12700/12900 holds it). APPROVED (A), data: the first rude fern (Matt's line) moves 15000 -> 17400 (an
+  existing rude slot); 15000 and 15600 become wrong ferns; rude 5 -> 4. Bar: walked within 2 s both ways, the first rude fern still taught
+  (stills), directLevel36 green. (B) crouch rows as kind 'info': refused (the queue rule by another door).
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
@@ -281,6 +285,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
 - 3-6 PAINTED ART: round 1 16 pieces (dbfeac683; white flecks re-cleaned 7ea379be3); round 2 the rock face (88c12a804). HF ~$1.65 today.
 
 ## Next, in order
+0. After 3-6 ships: a REACTION line (a fern's crouch line) waits storyGapMs 8 s behind any card (dotGuide.ts:739): a reaction should land
+   while he is still reacting. Engine job; 3-6 avoided it in data (12-10).
 1. 3-6: DIRECT-36 (ENG-36G merged in) -> the lead plays 3-6 to the exit himself, upright and sideways -> one release session (xhigh)
    on t-direct-36 + t-eng-headdrift (DRIFT 6080db08e) runs the full set once on the release head -> Matt's "push".
 2. Tools: castBots' PASS line must read the rows' dark.unlit (every gap lit 1 s ahead) and fail on it; the live 3-4 has 27/360 runs
