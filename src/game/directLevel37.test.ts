@@ -113,7 +113,7 @@ test("the loop: the flags in the order he meets them; each let-down's knot 8 px 
     assert.ok(X.flags[0].x < X.spawn && X.flags[0].x > X.hub[0]);
     const [d, d2] = all(s, 'letDowns');
     assert.deepEqual(d2, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 });
-    assert.ok(d2.x - X.roofM[1] === 24 && d2.knot === d2.x + 8 && d2.knot > X.r2[0] + 150 && d2.x < X.chasm[0], "the second let-down rolled at the middle ledge's lip over the Hall, its knot 8 px past the roll on R2");
+    assert.ok(d2.x - X.roofM[1] === 24 && d2.knot > X.r1[0] + 150 && d2.knot < X.r1[1] && d2.knot < d2.x && d2.x < X.chasm[0], "the second let-down rolled at the middle ledge's lip over the Hall, its knot on R1, the far side from its roll: down on any catch of R1");
     assert.deepEqual(d, { x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt });
     assert.ok(d.knot === d.x + 8 && d.knot - X.r1[0] >= 150, 'the knot 8 px past the roll, the root caught well before it (ENG-37C: a catch past it lets it down too)');
     assert.ok(d.x > X.roofW[1] && d.x - X.roofW[1] === 24 && d.x > X.hub[0], "the let-down at the roof's lip, its foot on the hub floor");

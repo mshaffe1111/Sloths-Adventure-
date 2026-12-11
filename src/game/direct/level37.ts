@@ -78,10 +78,12 @@ export const X = {
   /** the roof ledge over the Hall's middle (700 long: R1 drops him 150 px in on its west end, 350 px of plain ledge, R2 caught 200 px in from
    *  its east lip), R2 over the Hall's end and 150 px in over the roof's east ledge, the thread down at that ledge's lip, the far ledge's
    *  lip 20 px under the east ledge's end (the bots' route goes down where the floor under a thin ledge begins: with the far ledge further
-   *  under it every bot paced the ledge, bots r3, r4, r6). A SECOND let-down root rolled at the middle ledge's east lip, its knot 8 px past
-   *  it on R2 (the lead's ruling, 1:15 PM): a missed R2 catch drops him into the Hall, and that root takes him back up to the middle
-   *  ledge, one climb. Rolled until he hangs from R2, so the Hall at the start still leads only to the dead end */
-  roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 10024 + 8, roofE: [10400, 10800] as const, threadDown: 10824,
+   *  under it every bot paced the ledge, bots r3, r4, r6). A SECOND let-down root rolled at the middle ledge's east lip (the lead's ruling,
+   *  1:15 PM): a missed R2 catch drops him into the Hall, and that root takes him back up to the middle ledge, one climb. Its knot is on R1,
+   *  over the middle ledge's west end, the far side from its roll: any catch of R1 lets it down (ENG-37C), so it is down BEFORE the R2
+   *  catch (with its knot on R2, the bots that missed R2 had never hung from it: bots r9, middle Normal seed 2). Rolled until he has
+   *  hung from R1, so the Hall at the start still leads only to the dead end */
+  roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 9300 + 100, roofE: [10400, 10800] as const, threadDown: 10824,
   /** 8-9 the far ledge, the hidden door (the mouth), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
    *  river's middle; the waking line on the wall's specks, 100 apart */
   far: [10780, 14700] as const, mouth: 11400, tunnel: 12400, river: 13200, line: { x0: 11500, x1: 12400, step: 100 },
@@ -194,7 +196,7 @@ function layout(s: Setting): DirectLayout {
       name: '7 the roof walk', x0: 1400, x1: X.roofM[1],
       floors: [...roofWalk, dark(X.roofM[0], X.roofM[1], Y.roof)],
       roots: [{ x0: X.r1[0], x1: X.r1[1], floor: Y.roof, up: ROOF_UP, required: true, petals: 3 }],
-      letDowns: [{ x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt }],
+      letDowns: [{ x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt }, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 }],
       says: [say(X.say.knot, 'knot', BAND.roof)],
       flags: [{ ...X.flags[6] }, { ...X.flags[7] }, { ...X.flags[8] }, { ...X.flags[9] }],
     },
@@ -202,7 +204,6 @@ function layout(s: Setting): DirectLayout {
       name: '8 over the dead end', x0: X.roofM[1], x1: X.roofE[1],
       floors: [dark(X.roofE[0], X.roofE[1], Y.roof)],
       roots: [{ x0: X.r2[0], x1: X.r2[1], floor: Y.roof, up: ROOF_UP, required: true, petals: 2 }],
-      letDowns: [{ x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 }],
       threads: [{ x: X.threadDown, top: Y.roof, bottom: Y.far, look: 'dark', climb: true, glints: true }],
       says: [say(X.say.above, 'above', BAND.roof)],
     },
