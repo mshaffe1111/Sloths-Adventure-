@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -601,6 +601,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ledge and cradle of a bead room, scaled by speed as climbs are. REPORTED: measured from castBots 3-8 s1-4 both settings (kid quickest 151.0 s,
   model without it 90.6, 29 pieces: 2.08 -> 2.0); after: 3-8 typical 148.6 (<= kid 151.0), fast 120.7 (<= adult 146.8); every stage's
   estimate before/after: ONLY 3-8 moved; planted 0 -> RED. Lock 16 and the touched subset running; final after.
+  5:33 PM: ENG-SLOT's 111-file run ended (REPORTED): 1094 tests, 1087 pass, 6 fail: layoutMemory (fixed, a00c1dd14) + 5 more in SIX World 4 test files
+  (w4Catch, w4Puzzles, w4RealReach, w4Stage46, w4Stages, w4Water) that validate FINISHED 4-1/4-6 rolls outside layouts 1-16 and now meet the
+  known live 24-px-shelf slots. RULED: the same (A): those tests judge reachability exactly as on main (slots:false, the finding named),
+  tests only, a small head on t-eng-slot, REL merges it as its own step; the engine session also greps for any other test validating
+  finished live rolls outside layouts 1-16. THE LEAD'S MISS: ENG-SLOT's touched set was ruled at 4:48 PM as the 109 levelCheck/validate files
+  + direct importers of three generator files; these six are among them but their run ended only now (after the final was accepted at 5:01):
+  a final accepted before its own bar finished. Rule for the daily close: no engine head is accepted before its touched run's counts line.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
