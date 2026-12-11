@@ -1,0 +1,12 @@
+# Play Store §6 diff probes: 717888b01..5d5c2a2e8 (src only)
+ 100 files changed, 5341 insertions(+), 216 deletions(-)
+## new fetch/XHR/websocket/sendBeacon/http(s) addresses added in src:
+## visibility/pagehide/wakeLock/AudioContext/back handlers added:
+## save code touched (localStorage / saveFile):
+2
+## new screens/components (src/components new files):
+src/components/hud/cardKeepsOff.test.ts
+src/components/hud/chipRoom.test.ts
+src/components/hud/fernPlaque.test.ts
+## the 2 localStorage lines are in a test: src/game/dotOnTimeEngine.test.ts (localStorage.clear in test setup)
+## the 3 new URL() lines are bundled assets: fernArt.ts, lampArt.ts, thingArt.ts -> ../assets/w3-36/*.webp (import.meta.url)
