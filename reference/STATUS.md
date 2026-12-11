@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -314,6 +314,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   first, one head ~20 min, hash -> DIRECT-38; (B) the skill with a fixed toy (pit wider than his double jump, cradle past a sent-on roll, throw
   spot with room), HARD STOP 3:45 PM; miss = the twist (board beat 6) is CUT from tonight's 3-8 and named to Matt. DIRECT-38 lays the twist so
   only a throw reaches (fwd throw lands ~263 px out at mouth height) and keeps a beat-6 fallback without it.
+  2:31 PM: DIRECT-37 FROZEN HEAD 4503b8e80 (pushed; one named change after 04c4f263f: river card 2 at 14050, lines only, it showed 602-722 px late
+  in all 4 traces). Re-running on it: 4 traces, castBots 40 both, lock, the dead-end page probe, stills; validateStage [] both (12/12). Final by 3:10 PM.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
