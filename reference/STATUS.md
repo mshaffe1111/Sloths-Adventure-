@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:57 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -102,6 +102,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ITS FINDING, RULED by the lead 11:57 AM: `huntedBots --pebbles` child Easy 1/3, 2 strands (main 3/3), bisected to ENG-RAIL 739b3ffd9.
   NOT a blocker: ENG-RAIL changed only tools/inspect/ (CHECKED by diff), the run is in neither gates.yml nor gates.md, the live 3-5's
   castBots are clean. Filed in Next.
+  12:01 PM RUNNERS: run 48829976904 had 21 of 22 jobs queued: candidate.yml runs on every t-* push too (the lead 12-05, early warning), and
+  five lanes' runs were ahead of it. CANCELLED by the lead: t-eng-36r (archived lane), t-eng-38a cc13b4d20, t-eng-37b a0e2d4212 (not final
+  heads); KEPT t-eng-37a 65bef456a (final code). Told 37A/37B/38A: [skip ci] on every push today but ONE, the final code head. REPORTED
+  by REL-1210 on 5d5c2a2e8: castBots.test 29/29, build + chunkcheck PASS, build:store passed; clipcheck, sayspage, page next.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
   let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
   hard stop 3 h (~1:21 PM). LOOK 1 (the lead, 10:46 AM, diff + planted log + loopbots-1 READ at f96ec0351): live code moves only for flags
