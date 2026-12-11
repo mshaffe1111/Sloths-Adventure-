@@ -275,3 +275,157 @@ ok 46 - every shipped roll: its room and its dark, taught first, every liana swu
   duration_ms: 132837.118391
   type: 'test'
   ...
+# Subtest: the liana sections: each laid in its own space (600-1700 px, 370 more a liana), level at its ends, hops a third of a jump or so, never mirrored
+ok 47 - the liana sections: each laid in its own space (600-1700 px, 370 more a liana), level at its ends, hops a third of a jump or so, never mirrored
+  ---
+  duration_ms: 17193.695538
+  type: 'test'
+  ...
+# Subtest: 8-3 on 20 raw rolls, Normal and Easy: World 8's checks (its room, its dark, every liana swung, 2:00 or more), every swing in the dark lit
+ok 48 - 8-3 on 20 raw rolls, Normal and Easy: World 8's checks (its room, its dark, every liana swung, 2:00 or more), every swing in the dark lit
+  ---
+  duration_ms: 37240.719396
+  type: 'test'
+  ...
+# Subtest: 8-5 on 20 raw rolls, Normal and Easy: World 8's checks (its room, its dark, every liana swung, 2:00 or more), every swing in the dark lit
+ok 49 - 8-5 on 20 raw rolls, Normal and Easy: World 8's checks (its room, its dark, every liana swung, 2:00 or more), every swing in the dark lit
+  ---
+  duration_ms: 17818.275405
+  type: 'test'
+  ...
+# Subtest: THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+ok 50 - THE HURT SHELF (ENG-THORN (b)): an `over` shelf marked hurt is laid as a bed on a shelf (Normal thorns, Easy moss), lips either side, its zone at its top; on the real engine dropped onto it Normal takes one heart, Easy sets him back with none
+  ---
+  duration_ms: 75094.890831
+  type: 'test'
+  ...
+# Subtest: a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))
+ok 51 - a hurt shelf under a storey end is REFUSED (ruling (a): a tower descent is the route): on every built roll no walk-off lands on a bed off its edge (R-165.604 (b))
+  ---
+  duration_ms: 27568.321617
+  type: 'test'
+  ...
+# Subtest: THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jumped, never walked or landed on; the route still reaches the end
+ok 52 - THE BOTS READ IT (R-165.604 (b) iii): a hurt bed cut into a walk is jumped, never walked or landed on; the route still reaches the end
+  ---
+  duration_ms: 621.296362
+  type: 'test'
+  ...
+# Subtest: R-165.207: filling 1-1's eight reach tables flies a bounded number of air frames (the height-at-a-time memo flew millions)
+ok 53 - R-165.207: filling 1-1's eight reach tables flies a bounded number of air frames (the height-at-a-time memo flew millions)
+  ---
+  duration_ms: 53.913755
+  type: 'test'
+  ...
+# Subtest: R-165.207: every reach table entry equals the old height-at-a-time simulation (1-1's tables densely, every 2 px stages use)
+ok 54 - R-165.207: every reach table entry equals the old height-at-a-time simulation (1-1's tables densely, every 2 px stages use)
+  ---
+  duration_ms: 622.874139
+  type: 'test'
+  ...
+# Subtest: R-165.207: every other table the game asks equals the old simulation (every 6 px over the heights stages use)
+ok 55 - R-165.207: every other table the game asks equals the old simulation (every 6 px over the heights stages use)
+  ---
+  duration_ms: 473.441889
+  type: 'test'
+  ...
+# Subtest: R-165.207: the whole table range and past it (the per-height path) equal the old simulation, sampled
+ok 56 - R-165.207: the whole table range and past it (the per-height path) equal the old simulation, sampled
+  ---
+  duration_ms: 175.236652
+  type: 'test'
+  ...
+# Subtest: R-165.207: maxDropReach, read from the tables, equals the old one that simulated every drop (every key to past the table range)
+ok 57 - R-165.207: maxDropReach, read from the tables, equals the old one that simulated every drop (every key to past the table range)
+  ---
+  duration_ms: 107.992244
+  type: 'test'
+  ...
+# Subtest: right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+ok 58 - right: the answers the engine gave before the mode (exit wall, flags, the bar from x 140, a piece passed at its far end)
+  ---
+  duration_ms: 1.846146
+  type: 'test'
+  ...
+# Subtest: left: the mirror of right, and the exit on the left does not pin him at the start
+ok 59 - left: the mirror of right, and the exit on the left does not pin him at the start
+  ---
+  duration_ms: 0.432561
+  type: 'test'
+  ...
+# Subtest: up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+ok 60 - up and down: height decides, the walls are the level (down keeps the shrine wall on the far side from the start)
+  ---
+  duration_ms: 0.454871
+  type: 'test'
+  ...
+# Subtest: the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+ok 61 - the data: 4-7 reads down, every climb reads up, the rest name nothing (right); and the data agrees with what the builders lay
+  ---
+  duration_ms: 1996.215963
+  type: 'test'
+  ...
+# Subtest: right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+ok 62 - right in the engine (1-1): the wall just past the shrine, a later flag replaces an earlier one and never the other way, the bar
+  ---
+  duration_ms: 116.311125
+  type: 'test'
+  ...
+# Subtest: down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+ok 63 - down in the engine (4-7): a lower flag is further on wherever it stands, the bar counts the lowest ledge stood on
+  ---
+  duration_ms: 73.547643
+  type: 'test'
+  ...
+# Subtest: up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+ok 64 - up in the engine (1-4): a higher flag is further on, the bar is the old climb bar, no wall at the door
+  ---
+  duration_ms: 882.889094
+  type: 'test'
+  ...
+# Subtest: left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+ok 65 - left in the engine (a fixture only this test builds: 1-1 read leftward, its shrine moved to the left of the start)
+  ---
+  duration_ms: 178.717391
+  type: 'test'
+  ...
+# Subtest: the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+ok 66 - the help ladder's past: a counted piece resets once he stands beyond it along the travel (right as before; left at its near end)
+  ---
+  duration_ms: 1.261993
+  type: 'test'
+  ...
+# Subtest: no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+ok 67 - no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+  ---
+  duration_ms: 7365.754976
+  type: 'test'
+  ...
+# Subtest: inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+ok 68 - inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+  ---
+  duration_ms: 5.366192
+  type: 'test'
+  ...
+# Subtest: the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+ok 69 - the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+  ---
+  duration_ms: 488.539119
+  type: 'test'
+  ...
+# Subtest: the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+ok 70 - the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+  ---
+  duration_ms: 1223.033151
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 508271.704278
+EXIT 0
