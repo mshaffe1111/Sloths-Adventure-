@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -630,6 +630,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   afa851f02, then the final bar (tsc, LAYS line, the three files + directLevel38/dotLines/beadLine, page lines trace both ways with the opening
   bar passing, validateStage [] both, registrycheck, drawcheck). THE ENGINE SESSION (ENG-37C, 38C, SLOT, HUSH, TESTS, BEADLINE) ARCHIVED; cost
   $53.11 for the whole session (get_session). Active lanes 3: DIRECT-37, DIRECT-38, REL-1211. REL 5:55 PM: union 1,666 ok, 2 not ok (old 3-7).
+  5:58 PM: LANE LOOK 15 (branches READ): t-direct-37 aaf11ca77 [skip ci] = the tunnel change (CHECKED diff: level37.ts only in src; width 14800, exit
+  14680, tunnel 13200, river 14000, last flag 12700, cards 12900/14250/14550, two petal rows +400); its stills/traces in that commit are
+  76dca7c58's evidence filed; the re-runs on the new world in flight, final ~6:15. t-direct-38 4efb3a52c (merge of afa851f02 not yet pushed;
+  told 5:56). Release af9ca24a4: union log 1,723 ok, 2 not ok = the old 3-7 (369, 372), CHECKED in the log. No ruling needed. Look 16 armed +30.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
