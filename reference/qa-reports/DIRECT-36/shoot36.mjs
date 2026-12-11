@@ -114,8 +114,16 @@ try {
       }
       // 3 the first fern door: crouched at it, found (the second find: the plaque 2 of 2 and its tick, no goal line); it parts, the way on
       if (want('03')) {
-      await stand(X.door1, 1200); await crouch(3000); await step(1200); await shot('03a-first-door-opening');
-      await stand(X.hollow1.x0 + 60, 600); await walk(X.sayDoorPokey + 40); await step(2500); await shot('03b-door-line');
+      // door 03: closed (he stands before it), parting (0.3 s after its thing is found), parted (1.8 s after)
+      await stand(X.door1 - 200, 1500); await clear(); await step(300); await shot('03a-door-closed');
+      await stand(X.door1, 600);
+      { const n0 = await read(() => window.__engine().currentStage.collectibles.filter((c) => c.type === 'relic' && c.collected).length);
+        await page.keyboard.down('ArrowDown');
+        await until((n) => window.__engine().currentStage.collectibles.filter((c) => c.type === 'relic' && c.collected).length > n, 150, n0);
+        await page.keyboard.up('ArrowDown'); }
+      await step(300); await shot('03b-door-parting');
+      await step(1500); await shot('03c-door-parted');
+      await stand(X.hollow1.x0 + 60, 600); await walk(X.sayDoorPokey + 40); await step(2500); await shot('03d-door-line');
       }
       // 4 the trail off the path to the nook, and the nook's fern (the brooch)
       if (want('04')) {
@@ -152,9 +160,19 @@ try {
       // 9 the last fern door, and the grotto behind it
       if (want('09')) {
       // the foot of the HIGH to MID drop, its awake glowworm over the landing (her light does not reach 300 px down)
-      await stand(X.drop2 - 120, 1500); await walk(X.drop2 + 80); await step(800); await clear(); await step(300); await shot('09c-drop-foot');
-      await stand(X.door2, 1200); await crouch(3000); await step(1500); await shot('09a-last-door');
-      await stand(X.hollow3.x0 + 700, 3000); await clear(); await step(300); await shot('09b-grotto');
+      await stand(X.drop2 - 120, 1500); await walk(X.drop2 + 80); await step(800); await clear(); await step(300); await shot('09f-drop-foot');
+      // door 09: closed (he stands before it), parting (0.3 s after its thing is found), parted (1.8 s after)
+      await stand(X.door2 - 200, 1500); await clear(); await step(300); await shot('09a-door-closed');
+      await stand(X.door2, 600);
+      { const n0 = await read(() => window.__engine().currentStage.collectibles.filter((c) => c.type === 'relic' && c.collected).length);
+        await page.keyboard.down('ArrowDown');
+        await until((n) => window.__engine().currentStage.collectibles.filter((c) => c.type === 'relic' && c.collected).length > n, 150, n0);
+        await page.keyboard.up('ArrowDown'); }
+      await step(300); await shot('09b-door-parting');
+      await step(1500); await shot('09c-door-parted');
+      // the grotto's mouth before he goes in, then inside
+      await stand(X.hollow3.x0 - 120, 2000); await clear(); await step(300); await shot('09d-grotto-mouth');
+      await stand(X.hollow3.x0 + 700, 3000); await clear(); await step(300); await shot('09e-grotto');
       }
       // 10 out: her last line; the shrine and the card
       if (want('10')) {
