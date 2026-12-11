@@ -62,18 +62,18 @@ names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM ET sta
 | tsc | `EXIT 0` (b86576263 and every head after it) | (run inline, no log file) |
 | generalitycheck | `97 engine files (309 exempt ...), 26 literals, 26 known` `PASS` | (inline) |
 | touched (tools/team/touched.ts from release-0.10.10, 98be3f7e7..b86576263, 283 files, run BESIDE the lock, the lead's yes) | TOUCHED_TBD | touched-list.txt, touched-run.txt |
-| own tests + puzzlePlay's direct importers on the final head | OWN_TBD | own-tests.txt |
+| own tests + puzzlePlay's direct importers on the final head | `# tests 313` `# pass 313` `# fail 0` (every touched test file that imports puzzlePlay, the toy, beadRoomArt or backdrop) | own-tests.txt |
 | shaftHall.test.ts (12: cradle set in; thrown in 28 px / just outside 34 px; shaft ledges lit; out of reach rolls home; eye pairs; the roll line) | `# tests 12` `# pass 12` `# fail 0` | planted.txt (unplanted run) |
-| castBots 3-82, seeds 1-12, both settings, final head | BOTS82_TBD | beadbots-3-82-final.txt |
-| castBots 3-83, seeds 1-12, both settings, final head | BOTS83_TBD | beadbots-3-83-final.txt |
+| castBots 3-82, seeds 1-12, both settings, final head | `bead toy 3-82, skill on: 0 bot/setting lines FAIL`, every line `12/12 PASS`; 108 rows: 108 pass, 0 put-pasts, 0 rescues, 0 lives lost; per run fetch 11, toss 9 (1 from the floor + 8 up the shaft), cradle 2; times 36-101 s | beadbots-3-82-final.txt |
+| castBots 3-83, seeds 1-12, both settings, final head | `bead toy 3-83, skill on: 0 bot/setting lines FAIL`, every line `12/12 PASS`; 108 rows, 0 put-pasts, 0 rescues, 0 lives lost (ENG-38A's toy, re-proved on my bot changes) | beadbots-3-83-final.txt |
 | planted P4 latch off | 4 of 6 P4 tests RED (the "just outside" ones stay green: correct) | planted.txt |
 | planted P4 mouth 30 -> 40 | the "just outside 34 px" test RED both settings | planted.txt (second block, ee668906e) |
 | planted P3 (BEAD.high 9999) | P3 RED both settings | planted.txt |
 | planted P5 (eye pairs read no light) | P5 RED both settings | planted.txt |
 | planted (c) (roll line never told) | (c) RED both settings | planted.txt |
 | planted P6 (bead skill off) | `bead toy 3-82, skill OFF (planted): 9 bot/setting lines FAIL` (every line 0/12) | planted.txt |
-| lock vs 98be3f7e7 (recorded by me, --layouts 16) | b86576263: `lock: 102/102 stages unchanged`; final head: LOCKF_TBD | lock-base.txt, lock-check.txt, lock-check-final.txt |
-| drawcheck 3-82, 3-83 | DRAW_TBD | drawcheck.txt |
+| lock vs 98be3f7e7 (recorded by me, --layouts 16) | b86576263: `lock: 102/102 stages unchanged`; final head e143ed46e: `lock: 102/102 stages unchanged` (only toys move: 3-82 and 3-83 are in no world's list, NOTHING LIVE) | lock-base.txt, lock-check.txt, lock-check-final.txt |
+| drawcheck 3-82, 3-83 | e143ed46e: `played 4 of 4 asked` `PASS` | drawcheck.txt |
 | stills, upright 390x844 and sideways 844x390 | `no page errors`, 13 shots each way | shaftshoot.txt, pics/ |
 
 ## Polish check (my look at the stills, as on a phone)

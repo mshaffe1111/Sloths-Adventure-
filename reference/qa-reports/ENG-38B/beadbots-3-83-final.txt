@@ -1,4 +1,4 @@
-head b86576263, Fri Dec 11 13:35:35 EST 2026, beadBots --toy 3-83 --seeds 1-12
+head e143ed46e, Fri Dec 11 13:56:24 EST 2026, beadBots --toy 3-83 --seeds 1-12 (beside the touched run)
 {"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":25,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4,"cradle":0},"stuck":[]}
 {"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":25,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4,"cradle":0},"stuck":[]}
 {"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":27.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4,"cradle":0},"stuck":[]}
