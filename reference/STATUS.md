@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -549,6 +549,17 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   5:14 PM: DIRECT-38 words commit d55ae118bb6c3cd195af0c5a526a9e7500e24ab4 CHECKED by diff: dotLinesData say.3-8.bead / say.3-8.cradle as ruled, bead2 and
   cradle2 removed, level38.ts + directLevel38.test only; REPORTED geometry hash (stage less lines) unchanged both settings, 23/23, bots
   10/10 to the shrine. Waits on ENG-BEADLINE. Its message typed "5:20 PM" at 5:14 (told).
+  5:15 PM: ENG-BEADLINE EARLY HEAD ca698acf60bd287d3e06bac28d20337477841828 [skip ci] (base 75dc2f887 = 2c04f866c + t-direct-38 5b81ec895, CheckOptions
+  keep both). CAUSE (REPORTED, code CHECKED by the lead in the diff): the hold line is a STORY row; the kit's tip sent it bare (this.guide),
+  so Tips dropped it as story chatter and the room hush held it on Easy (ENG-36K's fault for laid lines). FIX: a story-row room tip is said
+  as the level's own line (sayLaid); every other room tip as before; zoneLineHushed also silent where a bead room's box covers a dark zone.
+  beadLine.test 4/4, planted RED both ways. Next: the page proof on d55ae118b's words + 3-6 control, which LIVE rooms have story-row tips,
+  touched, lock, then (3) the time model. DIRECT-38 typed a hash ("2f6a07a6b"), corrected to d55ae118b (its own catch).
+  REL-1211 5:14 PM: (1) on the trial 3-7 keys only hum-thread (the rootKnot is baked, no sheet), 3-8 only props2 (the shaft baked): a NEW
+  merge-only red stageSheets.test #6 "3-7 lists more than it draws: hum-grotto" -> RULED: 3-7's stageSheets row -> ['hum-thread'] as part of
+  the resolution (tighter); (2) trial drawcheck 3-7/3-8 PASS (138 s); (3) slotcheck on 09f1db76f: 12 new = 3-7's roof slots, expected;
+  (4) CPU: its ENG-SLOT touched run would end ~6:15 and the 3-8 set ~7:15 -> RULED: cut it (logged), merge ENG-TESTS, ONE union set on T3
+  (release + SLOT + TESTS + 3-8 tip) alone, ~75-85 min; phase 2 re-runs only the deltas; CI's full suite on the freeze is the whole proof.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
