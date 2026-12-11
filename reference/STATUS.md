@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -64,8 +64,8 @@ the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the 
 'Something past the dead end is humming. Dead ends do not hum.'; way.3-7 "I can still hear it humming. It's being very patient with us."
 
 ## 3-8's words (DECIDED by the lead at 11:34 AM, from the board's pitches; in briefs-1211/direct38.txt; Dot unless marked)
-Start: "Who turned the threads off? Not me. I want that on record." / The bead (the hold line, ONE card, ruled 5:11 PM): "Ooh, it's warm. Put it down! Let it look for us." /
-Cradle: "Heavy enough to hold a door. Like me. Okay, not like me." (ONE card, ruled 5:11 PM: the opening was too dense; the lead first typed "5:16", a typed time: miss) / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
+Start: "Who turned the threads off? Not me. I want that on record." / The bead (the hold line, ONE card; 5:11 PM "Ooh, it's warm. Put it down! Let it look for us."; SHORTENED 6:06 PM, the opening late): "Ooh, warm! Put it down. Let it look." /
+Cradle: "Heavy enough to hold a door. Unlike me." (SHORTENED 6:06 PM from "...Like me. Okay, not like me."; ONE card, ruled 5:11 PM: the opening was too dense; the lead first typed "5:16", a typed time: miss) / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." (CUT 3:20 PM: nothing lit below the shaft's top) / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
@@ -645,6 +645,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   validateStage [] both; 5 files 77/77; castBots 40 all bots both to the exit (min 145.3; medians kid 150.4/149.9, adult 146.6/147.0; 15 named
   rescues); 4 traces ok; lock 101/102 3-7 only. THE LEAD'S PLAY running (pagebot, vite :5237, adult Normal upright + kid Easy sideways ->
   reference/qa-reports/LEAD-1211/play37-final/). Then accept -> REL.
+  6:06 PM: DIRECT-38 final code head 04ef821d4d19c58d4db4e4b891489a3d1501198b: CHECKED diff vs 91ec282b4 = beadLine.test.ts only (words from LINES_38.bead,
+  a negative assert); registrycheck 3-8 by the lead on it: registered. Its final page trace run 1 (adult Normal upright on 91ec282b4, REPORTED):
+  shrine 149.6 s, 0 lives/hits/rescues, hold card 6.1 s, no firefly line, BUT BAR FAIL: "Toss it over first." lag 814 (after the soft dip, before
+  pit A) and "Throw it up!" on screen only after the toss stair (x3595 vs cliff 3400): five cards at ~7 s each in short beats. RULED (c), the
+  lead's words, lines only (lineSecs 1.2 + 0.32/word, queued back to back): hold -> "Ooh, warm! Put it down. Let it look." (7); cradle -> "Heavy
+  enough to hold a door. Unlike me." (8): ~2.2 s sooner for both late cards. Proof: geometry sha unchanged, the files, the 4 traces with the bar
+  passing. Geometry (+1,200 px, ~1 h 10) rejected: past the freeze. The 6 PM message named the old two card words: Matt hears the new ones at ship.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
