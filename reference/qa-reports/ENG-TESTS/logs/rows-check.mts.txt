@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+const old = await import(process.argv[2]);
+const src = (await import('node:fs')).readFileSync(process.argv[3], 'utf8');
+// (ROWS_0107 as the test file has it: evaluated from its own text)
+const m = src.match(/const ROWS_0107: Record<string, StageSpec> = (\{[\s\S]*?\n\});/)!;
+const rows = Function(`return (${m[1]})`)();
+for (const [id, mini] of [['3-6', 6], ['3-7', 7], ['3-8', 8]] as const) {
+  const was = old.STAGE_PLAN[3][mini - 1];
+  assert.deepStrictEqual(rows[id], was, id);
+  console.log(`${id}: ROWS_0107 deepStrictEqual bdd0b7720 STAGE_PLAN[3][${mini - 1}] = ${JSON.stringify(was)} keys ${Object.keys(was).join(',')}`);
+}
