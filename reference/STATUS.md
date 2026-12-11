@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -64,6 +64,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   WorldMap.tsx:332) fills {n} from spec.goal 2 on every setting, so Easy would read 'Find 2' while asking 1. RULED B: the card fills {n}
   with the played setting's goal (the words unchanged; the number honest), general: the list of every stage whose Easy card changes
   (live ones were wrong on Easy too), a planted-fault test, 3-6's card stills Easy and Normal. Not a words change for Matt.
+  DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
+  (its own count line 'dark.unlit 0' REPORTED: the rows are not in the log); the WALKED crouch probe (no teleport; the rude fern from flag
+  13200): 'Nope...' on screen 1.69 s (upright) / 1.70 s (sideways) after the crouch; 'See? Rude...' 6.76 / 6.84 s, held behind Pokey's
+  'Hold it steady' card laid 700 px before that fern. RULED 7:20 PM: too late for a reaction line; DIRECT-36 lays the steady line so its card
+  is done first (data), bar: within 2 s walked, both ways, the trace BAR PASS; STOP if no data place works (then the engine's). Its
+  container restarted ~7:15 PM; its traces and stills wait for the 36R head anyway.
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
