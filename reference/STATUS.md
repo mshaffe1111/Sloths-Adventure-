@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -267,6 +267,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:04 PM: THE LEAD'S MISS: ENG-38C's brief was committed 1:36 PM but NEVER SENT (the session sat idle after its 1:56 final; no t-eng-38c on origin).
   SENT now, BASE CHANGED to e143ed46ed7b0ea794f9578dfb6dd6f0476d19c4 (38B's toy rows changed after b86576263, and they are what the fix must
   validate to []); clock 40 min from its start, hard stop 1 h (~3:05-3:10). Cost of the miss: about 30 minutes on 3-8's path.
+  2:06 PM: DIRECT-37 2:02 PM (REPORTED): origin t-direct-37 = ba04a6734 (CHECKED: pushed), the level's FINAL DATA (river 1,400 px longer, 3 ditches,
+  exit 15600, river cards where Dot's queue shows them). Final castBots: all to the exit, none under 2:00, quick medians kid 158.5/157.6, adult
+  154.0/154.5; 22/360 rescues = 20 the named R2 miss + 2 kid crawl roots; wanderer 8/8. Adult trace: every line ok but the dead-end pair (bot
+  goes west, never enters the Hall) and Pokey's river line (shows at the shrine in the exit's line wait). RULED: Pokey's line stays at the
+  shrine (named to Matt); the dead-end pair must be SEEN once (a trace or probe that enters the Hall first).
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
