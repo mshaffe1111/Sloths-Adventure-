@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -495,6 +495,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   merged as its own step 3d1c7e466 (257/257 touched). DIRECT-38 4:58 PM: ENG-HUSH in (4b34bc8db); page probe 9/10, blink line missing
   because the probe stood him in soft2's dip (accepted: the real trace decides); wayside 28/28; lines trace running. 9:30 PM: tighter
   (3-7 re-runs its bots); the freeze aimed by 7:15 PM.
+  5:01 PM: ENG-SLOT FINAL ACCEPTED at d465c3eb711bfa1b615cbd999ce2ad51833d338c (code e2fc46470). CHECKED by the lead (diff READ): CheckOptions.slots
+  (unset = on; slots:false at every generator call site: findValidAttempt, variantAttemptFor, pipeline checkStage x3, w4Normal x2,
+  petalPass, w1mix), SLOT.past 38 -> SLOT.walk 60 (MEASURED in RealPlay: <= 60 walked across, >= 70 fell; cleared 1-1 L4's false red), a
+  wall at his height at the joint holds him; slotcheck CI job (gates.yml, 25 min cap) + gates.md row. REPORTED: slotcheck 3264 builds,
+  32 found / 32 listed, 0 new; lock --layouts 16 102/102 vs f55b1115b; 3-7 at 09c55760f RED 12 slots through directLevel37; tsc 0; bar
+  tests 133 results 0 not ok (counts line to follow). Two DOC faults found by the lead, folded into ENG-TESTS (now based on d465c3eb7):
+  gates.md has two rows numbered 8d; its row and slotcheck.ts's header still say the generator rerolls a slot away (not true after ruling
+  A). Sent: DIRECT-37 merges d465c3eb7 now (validateStage 3-7 [] with the rule on), REL-1211 merges it as its own step (slotcheck in the
+  background). Lane look 14 armed 5:28 PM; the 6 PM word to Matt armed 5:48 PM.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
