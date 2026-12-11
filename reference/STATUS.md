@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -597,6 +597,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   five cards; waits on ENG-BEADLINE); t-eng-beadline 72fc9a8eb (page proof logs; code diff READ at ca698acf6); release 6f67692ad: the union log
   at its push 332 ok, 0 not ok (CHECKED in the log). Active lanes 4: the engine session (ENG-BEADLINE), DIRECT-37, DIRECT-38, REL-1211.
   Look 15 armed 5:58 PM.
+  5:31 PM: ENG-BEADLINE (3) at 8da481fd5481eb8dcc5be3f27cab98b7099b9b56 [skip ci]. CHECKED (diff: stageTime.ts only, +13): TIME.beadPiece 2.0 s per light-only
+  ledge and cradle of a bead room, scaled by speed as climbs are. REPORTED: measured from castBots 3-8 s1-4 both settings (kid quickest 151.0 s,
+  model without it 90.6, 29 pieces: 2.08 -> 2.0); after: 3-8 typical 148.6 (<= kid 151.0), fast 120.7 (<= adult 146.8); every stage's
+  estimate before/after: ONLY 3-8 moved; planted 0 -> RED. Lock 16 and the touched subset running; final after.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
