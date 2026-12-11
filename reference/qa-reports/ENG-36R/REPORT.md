@@ -128,7 +128,14 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
 - **Now a tool.** `tools/team/touched.ts <base>` prints every test file that directly imports a source file changed since `<base>`, plus the changed tests.
   Planted check: on 39708af4b..98be3f7e7 it lists stagePlanGoals.test.ts (`job8-touched-tool-check.txt`). For this branch it lists
   280 files (`job8-touched-list.txt`), the same set the re-run ran.
-- **The re-run** of those 280 files (`job8-touched.txt`, on 51dbbf233): TOUCHED_RESULT
+- **The re-run** of those 280 files (`job8-touched.txt`, on 51dbbf233): stopped on the lead's word at 11:14 AM ET (RULES 6: REL-1210 runs the FULL set on the shipping head). One counts line per runner:
+  - runner 1, files 1-130 (all finished, then stopped): ok 1067, not ok 1 = the known TODO R-165.312 (the flag placer), 0 fail
+    (`job8-touched-runner1-files1-130.txt`);
+  - runner 2, files 131-221 asked: about 131-160 finished before the stop (files 161-163 were mid-run): ok 231, not ok 1 = the same TODO, 0 fail
+    (`job8-touched-runner2-files131-221.txt`);
+  - file 280 alone (routeWalls): tests 2, pass 2, fail 0 (`job8-touched-file280.txt`);
+  - runner 3, files 222-279: started, stopped before any finished: 0 results (`job8-touched-runner3-files222-279.txt`).
+  - **About files 161-279: not run here, covered by REL-1210's full set.**
 
 ## The rest of the bar
 - `npx tsc --noEmit -p .` EXIT 0 on 1393e1434; generalitycheck PASS (26 literals, 26 known).

@@ -1,0 +1,5 @@
+# head 51dbbf233: the importer set, files 222-279 of 280 (a third runner; runner 2 stops after file 221)
+TAP version 13
+Terminated
+EXIT 143
+STOPPED by the lead's word at 11:14 AM (RULES 6: REL-1210's full set covers the rest)
