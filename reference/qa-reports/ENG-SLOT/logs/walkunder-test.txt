@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+ok 1 - 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+  ---
+  duration_ms: 1.634611
+  type: 'test'
+  ...
+# Subtest: the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+ok 2 - the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+  ---
+  duration_ms: 0.16831
+  type: 'test'
+  ...
+# Subtest: 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+ok 3 - 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+  ---
+  duration_ms: 0.100969
+  type: 'test'
+  ...
+# Subtest: validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+ok 4 - validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+  ---
+  duration_ms: 159.732664
+  type: 'test'
+  ...
+# Subtest: the known list: exactly the live slots (layouts 1-4, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8
+ok 5 - the known list: exactly the live slots (layouts 1-4, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8
+  ---
+  duration_ms: 125503.042818
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 126261.281199
+EXIT 0

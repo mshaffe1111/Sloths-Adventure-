@@ -33,6 +33,8 @@ const LISTS = [
   { file: 'tools/engine/depthSteps.known.json', ids: (j) => j.known.map((k) => k.id) },
   // hero sheets not on the plain pose's fur colour yet (ART-HERO, R-165.378; heroClipsBody.test.ts): one id per sheet
   { file: 'src/game/heroBody.known.json', ids: (j) => j.known.map((k) => k.sheet) },
+  // (ENG-SLOT: the live walk-under slots the day levelCheck's rule landed; walkUnderSlot.test.ts fails one that is gone, still listed)
+  { file: 'src/game/walkUnderSlot.known.json', ids: (j) => j.known.map((k) => k.id) },
   { file: 'src/game/artUse.allow.json', ids: (j) => (Array.isArray(j) ? j : Object.keys(j)).map((x) => (typeof x === 'string' ? x : x.id ?? JSON.stringify(x))) },
 ];
 

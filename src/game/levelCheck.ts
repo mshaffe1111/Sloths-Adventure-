@@ -55,6 +55,7 @@ import {
   TIMED,
   type AirBody,
 } from './physics.ts';
+import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
 
 export interface CheckResult {
   ok: boolean;
@@ -549,12 +550,17 @@ export const SLOT = {
   /** how far past the joint (px, his body's width: engine.ts's side pass half 19 each side) a floor must run on at that height to hold him */
   past: 38,
 } as const;
-export function walkUnderSlots(stage: GeneratedStage): string[] {
-  const out: string[] = [];
+/** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
+export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
+/** a walk-under slot: its id (stage, joint, the way he walks, the shelf) and what the check says */
+export interface WalkUnderSlot { id: string; text: string }
+/** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
+export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
+  const out: WalkUnderSlot[] = [];
   // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
   //  walk into a side from)
   const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
-  const top = (p: Platform) => Math.round(p.y);
+  const r = (v: number) => Math.round(v);
   for (const a of P) {
     if (a.type !== 'solid' || a.height >= WALL_H) continue;
     const bottom = a.y + a.height;
@@ -567,11 +573,20 @@ export function walkUnderSlots(stage: GeneratedStage): string[] {
         // (held: another floor's top at his feet's height runs on past the joint, under the shelf)
         const x0 = dir > 0 ? joint : joint - SLOT.past, x1 = dir > 0 ? joint + SLOT.past : joint;
         if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x < x1 && q.x + q.width > x0)) continue;
-        out.push(`${stage.config.id}: walk-under slot at x=${Math.round(joint)}: walking ${dir > 0 ? 'right' : 'left'} on the floor x${Math.round(b.x)}-${Math.round(b.x + b.width)} y${top(b)}, he passes under the shelf x${Math.round(a.x)}-${Math.round(a.x + a.width)} y${top(a)} (${Math.round(a.height)} deep, no wall under ${WALL_H}) and falls`);
+        const way = dir > 0 ? 'right' : 'left';
+        out.push({
+          id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${r(a.x)}-${r(a.x + a.width)} y${r(a.y)}`,
+          text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor x${r(b.x)}-${r(b.x + b.width)} y${r(b.y)}, he passes under the shelf x${r(a.x)}-${r(a.x + a.width)} y${r(a.y)} (${r(a.height)} deep, no wall under ${WALL_H}) and falls`,
+        });
       }
     }
   }
   return out;
+}
+/** the walk-under slots the check refuses: every one but the known live ones (a NEW slot anywhere is red; the list only shrinks,
+ *  walkUnderSlot.test.ts fails a listed slot that is gone as FIXED, still listed) */
+export function walkUnderSlots(stage: GeneratedStage, known: ReadonlySet<string> = SLOT_KNOWN): string[] {
+  return walkUnderSlotsAll(stage).filter((q) => !known.has(q.id)).map((q) => q.text);
 }
 function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult {
   // a stage with puzzle rooms (puzzleKit.ts): the stage is walked as it is once every room is solved (its gates open, its lifts up), and
