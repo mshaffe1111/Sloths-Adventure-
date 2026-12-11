@@ -1,0 +1,1 @@
+vallock: validateStage on 102 live stages x layouts 1-4 x both settings, base 4cbd04c4a vs head 4bd4b3bd8: 816/816 builds byte-identical (cmp); 768 with an empty error list on both
