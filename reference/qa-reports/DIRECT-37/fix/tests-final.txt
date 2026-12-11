@@ -1,9 +1,10 @@
-# head e1fc0b09c (level code 76dca7c58; ENG-SLOT d465c3eb7 + t-eng-tests 2c04f866c merged)
+# head aaf11ca77 (level code aaf11ca77; ENG-SLOT d465c3eb7 + t-eng-tests 2c04f866c merged)
 tsc exit 0
 registrycheck 3-7: a hand-made level, its sheets registered (its preload row covers both settings' builds)
-# bots to the exit: 8/8; the quickest 145.1 s
-not ok 27 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+normal []
+easy []
+# bots to the exit: 8/8; the quickest 146.5 s
 # tests 77
-# pass 76
-# fail 1
+# pass 77
+# fail 0
 # todo 0

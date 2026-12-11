@@ -92,7 +92,8 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
 
 ## fix (12-11, after the release check: the roof walk's ditches)
 **Un-archived 3:30 PM ET (the lead's brief direct37-fix.txt). The cut ee0fbf787 (3:46 PM); then the flags and the river's edge (REL-1211's
-CI reds and the lead's look, 5:00-5:27 PM), level code 76dca7c58. Final FIX_FINAL. Time FIX_TIME.**
+CI reds and the lead's look, 5:00-5:27 PM), then the tunnel 400 longer (stageQuality), level code aaf11ca77. Final: the commit adding this section (no [skip ci]), 6:02 PM ET. From
+un-archive 3:30 PM: about 2 h 35 min (budget 1 h 15, hard stop was 5:27 PM; the lead extended for REL-1211's reds).**
 - THE FAULT (the lead's, CHECKED in RealPlay on 09c55760f): the roof walk's six ditches were 40 deep in a 40-thin shelf, so in a ditch his
   feet sat at the next shelf's bottom, and walking on with no jump took him out UNDER the shelf, ~750 px down to the crawl, both settings
   (castBots kid N s36 'fell back 3x' x7476, kid N s7 310 s). My probe on 09c55760f: 24/24 fall (fix/walk37-before.txt).
@@ -122,4 +123,16 @@ CI reds and the lead's look, 5:00-5:27 PM), level code 76dca7c58. Final FIX_FINA
   picture's right edge (width 14400, the far floor to it, the exit 14280 inside it); the river-room flag is then not needed (12300 is 1980
   from the exit); the river cards at 12500 / 13850, Pokey's at 14150 (the shrine, as ruled); a petal row past the edge gone. Stills
   fix/stills-end/ (both ways): no hard picture edge; the shrine draws over the picture; at the very end only the far floor's rock lip.
-  END_RUNS
+- THE TYPICAL-PLAYER FLOOR (stageQuality.test, every stage >= 125 s): the world end left 3-7 at 124 s; the tunnel runs 400 px longer
+  (13200), the river picture, the world end (14800) and the exit (14680) with it; the last flag 12700 (1980 from the exit); river cards
+  12900 / 14250, Pokey's 14550.
+- FINAL PROOF on aaf11ca77 (fix/*-final*): tsc 0; registrycheck 3-7 PASS; validateStage 3-7 [] both; levels + stageQuality + thread +
+  directLevel37 + walkUnderSlot 77/77 (fix/tests-final.txt). castBots 40 all bots both (fix/bots-final.txt): every run to the exit, none under
+  2:00 (min 145.3); medians kid 150.4/149.9, adult 146.6/147.0, child 283.6/218.1, middle 173.3/170.2, expert 158.8; 15 rescues = 13 R2
+  miss + kid N s35 x5122 + kid N s36 x6022. The 4 traces (fix/trace-final/): start, first thread, big knot, over the dead end, river 1
+  (lag 189-284) and river 2 (396-399) ok; the dead-end pair (west-first bots; the page probe saw it) and Pokey's (the shrine) as ruled;
+  Too-dark and So-dark 0. The lock vs 09c55760f (fix/lock-check-final.txt): 101/102 unchanged, only 3-7, EXIT 0. Stills
+  (fix/stills-final/, both ways): the island flag between the pillars, the roof flag, the river room's middle, by the shrine and at the
+  world's edge (no hard picture edge), the card.
+- Learned: a long level's last room needs its picture to reach the world's end (or a wall over its edge); a flag inside a backdrop's span
+  must be checked in a still (it can be painted over); and the met-order flag rule is checked in the level's own test from day one.
