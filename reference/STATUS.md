@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -453,6 +453,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   qa-reports/REL-1211/trace/pagebot.mjs (`taps: true`, as TouchController does). 3-8 adult Normal upright on 27cf7712e: SHRINE twice (150 /
   149.9 s), 0 rescues/lives/hits/errors; the old harness stuck at the first bead. The lead's 3-8 play will use this copy. (The lead typed a
   hash again, '27cf7712e4': paste from git.)
+  4:25 PM: DIRECT-38 castBots 1-40 on 27cf7712e (island 120; REPORTED): 359/360; kid N 40/40 lives 66 -> 5, kid E 40/40 lives 34 -> 0; no pit C
+  rescue in any tier; quick median ~157 s (min 145.7), none under 2:00; child N median 374.8 s. The one rescue, child N s35 x13329 in the shaft
+  ('the way on is 117 px up', the 3-82 piece's numbers): RULED KNOWN (named exactly); the shaft step for the youngest tier on the next list.
+  Stills LOOKED AT by the lead: 15 eyes (amber pair, bead in arms), 19 pit C latched, 29 card ('Throw the Light', 'Something Still'; its 0:17 /
+  score 0 are the stills tool's placement). Waits on ENG-HUSH for the lines.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -519,6 +524,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- 3-8's shaft (3-82 piece: rise 140, step 150): the child bot's step 117 px up (child N s35, 1 of 80, rescued). Engine line: the youngest tier.
 - RealPlay applies the same room hush as the page (sim.said must match the page: 3-8's lines passed tests and never showed).
 - LIVE 1-1 Normal layout 3 walk-under slot x28670 (ENG-SLOT, known-listed): falls 606 -> 1739. Fix with World 4's.
 - LIVE World 4 walk-under slots (ENG-SLOT found, known-listed 12-11 in src/game/walkUnderSlot.known.json): NINE, 4-1 two in each of
