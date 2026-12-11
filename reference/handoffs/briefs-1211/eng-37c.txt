@@ -1,0 +1,34 @@
+ENG-37C: THE LET-DOWN ROOT LETS DOWN ON A CATCH PAST ITS KNOT (3-7's P2, a fault DIRECT-37 found). Role engine, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'`; never type one. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST (from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD): reference/RULES.md, reference/cards/engine.md, this brief. On your
+base: src/game/pieces/letDownPiece.ts, src/game/levelCheck.ts section 3b (ropes: each end ROPE_OVERLAP 44 px, +-8, over a lip),
+src/game/loopToy.test.ts, the loop toy's layout (3-86) and reference/qa-reports/ENG-37A/REPORT.md ("what changed" only).
+
+BASE: branch t-eng-37c (check it is free) from ENG-37A's final 4cbd04c4abf7a1893afdc440defeaf49d93500b2. Push with [skip ci] on every
+push but your ONE final code head (today's rule: shared CI runners).
+
+THE FAULT (CHECKED by the lead in the code, 12-11): letDownPiece.step lets the root down only when his middle CROSSES the knot between
+two hanging steps (crossedKnot; `was` is NaN on his first hanging step, so a catch is never a crossing). 3-7 must hang the knot's roof
+root join-compliant (levelCheck 3b: each end 44 px over a lip) and put the knot just past the lip, so the root is down before any catch
+over the hub (a missed catch then costs a climb back up the let-down root, never the whole loop). A running jump off the lip catches the
+rope already past the knot: the root never lets down. ENG-37A's toy hid it: its root starts 250 px in over the roof (so it never meets
+the join rule), and loopToy.test.ts only asserts that "checkpoints are out of order" is absent, not that the level check is clean.
+
+THE FIX (one place): his FIRST hanging step on the knot's rope lets the root down when he is AT or PAST the knot, "past" meaning the far
+side of the knot from the roll (the row's x). A crossing, either way, still lets it down. Nothing else changes: a respawn and a flag
+start behave exactly as before; no live stage lays a let-down root (the lock proves it).
+
+THE TOY: 3-86's roof root is hung join-compliant (each end 44 over a lip) with its knot just past the lip, as 3-7 lays it; and the test
+is TIGHTENED: validateStage on 3-86, both settings, returns an EMPTY error list (a check is never loosened; this one gets stricter).
+
+TESTS (loopToy.test.ts or a letDown test beside it): (a) a catch past the knot lets it down; (b) a catch on the roll's side, then
+crossing, lets it down; (c) a catch on the roll's side that never crosses does not; (d) a respawn and a flag start as before. PLANTED:
+the old crossing-only rule makes (a) RED; the toy's old root (250 in) makes the empty-error-list test RED. Log both.
+
+THE BAR: tsc; the whole test file of what you changed; loopBots on 3-86 both settings as ENG-37A ran it (its 108 rows), 0 rescues;
+the lock vs 4cbd04c4a: 102/102 unchanged; drawcheck 3-86 both ways; `npx tsx tools/team/touched.ts 4cbd04c4a` and run EVERY file it
+lists (if it lists more than 40, say so at once and the lead rules).
+REPORT: reference/qa-reports/ENG-37C/REPORT.md, one page: start and end from date, minutes against the clock, cost, every counts line,
+the planted log, final hash. CLOCK: 45 minutes from your start, hard stop 1 h 15. DIRECT-37 merges your final head by hash.
