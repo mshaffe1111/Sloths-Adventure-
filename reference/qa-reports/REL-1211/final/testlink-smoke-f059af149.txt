@@ -1,3 +1,4 @@
 # testlink smoke on f059af149cf5e2236101ce04d4f024e79991cd4b
 Fri Dec 11 18:45:54 EST 2026
 title: load 968 ms, 34 requests, 48.8 MB by load, 53.2 MB in all, 11 <img> decoded, 0 problems
+1-1: load 1335 ms, 80 requests, 75.1 MB by load, 83.6 MB in all, 7 <img> decoded, 0 problems
