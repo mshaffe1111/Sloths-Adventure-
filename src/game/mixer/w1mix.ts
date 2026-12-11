@@ -1289,7 +1289,7 @@ function buildMix(config: LevelConfig, seed: number, easy: boolean, S: MixSpec):
     const inside = L.P.find((p) => q.x > p.x && q.x < p.x + p.width && q.y > p.y - 20 && q.y < p.y + p.height);
     if (inside) q.y = inside.y - 40;
   }
-  const chk = validateStage(stage, { rooms: false });
+  const chk = validateStage(stage, { rooms: false, slots: false });
   const out = new Set(chk.errors.map((e) => /^flower #(\d+) .* out of reach/.exec(e)?.[1]).filter(Boolean).map(Number));
   stage.collectibles = stage.collectibles.filter((q) => !(q.type === 'flower' && out.has(q.id)));
   // (a mark the check can't reach moves to the nearest piece it can, standing clear under nothing: the mark stays in its own stretch)

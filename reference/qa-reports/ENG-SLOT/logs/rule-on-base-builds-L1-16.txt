@@ -1,0 +1,66 @@
+   1-1: walk-under slot at x=28670: walking left on the floor x28670-28757 y606, he passes under the shelf x28042-28670 y584 (24 deep, no wall under 50) and falls
+   1-1: walk-under slot at x=28602: walking left on the floor x28602-28677 y761, he passes under the shelf x28118-28602 y737 (24 deep, no wall under 50) and falls
+   1-1: walk-under slot at x=28065: walking right on the floor x27975-28065 y827, he passes under the shelf x28065-28167 y804 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2044: walking left on the floor x2044-2421 y4569, he passes under the shelf x1677-2044 y4545 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=928: walking right on the floor x644-928 y1709, he passes under the shelf x928-1341 y1687 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2582: walking left on the floor x2582-2850 y5534, he passes under the shelf x2275-2582 y5508 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1552: walking left on the floor x1552-1894 y761, he passes under the shelf x1138-1552 y739 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2850: walking left on the floor x2850-3110 y5102, he passes under the shelf x2587-2850 y5079 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2302: walking left on the floor x2302-2639 y4733, he passes under the shelf x1985-2302 y4707 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2850: walking left on the floor x2850-3110 y5737, he passes under the shelf x2556-2850 y5714 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1036: walking right on the floor x754-1036 y2032, he passes under the shelf x1036-1413 y2007 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1132: walking right on the floor x825-1132 y6245, he passes under the shelf x1132-1527 y6221 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2593: walking left on the floor x2593-2850 y5257, he passes under the shelf x2345-2593 y5235 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2586: walking left on the floor x2586-2850 y5042, he passes under the shelf x2316-2586 y5018 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2329: walking left on the floor x2329-2672 y5210, he passes under the shelf x2041-2329 y5186 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2276: walking left on the floor x2276-2632 y4724, he passes under the shelf x2005-2276 y4699 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=524: walking left on the floor x524-855 y2918, he passes under the shelf x154-524 y2895 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=989: walking left on the floor x989-1374 y1713, he passes under the shelf x624-989 y1688 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2566: walking left on the floor x2566-2850 y5853, he passes under the shelf x2255-2566 y5828 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1978: walking left on the floor x1978-2275 y5517, he passes under the shelf x1696-1978 y5495 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1979: walking left on the floor x1979-2337 y2508, he passes under the shelf x1604-1979 y2482 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1158: walking right on the floor x838-1158 y6860, he passes under the shelf x1158-1538 y6834 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1983: walking left on the floor x1983-2365 y4604, he passes under the shelf x1601-1983 y4579 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=430: walking right on the floor x128-430 y3630, he passes under the shelf x430-827 y3605 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=1938: walking right on the floor x1641-1938 y7482, he passes under the shelf x1938-2255 y7456 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=1410: walking left on the floor x1410-1752 y6865, he passes under the shelf x1127-1410 y6843 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=1504: walking left on the floor x1504-1735 y7979, he passes under the shelf x1190-1504 y7957 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=1406: walking left on the floor x1406-1625 y8005, he passes under the shelf x1125-1406 y7980 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=2212: walking left on the floor x2212-2537 y7176, he passes under the shelf x1906-2212 y7154 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=697: walking left on the floor x697-999 y8859, he passes under the shelf x407-697 y8834 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=2038: walking left on the floor x2038-2306 y7085, he passes under the shelf x1741-2038 y7061 (24 deep, no wall under 50) and falls
+   4-6: walk-under slot at x=1862: walking right on the floor x1529-1862 y7672, he passes under the shelf x1862-2178 y7650 (24 deep, no wall under 50) and falls
+SLOT 1-1|x28670|left|shelf 28042-28670 y584 :: normal L3
+SLOT 1-1|x28602|left|shelf 28118-28602 y737 :: easy L4
+SLOT 1-1|x28065|right|shelf 28065-28167 y804 :: easy L4
+SLOT 4-1|x2044|left|shelf 1677-2044 y4545 :: normal L1, easy L1
+SLOT 4-1|x928|right|shelf 928-1341 y1687 :: normal L1, easy L1
+SLOT 4-1|x2582|left|shelf 2275-2582 y5508 :: normal L3, easy L3
+SLOT 4-1|x1552|left|shelf 1138-1552 y739 :: normal L3, easy L3
+SLOT 4-1|x2850|left|shelf 2587-2850 y5079 :: normal L4, easy L4
+SLOT 4-1|x2302|left|shelf 1985-2302 y4707 :: normal L4, easy L4
+SLOT 4-1|x2850|left|shelf 2556-2850 y5714 :: normal L5, easy L5
+SLOT 4-1|x1036|right|shelf 1036-1413 y2007 :: normal L5, easy L5
+SLOT 4-1|x1132|right|shelf 1132-1527 y6221 :: normal L6, easy L6
+SLOT 4-1|x2593|left|shelf 2345-2593 y5235 :: normal L6, easy L6
+SLOT 4-1|x2586|left|shelf 2316-2586 y5018 :: normal L8, easy L8
+SLOT 4-1|x2329|left|shelf 2041-2329 y5186 :: normal L9, easy L9
+SLOT 4-1|x2276|left|shelf 2005-2276 y4699 :: normal L10, easy L10
+SLOT 4-1|x524|left|shelf 154-524 y2895 :: normal L11, easy L11
+SLOT 4-1|x989|left|shelf 624-989 y1688 :: normal L11, easy L11
+SLOT 4-1|x2566|left|shelf 2255-2566 y5828 :: normal L14, easy L14
+SLOT 4-1|x1978|left|shelf 1696-1978 y5495 :: normal L14, easy L14
+SLOT 4-1|x1979|left|shelf 1604-1979 y2482 :: normal L14, easy L14
+SLOT 4-1|x1158|right|shelf 1158-1538 y6834 :: normal L16, easy L16
+SLOT 4-1|x1983|left|shelf 1601-1983 y4579 :: normal L16, easy L16
+SLOT 4-1|x430|right|shelf 430-827 y3605 :: normal L16, easy L16
+SLOT 4-6|x1938|right|shelf 1938-2255 y7456 :: normal L1, easy L1
+SLOT 4-6|x1410|left|shelf 1127-1410 y6843 :: normal L3, easy L3
+SLOT 4-6|x1504|left|shelf 1190-1504 y7957 :: normal L4, easy L4
+SLOT 4-6|x1406|left|shelf 1125-1406 y7980 :: normal L5, easy L5
+SLOT 4-6|x2212|left|shelf 1906-2212 y7154 :: normal L9, easy L9
+SLOT 4-6|x697|left|shelf 407-697 y8834 :: normal L12, easy L12
+SLOT 4-6|x2038|left|shelf 1741-2038 y7061 :: normal L14, easy L14
+SLOT 4-6|x1862|right|shelf 1862-2178 y7650 :: normal L15, easy L15
+slotbase: 3264 base builds (layouts 1-16, both settings), 32 distinct walk-under slots
+EXIT 0

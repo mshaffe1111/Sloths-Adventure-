@@ -1,0 +1,5 @@
+1-1 normal 3 (base build): 1 slots
+   1-1: walk-under slot at x=28670: walking left on the floor x28670-28757 y606, he passes under the shelf x28042-28670 y584 (24 deep, no wall under 50) and falls
+1-1 normal 4 (base build): 2 slots
+   1-1: walk-under slot at x=26008: walking right on the floor x25918-26008 y836, he passes under the shelf x26008-26062 y813 (24 deep, no wall under 50) and falls
+   1-1: walk-under slot at x=26062: walking left on the floor x26062-26140 y836, he passes under the shelf x26008-26062 y813 (24 deep, no wall under 50) and falls

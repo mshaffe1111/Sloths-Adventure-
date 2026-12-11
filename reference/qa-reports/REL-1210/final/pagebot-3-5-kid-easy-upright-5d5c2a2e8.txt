@@ -1,0 +1,29 @@
+# pagebot 3-5-kid-easy-upright on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c (vite dev, the lead's pagebot.mjs, fresh save)
+Fri Dec 11 12:37:31 EST 2026
+{"stage":"3-5","bot":"kid","setting":"easy","orient":"upright","wall":359,"end":"shrine","g":352.1,"x":28761,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.5s x380: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x666: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1237: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.1s x1375: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 9.1s x2213: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 10.7s x2637: Dot+3One of these plants isn't like the others. Hmm.Skip tips
+  SAID 13.8s x3493: DotA flag! Fall, and you start again here.
+  SAID 14.3s x3632: Dot+1A flag! Fall, and you start again here.
+  SAID 15.8s x4056: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 16.3s x4193: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 27.5s x7259: DotFlick up by the post to grab on.
+  SAID 28.1s x7433: Dot+3In the moss! Hold still!
+  SAID 40.8s x10127: DotFlick up by the post to grab on.
+  SAID 41.9s x10127: Dot+2Flick up by the post to grab on.
+  SAID 45.5s x10127: Dot+1Flick up by the post to grab on.
+  SAID 61.8s x10251: PokeyI was good at quiet, I was, just never this quiet, ever.
+  SAID 73.1s x10505: DotDon't. Move.
+  SAID 168.7s x14432: DotIt stops at the light! ...Can we live here?
+  SAID 182s x17112: DotIt goes where the noise goes. So give it one.
+  SAID 182.5s x17233: Dot+1It goes where the noise goes. So give it one.
+  SAID 191.2s x17846: DotIt goes where the noise goes. So give it one.
+  SAID 336.2s x24478: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 348.5s x27877: DotNearly right is a terrible kind of right.
+  SAID 351s x28586: Dot+1Nearly right is a terrible kind of right.
+EXIT 0
+Fri Dec 11 12:43:33 EST 2026

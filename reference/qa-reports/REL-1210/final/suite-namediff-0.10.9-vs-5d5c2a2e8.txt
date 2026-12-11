@@ -1,0 +1,113 @@
+# suite name diff: 0.10.9 run 48453927816 (bd07a3db5) vs 0.10.10 run 48829976904 (5d5c2a2e8)
+old 5169 tests [824, 916, 841, 996, 852, 740], new 5260 tests [761, 819, 1003, 879, 902, 896]
+  + 1x 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)
+  + 1x 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level's line takes its place at once, and it comes right after, unseen
+  + 1x 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+  + 1x 1. the level's card, read and left unread, gives way to the level's next line (not its 3x): 3-4's "Ooh" card held "Stand still" 15 s
+  + 1x 1. the level's own warning (a must), read and left unread, gives way to the level's next line too (3-3 on the page: "I'm not hiding..." waited 19 s behind the warning card's 3x); the game's own must cards stay as they were (storySeen.test)
+  + 1x 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+  + 1x 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+  + 1x 1. the tap's lesson rode on a card the level's line came in over: the next card that waits to be read carries it
+  + 1x 1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays
+  + 1x 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip's 12 s
+  + 1x 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+  + 1x 1. waiting together: the line the level lays goes before a general tip queued ahead of it (3-5: the border line waited behind the fern tip)
+  + 1x 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find's fern
+  + 1x 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before
+  + 1x 2. a card cut short by a warning about a thing he has since passed is not finished later (seen once in this stage is enough)
+  + 1x 2. the level's own lines and the urgent ones are never dropped as behind him
+  + 1x 2. up: a card about a thing he has passed goes once read (its reading time), not after its 3x or its 12 s cap
+  + 1x 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip came on screen 2,000 px past the fern)
+  + 1x 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt by slot)
+  - 1x 3-6 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-6 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-6 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-6 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-6 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-6 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3-8 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 px) and the last before he is at the exit
+  + 1x 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else
+  + 1x Dot keeps close: never more than her leash from his middle (walking, turning, a drop, up and down a vine, along a root, a respawn); a vine's next grip lit
+  + 1x Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+  + 1x Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+  + 1x ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it
+  + 1x ENG-36G round 2, a wall's fit: for any box, every copy keeps the picture's shape (never stretched), the copies cover the box edge to edge, its floor on the floor, its ceiling kept, mirrored joins meet
+  + 1x ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a dark's mushrooms are laid where written, each with its light, and none where none are
+  + 1x ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail never gives a fern away); the toy's trail lays
+  + 1x ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+  + 1x ENG-36R job 7, a rock cover's face: drawn at its own scale (max(1, height / its height)), never stretched to the cover's width; the picture's own edge at the mouth, mirrored copies on across edge to edge, floor on floor, every join meeting itself (3-6's last d
+  + 1x Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+  + 1x Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+  + 1x Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+  + 1x THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+  + 1x a card and a hover already up ease out from under the count box within 0.5 s, and back after it, at every size
+  + 1x a dark Dot's light runs through never says the fallback "stand still" line (the lamp is the light); other darks still do
+  + 1x a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothing
+  + 1x a fern-things stage: the slots fill in find order with the things found, the chip's own ids
+  + 1x a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+  + 1x a hollow laid back: grotto draws the glowworm grotto over its box; one without draws the small hollow, each over its box
+  + 1x a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum time (1.5 s) first, and no more
+  - 1x a line the stage lays goes before an aside and plain information waiting with it; the card up has its whole reading time first, and no more
+  - 1x a stage teach line never makes a lesson give way before it has been read its reading time
+  + 1x a stage teach line never makes a lesson give way before its minimum time (1.5 s); the lesson comes back once after it
+  - 1x a teach line comes as soon as the line up is done (a breath), not after Tips' 30 s gap: it belongs to the beat just ahead
+  + 1x a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it
+  + 1x a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern and its find draw it)
+  + 1x a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+  + 1x a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
+  + 1x a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
+  + 1x asleep outside its loop it drifts back at its rest speed, every frame, both settings; a planted copy of the old clamp is caught
+  + 1x b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
+  + 1x c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
+  + 1x c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
+  + 1x d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+  + 1x e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as "GRANDMA'S BUTTON TIN!" in the real engine (ENG-36R: it read BUTTONTIN)
+  + 1x e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
+  + 1x flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+  + 1x goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+  + 1x her card is never under the score's pill or its +N when it blooms: its place is kept off while it is hidden too
+  + 1x her card placed again glides to its new place at her rest ease, never a jump; a new card goes straight to its place (ENG-36K)
+  + 1x never faster than her rest ease; held while he presses her card; settles exactly
+  + 1x never fully black: with nothing else lit, the darkest point in the lamp's stretch is the grotto's faint glow (15%)
+  + 1x no blind jump: a planted dark hazard (an animal under a drop, out of her reach 200 px before it) is NAMED, and the level is refused
+  + 1x no blind jump: the toy lays clean on both settings; its pits and crumbling shelves glow on their own
+  + 1x on the engine (both settings): the lamp starts at its x, Dot rests at it, keeps close up the vine, cuts one oval and caps the veil at 85%
+  + 1x planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+  + 1x planted: the fern skill off, the kid is held at the shut fern door
+  + 1x played: each of 3-6's says lines is said once, where the file put it, on both settings
+  + 1x played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+  + 1x played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+  + 1x the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+  + 1x the box asks her guide: a room she has not seen yet, or not reached, waits; with no guide running it does not
+  + 1x the box waits for her: never seen over her card or its tag, and fades in once she is clear (about 0.5 s, then 150 ms)
+  + 1x the box's rect is where VineHud puts it: centred under the counter, under its "+1"
+  + 1x the careful player searches the glinting fern and walks through its door, never stuck, both settings
+  + 1x the check catches a planted fault: no push (they stay under the box)
+  + 1x the check catches a planted fault: the box at once
+  + 1x the check catches a planted fault: the old rule, kept off only while it shows
+  + 1x the check catches a planted jump: a card placed again shown at its new place at once
+  + 1x the check catches a planted overlap: the box left out of her room
+  + 1x the check catches a planted snap: the room top set at once (the card jumps)
+  + 1x the count's box never meets Dot's room (her card) at any phone size, upright or sideways
+  + 1x the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+  + 1x the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+  + 1x the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+  + 1x the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+  + 1x the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+  + 1x the floor in front of his feet is in full light at least 160 px, both ways up, both settings, facing either way
+  + 1x the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  + 1x the glowing mushrooms: each drawn where laid (~0.4 Pokey tall, its foot on its floor) with its halo; none off the view; none when none laid
+  + 1x the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+  + 1x the lamp's shape: upright 220/120/320/280 and sideways 360/160/200/220 from her, Easy 25% bigger; full light inside, the faint glow outside
+  + 1x the light query: each hole profile is its baked picture's stops; no light leaves the veil at its strength; no veil is all light
+  + 1x the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)
+  + 1x the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+  + 1x the ten beats in order, end to end with no hole, both settings the same stretches
+  + 1x up: a stock lesson's move tip steps aside for the stage teach line at its 1.5 s minimum, and comes back once after it
+  - 1x up: a stock lesson's move tip, once read, steps aside for the stage teach line, and comes back once after it

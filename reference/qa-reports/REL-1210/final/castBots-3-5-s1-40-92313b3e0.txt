@@ -1,0 +1,14 @@
+# castBots-3-5-s1-40 on 92313b3e0c7157586c927c7586aad6c78bb44adf
+Fri Dec 11 11:49:59 EST 2026
+castBots 3-5, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 287 s (min 246.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+kid    easy   PASS 40/40; under the floor 0; time median 351.7 s (min 275.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  normal PASS 40/40; under the floor 0; time median 247 s (min 246.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+adult  easy   PASS 40/40; under the floor 0; time median 274.8 s (min 272.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  normal PASS 40/40; under the floor 0; time median 506.2 s (min 468.8); hits 16 lives 0 (tangle 16); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+child  easy   PASS 40/40; under the floor 0; time median 385.6 s (min 366); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle normal PASS 40/40; under the floor 0; time median 321.1 s (min 252.5); hits 8 lives 0 (tangle 8); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+middle easy   PASS 40/40; under the floor 0; time median 360 s (min 284.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+expert normal PASS 40/40; under the floor 0; time median 314.2 s (min 249.6); hits 1 lives 0 (tangle 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 240
+EXIT 0
+Fri Dec 11 11:51:12 EST 2026
