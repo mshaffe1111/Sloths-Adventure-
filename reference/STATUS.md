@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -484,8 +484,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
-- LIVE World 4 walk-under slots (ENG-SLOT found, known-listed 12-11): 4-1 x2044 L and x928 R, 4-6 one: he walks under a shelf
-  24-26 deep and falls. Fix the layouts, then the known file shrinks. And the engine question: a shelf under 50 deep is no wall (engine.ts:3012).
+- LIVE World 4 walk-under slots (ENG-SLOT found, known-listed 12-11 in src/game/walkUnderSlot.known.json): NINE, 4-1 two in each of
+  layouts 1, 3, 4 and 4-6 one in each (corrected 3:44 PM; all nine walked in RealPlay, REPORTED): he walks under a shelf 24-26 deep and falls. Fix the layouts, then the known file shrinks. And the engine question: a shelf under 50 deep is no wall (engine.ts:3012).
 0. (12-11, tools) castBots' route is traced once at the start: it never holds a let-down root once down (3-7's R2-miss rescues), and it goes
    down from a thin roof ledge wherever a floor starts under it (DIRECT-37). The engine line re-plans the route on a let-down.
    DAILY CLOSE candidate (the one change): today 5 engine faults surfaced only when a level composed the pieces (the let-down catch, the
