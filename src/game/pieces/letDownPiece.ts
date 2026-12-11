@@ -11,7 +11,8 @@
  *     engine.ts startAtFlag, which marks every flag up to it reached and then respawns him) finds it down when any flag laid after the
  *     root's beat is reached (`after`: he crossed the knot to get there). A FRESH start (from the map) lays it rolled again: a new run
  *     starts at the start, and the loop is told again.
- * Code-drawn STAND-IN (ENG-37A, named): a brown coil, then a brown strand with leaf nodes, until the lead's painted pair comes in.
+ * Code-drawn STAND-IN (ENG-37A, named): a tied brown coil on the lip and a knot on the root, then a brown strand with leaf nodes, until
+ * the lead's painted pair comes in.
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -107,7 +108,7 @@ export class LetDownPiece implements StagePiece {
     const v = host.view, x0 = v.x - 100, x1 = v.x + v.w / Math.max(0.01, v.zoom) + 100;
     for (const r of this.runs) {
       const d = r.d;
-      if (d.x < x0 || d.x > x1) continue;
+      if (Math.max(d.x, d.knot) < x0 || Math.min(d.x, d.knot) > x1) continue;
       const k = r.down ? unrolled(host.t - r.at) : 0;
       const len = (d.bottom - d.top) * k;
       ctx.save();
@@ -124,16 +125,35 @@ export class LetDownPiece implements StagePiece {
           ctx.fill();
         }
       }
-      // (the coil: whole while rolled, shrinking as it pays out; its tie on the ledge's lip)
-      const c = LET_DOWN.coil * (1 - 0.65 * k);
-      ctx.fillStyle = '#4a3220';
+      // (the coil: a bundle of root lying on the ledge's lip, tied; it pays out as it unrolls)
+      const k2 = 1 - 0.7 * k, rx = (LET_DOWN.coil * 0.65) * k2, ry = (LET_DOWN.coil * 0.38) * k2, cy = d.top - ry;
+      ctx.fillStyle = '#5a3c22';
       ctx.beginPath();
-      ctx.arc(d.x, d.top - c / 2 + (k > 0 ? 4 : 0), c / 2, 0, Math.PI * 2);
+      ctx.ellipse(d.x, cy, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#7a5634';
+      ctx.strokeStyle = '#8a6038';
       ctx.lineWidth = 2;
+      for (const f of [0.75, 0.5]) {
+        ctx.beginPath();
+        ctx.ellipse(d.x, cy, rx * f, ry * f, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      // (its tie: a short end hanging over the lip)
+      if (k < 0.05) {
+        ctx.fillStyle = '#4a3220';
+        ctx.fillRect(d.x - 3, d.top - 2, 6, 14);
+      }
+      // (the KNOT on the root: what lets it down when he creeps over it)
+      const R = d.rope, ky = ropeYAt({ ...R, id: 0 } as never, d.knot);
+      ctx.fillStyle = r.down ? '#5a3c22' : '#6e4a2a';
       ctx.beginPath();
-      ctx.arc(d.x, d.top - c / 2 + (k > 0 ? 4 : 0), c / 4, 0, Math.PI * 1.6);
+      ctx.ellipse(d.knot, ky + 1, 9, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#a07040';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(d.knot - 6, ky - 3);
+      ctx.lineTo(d.knot + 6, ky + 5);
       ctx.stroke();
       ctx.restore();
     }
