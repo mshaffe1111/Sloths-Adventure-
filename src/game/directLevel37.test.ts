@@ -11,6 +11,7 @@ import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
+import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
@@ -69,6 +70,7 @@ test('the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and w
   for (const w of Object.values(WORDS)) assert.equal(DOT_LINES.filter((r) => r[4] === w || r[5] === w || r[6] === w).length, 1, w);
   assert.deepEqual([stageSpec(3, 7)?.type, stageSpec(3, 7)?.name, stageSpec(3, 7)?.desc], ['sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.']);
   assert.deepEqual(STAGE_CLUES['3-7'], { title: 'The Humming Dark', text: 'Something past the dead end is humming. Dead ends do not hum.' });
+  assert.equal(STAGE_LINES['3-7'], 'Past the dead end, something hummed. We went the long way round to find it. The long way is my best way.');
   const way = DOT_LINES.find((r) => r[0] === 'way.3-7')!;
   assert.equal(way[5], "I can still hear it humming. It's being very patient with us.");
   // (the level lays only its own words: no old relic-hunt hint is laid in it)
@@ -109,7 +111,9 @@ test('the loop: the flags in the order he meets them; the knot over the roof led
     assert.deepEqual(cps.map((c) => (c as { order?: number }).order), X.flags.map((_, i) => i), `${s}: each flag's order`);
     // (the start's flag is west of the spawn: met by a player who goes west first, and by one coming back from the Hall)
     assert.ok(X.flags[0].x < X.spawn && X.flags[0].x > X.hub[0]);
-    const [d] = all(s, 'letDowns');
+    const [d, d2] = all(s, 'letDowns');
+    assert.deepEqual(d2, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 });
+    assert.ok(d2.x - X.roofM[1] === 24 && d2.knot > X.r2[0] && d2.knot < X.roofM[1] && d2.x < X.chasm[0], "the second let-down at the middle ledge's lip over the Hall, its knot on R2 over the ledge");
     assert.deepEqual(d, { x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt });
     assert.ok(d.knot < X.roofW[1] && d.knot > X.r1[0], 'the knot over the roof ledge, where the root is caught');
     assert.ok(d.x > X.roofW[1] && d.x - X.roofW[1] === 24 && d.x > X.hub[0], "the let-down at the roof's lip, its foot on the hub floor");

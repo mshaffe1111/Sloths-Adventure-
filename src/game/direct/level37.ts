@@ -76,8 +76,10 @@ export const X = {
   /** the roof ledge over the Hall's middle (700 long: R1 drops him on its west end, R2 is caught at its east lip), R2 over the Hall's end,
    *  the roof's east ledge over the chasm, the thread down at its lip, the far ledge's lip 20 px under the east ledge's end (the bots'
    *  route goes down where the floor under a thin ledge begins: with the far ledge further under it every bot paced the ledge, bots r3,
-   *  r4, r6) */
-  roofM: [9300, 10000] as const, r2: [10000 - OVER, 10400 + OVER] as const, roofE: [10400, 10800] as const, threadDown: 10824,
+   *  r4, r6). A SECOND let-down root at the middle ledge's east lip, its knot 8 px in on R2 (the lead's ruling, 1:15 PM): a missed R2 catch
+   *  drops him into the Hall, and that root takes him back up to the middle ledge, one climb (13 of 15 rescues in bots r7 were that
+   *  miss). Rolled until he hangs from R2, so the Hall at the start still leads only to the dead end */
+  roofM: [9300, 10000] as const, r2: [10000 - OVER, 10400 + OVER] as const, letDown2: 10024, knot2: 10000 - OVER + 8, roofE: [10400, 10800] as const, threadDown: 10824,
   /** 8-9 the far ledge, the hidden door (the mouth), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
    *  river's middle; the waking line on the wall's specks, 100 apart */
   far: [10780, 14700] as const, mouth: 11400, tunnel: 12400, river: 13200, line: { x0: 11500, x1: 12400, step: 100 },
@@ -198,6 +200,7 @@ function layout(s: Setting): DirectLayout {
       name: '8 over the dead end', x0: X.roofM[1], x1: X.roofE[1],
       floors: [dark(X.roofE[0], X.roofE[1], Y.roof)],
       roots: [{ x0: X.r2[0], x1: X.r2[1], floor: Y.roof, up: ROOF_UP, required: true, petals: 2 }],
+      letDowns: [{ x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 }],
       threads: [{ x: X.threadDown, top: Y.roof, bottom: Y.far, look: 'dark', climb: true, glints: true }],
       says: [say(X.say.above, 'above', BAND.roof)],
     },
