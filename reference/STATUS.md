@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -652,6 +652,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   lead's words, lines only (lineSecs 1.2 + 0.32/word, queued back to back): hold -> "Ooh, warm! Put it down. Let it look." (7); cradle -> "Heavy
   enough to hold a door. Unlike me." (8): ~2.2 s sooner for both late cards. Proof: geometry sha unchanged, the files, the 4 traces with the bar
   passing. Geometry (+1,200 px, ~1 h 10) rejected: past the freeze. The 6 PM message named the old two card words: Matt hears the new ones at ship.
+  6:08 PM: 3-7 ACCEPTED (57864a2e3). THE LEAD'S PLAY (CHECKED; pagebot on vite :5237 at 57864a2e3; logs and stills in
+  reference/qa-reports/LEAD-1211/play37-final/): adult Normal upright SHRINE 146.9 s, kid Easy sideways SHRINE 149.7 s; both 0 lives, 0 hits, 0
+  rescues, 0 page/console errors; every line in order (start, first thread, big knot, over the dead end, river + 'I take back...'); no Too/So-dark
+  line. Stills LOOKED AT: the knot rope, the dead end from above, the river room both ways, the shrine; the longer tunnel (DIRECT-37's H0 both
+  ways, 8c6447857): lit blue rock, mushrooms, a petal: not bare. Rough spots named (engine HUD, not 3-7's): upright Dot hovers over the shrine's
+  'The glowworms light the way out.' caption; sideways the score badge overlaps 'Touch the door!'. SENT REL-1211: merge 57864a2e3 for phase 2; wait
+  for 3-8's new hash; What's New lines are the lead's. DIRECT-37 ARCHIVED; cost $53.49 (get_session). Active lanes 2: DIRECT-38, REL-1211.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
