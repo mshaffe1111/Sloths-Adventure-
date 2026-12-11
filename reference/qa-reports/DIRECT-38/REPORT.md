@@ -9,8 +9,8 @@ against my 2 h** (about 30 min over, inside the lead's 3 h line, accepted at 3:0
 One glow-bead from the drip to the last gate: 17,240 px wide, 2,290 px of climb, world 3,200 tall. 26 light-only ledges, 3 cradles.
 | beat | x | what he does |
 |---|---|---|
-| 1 lights out | 0-1500 | the dark from 500; an eye pair far back (1000); the drip (1250); Dot's start line; "Ooh, it's warm." the room's hold tip |
-| 2 set it down | 1500-3000 | the second card; cradle 1 on flat moss (the bead SET in it latches it), its gate lifts, the bead rolls home; the cradle line as two cards |
+| 1 lights out | 0-1500 | the dark from 500; an eye pair far back (1000); the drip (1250); Dot's start line; the hold card at the pickup |
+| 2 set it down | 1500-3000 | the cradle card; cradle 1 on flat moss (the bead SET in it latches it), its gate lifts, the bead rolls home |
 | 3 toss up | 3000-3700 | the cliff 280 up: a toss onto the ledge on its face, a double jump, a toss onto the shelf |
 | 4 throw forward | 3700-9500 | the soft dip (one ledge); pit A (two ledges); pit B (one); pit D the rising pit (three ledges 50 up, the far shelf at their height); pit J the climb over the pit (two tosses up hung ledges over a deadly pit, a throw across) |
 | 5 breather | 9500-10950 | a heart; the book (w3_book) by a fern; a soft dip whose ledge lies under an eye pair: a bead there sends it away; "Did... the dark just blink?" |
@@ -19,8 +19,10 @@ One glow-bead from the drip to the last gate: 17,240 px wide, 2,290 px of climb,
 | 8 the top | 14030-16490 | pit H the long ledge (300 wide, carried along); pit F (a toss up onto a ledge hung over it, a throw across); cradle 3, its gate (the way on) |
 | 9 out | 16490-17240 | Pokey's line; the shrine 16940 |
 Flags 1500 3200 4600 6200 7840 9400 10920 12390 13900 14200 15700 (1,500-1,900 px of path each, a climb counted); Easy a heart by each.
-**The words** (the lead's, each one row in dotLinesData.ts, held in directLevel38.test.ts): all ten, the cradle line as two cards (12-word
-cap, the lead's ruling 1:20 PM), the miss line on the room's `roll` tip (ENG-38B). **Text rows:** stagePlan 3-8 'Throw the Light' (sprint);
+**The words** (the lead's, each one row in dotLinesData.ts, held in directLevel38.test.ts): nine cards. The opening is five cards, one each
+(the lead's ruling 5:11 PM, after the page trace showed three of seven opening cards late): the hold card "Ooh, it's warm. Put it down! Let it
+look for us." (the room's hold tip) and the cradle card "Heavy enough to hold a door. Like me. Okay, not like me."; the miss line on the
+room's `roll` tip (ENG-38B). **Text rows:** stagePlan 3-8 'Throw the Light' (sprint);
 way.3-8 "It goes the speed it goes."; journal 3-8 (the lead's words); w3_book's hint (the lead's words); the clue 'Something Still' kept.
 **Cut, by ruling:** the look-down line (25-look-down: nothing lit below); the petal stair (no job, a bot trap); pit G (the bead bot has
 no throw down onto a ledge under the lip: engine line's list).
