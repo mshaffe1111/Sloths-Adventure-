@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -405,6 +405,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the lead OK'd its step-3 touched run on 8355a74fc now, only the delta on the new phase-1 hash. DIRECT-38 3:20 PM (REPORTED): 3-8's
   LOOK DOWN line CUT (nothing lit below from the shaft's top; the line would lie: accepted); eyes and card stills being retaken; first gate
   draws as the stone that rides up (ENG-38B's look, accepted at its review). The lead's typed time in a message ('3:4x'): read the clock.
+  3:35 PM: DIRECT-37 FIX checkpoint: da068cfb6 [skip ci]; diff vs 09c55760f READ by the lead = level37.ts roof walk only (ROOF_DEEP 80, top 850,
+  ditch floors 40) + fix/ logs + the probe tool; walk probe 24/24 held + one hop out (before: 24/24 fell) READ. Now the bar (castBots 1-40 etc).
+  REL-1211 checkpoint 2 3:29 PM (REPORTED): lock 100/102 vs main 717888b01, only 3-6 and 3-7 move; 3-6 byte-for-byte REL-1210's; touched set
+  (450 files) running on 8355a74fc, ~1 h.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
