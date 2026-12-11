@@ -136,6 +136,12 @@ try {
         await stand(X.pitD[0] - 110, Y.sh1); await bead({ held: true }); await step(300); await send('fwd');
         await step(1100); await shot('14-pitD-throw-up-landed');
       }
+      if (want('17')) {
+        // (pit J, the climb over the pit: a toss up from the lip onto the hung ledge, then from it onto the higher one)
+        await stand(X.pitJLedges[0].x - 111, Y.sh2); await bead({ held: true }); await step(300); await send('up');
+        await step(330); await shot('14b-pitJ-toss-flying'); await step(900); await shot('14c-pitJ-first-ledge-lit');
+        await stand(X.pitJLedges[0].x, X.pitJLedges[0].y); await bead({ ledge: LI.pitJ + 1 }); await step(1200); await shot('14d-pitJ-second-ledge');
+      }
       if (want('9')) {
         await stand(X.soft2Ledge - 286, Y.sh2); await step(1200); await shot('15-eyes-watching');
         await bead({ held: true }); await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
