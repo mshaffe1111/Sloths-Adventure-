@@ -136,8 +136,8 @@ try {
       await until(() => window.__engine().player.x <= 1150, 200);
       await shot('10-camera-going-west', { x: 900, y: L.hub });
       await page.keyboard.up('ArrowLeft');
-      // 11 THE HUB'S ROOT KNOT (painted): from the start, facing east, the landmark beside him
-      await stand(1480, L.hub, 1500, 1);
+      // 11 THE HUB'S ROOT KNOT (painted): at its foot, facing east, the landmark over him (upright's narrow view holds it from here)
+      await stand(1760, L.hub, 1500, 1);
       await shot('11-root-knot-hub', { x: 1950, y: L.hub - 200 });
       // 12 P5b THE BAR ON THE WEST LEG, a fresh run: from the start west to the shaft (the real left key): the bar rises going west
       await page.evaluate(() => window.__play('3-86'));
