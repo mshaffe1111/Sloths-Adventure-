@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -176,6 +176,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   crossing still does); 3-86 root join-compliant (each end 44 over a lip), knot just past the west lip. REPORTED: loopToy 22/22; validateStage
   3-86 [] both; planted 2/2 RED. CHECKED by the lead 1:18 PM: diff read (the engine change is that one condition). SENT to DIRECT-37 to merge
   now, with the rule: the roll lies at the lip he catches FROM. Its bar runs on.
+  1:21 PM (its message typed "1:25": told): loopBots 3-86 106/108: the child cannot catch a root whose end lies only 44 px over the ledge
+  (37A's reason for 250 in); the same misses as 3-7's 13 Hall rescues at R2's 44 px join. RULING REVERSED by the lead 1:22 PM: JOB 2 (brief
+  appended): levelCheck 3b's model fixed so a rope end may lie MORE than 44 over its ledge (at least 36); nothing passing today may fail,
+  validate/world1 names unchanged; the toy back to an easy catch; loopBots 108/108. Hard stop 2:40 PM. ALSO FOUND by the lead reading
+  level37.ts 35cb29c4c: 3-7's knots sit WEST of their rolls (7864 vs 7924; 9964 vs 10024), on the roll's side for the new rule: the root
+  would stay rolled on most catches. Sent to DIRECT-37: knot at roll + 8; generous rope ends once job 2 lands.
   ENG-38B 1:14 PM: pushed its code head b86576263 WITHOUT [skip ci] before my word (owned): that is its one CI run; every later push [skip ci].
   touched.ts vs 98be3f7e7: 283 files = its own list; running beside the lock at concurrency 2.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,

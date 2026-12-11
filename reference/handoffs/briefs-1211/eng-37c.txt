@@ -32,3 +32,13 @@ the lock vs 4cbd04c4a: 102/102 unchanged; drawcheck 3-86 both ways; `npx tsx too
 lists (if it lists more than 40, say so at once and the lead rules).
 REPORT: reference/qa-reports/ENG-37C/REPORT.md, one page: start and end from date, minutes against the clock, cost, every counts line,
 the planted log, final hash. CLOCK: 45 minutes from your start, hard stop 1 h 15. DIRECT-37 merges your final head by hash.
+
+JOB 2 (added by the lead 12-11 after ENG-37C's loopBots find; same lane; clock +30 min, hard stop 2:40 PM). With the toy's root hung
+join-compliant (its end 44 px over the roof), the child bot cannot catch it (falls back 8 times): the same misses as 3-7's 13 Hall rescues
+at R2's 44 px join. levelCheck 3b, not the levels, forces that catch: it counts a rope as joining two ledges only when each end lies
+EXACTLY ROPE_OVERLAP (44, +-8) over a lip. FIX ITS MODEL: a rope joins ledge A and ledge B when each end lies over its ledge by AT LEAST
+ROPE_OVERLAP - 8 (the end over walkable floor, as far in as the level likes); the rest of 3b unchanged. Nothing the check passes today may
+fail; every live stage's validation unchanged (validate + world1: the 12 inherited fail names identical to 0.10.9's; every test importing
+levelCheck; the lock's count). The toy's root back to an easy catch (~200 in over the west roof, roll at the lip, knot at roll + 16), its
+empty-error-list test kept; loopBots 3-86 both settings 108/108, 0 rescues. PLANTED: the old exact-44 rule turns that test RED. Early
+[skip ci] hash when job 2's code + tests are green (DIRECT-37 merges it); then the bar on the final head.
