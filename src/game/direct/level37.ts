@@ -103,7 +103,7 @@ export const X = {
   /** the lines: each line's x (and beforeX for a line met going west). The river's three cards are laid where Dot's queue first shows
    *  each (a card stays ~5.7 s, ~1,150 px at a walk: the lines trace, adult Normal, 2ad6df1a2: laid 700 apart the second showed 1,566 px
    *  after the first and Pokey's never before the exit), the river under them */
-  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12850, river2: 14000, pokey: 14900 },
+  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12850, river2: 14050, pokey: 14900 },
 } as const;
 
 /** the height bands the lines are said in (his feet): the hub floor (and the crawl), the roof (its ledges and hanging from its roots),

@@ -97,7 +97,9 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
     for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.tunnel && at(t).x < X.exit && at(t).band === BAND.far, t);
     // (each second card where Dot's queue first shows it)
     assert.ok(at(WORDS.dead2).x - at(WORDS.dead).x >= 300 && at(WORDS.dead2).x - at(WORDS.dead).x <= 900, 'the dead end second card');
-    for (const [a, b] of [[WORDS.river, WORDS.river2], [WORDS.river2, WORDS.pokey]] as const) assert.ok(at(b).x - at(a).x >= 900 && at(b).x - at(a).x <= 1400, `${b} where the queue shows it after ${a}`);
+    assert.ok(at(WORDS.river2).x - at(WORDS.river).x >= 1100 && at(WORDS.river2).x - at(WORDS.river).x <= 1400, 'her second river card where the queue shows it');
+    // (Pokey's line plays at the shrine, in the exit's line wait: the lead's ruling, 2:05 PM)
+    assert.ok(at(WORDS.pokey).x > at(WORDS.river2).x && at(WORDS.pokey).x < X.exit, "Pokey's line after hers, before the exit");
     const river = { x0: X.river - 800, x1: X.river + 800 };
     for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x >= river.x0 - 300 && at(t).x <= river.x1 + 500, `${t} by the river`);
     // (no line but the start's can fire where he stands at the start)
