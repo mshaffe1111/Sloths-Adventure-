@@ -27,9 +27,6 @@ export const Y = { low: 2900, sh1: 2620, sh2: 2570, sh2b: 2290, sh3: 2010, top: 
 /** the shaft's ledges: each RISE over the last (a double jump; a toss lands +111 ahead at this rise), STEP across, W wide (3-82's) */
 export const SHAFT = { base: 13790, rise: 140, step: 150, w: 140 } as const;
 const COLS = [0, -1, -2, -3, -2, -1, 0, 1].map((k) => SHAFT.base + k * SHAFT.step);
-/** beat 6's twist: the cradle on an island in pit C that only a throw reaches (true), or the fallback without it (false: the lead's
- *  2:34 PM order, swapped in only if the bot's throw-into-a-cradle skill misses its 3:45 PM stop) */
-export const TWIST = true as boolean;
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-11: a change is a text edit in that one row) */
 export const LINE_IDS_38 = {
@@ -66,14 +63,13 @@ export const X = {
    *  one 140 higher, then a throw across to the far shelf at that height (sh2b): two rises a double jump each, over a deadly pit */
   pitJ: [8900, 9340] as const, pitJLedges: [{ x: 9000, y: Y.sh2 - 140 }, { x: 9150, y: Y.sh2 - 280 }] as const,
   heart: 8790, soft2: [10500, 10760] as const, soft2Ledge: 10630, eyes2: { x: 10630, y: Y.sh2b - 190 }, sayBlink: 10860,
-  /** beat 6, every job once more in a new order. THE TWIST (TWIST): pit C, 400 px (past any jump), the cradle on a rock island in it
-   *  (only a throw reaches it: from the near lip a throw comes down through its mouth, ENG-38B's ~263 px at mouth height; a throw past it
-   *  falls in the pit and rolls home), one light-only ledge between the lip and the island (shown by a landed bead, and by the cradle's
-   *  own glow once it is latched), the far floor 95 past the island, the cradle's gate on it (the way on). Without the twist (the
-   *  fallback, the lead's 2:34 PM order): pit C is the plain 240 px pit with its one ledge and no cradle. Then the second toss stair (a
-   *  ledge on the cliff's face, then the high shelf) and pit E on the high shelf (two ledges) */
-  pitC: TWIST ? [11000, 11400] as const : [11000, 11240] as const, island: [11225, 11305] as const, cradle2: 11265,
-  pitCLedge: TWIST ? 11140 : 11120, gate2: 11490,
+  /** beat 6, every job once more in a new order. The twist: pit C, 400 px (past any jump), the cradle on a rock island in it (only a
+   *  throw reaches it: from the near lip a throw comes down through its mouth, ENG-38B's ~263 px at mouth height; a throw past it falls in
+   *  the pit and rolls home), one light-only ledge between the lip and the island (shown by a landed bead, and by the cradle's own glow
+   *  once it is latched), the far floor 95 past the island, the cradle's gate on it (the way on). Then the second toss stair (a ledge on
+   *  the cliff's face, then the high shelf) and pit E on the high shelf (three ledges) */
+  pitC: [11000, 11400] as const, island: [11225, 11305] as const, cradle2: 11265,
+  pitCLedge: 11140, gate2: 11490,
   cliff2: 12050, tossLedge2: { x: 11940, y: Y.sh2b - 140 }, pitE: [12450, 13170] as const, pitELedges: [12570, 12810, 13050] as const,
   /** beat 7: the shaft: Dot's line at its foot, Pokey's after; the eight ledges (SHAFT); the top's rock from shelf0; two eye pairs on
    *  its dark left side (each leaves as the bead lights the span under it: ledge 3, ledge 5); the painted shaft behind it */
@@ -148,7 +144,7 @@ function layout(s: Setting): DirectLayout {
         ],
         cradles: [
           { x: X.cradle1, floor: Y.low, gate: { x: X.gate1 } },
-          ...(TWIST ? [{ x: X.cradle2, floor: Y.sh2b, gate: { x: X.gate2 } }] : []),
+          { x: X.cradle2, floor: Y.sh2b, gate: { x: X.gate2 } },
           { x: X.cradle3, floor: Y.top2, gate: { x: X.gate3 } },
         ],
       }],
@@ -182,7 +178,7 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '6 the twist', x0: 10950, x1: 13290,
-      floors: [...(TWIST ? [fl(X.island[0], X.island[1], Y.sh2b)] : []), fl(X.pitC[1], X.cliff2, Y.sh2b), fl(X.cliff2, X.pitE[0], Y.sh3), fl(X.pitE[1], X.shelf0, Y.sh3)],
+      floors: [fl(X.island[0], X.island[1], Y.sh2b), fl(X.pitC[1], X.cliff2, Y.sh2b), fl(X.cliff2, X.pitE[0], Y.sh3), fl(X.pitE[1], X.shelf0, Y.sh3)],
     },
     {
       name: '7 the shaft', x0: 13290, x1: X.shelf0,

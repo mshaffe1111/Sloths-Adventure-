@@ -13,7 +13,7 @@ import { DOT_LINES } from './dotLinesData.ts';
 import { DOT_HINTS } from './finds.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEVEL_38, LINES_38, LINE_IDS_38, pathLen, pathY, SHAFT, SHAFT_LEDGES, TWIST, X, Y } from './direct/level38.ts';
+import { LEVEL_38, LINES_38, LINE_IDS_38, pathLen, pathY, SHAFT, SHAFT_LEDGES, X, Y } from './direct/level38.ts';
 import { beadThrows } from './beadCheck.ts';
 import * as PK from './puzzleKit.ts';
 import { roomBox } from './puzzleKit.ts';
@@ -108,8 +108,8 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
     assert.equal(room.pieces.filter((q) => q.kind === 'source').length, 1, `${s}: one drip`);
     assert.equal(room.pieces.filter((q) => q.kind === 'item').length, 1, `${s}: one bead`);
     assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 26, `${s}: the ledges`);
-    assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), TWIST ? ['cradle1', 'cradle2', 'cradle3'] : ['cradle1', 'cradle2']);
-    assert.equal(room.exit, TWIST ? 'gate3' : 'gate2', `${s}: the way on is the last gate`);
+    assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), ['cradle1', 'cradle2', 'cradle3']);
+    assert.equal(room.exit, 'gate3', `${s}: the way on is the last gate`);
     const box = roomBox(room, st.platforms);
     for (const f of all(s, 'flags')) assert.ok(f.x > box.x0 && f.x < box.x1 && f.floor > box.y0 && f.floor < box.y1, `${s}: the flag at ${f.x} outside the room (a respawn there would lose the bead)`);
     for (const y of [Y.low, Y.sh1, Y.sh2, Y.sh2b, Y.sh3, Y.top, Y.top2]) assert.ok(y > box.y0 && y < box.y1, `${s}: the floor at y ${y} outside the room`);
@@ -119,7 +119,6 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
 });
 
 test('the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it', () => {
-  if (!TWIST) return;
   assert.ok(X.pitC[1] - X.pitC[0] >= 400 && X.island[0] - X.pitC[0] >= 220 && X.pitC[1] - X.island[1] <= 100);
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
