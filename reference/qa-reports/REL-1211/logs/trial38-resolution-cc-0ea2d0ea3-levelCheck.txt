@@ -1,0 +1,35 @@
+0ea2d0ea3be996e440baf40925e60b1c23853196 REL-1211 TRIAL (local): + the release's ENG-SLOT merge 09f1db76f (3-8's final will carry ENG-SLOT via t-eng-tests)
+
+diff --cc src/game/levelCheck.ts
+index 77f7f847b,e2cee718a..6429ee5d5
+--- a/src/game/levelCheck.ts
++++ b/src/game/levelCheck.ts
+@@@ -55,11 -56,8 +57,12 @@@ import 
+    TIMED,
+    type AirBody,
+  } from './physics.ts';
++ import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
+  
+ +type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
+ +/** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
+ +const beadRoomsOf = (stage: GeneratedStage): BeadRoomLight[] => (stage.kit?.rooms ?? []).map((room, ri) => beadLight(room, ri, stage.platforms)).filter((b): b is BeadRoomLight => !!b);
+ +
+  export interface CheckResult {
+    ok: boolean;
+    errors: string[];
+@@@ -452,9 -450,12 +455,15 @@@ export interface CheckOptions 
+     * by its room, so none is a reach error, and the room solver was most of a room stage's build (8-3 about 0.9 s of 1.1 s, 2026-10-31)
+     */
+    rooms?: boolean;
+ +  /** the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight): handed by the puzzle-room path to its solved walk,
+ +   *  which carries no kit (ENG-38C). Unset: read from the stage's own kit */
+ +  beads?: () => BeadRoomLight[];
++   /**
++    * false: no walk-under slot rule (ENG-SLOT). The generator's own rolls and repairs pass it: they judge a stage before its finish
++    * (World 8's fungusTrunks lays the column under each step after the roll), and a new refusal there rerolls live layouts. The rule judges
++    * finished stages only: a level's own test and tools/engine/slotcheck.ts (CI). Unset: on
++    */
++   slots?: boolean;
+    /** 1-1 only (R-165.61, gen2 checkStage): the flown arcs (gen2/reach.ts linkArcs). A level jump (the landing no more than 20 px up) is
+     *  linked when a flown move crosses it, besides the closed form; every other stage passes none and links exactly as before */
+    arcs?: JumpArcs;
