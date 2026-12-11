@@ -5,7 +5,7 @@ ENG-36R, which holds ENG-DRIFT 6080db08e and the castBots.test #29 fix). On it: 
 registrycheck, the lock vs `locks/lock-main-717888b01.json` (expected again: 101/102, only 3-6), then step 4 (version 0.10.10 + the
 approved What's New below, each file:line re-checked on that code), the freeze push, and steps 6-9 of the brief.
 
-**PAUSED at 8:23 PM ET on the lead's word** (Matt stopped for the night at 9 PM; 0.10.10 does not ship tonight). **No freeze, no candidate.yml
+**RESUMED 12-11 10:11 AM ET (about 1 h 30 used of 4.5 h); waiting for the phase-2 hash. PAUSED 12-10 at 8:23 PM ET on the lead's word** (Matt stopped for the night at 9 PM; 0.10.10 does not ship tonight). **No freeze, no candidate.yml
 run.** Every push on `release-0.10.10` is `[skip ci]` (CHECKED at 7:10 PM: 0 workflow runs on the branch). The head that carries this
 report is the one named in my reply to the lead; the phase-1 code head is `8a56d18574515066ce4219ef0aabe2ab2857038a`: every commit after
 it is under `reference/qa-reports/REL-1210/` only.
@@ -20,7 +20,7 @@ was running.
 | 1. registrycheck on 8a56d1857 | DONE | "registrycheck: PASS (18 stages: 1-1 ... 3-1, each registered everywhere; 18 lists checked in CI; 188 s)", EXIT 0 (3-6 is a direct level, no seed list) |
 | 2. lock vs main 717888b01 (two runs + lockdiff) | DONE, as expected | main: "wrote 3264 builds of 102 stages" EXIT 0; phase-1 `--check --intended 3-6`: "101/102 stages unchanged" EXIT 0; lockdiff: 3264 vs 3264, keys only in either 0, **3-6 only** (32 builds, normal 16 easy 16). `logs/lockall-*.txt`, `logs/lockdiff-*.txt`, `locks/` |
 | 3. affected checks on 8a56d1857 | DONE (counts accepted by the lead, 7:30 PM) | below |
-| 4. What's New | APPROVED by the lead (7:28 PM), NOT yet written to the code | below; version still 0.10.9 |
+| 4. Version + What's New | DONE 12-11 10:14 AM ET on the lead's word (10:11 AM), commit `f099e3625` [skip ci] | package.json:4 "0.10.10"; src/game/whatsNew.ts:22-31 (0.10.10, dated 2026-12-11 from `date`, "Ferns in the dark", the three lines VERBATIM to the lead's STATUS.md:132-134, checked by script); tsc EXIT 0; whatsNew.test + playerText.test # tests 86 # pass 86 # fail 0 (`logs/*-f099e3625.txt`); the file:line claims re-checked on phase 2 |
 | 5-9. freeze, full set, test page, PR-BODY | NOT RUN (wait for phase 2) | - |
 
 ## Step 3 on the phase-1 head 8a56d1857 (each log's first line names the head)
@@ -47,7 +47,7 @@ R-165.336 (3-6 Easy goal), helpRungFlight x6 (3-6 liana over water), petals spre
 preload (3-6 props2, w3-caps). All fixed in phase 2 (petals by DIRECT-36, the rest by ENG-36R). Also in ENG-36R by the lead's word: the
 find words print 'BUTTONTIN', and a flat lime shape at 3-6's last hollow.
 
-## What's New 0.10.10 (APPROVED by the lead 7:28 PM; to be written at step 4, dated from `date`, each line re-checked on phase 2)
+## What's New 0.10.10 (APPROVED by the lead 7:28 PM; in the code at f099e3625, whatsNew.ts:22-31; each line re-checked on phase 2)
 - title: "Ferns in the dark"
 - "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark." (stagePlan.ts:102; level36.ts:131, the dark from x1200; engine.ts:3680-3681)
 - "A glowworm rides on Dot. In her light, the right fern glints, and I crouch to look." (dotLamp.ts:2-3; fernPiece.ts:6; engine.ts:3684)
