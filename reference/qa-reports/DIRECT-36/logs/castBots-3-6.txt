@@ -1,4 +1,4 @@
-# castBots 3-6 seeds 1-40 both settings on 145d24199
+# castBots 3-6 seeds 1-40 both settings on dc8cae9c7
 castBots 3-6, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
 kid    normal PASS 40/40; under the floor 0; time median 156 s (min 153.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 kid    easy   PASS 40/40; under the floor 0; time median 153.9 s (min 148.8); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
