@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -332,6 +332,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   w3_book hint 'Between the thorn-vine swings...' (the old 3-8) -> "Throw the Light: after the pits, rest where it's quiet."
   2:42 PM: DIRECT-37 FROZEN HEAD e4f3903d7. CHECKED: diff vs 4503b8e80 = one line, say.river2 14050 -> 14150 (castBots counts on 4503b8e80 stand).
   Traces, lock and stills running on it; final push with report ~3:15 PM. DIRECT-38 typed two wrong hashes (now pastes from git): daily-close note.
+  2:46 PM: ENG-38C 2:45 PM RED on 524d498d8: w3Puzzles.test.ts:61 3-2 'glowHigh-2 can be done without lifting the light' (seed 1); lock 102/102 and
+  validation lock unchanged. Cause: change 2 (a glowing thing's flight has light-only ledges solid) lets a thrown mushroom land on 3-2's high ledge.
+  CHECKED by the lead in puzzlePlay.ts (e143ed46e): lights() includes a flying item (:646-652), ledges re-light every frame and an unlit one is
+  broken (:1546-1556), the flight steps against those platforms (:710, :1222): change 2 is EXACT, so live 3-2's glowHigh-2 has a real second way
+  (throw it up instead of lifting the light): a PRE-EXISTING live fault the exact check revealed (not proven in a RealPlay run). RULED: change 2
+  for the glow-BEAD only tonight (named, with a comment), w3Puzzles.test untouched and green; the 3-2 finding goes on the next list; hard stop
+  3:15 PM; DIRECT-38 merges the final. Tell Matt the 3-2 finding with the 3-7 news (same hour).
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
@@ -399,6 +406,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
    level check's exact-44 join, the bead bot's cradle across a gap, BEAD_LEDGE_IDS 24, the dark-zone rule blind to the bead's light). Each
    toy asserted one message absent, not an EMPTY validateStage list and bots on the level's own geometry. Fix: a piece's toy must lay the
    level's own geometry and pass validateStage [] both settings (the engine card), so the check meets the piece before the level does.
+0. 3-2 (LIVE), found 12-11 by ENG-38C's exact flight check: in glowHigh-2 (seed 1) a thrown mushroom lights and lands on the high light-only
+   ledge, so the room is solved without lifting the light (puzzlePlay.ts lights() counts a flying item). Engine line: prove it in a RealPlay
+   run, extend the check's flight-lights rule from the bead to every glowing thing, and fix 3-2's room (or the lead rules the second way fine).
 0. Dot (engine line, after 3-7 ships): a pointing help line whose perch has no room for her card hovers by the thing it points at
    and keeps pointing (ENG-37B's d4a026445, narrowed today to the lost help): for every level, with pictures of live stages both ways.
 0. Scenery (engine line, after 3-7 ships): a scenery-only sleeping thorn vine row (asleep, never stirs, no hit box) for 3-7's Hall.
