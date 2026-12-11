@@ -1,0 +1,38 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "wall-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a long flat wall of dark blue cave rock filling the whole picture from edge to edge, smooth damp stone with blue-green moss and a thin mossy ledge along the top, a row of tiny softly glowing teal specks along the ledge, a flat stone floor strip along the bottom, dim, dark teal and deep blue shadows, an even seamless repeating wall that tiles left to right, solid rock everywhere, no doorway, no hole, no arch, no cave mouth",
+   "seed": 11,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, doorway, hole, arch, cave mouth, tunnel opening, dark hole, black hole, entrance, exit, passage, grubs, slugs, shells"
+  },
+  {
+   "name": "wall-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a long flat wall of dark blue cave rock filling the whole picture from edge to edge, smooth damp stone with blue-green moss and a thin mossy ledge along the top, a row of tiny softly glowing teal specks along the ledge, a flat stone floor strip along the bottom, dim, dark teal and deep blue shadows, an even seamless repeating wall that tiles left to right, solid rock everywhere, no doorway, no hole, no arch, no cave mouth",
+   "seed": 23,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, doorway, hole, arch, cave mouth, tunnel opening, dark hole, black hole, entrance, exit, passage, grubs, slugs, shells"
+  },
+  {
+   "name": "wall-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a long flat wall of dark blue cave rock filling the whole picture from edge to edge, smooth damp stone with blue-green moss and a thin mossy ledge along the top, a row of tiny softly glowing teal specks along the ledge, a flat stone floor strip along the bottom, dim, dark teal and deep blue shadows, an even seamless repeating wall that tiles left to right, solid rock everywhere, no doorway, no hole, no arch, no cave mouth",
+   "seed": 37,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, doorway, hole, arch, cave mouth, tunnel opening, dark hole, black hole, entrance, exit, passage, grubs, slugs, shells"
+  }
+ ]
+}

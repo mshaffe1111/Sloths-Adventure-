@@ -1,0 +1,39 @@
+ENG-38B: 3-8'S PIECES, HALF B (the ledge a landed bead shows, the cradle, the eye pairs, the shaft and cradle bot skills). Engine line,
+Opus 5.5 high. Base t-eng-38a fa972ef3a39e375528d9e85ed43e87dcedfdfbdd (ENG-38A's P0, P1 the glow-bead, P2 toss/throw and the roll home),
+branch t-eng-38b. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+Matt 12-11: 3-6, 3-7 AND 3-8 done today. ENG-38A finishes half A (the bead's bot skill, the builder's toss check) beside you.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; 3-8's design page
+`git show origin/t-board-38:reference/design/v2/3-8.md` sections 2 (pitch 1) and 6; and ENG-38A's brief, reference/handoffs/briefs-1211/
+eng-38a.txt (THE LEAD'S CUT is there: what is kept and what is cut). Read ENG-38A's code at your base: puzzleKit.ts ITEM.bead, puzzlePlay.ts
+mode 'roll' and rollStep, lay.ts Beat.beads {drip, x0, x1, up, down, ledges}, direct/beadHarness.ts (toy 3-83), beadHall.test.ts. Nothing
+else unless named.
+
+YOUR HALF, on toy 3-82 "the shaft hall" (one toy; free id, nobody else's):
+ P3 the light-only ledge shown by a SET-DOWN or LANDED bead (S): puzzleKit already has the light-only ledge (PieceSpec near :90); the bead
+    is its light source when it is not carried (carried = dim = shows nothing). A landed bead keeps its ledge lit while he climbs to it.
+ P4 the cradle (S-M): a lit bead set into it or thrown into it latches; a gate lifts (reuse the kit's gate; say which, file:line); after the
+    gate is up the bead rolls home to his feet (ENG-38A's rollStep, mode 'roll'), so he always has it for the next room. Never a dead end:
+    a bead that misses the cradle rolls home too.
+ P5 the Prowler's amber eye pairs (S, scenery only, NO hit box): eyes.ts / eyesPiece.ts; as a span lights, the pairs in it slide away and
+    close. Nothing waits on them and nothing hurts.
+ P6 the bot skills (M): the shaft (throw up, the bead lands on a ledge and lights it, climb to it, pick it up, again; about 8 times) and
+    the cradle (carry, set or throw it in, wait for the gate, take the bead back). Both settings. A put-past counts as a FAIL: the rows
+    show 0 put-pasts. Planted: the skill switched off -> castBots on 3-82 FAILS.
+PAINTED ART: the lead commits 3-8's cut pictures under reference/art/hf37/ (cradle dead and lit, the light-only ledge, the shaft backdrop)
+before or while you build; wire each into the art inventory (src/game/art/inventory.ts) at its size against Pokey. Until then, code-drawn
+stand-ins on the toy only, named as stand-ins. The eye pairs keep their code-drawn lids (the lead's decision).
+
+MERGE: before your final, merge ENG-38A's final head (the lead sends it) into t-eng-38b. A conflict is yours to resolve with both halves'
+intent kept; then the bar runs on the merged head. DIRECT-38 then merges ONE head: yours.
+
+THE BAR, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; `npx tsx tools/team/touched.ts
+98be3f7e7` and EVERY test file it lists, logged, counts line; castBots on 3-82 (and 3-83 after the merge), seeds 1-12, both settings, every
+line PASS, rows in the log; a planted fault per piece RED (its diff in the log); the lock vs 98be3f7e7 (gates.md): only toys move, NOTHING
+LIVE; drawcheck 3-82; stills upright 390x844 and sideways 844x390 of the dark ledge before and after the bead lands, the cradle dead / latched
+/ gate up / bead rolling home, the eye pairs before and as the span lights, and one shaft climb (the lead looks at every one).
+CHECKPOINTS (priority now): (a) within 15 minutes: your plan for P3-P6 in a few lines with file:line, then go without waiting unless you
+differ from this brief; (b) every 30 minutes one line: what is pushed, what is next; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-38B/REPORT.md, one page. Push t-eng-38b after each piece.
+CLOCK: budget 2 h 15 from your start, hard stop 3 h. Long runs in the background with a log ending `EXIT n`, never two side by side.
+Every time you write comes from `TZ=America/New_York date`, never typed.
