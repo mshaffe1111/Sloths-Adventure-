@@ -1,0 +1,27 @@
+{"stage":"3-8","bot":"adult","setting":"normal","orient":"upright","wall":163,"end":"shrine","g":149.6,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey Every light I throw is somewhere I can stand."}
+  SAID 2.9s x758: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 3.4s x905: Dot+1Who turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 6s x1415: DotSo dark. Follow the fireflies.Skip tips
+  SAID 7.6s x1712: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 8.1s x1804: DotPut it down! Let it look for us.
+  SAID 8.6s x1897: Dot+1Put it down! Let it look for us.
+  SAID 10.7s x2273: Dot+2Put it down! Let it look for us.
+  SAID 11.7s x2464: Dot+3Put it down! Let it look for us.
+  SAID 14.8s x2733: DotIt's heavy enough to hold a door.
+  SAID 15.3s x2826: Dot+2It's heavy enough to hold a door.
+  SAID 16.8s x3110: Dot+3It's heavy enough to hold a door.
+  SAID 20.9s x3311: DotLike me. Okay, not like me.
+  SAID 21.4s x3407: Dot+2Like me. Okay, not like me.
+  SAID 23s x3682: Dot+3Like me. Okay, not like me.
+  SAID 26.7s x4240: DotThrow it up! It knows the way.
+  SAID 27.2s x4279: Dot+2Throw it up! It knows the way.
+  SAID 32.9s x5071: DotToss it over first. Then we follow the light.
+  SAID 33.4s x5099: Dot+1Toss it over first. Then we follow the light.
+  SAID 38s x5662: DotToss it over first. Then we follow the light.
+  SAID 70.3s x9776: DotSlide down beside the fern to search it.
+  SAID 78.6s x10943: DotDid... the dark just blink?
+  SAID 105.9s x13381: DotThrow it up, follow it up. That's the whole trick?
+  SAID 106.4s x13480: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 113.8s x13633: PokeyIt always was.
+  SAID 149.1s x16777: PokeyEvery light I throw is somewhere I can stand.
+EXIT 0
