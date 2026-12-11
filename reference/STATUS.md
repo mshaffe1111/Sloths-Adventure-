@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -175,6 +175,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ledgeLit) + the painted light-ledge; P4 kit piece 'cradle' latching the kit's gate (latch:true), the bead rolls home; Beat.beads[].cradle
   {x, floor, gate}; P5 EyePair leaves when a kit light reaches its span; P6 bead bots up an 8-ledge shaft (~170 px each) + the cradle step.
   Toy 3-82 direct/shaftHarness.ts. Asked: the cradle, gate and Pokey in one upright screen; the eyes leave in a sequence, never pop.
+  LOOK (12:52 PM, its events READ): working (the cradle latches on the real engine at 12:34; a double hop added to the bead bots for the
+  shaft; an edit to src/game/puzzlePlay.ts at 12:50; beadBots on 3-82 running) but t-eng-38b NOT ON ORIGIN 38 min in. SENT: push now [skip ci];
+  the hash, P3-P6 state, the puzzlePlay.ts change and every live stage it reaches, where the bots stop, an honest finish vs 2:34 PM.
+- DIRECT-38 session_01FhBbYKzfABD3oXpazGaSpq, started 12:52 PM in 37B's freed lane on 38A's final 34aa5e276 (4 active: REL-1210, DIRECT-37,
+  ENG-38B, DIRECT-38). READ AND PLAN ONLY until GO (brief direct38.txt), so 38B's head is not waited on twice: plan (a) in ~30 min, marked
+  where it leans on 38B rows unseen. At GO: t-direct-38 from 38B's final + 5d5c2a2e8 (or a refreeze); its 2 h clock from GO.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
