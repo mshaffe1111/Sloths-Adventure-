@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -611,6 +611,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   5:37 PM: ENG-SLOT SMALL HEAD 2 ACCEPTED 49edfce3400929095c3ed4a3179293f3bdb0e855 (CHECKED by diff vs a00c1dd14: six World 4 test files only, slots:false at
   their validateStage calls, the two negative asserts stricter); REPORTED 48/49 + 1 standing TODO; its 111-file run's counts 1094/1087/6, all six
   this class. Sweep (REPORTED): no other test validates finished live rolls outside layouts 1-16. REL-1211 merges it as its own step.
+  5:43 PM: REL-1211 (its 5:41 PM message, REPORTED): ENG-SLOT follow-up 2 49edfce34 MERGED as its own step = da43d41e1ceb152fdab5a5f43415a84d9610229f (no
+  conflicts; outside reference/ only the six W4 files); tsc 0; the six files 49 tests, 48 pass, 0 fail, 1 todo (4-3's standing TODO). Union set on T3b:
+  838 ok, 2 not ok so far, both directLevel37 (the old 3-7's slots). Release head da43d41e1 = 3-6 + old 3-7 + What's New + HUSH + SLOT + TESTS +
+  SLOT f-ups 1 and 2. Waiting: DIRECT-37 final (~6:15), ENG-BEADLINE final -> DIRECT-38 final, the union set's end (~6:40-6:50).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
