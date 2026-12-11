@@ -5,6 +5,7 @@
  *   - no boulder, wherever the push lets it be rolled, can cut him off from the shrine or from anything the stage asks for;
  *   - from anywhere he can get to, the shrine and every goal can still be reached (nothing strands him).
  */
+// (ENG-SLOT: the walk-under slot rule off here (`slots: false`): this test judges reachability exactly as on main. ENG-SLOT found World 4's 4-1/4-6 rolls carry walk-under slots at their 24-px shelves (a known live fault, the lead's next list); tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildProtoStage } from './protoStage.ts';
@@ -217,7 +218,7 @@ test('World 4: from anywhere he can get to, the shrine and every goal can still 
     for (const s of SEEDS) {
       const st = build(id, config, s);
       let g!: CheckGraph;
-      const res = validateStage(st, { inspect: (x) => (g = x) });
+      const res = validateStage(st, { inspect: (x) => (g = x), slots: false });
       assert.ok(res.ok, `${id} seed ${s}: ${res.errors.join('; ')}`);
       const back = backLinks(new Set([...g.adj.keys(), ...g.seen]), (n) => g.adj.get(n) ?? []);
       for (const t of targets(st, g)) {

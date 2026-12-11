@@ -6,6 +6,7 @@
  * By default each stage is played on its first layout roll. `REAL_REACH_SEEDS=16` plays the 16 rolls the stage tests use (1 + 37 i),
  * which takes a long while; `REAL_REACH_STAGES=4-2,4-8` picks stages.
  */
+// (ENG-SLOT: the walk-under slot rule off here (`slots: false`): this test judges reachability exactly as on main. ENG-SLOT found World 4's 4-1/4-6 rolls carry walk-under slots at their 24-px shelves (a known live fault, the lead's next list); tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
 import { RealReach } from './realReach.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,7 +28,7 @@ for (const id of STAGES) {
     const problems: string[] = [];
     for (const seed of SEEDS) {
       const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]);
-      const v = validateStage(st);
+      const v = validateStage(st, { slots: false });
       // (4-4's liana chains are checked by protoCheck.ts, not by the level check: every platform is then something to find)
       const claimed = new Set(v.ok ? v.reachableIds : st.platforms.map((p) => p.id));
       const rr = new RealReach(id, seed, { claimed });
