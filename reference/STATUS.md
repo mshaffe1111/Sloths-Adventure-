@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -75,6 +75,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   note in its comment; STAGE_DRAWS '3-6': ['props2'] and W3_CAP_STAGES + '3-6'; registrycheck and a shared stageDrawKeys.ts (job 4, its log
   to read). No test loosened in what the lead read. Due: job 5 (the castBots.test plant), the Easy-goal stills, door stills, castBots 1-12,
   lock, the final. Budget to ~8:10 PM, hard stop ~8:55 PM. DIRECT-36 idle for its hash (the rude-fern move laid); REL-1210 idle for phase 2.
+  7:39 PM ENG-36R (REPORTED): merged DRIFT 6080db08e (599fb2e10); with DRIFT in the wait STILL matters: 3-5 middle Easy, wait+react off, rescued
+  on rolls 26/34/39 (270.7/282.3/274.5 s), on: shrine, 0 rescues (80 pairs, seeds 25-40, five bots). Plant re-founded on roll 26 against the
+  real head (no old-clamp hook): ACCEPTED. Doors: things at 5694 and 31544 (gates 5710-5800, 31560-31650); 3-88 1194 (gate 1210-1300).
+  registrycheck now walks 3-2..3-6 as built (a second fix: buildStage is gen2-only): NO miss in the live 3-2..3-5.
   DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
   (its own count line 'dark.unlit 0' REPORTED: the rows are not in the log); the WALKED crouch probe (no teleport; the rude fern from flag
   13200): 'Nope...' on screen 1.69 s (upright) / 1.70 s (sideways) after the crouch; 'See? Rude...' 6.76 / 6.84 s, held behind Pokey's
