@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -429,6 +429,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   changes live layouts. Fix OK'D: the known list = every slot on BASE builds of layouts 1-8 of every live stage (no reroll; lock 102/102 with
   the rule on), and 'held' = another floor within 60 px past the joint (measured: he walks a gap of 60 under a shelf, falls at 70). 1-1 L3
   x28670 is a real live slot: known list + next list.
+  LANE LOOK 11 (3:59 PM, branches READ): ENG-SLOT b2d8feb9f: levelCheck walkUnderSlots read (top call only, WALL_H, joint 6, held-past
+  38 -> 60 in progress, known.json + test + knowncheck); TOLD: the release lock runs --layouts 16, so the known list and its lock must cover
+  layouts 1-16. DIRECT-37 909d5e08c: roof stills (cut) LOOKED AT: F1 sideways the plain dark slab, clean; traces 3/4, lock running; waits on
+  ENG-SLOT. DIRECT-38 27cf7712e: pit C diff READ (island 11225-11345, far gap 55, test bound); its lock 101/102 only 3-8 (90e582890);
+  castBots again. REL-1211 0957b83f9: lock log READ (100/102, 3-6/3-7 intended); touched set running; batch scripts ready for the freeze.
+  Active lanes 4: ENG-SLOT, DIRECT-37, DIRECT-38, REL-1211.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
