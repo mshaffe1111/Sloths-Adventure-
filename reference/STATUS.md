@@ -583,6 +583,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the hold card at 6.1 s x1329; kid Easy sideways drip 5.0 s, hold card 6.2 s x1391; NO firefly line; opening in order (threads 3.0, hold
   6.1, cradle 14.6, "Throw it up!" 23.2, "Toss it over first" 29.4 s); both to the shrine, 0 rescues, 0 page errors; the blink line said;
   3-6 control 7/7 in order. Running: touched subset (50 files), lock 16; then (3) the time model. The lead replays 3-8 on its final.
+  5:24 PM: REL-1211 (REPORTED, pushed 17c9efa4b): 09f1db76f run CUT (349 ok, 2 not ok = old 3-7 slots); ENG-TESTS merged as its own step a93ceb0c3
+  (tsc 0; the three files 54/58, the 4 reds all the OLD 3-7: slots x2, met-order gaps, LAYS: for DIRECT-37's new head); ENG-SLOT follow-up
+  merged 1721bef9f (layoutMemory 11/11); trial T3b 4b5b2081d (rerere replayed all 15; 3-7's stageSheets row; catalog re-emit identical;
+  tsc 0; stageSheets 9/9; registrycheck PASS, 7 hand-made levels). THE UNION SET on T3b started 5:24 PM, alone, conc 3, 527 files, ETA
+  ~6:40-6:50. The read: freeze ~7:30 PM, full set ~8:45-9:00, the lead's play ~9:15, ready ~9:30 if nothing else breaks.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
