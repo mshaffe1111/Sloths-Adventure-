@@ -102,7 +102,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     { ...S('relic_hunt', "Grandma's Things", "Dot hid Grandma's things in the ferns. Find {n} of them.", 2), count: 2 },
     // (3-7 is a direct level (direct/level37.ts): a loop round a hub to the hidden door, no count)
     S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'),
-    S('vine_runner', 'Thorn Vine Swing', 'Swing past the thorn vines without touching the thorns.'),
+    // (3-8 is a direct level (direct/level38.ts): the glow-bead, thrown up and followed)
+    S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the light.'),
     S('gauntlet', "The Prowler's Ring", "Break out of the Prowler's ring and reach the shrine."),
   ],
   // ACT II · THE COST

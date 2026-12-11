@@ -108,6 +108,9 @@ export interface PieceHost {
    * frame last drawn: read in a 'glow' draw it is this frame's; in a step, the last frame's. 1 before any frame is drawn (and headless)
    */
   lightAt(x: number, y: number): number;
+  /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
+   *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
+  kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

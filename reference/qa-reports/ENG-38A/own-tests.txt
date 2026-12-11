@@ -1,0 +1,5 @@
+beadHall + beadCheck + beadCamera + helpRungFlight (whole files) on final head e308f42f1 (clean worktree), Fri Dec 11 12:15:21 EST 2026
+# tests 39
+# pass 39
+# fail 0
+EXIT 0

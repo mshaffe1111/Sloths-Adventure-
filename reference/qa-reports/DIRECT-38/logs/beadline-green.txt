@@ -1,0 +1,8 @@
+beadLine.test whole on 91ec282b4 + the row-read fix, 6:03 PM
+ok 1 - (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+ok 2 - (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+ok 3 - (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+ok 4 - (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+# tests 4
+# pass 4
+# fail 0

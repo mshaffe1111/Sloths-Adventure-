@@ -1,0 +1,24 @@
+drawcheck 3-8 alone on 91ec282b4, 6:02 PM
+draw check: 3-8 at q0, upright and sideways, 4 spots each
+[land 23:03:32] 3-8 land 47s 4 spots, 32 counted frames, 132 sites 
+[port 23:03:35] 3-8 port 48s 4 spots, 32 counted frames, 116 sites 
+
+✓ 3-8 port
+  note shrunkOver2_5x 3.00 at spot 0 (x 1700) (reported; fails over 32)
+      src/game/w3Art.ts:68 (blit) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.25/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 3-8 land
+  note shrunkOver2_5x 4.00 at spot 2 (x 11490) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.25/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (76 s; raw results in /tmp/drawcheck-j7Wri2)
+EXIT 0

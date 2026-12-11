@@ -30,7 +30,7 @@ export interface Anchor {
 /** what a gate (or a lift) listens to: a piece's output by its id, or all / any / not of others */
 export type Wire = string | { all: Wire[] } | { any: Wire[] } | { not: Wire };
 
-export type ItemVariant = 'acorn' | 'stone' | 'pinecone' | 'cake' | 'pebble' | 'mushroom' | 'mango';
+export type ItemVariant = 'acorn' | 'stone' | 'pinecone' | 'cake' | 'pebble' | 'mushroom' | 'mango' | 'bead';
 export interface ItemInfo {
   /** how much it weighs on a plate, in a basket or on a seesaw's end */
   weight: number;
@@ -42,6 +42,12 @@ export interface ItemInfo {
   noisy?: boolean;
   /** it glows: the radius it lights (px), carried, set down or flying (World 3's mushroom) */
   light?: number;
+  /** its light while he carries it, when that is not `light` (0: none). The glow-bead's: dim in his hands (a key, not a lantern), it
+   *  shows no hidden ledge until it is set down, thrown or landed */
+  carried?: number;
+  /** lost (a throw that misses its ground, a fall into a pit), it rolls back to his feet (BEAD.roll), never to its source: a child never
+   *  loses it. Only the glow-bead: every other thing comes back to its source as before */
+  rollHome?: true;
   /** a fruit a trader takes (World 4's capuchin) */
   fruit?: boolean;
 }
@@ -55,7 +61,21 @@ export const ITEM: Record<ItemVariant, ItemInfo> = {
   pebble: { weight: 1, r: 11, food: false, noisy: true },
   mushroom: { weight: 1, r: 16, food: false, light: 230 },
   mango: { weight: 1, r: 15, food: false, fruit: true },
+  // (World 3's glow-bead, 3-8: a knot of glowworm thread; about a quarter of Pokey's height across)
+  bead: { weight: 1, r: 12, food: false, light: 200, carried: 0, rollHome: true },
 };
+
+/** the glow-bead's roll home: how long it takes (s) from where it was lost to his feet, and how high its path rises over the higher end
+ *  (px: out of a pit and over its lip) */
+export const BEAD = { roll: 0.9, lift: 60,
+  /** NEVER OUT OF REACH (ENG-38B): lying more than `high` px over the room ground he stands on (over his double jump: a toss up a shaft
+   *  that came down two ledges up) for `wait` s, it rolls home to his feet. Never a dead end */
+  high: 230, wait: 2 } as const;
+/** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
+ *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
+export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
+/** a thing's light radius as it is now (px; 0 none): carried, its `carried` light when it has one, else its own */
+export const itemLight = (v: ItemVariant, held: boolean): number => (held && ITEM[v].carried !== undefined ? ITEM[v].carried! : ITEM[v].light ?? 0);
 
 /** which way a sluice runs its river: with its own current, turned about, or stopped */
 export type Flow = 'with' | 'against' | 'still';
@@ -122,7 +142,12 @@ export type PieceSpec =
   | { kind: 'moonflower'; id: string; at: Anchor; r: number }
   /** a SEARCH FERN that holds one of the stage's hidden things (a hidden relic or find, by its collectible id `find`): its output is on
    *  once that thing has been found (crouched for beside it), for good. Wired to a latching gate it is a fern door (ENG-36F, fernPiece.ts) */
-  | { kind: 'fern'; id: string; at: Anchor; find: number };
+  | { kind: 'fern'; id: string; at: Anchor; find: number }
+  /** THE CRADLE (World 3, 3-8; ENG-38B): a stone pot on the ground at `at`. A glowing thing set into it (a tap in reach puts it in) or
+   *  thrown into it (falling through its mouth) latches it, for good (its output: a latching gate wired to it lifts), and the cradle
+   *  glows (CRADLE.light). It keeps nothing: a glow-bead leaves it at once and rolls home to his feet (puzzlePlay.ts rollStep), so he
+   *  always has it for the next room. A thing that misses it is lost as anywhere (the bead rolls home too). Never a dead end */
+  | { kind: 'cradle'; id: string; at: Anchor };
 export type PieceKind = PieceSpec['kind'];
 
 /** a line said in a room: Dot's words (a plain string), or a line with its speaker (Meeca's stage: her thoughts, the Butler, Flicker) */
@@ -164,6 +189,9 @@ export interface RoomTips {
   climb?: TipLine;
   /** the first light the room's glow finds (a hidden step) */
   lit?: TipLine;
+  /** the first time a THROWN or tossed glow-bead is lost and rolls home to him (ENG-38B; never a cradle's roll home, never a respawn's,
+   *  never one left out of reach) */
+  roll?: TipLine;
 }
 
 export interface RoomSpec {

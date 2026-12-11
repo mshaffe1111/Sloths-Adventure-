@@ -1,0 +1,160 @@
+planted faults on b86576263 (clean worktree, one at a time, reverted after each), Fri Dec 11 13:34:05 EST 2026
+=== PLANTED P4 the cradle never takes the bead (cradleAt and cradleUnder find none)
+diff --git a/src/game/puzzlePlay.ts b/src/game/puzzlePlay.ts
+index 11178c0fc..110ff67fe 100644
+--- a/src/game/puzzlePlay.ts
++++ b/src/game/puzzlePlay.ts
+@@ -1089,13 +1089,13 @@ export class KitPlay {
+ 
+   /** the cradle (ENG-38B) a glowing thing lying on the ground is in the mouth of (an unlatched one) */
+   private cradleAt(room: RoomRun, it: ItemRun): CradleRun | undefined {
+-    if (!room.cradles.length || !ITEM[it.variant].light) return undefined;
++    if (true || !ITEM[it.variant].light) return undefined;
+     return room.cradles.find((c) => !c.lit && it.plat === c.plat && Math.abs(it.x - c.x) <= CRADLE.mouth);
+   }
+ 
+   /** the cradle (ENG-38B) a glowing thing falling from `py0` to where it is now passed down through the mouth of (an unlatched one) */
+   private cradleUnder(room: RoomRun, it: ItemRun, py0: number): CradleRun | undefined {
+-    if (!room.cradles.length || !ITEM[it.variant].light || it.body.vy <= 0) return undefined;
++    if (true || !ITEM[it.variant].light || it.body.vy <= 0) return undefined;
+     return room.cradles.find((c) => {
+       const my = c.y - CRADLE.mouthY;
+       return !c.lit && py0 <= my && it.body.y >= my && Math.abs(it.body.x - c.x) <= CRADLE.mouth;
+not ok 1 - P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+not ok 2 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 3 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+not ok 4 - P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+not ok 5 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 6 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+# tests 6
+# pass 2
+# fail 4
+=== PLANTED P4 the thrown-in mouth widened 30 -> 40 px
+diff --git a/src/game/puzzleKit.ts b/src/game/puzzleKit.ts
+index 2c5fab859..5006df6fd 100644
+--- a/src/game/puzzleKit.ts
++++ b/src/game/puzzleKit.ts
+@@ -73,7 +73,7 @@ export const BEAD = { roll: 0.9, lift: 60,
+   high: 230, wait: 2 } as const;
+ /** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
+  *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
+-export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
++export const CRADLE = { w: 80, h: 48, mouth: 40, mouthY: 34, light: 150 } as const;
+ /** a thing's light radius as it is now (px; 0 none): carried, its `carried` light when it has one, else its own */
+ export const itemLight = (v: ItemVariant, held: boolean): number => (held && ITEM[v].carried !== undefined ? ITEM[v].carried! : ITEM[v].light ?? 0);
+ 
+ok 1 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 2 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 3 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 4 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+# tests 4
+# pass 4
+# fail 0
+=== PLANTED P3 a bead out of reach never rolls home (BEAD.high 9999)
+diff --git a/src/game/puzzleKit.ts b/src/game/puzzleKit.ts
+index 2c5fab859..1c803a0ed 100644
+--- a/src/game/puzzleKit.ts
++++ b/src/game/puzzleKit.ts
+@@ -70,7 +70,7 @@ export const ITEM: Record<ItemVariant, ItemInfo> = {
+ export const BEAD = { roll: 0.9, lift: 60,
+   /** NEVER OUT OF REACH (ENG-38B): lying more than `high` px over the room ground he stands on (over his double jump: a toss up a shaft
+    *  that came down two ledges up) for `wait` s, it rolls home to his feet. Never a dead end */
+-  high: 230, wait: 2 } as const;
++  high: 9999, wait: 2 } as const;
+ /** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
+  *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
+ export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
+not ok 1 - P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+not ok 2 - P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+# tests 2
+# pass 0
+# fail 2
+=== PLANTED P5 the eye pairs never read the kit's lights
+diff --git a/src/game/pieces/eyesPiece.ts b/src/game/pieces/eyesPiece.ts
+index b93d37ad0..70253dfbd 100644
+--- a/src/game/pieces/eyesPiece.ts
++++ b/src/game/pieces/eyesPiece.ts
+@@ -121,7 +121,7 @@ export class EyesPiece implements StagePiece {
+ 
+   step(dt: number, host: PieceHost) {
+     // (a pair that leaves in the light reads the kit's glowing things: a bead lying, landed or flying, a lit cradle; eyes.ts `lit`)
+-    const lights = this.pairs.some((p) => p.lit !== undefined) ? host.kitLights?.() : undefined;
++    const lights = this.pairs.some((p) => p.lit !== undefined) ? undefined : undefined;
+     for (let i = 0; i < this.pairs.length; i++) eyeStep(this.pairs[i], this.runs[i], dt, host.player.x - this.pairs[i].x, lights);
+   }
+ 
+not ok 1 - P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+not ok 2 - P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+# tests 2
+# pass 0
+# fail 2
+=== PLANTED (c) the roll line never told
+diff --git a/src/game/puzzlePlay.ts b/src/game/puzzlePlay.ts
+index 11178c0fc..f269fd86d 100644
+--- a/src/game/puzzlePlay.ts
++++ b/src/game/puzzlePlay.ts
+@@ -1053,7 +1053,7 @@ export class KitPlay {
+       it.roll = { x: it.body.x, y: it.body.y, t: 0 };
+       it.mode = 'roll';
+       // (a throw of his that was lost: the room's 'roll' line, the first time, ENG-38B)
+-      if (it.thrown) this.told(room, 'roll', h, 3.5);
++      if (false) this.told(room, 'roll', h, 3.5);
+       return;
+     }
+     it.mode = it.fromSource ? 'wait' : 'gone';
+not ok 1 - (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+not ok 2 - (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+# tests 2
+# pass 0
+# fail 2
+=== PLANTED P6 the bead skill off: castBots on 3-82 (beadBots --off)
+kid normal: 0/12 FAIL
+kid easy: 0/12 FAIL
+adult normal: 0/12 FAIL
+adult easy: 0/12 FAIL
+child normal: 0/12 FAIL
+child easy: 0/12 FAIL
+middle normal: 0/12 FAIL
+middle easy: 0/12 FAIL
+expert normal: 0/12 FAIL
+bead toy 3-82, skill OFF (planted): 9 bot/setting lines FAIL
+EXIT 1
+EXIT 0
+=== PLANTED again on ee668906e (the test holds 28 / 34 px), Fri Dec 11 13:35:19 EST 2026: P4 the thrown-in mouth widened 30 -> 40 px
+diff --git a/src/game/puzzleKit.ts b/src/game/puzzleKit.ts
+index 2c5fab859..5006df6fd 100644
+--- a/src/game/puzzleKit.ts
++++ b/src/game/puzzleKit.ts
+@@ -73,7 +73,7 @@ export const BEAD = { roll: 0.9, lift: 60,
+   high: 230, wait: 2 } as const;
+ /** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
+  *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
+-export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
++export const CRADLE = { w: 80, h: 48, mouth: 40, mouthY: 34, light: 150 } as const;
+ /** a thing's light radius as it is now (px; 0 none): carried, its `carried` light when it has one, else its own */
+ export const itemLight = (v: ItemVariant, held: boolean): number => (held && ITEM[v].carried !== undefined ? ITEM[v].carried! : ITEM[v].light ?? 0);
+ 
+ok 1 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+not ok 2 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 3 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+not ok 4 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+# tests 4
+# pass 2
+# fail 2
+=== and unplanted, the whole file on ee668906e
+ok 1 - P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 2 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 3 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 4 - P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 5 - P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 6 - (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+ok 7 - P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 8 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 9 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 10 - P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 11 - P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 12 - (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+# tests 12
+# pass 12
+# fail 0
+EXIT 0

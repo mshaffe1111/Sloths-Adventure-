@@ -42,6 +42,8 @@ export const CAST_BOTS: Record<string, Partial<Record<Setting, FirstTimer>>> = {
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: Array<{ x: number; what: string }>;
+  /** the glow-bead's moves (FTRun.beads; absent: none) */
+  beads?: FTRun['beads'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
@@ -70,6 +72,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
     stuck: r.stuck.map((s) => ({ x: Math.round((s as { x: number }).x), what: String((s as { what?: string }).what ?? '') })),
     ...(r.dark ? { dark: r.dark } : {}),
+    ...(r.beads ? { beads: r.beads } : {}),
   };
 }
 
