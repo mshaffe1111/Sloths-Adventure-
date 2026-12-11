@@ -57,7 +57,7 @@ import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
-import { flyAll, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
+import { CRADLE, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -1121,6 +1121,8 @@ const BEAD_RUNUP = 140;
 const BEAD_BRAKE = 34;
 /** a throw at a ledge is aimed to land the bead at least this far inside its ends (px), where one can be */
 const BEAD_IN = 30;
+/** a throw into a cradle across a gap counts when it drops through the mouth this near its middle (px; the game takes 30: CRADLE.mouth) */
+const CRADLE_IN = 26;
 /** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
 const RAIL_COVER_IN = 40;
 /** waiting out a sleeping head (railPlan, ENG-RAIL): he holds still on the leaves while his creep, carried on, would come within a sleeping
@@ -1978,6 +1980,8 @@ export class FirstTimerRun {
   private beadRunAt: { back: number; phase: 'back' | 'run' } | null = null;
   /** beadPlan: the last one-frame step toward the bead (a nudge), so each is followed by a stop */
   private beadNudge = -Infinity;
+  /** beadPlan's cradle across a gap: the spot on his ground (`on`) to throw it in from, and how (none found: x undefined) */
+  private cradleSpot: { on: number; x?: number; kind?: ThrowKind } | null = null;
   /** beadPlan's cradle: when he last tapped for the bead (a pick-up or putting it in), so the next tap is a fresh one */
   private beadTapT = -Infinity;
   private view = emptyGuideView();
@@ -6053,7 +6057,7 @@ export class FirstTimerRun {
   /** SKILLS.bead: the glow-bead's moves (see SKILLS), or null when no bead room asks anything of him */
   private beadPlan(fdir: -1 | 1): Pad | null {
     type It = { variant: string; mode: string; x: number; y: number; plat: number };
-    type Rm = { ri: number; box: { x0: number; x1: number; y0: number; y1: number }; items: It[]; ground: Set<number>; ledges: Array<{ lit: boolean; plat: Platform }>; cradles: Array<{ x: number; plat: number; lit: boolean }> };
+    type Rm = { ri: number; box: { x0: number; x1: number; y0: number; y1: number }; items: It[]; ground: Set<number>; ledges: Array<{ lit: boolean; plat: Platform }>; cradles: Array<{ x: number; y: number; plat: number; lit: boolean }> };
     const kit = (this.e as unknown as { kit: { rooms: Rm[]; flightWorld(room: Rm, plats: readonly Platform[]): FlightWorld } | null }).kit;
     if (!SKILLS.bead || !kit) return null;
     const p = this.sim.p;
@@ -6073,6 +6077,9 @@ export class FirstTimerRun {
       .sort((a, b) => b.plat.y - a.plat.y || Math.abs(a.plat.x + a.plat.width / 2 - p.x) - Math.abs(b.plat.x + b.plat.width / 2 - p.x));
     // (a cradle not yet latched on his own ground ahead (ENG-38B): the bead goes into it first, its gate lifts, the bead rolls home)
     const cradle = (room.cradles ?? []).find((c) => !c.lit && c.plat === on && (c.x - p.x) * fdir > -30);
+    // (a cradle not yet latched ACROSS a gap ahead (3-8 beat 6: on the far lip of a pit, ENG-38B): thrown in from his ground before he
+    //  crosses, when a throw from it drops through the mouth; its gate lifts and the bead rolls home to him)
+    const across = cradle ? undefined : (room.cradles ?? []).find((c) => !c.lit && c.plat !== on && (c.x - p.x) * fdir > 0 && Math.abs(c.x - p.x) < 700 && Math.abs(c.y - gy) < 60);
     // (his follow hop, in the air: the jump held its frames, steered its way, until he stands)
     if (this.beadHop) {
       if (p.grounded && this.t - this.beadHop.t > 0.1) this.beadHop = null;
@@ -6105,7 +6112,7 @@ export class FirstTimerRun {
         if (to && here) return this.beadFollow(here, to);
       }
       // (fetched when a ledge ahead is still dark, or when he and it are on a light-only ledge: from there it goes on with him)
-      if (!(dark.length || cradle || room.ledges.some((l) => l.plat.id === on)) || bead.mode !== 'rest' || bead.plat !== on) return null;
+      if (!(dark.length || cradle || across || room.ledges.some((l) => l.plat.id === on)) || bead.mode !== 'rest' || bead.plat !== on) return null;
       // (it lies on his own ground and a ledge ahead is still dark: he fetches it, beside it, facing it)
       // (walking up to it he lets go BEAD_BRAKE px out and slides in; inside the tap's reach (KIT.reach, x1.25 on Normal) he stands,
       //  turns to it and taps: no overstepping it off a narrow ledge's end)
@@ -6148,6 +6155,26 @@ export class FirstTimerRun {
       this.beadSpot = null;
       this.steady = true;
       return { punch: true };
+    }
+    // (the cradle across the gap: the nearest spot on his ground whose throw (the game's flight) drops through its mouth, within
+    //  CRADLE_IN of its middle; walked to, faced, thrown. None from this ground: on with the rest of the plan)
+    if (across) {
+      if (!this.cradleSpot || this.cradleSpot.on !== on) this.cradleSpot = { on, ...this.cradleThrow(kit, room, here, across, fdir, plats) };
+      const cs = this.cradleSpot;
+      if (cs.x !== undefined && cs.kind) {
+        if (Math.abs(cs.x - p.x) > 10 + BEAD_BRAKE) return toward(cs.x);
+        if (Math.abs(p.vx) > 5) return {};
+        const f = face(fdir);
+        if (f) return f;
+        if (!this.dropsIn(kit, room, here, across, cs.kind, p.x, fdir, plats)) return Math.abs(cs.x - p.x) > 1 && this.t - this.beadNudge > 0.2 ? ((this.beadNudge = this.t), toward(cs.x)) : {};
+        this.cradleSpot = null;
+        this.steady = true;
+        this.beadOut = 'thrown';
+        this.beads.cradle++;
+        if (cs.kind === 'up') { this.beads.toss++; return { press: true, jump: true }; }
+        this.beads.throw++;
+        return { kick: fdir };
+      }
     }
     // (nothing dark ahead: set down, his hands free for the jumps on; but on a light-only ledge, which the route was planned without, he
     //  sends it on to the next ground ahead and follows it there, as over the pit's middle ledge)
@@ -6244,6 +6271,28 @@ export class FirstTimerRun {
     const lip = dir > 0 ? here.x + here.width : here.x;
     if ((p.x - lip) * dir > -6) run.phase = 'back';
     return side;
+  }
+
+  /** does a throw of `kind` from x on his ground drop through cradle `c`'s mouth (within CRADLE_IN of its middle; the game's flight) */
+  private dropsIn(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, c: { x: number; y: number }, kind: ThrowKind, x: number, fdir: -1 | 1, plats: readonly Platform[]): boolean {
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, -1));
+    const b = throwStart(kind, x, here.y, fdir), my = c.y - CRADLE.mouthY;
+    for (let i = 0; i < 400; i++) {
+      const py = b.y;
+      const end = flyStep(b, world, undefined, 12);
+      if (b.vy > 0 && py <= my && b.y >= my) return Math.abs(b.x - c.x) <= CRADLE_IN;
+      if (end.kind !== 'flying') return false;
+    }
+    return false;
+  }
+
+  /** the nearest spot on his ground to throw the bead into cradle `c` from (dropsIn), and the throw */
+  private cradleThrow(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, c: { x: number; y: number }, fdir: -1 | 1, plats: readonly Platform[]): { x?: number; kind?: ThrowKind } {
+    const xs: number[] = [];
+    for (let x = here.x + 8; x <= here.x + here.width - 8; x += 2) xs.push(x);
+    xs.sort((a, b) => Math.abs(a - this.sim.p.x) - Math.abs(b - this.sim.p.x));
+    for (const x of xs) for (const kind of ['fwd', 'up'] as const) if (this.dropsIn(kit, room, here, c, kind, x, fdir, plats)) return { x, kind };
+    return {};
   }
 
   /** from where he stands now, does the planned throw land where the spot was chosen for (the target, or other ground ahead) */

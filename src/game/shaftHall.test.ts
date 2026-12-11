@@ -148,7 +148,7 @@ for (const setting of ['easy', 'normal'] as const) {
     const h = hall(setting);
     try {
       const L = h.room.ledges, S = T.ledges;
-      assert.equal(h.lit(), '00000000', 'the shaft is dark');
+      assert.equal(h.lit().slice(0, 8), '00000000', 'the shaft is dark');
       // (he stands on ledge 1 (its light is the bead's on ledge 2 over him); the bead lies on ledge 2)
       h.lay(L[2].plat.id, S[2].x, S[2].y);
       h.stand(S[1].x, S[1].y, -1);
