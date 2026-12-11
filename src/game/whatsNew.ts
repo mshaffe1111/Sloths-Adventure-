@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.10',
+    date: '2026-12-11',
+    title: 'Ferns in the dark',
+    items: [
+      "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark.",
+      'A glowworm rides on Dot. In her light, the right fern glints, and I crouch to look.',
+      "Dot says her words at the right spot now, not after I've walked past.",
+    ],
+  },
+  {
     version: '0.10.9',
     date: '2026-12-09',
     title: 'Glowworms and sleeping vines',
