@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -579,6 +579,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   touched run = the levelCheck-free subset, the rest rides on REL's phase-2 delta.
   5:23 PM: ENG-SLOT SMALL HEAD ACCEPTED a00c1dd14f97f05f7548c2778d63fa3a8ac7d42d (CHECKED by diff vs d465c3eb7: layoutMemory.test.ts only, slots:false + the
   finding's comment; REPORTED 11/11). REL-1211 merges it as its own step (or folds it into T3 now).
+  5:24 PM: ENG-BEADLINE PAGE PROOF (REPORTED, logs at 72fc9a8eb; early head ca698acf6 on t-direct-38 d55ae118b's words): adult Normal upright drip 5.3 s,
+  the hold card at 6.1 s x1329; kid Easy sideways drip 5.0 s, hold card 6.2 s x1391; NO firefly line; opening in order (threads 3.0, hold
+  6.1, cradle 14.6, "Throw it up!" 23.2, "Toss it over first" 29.4 s); both to the shrine, 0 rescues, 0 page errors; the blink line said;
+  3-6 control 7/7 in order. Running: touched subset (50 files), lock 16; then (3) the time model. The lead replays 3-8 on its final.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
