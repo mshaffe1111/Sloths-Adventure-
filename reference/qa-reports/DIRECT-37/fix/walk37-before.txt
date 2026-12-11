@@ -1,0 +1,26 @@
+# head 09c55760f (BEFORE the fix: the shelves 40 thin)
+normal ditch 1700 right: held NO (feet 1600 at x 4378, lowest 1678), one hop out NO (at 4559,1505) FAIL
+normal ditch 1700 left : held NO (feet 1642 at x 1043, lowest 1678), one hop out NO (at 1025,1678) FAIL
+normal ditch 2700 right: held NO (feet 1600 at x 5278, lowest 1678), one hop out NO (at 5459,1505) FAIL
+normal ditch 2700 left : held NO (feet 1603 at x 2386, lowest 1678), one hop out NO (at 2206,1505) FAIL
+normal ditch 3700 right: held NO (feet 1600 at x 6178, lowest 1678), one hop out NO (at 6359,1505) FAIL
+normal ditch 3700 left : held NO (feet 1642 at x 3249, lowest 1678), one hop out NO (at 3347,1600) FAIL
+normal ditch 5200 right: held NO (feet 1600 at x 7978, lowest 1678), one hop out NO (at 8420,1600) FAIL
+normal ditch 5200 left : held NO (feet 1600 at x 5096, lowest 1678), one hop out NO (at 4915,1506) FAIL
+normal ditch 5900 right: held NO (feet 1600 at x 8088, lowest 1678), one hop out NO (at 8531,1600) FAIL
+normal ditch 5900 left : held NO (feet 1600 at x 5996, lowest 1678), one hop out NO (at 5815,1506) FAIL
+normal ditch 7200 right: held NO (feet 1600 at x 8457, lowest 1675), one hop out NO (at 8899,1600) FAIL
+normal ditch 7200 left : held NO (feet 1603 at x 6886, lowest 1678), one hop out NO (at 6706,1506) FAIL
+easy ditch 1700 right: held NO (feet 1600 at x 4351, lowest 1678), one hop out NO (at 4518,1524) FAIL
+easy ditch 1700 left : held NO (feet 1628 at x 1052, lowest 1678), one hop out NO (at 1062,1617) FAIL
+easy ditch 2700 right: held NO (feet 1600 at x 5251, lowest 1678), one hop out NO (at 5418,1524) FAIL
+easy ditch 2700 left : held NO (feet 1600 at x 2414, lowest 1678), one hop out NO (at 2246,1524) FAIL
+easy ditch 3700 right: held NO (feet 1600 at x 6151, lowest 1678), one hop out NO (at 6318,1524) FAIL
+easy ditch 3700 left : held NO (feet 1608 at x 3268, lowest 1678), one hop out NO (at 3100,1526) FAIL
+easy ditch 5200 right: held NO (feet 1600 at x 7951, lowest 1678), one hop out NO (at 8393,1600) FAIL
+easy ditch 5200 left : held NO (feet 1600 at x 5141, lowest 1678), one hop out NO (at 4974,1524) FAIL
+easy ditch 5900 right: held NO (feet 1600 at x 8079, lowest 1678), one hop out NO (at 8522,1600) FAIL
+easy ditch 5900 left : held NO (feet 1600 at x 6041, lowest 1678), one hop out NO (at 5874,1524) FAIL
+easy ditch 7200 right: held NO (feet 1600 at x 8448, lowest 1675), one hop out NO (at 8890,1600) FAIL
+easy ditch 7200 left : held NO (feet 1600 at x 6914, lowest 1678), one hop out NO (at 6746,1525) FAIL
+walk37: FAIL (24)

@@ -29,6 +29,10 @@ import { TUNNEL } from '../doorArt.ts';
 export const Y = { hub: 1600, l1: 1350, l2: 1100, roof: 850, nook: 600, far: 1300, water: 1660, height: 1900 } as const;
 /** a dark ledge's depth (px): a thin shelf, never a block down to the bed (the crawl and the hub lie under them) */
 const THIN = 40;
+/** the roof walk's shelves are this deep (px): a WALL beside each ditch. At THIN (40) a ditch 40 deep put his feet at the next shelf's
+ *  bottom, and walking on with no jump took him out UNDER it, ~750 px down to the crawl (the lead's RealPlay probe on 09c55760f, castBots
+ *  kid N s36 x7476 and s7); 80 deep, the ditch's own thin floor's bottom is flush with the shelf's, and a hop gets him out */
+const ROOF_DEEP = 80;
 /** a crawl root's height over its island on each setting (3-6's bridge, 3-4's numbers: a held jump catches it on Normal, a tap on Easy) */
 const CRAWL_UP = { normal: 190, easy: 170 } as const;
 /** a roof root's height over the roof ledge (the loop toy's, flown on both settings) */
@@ -126,20 +130,20 @@ const PETALS: ReadonlyArray<readonly [number, number, number]> = [
 
 function layout(s: Setting): DirectLayout {
   const fl = (x0: number, x1: number, y: number, more: Partial<Floor> = {}): Floor => ({ x0, x1, y, style: 'moss_stone', ...more });
-  const dark = (x0: number, x1: number, y: number) => fl(x0, x1, y, { thin: THIN, glints: true });
+  const dark = (x0: number, x1: number, y: number, thin: number = THIN) => fl(x0, x1, y, { thin, glints: true });
   // (the crawl: the gaps between the first island, the islands and the hub, each under a required root; west of the first island,
   //  under the stair, soft water too)
   const isl = [X.firstIsland, ...X.islands, [X.hub[0], X.hub[0]] as const];
   const gaps = isl.slice(0, -1).map((a, i) => [a[1], isl[i + 1][0]] as const);
   const crawlRoots: Root[] = gaps.map(([a, z]) => ({ x0: a - OVER, x1: z + OVER, floor: Y.hub, up: CRAWL_UP[s], required: true, petals: 2 }));
-  // (the roof walk, cut at each ditch: the ditch's own thin floor 40 down)
+  // (the roof walk, cut at each ditch: the ditch's own thin floor 40 down; the shelves either side ROOF_DEEP, a wall to climb out over)
   const roofWalk: Floor[] = [];
   let at: number = X.roofW[0];
   for (const c of X.ditches) {
-    roofWalk.push(dark(at, c - DITCH.w / 2, Y.roof), dark(c - DITCH.w / 2, c + DITCH.w / 2, Y.roof + DITCH.deep));
+    roofWalk.push(dark(at, c - DITCH.w / 2, Y.roof, ROOF_DEEP), dark(c - DITCH.w / 2, c + DITCH.w / 2, Y.roof + DITCH.deep));
     at = c + DITCH.w / 2;
   }
-  roofWalk.push(dark(at, X.roofW[1], Y.roof));
+  roofWalk.push(dark(at, X.roofW[1], Y.roof, ROOF_DEEP));
   const say = (x: number, key: keyof typeof LINES_37, band: readonly [number, number], more: { beforeX?: number; story?: 'Dot' | 'Pokey' } = {}) =>
     ({ x, text: LINES_37[key], story: more.story ?? 'Dot', band, ...(more.beforeX !== undefined ? { beforeX: more.beforeX } : {}) }) as const;
   const beats: Beat[] = [
