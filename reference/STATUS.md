@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:48 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -425,6 +425,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   3:48 PM: DIRECT-38 castBots 1-40 on 8796de86f (REPORTED): adult/child/middle/expert 40/40 both; KID Normal 28/40 (lives 66), Easy 35/40 (lives
   34): all 17 fails at PIT C, rescued x2, drowning at x 11381 between the 80-px cradle island and the far floor (gap 95). Quick median ~157 s, none
   under 2:00. OK'D its data fix: island 120 (cradle unmoved), far gap 55; castBots 1-40 again (~45 min). 3-8 final slips to ~5:15-5:30.
+  3:54 PM: ENG-SLOT (REPORTED): its lock caught 1-1 Normal layouts 3/4 MOVED: gen2 rerolls a seed until validateStage passes, so a new refusal
+  changes live layouts. Fix OK'D: the known list = every slot on BASE builds of layouts 1-8 of every live stage (no reroll; lock 102/102 with
+  the rule on), and 'held' = another floor within 60 px past the joint (measured: he walks a gap of 60 under a shelf, falls at 70). 1-1 L3
+  x28670 is a real live slot: known list + next list.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -491,6 +495,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- LIVE 1-1 Normal layout 3 walk-under slot x28670 (ENG-SLOT, known-listed): falls 606 -> 1739. Fix with World 4's.
 - LIVE World 4 walk-under slots (ENG-SLOT found, known-listed 12-11 in src/game/walkUnderSlot.known.json): NINE, 4-1 two in each of
   layouts 1, 3, 4 and 4-6 one in each (corrected 3:44 PM; all nine walked in RealPlay, REPORTED): he walks under a shelf 24-26 deep and falls. Fix the layouts, then the known file shrinks. And the engine question: a shelf under 50 deep is no wall (engine.ts:3012).
 0. (12-11, tools) castBots' route is traced once at the start: it never holds a let-down root once down (3-7's R2-miss rescues), and it goes
