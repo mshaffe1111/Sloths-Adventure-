@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -283,6 +283,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:13 PM: DIRECT-38 GO (the lead's call, before 38B's report: its code head is frozen, only report/touched/lock re-check in flight; a fault in its
   final stops DIRECT-38 the same minute). Base e143ed46e + 5d5c2a2e8 + c099bf335; later by hash: 38B's follow-up (bot cradle-throw, ids 32),
   ENG-38C's final. Budget 2 h from its start, re-decide at 3 h. FINAL validateStage [] both settings, nothing held as known.
+  2:15 PM: DIRECT-38 2:16 PM (REPORTED): base built clean (38b005d86 merge 5d5c2a2e8, cf48e0d51 merge c099bf335); laid; tsc 0; validateStage 3-8 []
+  both settings (ENG-38C's rule clears all 27); pickupCheck 0. ENGINE FAULT 6 of the day, CHECKED by the lead on e143ed46e: stageDrawKeys.ts:18
+  counts every backdrop as hum-grotto, so a 'shaft'-only stage fails registrycheck (and listing it would preload a 10-46 MB sheet never drawn).
+  ROUTED to ENG-38B's follow-up item (3); DIRECT-38 does not add the row.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
