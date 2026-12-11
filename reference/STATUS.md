@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -441,6 +441,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (base f55b1115b) while its runs go (four lanes). ALSO: pagebot can't play a bead room (stalls at the drip on the page); the lead read
   beadPlan reads e.kit, which the page engine has: the harness side job given to REL-1211 (idle, needs it for step 8), copy under
   qa-reports/REL-1211/trace/, STOP if the cause is engine or bot. The lead's 3-8 play waits on it (rule 1).
+  4:09 PM: THE LEAD'S 3-7 CHECK ON THE CUT HEAD ee0fbf787 (CHECKED): registrycheck --stage 3-7 PASS; pagebot on vite :5237: adult Normal upright SHRINE
+  150.1 s, kid Easy sideways SHRINE 152.8 s; lives 0, hits 0, rescues 0, page/console errors 0; 33 platforms (45 less the 12 ditch pieces);
+  lines in order as before (logs + stills in qa-reports/LEAD-1211/). ENG-SLOT's merge adds a check only (DIRECT-37 shows the lock). ENG-HUSH
+  checkpoint 747efce35 (REPORTED): roomMaySay + ownLine; 3/3, planted 3/3 RED. ENG-SLOT (REPORTED): held also at a wall >= WALL_H at the
+  joint (World 8 step columns); base 1-8 scan 18 slots (1-1 x3, 4-1 x11, 4-6 x4); 1-16 scan + lock running. The live game rolls layouts
+  1..1,000,000 (stageGenerator.ts:2851) and rerolls until validateStage passes: past the lock's 16 the rule steers a roll away from a slot.
+  ACCEPTED by the lead (those rolls drop him; the 16 locked stay pinned by the known list); into the release report.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
