@@ -1,0 +1,32 @@
+4-1 normal 1: 2
+   4-1: walk-under slot at x=2044: walking left on the floor x2044-2421 y4569, he passes under the shelf x1677-2044 y4545 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=928: walking right on the floor x644-928 y1709, he passes under the shelf x928-1341 y1687 (24 deep, no wall under 50) and falls
+4-1 normal 3: 2
+   4-1: walk-under slot at x=2582: walking left on the floor x2582-2850 y5534, he passes under the shelf x2275-2582 y5508 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1552: walking left on the floor x1552-1894 y761, he passes under the shelf x1138-1552 y739 (24 deep, no wall under 50) and falls
+4-1 normal 4: 2
+   4-1: walk-under slot at x=2850: walking left on the floor x2850-3110 y5102, he passes under the shelf x2587-2850 y5079 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2302: walking left on the floor x2302-2639 y4733, he passes under the shelf x1985-2302 y4707 (24 deep, no wall under 50) and falls
+4-1 easy 1: 2
+   4-1: walk-under slot at x=2044: walking left on the floor x2044-2421 y4569, he passes under the shelf x1677-2044 y4545 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=928: walking right on the floor x644-928 y1709, he passes under the shelf x928-1341 y1687 (24 deep, no wall under 50) and falls
+4-1 easy 3: 2
+   4-1: walk-under slot at x=2582: walking left on the floor x2582-2850 y5534, he passes under the shelf x2275-2582 y5508 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=1552: walking left on the floor x1552-1894 y761, he passes under the shelf x1138-1552 y739 (24 deep, no wall under 50) and falls
+4-1 easy 4: 2
+   4-1: walk-under slot at x=2850: walking left on the floor x2850-3110 y5102, he passes under the shelf x2587-2850 y5079 (24 deep, no wall under 50) and falls
+   4-1: walk-under slot at x=2302: walking left on the floor x2302-2639 y4733, he passes under the shelf x1985-2302 y4707 (24 deep, no wall under 50) and falls
+4-6 normal 1: 1
+   4-6: walk-under slot at x=1938: walking right on the floor x1641-1938 y7482, he passes under the shelf x1938-2255 y7456 (24 deep, no wall under 50) and falls
+4-6 normal 3: 1
+   4-6: walk-under slot at x=1410: walking left on the floor x1410-1752 y6865, he passes under the shelf x1127-1410 y6843 (24 deep, no wall under 50) and falls
+4-6 normal 4: 1
+   4-6: walk-under slot at x=1504: walking left on the floor x1504-1735 y7979, he passes under the shelf x1190-1504 y7957 (24 deep, no wall under 50) and falls
+4-6 easy 1: 1
+   4-6: walk-under slot at x=1938: walking right on the floor x1641-1938 y7482, he passes under the shelf x1938-2255 y7456 (24 deep, no wall under 50) and falls
+4-6 easy 3: 1
+   4-6: walk-under slot at x=1410: walking left on the floor x1410-1752 y6865, he passes under the shelf x1127-1410 y6843 (24 deep, no wall under 50) and falls
+4-6 easy 4: 1
+   4-6: walk-under slot at x=1504: walking left on the floor x1504-1735 y7979, he passes under the shelf x1190-1504 y7957 (24 deep, no wall under 50) and falls
+slotall: 816 builds, 12 with a walk-under slot
+EXIT 0

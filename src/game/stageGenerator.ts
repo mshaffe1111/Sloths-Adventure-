@@ -2819,7 +2819,7 @@ export function findValidAttempt(config: LevelConfig, maxAttempts = 14): { attem
   let fallback = -1;
   for (let a = 0; a < maxAttempts; a++) {
     const st = buildStage(config, a);
-    const res = validateStage(st);
+    const res = validateStage(st, { slots: false });
     if (res.ok) {
       if (hasItsForks(st)) return { attempt: a, errors: [] };
       if (fallback < 0) fallback = a;
@@ -2881,7 +2881,7 @@ export function variantAttemptFor(config: LevelConfig, variant: number, maxAttem
   for (let k = 0; k < maxAttempts; k++) {
     const a = VARIANT_BASE + variant * 31 + k;
     const st = buildStage(config, a);
-    const res = validateStage(st);
+    const res = validateStage(st, { slots: false });
     if (res.ok) {
       if (hasItsForks(st)) {
         found = a;

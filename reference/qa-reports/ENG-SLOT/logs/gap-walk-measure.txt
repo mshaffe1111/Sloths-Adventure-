@@ -1,0 +1,2 @@
+normal rest 24:ok(0) 30:ok(0) 36:ok(0) 42:ok(3) 48:ok(8) 54:ok(8) 60:ok(17) 70:FELL 80:FELL 100:FELL 140:FELL
+normal run 24:ok(0) 30:ok(0) 36:ok(0) 42:ok(3) 48:ok(3) 54:ok(8) 60:ok(17) 70:FELL 80:FELL 100:FELL 140:FELL
