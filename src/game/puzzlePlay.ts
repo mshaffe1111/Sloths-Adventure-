@@ -9,7 +9,7 @@ import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
 import { drawHollowMouth } from './fernArt.ts';
 import {
-  anchorAt, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
+  anchorAt, BEAD, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, itemLight, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
   aimUp, seesawDy, seesawTilt, setDownX, sluiceFlow, stepBeetle, stepFlow, throwStart, THROW, tradeTakes, useReach, isLit, type BeetleState, type Body,
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
@@ -100,7 +100,8 @@ export interface KitIntents {
 /** what holds him now (a phase 2b trap or ride): the engine takes his steering, jumping and climbing away while it does */
 export type KitHold = 'chair' | 'pop' | 'silk' | 'shake' | 'bend' | 'sip' | null;
 
-type ItemMode = 'rest' | 'held' | 'fly' | 'basket' | 'wait' | 'gone' | 'trader';
+/** ('roll': the glow-bead lost, rolling back to his feet: ITEM.rollHome, BEAD) */
+type ItemMode = 'rest' | 'held' | 'fly' | 'basket' | 'wait' | 'gone' | 'trader' | 'roll';
 interface ItemRun {
   spec: Extract<PieceSpec, { kind: 'item' }>;
   variant: ItemVariant;
@@ -130,6 +131,8 @@ interface ItemRun {
   tried: boolean;
   /** the trader that holds it at the start (an index), or -1 */
   trader: number;
+  /** rolling home (mode 'roll'): where it was lost and how far along (s) */
+  roll?: { x: number; y: number; t: number };
 }
 interface PlateRun { spec: Extract<PieceSpec, { kind: 'plate' }>; x: number; y: number; plat: number; w: number; down: boolean; show: number }
 interface GateRun { spec: Extract<PieceSpec, { kind: 'gate' }>; x: number; y: number; door: Platform; wall: Platform; open: boolean; latched: boolean; show: number; panned: boolean; opened: boolean; openAt: number }
@@ -293,7 +296,8 @@ type Focus = { x: number; y: number; r: number; id?: string };
 /** Pokey's pose while he carries, throws or sets down (null: his own sprite) */
 type Pose = { kind: 'pick' | 'throw' | 'set'; t: number; dur: number } | { kind: 'use'; n: KitArtName; t: number; dur: number; facing: 1 | -1; at: { x: number; y: number } } | null;
 
-const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango' };
+/** (the glow-bead's picture is the lead's painting job: until it lands the bead is a CODE STAND-IN (drawBeadStandIn), sized as the pebble) */
+const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango', bead: 'pebble' };
 /** Pokey's carry poses are painted holding an acorn: carrying anything else, the same pose with the acorn painted out (packkit.py e*) */
 const EMPTY_OF: Partial<Record<KitArtName, KitArtName>> = { p2: 'e2', p3: 'e3', p4: 'e4', p5: 'e5', p6: 'e6', p7: 'e7', p8: 'e8', p9: 'e9', p13: 'e13' };
 const PILE_OF: Partial<Record<ItemVariant, KitArtName>> = { acorn: 'acornPile', stone: 'stonePile', pebble: 'stonePile' };
@@ -624,7 +628,7 @@ export class KitPlay {
     const out: Array<{ x: number; y: number; r: number }> = [];
     for (const room of this.rooms) {
       for (const it of room.items) {
-        const r = ITEM[it.variant].light;
+        const r = itemLight(it.variant, it.mode === 'held');
         if (!r || it.mode === 'wait' || it.mode === 'gone' || it.mode === 'trader') continue;
         const b = room.baskets[it.basket];
         const pos = it.mode === 'fly' ? { x: it.body.x, y: it.body.y } : it.mode === 'basket' && b ? { x: b.x, y: this.mouthY(room, b) + 20 } : { x: it.x, y: it.y };
@@ -1022,10 +1026,43 @@ export class KitPlay {
       room.fails++;
       return;
     }
+    room.fails++;
+    h.sfx('lost');
+    if (ITEM[it.variant].rollHome) {
+      // (the glow-bead: it rolls back to his feet from where it went, never to its source and never gone)
+      it.roll = { x: it.body.x, y: it.body.y, t: 0 };
+      it.mode = 'roll';
+      return;
+    }
     it.mode = it.fromSource ? 'wait' : 'gone';
     it.wait = KIT.respawn;
-    h.sfx('lost');
-    room.fails++;
+  }
+
+  /**
+   * The glow-bead rolling home (mode 'roll'): along a low arc from where it was lost to the spot in front of his feet, over BEAD.roll s,
+   * following him if he moves. It comes to rest there once he stands on the room's ground; while he is in the air (or off the room's
+   * ground) it waits at his feet's spot, in the air, until he stands again.
+   */
+  private rollStep(room: RoomRun, it: ItemRun, h: KitHost, dt: number, byId: (id: number) => Platform | undefined) {
+    const p = h.player;
+    const g = p.grounded && room.ground.has(h.standingOn) ? byId(h.standingOn) : undefined;
+    const tx = g ? Math.max(g.x + it.r, Math.min(g.x + g.width - it.r, p.x + p.facing * KIT.setDown)) : p.x + p.facing * KIT.setDown;
+    const ty = g ? g.y : p.y;
+    const r = it.roll!;
+    r.t = Math.min(BEAD.roll, r.t + dt);
+    const u = r.t / BEAD.roll;
+    const k = u * u * (3 - 2 * u);
+    it.x = r.x + (tx - r.x) * k;
+    it.y = r.y + (ty - r.y) * k - 4 * u * (1 - u) * BEAD.lift;
+    it.spin += dt * (tx >= r.x ? 9 : -9);
+    if (u >= 1 && g) {
+      it.mode = 'rest';
+      it.plat = g.id;
+      it.x = tx;
+      it.y = g.y;
+      it.roll = undefined;
+      h.sfx('land');
+    }
   }
 
   /** he lost a life (or was sent back to a flag): what he held goes back to its source */
@@ -1110,6 +1147,10 @@ export class KitPlay {
         continue;
       }
       if (it.mode === 'trader') continue;
+      if (it.mode === 'roll') {
+        this.rollStep(room, it, h, dt, byId);
+        continue;
+      }
       if (it.mode === 'wait') {
         it.wait -= dt;
         if (it.wait <= 0) {
@@ -2000,6 +2041,7 @@ export class KitPlay {
   drawFront(ctx: CanvasRenderingContext2D, p: Player, drewPose: boolean) {
     for (const room of this.rooms) {
       for (const it of room.items) if (it.mode === 'fly') this.drawItem(ctx, it, it.body.x, it.body.y, it.spin);
+      for (const it of room.items) if (it.mode === 'roll') this.drawItem(ctx, it, it.x, it.y, it.spin);
     }
     if (this.held && !drewPose) {
       const it = this.rooms[this.held.room].items[this.held.item];
@@ -2063,6 +2105,10 @@ export class KitPlay {
   private drawItem(ctx: CanvasRenderingContext2D, it: ItemRun, x: number, y: number, rot: number, scale = 1) {
     // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
     if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
+    if (it.variant === 'bead') {
+      drawBeadStandIn(ctx, x, y - it.r * scale, it.r * scale, it.mode !== 'held');
+      return;
+    }
     if (drawKitArt(ctx, this.artOf(it.variant), x, y + 2, { rot, scale })) return;
     ctx.save();
     ctx.fillStyle = it.variant === 'cake' ? '#f9a8d4' : it.variant === 'stone' ? '#94a3b8' : '#92400e';
@@ -2086,7 +2132,19 @@ export class KitPlay {
       drawKitArt(ctx, 'acorn', s.x - 26, ly + Math.sin(this.t * 1.7) * 2, { scale: 0.75 });
       drawKitArt(ctx, 'acorn', s.x + 18, ly + 22 + Math.sin(this.t * 1.3 + 1) * 2, { scale: 0.7 });
     }
-    if (pile) drawKitArt(ctx, pile, s.x - 44, s.y + 3, { scale: 0.7 });
+    if (s.spec.variant === 'bead') {
+      // (CODE STAND-IN for the glow-bead's drip, until the lead's painting lands: the glowworm thread it drips from, hanging out of
+      //  the dark over the spot a fresh bead falls to, a dim bead forming at its tip)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(190, 242, 100, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y - KIT.dropFrom - 160);
+      ctx.lineTo(s.x + Math.sin(this.t * 0.9) * 3, s.y - KIT.dropFrom + 10);
+      ctx.stroke();
+      ctx.restore();
+      drawBeadStandIn(ctx, s.x + Math.sin(this.t * 0.9) * 3, s.y - KIT.dropFrom + 16, 5, false);
+    } else if (pile) drawKitArt(ctx, pile, s.x - 44, s.y + 3, { scale: 0.7 });
     else if (s.spec.variant === 'mushroom') {
       // the dim mushrooms the glowing one grew among
       drawKitArt(ctx, 'mushroomDim', s.x - 46, s.y + 3, { scale: 0.8 });
@@ -2758,4 +2816,27 @@ export class KitPlay {
     return y;
   }
 
+}
+
+/**
+ * The glow-bead's CODE STAND-IN (ENG-38A, until the lead's painted bead lands): a knot of glowworm thread, a soft pale-green ball with a
+ * brighter core, `lit` when it lies, flies or rolls, dim in his hands. Flat fills only (no gradient made in a frame: PERFORMANCE-RULES §8).
+ */
+export function drawBeadStandIn(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lit: boolean): void {
+  ctx.save();
+  ctx.globalAlpha = lit ? 0.35 : 0.15;
+  ctx.fillStyle = '#d9f99d';
+  ctx.beginPath();
+  ctx.arc(x, y, r * 1.7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = lit ? '#bef264' : '#65a30d';
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = lit ? '#f7fee7' : '#a3e635';
+  ctx.beginPath();
+  ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.45, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }
