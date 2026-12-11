@@ -6,14 +6,14 @@ lives, hits, rows with dark.unlit non-empty. Exit 1 on any red:
     a let-down root): x 9900-10450, the middle ledge's let-down root (roll 10024) or the Hall's end under R2 (10300-10400), as DIRECT-37's
     20 named R2 rescues (reference/qa-reports/DIRECT-37/logs/bots-final.jsonl);
   - 3-8: lives are printed by place (pit C's are to be named by the reader), still counted as a red only if not at the shrine.
-  - KNOWN (the lead's ruling 3:2x PM 12-11): 3-7 kid Normal s35 ('set down here 3 times' x5122, rescues 1, end shrine) and s36
-    ('set down here 3 times' x6022 + 'fell back down from here 3 times' x7476, rescues 2, end shrine): known ONLY if the row matches
-    DIRECT-37's bots-final.jsonl row exactly (same seed, same stuck x's and words, same rescue count, end shrine); else a red.
+  - KNOWN (the lead's ruling 3:2x PM 12-11): 3-7 kid Normal s35 ('set down here 3 times' x5122, rescues 1, end shrine): known ONLY
+    if the row matches DIRECT-37's bots-final.jsonl row exactly (same seed, same stuck x's and words, same rescue count, end shrine); else
+    a red. s36 (x6022 + x7476) WITHDRAWN by the lead (his 3:22 PM message): x7476 is a real 3-7 fault (the roof-walk ditches drop him
+    under the next shelf to the crawl), so that row is a red.
 usage: rows.py rows.jsonl"""
 import json, sys
 rows = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
-CRAWL = {('3-7', 'kid', 'normal', 35): (1, [(5122, 'set down here 3 times')]),
-         ('3-7', 'kid', 'normal', 36): (2, [(6022, 'set down here 3 times'), (7476, 'fell back down from here 3 times')])}
+CRAWL = {('3-7', 'kid', 'normal', 35): (1, [(5122, 'set down here 3 times')])}
 def crawl(r):
     c = CRAWL.get((r['stage'], r['bot'], r['setting'], r['seed']))
     return bool(c) and r.get('end') == 'shrine' and r.get('rescues') == c[0] and [(s['x'], s['what']) for s in r.get('stuck') or []] == c[1]
@@ -38,7 +38,7 @@ for r in rows:
     if why: bad.append((k, r['seed'], '; '.join(why)))
 for k, a in sorted(agg.items()):
     print(f"{k[0]} {k[1]:6} {k[2]:6} runs {a['n']} shrine {a['shrine']} pass {a['p']} rescues {a['resc']} (R2 {a['r2']}, crawl-known {a['crawl']}) lives {a['lives']} hits {a['hits']} unlit-rows {a['unlit']}")
-print(f"# rows {len(rows)}; R2-miss rescue rows (3-7, named) {len(named)}; crawl-known rows (3-7 kid N s35/s36) {len(known)}; lives rows {len(lives)}; RED rows {len(bad)}")
+print(f"# rows {len(rows)}; R2-miss rescue rows (3-7, named) {len(named)}; crawl-known rows (3-7 kid N s35) {len(known)}; lives rows {len(lives)}; RED rows {len(bad)}")
 for n in named: print("  R2", n)
 for n in known: print("  CRAWL-KNOWN", n)
 for l in lives: print("  LIVES", l)
