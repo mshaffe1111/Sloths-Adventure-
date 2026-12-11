@@ -68,6 +68,9 @@ export const ITEM: Record<ItemVariant, ItemInfo> = {
 /** the glow-bead's roll home: how long it takes (s) from where it was lost to his feet, and how high its path rises over the higher end
  *  (px: out of a pit and over its lip) */
 export const BEAD = { roll: 0.9, lift: 60 } as const;
+/** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
+ *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
+export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
 /** a thing's light radius as it is now (px; 0 none): carried, its `carried` light when it has one, else its own */
 export const itemLight = (v: ItemVariant, held: boolean): number => (held && ITEM[v].carried !== undefined ? ITEM[v].carried! : ITEM[v].light ?? 0);
 
@@ -136,7 +139,12 @@ export type PieceSpec =
   | { kind: 'moonflower'; id: string; at: Anchor; r: number }
   /** a SEARCH FERN that holds one of the stage's hidden things (a hidden relic or find, by its collectible id `find`): its output is on
    *  once that thing has been found (crouched for beside it), for good. Wired to a latching gate it is a fern door (ENG-36F, fernPiece.ts) */
-  | { kind: 'fern'; id: string; at: Anchor; find: number };
+  | { kind: 'fern'; id: string; at: Anchor; find: number }
+  /** THE CRADLE (World 3, 3-8; ENG-38B): a stone pot on the ground at `at`. A glowing thing set into it (a tap in reach puts it in) or
+   *  thrown into it (falling through its mouth) latches it, for good (its output: a latching gate wired to it lifts), and the cradle
+   *  glows (CRADLE.light). It keeps nothing: a glow-bead leaves it at once and rolls home to his feet (puzzlePlay.ts rollStep), so he
+   *  always has it for the next room. A thing that misses it is lost as anywhere (the bead rolls home too). Never a dead end */
+  | { kind: 'cradle'; id: string; at: Anchor };
 export type PieceKind = PieceSpec['kind'];
 
 /** a line said in a room: Dot's words (a plain string), or a line with its speaker (Meeca's stage: her thoughts, the Butler, Flicker) */

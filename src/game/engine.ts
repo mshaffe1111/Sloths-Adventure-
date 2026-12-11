@@ -866,6 +866,7 @@ export class GameEngine {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
     lightAt: (x, y) => e.lightAt(x, y),
+    kitLights: () => e.kit?.lights() ?? [],
     view: {
       get x() { return e.camera.x; },
       get y() { return e.camera.y; },

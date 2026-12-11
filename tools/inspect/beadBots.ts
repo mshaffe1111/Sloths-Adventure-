@@ -12,6 +12,7 @@ import { withFixtureConfig } from '../../src/game/realPlay.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { BEAD_TOY, beadToyLayout } from '../../src/game/direct/beadHarness.ts';
+import { SHAFT_TOY, shaftToyLayout } from '../../src/game/direct/shaftHarness.ts';
 import { firstTimer } from './firsttimer.ts';
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -19,8 +20,11 @@ const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
 const seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
 const bots = (arg('--bots') ?? Object.keys(CAST_BOTS).join(',')).split(',');
 if (process.argv.includes('--off')) (SKILLS as { bead: boolean }).bead = false;
-const id = BEAD_TOY;
-DIRECT_LEVELS[id] = { id, layouts: [{ normal: beadToyLayout('normal'), easy: beadToyLayout('easy') }] };
+// (--toy 3-82: the shaft hall, ENG-38B: the cradles and the shaft; default the bead hall)
+const TOYS: Record<string, typeof beadToyLayout> = { [BEAD_TOY]: beadToyLayout, [SHAFT_TOY]: shaftToyLayout };
+const id = arg('--toy') ?? BEAD_TOY;
+if (!TOYS[id]) throw new Error(`no bead toy ${id} (${Object.keys(TOYS).join(', ')})`);
+DIRECT_LEVELS[id] = { id, layouts: [{ normal: TOYS[id]('normal'), easy: TOYS[id]('easy') }] };
 let fails = 0;
 withFixtureConfig(threadFixtureLevel(id), () => {
   for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
@@ -40,5 +44,5 @@ withFixtureConfig(threadFixtureLevel(id), () => {
     console.log(line);
   }
 });
-console.log(`bead hall ${id}, skill ${SKILLS.bead ? 'on' : 'OFF (planted)'}: ${fails} bot/setting lines FAIL`);
+console.log(`bead toy ${id}, skill ${SKILLS.bead ? 'on' : 'OFF (planted)'}: ${fails} bot/setting lines FAIL`);
 process.exitCode = fails ? 1 : 0;

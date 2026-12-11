@@ -9,12 +9,13 @@ import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
 import { drawHollowMouth } from './fernArt.ts';
 import {
-  anchorAt, BEAD, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, itemLight, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
+  anchorAt, BEAD, BEETLE, CRADLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, itemLight, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
   aimUp, seesawDy, seesawTilt, setDownX, sluiceFlow, stepBeetle, stepFlow, throwStart, THROW, tradeTakes, useReach, isLit, type BeetleState, type Body,
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
 import { drawKitArt, handOf, kitArtReady, kitSize } from './puzzleArt.ts';
 import { drawBead, warmBeadArt } from './beadArt.ts';
+import { drawCradleArt, drawLedgeArt, warmBeadRoomArt } from './beadRoomArt.ts';
 import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
 import { drawSeedPile, drawSeedPod } from './batArt.ts';
 import { KIT_ART, type KitArtName } from './puzzleAtlasData.ts';
@@ -167,6 +168,8 @@ interface KnotRun { spec: Extract<PieceSpec, { kind: 'knot' }>; x: number; y: nu
 interface LadderRun { spec: Extract<PieceSpec, { kind: 'ladder' }>; x: number; y: number; vine: Vine | undefined; down: boolean; show: number }
 interface TeapotRun { spec: Extract<PieceSpec, { kind: 'teapot' }>; x: number; y: number; plat: number; tipped: boolean; t: number; full: boolean; path: Array<{ x: number; y: number }>; spills: number }
 interface GlowRun { spec: Extract<PieceSpec, { kind: 'glow' }>; x: number; y: number; on: boolean }
+/** the cradle (ENG-38B): where its foot stands, the floor it sits on, latched (for good), and its glow coming up (0..1) */
+interface CradleRun { spec: Extract<PieceSpec, { kind: 'cradle' }>; x: number; y: number; plat: number; lit: boolean; show: number; at: number }
 interface MoonRun { spec: Extract<PieceSpec, { kind: 'moonflower' }>; x: number; y: number; open: boolean; show: number; at: number }
 
 /** where the bell hangs in Matt's belfry (from its top, a share of the frame's height) and how tall the bell is in it */
@@ -217,6 +220,7 @@ interface RoomRun {
   teapots: TeapotRun[];
   glows: GlowRun[];
   moons: MoonRun[];
+  cradles: CradleRun[];
   /** search ferns (ENG-36F): each one's hidden thing, found or not, is its output */
   ferns: Array<{ spec: Extract<PieceSpec, { kind: 'fern' }>; c: Collectible | undefined }>;
   /** the Butler's tea: how many cups he has poured her */
@@ -388,7 +392,7 @@ export class KitPlay {
       const room: RoomRun = {
         spec, ri, box: roomBox(spec, byId), beyond: anchorAt(spec.beyond, byId), items: [], plates: [], gates: [], levers: [], baskets: [], lifts: [], beetles: [], sources: [], resets: [],
         seesaws: [], bells: [], ledges: [], marks: [], shutters: [], pinwheels: [], sluices: [], traders: [],
-        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], ferns: [], cups: 0,
+        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], cradles: [], ferns: [], cups: 0,
         ground: new Set([...spec.ground, ...kitGround(spec, ri)]), changes: 0, calm: 0, turns: 0, fails: 0, lastDir: 0, easyHelped: false, helped: 0, told: new Set(),
       };
       for (const pc of spec.pieces) {
@@ -455,6 +459,7 @@ export class KitPlay {
         }
         if (pc.kind === 'glow') room.glows.push({ spec: pc, x: 0, y: 0, on: false });
         if (pc.kind === 'moonflower' && a) room.moons.push({ spec: pc, x: a.x, y: a.y, open: false, show: 0, at: -9 });
+        if (pc.kind === 'cradle' && a) room.cradles.push({ spec: pc, x: a.x, y: a.y, plat: pc.at.on, lit: false, show: 0, at: -9 });
         if (pc.kind === 'beetle' && a) {
           const p = byId.get(pc.at.on)!;
           room.beetles.push({ spec: pc, home: a.x, span: { x0: p.x, x1: p.x + p.width }, told: false, st: { mode: 'idle', x: a.x, plat: pc.at.on, dir: -1, t: 0, food: -1 } });
@@ -478,7 +483,11 @@ export class KitPlay {
       this.rooms.push(room);
     });
     // (the glow-bead's painted picture, loaded and baked once when a room holds one: beadArt.ts)
-    if (this.rooms.some((r) => r.items.some((q) => q.variant === 'bead'))) warmBeadArt();
+    if (this.rooms.some((r) => r.items.some((q) => q.variant === 'bead'))) {
+      warmBeadArt();
+      // (the bead room's own painted pieces: the cradle dead and lit, the light-only ledge; beadRoomArt.ts, ENG-38B)
+      warmBeadRoomArt();
+    }
   }
 
   /** his hands are full */
@@ -509,6 +518,7 @@ export class KitPlay {
     for (const l of room.lifts) s += l.level >= 0.999 ? 'U' : 'u';
     s += room.ledges.filter((l) => l.lit).length;
     for (const m of room.moons) s += m.open ? 'M' : 'm';
+    for (const c of room.cradles) s += c.lit ? 'C' : 'c';
     return s;
   }
   /** a room's way on is open */
@@ -573,6 +583,8 @@ export class KitPlay {
     if (fe) return !!fe.c?.collected;
     const mf = room.moons.find((p) => p.spec.id === id);
     if (mf) return mf.open;
+    const cr = room.cradles.find((p) => p.spec.id === id);
+    if (cr) return cr.lit;
     return false;
   }
 
@@ -639,6 +651,7 @@ export class KitPlay {
       }
       for (const g of room.glows) if (g.on) out.push({ x: g.x, y: g.y, r: g.spec.r });
       for (const m of room.moons) if (m.show > 0.02) out.push({ x: m.x, y: m.y - 40, r: m.spec.r * m.show });
+      for (const c of room.cradles) if (c.show > 0.02) out.push({ x: c.x, y: c.y - CRADLE.h / 2, r: CRADLE.light * c.show });
     }
     return out;
   }
@@ -968,7 +981,9 @@ export class KitPlay {
       return;
     }
     // on a plate in reach (snapped onto it), else in front of his feet: it drops from his hands there
-    const plateXs = room.plates.filter((q) => q.plat === h.standingOn).map((q) => q.x);
+    // (a cradle on his ground is snapped to as a plate is: a tap in reach puts a glowing thing in it, ENG-38B)
+    const plateXs = [...room.plates.filter((q) => q.plat === h.standingOn).map((q) => q.x),
+      ...(ITEM[it.variant].light ? room.cradles.filter((c) => !c.lit && c.plat === h.standingOn).map((c) => c.x) : [])];
     const x = setDownX(p.x, f, plateXs, reach);
     it.body = { x, y: p.y - 4, vx: 0, vy: 0 };
     it.thrown = false;
@@ -1065,6 +1080,41 @@ export class KitPlay {
       it.y = g.y;
       it.roll = undefined;
       h.sfx('land');
+    }
+  }
+
+  /** the cradle (ENG-38B) a glowing thing lying on the ground is in the mouth of (an unlatched one) */
+  private cradleAt(room: RoomRun, it: ItemRun): CradleRun | undefined {
+    if (!room.cradles.length || !ITEM[it.variant].light) return undefined;
+    return room.cradles.find((c) => !c.lit && it.plat === c.plat && Math.abs(it.x - c.x) <= CRADLE.mouth);
+  }
+
+  /** the cradle (ENG-38B) a glowing thing falling from `py0` to where it is now passed down through the mouth of (an unlatched one) */
+  private cradleUnder(room: RoomRun, it: ItemRun, py0: number): CradleRun | undefined {
+    if (!room.cradles.length || !ITEM[it.variant].light || it.body.vy <= 0) return undefined;
+    return room.cradles.find((c) => {
+      const my = c.y - CRADLE.mouthY;
+      return !c.lit && py0 <= my && it.body.y >= my && Math.abs(it.body.x - c.x) <= CRADLE.mouth;
+    });
+  }
+
+  /** a glowing thing goes into a cradle: it latches for good (its gate lifts) and glows; a glow-bead leaves it at once and rolls home
+   *  to his feet (rollStep), so he has it for the next room; any other glowing thing lies in it */
+  private latch(room: RoomRun, c: CradleRun, it: ItemRun, h: KitHost) {
+    c.lit = true;
+    c.at = this.t;
+    room.changes++;
+    h.sfx('bloom');
+    it.thrown = false;
+    it.tried = false;
+    if (ITEM[it.variant].rollHome) {
+      it.roll = { x: c.x, y: c.y - CRADLE.mouthY, t: 0 };
+      it.mode = 'roll';
+    } else {
+      it.mode = 'rest';
+      it.plat = c.plat;
+      it.x = c.x;
+      it.y = c.y;
     }
   }
 
@@ -1196,7 +1246,14 @@ export class KitPlay {
         it.spin += dt * (it.body.vx >= 0 ? 9 : -9);
         while (it.acc >= THROW.dt && it.mode === 'fly') {
           it.acc -= THROW.dt;
+          const py0 = it.body.y;
           const end = flyStep(it.body, world, it.knocked, it.r);
+          // (falling through a cradle's mouth, a glowing thing goes in: ENG-38B)
+          const cr = this.cradleUnder(room, it, py0);
+          if (cr) {
+            this.latch(room, cr, it, h);
+            break;
+          }
           if (end.kind === 'flying') continue;
           if (end.kind === 'ground') {
             if (room.ground.has(end.plat)) {
@@ -1205,6 +1262,12 @@ export class KitPlay {
               it.x = end.x;
               it.y = byId(end.plat)?.y ?? it.body.y;
               h.sfx('land');
+              // (it came down in a cradle's mouth (a set-down snapped there): in it at once, ENG-38B)
+              const cr = this.cradleAt(room, it);
+              if (cr) {
+                this.latch(room, cr, it, h);
+                break;
+              }
               if (it.tried) landedQuiet = true;
               // a thrown stone, pebble or acorn lands with a clack the watchers hear (noise.ts)
               if (it.thrown && ITEM[it.variant].noisy) this.noise(it.x, it.y, 'land', h);
@@ -1250,6 +1313,12 @@ export class KitPlay {
         continue;
       }
       if (it.mode === 'rest') {
+        // (set down in a cradle's mouth, a glowing thing goes in: ENG-38B)
+        const cr = this.cradleAt(room, it);
+        if (cr) {
+          this.latch(room, cr, it, h);
+          continue;
+        }
         const g = byId(it.plat);
         if (!g || g.broken) {
           // the ground went from under it (a gate's top opening): it falls
@@ -1695,6 +1764,7 @@ export class KitPlay {
       }
       m.show = Math.min(1, m.show + (m.open ? dt / 1.6 : 0));
     }
+    for (const c of room.cradles) c.show = Math.min(1, c.show + (c.lit ? dt / 0.8 : 0));
     if (this.yawnAt >= 0 && this.t >= this.yawnAt && this.yawnRoom === room) {
       this.yawnAt = -1;
       this.told(room, 'yawn', h, 2.6, true);
@@ -2045,7 +2115,10 @@ export class KitPlay {
       }
       for (const g of room.gates) this.drawGate(ctx, g, room);
       for (const m of room.marks) if (m.show > 0.02) drawKitArt(ctx, m.spec.look ?? 'fernStone', m.x, m.y + 3, { alpha: m.show });
-      for (const l of room.ledges) this.drawLedge(ctx, l);
+      // (in a glow-bead room the light-only ledge is the lead's painted grotto slab, beadRoomArt.ts; every other room keeps the kit's)
+      const beadRoom = room.items.some((q) => ITEM[q.variant].rollHome);
+      for (const l of room.ledges) this.drawLedge(ctx, l, beadRoom);
+      for (const c of room.cradles) this.drawCradle(ctx, c);
       for (const s of room.shutters) this.drawShutter(ctx, s);
       for (const w of room.pinwheels) this.drawPinwheel(ctx, w);
       for (const sl of room.sluices) {
@@ -2571,9 +2644,10 @@ export class KitPlay {
     }
   }
 
-  private drawLedge(ctx: CanvasRenderingContext2D, l: LedgeRun) {
+  private drawLedge(ctx: CanvasRenderingContext2D, l: LedgeRun, painted = false) {
     if (l.show < 0.02) return;
     const pl = l.plat;
+    if (painted && drawLedgeArt(ctx, pl.x, pl.y, pl.width, l.show)) return;
     if (!drawKitArt(ctx, 'stonePlate', pl.x + pl.width / 2, pl.y + 26, { w: pl.width + 16, h: 44, alpha: l.show })) {
       ctx.save();
       ctx.globalAlpha *= l.show;
@@ -2581,6 +2655,18 @@ export class KitPlay {
       ctx.fillRect(pl.x, pl.y, pl.width, pl.height);
       ctx.restore();
     }
+  }
+
+  /** the cradle (ENG-38B): the lead's painted pot, dead, its glowing bands fading in once latched; a code stand-in until it loads */
+  private drawCradle(ctx: CanvasRenderingContext2D, c: CradleRun) {
+    if (drawCradleArt(ctx, c.x, c.y, c.show)) return;
+    // (STAND-IN until the picture loads: a squat pot on the floor, its bands teal once lit)
+    ctx.save();
+    ctx.fillStyle = '#5b4a3a';
+    ctx.fillRect(c.x - CRADLE.w * 0.3, c.y - CRADLE.h * 0.85, CRADLE.w * 0.6, CRADLE.h * 0.85);
+    ctx.fillStyle = c.show > 0 ? `rgba(94, 234, 212, ${0.4 + 0.6 * c.show})` : '#8a8a8a';
+    ctx.fillRect(c.x - CRADLE.w * 0.3, c.y - CRADLE.h * 0.5, CRADLE.w * 0.6, 6);
+    ctx.restore();
   }
 
   private drawShutter(ctx: CanvasRenderingContext2D, s: ShutterRun) {
