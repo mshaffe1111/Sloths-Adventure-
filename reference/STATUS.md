@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -23,6 +23,10 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
   (build.py, 426 files; against the live link by checksum 10 changed, 9 removed: code only); dist-published kept locally.
 
 ## Today, Fri 12-11: what reaches Matt, and by when
+- **3-6 READY FOR PUSH, told Matt 1:07 PM** (ahead of the ~4 PM estimate): CI 48829976904 completed SUCCESS 30/30 on head_sha 5d5c2a2e8
+  (CHECKED); REL-1210's full set REPORTED green (REPORT/PR-BODY on release-0.10.10 f55b1115b, report-only after the freeze, CHECKED by
+  diff); the lead played it both ways and republished the test link (below). On "push": a non-draft PR release-0.10.10 -> main with
+  PR-BODY.md, then the deploy and the APK checks (methods/release.md). REL-1210 ARCHIVED 1:07 PM; cost $25.42.
 - MATT 10:16 AM: "Need to get up to 3-8 done today. Im challenging your management skill and pushing you hard today to start figuring out
   some of our issues." THE PLAN (the lead, 10:18 AM): 3-6 ready for push ~4 PM; 3-7 and 3-8 in ONE release tonight, ready ~9:30 PM if nothing
   breaks (said to Matt as a target, not a promise; a slip is told the same hour, and by 3 PM if 3-8 will not make it).
