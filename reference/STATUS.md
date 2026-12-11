@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -671,6 +671,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   on 8c84a38fe: registered. REPORTED: geometry sha unchanged both (castBots 359/360 stands); tsc 0; 85/85; validateStage [] both; PAGE TRACE 4/4 BAR
   PASS: hold card 6.0-6.1 s, no firefly line, 'Throw it up!' at x3225-3311 (before the cliff 3400), 'Toss it over first.' lag 262-427 (<= 600),
   shrine 149.7-164.8 s, 0 lives/hits/rescues. THE LEAD'S PLAY running (vite :5238 restarted: it had died; adult Normal upright + kid Easy sideways).
+  6:25 PM: 3-8 ACCEPTED (8c84a38fe). THE LEAD'S PLAY (CHECKED; pagebot on vite :5238 at 8c84a38fe; reference/qa-reports/LEAD-1211/play38-final/):
+  adult Normal upright SHRINE 149.8 s, kid Easy sideways SHRINE 164.9 s; both 0 lives, 0 hits, 0 rescues, 0 page/console errors; lines in order:
+  threads 2.9 s, hold 'Ooh, warm! Put it down. Let it look.' 6.1 s, cradle 12.4 s, 'Throw it up!' x3289/3311 (before the cliff 3400), 'Toss it over
+  first.' x4077/3921 (lag 427/271), the fern search tip, the blink, the shaft pair, Pokey's out line; no firefly line. Stills LOOKED AT both ways (the
+  bead set down, the toss, the throw, the blink, the shaft, the shrine). Rough spot named (as in the early play): upright at the shrine Pokey stands at
+  the screen's right edge with the dark below (the world ends 60 px past the exit); not moved tonight (geometry). 'It came back!' unseen (bots never
+  miss; RoomTips.roll proven by ENG-38B). SENT REL-1211: merge 8c84a38fe for phase 2b, then deltas, lock x2, castBots 3-8, freeze, full set; freeze
+  hash + ETA asked. DIRECT-38 ARCHIVED; cost $54.01 (get_session). Active lanes 1: REL-1211.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,

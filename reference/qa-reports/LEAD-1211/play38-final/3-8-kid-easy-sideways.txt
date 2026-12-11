@@ -1,0 +1,18 @@
+{"stage":"3-8","bot":"kid","setting":"easy","orient":"sideways","wall":174,"end":"shrine","g":164.9,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey +1 Every light I throw is somewhere I can stand."}
+  SAID 3s x767: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1422: DotOoh, warm! Put it down. Let it look.
+  SAID 6.6s x1514: Dot+1Ooh, warm! Put it down. Let it look.
+  SAID 10.8s x2280: Dot+2Ooh, warm! Put it down. Let it look.
+  SAID 12.8s x2569: DotHeavy enough to hold a door. Unlike me.
+  SAID 13.3s x2569: Dot+1Heavy enough to hold a door. Unlike me.
+  SAID 15.8s x2994: DotHeavy enough to hold a door. Unlike me.
+  SAID 16.4s x3093: Dot+1Heavy enough to hold a door. Unlike me.
+  SAID 19.4s x3311: DotThrow it up! It knows the way.
+  SAID 24.1s x3750: Dot+1Throw it up! It knows the way.
+  SAID 25.7s x3921: DotToss it over first. Then we follow the light.
+  SAID 76.2s x9803: DotSlide down beside the fern to search it.Skip tips
+  SAID 83.8s x10878: DotDid... the dark just blink?
+  SAID 116s x13397: DotThrow it up, follow it up. That's the whole trick?
+  SAID 116.5s x13489: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 123.7s x13633: PokeyIt always was.
+  SAID 163.9s x16704: Pokey+1Every light I throw is somewhere I can stand.
