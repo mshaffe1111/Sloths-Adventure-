@@ -1,4 +1,4 @@
-# ENG-38A: 3-8's glow-bead, half A (P0, P1, P2, P6's bead skill, the builder's toss check)
+# ENG-38A: 3-8's glow-bead, half A (P0, P1, P2, P6's bead skill, the builder's toss check, P7 the camera)
 
 Base 98be3f7e7 (t-eng-36r). Branch t-eng-38a. Final head: see the last line. Every log's first line names its head or tree and its time.
 
@@ -20,6 +20,10 @@ Base 98be3f7e7 (t-eng-36r). Branch t-eng-38a. Final head: see the last line. Eve
 - **Toy 3-83** `src/game/direct/beadHarness.ts`: drip, carry, two-ledge stair to a shelf, a 640 px pit with two light-only ledges.
 - **Art** the lead's painted bead: `src/assets/w3-38/glow-bead.webp`, `src/game/beadArt.ts` (baked once at 2x its 26 px), catalog row
   `w3-38#glow-bead`, `inventory/w3.json` emitted (only that row added). The drip's thread is a thin code line (a small touch).
+- **P7** (the lead's ruling 11:09 AM) `puzzlePlay.ts camFocus/beadFocus`: a bead room's exit is its drip, so the room camera leaned to
+  the drip all the time and a forward throw landed off the view upright. Now, in a room with a `rollHome` item, the view leans to the bead
+  while it is out of his hands (flying, rolling home, lying where it landed; the whole ledge it lit framed) and lets go (null) once he
+  holds it; the engine's room blend (0.8 s) eases in and out. Every other room unchanged.
 - **Harness** `realPlay.ts useRealInput(holdMs, taps)`: a tap and double tap reach the InputEngine, opt-in (no existing run changes).
 
 ## Proof (counts lines copied from the logs, all in reference/qa-reports/ENG-38A/)
