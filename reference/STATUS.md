@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -60,6 +60,10 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   hollow told first); (4) registrycheck walks only STAGE_TABLE (no direct levels) and its sheet list misses w3-caps/hum-*/giant: one shared
   'what a stage draws' function for the test and registrycheck, which then walks direct levels (a live miss is told, not fixed). Added:
   castBots 3-6 1-12 both settings on its head. DIRECT-36 told: castBots, traces and door stills count only after the 36R merge.
+  7:17 PM ENG-36R STOPPED as told on job 1: 3-6's map card (stagePlan.ts:102 'Dot hid Grandma's things in the ferns. Find {n} of them.',
+  WorldMap.tsx:332) fills {n} from spec.goal 2 on every setting, so Easy would read 'Find 2' while asking 1. RULED B: the card fills {n}
+  with the played setting's goal (the words unchanged; the number honest), general: the list of every stage whose Easy card changes
+  (live ones were wrong on Easy too), a planted-fault test, 3-6's card stills Easy and Normal. Not a words change for Matt.
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
