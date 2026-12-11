@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -435,6 +435,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ENG-SLOT. DIRECT-38 27cf7712e: pit C diff READ (island 11225-11345, far gap 55, test bound); its lock 101/102 only 3-8 (90e582890);
   castBots again. REL-1211 0957b83f9: lock log READ (100/102, 3-6/3-7 intended); touched set running; batch scripts ready for the freeze.
   Active lanes 4: ENG-SLOT, DIRECT-37, DIRECT-38, REL-1211.
+  4:03 PM: 3-8 ENGINE FAULT (DIRECT-38, page evidence REPORTED; code READ by the lead): NONE of 3-8's ten laid lines reach the page: dotGuide.ts:291
+  roomMaySay hushes a level's own lines inside a puzzle room (World 8's 'no chatter') and 3-8 is ONE bead room; RealPlay's sim.said skips the
+  hush, so tests were green. ENG-HUSH (briefs-1211/eng-hush.txt): roomMaySay also passes ownLine; the ENG-SLOT session builds it on t-eng-hush
+  (base f55b1115b) while its runs go (four lanes). ALSO: pagebot can't play a bead room (stalls at the drip on the page); the lead read
+  beadPlan reads e.kit, which the page engine has: the harness side job given to REL-1211 (idle, needs it for step 8), copy under
+  qa-reports/REL-1211/trace/, STOP if the cause is engine or bot. The lead's 3-8 play waits on it (rule 1).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -501,6 +507,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- RealPlay applies the same room hush as the page (sim.said must match the page: 3-8's lines passed tests and never showed).
 - LIVE 1-1 Normal layout 3 walk-under slot x28670 (ENG-SLOT, known-listed): falls 606 -> 1739. Fix with World 4's.
 - LIVE World 4 walk-under slots (ENG-SLOT found, known-listed 12-11 in src/game/walkUnderSlot.known.json): NINE, 4-1 two in each of
   layouts 1, 3, 4 and 4-6 one in each (corrected 3:44 PM; all nine walked in RealPlay, REPORTED): he walks under a shelf 24-26 deep and falls. Fix the layouts, then the known file shrinks. And the engine question: a shelf under 50 deep is no wall (engine.ts:3012).
