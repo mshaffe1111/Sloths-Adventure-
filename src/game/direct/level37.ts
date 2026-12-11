@@ -88,11 +88,13 @@ export const X = {
    *  sideways), the river's middle; the waking line on the wall's specks, 100 apart, its last within GLOW_REACH.ahead of the lip */
   far: [10780, 16000] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
-   *  first as well as one coming back from the Hall), three on the crawl's islands, the stair's two ledges, three on the roof walk, the
-   *  roof over the Hall, the far ledge, the river */
+   *  first as well as one coming back from the Hall), four on the crawl's islands, the stair's two ledges, four on the roof walk (the last
+   *  before the lip), the roof over the Hall, the far ledge, two in the river room. In met order from the spawn every gap is under 2,300 px
+   *  and the last flag under 2,000 from the exit (levels.test.ts's flag rule, read in met order: the lead, REL-1211 5:00 PM) */
   flags: [
-    { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 800, floor: Y.l1 }, { x: 300, floor: Y.l2 },
-    { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 9540, floor: Y.roof }, { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far },
+    { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 2450, floor: Y.hub }, { x: 800, floor: Y.l1 },
+    { x: 300, floor: Y.l2 }, { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 7700, floor: Y.roof }, { x: 9540, floor: Y.roof },
+    { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far }, { x: 13900, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
   hum: { x: 11150, y: 1230, reach: 4500 },
@@ -117,7 +119,7 @@ export const lineXs = (): number[] => {
 /** petal rows (x, the floor's y, how many 200 apart); and the petals hung along each root (Root.petals) */
 const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [9100, Y.hub, 2], [1300, Y.hub, 1], [1020, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
-  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12700, Y.far, 2], [13800, Y.far, 2], [14700, Y.far, 2],
+  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12700, Y.far, 2], [13600, Y.far, 2], [14700, Y.far, 2],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -164,7 +166,7 @@ function layout(s: Setting): DirectLayout {
       floors: X.islands.map(([a, z]) => fl(a, z, Y.hub)),
       roots: crawlRoots,
       softWater: gaps.map(([a, z]) => ({ x0: a, x1: z, back: { x: z + 50, floor: Y.hub } })),
-      flags: [{ ...X.flags[1] }, { ...X.flags[2] }, { ...X.flags[3] }],
+      flags: [{ ...X.flags[1] }, { ...X.flags[2] }, { ...X.flags[3] }, { ...X.flags[4] }],
     },
     {
       name: '4 the first dark thread', x0: 0, x1: X.firstIsland[1],
@@ -181,7 +183,7 @@ function layout(s: Setting): DirectLayout {
         { x: X.thread1, top: Y.l2, bottom: Y.l1, look: 'dark', climb: true, glints: true },
         { x: X.thread2, top: Y.roof, bottom: Y.l2, look: 'dark', climb: true, glints: true },
       ],
-      flags: [{ ...X.flags[4] }, { ...X.flags[5] }],
+      flags: [{ ...X.flags[5] }, { ...X.flags[6] }],
     },
     {
       name: '6 the fork at the top', x0: 0, x1: 1400,
@@ -195,7 +197,7 @@ function layout(s: Setting): DirectLayout {
       roots: [{ x0: X.r1[0], x1: X.r1[1], floor: Y.roof, up: ROOF_UP, required: true, petals: 3 }],
       letDowns: [{ x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt }, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 }],
       says: [say(X.say.knot, 'knot', BAND.roof)],
-      flags: [{ ...X.flags[6] }, { ...X.flags[7] }, { ...X.flags[8] }, { ...X.flags[9] }],
+      flags: [{ ...X.flags[7] }, { ...X.flags[8] }, { ...X.flags[9] }, { ...X.flags[10] }, { ...X.flags[11] }],
     },
     {
       name: '8 over the dead end', x0: X.roofM[1], x1: X.roofE[1],
@@ -211,7 +213,7 @@ function layout(s: Setting): DirectLayout {
       // (an awake glowworm over the mouth: the hidden door seen across the chasm from the Hall, in the dark; then the sleeping line)
       dark: [{ x0: X.far[0], x1: X.tunnel, floor: Y.far, glows: [{ x: X.mouth - 60, y: Y.far - 250, awake: true }, ...lineXs().map((x) => ({ x, y: LINE_Y }))] }],
       says: [say(X.say.river, 'river', BAND.far), say(X.say.river2, 'river2', BAND.far), say(X.say.pokey, 'pokey', BAND.far, { story: 'Pokey' })],
-      flags: [{ ...X.flags[10] }, { ...X.flags[11] }],
+      flags: [{ ...X.flags[12] }, { ...X.flags[13] }, { ...X.flags[14] }],
     },
   ];
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;
@@ -226,7 +228,7 @@ function layout(s: Setting): DirectLayout {
       { x: 7600, y: Y.hub - 70, say: LINES_37.lostWest },
       { x: 800, y: Y.l1 - 70, say: LINES_37.lostStair },
       { x: 4300, y: Y.roof - 70, say: LINES_37.lostRoof },
-      { x: X.flags[10].x, y: Y.far - 70, say: LINES_37.lostFar },
+      { x: X.flags[12].x, y: Y.far - 70, say: LINES_37.lostFar },
       { x: X.mouth, y: Y.far - 70, say: LINES_37.lostDoor },
     ],
     beats,
