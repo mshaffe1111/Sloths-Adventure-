@@ -2260,3 +2260,7 @@ ok 351 - Matt's look-alike rule for now (--apart-near, 2026-10-29): a stage's ne
   duration_ms: 0.753916
   type: 'test'
   ...
+# CUT by REL-1211 at 5:16:09 PM on the lead's ruling (5:15 PM: one union set on the trial T3 instead). Counts at the cut: 349 ok, 2 not ok:
+not ok 190 - a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit
+not ok 193 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+# both not ok are directLevel37.test (the old 3-7 + ENG-SLOT's rule: its 12 roof-walk slots), expected until DIRECT-37's new head. NOT a pass.
