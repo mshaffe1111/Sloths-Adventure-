@@ -96,7 +96,10 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
     for (const t of [WORDS.dead, WORDS.dead2]) assert.ok(at(t).x > X.spawn && at(t).x < X.chasm[0] && at(t).band === BAND.hub, t);
     for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.tunnel && at(t).x < X.exit && at(t).band === BAND.far, t);
     // (each second card where Dot's queue first shows it)
-    for (const [a, b] of [[WORDS.dead, WORDS.dead2], [WORDS.river, WORDS.river2], [WORDS.river2, WORDS.pokey]] as const) assert.ok(at(b).x - at(a).x >= 300 && at(b).x - at(a).x <= 900, `${b} after ${a}`);
+    assert.ok(at(WORDS.dead2).x - at(WORDS.dead).x >= 300 && at(WORDS.dead2).x - at(WORDS.dead).x <= 900, 'the dead end second card');
+    for (const [a, b] of [[WORDS.river, WORDS.river2], [WORDS.river2, WORDS.pokey]] as const) assert.ok(at(b).x - at(a).x >= 900 && at(b).x - at(a).x <= 1400, `${b} where the queue shows it after ${a}`);
+    const river = { x0: X.river - 800, x1: X.river + 800 };
+    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x >= river.x0 - 300 && at(t).x <= river.x1 + 500, `${t} by the river`);
     // (no line but the start's can fire where he stands at the start)
     const due = said.filter((l) => !(X.spawn < l.x || (l.beforeX !== undefined && X.spawn > l.beforeX) || (l.band && (Y.hub < l.band[0] || Y.hub > l.band[1]))));
     assert.deepEqual(due.map((l) => l.text), [WORDS.start], `${s}: lines due at the start`);

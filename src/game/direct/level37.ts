@@ -55,7 +55,7 @@ export const LINES_37 = Object.fromEntries(Object.entries(LINE_IDS_37).map(([k, 
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 14600, spawn: 8650, exit: 14200,
+  width: 16000, spawn: 8650, exit: 15600,
   /** 1 the hub: its floor (the Hall's too) from the crawl's end to the chasm; the big knot (the painted rootKnot, its middle: he drops in
    *  in front of it, and two awake glowworms over it let it read from the roof in the dark) */
   hub: [7800, 10400] as const, knot: 8450,
@@ -87,22 +87,24 @@ export const X = {
   roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 9300 + 100, roofE: [10400, 10800] as const, threadDown: 10824,
   /** 8-9 the far ledge, the hidden door (the mouth, at the far ledge's lip: as near the Hall as it can stand), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
    *  river's middle; the waking line on the wall's specks, 100 apart */
-  far: [10780, 14600] as const, mouth: 10950, tunnel: 11950, river: 13000, line: { x0: 11050, x1: 11950, step: 100 },
+  far: [10780, 16000] as const, mouth: 10950, tunnel: 11950, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the roof walk's ditches (clear of every flag, petal and line) */
   ditches: [1700, 2700, 3700, 5200, 5900, 7200] as const,
+  /** the river room's ditches (the same 80 x 40): a drop in and a hop out while Dot's three river cards play, so the walk never goes quiet */
+  riverDitches: [13250, 14250, 15250] as const,
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
    *  first as well as one coming back from the Hall), three on the crawl's islands, the stair's two ledges, three on the roof walk, the
    *  roof over the Hall, the far ledge, the river */
   flags: [
     { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 800, floor: Y.l1 }, { x: 300, floor: Y.l2 },
-    { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 9540, floor: Y.roof }, { x: 10880, floor: Y.far }, { x: 12600, floor: Y.far },
+    { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 9540, floor: Y.roof }, { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
   hum: { x: 11150, y: 1230, reach: 4500 },
-  /** the lines: each line's x (and beforeX for a line met going west). The river's three cards from just out of the tunnel, 700 apart,
-   *  where Dot's queue shows them before the exit (laid 350 apart nearer the exit, the second and Pokey's never showed: the lines trace,
-   *  adult Normal, a7ce3aaac) */
-  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12100, river2: 12800, pokey: 13500 },
+  /** the lines: each line's x (and beforeX for a line met going west). The river's three cards are laid where Dot's queue first shows
+   *  each (a card stays ~5.7 s, ~1,150 px at a walk: the lines trace, adult Normal, 2ad6df1a2: laid 700 apart the second showed 1,566 px
+   *  after the first and Pokey's never before the exit), the river under them */
+  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12550, river2: 13700, pokey: 14850 },
 } as const;
 
 /** the height bands the lines are said in (his feet): the hub floor (and the crawl), the roof (its ledges and hanging from its roots),
@@ -120,7 +122,7 @@ export const lineXs = (): number[] => {
 /** petal rows (x, the floor's y, how many 200 apart); and the petals hung along each root (Root.petals) */
 const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [9100, Y.hub, 2], [1300, Y.hub, 1], [1020, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
-  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12300, Y.far, 2], [13100, Y.far, 2],
+  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11300, Y.far, 2], [12700, Y.far, 2], [13800, Y.far, 2], [14700, Y.far, 2],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -220,6 +222,13 @@ function layout(s: Setting): DirectLayout {
       flags: [{ ...X.flags[10] }, { ...X.flags[11] }],
     },
   ];
+  // (the river room's ditches: its floor cut there, the ditch's own floor DITCH.deep under it)
+  const door = beats.find((q) => q.riverDoors)!;
+  for (const c of X.riverDitches) {
+    const [a, z] = [c - DITCH.w / 2, c + DITCH.w / 2];
+    const f = door.floors!.find((q) => q.x0 < a && q.x1 > z)!;
+    door.floors = door.floors!.flatMap((q) => (q !== f ? [q] : [{ ...f, x1: a }, fl(a, z, f.y + DITCH.deep), { ...f, x0: z }]));
+  }
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;
   for (const [x, y, n] of PETALS) (beatAt(x, y).petals ??= []).push({ x, floor: y, n, apart: 200 });
   // (Easy: a heart by every flag, 120 px past it (easyMode.test))
