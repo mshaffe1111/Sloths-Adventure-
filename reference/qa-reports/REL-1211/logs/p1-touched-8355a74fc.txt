@@ -10485,3 +10485,36 @@ ok 1716 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall 
   type: 'test'
   ...
 # 3-2 x both: laid 56 of 80; off its declared depth: []; refused by name: 10 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 16: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 532 px, not its declared 400 | normal 22: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 501 px, not its declared 400]
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 1717 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 446319.736536
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 1718 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.659471
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 1719 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.198776
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 1720 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 221814.790431
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-pool-drop: 986-1186 y3098 | 774-976 y3313 | 438-761 y3560; drops 215, 247
+# BUILT normal 1 w3-31-sig-curtain-drop: 941-1147 y4607 | 688-930 y4892; drops 285
+# BUILT easy 1 w3-31-sig-pool-drop: 24-224 y3379 | 234-484 y3594 | 497-868 y3841; drops 215, 247
+# BUILT easy 1 w3-31-sig-curtain-drop: 63-269 y4888 | 280-570 y5173; drops 285
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 4 with, 6 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
