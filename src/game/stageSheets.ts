@@ -111,9 +111,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  W3_CAP_STAGES; ENG-36R: the row was missing, and the registration check now walks the direct levels)
   '3-6': ['props2'],
   // (3-7 the direct level, direct/level37.ts: its dark threads (humArt.ts's thread sheet), the painted knot and the river door are their own
-  //  pictures (rootArt.ts, doorArt.ts) drawn beside the grotto sheet's pieces, and its roots' caps are World 3's caps sheet (W3_CAP_STAGES);
+  //  pictures (rootArt.ts, doorArt.ts) drawn beside the grotto sheet's pieces; its roots' caps are World 3's caps sheet, asked for by W3_CAP_STAGES (not listed here: stageSheets.test);
   //  the old hand-built 3-7's eagle and ferns are no longer drawn)
-  '3-7': ['hum-thread', 'hum-grotto', 'w3-caps'],
+  '3-7': ['hum-thread', 'hum-grotto'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],

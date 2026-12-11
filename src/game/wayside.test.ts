@@ -93,7 +93,8 @@ test('the lines know which stage they are in: flowers, cages, sneaking', () => {
   assert.match(stageLine(1, 7)!.text, /bush/, '1-7 is A Very Good Bush');
   assert.match(stageLine(2, 3)!.text, /cage/, '2-3 is a rescue');
   assert.match(stageLine(5, 5)!.text, /silk|threads/, '5-5 frees creatures caught in silk');
-  assert.match(stageLine(3, 7)!.text, /bell/, '3-7 is the search for Grandma\'s things, the bell among them');
+  // (3-7 is the hidden door now, direct/level37.ts: its wayside line is the hum's, DIRECT-37; the bell line went with the old relic hunt)
+  assert.match(stageLine(3, 7)!.text, /humming/, '3-7 is the hidden door: the hum past the dead end');
   assert.equal(hurtLine(6, 3)!.who, 'Dot');
   assert.equal(hurtLine(6, 8)!.who, 'Petal');
   assert.equal(hurtLine(8, 9)!.who, 'Dot');
