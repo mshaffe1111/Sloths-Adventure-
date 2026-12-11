@@ -90,7 +90,7 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
   by directLevel36.test (darkRims), green on the head.
 - **Final head 95f66006e:** goalsEasy + directLevel36 + fernPiece + pickups, tests 32, pass 32, fail 0 (`final-goals-fern-pickups.txt`).
 - **Touched files** (every test file importing lay.ts, direct/level3x, stageSheets, WorldMap, stageDrawKeys or registrycheck, plus goalsEasy,
-  helpRungFlight, pickups, petals, castBots, railHunter): `touched.txt`. TOUCHED_RESULT
+  helpRungFlight, pickups, petals, castBots, railHunter): `touched.txt`, on 1393e1434: **tests 542, pass 541, fail 1**. The 1 is the inherited petals 'spread out' '3-6: 2580 px from 11950' (DIRECT-36's data). The head's later goals.ts change is covered by `final-goals-fern-pickups.txt` and the lock.
 
 ## Not run / cut
 - The full lock (every stage, 16 layouts) is cut. At about 1 min a stage it would have run about 80 min, past the hard stop. It was run on World 3
@@ -109,4 +109,4 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
   A check that cannot build a stage should FAIL loudly.
 - A plant built on an engine quirk dies with the quirk. Re-found it by measuring which rolls still show the fault, before adding a switch.
 
-Hours: 7:10 PM to the final push below. Cost: get_session gives no cost figure; the lead reads it from the finished turn.
+Hours: 7:10 PM to 8:15 PM ET (about 1 h 5 m; budget 1 h, hard stop 1 h 45). The container restarted once (about 7:51 PM) and killed a lock run; it was rerun. Cost: get_session gives no cost figure; the lead reads it from the finished turn.
