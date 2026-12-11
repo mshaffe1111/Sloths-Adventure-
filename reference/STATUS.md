@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -526,6 +526,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   threadFixtureStage all five toys; levelCheck options beads + slots; catalog re-emitted = the exact union; 3-8's cradle bytes kept (=
   src/assets/w3-38; no 3-7 code or row points at the other cut). ACCEPTED. Asked: what 3-7's rootKnot and 3-8's shaft each preload on
   the merged code (stageDrawKeys grotto-only).
+  5:08 PM: THE LEAD'S EARLY 3-8 PLAY (CHECKED, t-direct-38 5b81ec895, REL's fixed pagebot on vite :5238; logs + stills in
+  qa-reports/LEAD-1211/play38-early/): adult Normal upright SHRINE 149.8 s; kid Easy sideways SHRINE 165 s; 0 lives lost, 0 hits, 0 rescues,
+  0 page/console errors; cradles 3/3; the BLINK LINE SHOWS (x10945 / x10868: DIRECT-38's probe miss was the probe). FAULT FOUND (engine):
+  "Ooh, it's warm." (bead row say = RoomTips.hold) NOT shown at the first pickup (adult never; kid 59.8 s at x8453) while the start card
+  waits for a tap and the dark fallback ZONE_LINE.dark "So dark. Follow the fireflies." plays at x1428 (3-8 lays no fireflies: false words).
+  No probe checked the hold line (it is not a laid line). RULED: engine line, ENG-BEADLINE (the engine session after ENG-TESTS, branch from
+  t-eng-tests, early hash 5:50, hard stop 6:10): the dark fallback silent under a bead room (as ENG-36L's lamp rule), the hold line shown at
+  the first hold, proved on the page both ways. DIRECT-38 does NOT work around it; its final page trace after the merge. The 6:35 cut-off
+  for 3-8 likely slips ~10-15 min (the release's freeze with it).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
