@@ -140,12 +140,10 @@ try {
     await step(1200);
     await shot('9-shaft-from-below');
     // 6-7: the dark ledge before and after the bead lands: on ledge 3 with the bead, ledge 4 over him dark; tossed, it lands on 4 and lights it
-    // (he stands on ledge 3 lit by the bead lying on it, picks it up: his ledge stays lit LEDGE_LEAD.after 1.2 s, ledge 4 over him is dark)
-    await bead({ ledge: 3 });
-    await stand(LEDGE[3].x - 10, LEDGE[3].y, 1);
-    await step(900);
+    // (at the shaft's foot with the bead in his hands: ledge 0 over him dark; tossed up, it lands on it and lights it)
+    await stand(LEDGE[0].x - 152, LOW, 1);
     await bead({ held: true });
-    await step(300);
+    await step(1600);
     await shot('6-ledge-dark');
     await toss('up', 1);
     await step(1300);
