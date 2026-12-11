@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -639,6 +639,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (quickest 149.9 s). ONE RED: beadLine.test.ts:39 holds 3-8's OLD hold words as a literal (ENG-BEADLINE's test, written on the old row; an engine
   miss: its 4/4 was on the old words). RULED: the test reads the words from the row, never a literal; the negative case stays; a planted RED shown;
   DIRECT-38 makes the one test-file change (the engine session is closed). Final page lines trace started 6:01 PM on 91ec282b4.
+  6:03 PM: DIRECT-37 FINAL 57864a2e3f071e24c6f1ee5978f0684c986f5493 (level code aaf11ca77; one non-skip push). CHECKED: nothing outside reference/ after
+  aaf11ca77; registrycheck 3-7 by the lead on 57864a2e3: 'a hand-made level, its sheets registered'; stills H2 upright (the shrine door, the river
+  behind) and H3 sideways (the end card over the river) LOOKED AT; no tunnel still was sent (the lead's play covers it). REPORTED: tsc 0;
+  validateStage [] both; 5 files 77/77; castBots 40 all bots both to the exit (min 145.3; medians kid 150.4/149.9, adult 146.6/147.0; 15 named
+  rescues); 4 traces ok; lock 101/102 3-7 only. THE LEAD'S PLAY running (pagebot, vite :5237, adult Normal upright + kid Easy sideways ->
+  reference/qa-reports/LEAD-1211/play37-final/). Then accept -> REL.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
