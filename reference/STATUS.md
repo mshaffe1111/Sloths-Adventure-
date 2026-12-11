@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -413,6 +413,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   engine.ts:3012's side-wall pass skips shorter ones; Pokey has no step-up): 3-7 at 09c55760f exactly 12 slots both settings. It ALSO found
   3 LIVE slots (RealPlay falls, REPORTED): 4-1 x2044 L and x928 R, 4-6 one (layouts 1,3,4). RULED A: a shrink-only known file for those three
   (a fixed one still listed fails; any new slot red; 3-6/3-7/3-8 never on it); World 4's three go on the next list.
+  3:42 PM: DIRECT-37 STOPPED on the look (d06037956, code da068cfb6): at 80 deep the roof paints as GROUND (grass top, roots under) and each ditch
+  as a dark SHAFT (CHECKED: the lead looked at F1 sideways before/after). Its numbers on da068cfb6 (REPORTED): castBots 40 all to the exit, none
+  under 2:00, rescues 22 -> 10 (8 R2, kid N s35 x5122, kid N s36 x6022 crawl; s36's roof fall GONE; kid N s7 158.4 s, was 310). RULED (C): CUT
+  the six roof ditches (data; back to the 40-thin shelf). WHY no depth works: the slab/ground paint line and the wall line are the same 50 px
+  (stageMetrics isThin, terrain.ts isGround, WALL_H 50, engine.ts:3012), so a ditch in a thin shelf is never safe in this engine. Named to Matt.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
