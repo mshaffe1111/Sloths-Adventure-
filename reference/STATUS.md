@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -546,6 +546,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   merge of 2c04f866c + t-direct-38 5b81ec895 (keep both), engine + tests commits only after it, reaches the release INSIDE 3-8's final;
   (3) the time model learns the bead room from measured bot times (added to ENG-BEADLINE, hard stop 6:20 PM; only 3-8 and the bead toys may
   move). 3-8's final ~6:45-6:50.
+  5:14 PM: DIRECT-38 words commit d55ae118bb6c3cd195af0c5a526a9e7500e24ab4 CHECKED by diff: dotLinesData say.3-8.bead / say.3-8.cradle as ruled, bead2 and
+  cradle2 removed, level38.ts + directLevel38.test only; REPORTED geometry hash (stage less lines) unchanged both settings, 23/23, bots
+  10/10 to the shrine. Waits on ENG-BEADLINE. Its message typed "5:20 PM" at 5:14 (told).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
