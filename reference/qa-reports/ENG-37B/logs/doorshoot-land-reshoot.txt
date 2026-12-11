@@ -1,0 +1,5 @@
+ENG-37B doorshoot re-shoot, DOORSHOOT_ONLY=5,6 DOORSHOOT_ORIENT=land, head d4a026445 (the pointing-hover fix), Fri Dec 11 12:41 PM ET; its stdout copied here:
+shot door-normal-land-5-lost-rung1.jpg HELD {"dot":{"x":230,"y":156,"w":42,"h":35,"op":1},"pokey":560,"view":[124,1293],"lit":0,"of":10,"hum":0,"rungs":["struggle:lost:0:1"]}
+shot door-normal-land-6-lost-rung2.jpg HELD {"dot":{"x":463,"y":114,"w":45,"h":32,"op":1},"pokey":560,"view":[124,1293],"lit":0,"of":10,"hum":0,"rungs":["struggle:lost:0:1","struggle:lost:0:2"]}
+PASS: 4 stills, normal
+(before the fix, head 0b96dc0e3: rung 2's dot box {"x":228,"y":157}, the same as rung 1's: she never flew, and sat under her card)
