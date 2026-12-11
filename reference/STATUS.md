@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -184,6 +184,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - DIRECT-38 session_01FhBbYKzfABD3oXpazGaSpq, started 12:52 PM in 37B's freed lane on 38A's final 34aa5e276 (4 active: REL-1210, DIRECT-37,
   ENG-38B, DIRECT-38). READ AND PLAN ONLY until GO (brief direct38.txt), so 38B's head is not waited on twice: plan (a) in ~30 min, marked
   where it leans on 38B rows unseen. At GO: t-direct-38 from 38B's final + 5d5c2a2e8 (or a refreeze); its 2 h clock from GO.
+  (a) 1:03 PM READ by the lead: ONE bead room x 300-10400 (drip 1250; 20 light-only ledges, 3 cradles, the last gate the way on);
+  floors LOW 2300 / SH1 2020 / SH2 1880 / shelf 620 (up 1680); beats as the brief: set-down + optional lit stair, cradle1 2600/gate1 2800,
+  toss up a 280 cliff in two, soft dip then pits A/B, breather + an eye pair lit, the twist (cradle2 over pit C by a throw), the shaft =
+  3-82's 8 ledges (rise 140, double jumps), shelf, cradle3/gate3, exit 10300; flags 1700/3550/5420/6800/8480/9650; carrying ~20 s.
+  Jump numbers flown (no bead single 108/double 185 rise; toss lands +111 at 140 up; throw +286 level). RULED 1:04 PM: (1) ONE room (CHECKED:
+  puzzlePlay.ts onRespawn rolls the bead to him anywhere inside its room); (2) "It came back! It likes us." has no hook: not faked by x;
+  ENG-38B asked for a RoomTips 'roll' key (XS, only if (a)/(b) land by 2:15), else the line is CUT and named to Matt; (3) ENG-38B's final
+  must have the 'shaft' backdrop kind and a thrown bead latching a cradle (±30); (8) look-down: the upright still decides, cut if nothing
+  lit shows. It may DRAFT level38.ts in its scratchpad (not a branch) before GO.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
