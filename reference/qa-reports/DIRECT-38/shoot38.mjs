@@ -141,7 +141,7 @@ try {
         await bead({ held: true }); await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
       }
       if (want('10')) {
-        await stand(X.cradle2 - 286, Y.sh2); await bead({ held: true }); await step(600); await shot('18-cradle-across-pitC');
+        await stand(X.pitC[0] - 8, Y.sh2); await bead({ held: true }); await step(600); await shot('18-cradle-across-pitC');
         await send('fwd'); await step(600); await shot('19-cradle2-latched'); await step(1300); await shot('20-gate2-up');
       }
       if (want('11')) {

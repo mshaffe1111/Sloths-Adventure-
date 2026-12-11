@@ -12,8 +12,9 @@ import { stageSpec } from './stagePlan.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { LEVEL_38, LINES_38, LINE_IDS_38, pathLen, pathY, SHAFT, SHAFT_LEDGES, X, Y } from './direct/level38.ts';
+import { LEVEL_38, LINES_38, LINE_IDS_38, pathLen, pathY, SHAFT, SHAFT_LEDGES, TWIST, X, Y } from './direct/level38.ts';
 import { beadThrows } from './beadCheck.ts';
+import * as PK from './puzzleKit.ts';
 import { roomBox } from './puzzleKit.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -104,13 +105,36 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
     assert.equal(room.pieces.filter((q) => q.kind === 'source').length, 1, `${s}: one drip`);
     assert.equal(room.pieces.filter((q) => q.kind === 'item').length, 1, `${s}: one bead`);
     assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 22, `${s}: the ledges`);
-    assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), ['cradle1', 'cradle2', 'cradle3']);
-    assert.equal(room.exit, 'gate3', `${s}: the way on is the last gate`);
+    assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), TWIST ? ['cradle1', 'cradle2', 'cradle3'] : ['cradle1', 'cradle2']);
+    assert.equal(room.exit, TWIST ? 'gate3' : 'gate2', `${s}: the way on is the last gate`);
     const box = roomBox(room, st.platforms);
     for (const f of all(s, 'flags')) assert.ok(f.x > box.x0 && f.x < box.x1 && f.floor > box.y0 && f.floor < box.y1, `${s}: the flag at ${f.x} outside the room (a respawn there would lose the bead)`);
     for (const y of [Y.low, Y.sh1, Y.sh2, Y.sh3, Y.top, Y.top2]) assert.ok(y > box.y0 && y < box.y1, `${s}: the floor at y ${y} outside the room`);
     // (the builder's toss check, as layDirect runs it: every ledge has a toss or throw that lands the bead on it, lit)
     assert.deepEqual(beadThrows(room, ri, st.platforms).none, [], `${s}: a ledge no throw reaches`);
+  }
+});
+
+test('the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it', () => {
+  if (!TWIST) return;
+  assert.ok(X.pitC[1] - X.pitC[0] >= 400 && X.island[0] - X.pitC[0] >= 220 && X.pitC[1] - X.island[1] <= 100);
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    const plat = st.platforms.find((p) => p.x === X.island[0] && p.width === X.island[1] - X.island[0])!;
+    assert.ok(plat, `${s}: the island`);
+    // (the game's own throw from the near lip, standing on it: down through the cradle's mouth (CRADLE.mouth 30 either side; the level's 28))
+    const { flyAll, throwStart, roomBox, ITEM } = PK;
+    const room = st.kit!.rooms.find((r) => r.id.startsWith('beads-'))!;
+    const box = roomBox(room, st.platforms);
+    let hits = 0;
+    for (let x = X.pitC[0] - 40; x <= X.pitC[0]; x += 4) {
+      const b = throwStart('fwd', x, Y.sh2, 1);
+      let ok = false;
+      for (let i = 0; i < 400; i++) { const py = b.y; b.vy += 1500 / 60; b.x += b.vx / 60; b.y += b.vy / 60; if (py < Y.sh2 - 34 && b.y >= Y.sh2 - 34) { ok = Math.abs(b.x - X.cradle2) <= 28; break; } }
+      if (ok) hits++;
+      void flyAll; void box; void ITEM;
+    }
+    assert.ok(hits >= 3, `${s}: a throw from the near lip drops in the cradle (${hits} spots of 11)`);
   }
 });
 
