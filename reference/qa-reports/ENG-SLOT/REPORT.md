@@ -22,9 +22,14 @@ Heads: a045b43e6 (rule), 8f8d548a0 (known list + tests). FINAL CODE HEAD: FILL.
   variantAttemptFor rerolls an attempt until validateStage passes, so an unlisted live slot MOVES that layout (it moved 1-1 Normal L3/L4
   in my first validation lock). `tools/perf/knowncheck.mjs` tracks the list; `walkUnderSlot.test.ts` fails a listed slot that is gone
   ("FIXED, still listed") and a new one; 3-6, 3-7, 3-8 never on it (asserted).
-- `src/game/walkUnderSlot.test.ts`: 3-7's roof walk copied at 09c55760f -> exactly its 12 slots; shelves WALL_H deep -> green, WALL_H-1
-  -> 12 again; 1-3's 25 px bump copied as laid -> green (planted: its under-floor taken away -> 2 slots); validateStage refuses only an
-  unlisted slot (4-1 layout 1); the known list equals the live slots of layouts 1-16. COST: that last scan is 3264 builds, ~9 min.
+- `src/game/walkUnderSlot.test.ts` (7 tests, ~90 s): 3-7's roof walk copied at 09c55760f -> exactly its 12 slots; shelves WALL_H deep
+  -> green, WALL_H-1 -> 12 again; a block over a gap of 54 and 60 -> green, 70 -> a slot both ways; a 24-px cap on a 246-px column ->
+  green (planted: column taken away -> a slot); 1-3's 25 px bump copied as laid -> green (planted: its under-floor taken away -> 2);
+  validateStage refuses only an unlisted slot (4-1 layout 1); the known list exact on layouts 1-2 of every live stage, both settings.
+- `tools/engine/slotcheck.ts` (the lead's ruling 4:26 PM: the 9-min scan leaves the unit suite): every live stage, layouts 1-16, both
+  settings; FAILS on a NEW slot, on a listed one gone (FIXED, still listed) and on 0 builds. CI job `slotcheck` in
+  `.github/workflows/gates.yml` beside paintcheck; `reference/methods/gates.md` row 8d. Known entries now carry their `layouts`.
+- The walk window is inclusive (a floor starting exactly 60 past the joint holds him: 60 was measured walkable).
 - THE LIVE GAME rolls a layout from 1..1,000,000 (stageGenerator.ts:2851 rollLayoutVariant) and takes the first attempt validateStage
   passes (variantAttemptFor): beyond the lock's 16, the rule steers a roll away from any layout with a slot (it only refuses).
 
@@ -55,14 +60,15 @@ first live scan ran with the rule inside the generator, so it never saw slots in
 | the rule on 3-7 at 09c55760f, both settings | `3-7 normal: 12 slots`, `3-7 easy: 12 slots` (x 1660 L, 1740 R, 2660 L, 2740 R, 3660 L, 3740 R, 5160 L, 5240 R, 5860 L, 5940 R, 7160 L, 7240 R) | rule-on-3-7-09c55760f.txt |
 | the rule on every live stage BUILT ON BASE, layouts 1-16 x 2 | `slotbase: 3264 base builds (layouts 1-16, both settings), 32 distinct walk-under slots` EXIT 0 | rule-on-base-builds-L1-16.txt |
 | tsc | exit 0 | inline |
-| walkUnderSlot.test.ts (on bd28d3eed's code) | `# tests 5 # pass 5 # fail 0` EXIT 0, 544 s | walkunder-test.txt |
+| walkUnderSlot.test.ts (final code) | `# tests 7 # pass 7 # fail 0` EXIT 0, 89 s | walkunder-test.txt |
+| slotcheck (final code, layouts 1-16) | FILL | slotcheck.txt |
 | PLANTED: the rule off | roof + bump tests RED `# fail 2` | planted-rule-off.txt |
 | PLANTED: a known entry taken off (9-entry list, layouts 1-4) | RED: `NEW walk-under slots on live stages: 4-1|x2044|left|...` | planted-known-pk1.txt |
 | PLANTED: a stale entry added (same) | RED: `FIXED, still listed (take them off walkUnderSlot.known.json): 4-2|x100|...` | planted-known-pk2.txt |
 | touched.ts (93) + every levelCheck/validate test file = 111 (validate + world1 below) | FILL | bar-tests.txt, bar-test-list.txt |
-| validate + world1 base vs head | FILL | validate-world1-*.txt |
+| validate + world1 base vs bd28d3eed (levelCheck then = final but the inclusive window) | both `# pass 38 # fail 12`, the 12 fail names identical (diff) | validate-world1-*.txt |
 | validation lock (102 x layouts 1-4 x 2), base vs 8f8d548a0 (the first known list) | 2 builds differed: 1-1 Normal L3, L4 (the reroll finding above); superseded by the lock at 16 on the final list | stale run not kept |
-| lock --layouts 16 vs f55b1115 (the release lock's), rule on | FILL | lock16-base.txt, lock16-head.txt |
+| lock --layouts 16 vs f55b1115 (the release lock's), rule on, final code: HOW NO SEED REROLLED (every build's fingerprint, gen2 and its seed included, equal to the base's) | FILL | lock16-base.txt, lock16-head.txt |
 
 ## Learned
 - Read a scan's whole log before naming what it found: I reported 4-1's slots from one layout and had to correct it.
