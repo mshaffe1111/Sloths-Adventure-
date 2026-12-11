@@ -1,0 +1,13 @@
+src/game/eagleKit.test.ts
+src/game/gen2/chaseTipLay.test.ts
+src/game/gen2/curate.test.ts
+src/game/gen2/riverSection.test.ts
+src/game/gen2/seeds.test.ts
+src/game/gen2/w6Swing.test.ts
+src/game/gen2/w7Swing.test.ts
+src/game/gen2/w8Game.test.ts
+src/game/gen2/w8Swing.test.ts
+src/game/gen2/worlds/w3HurtShelf.test.ts
+src/game/reachFill.test.ts
+src/game/stageModes.test.ts
+tools/inspect/routeHumps.test.ts
