@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -185,6 +185,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   LOOK (12:52 PM, its events READ): working (the cradle latches on the real engine at 12:34; a double hop added to the bead bots for the
   shaft; an edit to src/game/puzzlePlay.ts at 12:50; beadBots on 3-82 running) but t-eng-38b NOT ON ORIGIN 38 min in. SENT: push now [skip ci];
   the hash, P3-P6 state, the puzzlePlay.ts change and every live stage it reaches, where the bots stop, an honest finish vs 2:34 PM.
+  12:56 PM pushed 60a0ca83f (WIP; "my miss: should have pushed after the first piece"). puzzlePlay.ts changes all behind a cradle or a
+  bead room (no live room has either; the lock to prove it). RULED: 1:45 PM fallback (single-hop shaft) if the double hop is not landing.
+  (b) 1:07 PM 80c16b6ed (REPORTED): THE FULL SHAFT (8 ledges, rise 140, double jumps); beadBots 3-82 s1-12 12/12 x 9 lines, 0 put-pasts;
+  3-83 107/108 (fixed, the seed passes alone; full re-run in flight); 'shaft' backdrop kind DONE; a thrown bead latches within ±28 (34 not),
+  shaftHall.test.ts 10/10 DONE; the 'roll' tip next. NEW piece rule (accepted): a bead > BEAD.high 230 px above his ground for 2 s rolls
+  home (DIRECT-38 told). On track for 2:34 (REPORTED). No 3-8 slip so far.
 - DIRECT-38 session_01FhBbYKzfABD3oXpazGaSpq, started 12:52 PM in 37B's freed lane on 38A's final 34aa5e276 (4 active: REL-1210, DIRECT-37,
   ENG-38B, DIRECT-38). READ AND PLAN ONLY until GO (brief direct38.txt), so 38B's head is not waited on twice: plan (a) in ~30 min, marked
   where it leans on 38B rows unseen. At GO: t-direct-38 from 38B's final + 5d5c2a2e8 (or a refreeze); its 2 h clock from GO.
