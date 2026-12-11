@@ -80,11 +80,8 @@ function feather(g: CanvasRenderingContext2D, w: number, h: number, edge: 'top' 
   g.save();
   g.globalCompositeOperation = 'destination-in';
   g.fillStyle = grad;
-  if (edge === 'top') {
-    g.fillRect(0, 0, w, n);
-  } else {
-    g.fillRect(0, 0, n, h);
-  }
+  // (the whole picture: 'destination-in' clears every pixel the fill does not cover, and the gradient holds opaque past its last stop)
+  g.fillRect(0, 0, w, h);
   g.restore();
 }
 

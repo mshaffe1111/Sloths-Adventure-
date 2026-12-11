@@ -123,8 +123,9 @@ for (const o of ORIENTS) {
     console.log('shot', f, held ? 'HELD' : 'NOT REACHED (60 s)', JSON.stringify(at));
     if (!held) bad++;
     // (a card is tapped away after its shot, as a player reads it and taps)
-    for (let k = 0; k < 3; k++) {
-      const card = page.getByText(/Tap here when you/);
+    for (let k = 0; k < 4; k++) {
+      // (her card's own words or its "tap here" line: a card with the Skip tips button carries no tap line, and is tapped on its words)
+      const card = page.getByText(/Tap here when you|Test words:|Too dark\?/);
       if (!(await card.count().catch(() => 0))) break;
       const box = await card.first().boundingBox().catch(() => null);
       if (box) await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
