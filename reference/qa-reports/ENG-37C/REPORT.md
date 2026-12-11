@@ -1,8 +1,8 @@
 # ENG-37C: the let-down root on a catch past its knot; levelCheck 3b's join model (job 2)
 
-Base 4cbd04c4a (ENG-37A final). Branch t-eng-37c. Opus 5.5, high. Start 1:14 PM ET (date). End: FILL. Clock 45 min (+30 for job 2,
-hard stop 2:40 PM). Times from `TZ=America/New_York date`; one message time (1:25 PM) was typed, not read: the server had 1:21. Told.
-Early heads: 34c3e9341 (job 1), 4bd4b3bd8 (job 2). FINAL CODE HEAD: FILL.
+Base 4cbd04c4a (ENG-37A final). Branch t-eng-37c. Opus 5.5, high. Start 1:14 PM ET (date). Report 1:55 PM (date). 41 min against the
+clock (45 min, +30 for job 2, hard stop 2:40 PM): inside it. Most of it waiting on the levelCheck importer run (~29 min). Times from `TZ=America/New_York date`; one message time (1:25 PM) was typed, not read: the server had 1:21. Told.
+Early heads: 34c3e9341 (job 1), 4bd4b3bd8 (job 2). FINAL CODE HEAD: 4bd4b3bd8 (code unchanged since; the final commit adds only this report and logs, without [skip ci]).
 
 ## What changed
 - `src/game/pieces/letDownPiece.ts:53` `pastKnot(now, knot, roll)`: on the knot or on its far side from the roll (the row's x).
@@ -28,10 +28,11 @@ Early heads: 34c3e9341 (job 1), 4bd4b3bd8 (job 2). FINAL CODE HEAD: FILL.
 | PLANTED 3: old exact-44 rule, job-2 toy | empty-list + 3b tests RED, `# pass 0 # fail 2` EXIT 1 | planted-3-exact44.txt |
 | loopBots 3-86 both settings, seeds 1-12, five bots (job-2 head 4bd4b3bd8) | `loopBots 3-86: 108/108 runs pass (the exit, the goal full, no rescue)`, every row rescues 0 | loopbots.txt, loopbots-rows.jsonl |
 | (job-1 head 34c3e9341, root 44 px over the roof) | `106/108`: child Easy 7 walked off the lip (no jump, never hung), middle Easy 11 at the chasm | loopbots-34c3e9341.txt |
-| lock vs 4cbd04c4a (--layouts 8) | FILL | lock-base.txt, lock-head.txt |
-| validate + world1, base vs head | FILL | validate-world1-base.txt, validate-world1-head.txt |
-| every test importing levelCheck (93 files directly; list levelcheck-importers-list.txt) | FILL | levelcheck-importers.txt |
-| drawcheck 3-86 both ways, alone | FILL | drawcheck-3-86.txt |
+| lock vs 4cbd04c4a (--layouts 8), on 4bd4b3bd8 | `lock: 102/102 stages unchanged` (1632 builds) EXIT 0: neither the knot rule nor the 3b model moves a layout | lock-base.txt, lock-head.txt |
+| validate + world1, base 4cbd04c4a vs head 4bd4b3bd8 | both `# pass 38 # fail 12`; the 12 fail names IDENTICAL (diff): World 1's "before" checks, inherited | validate-world1-base.txt, validate-world1-head.txt |
+| every test importing levelCheck: 93 direct (levelcheck-importers-list.txt) + 13 that reach it indirectly (levelcheck-indirect-list.txt; the 107th is validate.test.ts, above) | direct `# tests 1023 # pass 1022 # fail 0` EXIT 0 (one standing `# TODO`, 4-3's boulder); indirect `# tests 70 # pass 70 # fail 0` EXIT 0 | levelcheck-importers.txt, levelcheck-indirect.txt |
+| validation lock (added): validateStage on all 102 live stages x layouts 1-4 x both settings, base vs head | `816/816 builds byte-identical` (cmp), 768 with an empty error list | vallock-summary.txt, vallock-*.jsonl, script vallock.mts.txt |
+| drawcheck 3-86 both ways, alone, on 4bd4b3bd8 | `✓ 3-86 port` `✓ 3-86 land` `PASS (68 s)` EXIT 0 | drawcheck-3-86.txt |
 | generality | `PASS` EXIT 0 | generality.txt |
 
 ## Found, not mine
@@ -43,4 +44,4 @@ Early heads: 34c3e9341 (job 1), 4bd4b3bd8 (job 2). FINAL CODE HEAD: FILL.
 - A toy's test must assert the level check is clean (an empty list), not that one message is absent: the old test hid 4 errors.
 - "Past" a knot is defined from the roll, so the roll must lie at the lip he catches FROM; say so in the level card.
 
-Cost: FILL (get_session).
+Cost: $6.24 (get_session usage.cost_usd at 1:55 PM). No stills: the drawing code is unchanged; only the toy's roll moved to the west lip (drawcheck passes both ways).
