@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:15 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:18 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -84,6 +84,10 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   after a respawn. No stills on the branch yet (asked). Sent back: a doc comment jammed onto thread.ts's knotGap line. ITS FINDINGS, RULED:
   the HUD bar reads x, so on a loop it runs BACKWARDS going west -> P5b, ENG-37A's (the bar reads the met order on a loop; nothing live moves);
   a missed roof-root catch over the hub costs the whole climb -> DIRECT-37 makes that miss cheap (a flag or catch ledge at the roof).
+  LOOK 2 (the lead, 11:18 AM, final stills at b9637a1c9, 8 shots both ways LOOKED AT): the painted knot, rolled root, glints right; P5b and
+  the art REPORTED done (lock 102/102 unchanged). SENT BACK: Pokey's card "Seems to me we've been here." on screen in 7 of 8 shots: the
+  lead traced it to 3-9's wayside line (dotLinesData.ts:234; wayside.ts:274 reads the toy as mini 9): toys get no asides, re-shoot. And
+  the let-down root reads very thin upright: its on-screen width to be stated (aim ~28 world px).
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
@@ -93,6 +97,9 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   (the builder's toss check) RED when planted; the painted bead wired (one catalog row). CHECKED by the lead 11:01 AM: pics 1-6 upright
   and 6 sideways: UPRIGHT THE LANDED BEAD IS OFF SCREEN (its own finding) -> P7, ENG-38A's: the camera leans to a flying or landed bead
   so the bead and its ledge are in view with Pokey, both ways; eases there and back; nothing live moves.
+  11:15 AM: P7 at e308f42f1 (the room camera had leaned to the DRIP; now to the bead while it is out of his hands). LOOKED AT by the lead:
+  pics 5/6 upright, 6 sideways: the bead, its lit ledge and Pokey in view. REPORTED: beadCamera.test RED at 64640d4ee, GREEN after,
+  planted RED. Next: lock, drawcheck 3-83/3-84, touched, report.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
