@@ -67,7 +67,7 @@ the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the 
 Start: "Who turned the threads off? Not me. I want that on record." / The bead: "Ooh, it's warm." + "Put it down! Let it look for us." /
 Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
-"Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." / Out, Pokey:
+"Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." (CUT 3:20 PM: nothing lit below the shaft's top) / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
 light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. The book find's hint (finds.ts DOT_HINTS w3_book, 2:40 PM): "Throw the Light: after the pits, rest where it's quiet." Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
 the release that ships 3-7 and 3-8 together expects union conflicts in registry.ts / stagePlan.ts / wayside.ts / dotLinesData.ts (keep both).
