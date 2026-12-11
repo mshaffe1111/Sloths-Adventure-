@@ -1,0 +1,6 @@
+head 0ea2d0ea3be996e440baf40925e60b1c23853196 (TRIAL T2) stageSheets.test
+not ok 6 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  error: |-
+# tests 9
+# pass 8
+# fail 1
