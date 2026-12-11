@@ -107,7 +107,7 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
     const room = rooms[0], ri = st.kit!.rooms.indexOf(room);
     assert.equal(room.pieces.filter((q) => q.kind === 'source').length, 1, `${s}: one drip`);
     assert.equal(room.pieces.filter((q) => q.kind === 'item').length, 1, `${s}: one bead`);
-    assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 25, `${s}: the ledges`);
+    assert.equal(room.pieces.filter((q) => q.kind === 'ledge').length, 24, `${s}: the ledges`);
     assert.deepEqual(room.pieces.filter((q) => q.kind === 'cradle').map((q) => q.id), TWIST ? ['cradle1', 'cradle2', 'cradle3'] : ['cradle1', 'cradle2']);
     assert.equal(room.exit, TWIST ? 'gate3' : 'gate2', `${s}: the way on is the last gate`);
     const box = roomBox(room, st.platforms);

@@ -57,9 +57,6 @@ export const X = {
    *  +286 along them) */
   sayThrow: 3650, soft1: [4100, 4380] as const, soft1Ledge: 4240, pitA: [5200, 5840] as const, pitALedges: [5400, 5640] as const,
   pitB: [6400, 6780] as const, pitBLedge: 6590,
-  /** pit G, the dip: its one ledge 60 UNDER both lips: a throw down onto it (about +330), then from it a throw up onto the far lip
-   *  (about +205) */
-  pitG: [7100, 7400] as const, pitGLedge: { x: 7250, y: Y.sh1 + 60 },
   pitD: [7900, 8680] as const, pitDLedges: [{ x: 8020, y: Y.sh2 }, { x: 8260, y: Y.sh2 }, { x: 8500, y: Y.sh2 }] as const,
   /** beat 5: the breather: a heart after the pits, a flag; a soft dip whose one ledge lies under an eye pair (a bead there sends it away);
    *  her line past it */
@@ -138,7 +135,7 @@ function layout(s: Setting): DirectLayout {
         rolled: LINES_38.miss,
         ledges: [
           ledge(X.tossLedge.x, X.tossLedge.y),
-          ledge(X.soft1Ledge, Y.sh1), ...X.pitALedges.map((x) => ledge(x, Y.sh1)), ledge(X.pitBLedge, Y.sh1), ledge(X.pitGLedge.x, X.pitGLedge.y), ...X.pitDLedges.map((q) => ledge(q.x, q.y)),
+          ledge(X.soft1Ledge, Y.sh1), ...X.pitALedges.map((x) => ledge(x, Y.sh1)), ledge(X.pitBLedge, Y.sh1), ...X.pitDLedges.map((q) => ledge(q.x, q.y)),
           ledge(X.soft2Ledge, Y.sh2), ledge(X.pitCLedge, Y.sh2, 100), ledge(X.tossLedge2.x, X.tossLedge2.y), ...X.pitELedges.map((x) => ledge(x, Y.sh3)),
           ...SHAFT_LEDGES,
           ledge(X.pitHLedge.x, Y.top, X.pitHLedge.w), ledge(X.pitFLedge, Y.top2),
@@ -163,7 +160,7 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '4 throw forward', x0: 3700, x1: 8800,
-      floors: [fl(X.soft1[1], X.pitA[0], Y.sh1), fl(X.pitA[1], X.pitB[0], Y.sh1), fl(X.pitB[1], X.pitG[0], Y.sh1), fl(X.pitG[1], X.pitD[0], Y.sh1)],
+      floors: [fl(X.soft1[1], X.pitA[0], Y.sh1), fl(X.pitA[1], X.pitB[0], Y.sh1), fl(X.pitB[1], X.pitD[0], Y.sh1)],
       softWater: [{ x0: X.soft1[0], x1: X.soft1[1], back: { x: X.soft1[0] - 100, floor: Y.sh1 } }],
       says: [{ x: X.sayThrow, text: LINES_38.throw, story: 'Dot' }],
     },
