@@ -1,0 +1,205 @@
+/**
+ * 3-7 "The Hidden Door" (direct/level37.ts): the level as laid, the words verbatim (each one row in dotLinesData.ts), the lines laid by
+ * band and beforeX and said where they are laid, the loop's flags in the order he meets them, the knot crossed over the roof ledge before
+ * he hangs over the hub, the hum heard from the spawn, the places in loop order, the river door, the old relic-hunt 3-7's rows replaced,
+ * Easy never harder, the game's own checks, and the bots to the exit on both settings.
+ */
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generateStage } from './stageGenerator.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
+import { STAGE_CLUES } from '../components/stageClue.ts';
+import { DOT_LINES } from './dotLinesData.ts';
+import { directStage } from './direct/registry.ts';
+import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
+import { BAND, LEVEL_37, LINES_37, LINE_IDS_37, LINE_Y, X, Y, lineXs } from './direct/level37.ts';
+import { humGain } from './humPoint.ts';
+import { validateStage } from './levelCheck.ts';
+import { pickupCheck } from './petalPass.ts';
+import { RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { firstTimer, FT_ADULT, FT_KID, FT_MIDDLE, FT_EXPERT, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
+
+const SETTINGS: Setting[] = ['normal', 'easy'];
+const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '3-7')!, unlocked: true });
+const L = (s: Setting): DirectLayout => LEVEL_37.layouts[0][s];
+const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) => (b[k] as unknown[] | undefined) ?? []) as NonNullable<Beat[K]> extends Array<infer T> ? T[] : never;
+const whole = (s: Setting) => JSON.stringify(generateStage(cfg(), s));
+
+/** the words for 3-7, verbatim (the lead's, under Matt's 12-11 hand-over): the one place a test holds them */
+const WORDS = {
+  start: "Do you hear humming? I don't like humming I can't see.",
+  dead: 'Dead end. Lovely.',
+  dead2: "The humming's coming from over there. Across. Where we can't go.",
+  thread: 'It was hanging there the whole time?!',
+  knot: "That's the big knot! We were down there! ...We are very high.",
+  above: "That's our dead end. I hate it from up here too.",
+  river: "It's a river. A glowing river.",
+  river2: 'Okay, I take back some of what I said about the dark.',
+  pokey: "We just weren't listening yet.",
+  lostDead: "The humming's this way. Past the sleepy vines. Quietly.",
+  lostWest: "Can't go across. So... around? The long way? West?",
+  lostStair: 'Those little glints go up. Maybe we do too.',
+  lostRoof: "Do you hear that? It's louder this way.",
+  lostFar: "Remember our dead end? I bet we're right above it.",
+  lostDoor: "It's humming right in there. I'm not going first.",
+} as const;
+
+test('the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    assert.equal(st.direct, true, `${s}: 3-7 is not the direct level`);
+    assert.deepEqual(JSON.parse(JSON.stringify(st)), JSON.parse(JSON.stringify(layDirect(cfg(), L(s), s))), `${s}: the loader changed what the file placed`);
+    assert.equal(whole(s), whole(s), `${s}: two builds differ`);
+    assert.equal(L(s).flagsMet, true, `${s}: a loop's flags are taken in the order he meets them`);
+  }
+  assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
+});
+
+test('the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid', () => {
+  assert.deepEqual({ ...LINES_37 }, WORDS);
+  for (const [k, id] of Object.entries(LINE_IDS_37)) {
+    const rows = DOT_LINES.filter((r) => r[0] === id);
+    assert.equal(rows.length, 1, `${id}: one row`);
+    assert.equal(rows[0][5], WORDS[k as keyof typeof WORDS], id);
+    assert.equal(rows[0][1], '3-7', id);
+  }
+  for (const w of Object.values(WORDS)) assert.equal(DOT_LINES.filter((r) => r[4] === w || r[5] === w || r[6] === w).length, 1, w);
+  assert.deepEqual([stageSpec(3, 7)?.type, stageSpec(3, 7)?.name, stageSpec(3, 7)?.desc], ['sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.']);
+  assert.deepEqual(STAGE_CLUES['3-7'], { title: 'The Humming Dark', text: 'Something past the dead end is humming. Dead ends do not hum.' });
+  const way = DOT_LINES.find((r) => r[0] === 'way.3-7')!;
+  assert.equal(way[5], "I can still hear it humming. It's being very patient with us.");
+  // (the level lays only its own words: no old relic-hunt hint is laid in it)
+  for (const s of SETTINGS) for (const h of (generateStage(cfg(), s) as unknown as { proto?: { hints: Array<{ text: string }> } }).proto?.hints ?? []) assert.ok(Object.values(WORDS).includes(h.text as never), `${s}: a line laid that is not 3-7's: "${h.text}"`);
+});
+
+test('the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line', () => {
+  for (const s of SETTINGS) {
+    const said = all(s, 'says');
+    const at = (t: string) => said.find((x) => x.text === t)!;
+    assert.deepEqual(said.map((x) => x.text).sort(), [WORDS.start, WORDS.dead, WORDS.dead2, WORDS.thread, WORDS.knot, WORDS.above, WORDS.river, WORDS.river2, WORDS.pokey].sort(), `${s}: the lines laid as says`);
+    assert.equal(at(WORDS.pokey).story, 'Pokey');
+    for (const t of [WORDS.start, WORDS.dead, WORDS.dead2, WORDS.thread, WORDS.knot, WORDS.above, WORDS.river, WORDS.river2]) assert.equal(at(t).story, 'Dot', t);
+    // (the start line fires at the spawn and only there: x up to the spawn, beforeX a little past it, on the hub floor)
+    assert.ok(at(WORDS.start).x <= X.spawn && at(WORDS.start).beforeX! >= X.spawn && at(WORDS.start).beforeX! < X.hub[1], 'the start line at the spawn');
+    // (the first-thread line waits until he is west of its beforeX: never at the start, which is far east of it)
+    assert.ok(at(WORDS.thread).beforeX! < X.spawn && at(WORDS.thread).x >= X.firstIsland[0] && at(WORDS.thread).beforeX! <= X.firstIsland[1] + 300, 'the first-thread line at the first thread, west');
+    // (the roof lines on the roof's band only: the hub and the Hall are under them)
+    for (const t of [WORDS.knot, WORDS.above]) assert.deepEqual(at(t).band, BAND.roof, t);
+    assert.ok(Y.hub > BAND.roof[1] && Y.far > BAND.roof[1], 'the roof band holds neither the hub floor nor the far ledge');
+    assert.ok(at(WORDS.knot).x > X.letDown && at(WORDS.knot).x < X.roofM[0], 'the big-knot line on the root over the hub, past the knot');
+    assert.ok(at(WORDS.above).x > X.roofM[1] && at(WORDS.above).x < X.chasm[0], "the dead-end-from-above line over the Hall's end");
+    for (const t of [WORDS.dead, WORDS.dead2]) assert.ok(at(t).x > X.spawn && at(t).x < X.chasm[0] && at(t).band === BAND.hub, t);
+    for (const t of [WORDS.river, WORDS.river2, WORDS.pokey]) assert.ok(at(t).x > X.tunnel && at(t).x < X.exit && at(t).band === BAND.far, t);
+    // (each second card where Dot's queue first shows it)
+    for (const [a, b] of [[WORDS.dead, WORDS.dead2], [WORDS.river, WORDS.river2], [WORDS.river2, WORDS.pokey]] as const) assert.ok(at(b).x - at(a).x >= 300 && at(b).x - at(a).x <= 900, `${b} after ${a}`);
+    // (no line but the start's can fire where he stands at the start)
+    const due = said.filter((l) => !(X.spawn < l.x || (l.beforeX !== undefined && X.spawn > l.beforeX) || (l.band && (Y.hub < l.band[0] || Y.hub > l.band[1]))));
+    assert.deepEqual(due.map((l) => l.text), [WORDS.start], `${s}: lines due at the start`);
+  }
+});
+
+test('the loop: the flags in the order he meets them; the knot over the roof ledge before he hangs over the hub; roof roots join their ledges', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    const cps = st.checkpoints ?? [];
+    assert.deepEqual(cps.map((c) => [c.x, c.y]), X.flags.map((f) => [f.x, f.floor]), `${s}: the stage's flags in met order`);
+    assert.deepEqual(cps.map((c) => (c as { order?: number }).order), X.flags.map((_, i) => i), `${s}: each flag's order`);
+    // (the start's flag is west of the spawn: met by a player who goes west first, and by one coming back from the Hall)
+    assert.ok(X.flags[0].x < X.spawn && X.flags[0].x > X.hub[0]);
+    const [d] = all(s, 'letDowns');
+    assert.deepEqual(d, { x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt });
+    assert.ok(d.knot < X.roofW[1] && d.knot > X.r1[0], 'the knot over the roof ledge, where the root is caught');
+    assert.ok(d.x > X.roofW[1] && d.x - X.roofW[1] === 24 && d.x > X.hub[0], "the let-down at the roof's lip, its foot on the hub floor");
+    const roofRoots = all(s, 'roots').filter((r) => r.floor === Y.roof);
+    for (const r of roofRoots) {
+      const under = (x: number) => all(s, 'floors').find((f) => f.y === Y.roof && f.x0 <= x && f.x1 >= x);
+      assert.ok(under(r.x0 + 44) && !under(r.x0 + 52) && under(r.x1 - 44) && !under(r.x1 - 52), `the roof root ${r.x0}-${r.x1}: each end 44 px over a lip (the level check's join)`);
+    }
+    // (the Hall is the obvious way and a dead end: the far ledge is across the chasm and 300 up; its threads' tails far out of reach)
+    assert.equal(Y.hub - Y.far, 300);
+    assert.ok(X.chasm[1] - X.chasm[0] >= 350);
+    for (const t of all(s, 'threads').filter((q) => !q.climb)) assert.ok(Y.hub - t.bottom >= 400 && t.glints, `the chasm thread at ${t.x}: out of reach, glinting`);
+    for (const t of all(s, 'threads').filter((q) => q.climb)) assert.ok(t.look === 'dark' && t.glints, `the climb at ${t.x}: a dark thread, glinting`);
+  }
+});
+
+test('the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order', () => {
+  for (const s of SETTINGS) {
+    const h = L(s).hum!;
+    assert.ok(h.x > X.mouth && h.x < X.tunnel, 'the hum inside the tunnel');
+    const g = (x: number, y: number) => humGain(Math.hypot(x - h.x, y - h.y), s === 'easy', h.reach);
+    const spawn = g(X.spawn, Y.hub - 45), roof = g(X.knot, Y.roof - 45), mouth = g(X.mouth, Y.far - 45);
+    assert.ok(spawn > 0.05, `${s}: the spawn hears the hum (${spawn.toFixed(3)})`);
+    assert.ok(mouth > spawn && mouth > roof, `${s}: loudest at the mouth`);
+    assert.equal(g(X.heart, Y.nook - 45), 0, `${s}: silent in the nook (the hum fainter there)`);
+    assert.deepEqual(L(s).places!.map((p) => p.say), [WORDS.lostDead, WORDS.lostWest, WORDS.lostStair, WORDS.lostRoof, WORDS.lostFar, WORDS.lostDoor]);
+  }
+});
+
+test('the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s) as unknown as { riverDoors: Array<{ x: number; floor: number; tunnel: number; river: number }> };
+    assert.deepEqual(st.riverDoors, [{ x: X.mouth, floor: Y.far, tunnel: X.tunnel, river: X.river }]);
+    assert.ok(X.tunnel - X.mouth <= 1050, 'the whole line within one stop of the lip (GLOW_REACH.ahead)');
+    const zone = all(s, 'dark').find((d) => d.x0 === X.far[0])!;
+    assert.deepEqual(zone.glows!.map((q) => [q.x, q.y, !!q.awake]), lineXs().map((x) => [x, LINE_Y, false]));
+    assert.ok(X.exit > X.tunnel && X.exit < X.width);
+  }
+});
+
+test('Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher', () => {
+  for (const k of ['floors', 'threads', 'flags', 'says', 'letDowns', 'softWater'] as const) assert.deepEqual(all('easy', k), all('normal', k), k);
+  for (const h of all('normal', 'hearts')) assert.ok(all('easy', 'hearts').some((q) => q.x === h.x), `Easy lacks the heart at ${h.x}`);
+  for (const c of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - c.x) < 260 && h.floor === c.floor), `Easy: no heart by the flag at ${c.x}`);
+  const [rn, re] = [all('normal', 'roots'), all('easy', 'roots')];
+  assert.equal(rn.length, re.length);
+  rn.forEach((r, i) => assert.ok(re[i].up <= r.up, `Easy: the root at ${r.x0} no higher`));
+  assert.ok((L('easy').hum!.reach ?? 0) >= (L('normal').hum!.reach ?? 0));
+});
+
+test("the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)", () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    assert.deepEqual(validateStage(st, { rooms: false }).errors, [], `${s}: the level check`);
+    assert.deepEqual(pickupCheck(st), [], `${s}: the pickup rules`);
+  }
+});
+
+test("played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings", () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const sim = new RealPlay('3-7', 1, cfg());
+      for (let i = 0; i < 45; i++) sim.frame();
+      const floorY = (x: number) => (x < X.firstIsland[1] ? Y.hub : x > X.far[0] ? Y.far : Y.hub);
+      const lines = all(s, 'says').filter((l) => l.band !== BAND.roof && l.text !== WORDS.start).sort((a, b) => a.x - b.x);
+      for (const l of lines) { sim.stand(l.x - 20, floorY(l.x)); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
+      for (const l of [...lines, all(s, 'says').find((q) => q.text === WORDS.start)!]) {
+        const said = sim.said.filter((q) => q.text === l.text);
+        assert.equal(said.length, 1, `${s}: "${l.text}" was said ${said.length} times`);
+        assert.ok(l.text === WORDS.start ? Math.abs(said[0].x - X.spawn) < 30 : Math.abs(said[0].x - l.x) < 30, `${s}: "${l.text}" said at x ${Math.round(said[0].x)}, laid at ${l.x}`);
+        for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(said[0], help), `${s}: "${l.text}" shows on ${help}`);
+      }
+    }
+  } finally { setDifficulty('normal'); }
+});
+
+test('played: the bots reach the exit on their own feet, both settings, no rescue, every run over 2:00', () => {
+  try {
+    const bad: string[] = [];
+    let n = 0, least = Infinity;
+    const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_MIDDLE, FT_EXPERT];
+    for (const who of BOTS) for (const s of SETTINGS) {
+      setDifficulty(s);
+      const r = firstTimer('3-7', 1, { ...who, setting: s }, { cap: 600 });
+      n++;
+      least = Math.min(least, r.time);
+      if (r.end !== 'shrine' || r.rescues || r.time < 120) bad.push(`${who.name} ${s}: ${r.end} in ${r.time.toFixed(1)} s, rescues ${r.rescues}`);
+    }
+    console.log(`bots to the exit: ${n - bad.length}/${n}; the quickest ${least.toFixed(1)} s`);
+    assert.deepEqual(bad, []);
+  } finally { setDifficulty('normal'); }
+});

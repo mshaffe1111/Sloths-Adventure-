@@ -53,14 +53,15 @@ export const LINES_37 = Object.fromEntries(Object.entries(LINE_IDS_37).map(([k, 
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 12700, spawn: 6850, exit: 12300,
+  width: 14700, spawn: 8650, exit: 14300,
   /** 1 the hub: its floor (the Hall's too) from the crawl's end to the chasm; the big knot (the painted rootKnot, its middle) */
-  hub: [6000, 8600] as const, knot: 6400,
+  hub: [7800, 10400] as const, knot: 8200,
   /** 2 the Hall's end: the chasm (soft water, back on the Hall's end), the far ledge from its east side; the chasm's dark threads (scenery,
    *  glinting) hung from under the roof's east ledge, their tails out of reach from the Hall floor (the toy's 1180) */
-  chasm: [8600, 8950] as const, hangs: [8700, 8820] as const, hangTail: 1180,
-  /** 3 the Root Crawl: islands over the soft water (each 200 wide), a required root over each gap between them */
-  islands: [[2400, 2600], [3300, 3500], [4200, 4400], [5100, 5300]] as const,
+  chasm: [10400, 10780] as const, hangs: [10500, 10620] as const, hangTail: 1180,
+  /** 3 the Root Crawl: islands over the soft water (each 200 wide), a required root over each gap between them. Six islands: the quick
+   *  bots ran 2:03 with four (DIRECT-37 bots r1), and the crawl is the level's own slow ground (the board: lengthen beats 3, 5 and 7) */
+  islands: [[2400, 2600], [3300, 3500], [4200, 4400], [5100, 5300], [6000, 6200], [6900, 7100]] as const,
   /** 4 the first dark thread: its island (soft water west of it, under the stair), the thread up to the stair's first ledge */
   firstIsland: [1100, 1500] as const, thread0: 1124,
   /** 5 the Thread Stair: ledge 1 (1350), ledge 2 (1100), each thread 24 px off the lip of the ledge it climbs to */
@@ -68,26 +69,31 @@ export const X = {
   /** 6 the fork at the top: the roof starts at the stair's top; the nook up a thread over it, west, with a heart */
   nook: [100, 560] as const, thread3: 584, heart: 320,
   /** 7 the roof walk: the roof ledge from the stair's top to its lip over the hub; the let-down root at that lip (24 px off it), its knot
-   *  over the roof ledge, on root R1, which starts 250 px in over the ledge: caught over the ledge, knot crossed, THEN over the hub */
-  roofW: [524, 6100] as const, letDown: 6124, knotAt: 6050, r1: [5850, 7700 + OVER] as const,
-  /** the small roof ledge over the Hall's middle, R2 over the Hall's end, the roof's east ledge over the chasm, the thread down */
-  roofM: [7700, 7900] as const, r2: [7900 - OVER, 8600 + OVER] as const, roofE: [8600, 9000] as const, threadDown: 9024,
+   *  8 px in from where root R1 starts. Every root joins two ledges as the level check reads a join (its ends 44 px over each lip:
+   *  levelCheck.ts 3b), so he catches R1 at the roof's lip and crosses the knot at once, before he hangs over the hub (a catch already
+   *  past the knot: the engine line's call, DIRECT-37 1:12 PM) */
+  roofW: [524, 7900] as const, letDown: 7924, knotAt: 7900 - OVER + 8, r1: [7900 - OVER, 9300 + OVER] as const,
+  /** the roof ledge over the Hall's middle (700 long: R1 drops him on its west end, R2 is caught at its east lip), R2 over the Hall's end,
+   *  the roof's east ledge over the chasm, the thread down at its lip, the far ledge's lip 20 px under the east ledge's end (the bots'
+   *  route goes down where the floor under a thin ledge begins: with the far ledge further under it every bot paced the ledge, bots r3,
+   *  r4, r6) */
+  roofM: [9300, 10000] as const, r2: [10000 - OVER, 10400 + OVER] as const, roofE: [10400, 10800] as const, threadDown: 10824,
   /** 8-9 the far ledge, the hidden door (the mouth), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
    *  river's middle; the waking line on the wall's specks, 100 apart */
-  far: [8950, 12700] as const, mouth: 9400, tunnel: 10400, river: 11200, line: { x0: 9500, x1: 10400, step: 100 },
+  far: [10780, 14700] as const, mouth: 11400, tunnel: 12400, river: 13200, line: { x0: 11500, x1: 12400, step: 100 },
   /** the roof walk's ditches (clear of every flag, petal and line) */
-  ditches: [1700, 2700, 4500, 5300] as const,
+  ditches: [1700, 2700, 3700, 5200, 5900, 7200] as const,
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
-   *  first as well as one coming back from the Hall), the crawl, the stair's two ledges, the roof, the roof over the Hall, the far ledge,
-   *  the river */
+   *  first as well as one coming back from the Hall), three on the crawl's islands, the stair's two ledges, three on the roof walk, the
+   *  roof over the Hall, the far ledge, the river */
   flags: [
-    { x: 6250, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 800, floor: Y.l1 }, { x: 300, floor: Y.l2 },
-    { x: 3800, floor: Y.roof }, { x: 7740, floor: Y.roof }, { x: 9150, floor: Y.far }, { x: 11000, floor: Y.far },
+    { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 800, floor: Y.l1 }, { x: 300, floor: Y.l2 },
+    { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 9540, floor: Y.roof }, { x: 11150, floor: Y.far }, { x: 13000, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
-  hum: { x: 9600, y: 1230, reach: 4500 },
+  hum: { x: 11600, y: 1230, reach: 4500 },
   /** the lines: each line's x (and beforeX for a line met going west) */
-  say: { start: 6700, startBefore: 7000, dead: 8100, dead2: 8450, thread: 1200, threadBefore: 1700, knot: 6500, above: 8300, river: 11000, river2: 11350, pokey: 11700 },
+  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 13000, river2: 13350, pokey: 13700 },
 } as const;
 
 /** the height bands the lines are said in (his feet): the hub floor (and the crawl), the roof (its ledges and hanging from its roots),
@@ -104,8 +110,8 @@ export const lineXs = (): number[] => {
 
 /** petal rows (x, the floor's y, how many 200 apart); and the petals hung along each root (Root.petals) */
 const PETALS: ReadonlyArray<readonly [number, number, number]> = [
-  [7300, Y.hub, 2], [1300, Y.hub, 1], [900, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2200, Y.roof, 2], [3200, Y.roof, 2], [4000, Y.roof, 2],
-  [4900, Y.roof, 1], [5600, Y.roof, 2], [8800, Y.roof, 1], [9700, Y.far, 2], [10600, Y.far, 2], [11500, Y.far, 2],
+  [9100, Y.hub, 2], [1300, Y.hub, 1], [900, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
+  [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11700, Y.far, 2], [12600, Y.far, 2], [13500, Y.far, 2],
 ];
 
 function layout(s: Setting): DirectLayout {
@@ -128,7 +134,7 @@ function layout(s: Setting): DirectLayout {
     ({ x, text: LINES_37[key], story: more.story ?? 'Dot', band, ...(more.beforeX !== undefined ? { beforeX: more.beforeX } : {}) }) as const;
   const beats: Beat[] = [
     {
-      name: '1 the hub', x0: X.hub[0], x1: 7200,
+      name: '1 the hub', x0: X.hub[0], x1: 9000,
       floors: [fl(X.hub[0], X.hub[1], Y.hub)],
       backdrops: [{ kind: 'rootKnot', x: X.knot, floor: Y.hub }],
       // (Dot's light, the glowworm on her back, from the start to the exit)
@@ -136,15 +142,15 @@ function layout(s: Setting): DirectLayout {
       dark: [
         // (each band of height its own row: the floors under the roof (the hub, the Hall and the crawl), the stair's ledges, the roof
         //  and the nook; the far ledge and the tunnel are the door's beat's)
-        { x0: 0, x1: X.chasm[1], floor: Y.hub, glows: [{ x: X.spawn - 120, y: Y.hub - 170, awake: true }, { x: 7700, y: Y.hub - 200 }, { x: 5200, y: Y.hub - 260, awake: true }, { x: 3400, y: Y.hub - 260, awake: true }, { x: 2500, y: Y.hub - 260 }, { x: 1300, y: Y.hub - 150, awake: true }, { x: 400, y: Y.hub - 120 }] },
+        { x0: 0, x1: X.chasm[1], floor: Y.hub, glows: [{ x: X.spawn - 120, y: Y.hub - 170, awake: true }, { x: 9500, y: Y.hub - 200 }, { x: 7000, y: Y.hub - 260, awake: true }, { x: 5200, y: Y.hub - 260, awake: true }, { x: 3400, y: Y.hub - 260, awake: true }, { x: 2500, y: Y.hub - 260 }, { x: 1300, y: Y.hub - 150, awake: true }, { x: 400, y: Y.hub - 120 }] },
         { x0: 0, x1: 1300, floor: Y.l2, glows: [{ x: 300, y: Y.l2 - 140, awake: true }] },
-        { x0: 0, x1: X.roofE[1] + 100, floor: Y.roof, glows: [{ x: X.heart, y: Y.nook - 110, awake: true }, { x: 2000, y: Y.roof - 180 }, { x: 4200, y: Y.roof - 180, awake: true }, { x: X.knotAt, y: Y.roof - 190, awake: true }, { x: 7800, y: Y.roof - 170, awake: true }, { x: X.roofE[0] + 200, y: Y.roof - 180, awake: true }] },
+        { x0: 0, x1: X.roofE[1] + 100, floor: Y.roof, glows: [{ x: X.heart, y: Y.nook - 110, awake: true }, { x: 2000, y: Y.roof - 180 }, { x: 4200, y: Y.roof - 180, awake: true }, { x: 6000, y: Y.roof - 180 }, { x: X.knotAt, y: Y.roof - 190, awake: true }, { x: 9600, y: Y.roof - 170, awake: true }, { x: X.roofE[0] + 200, y: Y.roof - 180, awake: true }] },
       ],
       says: [say(X.say.start, 'start', BAND.hub, { beforeX: X.say.startBefore })],
       flags: [{ ...X.flags[0] }],
     },
     {
-      name: '2 the Sleeping Hall', x0: 7200, x1: X.chasm[1],
+      name: '2 the Sleeping Hall', x0: 9000, x1: X.chasm[1],
       softWater: [{ x0: X.chasm[0], x1: X.chasm[1], back: { x: X.chasm[0] - 100, floor: Y.hub } }],
       // (the chasm's dark threads: scenery, glinting, hung from under the roof's east ledge, their tails far out of his reach)
       threads: X.hangs.map((x) => ({ x, top: Y.roof + THIN, bottom: X.hangTail, look: 'dark' as const, glints: true as const })),
@@ -155,7 +161,7 @@ function layout(s: Setting): DirectLayout {
       floors: X.islands.map(([a, z]) => fl(a, z, Y.hub)),
       roots: crawlRoots,
       softWater: gaps.map(([a, z]) => ({ x0: a, x1: z, back: { x: z + 50, floor: Y.hub } })),
-      flags: [{ ...X.flags[1] }],
+      flags: [{ ...X.flags[1] }, { ...X.flags[2] }, { ...X.flags[3] }],
     },
     {
       name: '4 the first dark thread', x0: 0, x1: X.firstIsland[1],
@@ -172,7 +178,7 @@ function layout(s: Setting): DirectLayout {
         { x: X.thread1, top: Y.l2, bottom: Y.l1, look: 'dark', climb: true, glints: true },
         { x: X.thread2, top: Y.roof, bottom: Y.l2, look: 'dark', climb: true, glints: true },
       ],
-      flags: [{ ...X.flags[2] }, { ...X.flags[3] }],
+      flags: [{ ...X.flags[4] }, { ...X.flags[5] }],
     },
     {
       name: '6 the fork at the top', x0: 0, x1: 1400,
@@ -186,7 +192,7 @@ function layout(s: Setting): DirectLayout {
       roots: [{ x0: X.r1[0], x1: X.r1[1], floor: Y.roof, up: ROOF_UP, required: true, petals: 3 }],
       letDowns: [{ x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt }],
       says: [say(X.say.knot, 'knot', BAND.roof)],
-      flags: [{ ...X.flags[4] }, { ...X.flags[5] }],
+      flags: [{ ...X.flags[6] }, { ...X.flags[7] }, { ...X.flags[8] }, { ...X.flags[9] }],
     },
     {
       name: '8 over the dead end', x0: X.roofM[1], x1: X.roofE[1],
@@ -201,7 +207,7 @@ function layout(s: Setting): DirectLayout {
       riverDoors: [{ x: X.mouth, floor: Y.far, tunnel: X.tunnel, river: X.river }],
       dark: [{ x0: X.far[0], x1: X.tunnel, floor: Y.far, glows: lineXs().map((x) => ({ x, y: LINE_Y })) }],
       says: [say(X.say.river, 'river', BAND.far), say(X.say.river2, 'river2', BAND.far), say(X.say.pokey, 'pokey', BAND.far, { story: 'Pokey' })],
-      flags: [{ ...X.flags[6] }, { ...X.flags[7] }],
+      flags: [{ ...X.flags[10] }, { ...X.flags[11] }],
     },
   ];
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;
@@ -213,10 +219,10 @@ function layout(s: Setting): DirectLayout {
     hum: { ...X.hum },
     places: [
       { x: X.say.dead2, y: Y.hub - 70, say: LINES_37.lostDead },
-      { x: 5800, y: Y.hub - 70, say: LINES_37.lostWest },
+      { x: 7600, y: Y.hub - 70, say: LINES_37.lostWest },
       { x: 800, y: Y.l1 - 70, say: LINES_37.lostStair },
-      { x: 3800, y: Y.roof - 70, say: LINES_37.lostRoof },
-      { x: X.flags[6].x, y: Y.far - 70, say: LINES_37.lostFar },
+      { x: 4300, y: Y.roof - 70, say: LINES_37.lostRoof },
+      { x: X.flags[10].x, y: Y.far - 70, say: LINES_37.lostFar },
       { x: X.mouth, y: Y.far - 70, say: LINES_37.lostDoor },
     ],
     beats,
