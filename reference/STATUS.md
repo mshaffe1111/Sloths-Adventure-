@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -518,6 +518,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   RED; gates.md slotcheck row renumbered 8f, its words and slotcheck.ts's header now true. Asked for proof, not assumption: ROWS_0107
   equals S()'s output then; the fork counts on the RC merge equal f55b1115b's. Sent to DIRECT-37, DIRECT-38, REL-1211 (merge it, not
   d465c3eb7 alone; each level adds its own LAYS line). Messages typed "5:05 PM" at 5:04 (typed time: miss).
+  5:06 PM: ENG-TESTS proofs (REPORTED, logs-only on 12cfa4fde): 3-7 at 8355a74fc RED on exactly the three gaps; FORK counts IDENTICAL on f55b1115b,
+  its head and its head merged into the RC (12 lone, 5 reversed; 35 of 70). REL-1211 5:05 PM: ENG-SLOT merged as its own step 09f1db76f
+  (tsc 0; slotcheck + its 320-file touched set running; reds so far only directLevel37's 12 slots on the old 3-7, expected). PHASE-2
+  PRE-SOLVE (local scratch 4fd2534ad, then 0ea2d0ea3 with ENG-SLOT; rerere 15 resolutions; tsc 0): CHECKED by the lead in its --cc log
+  (efe11ad94): backdrop.ts three kinds, the shaft's own box first, KINDS for grotto/rootKnot; backdropPiece both draws; lay.ts both;
+  threadFixtureStage all five toys; levelCheck options beads + slots; catalog re-emitted = the exact union; 3-8's cradle bytes kept (=
+  src/assets/w3-38; no 3-7 code or row points at the other cut). ACCEPTED. Asked: what 3-7's rootKnot and 3-8's shaft each preload on
+  the merged code (stageDrawKeys grotto-only).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
