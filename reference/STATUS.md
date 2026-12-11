@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -307,6 +307,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:27 PM: TOLD MATT (the 3 PM call, push notification + session): 3-8 HOLDS for tonight; 3-7 + 3-8 ready for push ~9:30 PM, a target not a promise.
   The read: DIRECT-37 final ~3:15-3:30, the lead's check + play ~4:00; ENG-38C final by 3:04; 38B follow-up by 3:28; DIRECT-38 final ~4:45-5:15;
   the release (3-7 + 3-8, one session, xhigh) ~5:15 to ~8:15; the lead plays ~8:45; ready ~9-9:30 PM.
+  2:30 PM: ENG-38C 2:29 PM (REPORTED) on 524d498d8: lock 102/102 unchanged; validation lock 816/816 byte-identical; validate+world1 38/12, names
+  identical; the 108-file run past 148 results, 0 not ok. Final after it.
+  2:30 PM: ENG-38B 2:32 PM: the cradle-across-a-gap bot skill NOT READY (WIP t-eng-38b-cradlegap 77b40966c, not merged): 3-82 ~96/108 with it and
+  the planted skill-off run PASSES (the toy's 240 px pit was double-jumpable; a sent-on bead rolled in anyway). RULED: (A) ids 32 + stageDrawKeys
+  first, one head ~20 min, hash -> DIRECT-38; (B) the skill with a fixed toy (pit wider than his double jump, cradle past a sent-on roll, throw
+  spot with room), HARD STOP 3:45 PM; miss = the twist (board beat 6) is CUT from tonight's 3-8 and named to Matt. DIRECT-38 lays the twist so
+  only a throw reaches (fwd throw lands ~263 px out at mouth height) and keeps a beat-6 fallback without it.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
