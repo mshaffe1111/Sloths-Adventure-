@@ -1,12 +1,13 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:19 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:28 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
 
 ## Matt's rulings (standing)
 - World 3 goes one level at a time, each released when ready (pieces, then the level, then its release). Levels built direct.
-- Every new Dot/Pokey line needs Matt's word (one question per level), unless he hands the choice over (he did for 12-09's open
-  choices, 8:21 PM). "Just make decisions"; "100% urgency"; "solve the WHY". Only "push" is his.
+- WORDS: Matt 12-11 10:28 AM, asked 3-7's words: "Going forward you can make these decisions." The LEAD now decides each level's new Dot and
+  Pokey lines (12-word cap per card; from the board's pitches; in character) and names them to Matt in a line when the level ships. 3-7's set
+  DECIDED as asked (STATUS "3-7's words" below). "Just make decisions"; "100% urgency"; "solve the WHY". Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
 - Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$25.35 (keep ~$10 in reserve).
 - 12-04 (archive 2026-12-04-log.md:20-37): 3-6 = the board's mix WITH THE LEAD'S CHANGE: the right fern GLINTS IN DOT'S LIGHT (not
@@ -42,6 +43,13 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
 - 3-7 "deeper in; the hidden door to the glowworm river": pieces started 10:13 AM (ENG-37A, plan first). No date for 3-7 until it is
   built and the lead has run its registration check and played it. Matt's "a few today": the honest read is 3-6 live today and 3-7 as far
   as its pieces and level go; 3-8 and 3-9 need their own pieces first.
+
+## 3-7's words (DECIDED by the lead under Matt's 12-11 hand-over; Dot unless marked; each "+" is a second card)
+Start: "Do you hear humming? I don't like humming I can't see." / Dead end: "Dead end. Lovely." + "The humming's coming from over there.
+Across. Where we can't go." / First dark rope: "It was hanging there the whole time?!" / Over the start: "That's the big knot! We were down
+there! ...We are very high." / Over the dead end: "That's our dead end. I hate it from up here too." / The river: "It's a river. A glowing
+river." + "Okay, I take back some of what I said about the dark." / Pokey at the river: "We just weren't listening yet." / Lost (help rung 1):
+"Do you hear that? It's louder this way." and "Remember that humming wall? I bet it's above us now."
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r at 98be3f7e7 (jobs 1-6 ACCEPTED 12-10). JOB 7 GO 10:09 AM: the rock cover draws its
