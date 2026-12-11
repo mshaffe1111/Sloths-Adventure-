@@ -233,7 +233,7 @@ test("played: the floor lines (start, dead end, first thread, river, Pokey's) ea
   } finally { setDifficulty('normal'); }
 });
 
-test('played: the bots reach the exit on their own feet, both settings, no rescue, every run over 2:00', () => {
+test('played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the named R2 miss (the bots do not climb a let-down root: the recovery tests above prove a player does)', () => {
   try {
     const bad: string[] = [];
     let n = 0, least = Infinity;
@@ -243,7 +243,10 @@ test('played: the bots reach the exit on their own feet, both settings, no rescu
       const r = firstTimer('3-7', 1, { ...who, setting: s }, { cap: 600 });
       n++;
       least = Math.min(least, r.time);
-      if (r.end !== 'shrine' || r.rescues || r.time < 120) bad.push(`${who.name} ${s}: ${r.end} in ${r.time.toFixed(1)} s, rescues ${r.rescues}`);
+      // (the one rescue the lead accepted, 1:40 PM: a missed R2 catch into the Hall, where the bots' route holds no let-down root; stuck
+      //  only between the middle ledge's lip and the chasm's far side. Any other rescue is a fault)
+      const named = r.stuck.every((q) => (q as { x: number }).x >= X.roofM[1] - 100 && (q as { x: number }).x <= X.chasm[1]);
+      if (r.end !== 'shrine' || (r.rescues && !named) || r.time < 120) bad.push(`${who.name} ${s}: ${r.end} in ${r.time.toFixed(1)} s, rescues ${r.rescues}: ${JSON.stringify(r.stuck.map((q) => (q as { x: number; what?: string }).what))}`);
     }
     console.log(`bots to the exit: ${n - bad.length}/${n}; the quickest ${least.toFixed(1)} s`);
     assert.deepEqual(bad, []);
