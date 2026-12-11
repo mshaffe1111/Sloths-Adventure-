@@ -1,0 +1,4 @@
+# doorline.mjs on a56854276 (code 1b3d4dae2): walked in real time from the start through door 1 (crouch until found), then on
+upright: Pokey's "It's a door." on screen 1184 ms after he walked on from the parted door (he is at x 6018)
+sideways: Pokey's "It's a door." on screen 1199 ms after he walked on from the parted door (he is at x 6018)
+# (the stills harness, fake clock and teleports, never showed it in 6 s: shoot-card.txt 'pokey door card up: false'; its 03d stills show no card)
