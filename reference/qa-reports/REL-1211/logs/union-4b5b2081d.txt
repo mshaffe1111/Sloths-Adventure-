@@ -5226,3 +5226,4 @@ ok 840 - Matt's look-alike rule for now (--apart-near, 2026-10-29): a stage's ne
   duration_ms: 0.798512
   type: 'test'
   ...
+# RUN-OFF Normal roll 22: 6 edge(s) with a dark stop of their own judged as a run off: (987, 6849, 1) (998, 10631, 1) (939, 1221, 1) (929, 2378, 1) (701, 5658, -1) (741, 8484, -1)
