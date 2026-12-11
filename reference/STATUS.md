@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -96,6 +96,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   hand-built 3-6's breach, gone now 3-6 is direct (the same as 3-5 at REL-0109 9b79720d9, and 3-2/3-3). Taking it off the shrink-only list
   TIGHTENS the check. SENT: remove that one line, paintcheck --stages 3-6 --known logged, commit WITHOUT [skip ci] = the NEW FROZEN HEAD,
   cancel run 48825399288, local checks carry over only with `git diff --stat` proving the one JSON line. One new CI run (~1 h); 4 PM holds.
+  CI 48829976904 at 12:24 PM (CHECKED): 11 success, 0 failure, 11 running, 8 queued.
   REFROZEN 11:52 AM (REPORTED, accepted): NEW HEAD 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c, run 48829976904; 48825399288 cancelled;
   diff vs 92313b3e0 outside its report = that one line only. Done on 92313b3e0 and carried: drawcheck 48/48 PASS; castBots 3-6 and 3-5 s1-40
   9/9 PASS 360 rows each, rescues 0; validate/world1; gait 23/23; huntedBots toy. Now on 5d5c2a2e8: castBots.test, build, clipcheck, sayspage, page.
@@ -164,6 +165,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Say.beforeX (loopSay.test.ts); painted mouth/tunnel/river wired; doorBots 3-85 132 PASS 0 FAIL; planted 12/12 RED. LOOK (the lead,
   11:35 AM, diff READ): every live path (DotGuide struggle off, helpAllows struggle:lost, conductor humPoint) switches on only for a stage
   that lays places/hum. Asked: a HOW-A-LEVEL-LAYS-IT block for DIRECT-37. Next: stills, touched, generality, lock, drawcheck.
+  12:00 (REPORTED): lock 102/102 unchanged; generality PASS; stills 12/12 (not pushed: asked 12:00). Its own find: sideways, Dot's rung-2
+  flight not in the still (ruled: a fault if she leaves the screen, not a re-take). LOOK 4 (12:24 PM, its events READ): it sat in a foreground
+  wait on a touched run of 373 files (~3 a minute, ending ~2 PM). STOPPED by the lead 12:24 PM: counts as they stand; the rest = one CI run on
+  its final code + DIRECT-37's whole-suite run. Then: push stills, fix the sideways flight, drawcheck, report + final hash.
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
   DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + the 3-6 release head 5d5c2a2e8 itself; may plan before GO.
