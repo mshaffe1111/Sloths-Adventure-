@@ -1,0 +1,7 @@
+# CONTROL: the UNFIXED pagebot (reference/qa-reports/DIRECT-36/trace/pagebot.mjs) 3-8 adult normal upright on 27cf7712e65fd2627f4f607d0a6a78325b01db0a (vite dev, fresh save)
+Fri Dec 11 16:07:49 EST 2026
+# CUT: stopped by REL-1211 at 4:09:21 PM ET once the stall was shown. Its live.json as read at 4:09 PM ET just before the stop (the kill
+# then closed the browser and the loop overwrote live.json with the closed-page error, so this is the line as printed then, verbatim):
+g 68.1 x 1283 resc 3 lost 0
+[{"t": 24.6, "x": 1218, "y": 2900, "stuck": "{\"x\":1218,\"y\":2900,\"t\":4.6,\"dur\":20,\"what\":\"the puzzle \\\"beads\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}", "lives": 0}, {"t": 44.6, "x": 1286, "y": 2900, "stuck": "{\"x\":1286,\"y\":2900,\"t\":24.6,\"dur\":20,\"what\":\"the puzzle \\\"beads\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}", "lives": 0}, {"t": 64.6, "x": 1288, "y": 2900, "stuck": "{\"x\":1288,\"y\":2900,\"t\":44.6,\"dur\":20,\"what\":\"the puzzle \\\"beads\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}", "lives": 0}]
+# (the monitor saw: g 4.9 x 1218 resc 0; g 64 x 1288 resc 2): stuck at the first bead (x 1218-1288, y 2900) from 4.6 s, rescued every 20 s.
