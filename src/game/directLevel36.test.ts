@@ -49,8 +49,9 @@ test('the registry: 3-6 is its hand-made file on both settings, the same stage o
     assert.equal(st.direct, true, `${s}: 3-6 is not the direct level`);
     assert.deepEqual(JSON.parse(JSON.stringify(st)), JSON.parse(JSON.stringify(layDirect(cfg(), L(s), s))), `${s}: the loader changed what the file placed`);
     assert.equal(whole(s), whole(s), `${s}: two builds differ`);
-    // (the lead's ruling A, 1:53 PM: the goal is the two fern doors' things, so the exit is never locked once he is through them)
-    assert.equal(st.config.targetCount, 2, `${s}: the exit waits on ${st.config.targetCount}`);
+    // (the lead's ruling A, 1:53 PM: the goal is the two fern doors' things, so the exit is never locked once he is through them; on Easy
+    //  the game's rule for a set goal, round(2 x 0.6) = 1 (goals.ts heldEasyGoal, R-165.336): the lead's ruling to ENG-36R, 12-10)
+    assert.equal(st.config.targetCount, s === 'easy' ? 1 : 2, `${s}: the exit waits on ${st.config.targetCount}`);
     assert.equal(st.config.objectiveType, 'relic_hunt');
   }
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
