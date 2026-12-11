@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -468,8 +468,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ENG-SLOT 97bb5a055: validate+world1 base vs head identical, lock 16 running; final next. DIRECT-37 waits on it (the lead's play done on
   ee0fbf787). DIRECT-38 61b597d2b: stills looked at; waits on ENG-HUSH. REL-1211 d8087280d: touched set; pagebot copy ready. WHAT'S NEW 0.10.10
   DECIDED by the lead and sent to REL-1211: title 'Deeper into the dark'; 3-6's three lines kept; added "New stage: The Hidden Door. I follow
-  the hum the long way round." / "Dark ropes and ledges were there all along. Faint glints show me where." / "New stage: Throw the Light. I
-  carry a warm, glowing bead." / "I throw it up or across, then follow its light. If I miss, it rolls back to me." (3-8's two drop if it misses).
+  the hum the long way round." / "Dark threads and ledges were there all along. Faint glints show me where." / "New stage: Throw the Light. I
+  carry a warm glow-bead." (CORRECTED 4:31 PM on REL-1211's code check: the game says threads; the bead is dim while carried) / "I throw it up or across, then follow its light. If I miss, it rolls back to me." (3-8's two drop if it misses).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
