@@ -33,7 +33,7 @@ import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { drawDoorPlate } from './sanctuaryDoor.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
-import { routeBarOf, type RouteBar } from './routeBar.ts';
+import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
 import { flagFurther, towerLead } from './gen2/tower.ts';
@@ -511,7 +511,9 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine }
+/** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
+export interface LostLine { key: string; at?: { x: number; y: number } }
 
 /** Dot carrying the light (dotLamp.ts) over his front shoulder, where a find's words rise (ENG-36Z: 36L's lamp over 36F's words): the box
  *  (half width and half height, screen px) of her sprite and her glowworm's glow that no floating word is drawn on (drawPopups lifts it
@@ -862,6 +864,8 @@ export class GameEngine {
     },
     // (a piece's line, a must on every help setting: engine.ts GuideOpts `warn`)
     say: (text) => e.guide(text, TIP_SAY_S, WARN_LINE),
+    // (Dot's help when he is lost, lostWatch.ts: struggle help in its own key; at rung 2 she flies toward the place)
+    help: (text, o) => e.guide(text, TIP_SAY_S, { lost: { key: o.key, ...(o.at ? { at: { ...o.at } } : {}) } }),
     shake: (n) => {
       e.camera.trauma = Math.min(1, e.camera.trauma + n);
     },
@@ -1133,7 +1137,7 @@ export class GameEngine {
   private exitAt: Mark = { x: 0, y: 0 };
   private bestAt: Mark = { x: 0, y: 0 };
   /** a stage laid as more than one leg (out, then back): the bar is measured along its laid route, never by x alone (routeBar.ts) */
-  private routeBar: RouteBar | null = null;
+  private routeBar: RouteBar | MetBar | null = null;
   private travelStart() {
     const st = this.currentStage;
     this.mode = MODES[st.config.travel ?? 'right'];
@@ -1141,7 +1145,8 @@ export class GameEngine {
     this.bestAt = { ...this.startAt };
     this.exitAt = { x: st.exitTotemX || st.config.levelWidth, y: st.exitTotemY };
     this.walls = this.mode.bounds({ levelWidth: st.config.levelWidth, exit: { x: st.exitTotemX, y: st.exitTotemY }, spawn: this.startAt });
-    this.routeBar = routeBarOf(st);
+    // (a LOOP's bar reads the order he meets its flags in: routeBar.ts MetBar, ENG-37A)
+    this.routeBar = routeBarOf(st) ?? metBarOf(st);
   }
   private daisyRescued: boolean = false;
   private isGameOver: boolean = false;
@@ -7803,6 +7808,7 @@ export class GameEngine {
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
     out.slide = !!this.slideRun?.sliding;
+    out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
     out.travel = this.mode.travel;
     out.t = this.gameTime;

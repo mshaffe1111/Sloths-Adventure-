@@ -1,0 +1,14 @@
+ENG-37B drawcheck 3-85 alone, head d4a026445, started Fri Dec 11 12:42:37 EST 2026
+draw check: 3-85 at q0, upright and sideways, 4 spots each
+[port 17:43:39] 3-85 port 41s 4 spots, 32 counted frames, 62 sites 
+[land 17:43:42] 3-85 land 45s 4 spots, 34 counted frames, 79 sites 
+
+✓ 3-85 port
+✓ 3-85 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 2300) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (65 s; raw results in /tmp/drawcheck-RMb8Mz)
+EXIT 0

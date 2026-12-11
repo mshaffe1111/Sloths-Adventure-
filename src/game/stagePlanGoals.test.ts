@@ -30,10 +30,11 @@ test("UI-22: a stage's map line names a count only where it is the engine's goal
       }
     }
   }
-  // (3-6, 3-7, 7-3, 7-7, 9-8: the floor keeps the check from passing on stripped lines. 2-3 named "Free 5 little ones" until BUILD-23
+  // (3-6, 7-3, 7-7, 9-8: the floor keeps the check from passing on stripped lines; 3-7 named a count until it became the hidden door,
+  // a sprint with no count (DIRECT-37, the brief's stagePlan row), so the floor is the four that still do. 2-3 named "Free 5 little ones" until BUILD-23
   // took the story keeper's line 8 (reference/story/lines-2-3.md: its goal counts who gets HOME, not who is freed, so "Free {n}" reads
   // wrong; the HUD gives the count): it names none, held to the keeper's words, so it can never name a wrong one)
-  assert.ok(named >= 5, `stages naming a count: ${named}`);
+  assert.ok(named >= 4, `stages naming a count: ${named}`);
   const free23 = levels.find((l) => l.id === '2-3')!;
   assert.equal(free23.description, MISSION_23);
   assert.doesNotMatch(free23.description, /\d/);

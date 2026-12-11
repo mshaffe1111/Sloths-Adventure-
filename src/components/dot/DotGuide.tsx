@@ -3,7 +3,7 @@ import { easeRoomTop, glideCard, newCardGlide, publishRoom, roomPush } from '../
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
-import type { GameEngine } from '../../game/engine.ts';
+import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from '../../game/lessons.ts';
@@ -23,6 +23,8 @@ import {
   bubbleMaxW,
   BUBBLE_TAG_H,
   choosePerch,
+  lostPointHolds,
+  noRoomPoints,
   dangerRects,
   findTarget,
   guideSafeArea,
@@ -94,7 +96,9 @@ export interface GuideFeed {
   laid?: true;
   /** where the thing the line is about stands (engine.ts GuideOpts `pastX`): once it is behind him the tip is old news, GuideLine.pastX */
   pastX?: number;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number }>;
+  /** Dot's help when he is lost (engine.ts GuideOpts `lost`; lostWatch.ts): its key, and where she flies at rung 2 */
+  lost?: LostLine;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -178,6 +182,9 @@ interface Plan {
   /** she is flying after him with her bubble up (hovering, he walked on): it stays where it is, clear, and is not put up again on landing */
   follow?: boolean;
   noPerch?: boolean;
+  /** (Dot's lost help only, lostPointHolds) she hovers by the place the line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
+   *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
+  point?: boolean;
   /** how much of the keep-outs (the HUD, the thumbs, a carving) the bubble covered when it was placed */
   ko?: number;
   /** 3-4's hum (dotLight.ts): a line said from the light (her place, or the light's edge nearest him in view), or her REST between lines
@@ -345,7 +352,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -354,7 +361,7 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX });
+    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -589,7 +596,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (g.passed) run.passedLine(g.text);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -786,6 +793,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       return on;
     };
 
+    /** she hovers just above the thing a pointing line is about, a little to the side (she is the pointer: no ring, no arrow) */
+    const pointBy = (p: Plan, target: Target, safe: SafeArea, holds: boolean) => {
+      const tx = toScreenX(v, target.x);
+      const ty = toScreenY(v, target.y);
+      const side = tx > v.cssW / 2 ? -1 : 1;
+      p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
+      p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+      // (held there, Plan.point: Dot's lost help only, lostPointHolds; every other pointing line keeps the follow pull as before)
+      if (holds) p.point = true;
+    };
     /** where she goes for this line, and where her bubble sits */
     const planFor = (l: GuideLine): Plan => {
       const safe = safeNow();
@@ -838,11 +855,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.wy = perch.y;
       } else if (target && l.topic !== 'controls' && pointing(l)) {
         // no perch by it: she hovers just above the thing itself, a little to the side (she is the pointer: no ring, no arrow)
-        const tx = toScreenX(v, target.x);
-        const ty = toScreenY(v, target.y);
-        const side = tx > v.cssW / 2 ? -1 : 1;
-        p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
-        p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+        pointBy(p, target, safe, lostPointHolds(l));
       } else if (l.anyway) {
         // (1-1's help ladder lines point at nothing: she hovers in the band under the top HUD, over the middle, and her bubble finds room
         // there. Beside him it sat over the step it names, sideways (the Critic, INT-1-1 delta 3); the grown steps are hard keep-outs)
@@ -950,12 +963,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
-        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead
-        const h = hoverSpot(v);
+        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead; Dot's
+        // LOST help keeps pointing, hovering by the place (noRoomPoints; ENG-37B: sideways, 3-7's rung 2 perched on the floor ahead, found
+        // no room for its card, and came back beside him: her flight toward the place never showed). Every other line as before
         p.mode = 'hover';
         p.noPerch = true;
-        p.sx = h.x;
-        p.sy = h.y;
+        if (p.target && run.show && noRoomPoints(run.show.line)) pointBy(p, p.target, safe, true);
+        else {
+          const h = hoverSpot(v);
+          p.sx = h.x;
+          p.sy = h.y;
+        }
         p.bub = null;
         run.state = 'flying';
         run.flyT0 = performance.now();
@@ -1252,7 +1270,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
         }
       }
-      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
+      // (not while she hovers as the pointer, Plan.point: her spot is held inside the safe rect, so she never leaves the screen; the card's
+      // end ends it)
+      if (p && p.mode === 'hover' && !p.point && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
         // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
         const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
         if (Math.abs(h.x - p.sx) > v.cssW * 0.22 || Math.abs(h.y - p.sy) > v.cssH * 0.2) {
@@ -1547,7 +1567,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (run.puzzle && Math.abs(v.px - run.puzzle.x) > PUZZLE_NEAR) run.puzzle = null;
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
-        const s = v.kit.length || helpLadderOn() ? null : run.struggle.step(dt, v.px, v.py);
+        // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
+        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;

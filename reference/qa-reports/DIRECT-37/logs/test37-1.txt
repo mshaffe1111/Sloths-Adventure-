@@ -1,0 +1,120 @@
+TAP version 13
+# bots to the exit: 8/8; the quickest 148.2 s
+# Subtest: the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+ok 1 - the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+  ---
+  duration_ms: 34.792104
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+ok 2 - the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+  ---
+  duration_ms: 4.961384
+  type: 'test'
+  ...
+# Subtest: the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+ok 3 - the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+  ---
+  duration_ms: 0.702691
+  type: 'test'
+  ...
+# Subtest: the loop: the flags in the order he meets them; the knot over the roof ledge before he hangs over the hub; roof roots end well over their ledges
+ok 4 - the loop: the flags in the order he meets them; the knot over the roof ledge before he hangs over the hub; roof roots end well over their ledges
+  ---
+  duration_ms: 2.47626
+  type: 'test'
+  ...
+# Subtest: the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+ok 5 - the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+  ---
+  duration_ms: 0.44139
+  type: 'test'
+  ...
+# Subtest: the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+ok 6 - the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+  ---
+  duration_ms: 1.783601
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+ok 7 - Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+  ---
+  duration_ms: 1.295103
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+not ok 8 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 46.70884
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel37.test.ts:163:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: the level check
+    + actual - expected
+    
+    + [
+    +   'rope #8 does not join two ledges',
+    +   'rope #9 does not join two ledges',
+    +   'exit platform 45 is not reachable',
+    +   'checkpoint at x=9540 is not on a reachable platform',
+    +   'checkpoint at x=11150 is not on a reachable platform',
+    +   'checkpoint at x=13000 is not on a reachable platform',
+    +   'flower #38 at (10600, 816) is out of reach',
+    +   'flower #39 at (11700, 1266) is out of reach',
+    +   'flower #40 at (11900, 1266) is out of reach',
+    +   'flower #41 at (12600, 1266) is out of reach',
+    +   'flower #42 at (12800, 1266) is out of reach',
+    +   'flower #43 at (13500, 1266) is out of reach',
+    +   'flower #44 at (13700, 1266) is out of reach'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'rope #8 does not join two ledges'
+    1: 'rope #9 does not join two ledges'
+    2: 'exit platform 45 is not reachable'
+    3: 'checkpoint at x=9540 is not on a reachable platform'
+    4: 'checkpoint at x=11150 is not on a reachable platform'
+    5: 'checkpoint at x=13000 is not on a reachable platform'
+    6: 'flower #38 at (10600, 816) is out of reach'
+    7: 'flower #39 at (11700, 1266) is out of reach'
+    8: 'flower #40 at (11900, 1266) is out of reach'
+    9: 'flower #41 at (12600, 1266) is out of reach'
+    10: 'flower #42 at (12800, 1266) is out of reach'
+    11: 'flower #43 at (13500, 1266) is out of reach'
+    12: 'flower #44 at (13700, 1266) is out of reach'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel37.test.ts:166:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+ok 9 - played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+  ---
+  duration_ms: 129.957418
+  type: 'test'
+  ...
+# Subtest: played: the bots reach the exit on their own feet, both settings, no rescue, every run over 2:00
+ok 10 - played: the bots reach the exit on their own feet, both settings, no rescue, every run over 2:00
+  ---
+  duration_ms: 4490.812873
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6001.437984

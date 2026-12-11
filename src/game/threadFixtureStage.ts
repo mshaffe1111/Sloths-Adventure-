@@ -23,8 +23,10 @@ import type { LurePost } from './predators/lure.ts';
 import type { ProtoExtras } from './protoStage.ts';
 import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
+import { DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
+import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -229,7 +231,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's */ cfg?: Partial<LevelConfig> }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false } }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -240,10 +242,13 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lamp: { id: LAMP_TOY, layout: lampToyLayout },
   ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
   walls: { id: WALL_TOY, layout: wallToyLayout },
+  door: { id: DOOR_TOY, layout: doorToyLayout },
+  // (no asides: on 3-2's config at mini 9 it said 3-9's wayside line once its bar passed half: wayside.ts waysideApplies)
+  loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 
-/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`, `?fixture=lamp`), or null (always null in a shipped build) */
+/** the fixture config when the page asks for it (`?fixture=thread`, `?fixture=frogs`, `?fixture=hum`, `?fixture=grotto`, `?fixture=thorn`, `?fixture=hush`, `?fixture=hunted`, `?fixture=lamp`, `?fixture=loop`), or null (always null in a shipped build) */
 export const threadFixtureConfig = (which: string | null): LevelConfig | null => (devBuild() && which && TOYS[which] ? threadFixtureLevel(TOYS[which].id) : null);
 /** the fixture config for one of its ids (window.__play), or null */
 export const threadFixtureFor = (id: string): LevelConfig | null => (devBuild() && toyOf(id) ? threadFixtureLevel(id) : null);

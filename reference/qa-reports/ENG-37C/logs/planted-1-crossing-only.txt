@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 1 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 231.876093
+  type: 'test'
+  ...
+# Subtest: P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 2 - P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 119.66884
+  type: 'test'
+  ...
+# Subtest: P2 the knot: crossed either way; not by standing on it
+ok 3 - P2 the knot: crossed either way; not by standing on it
+  ---
+  duration_ms: 0.288026
+  type: 'test'
+  ...
+# Subtest: P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+ok 4 - P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+  ---
+  duration_ms: 0.250975
+  type: 'test'
+  ...
+# Subtest: P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+ok 5 - P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+  ---
+  duration_ms: 4.574317
+  type: 'test'
+  ...
+# Subtest: P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+not ok 6 - P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 3.481517
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:255:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: caught at 1480, past the knot 1440: down
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:263:14)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
+    inToy (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:27:38)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:257:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+not ok 7 - P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 1.574342
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:255:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    easy: caught at 1480, past the knot 1440: down
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:263:14)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
+    inToy (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:27:38)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/loopToy.test.ts:257:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+ok 8 - P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+  ---
+  duration_ms: 9.864561
+  type: 'test'
+  ...
+# Subtest: P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 9 - P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 14.859049
+  type: 'test'
+  ...
+# Subtest: P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 10 - P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 10.230082
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1424.347999
+EXIT 1

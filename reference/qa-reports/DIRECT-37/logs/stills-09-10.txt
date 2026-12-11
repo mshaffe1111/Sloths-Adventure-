@@ -1,0 +1,15 @@
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot 09a-river-mouth-upright.png {"t":3.77,"px":10800,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09b-tunnel-waking-upright.png {"t":5.57,"px":10970,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09c-tunnel-awake-upright.png {"t":8.03,"px":10970,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09d-river-line-upright.png {"t":10.9,"px":12900,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09e-pokey-line-upright.png {"t":14.2,"px":14950,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 10-card
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot 09a-river-mouth-sideways.png {"t":3.33,"px":10800,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09b-tunnel-waking-sideways.png {"t":5.13,"px":10970,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09c-tunnel-awake-sideways.png {"t":7.63,"px":10970,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09d-river-line-sideways.png {"t":10.47,"px":12900,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 09e-pokey-line-sideways.png {"t":13.8,"px":14950,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 10-card
+no page errors

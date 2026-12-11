@@ -1,0 +1,8 @@
+ENG-37B the 3 reds run alone on BASE 3aa4ebf5c, Fri Dec 11 12:32:07 EST 2026
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 5 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 8 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+# tests 8
+# pass 5
+# fail 3
+EXIT 0

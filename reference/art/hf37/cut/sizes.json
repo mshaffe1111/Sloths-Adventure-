@@ -1,0 +1,68 @@
+{
+ "cradle-dead": {
+  "w": 327,
+  "h": 192,
+  "take": "b-cradledead-s11",
+  "kb": 52.1
+ },
+ "cradle-lit": {
+  "w": 325,
+  "h": 192,
+  "take": "b-cradlelit-s11",
+  "kb": 54.9
+ },
+ "glow-bead": {
+  "w": 128,
+  "h": 96,
+  "take": "b-bead-s11",
+  "kb": 16.1
+ },
+ "glow-river": {
+  "w": 1344,
+  "h": 768,
+  "take": "a-river-s23",
+  "kb": 84.4
+ },
+ "light-ledge": {
+  "w": 602,
+  "h": 120,
+  "take": "b-ledge-s11",
+  "kb": 38.6
+ },
+ "river-mouth": {
+  "w": 537,
+  "h": 440,
+  "take": "a-rivermouth-s23",
+  "kb": 194.0
+ },
+ "root-knot": {
+  "w": 705,
+  "h": 640,
+  "take": "a-rootknot-s11",
+  "kb": 257.0
+ },
+ "root-roll": {
+  "w": 146,
+  "h": 120,
+  "take": "a-rootroll-s23",
+  "kb": 16.2
+ },
+ "root-strand": {
+  "w": 130,
+  "h": 672,
+  "take": "a-rootstrand-s37",
+  "kb": 51.4
+ },
+ "shaft": {
+  "w": 522,
+  "h": 1344,
+  "take": "d-shaft2-s37",
+  "kb": 45.2
+ },
+ "tunnel-wall": {
+  "w": 723,
+  "h": 600,
+  "take": "c-wall-s23",
+  "kb": 33.2
+ }
+}

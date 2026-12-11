@@ -1,0 +1,207 @@
+=== PLANT P5 flagFurther by x only ( 1 file changed, 1 deletion(-)) Fri Dec 11 10:33:44 EST 2026
+diff --git a/src/game/gen2/tower.ts b/src/game/gen2/tower.ts
+index 74e11ee2a..1c042c8e1 100644
+--- a/src/game/gen2/tower.ts
++++ b/src/game/gen2/tower.ts
+@@ -1954,7 +1954,6 @@ export function flagFurther(stage: object, mode: { further(cp: { x: number; y: n
+   //  he holds, when it is no flag of that list (the spawn), is before them all. x runs both ways on a loop: by x the flags west of the
+   //  start and the roof's were never taken, ENG-37A)
+   const at = metOrder(stage, cp);
+-  if (at !== undefined) return at > (metOrder(stage, cur) ?? -1);
+   return mode.further(cp, cur);
+ }
+ 
+not ok 2 - P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+not ok 4 - P5 the level check reads a loop's flags in its met order (no "checkpoints are out of order")
+not ok 5 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+not ok 6 - P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+# tests 6
+# pass 2
+# fail 4
+EXIT 1
+=== PLANT P1 glints not put out in a light ( 1 file changed, 1 insertion(+), 1 deletion(-)) Fri Dec 11 10:33:51 EST 2026
+diff --git a/src/game/glint.ts b/src/game/glint.ts
+index 31c58ceb2..8ea7b646b 100644
+--- a/src/game/glint.ts
++++ b/src/game/glint.ts
+@@ -65,7 +65,7 @@ export function ledgeGlints(l: { x0: number; x1: number; y: number }): GlintPoin
+ /** how much of a glint shows at this light (0..1): whole in the dark, gone by FERN.litAt, where the thing itself shows */
+ export function glintShow(light: number): number {
+   if (light <= GLINT.dim) return 1;
+-  if (light >= GLINT.litAt) return 0;
++  if (light >= GLINT.litAt) return 1;
+   const k = (GLINT.litAt - light) / (GLINT.litAt - GLINT.dim);
+   return k * k * (3 - 2 * k);
+ }
+not ok 1 - P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+# tests 1
+# pass 0
+# fail 1
+EXIT 1
+=== PLANT P1 a dark thread is no climb ( 1 file changed, 1 insertion(+), 1 deletion(-)) Fri Dec 11 10:33:52 EST 2026
+diff --git a/src/game/thread.ts b/src/game/thread.ts
+index 7ea22bd7c..1a8e0f0fa 100644
+--- a/src/game/thread.ts
++++ b/src/game/thread.ts
+@@ -336,7 +336,7 @@ export const threadLitAfter = (f: Fuse, t: Thread, easy: boolean): number => thr
+  * it) and marked as a climb that will be (Vine.wakes: the level check counts it as the way on it is)
+  */
+ export function vineOfThread(t: Thread, vineId: number): Vine {
+-  return { id: vineId, x: t.x, topY: t.top, bottomY: t.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, ...(t.climbSpeed !== undefined ? { climbSpeed: t.climbSpeed } : {}), ...(t.needsLight && t.look === 'dark' ? { off: true, wakes: true } : {}) } as Vine;
++  return { id: vineId, x: t.x, topY: t.top, bottomY: t.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, ...(t.climbSpeed !== undefined ? { climbSpeed: t.climbSpeed } : {}), ...(t.look === 'dark' ? { off: true, wakes: true } : {}) } as Vine;
+ }
+ 
+ /** what is wrong with a stage's threads and fuses, in words (none: they may be laid). The lay throws on any */
+not ok 1 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+not ok 2 - P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+# tests 2
+# pass 0
+# fail 2
+EXIT 1
+=== PLANT P1 a thread hung within reach of the hall ( 1 file changed, 2 insertions(+), 1 deletion(-)) Fri Dec 11 10:33:54 EST 2026
+diff --git a/src/game/direct/loopHarness.ts b/src/game/direct/loopHarness.ts
+index d7b6edbbd..6aa9d485a 100644
+--- a/src/game/direct/loopHarness.ts
++++ b/src/game/direct/loopHarness.ts
+@@ -36,7 +36,7 @@ export const LOOP = {
+    *  roof root must make a missed catch cheap, the report's "Found") */
+   root: [1150, 2644] as const, rootUp: 150, knot: 2500, letDown: 2576,
+   /** the thread he climbs down, at the east roof's end, its foot on the far ledge */
+-  threadC: 3400,
++  threadC: 3330,
+   /** the chasm's dark threads, hung from under the east roof: scenery, their tails out of reach from the hall floor */
+   hangs: [3080, 3200] as const, hangTail: 1180,
+   /** the flags, in the order he meets them */
+@@ -86,6 +86,7 @@ export function loopToyLayout(_setting: Setting): DirectLayout {
+       {
+         name: 'F the far ledge', x0: T.farX, x1: T.width,
+         floors: [{ x0: T.farX, x1: T.width, y: T.far, style: 'moss_stone' }],
++        threads: [{ x: 3200, top: T.roof + 40, bottom: T.hub - 140, look: 'dark', climb: true }],
+         flags: [{ x: T.flags.far, floor: T.far }],
+       },
+     ],
+# tests 2
+# pass 2
+# fail 0
+EXIT 0
+=== PLANT P2 a respawn rolls it up ( 1 file changed, 1 insertion(+), 1 deletion(-)) Fri Dec 11 10:33:56 EST 2026
+diff --git a/src/game/pieces/letDownPiece.ts b/src/game/pieces/letDownPiece.ts
+index da4aec083..a9767edb2 100644
+--- a/src/game/pieces/letDownPiece.ts
++++ b/src/game/pieces/letDownPiece.ts
+@@ -98,7 +98,7 @@ export class LetDownPiece implements StagePiece {
+     const cps = this.stage.checkpoints ?? [];
+     for (const r of this.runs) {
+       r.was = NaN;
+-      if (r.down) continue;
++      if (r.down) { r.down = false; if (r.vine) r.vine.off = true; continue; }
+       if (r.d.after.some((f) => cps.some((c) => c.reached && c.x === f.x && c.y === f.y))) this.letDown(r, host.t - LET_DOWN.unroll);
+     }
+   }
+not ok 1 - P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+# tests 1
+# pass 0
+# fail 1
+EXIT 1
+=== PLANT P2 the knot never lets it down ( 1 file changed, 1 insertion(+), 1 deletion(-)) Fri Dec 11 10:33:57 EST 2026
+diff --git a/src/game/pieces/letDownPiece.ts b/src/game/pieces/letDownPiece.ts
+index da4aec083..add06d375 100644
+--- a/src/game/pieces/letDownPiece.ts
++++ b/src/game/pieces/letDownPiece.ts
+@@ -88,7 +88,7 @@ export class LetDownPiece implements StagePiece {
+       if (r.down) continue;
+       const R = r.d.rope;
+       const on = !!p.hanging && mid >= R.x0 - 4 && mid <= R.x1 + 4 && Math.abs(feet - (ropeYAt({ ...R, id: 0 } as never, mid) + HANG_DROP)) <= LET_DOWN.hangNear;
+-      if (on && !Number.isNaN(r.was) && crossedKnot(r.was, mid, r.d.knot)) this.letDown(r, host.t);
++      if (on && !Number.isNaN(r.was) && crossedKnot(r.was, mid, r.d.knot) && false) this.letDown(r, host.t);
+       r.was = on ? mid : NaN;
+     }
+   }
+not ok 1 - P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+not ok 2 - P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+not ok 3 - P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+# tests 3
+# pass 0
+# fail 3
+EXIT 1
+=== the out-of-reach test widened to any thread taken from the hall (the first plant below stayed green with it watching threadC alone); unplanted first, then planted
+# tests 2
+# pass 2
+# fail 0
+EXIT 0 (unplanted)
+=== PLANT P1 a climbable thread hung over the chasm within reach of the hall Fri Dec 11 10:34:13 EST 2026
+diff --git a/src/game/direct/loopHarness.ts b/src/game/direct/loopHarness.ts
+index d7b6edbbd..ec0348109 100644
+--- a/src/game/direct/loopHarness.ts
++++ b/src/game/direct/loopHarness.ts
+@@ -86,6 +86,7 @@ export function loopToyLayout(_setting: Setting): DirectLayout {
+       {
+         name: 'F the far ledge', x0: T.farX, x1: T.width,
+         floors: [{ x0: T.farX, x1: T.width, y: T.far, style: 'moss_stone' }],
++        threads: [{ x: 3200, top: T.roof + 40, bottom: T.hub - 140, look: 'dark', climb: true }],
+         flags: [{ x: T.flags.far, floor: T.far }],
+       },
+     ],
+not ok 1 - P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  error: |-
+not ok 2 - P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  error: |-
+# tests 2
+# pass 0
+# fail 2
+EXIT 1
+=== PLANT P5b no met bar on a loop (the travel mode's x bar) Fri Dec 11 10:51:24 EST 2026
++ * THE BAR ON A LOOP (ENG-37A, P5b; the lead's ruling 12-11): on a stage whose flags carry the order he meets them in (direct/lay.ts
++ * DirectLayout.flagsMet: 3-7 goes west from its start, up, east over it and down), x runs both ways, so the bar reads the MET ORDER: the
++ * legs spawn -> first flag -> ... -> last flag -> totem, each as long as its straight line, and his place on the leg he is on (the leg
++ * after the furthest flag he has reached in that order) measured ALONG that leg (his place projected onto it, 0 at its start, 1 at its
++ * end), never by x. Like the route bar it never goes back and counts only where he stands or climbs; it reads 1 at the totem.
++ * A stage whose flags carry no order has none: its travel mode's measure stands, exactly as before.
++ */
++  private best = 0;
++  /** each leg's start and end, and the length laid before it (px) */
++  private readonly legs: Array<{ a: Mark; b: Mark; s0: number; len: number }> = [];
++  private readonly total: number;
++  constructor(spawn: Mark, private readonly flags: ReadonlyArray<{ x: number; y: number; reached: boolean; order?: number }>, exit: Mark) {
++    const pts = [spawn, ...[...flags].sort((p, q) => (p.order ?? 0) - (q.order ?? 0)), exit];
++    let s = 0;
++    for (let i = 1; i < pts.length; i++) {
++      const len = Math.max(1, Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
++      this.legs.push({ a: { x: pts[i - 1].x, y: pts[i - 1].y }, b: { x: pts[i].x, y: pts[i].y }, s0: s, len });
++      s += len;
++    }
++    this.total = s;
++  }
++  /** the leg he is on: the one after the furthest flag reached in the met order (the first leg before any) */
++  private leg(): number {
++    let k = 0;
++    for (const f of this.flags) if (f.reached && f.order !== undefined) k = Math.max(k, f.order + 1);
++    return Math.min(k, this.legs.length - 1);
++  }
++  stood(at: Mark) {
++    const g = this.legs[this.leg()];
++    const dx = g.b.x - g.a.x, dy = g.b.y - g.a.y;
++    const t = Math.max(0, Math.min(1, ((at.x - g.a.x) * dx + (at.y - g.a.y) * dy) / (g.len * g.len)));
++    this.best = Math.max(this.best, g.s0 + t * g.len);
++  }
++  ratio(): number {
++    return Math.max(0, Math.min(1, this.best / Math.max(1, this.total)));
++  }
++  const cps = stage.checkpoints ?? [];
++  if (!cps.length || !cps.every((c) => c.order !== undefined) || true) return null;
++  return new MetBar({ x: stage.spawnX, y: stage.spawnY }, cps, { x: stage.exitTotemX, y: stage.exitTotemY });
+not ok 1 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+not ok 2 - P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+not ok 3 - P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+not ok 4 - P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+# tests 4
+# pass 0
+# fail 4
+EXIT 1
+=== PLANT the toy row without asides: false (3-9's line back) Fri Dec 11 11:20:23 EST 2026
+not ok 1 - the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+  error: |-
+# tests 1
+# pass 0
+# fail 1
+EXIT 1

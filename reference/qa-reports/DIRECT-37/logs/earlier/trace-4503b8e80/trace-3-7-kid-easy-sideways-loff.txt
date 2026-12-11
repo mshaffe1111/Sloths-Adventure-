@@ -1,0 +1,13 @@
+# 3-7-kid-easy-sideways-loff on 4503b8e80 (vite dev, the lead's pagebot.mjs, loff)
+{"stage":"3-7","bot":"kid","setting":"easy","orient":"sideways","wall":165,"end":"shrine","g":155.1,"x":15567,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[45,45],"endText":"×3 Dot +1 Okay, I take back some of what I said about the dark."}
+EXIT 0
+ok         8500 -> x8227   lag  -273 @   3.0s  Dot    Do you hear humming? I don't like hummin
+MISSING    9900  Dot    Dead end. Lovely.
+MISSING   10250  Dot    The humming's coming from over there. Across. Wh
+ok         1200 -> x1681   lag   481 @  70.6s  Dot    It was hanging there the whole time?!
+ok         8300 -> x8381   lag    81 @ 115.4s  Dot    That's the big knot! We were down there!
+ok        10100 -> x10161  lag    61 @ 132.0s  Dot    That's our dead end. I hate it from up h
+ok        12850 -> x13073  lag   223 @ 146.0s  Dot    It's a river. A glowing river.
+LATE      14050 -> x14713  lag   663 @ 151.9s  Dot    Okay, I take back some of what I said ab
+MISSING   14900  Pokey  We just weren't listening yet.
+BAR FAIL (4)

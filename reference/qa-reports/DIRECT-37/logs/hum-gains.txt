@@ -1,0 +1,6 @@
+# head ba04a6734
+spawn                                    d 2521  normal 0.146  easy 0.196
+roof over the hub (on R1 by the knot)    d 2742  normal 0.115  easy 0.155
+mouth                                    d 202  normal 0.687  easy 0.927
+nook                                     d 10851  normal 0.000  easy 0.000
+hall end                                 d 910  normal 0.479  easy 0.647
