@@ -40,7 +40,7 @@ const WORDS = {
   river: "It's a river. A glowing river.",
   river2: 'Okay, I take back some of what I said about the dark.',
   pokey: "We just weren't listening yet.",
-  lostDead: "The humming's this way. Past the sleepy vines. Quietly.",
+  lostDead: "The humming's this way. Through the big hall. Quietly.",
   lostWest: "Can't go across. So... around? The long way? West?",
   lostStair: 'Those little glints go up. Maybe we do too.',
   lostRoof: "Do you hear that? It's louder this way.",
@@ -153,6 +153,47 @@ test('the hidden door: the mouth on the far ledge, the tunnel within one stop of
     assert.ok(zone.glows![0].awake && Math.abs(zone.glows![0].x - X.mouth) < 100, 'an awake glowworm over the mouth: seen from the Hall');
     assert.ok(X.exit > X.tunnel && X.exit < X.width);
   }
+});
+
+test('a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit; without the roots the Hall is a dead end', () => {
+  for (const s of SETTINGS) {
+    const fromHall = (down: boolean, roots: 'all' | 'roof' | 'none' = 'all') => {
+      const st = generateStage(cfg(), s);
+      const lets = (st.letDowns ?? []).map((d) => st.vines.find((v) => v.id === d.vineId)!);
+      assert.equal(lets.length, 2, `${s}: two let-down roots`);
+      for (const v of lets) v.off = !down;
+      if (roots !== 'all') st.ropes = roots === 'none' ? [] : (st.ropes ?? []).filter((r) => r.g0 === Y.roof);
+      st.spawnX = X.chasm[0] - 300; st.spawnY = Y.hub;
+      return validateStage(st, { rooms: false }).errors;
+    };
+    assert.deepEqual(fromHall(true), [], `${s}: from the Hall with both roots down, every flag and the exit are reached`);
+    // (rolled and with no roots to creep, the Hall reaches nothing past the chasm: the far side is only ever reached from the roof)
+    // (with the crawl's roots gone the loop is cut: the exit is reached from the Hall only up the let-down roots, both down)
+    assert.ok(!fromHall(true, 'roof').some((e) => /exit platform/.test(e)), `${s}: from the Hall up the let-down roots (no crawl), the exit is reached`);
+    assert.ok(fromHall(false, 'roof').some((e) => /exit platform \d+ is not reachable/.test(e)), `${s}: the same with the roots rolled: not reached (the roots are the way)`);
+    assert.ok(fromHall(false, 'none').some((e) => /exit platform \d+ is not reachable/.test(e)), `${s}: from the Hall with no roots, the exit is not reached (the Hall is a dead end)`);
+  }
+});
+
+test('played: a missed R2 catch, the real engine: in the Hall at the second root\'s foot (down) he climbs it, steps onto the middle ledge and reaches its flag (both settings)', () => {
+  try {
+    for (const s of SETTINGS) {
+      setDifficulty(s);
+      const sim = new RealPlay('3-7', 1, cfg());
+      const st = sim.stage;
+      const v = st.vines.find((q) => q.id === st.letDowns![1].vineId)!;
+      assert.equal(v.x, X.letDown2);
+      v.off = false;
+      sim.stand(X.letDown2 + 20, Y.hub);
+      for (let i = 0; i < 30; i++) sim.frame();
+      let n = 0;
+      for (; n < 300 && !(sim.p.climbing || sim.p.y <= Y.roof); n++) sim.frame({ up: true });
+      assert.ok(sim.p.climbing || sim.p.y <= Y.roof, `${s}: he took the root`);
+      for (; n < 600 && sim.p.y > Y.roof + 5; n++) sim.frame({ up: true });
+      for (let i = 0; i < 300 && !st.checkpoints![9].reached; i++) sim.frame({ left: true });
+      assert.ok(st.checkpoints![9].reached, `${s}: up the root and onto the middle ledge, its flag at ${X.flags[9].x} reached (he is at ${Math.round(sim.p.x)},${Math.round(sim.p.y)})`);
+    }
+  } finally { setDifficulty('normal'); }
 });
 
 test('Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher', () => {

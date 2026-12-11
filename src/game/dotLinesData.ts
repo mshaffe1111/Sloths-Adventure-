@@ -226,7 +226,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.3-7.river", "3-7", "stage hint", "story", "It's a river. A glowing river.", "It's a river. A glowing river.", null, null, null],
   ["say.3-7.river2", "3-7", "stage hint", "story", "Okay, I take back some of what I said about the dark.", "Okay, I take back some of what I said about the dark.", null, null, null],
   ["say.3-7.pokey", "3-7", "stage hint", "story", "We just weren't listening yet.", "We just weren't listening yet.", null, null, null],
-  ["lost.3-7.dead", "3-7", "stage hint", "story", "The humming's this way. Past the sleepy vines. Quietly.", "The humming's this way. Past the sleepy vines. Quietly.", null, null, null],
+  ["lost.3-7.dead", "3-7", "stage hint", "story", "The humming's this way. Through the big hall. Quietly.", "The humming's this way. Through the big hall. Quietly.", null, null, null],
   ["lost.3-7.west", "3-7", "stage hint", "story", "Can't go across. So... around? The long way? West?", "Can't go across. So... around? The long way? West?", null, null, null],
   ["lost.3-7.stair", "3-7", "stage hint", "story", "Those little glints go up. Maybe we do too.", "Those little glints go up. Maybe we do too.", null, null, null],
   ["lost.3-7.roof", "3-7", "stage hint", "story", "Do you hear that? It's louder this way.", "Do you hear that? It's louder this way.", null, null, null],
