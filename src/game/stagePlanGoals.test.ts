@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateAllLevels } from './worldsData.ts';
+import { generateAllLevels, stageDescription } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { withGoals } from './goals.ts';
 import { MISSION_23 } from './gen2/worlds/w2Arc23.ts';
@@ -14,15 +14,20 @@ test("UI-22: a stage's map line names a count only where it is the engine's goal
   const levels = generateAllLevels().filter((l) => QUOTA.has(l.objectiveType));
   let named = 0;
   for (const l of levels) {
-    const n = l.description.match(/\d+/)?.[0];
-    if (!n) continue;
+    if (!/\d/.test(l.description)) continue;
     named++;
-    // (both settings: the map line is the same on Easy, so a count it names must be Easy's goal too)
-    for (const setting of ['normal', 'easy'] as const) for (const roll of [null, 1, 2, 5]) {
-      setLayoutVariant(roll);
-      const got = withGoals(generateStage({ ...l }, setting)).config.targetCount;
-      setLayoutVariant(null);
-      assert.equal(Number(n), got, `${l.id} ${setting} (roll ${roll}): the map says ${n}, the stage asks ${got}: "${l.description}"`);
+    // (both settings, the map line as the player sees it on each (WorldMap.tsx: worldsData.ts stageDescription, the setting's own goal,
+    //  the lead's ruling B 12-10): a count it names must be that setting's goal on every roll)
+    for (const setting of ['normal', 'easy'] as const) {
+      const line = stageDescription(l, setting);
+      const n = line.match(/\d+/)?.[0];
+      assert.ok(n, `${l.id} ${setting}: the map line names no count on this setting: "${line}"`);
+      for (const roll of [null, 1, 2, 5]) {
+        setLayoutVariant(roll);
+        const got = withGoals(generateStage({ ...l }, setting)).config.targetCount;
+        setLayoutVariant(null);
+        assert.equal(Number(n), got, `${l.id} ${setting} (roll ${roll}): the map says ${n}, the stage asks ${got}: "${line}"`);
+      }
     }
   }
   // (3-6, 3-7, 7-3, 7-7, 9-8: the floor keeps the check from passing on stripped lines. 2-3 named "Free 5 little ones" until BUILD-23

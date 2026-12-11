@@ -1,0 +1,31 @@
+# shoot36 ONLY=09 on 0f67b83a3 (code eaed109f2)
+upright normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
+shot 09f-drop-foot-upright.png {"t":5.6,"px":29859,"py":1140,"found":0,"hp":5}
+shot 09a-door-closed-upright.png {"t":7.9,"px":31386,"py":1400,"found":0,"hp":5}
+shot 09b-door-parting-upright.png {"t":9.73,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09c-door-parted-upright.png {"t":11.23,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09d-grotto-mouth-upright.png {"t":13.57,"px":31530,"py":1400,"found":1,"hp":5}
+shot 09e-grotto-upright.png {"t":16.83,"px":32350,"py":1400,"found":1,"hp":5}
+sideways normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
+shot 09f-drop-foot-sideways.png {"t":5.83,"px":29859,"py":1140,"found":0,"hp":5}
+shot 09a-door-closed-sideways.png {"t":8.13,"px":31386,"py":1400,"found":0,"hp":5}
+shot 09b-door-parting-sideways.png {"t":10,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09c-door-parted-sideways.png {"t":11.5,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09d-grotto-mouth-sideways.png {"t":13.8,"px":31530,"py":1400,"found":1,"hp":5}
+shot 09e-grotto-sideways.png {"t":17.1,"px":32350,"py":1400,"found":1,"hp":5}
+upright easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
+shot 09f-drop-foot-upright-easy.png {"t":5.83,"px":29859,"py":1140,"found":0,"hp":5}
+shot 09a-door-closed-upright-easy.png {"t":8.13,"px":31386,"py":1400,"found":0,"hp":5}
+shot 09b-door-parting-upright-easy.png {"t":10,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09c-door-parted-upright-easy.png {"t":11.5,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09d-grotto-mouth-upright-easy.png {"t":13.8,"px":31530,"py":1400,"found":1,"hp":5}
+shot 09e-grotto-upright-easy.png {"t":17.1,"px":32350,"py":1400,"found":1,"hp":5}
+sideways easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
+shot 09f-drop-foot-sideways-easy.png {"t":5.6,"px":29859,"py":1140,"found":0,"hp":5}
+shot 09a-door-closed-sideways-easy.png {"t":7.9,"px":31386,"py":1400,"found":0,"hp":5}
+shot 09b-door-parting-sideways-easy.png {"t":9.73,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09c-door-parted-sideways-easy.png {"t":11.23,"px":31586,"py":1400,"found":1,"hp":5}
+shot 09d-grotto-mouth-sideways-easy.png {"t":13.57,"px":31530,"py":1400,"found":1,"hp":5}
+shot 09e-grotto-sideways-easy.png {"t":16.83,"px":32350,"py":1400,"found":1,"hp":5}
+no page errors
+EXIT 0

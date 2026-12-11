@@ -1,0 +1,115 @@
+# head 92b57ad1c: goalsEasy + directLevel36 (GREEN)
+TAP version 13
+# bots to the shrine: 20/20; the quickest 148.7 s
+# Subtest: the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+ok 1 - the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+  ---
+  duration_ms: 24.156424
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+ok 2 - Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+  ---
+  duration_ms: 9.406271
+  type: 'test'
+  ...
+# Subtest: Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+ok 3 - Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+  ---
+  duration_ms: 2.004231
+  type: 'test'
+  ...
+# Subtest: Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+ok 4 - Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+  ---
+  duration_ms: 9.974029
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches
+ok 5 - the ten beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.295574
+  type: 'test'
+  ...
+# Subtest: flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+ok 6 - flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+  ---
+  duration_ms: 0.299438
+  type: 'test'
+  ...
+# Subtest: the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+ok 7 - the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+  ---
+  duration_ms: 1.277851
+  type: 'test'
+  ...
+# Subtest: Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+ok 8 - Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+  ---
+  duration_ms: 29.450895
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+ok 9 - Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+  ---
+  duration_ms: 1.996075
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 10 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 49.686185
+  type: 'test'
+  ...
+# Subtest: played: each of 3-6's says lines is said once, where the file put it, on both settings
+ok 11 - played: each of 3-6's says lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 98.922449
+  type: 'test'
+  ...
+# Subtest: played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+ok 12 - played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+  ---
+  duration_ms: 31.786574
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+ok 13 - played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+  ---
+  duration_ms: 11448.468743
+  type: 'test'
+  ...
+# Subtest: LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+ok 14 - LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+  ---
+  duration_ms: 0.741665
+  type: 'test'
+  ...
+# Subtest: LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+ok 15 - LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+  ---
+  duration_ms: 4987.249933
+  type: 'test'
+  ...
+# Subtest: R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+ok 16 - R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+  ---
+  duration_ms: 288.90625
+  type: 'test'
+  ...
+# Subtest: the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)
+ok 17 - the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)
+  ---
+  duration_ms: 1776.821076
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12530.577154
+EXIT 0

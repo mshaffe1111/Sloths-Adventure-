@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { gen2EasyGoal, goalHave, heldEasyGoal, kidMedian, kidReaches, withGoals } from './goals.ts';
 import { loadSeedList } from './gen2/seedList.ts';
 import { easyStage } from './easyMode.ts';
-import { generateStage } from './stageGenerator.ts';
-import { generateAllLevels } from './worldsData.ts';
+import { generateStage, setLayoutVariant } from './stageGenerator.ts';
+import { generateAllLevels, stageDescription } from './worldsData.ts';
+import { stageSpec } from './stagePlan.ts';
 import { EASY_GOAL_59, GEN2_STAGES } from './gen2/game.ts';
 
 test("LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median", () => {
@@ -55,4 +56,31 @@ test("R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in
     const e = easyStage(withGoals(generateStage({ ...l }, 'easy')));
     assert.equal(e.config.targetCount, heldEasyGoal(l.targetCount), `${l.id}: Easy asks round(${l.targetCount} x 0.6)`);
   }
+});
+
+test("the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)", async () => {
+  const g = globalThis as { location?: unknown };
+  g.location ??= { search: '' };
+  const named = generateAllLevels().filter((l) => l.objectiveType !== 'boss_lair' && stageSpec(l.worldIndex, l.miniIndex)?.desc?.includes('{n}'));
+  assert.ok(named.some((l) => l.countSet), 'a stage with a set goal and a count in its line (3-6)');
+  try {
+    for (const l of named) {
+      await loadSeedList(l.id);
+      for (const v of [1, 2, 3]) {
+        setLayoutVariant(v);
+        // (Play's own path, engine.ts: withGoals, then easyStage on Easy)
+        const ask = { normal: withGoals(generateStage({ ...l }, 'normal')).config.targetCount, easy: easyStage(withGoals(generateStage({ ...l }, 'easy'))).config.targetCount };
+        for (const d of ['normal', 'easy'] as const) {
+          const said = stageDescription(l, d);
+          const n = stageSpec(l.worldIndex, l.miniIndex)!.desc!.split('{n}');
+          assert.ok(said.startsWith(n[0]) && said.endsWith(n[1]), `${l.id} ${d}: the line's words changed: ${said}`);
+          assert.equal(Number(said.slice(n[0].length, said.length - n[1].length)), ask[d], `${l.id} ${d} roll ${v}: the card says "${said}", Play asks ${ask[d]}`);
+        }
+      }
+    }
+  } finally {
+    setLayoutVariant(null);
+  }
+  // (Normal's card is the line the level list always carried)
+  for (const l of named) assert.equal(stageDescription(l, 'normal'), l.description, l.id);
 });

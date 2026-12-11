@@ -49,8 +49,9 @@ test('the registry: 3-6 is its hand-made file on both settings, the same stage o
     assert.equal(st.direct, true, `${s}: 3-6 is not the direct level`);
     assert.deepEqual(JSON.parse(JSON.stringify(st)), JSON.parse(JSON.stringify(layDirect(cfg(), L(s), s))), `${s}: the loader changed what the file placed`);
     assert.equal(whole(s), whole(s), `${s}: two builds differ`);
-    // (the lead's ruling A, 1:53 PM: the goal is the two fern doors' things, so the exit is never locked once he is through them)
-    assert.equal(st.config.targetCount, 2, `${s}: the exit waits on ${st.config.targetCount}`);
+    // (the lead's ruling A, 1:53 PM: the goal is the two fern doors' things, so the exit is never locked once he is through them; on Easy
+    //  the game's rule for a set goal, round(2 x 0.6) = 1 (goals.ts heldEasyGoal, R-165.336): the lead's ruling to ENG-36R, 12-10)
+    assert.equal(st.config.targetCount, s === 'easy' ? 1 : 2, `${s}: the exit waits on ${st.config.targetCount}`);
     assert.equal(st.config.objectiveType, 'relic_hunt');
   }
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
@@ -203,6 +204,7 @@ test("played: each of 3-6's says lines is said once, where the file put it, on b
         const said = sim.said.filter((q) => q.text === l.text);
         assert.equal(said.length, 1, `${s}: "${l.text}" was said ${said.length} times`);
         assert.ok(Math.abs(said[0].x - l.x) < 30, `${s}: "${l.text}" said at x ${Math.round(said[0].x)}, laid at ${l.x}`);
+        for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(said[0], help), `${s}: "${l.text}" shows on ${help}`);
       }
     }
   } finally { setDifficulty('normal'); }
@@ -220,6 +222,9 @@ test("played: the crouch lines: at the first wrong fern and the first rude fern 
           for (let i = 0; i < 10; i++) sim.frame();
         }
         assert.equal(sim.said.filter((l) => l.text === words).length, 1, `${s}: "${words}" said once at the fern at ${x}`);
+        // (and on the page: her queue lets it up on Tips, Normal's default, and on Help, as the level's other laid lines: ENG-36K)
+        const line = sim.said.find((l) => l.text === words)!;
+        for (const help of ['reminders', 'teach'] as const) assert.ok(sim.shows(line, help), `${s}: "${words}" shows on ${help}`);
       }
       assert.equal(sim.p.relicsFound, 0, `${s}: nothing found in them`);
     }

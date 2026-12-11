@@ -17,7 +17,7 @@ import type { LevelConfig } from '../../game/types.ts';
 import { HeroFaceIcon } from '../HeroFaceIcon.tsx';
 import { DotFace } from '../DotFace.tsx';
 import { BossHud } from '../BossHud.tsx';
-import { bloomUpdate, bloomView, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
+import { bloomUpdate, bloomView, cardKeepsOff, newBloom, nextBloomEdge, showsSlots, type HudValues } from './bloom.ts';
 import { bossRect, centreGeo, centrePlace, chipTop, chipW, counterW, dotRoom, heartsShown, hudGeo, hudMode, hudSafeRect, type Insets } from './hudLayout.ts';
 import { goalInfo, goalShown } from './goalInfo.ts';
 import { thingUrl } from '../../game/thingArt.ts';
@@ -573,8 +573,9 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
           <span
             className="vh-hang vh-medal-wrap"
             data-hud-fade=""
-            // (while it shows, Dot's bubble keeps off it)
-            data-hud-keepout={view.lives === 'hidden' ? undefined : ''}
+            // (Dot's card keeps off its place, shown or not: it blooms on a change, and a card already up under it was placed again, a
+            // jump, ENG-36K)
+            data-hud-keepout={cardKeepsOff('lives', view.lives) ? '' : undefined}
             style={art ? { left: livesX - lpw / 2, top: livesY + livesLen - 1, ['--tilt' as string]: '4deg' } : { left: livesX - ls / 2, top: livesY + livesLen - 4, ['--tilt' as string]: '5deg' }}
           >
             {art ? (
@@ -639,7 +640,9 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
         {!meeca && <div
           className={`vh-score ${view.score}`}
           data-hud-fade=""
-          data-hud-keepout={view.score === 'hidden' ? undefined : ''}
+          // (Dot's card keeps off its place, shown or not, its pop's line included: it blooms on every change of score, and a card
+          // already up under it was placed again, a jump, with the pill and its +N over the card meanwhile: ENG-36K, the find strip)
+          data-hud-keepout={cardKeepsOff('score', view.score) ? '' : undefined}
           aria-label={`Score ${score.toLocaleString()}`}
           // (upright in a boss fight the bar runs right under the top row: the score hangs in the row, left of the Menu, clear of "N hits left")
           style={
@@ -652,7 +655,8 @@ export const VineHud: React.FC<VineHudProps> = (props) => {
             <Star size={tiny ? 16 : 19} />
             <span className="vh-num" style={{ position: 'static', fontSize: tiny ? 16 : 19 }}>{score.toLocaleString()}</span>
           </span>
-          {view.scoreDelta > 0 && <span className="vh-num vh-delta gold">+{view.scoreDelta.toLocaleString()}</span>}
+          {/* (its line is kept while there is no pop, so the keep-out above is the size of the pill with its pop) */}
+          <span className="vh-num vh-delta gold" aria-hidden={view.scoreDelta > 0 ? undefined : true} style={view.scoreDelta > 0 ? undefined : { visibility: 'hidden' }}>+{(view.scoreDelta > 0 ? view.scoreDelta : 500).toLocaleString()}</span>
         </div>}
       </div>
 

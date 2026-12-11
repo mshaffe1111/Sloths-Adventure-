@@ -1,0 +1,4 @@
+# head 934e38803: lockall --layouts 16 --stages 3-6
+# compared with: base 401be144a: lockall --layouts 16 --stages 3-6
+lock: 32 head builds, 32 base builds; 0/1 stages unchanged
+  3-6: collectibles, searchFerns

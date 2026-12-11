@@ -1,0 +1,3 @@
+# registrycheck --stage 3-6 on eaed109f2
+registrycheck 3-6: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+EXIT 0

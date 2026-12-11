@@ -21,6 +21,11 @@
  *  are the level's own (Matt's), never these ids */
 export const THINGS = ['thimble', 'spectacles', 'buttontin', 'brooch', 'locket', 'yarn', 'hairpin'] as const;
 export type ThingId = (typeof THINGS)[number];
+/** each thing's words where its name shows as text (the find's pop-up, the chip, the plaque, the end card): Matt's (lines-3.md: "button
+ *  tin"); an id is never shown (ENG-36R: 3-6's find read "GRANDMA'S BUTTONTIN!") */
+export const THING_WORDS: Readonly<Record<ThingId, string>> = { thimble: 'thimble', spectacles: 'spectacles', buttontin: 'button tin', brooch: 'brooch', locket: 'locket', yarn: 'yarn', hairpin: 'hairpin' };
+/** a thing's name as text: an id becomes its words (THING_WORDS); a level's own words pass through */
+export const thingWords = (name: string): string => ((THINGS as readonly string[]).includes(name) ? THING_WORDS[name as ThingId] : name);
 
 /** what a search fern holds: one of the stage's things (a hidden relic, counted), nothing, or nothing and a sneeze */
 export type FernHolds = 'thing' | 'wrong' | 'rude';

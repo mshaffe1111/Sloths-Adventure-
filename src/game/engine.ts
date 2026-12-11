@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN, inHollow, newFernRun, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
+import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
@@ -3581,7 +3581,8 @@ export class GameEngine {
         if (h.firstOf) markTipHeard(FIRST_OF_STAGE, h.firstOf);
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
-        this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : h.story ? { who: h.story, laid: true } : undefined);
+        if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story);
+        else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -3691,7 +3692,7 @@ export class GameEngine {
           this.runScore += 500;
           sound.playRelicFound();
           this.spawnSparkBurst(c.x, c.y, '#fde68a');
-          this.addFloatingText(`GRANDMA'S ${(c.thing ?? 'keepsake').toUpperCase()}!`, c.x, c.y - 40, '#fde68a', 2);
+          this.addFloatingText(`GRANDMA'S ${thingWords(c.thing ?? 'keepsake').toUpperCase()}!`, c.x, c.y - 40, '#fde68a', 2);
         }
         continue;
       }
@@ -7734,7 +7735,7 @@ export class GameEngine {
     const w = this.currentStage.countWords;
     const ferns = this.currentStage.searchFerns ?? [];
     const things: Array<{ id?: ThingId; name: string; found: boolean }> = [];
-    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: f.name ?? f.thing ?? '', found: !!this.fernThings[i]?.collected }); });
+    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: thingWords(f.name ?? f.thing ?? ''), found: !!this.fernThings[i]?.collected }); });
     // (what he found, in the order he found it: the plaque's slots, ENG-36H)
     const order = this.fernOrder.map((id) => ferns.find((f) => f.relic === id)?.thing);
     return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things, order } : null;
@@ -10648,7 +10649,7 @@ export class GameEngine {
       else sound.playWhoosh();
       if (f.say && !this.fernSaid.has(i)) {
         this.fernSaid.add(i);
-        this.guide(f.say, 3);
+        this.sayLaid(f.say, 3);
       }
     }
   }
@@ -10738,6 +10739,16 @@ export class GameEngine {
       ctx.fillText('z', zx, zy);
     }
     ctx.restore();
+  }
+
+  /**
+   * A line in the stage's own words that its data lays at a place (a says row, StageHint.story; a piece's own line from its row, a
+   * wrong or rude fern's `say`): said as the level's story line by its speaker, so her queue shows it on every help setting with the
+   * story on (dotLines.ts engineGuideLine `who`/`laid`). Sent bare, its switchboard row made it story chatter from the engine, which
+   * Tips (Normal's default) drops: 3-6's two crouch lines were called and never shown (ENG-36K, dotGuideHelp.ts helpAllows)
+   */
+  private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot') {
+    this.guide(text, seconds, { who, laid: true });
   }
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */

@@ -49,3 +49,32 @@ export function roomSettled(ver: number, now: number): boolean {
 }
 /** the box's opacity one frame on: 0 while she is not settled, then up to 1 over BOX_FADE_MS */
 export const boxFade = (prev: number, settled: boolean, dt: number): number => (settled ? Math.min(1, prev + Math.max(0, dt) / BOX_FADE_MS) : 0);
+
+/**
+ * HER CARD NEVER JUMPS (ENG-36K; the lead 12-10, the find strip: her card, up already, dropped ~60 px in one frame when the score's pill
+ * came in and the card was placed again clear of it). Whatever places a card already up somewhere new (placed again off something that
+ * came under it, moved off Pokey), its PLACE glides there at her rest ease (ROOM_EASE_MS), never faster. The place is what DotGuide.tsx
+ * places: beside her perch (the offset from her) or a fixed spot on the screen. So what carries her and her card together (her perch
+ * scrolling with the stage) and the room's eased top are left as they are: they are not placing it again. A new card (`key`: the line
+ * and how she says it) is put at its place at once; while he presses it (`held`) it stays under his finger. Pure: dotRoomEase.test.ts.
+ */
+export interface CardGlide {
+  key: number;
+  x: number;
+  y: number;
+}
+export const newCardGlide = (): CardGlide => ({ key: NaN, x: NaN, y: NaN });
+/** card `key`'s place shown this frame (written into `g`), its place now `x`, `y` */
+export function glideCard(g: CardGlide, key: number, x: number, y: number, dt: number, held = false): CardGlide {
+  if (g.key !== key || !Number.isFinite(g.x) || !Number.isFinite(g.y)) {
+    g.key = key;
+    g.x = x;
+    g.y = y;
+  } else if (!held) {
+    const k = Math.exp(-Math.max(0, dt) / ROOM_EASE_MS);
+    const gx = (g.x - x) * k, gy = (g.y - y) * k;
+    g.x = Math.abs(gx) < 0.5 ? x : x + gx;
+    g.y = Math.abs(gy) < 0.5 ? y : y + gy;
+  }
+  return g;
+}

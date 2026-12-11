@@ -156,7 +156,9 @@ export function withGoals<T extends GeneratedStage>(st: T): T {
   // (a goal the stage's design sets, LevelConfig.countSet (stagePlan.ts StageSpec.count, R-165.336): that IS the goal, on Normal as laid,
   //  on Easy the share the pipeline held the Easy roll to; never a share of what the stage laid)
   if (st.config.countSet) {
-    const g = st.config.targetCount;
+    // (the goal AS DESIGNED, StageSpec.count: a direct level's Easy build already asks Easy's goal (direct/lay.ts), so its targetCount
+    //  is not Normal's; ENG-36R)
+    const g = stageSpec(st.config.worldIndex, st.config.miniIndex)?.count ?? st.config.targetCount;
     st.normalGoal = g;
     st.easyGoal = heldEasyGoal(g);
     st.easyToday = st.easyGoal;

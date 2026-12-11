@@ -46,7 +46,7 @@ class FakeImage {
 g.Image = FakeImage;
 g.document = { createElement: () => canvas() };
 
-const { warmFernArt, drawHollowBack, drawGlowMushrooms, fernArtReady, wallTiles, WALL } = await import('./fernArt.ts');
+const { warmFernArt, drawHollowBack, drawGlowMushrooms, fernArtReady, wallTiles, faceTiles, WALL } = await import('./fernArt.ts');
 const { MUSHROOM } = await import('./fernPiece.ts');
 warmFernArt();
 const screen = (log: Call[]) => canvas(log).getContext as () => CanvasRenderingContext2D;
@@ -110,4 +110,34 @@ test('ENG-36G round 2, a wall\'s fit: for any box, every copy keeps the picture\
     if (tiles.length === 1) assert.ok(!tiles[0].flip, `${tag}: a single copy is the picture, not its mirror`);
     else assert.ok(tiles.some((t) => !t.flip && t.sx === 0 && Math.abs(t.sw - PW) < 1e-6), `${tag}: the whole picture once, in the middle`);
   }
+});
+
+test("ENG-36R job 7, a rock cover's face: drawn at its own scale (max(1, height / its height)), never stretched to the cover's width; the picture's own edge at the mouth, mirrored copies on across edge to edge, floor on floor, every join meeting itself (3-6's last door: one face stretched 3.86x made its moss tuft a flat lime shape)", () => {
+  const PW = 512, PH = 395;
+  // (the covers as baked (fernArt.ts coverBake: the room + 2 x 138 px, its height + 142): 3-6's last hollow (1700 x 300), its first
+  //  (600 x 190), the toy's door hollow, a short one, a tall one, the face's own shape, one narrower than the face)
+  const boxes = [[1976, 442], [876, 332], [836, 332], [556, 280], [700, 900], [512, 395], [300, 200], [3000, 442]];
+  for (const [W, H, from] of boxes.flatMap(([w, h]) => [[w, h, 'left'], [w, h, 'right']] as const)) {
+    const tiles = faceTiles(W, H, PW, PH, from);
+    const tag = `${W} x ${H} from the ${from}`;
+    const own = Math.max(1, H / PH);
+    assert.ok(tiles.length >= 1, `${tag}: drawn`);
+    let at = 0;
+    for (const t of tiles) {
+      const sxScale = t.dw / t.sw, syScale = H / t.sh;
+      assert.ok(Math.abs(sxScale - own) < 1e-9 && Math.abs(syScale - own) < 1e-9, `${tag}: drawn at ${sxScale.toFixed(3)} x ${syScale.toFixed(3)}, its own scale is ${own.toFixed(3)} (never stretched)`);
+      assert.ok(Math.abs(t.sy + t.sh - PH) < 1e-9, `${tag}: its floor on the cover's floor`);
+      assert.ok(t.sx >= -1e-9 && t.sx + t.sw <= PW + 1e-9 && t.sy >= -1e-9, `${tag}: inside the picture`);
+      assert.ok(Math.abs(t.dx - at) < 1e-6, `${tag}: no gap or overlap at x ${at.toFixed(2)}`);
+      at = t.dx + t.dw;
+    }
+    assert.ok(Math.abs(at - W) < 1e-6, `${tag}: covered to its right edge`);
+    const edge = (t: typeof tiles[number], side: 'l' | 'r') => ((side === 'r') !== t.flip ? t.sx + t.sw : t.sx);
+    for (let i = 1; i < tiles.length; i++) assert.ok(Math.abs(edge(tiles[i - 1], 'r') - edge(tiles[i], 'l')) < 1e-6, `${tag}: join ${i} meets itself`);
+    // (the picture's own edge at the mouth: its left edge at the left mouth, unmirrored; mirrored from the right, its left edge at the right)
+    const m = from === 'left' ? tiles[0] : tiles[tiles.length - 1];
+    assert.ok(Math.abs(m.sx) < 1e-9 && m.flip === (from === 'right'), `${tag}: the picture's own edge at the mouth`);
+  }
+  // (3-6's last hollow: copies of the face, never one face 3.86x)
+  assert.ok(faceTiles(1976, 442, PW, PH).length >= 4, "3-6's last hollow is covered by copies at the face's own scale");
 });

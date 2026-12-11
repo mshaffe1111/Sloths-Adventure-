@@ -1,0 +1,11 @@
+# 07dde8cdaa062e6bdd933c9c923162dcea4c2c0b: judge36k.mjs over the strips of base (stills-base2, on 6c0887576) and fix (stills-fix2, on 454a9c246)
+stills-base2/strip-upright.json: (2) card: 116 frames with her card; largest frame move 102.1 px; frames over her rest ease's step: 1 worst {"over":81.9,"moved":102.1,"step":20.2,"gameDt":33.3,"t":183,"from":[99,103],"to":[16,162]}; at 0.1 s: 0ms:(99,103) 100ms:(99,103) 200ms:(16,162) 300ms:(16,162) 400ms:(16,162) 500ms:(16,162) FAIL
+stills-base2/strip-upright.json: (3) HUD over her card or her: 6 frame-pieces: 83ms vh-plate.vh-nplate "500" over her card; 83ms vh-num.vh-delta "+500" over her card; 100ms vh-plate.vh-nplate "500" over her card; 100ms vh-num.vh-delta "+500" over her card; 150ms vh-plate.vh-nplate "500" over her card; 150ms vh-num.vh-delta "+500" over her card FAIL
+stills-base2/strip-sideways.json: (2) card: 115 frames with her card; largest frame move 8.3 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(16,101) 100ms:(16,101) 200ms:(16,109) 300ms:(16,126) 400ms:(16,135) 500ms:(16,140) PASS
+stills-base2/strip-sideways.json: (3) HUD over her card or her: 0 frame-pieces PASS
+stills-fix2/strip-upright.json: (2) card: 60 frames with her card; largest frame move 2.3 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(99,139) 100ms:(99,139) 200ms:(99,139) 300ms:(99,139) 400ms:(99,139) 500ms:(99,141) PASS
+stills-fix2/strip-upright.json: (3) HUD over her card or her: 0 frame-pieces PASS
+stills-fix2/strip-sideways.json: (2) card: 79 frames with her card; largest frame move 20.5 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(406,269) 100ms:(414,273) 200ms:(418,274) 300ms:(419,275) 400ms:(421,276) 500ms:(384,277) PASS
+stills-fix2/strip-sideways.json: (3) HUD over her card or her: 0 frame-pieces PASS
+fails 2
+EXIT 1

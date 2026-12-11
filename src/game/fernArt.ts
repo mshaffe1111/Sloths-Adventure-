@@ -228,7 +228,14 @@ export function wallTiles(boxW: number, boxH: number, picW: number, picH: number
     const sw = boxW / cover, sh = boxH / cover;
     return [{ sx: (picW - sw) / 2, sy: picH - sh, sw, sh, dx: 0, dw: boxW, flip: false }];
   }
-  const sh = picH * WALL.keep, s = boxH / sh, tw = picW * s, sy = picH - sh;
+  const sh = picH * WALL.keep, s = boxH / sh;
+  return mirroredTiles(boxW, picW, s, picH - sh, sh);
+}
+
+/** copies of a picture drawn at scale `s` (its source rows sy..sy+sh filling the box's height), across a box `boxW` wide: the original
+ *  in the middle, each neighbour its mirror, so every join meets itself (no seam) */
+function mirroredTiles(boxW: number, picW: number, s: number, sy: number, sh: number): WallTile[] {
+  const tw = picW * s;
   const out: WallTile[] = [];
   const mid = (boxW - tw) / 2;
   const n = Math.ceil((boxW / 2 - tw / 2) / tw) + 1;
@@ -241,6 +248,29 @@ export function wallTiles(boxW: number, boxH: number, picW: number, picH: number
     out.push({ sx, sy, sw: (d1 - d0) / s, sh, dx: d0, dw: d1 - d0, flip });
   }
   return out;
+}
+
+/**
+ * How a rock cover's painted face fills a cover `boxW` x `boxH` (ENG-36R job 7, the lead's ruling (a), 12-11): at ITS OWN SCALE, never
+ * stretched past it: scale max(1, boxH / picH) (never smaller than its own pixels; taller only as the box is taller), its floor on the
+ * cover's floor, the picture itself at the mouth's side and copies on across the width, each mirrored (every join meets itself, as a back
+ * wall's do). One
+ * picture scaled to cover a 1700 px hollow blew it up 3.86x: its moss tuft became a flat lime shape at 3-6's last door. Pure: tests read it.
+ */
+export function faceTiles(boxW: number, boxH: number, picW: number, picH: number, from: 'left' | 'right' = 'left'): WallTile[] {
+  const s = Math.max(1, boxH / picH), sh = boxH / s, sy = picH - sh, tw = picW * s;
+  // (the picture itself at the MOUTH's side (`from`: where he stands to see the cover), the mirrored copies on into the room: the first
+  //  join is a whole face (about 570 px) in from the mouth, never at the door he looks at)
+  const out: WallTile[] = [];
+  for (let i = 0; i * tw < boxW - 0.5; i++) {
+    const a = i * tw, b = Math.min(boxW, a + tw), w = b - a;
+    const flip = i % 2 === 1;
+    // (the part of copy i that is in the box: from its mouth-side edge; a mirrored copy shows the picture's far edge first)
+    const sxL = flip ? picW - w / s : 0;
+    // (from the right: the same row mirrored across the box, each copy flipped and placed from the right edge)
+    out.push({ sx: sxL, sy, sw: w / s, sh, dx: from === 'left' ? a : boxW - b, dw: w, flip: from === 'left' ? flip : !flip });
+  }
+  return from === 'left' ? out : out.reverse();
 }
 
 const wallBakes = new WeakMap<Hollow, { c: HTMLCanvasElement; src: HTMLImageElement }>();
@@ -391,11 +421,18 @@ function coverBake(h: Hollow): { c: HTMLCanvasElement; ver: number; x: number; y
   g.restore();
   if (rockFace && h.cover === 'rock') {
     g.globalCompositeOperation = 'source-atop';
-    // (one picture over the whole cover, scaled to cover it and centred: no tile seam and no mirrored pattern; the face is never drawn
-    //  smaller than its own pixels, about 512 world px across)
+    // (the face at its own scale, copied across mirrored, its floor on the cover's floor: faceTiles; never stretched to the cover's width)
     const fw = (rockFace as { width: number }).width, fh = (rockFace as { height: number }).height;
-    const k = Math.max(1, c.width / fw, c.height / fh);
-    g.drawImage(rockFace, (c.width - fw * k) / 2, (c.height - fh * k) / 2, fw * k, fh * k);
+    for (const t of faceTiles(c.width, c.height, fw, fh, h.mouth === 'right' ? 'right' : 'left')) {
+      if (!t.flip) g.drawImage(rockFace, t.sx, t.sy, t.sw, t.sh, t.dx, 0, t.dw, c.height);
+      else {
+        g.save();
+        g.translate(t.dx + t.dw, 0);
+        g.scale(-1, 1);
+        g.drawImage(rockFace, t.sx, t.sy, t.sw, t.sh, 0, 0, t.dw, c.height);
+        g.restore();
+      }
+    }
     g.globalCompositeOperation = 'source-over';
   }
   const out = { c, ver: faceVer, x, y };

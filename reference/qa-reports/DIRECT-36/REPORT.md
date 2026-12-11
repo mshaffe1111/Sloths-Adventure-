@@ -10,6 +10,45 @@ Tools are in this folder:
 - `probes/_trace36.ts`: a run's lives, jumps before each, rescues and seconds per beat;
 - `probes/_dead36easy.ts`: deadProbe on Easy.
 
+## WHERE IT STANDS (12-11, 10:30 AM ET; GO for the day 10:11 AM)
+- **Matt approved 3-6's words at 12-11 10:11 AM, all as written:** the nine lines (the lamp line as two cards), and the five things' names. Only the comment at dotLinesData.ts:207 changed; no line text did.
+- **PART 1 DONE on 170b83f9e** (ENG-36R 98be3f7e7 merged). Every log names its head:
+  - tsc EXIT 0;
+  - registrycheck 3-6 EXIT 0;
+  - the touched tests 119/120 (the UI-22 fail below, ruled to ENG-36R);
+  - castBots 1-40: 360/360, dark.unlit 0, 0 lives, 0 rescues, every run's row in the log;
+  - the 4 traces: BAR PASS;
+  - the walked probe from 13200: the wrong line 1.7 s, the rude line during the crouch, both ways.
+- **PART 2 NEXT** (ENG-36R's final hash: job 7 the rock cover's scale, job 8 UI-22): merge, then tsc, stagePlanGoals, drawcheck 3-6, and the stills (every find, door 1 and door 2 closed and parted, the grotto mouth before he goes in, Easy's plaque, both ways).
+
+### Yesterday's close (8:23 PM ET, 12-10)
+- **NEXT:** merge ENG-36R's final hash (the lead sends it). Then, on the merged head, each log headed by it:
+  - tsc, directLevel36.test and the files 36R touched;
+  - castBots 3-6 1-40 with the rows (dark.unlit empty, 0 lives);
+  - the 4-run lines trace (BAR PASS);
+  - the walked crouch probe;
+  - the find, door and Easy stills, and the strip both ways;
+  - this report, final.
+- **Merged so far:** ENG-36G, ENG-36H (f1e41126b), ENG-36K (39708af4b).
+- **Since 36K:**
+  - the first rude fern moved to 17400 (the lead's (A)), 9a3b344f2;
+  - the walked probe proves the rude line on screen during the crouch, walked from 13200 (logs/fernwalk-probe.txt).
+- **On the 36K head:**
+  - tsc 0, directLevel36 13/13, petals green;
+  - castBots 360/360 with 0 lives and 0 unlit rims;
+  - the crouch lines on the page, both ways.
+  The traces and stills there were stopped by a container restart; the lead held them for the 36R head (its doors move).
+- **THE FULL SUITE'S 10 FAILS** (12-10, on d5b8b8a41, code 6c0887576, logs/test-suite.txt: 5252 tests, 5239 pass, 10 fail, 3 todo). Who fixed each, and the log where it is green now (logs/tests-touched.txt, on 170b83f9e, ENG-36R 98be3f7e7 merged):
+  1. petals.test "spread out", two gaps over two screens: **me** (0cf043008, petals at 13000 and 26620). Now `ok 65`.
+  2. pickups.test "no pickup sits inside a platform", the things inside the fern-door gates: **ENG-36R** (the door's thing clear of its gate). Now `ok 66`.
+  3. goalsEasy R-165.336, 3-6 Easy asks round(2 x 0.6) = 1: **ENG-36R** (job 1; it also changed my test 1's Easy expectation). Now `ok 39`.
+  4-9. helpRungFlight, the six "three splashes off the liana over the water" tests (written for the old generated 3-6): **ENG-36R** moved them to 3-8. Now `ok 41`-`ok 46` (3-8 easy and normal, screen, pad, keys).
+  10. main's TODO R-165.312 (w1Arc19.test.ts:191): a TODO on main, not a fail of this work; not re-run here.
+  **New today, not one of the 10:** stagePlanGoals UI-22, `not ok 83`: "3-6 easy (roll null): the map says 2, the stage asks 1". It is the engine's test meeting ENG-36R's job 1. The map shows stageDescription(l, d), "Find 1" on Easy, but the test reads l.description. The lead ruled (c): ENG-36R fixes the test (job 8); it is re-run in part 2.
+- **Open on ENG-36R** (the lead, 8:19 PM): the find words print the thing's id ("GRANDMA'S BUTTONTIN!"), and a bright-lime shape sits behind the last door (09a-last-door). No change in level36.ts for either.
+- **Ruled, no change tonight:** the two old 3-6 hint rows (hint.3-6.search, hint.3-6.dark) are never said in the new 3-6. They are dead rows of the old generated plan (protoStage.ts:2673/:2693) and go on the Next list.
+- **Engine follow-up:** a fern's crouch line waits 8 s behind any card (dotGuide.ts:739, storyGapMs).
+
 ## What it is
 - **Files:**
   - src/game/direct/level36.ts (the level);
@@ -30,7 +69,7 @@ Tools are in this folder:
 | 3 the first fern door | 5600-6900 | the SPECTACLES' door fern 5736; the hollow 5800-6400 is the way on; Pokey "It's a door." 5900; Dot's reply 6750 |
 | 4 vines up into the dark | 6900-11500 | cliffs up at 7500 and 8400; ENG-36G's glowing mushrooms 8700-8860 lead to the nook vine 8900; the nook shelf (y 500) holds the BROOCH fern 9150 (secret 1); a step on the high walk with a wrong fern |
 | 5 the glowworm pool | 11500-13000 | down to MID; awake glowworms, a shine, a flag, a heart; THE DEW DECOY, a wrong fern 12700 under a sleeping glowworm; "That was just dew. Dew is a liar." 12900 |
-| 6 all ferns look alike | 13000-24200 | ledges every 700 px, up 40 and down 40 (she shows a step down of 40 from its rim); 16 wrong and rude ferns; Pokey "Hold it steady..." 13900; the first RUDE fern 15000 ("See? Rude. I told you."); the curtain hollow 23000-23600 (the fern toy's, its stair in three steps of 40), mouth facing back behind the curtain 23662, the LOCKET 23260 (secret 2) |
+| 6 all ferns look alike | 13000-24200 | ledges every 700 px, up 40 and down 40 (she shows a step down of 40 from its rim); 16 wrong and rude ferns; Pokey "Hold it steady..." 14300; the first RUDE fern 17400 ("See? Rude. I told you.": 3,100 px past Pokey's line, so the 8 s queue wait has passed); the curtain hollow 23000-23600 (the fern toy's, its stair in three steps of 40), mouth facing back behind the curtain 23662, the LOCKET 23260 (secret 2) |
 | 7 the root bridge | 24200-25200 | a required root over 900 px of soft water (Normal 190 up, Easy 170: 3-4's numbers); an awake glowworm over the root cap at its start |
 | 8 the crumbling climb | 25200-29700 | the crumble taught over solid floor (25500); three runs of three level shelves (the lamp toy's), a pillar between runs, a dip under each (Normal 90 px, Easy 40); a vine up the cliff; on the landing the toy's 110 px pit, its rims glowing, soft moss under it (Easy: a floor) |
 | 9 the last fern door | 29700-33350 | down twice, an awake glowworm over each drop's foot; the BUTTON TIN's door fern 31586; the biggest hollow 31650-33350, ENG-36G's grotto wall, the way on |
@@ -46,7 +85,7 @@ Also laid:
 On d6b1aec89 (code 6c0887576) unless it says otherwise:
 - **tsc:** EXIT 0 (`logs/tsc.txt`).
 - **directLevel36.test:** 13/13 (`logs/directLevel36-test.txt`); "bots to the shrine: 20/20; the quickest 148.7 s".
-- **The full suite:** @@SUITE@@
+- **The full suite:** on d5b8b8a41 (code 6c0887576): 5252 tests, 5239 pass, 10 fail, 3 todo (see WHERE IT STANDS for each fail and its owner). The first run was cut at 2,933 results by my own timeout (logs/test-suite-cut-2933.txt).
 - **castBots 3-6 seeds 1-40, both settings** (`logs/castBots-3-6.txt`, every run's row in `-rows.jsonl`). Run on 145d24199; the lead's ruling holds it: ENG-36H's diff since touches only the HUD.
   - `kid    normal PASS 40/40; under the floor 0; time median 156 s (min 153.1); hits 0 lives 0 (none)`
   - `kid    easy   PASS 40/40; under the floor 0; time median 153.9 s (min 148.8); hits 0 lives 0 (none)`
@@ -86,11 +125,11 @@ On d6b1aec89 (code 6c0887576) unless it says otherwise:
 5. **The goal is 2** (ruling A): the exit is never locked.
 
 ## Rough, named
-- **OPEN ENGINE FAULT 1 (ENG-36K): the fern crouch lines never show on the page.**
+- **ENGINE FAULT 1, FIXED by ENG-36K (merged): the fern crouch lines never showed on the page.**
   - Matt's line 2 ("Nope. That one's just a fern. Probably.") and line 3 ("See? Rude. I told you.") are said through `guide(f.say, 3)` (engine.ts:10651).
   - On the page they never appear in 8 s, with or without a card up (`logs/fernline-probe.txt`, `probes/fernline.mjs`, `stills-fernline/`).
   - The crouch counts: the fern's puffAt is set.
-- **OPEN ENGINE FAULT 2 (ENG-36K): her card jumps.** Upright, at a find, her card drops about 60 px between strip frames 1 and 2, as the score pill and "+500" appear. In frames 0-1 the "+500" sits over the card's right end. Sideways it shifts about 12 px. The "N of 5" box itself comes in at frame 5, clear of her card.
+- **ENGINE FAULT 2, FIXED by ENG-36K (merged; the strip is re-shot after 36R): her card jumped.** Upright, at a find, her card drops about 60 px between strip frames 1 and 2, as the score pill and "+500" appear. In frames 0-1 the "+500" sits over the card's right end. Sideways it shifts about 12 px. The "N of 5" box itself comes in at frame 5, clear of her card.
 - **My stills tool** first walked to the shrine with the right key alone and stopped in the last ditch (a ditch wants a hop). It now stands him just before the shrine. The level is not at fault: every bot hops out.
 - **Pace.** The quick median is 153.3 s on Normal and 150.9 s on Easy: over the 2:20 floor, at the bottom of the lead's 2:35-2:45 aim (2:34 and 2:31).
 - **The secrets.** No bot takes either of the two (the brooch's nook, the locket's hollow), so the castBots finds are the 3 path things in every tier. The secrets are proven only by the stills (04b, 06d) and the level check (reachable).

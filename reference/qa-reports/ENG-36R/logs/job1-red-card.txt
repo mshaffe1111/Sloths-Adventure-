@@ -1,0 +1,54 @@
+# head 92b57ad1c + PLANTED: stageDescription says Normal's number on Easy
+ src/game/worldsData.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+ok 1 - LV-24: a gen2 stage's Easy goal is 65% of what it holds, capped at the kid bot's median
+  ---
+  duration_ms: 0.752571
+  type: 'test'
+  ...
+# Subtest: LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+ok 2 - LV-24: every gen2 stage on Easy asks min(65% of what it holds, the kid bot's median)
+  ---
+  duration_ms: 4564.268832
+  type: 'test'
+  ...
+# Subtest: R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+ok 3 - R-165.336: a stage whose design sets its goal (countSet) asks THAT goal in Play, Normal as designed, Easy round(x 0.6), never a share of what it laid
+  ---
+  duration_ms: 228.938935
+  type: 'test'
+  ...
+# Subtest: the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)
+not ok 4 - the map card's goal number is the setting's own: every stage whose line names a count ({n}) says the goal Play asks on that setting, rolls 1-3 (3-6's Easy card said 2 where Easy asks 1, the lead's ruling B 12-10)
+  ---
+  duration_ms: 3.246038
+  type: 'test'
+  location: '/tmp/claude-0/s/737527875347/scratchpad/wt/src/game/goalsEasy.test.ts:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-6 easy roll 1: the card says "Dot hid Grandma's things in the ferns. Find 2 of them.", Play asks 1
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/737527875347/scratchpad/wt/src/game/goalsEasy.test.ts:77:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5435.812682
+EXIT 1

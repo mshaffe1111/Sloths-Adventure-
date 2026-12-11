@@ -1,0 +1,41 @@
+# head 934e38803 + PLANTED: THING_WORDS.buttontin back to the id
+ src/game/fernPiece.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as "GRANDMA'S BUTTON TIN!" in the real engine (ENG-36R: it read BUTTONTIN)
+not ok 1 - e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as "GRANDMA'S BUTTON TIN!" in the real engine (ENG-36R: it read BUTTONTIN)
+  ---
+  duration_ms: 2.217878
+  type: 'test'
+  location: '/tmp/claude-0/s/737527875347/scratchpad/wt2/src/game/fernPiece.test.ts:276:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Matt's words (lines-3.md)
+    + actual - expected
+    
+    + 'buttontin'
+    - 'button tin'
+             ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'button tin'
+  actual: 'buttontin'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/737527875347/scratchpad/wt2/src/game/fernPiece.test.ts:281:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1107.982079
+EXIT 1
