@@ -1,6 +1,6 @@
 # ENG-37B report: 3-7's pieces, half B (the hum, the door's glowworms, Dot's help when lost) + P7 (a line on a loop)
 
-Base t-eng-36r FINAL 3aa4ebf5c, branch t-eng-37b. Final CODE head: the follow-up commit (FOLLOWUP, [skip ci]); the CI run is on 5eb99d669 (code d4a026445), DIRECT-37's whole suite covers the follow-up. Toy 3-85 "the door" (`?fixture=door`, `window.__play('3-85')`, DEV only).
+Base t-eng-36r FINAL 3aa4ebf5c, branch t-eng-37b. Final CODE head: the follow-up commit 1c565c010 ([skip ci]; its report line names it); the CI run is on 5eb99d669 (code d4a026445), DIRECT-37's whole suite covers the follow-up. Toy 3-85 "the door" (`?fixture=door`, `window.__play('3-85')`, DEV only).
 Started Fri Dec 11 11:17 AM ET; report written Fri Dec 11 12:44 PM ET (both from `TZ=America/New_York date`).
 
 ## What changed (file:line)
