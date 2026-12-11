@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -50,6 +50,11 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Started 7:08 PM. Budget 1 h, hard stop 1 h 45. Jobs: Easy goal (and every place the goal shows on Easy), helpRungFlight on a stage with a
   liana over water, the door gate never over its thing, 3-6's preload row AND registrycheck made to catch a missing row. Checkpoint (a)
   in 15 min: causes and plan before code.
+  ADDED (DIRECT-36's findings): the toy 3-88 has the same door overlap (fix the piece for every door); directLevel36 test 1's Easy expectation
+  2 -> 1 is changed by ENG-36R under the lead's ruling. DIRECT-36's petal fix 0cf043008 (petals at 13000 and 26620; petals and directLevel36
+  green, REPORTED); it merges 39708af4b and re-runs, castBots 1-40 included.
+  REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
+  each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
   brief briefs-1210/rel-1210.txt. Started 6:54 PM, early on purpose: PHASE 1 now = t-direct-36 d5b8b8a41 (code 6c0887576) then
   t-eng-headdrift 6080db08e; PHASE 2 = DIRECT-36's final hash (adds 36K 39708af4b and reports). Expected lock: only 3-6 moves.
