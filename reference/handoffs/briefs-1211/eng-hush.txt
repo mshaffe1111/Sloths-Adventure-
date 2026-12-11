@@ -1,0 +1,26 @@
+ENG-HUSH (engine line; Opus high, tags engine). The lead, 12-11. One page. Second job for the ENG-SLOT session (four lanes at most).
+
+GOAL. A level's OWN lines (the story lines its data lays, GuideLine.laid; its teach and warn lines) are said inside a puzzle room.
+3-8 is ONE bead room from x 300 to its end (the lead's ruling), so today NONE of its ten laid lines reaches the page.
+
+THE FAULT (REPORTED by DIRECT-38 with page evidence; the code READ by the lead at 27cf7712e): dotGuide.ts:291 `roomMaySay` lets
+through only urgent lines, steps, lessons, a new thing's first line and death struggle help (World 8's 2026-10-29 "no chatter while he
+thinks"). DotGuide.tsx:218 hushes everything else in a room (env.hush), and on entering a room :1062-1063 drops and clears it. A laid
+line is not on the list. RealPlay's sim.said does not apply the hush, so directLevel38's played test is green while the page shows
+nothing. DIRECT-38's page probe (reference/qa-reports/DIRECT-38/probes/lines38.mjs on t-direct-38): 3-8 all 10 MISSING; 3-6 all SEEN.
+
+THE FIX. roomMaySay also passes the level's own line (`ownLine(l)`: laid, stageTeach, stageWarn). The level put it there on purpose;
+the World 8 rule keeps hushing general chatter. Nothing else changes.
+
+BASE f55b1115bb9a46461768f9b19358912cc3b1e89c. Branch t-eng-hush (check it is free). Do it while ENG-SLOT's long runs go.
+
+THE BAR.
+1. A unit test on the guide with a room hush on: a laid line is said in a room; a wayside line and a stock tip still wait; the drop and
+   clear on entering a room keep a laid line. Planted (the fix reverted): RED.
+2. tsc 0; dotGuide/DotGuide test files and every file touched.ts names, green; lock 102/102 (no layout moves).
+3. DIRECT-38's page probe on 3-8 with your head merged into t-direct-38's (a scratch merge is fine): all 10 SEEN; 3-6 control still
+   all SEEN. Say which World 8 stages lay lines in a room (git grep), if any, and whether they now speak.
+4. Final code head WITHOUT [skip ci]; every other push [skip ci]. Report: reference/qa-reports/ENG-HUSH/REPORT.md.
+NEXT LIST, not tonight: RealPlay applies the same room hush, so sim.said matches the page (the lead files it).
+CHECKPOINTS. The fix and its test in 20 minutes with the hash. Budget 40 min; hard stop 1 h 20.
+NOT YOURS. level38.ts; any level; ENG-SLOT's levelCheck work stays on t-eng-slot; the release.
