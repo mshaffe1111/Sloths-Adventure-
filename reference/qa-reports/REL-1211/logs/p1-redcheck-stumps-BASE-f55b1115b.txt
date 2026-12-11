@@ -1,0 +1,6 @@
+head f55b1115bb9a46461768f9b19358912cc3b1e89c (BASE, REL-1210's f55b1115b = frozen 3-6 5d5c2a2e8 + reports) src/game/mixer/stumps.test.ts ALONE
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  error: 'no log on a stump was laid: the test reads nothing'
+# tests 3
+# pass 2
+# fail 1

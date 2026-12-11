@@ -1,0 +1,6 @@
+head d8087280d773c1402511a0e8c5f8bba72c8ef688 (= 8355a74fc outside REL-1211) src/game/mixer/stumps.test.ts ALONE
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  error: 'no log on a stump was laid: the test reads nothing'
+# tests 3
+# pass 2
+# fail 1

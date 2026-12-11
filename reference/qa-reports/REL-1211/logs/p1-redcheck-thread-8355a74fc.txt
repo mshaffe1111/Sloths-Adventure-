@@ -1,0 +1,6 @@
+head d8087280d773c1402511a0e8c5f8bba72c8ef688 (= 8355a74fc outside REL-1211) src/game/thread.test.ts ALONE
+not ok 9 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  error: '3-7 lays one'
+# tests 18
+# pass 17
+# fail 1
