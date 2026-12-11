@@ -576,7 +576,7 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
         if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
         // (held: another floor's top at his feet's height starts within SLOT.walk past the joint: he walks across onto it)
         const x0 = dir > 0 ? joint : joint - SLOT.walk, x1 = dir > 0 ? joint + SLOT.walk : joint;
-        if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x < x1 && q.x + q.width > x0)) continue;
+        if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x <= x1 && q.x + q.width >= x0)) continue;
         // (held: a WALL stands at the joint at his height, so engine.ts's side pass stops him there (blockBeside, his BODY_H): a shallow
         //  shelf that only caps a taller column, World 8's step columns)
         if (P.some((q) => q !== b && q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q)

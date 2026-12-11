@@ -1,133 +1,258 @@
 {
-  "why": "Walk-under slots on LIVE stages the day the rule landed (ENG-SLOT, the lead 12-11): every slot in the BASE builds (f55b1115, no rule in the generator) of every live stage, layouts 1-16 (the release lock's), both settings; listed so no seed rerolls and the lock stays 102/102. Twelve walked in RealPlay (reference/qa-reports/ENG-SLOT/logs/slotwalk-*.txt): he walks under the shelf and falls. Shrink-only: walkUnderSlot.test.ts fails a listed slot that is gone (FIXED, still listed) and a new one anywhere; tools/perf/knowncheck.mjs fails an added entry. 3-6, 3-7 and 3-8 must never be on it.",
+  "why": "Walk-under slots on LIVE stages the day the rule landed (ENG-SLOT, the lead 12-11): every slot in the BASE builds (f55b1115, no rule in the generator) of every live stage, layouts 1-16 (the release lock's), both settings; listed so no seed rerolls and the lock stays 102/102. Twelve walked in RealPlay (reference/qa-reports/ENG-SLOT/logs/slotwalk-*.txt): he walks under the shelf and falls. Shrink-only: tools/engine/slotcheck.ts (CI's slotcheck job, layouts 1-16) fails a listed slot that is gone (FIXED, still listed) and a new one anywhere; walkUnderSlot.test.ts checks the list on layouts 1-2; tools/perf/knowncheck.mjs fails an added entry. 3-6, 3-7 and 3-8 must never be on it.",
   "known": [
     {
       "id": "1-1|x28670|left|shelf 28042-28670 y584",
-      "why": "normal L3; walked in RealPlay: falls ~1100 px"
+      "why": "walked in RealPlay: falls ~1100 px",
+      "layouts": [
+        "normal L3"
+      ]
     },
     {
       "id": "1-1|x28602|left|shelf 28118-28602 y737",
-      "why": "easy L4; walked in RealPlay: falls ~750 px"
+      "why": "walked in RealPlay: falls ~750 px",
+      "layouts": [
+        "easy L4"
+      ]
     },
     {
       "id": "1-1|x28065|right|shelf 28065-28167 y804",
-      "why": "easy L4; walked in RealPlay: falls ~690 px"
+      "why": "walked in RealPlay: falls ~690 px",
+      "layouts": [
+        "easy L4"
+      ]
     },
     {
       "id": "4-1|x2044|left|shelf 1677-2044 y4545",
-      "why": "normal L1, easy L1; walked in RealPlay: falls ~2000 px"
+      "why": "walked in RealPlay: falls ~2000 px",
+      "layouts": [
+        "normal L1",
+        "easy L1"
+      ]
     },
     {
       "id": "4-1|x928|right|shelf 928-1341 y1687",
-      "why": "normal L1, easy L1; walked in RealPlay: falls ~700 px"
+      "why": "walked in RealPlay: falls ~700 px",
+      "layouts": [
+        "normal L1",
+        "easy L1"
+      ]
     },
     {
       "id": "4-1|x2582|left|shelf 2275-2582 y5508",
-      "why": "normal L3, easy L3; walked in RealPlay: falls ~1500 px"
+      "why": "walked in RealPlay: falls ~1500 px",
+      "layouts": [
+        "normal L3",
+        "easy L3"
+      ]
     },
     {
       "id": "4-1|x1552|left|shelf 1138-1552 y739",
-      "why": "normal L3, easy L3; walked in RealPlay: falls ~1300 px"
+      "why": "walked in RealPlay: falls ~1300 px",
+      "layouts": [
+        "normal L3",
+        "easy L3"
+      ]
     },
     {
       "id": "4-1|x2850|left|shelf 2587-2850 y5079",
-      "why": "normal L4, easy L4; walked in RealPlay: falls ~1200 px"
+      "why": "walked in RealPlay: falls ~1200 px",
+      "layouts": [
+        "normal L4",
+        "easy L4"
+      ]
     },
     {
       "id": "4-1|x2302|left|shelf 1985-2302 y4707",
-      "why": "normal L4, easy L4; walked in RealPlay: falls ~1250 px"
+      "why": "walked in RealPlay: falls ~1250 px",
+      "layouts": [
+        "normal L4",
+        "easy L4"
+      ]
     },
     {
       "id": "4-1|x2850|left|shelf 2556-2850 y5714",
-      "why": "normal L5, easy L5; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L5",
+        "easy L5"
+      ]
     },
     {
       "id": "4-1|x1036|right|shelf 1036-1413 y2007",
-      "why": "normal L5, easy L5; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L5",
+        "easy L5"
+      ]
     },
     {
       "id": "4-1|x1132|right|shelf 1132-1527 y6221",
-      "why": "normal L6, easy L6; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L6",
+        "easy L6"
+      ]
     },
     {
       "id": "4-1|x2593|left|shelf 2345-2593 y5235",
-      "why": "normal L6, easy L6; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L6",
+        "easy L6"
+      ]
     },
     {
       "id": "4-1|x2586|left|shelf 2316-2586 y5018",
-      "why": "normal L8, easy L8; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L8",
+        "easy L8"
+      ]
     },
     {
       "id": "4-1|x2329|left|shelf 2041-2329 y5186",
-      "why": "normal L9, easy L9; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L9",
+        "easy L9"
+      ]
     },
     {
       "id": "4-1|x2276|left|shelf 2005-2276 y4699",
-      "why": "normal L10, easy L10; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L10",
+        "easy L10"
+      ]
     },
     {
       "id": "4-1|x524|left|shelf 154-524 y2895",
-      "why": "normal L11, easy L11; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L11",
+        "easy L11"
+      ]
     },
     {
       "id": "4-1|x989|left|shelf 624-989 y1688",
-      "why": "normal L11, easy L11; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L11",
+        "easy L11"
+      ]
     },
     {
       "id": "4-1|x2566|left|shelf 2255-2566 y5828",
-      "why": "normal L14, easy L14; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L14",
+        "easy L14"
+      ]
     },
     {
       "id": "4-1|x1978|left|shelf 1696-1978 y5495",
-      "why": "normal L14, easy L14; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L14",
+        "easy L14"
+      ]
     },
     {
       "id": "4-1|x1979|left|shelf 1604-1979 y2482",
-      "why": "normal L14, easy L14; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L14",
+        "easy L14"
+      ]
     },
     {
       "id": "4-1|x1158|right|shelf 1158-1538 y6834",
-      "why": "normal L16, easy L16; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L16",
+        "easy L16"
+      ]
     },
     {
       "id": "4-1|x1983|left|shelf 1601-1983 y4579",
-      "why": "normal L16, easy L16; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L16",
+        "easy L16"
+      ]
     },
     {
       "id": "4-1|x430|right|shelf 430-827 y3605",
-      "why": "normal L16, easy L16; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L16",
+        "easy L16"
+      ]
     },
     {
       "id": "4-6|x1938|right|shelf 1938-2255 y7456",
-      "why": "normal L1, easy L1; walked in RealPlay: falls ~1900 px"
+      "why": "walked in RealPlay: falls ~1900 px",
+      "layouts": [
+        "normal L1",
+        "easy L1"
+      ]
     },
     {
       "id": "4-6|x1410|left|shelf 1127-1410 y6843",
-      "why": "normal L3, easy L3; walked in RealPlay: falls ~1600 px"
+      "why": "walked in RealPlay: falls ~1600 px",
+      "layouts": [
+        "normal L3",
+        "easy L3"
+      ]
     },
     {
       "id": "4-6|x1504|left|shelf 1190-1504 y7957",
-      "why": "normal L4, easy L4; walked in RealPlay: falls ~1100 px"
+      "why": "walked in RealPlay: falls ~1100 px",
+      "layouts": [
+        "normal L4",
+        "easy L4"
+      ]
     },
     {
       "id": "4-6|x1406|left|shelf 1125-1406 y7980",
-      "why": "normal L5, easy L5; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L5",
+        "easy L5"
+      ]
     },
     {
       "id": "4-6|x2212|left|shelf 1906-2212 y7154",
-      "why": "normal L9, easy L9; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L9",
+        "easy L9"
+      ]
     },
     {
       "id": "4-6|x697|left|shelf 407-697 y8834",
-      "why": "normal L12, easy L12; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L12",
+        "easy L12"
+      ]
     },
     {
       "id": "4-6|x2038|left|shelf 1741-2038 y7061",
-      "why": "normal L14, easy L14; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L14",
+        "easy L14"
+      ]
     },
     {
       "id": "4-6|x1862|right|shelf 1862-2178 y7650",
-      "why": "normal L15, easy L15; not walked (the same shallow-shelf shape as the walked ones)"
+      "why": "not walked (the same shallow-shelf shape as the walked ones)",
+      "layouts": [
+        "normal L15",
+        "easy L15"
+      ]
     }
   ]
 }

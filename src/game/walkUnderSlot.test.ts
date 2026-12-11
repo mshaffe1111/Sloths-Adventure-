@@ -45,6 +45,19 @@ test('the same roof with shelves 80 deep (or anything WALL_H and over) is green:
   assert.equal(walkUnderSlots(roof(WALL_H - 1)).length, 12, 'one under the wall height is a slot again');
 });
 
+test('a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70', () => {
+  const at = (gap: number) => walkUnderSlots(stageOf('toy-gap', [P(0, 500, 836, 24), P(500, 500 + gap, 812, 24), P(500 + gap, 900, 836, 24)]));
+  assert.deepEqual(at(54), [], '1-1 layout 4\'s own: 54 over 54, walked across in RealPlay');
+  assert.deepEqual(at(60), []);
+  assert.equal(at(70).length, 2, 'both ways');
+});
+
+test('a shallow shelf capping a taller column is the column\'s top: the column walls him at the joint (World 8\'s step columns)', () => {
+  const floor = P(4364, 4515, 518, 160), cap = P(4515, 4600, 496, 24), column = P(4515, 4600, 504, 246);
+  assert.deepEqual(walkUnderSlots(stageOf('8-2', [floor, cap, column])), []);
+  assert.equal(walkUnderSlots(stageOf('8-2', [floor, cap])).length, 1, 'planted: the column taken away, a slot');
+});
+
 test('1-3\'s 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot', () => {
   // (1-3 layout 1, x 2984-3915: the floor in pieces, a bump 25 deep standing on the piece under it)
   const floor = [P(2984, 3223, 628, 152), P(3223, 3377, 628, 152), P(3377, 3530, 628, 152), P(3530, 3682, 628, 152), P(3682, 3915, 628, 152)];
@@ -64,21 +77,23 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   assert.equal(walkUnderSlots(st, new Set()).length, 2, 'unlisted: refused');
 });
 
-test('the known list: exactly the live slots (layouts 1-16, as the release lock builds them, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8', () => {
-  const ids = (KNOWN.known as Array<{ id: string }>).map((k) => k.id);
+test('the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)', () => {
+  const known = KNOWN.known as Array<{ id: string; layouts: string[] }>;
+  const ids = known.map((k) => k.id);
   assert.equal(new Set(ids).size, ids.length, 'no entry twice');
   assert.deepEqual([...SLOT_KNOWN].sort(), [...ids].sort());
   for (const id of ids) assert.ok(!/^3-[678]\|/.test(id), `${id}: 3-6, 3-7 and 3-8 must never be on the known list`);
   const found = new Set<string>();
-  for (const c of generateAllLevels().filter((q) => !q.secret)) for (const s of ['normal', 'easy'] as const) for (let v = 1; v <= 16; v++) {
+  for (const c of generateAllLevels().filter((q) => !q.secret)) for (const s of ['normal', 'easy'] as const) for (let v = 1; v <= 2; v++) {
     setLayoutVariant(v);
     try {
       const st = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal'));
-      for (const q of walkUnderSlotsAll(st)) found.add(q.id);
+      for (const q of walkUnderSlotsAll(st)) found.add(`${q.id} ${s} L${v}`);
     } finally { setLayoutVariant(null); }
   }
-  const fixed = ids.filter((id) => !found.has(id));
-  const added = [...found].filter((id) => !SLOT_KNOWN.has(id));
+  const want = new Set(known.flatMap((k) => k.layouts.filter((l) => /L[12]$/.test(l)).map((l) => `${k.id} ${l}`)));
+  const fixed = [...want].filter((k) => !found.has(k));
+  const added = [...found].filter((k) => !want.has(k));
   assert.deepEqual(fixed, [], `FIXED, still listed (take them off walkUnderSlot.known.json): ${fixed.join('; ')}`);
   assert.deepEqual(added, [], `NEW walk-under slots on live stages: ${added.join('; ')}`);
 });
