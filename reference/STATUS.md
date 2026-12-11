@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -294,6 +294,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:20 PM: DIRECT-38 2:21 PM (REPORTED): pushed 308002f47 (the level) + paintcheck known list loses the old 3-8's 9 ids (paintcheck 3-8 --known PASS);
   merged 524d498d8 (89e55b39b, clean, tsc 0); validateStage 3-8 [] both settings, also with the room check ON; drawcheck 3-8 PASS both ways
   (shrunkOver2_5x 3.00 reported only: asked which picture). Unit suite running on 308002f47. Waits on 38B's follow-up.
+  2:26 PM: ENG-38B FINAL 33b187dd9 (code e143ed46e) ACCEPTED. CHECKED: nothing after e143ed46e outside reference/qa-reports/ENG-38B; stills 1 and 3 LOOKED AT
+  both ways: the stone pillar rides up off the arch, a dark doorway he fits shows under it (the gate question answered by the pictures).
+  REPORTED: tsc 0; touched 283 files 2315/2324 with the 5 validate.test fails INHERITED (the same 5 on 98be3f7e7); 313/313; castBots 3-82/3-83
+  108/108 each; planted 6 RED; lock 102/102 on b86576263 and e143ed46e; drawcheck PASS. Rough spot named: sideways low eye pair. Cost so far
+  $14.60 (session continues). DIRECT-38's 3-8 drip still: drawBead shrunk at the drip (ENG-38A's known number) goes on its stills list.
+  2:26 PM: ENG-38B FOLLOW-UP GO (one head): (1) cradle-throw bot skill, (2) BEAD_LEDGE_IDS 32 + distinct-ids test, (3) stageDrawKeys grotto-only.
+  Clock 40 min, hard stop 1 h (~3:28 PM). Early hash -> DIRECT-38.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
