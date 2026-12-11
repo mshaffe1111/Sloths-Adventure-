@@ -123,7 +123,7 @@ try {
         await page.keyboard.up('ArrowDown'); }
       await step(300); await shot('03b-door-parting');
       await step(1500); await shot('03c-door-parted');
-      await stand(X.hollow1.x0 + 60, 600); await walk(X.sayDoorPokey + 40); await step(2500); await shot('03d-door-line');
+      await stand(X.hollow1.x0 + 60, 600); await walk(X.sayDoorPokey + 40); { let up = false; for (let k = 0; k < 40 && !up; k++) { up = await page.getByText("It's a door.", { exact: false }).first().isVisible().catch(() => false); if (!up) await step(150); } console.log('pokey door card up:', up); } await step(300); await shot('03d-door-line');
       }
       // 4 the trail off the path to the nook, and the nook's fern (the brooch)
       if (want('04')) {
