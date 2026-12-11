@@ -16,6 +16,9 @@ brief, or stop. The fault goes to the engine line and is fixed once for every le
 3. **Register and roll it in one step:** `npx tsx tools/engine/addlevel.ts <stage>` (it prints READY or what is MISSING, by file);
    `npx tsx tools/engine/registrycheck.ts --stage <stage>` must print no miss. Re-roll while tuning with
    `tools/engine/libstage.ts --stage <stage>`: clean on both settings, the same beats in order every time.
+   Then start the whole unit suite once, in the background (`reference/methods/gates.md` table row 2, logged, while you go on to
+   step 4), and read every red before the bots finish: a red in a test that reads every stage is yours or an engine fault, and
+   found now it costs minutes.
 4. **Bots:** `npx tsx tools/inspect/castBots.ts --stage <stage> --seeds 1-40`, both settings. Every tier reaches the exit, no run
    under 2 minutes. Trace every miss (two runs per cause). A miss caused by the level's data is yours; any other cause: stop (above).
 5. **Proven layouts:** the seed-list tool builds the list (`tools/engine/seedlist.ts`; its header has the command), then
@@ -24,7 +27,7 @@ brief, or stop. The fault goes to the engine line and is fixed once for every le
    Each beat's whole question fits one upright screen; nothing he needs is behind the HUD sideways; what the name promises is
    on screen. Fix what looks rough, or name it plainly.
 7. **Checks your level can affect:** `npx tsc --noEmit -p .`, your stage's tests, the lock showing ONLY your stage changed
-   (`tools/engine/lockall.ts`, base by hash), drawcheck for your stage alone. The full set runs once at the release, not here.
+   (`tools/engine/lockall.ts`, base by hash), drawcheck for your stage alone. The full set of checks runs once at the release.
 
 ## What makes a level good (the short list from `reference/STAGE-RULES.md`)
 One idea a player could say in a sentence, taught safely, used, turned, then asked for in full. Dot teaches before the thing,

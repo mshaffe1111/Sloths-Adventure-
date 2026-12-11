@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -21,6 +21,14 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Evidence: reference/qa-reports/LEAD-1209/3-5-trace-50c78ed41-*.txt, 3-4-trace-*.txt (the lead's page plays and traces).
 
 ## Today, Thu 12-10: what reaches Matt, and by when
+- NIGHT CALLED (Matt 8:23 PM: "At 9 o'clock, let's call it a night."). 0.10.10 does NOT ship tonight: 3-6 still needs ENG-36R's jobs
+  6-7 merged by DIRECT-36, its re-checks, REL-1210's phase 2 and full set, the lead's play, Matt's words answer and his "push". All three lanes
+  told at 8:24 PM to save and stop (ENG-36R hard stop 8:50 PM; DIRECT-36 and REL-1210 stop now, clocks paused, NOT archived: they resume).
+  TOMORROW, FIRST: (1) read ENG-36R's jobs 6-7 (logs, stills) -> its hash to DIRECT-36 -> merge, tsc, directLevel36 + touched, castBots 1-40
+  rows, the 4 traces, the walked crouch probe, find/door/Easy stills (the lead LOOKS at every one, door 2 and the grotto mouth first) ->
+  DIRECT-36's hash to REL-1210 as PHASE 2 -> freeze, full set -> the lead plays the built page to the exit both ways -> Matt. (2) Ask Matt the
+  3-6 words question again, one question (still unanswered since 10:41 AM), with the 12-word split of line 1. (3) Archive this page to
+  reference/archive/status/2026-12-10.md and rewrite it short.
 - Dot's lines on time (ENG-DQ): ON MATT'S TEST LINK since 12:11 PM (EnK5 version 1796922670-8919, built from 6deb66932 in wtrel; 424 files;
   smoke OK; dist-published updated). The lead's four page plays first, all SHRINE, 0 lives, BAR PASS 7/7 (reference/qa-reports/LEAD-1210/
   trace-6deb66932-*.txt). DQ's whole suite READ by the lead (5193, 0 fail). It ships with 3-6's release (or alone, if Matt wants it sooner).
@@ -358,8 +366,15 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   ENG-35Z $17.05, DIRECT-35 $19.74+; ENG-35H not logged) + HF $0.73.
 - 3-4: pieces about $123 (eight engine lanes, 12-08/09) + DIRECT-34 $41.25 + HF ~$1.35. REL-0109 (both levels) $73.06.
 - 3-3: about $375. The trend is down; the target is one sitting of ~2 h for the level itself.
+- 3-6 (not live yet): pieces from 10:02 AM (ENG-36F $32.85, 36L $20.29, DQ $30.52, SPD ~$5.6, RAIL n/l, DRIFT $3.14, 36Z $34.99, 36G $10.23),
+  the level from 2:00 PM (DIRECT-36 $46.42 so far), its fixes (ENG-36K $13.57, ENG-36R $3.28+ (container restarted; undercounted)), REL-1210
+  $6.51 so far, HF ~$1.65: about $209 to 8:30 PM. Hours: 10 h 30 so far, past the 5 h target. Where they went: below.
 
-## Where the hours went on 3-4/3-5 (the one change, tried on 3-6)
-- Both levels' last faults were Dot's lines arriving late or lost, found only by the lead's traces on the real page after the level
-  was laid. THE ONE CHANGE: the line trace (says.mts + trace.py, lessons off and a fresh save) becomes part of the engine bar for
-  any piece that queues a line, so a level cannot be laid on a queue that loses its lines (in ENG-DQ's brief).
+## Where the hours went on 3-6 (the one change, for 3-7)
+- The level was laid by about 4 PM; its own whole-suite run came only at the end (6:30-7:08 PM) and found 10 reds: 4 engine faults (the
+  Easy goal and map card, a liana test reading 3-6, a door's thing inside its gate, a missing preload row), 2 data (petal gaps, the rude
+  line late) and the known todo. Fixing them after the fact cost ENG-36R plus a second round of DIRECT-36's checks and held the release
+  about 3 h. Two more (the BUTTONTIN words and the lime shape at the last hollow) were in the 5 PM stills and missed by the builder and the lead.
+- THE ONE CHANGE (cards/level.md step 3, 12-10): the level runs the whole unit suite once in the background right after it is laid and
+  registered, and every red is read before the bots; the release still runs the full set once. (3-4/3-5's change, the line trace in the
+  engine bar, stays: DQ's queue held on 3-6 except the reaction wait, now Next item 0.)
