@@ -64,8 +64,8 @@ the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the 
 'Something past the dead end is humming. Dead ends do not hum.'; way.3-7 "I can still hear it humming. It's being very patient with us."
 
 ## 3-8's words (DECIDED by the lead at 11:34 AM, from the board's pitches; in briefs-1211/direct38.txt; Dot unless marked)
-Start: "Who turned the threads off? Not me. I want that on record." / The bead: "Ooh, it's warm." + "Put it down! Let it look for us." /
-Cradle: "Heavy enough to hold a door. Like me. Okay, not like me." (ONE card, 5:16 PM: the opening was too dense) / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
+Start: "Who turned the threads off? Not me. I want that on record." / The bead (the hold line, ONE card, ruled 5:11 PM): "Ooh, it's warm. Put it down! Let it look for us." /
+Cradle: "Heavy enough to hold a door. Like me. Okay, not like me." (ONE card, ruled 5:11 PM: the opening was too dense; the lead first typed "5:16", a typed time: miss) / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." (CUT 3:20 PM: nothing lit below the shaft's top) / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
