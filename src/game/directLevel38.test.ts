@@ -119,7 +119,7 @@ test('the one bead room: one drip, every light-only ledge, three cradles and the
 });
 
 test('the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it', () => {
-  assert.ok(X.pitC[1] - X.pitC[0] >= 400 && X.island[0] - X.pitC[0] >= 220 && X.pitC[1] - X.island[1] <= 100);
+  assert.ok(X.pitC[1] - X.pitC[0] >= 400 && X.island[0] - X.pitC[0] >= 220 && X.pitC[1] - X.island[1] <= 60 && X.island[1] - X.island[0] >= 120);
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
     const plat = st.platforms.find((p) => p.x === X.island[0] && p.width === X.island[1] - X.island[0])!;

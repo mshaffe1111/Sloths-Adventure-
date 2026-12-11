@@ -66,9 +66,9 @@ export const X = {
   /** beat 6, every job once more in a new order. The twist: pit C, 400 px (past any jump), the cradle on a rock island in it (only a
    *  throw reaches it: from the near lip a throw comes down through its mouth, ENG-38B's ~263 px at mouth height; a throw past it falls in
    *  the pit and rolls home), one light-only ledge between the lip and the island (shown by a landed bead, and by the cradle's own glow
-   *  once it is latched), the far floor 95 past the island, the cradle's gate on it (the way on). Then the second toss stair (a ledge on
+   *  once it is latched), the island 120 wide (the cradle on its left part: a kid lands beside it), the far floor 55 past it, the cradle's gate on it (the way on). Then the second toss stair (a ledge on
    *  the cliff's face, then the high shelf) and pit E on the high shelf (three ledges) */
-  pitC: [11000, 11400] as const, island: [11225, 11305] as const, cradle2: 11265,
+  pitC: [11000, 11400] as const, island: [11225, 11345] as const, cradle2: 11265,
   pitCLedge: 11140, gate2: 11490,
   cliff2: 12050, tossLedge2: { x: 11940, y: Y.sh2b - 140 }, pitE: [12450, 13170] as const, pitELedges: [12570, 12810, 13050] as const,
   /** beat 7: the shaft: Dot's line at its foot, Pokey's after; the eight ledges (SHAFT); the top's rock from shelf0; two eye pairs on
