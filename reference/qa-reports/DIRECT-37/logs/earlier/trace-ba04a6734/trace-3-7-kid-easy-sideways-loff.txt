@@ -1,0 +1,13 @@
+# 3-7-kid-easy-sideways-loff on ba04a6734 (vite dev, the lead's pagebot.mjs, loff)
+{"stage":"3-7","bot":"kid","setting":"easy","orient":"sideways","wall":165,"end":"shrine","g":157,"x":15567,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[51,51],"endText":"×3 Pokey We just weren't listening yet."}
+EXIT 0
+ok         8500 -> x8246   lag  -254 @   2.8s  Dot    Do you hear humming? I don't like hummin
+MISSING    9900  Dot    Dead end. Lovely.
+MISSING   10250  Dot    The humming's coming from over there. Across. Wh
+ok         1200 -> x1681   lag   481 @  70.4s  Dot    It was hanging there the whole time?!
+ok         8300 -> x8344   lag    44 @ 114.8s  Dot    That's the big knot! We were down there!
+ok        10100 -> x10226  lag   126 @ 132.6s  Dot    That's our dead end. I hate it from up h
+ok        12550 -> x12806  lag   256 @ 144.8s  Dot    It's a river. A glowing river.
+ok        13700 -> x14267  lag   567 @ 150.6s  Dot    Okay, I take back some of what I said ab
+MISSING   14850  Pokey  We just weren't listening yet.
+BAR FAIL (3)

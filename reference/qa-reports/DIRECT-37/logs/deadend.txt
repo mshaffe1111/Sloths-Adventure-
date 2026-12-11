@@ -1,0 +1,30 @@
+# on 4503b8e80
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+card {"text":"Do you hear humming? I don't like humming I can't see.","x":8806,"y":1600}
+card {"text":"Dead end. Lovely.","x":10361,"y":1600}
+shot deadend-2-upright.png {"t":11,"px":10361,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+card {"text":"The humming's coming from over there. Across. Where we can't go.","x":10361,"y":1600}
+shot deadend-3-upright.png {"t":12.7,"px":10361,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+upright normal: dead end SEEN, second card SEEN, in order YES
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+card {"text":"Do you hear humming? I don't like humming I can't see.","x":8833,"y":1600}
+card {"text":"Dead end. Lovely.","x":10361,"y":1600}
+shot deadend-2-sideways.png {"t":10.9,"px":10361,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+card {"text":"The humming's coming from over there. Across. Where we can't go.","x":10361,"y":1600}
+shot deadend-3-sideways.png {"t":12.6,"px":10361,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+sideways normal: dead end SEEN, second card SEEN, in order YES
+upright easy {"stage":"3-7","lamp":true,"door":true,"easy":true}
+card {"text":"Do you hear humming? I don't like humming I can't see.","x":8815,"y":1600}
+card {"text":"Dead end. Lovely.","x":10369,"y":1600}
+shot deadend-2-upright-easy.png {"t":10.4,"px":10369,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+card {"text":"The humming's coming from over there. Across. Where we can't go.","x":10369,"y":1600}
+shot deadend-3-upright-easy.png {"t":12.07,"px":10369,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+upright easy: dead end SEEN, second card SEEN, in order YES
+sideways easy {"stage":"3-7","lamp":true,"door":true,"easy":true}
+card {"text":"Do you hear humming? I don't like humming I can't see.","x":8833,"y":1600}
+card {"text":"Dead end. Lovely.","x":10350,"y":1600}
+shot deadend-2-sideways-easy.png {"t":10.97,"px":10350,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+card {"text":"The humming's coming from over there. Across. Where we can't go.","x":10350,"y":1600}
+shot deadend-3-sideways-easy.png {"t":12.67,"px":10350,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+sideways easy: dead end SEEN, second card SEEN, in order YES
+no page errors

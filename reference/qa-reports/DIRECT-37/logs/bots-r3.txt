@@ -1,0 +1,21 @@
+castBots 3-7, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 3,7,4,8,1,5,6)
+        fail 1: shrine rescued x2  (seeds 2)
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 3,7,4,1,5,2,6)
+        fail 1: shrine rescued x2  (seeds 8)
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 3,7,4,8,1,5,2,6)
