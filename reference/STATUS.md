@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -301,6 +301,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   $14.60 (session continues). DIRECT-38's 3-8 drip still: drawBead shrunk at the drip (ENG-38A's known number) goes on its stills list.
   2:26 PM: ENG-38B FOLLOW-UP GO (one head): (1) cradle-throw bot skill, (2) BEAD_LEDGE_IDS 32 + distinct-ids test, (3) stageDrawKeys grotto-only.
   Clock 40 min, hard stop 1 h (~3:28 PM). Early hash -> DIRECT-38.
+  2:27 PM: LANE LOOK 8 (branches READ): DIRECT-37 origin 04c4f263f CHANGED DATA after its 'final data' ba04a6734 (tunnel wall to 12800 hiding the river
+  picture's hard edge sideways; river ditches out; cards moved): reason accepted, but every final proof re-runs on the shipping head; no more data
+  changes unless a check or still shows a fault. DIRECT-38 origin 52147f005 (test holds validateStage with rooms on). ENG-38C bar running.
+  2:27 PM: TOLD MATT (the 3 PM call, push notification + session): 3-8 HOLDS for tonight; 3-7 + 3-8 ready for push ~9:30 PM, a target not a promise.
+  The read: DIRECT-37 final ~3:15-3:30, the lead's check + play ~4:00; ENG-38C final by 3:04; 38B follow-up by 3:28; DIRECT-38 final ~4:45-5:15;
+  the release (3-7 + 3-8, one session, xhigh) ~5:15 to ~8:15; the lead plays ~8:45; ready ~9-9:30 PM.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
