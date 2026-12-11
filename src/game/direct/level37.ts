@@ -85,13 +85,12 @@ export const X = {
    *  catch (with its knot on R2, the bots that missed R2 had never hung from it: bots r9, middle Normal seed 2). Rolled until he has
    *  hung from R1, so the Hall at the start still leads only to the dead end */
   roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 9300 + 100, roofE: [10400, 10800] as const, threadDown: 10824,
-  /** 8-9 the far ledge, the hidden door (the mouth, at the far ledge's lip: as near the Hall as it can stand), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
-   *  river's middle; the waking line on the wall's specks, 100 apart */
-  far: [10780, 16000] as const, mouth: 10950, tunnel: 11950, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
+  /** 8-9 the far ledge, the hidden door (the mouth, at the far ledge's lip: as near the Hall as it can stand), the tunnel wall's end (the
+   *  dark ends there; the river picture starts there, its hard left edge behind the wall's end: 850 px short of it, the edge showed
+   *  sideways), the river's middle; the waking line on the wall's specks, 100 apart, its last within GLOW_REACH.ahead of the lip */
+  far: [10780, 16000] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the roof walk's ditches (clear of every flag, petal and line) */
   ditches: [1700, 2700, 3700, 5200, 5900, 7200] as const,
-  /** the river room's ditches (the same 80 x 40): a drop in and a hop out while Dot's three river cards play, so the walk never goes quiet */
-  riverDitches: [13250, 14250, 15250] as const,
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
    *  first as well as one coming back from the Hall), three on the crawl's islands, the stair's two ledges, three on the roof walk, the
    *  roof over the Hall, the far ledge, the river */
@@ -104,7 +103,7 @@ export const X = {
   /** the lines: each line's x (and beforeX for a line met going west). The river's three cards are laid where Dot's queue first shows
    *  each (a card stays ~5.7 s, ~1,150 px at a walk: the lines trace, adult Normal, 2ad6df1a2: laid 700 apart the second showed 1,566 px
    *  after the first and Pokey's never before the exit), the river under them */
-  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12550, river2: 13700, pokey: 14850 },
+  say: { start: 8500, startBefore: 8800, dead: 9900, dead2: 10250, thread: 1200, threadBefore: 1700, knot: 8300, above: 10100, river: 12850, river2: 14000, pokey: 14900 },
 } as const;
 
 /** the height bands the lines are said in (his feet): the hub floor (and the crawl), the roof (its ledges and hanging from its roots),
@@ -222,13 +221,6 @@ function layout(s: Setting): DirectLayout {
       flags: [{ ...X.flags[10] }, { ...X.flags[11] }],
     },
   ];
-  // (the river room's ditches: its floor cut there, the ditch's own floor DITCH.deep under it)
-  const door = beats.find((q) => q.riverDoors)!;
-  for (const c of X.riverDitches) {
-    const [a, z] = [c - DITCH.w / 2, c + DITCH.w / 2];
-    const f = door.floors!.find((q) => q.x0 < a && q.x1 > z)!;
-    door.floors = door.floors!.flatMap((q) => (q !== f ? [q] : [{ ...f, x1: a }, fl(a, z, f.y + DITCH.deep), { ...f, x0: z }]));
-  }
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;
   for (const [x, y, n] of PETALS) (beatAt(x, y).petals ??= []).push({ x, floor: y, n, apart: 200 });
   // (Easy: a heart by every flag, 120 px past it (easyMode.test))
