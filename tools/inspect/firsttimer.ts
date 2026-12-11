@@ -6195,12 +6195,13 @@ export class FirstTimerRun {
     const p = this.sim.p;
     const dir: -1 | 1 = to.x + to.width / 2 > p.x ? 1 : -1;
     const side: Pad = dir > 0 ? { right: true } : { left: true };
-    // (a single hop first; a ledge over it (a shaft's, ENG-38B) a double: the second press at the top of the first, held)
+    // (a single hop first; else a double (ENG-38B): the second press at the top of the first, held)
     const DBL = [0.45, 9].flatMap((sf) => ([[0.2, 0.3], [0.2, 0.36], [0.27, 0.36], [0.27, 0.43], [0.33, 0.43]] as const).map(([h1, d2]) => [h1, d2, sf] as const));
     const v2 = this.v2();
     const lands = (x: number, vx: number): number | undefined => {
       const one = [0.2, 0.3, 0.4].find((hold) => hopLandsOn(to, () => to.x, x, here.y, dir, hold, this.t, vx, 16));
-      if (one !== undefined || to.y > here.y - JUMP_RISE + 30) return one;
+      // (a double when no single lands: up a shaft, or across a gap from a narrow ledge that has no room for a run-up)
+      if (one !== undefined) return one;
       // (a double comes down fast and slides: well inside, never on the lip)
       const k = DBL.findIndex(([hold, d2, sf]) => hopDblLandsOn(to, x, here.y, dir, hold, d2, 0.3, vx, v2, Math.min(34, to.width / 2 - 8), sf));
       return k < 0 ? undefined : 10 + k;
