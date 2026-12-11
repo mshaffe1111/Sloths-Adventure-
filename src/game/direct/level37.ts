@@ -89,11 +89,11 @@ export const X = {
   far: [10780, 16000] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
    *  first as well as one coming back from the Hall), four on the crawl's islands, the stair's two ledges, four on the roof walk (the last
-   *  before the lip), the roof over the Hall, the far ledge, two in the river room. In met order from the spawn every gap is under 2,300 px
+   *  before R1's cap pillar), the roof over the Hall, the far ledge, two in the river room. In met order from the spawn every gap is under 2,300 px
    *  and the last flag under 2,000 from the exit (levels.test.ts's flag rule, read in met order: the lead, REL-1211 5:00 PM) */
   flags: [
-    { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 2450, floor: Y.hub }, { x: 800, floor: Y.l1 },
-    { x: 300, floor: Y.l2 }, { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 7700, floor: Y.roof }, { x: 9540, floor: Y.roof },
+    { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 2500, floor: Y.hub, heart: 50 }, { x: 800, floor: Y.l1 },
+    { x: 300, floor: Y.l2 }, { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 7300, floor: Y.roof }, { x: 9540, floor: Y.roof },
     { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far }, { x: 13900, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
@@ -219,7 +219,8 @@ function layout(s: Setting): DirectLayout {
   const beatAt = (x: number, y: number) => beats.find((b) => x >= b.x0 && x < b.x1 && (b.floors ?? []).some((f) => x >= f.x0 && x <= f.x1 && f.y === y)) ?? beats.find((b) => x >= b.x0 && x < b.x1)!;
   for (const [x, y, n] of PETALS) (beatAt(x, y).petals ??= []).push({ x, floor: y, n, apart: 200 });
   // (Easy: a heart by every flag, 120 px past it (easyMode.test))
-  if (s === 'easy') for (const f of X.flags) (beatAt(f.x + 120, f.floor).hearts ??= []).push({ x: f.x + 120, floor: f.floor });
+  // (a flag on a crawl island stands between its two roots' cap pillars, its heart 50 past it, on the island: `heart`)
+  if (s === 'easy') for (const f of X.flags as ReadonlyArray<{ x: number; floor: number; heart?: number }>) { const hx = f.x + (f.heart ?? 120); (beatAt(hx, f.floor).hearts ??= []).push({ x: hx, floor: f.floor }); }
   return {
     width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.hub }, exit: { x: X.exit, floor: Y.far }, waterY: Y.water, flagsMet: true,
     hum: { ...X.hum },

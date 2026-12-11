@@ -95,9 +95,9 @@ try {
       }
       // FLAGS (12-11, REL-1211): the three flags added in met order: on the 2400-2600 island, on the roof walk before the lip, in the river room
       if (want('G')) {
-      await stand(2450 + 60, 1500, Y.hub); await clear(); await step(300); await shot('G1-flag-crawl-island');
-      await stand(7700 - 120, 1500, Y.roof); await clear(); await step(300); await shot('G2-flag-roof-before-the-lip');
-      await stand(13900 - 120, 1500, Y.far); await clear(); await step(300); await shot('G3-flag-river-room');
+      await stand(2500 - 100, 1500, Y.hub); await clear(); await step(300); await shot('G1-flag-crawl-island');
+      await stand(7300 - 100, 1500, Y.roof); await clear(); await step(300); await shot('G2-flag-roof-before-the-lip');
+      await stand(13900 - 100, 1500, Y.far); await clear(); await step(300); await shot('G3-flag-river-room'); await stand(13900 + 40, 1500, Y.far); await step(300); await shot('G3b-flag-river-room-at-it');
       }
       // 1 the hub: the spawn beside the big knot, the start line
       if (want('01')) {
