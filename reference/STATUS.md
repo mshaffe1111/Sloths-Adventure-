@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 6:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -37,6 +37,19 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Told Matt in a line: 3-6 is on his link with the PROPOSED words; his words answer is still the one open question.
 
 ## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
+- LOOK 18 (7:08 PM): DIRECT-36's full suite ENDED (3a2794ed8, log headed d5b8b8a41, code 6c0887576), READ by the lead: 5252 tests, 5239 pass,
+  10 FAIL, 3 todo, EXIT 1. Fails: main's TODO R-165.312 (a TODO, not a fail; it printed as not ok) and NINE REAL: goalsEasy R-165.336 (3-6
+  Easy asks 2, the rule says round(2 x 0.6) = 1); helpRungFlight x6 ('no liana over water': the test read the old generated 3-6); petals
+  spread (3-6 2,270 px bare from 25390; and one near 13000); pickups (relics #11 and #43 inside the fern-door gates 900736/910736);
+  stageSheets preload (3-6 draws props2 and w3-caps, no '3-6' row in STAGE_DRAWS: blank waits on a phone). The frozen pieces' suite was
+  green (36Z): these come from the level meeting the engine. TRUTH: the lead's registration check passed without the preload row (the
+  check does not read STAGE_DRAWS); and the level's whole suite ran only at the end (its first run was cut). RULED: petals = DIRECT-36
+  (data, fixing now); the other four = ENG-36R (below); Easy asks 1 of 2 (the game's rule). REL-1210 told: no fixes on the candidate, no
+  freeze before phase 2 (one hash: t-direct-36 with 36K, the petals, ENG-36R).
+- ENG-36R (four engine reds 3-6 found), session_01FhBbYKTiZVgzev2ySoXuE6, high, t-eng-36r from 39708af4b, brief briefs-1210/eng-36r.txt.
+  Started 7:08 PM. Budget 1 h, hard stop 1 h 45. Jobs: Easy goal (and every place the goal shows on Easy), helpRungFlight on a stage with a
+  liana over water, the door gate never over its thing, 3-6's preload row AND registrycheck made to catch a missing row. Checkpoint (a)
+  in 15 min: causes and plan before code.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
   brief briefs-1210/rel-1210.txt. Started 6:54 PM, early on purpose: PHASE 1 now = t-direct-36 d5b8b8a41 (code 6c0887576) then
   t-eng-headdrift 6080db08e; PHASE 2 = DIRECT-36's final hash (adds 36K 39708af4b and reports). Expected lock: only 3-6 moves.
