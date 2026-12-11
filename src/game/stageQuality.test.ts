@@ -12,6 +12,7 @@ import { checkLanes, validateAsJudged, validateStage } from './levelCheck.ts';
 import { measureStage } from './stageMetrics.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+import { STAGE_PLAN, type StageSpec } from './stagePlan.ts';
 import { gen2Model } from './gen2/pipeline.ts';
 import { fastFloor, FLOOR_FAST, FLOOR_TYPICAL, MODEL_FAST, MODEL_TYPICAL, modelStage, targetSeconds } from './stageTime.ts';
 import { asPlayed } from './extraStages.ts';
@@ -48,11 +49,33 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
 const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
   '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
 const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
+/**
+ * THE ROWS THAT CHANGED GOING DIRECT, AS THEY WERE AT 0.10.7 (ENG-TESTS, the lead 12-11): copied from main bdd0b7720
+ * src/game/stagePlan.ts:100-102 (World 3's rows 6-8). Going direct, 3-6 dropped its count to 2, 3-7 became a sprint ('The Hidden Door')
+ * and 3-8 a sprint ('Throw the Light'); the fork population must still be "each built through the old generator as it was laid then",
+ * so oldStage puts the row back for its one synchronous build. Any other id builds from its row as it stands
+ */
+const ROWS_0107: Record<string, StageSpec> = {
+  '3-6': { type: 'relic_hunt', name: "Grandma's Things", desc: "Dot hid Grandma's things in the ferns. Find {n} of them.", goal: 5 },
+  '3-7': { type: 'relic_hunt', name: 'Which Fern?', desc: 'All ferns look alike. Find {n} more of Grandma\'s things.', goal: 6 },
+  '3-8': { type: 'vine_runner', name: 'Thorn Vine Swing', desc: 'Swing past the thorn vines without touching the thorns.', goal: undefined },
+};
 function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
   const own = direct[l.id];
   if (own) delete direct[l.id];
-  try { return stage(l, variant); } finally { if (own) direct[l.id] = own; }
+  // (its row as at 0.10.7, put back in the plan for this build only: the config and the stage both read it)
+  const row = ROWS_0107[l.id];
+  const plan = STAGE_PLAN[l.worldIndex];
+  const was = row ? plan[l.miniIndex - 1] : undefined;
+  if (row) plan[l.miniIndex - 1] = row;
+  try {
+    const cfg = row ? generateAllLevels().find((q) => q.id === l.id)! : l;
+    return stage(cfg, variant);
+  } finally {
+    if (own) direct[l.id] = own;
+    if (row) plan[l.miniIndex - 1] = was!;
+  }
 }
 
 // ---- time ----------------------------------------------------------------------------------------------------------------------------

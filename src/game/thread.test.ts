@@ -221,21 +221,22 @@ test('the toy is a DEV fixture only: outside a dev build its id is no stage, and
   assert.equal(threadFixtureConfig('thread'), null);
   assert.ok(!generateAllLevels().some((l) => l.id === THREAD_FIXTURE_ID));
   assert.ok(PIECE_KINDS.some((k) => k.id === 'thread'));
-  // (a stage with none gets no piece: every direct level of the game, and a sample of the rest)
-  // (3-3, the giant's level (direct/level33.ts, DIRECT-33G), lays threads, a fuse and an eye pair by its own data: it is held to laying
-  //  them; 3-4, the hum level (direct/level34.ts, DIRECT-34), lays its hum threads by its own data and NO fuse and NO eye pair: it is held
-  //  to exactly that (REL-0109); every other direct level and the sample lay none)
-  const s33 = generateStage({ ...generateAllLevels().find((l) => l.id === '3-3')!, unlocked: true }, 'normal');
-  assert.ok(s33.threads?.length && s33.fuses?.length && s33.eyes?.length, '3-3 lays its threads, its fuse and its eye pair');
-  for (const setting of ['normal', 'easy'] as const) {
-    const s34 = generateStage({ ...generateAllLevels().find((l) => l.id === '3-4')!, unlocked: true }, setting);
-    assert.ok(s34.threads?.length, `3-4 ${setting} lays its hum threads`);
-    assert.ok(!s34.fuses?.length && !s34.eyes?.length, `3-4 ${setting} lays no fuse and no eye pair`);
-  }
-  for (const id of [...Object.keys(DIRECT_LEVELS).filter((d) => d !== '3-3' && d !== '3-4'), '1-1', '3-1', '6-3']) {
-    const st = generateStage({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true }, 'normal');
-    assert.ok(!st.threads && !st.fuses && !st.eyes, `${id} lays one`);
-    assert.equal(PIECE_KINDS.find((k) => k.id === 'thread')!.start(st, {} as never), null);
+  // (ONE map of what each direct level lays by its own data (ENG-TESTS, the lead 12-11), held EXACTLY, both settings: 3-3, the giant's level
+  //  (direct/level33.ts, DIRECT-33G), threads, a fuse and an eye pair; 3-4, the hum level (direct/level34.ts, DIRECT-34), its hum threads,
+  //  NO fuse and NO eye pair (REL-0109). A direct level not in the map, and a sample of the rest, lays none and gets no piece. A direct
+  //  level that lays them adds its own line here when it merges)
+  const LAYS: Record<string, { threads: boolean; fuses: boolean; eyes: boolean }> = {
+    '3-3': { threads: true, fuses: true, eyes: true },
+    '3-4': { threads: true, fuses: false, eyes: false },
+  };
+  const none = { threads: false, fuses: false, eyes: false };
+  for (const id of [...new Set([...Object.keys(LAYS), ...Object.keys(DIRECT_LEVELS), '1-1', '3-1', '6-3'])]) {
+    for (const setting of ['normal', 'easy'] as const) {
+      const st = generateStage({ ...generateAllLevels().find((l) => l.id === id)!, unlocked: true }, setting);
+      const got = { threads: !!st.threads?.length, fuses: !!st.fuses?.length, eyes: !!st.eyes?.length };
+      assert.deepEqual(got, LAYS[id] ?? none, `${id} ${setting}: what it lays`);
+      if (!LAYS[id]) assert.equal(PIECE_KINDS.find((k) => k.id === 'thread')!.start(st, {} as never), null, `${id} ${setting}: no thread piece`);
+    }
   }
 });
 

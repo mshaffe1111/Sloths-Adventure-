@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+not ok 1 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 9197.401927
+  type: 'test'
+  location: '/tmp/claude-0/s/925728314027/scratchpad/rc/src/game/levels.test.ts:90:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-7: met-order flag gap 3350->800 2550; met-order flag gap 6400->9540 3140; last flag 12300 too far from the exit 15600 (3300)
+    + actual - expected
+    
+    + [
+    +   'met-order flag gap 3350->800 2550',
+    +   'met-order flag gap 6400->9540 3140',
+    +   'last flag 12300 too far from the exit 15600 (3300)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'met-order flag gap 3350->800 2550'
+    1: 'met-order flag gap 6400->9540 3140'
+    2: 'last flag 12300 too far from the exit 15600 (3300)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/925728314027/scratchpad/rc/src/game/levels.test.ts:99:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15090.958089
+EXIT 1

@@ -1,0 +1,4 @@
+3-7 as the RC lays it:           sprint target 1 width 18600 name The Hidden Door
+3-7 with its 0.10.7 row put back: relic_hunt target 3 width 19900 name Which Fern?
+3-7 restored:                     sprint target 1 width 18600 name The Hidden Door
+EXIT 0
