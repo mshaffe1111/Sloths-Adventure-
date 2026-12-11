@@ -68,7 +68,9 @@ and ledges, the heart, the hum, each place row, where each line is said and its 
 playable: castBots' counts line; (c) final.
 THE BAR (the level card, plus): tsc; registrycheck 3-7 PASS; the whole unit suite once in the background right after it is laid (every
 red read); directLevel37.test.ts green; castBots 3-7 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median
->= 2:20, 0 strands, rescues named; ENG-37B's wanderer on 3-7 hears rung 1 then rung 2; seedlist --check both settings; the lock vs your
+>= 2:20, 0 strands, rescues named; ENG-37B's wanderer on 3-7 hears rung 1 then rung 2; seedlist --check both settings; paintcheck on 3-7 (`npx tsx tools/engine/paintcheck.ts --stages 3-7 --known`): the
+old hand-built 3-7's ids in tools/engine/paintcheck.known.json that your level fixed come OFF that shrink-only list in your branch
+(3-2, 3-3, 3-5 and 3-6 each met 'FIXED, still listed' only at release and cost a CI re-run); the lock vs your
 merged base: ONLY 3-7 moved; drawcheck 3-7 ALONE both ways; the lines trace on 3-7 (says.mts + trace.py, lessons off AND a fresh save):
 every line ok AND said at its place (the roof lines on the roof, the first-thread line west, none at the start but the start line);
 stills of every beat from the real game, 390x844 and 844x390 (the hub and knot, the dead end with the mouth across, the first thread in

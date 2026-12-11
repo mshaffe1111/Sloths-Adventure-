@@ -58,7 +58,9 @@ said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) 
 THE BAR (the level card, plus): tsc; registrycheck 3-8 PASS; the whole unit suite once in the background right after it is laid (every
 red read); beadCheck on 3-8 both settings (every toss lands where its own light shows a ledge); directLevel38.test.ts green; castBots 3-8
 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median >= 2:20, 0 strands, 0 put-pasts, rescues named; a
-planted skill-off FAILS; seedlist --check both settings; the lock vs your merged base: ONLY 3-8 moved; drawcheck 3-8 ALONE both ways; the
+planted skill-off FAILS; seedlist --check both settings; paintcheck on 3-8 (`npx tsx tools/engine/paintcheck.ts --stages 3-8 --known`): the
+old hand-built 3-8's ids in tools/engine/paintcheck.known.json that your level fixed come OFF that shrink-only list in your branch
+(3-2, 3-3, 3-5 and 3-6 each met 'FIXED, still listed' only at release and cost a CI re-run); the lock vs your merged base: ONLY 3-8 moved; drawcheck 3-8 ALONE both ways; the
 lines trace on 3-8 (says.mts + trace.py, lessons off AND a fresh save): every line ok; stills of every beat from the real game, 390x844
 and 844x390 (the drip, set down and lit, the cradle and its gate, a toss up, a throw forward, a miss rolling home, the eyes closing, the
 shaft from below and mid-climb, the look down, the card). Say plainly what looks rough.
