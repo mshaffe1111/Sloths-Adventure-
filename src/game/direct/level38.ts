@@ -25,7 +25,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
  *  step on the way is one he can double-jump: he would leave the bead below him (a bead under him never rolls home: BEAD.high is over him) */
 export const Y = { low: 2600, sh1: 2320, sh2: 2270, sh3: 1990, top: 1990 - 9 * 140, top2: 1990 - 10 * 140, height: 2900 } as const;
 /** the shaft's ledges: each RISE over the last (a double jump; a toss lands +111 ahead at this rise), STEP across, W wide (3-82's) */
-export const SHAFT = { base: 12840, rise: 140, step: 150, w: 140 } as const;
+export const SHAFT = { base: 13090, rise: 140, step: 150, w: 140 } as const;
 const COLS = [0, -1, -2, -3, -2, -1, 0, 1].map((k) => SHAFT.base + k * SHAFT.step);
 /** beat 6's twist: the cradle on an island in pit C that only a throw reaches (true), or the fallback without it (false: the lead's
  *  2:34 PM order, swapped in only if the bot's throw-into-a-cradle skill misses its 3:45 PM stop) */
@@ -45,7 +45,7 @@ export const LINES_38 = Object.fromEntries(Object.entries(LINE_IDS_38).map(([k, 
 
 /** where each piece stands (x), beat by beat: the tests and the stills read them here */
 export const X = {
-  width: 16290, spawn: 160, exit: 15990,
+  width: 16540, spawn: 160, exit: 16240,
   /** beat 1: the dark starts; one eye pair, far back; the drip */
   dark: 500, sayStart: 450, eyes1: 1000, drip: 1250,
   /** beat 2: her second card; the cradle on flat moss (the bead SET DOWN into it latches it) and its gate, the way on */
@@ -71,21 +71,21 @@ export const X = {
    *  ledge on the cliff's face, then the high shelf) and pit E on the high shelf (two ledges) */
   pitC: TWIST ? [10300, 10700] as const : [10300, 10540] as const, island: [10525, 10605] as const, cradle2: 10565,
   pitCLedge: TWIST ? 10440 : 10420, gate2: 10790,
-  cliff2: 11100, tossLedge2: { x: 10990, y: Y.sh2 - 140 }, pitE: [11500, 12220] as const, pitELedges: [11620, 11860, 12100] as const,
+  cliff2: 11350, tossLedge2: { x: 11240, y: Y.sh2 - 140 }, pitE: [11750, 12470] as const, pitELedges: [11870, 12110, 12350] as const,
   /** beat 7: the shaft: Dot's line at its foot, Pokey's after; the eight ledges (SHAFT); the top's rock from shelf0; two eye pairs on
    *  its dark left side (each leaves as the bead lights the span under it: ledge 3, ledge 5); the painted shaft behind it */
-  sayShaft: 12400, sayShaftPokey: 12500, shelf0: SHAFT.base + SHAFT.step + SHAFT.w / 2 + 20,
-  eyesShaft: [{ x: 12290, y: Y.sh3 - 380 }, { x: 12410, y: Y.sh3 - 980 }] as const, shaftWall: 12690,
+  sayShaft: 12650, sayShaftPokey: 12750, shelf0: SHAFT.base + SHAFT.step + SHAFT.w / 2 + 20,
+  eyesShaft: [{ x: 12540, y: Y.sh3 - 380 }, { x: 12660, y: Y.sh3 - 980 }] as const, shaftWall: 12940,
   /** beat 8: the top: pit F, two jobs at once: a toss up onto the ledge hung over it (140 over the top), then a throw across from that
    *  ledge to the last shelf (as high as the ledge); the last cradle and its gate (the room's way on). Beat 9: Pokey's line, the exit */
   /** beat 8, pit H, the long ledge: one ledge 300 wide in it: a throw out onto it, carried along it (a shown ledge stays under his feet),
    *  a throw on from its far end */
-  pitH: [13340, 13840] as const, pitHLedge: { x: 13590, w: 300 },
-  pitF: [14340, 14640] as const, pitFLedge: 14460, cradle3: 15140, gate3: 15390, sayOut: 15690,
+  pitH: [13590, 14090] as const, pitHLedge: { x: 13840, w: 300 },
+  pitF: [14590, 14890] as const, pitFLedge: 14710, cradle3: 15390, gate3: 15640, sayOut: 15940,
   /** flags every 1,500-1,900 px of path (a climb counts as path: pathLen), each by a hard part; one just before the shaft, one at its
    *  top. Easy: a heart by each, on a floor (120 past it, or 120 before where past it is a pit or a gate) */
-  flags: [700, 2380, 4000, 5900, 7690, 9540, 11160, 12780, 13140, 14700] as const,
-  easyHearts: [820, 2260, 3880, 6020, 7570, 9420, 11280, 12660, 13260, 14820] as const,
+  flags: [600, 2100, 3460, 4990, 6890, 8740, 10240, 11460, 13060, 13500, 15060] as const,
+  easyHearts: [720, 2220, 3580, 4870, 7010, 8970, 10120, 11580, 12940, 13380, 15180] as const,
 } as const;
 
 /** the shaft's ledges (middle x, top y), from the foot */
@@ -175,23 +175,23 @@ function layout(s: Setting): DirectLayout {
       says: [{ x: X.sayBlink, text: LINES_38.blink, story: 'Dot' }],
     },
     {
-      name: '6 the twist', x0: 10250, x1: 12340,
+      name: '6 the twist', x0: 10250, x1: 12590,
       floors: [...(TWIST ? [fl(X.island[0], X.island[1], Y.sh2)] : []), fl(X.pitC[1], X.cliff2, Y.sh2), fl(X.cliff2, X.pitE[0], Y.sh3), fl(X.pitE[1], X.shelf0, Y.sh3)],
     },
     {
-      name: '7 the shaft', x0: 12340, x1: X.shelf0,
+      name: '7 the shaft', x0: 12590, x1: X.shelf0,
       eyes: X.eyesShaft.map((e) => ({ x: e.x, y: e.y, lit: 160 })),
       // (the painted shaft's back wall, its foot on the shaft's floor, behind the eight ledges: backdrop.ts 'shaft', SHAFT_PLACE)
       backdrops: [{ kind: 'shaft', x: X.shaftWall, floor: Y.sh3 }],
       says: [{ x: X.sayShaft, text: LINES_38.shaft, story: 'Dot' }, { x: X.sayShaftPokey, text: LINES_38.shaftPokey, story: 'Pokey' }],
     },
     {
-      name: '8 the top', x0: X.shelf0, x1: 15540,
+      name: '8 the top', x0: X.shelf0, x1: 15790,
       // (the top's rock is the shaft's right wall, down to the bed; pit F cut in it; the last shelf past it)
       floors: [fl(X.shelf0, X.pitH[0], Y.top), fl(X.pitH[1], X.pitF[0], Y.top), fl(X.pitF[1], X.width, Y.top2)],
     },
     {
-      name: '9 out', x0: 15540, x1: X.width,
+      name: '9 out', x0: 15790, x1: X.width,
       says: [{ x: X.sayOut, text: LINES_38.out, story: 'Pokey' }],
     },
   ];
