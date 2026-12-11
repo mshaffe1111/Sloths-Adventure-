@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -458,6 +458,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ('the way on is 117 px up', the 3-82 piece's numbers): RULED KNOWN (named exactly); the shaft step for the youngest tier on the next list.
   Stills LOOKED AT by the lead: 15 eyes (amber pair, bead in arms), 19 pit C latched, 29 card ('Throw the Light', 'Something Still'; its 0:17 /
   score 0 are the stills tool's placement). Waits on ENG-HUSH for the lines.
+  4:26 PM: ENG-SLOT bd28d3eed [skip ci] (REPORTED): known list from BASE builds, layouts 1-16, both settings = 32 slots (1-1 x3, 4-1 x21, 4-6 x8; 12
+  walked, all falls); held also by a walkable gap <= 60 or a wall at the joint. Its live scan takes ~9 min: RULED out of the unit suite into a
+  CI tools gate beside paintcheck (gates.yml + gates.md), fast parts stay in the test. ENG-HUSH (REPORTED): 3-8 page probe 9/10 SEEN on a
+  scratch merge; 'Did... the dark just blink?' (x10860) MISSING, cause unknown (not the room hush, not the reveal hush); 3-6 control 7/7;
+  World 8 has no own line in a room. RULED: ship ENG-HUSH's final; DIRECT-38's full page trace (fixed pagebot) decides whether the 10th is a
+  probe artifact (it starts in soft water) or a real miss (then back to the engine line). ENG-SLOT final first.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
