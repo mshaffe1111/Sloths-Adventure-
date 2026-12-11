@@ -51,13 +51,16 @@ const SHOTS = [
   { id: '4-river', pin: D.river - 200, init: 'e.__t0 = undefined;', when: `e.darkShow < 0.02 && ${settle(2.5)}` },
 ];
 
+// (DOORSHOOT_ONLY=5,6 a few shots by their number; DOORSHOOT_ORIENT=land one orientation: a re-shoot)
+const only = process.env.DOORSHOOT_ONLY?.split(',');
+if (only) for (let i = SHOTS.length - 1; i >= 0; i--) if (!only.includes(SHOTS[i].id.split('-')[0])) SHOTS.splice(i, 1);
 const browser = await chromium.launch();
 const ORIENTS = [
   { id: 'port', viewport: { width: 390, height: 844 } },
   { id: 'land', viewport: { width: 844, height: 390 } },
 ];
 let bad = 0;
-for (const o of ORIENTS) {
+for (const o of ORIENTS.filter((q) => !process.env.DOORSHOOT_ORIENT || q.id === process.env.DOORSHOOT_ORIENT)) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_wayside_off', '1'); } catch { /* none */ } }, setting);
