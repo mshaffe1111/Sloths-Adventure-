@@ -65,16 +65,36 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
 - **Finding.** The wait still matters with DRIFT in. A probe of 3-5 over 80 pairs (5 bot/settings x seeds 25-40, wait+react OFF vs ON; `job5-probe-*.txt`):
   - middle Easy is rescued with the wait OFF on rolls 26, 34 and 39 (rescues 1); with it ON, shrine, 0 rescues, 0 lives;
   - the other four bot/settings show no rescue either way.
+  The 80-pair probe (3-5, seeds 25-40, castRun with waitOutSleeper+railReact OFF, then ON):
+
+| bot, setting | pairs | wait OFF: rescued | wait ON: rescued | lives lost (both) | not at shrine (both) | rolls rescued with the wait OFF |
+|---|---|---|---|---|---|---|
+| adult normal | 16 | 0 | 0 | 0 | 0 | - |
+| child easy | 16 | 0 | 0 | 0 | 0 | - |
+| kid easy | 16 | 0 | 0 | 0 | 0 | - |
+| middle easy | 16 | 3 | 0 | 0 | 0 | 26, 34, 39 |
+| middle normal | 16 | 0 | 0 | 0 | 0 | - |
+
 - **Fix.** The plant is re-founded on roll 26, with both arms and every assert kept. It runs against the real head, so no old-clamp switch went into rail.ts (told to the lead, 7:4x PM).
 - **Counts.** castBots.test.ts whole: tests 29, pass 29, fail 0 (`job5-castBots-green.txt`). Planted, the wait-out never holds (`job5-red-nowait.txt`): fail 1.
 
 ## The rest of the bar
 - `npx tsc --noEmit -p .` EXIT 0 on 1393e1434; generalitycheck PASS (26 literals, 26 known).
-- LOCK, CASTBOTS 3-6 AND THE TOUCHED-TESTS RUN: see the section below.
+- **Lock** (lockall --layouts 16, the tool's own comparison: `lockcmp.mjs`, `lock-compare.txt`). Base 39708af4b vs head 95f66006e, on World 3
+  (3-1 to 3-10) and the other set-goal stages (2-5, 2-9): 384 builds each. **11/12 unchanged; only 3-6 moves: `collectibles` (its two things, 42 px
+  left) and `size` (its Easy goal 2 -> 1).** The first head run (1393e1434) also showed 3-6 Easy `normalGoal` 2 -> 1. It was harmless (nothing reads it
+  on a direct level), but untrue, so withGoals now keeps Normal's goal as designed (StageSpec.count; 95f66006e). The toy 3-88 is not a
+  worldsData stage, so it is not in the lock; its move shows in its stills and in fernPiece.test (green).
+- **castBots 3-6 seeds 1-12, both settings, all five bots** (`castbots-3-6.txt`, on 1393e1434, which has the same doors and things as the head):
+  every row PASS 12/12, lives 0, under the floor 0 (a PASS is shrine + goal + 0 rescues). castBots prints no `dark.unlit` field. 3-6's dark is held
+  by directLevel36.test (darkRims), green on the head.
+- **Final head 95f66006e:** goalsEasy + directLevel36 + fernPiece + pickups, tests 32, pass 32, fail 0 (`final-goals-fern-pickups.txt`).
+- **Touched files** (every test file importing lay.ts, direct/level3x, stageSheets, WorldMap, stageDrawKeys or registrycheck, plus goalsEasy,
+  helpRungFlight, pickups, petals, castBots, railHunter): `touched.txt`. TOUCHED_RESULT
 
 ## Not run / cut
 - The full lock (every stage, 16 layouts) is cut. At about 1 min a stage it would have run about 80 min, past the hard stop. It was run on World 3
-  (3-1 to 3-10), which holds every level the direct lay builds. The other changes do not reach other stages' builds: the map card is UI, the preload rows are not
+  (every level the direct lay builds) and the set-goal stages 2-5 and 2-9 (withGoals' changed branch). The other changes do not reach other stages' builds: the map card is UI, the preload rows are not
   hashed, and DRIFT's rail change has its own lock in its report.
 - drawcheck 3-6: not run. Job 3 moved no platform or art. Only a hidden relic's x moved, so only where its find text pops moved.
 - The full suite: not run (the release runs it). worldsData.ts only gained a function, so the files that import it were not all run.
