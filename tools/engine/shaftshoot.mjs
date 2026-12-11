@@ -120,9 +120,10 @@ try {
     await step(1000);
     await shot('3-gate-up-bead-home');
     // 4-5: the eye pairs before (the shaft dark, the bead in his hands at its foot) and as the span by the low pair lights (bead on ledge 2)
-    await stand(LEDGE[1].x, LOW, -1);
+    // (he stands under ledge 2 facing the shaft's dark left side, where the low pair watches; the view settled on him first)
+    await stand(LEDGE[2].x, LOW, -1);
     await bead({ held: true });
-    await step(900);
+    await step(3000);
     await shot('4-eyes-before');
     await bead({ ledge: 2 });
     // (the pair leaving, as a sequence: it narrows, slides away from the light, fades and is gone; never a pop)
