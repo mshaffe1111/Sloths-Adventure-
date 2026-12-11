@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:39 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:46 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -64,20 +64,29 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   DIRECT-36's part-2 hash.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
   let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
-  hard stop 3 h (~1:21 PM).
+  hard stop 3 h (~1:21 PM). LOOK 1 (the lead, 10:46 AM, diff + planted log + loopbots-1 READ at f96ec0351): live code moves only for flags
+  that carry `order` (flagFurther/metOrder, levelCheck); 6/6 planted RED; kid 24/24 0 rescues; the root re-laid rolled from the map, kept down
+  after a respawn. No stills on the branch yet (asked). Sent back: a doc comment jammed onto thread.ts's knotGap line. ITS FINDINGS, RULED:
+  the HUD bar reads x, so on a loop it runs BACKWARDS going west -> P5b, ENG-37A's (the bar reads the met order on a loop; nothing live moves);
+  a missed roof-root catch over the hub costs the whole climb -> DIRECT-37 makes that miss cheap (a flag or catch ledge at the roof).
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
+  LOOK 1 (the lead, 10:46 AM, diff READ): lose() is unchanged for every thing but the bead (fails and the sound still counted once; only a
+  rollHome item takes mode 'roll'); useRealInput's taps are opt-in; the bead's ITEM row light 200, carried 0.
 - WAITING: ENG-37B (brief briefs-1211/eng-37b.txt, toy 3-85) starts on 3aa4ebf5c when ENG-36R ends. ENG-38B (brief briefs-1211/eng-38b.txt,
   toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
-- ART (the lead, HF sandbox 6b1c1596cc12545d6560fbe4, ~10:24 AM): 3-7's 18 takes + 3-8's 16 done; re-takes: the tunnel wall (every take had
-  a hole: picked one, cropped clean) and the shaft (every take had a sloth painted in it). Picks CHECKED by eye; cut of 10 pieces done,
-  the shaft re-take next; then the files go to reference/art/hf37/ and to the lanes.
+- ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
+  file and its world size against Pokey), commit 9236948325d8. 3-7: root knot, glowing river, river mouth, tunnel wall, rolled root, let-down
+  root. 3-8: glow-bead, cradle dead and lit, light-only ledge, shaft. Re-takes: the tunnel wall (a hole in every take: cropped clean) and the
+  shaft (a sloth, then a ladder, painted in: cropped clean). The lead LOOKED at every piece after the clean (background patches and the pale
+  outline cleared). Handed out: root pieces -> ENG-37A; the bead -> ENG-38A; river, mouth, tunnel wall -> ENG-37B; cradle, ledge, shaft
+  -> ENG-38B (in its brief).
   LANE ORDER: ENG-36R ends -> ENG-37B; DIRECT-36 part 2 ends -> REL-1210 phase 2; ENG-37A ends -> ENG-38B; ENG-37B ends -> DIRECT-37
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
-0. Before DIRECT-38: helpRungFlight's liana-over-water tests read 3-8's GENERATED roll 1 (ENG-36R, 12-10): move them to a toy row first.
+0. DONE (REPORTED by ENG-38A, P0 at fa972ef3a): helpRungFlight's liana tests fly a toy (3-84), not 3-8's generated roll; 22/22, planted RED.
 0. After 3-6 ships: a REACTION line (a fern's crouch line) waits storyGapMs 8 s behind any card (dotGuide.ts:739): a reaction should land
    while he is still reacting. Engine job; 3-6 avoided it in data (12-10).
 1. 3-7: ENG-37A's plan -> half A + ENG-37B half B -> the lead's painted art (HF) -> the merge box, frozen -> DIRECT-37 (the level) ->
