@@ -1052,6 +1052,8 @@ export class KitPlay {
       // (the glow-bead: it rolls back to his feet from where it went, never to its source and never gone)
       it.roll = { x: it.body.x, y: it.body.y, t: 0 };
       it.mode = 'roll';
+      // (a throw of his that was lost: the room's 'roll' line, the first time, ENG-38B)
+      if (it.thrown) this.told(room, 'roll', h, 3.5);
       return;
     }
     it.mode = it.fromSource ? 'wait' : 'gone';

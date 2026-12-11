@@ -172,9 +172,10 @@ export interface Beat {
    * ledges. `say`: Dot's line the first time he holds it. `cradles` (ENG-38B, puzzleKit.ts 'cradle'): each a stone pot on a floor at
    * `x`; the bead set or thrown into it latches it for good, the kit's latching gate at `gate` (its door's foot on `gate.floor`, default
    * the cradle's floor; `h` its wall's height, default KIT.gateH) lifts, and the bead rolls home to his feet. The room's way on is its
-   * last cradle's gate. Checked: the drip on a floor, inside x0..x1, each ledge inside the room, each cradle and gate on a floor in it
+   * last cradle's gate. `rolled`: Dot's line the first time a bead he threw is lost and rolls home (the kit's RoomTips.roll). Checked:
+   * the drip on a floor, inside x0..x1, each ledge inside the room, each cradle and gate on a floor in it
    */
-  beads?: Array<{ drip: Spot; x0: number; x1: number; up?: number; down?: number; ledges?: Array<{ x: number; y: number; w: number }>; say?: string;
+  beads?: Array<{ drip: Spot; x0: number; x1: number; up?: number; down?: number; ledges?: Array<{ x: number; y: number; w: number }>; say?: string; rolled?: string;
     cradles?: Array<Spot & { gate: { x: number; floor?: number; h?: number } }> }>;
   /** DOT CARRIES THE LIGHT from x0 (to x1, default the world's end): a glowworm rides on her back and her light follows him (dotLamp.ts,
    *  pieces/lampPiece.ts); every hazard in it glows on its own or is in her full light 200 px before he reaches it (lampCheck.ts) */
@@ -510,7 +511,7 @@ function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { be
       // (with cradles the way on is the last one's gate, and past it; else the drip, as before)
       exit: last ? BEAD_GATE_IDS[cradles.length - 1] : 'drip',
       beyond: last ? { ...on(last.gate.x, last.gate.floor ?? last.floor), dx: on(last.gate.x, last.gate.floor ?? last.floor).dx! + 120 * Math.sign(last.gate.x - last.x || 1) } : at(q.drip.x), ground,
-      ...(q.say ? { tips: { hold: q.say } } : {}),
+      ...(q.say || q.rolled ? { tips: { ...(q.say ? { hold: q.say } : {}), ...(q.rolled ? { roll: q.rolled } : {}) } } : {}),
     };
   });
 }

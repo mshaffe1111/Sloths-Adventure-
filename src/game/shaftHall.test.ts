@@ -9,6 +9,8 @@
  *       over him stays where it is
  *   P5  the eye pairs beside the shaft: there while the shaft is dark, and as the bead lights the span by one it narrows, slides away from
  *       the light and is gone; a pair the light does not reach stays. No hit box: nothing about him changes
+ *   (c) the room's 'roll' line (RoomTips.roll, the bead row's `rolled`; a TEST line laid on the toy here only): said the first time a bead
+ *       he THREW is lost and rolls home, and never for a cradle's roll home, a respawn's or one left out of reach
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,15 +27,22 @@ type It = { variant: string; mode: string; x: number; y: number; plat: number };
 type Room = {
   box: { x0: number; x1: number; y0: number; y1: number };
   items: It[]; ledges: Array<{ lit: boolean; plat: { id: number; x: number; y: number; width: number; broken?: boolean } }>;
-  cradles: Array<{ x: number; y: number; lit: boolean }>; gates: Array<{ open: boolean }>;
+  cradles: Array<{ x: number; y: number; lit: boolean }>; gates: Array<{ open: boolean }>; told: Set<string>;
 };
-type Kit = { rooms: Room[]; held: unknown; output(room: Room, id: string): boolean };
+type Kit = { rooms: Room[]; held: unknown; output(room: Room, id: string): boolean; onRespawn(): void };
 type EyesRun = { phase: string };
 type Eng = { kit: Kit; player: { x: number; y: number; vx: number; vy: number; grounded: boolean; facing: 1 | -1 }; pieces: Array<{ kind: string; runs?: EyesRun[] }>; stop(): void };
 
-function hall(setting: Setting) {
+/** the toy's layout, with a test 'roll' line on its bead row when asked (words on the toy only) */
+function layout(s: Setting, rolled?: string) {
+  const L = shaftToyLayout(s);
+  if (rolled) L.beats[0].beads![0].rolled = rolled;
+  return L;
+}
+
+function hall(setting: Setting, rolled?: string) {
   setDifficulty(setting);
-  DIRECT_LEVELS[SHAFT_TOY] = { id: SHAFT_TOY, layouts: [{ normal: shaftToyLayout('normal'), easy: shaftToyLayout('easy') }] };
+  DIRECT_LEVELS[SHAFT_TOY] = { id: SHAFT_TOY, layouts: [{ normal: layout('normal', rolled), easy: layout('easy', rolled) }] };
   const r = withFixtureConfig(threadFixtureLevel(SHAFT_TOY), () => new RealPlay(SHAFT_TOY, 1));
   r.useRealInput(undefined, true);
   const e = r.e as unknown as Eng;
@@ -46,7 +55,7 @@ function hall(setting: Setting) {
     n(12);
   };
   const tap = () => { r.frame({ punch: true }); n(20); };
-  const thro = () => { r.frame({ kick: 1 }); n(60); };
+  const thro = (d: 1 | -1 = 1) => { r.frame({ kick: d }); n(60); };
   /** stand him at x on the floor y, facing `f`, still (a mechanics test: where he stands is the input) */
   const stand = (x: number, y: number, f: 1 | -1) => {
     Object.assign(e.player, { x, y, vx: 0, vy: 0, facing: f });
@@ -180,6 +189,50 @@ for (const setting of ['easy', 'normal'] as const) {
       h.lay(L[3].plat.id, S[3].x, S[3].y);
       h.n(3);
       assert.deepEqual(h.eyes(), ['gone', 'leaving'], 'on ledge 3 the high pair goes');
+    } finally {
+      h.done();
+    }
+  });
+
+  test(`(c) ${setting}: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach`, () => {
+    const h = hall(setting, 'TEST: it came back');
+    try {
+      const L = h.room.ledges, S = T.ledges;
+      const said = () => h.room.told.has('roll');
+      h.go(T.drip - 30);
+      h.tap();
+      // (a latch's roll home: quiet)
+      h.go(T.cradle - 40);
+      h.tap();
+      h.n(Math.ceil(BEAD.roll * 30) + 10);
+      assert.equal(h.room.cradles[0].lit, true);
+      assert.equal(said(), false, 'a cradle\'s roll home says nothing');
+      // (a respawn's roll home: quiet)
+      h.lay(L[0].plat.id, S[0].x, S[0].y);
+      h.stand(S[0].x - 160, T.low, 1);
+      h.e.kit.onRespawn();
+      h.n(Math.ceil(BEAD.roll * 30) + 10);
+      assert.ok((h.bead.mode as string) === 'rest' && h.bead.y === T.low, `it rolled home on the respawn (${h.bead.mode})`);
+      assert.equal(said(), false, 'a respawn\'s roll home says nothing');
+      // (left out of reach, two ledges over him: quiet)
+      h.lay(L[1].plat.id, S[1].x, S[1].y);
+      h.n(Math.ceil((BEAD.wait + BEAD.roll) * 30) + 12);
+      assert.ok((h.bead.mode as string) === 'rest' && h.bead.y === T.low, `it rolled home from out of reach (${h.bead.mode} ${Math.round(h.bead.y)})`);
+      assert.equal(said(), false, 'an out-of-reach roll home says nothing');
+      // (a throw of his lost out of the room, back past the drip: the line, once)
+      h.go(h.e.player.x < h.bead.x ? h.bead.x - 24 : h.bead.x + 24);
+      h.tap();
+      assert.equal(h.bead.mode as string, 'held');
+      h.stand(T.spawn, T.low, -1);
+      h.thro(-1);
+      assert.ok(['roll', 'rest'].includes(h.bead.mode as string), `lost, it rolls home (${h.bead.mode})`);
+      assert.equal(said(), true, 'a lost throw says the line');
+      h.n(Math.ceil(BEAD.roll * 30) + 10);
+      h.tap();
+      h.stand(T.spawn, T.low, -1);
+      const before = h.room.told.size;
+      h.thro(-1);
+      assert.equal(h.room.told.size, before, 'and only the first time');
     } finally {
       h.done();
     }

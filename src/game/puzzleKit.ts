@@ -189,6 +189,9 @@ export interface RoomTips {
   climb?: TipLine;
   /** the first light the room's glow finds (a hidden step) */
   lit?: TipLine;
+  /** the first time a THROWN or tossed glow-bead is lost and rolls home to him (ENG-38B; never a cradle's roll home, never a respawn's,
+   *  never one left out of reach) */
+  roll?: TipLine;
 }
 
 export interface RoomSpec {
