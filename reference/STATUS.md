@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -69,6 +69,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   fault 1 (REPORTED). Job 2: 3-4's liana water is teaching water (no life lost), so the tests fly on 3-8's generated roll 1 (deadly water):
   22/22, planted 21 fails; ACCEPTED for tonight (3-8 is the next hand-made level: Next). Job 3 CHANGED: the gate IS the painted rock with the
   hole (puzzlePlay.ts:2141), so the gate stays and the thing moves 42 px left, clear of it, still in the fern's leaves (reach 64); ACCEPTED.
+  LOOK 19 (7:35 PM), t-eng-36r at 18b93fafe READ (src diff vs 39708af4b): lay.ts writes heldEasyGoal on an Easy build of a countSet stage and
+  places a door's thing at min(x, gate near side - 16); worldsData stageDescription fills {n} per setting and WorldMap reads difficulty via
+  useSyncExternalStore; directLevel36 test 1 'easy ? 1 : 2' with the ruling quoted; helpRungFlight on 3-8 with the reason and the toy-row
+  note in its comment; STAGE_DRAWS '3-6': ['props2'] and W3_CAP_STAGES + '3-6'; registrycheck and a shared stageDrawKeys.ts (job 4, its log
+  to read). No test loosened in what the lead read. Due: job 5 (the castBots.test plant), the Easy-goal stills, door stills, castBots 1-12,
+  lock, the final. Budget to ~8:10 PM, hard stop ~8:55 PM. DIRECT-36 idle for its hash (the rude-fern move laid); REL-1210 idle for phase 2.
   DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
   (its own count line 'dark.unlit 0' REPORTED: the rows are not in the log); the WALKED crouch probe (no teleport; the rude fern from flag
   13200): 'Nope...' on screen 1.69 s (upright) / 1.70 s (sideways) after the crouch; 'See? Rude...' 6.76 / 6.84 s, held behind Pokey's
