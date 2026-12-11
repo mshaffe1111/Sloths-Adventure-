@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -692,6 +692,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   dotLinesData keeps 3-7's rows and 3-8's shortened rows (hold 'Ooh, warm! Put it down. Let it look.', cradle 'Heavy enough to hold a door. Unlike
   me.', way.3-8 Pokey's line); thread LAYS both lines (3-7 threads only; 3-8 eyes only): CHECKED right. ENG-FALL just started (plan ~6:53).
   Look 17 armed +30.
+  6:41 PM: ENG-FALL PLAN (6:41 PM, READ): THREE places: (1) W4 protoStage.ts closeGap :5442-5455 runs the higher plank on to the lower (rise ~24 =
+  plank height) -> a halfway 24-px step in the gap, planks unmoved (4-1, 4-6 only); (2) 1-1's seam pit gen2/pipeline.ts pitUnder/pitSteps :3582-3595
+  puts the pit floor 22-24 under a thin log lip -> floor lifted to a walk-up under the lip's top; (3) catchUnder :2270-2287 cuts the bough around a
+  thin log whose bottom is level -> the bough runs on under it. One pure helper beside SLOT. RULED: accepted; (A) engine.ts untouched, STEP_WALK 14
+  pinned by a test reading engine.ts:3125; (B) fix the physical band (rise 15-26) after ONE RealPlay rise-18 probe proves the fall; widening the
+  RULE is a second step (slotcheck 1-16 with it on the fixed head: 0 or a list; anything outside the three shapes STOPS to the lead, never listed);
+  generator fixes first. Every push [skip ci] tonight, the final too. Hard stop 9:28 PM. NEXT LIST (its finding): a soft pit floor ending at a thin
+  lip's side at any depth lets him walk off into the hole under the lip (pitHoleFill fills only to earth within PIT_JOIN; 1-1 softFalls sets him back).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
