@@ -77,9 +77,10 @@ function settle(f: Flight, n0: number) {
 }
 
 // ───────────── the pieces, read from the stages as laid ─────────────
-/** 3-8's first liana over its water, and the ledge before it (read from the stage as laid, roll 1: World 3's liana over deadly water, a
- *  let-go a lost life. Was 3-6's: the hand-made 3-6 has no liana over water, its pit is moss, ruled 12-10. Not 3-4: its one liana over
- *  water is teaching water (safeWater), which sets him back with no lost life; ENG-36R) */
+/** 3-8's first liana over its water, and the ledge before it: 3-8's GENERATED roll 1 has deadly water under a liana (a let-go is a lost
+ *  life), read from the stage as laid. Was 3-6's: the hand-made 3-6 has no liana over water, its pit is moss, ruled 12-10. Not 3-4: its
+ *  one liana over water is teaching water (safeWater), which sets him back with no lost life. 3-8 is the next level to be hand-made, so
+ *  this moves to a toy row before DIRECT-38 (the lead's Next list; ENG-36R, the lead's ruling 12-10) */
 function lianaOverWater(e: Eng): { v: Vine; from: Platform } {
   const water = e.currentStage.waterY!;
   for (const v of e.vines) {
