@@ -1,0 +1,4 @@
+generalitycheck on t-eng-38a tree (64640d4ee), Fri Dec 11 10:59:50 EST 2026
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0

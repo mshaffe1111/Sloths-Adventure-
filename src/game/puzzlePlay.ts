@@ -1812,6 +1812,16 @@ export class KitPlay {
     return e ? { ...e, id: room.spec.exit } : { x: (room.box.x0 + room.box.x1) / 2, y: room.box.y1 - 80, r: 40 };
   }
 
+  /** where the view leans in a bead room (camFocus): the bead in the air or rolling (its box round it), lying on a ledge (the whole
+   *  ledge its light shows), lying on other ground (round it), dripping fresh (its drip's floor) */
+  private beadFocus(room: RoomRun, it: ItemRun): Focus {
+    if (it.mode === 'wait') return { x: it.home.x, y: it.home.y - 20, r: 40 };
+    const x = it.mode === 'fly' ? it.body.x : it.x, y = it.mode === 'fly' ? it.body.y : it.y;
+    const ld = it.mode === 'rest' ? room.ledges.find((l) => l.plat.id === it.plat) : undefined;
+    if (ld) return { x: ld.plat.x + ld.plat.width / 2, y: ld.plat.y - 20, r: ld.plat.width / 2 + 24 };
+    return { x, y: y - it.r, r: 40 };
+  }
+
   /** a piece's box (world), by id: what must show of it (a cage and its floor, a seesaw's whole plank and its raised end, a gate) */
   private pieceBox(room: RoomRun, id: string): CamBox | null {
     const lf = room.lifts.find((q) => q.spec.id === id);
@@ -1950,7 +1960,13 @@ export class KitPlay {
     this.ears = ears;
     if (this.pan) return { x: this.pan.x, y: this.pan.y, zoom: 1, pan: true };
     if (this.inRoom < 0) return (this.framed = null);
-    const f = this.focusPt;
+    // (a glow-bead room: "see first, then go". While the bead is out of his hands, flying, rolling home or lying where it landed, the
+    //  view leans to it and frames the ledge it lies on with him (beadFocus); in his hands the room lets go and the view follows him as
+    //  it does anywhere, eased out over ROOM_CAM.blend by the engine. Every other room as before)
+    const room = this.rooms[this.inRoom];
+    const bead = room.items.find((q) => ITEM[q.variant].rollHome);
+    if (bead && (bead.mode === 'held' || bead.mode === 'gone')) return (this.framed = null);
+    const f = bead ? this.beadFocus(room, bead) : this.focusPt;
     const hero = heroBox(p.x, p.y);
     const keys = this.keyBox(this.rooms[this.inRoom], f, vw / floor, vh / floor, ears, hero);
     const box = unionBox(keys, hero);

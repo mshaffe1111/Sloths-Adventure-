@@ -1,0 +1,8 @@
+P7 RED: beadCamera.test.ts with camFocus as at 64640d4ee (the bead room's view leans to its drip; no bead focus, no let-go), Fri Dec 11 11:12:48 EST 2026
+not ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+not ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+# pass 0
+# fail 2
+EXIT 1
+  error: '390x844 fwd from 2479,490: bead rest at 2773,490; view 1924..2560 x -376..1000: the landed bead is in view'
+  error: '390x844 fwd from 2479,490: bead rest at 2773,490; view 1924..2560 x -376..1000: the landed bead is in view'

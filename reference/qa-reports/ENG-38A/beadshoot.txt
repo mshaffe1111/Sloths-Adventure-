@@ -1,4 +1,4 @@
-stills of the glow-bead (the lead's painted bead) on the bead hall 3-83, t-eng-38a tree, Fri Dec 11 10:57:14 EST 2026
+stills of the glow-bead (painted bead, P7 camera lean) on the bead hall 3-83, t-eng-38a tree, Fri Dec 11 11:13:30 EST 2026
 upright {"stage":"3-83","beads":1}
 shot 1-carried-upright.png {"bead":"held","x":1136,"y":660,"lit":"0000","px":1120,"py":700}
 shot 2-set-down-upright.png {"bead":"rest","x":1180,"y":700,"lit":"1100","px":1110,"py":700}

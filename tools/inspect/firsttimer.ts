@@ -1272,6 +1272,8 @@ export interface FTRun {
   puzzles: Array<{ id: string; x: number; t: number }>;
   /** the glow-bead's moves (SKILLS.bead): fetched (refetched after a miss rolled home), set down, tossed up, thrown forward; absent: none */
   beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number };
+  /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
+  beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
   /** (ENG-SNAP) snapper bonks: the hops he took as a bonk (snapperPlan), and the stomps he came down on without meaning to and took as
    *  his bonk (adoptBonk: a hop off the last snap stone onto it, the landing's re-check) */
@@ -1937,6 +1939,7 @@ export class FirstTimerRun {
   readonly puzzles: Array<{ id: string; x: number; t: number }> = [];
   /** the glow-bead's moves (beadPlan) */
   readonly beads = { fetch: 0, refetch: 0, set: 0, toss: 0, throw: 0 };
+  readonly beadThrows: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }> = [];
   /** beadPlan: a throw of his on its way (a miss that comes home is fetched again), and the spot he walks to with it */
   private beadOut: 'none' | 'thrown' | 'missed' = 'none';
   private beadSpot: { on: number; target: number; x: number; kind: ThrowKind; land?: number } | null = null;
@@ -6104,6 +6107,7 @@ export class FirstTimerRun {
     this.beadOut = 'thrown';
     this.beadSpot = null;
     this.steady = true;
+    this.beadThrows.push({ x: Math.round(p.x * 10) / 10, y: p.y, kind: sp.kind, facing: fdir });
     if (sp.kind === 'up') {
       this.beads.toss++;
       return { press: true, jump: true };
@@ -8076,6 +8080,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     stops: run.stopsReport(),
     puzzles: run.puzzles,
     ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
+    ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,
     adopted: run.adopted,

@@ -1,0 +1,1 @@
+lock CHECK on 64640d4ee (worktree) vs base 98be3f7e7's record, --layouts 16, Fri Dec 11 11:10:19 EST 2026
