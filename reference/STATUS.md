@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -142,6 +142,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the rail thorn hunts), a rough spot named; (2) the roof walk, yes; (3) FAULT FOUND by the lead: HUM.reach 2600 (humPoint.ts) vs the
   spawn ~2,750 px from the hum point: the start line would play in silence. ENG-37B adds `hum.reach?` (the level owns it); DIRECT-37 sets it
   (~4500) and reports the hum's gain at the spawn, over the hub and at the mouth.
+  GO 12:46 PM (its 2 h clock from here): base = t-eng-37b 5eb99d669 + 37A 4cbd04c4a + release 5d5c2a2e8 (row-list conflicts expected: keep
+  both); it merges 37B's follow-up head (reach + the narrowing) before its stills and final.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
@@ -180,6 +182,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   flight not in the still (ruled: a fault if she leaves the screen, not a re-take). LOOK 4 (12:24 PM, its events READ): it sat in a foreground
   wait on a touched run of 373 files (~3 a minute, ending ~2 PM). STOPPED by the lead 12:24 PM: counts as they stand; the rest = one CI run on
   its final code + DIRECT-37's whole-suite run. Then: push stills, fix the sideways flight, drawcheck, report + final hash.
+  (c) 12:44 PM: head 5eb99d669 (code d4a026445; WITHOUT [skip ci]: its one CI run). REPORTED: doorBots 132/132, wanderer rung 1 then 2,
+  planted 12/12 RED, lock 102/102, drawcheck 3-85 PASS, stills 12 + sideways rung 1/2 re-shot; touched STOPPED 2363 ok, 4 not ok = 1 TODO
+  + 3 the same alone on its base. NOT ACCEPTED YET (12:46 PM, diff READ by the lead): its sideways fix (d4a026445/0b96dc0e3) moves EVERY live
+  level's pointing help and puzzle nudges (Dot hovers by the thing when her perch has no room, and stops following him): unasked, unseen by
+  the lock, no live still. RULED: narrowed to the lost help ('struggle:lost' keys), a test that other pointing lines behave as before (RED
+  on its code); the general version to Next with live pictures. And the hum's `reach?` (asked 12:28, missed). 25 min, [skip ci].
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
   DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + the 3-6 release head 5d5c2a2e8 itself; may plan before GO.
@@ -193,6 +201,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+0. Dot (engine line, after 3-7 ships): a pointing help line whose perch has no room for her card hovers by the thing it points at
+   and keeps pointing (ENG-37B's d4a026445, narrowed today to the lost help): for every level, with pictures of live stages both ways.
 0. Scenery (engine line, after 3-7 ships): a scenery-only sleeping thorn vine row (asleep, never stirs, no hit box) for 3-7's Hall.
 0. Bots (engine line): `huntedBots --pebbles` child Easy strands 2 of 3 at the puzzle pebbles (x1607/x1704) since ENG-RAIL 739b3ffd9's
    wait-out-a-sleeping-head (tools only; main 3/3). Logs on release-0.10.10 reference/qa-reports/REL-1210/final/huntedBots-pebbles-*.txt.
