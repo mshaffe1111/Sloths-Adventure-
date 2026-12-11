@@ -28,7 +28,7 @@ import { rollLook } from '../artRoll.ts';
 import { hollowLogSize } from '../w1NewArt.ts';
 import { FLAG_H } from '../stageArt.ts';
 import { STAGE_ART_FRAMES } from '../stageArtData.ts';
-import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
+import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, SLOT, STEP_WALK, swingLandings, validateStage, walkUnder } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, dropArc, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, LEVEL_DROP, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
@@ -2274,7 +2274,10 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // a chain's petal low log out past its start log, R-165.124, lay under a bough that took the walk off the start log first)
     const styles = FR.catchStyles?.length ? FR.catchStyles : (['branch'] as const);
     const reach = lowerLip + FR.catchDrop + 60;
-    const own = platforms.filter((q) => q.type !== 'bouncy' && q.x < x1 && q.x + q.width > x0 && q.y > lowerLip && q.y <= reach).sort((a, b) => a.x - b.x);
+    // (ENG-FALL, the lead 12-11: a piece whose side would stand at a part's end in the band where he can neither walk up onto it nor meet a
+    // wall (levelCheck walkUnder) does not cut the bough: cut at its side, walking along the bough he passed under it and fell (1-1 Easy,
+    // a chain's low log 1 px over the bough, ~690 px). The bough runs on under it; it rests on the bough, as a bump on its floor)
+    const own = platforms.filter((q) => q.type !== 'bouncy' && q.x < x1 && q.x + q.width > x0 && q.y > lowerLip && q.y <= reach && !walkUnder(q, lowerLip + FR.catchDrop!)).sort((a, b) => a.x - b.x);
     const parts: Array<[number, number]> = [];
     let at = x0 - 30;
     for (const q of own) { if (q.x > at) parts.push([at, q.x]); at = Math.max(at, q.x + q.width); }
@@ -2313,6 +2316,18 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       return;
     }
     const out = pitSteps(x0, x1, lipY, farY, shallow ? Math.min(hop, PIT.wade) : depthNow, hop);
+    // (ENG-FALL, the lead 12-11: a floor too narrow for a stair lies a hop under the far lip, and where a lip beside it is a THIN piece (a
+    // log or bough, never deepened into a bank) that put the floor's top in the band where he can neither walk up onto that piece nor
+    // meet it as a wall (levelCheck walkUnder): walking along the floor into its side he passed under it and fell (1-1's finale, ~750-
+    // 1100 px). The floor is lifted to a step he walks up onto that piece, never above the lower lip: it still catches a fall)
+    if (!out.steps.length) {
+      const lower = Math.max(lipY, farY);
+      for (const q of platforms) {
+        if (Math.abs(q.x + q.width - x0) > SLOT.joint && Math.abs(q.x - x1) > SLOT.joint) continue;
+        const lifted = q.y + STEP_WALK - 2;
+        if (walkUnder(q, out.floor) && lifted > lower) out.floor = lifted;
+      }
+    }
     deepen(out.floor);
     floorPit(mk(x0, out.floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone'), hop);
     for (const s of out.steps) mk(s.x, s.top, s.w, 'block', out.floor - s.top, 'moss_stone');

@@ -560,6 +560,20 @@ export const SLOT = {
    *  17 px), >= 70 fell. (STAND_SIDE keeps a foot on ~11 px past an end; his speed and the landing carry him the rest) */
   walk: 60,
 } as const;
+/** the highest step he WALKS up with no jump (px): the engine's landing catch, engine.ts onFloor `14 + ASSIST.catchDrop * assist`, at no
+ *  assist (Normal past the early stages). walkUnder.test.ts reads engine.ts and fails if the two part */
+export const STEP_WALK = 14;
+/**
+ * Does a thin piece (`shelf`) beside a floor whose top is `floorTop` make a walk-under fall (ENG-FALL, the lead 12-11)? Walking along
+ * that floor into the shelf's side, he neither walks up onto it (its top more than STEP_WALK over his feet) nor meets a wall (it is
+ * under WALL_H), and its bottom is no higher than his feet (+ SLOT.level): he passes into or under it and falls (RealPlay, ENG-FALL's
+ * rise probe: World 4 Normal, a 24 px plank at a rise of 15-26 px, he fell every time; 14 he walked up). The band where the generator
+ * must never lay a thin piece's side at a floor's end: the three places that did (protoStage closeGap, gen2 pitUnder, gen2 catchUnder)
+ * read it. Pure.
+ */
+export function walkUnder(shelf: Pick<Platform, 'y' | 'height' | 'type'>, floorTop: number): boolean {
+  return shelf.type === 'solid' && shelf.height < WALL_H && floorTop > shelf.y + STEP_WALK && floorTop <= shelf.y + shelf.height + SLOT.level;
+}
 /** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
 export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
 /** a walk-under slot: its id (stage, joint, the way he walks, the shelf) and what the check says */

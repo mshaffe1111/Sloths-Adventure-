@@ -16,7 +16,7 @@ import { PAST_SHRINE } from './rules.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, TreeStructure, Vine } from './types.ts';
 import { DOUBLE_RISE, JUMP_RISE, PHYS, reachGlide, reachJump, reachJumpHeld, SAFE } from './physics.ts';
-import { validateStage, type CheckGraph } from './levelCheck.ts';
+import { validateStage, walkUnder, type CheckGraph } from './levelCheck.ts';
 import { HANG_DROP, ROPE_RISE, ROPE_SPEED } from './rope.ts';
 import { findForStage } from './finds.ts';
 import type { Bush, WatchZone } from './watcher.ts';
@@ -5446,6 +5446,12 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
       !V.some((v) => v.x > gl - 40 && v.x < gr + 40 && v.bottomY > hi.y - 160 && v.topY < hi.y + 40) &&
       !ROPES.some((r) => r.x1 > gl - 60 && r.x0 < gr + 60 && r.y > hi.y - 200 && r.y < hi.y + 40);
     if (!clearRun) return false;
+    // (ENG-FALL, the lead 12-11: a rise he can neither walk up nor meet as a face (levelCheck walkUnder: 15-26 px on a 24 px plank) is
+    // never closed by the higher plank run on to the lower one: walking along the lower plank into its side he passed under it and fell,
+    // 700-1900 px (4-1, 4-6; ENG-SLOT's walk-under slots). The gap is closed by its own step halfway up instead, the same plank at its
+    // drawn height, the gap's width: two steps he walks up. Neither plank moves)
+    const lo = hi === a ? b : a;
+    if (walkUnder(hi, lo.y)) { ledge(gl, gr, Math.round((a.y + b.y) / 2)); return true; }
     if (hi === b) { b.width += b.x - gl; b.x = gl; }
     else a.width = gr - a.x;
     return true;
