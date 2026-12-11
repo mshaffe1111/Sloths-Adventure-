@@ -1,0 +1,6 @@
+# head 0ab695017 + PLANTED: stageSheets.ts '3-6' row removed: npx tsx tools/engine/registrycheck.ts --stage 3-6
+ src/game/stageSheets.ts | 1 -
+ 1 file changed, 1 deletion(-)
+registrycheck 3-6: 1 missing
+  sheets      its builds draw sheets its preload list (stageSheets.ts) lacks: props2 (seed 1 normal), props2 (seed 1 easy)
+EXIT 1

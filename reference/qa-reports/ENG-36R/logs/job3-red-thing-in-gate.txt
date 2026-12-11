@@ -1,0 +1,63 @@
+# head 0ab695017 + PLANTED: lay.ts door fern's thing left at its fern (inside the gate): npx tsx --test src/game/pickups.test.ts
+ src/game/direct/lay.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+TAP version 13
+# Subtest: no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+not ok 1 - no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+  ---
+  duration_ms: 18984.019385
+  type: 'test'
+  location: '/tmp/claude-0/s/737527875347/scratchpad/wt/src/game/pickups.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '3-6 designed: relic #11 in platform 900736; relic #43 in platform 910736',
+    +   '3-6 random: relic #11 in platform 900736; relic #43 in platform 910736'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '3-6 designed: relic #11 in platform 900736; relic #43 in platform 910736'
+    1: '3-6 random: relic #11 in platform 900736; relic #43 in platform 910736'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/737527875347/scratchpad/wt/src/game/pickups.test.ts:44:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+ok 2 - the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+  ---
+  duration_ms: 37.76715
+  type: 'test'
+  ...
+# Subtest: no animal patrols within the clear approach of the start, a flag or the exit
+ok 3 - no animal patrols within the clear approach of the start, a flag or the exit
+  ---
+  duration_ms: 8845.478831
+  type: 'test'
+  ...
+# Subtest: the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+ok 4 - the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+  ---
+  duration_ms: 40.526911
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28359.395182
+EXIT 1
