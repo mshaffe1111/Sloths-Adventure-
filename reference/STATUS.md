@@ -93,7 +93,8 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   1-12 both settings 9/9 lines PASS 12/12, 108 rows each read: unlit 0, lives 0, rescues 0. RED: castBots.test.ts 28/29: #29 ENG-RAIL's plant
   ('the wait off brings back a rescue', 3-5 roll 32 middle Easy) no longer sees the fault (castBots.test.ts:832; 301.7 s, no rescue): ENG-DRIFT
   removed the head's jump the plant relied on; red on 6080db08e alone, green on t-direct-36 (CHECKED by REL-1210). TRUTH: the lead's miss: he
-  accepted ENG-DRIFT on its castBots rows without running castBots.test.ts, and no workflow runs it. RULED 7:30 PM: ENG-36R job 5, re-found the plant
+  accepted ENG-DRIFT on its castBots rows without running castBots.test.ts (CI's rolled job runs it via rolled.units.json, but
+  lane pushes are [skip ci], so it ran nowhere; REL-1210 corrected its own 'no workflow' line at 7:33 PM). RULED 7:30 PM: ENG-36R job 5, re-found the plant
   (old clamp + old policy -> RED), never loosen; STOP if the wait matters in no case now. ENG-36R merges 6080db08e (phase 2 still one hash).
   FOUND by REL-1210: 3-6's old stage hints (dotLinesData.ts:175 hint.3-6.search 'Crouch beside one that rustles' / 'Slide down by a
   rustling fern to search.'; :183 hint.3-6.dark 'Stand still, and the glowworms help you look') were written for the old 3-6 and break
