@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:46 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:59 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -60,6 +60,13 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
 - DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36. Part 1 DONE (c953864cc; castBots 1-40 rows CHECKED). PART 2 GO at 10:39 AM on
   3aa4ebf5c (not waiting on 36R's long run; a red there stops it): merge, tsc, touched.ts vs c953864cc and every file, registrycheck,
   drawcheck 3-6, every still (door 2 and the grotto mouth first). Budget 45 min, hard stop 1 h 15. The lead looks at every still.
+  PART 2 DONE 10:58 AM (REPORTED): head c16245a4f (code eaed109f2 = 3aa4ebf5c merged clean); tsc 0; touched 18/18 (UI-22 green);
+  registrycheck 3-6 PASS; drawcheck 3-6 PASS; 148 stills, no page errors. CHECKED by the lead 10:59 AM: stills-first 09a-09f both ways (the
+  right fern glints; the rock cover at its own scale, no lime shape; "GRANDMA'S BUTTON TIN!"; the 1 of 5 card) and 11-card both settings,
+  02c, 03a, 03c-easy, 03d. ITS WORDS FINDING, DECIDED by the lead: the end card's Meeca's-trail clue said "A Rustling Fern / A fern rustles.
+  It might be the wind." (stageClue.ts:44) against Matt's glint -> 'A Glinting Fern' / 'One fern glints in the dark. The rest only look like
+  it.' DIRECT-36 makes that one line, touched, 11-card re-shot (20 min); then its head goes to REL-1210 as PHASE 2. 3-7's clue ("Rude
+  Ferns", now 3-6's idea) is DIRECT-37's to replace; 3-8's ("Something Still", the Prowler's eyes) stays.
 - REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at d0cdc534f (What's New 0.10.10 CHECKED; no freeze). Idle: PHASE 2 gets
   DIRECT-36's part-2 hash.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
