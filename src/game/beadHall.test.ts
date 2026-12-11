@@ -239,3 +239,55 @@ for (const setting of ['easy', 'normal'] as const) {
 test('every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, an acorn lost go back to where they came from)', () => {
   for (const [v, info] of Object.entries(ITEM)) assert.equal(!!info.rollHome, v === 'bead', v);
 });
+
+// ───────────── the level check knows the bead's light (ENG-38C) ─────────────
+// validateStage's dark-zone rule ("every gap in the dark must have a light on it") read only the zone's own lights; in a bead room the bead
+// is how a gap is seen. A gap inside a bead room's box counts as lit where the bead, lying where it can lie (landed on a ledge where
+// beadCheck lands it, or set down on the room's ground), lights its middle; outside bead rooms the rule is as it was.
+{
+  const { layDirect } = await import('./direct/lay.ts');
+  const { validateStage } = await import('./levelCheck.ts');
+  const { beadLight } = await import('./beadCheck.ts');
+  const laid = (s: Setting) => {
+    setDifficulty(s);
+    DIRECT_LEVELS[BEAD_TOY] = { id: BEAD_TOY, layouts: [{ normal: beadToyLayout('normal'), easy: beadToyLayout('easy') }] };
+    const cfg = threadFixtureLevel(BEAD_TOY);
+    return withFixtureConfig(cfg, () => layDirect(cfg, beadToyLayout(s), s));
+  };
+  /** cut [x0, x1) out of the solid floor under it at height y (a new pit), as a level might lay one */
+  const cut = (st: ReturnType<typeof laid>, y: number, x0: number, x1: number) => {
+    const f = st.platforms.find((p) => p.type === 'solid' && p.y === y && p.x < x0 && p.x + p.width > x1)!;
+    const tail = { ...f, id: Math.max(...st.platforms.map((p) => p.id)) + 1, x: x1, width: f.x + f.width - x1 };
+    f.width = x0 - f.x;
+    st.platforms.push(tail);
+  };
+  const darkGaps = (errs: string[]) => errs.filter((e) => /^dark zone .* has no light on it$/.test(e));
+
+  for (const s of ['normal', 'easy'] as const) {
+    test(`ENG-38C ${s}: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them`, () => {
+      const st = laid(s);
+      assert.deepEqual(validateStage(st).errors, [], s);
+      // (and the light is the bead's: every gap of the pit lies inside the room, lit by it)
+      const b = beadLight(st.kit!.rooms[0], 0, st.platforms)!;
+      assert.ok(b, 'the room has a bead');
+      for (const x of [2670, 2920, 3170]) assert.ok(b.lights(x, T.shelf), `${s}: the gap at x ${x} lit by the bead`);
+    });
+  }
+
+  test('ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead\'s light)', () => {
+    const st = laid('normal');
+    cut(st, T.shelf, 3300, 3800);
+    const b = beadLight(st.kit!.rooms[0], 0, st.platforms)!;
+    assert.equal(b.lights(3550, T.shelf), false, 'set down at the lip, the bead lies 250 px off the middle (its light is 200)');
+    assert.ok(3550 >= b.box.x0 && 3550 <= b.box.x1, 'inside the room');
+    assert.ok(darkGaps(validateStage(st).errors).some((e) => e.includes('500px gap at x=3550')), validateStage(st).errors.join('; '));
+  });
+
+  test('ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did', () => {
+    const st = laid('normal');
+    const box = beadLight(st.kit!.rooms[0], 0, st.platforms)!.box;
+    assert.ok(box.x0 > 196 && T.spawn < 150, 'the room starts past the cut, and he starts before it');
+    cut(st, T.low, 150, 196);
+    assert.ok(darkGaps(validateStage(st).errors).some((e) => e.includes('46px gap at x=173')), validateStage(st).errors.join('; '));
+  });
+}
