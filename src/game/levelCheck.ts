@@ -28,6 +28,7 @@ import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsC
 import {
   PHYS,
   SAFE,
+  WALL_H,
   SIM_DTS,
   LAND_HALF,
   TAKEOFF_SLACK,
@@ -519,7 +520,58 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
-  return d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)
+  if (!opts.walls) {
+    const slots = walkUnderSlots(stage);
+    if (slots.length) {
+      res.errors.push(...slots);
+      res.ok = false;
+    }
+  }
+  return res;
+}
+
+// ───────────── WALK-UNDER SLOTS (ENG-SLOT, the lead 12-11; 3-7's roof walk) ─────────────
+/**
+ * A "walk-under slot": a solid shelf too shallow to be his wall (under WALL_H, physics.ts: engine.ts's side-wall pass skips a solid
+ * lower than that) whose BOTTOM is level (within 2 px) with the top of a floor that runs up to its side. Walking along that floor into
+ * the shelf, his feet are at its bottom: the shelf is no wall, nothing is under it, so he walks out under it and falls (3-7's roof walk:
+ * shelves 40 thick cut by ditches 40 deep, ~750 px down to the crawl; CHECKED by the lead in RealPlay). Nothing holds him just past the
+ * joint unless another floor's top runs on there at the same height (1-3's and 1-5's 25 px bumps stand on the floor they sit on: no
+ * slot). A shelf 50 deep or more is a wall: he stops in the ditch and hops out. Pure: reads the stage's platforms only.
+ */
+export const SLOT = {
+  /** his floor's top and the shelf's bottom count as level within this (px) */
+  level: 2,
+  /** the floor ends at the shelf's side within this (px) */
+  joint: 6,
+  /** how far past the joint (px, his body's width: engine.ts's side pass half 19 each side) a floor must run on at that height to hold him */
+  past: 38,
+} as const;
+export function walkUnderSlots(stage: GeneratedStage): string[] {
+  const out: string[] = [];
+  // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
+  //  walk into a side from)
+  const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const top = (p: Platform) => Math.round(p.y);
+  for (const a of P) {
+    if (a.type !== 'solid' || a.height >= WALL_H) continue;
+    const bottom = a.y + a.height;
+    for (const b of P) {
+      if (b === a || Math.abs(b.y - bottom) > SLOT.level) continue;
+      for (const dir of [1, -1] as const) {
+        // walking right: b ends where a starts; walking left: b starts where a ends
+        const joint = dir > 0 ? a.x : a.x + a.width;
+        if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
+        // (held: another floor's top at his feet's height runs on past the joint, under the shelf)
+        const x0 = dir > 0 ? joint : joint - SLOT.past, x1 = dir > 0 ? joint + SLOT.past : joint;
+        if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x < x1 && q.x + q.width > x0)) continue;
+        out.push(`${stage.config.id}: walk-under slot at x=${Math.round(joint)}: walking ${dir > 0 ? 'right' : 'left'} on the floor x${Math.round(b.x)}-${Math.round(b.x + b.width)} y${top(b)}, he passes under the shelf x${Math.round(a.x)}-${Math.round(a.x + a.width)} y${top(a)} (${Math.round(a.height)} deep, no wall under ${WALL_H}) and falls`);
+      }
+    }
+  }
+  return out;
 }
 function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult {
   // a stage with puzzle rooms (puzzleKit.ts): the stage is walked as it is once every room is solved (its gates open, its lifts up), and
