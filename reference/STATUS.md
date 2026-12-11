@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -89,6 +89,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   WHAT'S NEW 0.10.10 APPROVED 7:28 PM: "Ferns in the dark": 1 "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark."
   2 "A glowworm rides on Dot. In her light, the right fern glints, and I crouch to look." 3 "Dot says her words at the right spot now,
   not after I've walked past." (each with file:line; re-checked on phase 2).
+  CHECKPOINT 3 (7:30 PM, step 3 on 8a56d1857, logs 18b613f1f), REPORTED: railHunter 13/13; directLevel36 13/13; castBots 3-6 and 3-5 seeds
+  1-12 both settings 9/9 lines PASS 12/12, 108 rows each read: unlit 0, lives 0, rescues 0. RED: castBots.test.ts 28/29: #29 ENG-RAIL's plant
+  ('the wait off brings back a rescue', 3-5 roll 32 middle Easy) no longer sees the fault (castBots.test.ts:832; 301.7 s, no rescue): ENG-DRIFT
+  removed the head's jump the plant relied on; red on 6080db08e alone, green on t-direct-36 (CHECKED by REL-1210). TRUTH: the lead's miss: he
+  accepted ENG-DRIFT on its castBots rows without running castBots.test.ts, and no workflow runs it. RULED 7:30 PM: ENG-36R job 5, re-found the plant
+  (old clamp + old policy -> RED), never loosen; STOP if the wait matters in no case now. ENG-36R merges 6080db08e (phase 2 still one hash).
   FOUND by REL-1210: 3-6's old stage hints (dotLinesData.ts:175 hint.3-6.search 'Crouch beside one that rustles' / 'Slide down by a
   rustling fern to search.'; :183 hint.3-6.dark 'Stand still, and the glowworms help you look') were written for the old 3-6 and break
   Matt's 12-04 ruling (glint, not rustle). RULED: DIRECT-36 swaps rustles/rustling -> glints/glinting; retires hint.3-6.dark if untrue
