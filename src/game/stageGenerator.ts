@@ -86,7 +86,7 @@ export interface GeneratedStage {
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
   /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
-  humPoint?: { x: number; y: number };
+  humPoint?: { x: number; y: number; reach?: number };
   /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
    *  one when he is lost */
   lostPlaces?: import('./lostWatch.ts').LostPlace[];

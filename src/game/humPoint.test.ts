@@ -20,6 +20,7 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { DOOR, DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
+import { riverDoorFaults } from './direct/lay.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 
@@ -43,6 +44,26 @@ test('a. the level is a pure function of distance: silent past its reach, loudes
   for (const d of [200, 800, 1600, 2400]) assert.ok(humGain(d, true) > humGain(d, false), `Easy is louder at ${d} px`);
   assert.equal(humGain(0, false), HUM.cap);
   assert.equal(humAt({ x: 100, y: 0 }, { x: 100, y: 3000 }, false), 0, 'distance is in both directions (a point far overhead is far)');
+});
+
+test('a2. the row\'s reach (the level\'s own number): a longer reach is heard further, still monotone, Easy still louder, never over 1', () => {
+  const R = 4000;
+  assert.equal(humGain(HUM.reach + 300, false), 0, 'the default reach: silent past it');
+  assert.ok(humGain(HUM.reach + 300, false, R) > 0, `reach ${R}: heard ${HUM.reach + 300} px off`);
+  assert.equal(humGain(R, false, R), 0, 'silent at its own reach');
+  assert.equal(humGain(HUM.near, false, R), HUM.cap, 'the same loudest near');
+  for (const easy of [false, true]) {
+    let last = Infinity;
+    for (let d = 0; d <= R + 100; d += 25) {
+      const g = humGain(d, easy, R);
+      assert.ok(g <= last + 1e-12 && g >= 0 && g <= 1, `monotone, in [0, 1] (d ${d}: ${g})`);
+      last = g;
+    }
+  }
+  for (const d of [300, 2000, 3500]) assert.ok(humGain(d, true, R) > humGain(d, false, R), `Easy louder at ${d}`);
+  for (const d of [500, 1500, 2400]) assert.ok(humGain(d, false, R) >= humGain(d, false), `a longer reach is never quieter (d ${d})`);
+  assert.equal(humAt({ x: 0, y: 0 }, { x: 3000, y: 0, reach: R }, false), humGain(3000, false, R), 'humAt reads the row\'s reach');
+  assert.match(riverDoorFaults([], [], { width: 100, height: 100, hum: { x: 50, y: 50, reach: 0 } }).join(';'), /reach 0/);
 });
 
 /** a stand-in core: the fake context and an effects bus that records what is connected to it */

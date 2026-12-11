@@ -213,7 +213,8 @@ export interface DirectLayout {
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
   /** the HUM COMPASS (humPoint.ts): a low hum at this point, louder as he nears it. For the ear only: nothing depends on hearing it */
-  hum?: { x: number; y: number };
+  hum?: { x: number; y: number; /** how far off it is heard (world px; default humPoint.ts HUM.reach 2600): the level's own number, so
+   *  its start's first line about the hum is not said in silence */ reach?: number };
   /** the level's PLACES in the order he meets them, each with the level's own words (lostWatch.ts): Dot names the next one when he has
    *  found no new ground for a while, then flies a little way toward it */
   places?: LostPlace[];
@@ -445,6 +446,7 @@ export function riverDoorFaults(rows: readonly RiverDoor[], platforms: readonly 
   }
   const inside = (p: { x: number; y: number }) => p.x >= 0 && p.x <= L.width && p.y >= 0 && p.y <= L.height;
   if (L.hum && !inside(L.hum)) out.push(`the hum at (${L.hum.x}, ${L.hum.y}) is outside the world`);
+  if (L.hum?.reach !== undefined && !(L.hum.reach > 200)) out.push(`the hum's reach ${L.hum.reach} is not a distance it can be heard over (over 200 px)`);
   for (const q of L.places ?? []) {
     if (!inside(q)) out.push(`the place '${q.say}' at (${q.x}, ${q.y}) is outside the world`);
     if (!q.say.trim()) out.push(`the place at x ${q.x} has no words`);

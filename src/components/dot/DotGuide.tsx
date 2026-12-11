@@ -23,6 +23,8 @@ import {
   bubbleMaxW,
   BUBBLE_TAG_H,
   choosePerch,
+  lostPointHolds,
+  noRoomPoints,
   dangerRects,
   findTarget,
   guideSafeArea,
@@ -180,7 +182,7 @@ interface Plan {
   /** she is flying after him with her bubble up (hovering, he walked on): it stays where it is, clear, and is not put up again on landing */
   follow?: boolean;
   noPerch?: boolean;
-  /** she hovers by the thing a struggle line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
+  /** (Dot's lost help only, lostPointHolds) she hovers by the place the line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
    *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
   point?: boolean;
   /** how much of the keep-outs (the HUD, the thumbs, a carving) the bubble covered when it was placed */
@@ -792,13 +794,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     };
 
     /** she hovers just above the thing a pointing line is about, a little to the side (she is the pointer: no ring, no arrow) */
-    const pointBy = (p: Plan, target: Target, safe: SafeArea) => {
+    const pointBy = (p: Plan, target: Target, safe: SafeArea, holds: boolean) => {
       const tx = toScreenX(v, target.x);
       const ty = toScreenY(v, target.y);
       const side = tx > v.cssW / 2 ? -1 : 1;
       p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
       p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
-      p.point = true;
+      // (held there, Plan.point: Dot's lost help only, lostPointHolds; every other pointing line keeps the follow pull as before)
+      if (holds) p.point = true;
     };
     /** where she goes for this line, and where her bubble sits */
     const planFor = (l: GuideLine): Plan => {
@@ -852,7 +855,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.wy = perch.y;
       } else if (target && l.topic !== 'controls' && pointing(l)) {
         // no perch by it: she hovers just above the thing itself, a little to the side (she is the pointer: no ring, no arrow)
-        pointBy(p, target, safe);
+        pointBy(p, target, safe, lostPointHolds(l));
       } else if (l.anyway) {
         // (1-1's help ladder lines point at nothing: she hovers in the band under the top HUD, over the middle, and her bubble finds room
         // there. Beside him it sat over the step it names, sideways (the Critic, INT-1-1 delta 3); the grown steps are hard keep-outs)
@@ -960,12 +963,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
-        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead; a line
-        // that points at a thing keeps pointing, hovering by the thing (ENG-37B: sideways, 3-7's lost help's rung 2 perched on the floor
-        // ahead, found no room for its card, and came back beside him: her flight toward the place never showed)
+        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead; Dot's
+        // LOST help keeps pointing, hovering by the place (noRoomPoints; ENG-37B: sideways, 3-7's rung 2 perched on the floor ahead, found
+        // no room for its card, and came back beside him: her flight toward the place never showed). Every other line as before
         p.mode = 'hover';
         p.noPerch = true;
-        if (p.target && run.show && pointing(run.show.line)) pointBy(p, p.target, safe);
+        if (p.target && run.show && noRoomPoints(run.show.line)) pointBy(p, p.target, safe, true);
         else {
           const h = hoverSpot(v);
           p.sx = h.x;

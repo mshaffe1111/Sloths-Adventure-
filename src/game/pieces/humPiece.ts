@@ -15,7 +15,7 @@ class HumPiece implements StagePiece {
   readonly layers: readonly PieceLayer[] = [];
   /** the level last handed to the sound (tests read it) */
   level = 0;
-  constructor(private readonly at: { x: number; y: number }) {}
+  constructor(private readonly at: { x: number; y: number; reach?: number }) {}
 
   step(_dt: number, host: PieceHost) {
     const p = host.player;
