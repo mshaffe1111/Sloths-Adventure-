@@ -1,0 +1,12 @@
+not ok 1 - every shipped level passes the reachability validator
+    3-7 (sprint): 3-7: walk-under slot at x=1660: walking left on the floor x1660-1740 y890, he passes under the shelf x524-1660 y850 (40 deep, no wall under 50) and falls; 3-7: walk-under slot at x=1740: walking right on the floor x1660-1740 y890, he passes under the shelf x1740-2660 y850 (40 deep,
+    false !== true
+not ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+    3-7: met-order flag gap 3350->800 2550; met-order flag gap 6400->9540 3140; last flag 12300 too far from the exit 15600 (3300)
+    + actual - expected
+not ok 12 - random layout variants are always beatable, and the same variant gives the same layout
+    3-7 variant 777: 3-7: walk-under slot at x=1660: walking left on the floor x1660-1740 y890, he passes under the shelf x524-1660 y850 (40 deep, no wall under 50) and falls; 3-7: walk-under slot at x=1740: walking right on the floor x1660-1740 y890, he passes under the shelf x1740-2660 y850 (40 de
+    false !== true
+not ok 23 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+    3-7 normal: what it lays
+    + actual - expected
