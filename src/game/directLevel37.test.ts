@@ -103,7 +103,7 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
   }
 });
 
-test('the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges', () => {
+test("the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges", () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
     const cps = st.checkpoints ?? [];

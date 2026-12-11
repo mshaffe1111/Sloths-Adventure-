@@ -114,7 +114,7 @@ export const lineXs = (): number[] => {
 
 /** petal rows (x, the floor's y, how many 200 apart); and the petals hung along each root (Root.petals) */
 const PETALS: ReadonlyArray<readonly [number, number, number]> = [
-  [9100, Y.hub, 2], [1300, Y.hub, 1], [900, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
+  [9100, Y.hub, 2], [1300, Y.hub, 1], [1020, Y.l1, 1], [200, Y.l2, 1], [1000, Y.roof, 2], [2400, Y.roof, 1], [3200, Y.roof, 2], [4000, Y.roof, 1],
   [4800, Y.roof, 2], [5500, Y.roof, 1], [6800, Y.roof, 2], [7500, Y.roof, 1], [10600, Y.roof, 1], [11700, Y.far, 2], [12600, Y.far, 2], [13500, Y.far, 2],
 ];
 
