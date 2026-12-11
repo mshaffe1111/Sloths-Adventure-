@@ -1,0 +1,90 @@
+TAP version 13
+# Subtest: 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+not ok 1 - 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+  ---
+  duration_ms: 2.100032
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/walkUnderSlot.test.ts:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'x1660 left',
+    -   'x1740 right',
+    -   'x2660 left',
+    -   'x2740 right',
+    -   'x3660 left',
+    -   'x3740 right',
+    -   'x5160 left',
+    -   'x5240 right',
+    -   'x5860 left',
+    -   'x5940 right',
+    -   'x7160 left',
+    -   'x7240 right'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'x1660 left'
+    1: 'x1740 right'
+    2: 'x2660 left'
+    3: 'x2740 right'
+    4: 'x3660 left'
+    5: 'x3740 right'
+    6: 'x5160 left'
+    7: 'x5240 right'
+    8: 'x5860 left'
+    9: 'x5940 right'
+    10: 'x7160 left'
+    11: 'x7240 right'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/walkUnderSlot.test.ts:36:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+not ok 2 - 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+  ---
+  duration_ms: 0.341562
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/walkUnderSlot.test.ts:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/walkUnderSlot.test.ts:54:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    node:internal/test_runner/test:981:31
+    node:internal/process/task_queues:149:7
+    AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 751.897648
+EXIT 1
