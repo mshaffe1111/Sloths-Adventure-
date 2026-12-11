@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -383,6 +383,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   DIRECT-37 told to STOP its 2-hour clean unit suite (the release's CI runs the whole suite on its frozen head: RULES 6) and stop.
   3:02 PM: REL-1211 STARTED session_01FhBbYMngdnRBuxFMedjuz5 (xhigh, integration) on release-0.10.10 f55b1115b; phase 1 = 09c55760f now.
   Active lanes: DIRECT-38, REL-1211 (DIRECT-37 closing).
+  3:03 PM: DIRECT-37 ARCHIVED (12:22 PM - 3:02 PM; $33.67). DIRECT-38 checkpoint (b) 3:04 PM (REPORTED): castBots 1-3 on af7661dc9 (pit J in) 27/27,
+  0 rescues; quick median ~156 s (min 147.8); child 6:20 N / 4:45 E; the fallback and its switch DELETED; 40 seeds both settings running (~40-50 min).
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
@@ -491,6 +493,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 3-6 (not live yet): pieces from 10:02 AM (ENG-36F $32.85, 36L $20.29, DQ $30.52, SPD ~$5.6, RAIL n/l, DRIFT $3.14, 36Z $34.99, 36G $10.23),
   the level from 2:00 PM (DIRECT-36 $46.42 so far), its fixes (ENG-36K $13.57, ENG-36R $3.28+ (container restarted; undercounted)), REL-1210
   $6.51 so far, HF ~$1.65: about $209 to 8:30 PM. Hours: 10 h 30 so far, past the 5 h target. Where they went: below.
+  (12-11) 3-6 closed at REL-1210 $25.42 and ENG-36R $16.79 (final records); APPROVED by Matt 2:49 PM, merge held for one release with 3-7/3-8.
+- 3-7 (accepted 3:03 PM, not live yet): pieces from 10:13 AM (ENG-37A $23.32, ENG-37B $18.74, ENG-37C $6.24), the level GO 12:46 PM to final
+  2:57 PM (DIRECT-37 $33.67, archive record; its own reading of $2.20 was stale): about $82 + its share of the release. Hours: 4 h 44 from the
+  first piece brief to the lead's play (pieces ran beside 3-6's release); the level itself 2 h 11 from GO (target ~2 h).
+- 3-8 (in build): ENG-38A $20.63, ENG-38B $27.82, ENG-38C ~$7.45 (session $14.81 incl. ENG-37C), DIRECT-38 running.
 
 ## Where the hours went on 3-6 (the one change, for 3-7)
 - The level was laid by about 4 PM; its own whole-suite run came only at the end (6:30-7:08 PM) and found 10 reds: 4 engine faults (the
