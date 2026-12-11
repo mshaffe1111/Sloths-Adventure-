@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -96,7 +96,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   hand-built 3-6's breach, gone now 3-6 is direct (the same as 3-5 at REL-0109 9b79720d9, and 3-2/3-3). Taking it off the shrink-only list
   TIGHTENS the check. SENT: remove that one line, paintcheck --stages 3-6 --known logged, commit WITHOUT [skip ci] = the NEW FROZEN HEAD,
   cancel run 48825399288, local checks carry over only with `git diff --stat` proving the one JSON line. One new CI run (~1 h); 4 PM holds.
-  CI 48829976904 at 12:24 PM (CHECKED): 11 success, 0 failure, 11 running, 8 queued.
+  CI 48829976904 at 12:51 PM (CHECKED): 25 success, 0 failure, 5 running.
   REFROZEN 11:52 AM (REPORTED, accepted): NEW HEAD 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c, run 48829976904; 48825399288 cancelled;
   diff vs 92313b3e0 outside its report = that one line only. Done on 92313b3e0 and carried: drawcheck 48/48 PASS; castBots 3-6 and 3-5 s1-40
   9/9 PASS 360 rows each, rescues 0; validate/world1; gait 23/23; huntedBots toy. Now on 5d5c2a2e8: castBots.test, build, clipcheck, sayspage, page.
@@ -144,6 +144,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (~4500) and reports the hum's gain at the spawn, over the hub and at the mouth.
   GO 12:46 PM (its 2 h clock from here): base = t-eng-37b 5eb99d669 + 37A 4cbd04c4a + release 5d5c2a2e8 (row-list conflicts expected: keep
   both); it merges 37B's follow-up head (reach + the narrowing) before its stills and final.
+  12:48 PM its merge of 37A on 37B: 3 row-list conflicts as expected + 2 in engine code, both pure both-adds (lay.ts DirectLayout fields and
+  layDirect's return spread; pieces/index.ts imports and PIECE_KINDS order). RULED keep both, its listed order; drawcheck 3-85 and 3-86 on the
+  merged base (draw order) before a row. Told 12:51 PM: merge 37B's final 4c58a1f40 now; set hum.reach ~4500, report the gains. ALSO SENT: the
+  door toy's generic card "Too dark? Stand still. The glowworms will wake." (seen in 37B's shot 1): say where it shows in 3-7; away from the
+  door it is an engine question, not a level patch.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
@@ -188,6 +193,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   level's pointing help and puzzle nudges (Dot hovers by the thing when her perch has no room, and stops following him): unasked, unseen by
   the lock, no live still. RULED: narrowed to the lost help ('struggle:lost' keys), a test that other pointing lines behave as before (RED
   on its code); the general version to Next with live pictures. And the hum's `reach?` (asked 12:28, missed). 25 min, [skip ci].
+  (d) 12:48 PM FINAL 4c58a1f40e (code 1c565c010; [skip ci]). CHECKED by the lead 12:51 PM: diff read (pointBy holds only for 'struggle:lost'
+  keys; the no-room branch points only for them; every other pointing line takes the base path; hum {x, y, reach?} through humGain/humAt,
+  lay check reach > 200); tsc 0 on the head; the 28 test files that read DotGuide/dotGuidePerch/humPoint/lostWatch 256/256; planted log 2/2
+  RED (the old rule; the reach ignored). ACCEPTED and ARCHIVED 12:51 PM; cost $18.74 (get_session). Its lane is free (3 active: REL-1210,
+  DIRECT-37, ENG-38B).
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
   DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + the 3-6 release head 5d5c2a2e8 itself; may plan before GO.
