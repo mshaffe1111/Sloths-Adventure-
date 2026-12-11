@@ -1,0 +1,19 @@
+// validateStage on every live stage, layouts 1..N x both settings, built as lockall builds them; prints one JSON line per build
+const root = process.argv[2]; const N = Number(process.argv[3] ?? 4);
+await import(root + '/src/game/headlessDom.ts');
+const { generateAllLevels } = await import(root + '/src/game/worldsData.ts');
+const { generateStage, setLayoutVariant } = await import(root + '/src/game/stageGenerator.ts');
+const { easyStage } = await import(root + '/src/game/easyMode.ts');
+const { withGoals } = await import(root + '/src/game/goals.ts');
+const { validateStage } = await import(root + '/src/game/levelCheck.ts');
+const { setDifficulty } = await import(root + '/src/game/difficulty.ts');
+let n = 0;
+for (const c of generateAllLevels().filter((c: any) => !c.secret)) for (const setting of ['normal', 'easy'] as const) for (let v = 1; v <= N; v++) {
+  setLayoutVariant(v); setDifficulty(setting);
+  let r: unknown;
+  try { const st = setting === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal')); const x = validateStage(st); r = { ok: x.ok ?? null, errors: x.errors, warnings: (x as any).warnings ?? null }; }
+  catch (e) { r = { threw: String((e as Error).message).slice(0, 120) }; }
+  setLayoutVariant(null);
+  console.log(JSON.stringify({ k: `${c.id} ${setting} ${v}`, r })); n++;
+}
+console.error(`vallock: ${n} builds`);
