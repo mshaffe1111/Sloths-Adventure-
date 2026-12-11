@@ -44,7 +44,8 @@ Clock (all from `date`): 12-10 started 6:57:55 PM, phase 1 merged 7:04 PM, pause
 | test page: `build.py "0.10.10 candidate: 3-6"` + smoke | "425 new/changed, 0 removed against the last publish"; "smoke: OK" | EXIT 0, EXIT 0; NOT published (the lead does) |
 | pagebot 3-6 (vite dev, fresh save): adult N up / adult N side / kid E up / middle E side | all four to the SHRINE: 154.6 / 154.5 / 157.6 / 195.1 s; lives 0, hits 0, rescues 0, page errors 0, console errors 0 | EXIT 0 x 4 |
 | 3-6 lines trace (trace.py vs says36) | **BAR PASS x 4**: 7 of 7 laid lines on time on every shape (worst lag 439 px, bar 600) | PASS |
-@@P35_ROWS@@
+| pagebot 3-5 (vite dev, fresh save): adult N up / adult N side / kid E up / middle E side | all four to the SHRINE: 247.0 / 247.5 / 352.1 / 360.3 s; lives 0, hits 0, rescues 0, page errors 0, console errors 0 | EXIT 0 x 4 |
+| 3-5 lines trace (trace.py vs says35) | **BAR PASS x 4**: 7 of 7 laid lines on time on every shape (worst lag 402 px); the border line now first (lag 106-133 px) on every fresh save, where 0.10.9 had it LATE (2139-6055 px): Dot's queue (ENG-DQ) as played | PASS |
 | Play Store §6 | the table in PR-BODY | items 1-7 by the diff and the checks above; airplane mode and the kill test NOT RUN (no phone) |
 
 ## Stills (`stills/`, from the pagebot plays on vite dev, 390x844 upright / 844x390 sideways, each looked at by me)
@@ -52,7 +53,8 @@ Clock (all from `date`): 12-10 started 6:57:55 PM, phase 1 merged 7:04 PM, pause
   Pokey's cards on time ("I'm holding the light.", "It's a door.", "Hold it steady. I'll do the crouching."), the fern doors with the
   hollow behind, the root bridge, the crumbling shelves, the grotto mouth lit, Dot's last line at the shrine; the end card (middle Easy
   sideways): "Stage 3-6 · Grandma's Things", "GRANDMA'S THINGS 3/5" with the five icons, "Meeca's trail: A Glinting Fern".
-@@P35_STILLS@@
+- `3-5-*-sheet-5d5c2a2e8.jpg`, `3-5-*-end-5d5c2a2e8.jpg`: the sleeping heads, the moss curtains, the lanterns' glow at the edges, Dot's
+  and Pokey's cards on time, the World 3 closing scene "All Ferns Look Alike". Still very dark upright (0.10.9's named rough spot).
 
 ## What's New 0.10.10 (in the code at f099e3625, src/game/whatsNew.ts:22-31; each claim re-checked on the frozen head)
 "Ferns in the dark": "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark." (stagePlan.ts:102; level36.ts:134 the dark

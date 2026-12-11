@@ -1,2 +1,26 @@
 # pagebot 3-5-adult-normal-sideways on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c (vite dev, the lead's pagebot.mjs, fresh save)
 Fri Dec 11 12:33:13 EST 2026
+{"stage":"3-5","bot":"adult","setting":"normal","orient":"sideways","wall":254,"end":"shrine","g":247.5,"x":28761,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.5s x389: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x675: Dot+1Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 10.7s x2655: DotSlide down beside the fern to search it.Skip tips
+  SAID 11.2s x2793: Dot+2Slide down beside the fern to search it.Skip tips
+  SAID 15.8s x4074: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 16.3s x4212: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 17.9s x4636: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 27.1s x7187: DotFlick up by the post to grab on.
+  SAID 27.6s x7325: DotIn the moss! Hold still!
+  SAID 28.2s x7482: Dot+2In the moss! Hold still!
+  SAID 39.4s x10391: Dot+3In the moss! Hold still!
+  SAID 40.9s x10805: DotDon't. Move.
+  SAID 41.4s x10943: Dot+3Don't. Move.
+  SAID 45.5s x10988: DotFlick up by the post to grab on.
+  SAID 46s x10988: Dot+2Flick up by the post to grab on.
+  SAID 48.6s x10988: Dot+1Flick up by the post to grab on.
+  SAID 106.5s x14472: DotIt stops at the light! ...Can we live here?
+  SAID 119.8s x17013: DotIt goes where the noise goes. So give it one.
+  SAID 231.7s x24533: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 244s x27914: DotNearly right is a terrible kind of right.
+  SAID 246.5s x28605: Dot+1Nearly right is a terrible kind of right.
+EXIT 0
+Fri Dec 11 12:37:30 EST 2026
