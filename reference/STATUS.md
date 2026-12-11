@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -470,6 +470,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   DECIDED by the lead and sent to REL-1211: title 'Deeper into the dark'; 3-6's three lines kept; added "New stage: The Hidden Door. I follow
   the hum the long way round." / "Dark threads and ledges were there all along. Faint glints show me where." / "New stage: Throw the Light. I
   carry a warm glow-bead." (CORRECTED 4:31 PM on REL-1211's code check: the game says threads; the bead is dim while carried) / "I throw it up or across, then follow its light. If I miss, it rolls back to me." (3-8's two drop if it misses).
+  4:46 PM: ENG-SLOT STOPPED at its own lock (REPORTED): on fe2eb5148 8-2 and 8-5 MOVED: World 8's fungus-step trunks are laid AFTER the generator
+  validates, so the rule saw false slots and the reroll picked other attempts. Everything else green (slotcheck 3264 builds, 32 found/32 listed,
+  0 new; test 7/7; validate+world1 identical). RULED (A): the rule judges finished stages only (`slots: false` at the reroll call sites; direct
+  levels' tests and CI's slotcheck judge built stages); no layout can move; the live game no longer steers rolls off slots. Hard stop moved
+  to 5:30 PM (the lead's call). ENG-HUSH done (lock 16 102/102): told to push its final now. Next list: World 8 trunks laid after validation.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -536,6 +541,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- World 8: fungusTrunks (gen2/worlds/w8.ts:334) laid after the generator validates: validation sees a stage he never plays.
 - 3-8's shaft (3-82 piece: rise 140, step 150): the child bot's step 117 px up (child N s35, 1 of 80, rescued). Engine line: the youngest tier.
 - RealPlay applies the same room hush as the page (sim.said must match the page: 3-8's lines passed tests and never showed).
 - LIVE 1-1 Normal layout 3 walk-under slot x28670 (ENG-SLOT, known-listed): falls 606 -> 1739. Fix with World 4's.
