@@ -306,32 +306,15 @@ test('3-5 in play: one pebble between the two awake vines is heard by both, and 
   assert.equal(r.p.hp, hp);
 });
 
-test('3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing', () => {
+// (3-7 is a direct level now, "The Hidden Door" (direct/level37.ts, DIRECT-37): the stage the game loads is that file, with no puzzle room.
+//  The old relic hunt's in-play case ("which fern?", played through the loader) is REPLACED by what 3-7 is: directLevel37.test.ts holds
+//  the level, and this file's other 3-7 rows read the OLD hand-built 3-7 (buildProtoStage) only, dead as 3-6's went, deleted with it)
+test('3-7 in play is the hidden door: the stage the loader gives is the direct level, with no puzzle room and no relic to find', () => {
   const r = new RealPlay('3-7', 1);
-  const room = roomRun(r, 'whichFern');
-  const key = room.marks.find((m) => m.spec.id.startsWith('key'))!;
-  const twin = room.marks.find((m) => m !== key && m.spec.look === key.spec.look)!;
-  const thing = r.collectibles.find((c) => c.riddle && c.x > room.box.x0 && c.x < room.box.x1)!;
-  r.stand(room.box.x0 + 10, G);
-  r.wait(0.6);
-  assert.ok(key.show > 0.5, 'the door\'s stone shows in the patch\'s light');
-  assert.ok(twin.show < 0.05, 'the fern\'s stone does not');
-  // walking past the right fern with empty hands: no "hold down", and no stone shows
-  r.stand(thing.x - 10, G);
-  r.wait(0.5);
-  assert.equal(thing.near, false);
-  assert.ok(twin.show < 0.05);
-  // with the mushroom, its stone shows; crouching there finds the thing
-  pickUp(r, room.sources[0].x);
-  walkTo(r, twin.x + 20);
-  r.wait(0.6);
-  assert.ok(twin.show > 0.5, 'the light shows the twin');
-  face(r, 1);
-  r.frame({ punch: true });
-  r.wait(0.4);
-  r.stand(thing.x, G);
-  for (let i = 0; i < 90 && !thing.collected; i++) r.frame({ down: true });
-  assert.ok(thing.collected, 'Grandma\'s thing, found');
+  assert.equal(r.stage.direct, true);
+  assert.equal(r.stage.kit ?? null, null, 'no puzzle room in the stage the game loads');
+  assert.ok(!r.collectibles.some((c) => c.type === 'relic' || c.riddle), 'no relic and no riddle in it');
+  assert.ok((r.stage.riverDoors ?? []).length === 1, 'the hidden door');
 });
 
 // ───────────────────────────── World 3's stone plates (the variety pass, 2026-10-28) ─────────────────────────────
