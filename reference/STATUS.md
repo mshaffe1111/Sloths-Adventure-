@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -53,6 +53,13 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   ADDED (DIRECT-36's findings): the toy 3-88 has the same door overlap (fix the piece for every door); directLevel36 test 1's Easy expectation
   2 -> 1 is changed by ENG-36R under the lead's ruling. DIRECT-36's petal fix 0cf043008 (petals at 13000 and 26620; petals and directLevel36
   green, REPORTED); it merges 39708af4b and re-runs, castBots 1-40 included.
+  ENG-36R CHECKPOINT (a) READ 7:16 PM (clock from 7:10 PM), plans ACCEPTED: (1) easyMode.ts:452 returns a direct stage before :458 applies
+  easyGoal and lay.ts:389 copies targetCount 2 to both settings: layDirect lays heldEasyGoal on Easy for a countSet stage (only 3-6 moves);
+  (2) the liana tests fly on 3-4 (14865, hand-laid, both settings); (3) the gate is laid at [x0-90, x0] (lay.ts:471) and the fern and its
+  thing at x0-64 (FERN_DOOR.gap): the gate moves into the hollow's mouth [x0, x0+90], the thing stays clear (stills; any shift past the
+  hollow told first); (4) registrycheck walks only STAGE_TABLE (no direct levels) and its sheet list misses w3-caps/hum-*/giant: one shared
+  'what a stage draws' function for the test and registrycheck, which then walks direct levels (a live miss is told, not fixed). Added:
+  castBots 3-6 1-12 both settings on its head. DIRECT-36 told: castBots, traces and door stills count only after the 36R merge.
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
