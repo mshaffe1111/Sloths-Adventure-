@@ -1,0 +1,31 @@
+stills (tools/engine/shaftshoot.mjs) on e143ed46e (engine code = bf5151b02; the toy's dark rows and eye pair after it; clean worktree), Fri Dec 11 13:52:18 EST 2026
+upright {"stage":"3-82","beads":1}
+shot 1-cradle-dead-upright.png {"bead":"held","x":706,"y":1760,"lit":"00000000","cradles":"cc","gates":"--","eyes":"there,there","px":690,"py":1800}
+shot 2a-cradle-latched-rolling-upright.png {"bead":"roll","x":756,"y":1733,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 2b-gate-lifting-upright.png {"bead":"roll","x":727,"y":1748,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 3-gate-up-bead-home-upright.png {"bead":"rest","x":720,"y":1800,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 4-eyes-before-upright.png {"bead":"held","x":1484,"y":1760,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":1500,"py":1800}
+shot 5a-eyes-leaving-0.1s-upright.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5b-eyes-leaving-0.4s-upright.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5c-eyes-leaving-0.75s-upright.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5d-eyes-gone-1.35s-upright.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1500,"py":1800}
+shot 9-shaft-from-below-upright.png {"bead":"rest","x":1800,"y":1660,"lit":"11000000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1650,"py":1800}
+shot 6-ledge-dark-upright.png {"bead":"held","x":1664,"y":1760,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1648,"py":1800}
+shot 7-ledge-lit-landed-upright.png {"bead":"rest","x":1760,"y":1660,"lit":"11100000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1648,"py":1800}
+shot 8-climb-upright.png {"bead":"rest","x":1650,"y":960,"lit":"11001110","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1504,"py":1100}
+sideways {"stage":"3-82","beads":1}
+shot 1-cradle-dead-sideways.png {"bead":"held","x":706,"y":1760,"lit":"00000000","cradles":"cc","gates":"--","eyes":"there,there","px":690,"py":1800}
+shot 2a-cradle-latched-rolling-sideways.png {"bead":"roll","x":756,"y":1733,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 2b-gate-lifting-sideways.png {"bead":"roll","x":727,"y":1748,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 3-gate-up-bead-home-sideways.png {"bead":"rest","x":720,"y":1800,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":690,"py":1800}
+shot 4-eyes-before-sideways.png {"bead":"held","x":1484,"y":1760,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"there,there","px":1500,"py":1800}
+shot 5a-eyes-leaving-0.1s-sideways.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5b-eyes-leaving-0.4s-sideways.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5c-eyes-leaving-0.75s-sideways.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"leaving,there","px":1500,"py":1800}
+shot 5d-eyes-gone-1.35s-sideways.png {"bead":"rest","x":1500,"y":1380,"lit":"01110000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1500,"py":1800}
+shot 9-shaft-from-below-sideways.png {"bead":"rest","x":1800,"y":1660,"lit":"11000000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1650,"py":1800}
+shot 6-ledge-dark-sideways.png {"bead":"held","x":1664,"y":1760,"lit":"00000000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1648,"py":1800}
+shot 7-ledge-lit-landed-sideways.png {"bead":"rest","x":1760,"y":1660,"lit":"11100000","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1648,"py":1800}
+shot 8-climb-sideways.png {"bead":"rest","x":1650,"y":960,"lit":"11001110","cradles":"Cc","gates":"O-","eyes":"gone,there","px":1504,"py":1100}
+no page errors
+EXIT 0
