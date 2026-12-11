@@ -1,0 +1,2 @@
+lock CHECK on final head e143ed46e (clean worktree) vs base 98be3f7e7's record, --layouts 16, Fri Dec 11 13:55:57 EST 2026
+1-1 1-2 1-3 

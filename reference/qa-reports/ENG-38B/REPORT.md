@@ -1,8 +1,9 @@
 # ENG-38B: 3-8's pieces, half B (the cradle, the ledge a landed bead shows, the eye pairs, the shaft and cradle bot skills)
 
-Base t-eng-38a 34aa5e276 (ENG-38A's final, code e308f42f1). Branch t-eng-38b. **Final code head b86576263** (this report, its logs,
-the stills and tools/engine/shaftshoot.mjs on top, [skip ci]). Lock and touched base 98be3f7e7. Every log's first line names its head
-and time. Hours: 12:19 PM ET start; TIMES_TBD. Cost: COST_TBD.
+Base t-eng-38a 34aa5e276 (ENG-38A's final, code e308f42f1). Branch t-eng-38b. **Final code head e143ed46e** (engine code as of
+bf5151b02; after it only the toy's data and the stills tool). b86576263 was the first code head (the one push without [skip ci], so CI
+ran there); the cradle camera framing (bf5151b02) and the toy's dark rows and eye pair came after the first stills. Every log's first line
+names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM ET start; FINISH_TBD. Cost: COST_TBD.
 
 ## What changed (file:line on b86576263)
 - **P4 the cradle** `puzzleKit.ts:150` kit piece `'cradle'`, `:76 CRADLE` (80x48 drawn, mouth ±30 px at 34 px over its foot, light 150).
@@ -50,12 +51,42 @@ and time. Hours: 12:19 PM ET start; TIMES_TBD. Cost: COST_TBD.
   throw that comes down on the wrong one; the engine's 230/2 s rule catches a player's).
 - Eye pairs: `eyes: [{ x, y, lit: 100 }]` on a beat: `lit` px is how near a kit light must come; the pair slides 140 px away from it.
 - Painted shaft: `backdrops: [{ kind: 'shaft', x, floor }]` (600 wide, 1545 tall, foot on `floor`, a floor laid under its middle).
+- **Dark up a shaft:** a `dark` row covers 320 px over its floor line and 260 under it: stack rows every 580 px up a shaft (3-82: floors
+  1800, 1220, 640), or its upper ledges show in full light.
+- A latched cradle frames him, the cradle and its gate for 2.2 s (no far-gate pan): keep gate and cradle within about 300 px of each other
+  so an upright screen holds all three (3-82: cradle 760, gate 1000, him 70 px short of the cradle).
 
 ## Proof (counts lines from the logs, reference/qa-reports/ENG-38B/)
-PROOF_TBD
+| bar item | counts line | log |
+|---|---|---|
+| tsc | `EXIT 0` (b86576263 and every head after it) | (run inline, no log file) |
+| generalitycheck | `97 engine files (309 exempt ...), 26 literals, 26 known` `PASS` | (inline) |
+| touched (tools/team/touched.ts from release-0.10.10, 98be3f7e7..b86576263, 283 files, run BESIDE the lock, the lead's yes) | TOUCHED_TBD | touched-list.txt, touched-run.txt |
+| own tests + puzzlePlay's direct importers on the final head | OWN_TBD | own-tests.txt |
+| shaftHall.test.ts (12: cradle set in; thrown in 28 px / just outside 34 px; shaft ledges lit; out of reach rolls home; eye pairs; the roll line) | `# tests 12` `# pass 12` `# fail 0` | planted.txt (unplanted run) |
+| castBots 3-82, seeds 1-12, both settings, final head | BOTS82_TBD | beadbots-3-82-final.txt |
+| castBots 3-83, seeds 1-12, both settings, final head | BOTS83_TBD | beadbots-3-83-final.txt |
+| planted P4 latch off | 4 of 6 P4 tests RED (the "just outside" ones stay green: correct) | planted.txt |
+| planted P4 mouth 30 -> 40 | the "just outside 34 px" test RED both settings | planted.txt (second block, ee668906e) |
+| planted P3 (BEAD.high 9999) | P3 RED both settings | planted.txt |
+| planted P5 (eye pairs read no light) | P5 RED both settings | planted.txt |
+| planted (c) (roll line never told) | (c) RED both settings | planted.txt |
+| planted P6 (bead skill off) | `bead toy 3-82, skill OFF (planted): 9 bot/setting lines FAIL` (every line 0/12) | planted.txt |
+| lock vs 98be3f7e7 (recorded by me, --layouts 16) | b86576263: `lock: 102/102 stages unchanged`; final head: LOCKF_TBD | lock-base.txt, lock-check.txt, lock-check-final.txt |
+| drawcheck 3-82, 3-83 | DRAW_TBD | drawcheck.txt |
+| stills, upright 390x844 and sideways 844x390 | `no page errors`, 13 shots each way | shaftshoot.txt, pics/ |
 
 ## Polish check (my look at the stills, as on a phone)
-POLISH_TBD
+- Cradle, gate and Pokey in ONE upright screen as the gate lifts (pics/2b-gate-lifting-upright): fixed in the engine (the far-gate pan
+  showed only the gate, him off screen); the painted pot reads dead (grey bands, 1) and lit (teal bands, 2a-3), the bead rolling to him.
+- The shaft (9-shaft-from-below, 8-climb): the painted rock wall behind, the painted slabs show only in the bead's pool; the climb is dark
+  to its top (the toy needed dark rows stacked up it: a dark row covers 320 px over its floor, 260 under).
+- The dark ledge then lit (6, 7): from the shaft's foot, ledge 0 dark over him; tossed, the bead lies on it and lights it and the next.
+- Eye pairs, upright (4, 5a-5d): it narrows, slides left away from the light and fades over ~1.1 s, gone at 1.35 s: no pop.
+- **Rough spot, named:** sideways, the low pair does not show in the 4/5a-5d frames (I could not find it even brightened; sideways the
+  pairs DO show elsewhere: 1-cradle-dead at the top, 8-climb over his head). Cause not found in the time: likely drawn under the HUD's
+  progress bar by the far-back parallax. Not fixed.
+- The eyes are small by design (EYES.w 24, "about a third of his head"); on a phone they read as two amber dots.
 
 ## Found, not mine
 - tools/team/touched.ts is not in the repo at any ref: the touched list is made by an import-graph script (changed source files and every
