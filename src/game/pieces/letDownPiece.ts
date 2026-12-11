@@ -11,25 +11,23 @@
  *     engine.ts startAtFlag, which marks every flag up to it reached and then respawns him) finds it down when any flag laid after the
  *     root's beat is reached (`after`: he crossed the knot to get there). A FRESH start (from the map) lays it rolled again: a new run
  *     starts at the start, and the loop is told again.
- * Code-drawn STAND-IN (ENG-37A, named): a tied brown coil on the lip and a knot on the root, then a brown strand with leaf nodes, until
- * the lead's painted pair comes in.
+ * PAINTED (rootArt.ts, the lead's Hugging Face cut, catalog rows w3-37#root-roll and w3-37#root-strand): the roll on the lip, then the
+ * strand from its tie down, baked once. The knot on the root is a small code-drawn touch.
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Vine } from '../types.ts';
 import { HANG_DROP, ropeYAt } from '../rope.ts';
+import { ROOT_ART, STRAND_CAP, rootArt, rootArtH, warmRootArt } from '../rootArt.ts';
 
 export const LET_DOWN = {
   /** it unrolls over this long (s) */
   unroll: 0.6,
   /** he hangs from the knot's root when his feet are within this of the root's hang (px: HANG_DROP under it) */
   hangNear: 40,
-  /** the stand-in coil's size (px) and the strand's width */
-  coil: 34,
-  strand: 8,
-  /** a leaf node down the strand this often (px) */
-  node: 64,
+  /** the painted roll's foot sits this far under the ledge's top (px: it lies on the lip, not floating over it) */
+  rollSink: 6,
 } as const;
 
 /** a let-down root as the stage carries it (direct/lay.ts) */
@@ -73,6 +71,7 @@ export class LetDownPiece implements StagePiece {
       if (vine) vine.off = true;
       return { d, vine, down: false, at: -9, was: NaN };
     });
+    warmRootArt();
   }
 
   private letDown(r: Run, t: number): void {
@@ -106,46 +105,35 @@ export class LetDownPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     const v = host.view, x0 = v.x - 100, x1 = v.x + v.w / Math.max(0.01, v.zoom) + 100;
+    const roll = rootArt('roll'), strand = rootArt('strand');
     for (const r of this.runs) {
       const d = r.d;
       if (Math.max(d.x, d.knot) < x0 || Math.min(d.x, d.knot) > x1) continue;
       const k = r.down ? unrolled(host.t - r.at) : 0;
+      // (the painted strand: its tie drawn once at the lip, then the rest of the picture repeated down as far as it has unrolled)
       const len = (d.bottom - d.top) * k;
-      ctx.save();
-      // (STAND-IN, code-drawn: the hanging strand, a darker edge, a leaf node every LET_DOWN.node px)
-      if (len > 1) {
-        ctx.fillStyle = '#4a3220';
-        ctx.fillRect(d.x - LET_DOWN.strand / 2, d.top, LET_DOWN.strand, len);
-        ctx.fillStyle = '#6b4a2c';
-        ctx.fillRect(d.x - LET_DOWN.strand / 2 + 2, d.top, 3, len);
-        ctx.fillStyle = '#3f6b3a';
-        for (let y = d.top + LET_DOWN.node; y < d.top + len - 10; y += LET_DOWN.node) {
-          ctx.beginPath();
-          ctx.ellipse(d.x + (((y / LET_DOWN.node) | 0) % 2 ? 8 : -8), y, 7, 3.5, 0.5, 0, Math.PI * 2);
-          ctx.fill();
+      if (strand && len > 1) {
+        const W = ROOT_ART.strand.w, H = rootArtH('strand'), capH = H * STRAND_CAP, sc = strand.height / H;
+        const left = d.x - W / 2;
+        const cap = Math.min(capH, len);
+        ctx.drawImage(strand, 0, 0, strand.width, cap * sc, left, d.top - capH * 0.35, W, cap);
+        const bodyH = H - capH;
+        for (let y = d.top - capH * 0.35 + cap; y < d.top + len; y += bodyH) {
+          const h = Math.min(bodyH, d.top + len - y);
+          ctx.drawImage(strand, 0, capH * sc, strand.width, h * sc, left, y, W, h);
         }
       }
-      // (the coil: a bundle of root lying on the ledge's lip, tied; it pays out as it unrolls)
-      const k2 = 1 - 0.7 * k, rx = (LET_DOWN.coil * 0.65) * k2, ry = (LET_DOWN.coil * 0.38) * k2, cy = d.top - ry;
-      ctx.fillStyle = '#5a3c22';
-      ctx.beginPath();
-      ctx.ellipse(d.x, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#8a6038';
-      ctx.lineWidth = 2;
-      for (const f of [0.75, 0.5]) {
-        ctx.beginPath();
-        ctx.ellipse(d.x, cy, rx * f, ry * f, 0, 0, Math.PI * 2);
-        ctx.stroke();
+      // (the painted roll on the ledge's lip, its foot just over the lip; it shrinks into the strand as it pays out)
+      if (roll && k < 1) {
+        const s = 1 - 0.8 * k, W = ROOT_ART.roll.w * s, H = rootArtH('roll') * s;
+        ctx.save();
+        ctx.globalAlpha = 1 - k * 0.6;
+        ctx.drawImage(roll, d.x - W / 2, d.top + LET_DOWN.rollSink - H, W, H);
+        ctx.restore();
       }
-      // (its tie: a short end hanging over the lip)
-      if (k < 0.05) {
-        ctx.fillStyle = '#4a3220';
-        ctx.fillRect(d.x - 3, d.top - 2, 6, 14);
-      }
-      // (the KNOT on the root: what lets it down when he creeps over it)
+      // (the KNOT on the root: what lets it down as he creeps over it; a small code-drawn touch, STAGE-RULES §4)
       const R = d.rope, ky = ropeYAt({ ...R, id: 0 } as never, d.knot);
-      ctx.fillStyle = r.down ? '#5a3c22' : '#6e4a2a';
+      ctx.fillStyle = r.down ? '#4f3520' : '#6e4a2a';
       ctx.beginPath();
       ctx.ellipse(d.knot, ky + 1, 9, 7, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -155,7 +143,6 @@ export class LetDownPiece implements StagePiece {
       ctx.moveTo(d.knot - 6, ky - 3);
       ctx.lineTo(d.knot + 6, ky + 5);
       ctx.stroke();
-      ctx.restore();
     }
   }
 }

@@ -3,7 +3,7 @@
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. A small 3-7, laid only with the rows a level uses (direct/lay.ts),
  * every piece in the dark under Dot's light:
  *
- *   A 'the hub'          he starts on the wide floor; east, the hall ends at a chasm (soft water). Over it hang dark threads, their tails far
+ *   A 'the hub'          he starts on the wide floor beside the great root knot (painted, the landmark); east, the hall ends at a chasm (soft water). Over it hang dark threads, their tails far
  *                        out of reach (scenery, glinting); across it the far ledge, high: the way on is NOT from here
  *   B 'the west shaft'   west, a DARK THREAD up to a dark ledge (a flag), a second up to the roof: straight up always climbs (P1)
  *   C 'the roof, west'   a dark ledge at the roof (a flag)
@@ -13,7 +13,7 @@
  *   F 'the far ledge'    across the chasm from where he turned back (a flag), and the exit: the start's far side (P5)
  *
  * Laid as a LOOP (DirectLayout.flagsMet): the flags in the order he meets them, west and roof included (P5). The rolled and hanging root
- * is a code-drawn STAND-IN (pieces/letDownPiece.ts) until the lead's painted pair comes in.
+ * and the hub's root knot are the lead's painted pieces (rootArt.ts).
  * Read by loopToy.test.ts, tools/inspect/castBots.ts (--stage 3-86), tools/engine/loopshoot.mjs (the stills) and drawcheck.
  */
 import type { DirectLayout, Setting } from './lay.ts';
@@ -37,6 +37,8 @@ export const LOOP = {
   root: [1150, 2644] as const, rootUp: 150, knot: 2500, letDown: 2576,
   /** the thread he climbs down, at the east roof's end, its foot on the far ledge */
   threadC: 3400,
+  /** the hub's root knot (the painted landmark, backdrop.ts 'rootKnot'): its middle, under the roof root */
+  knotAt: 1950,
   /** the chasm's dark threads, hung from under the east roof: scenery, their tails out of reach from the hall floor */
   hangs: [3080, 3200] as const, hangTail: 1180,
   /** the flags, in the order he meets them */
@@ -54,6 +56,8 @@ export function loopToyLayout(_setting: Setting): DirectLayout {
         name: 'A the hub', x0: 1000, x1: T.chasm[1],
         floors: [{ x0: 0, x1: T.hall, y: T.hub, style: 'moss_stone' }],
         softWater: [{ x0: T.chasm[0], x1: T.chasm[1], back: { x: T.hall - 100, floor: T.hub } }],
+        // (the hub's landmark: the painted root knot on the floor, seen from below and from the roof root over it)
+        backdrops: [{ kind: 'rootKnot', x: T.knotAt, floor: T.hub }],
         threads: T.hangs.map((x) => ({ x, top: T.roof + 40, bottom: T.hangTail, look: 'dark' as const, glints: true as const })),
         lamp: { x0: 0 },
         dark: [dark(0, T.width, T.hub, [{ x: T.spawn, y: T.hub - 150, awake: true }]), dark(0, T.width, T.mid), dark(0, T.width, T.roof), dark(T.farX, T.width, T.far)],
