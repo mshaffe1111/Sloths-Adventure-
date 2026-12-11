@@ -69,7 +69,7 @@ for (const s of SETTINGS) {
   test(`P5+P2 ${s}: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit`, () => {
     setDifficulty(s);
     const held: string[] = [];
-    let rolledAtStart = true, downAt = NaN, offThreads = 0;
+    let rolledAtStart = true, downAt = NaN, offThreads = 0, barBack = 0, barWas = 0, barMax = 0;
     const r = inToy(() => firstTimer(id, 1, { ...FT_ADULT, setting: s }, {
       cap: 300, dotSetting: true,
       onFrame: (sim) => {
@@ -81,6 +81,11 @@ for (const s of SETTINGS) {
         if (Number.isNaN(downAt) && ld.runs[0].down) downAt = sim.p.x;
         // (P1: the dark climb threads are never off, not for one frame)
         offThreads += sim.vines.filter((v) => v.rope && v.id !== ld.runs[0].d.vineId && v.off).length;
+        // (P5b: the bar he is shown never goes back, the whole loop)
+        const b = (sim.e as unknown as { routeBar: { ratio(): number } | null }).routeBar?.ratio() ?? NaN;
+        if (b < barWas - 1e-9) barBack++;
+        barWas = b;
+        barMax = Math.max(barMax, b);
       },
     }));
     assert.equal(r.end, 'shrine', `${s}: ended ${r.end}`);
@@ -90,8 +95,48 @@ for (const s of SETTINGS) {
     assert.ok(rolledAtStart, 'rolled at the start');
     assert.ok(Math.abs(downAt - LOOP.knot) < 40, `${s}: let down at his crossing of the knot (x ${downAt}, knot ${LOOP.knot})`);
     assert.equal(offThreads, 0, 'a dark thread is always a climb');
+    assert.equal(barBack, 0, `${s}: the HUD bar never went back`);
+    assert.ok(barMax > 0.97, `${s}: the bar reached the totem (${barMax.toFixed(3)})`);
   });
 }
+
+// ───────────── P5b: the HUD bar on a loop reads the met order ─────────────
+
+/** the bar the HUD is handed each step (engine.ts onProgressUpdate's distance ratio) */
+const barSpy = (rp: RealPlay): { last: number } => {
+  const o = { last: NaN };
+  (rp.e as unknown as { callbacks: { onProgressUpdate: (...a: unknown[]) => void } }).callbacks.onProgressUpdate = (...a: unknown[]) => { o.last = a[4] as number; };
+  return o;
+};
+
+for (const s of SETTINGS) {
+  test(`P5b ${s}: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back`, () => {
+    setDifficulty(s);
+    inToy(() => {
+      const rp = new RealPlay(id, 1);
+      const bar = barSpy(rp);
+      rp.frame({});
+      const start = bar.last;
+      let lo = start, prev = start;
+      for (let f = 0; f < 30 * 6 && rp.p.x > LOOP.threadA + 60; f++) {
+        rp.frame({ left: true });
+        assert.ok(bar.last >= prev - 1e-9, `${s}: the bar went back at x ${Math.round(rp.p.x)}: ${prev.toFixed(3)} -> ${bar.last.toFixed(3)}`);
+        prev = bar.last;
+        lo = Math.min(lo, bar.last);
+      }
+      assert.ok(rp.p.x < LOOP.threadA + 80, `${s}: he walked west to the shaft (x ${Math.round(rp.p.x)})`);
+      assert.ok(bar.last > start + 0.05, `${s}: the bar rose on the way west (${start.toFixed(3)} -> ${bar.last.toFixed(3)})`);
+    });
+  });
+}
+
+test('P5b a stage whose flags carry no order keeps the travel mode\'s bar (no met bar)', async () => {
+  const { metBarOf } = await import('./routeBar.ts');
+  const L: DirectLayout = { ...loopToyLayout('normal') };
+  delete L.flagsMet;
+  assert.equal(metBarOf(layDirect(cfg, L, 'normal')), null);
+  assert.ok(metBarOf(layDirect(cfg, loopToyLayout('normal'), 'normal')));
+});
 
 // ───────────── P1: the dark threads and ledges ─────────────
 

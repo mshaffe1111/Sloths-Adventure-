@@ -33,7 +33,7 @@ import { isGen2Stage } from './gen2/game.ts';
 import { maxGap, softFallStage, TIP_SAY_S } from './gen2/pipeline.ts';
 import { drawDoorPlate } from './sanctuaryDoor.ts';
 import { MODES, reached, travelSpan, type TravelMode } from './stageModes.ts';
-import { routeBarOf, type RouteBar } from './routeBar.ts';
+import { metBarOf, routeBarOf, type MetBar, type RouteBar } from './routeBar.ts';
 import { postMoments } from './post.ts';
 import type { PostPiece } from './pieces/postPiece.ts';
 import { flagFurther, towerLead } from './gen2/tower.ts';
@@ -1133,7 +1133,7 @@ export class GameEngine {
   private exitAt: Mark = { x: 0, y: 0 };
   private bestAt: Mark = { x: 0, y: 0 };
   /** a stage laid as more than one leg (out, then back): the bar is measured along its laid route, never by x alone (routeBar.ts) */
-  private routeBar: RouteBar | null = null;
+  private routeBar: RouteBar | MetBar | null = null;
   private travelStart() {
     const st = this.currentStage;
     this.mode = MODES[st.config.travel ?? 'right'];
@@ -1141,7 +1141,8 @@ export class GameEngine {
     this.bestAt = { ...this.startAt };
     this.exitAt = { x: st.exitTotemX || st.config.levelWidth, y: st.exitTotemY };
     this.walls = this.mode.bounds({ levelWidth: st.config.levelWidth, exit: { x: st.exitTotemX, y: st.exitTotemY }, spawn: this.startAt });
-    this.routeBar = routeBarOf(st);
+    // (a LOOP's bar reads the order he meets its flags in: routeBar.ts MetBar, ENG-37A)
+    this.routeBar = routeBarOf(st) ?? metBarOf(st);
   }
   private daisyRescued: boolean = false;
   private isGameOver: boolean = false;

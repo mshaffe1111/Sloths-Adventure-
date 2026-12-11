@@ -27,3 +27,14 @@ not ok 15 - P2 easy: once down, from the hub floor he climbs it straight up to t
 # pass 6
 # fail 9
 EXIT 1
+=== P5b (the HUD bar), the test file as of now copied onto the base again, Fri Dec 11 10:51:23 EST 2026
+not ok 1 - P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  error: 'normal: the bar went back at x 1497: 0.312 -> 0.311'
+not ok 2 - P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  error: 'easy: the bar went back at x 1497: 0.312 -> 0.311'
+not ok 3 - P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+  error: 'metBarOf is not a function'
+# tests 3
+# pass 0
+# fail 3
+EXIT 1
