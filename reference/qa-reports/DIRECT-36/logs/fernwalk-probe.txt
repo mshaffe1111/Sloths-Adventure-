@@ -1,0 +1,5 @@
+# fernwalk.mjs (walked, no teleport to the wrong fern; the rude fern from a respawn at flag 13200) on dc8cae9c7
+upright: "Nope. That one's just a fern. Probably." at the fern at 3200: on screen 1686 ms after the crouch (he is at x 3182)
+upright: "See? Rude. I told you." at the fern at 15000: on screen 6763 ms after the crouch (he is at x 14978)
+sideways: "Nope. That one's just a fern. Probably." at the fern at 3200: on screen 1700 ms after the crouch (he is at x 3182)
+sideways: "See? Rude. I told you." at the fern at 15000: on screen 6835 ms after the crouch (he is at x 14978)
