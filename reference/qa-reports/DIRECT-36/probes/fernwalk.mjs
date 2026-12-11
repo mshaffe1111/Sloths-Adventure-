@@ -48,7 +48,7 @@ try {
   };
   await crouchAndWatch(X.wrong1, L.wrong, 'fernwalk-wrong');
   // (to the first rude fern: the nearest flag before it, as a respawn there)
-  const flag = X.flags.filter((f) => f < X.rude1).at(-1);
+  const flag = Number(process.env.FLAG) || X.flags.filter((f) => f < X.rude1).at(-1);
   await page.evaluate((x) => { const e = window.__engine(); const c = e.currentStage.checkpoints.find((q) => q.x === x); e.player.x = c.x; e.player.y = c.y; e.player.vx = 0; e.player.vy = 0; }, flag);
   console.log(`${orient}: respawned at the flag at ${flag}`);
   await sleep(2500); for (let k = 0; k < 4; k++) await tapCards();
