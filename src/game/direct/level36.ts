@@ -65,11 +65,14 @@ export const X = {
    *  facing back behind the curtain; the locket) */
   sayPokey: 14300, ledges: [13700, 14400, 15100, 15800, 16500, 17200, 17900, 18600, 19300, 20000, 20700, 21500, 22300] as const,
   run: [
-    { x: 13800, holds: 'wrong' }, { x: 14200, holds: 'wrong' }, { x: 15000, holds: 'rude' }, { x: 15300, holds: 'wrong' }, { x: 15600, holds: 'rude' },
+    { x: 13800, holds: 'wrong' }, { x: 14200, holds: 'wrong' }, { x: 15000, holds: 'wrong' }, { x: 15300, holds: 'wrong' }, { x: 15600, holds: 'wrong' },
     { x: 16100, holds: 'wrong' }, { x: 16800, holds: 'wrong' }, { x: 17400, holds: 'rude' }, { x: 17700, holds: 'wrong' }, { x: 18200, holds: 'wrong' },
     { x: 19000, holds: 'rude' }, { x: 19200, holds: 'wrong' }, { x: 19650, holds: 'wrong' }, { x: 20350, holds: 'rude' }, { x: 21000, holds: 'wrong' }, { x: 21800, holds: 'wrong' },
   ] as const,
-  rude1: 15000, stair: [{ x0: 22670, x1: 22780, up: 40 }, { x0: 22780, x1: 22890, up: 80 }, { x0: 22890, x1: 23000, up: 120 }] as const,
+  /** the first rude fern, the one that says Matt's line: 3,100 px past Pokey's line (14300), so his card has ended 8 s and more before he
+   *  crouches here (a fern's crouch line, a story line no says row lays, waits GUIDE.storyGapMs after the last card: dotGuide.ts:739);
+   *  the lead's (A), DIRECT-36 */
+  rude1: 17400, stair: [{ x0: 22670, x1: 22780, up: 40 }, { x0: 22780, x1: 22890, up: 80 }, { x0: 22890, x1: 23000, up: 120 }] as const,
   hollow2: { x0: 23000, x1: 23600 }, curtain: 23662, locket: 23260,
   /** beat 7: the root bridge over soft water, 900 px (its ends ROPE_OVERLAP, 44, over each lip: levelCheck's join), a glowworm awake over it */
   gap: [24000, 24900] as const, root: [24000 - 44, 24900 + 44] as const,

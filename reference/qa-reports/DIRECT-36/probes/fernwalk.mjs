@@ -1,5 +1,5 @@
 // DIRECT-36 probe: the fern crouch lines on the page, WALKED (no teleport): from the start to the first wrong fern; for the first rude
-// fern, from a respawn at the flag before the ferns run (13200: the climbs between are not walked). Real time; Dot's waiting cards are
+// fern, from a respawn at the nearest flag before it (the climbs between are not walked). Real time; Dot's waiting cards are
 // tapped as a reader taps; a stall hops (the ditches). node fernwalk.mjs <repo> <port> <upright|sideways> <outdir>
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -47,8 +47,10 @@ try {
     console.log(`${orient}: "${words}" at the fern at ${x}: ${at === null ? 'NEVER on screen in 8 s' : `on screen ${at} ms after the crouch`} (he is at x ${Math.round(await px())})`);
   };
   await crouchAndWatch(X.wrong1, L.wrong, 'fernwalk-wrong');
-  // (to the ferns run: the flag before it, as a respawn there)
-  await page.evaluate((x) => { const e = window.__engine(); const c = e.currentStage.checkpoints.find((q) => q.x === x); e.player.x = c.x; e.player.y = c.y; e.player.vx = 0; e.player.vy = 0; }, 13200);
+  // (to the first rude fern: the nearest flag before it, as a respawn there)
+  const flag = X.flags.filter((f) => f < X.rude1).at(-1);
+  await page.evaluate((x) => { const e = window.__engine(); const c = e.currentStage.checkpoints.find((q) => q.x === x); e.player.x = c.x; e.player.y = c.y; e.player.vx = 0; e.player.vy = 0; }, flag);
+  console.log(`${orient}: respawned at the flag at ${flag}`);
   await sleep(2500); for (let k = 0; k < 4; k++) await tapCards();
   await crouchAndWatch(X.rude1, L.rude, 'fernwalk-rude');
 } finally { await b.close(); try { process.kill(-vite.pid); } catch {} }
