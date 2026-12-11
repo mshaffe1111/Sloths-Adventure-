@@ -2,6 +2,7 @@
 // `real` gains `taps: true`, so a punch (the bead's pick-up / set-down tap) and a kick (its throw) reach the PAGE's InputEngine as the
 // phone's touch layer sends them (TouchController.tsx: triggerTouchPunch / triggerTouchKick; realPlay.ts frame(): 'unset, they are
 // dropped as before', ENG-38A). Without it every tap and throw of the bead was dropped on the page: 3-8 stalled at the first bead.
+// It also reports the bot's bead moves (FirstTimerRun.beads: fetch, refetch, set, toss, throw, cradle) in its summary line (read only).
 // THE LEAD'S PLAY on the real page (vite dev): the first-timer bot (tools/inspect/firsttimer.ts FirstTimerRun, the castBots tiers),
 // its own decisions made frame by frame against the PAGE's engine: the page's own loop, start grace, Dot's cards, lives, put-backs and
 // respawns, the real game's camera and lessons. Nothing is set down for him: a rescue (the bot's "put past") is counted as a FAIL.
@@ -78,6 +79,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
             else if (o.air) { o.row.landed = sim.standingOn; r.hopOpen = null; }
           }
           r.frames++;
+          PB.beads = r.beads ? { ...r.beads } : undefined;
           P.guideView(r.view);
           r.dot.tick(r.view, r.t, (tp) => r.far(tp));
           r.after();
@@ -132,9 +134,9 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, beads: window.__PB.beads, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
-console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
+console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, beads: det.beads, taps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
 for (const s of said) console.log('  SAID', s);
 await b.close();
