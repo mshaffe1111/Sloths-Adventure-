@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -659,6 +659,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ways, 8c6447857): lit blue rock, mushrooms, a petal: not bare. Rough spots named (engine HUD, not 3-7's): upright Dot hovers over the shrine's
   'The glowworms light the way out.' caption; sideways the score badge overlaps 'Touch the door!'. SENT REL-1211: merge 57864a2e3 for phase 2; wait
   for 3-8's new hash; What's New lines are the lead's. DIRECT-37 ARCHIVED; cost $53.49 (get_session). Active lanes 2: DIRECT-38, REL-1211.
+  6:09 PM: REL-1211 PHASE 2a (REPORTED): 3-7 merged 57864a2e3 -> 0a859a1022f99e84c76820bcabb83c10df841cf8 (no conflicts; level37.ts, directLevel37.test.ts,
+  thread.test.ts), tsc 0; running registrycheck, the delta's tests (directLevel37, thread, levels, stageQuality), castBots 3-7 s1-12 both. WHAT'S
+  NEW (decided 4:29/4:31 PM, re-confirmed): title 'Deeper into the dark'; 3-6 x3, 3-7 x2, 3-8: "New stage: Throw the Light. I carry a warm
+  glow-bead." / "I throw it up or across, then follow its light. If I miss, it rolls back to me." Stand as written ('warm' still in the hold card).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
