@@ -60,6 +60,11 @@ home, 14 pit D, 14b-d pit J's two tosses, 15-17 the eyes watching and leaving, 1
 accepted by the lead); 12 (a miss rolling home): the bead is below in the pit, off the upright frame for a moment; the stills tool
 places him by hand, so the card's 0:17 is not a play time.
 
+## Known (the lead's ruling 4:26 PM)
+- **child Normal, seed 35, x 13329, in the shaft: "the puzzle \"beads\", the way on is 117 px up"; rescues 1; end shrine (390.7 s).**
+  1 of 80 child runs. The shaft is the 3-82 piece's proven numbers (rise 140, step 150, w 140); the level keeps the piece as proven. The
+  shaft's step for the youngest tier is on the lead's next list for the engine line.
+
 ## Found, not mine
 - dotGuide.ts roomMaySay hushed every laid line inside a puzzle room, and 3-8 is one bead room: none of its lines showed on the page
   (RealPlay's played test was green). The page probe proved it (3-6 control all seen). ENG-HUSH fixes it in the engine.
