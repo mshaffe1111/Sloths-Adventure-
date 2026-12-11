@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -339,6 +339,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (throw it up instead of lifting the light): a PRE-EXISTING live fault the exact check revealed (not proven in a RealPlay run). RULED: change 2
   for the glow-BEAD only tonight (named, with a comment), w3Puzzles.test untouched and green; the 3-2 finding goes on the next list; hard stop
   3:15 PM; DIRECT-38 merges the final. Tell Matt the 3-2 finding with the 3-7 news (same hour).
+  2:47 PM: ENG-38B FOLLOW-UP FINAL 58385dfe0 (code be158fa1a) ACCEPTED. CHECKED diff since c18794439: tools/inspect/firsttimer.ts (the bead bot throws
+  into an unlatched cradle ahead on other ground within 700 px, floor within 60 px of his, from the nearest spot whose flight drops through the mouth
+  within 26 px), toy shaftHarness.ts (twist: 220 px deadly pit, cradle on the far lip), shaftHall.test. REPORTED: (A) planted RED x2, touched 36
+  files 345/345, registrycheck PASS, lock 102/102; (B) castBots 3-82/3-83 108/108 each, bead tests 30/30, planted skill-off 9 lines FAIL (8/108
+  runs still latch without it, untraced: named). Sent to DIRECT-38 (its island top must be within 60 px of the near floor for the skill).
+  2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
+  pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
+  the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
