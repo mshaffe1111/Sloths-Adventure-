@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:48 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -422,6 +422,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   roof shelf 524-7900. REPORTED: roof walk both ways no jump 4/4 on 850; tsc 0; registrycheck PASS; directLevel37 12/12; castBots 40 all
   bots both to the exit, none under 2:00 (adult median 149.9/150.3, min 148.6; kid 153.7/153.3); rescues 15 = 13 R2 + s35 + s36 crawl (the
   allowed set). Traces, lock, stills (to push), ENG-SLOT merge next.
+  3:48 PM: DIRECT-38 castBots 1-40 on 8796de86f (REPORTED): adult/child/middle/expert 40/40 both; KID Normal 28/40 (lives 66), Easy 35/40 (lives
+  34): all 17 fails at PIT C, rescued x2, drowning at x 11381 between the 80-px cradle island and the far floor (gap 95). Quick median ~157 s, none
+  under 2:00. OK'D its data fix: island 120 (cradle unmoved), far gap 55; castBots 1-40 again (~45 min). 3-8 final slips to ~5:15-5:30.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
