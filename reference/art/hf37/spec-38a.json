@@ -1,0 +1,155 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "bead-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small round glowing bead made of tightly wound glowing silk thread, like a little ball of yarn that shines, soft blue-green light glowing from inside it, a few loose glowing thread ends, simple round shape, friendly and magical, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "bead-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small round glowing bead made of tightly wound glowing silk thread, like a little ball of yarn that shines, soft blue-green light glowing from inside it, a few loose glowing thread ends, simple round shape, friendly and magical, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "bead-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small round glowing bead made of tightly wound glowing silk thread, like a little ball of yarn that shines, soft blue-green light glowing from inside it, a few loose glowing thread ends, simple round shape, friendly and magical, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "bead-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small round glowing bead made of tightly wound glowing silk thread, like a little ball of yarn that shines, soft blue-green light glowing from inside it, a few loose glowing thread ends, simple round shape, friendly and magical, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradledead-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from old grey silk threads and thin twigs, sitting on a tiny tuft of moss, empty, dull and unlit, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradledead-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from old grey silk threads and thin twigs, sitting on a tiny tuft of moss, empty, dull and unlit, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradledead-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from old grey silk threads and thin twigs, sitting on a tiny tuft of moss, empty, dull and unlit, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradlelit-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from silk threads and thin twigs, sitting on a tiny tuft of moss, its threads glowing soft blue-green, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradlelit-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from silk threads and thin twigs, sitting on a tiny tuft of moss, its threads glowing soft blue-green, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "cradlelit-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small low round cup woven from silk threads and thin twigs, sitting on a tiny tuft of moss, its threads glowing soft blue-green, a little nest-like cradle wider than it is tall, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "ledge-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thin flat floating stone step, a narrow ledge of dark blue cave rock with a mossy top edge and a few silk threads wrapped around it, much wider than it is tall, flat top for standing on, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "ledge-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thin flat floating stone step, a narrow ledge of dark blue cave rock with a mossy top edge and a few silk threads wrapped around it, much wider than it is tall, flat top for standing on, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "ledge-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thin flat floating stone step, a narrow ledge of dark blue cave rock with a mossy top edge and a few silk threads wrapped around it, much wider than it is tall, flat top for standing on, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "shaft-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, looking at the back wall of a very tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high, old dead grey silk threads hanging down the shaft, a few mossy lumps on the rock, very dark, deep blue and teal shadows, a tall climb, no characters",
+   "seed": 11,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "shaft-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, looking at the back wall of a very tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high, old dead grey silk threads hanging down the shaft, a few mossy lumps on the rock, very dark, deep blue and teal shadows, a tall climb, no characters",
+   "seed": 23,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "shaft-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, looking at the back wall of a very tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high, old dead grey silk threads hanging down the shaft, a few mossy lumps on the rock, very dark, deep blue and teal shadows, a tall climb, no characters",
+   "seed": 37,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  }
+ ]
+}
