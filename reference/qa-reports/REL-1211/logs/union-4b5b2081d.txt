@@ -11781,3 +11781,57 @@ ok 1909 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall 
   type: 'test'
   ...
 # 3-2 x both: laid 56 of 80; off its declared depth: []; refused by name: 10 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 16: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 532 px, not its declared 400 | normal 22: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 501 px, not its declared 400]
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 1910 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 438786.375489
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 1911 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.552704
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 1912 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.213809
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 1913 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 217528.271391
+  type: 'test'
+  ...
+# Subtest: the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+ok 1914 - the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+  ---
+  duration_ms: 0.597987
+  type: 'test'
+  ...
+# Subtest: laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+ok 1915 - laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+  ---
+  duration_ms: 3675.252115
+  type: 'test'
+  ...
+# Subtest: THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+ok 1916 - THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+  ---
+  duration_ms: 56015.869842
+  type: 'test'
+  ...
+# Subtest: 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+ok 1917 - 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+  ---
+  duration_ms: 1460.278744
+  type: 'test'
+  ...
+# Subtest: PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+ok 1918 - PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+  ---
+  duration_ms: 3975.09853
+  type: 'test'
+  ...

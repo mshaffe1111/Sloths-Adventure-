@@ -1,0 +1,5 @@
+# REL-1211 owned misses (kept as they happen; each time from `date` where it was read)
+1. 3:13 PM checkpoint 1: its time was typed, not read (date read 3:12:53 at the test's end, 3:13 at the push).
+2. 3:29 PM checkpoint 2: time typed before reading (it matched: date 3:29:17).
+3. 4:58 PM ENG-HUSH message: typed "4:58 PM"; date read 4:57 PM.
+4. 6:11 PM phase-2a message: typed "6:11 PM"; date read 6:09 PM just before it.
