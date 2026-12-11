@@ -1,0 +1,2 @@
+# pagebot 3-5-adult-normal-upright on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c (vite dev, the lead's pagebot.mjs, fresh save)
+Fri Dec 11 12:28:55 EST 2026
