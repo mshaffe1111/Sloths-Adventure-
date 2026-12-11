@@ -169,7 +169,8 @@ import { LANTERN_LINES, LANTERN_NIGHT, LANTERN_VIEW, TREE_CROWN } from './w8Lant
 import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
 import { meecaFaceShift } from './meecaFaceDraw.ts';
 import { drawMeecaBack, drawMeecaFront, drawMeecaHero, meecaReachNow, drawNightGrade, drawSay, drawSceneBox, drawThought, drawTitleCard, meecaArtReady, warmMeecaArt, wordsBox } from './meecaArt.ts';
-import { tipText } from './puzzleKit.ts';
+import { roomBox, tipText } from './puzzleKit.ts';
+import { isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
@@ -2263,7 +2264,8 @@ export class GameEngine {
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
         if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
-        if (zoneLineHushed(z, this.currentStage.lamp)) continue;
+        // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
+        if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
@@ -10417,6 +10419,13 @@ export class GameEngine {
   }
 
   /** the puzzle kit's view of the engine this frame (one object, its fields kept up to date) */
+  /** the boxes of this stage's bead rooms (a kit room whose item is the glow-bead): its dark's light is the bead (dotTips zoneLineHushed) */
+  private beadRoomBoxes(): Array<{ x0: number; x1: number }> {
+    const kit = this.currentStage.kit;
+    if (!kit) return [];
+    return kit.rooms.filter((r) => r.pieces.some((q) => q.kind === 'item' && q.variant === 'bead')).map((r) => roomBox(r, this.platforms));
+  }
+
   private kitHost(): KitHost {
     const id = this.currentStage.config.id;
     const h = (this.kitHostObj ??= {
@@ -10429,7 +10438,12 @@ export class GameEngine {
         if (this.mc) return this.mc.kitLine(key, text, seconds);
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(tipText(text), seconds);
+        // (a room tip that is one of the stage's own STORY lines (3-8's bead row `say`, "Ooh, it's warm."): said as the level's own line,
+        //  sayLaid, as ENG-36K found for laid lines. Sent bare, Tips (Normal's default) dropped it as story chatter and the room hush held
+        //  it; the page showed it never on Normal and at 60 s on Easy, ENG-BEADLINE. Every other room tip exactly as before)
+        const said = tipText(text);
+        if (isStoryRow(said, id)) this.sayLaid(said, seconds);
+        else this.guide(said, seconds);
       },
       // (stuck help answers the moment: said whenever the room's watch calls it, on every run, not kept as a heard tip)
       help: (key, text, seconds) => {
