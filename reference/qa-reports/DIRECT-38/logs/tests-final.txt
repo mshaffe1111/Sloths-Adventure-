@@ -1,9 +1,7 @@
-final tests on 6eb636d6f + the 3-8 LAYS line, 5:57 PM
-not ok 2 - (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
-  error: |-
+final tests on a0f2f3ef3 + the 6:06 PM words, 6:07 PM
 # bots to the shrine: 10/10; the quickest 149.9 s
 # tests 85
-# pass 84
-# fail 1
+# pass 85
+# fail 0
 # todo 0
-end 6:00 PM
+end 6:12 PM
