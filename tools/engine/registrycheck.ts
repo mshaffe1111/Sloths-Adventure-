@@ -44,7 +44,7 @@ import { loadSeedList, provenSeeds } from '../../src/game/gen2/seedList.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
 import { LEVEL_ATTEMPTS } from '../../src/game/levelSeeds.ts';
-import { builtOnGen2 } from '../../src/game/stageGenerator.ts';
+import { builtOnGen2, generateStage } from '../../src/game/stageGenerator.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
 import { drawsCapsSheet, stageDrawKeys } from '../../src/game/stageDrawKeys.ts';
 import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
@@ -92,14 +92,16 @@ export async function realSheetMisses(id: string, preload: (cfg: Parameters<type
   if (PROVEN_INDEX[id]) await loadSeedList(id);
   const listed = provenSeeds(id);
   // (its first 3 listed seeds; with no list, the first 3 of seeds 1-24 that build on both settings: a roll that throws checks nothing)
-  const tries = listed.length ? listed.slice(0, 3) : Array.from({ length: 24 }, (_, i) => i + 1);
+  // (a hand-made level is the same stage on every build: built once a setting, as the game builds it, generateStage: direct/registry.ts)
+  const direct = !!DIRECT_LEVELS[id];
+  const tries = direct ? [1] : listed.length ? listed.slice(0, 3) : Array.from({ length: 24 }, (_, i) => i + 1);
   const want = new Set(preload(cfg));
   const out = new Set<string>();
   let checked = 0;
   for (const seed of tries) {
     if (checked >= 3) break;
     let both;
-    try { both = SETTINGS.map((d) => [d, finish(id, buildStage(id, seed, d), d)] as const); } catch (e) { if (listed.length) out.add(`(listed seed ${seed} threw: ${String((e as Error).message).slice(0, 80)})`); continue; }
+    try { both = SETTINGS.map((d) => [d, direct ? (generateStage({ ...cfg }, d) as ReturnType<typeof buildStage>) : finish(id, buildStage(id, seed, d), d)] as const); } catch (e) { if (listed.length || direct) out.add(`(${direct ? "the hand-made build" : "listed seed"} ${seed} threw: ${String((e as Error).message).slice(0, 80)})`); continue; }
     checked++;
     // (every key the built roll draws, read as stageSheets.test.ts reads it: src/game/stageDrawKeys.ts; ENG-36R: foe: and props2 alone let
     //  3-6's w3-caps through)
@@ -309,7 +311,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (one) {
     const ms = I.direct.includes(one) && !I.stages.includes(one) ? await directMisses(one, I) : await stageMisses(one, I);
     if (I.lists.includes(one) && !ciChecks(I.gatesYml, one)) ms.push({ stage: one, need: 'ci-seedlist', line: `gates.yml does not check its list` });
-    console.log(ms.length ? `registrycheck ${one}: ${ms.length} missing\n${ms.map((x) => `  ${x.need.padEnd(11)} ${x.line}`).join('\n')}` : `registrycheck ${one}: registered everywhere (${NEEDS.join(', ')})`);
+    console.log(ms.length ? `registrycheck ${one}: ${ms.length} missing\n${ms.map((x) => `  ${x.need.padEnd(11)} ${x.line}`).join('\n')}` : I.direct.includes(one) && !I.stages.includes(one) ? `registrycheck ${one}: a hand-made level, its sheets registered (its preload row covers both settings' builds)` : `registrycheck ${one}: registered everywhere (${NEEDS.join(', ')})`);
     process.exit(ms.length ? 1 : 0);
   }
   const t0 = Date.now();

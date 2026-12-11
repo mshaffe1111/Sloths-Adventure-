@@ -1,0 +1,10 @@
+3-88 normal port doors [{"run":2,"fern":1236,"y":770,"thing":1194,"room":"fern-door-1","gate":[[1210,1300,652,770],[1210,1300,580,652]]}]
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-port-door1-a-closed.jpg HELD {"pokey":1154,"found":0,"view":[1046,1486],"glint":[0,0,1,1],"light":[0.81,0.79,1,0.75],"woke":3,"part":[0,0,0,0],"covers":[1,1]}
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-port-door1-b-parting.jpg HELD {"pokey":1190,"found":1,"view":[1046,1486],"glint":[0,0,0.22,1],"light":[0.81,0.79,1,0.69],"woke":3,"part":[0,0,0.47,0],"covers":[1,1]}
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-port-door1-c-parted.jpg HELD {"pokey":1154,"found":1,"view":[1046,1486],"glint":[0,0,0,1],"light":[0.79,0.79,1,0.76],"woke":3,"part":[0,0,1,0],"covers":[1,1]}
+3-88 normal land doors [{"run":2,"fern":1236,"y":770,"thing":1194,"room":"fern-door-1","gate":[[1210,1300,652,770],[1210,1300,580,652]]}]
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-land-door1-a-closed.jpg HELD {"pokey":1154,"found":0,"view":[605,1774],"glint":[0,0,1,1],"light":[0.81,0.92,1,0.72],"woke":3,"part":[0,0,0,0],"covers":[1,1]}
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-land-door1-b-parting.jpg HELD {"pokey":1190,"found":1,"view":[628,1797],"glint":[0,0,0.22,1],"light":[0.8,0.81,1,0.74],"woke":3,"part":[0,0,0.47,0],"covers":[1,1]}
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/3-88-normal-land-door1-c-parted.jpg HELD {"pokey":1154,"found":1,"view":[608,1776],"glint":[0,0,0,1],"light":[0.78,0.92,1,0.77],"woke":3,"part":[0,0,1,0],"covers":[1,1]}
+PASS: 3-88 normal, both ways
+EXIT 0
