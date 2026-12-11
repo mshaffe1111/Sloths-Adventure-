@@ -465,8 +465,9 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
 const BEAD_CRADLE_IDS = ['cradle1', 'cradle2', 'cradle3', 'cradle4', 'cradle5', 'cradle6'] as const;
 const BEAD_GATE_IDS = ['gate1', 'gate2', 'gate3', 'gate4', 'gate5', 'gate6'] as const;
 /** a bead room's ledges' piece ids, in order (plain words, never a template: tools/art/artuse.mjs reads a template as an art name) */
-const BEAD_LEDGE_IDS = ['ledge1', 'ledge2', 'ledge3', 'ledge4', 'ledge5', 'ledge6', 'ledge7', 'ledge8', 'ledge9', 'ledge10', 'ledge11', 'ledge12',
-  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24'] as const;
+export const BEAD_LEDGE_IDS = ['ledge1', 'ledge2', 'ledge3', 'ledge4', 'ledge5', 'ledge6', 'ledge7', 'ledge8', 'ledge9', 'ledge10', 'ledge11', 'ledge12',
+  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24',
+  'ledge25', 'ledge26', 'ledge27', 'ledge28', 'ledge29', 'ledge30', 'ledge31', 'ledge32'] as const;
 
 /** the bead rows as the kit's rooms (Beat.beads: a drip, its bead, its light-only ledges, the floors inside it as ground); a bad row throws */
 function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {

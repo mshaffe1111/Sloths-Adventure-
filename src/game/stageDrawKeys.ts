@@ -15,7 +15,9 @@ export function stageDrawKeys(st: GeneratedStage): string[] {
   const hum = [
     ...(st.threads?.length ? ['hum-thread'] : []),
     ...((st.pods ?? []).some((q) => q.vine === undefined) ? ['hum-drip'] : []),
-    ...(st.backdrops?.length ? ['hum-grotto'] : []),
+    // (the grotto sheet only for a 'grotto' backdrop: 3-8's 'shaft' is beadRoomArt.ts's own picture, baked when its piece starts,
+    //  pieces/backdropPiece.ts start(): warmBeadRoomArt(); ENG-38B)
+    ...(st.backdrops?.some((b) => b.kind === 'grotto') ? ['hum-grotto'] : []),
     ...(st.platforms.some((q) => q.pad?.look === 'cap') ? ['w3-caps'] : []),
   ];
   // (a walking giant: its painted pictures, giantArt.ts, ENG-33T; a roof-rail hunter: its painted pieces, railArt.ts, the 'rail' key)
