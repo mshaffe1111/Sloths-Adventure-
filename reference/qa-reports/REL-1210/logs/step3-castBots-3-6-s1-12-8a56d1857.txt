@@ -1,0 +1,25 @@
+# castBots 3-6 seeds 1-12 both settings --par 4 on 8a56d18574515066ce4219ef0aabe2ab2857038a (phase-1 head)
+Thu Dec 10 19:28:31 EST 2026
+castBots 3-6, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 155.7 s (min 153.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 12/12; under the floor 0; time median 153.8 s (min 152); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 152 s (min 150.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 149.7 s (min 148.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/12; under the floor 0; time median 429.9 s (min 411.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 0; time median 285.6 s (min 264.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 0; time median 203.5 s (min 196.7); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 188.9 s (min 178.1); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 175.8 s (min 171.8); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0
+Thu Dec 10 19:28:52 EST 2026
+3-6 adult  easy   runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 adult  normal runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 child  easy   runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 child  normal runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 expert normal runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 kid    easy   runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 kid    normal runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 middle easy   runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 middle normal runs 12 pass 12 rescues 0 lives 0 hits 0 unlit-rows 0
+# rows 108; strict stages ['3-6']: 0 rows with unlit/lives/rescues/fail
+rows EXIT 0
