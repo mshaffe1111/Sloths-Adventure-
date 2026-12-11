@@ -1,0 +1,14 @@
+head e211e23f77219cdba91bfa919637413b9b862780 rows of castBots 3-8 s1-12
+3-8 adult  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 adult  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 child  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 1 hits 0 unlit-rows 0
+3-8 child  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 expert normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 kid    easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 kid    normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 1 hits 0 unlit-rows 0
+3-8 middle easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 middle normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+# rows 108; R2-miss rescue rows (3-7, named) 0; crawl-known rows (3-7 kid N s35) 0; lives rows 2; RED rows 0
+  LIVES (('3-8', 'kid', 'normal'), 8, 1, {'water': 1}, [])
+  LIVES (('3-8', 'child', 'easy'), 4, 1, {'water': 1}, [])
+EXIT 0
