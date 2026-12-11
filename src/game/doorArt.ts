@@ -11,6 +11,11 @@
 const U = (n: string) => new URL(`../assets/w3-37/${n}`, import.meta.url).href;
 
 export type DoorPiece = 'mouth' | 'tunnel' | 'river';
+/** what is baked: each piece, and the tunnel's first tile (its 'cap', faded in from the left behind the mouth) */
+export type DoorBake = DoorPiece | 'tunnelCap';
+/** the tunnel band's feathered edges, baked into its tiles once: its top fades in over this share of its height (no hard line along the
+ *  cave's roof), and its first tile from the left over this share of its width (no hard edge at the mouth: it comes out of the dark) */
+export const TUNNEL_FADE = { top: 0.24, capLeft: 0.6 } as const;
 
 /** the mouth's world size (its picture 537 x 440, drawn 260 wide at its own shape) and the row of its height on the floor line */
 export const MOUTH = { w: 260, h: Math.round((260 * 440) / 537), foot: 0.95 } as const;
@@ -29,7 +34,7 @@ export const RIVER = { w: 1600, h: Math.round((1600 * 768) / 1344), under: 150 }
 
 const URLS: Record<DoorPiece, string> = { mouth: U('river-mouth.webp'), tunnel: U('tunnel-wall.webp'), river: U('glow-river.webp') };
 const DRAWN: Record<DoorPiece, number> = { mouth: MOUTH.w, tunnel: TUNNEL.w, river: RIVER.w };
-const baked: Partial<Record<DoorPiece, HTMLCanvasElement>> = {};
+const baked: Partial<Record<DoorBake, HTMLCanvasElement>> = {};
 let started = false;
 
 /** load and bake every piece (once a page) */
@@ -45,12 +50,43 @@ export function warmDoorArt(): void {
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
-      c.getContext('2d')?.drawImage(img, 0, 0, w, h);
+      const g = c.getContext('2d');
+      g?.drawImage(img, 0, 0, w, h);
+      if (g && k === 'tunnel') {
+        // (the feathering: a mask of alpha, once, at the bake; the cap is a copy of the tile with its left side faded as well)
+        feather(g, w, h, 'top');
+        const cap = document.createElement('canvas');
+        cap.width = w;
+        cap.height = h;
+        const cg = cap.getContext('2d');
+        if (cg) {
+          cg.drawImage(c, 0, 0);
+          feather(cg, w, h, 'left');
+          baked.tunnelCap = cap;
+        }
+      }
       baked[k] = c;
     };
     img.src = url;
   }
 }
 
+/** fade a baked picture's alpha in from its top (or its left) edge, over TUNNEL_FADE's share (once, at the bake: never a frame's work) */
+function feather(g: CanvasRenderingContext2D, w: number, h: number, edge: 'top' | 'left'): void {
+  const n = edge === 'top' ? h * TUNNEL_FADE.top : w * TUNNEL_FADE.capLeft;
+  const grad = edge === 'top' ? g.createLinearGradient(0, 0, 0, n) : g.createLinearGradient(0, 0, n, 0);
+  grad.addColorStop(0, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, 'rgba(0,0,0,1)');
+  g.save();
+  g.globalCompositeOperation = 'destination-in';
+  g.fillStyle = grad;
+  if (edge === 'top') {
+    g.fillRect(0, 0, w, n);
+  } else {
+    g.fillRect(0, 0, n, h);
+  }
+  g.restore();
+}
+
 /** a piece's baked picture, or null while it loads (or headless) */
-export const doorArt = (k: DoorPiece): HTMLCanvasElement | null => baked[k] ?? null;
+export const doorArt = (k: DoorBake): HTMLCanvasElement | null => baked[k] ?? null;

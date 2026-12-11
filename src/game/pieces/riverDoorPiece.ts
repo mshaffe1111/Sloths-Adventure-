@@ -4,7 +4,8 @@
  * wall from the mouth on to the tunnel's end (tiled, never stretched), and the glowing river behind the ground past it.
  *
  * Drawn on 'under' (behind the ground's earth and every platform, as backdropPiece.ts): river first, then the tunnel wall, then the
- * mouth, so the arch frames the tunnel's start. The tunnel lies in the level's dark (the glowworms' zone): the veil hides the wall until
+ * mouth, so the arch frames the tunnel's start. The band's top and its first tile's left side are feathered at the bake (doorArt.ts
+ * TUNNEL_FADE), so it has no hard edge against the cave. The tunnel lies in the level's dark (the glowworms' zone): the veil hides the wall until
  * the lights wake along its row of specks (P4: zones.ts glowReaches, engine.ts stepGlowworms), each lit hole showing the wall around it.
  * No shape, no tint, nothing drawn that the picture does not carry. Nothing here names a stage.
  */
@@ -39,7 +40,7 @@ class RiverDoorPiece implements StagePiece {
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, x0 = v.x, x1 = v.x + v.w / v.zoom, y0 = v.y, y1 = v.y + v.h / v.zoom;
-    const river = doorArt('river'), tunnel = doorArt('tunnel'), mouth = doorArt('mouth');
+    const river = doorArt('river'), tunnel = doorArt('tunnel'), cap = doorArt('tunnelCap'), mouth = doorArt('mouth');
     for (const b of this.boxes) {
       if (river && b.river && cuts(b.river, x0, x1, y0, y1)) ctx.drawImage(river, b.river.x, b.river.y, b.river.w, b.river.h);
       const t = b.tunnel;
@@ -49,7 +50,8 @@ class RiverDoorPiece implements StagePiece {
         const first = Math.max(0, Math.floor((x0 - t.x) / TUNNEL.w));
         for (let i = first, x = t.x + first * TUNNEL.w; x < t.x + t.w && x <= x1; i++, x += TUNNEL.w) {
           const w = Math.min(TUNNEL.w, t.x + t.w - x);
-          ctx.drawImage(tunnel, 0, 0, w * sw, tunnel.height, x, t.y, w, t.h);
+          // (the first tile is the cap, faded in from the left: the band comes out of the dark behind the mouth, no hard edge)
+          ctx.drawImage(i === 0 && cap ? cap : tunnel, 0, 0, w * sw, tunnel.height, x, t.y, w, t.h);
         }
       }
       if (mouth && cuts(b.mouth, x0, x1, y0, y1)) ctx.drawImage(mouth, b.mouth.x, b.mouth.y, b.mouth.w, b.mouth.h);

@@ -38,15 +38,17 @@ const D = { y: 770, mouth: 1650, tunnel: 2800, river: 3600 };
 const RUNG1 = setting === 'easy' ? 12 : 20, RUNG2 = setting === 'easy' ? 8 : 12;
 const lost = `e.pieces.find((p) => p.kind === 'lost')`;
 const lineIds = `e.currentStage.zones.find((z) => z.kind === 'dark').lights.filter((l) => l.sleep).map((l) => l.id)`;
+// (the lost shots FIRST, while the arch is still the next place; each scene shot holds once the camera and the dark have settled there)
+const settle = (t) => `(e.__t0 ??= e.gameTime, e.gameTime - e.__t0 > ${t})`;
 const SHOTS = [
-  { id: '1-mouth', pin: D.mouth - 330, init: 'e.glowWake.clear();', when: 'true', wait: 1500 },
-  // (the stop at the lip: held while the line is part lit, then once it is all lit)
-  { id: '2-tunnel-waking', pin: D.mouth - 20, face: 1, init: 'e.glowWake.clear();', when: `(() => { const ids = ${lineIds}; const lit = ids.filter((i) => e.glowWake.has(i) && e.glowWake.get(i) <= e.gameTime).length; return lit >= 3 && lit <= ids.length - 3; })()` },
-  { id: '3-tunnel-lit', pin: D.mouth + 330, face: 1, when: `${lineIds}.every((i) => e.glowWake.has(i) && e.gameTime - e.glowWake.get(i) > 1.2)` },
-  { id: '4-river', pin: D.river - 200, when: 'true', wait: 1500 },
   // (lost in the hall: back on ground he has stood on; the quiet clock wound just under rung 1, then rung 2)
   { id: '5-lost-rung1', pin: 560, init: `${lost}.watch.quiet = ${RUNG1 - 0.5}; ${lost}.watch.seen.add(Math.floor(560 / 200) * 100003 + Math.floor(${D.y} / 150));`, dom: 'humming is past that big arch', wait: 1800 },
   { id: '6-lost-rung2', pin: 560, init: `${lost}.watch.quiet = ${RUNG2 - 0.5};`, dom: 'this way, to the arch', wait: 2600 },
+  { id: '1-mouth', pin: D.mouth - 140, init: 'e.glowWake.clear(); e.__t0 = undefined;', when: settle(2.5) },
+  // (the stop at the lip: held while the line is part lit, then once it is all lit)
+  { id: '2-tunnel-waking', pin: D.mouth - 20, face: 1, init: 'e.glowWake.clear();', when: `(() => { const ids = ${lineIds}; const lit = ids.filter((i) => e.glowWake.has(i) && e.glowWake.get(i) <= e.gameTime).length; return lit >= 3 && lit <= ids.length - 3; })()` },
+  { id: '3-tunnel-lit', pin: D.mouth + 330, face: 1, when: `${lineIds}.every((i) => e.glowWake.has(i) && e.gameTime - e.glowWake.get(i) > 1.2)` },
+  { id: '4-river', pin: D.river - 200, init: 'e.__t0 = undefined;', when: `e.darkShow < 0.02 && ${settle(2.5)}` },
 ];
 
 const browser = await chromium.launch();
