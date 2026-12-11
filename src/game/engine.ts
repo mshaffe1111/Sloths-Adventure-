@@ -12,7 +12,7 @@ import { lastSheet } from './atlasLoader.ts';
 import { FlipFlopWatch, frameSpread, JitterWatch } from './glitchWatch.ts';
 import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
-import { FERN, inHollow, newFernRun, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
+import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
 import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
@@ -3692,7 +3692,7 @@ export class GameEngine {
           this.runScore += 500;
           sound.playRelicFound();
           this.spawnSparkBurst(c.x, c.y, '#fde68a');
-          this.addFloatingText(`GRANDMA'S ${(c.thing ?? 'keepsake').toUpperCase()}!`, c.x, c.y - 40, '#fde68a', 2);
+          this.addFloatingText(`GRANDMA'S ${thingWords(c.thing ?? 'keepsake').toUpperCase()}!`, c.x, c.y - 40, '#fde68a', 2);
         }
         continue;
       }
@@ -7735,7 +7735,7 @@ export class GameEngine {
     const w = this.currentStage.countWords;
     const ferns = this.currentStage.searchFerns ?? [];
     const things: Array<{ id?: ThingId; name: string; found: boolean }> = [];
-    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: f.name ?? f.thing ?? '', found: !!this.fernThings[i]?.collected }); });
+    ferns.forEach((f, i) => { if (f.holds === 'thing') things.push({ ...(f.thing ? { id: f.thing } : {}), name: thingWords(f.name ?? f.thing ?? ''), found: !!this.fernThings[i]?.collected }); });
     // (what he found, in the order he found it: the plaque's slots, ENG-36H)
     const order = this.fernOrder.map((id) => ferns.find((f) => f.relic === id)?.thing);
     return w && things.length ? { words: things.length === 1 ? w.one : w.many, of: things.length, things, order } : null;

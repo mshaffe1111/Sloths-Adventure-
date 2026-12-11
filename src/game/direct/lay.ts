@@ -34,7 +34,7 @@ import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { heldEasyGoal } from '../goals.ts';
-import { mushroomFernFaults, mushroomLight, THINGS, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
+import { mushroomFernFaults, mushroomLight, THINGS, thingWords, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -306,9 +306,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const f of b.searchFerns ?? []) {
       const relic = f.holds === 'thing' ? cid : undefined;
       if (f.thing && !THINGS.includes(f.thing)) throw new Error(`direct level ${config.id}: search fern in beat '${b.name}': no painted thing '${f.thing}' (${THINGS.join(', ')})`);
-      const words = f.name ?? f.thing;
+      // (shown as text: an id becomes its words, fernPiece.ts thingWords)
+      const named = f.name ?? f.thing;
+      const words = named ? thingWords(named) : undefined;
       if (relic !== undefined) pick({ type: 'relic', hidden: true, x: f.x, y: f.floor - 26, ...(words ? { thing: words } : {}) });
-      searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.thing ? { thing: f.thing } : {}), ...(f.name ? { name: f.name } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
+      searchFerns.push({ x: f.x, y: f.floor, holds: f.holds, ...(relic !== undefined ? { relic } : {}), ...(f.thing ? { thing: f.thing } : {}), ...(f.name ? { name: thingWords(f.name) } : {}), ...(f.say ? { say: f.say } : {}), beat: b.name, ...(f.door ? { doorRow: true as const } : {}) });
     }
     for (const h of b.hollows ?? []) hollowRows.push({ ...h, beat: b.name });
     for (const p of b.petals ?? []) for (let i = 0; i < p.n; i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: p.x + i * (p.apart ?? 170), y: p.floor - PETAL_UP });
