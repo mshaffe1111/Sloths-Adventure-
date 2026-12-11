@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:59 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:01 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -81,6 +81,10 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
   LOOK 1 (the lead, 10:46 AM, diff READ): lose() is unchanged for every thing but the bead (fails and the sound still counted once; only a
   rollHome item takes mode 'roll'); useRealInput's taps are opt-in; the bead's ITEM row light 200, carried 0.
+  10:59 AM (REPORTED): 64640d4ee: P6 the bead's bot skill, castBots 3-83 108/108, 0 put-pasts, 0 rescues; planted --off FAILS; beadCheck.ts
+  (the builder's toss check) RED when planted; the painted bead wired (one catalog row). CHECKED by the lead 11:01 AM: pics 1-6 upright
+  and 6 sideways: UPRIGHT THE LANDED BEAD IS OFF SCREEN (its own finding) -> P7, ENG-38A's: the camera leans to a flying or landed bead
+  so the bead and its ledge are in view with Pokey, both ways; eases there and back; nothing live moves.
 - WAITING: ENG-37B (brief briefs-1211/eng-37b.txt, toy 3-85) starts on 3aa4ebf5c when ENG-36R ends. ENG-38B (brief briefs-1211/eng-38b.txt,
   toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
 - ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
