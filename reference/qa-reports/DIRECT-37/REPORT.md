@@ -91,7 +91,8 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
   last two cards are laid >= 1,150 px apart and the exit >= 1 card past the last; (3) the stills and traces run from a frozen worktree.
 
 ## fix (12-11, after the release check: the roof walk's ditches)
-**Un-archived 3:30 PM ET (the lead's brief direct37-fix.txt). Code head ee0fbf787 (3:46 PM). Final FIX_FINAL. Time FIX_TIME.**
+**Un-archived 3:30 PM ET (the lead's brief direct37-fix.txt). The cut ee0fbf787 (3:46 PM); then the flags and the river's edge (REL-1211's
+CI reds and the lead's look, 5:00-5:27 PM), level code 76dca7c58. Final FIX_FINAL. Time FIX_TIME.**
 - THE FAULT (the lead's, CHECKED in RealPlay on 09c55760f): the roof walk's six ditches were 40 deep in a 40-thin shelf, so in a ditch his
   feet sat at the next shelf's bottom, and walking on with no jump took him out UNDER the shelf, ~750 px down to the crawl, both settings
   (castBots kid N s36 'fell back 3x' x7476, kid N s7 310 s). My probe on 09c55760f: 24/24 fall (fix/walk37-before.txt).
@@ -108,4 +109,17 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
   s7 no longer slow). Nothing new at the stair's top. Stills: fix/stills-cut/ (the roof walk close and from the crawl, both ways): a plain
   slab shelf. The 4 traces (fix/trace-cut/): in every run the start, first thread, big knot, over the dead end and both river
   cards ok; the dead-end pair (west-first bots) and Pokey's (the shrine) as ruled before; Too-dark and So-dark 0. The lock vs 09c55760f
-  (fix/lock-check-cut.txt): "lock: 101/102 stages unchanged", 3-7 only (platforms, glints: the cut), EXIT 0. ENG_SLOT_LINE
+  (fix/lock-check-cut.txt): "lock: 101/102 stages unchanged", 3-7 only (platforms, glints: the cut), EXIT 0.
+- ENG-SLOT d465c3eb7 merged (a982a3928): tsc 0, validateStage 3-7 [] both, walkUnderSlot + directLevel37 19/19; the rule RED on
+  09c55760f's level ("walk-under slot at x=7240", fix/eng-slot-red-on-09c55760f.txt). t-eng-tests FINAL 2c04f866c merged (9a0c03c87);
+  thread.test's LAYS map holds 3-7: threads, no fuse, no eye pair.
+- THE FLAG RULE IN MET ORDER (REL-1211's levels.test read, the lead 5:00 PM): three gaps were over (3350->800, 6400->9540, the last 3300
+  from the exit). Flags added: 2500 on the 2400-2600 island (between the roots' cap pillars, its Easy heart 50 past it; at 2450 the flag
+  hid behind a pillar), 7300 on the roof (at 7700 it hid behind R1's cap pillar), and one in the river room. FOUND (engine, the lead's
+  list): a flag INSIDE the river door's picture is in the stage and reached but NOT DRAWN, the picture paints over it (13900:
+  fix/stills-flags-rejected/). directLevel37.test holds the met-order gaps (each < 2300 from the spawn, the last < 2000 to the exit).
+- THE RIVER'S RIGHT EDGE (the lead's look, 5:21 PM: a hard picture edge on screen for the whole walk to the exit): the world now ENDS at the
+  picture's right edge (width 14400, the far floor to it, the exit 14280 inside it); the river-room flag is then not needed (12300 is 1980
+  from the exit); the river cards at 12500 / 13850, Pokey's at 14150 (the shrine, as ruled); a petal row past the edge gone. Stills
+  fix/stills-end/ (both ways): no hard picture edge; the shrine draws over the picture; at the very end only the far floor's rock lip.
+  END_RUNS

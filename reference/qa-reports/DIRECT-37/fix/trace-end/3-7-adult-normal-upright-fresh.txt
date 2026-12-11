@@ -1,0 +1,28 @@
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":152,"end":"shrine","g":145.5,"x":14244,"exitX":14280,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.7s x8126: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.2s x7988: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 4.2s x7740: Dot+2Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.8s x7607: DotSlide your thumb to creep along.Skip tips
+  SAID 6.3s x7565: Dot+1Slide your thumb to creep along.Skip tips
+  SAID 20.2s x6279: DotFlick up to hop up or over.
+  SAID 69.1s x1656: DotIt was hanging there the whole time?!
+  SAID 72.1s x1272: Dot+1It was hanging there the whole time?!
+  SAID 72.6s x1124: Dot+2It was hanging there the whole time?!
+  SAID 74.7s x831: DotFlick up into the trunk to grab it.
+  SAID 75.2s x693: Dot+1Flick up into the trunk to grab it.
+  SAID 77.2s x500: DotSlide your thumb up to climb.
+  SAID 77.8s x507: Dot+1Slide your thumb up to climb.
+  SAID 78.8s x753: Dot+2Slide your thumb up to climb.
+  SAID 81.3s x1454: Dot+1Slide your thumb up to climb.
+  SAID 82.3s x1739: DotSlide your thumb down to climb down.
+  SAID 87.4s x3130: Dot+1Slide your thumb down to climb down.
+  SAID 109.8s x8344: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 110.3s x8390: Dot+1That's the big knot! We were down there! ...We are very high.
+  SAID 127.2s x10198: DotThat's our dead end. I hate it from up here too.
+  SAID 127.7s x10241: Dot+1That's our dead end. I hate it from up here too.
+  SAID 139.4s x12678: DotIt's a river. A glowing river.
+  SAID 140.4s x12954: Dot+1It's a river. A glowing river.
+  SAID 144s x13940: Dot+2It's a river. A glowing river.
+  SAID 144.5s x14078: Dot+3It's a river. A glowing river.
+  SAID 145.5s x14244: DotOkay, I take back some of what I said about the dark.
+EXIT 0
