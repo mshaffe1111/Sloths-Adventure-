@@ -125,7 +125,7 @@ test('P1 the toy lays its dark threads (climbs, never off) and ledges with glint
 });
 
 for (const s of SETTINGS) {
-  test(`P1 ${s}: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes the far thread or ledge`, () => {
+  test(`P1 ${s}: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge`, () => {
     setDifficulty(s);
     for (let k = 3; k <= 21; k += 2) inToy(() => {
       const rp = new RealPlay(id, 1);
@@ -138,7 +138,8 @@ for (const s of SETTINGS) {
         if (!jumped && atLip) jumped = true;
         if (jumped) n++;
         rp.frame({ right: true, press, jump: press || (jumped && n < k + 8) });
-        if (rp.p.climbing && rp.p.climbingVineId !== undefined && rp.vines.find((v) => v.id === rp.p.climbingVineId)!.x === LOOP.threadC) reached = 'thread';
+        // (any thread taken from the hall's run-up is a way across from below: the far one, or any hung within his reach)
+        if (rp.p.climbing) reached = `thread at x ${rp.vines.find((v) => v.id === rp.p.climbingVineId)?.x}`;
         if (rp.p.grounded && Math.abs(rp.p.y - LOOP.far) < 4 && rp.p.x > LOOP.farX - 20) reached = 'far ledge';
       }
       assert.ok(jumped, 'he jumped at the lip');
