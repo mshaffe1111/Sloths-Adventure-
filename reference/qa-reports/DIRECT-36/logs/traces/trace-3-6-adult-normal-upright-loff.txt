@@ -1,11 +1,11 @@
-# 3-6-adult-normal-upright-loff on d6b1aec89 (vite dev, the lead's pagebot.mjs, loff)
-{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":163,"end":"shrine","g":154.9,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot Some! Of... however many. I didn't count. I was busy being fast."}
+# 3-6-adult-normal-upright-loff on feb754027 (vite dev, the lead's pagebot.mjs, loff)
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":154.5,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot Some! Of... however many. I didn't count. I was busy being fast."}
 EXIT 0
-ok         1700 -> x1808   lag   108 @  10.8s  Dot    I'm holding the light.
-ok         2100 -> x2567   lag   467 @  14.1s  Dot    Not because I'm brave. Because then I ca
-ok         5900 -> x5985   lag    85 @  29.2s  Pokey  It's a door.
-ok         6950 -> x7274   lag   324 @  33.8s  Dot    A fern AND a door? Ferns are worse than 
-ok        12900 -> x12988  lag    88 @  58.7s  Dot    That was just dew. Dew is a liar.
-ok        14300 -> x14664  lag   364 @  65.4s  Pokey  Hold it steady. I'll do the crouching.
-ok        33750 -> x33831  lag    81 @ 151.8s  Dot    Some! Of... however many. I didn't count
+ok         1700 -> x1798   lag    98 @  10.6s  Dot    I'm holding the light.
+ok         2100 -> x2530   lag   430 @  13.8s  Dot    Not because I'm brave. Because then I ca
+ok         5900 -> x6003   lag   103 @  29.0s  Pokey  It's a door.
+ok         6950 -> x7265   lag   315 @  33.6s  Dot    A fern AND a door? Ferns are worse than 
+ok        12900 -> x13007  lag   107 @  58.5s  Dot    That was just dew. Dew is a liar.
+ok        14300 -> x14636  lag   336 @  65.1s  Pokey  Hold it steady. I'll do the crouching.
+ok        33750 -> x33831  lag    81 @ 151.5s  Dot    Some! Of... however many. I didn't count
 BAR PASS
