@@ -1,0 +1,53 @@
+# ENG-38B: 3-8's pieces, half B (the cradle, the ledge a landed bead shows, the eye pairs, the shaft and cradle bot skills)
+
+Base t-eng-38a 34aa5e276 (ENG-38A's final, code e308f42f1). Branch t-eng-38b. **Final code head b86576263** (this report, its logs,
+the stills and tools/engine/shaftshoot.mjs on top, [skip ci]). Lock and touched base 98be3f7e7. Every log's first line names its head
+and time. Hours: 12:19 PM ET start; TIMES_TBD. Cost: COST_TBD.
+
+## What changed (file:line on b86576263)
+- **P4 the cradle** `puzzleKit.ts:150` kit piece `'cradle'`, `:76 CRADLE` (80x48 drawn, mouth ±30 px at 34 px over its foot, light 150).
+  `puzzlePlay.ts:1091 cradleAt` (set down / landed in its mouth), `:1097 cradleUnder` (a glowing thing falling through the mouth line
+  within ±30), `:1107 latch` (latched for good, `output()` on, a glow-bead leaves it and rolls home: 38A's `rollStep`, mode 'roll');
+  the landing latches in the same frame (`:1256`, and the rest branch). `setDown` snaps a tap in reach onto a cradle on his ground as onto
+  a plate. The gate is the KIT's gate with `latch: true` wired to the cradle (`GateRun`, the gates loop "a latching one stays open").
+  Laid by `direct/lay.ts:178` bead row `cradles: [{x, floor, gate: {x, floor?, h?}}]` (`:507`); the room's way on is the last gate.
+  A miss rolls home as before (38A's `lose()`).
+- **Never out of reach** `puzzleKit.ts:73 BEAD.high 230 / wait 2`, `puzzlePlay.ts:1330`: a bead lying more than 230 px over the room
+  ground he stands on for 2 s rolls home (a toss from the shaft's foot can come down two ledges up, past his double jump: a dead end
+  without it).
+- **P3** the behaviour was 38A's (a landed bead keeps its ledge lit). Mine: the lead's painted light-only ledge drawn in glow-bead rooms
+  (`puzzlePlay.ts:2666`, every other room keeps the kit's stone plate), proven up the shaft (`shaftHall.test.ts` P3).
+- **P5** `eyes.ts:39` `EyePair.lit`, `:95 eyeLitBy`, `eyeStep` leaves (narrows, slides `EYES.away` 140 px away from the light, gone)
+  when a kit light comes within `lit` px; `pieces/eyesPiece.ts` reads new `PieceHost.kitLights` (`stagePiece.types.ts`,
+  `engine.ts` pieceHost: `kit.lights()`; a carried bead gives no light). No hit box (unchanged).
+- **(c) the 'roll' line** `puzzleKit.ts:194 RoomTips.roll`, `puzzlePlay.ts:1056`: said once, the first time a bead he THREW is lost;
+  bead row `rolled` lays it. Never a latch's, a respawn's or an out-of-reach roll.
+- **Painted art** (the lead's c04d0d25b): `src/assets/w3-38/cradle-dead|cradle-lit|light-ledge|shaft.webp`, `src/game/beadRoomArt.ts`
+  (each baked once), catalog rows `w3-38#cradle-dead`, `#cradle-lit`, `#light-ledge` (w3.json), `#shaft` (cast.json); emitted by
+  catalog_master.py, only those 4 rows added. **The shaft backdrop** `backdrop.ts:21` kind `'shaft'` (600 wide at its aspect, foot on
+  the floor line), drawn by `pieces/backdropPiece.ts:30`.
+- **P6 the bot** `tools/inspect/firsttimer.ts`: the next dark ledge is the LOWEST within his double jump over his ground, either side
+  (`:6070`), else the next a throw reaches; throws predicted with every room ledge solid (`:1452 beadSolid`: a toss lit and landed on the
+  ledge over its target); a follow hop may be a DOUBLE (`:1460 hopDblLandsOn`, the engine's secondJumpV) up a shaft or across a gap with no
+  room to run; sent on, never back down and well inside the ledge; the cradle step (`:6147`: to it, facing it, a fresh tap); a bead room
+  is no puzzle to be put past while the skill is on (`:3825`). `beadBots.ts --toy 3-82|3-83`.
+- **Toy 3-82** `direct/shaftHarness.ts`: drip; cradle + gate taught flat; the shaft: 8 light-only ledges 140 up / 150 across (left four,
+  right four), the painted shaft behind; the shelf; a second cradle + gate; two eye pairs on the shaft's dark side.
+
+## Proof (counts lines from the logs, reference/qa-reports/ENG-38B/)
+PROOF_TBD
+
+## Polish check (my look at the stills, as on a phone)
+POLISH_TBD
+
+## Found, not mine
+- tools/team/touched.ts is not in the repo at any ref: the touched list is made by an import-graph script (changed source files and every
+  test that imports one directly, the engine card's rule 7): touched-list.txt; it holds all 272 of ENG-38A's files.
+- ENG-38A's follow run-up runs off a narrow ledge when no standing single hop reaches (3-83 kid Easy seed 11 once my target order moved
+  the random path onto it): fixed by letting the follow take a standing double.
+
+## Learned
+- A toss up a shaft lights the ledges it passes and comes down on the HIGHEST lit top it crosses: predict a bead's throw with every
+  light-only ledge solid, never only the target.
+- A bot's double hop must be flown with the steer it really sends: a "thumb up" mid-air is not airStep(0) in the engine (the touch
+  layer's let-go lags); keep the steer held, and give the layout room for it.
