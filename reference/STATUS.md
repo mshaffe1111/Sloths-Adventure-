@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -272,6 +272,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   accepted as named only with the recovery PROVEN for a player: directLevel37.test (a) the level check's walk with both roots down
   (Hall -> middle ledge, hub -> roof, Hall spawn -> exit), (b) a real-engine climb up the second root onto the middle ledge to the next flag;
   (b) failing = an engine fault. The bots' route not holding a let-down root: Next (tools).
+  1:43 PM head c668ec76d (REPORTED): RECOVERY PROVEN in directLevel37.test both settings: (a) the level check with both roots down: a Hall
+  spawn reaches every flag and the exit, only up the let-down roots (rolled: "exit not reachable"); (b) RealPlay from the second root's
+  foot: climbs it, steps onto the middle ledge, reaches flag 9. Lost line replaced. drawcheck 3-85 + 3-86 on the merged base PASS. "Too
+  dark? Stand still": hushed wherever Dot's lamp covers a dark zone (dotTips.ts:240 zoneLineHushed; 3-7's lamp runs start to end): the
+  trace will show it. Owned: read its queue late (1:28 message at 1:40).
+  ENG-37C ACCEPTED 1:56 PM: FINAL 46184cb72 (code 4bd4b3bd8; 0 files after it outside its report: CHECKED by diff). REPORTED: loopToy 23/23;
+  loopBots 3-86 108/108 0 rescues; lock 102/102; validate/world1 base vs head 38/12 names identical; levelCheck importers 1022/1022 + 70/70;
+  validation lock 816/816 byte-identical; drawcheck 3-86 PASS; 3 planted RED. 41 min, $6.24. The session goes on as ENG-38C (not archived).
+  Sent DIRECT-37 the final hash.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
