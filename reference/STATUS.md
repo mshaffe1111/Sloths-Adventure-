@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -705,6 +705,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (3-6 byte-for-byte the approved one); registrycheck PASS (7 hand-made); 16 critical files 245/246 + 1 todo; castBots 3-7 s1-12 108 to the shrine, 4
   rescues all R2; castBots 3-8 s1-12 108 to the shrine, 0 rescues, 2 water lives (kid N s8 pit F, child E s4 pit E; both reach the shrine). RULED:
   FREEZE NOW; the two lives are deadly pits doing their job, the same class as DIRECT-38's s1-40 counts (kid N 5, child N 2, child E 4); named in REPORT.
+  6:45 PM: REL-1211 FROZEN: f059af149cf5e2236101ce04d4f024e79991cd4b (code e211e23f7; CHECKED: nothing outside reference/ after it). CI candidate run
+  48900395973 on head_sha f059af149 (CHECKED via gh api: queued). Four stale lane runs were queued AHEAD of it (t-direct-38 48896973615, t-direct-37
+  48894423560, t-eng-beadline 48893397081, t-eng-tests 48886212384: each lane's final, now merged and covered by the release's run): CANCELLED by the
+  lead. Green ETA ~8:00-8:15 PM. Beside it: the 179-file delta, drawcheck alone, 6c/6d/6f, step 8's page plays. Then the lead publishes the test link
+  and plays the built page; ready for Matt's push ~9:00-9:30.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
