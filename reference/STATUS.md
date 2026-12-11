@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -264,6 +264,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   root into its report folder; drawcheck 3-85/3-86 on the merged base and the "Too dark? Stand still" answer still owed. ENG-37C 1:25 PM
   (REPORTED): loopBots 3-86 108/108 0 rescues on job 2; validate/world1 base vs head 38 pass / 12 fail, names identical; a validation lock
   of all 102 stages x 4 layouts x 2 settings (its own addition) running. ENG-38B: lock record + touched in flight (f7230fd4a).
+  DIRECT-37 1:39 PM head a7ce3aaac (REPORTED): ENG-37C job 2 merged; R1/R2 200 px in over take-off, 150 over landings; hub knot roll+8; the
+  second root's knot on R1 (any catch of R1 lets it down before R2; rolled until he has hung from R1); validateStage [] both; paintcheck
+  3-7 --known PASS; drawcheck 3-7 PASS; knot and mouth moved into view from its own stills. castBots r11 40 seeds both: every run to the
+  exit, none under 2:00, quick medians kid 149.9 / adult 145.8 s; 22 rescues named: 15 a missed R2 into the Hall where the BOT's route
+  (traced at the start, roots rolled) never holds a let-down root; 3 kid crawl roots; (the rest named in its report). RULED 1:40 PM: the 15
+  accepted as named only with the recovery PROVEN for a player: directLevel37.test (a) the level check's walk with both roots down
+  (Hall -> middle ledge, hub -> roof, Hall spawn -> exit), (b) a real-engine climb up the second root onto the middle ledge to the next flag;
+  (b) failing = an engine fault. The bots' route not holding a let-down root: Next (tools).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
@@ -300,6 +308,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+0. (12-11, tools) castBots' route is traced once at the start: it never holds a let-down root once down (3-7's R2-miss rescues), and it goes
+   down from a thin roof ledge wherever a floor starts under it (DIRECT-37). The engine line re-plans the route on a let-down.
+   DAILY CLOSE candidate (the one change): today 5 engine faults surfaced only when a level composed the pieces (the let-down catch, the
+   level check's exact-44 join, the bead bot's cradle across a gap, BEAD_LEDGE_IDS 24, the dark-zone rule blind to the bead's light). Each
+   toy asserted one message absent, not an EMPTY validateStage list and bots on the level's own geometry. Fix: a piece's toy must lay the
+   level's own geometry and pass validateStage [] both settings (the engine card), so the check meets the piece before the level does.
 0. Dot (engine line, after 3-7 ships): a pointing help line whose perch has no room for her card hovers by the thing it points at
    and keeps pointing (ENG-37B's d4a026445, narrowed today to the lost help): for every level, with pictures of live stages both ways.
 0. Scenery (engine line, after 3-7 ships): a scenery-only sleeping thorn vine row (asleep, never stirs, no hit box) for 3-7's Hall.
