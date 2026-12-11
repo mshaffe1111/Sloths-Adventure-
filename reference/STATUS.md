@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:25 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -88,6 +88,11 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   the art REPORTED done (lock 102/102 unchanged). SENT BACK: Pokey's card "Seems to me we've been here." on screen in 7 of 8 shots: the
   lead traced it to 3-9's wayside line (dotLinesData.ts:234; wayside.ts:274 reads the toy as mini 9): toys get no asides, re-shoot. And
   the let-down root reads very thin upright: its on-screen width to be stated (aim ~28 world px).
+  FIXED at f09787639 (REPORTED: the toy rows borrow 3-2's config at mini 9; waysideApplies now refuses a row with asides:false, set on
+  3-86 only; the strand's trunk was ~9 world px, now ~28). LOOKED AT by the lead 11:25 AM: stills 2, 6, 7, 7b upright and 7 sideways: no
+  card, the root reads as a root. Asked: the lock re-run on the final head. NOTED for later: the other toys still say 3-9's aside; 3-7's
+  own wayside line way.3-7 "Find the bell, don't ring it..." is an old relic-hunt line with no bell in the new 3-7: DIRECT-37 replaces it
+  (the lead decides the words in its brief).
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
