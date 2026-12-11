@@ -1,0 +1,12 @@
+3-6: rooms 2, own lines 7, in a room 1: x5900 laid "It's a door."
+3-8: rooms 0, own lines 0, in a room 0
+8-1: rooms 1, own lines 2, in a room 0
+8-2: rooms 1, own lines 1, in a room 0
+8-3: rooms 1, own lines 0, in a room 0
+8-4: rooms 0, own lines 0, in a room 0
+8-5: rooms 1, own lines 0, in a room 0
+8-6: rooms 0, own lines 1, in a room 0
+8-7: rooms 0, own lines 0, in a room 0
+8-8: rooms 0, own lines 1, in a room 0
+8-9: rooms 0, own lines 1, in a room 0
+8-10: rooms 0, own lines 0, in a room 0
