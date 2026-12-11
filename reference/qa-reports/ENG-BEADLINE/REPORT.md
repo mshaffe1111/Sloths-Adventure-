@@ -48,5 +48,5 @@ stageTime.ts), so files it loaded after that saw the final code.
 - A room's tip that is a story row must go out as the level's own line: the page's help setting and the room hush treat bare engine
   story lines as chatter. RealPlay's sim.said skips both, so only a page play shows it.
 
-Cost: ENG-SLOT, ENG-HUSH, ENG-TESTS and ENG-BEADLINE ran in one session: get_session usage.cost_usd $43.66 at 5:55 PM ($14.81 at
+Cost: ENG-SLOT, ENG-HUSH, ENG-TESTS and ENG-BEADLINE ran in one session: get_session usage.cost_usd $53.11 at 5:55 PM (read from get_session; an earlier draft line typed a wrong figure) ($14.81 at
 ENG-SLOT's start); not split per job.
