@@ -1,0 +1,31 @@
+  3.27 single from 7831,1600 hold 0.34 up 0.00 -> 7764,1500 ok
+  12.80 single from 6924,1600 hold 0.18 up 0.19 -> 6919,1497 ok
+  23.23 single from 6001,1600 hold 0.07 up 0.00 -> 6050,1600 FELL BACK
+  24.67 double from 6020,1600 hold 0.30 up 0.11 -> 6050,1600 FELL BACK
+  25.87 double from 6022,1600 hold 0.30 up 0.12 -> 6050,1600 FELL BACK
+  27.20 single from 5106,1600 hold 0.22 up 0.18 -> 5040,1501 ok
+  36.67 single from 4211,1600 hold 0.16 up 0.00 -> 4135,1502 ok
+  46.03 single from 3312,1600 hold 0.16 up 0.00 -> 3236,1502 ok
+  55.40 single from 2450,1600 hold 0.07 up 0.13 -> 2450,1600 FELL BACK
+  56.10 double from 2420,1600 hold 0.17 up 0.13 -> 2352,1500 ok
+  78.70 single from 1766,898 hold 0.17 up 0.12 -> 1905,850 ok
+  82.17 single from 2779,918 hold 0.07 up 0.00 -> 2844,850 ok
+  86.40 single from 3771,907 hold 0.17 up 0.11 -> 3909,850 ok
+  92.37 single from 5257,893 hold 0.24 up 0.14 -> 5415,850 ok
+  95.07 single from 5992,932 hold 0.29 up 0.00 -> 6075,850 ok
+  100.83 single from 7310,968 hold 0.24 up 0.18 -> 7850,1600 FELL BACK
+  101.63 single from 7850,1600 hold 0.07 up 0.00 -> 7850,1600 FELL BACK
+  102.43 double from 7768,1617 hold 0.49 up 0.00 -> 7646,1505 ok
+  110.83 single from 6903,1600 hold 0.07 up 0.09 -> 6950,1600 FELL BACK
+  111.40 double from 6939,1600 hold 0.22 up 0.00 -> 6886,1499 ok
+  121.30 double from 6011,1600 hold 0.46 up 0.00 -> 5916,1503 ok
+  130.37 single from 5149,1600 hold 0.07 up 0.00 -> 5150,1600 FELL BACK
+  131.10 double from 5109,1600 hold 0.33 up 0.12 -> 5035,1502 ok
+  140.10 single from 4230,1600 hold 0.23 up 0.00 -> 4162,1500 ok
+  149.83 single from 3311,1600 hold 0.18 up 0.15 -> 3243,1501 ok
+  159.33 double from 2412,1600 hold 0.28 up 0.09 -> 2344,1500 ok
+  184.43 single from 1793,932 hold 0.07 up 0.00 -> 2450,1600 FELL BACK
+  185.30 double from 2426,1600 hold 0.27 up 0.08 -> 2349,1500 ok
+  209.50 single from 1795,932 hold 0.23 up 0.00 -> 1877,850 ok
+  213.00 single from 2743,890 hold 0.07 up 0.19 -> 2843,850 ok
+  217.73 single from 3796,932 hold 0.07 up 0.00 -> 4250,1600 FELL BACK

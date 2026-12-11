@@ -1,0 +1,28 @@
+ENG-SLOT (engine line; Opus high, tags engine). The lead, 12-11. One page.
+
+GOAL. A level can no longer ship a "walk-under slot": a solid shelf he walks into from a floor level with the shelf's BOTTOM, shallow
+enough that it is no wall, so he walks out under it and falls. A check in code (RULES 5), in the kit's levelCheck (validateStage).
+No engine physics change tonight (it would move live levels): the check only refuses; nothing lays differently.
+
+THE FAULT (CHECKED by the lead in RealPlay on 09c55760f, scratchpad probes): 3-7's roof walk is dark shelves 40 thick (level37 THIN)
+cut by six ditches 40 deep (DITCH.deep). In a ditch his feet are exactly at the next shelf's bottom; holding right (or left) with
+no jump he walks out UNDER the shelf and drops ~750 px to the crawl, both settings, all six ditches, both ways (12 slots).
+Shelf depth 60 or more: the wall holds him in the ditch and a hop gets him out (CHECKED). Bots: kid N s36 and s7 fell this way.
+Not a slot: 3-6's two (blocks 250 deep: walled, CHECKED), 2-7's (845 deep), 1-3's and 1-5's 25-px bumps (he walks on floor under
+them at the same height and never falls, CHECKED). 3-8 at 074965f57: none.
+
+BASE f55b1115bb9a46461768f9b19358912cc3b1e89c (release-0.10.10). Branch t-eng-slot (check it is free). Put the rule in its own section
+of levelCheck.ts (3-8's ENG-38C changed the dark-zone section: keep clear of it so the release merges both cleanly).
+
+THE BAR.
+1. The rule: red when he can walk off a floor into the side of a solid shelf whose bottom is level (within 2 px) with that floor's
+   top, the shelf too shallow to be his wall (find the engine's real threshold, between 40 and 60, and cite the line), and nothing
+   holds him just past the joint at that height. Message names the stage, the shelf, the floor, x and the way he walks.
+2. Tests: 3-7 at 09c55760f RED with exactly its 12 slots (a toy row copying its roof walk is fine); a toy with the shelf 80 deep
+   green; a planted copy of 1-3's bump (floor under it) green; every stage validateStage runs on today: [] unchanged.
+3. tsc 0; the touched set from tools/team/touched.ts and the levelCheck/validate test files, all green; lock 102/102 (nothing moves).
+4. Final code head pushed WITHOUT [skip ci]; every other push [skip ci]. Report: reference/qa-reports/ENG-SLOT/REPORT.md, with the
+   logs.
+
+CHECKPOINTS. The rule and its 3-7 red in 25 minutes: send the lead the hash and the red's text. Budget 45 min; hard stop 1 h 30.
+NOT YOURS. level37.ts (DIRECT-37 deepens the roof now, in parallel); any engine physics; 3-8's files; the release.

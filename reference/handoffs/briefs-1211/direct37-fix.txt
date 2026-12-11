@@ -1,0 +1,26 @@
+DIRECT-37 FIX (level line; Opus high, tags content). The lead, 12-11. One page.
+
+GOAL. 3-7's roof walk stops dropping him through its ditches, then 3-7 proves itself again for tonight's release.
+
+THE FAULT (CHECKED by the lead in RealPlay on your 09c55760f): the roof walk's dark shelves are 40 thick (THIN) and the six ditches
+40 deep, so in a ditch his feet sit at the next shelf's bottom. Holding right or left with no jump he walks out UNDER the shelf and
+falls ~750 px to the crawl, both settings, all six ditches (kid N s36 'fell back down from here 3 times' x7476 is this, after the 7200
+ditch; kid N s7 310 s and its 5200 ditch twice). With the shelf 60 or more deep the wall holds him and a hop gets him out (CHECKED).
+
+THE CHANGE (data only, level37.ts): the roof walk's shelves deep enough to be a wall: 80 (the ditch's own floor stays 40 thin, its
+bottom flush with the shelf's). Nothing else moves: not the top (850), not the ditches, roots, flags, lines or petals. If a check or
+still says 80 is wrong, STOP and send the lead the reason; do not pick another shape yourself.
+
+BASE your 09c55760f07c578ffb74173e74ab4633599f430b (t-direct-37). ENG-SLOT (t-eng-slot, the levelCheck rule for exactly this) lands in ~45 min: merge its final
+hash when the lead sends it and show validateStage 3-7 [] both settings at your new head, and the rule RED on 09c55760f.
+
+THE BAR.
+1. tsc 0; directLevel37 test; registrycheck --stage 3-7; validateStage 3-7 [] both settings; lock (only 3-7 moves).
+2. A walk probe: hold right then left through all six ditches, both settings, no jump: held in every ditch; one hop out (log it).
+3. castBots 3-7 seeds 1-40, every bot, both settings. Rescues: only the R2 miss and kid N s35's crawl root (x5122) may remain.
+   Name every other rescue; s36's roof fall and s7's slow runs should be gone: say what they became. Medians per bot, minimum time.
+4. The 4 traces; stills of the roof walk (a ditch close, and the deeper shelf from below at the crawl), upright and sideways.
+5. Final code head WITHOUT [skip ci]; every other push [skip ci]. Paste every hash from git. Report: REPORT.md section "fix".
+
+CHECKPOINTS. The change, tsc, the walk probe in 20 minutes: send the hash. Budget 1 h 15; hard stop 2 h.
+NOT YOURS. levelCheck.ts (ENG-SLOT); any engine file; 3-8; the release branch.

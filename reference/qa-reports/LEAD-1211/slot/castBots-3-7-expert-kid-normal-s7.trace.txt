@@ -1,0 +1,63 @@
+  4.50 double from 7820,1600 hold 0.23 up 0.06 d2 0.37 2nd false -> 7752,1501 ok
+  14.40 double from 6951,1600 hold 0.19 up 0.00 d2 0.41 2nd false -> 6897,1499 ok
+  24.60 double from 6020,1600 hold 0.27 up 0.00 d2 0.30 2nd false -> 5953,1501 ok
+  34.67 double from 5124,1600 hold 0.21 up 0.00 d2 0.41 2nd false -> 5056,1501 ok
+  44.57 double from 4234,1600 hold 0.24 up 0.00 d2 0.43 2nd false -> 4180,1500 ok
+  54.33 double from 3347,1600 hold 0.33 up 0.09 d2 0.36 2nd false -> 3279,1500 ok
+  64.10 double from 2430,1600 hold 0.23 up 0.00 d2 0.32 2nd false -> 2363,1500 ok
+  90.27 double from 1727,890 hold 0.76 up 0.07 d2 0.47 2nd true -> 2010,850 ok
+  94.90 double from 2723,890 hold 1.03 up 0.00 d2 0.44 2nd true -> 3013,850 ok
+  100.23 single from 3710,890 hold 0.26 up 0.00 d2 0.53 2nd false -> 3866,850 ok
+  106.57 single from 5231,890 hold 0.27 up 0.00 d2 0.51 2nd false -> 5387,850 ok
+  110.03 double from 5917,890 hold 0.72 up 0.12 d2 0.48 2nd true -> 6158,850 ok
+  114.90 single from 7223,890 hold 0.18 up 0.00 d2 0.44 2nd false -> 7356,850 ok
+  118.37 double from 7955,892 hold 0.26 up 0.00 d2 0.60 2nd false -> 8313,1600 FELL BACK
+  120.53 double from 7842,1600 hold 0.35 up 0.09 d2 0.52 2nd false -> 7775,1500 ok
+  130.17 double from 6930,1600 hold 0.46 up 0.00 d2 0.52 2nd false -> 6863,1500 ok
+  140.63 double from 6010,1600 hold 0.41 up 0.00 d2 0.45 2nd false -> 5943,1501 ok
+  150.93 double from 5121,1600 hold 0.21 up 0.06 d2 0.48 2nd false -> 5054,1501 ok
+  160.77 double from 4213,1600 hold 0.21 up 0.00 d2 0.42 2nd false -> 4145,1501 ok
+  170.20 double from 3350,1600 hold 0.20 up 0.00 d2 0.44 2nd false -> 3296,1499 ok
+  180.03 double from 2447,1600 hold 0.20 up 0.00 d2 0.39 2nd false -> 2380,1499 ok
+  204.03 single from 1723,890 hold 0.45 up 0.00 d2 0.49 2nd false -> 1884,850 ok
+  209.47 single from 2720,890 hold 0.81 up 0.00 d2 0.44 2nd false -> 2872,850 ok
+  213.97 single from 3726,890 hold 0.85 up 0.00 d2 0.66 2nd false -> 3887,850 ok
+  221.20 single from 5224,890 hold 0.25 up 0.00 d2 0.45 2nd false -> 5376,850 ok
+  225.40 double from 5922,890 hold 0.80 up 0.00 d2 0.52 2nd true -> 6212,850 ok
+  230.40 single from 7222,890 hold 0.40 up 0.00 d2 0.51 2nd false -> 7374,850 ok
+  262.40 single from 10761,850 hold 0.76 up 0.00 d2 0.59 2nd false -> 11074,1300 FELL BACK
+  3.37 single from 7823,1600 hold 0.27 up 0.10 -> 7809,1498 ok
+  13.50 single from 6921,1600 hold 0.19 up 0.00 -> 6854,1501 ok
+  22.87 single from 6039,1600 hold 0.07 up 0.00 -> 6050,1600 FELL BACK
+  23.63 double from 6036,1600 hold 0.19 up 0.00 -> 5974,1500 ok
+  33.50 single from 5130,1600 hold 0.07 up 0.00 -> 5150,1600 FELL BACK
+  34.23 double from 5136,1600 hold 0.19 up 0.18 -> 5112,1498 ok
+  44.70 single from 4222,1600 hold 0.22 up 0.19 -> 4156,1501 ok
+  53.87 single from 3351,1600 hold 0.18 up 0.13 -> 3282,1499 ok
+  63.53 single from 2431,1600 hold 0.18 up 0.00 -> 2364,1500 ok
+  87.43 single from 1769,898 hold 0.08 up 0.00 -> 1861,850 ok
+  91.20 single from 2769,898 hold 0.15 up 0.00 -> 2898,850 ok
+  95.00 single from 3771,907 hold 0.07 up 0.00 -> 3854,850 ok
+  101.53 single from 5304,948 hold 0.13 up 0.08 -> 6050,1600 FELL BACK
+  102.57 double from 6021,1600 hold 0.47 up 0.13 -> 5934,1502 ok
+  111.73 double from 5140,1600 hold 0.27 up 0.10 -> 5073,1500 ok
+  121.63 single from 4203,1600 hold 0.20 up 0.00 -> 4136,1502 ok
+  130.73 single from 3322,1600 hold 0.17 up 0.16 -> 3253,1501 ok
+  140.07 single from 2413,1600 hold 0.20 up 0.00 -> 2346,1500 ok
+  164.03 single from 1729,890 hold 0.18 up 0.19 -> 1854,850 ok
+  167.90 single from 2745,890 hold 0.07 up 0.18 -> 2844,850 ok
+  172.27 single from 3747,890 hold 0.14 up 0.00 -> 3876,850 ok
+  179.10 single from 5300,948 hold 0.20 up 0.00 -> 6050,1600 FELL BACK
+  180.00 double from 6030,1600 hold 0.47 up 0.00 -> 5944,1501 ok
+  189.43 double from 5113,1600 hold 0.26 up 0.00 -> 5055,1501 ok
+  198.93 single from 4193,1600 hold 0.24 up 0.00 -> 4126,1502 ok
+  208.10 single from 3293,1600 hold 0.22 up 0.16 -> 3225,1502 ok
+  217.30 single from 2394,1600 hold 0.07 up 0.14 -> 2450,1600 FELL BACK
+  218.27 double from 2411,1600 hold 0.34 up 0.10 -> 2336,1501 ok
+  242.20 single from 1747,890 hold 0.13 up 0.00 -> 1867,850 ok
+  245.80 single from 2769,898 hold 0.07 up 0.00 -> 2861,850 ok
+  249.77 single from 3742,890 hold 0.13 up 0.00 -> 3862,850 ok
+  255.40 single from 5277,907 hold 0.17 up 0.19 -> 5416,850 ok
+  257.97 single from 5920,890 hold 0.07 up 0.00 -> 5980,850 ok
+  263.23 single from 7275,907 hold 0.07 up 0.00 -> 7330,850 ok
+  265.50 single from 7920,853 hold 0.33 up 0.00 -> 7950,792 ok

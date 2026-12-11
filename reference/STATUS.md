@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -389,6 +389,17 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   min after the bots, 4 lines traces, stills, report. Seedlist N/A (a direct level has one layout). THE NIGHT: 3-8 final ~4:45 -> the lead's check
   and play ~5:15 -> REL-1211 phase 2 -> freeze ~5:45 (after the whatsNew word) -> CI + the local full set -> report ~8:15 -> the lead plays the
   built page -> ready for Matt's push ~9-9:30 PM (target).
+  3:27 PM: 3-7 FAULT FOUND BY THE LEAD (CHECKED in RealPlay on 09c55760f; probes and traces in qa-reports/LEAD-1211/slot/): the roof walk's dark
+  shelves are 40 thick and its six ditches 40 deep, so in a ditch his feet sit at the next shelf's bottom: holding right or left with NO jump he
+  walks out UNDER the shelf and falls ~750 px to the crawl (both settings, all six ditches, both ways; redo the crawl and stair, ~90 s). Shelf
+  60+ deep: the wall holds and one hop gets him out. Found chasing REL-1211's question about kid N s35/s36 rescues: s36's 'fell back 3x' x7476
+  is this (after the 7200 ditch); kid N s7 310 s and expert N s7 282 s too. Scan (slotscan): 3-7 the only stage that drops him (3-8 at 074965f57
+  none; 3-6's two and 2-7's are tall walls that hold; 1-3/1-5's 25-px bumps he walks under on floor, no fall: next list, cosmetic).
+  RULINGS: kid N s35 (crawl root x5122, set down 3x, soft water, 0 lives) = KNOWN beside R2 (the lead's brief should have named it); s36
+  WITHDRAWN (it is the fault). REL-1211 told to HOLD before the freeze. FIX, two lanes in parallel: ENG-SLOT (the ENG-37C session, unarchived;
+  briefs-1211/eng-slot.txt): a levelCheck rule refusing a walk-under slot, base f55b1115b, budget 45 min; DIRECT-37 (unarchived;
+  briefs-1211/direct37-fix.txt): the roof shelves 80 deep (data), walk probe, castBots 1-40, traces, stills; budget 1 h 15, hard stop 2 h.
+  No engine physics change tonight (it would move live levels; next list). 9:30 PM target holds only if both land by ~5:30: re-told by 6 PM.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
