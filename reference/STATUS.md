@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -349,6 +349,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   runs still latch without it, untraced: named). Sent to DIRECT-38 (its island top must be within 60 px of the near floor for the skill).
   2:49 PM: ENG-38B laid 3-8's exact beat-6 shape on a side toy (t-eng-38b-cradlegap 918dfd059, NOT merged): 108/108 with AND without the skill (the old
   send-it-on move lands the bead in the island cradle's mouth). RULED (a): 58385dfe0 stands; beat 6 does not hang on the new skill.
+  2:51 PM: ENG-38B ARCHIVED (last push 431568a6d = REPORT.md only, CHECKED). 12:19 PM - 2:50 PM; COST $27.82 (archive record).
+  2:51 PM: DIRECT-38 2:52 PM (REPORTED): merged 58385dfe0 (clean, tsc 0); the island top = the near floor (2270), so the skill fires. castBots 1-3 on
+  a2a3eb8c5 (before the skill): every run rescued, mostly at pit G (a ledge 60 under both lips: the bead bot never throws DOWN onto a ledge).
+  RULED: pit G OUT (a data cut, 24 ledges); any shape added for time must be one the bot already plays. castBots 1-3 on the skill head running.
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
@@ -419,6 +423,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
    level check's exact-44 join, the bead bot's cradle across a gap, BEAD_LEDGE_IDS 24, the dark-zone rule blind to the bead's light). Each
    toy asserted one message absent, not an EMPTY validateStage list and bots on the level's own geometry. Fix: a piece's toy must lay the
    level's own geometry and pass validateStage [] both settings (the engine card), so the check meets the piece before the level does.
+0. Bots (engine line, 12-11): the bead bot never throws the bead DOWN onto a ledge under the lip (3-8's pit G, a dip 60 under both lips, was
+   cut for it). A down-throw skill with a toy that fails with it planted off, before a level lays a dip.
 0. 3-2 (LIVE), found 12-11 by ENG-38C's exact flight check: in glowHigh-2 (seed 1) a thrown mushroom lights and lands on the high light-only
    ledge, so the room is solved without lifting the light (puzzlePlay.ts lights() counts a flying item). Engine line: prove it in a RealPlay
    run, extend the check's flight-lights rule from the bead to every glowing thing, and fix 3-2's room (or the lead rules the second way fine).
