@@ -218,8 +218,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["way.3-8", "3-8", "wayside", "story", "It goes the speed it goes. So do I.", "It goes the speed it goes. So do I.", null, null, null],
   // (3-8's own lines, said where direct/level38.ts lays them (LINE_IDS_38): the lead's words under Matt's 12-11 hand-over; one row each)
   ["say.3-8.start", "3-8", "stage hint", "story", "Who turned the threads off? Not me. I want that on record.", "Who turned the threads off? Not me. I want that on record.", null, null, null],
-  ["say.3-8.bead", "3-8", "stage hint", "story", "Ooh, it's warm. Put it down! Let it look for us.", "Ooh, it's warm. Put it down! Let it look for us.", null, null, null],
-  ["say.3-8.cradle", "3-8", "stage hint", "story", "Heavy enough to hold a door. Like me. Okay, not like me.", "Heavy enough to hold a door. Like me. Okay, not like me.", null, null, null],
+  ["say.3-8.bead", "3-8", "stage hint", "story", "Ooh, warm! Put it down. Let it look.", "Ooh, warm! Put it down. Let it look.", null, null, null],
+  ["say.3-8.cradle", "3-8", "stage hint", "story", "Heavy enough to hold a door. Unlike me.", "Heavy enough to hold a door. Unlike me.", null, null, null],
   ["say.3-8.toss", "3-8", "stage hint", "story", "Throw it up! It knows the way.", "Throw it up! It knows the way.", null, null, null],
   ["say.3-8.throw", "3-8", "stage hint", "story", "Toss it over first. Then we follow the light.", "Toss it over first. Then we follow the light.", null, null, null],
   ["say.3-8.miss", "3-8", "stage hint", "story", "It came back! It likes us.", "It came back! It likes us.", null, null, null],

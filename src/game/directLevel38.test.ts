@@ -33,9 +33,9 @@ const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 /** the lead's words for 3-8, verbatim (decided under Matt's 12-11 hand-over): the one place a test holds them */
 const WORDS = {
   start: 'Who turned the threads off? Not me. I want that on record.',
-  // (the opening's cards cut to one each, the lead's ruling 5:11 PM: her queue showed them late)
-  bead: "Ooh, it's warm. Put it down! Let it look for us.",
-  cradle: 'Heavy enough to hold a door. Like me. Okay, not like me.',
+  // (the opening's cards one each and short, the lead's rulings 5:11 PM and 6:06 PM: her queue showed them late)
+  bead: 'Ooh, warm! Put it down. Let it look.',
+  cradle: 'Heavy enough to hold a door. Unlike me.',
   toss: 'Throw it up! It knows the way.',
   throw: 'Toss it over first. Then we follow the light.',
   miss: 'It came back! It likes us.',
