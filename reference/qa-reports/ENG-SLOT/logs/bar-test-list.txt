@@ -1,4 +1,5 @@
 src/game/ascentFair.test.ts
+src/game/ciTests.test.ts
 src/game/directLevel32.test.ts
 src/game/directLevel33.test.ts
 src/game/directLevel35.test.ts
@@ -41,6 +42,7 @@ src/game/gen2/w7Swing.test.ts
 src/game/gen2/w8Game.test.ts
 src/game/gen2/w8Rooms.test.ts
 src/game/gen2/w8Swing.test.ts
+src/game/gen2/walkedPath.test.ts
 src/game/gen2/wheel.test.ts
 src/game/gen2/worlds/w1Chain.test.ts
 src/game/gen2/worlds/w1ForwardEnd.test.ts
@@ -59,6 +61,7 @@ src/game/levelCheckRoof.test.ts
 src/game/levelWalls.test.ts
 src/game/levels.test.ts
 src/game/meecaStage.test.ts
+src/game/petals.test.ts
 src/game/pickups.test.ts
 src/game/puzzleCheck.test.ts
 src/game/puzzleKit2.test.ts
@@ -102,10 +105,7 @@ src/game/w5Stage54.test.ts
 src/game/w5Stage55.test.ts
 src/game/w5Stages.test.ts
 src/game/w6Stages.test.ts
-src/game/walkUnderSlot.test.ts
 src/game/zones.test.ts
 tools/difficulty/score.test.ts
 tools/inspect/posted.test.ts
 tools/inspect/routeHumps.test.ts
-tools/validate/validate.test.ts
-tools/validate/world1.test.ts

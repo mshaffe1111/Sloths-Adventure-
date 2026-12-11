@@ -2,43 +2,43 @@ TAP version 13
 # Subtest: 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
 ok 1 - 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
   ---
-  duration_ms: 1.62722
+  duration_ms: 1.750313
   type: 'test'
   ...
 # Subtest: the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
 ok 2 - the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
   ---
-  duration_ms: 0.165484
+  duration_ms: 0.166872
   type: 'test'
   ...
 # Subtest: a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
 ok 3 - a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
   ---
-  duration_ms: 0.095629
+  duration_ms: 0.099179
   type: 'test'
   ...
 # Subtest: a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
 ok 4 - a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
   ---
-  duration_ms: 0.088018
+  duration_ms: 0.139457
   type: 'test'
   ...
 # Subtest: 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
 ok 5 - 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
   ---
-  duration_ms: 0.089582
+  duration_ms: 0.093567
   type: 'test'
   ...
 # Subtest: validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
 ok 6 - validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
   ---
-  duration_ms: 297.739765
+  duration_ms: 303.344004
   type: 'test'
   ...
 # Subtest: the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
 ok 7 - the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
   ---
-  duration_ms: 87251.57232
+  duration_ms: 84992.449921
   type: 'test'
   ...
 1..7
@@ -49,5 +49,5 @@ ok 7 - the known list: exact on layouts 1-2 of every live stage (a NEW slot and 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 88692.908109
+# duration_ms 86383.190668
 EXIT 0

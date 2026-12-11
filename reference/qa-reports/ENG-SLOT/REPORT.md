@@ -30,8 +30,15 @@ Heads: a045b43e6 (rule), 8f8d548a0 (known list + tests). FINAL CODE HEAD: FILL.
   settings; FAILS on a NEW slot, on a listed one gone (FIXED, still listed) and on 0 builds. CI job `slotcheck` in
   `.github/workflows/gates.yml` beside paintcheck; `reference/methods/gates.md` row 8d. Known entries now carry their `layouts`.
 - The walk window is inclusive (a floor starting exactly 60 past the joint holds him: 60 was measured walkable).
-- THE LIVE GAME rolls a layout from 1..1,000,000 (stageGenerator.ts:2851 rollLayoutVariant) and takes the first attempt validateStage
-  passes (variantAttemptFor): beyond the lock's 16, the rule steers a roll away from any layout with a slot (it only refuses).
+- THE RULE JUDGES FINISHED STAGES ONLY (the lead's ruling A, 4:46 PM): `CheckOptions.slots` (default on); `slots: false` at every
+  generator path that acts on validateStage's errors: stageGenerator findValidAttempt and variantAttemptFor, gen2 pipeline's judge (3
+  calls), w4Normal (2), petalPass (reachOpts), w1mix. WHY: on fe2eb5148 (rule inside the rolls) the lock read 100/102: 8-2 and 8-5 moved,
+  because World 8's fungusTrunks (gen2/worlds/w8.ts:334) lays the bough column under each 24-px fungus step AFTER the roll; at validation
+  the steps had nothing under them, the rule saw slots and the roll took another attempt (logs/lock16-head-fe2eb5148.txt). The live game
+  rolls a layout from 1..1,000,000 (stageGenerator.ts:2851) and no longer steers rolls away from slots: slotcheck covers layouts 1-16 in
+  CI, and a level's own test sees them (validateStage's default).
+- NEXT LIST (for the lead): World 8's fungus trunks are laid after validation, so every check in the roll judges steps with nothing
+  under them.
 
 ## Live faults the check found (for the next list; the lead files them)
 All 32 in walkUnderSlot.known.json (each with its layouts). Twelve walked in RealPlay (seed = layout; hold the way, no jump): he walks
@@ -57,15 +64,16 @@ first live scan ran with the rule inside the generator, so it never saw slots in
 ## Proof (logs in `reference/qa-reports/ENG-SLOT/logs/`)
 | bar item | counts line | log |
 |---|---|---|
+| 3-7 at 09c55760f through ITS OWN test path (my head e2fc46470 merged into 09c55760f, scratch f7b6ea38f): directLevel37.test.ts | RED: `# tests 12 # pass 10 # fail 2`; 'the level check finds no fault' lists the 12 walk-under slots | directLevel37-on-09c-merge.txt |
 | the rule on 3-7 at 09c55760f, both settings | `3-7 normal: 12 slots`, `3-7 easy: 12 slots` (x 1660 L, 1740 R, 2660 L, 2740 R, 3660 L, 3740 R, 5160 L, 5240 R, 5860 L, 5940 R, 7160 L, 7240 R) | rule-on-3-7-09c55760f.txt |
 | the rule on every live stage BUILT ON BASE, layouts 1-16 x 2 | `slotbase: 3264 base builds (layouts 1-16, both settings), 32 distinct walk-under slots` EXIT 0 | rule-on-base-builds-L1-16.txt |
 | tsc | exit 0 | inline |
 | walkUnderSlot.test.ts (final code) | `# tests 7 # pass 7 # fail 0` EXIT 0, 89 s | walkunder-test.txt |
-| slotcheck (final code, layouts 1-16) | FILL | slotcheck.txt |
+| slotcheck (final code, layouts 1-16) | FILL | slotcheck.txt (fe2eb5148's: slotcheck-fe2eb5148.txt) |
 | PLANTED: the rule off | roof + bump tests RED `# fail 2` | planted-rule-off.txt |
 | PLANTED: a known entry taken off (9-entry list, layouts 1-4) | RED: `NEW walk-under slots on live stages: 4-1|x2044|left|...` | planted-known-pk1.txt |
 | PLANTED: a stale entry added (same) | RED: `FIXED, still listed (take them off walkUnderSlot.known.json): 4-2|x100|...` | planted-known-pk2.txt |
-| touched.ts (93) + every levelCheck/validate test file = 111 (validate + world1 below) | FILL | bar-tests.txt, bar-test-list.txt |
+| the 109 levelCheck/validate test files + the direct importers of petalPass, w4Normal, w1mix = 111 (bar-test-list.txt; the lead's ruling 4:48 PM). NOT run here: the direct importers of gen2/pipeline (191) and stageGenerator (115): with slots:false the generator acts exactly as on base (the lock below), and they ride on the release's full set | FILL | bar-tests.txt, bar-test-list.txt |
 | validate + world1 base vs bd28d3eed (levelCheck then = final but the inclusive window) | both `# pass 38 # fail 12`, the 12 fail names identical (diff) | validate-world1-*.txt |
 | validation lock (102 x layouts 1-4 x 2), base vs 8f8d548a0 (the first known list) | 2 builds differed: 1-1 Normal L3, L4 (the reroll finding above); superseded by the lock at 16 on the final list | stale run not kept |
 | lock --layouts 16 vs f55b1115 (the release lock's), rule on, final code: HOW NO SEED REROLLED (every build's fingerprint, gen2 and its seed included, equal to the base's) | FILL | lock16-base.txt, lock16-head.txt |
