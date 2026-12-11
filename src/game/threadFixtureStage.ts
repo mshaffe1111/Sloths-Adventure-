@@ -230,7 +230,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's */ cfg?: Partial<LevelConfig> }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false } }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -241,7 +241,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lamp: { id: LAMP_TOY, layout: lampToyLayout },
   ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
   walls: { id: WALL_TOY, layout: wallToyLayout },
-  loop: { id: LOOP_TOY, layout: loopToyLayout },
+  // (no asides: on 3-2's config at mini 9 it said 3-9's wayside line once its bar passed half: wayside.ts waysideApplies)
+  loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

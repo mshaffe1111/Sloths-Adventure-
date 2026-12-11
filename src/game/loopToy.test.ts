@@ -18,6 +18,7 @@ import { FERN } from './fernPiece.ts';
 import { crossedKnot, LET_DOWN, type LetDownPiece } from './pieces/letDownPiece.ts';
 import { setDifficulty } from './difficulty.ts';
 import { firstTimer, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
+import { waysideApplies, stageLine } from './wayside.ts';
 
 const id = LOOP_TOY;
 DIRECT_LEVELS[id] = { id, layouts: [{ normal: loopToyLayout('normal'), easy: loopToyLayout('easy') }] };
@@ -136,6 +137,16 @@ test('P5b a stage whose flags carry no order keeps the travel mode\'s bar (no me
   delete L.flagsMet;
   assert.equal(metBarOf(layDirect(cfg, L, 'normal')), null);
   assert.ok(metBarOf(layDirect(cfg, loopToyLayout('normal'), 'normal')));
+});
+
+// ───────────── the toy says no other stage's story line ─────────────
+
+test('the loop toy gets no wayside asides (on 3-2\'s config at mini 9 it said 3-9\'s "Seems to me we\'ve been here."); a real stage still does', () => {
+  assert.equal(cfg.miniIndex, 9, 'the toy rows borrow 3-2\'s config at mini 9 (threadFixtureLevel)');
+  assert.equal(waysideApplies(cfg), false);
+  // (3-7's own row says 3-7's line, never 3-9's: the line is picked by world and number)
+  assert.equal(waysideApplies({ ...cfg, asides: undefined, miniIndex: 7 }), true);
+  assert.notEqual(stageLine(3, 7)?.text, stageLine(3, 9)?.text);
 });
 
 // ───────────── P1: the dark threads and ledges ─────────────

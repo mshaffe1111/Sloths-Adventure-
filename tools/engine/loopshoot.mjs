@@ -76,7 +76,7 @@ try {
       const state = (at) => read(async (at) => {
         const e = window.__engine(); const g = (await import('/src/game/pieces/glintPiece.ts')).glintsShown;
         const ld = e.pieces.find((p) => p.kind === 'letDown');
-        return { glints: g.length, showing: g.filter((q) => q.a > 0.01).length, putOut: g.filter((q) => q.a <= 0.01).length, at: at ? +e.lightAt(at.x, at.y).toFixed(3) : undefined, px: Math.round(e.player.x), py: Math.round(e.player.y), cam: [Math.round(e.camera.x), Math.round(e.camera.y)], climbing: e.player.climbing, hanging: !!e.player.hanging, root: ld ? (ld.runs[0].down ? 'down' : 'rolled') : '-', flag: [e.checkpoint.x, e.checkpoint.y], bar: e.routeBar ? +e.routeBar.ratio().toFixed(3) : null };
+        return { glints: g.length, showing: g.filter((q) => q.a > 0.01).length, putOut: g.filter((q) => q.a <= 0.01).length, at: at ? +e.lightAt(at.x, at.y).toFixed(3) : undefined, px: Math.round(e.player.x), py: Math.round(e.player.y), cam: [Math.round(e.camera.x), Math.round(e.camera.y)], climbing: e.player.climbing, hanging: !!e.player.hanging, root: ld ? (ld.runs[0].down ? 'down' : 'rolled') : '-', flag: [e.checkpoint.x, e.checkpoint.y], bar: e.routeBar ? +e.routeBar.ratio().toFixed(3) : null, zoom: +(e.zoom || 1).toFixed(3) };
       }, at);
       const shot = async (name, at) => {
         const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);

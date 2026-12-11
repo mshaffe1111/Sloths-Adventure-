@@ -198,3 +198,10 @@ not ok 4 - P5b a stage whose flags carry no order keeps the travel mode's bar (n
 # pass 0
 # fail 4
 EXIT 1
+=== PLANT the toy row without asides: false (3-9's line back) Fri Dec 11 11:20:23 EST 2026
+not ok 1 - the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+  error: |-
+# tests 1
+# pass 0
+# fail 1
+EXIT 1

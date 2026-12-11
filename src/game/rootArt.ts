@@ -1,7 +1,8 @@
 /**
  * rootArt — 3-7's painted roots (ENG-37A; the lead's Hugging Face cut, reference/art/hf37/cut, README there; catalog rows w3-37#*):
  *   - 'roll'    the let-down root ROLLED: a bundle of root tied with cord (~70 world px wide), lying on the roof ledge's lip
- *   - 'strand'  the let-down root HANGING: a climbable root ~28 world px wide, its tied knot at the top; the top (CAP of the picture)
+ *   - 'strand'  the let-down root HANGING: a climbable root, its TRUNK ~28 world px wide (the picture drawn 88 wide: its trunk is
+ *               about 41 of its 130 px, the leaves stand out past it; drawn 28 wide the root read as a thin line, the lead 12-11), its tied knot at the top; the top (CAP of the picture)
  *               is drawn once at the tie and the rest of it repeats down its length (never stretched: the bark would smear)
  *   - 'knot'    the hub's ROOT KNOT: a great knot of roots on the cave floor (~700 world px wide), a landmark seen from below and from
  *               the roof (backdrop.ts kind 'rootKnot')
@@ -12,7 +13,7 @@ const U = (n: string) => new URL(`../assets/w3-37/${n}`, import.meta.url).href;
 
 export type RootPiece = 'roll' | 'strand' | 'knot';
 /** each piece's drawn width (world px); its height keeps the picture's shape */
-export const ROOT_ART: Record<RootPiece, { w: number }> = { roll: { w: 70 }, strand: { w: 28 }, knot: { w: 700 } };
+export const ROOT_ART: Record<RootPiece, { w: number }> = { roll: { w: 70 }, strand: { w: 88 }, knot: { w: 700 } };
 /** the strand's tie: the top share of its picture, drawn once; the rest repeats down the root */
 export const STRAND_CAP = 0.12;
 /** the knot's foot: the row of its height that stands on the floor line (its roots' spread on the ground) */
