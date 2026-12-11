@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -276,6 +276,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   errors (the fault being fixed); 3-82 = 'room beads-1: its way on (gate2) can never be opened' (a second fault). DIRECT-38 WITHDREW the throw
   (2:10 PM: its own probe built the toy from a bare config; it threw in the generator before validateStage). RULED: gate2 in ENG-38C's scope if
   the check does not know the cradle-wired gate; if the toy really cannot open, it goes back to ENG-38B with evidence.
+  2:13 PM: ENG-38C EARLY HEAD c099bf335 [skip ci] (base e143ed46e). CHECKED by the lead: diff = beadCheck.ts beadLight (landed where beadThrows lands
+  it or set down on the room's ground, ITEM.bead.light 200) + levelCheck.ts dark branch (gap middle in a bead room's box and lit) + CheckOptions.beads
+  (the kit-solved walk drops the kit) + beadHall tests + logs. REPORTED: tsc 0; 19/19; 3-83 [] both; planted zone-lights-only RED. Found, not
+  its job: validateStage throws 'reading plats' when a kit stage's spawn stands over no platform (named in its report; next-list item).
+  2:13 PM: DIRECT-38 GO (the lead's call, before 38B's report: its code head is frozen, only report/touched/lock re-check in flight; a fault in its
+  final stops DIRECT-38 the same minute). Base e143ed46e + 5d5c2a2e8 + c099bf335; later by hash: 38B's follow-up (bot cradle-throw, ids 32),
+  ENG-38C's final. Budget 2 h from its start, re-decide at 3 h. FINAL validateStage [] both settings, nothing held as known.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
