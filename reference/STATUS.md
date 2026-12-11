@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -560,6 +560,16 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the resolution (tighter); (2) trial drawcheck 3-7/3-8 PASS (138 s); (3) slotcheck on 09f1db76f: 12 new = 3-7's roof slots, expected;
   (4) CPU: its ENG-SLOT touched run would end ~6:15 and the 3-8 set ~7:15 -> RULED: cut it (logged), merge ENG-TESTS, ONE union set on T3
   (release + SLOT + TESTS + 3-8 tip) alone, ~75-85 min; phase 2 re-runs only the deltas; CI's full suite on the freeze is the whole proof.
+  5:20 PM: DIRECT-37 (its 5:19 PM message): merged ENG-SLOT (a982a3928: validateStage 3-7 [] both; the rule RED on 09c55760f's level) and t-eng-tests
+  2c04f866c (9a0c03c87); flags at 2500 (island, between the cap pillars), 7300 (roof; at 7700 behind R1's cap pillar), 14500 (river room;
+  at 13900 inside the river picture the flag is reached but NOT DRAWN: the picture paints over it). Code head 8774539f2e7c5eaf7bb4f0bceae2cf5274533795.
+  REPORTED castBots 40 both on it: every run to the exit, none under 2:00, medians identical (kid 153.7/153.3, adult 149.9/150.3), the
+  same 15 named rescues; LAYS '3-7' threads only. STILLS LOOKED AT by the lead: G1 island and G2 roof read well both ways; G3b SIDEWAYS: the
+  river picture's RIGHT edge is a HARD vertical line on screen the whole walk from the river to the exit (pre-existing, not from the flags;
+  upright clean). RULED: not shipped with a hard edge on the reward view: DIRECT-37 fixes it IN DATA (the left edge's wall treatment, or the
+  world ending at the picture's right edge), the bar: no hard edge either way, nothing blocks, >= 2:00, flag rule, castBots only if the exit
+  or a floor moves, stills both ways; its choice by 5:40, final by 6:30; STOP if data cannot. Next list: a flag inside a backdrop picture's
+  span is not drawn (draw order).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -626,6 +636,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- ENGINE DRAW ORDER (DIRECT-37 found 12-11): a flag inside 3-7's river picture span (12800-14400) is reached but NOT DRAWN: the picture paints
+  over it. Flags (and anything he needs to see) must draw over a backdrop picture. Check what else it covers.
 - World 8: fungusTrunks (gen2/worlds/w8.ts:334) laid after the generator validates: validation sees a stage he never plays.
 - 3-8's shaft (3-82 piece: rise 140, step 150): the child bot's step 117 px up (child N s35, 1 of 80, rescued). Engine line: the youngest tier.
 - RealPlay applies the same room hush as the page (sim.said must match the page: 3-8's lines passed tests and never showed).
