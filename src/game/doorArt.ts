@@ -20,12 +20,13 @@ export const TUNNEL_FADE = { top: 0.24, capLeft: 0.6 } as const;
 /** the mouth's world size (its picture 537 x 440, drawn 260 wide at its own shape) and the row of its height on the floor line */
 export const MOUTH = { w: 260, h: Math.round((260 * 440) / 537), foot: 0.95 } as const;
 /**
- * the tunnel band's world size (its picture 723 x 600, drawn 360 tall at its own shape), the row of its height on the floor line (the top
+ * the tunnel band's world size (its picture 723 x 600, drawn 300 tall at its own shape: the README's band; at 360 its specks stood 215 px
+ * up, and sideways the line hung under the HUD's bar), the row of its height on the floor line (the top
  * of its painted stone floor) and the row of its glowing specks: a sleeping glowworm hung `speckUp` px over the floor sits on them, inside
  * the stop's reach up (zones.ts GLOW_REACH.up 240)
  */
 export const TUNNEL = (() => {
-  const h = 360, w = Math.round((723 * h) / 600), foot = 0.83, speck = 0.233;
+  const h = 300, w = Math.round((723 * h) / 600), foot = 0.83, speck = 0.233;
   return { w, h, foot, speck, speckUp: Math.round((foot - speck) * h) } as const;
 })();
 /** the river's world size (its picture 1344 x 768, drawn 1600 wide at its own shape) and how far its foot runs on under the floor line
