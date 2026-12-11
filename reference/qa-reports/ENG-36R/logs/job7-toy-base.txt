@@ -1,0 +1,3 @@
+# base 98be3f7e7: the toy 3-88 as laid (direct/lay.ts layDirect of fernHarness.ts fernToyLayout), hashed
+3-88 normal 0e207ac44bda1f1a
+3-88 easy 0e207ac44bda1f1a
