@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -162,6 +162,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   root's ends 44 px over a lip, so a catch past a knot at the lip never lets it down (37A's toy root started 250 in; its test asserted only
   one message absent). Not patched in the level. RULED: ENG-37C builds it (below); the 44 px join rule stays. Also found: castBots' route
   goes down from a thin roof ledge wherever a floor starts under it (tools; Next).
+  (b2) 1:12 PM head 225208dd2 (REPORTED): castBots 3-7 s1-40 both settings, every run to the exit, none under 2:00; quick medians kid N 150.0
+  / adult N 146.0 s; 0 strands; 15 rescues named (13 = a missed R2 catch drops into the Hall, the bots try the chasm instead of the hub's
+  let-down 750 up; 2 kid crawl roots); validateStage [] both; registrycheck PASS; hum (reach 4500) spawn N 0.087/E 0.118, mouth N 0.687/
+  E 0.927. RULED 1:14 PM: a SECOND letDowns row at the middle roof ledge over the Hall (knot on the roof before R2), so a missed R2 costs one
+  climb (the piece reused; rolled until he has been on the roof: no shortcut). WORDS (the lead): pokeyJournal STAGE_LINES['3-7'] (old fern
+  line, missed by the brief) -> "Past the dead end, something hummed. We went the long way round to find it. The long way is my best way."
 - ENG-37C session_01FhBbYN7SzvU6DC7Zr5f8rR, t-eng-37c from 37A's final 4cbd04c4a, high, started 1:11 PM (brief briefs-1211/eng-37c.txt):
   the first hanging step at or past the knot (far side from the roll) lets the root down; crossing still does; 3-86's root join-compliant
   and its level check tightened to an EMPTY error list; planted REDs; loopBots 3-86, lock 102/102, drawcheck, touched. 45 min, hard stop
@@ -218,6 +224,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ENG-38B asked for a RoomTips 'roll' key (XS, only if (a)/(b) land by 2:15), else the line is CUT and named to Matt; (3) ENG-38B's final
   must have the 'shaft' backdrop kind and a thrown bead latching a cradle (±30); (8) look-down: the upright still decides, cut if nothing
   lit shows. It may DRAFT level38.ts in its scratchpad (not a branch) before GO.
+  1:13 PM draft on a throwaway (80c16b6ed + draft, castBots s1-3): all to the shrine, with rescues. RULED 1:14 PM: (1) the optional petal stair
+  CUT (a bot trap with no job; rough spot named); (2) pit B level, 130 gaps; (3) the twist STAYS (cradle across pit C, only a throw reaches):
+  the bead bot never throws into a cradle across a gap (firsttimer.ts ~6075, own ground only) = engine line: ENG-38B's follow-up after its
+  final (tools only, toy-proved); DIRECT-38's final castBots wait for it; (5) WORDS: pokeyJournal STAGE_LINES['3-8'] -> "Threw a glow-bead
+  up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting."; w3Stages.test TYPE '3-8' -> 'sprint' (named).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
