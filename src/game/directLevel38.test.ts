@@ -168,7 +168,7 @@ test('Easy is never harder in any number: the same floors, ledges, cradles, eyes
 test("the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)", () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
-    assert.deepEqual(validateStage(st, { rooms: false }).errors, [], `${s}: the level check`);
+    assert.deepEqual(validateStage(st).errors, [], `${s}: the level check, rooms and all (puzzleCheck knows the cradles: ENG-38C)`);
     assert.deepEqual(pickupCheck(st), [], `${s}: the pickup rules`);
   }
 });
