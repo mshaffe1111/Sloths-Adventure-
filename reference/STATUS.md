@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -619,6 +619,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   3-8 final ~6:30-6:50, union set ends ~6:45, freeze ~7:30, full set ~8:45-9:00, the lead's play ~9:15). Named: the 3-8 hold card + firefly fix, the
   opening cut to 5 cards (both new card words), 3-8's time estimate, 3-7's three added flags, 3-7's world ending at the river picture; the LIVE
   1-1 / World 4 walk-under slot (~1 in 10 1-1 rolls, live before today, fixed next). Union log at 863 ok, 2 not ok (both the old 3-7, CHECKED).
+  5:45 PM: DIRECT-37 (its 5:42 PM message, REPORTED) on 76dca7c58: castBots all to the exit (min 143.8 s; medians kid 148.9/148.5, adult 145.1/145.5;
+  15 rescues = 13 R2 + 2 kid crawl), 4 traces PASS (river cards before the exit, lag 178-394), lock 101/102 3-7 only: PASS. RED: stageQuality
+  '3-7: typical 124 s' (< 125; the world-end cut took ~1,600 px). RULED: data fix accepted: the tunnel 400 longer (to 13200), so the picture, the
+  world end 14800, the exit 14680, the last flag 12700 and the cards all move 400 east; the check is not loosened. Bar again + a still inside the
+  longer tunnel. Final ~6:15 PM.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
