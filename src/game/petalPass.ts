@@ -19,6 +19,8 @@ const reachesExit = (errors: readonly string[]) => !errors.some((e) => /^exit pl
  *  as stageGenerator finishReach: gen2/reach.ts linkArcs, the stage's own setting); every other stage as before */
 const reachOpts = (stage: GeneratedStage): CheckOptions => ({
   rooms: false,
+  // (the walk-under slot rule judges the finished stage only, not this pass: levelCheck.ts CheckOptions.slots, ENG-SLOT)
+  slots: false,
   ...(builtOnArcs(stage) ? { arcs: linkArcs((stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty ?? 'normal', stage.config.id) } : {}),
 });
 

@@ -171,6 +171,18 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund --legacy-peer-deps
       - run: npx tsx tools/engine/paintcheck.ts --part ${{ matrix.part }}/3
+  # (ENG-SLOT, 12-11: no walk-under slot on a live stage, layouts 1-16 both settings: a shelf under WALL_H whose bottom is level with a
+  #  floor running into its side; every one found must be on src/game/walkUnderSlot.known.json and every listed one still found)
+  slotcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund --legacy-peer-deps
+      - run: npx tsx tools/engine/slotcheck.ts --layouts 16
   # (ENG-SPLITROLLED, 12-06: the rolled job ran the engine tools' tests and five tool steps on ONE runner: 30.5 min on candidate run
   # 47710567752 and 45.6 min on run 47715722105 of a 60-min cap (76%; at +38% runner speed it is cut). Its work is now UNITS,
   # tools/engine/rolled.units.json: each test file and each step below, with its measured minutes, split over a matrix by

@@ -32,14 +32,14 @@ export function w4Normal<T extends GeneratedStage & { proto?: ProtoExtras }>(sta
   // the gusts, after the first (put back if the level check then loses a place he could reach, or finds something new to say)
   const gusts = (stage.zones ?? []).filter((z) => z.kind === 'wind').sort((a, b) => a.x0 - b.x0).slice(1);
   if (gusts.length) {
-    const v0 = validateStage(stage);
+    const v0 = validateStage(stage, { slots: false });
     const was = gusts.map((z) => [z.force, z.period] as const);
     for (const z of gusts) {
       const quiet = z.period - z.warn - z.active;
       z.force = Math.min(K.gustMax, Math.max(z.force, Math.round(z.force * K.gust)));
       z.period = Math.round((Math.max(Math.min(quiet, K.quietMin), quiet * K.quiet) + z.warn + z.active) * 10) / 10;
     }
-    const v = validateStage(stage);
+    const v = validateStage(stage, { slots: false });
     const r = new Set(v.reachableIds);
     if (v.errors.length > v0.errors.length || v0.reachableIds.some((id) => !r.has(id))) gusts.forEach((z, i) => ([z.force, z.period] = was[i]));
   }

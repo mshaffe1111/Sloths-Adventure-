@@ -1,0 +1,4 @@
+3-8 normal slots 0 errors []
+3-8 easy slots 0 errors []
+3-6 normal slots 0 errors []
+3-6 easy slots 0 errors []
