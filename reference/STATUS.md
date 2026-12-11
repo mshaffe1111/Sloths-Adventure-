@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:34 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:35 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -89,6 +89,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at d0cdc534f (What's New 0.10.10 CHECKED; nothing in it names the old clue).
   PHASE 2 GO 11:14 AM on t-direct-36 28364721822e: merge, registrycheck, tsc, lock, FREEZE, the full set once, test page + pagebot, REPORT,
   PR-BODY; no PR, no deploy. Budget 2 h, hard stop 2 h 45. Then the lead plays the built page both ways and republishes Matt's link.
+  FROZEN 11:29 AM (REPORTED): 92313b3e0 = d0cdc534f + t-direct-36 28364721822e, no conflicts; tsc 0; registrycheck PASS; lock vs main
+  717888b01 101/102, 3-6 ONLY. CHECKED by the lead: CI candidate run 48825399288 on head 92313b3e0 (1 job running, 12 queued at 11:41).
+  Running one at a time: drawcheck, castBots 3-6/3-5 s1-40, huntedBots, validate, gait, castBots.test, build, clipcheck, sayspage; page.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
   let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
   hard stop 3 h (~1:21 PM). LOOK 1 (the lead, 10:46 AM, diff + planted log + loopbots-1 READ at f96ec0351): live code moves only for flags
@@ -117,9 +120,16 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   11:15 AM: P7 at e308f42f1 (the room camera had leaned to the DRIP; now to the bead while it is out of his hands). LOOKED AT by the lead:
   pics 5/6 upright, 6 sideways: the bead, its lit ledge and Pokey in view. REPORTED: beadCamera.test RED at 64640d4ee, GREEN after,
   planted RED. Next: lock, drawcheck 3-83/3-84, touched, report.
+  (b) 11:33 AM (REPORTED): cc13b4d20 logs only: lock 102/102 unchanged; drawcheck 3-83/3-84 PASS both ways (CHECKED in its log: a note
+  only, the drip's bead drawn 2-3x smaller than its baked picture). Touched run (272 files) since 11:22; then bots on/off, lock on the final.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
+  (b) 11:33 AM (REPORTED): 87d453219/2bb2244cb: P3 hum (humPoint.ts pure gain; humPointVoice on the effects bus), P4 needed NO code (one stop
+  at the lip wakes all 10, nearest first; riverDoor.test.ts), P6 lostWatch.ts (rung 1 at 22 s Normal / 14 s Easy, rung 2 flies), P7
+  Say.beforeX (loopSay.test.ts); painted mouth/tunnel/river wired; doorBots 3-85 132 PASS 0 FAIL; planted 12/12 RED. LOOK (the lead,
+  11:35 AM, diff READ): every live path (DotGuide struggle off, helpAllows struggle:lost, conductor humPoint) switches on only for a stage
+  that lays places/hum. Asked: a HOW-A-LEVEL-LAYS-IT block for DIRECT-37. Next: stills, touched, generality, lock, drawcheck.
 - 11:32 AM: ENG-37B GIVEN P7 (XS): the kit's `Say` passes `beforeX` (the engine already honours it, engine.ts:3572), so a 3-7 line west of
   the start waits until he is west of it (a line fires once he is east of its x; 3-7 starts mid-loop). The roof lines use `band` (exists).
   DIRECT-37's brief WRITTEN (briefs-1211/direct37.txt): it merges 37B + 37A finals + t-direct-36 28364721822e itself; may plan before GO.
