@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -172,6 +172,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the first hanging step at or past the knot (far side from the roll) lets the root down; crossing still does; 3-86's root join-compliant
   and its level check tightened to an EMPTY error list; planted REDs; loopBots 3-86, lock 102/102, drawcheck, touched. 45 min, hard stop
   1 h 15. Early [skip ci] hash after fix + tests goes straight to DIRECT-37. (4 active: DIRECT-37, ENG-38B, DIRECT-38 plan-only, ENG-37C.)
+  1:18 PM EARLY HEAD 34c3e9341 [skip ci]: letDownPiece.ts pastKnot (a catch on the knot or its far side from the roll lets it down;
+  crossing still does); 3-86 root join-compliant (each end 44 over a lip), knot just past the west lip. REPORTED: loopToy 22/22; validateStage
+  3-86 [] both; planted 2/2 RED. CHECKED by the lead 1:18 PM: diff read (the engine change is that one condition). SENT to DIRECT-37 to merge
+  now, with the rule: the roll lies at the lip he catches FROM. Its bar runs on.
+  ENG-38B 1:14 PM: pushed its code head b86576263 WITHOUT [skip ci] before my word (owned): that is its one CI run; every later push [skip ci].
+  touched.ts vs 98be3f7e7: 283 files = its own list; running beside the lock at concurrency 2.
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
