@@ -1,0 +1,43 @@
+ENG-38A: 3-8'S PIECES, PLAN FIRST, THEN THE FIRST HALF. Engine line, Opus 5.5 high. Base t-eng-36r 98be3f7e7f5f0574955d58e11daa94c7f69e41b9
+(every 3-6 engine piece, accepted), branch t-eng-38a. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+Matt 12-11: 3-6, 3-7 AND 3-8 done today. 3-8's pieces run beside 3-7's (ENG-37A/B) so its level can start this afternoon. Speed matters:
+plan fast, build the smallest thing that is right, prove it once.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; and 3-8's design page,
+`git show origin/t-board-38:reference/design/v2/3-8.md`, sections 2 (pitch 1) and 6 (the recommendation). Nothing else unless named.
+
+WHAT 3-8 IS (Matt 12-04: the board's mix). "Throw the Light, Follow the Light": Pokey carries a glow-bead (dim while carried: a key, not a
+lantern); set down, its light shows ledges only its light shows (puzzleKit's light-only ledge); he tosses it up and throws it forward, sees
+first, then goes; the shaft: throw it up, follow it up. No new jump: he cannot jump while carrying; a held thing never adds lift.
+THE LEAD'S CUT (to land today): KEEP the bead (carry dim, set down lit, toss up, throw forward; a missed throw ROLLS BACK to his feet, a
+seven-year-old never loses it); the cradle (latches the lit bead, a gate lifts, the bead rolls home to him); light-only ledges shown by the
+bead; the shaft (throw up, climb up, about 8 times; a landed bead keeps its ledge lit while he climbs to it); the Prowler's amber eye pairs
+(scenery only, no hit box: they slide away and close as a span lights). CUT: the thread hook and fuse, the mushroom bounce, the basket lift,
+the bud ledge, glowworms as the bead. Matt's words for 3-8 are asked separately; no new line goes in code here.
+
+THE PIECES (your plan may correct the list with file:line):
+ P0 FIRST, before any 3-8 work: helpRungFlight.test.ts's liana-over-water tests read 3-8's GENERATED roll 1 (ENG-36R moved them there 12-10);
+    the hand-made 3-8 will replace it. Move them to a toy row (a liana over deadly water, both settings, every input shape), intent kept.
+ P1 the glow-bead and carrying it (S-M: check what the engine already has for carry/drop/throw and the glowing item).
+ P2 toss up and throw forward, and the miss that rolls back (M): arcs flown by the real flight sim (InputEngine), Easy and Normal.
+ P3 the light-only ledge shown by a set-down or landed bead (S: puzzleKit has it; the bead must be its light source).
+ P4 the cradle: latch, gate, roll home (S).
+ P5 the eye pairs (S, scenery).
+ P6 the bot skill: carry, set down, toss, throw, follow, on toys, both settings; and a builder's check that every toss in a level lands where
+    its own light shows a ledge (S).
+ Each piece on a toy row (free ids only) with its bot skill, a test RED on the base and GREEN after, and stills.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code (P0 may start at once): for P1-P6: what exists (file:line), what is new, size, toy row id, bot
+skill; the PAINTED ART list (each picture, drawn size against Pokey, upright and sideways: the lead makes it on Hugging Face, you never do);
+a split into two halves of about equal hours (you build half A, the one with the bead and the throw; the lead starts ENG-38B on half B).
+Then WAIT for GO.
+
+THE BAR for your half, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; the whole test file of every
+file you touch and EVERY test that imports it (list them by grep of the importers, logged); castBots on each toy, seeds 1-12, both settings,
+every line PASS, the rows in the log; a planted fault per piece RED; the lock vs 98be3f7e7 (gates.md): only your toys move, NOTHING LIVE;
+drawcheck on your toys; stills of each piece upright 390x844 and sideways 844x390 (the lead looks at every one). Code-drawn stand-ins on toys
+only, named as stand-ins.
+CHECKPOINTS (priority now): (a) above; (b) every 30 minutes one line: what is pushed, what is next; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-38A/REPORT.md, one page. Push t-eng-38a after each piece.
+CLOCK: plan 25 min; build budget 2 h from GO, hard stop 3 h from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
