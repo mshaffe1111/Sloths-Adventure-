@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -570,6 +570,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   world ending at the picture's right edge), the bar: no hard edge either way, nothing blocks, >= 2:00, flag rule, castBots only if the exit
   or a floor moves, stills both ways; its choice by 5:40, final by 6:30; STOP if data cannot. Next list: a flag inside a backdrop picture's
   span is not drawn (draw order).
+  5:21 PM: ENG-SLOT RED IN ITS ACCEPTED FINAL (its own 111-file run on e2fc46470, REPORTED, checked alone): layoutMemory.test.ts:54 '1-1 variant 12 must
+  be beatable': 6 of its 60 rolls (variants 12, 18, 22, 27, 49, 58) fail validateAsJudged ONLY on a walk-under slot at 1-1's finale (e.g.
+  layout 142555: x29357, the floor y645 under a 24-deep shelf, walking LEFT). ~10% of LIVE 1-1 rolls carry it (live since before today).
+  RULED (A): the test goes back to exactly its meaning on main (slots:false, the finding named in a comment); slotcheck stays the live
+  gate; nothing ships looser than main; small head on t-eng-slot, REL merges as its own step. Next list: 1-1's finale chunk. TELL MATT at
+  6 PM (a live fault found, how rare, fix next). ENG-BEADLINE: live story-row room tips are 3-8's two only (no live routing moves); its
+  touched run = the levelCheck-free subset, the rest rides on REL's phase-2 delta.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -636,6 +643,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- LIVE 1-1 FINALE walk-under slot (ENG-SLOT 12-11, layoutMemory.test's rolls): ~10% of live 1-1 rolls (6 of 60) carry a 24-deep shelf level with the
+  floor near 1-1's end (walking LEFT under it, he falls). Fix the finale chunk (shelf at the floor's height) with World 4's slots; then
+  layoutMemory.test judges slots again.
 - ENGINE DRAW ORDER (DIRECT-37 found 12-11): a flag inside 3-7's river picture span (12800-14400) is reached but NOT DRAWN: the picture paints
   over it. Flags (and anything he needs to see) must draw over a backdrop picture. Check what else it covers.
 - World 8: fungusTrunks (gen2/worlds/w8.ts:334) laid after the generator validates: validation sees a stage he never plays.
