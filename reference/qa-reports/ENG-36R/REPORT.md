@@ -94,21 +94,41 @@ Every log is in `logs/`; each log's first line names the head it ran on. Stills 
   words and the fern's name. Nothing laid moved.
 - **Still:** door 2 parted, both ways (`stills/job6/`), reads "GRANDMA'S BUTTON TIN!".
 
-## Job 7: the lime shape at 3-6's last door: CAUSE FOUND, NOT FIXED (stopped by the clock)
-- **What draws it.** The hollow's ROCK COVER: fernArt.ts `coverBake` (:368-404), drawn by `drawHollowCover` (engine.ts render). Found by tracing every draw
-  over that pixel and switching each one off (`limeprobe.mjs`):
-  - cover skipped: the shape is gone (`stills/job7/cover-skipped.jpg`);
-  - grotto back, darkness or pool skipped: it stays (e.g. `back-skipped.jpg`).
-- **Why.** :392-399 draw ONE rock-face picture (rock-face.webp, 512 x 395) scaled to COVER the whole bake:
-  `k = max(1, c.width / fw, c.height / fh)`. hollow3 is 1700 wide, so its bake is 1976 x 442 and k = 3.86. The picture's small lime moss tuft at
-  its left edge (about 0-75 x 205-255 in the picture) becomes a 290 x 190 px flat lime shape at world 31512-31800, just at the mouth.
-  hollow1 (600 wide: k about 1.7) and the toys are narrower, so their scale-up is mild and no tuft lands in view.
-- **Fix options (the lead's call: the one-picture rule at :394 was the lead's round-2 ruling, "no tile seam and no mirrored pattern"):**
-  - (a) draw the face at its own scale, k = max(1, c.height / fh), repeated across MIRRORED as the back walls are (fernArt.ts wallTiles: each
-    join meets itself). This changes every rock cover's look, so stills are needed of 3-6's two doors and 3-88;
-  - (b) cap the scale (e.g. k <= 2) and centre the picture over the mouth;
-  - (c) a wider painted face (Hugging Face) so one picture covers 2,000 px at about 1x.
-  - I recommend (a): it is the piece's own rule ("never drawn smaller than its own pixels") applied the other way too. Not started: the clock.
+## Job 7: the lime shape at 3-6's last door: FIXED 12-11 (the lead's ruling (a))
+- **Cause** (found 12-10): the rock cover drew ONE face picture (rock-face.webp, 512 x 395) scaled to cover the whole bake,
+  `k = max(1, w/fw, h/fh)`. On hollow3's 1976 x 442 cover that is 3.86x, so the picture's small moss tuft became a flat lime shape at the
+  mouth. Switching off `drawHollowCover` removed it (`stills/job7/cover-skipped.jpg`).
+- **Fix** (fernArt.ts `faceTiles`, used by `coverBake`):
+  - the face is drawn at its own scale, `max(1, h/fh)`, with its floor on the cover's floor;
+  - its copies run across the width, each one mirrored, so every join meets itself (the back walls' rule; their row and this one share `mirroredTiles`);
+  - the picture's own edge sits at the cover's MOUTH (the side he sees it from), and the copies run on into the room. The first version centred the
+    row like the back walls, and its first after-still put a mirror join right behind 3-6's last door: a symmetric peak, upright. I rejected it
+    and anchored the row at the mouth. The first join is now about 570 px into the cover and never at a door.
+- **Stills.** `stills/job7/before/` (code 934e38803) and `stills/job7/after/` (a75b70c1e): 3-6's two door hollows and 3-88's, Normal, closed,
+  parting and parted, upright 390x844 and sideways 844x390. The lime shape is gone. The moss tufts are at the painting's own size. No hard seam shows
+  (a mirrored join is the picture meeting itself).
+- **Counts** (a75b70c1e).
+  - fernArt + fernPiece + directLevel36 + pickups + fernPlaque: tests 37, pass 37, fail 0 (`job7-green.txt`).
+  - New test in fernArt.test: every copy at its own scale, edge to edge, floor on floor, joins meeting themselves, the picture's edge at the mouth,
+    from either side. Planted, the old scale back: fail 1, '1976 x 442 from the left: drawn at 3.859 x 3.859, its own scale is 1.119' (`job7-red.txt`).
+  - My FIRST plant did not apply (its pattern missed the edited line; diff empty) and ran green. I caught it from its log and re-planted.
+- **Lock** 3-6, base 98be3f7e7 vs a75b70c1e: 1/1 unchanged (`job7-lock-compare.txt`). lockall does not build the toy 3-88 (not a worldsData
+  stage), so its laid stage is hashed instead: base and head are identical on both settings (`job7-toy-base.txt`, `job7-toy-head.txt`). A draw only.
+- **drawcheck** 3-6 and 3-88, both ways: `job7-drawcheck.txt`: PASS, 4 of 4 played (3-6 and 3-88, upright and sideways; two "shrunk" notes from the ground flora, reported, under their limit).
+
+## Job 8: UI-22 (stagePlanGoals.test.ts:13) RED after job 1, and the touched set
+- **Cause.** The test read `l.description` and assumed "the map line is the same on Easy". Since job 1 the map shows
+  `stageDescription(l, setting)` (worldsData.ts), which says 1 on 3-6 Easy.
+- **Fix** (the lead's ruling (c)). The test reads the map line as the player sees it on each setting, `stageDescription(l, setting)`. Every part
+  of its intent is kept: a named count is the engine's goal on every roll, both settings; the floor of 5; 2-3's keeper words.
+  stagePlanGoals: 1/1 (`job8-green.txt`). Planted, Normal's count on Easy: fail 1 (`job8-red.txt`).
+- **Why my touched run missed it.** stagePlanGoals.test.ts imports worldsData.ts, which job 1 changed. My touched list was built by grep for
+  SOME of the files I changed (lay, direct levels, stageSheets, WorldMap, stageDrawKeys, registrycheck), not all of them. I left out worldsData and
+  goals ("worldsData only gained a function"), and that reasoning was wrong: a test of what the map says is exactly what the new function changes.
+- **Now a tool.** `tools/team/touched.ts <base>` prints every test file that directly imports a source file changed since `<base>`, plus the changed tests.
+  Planted check: on 39708af4b..98be3f7e7 it lists stagePlanGoals.test.ts (`job8-touched-tool-check.txt`). For this branch it lists
+  280 files (`job8-touched-list.txt`), the same set the re-run ran.
+- **The re-run** of those 280 files (`job8-touched.txt`, on 51dbbf233): TOUCHED_RESULT
 
 ## The rest of the bar
 - `npx tsc --noEmit -p .` EXIT 0 on 1393e1434; generalitycheck PASS (26 literals, 26 known).

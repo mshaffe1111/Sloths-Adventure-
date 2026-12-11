@@ -1,0 +1,3 @@
+# head a75b70c1e: lockall --layouts 16 --stages 3-6,3-88
+# compared with: base 98be3f7e7: lockall --layouts 16 --stages 3-6,3-88
+lock: 32 head builds, 32 base builds; 1/1 stages unchanged

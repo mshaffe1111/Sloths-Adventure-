@@ -1,0 +1,20 @@
+# head c0b3427d0 (code 51dbbf233): DRAWCHECK_SCENARIOS=3-6,3-88 node tools/perf/drawcheck.mjs
+draw check: 3-6, 3-88 at q0, upright and sideways, 4 spots each
+[port 15:20:50] 3-6 port 58s 4 spots, 32 counted frames, 128 sites 
+[land 15:20:50] 3-6 land 57s 4 spots, 32 counted frames, 143 sites 
+[port 15:21:44] 3-88 port 54s 4 spots, 34 counted frames, 96 sites 
+[land 15:21:45] 3-88 land 55s 4 spots, 32 counted frames, 105 sites 
+
+✓ 3-6 port
+✓ 3-88 port
+✓ 3-6 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1110) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-88 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 2200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (143 s; raw results in /tmp/drawcheck-RZFYzq)
+EXIT 0
