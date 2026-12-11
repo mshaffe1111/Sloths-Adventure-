@@ -106,4 +106,6 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
   every run to the exit, none under 2:00; medians kid 153.7/153.3 (min 150.8), adult 149.9/150.3 (min 148.6), child 295.0/225.1, middle
   178.1/174.8, expert 163.2 (min 155.9); 15 rescues = 13 R2 miss + kid N s35 x5122 + kid N s36 x6022 (crawl roots; s36's roof fall gone,
   s7 no longer slow). Nothing new at the stair's top. Stills: fix/stills-cut/ (the roof walk close and from the crawl, both ways): a plain
-  slab shelf. FIX_TRACE_LOCK
+  slab shelf. The 4 traces (fix/trace-cut/): in every run the start, first thread, big knot, over the dead end and both river
+  cards ok; the dead-end pair (west-first bots) and Pokey's (the shrine) as ruled before; Too-dark and So-dark 0. The lock vs 09c55760f
+  (fix/lock-check-cut.txt): "lock: 101/102 stages unchanged", 3-7 only (platforms, glints: the cut), EXIT 0. ENG_SLOT_LINE
