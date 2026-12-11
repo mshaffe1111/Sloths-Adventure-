@@ -89,12 +89,13 @@ export const X = {
   far: [10780, 16000] as const, mouth: 10950, tunnel: 12800, river: 13600, line: { x0: 11050, x1: 11950, step: 100 },
   /** the flags, IN THE ORDER HE MEETS THEM (the beats list them in this order): the hub (west of the spawn: met by a player who goes west
    *  first as well as one coming back from the Hall), four on the crawl's islands, the stair's two ledges, four on the roof walk (the last
-   *  before R1's cap pillar), the roof over the Hall, the far ledge, two in the river room. In met order from the spawn every gap is under 2,300 px
+   *  before R1's cap pillar), the roof over the Hall, the far ledge, two in the river room (the last past the river
+   *  picture: inside it the river door's picture covered the flag, the stills, 12-11 5:15 PM). In met order from the spawn every gap is under 2,300 px
    *  and the last flag under 2,000 from the exit (levels.test.ts's flag rule, read in met order: the lead, REL-1211 5:00 PM) */
   flags: [
     { x: 8050, floor: Y.hub }, { x: 6950, floor: Y.hub }, { x: 5150, floor: Y.hub }, { x: 3350, floor: Y.hub }, { x: 2500, floor: Y.hub, heart: 50 }, { x: 800, floor: Y.l1 },
     { x: 300, floor: Y.l2 }, { x: 2200, floor: Y.roof }, { x: 4300, floor: Y.roof }, { x: 6400, floor: Y.roof }, { x: 7300, floor: Y.roof }, { x: 9540, floor: Y.roof },
-    { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far }, { x: 13900, floor: Y.far },
+    { x: 10880, floor: Y.far }, { x: 12300, floor: Y.far }, { x: 14500, floor: Y.far },
   ] as const,
   /** the hum: inside the tunnel, past the mouth; heard out to `reach` (the spawn hears a murmur: the start line is not said in silence) */
   hum: { x: 11150, y: 1230, reach: 4500 },

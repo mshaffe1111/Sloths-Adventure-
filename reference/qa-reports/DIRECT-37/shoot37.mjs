@@ -97,7 +97,7 @@ try {
       if (want('G')) {
       await stand(2500 - 100, 1500, Y.hub); await clear(); await step(300); await shot('G1-flag-crawl-island');
       await stand(7300 - 100, 1500, Y.roof); await clear(); await step(300); await shot('G2-flag-roof-before-the-lip');
-      await stand(13900 - 100, 1500, Y.far); await clear(); await step(300); await shot('G3-flag-river-room'); await stand(13900 + 40, 1500, Y.far); await step(300); await shot('G3b-flag-river-room-at-it');
+      await stand(14500 - 100, 1500, Y.far); await clear(); await step(300); await shot('G3-flag-river-room'); await stand(14500 + 40, 1500, Y.far); await step(300); await shot('G3b-flag-river-room-at-it');
       }
       // 1 the hub: the spawn beside the big knot, the start line
       if (want('01')) {
