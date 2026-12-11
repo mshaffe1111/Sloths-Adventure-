@@ -1,1 +1,40 @@
 TAP version 13
+# Subtest: the known list: exactly the live slots (layouts 1-4, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8
+not ok 1 - the known list: exactly the live slots (layouts 1-4, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8
+  ---
+  duration_ms: 233761.405532
+  type: 'test'
+  location: '/tmp/claude-0/s/925728314027/scratchpad/pk1/src/game/walkUnderSlot.test.ts:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    NEW walk-under slots on live stages: 4-1|x2044|left|shelf 1677-2044 y4545
+    + actual - expected
+    
+    + [
+    +   '4-1|x2044|left|shelf 1677-2044 y4545'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '4-1|x2044|left|shelf 1677-2044 y4545'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/925728314027/scratchpad/pk1/src/game/walkUnderSlot.test.ts:83:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 236605.199214
+EXIT 1
