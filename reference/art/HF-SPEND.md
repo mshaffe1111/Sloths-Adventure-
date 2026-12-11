@@ -146,3 +146,13 @@ flat-on wall of the hollow mouth's blue cave rock, opaque, to be drawn stretched
 reference/art/hf36/spec-36d.json: 4 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 25 min. Balance before: ~$25.9.
 | 10:46 AM | sandbox 6b1ac959a2c5a64bfd8cbf76 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min), created 10:46 AM ET, terminated 10:58 AM ET (~12 min): spec-36d 4 takes | the lead | ~$0.55 (12 min x $2.75/60) | rock-face.webp (36F's door cover). Rejected: a sky behind the rocks, two with a floor ledge. |
 3-6 round 2 total ~$0.55 of its $1.50 cap. Balance ~$25.35 (from ~$25.9). Logged 10:58 AM ET.
+
+## 2026-12-11 (3-7's painted pieces, round 1, and 3-8's when its list lands: the LEAD, one sandbox, cap $4)
+Decided by the lead (10:24 AM ET) for 3-7 (Matt 12-04: the board's mix with the lead's change; ENG-37A's art list, PLAN.md): PAINT the hub's big
+root knot (~700x600 world, keyed), the glowworm river backdrop (~1600x700, opaque: the reveal), the river mouth / hidden door (~260x220, keyed,
+blue-green glow inside), the tunnel's back band (512x300, opaque, tiles), the let-down root rolled (~70x50, keyed) and hanging (a strand
+~28 wide with its tied top, keyed). Threads, dark ledges and glints need no picture (code). Spec reference/art/hf37/spec-37a.json: 18 takes,
+style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 45 min. Balance before: ~$25.35.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 10:24 AM | sandbox 6b1c1596cc12545d6560fbe4 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 45 min), spec-37a 18 takes started | the lead | (running) | (picks to follow) |

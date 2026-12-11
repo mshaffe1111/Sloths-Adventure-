@@ -1,0 +1,30 @@
+ENG-37B: 3-7'S PIECES, HALF B (the hum, the door's glowworms, Dot's help when lost). Engine line, Opus 5.5 high. Base t-eng-36r FINAL (the
+lead gives the hash in your start prompt), branch t-eng-37b. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+Matt 12-11: 3-6, 3-7 AND 3-8 done today. ENG-37A builds half A (P1 threads and ledges, P2 the let-down root, P5 the loop's flags) beside you.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; 3-7's design page
+`git show origin/t-board-37:reference/design/v2/3-7.md` sections 2 and 6; and ENG-37A's plan, `git fetch origin t-eng-37a` then
+`git show FETCH_HEAD:reference/qa-reports/ENG-37A/PLAN.md` (your rows: P3, P4, P6). Nothing else unless named.
+
+THE CHANGE Matt picked for 3-7: NOT stillness. Nothing in your half depends on standing still.
+YOUR HALF, on toy 3-85 "the door" (ENG-37A's plan has the file:line for each):
+ P3 the hum compass (S): a lay row hum:{x,y}; one looping sound on the sfx bus; gain a pure function of distance (tested); obeys sfx volume,
+    mute and the app going to the background; nothing in the level depends on hearing it; bots' rows identical with sound muted.
+    If no fitting sound exists in the game's own audio, make one from the game's own synth/composer (no outside sound files) and say so.
+ P4 the door's glowworms waking in a line down the tunnel (XS-S): prove the existing wake (zones.ts:147/153, engine.ts:10187) on the toy
+    for a tunnel under 1050 px; it is never a gate. New code only if the proof fails.
+ P6 Dot's help when he is lost (M): "new ground" = an unvisited grid cell; N s with none -> rung 1, Dot names the next place (the layout's
+    own words, a row per place; TEST WORDS ON THE TOY ONLY, never a line in a live stage: Matt approves 3-7's words separately);
+    rung 2, she flies a little way toward it. Quick players and bots never hear it; a wanderer bot hears rung 1 then rung 2. Settings:
+    Easy sooner than Normal. It must not fight the existing help ladder (helpLadder.ts) or Dot's queue (dotGuide.ts): one voice at a time.
+
+THE BAR, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; `npx tsx tools/team/touched.ts <your base>`
+(on t-eng-36r) and EVERY test file it lists, logged, counts line; castBots on 3-85, seeds 1-12, both settings, every line PASS, rows in the log
+(and the wanderer's rows for P6); a planted fault per piece RED; the lock vs your base (gates.md): only your toy moves, NOTHING LIVE;
+drawcheck 3-85; stills upright 390x844 and sideways 844x390 of Dot's rung 1 card and rung 2 flight, and the tunnel waking (the lead looks
+at every one). Code-drawn stand-ins on the toy only, named as stand-ins.
+CHECKPOINTS (priority now): (a) within 15 minutes: your plan for P3, P4, P6 in a few lines with file:line (ENG-37A's plan may already
+answer it: say where you differ), then go without waiting unless you differ; (b) every 30 minutes one line; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-37B/REPORT.md, one page. Push t-eng-37b after each piece.
+CLOCK: budget 2 h 15 from your start, hard stop 3 h. Long runs in the background with a log ending `EXIT n`, never two side by side.
+Every time you write comes from `TZ=America/New_York date`, never typed.
