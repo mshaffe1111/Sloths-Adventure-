@@ -76,7 +76,7 @@ try {
       const state = (at) => read(async (at) => {
         const e = window.__engine(); const g = (await import('/src/game/pieces/glintPiece.ts')).glintsShown;
         const ld = e.pieces.find((p) => p.kind === 'letDown');
-        return { glints: g.length, showing: g.filter((q) => q.a > 0.01).length, putOut: g.filter((q) => q.a <= 0.01).length, at: at ? +e.lightAt(at.x, at.y).toFixed(3) : undefined, px: Math.round(e.player.x), py: Math.round(e.player.y), cam: [Math.round(e.camera.x), Math.round(e.camera.y)], climbing: e.player.climbing, hanging: !!e.player.hanging, root: ld ? (ld.runs[0].down ? 'down' : 'rolled') : '-', flag: [e.checkpoint.x, e.checkpoint.y] };
+        return { glints: g.length, showing: g.filter((q) => q.a > 0.01).length, putOut: g.filter((q) => q.a <= 0.01).length, at: at ? +e.lightAt(at.x, at.y).toFixed(3) : undefined, px: Math.round(e.player.x), py: Math.round(e.player.y), cam: [Math.round(e.camera.x), Math.round(e.camera.y)], climbing: e.player.climbing, hanging: !!e.player.hanging, root: ld ? (ld.runs[0].down ? 'down' : 'rolled') : '-', flag: [e.checkpoint.x, e.checkpoint.y], bar: e.routeBar ? +e.routeBar.ratio().toFixed(3) : null };
       }, at);
       const shot = async (name, at) => {
         const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);
@@ -130,12 +130,23 @@ try {
       // 9 P5 THE DEAD END FROM THE OTHER SIDE: on the far ledge facing back west, the hall he turned back from across the chasm
       await stand(3560, L.far, 1800, -1);
       await shot('9-far-ledge-looking-back', { x: L.hall, y: L.hub });
-      // 10 P5 THE CAMERA GOING WEST: running west across the hub (the real left key), the view leads west
+      // 10 P5 THE CAMERA GOING WEST: running west across the hub (the real left key), the view leads west (and the HUD bar, P5b)
       await stand(1700, L.hub, 900, -1);
       await page.keyboard.down('ArrowLeft');
       await until(() => window.__engine().player.x <= 1150, 200);
       await shot('10-camera-going-west', { x: 900, y: L.hub });
       await page.keyboard.up('ArrowLeft');
+      // 11 THE HUB'S ROOT KNOT (painted): from the start, facing east, the landmark beside him
+      await stand(1480, L.hub, 1500, 1);
+      await shot('11-root-knot-hub', { x: 1950, y: L.hub - 200 });
+      // 12 P5b THE BAR ON THE WEST LEG, a fresh run: from the start west to the shaft (the real left key): the bar rises going west
+      await page.evaluate(() => window.__play('3-86'));
+      for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(200); }
+      await page.keyboard.down('ArrowLeft');
+      await until(() => window.__engine().player.x <= 800, 300);
+      await page.keyboard.up('ArrowLeft');
+      await step(300);
+      await shot('12-bar-west-leg', { x: 600, y: L.hub });
       await ctx.close();
     }
   }
