@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -504,6 +504,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   gates.md has two rows numbered 8d; its row and slotcheck.ts's header still say the generator rerolls a slot away (not true after ruling
   A). Sent: DIRECT-37 merges d465c3eb7 now (validateStage 3-7 [] with the rule on), REL-1211 merges it as its own step (slotcheck in the
   background). Lane look 14 armed 5:28 PM; the 6 PM word to Matt armed 5:48 PM.
+  5:03 PM: LANE LOOK 13 done (branches READ: t-eng-slot final d465c3eb7, t-direct-37 156d5bb58 waiting, t-direct-38 5b81ec895 way.3-8 words, release
+  bf32e5ddf = ENG-HUSH merged). REL-1211 5:00 PM: rerere on, 16 conflicts recorded in its scratch merge; it runs the BIG 3-8 importer set
+  (~75 min) on the trial merge NOW so phase 2 re-runs only deltas; 7:15 PM freeze HOLDS ONLY IF the last hash reaches it by ~6:35 PM
+  (after it: merges, lock x2, deltas, castBots 3-7/3-8 s1-12, 3-8's What's New, ~40 min). SENT: DIRECT-37 final by 6:30 (a flags-only diff
+  skips the 4 traces; castBots 40, lock and new-flag stills re-run), DIRECT-38 final by 6:35, ENG-TESTS early hash by ~5:50. The lead's
+  messages typed "5:04 PM" at 5:03 (a typed time: miss). THE LEAD'S EARLY 3-8 PLAY running on t-direct-38 5b81ec895 (pagebot, REL's fixed
+  copy, vite :5238; registrycheck 3-8 PASS, CHECKED): adult Normal upright, kid Easy sideways.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
