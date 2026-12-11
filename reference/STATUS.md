@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:28 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:29 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -65,6 +65,9 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   stagePlanGoals.test.ts:13 (UI-22) '3-6 easy: the map says 2, the stage asks 1': the test reads l.description, the map now shows
   stageDescription(l, d) ('Find 1' on Easy). RULED (c): ENG-36R JOB 8 (with job 7, one hash) makes the test read the map as shown; planted
   Normal's count on Easy -> RED; and re-runs its touched set by grep of every importer (its touched.txt missed this importer of worldsData.ts).
+  PART 1 DONE 10:29 AM (head c953864cc; code 170b83f9e, the logs-only commits after it CHECKED: no src/tools change). CHECKED by the lead:
+  castBots 3-6 1-40 both settings, 9 lines PASS 40/40, the 360 rows read: dark.unlit none, lives 0, rescues 0 (quick median 153 s N,
+  151 s E). REPORTED: tsc 0, registrycheck 3-6 PASS, 4 traces BAR PASS, walked probe (wrong 1.7 s; rude during the crouch). Waits for 36R.
 - REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at 5abd5b4a3 (no freeze, 0 runs: CHECKED 12-10). Resumed 10:10 AM (~1 h 30
   used of 4.5 h): What's New in the code + version 0.10.10, [skip ci], then waits for PHASE 2.
   DONE 10:13 AM at d0cdc534f: CHECKED by the lead: whatsNew.ts 0.10.10 '2026-12-11' 'Ferns in the dark', the three approved lines
