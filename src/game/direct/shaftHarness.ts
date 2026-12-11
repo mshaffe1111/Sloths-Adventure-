@@ -16,8 +16,8 @@
 import type { DirectLayout, Setting } from './lay.ts';
 
 export const SHAFT_TOY = '3-82';
-const LOW = 1800, RISE = 140, STEP = 114, BASE = 1700;
-/** the shaft's ledges (middle x): left four from the foot, then right four, each RISE over the last; 110 wide */
+const LOW = 1800, RISE = 140, STEP = 150, BASE = 1800, W = 140;
+/** the shaft's ledges (middle x): left four from the foot, then right four, each RISE over the last and STEP across; W wide */
 const COLS = [BASE, BASE - STEP, BASE - 2 * STEP, BASE - 3 * STEP, BASE - 2 * STEP, BASE - STEP, BASE, BASE + STEP] as const;
 /** where everything stands: the tests, the bots and the stills read them here */
 export const SHAFT_ROW = {
@@ -25,10 +25,10 @@ export const SHAFT_ROW = {
   /** the first cradle and its gate on the low floor */
   cradle: 760, gate: 1000,
   /** the shaft's ledges; the shelf over the last one, from `shelf0` (its rock is the shaft's right wall, down to the low floor) */
-  ledges: COLS.map((x, k) => ({ x, y: LOW - RISE * (k + 1), w: 110 })),
-  shelf: LOW - RISE * 9, shelf0: BASE + STEP + 56,
+  ledges: COLS.map((x, k) => ({ x, y: LOW - RISE * (k + 1), w: W })),
+  shelf: LOW - RISE * 9, shelf0: BASE + STEP + W / 2 + 20,
   /** the top cradle and gate on the shelf, and the way out */
-  topCradle: 2150, topGate: 2400, exit: 2800,
+  topCradle: 2300, topGate: 2550, exit: 2850,
   /** the eye pairs: on the shaft's dark left side, low and high (each leaves as the bead lights the span under it) */
   eyes: [{ x: 1250, y: LOW - 420 }, { x: 1250, y: LOW - 900 }],
 } as const;

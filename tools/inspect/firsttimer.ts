@@ -1446,11 +1446,18 @@ export function hopLandsOn(q: Platform, at: (t: number) => number, x: number, y:
   }
   return false;
 }
+/** the platforms as a bead's flight meets them: the target ledge solid (its own light will make it), and every other light-only ledge
+ *  near enough to the flight to be lit by it too (ENG-38B: a toss up a shaft came down on the ledge over the one aimed at, lit as it
+ *  passed): all the room's ledges solid, so a throw counted as landing on the target lands there whatever its light finds on the way */
+function beadSolid(plats: readonly Platform[], room: { ledges: Array<{ plat: Platform }> }, target: number): Platform[] {
+  const ids = new Set(room.ledges.map((l) => l.plat.id));
+  return plats.map((q) => (q.id === target || ids.has(q.id) ? { ...q, broken: false } : q));
+}
 /**
  * hopLandsOn with a SECOND PRESS (ENG-38B: a shaft's next ledge over a single jump): the first press held `hold` s, the second `d2` s
  * after it (the engine's secondJumpV at `v2`), held `hold2` s from there; steered `dir` throughout. Lands `margin` px or more inside `q`.
  */
-export function hopDblLandsOn(q: Platform, x: number, y: number, dir: -1 | 1, hold: number, d2: number, hold2: number, vx0: number, v2: number, margin = 24): boolean {
+export function hopDblLandsOn(q: Platform, x: number, y: number, dir: -1 | 1, hold: number, d2: number, hold2: number, vx0: number, v2: number, margin = 24, steerFor = Infinity): boolean {
   const b = { x, y, vx: vx0, vy: -PHYS.jumpV };
   let until = hold;
   for (let i = 1; i < 75; i++) {
@@ -1459,8 +1466,10 @@ export function hopDblLandsOn(q: Platform, x: number, y: number, dir: -1 | 1, ho
     if (i > 1 && age >= d2 - 1e-6 && age < d2 + DT - 1e-6) { b.vy = secondJumpV(b.vy, v2); until = age + hold2; }
     const held = age < until;
     if (!held && b.vy < -PHYS.cutV) b.vy = -PHYS.cutV;
-    if (i === 1) takeOffStep(b, DT, dir, held);
-    else airStep(b, DT, dir, held);
+    // (steered `dir` for its first `steerFor` s, then the thumb lifted: a short way across, straight up a shaft)
+    const st: -1 | 0 | 1 = age < steerFor ? dir : 0;
+    if (i === 1) takeOffStep(b, DT, st, held);
+    else airStep(b, DT, st, held);
     if (b.vy >= 0 && prev <= q.y && b.y >= q.y) return b.x >= q.x + margin && b.x <= q.x + q.width - margin;
     if (b.y > y + 200) return false;
   }
@@ -1964,7 +1973,7 @@ export class FirstTimerRun {
   private beadOut: 'none' | 'thrown' | 'missed' = 'none';
   private beadSpot: { on: number; target: number; x: number; kind: ThrowKind; land?: number; f: -1 | 1 } | null = null;
   /** beadPlan's follow: a hop to the ground the bead lit and lies on (the way it goes, its frames held, the frame it began) */
-  private beadHop: { dir: -1 | 1; hold: number; t: number; /** a double (ENG-38B: a shaft's ledge over a single jump): its second press, s after the first, and that press's hold */ d2?: number; hold2?: number; pressed2?: boolean } | null = null;
+  private beadHop: { dir: -1 | 1; hold: number; t: number; /** a double (ENG-38B: a shaft's ledge over a single jump): its second press, s after the first, and that press's hold */ d2?: number; hold2?: number; pressed2?: boolean; /** steered only this long (s), then the thumb up */ steer?: number } | null = null;
   /** beadFollow's run-up: the spot it starts from, and whether he is going back to it or running */
   private beadRunAt: { back: number; phase: 'back' | 'run' } | null = null;
   /** beadPlan: the last one-frame step toward the bead (a nudge), so each is followed by a stop */
@@ -3811,6 +3820,9 @@ export class FirstTimerRun {
       if (room.spec.pieces.find((q: { id: string }) => q.id === room.spec.exit)?.kind === 'source') continue;
       // (a fern door (fernPiece.ts): no puzzle to pass over: his fern skill finds its thing and he walks through it)
       if (room.spec.pieces.some((q: { kind: string }) => q.kind === 'fern')) continue;
+      // (a glow-bead room, its cradles and their gates too (ENG-38B): his bead skill works it, no puzzle to pass over; with the skill
+      //  off he is put past it, which the bead bots count as a fail)
+      if (SKILLS.bead && room.spec.pieces.some((q: { kind: string; variant?: string }) => q.kind === 'item' && q.variant === 'bead')) continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -6054,9 +6066,11 @@ export class FirstTimerRun {
     // (the dark ledges still ahead of him, nearest first: over his ground, either side (a shaft climbs left and right, ENG-38B), or level
     //  with it and ahead)
     const gy = plats.find((q) => q.id === on)?.y ?? p.y;
-    const upOrAhead = (q: Platform) => q.y < gy - 4 || (q.y <= gy + 4 && (q.x + q.width / 2 - p.x) * fdir > 0);
+    // (never over his double jump's reach (DOUBLE_RISE): a ledge two steps up a shaft is a throw he could not follow)
+    const upOrAhead = (q: Platform) => (q.y < gy - 4 && q.y >= gy - DOUBLE_RISE) || (q.y <= gy + 4 && q.y >= gy - 4 && (q.x + q.width / 2 - p.x) * fdir > 0);
+    //  (the lowest first, the next step up a stair or a shaft, then the nearest across: a ledge two steps up is out of his hop)
     const dark = room.ledges.filter((l) => !l.lit && upOrAhead(l.plat))
-      .sort((a, b) => Math.hypot(a.plat.x + a.plat.width / 2 - p.x, a.plat.y - gy) - Math.hypot(b.plat.x + b.plat.width / 2 - p.x, b.plat.y - gy));
+      .sort((a, b) => b.plat.y - a.plat.y || Math.abs(a.plat.x + a.plat.width / 2 - p.x) - Math.abs(b.plat.x + b.plat.width / 2 - p.x));
     // (a cradle not yet latched on his own ground ahead (ENG-38B): the bead goes into it first, its gate lifts, the bead rolls home)
     const cradle = (room.cradles ?? []).find((c) => !c.lit && c.plat === on && (c.x - p.x) * fdir > -30);
     // (his follow hop, in the air: the jump held its frames, steered its way, until he stands)
@@ -6064,7 +6078,7 @@ export class FirstTimerRun {
       if (p.grounded && this.t - this.beadHop.t > 0.1) this.beadHop = null;
       else {
         const hp = this.beadHop, age = this.t - hp.t;
-        const pad: Pad = hp.dir > 0 ? { right: true } : { left: true };
+        const pad: Pad = age >= (hp.steer ?? Infinity) ? {} : hp.dir > 0 ? { right: true } : { left: true };
         // (a double's second press on its frame, then held its own hold)
         if (hp.d2 !== undefined && !hp.pressed2 && age >= hp.d2 - 1e-6) { hp.pressed2 = true; return { ...pad, press: true, jump: true }; }
         if (hp.d2 !== undefined && hp.pressed2) return age < hp.d2 + (hp.hold2 ?? 0) ? { ...pad, jump: true } : pad;
@@ -6141,8 +6155,16 @@ export class FirstTimerRun {
     if (!dark.length && !onLedge) return setDown();
     const target = dark.length ? dark[0].plat : here;
     // the spot: the nearest on his ground from which the game's own flight lands it on the dark ledge ahead, else on other ground ahead
-    if (!this.beadSpot || this.beadSpot.on !== on || this.beadSpot.target !== target.id) {
+    if (!this.beadSpot || this.beadSpot.on !== on || (this.beadSpot.target !== target.id && !dark.some((l) => l.plat.id === this.beadSpot!.target))) {
       this.beadSpot = this.beadSpotFor(kit, room, here, target, fdir, plats);
+      // (the nearest dark ledge out of every throw's reach (a shaft's high ledge seen from its foot, ENG-38B): the next one that a
+      //  throw reaches, nearest first; never 'other ground' while a dark ledge is in reach)
+      if (!this.beadSpot || this.beadSpot.land !== undefined) {
+        for (const l of dark.slice(1, 8)) {
+          const sp = this.beadSpotFor(kit, room, here, l.plat, fdir, plats);
+          if (sp && sp.land === undefined) { this.beadSpot = sp; break; }
+        }
+      }
     }
     const sp = this.beadSpot;
     if (!sp) return setDown();
@@ -6174,16 +6196,17 @@ export class FirstTimerRun {
     const dir: -1 | 1 = to.x + to.width / 2 > p.x ? 1 : -1;
     const side: Pad = dir > 0 ? { right: true } : { left: true };
     // (a single hop first; a ledge over it (a shaft's, ENG-38B) a double: the second press at the top of the first, held)
-    const DBL = [[0.2, 0.3], [0.2, 0.36], [0.27, 0.36], [0.27, 0.43], [0.33, 0.43]] as const;
+    const DBL = [0.45, 9].flatMap((sf) => ([[0.2, 0.3], [0.2, 0.36], [0.27, 0.36], [0.27, 0.43], [0.33, 0.43]] as const).map(([h1, d2]) => [h1, d2, sf] as const));
     const v2 = this.v2();
     const lands = (x: number, vx: number): number | undefined => {
       const one = [0.2, 0.3, 0.4].find((hold) => hopLandsOn(to, () => to.x, x, here.y, dir, hold, this.t, vx, 16));
       if (one !== undefined || to.y > here.y - JUMP_RISE + 30) return one;
-      const k = DBL.findIndex(([hold, d2]) => hopDblLandsOn(to, x, here.y, dir, hold, d2, 0.3, vx, v2, 16));
+      // (a double comes down fast and slides: well inside, never on the lip)
+      const k = DBL.findIndex(([hold, d2, sf]) => hopDblLandsOn(to, x, here.y, dir, hold, d2, 0.3, vx, v2, Math.min(34, to.width / 2 - 8), sf));
       return k < 0 ? undefined : 10 + k;
     };
     const press = (hold: number): Pad => {
-      this.beadHop = hold >= 10 ? { dir, hold: DBL[hold - 10][0], d2: DBL[hold - 10][1], hold2: 0.3, t: this.t } : { dir, hold, t: this.t };
+      this.beadHop = hold >= 10 ? { dir, hold: DBL[hold - 10][0], d2: DBL[hold - 10][1], hold2: 0.3, steer: DBL[hold - 10][2], t: this.t } : { dir, hold, t: this.t };
       this.beadRunAt = null;
       this.steady = true;
       return { press: true, jump: true, ...side };
@@ -6223,8 +6246,8 @@ export class FirstTimerRun {
   }
 
   /** from where he stands now, does the planned throw land where the spot was chosen for (the target, or other ground ahead) */
-  private beadLands(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number> }, here: Platform, sp: { target: number; kind: ThrowKind; land?: number }, fdir: -1 | 1, plats: readonly Platform[]): boolean {
-    const world = kit.flightWorld(room as never, plats.map((q) => (q.id === sp.target ? { ...q, broken: false } : q)));
+  private beadLands(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, sp: { target: number; kind: ThrowKind; land?: number }, fdir: -1 | 1, plats: readonly Platform[]): boolean {
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, sp.target));
     const { end } = flyAll(throwStart(sp.kind, this.sim.p.x, here.y, fdir), world, 12);
     return end.kind === 'ground' && end.plat === (sp.land ?? sp.target);
   }
@@ -6241,7 +6264,7 @@ export class FirstTimerRun {
 
   private beadSpotFacing(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ri: number; ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, target: Platform, fdir: -1 | 1, plats: readonly Platform[]): { on: number; target: number; x: number; kind: ThrowKind; land?: number } | null {
     const p = this.sim.p;
-    const world = kit.flightWorld(room as never, plats.map((q) => (q.id === target.id ? { ...q, broken: false } : q)));
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, target.id));
     const xs: number[] = [];
     for (let x = here.x + 8; x <= here.x + here.width - 8; x += 4) xs.push(x);
     xs.sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x));
@@ -6251,13 +6274,16 @@ export class FirstTimerRun {
     for (const x of xs) for (const kind of ['up', 'fwd'] as const) {
       const { end } = flyAll(throwStart(kind, x, here.y, fdir), world, 12);
       if (end.kind !== 'ground') continue;
-      if (end.plat === target.id) {
+      // (sent on from a ledge to other ground (the target is his own ground): back down on his own ledge is no throw, ENG-38B)
+      if (end.plat === target.id && target.id !== here.id) {
         if (end.x >= target.x + BEAD_IN && end.x <= target.x + target.width - BEAD_IN) return { on: here.id, target: target.id, x, kind };
         edge ??= { x, kind };
         continue;
       }
       const ahead = (end.x - (fdir > 0 ? here.x + here.width : here.x)) * fdir;
-      if (end.plat !== here.id && room.ground.has(end.plat) && ahead > 0 && (!other || ahead < other.ahead)) other = { x, kind, ahead, land: end.plat };
+      // (never down onto lower ground: from a shaft's ledge that is back to its foot, ENG-38B)
+      const endY = plats.find((q) => q.id === end.plat)?.y ?? Infinity;
+      if (end.plat !== here.id && room.ground.has(end.plat) && endY <= here.y + 4 && ahead > 0 && (!other || ahead < other.ahead)) other = { x, kind, ahead, land: end.plat };
     }
     if (edge) return { on: here.id, target: target.id, x: edge.x, kind: edge.kind };
     return other ? { on: here.id, target: target.id, x: other.x, kind: other.kind, land: other.land } : null;

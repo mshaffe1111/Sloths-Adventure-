@@ -135,6 +135,8 @@ interface ItemRun {
   trader: number;
   /** rolling home (mode 'roll'): where it was lost and how far along (s) */
   roll?: { x: number; y: number; t: number };
+  /** a glow-bead lying out of his reach over him (BEAD.high): for how long (s) */
+  high?: number;
 }
 interface PlateRun { spec: Extract<PieceSpec, { kind: 'plate' }>; x: number; y: number; plat: number; w: number; down: boolean; show: number }
 interface GateRun { spec: Extract<PieceSpec, { kind: 'gate' }>; x: number; y: number; door: Platform; wall: Platform; open: boolean; latched: boolean; show: number; panned: boolean; opened: boolean; openAt: number }
@@ -1318,6 +1320,18 @@ export class KitPlay {
         if (cr) {
           this.latch(room, cr, it, h);
           continue;
+        }
+        // (a glow-bead lying too high over the ground he stands on to reach (a toss up a shaft that came down two ledges up) for a moment
+        //  rolls home to his feet: never a dead end, ENG-38B)
+        if (ITEM[it.variant].rollHome) {
+          const g0 = p.grounded && room.ground.has(h.standingOn) ? byId(h.standingOn) : undefined;
+          it.high = g0 && g0.y - it.y > BEAD.high ? (it.high ?? 0) + dt : 0;
+          if (it.high >= BEAD.wait) {
+            it.high = 0;
+            it.roll = { x: it.x, y: it.y, t: 0 };
+            it.mode = 'roll';
+            continue;
+          }
         }
         const g = byId(it.plat);
         if (!g || g.broken) {

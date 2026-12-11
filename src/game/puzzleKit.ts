@@ -67,7 +67,10 @@ export const ITEM: Record<ItemVariant, ItemInfo> = {
 
 /** the glow-bead's roll home: how long it takes (s) from where it was lost to his feet, and how high its path rises over the higher end
  *  (px: out of a pit and over its lip) */
-export const BEAD = { roll: 0.9, lift: 60 } as const;
+export const BEAD = { roll: 0.9, lift: 60,
+  /** NEVER OUT OF REACH (ENG-38B): lying more than `high` px over the room ground he stands on (over his double jump: a toss up a shaft
+   *  that came down two ledges up) for `wait` s, it rolls home to his feet. Never a dead end */
+  high: 230, wait: 2 } as const;
 /** the cradle (ENG-38B): its drawn size (world px: ~0.9 Pokey wide, the lead's README), its mouth's half-width (a thing falling
  *  through it, or set down within it, goes in) and how high over its foot the mouth is, and the light a latched cradle gives (px) */
 export const CRADLE = { w: 80, h: 48, mouth: 30, mouthY: 34, light: 150 } as const;
