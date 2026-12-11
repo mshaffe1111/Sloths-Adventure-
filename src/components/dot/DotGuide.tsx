@@ -791,6 +791,15 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       return on;
     };
 
+    /** she hovers just above the thing a pointing line is about, a little to the side (she is the pointer: no ring, no arrow) */
+    const pointBy = (p: Plan, target: Target, safe: SafeArea) => {
+      const tx = toScreenX(v, target.x);
+      const ty = toScreenY(v, target.y);
+      const side = tx > v.cssW / 2 ? -1 : 1;
+      p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
+      p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+      p.point = true;
+    };
     /** where she goes for this line, and where her bubble sits */
     const planFor = (l: GuideLine): Plan => {
       const safe = safeNow();
@@ -843,12 +852,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.wy = perch.y;
       } else if (target && l.topic !== 'controls' && pointing(l)) {
         // no perch by it: she hovers just above the thing itself, a little to the side (she is the pointer: no ring, no arrow)
-        const tx = toScreenX(v, target.x);
-        const ty = toScreenY(v, target.y);
-        const side = tx > v.cssW / 2 ? -1 : 1;
-        p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
-        p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
-        p.point = true;
+        pointBy(p, target, safe);
       } else if (l.anyway) {
         // (1-1's help ladder lines point at nothing: she hovers in the band under the top HUD, over the middle, and her bubble finds room
         // there. Beside him it sat over the step it names, sideways (the Critic, INT-1-1 delta 3); the grown steps are hard keep-outs)
@@ -956,12 +960,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
-        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead
-        const h = hoverSpot(v);
+        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead; a line
+        // that points at a thing keeps pointing, hovering by the thing (ENG-37B: sideways, 3-7's lost help's rung 2 perched on the floor
+        // ahead, found no room for its card, and came back beside him: her flight toward the place never showed)
         p.mode = 'hover';
         p.noPerch = true;
-        p.sx = h.x;
-        p.sy = h.y;
+        if (p.target && run.show && pointing(run.show.line)) pointBy(p, p.target, safe);
+        else {
+          const h = hoverSpot(v);
+          p.sx = h.x;
+          p.sy = h.y;
+        }
         p.bub = null;
         run.state = 'flying';
         run.flyT0 = performance.now();
