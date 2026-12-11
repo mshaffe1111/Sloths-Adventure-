@@ -33,11 +33,9 @@ const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 /** the lead's words for 3-8, verbatim (decided under Matt's 12-11 hand-over): the one place a test holds them */
 const WORDS = {
   start: 'Who turned the threads off? Not me. I want that on record.',
-  bead: "Ooh, it's warm.",
-  bead2: 'Put it down! Let it look for us.',
-  // (the lead's line as two cards, its words unchanged: one card is 12 words at most (dotLines.test); the lead's ruling A, 1:20 PM)
-  cradle: "It's heavy enough to hold a door.",
-  cradle2: 'Like me. Okay, not like me.',
+  // (the opening's cards cut to one each, the lead's ruling 5:11 PM: her queue showed them late)
+  bead: "Ooh, it's warm. Put it down! Let it look for us.",
+  cradle: 'Heavy enough to hold a door. Like me. Okay, not like me.',
   toss: 'Throw it up! It knows the way.',
   throw: 'Toss it over first. Then we follow the light.',
   miss: 'It came back! It likes us.',
@@ -48,7 +46,7 @@ const WORDS = {
 } as const;
 /** the lines laid as `says` (the bead's first is the room's hold tip), and who says each */
 const SAYS: Array<[keyof typeof WORDS, 'Dot' | 'Pokey']> = [
-  ['start', 'Dot'], ['bead2', 'Dot'], ['cradle', 'Dot'], ['cradle2', 'Dot'], ['toss', 'Dot'], ['throw', 'Dot'], ['blink', 'Dot'], ['shaft', 'Dot'], ['shaftPokey', 'Pokey'], ['out', 'Pokey'],
+  ['start', 'Dot'], ['cradle', 'Dot'], ['toss', 'Dot'], ['throw', 'Dot'], ['blink', 'Dot'], ['shaft', 'Dot'], ['shaftPokey', 'Pokey'], ['out', 'Pokey'],
 ];
 
 test('the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8', () => {
@@ -88,9 +86,8 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     //  cradle's before the cradle, the toss's before the cliff, the throw's before the soft dip, the shaft's at its foot; the blink line past
     //  the eyes it names; Pokey's last line on the way to the shrine)
     assert.ok(at('start').x < X.dark && X.dark - at('start').x <= 200, 'the start line at the dark');
-    assert.ok(at('bead2').x > X.drip && at('bead2').x < at('cradle').x, 'her second card after the drip, before the cradle');
+    assert.ok(at('cradle').x > X.drip, 'the cradle line after the drip');
     assert.ok(at('cradle').x < X.cradle1 && X.cradle1 - at('cradle').x <= 400, 'the cradle line just before the first cradle');
-    assert.ok(at('cradle2').x > at('cradle').x && at('cradle2').x < X.cradle1, 'its second card after it, before the cradle');
     assert.ok(at('toss').x > X.gate1 && at('toss').x < X.tossLedge.x - 150, 'the toss line past the gate, before the ledge');
     assert.ok(at('throw').x > X.cliff1 && at('throw').x < X.soft1[0], 'the throw line on the shelf, before the soft dip');
     assert.ok(at('blink').x > X.eyes2.x && at('blink').x < X.pitC[0], 'the blink line past the eyes, before pit C');

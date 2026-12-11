@@ -30,7 +30,7 @@ const COLS = [0, -1, -2, -3, -2, -1, 0, 1].map((k) => SHAFT.base + k * SHAFT.ste
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-11: a change is a text edit in that one row) */
 export const LINE_IDS_38 = {
-  start: 'say.3-8.start', bead: 'say.3-8.bead', bead2: 'say.3-8.bead2', cradle: 'say.3-8.cradle', cradle2: 'say.3-8.cradle2', toss: 'say.3-8.toss',
+  start: 'say.3-8.start', bead: 'say.3-8.bead', cradle: 'say.3-8.cradle', toss: 'say.3-8.toss',
   throw: 'say.3-8.throw', miss: 'say.3-8.miss', blink: 'say.3-8.blink', shaft: 'say.3-8.shaft', shaftPokey: 'say.3-8.shaft.pokey', out: 'say.3-8.out',
 } as const;
 const line = (id: string): string => {
@@ -45,8 +45,8 @@ export const X = {
   width: 17240, spawn: 160, exit: 16940,
   /** beat 1: the dark starts; one eye pair, far back; the drip */
   dark: 500, sayStart: 450, eyes1: 1000, drip: 1250,
-  /** beat 2: her second card; the cradle on flat moss (the bead SET DOWN into it latches it) and its gate, the way on */
-  sayBead2: 1700, sayCradle: 2250, sayCradle2: 2450, cradle1: 2600, gate1: 2800,
+  /** beat 2: the cradle on flat moss (the bead SET DOWN into it latches it) and its gate, the way on; her line before it */
+  sayCradle: 2250, cradle1: 2600, gate1: 2800,
   /** beat 3: the cliff to the shelf, the one ledge on its face (a toss from the floor, a toss from the ledge onto the shelf) */
   sayToss: 3050, cliff1: 3400, tossLedge: { x: 3290, y: Y.low - 140 },
   /** beat 4: the soft dip (soft water, one ledge); pit A (deadly, two ledges: the bead hall's pit); pit B (one ledge, 130 px gaps); pit D,
@@ -152,8 +152,8 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '2 set it down', x0: 1500, x1: 3000,
-      // (the cradle line as two cards, the words unchanged: one card is 12 words at most (dotLines.test); the lead's ruling A, 1:20 PM)
-      says: [{ x: X.sayBead2, text: LINES_38.bead2, story: 'Dot' }, { x: X.sayCradle, text: LINES_38.cradle, story: 'Dot' }, { x: X.sayCradle2, text: LINES_38.cradle2, story: 'Dot' }],
+      // (the opening's lines, the lead's ruling 5:11 PM: one card each, so her queue says each before its thing)
+      says: [{ x: X.sayCradle, text: LINES_38.cradle, story: 'Dot' }],
     },
     {
       name: '3 toss up', x0: 3000, x1: 3700,
