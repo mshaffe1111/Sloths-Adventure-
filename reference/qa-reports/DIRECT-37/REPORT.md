@@ -89,3 +89,21 @@ end, 09a the mouth, 09b/09c the tunnel waking/awake, 09d river line, 09e her sec
 - Run the every-stage text and sheet tests (stageSheets, wayside, stagePlanGoals) right after the text rows, not at the end.
 - Rule proposals for level.md: (1) a river/backdrop picture starts where the tunnel wall ends (its hard edge hidden); (2) a direct level's
   last two cards are laid >= 1,150 px apart and the exit >= 1 card past the last; (3) the stills and traces run from a frozen worktree.
+
+## fix (12-11, after the release check: the roof walk's ditches)
+**Un-archived 3:30 PM ET (the lead's brief direct37-fix.txt). Code head ee0fbf787 (3:46 PM). Final FIX_FINAL. Time FIX_TIME.**
+- THE FAULT (the lead's, CHECKED in RealPlay on 09c55760f): the roof walk's six ditches were 40 deep in a 40-thin shelf, so in a ditch his
+  feet sat at the next shelf's bottom, and walking on with no jump took him out UNDER the shelf, ~750 px down to the crawl, both settings
+  (castBots kid N s36 'fell back 3x' x7476, kid N s7 310 s). My probe on 09c55760f: 24/24 fall (fix/walk37-before.txt).
+- TRIED FIRST (the brief): the shelves 80 deep (da068cfb6). It played (24/24 held in the ditch, one hop out: fix/walk37.txt), but the painter
+  draws a ledge 50+ deep as GROUND and the ditch then read as a dark shaft to the crawl (fix/stills-80deep-rejected/ vs
+  stills-before-09c55760f/). 48 and 49 deep still fell 24/24. I stopped and reported: the painter's slab line and the engine's wall line
+  are the same 50 px, so a ditch in a thin shelf is never safe in this engine.
+- THE LEAD'S RULING (C): CUT THE SIX DITCHES. The roof walk is one plain 40-thin dark shelf 524-7900 at 850 (ee0fbf787; level37.ts only:
+  X.ditches, DITCH and the ROOF_DEEP try gone; nothing else moved). The lead names the cut to Matt.
+- Proof on ee0fbf787: roof walk probe east and west, no jump, both settings: feet 850..850, 0 frames off (fix/walk37-roof.txt). tsc 0;
+  registrycheck 3-7 PASS; directLevel37 12/12 with validateStage [] both (fix/checks-cut.txt). castBots 40 all bots both (fix/bots-cut.txt):
+  every run to the exit, none under 2:00; medians kid 153.7/153.3 (min 150.8), adult 149.9/150.3 (min 148.6), child 295.0/225.1, middle
+  178.1/174.8, expert 163.2 (min 155.9); 15 rescues = 13 R2 miss + kid N s35 x5122 + kid N s36 x6022 (crawl roots; s36's roof fall gone,
+  s7 no longer slow). Nothing new at the stair's top. Stills: fix/stills-cut/ (the roof walk close and from the crawl, both ways): a plain
+  slab shelf. FIX_TRACE_LOCK
