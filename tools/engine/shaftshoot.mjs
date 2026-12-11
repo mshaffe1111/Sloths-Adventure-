@@ -114,8 +114,10 @@ try {
     await shot('1-cradle-dead');
     await bead({ x: CRADLE, y: LOW });
     await step(200);
-    await shot('2-cradle-latched-rolling');
-    await step(1500);
+    await shot('2a-cradle-latched-rolling');
+    await step(500);
+    await shot('2b-gate-lifting');
+    await step(1000);
     await shot('3-gate-up-bead-home');
     // 4-5: the eye pairs before (the shaft dark, the bead in his hands at its foot) and as the span by the low pair lights (bead on ledge 2)
     await stand(LEDGE[1].x, LOW, -1);
@@ -123,8 +125,20 @@ try {
     await step(900);
     await shot('4-eyes-before');
     await bead({ ledge: 2 });
-    await step(400);
-    await shot('5-eyes-leaving');
+    // (the pair leaving, as a sequence: it narrows, slides away from the light, fades and is gone; never a pop)
+    await step(100);
+    await shot('5a-eyes-leaving-0.1s');
+    await step(300);
+    await shot('5b-eyes-leaving-0.4s');
+    await step(350);
+    await shot('5c-eyes-leaving-0.75s');
+    await step(600);
+    await shot('5d-eyes-gone-1.35s');
+    // (the shaft from below: he at its foot, the bead lit on its first ledge, the painted shaft behind)
+    await stand(LEDGE[0].x - 150, LOW, 1);
+    await bead({ ledge: 0 });
+    await step(1200);
+    await shot('9-shaft-from-below');
     // 6-7: the dark ledge before and after the bead lands: on ledge 3 with the bead, ledge 4 over him dark; tossed, it lands on 4 and lights it
     await stand(LEDGE[3].x - 10, LEDGE[3].y, 1);
     await bead({ held: true });

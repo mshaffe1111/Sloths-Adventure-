@@ -34,6 +34,23 @@ and time. Hours: 12:19 PM ET start; TIMES_TBD. Cost: COST_TBD.
 - **Toy 3-82** `direct/shaftHarness.ts`: drip; cradle + gate taught flat; the shaft: 8 light-only ledges 140 up / 150 across (left four,
   right four), the painted shaft behind; the shelf; a second cradle + gate; two eye pairs on the shaft's dark side.
 
+## How a level lays it (for DIRECT-38; the toy 3-82 `direct/shaftHarness.ts` is a worked row)
+- One `beads` row per bead room (ENG-38A's: `drip`, `x0`, `x1`, `up`, `down`, `ledges`, `say`) plus, from me:
+  `cradles: [{ x, floor, gate: { x, floor?, h? } }]` (up to 6; the cradle sits on the floor at x; its gate is the kit's latching root gate,
+  door on `gate.floor` (default the cradle's floor), wall `h` (default KIT.gateH 330)). The room's way on is its LAST cradle's gate.
+  `rolled: '<Dot line>'`: said once, the first time a bead he threw is lost and rolls home. `up` must reach the top of the climb (3-82:
+  `up` 1460 for a shaft 1260 px tall plus room).
+- The cradle: set in (a tap within his reach in front of him on its floor snaps to it) or thrown so it falls through its mouth within
+  **±30 px** of its middle (34 px over its foot). Latched for good; the bead rolls home to his feet in 0.9 s.
+- **Never out of reach (piece rule):** a bead lying more than **230 px** over the room ground he stands on for **2 s** rolls home.
+- **The shaft that the bots climb** (3-82, both settings, 108/108): light-only ledges **140 px rise** each (his single jump climbs
+  ~117-123, his double ~212-214 flown, DOUBLE_RISE 185: 140 is a double, 45 px under it), **150 px across** between middles, **140 wide**,
+  left four then right four, the shelf 140 over the last. Tossed up, a bead lands ~114-150 px ahead of him, so 150 across is the most
+  a toss reaches from a ledge's far side. Keep two steps up out of the toss's fall (the bot throws with every ledge solid and refuses a
+  throw that comes down on the wrong one; the engine's 230/2 s rule catches a player's).
+- Eye pairs: `eyes: [{ x, y, lit: 100 }]` on a beat: `lit` px is how near a kit light must come; the pair slides 140 px away from it.
+- Painted shaft: `backdrops: [{ kind: 'shaft', x, floor }]` (600 wide, 1545 tall, foot on `floor`, a floor laid under its middle).
+
 ## Proof (counts lines from the logs, reference/qa-reports/ENG-38B/)
 PROOF_TBD
 
