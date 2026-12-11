@@ -103,7 +103,7 @@ test('the lines: laid by speaker, height band and beforeX where the plan put the
   }
 });
 
-test('the loop: the flags in the order he meets them; the knot over the roof ledge before he hangs over the hub; roof roots join their ledges', () => {
+test('the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges', () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
     const cps = st.checkpoints ?? [];
@@ -113,14 +113,14 @@ test('the loop: the flags in the order he meets them; the knot over the roof led
     assert.ok(X.flags[0].x < X.spawn && X.flags[0].x > X.hub[0]);
     const [d, d2] = all(s, 'letDowns');
     assert.deepEqual(d2, { x: X.letDown2, top: Y.roof, bottom: Y.hub, knot: X.knot2 });
-    assert.ok(d2.x - X.roofM[1] === 24 && d2.knot > X.r2[0] && d2.knot < X.roofM[1] && d2.x < X.chasm[0], "the second let-down at the middle ledge's lip over the Hall, its knot on R2 over the ledge");
+    assert.ok(d2.x - X.roofM[1] === 24 && d2.knot === d2.x + 8 && d2.knot > X.r2[0] + 150 && d2.x < X.chasm[0], "the second let-down rolled at the middle ledge's lip over the Hall, its knot 8 px past the roll on R2");
     assert.deepEqual(d, { x: X.letDown, top: Y.roof, bottom: Y.hub, knot: X.knotAt });
-    assert.ok(d.knot < X.roofW[1] && d.knot > X.r1[0], 'the knot over the roof ledge, where the root is caught');
+    assert.ok(d.knot === d.x + 8 && d.knot - X.r1[0] >= 150, 'the knot 8 px past the roll, the root caught well before it (ENG-37C: a catch past it lets it down too)');
     assert.ok(d.x > X.roofW[1] && d.x - X.roofW[1] === 24 && d.x > X.hub[0], "the let-down at the roof's lip, its foot on the hub floor");
     const roofRoots = all(s, 'roots').filter((r) => r.floor === Y.roof);
     for (const r of roofRoots) {
       const under = (x: number) => all(s, 'floors').find((f) => f.y === Y.roof && f.x0 <= x && f.x1 >= x);
-      assert.ok(under(r.x0 + 44) && !under(r.x0 + 52) && under(r.x1 - 44) && !under(r.x1 - 52), `the roof root ${r.x0}-${r.x1}: each end 44 px over a lip (the level check's join)`);
+      assert.ok(under(r.x0 + 150) && under(r.x1 - 150), `the roof root ${r.x0}-${r.x1}: each end at least 150 px over a roof ledge (levelCheck 3b: 36 at least)`);
     }
     // (the Hall is the obvious way and a dead end: the far ledge is across the chasm and 300 up; its threads' tails far out of reach)
     assert.equal(Y.hub - Y.far, 300);

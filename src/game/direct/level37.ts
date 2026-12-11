@@ -33,8 +33,10 @@ const THIN = 40;
 const CRAWL_UP = { normal: 190, easy: 170 } as const;
 /** a roof root's height over the roof ledge (the loop toy's, flown on both settings) */
 const ROOF_UP = 150;
-/** a root's ends reach this far over each lip (levelCheck's join) */
+/** a crawl root's ends reach this far over each lip (levelCheck's join); a roof root starts IN px over the ledge he catches it from (the
+ *  child bot could not catch a root whose end lay only 44 px over its take-off ledge: ENG-37C's toy, and 13 of 15 rescues in bots r7) */
 const OVER = 44;
+const IN = 200;
 /** a ditch on the roof walk: 80 wide, 40 down (a drop in and a hop out; 3-6's): the walk never goes quiet */
 const DITCH = { w: 80, deep: 40 } as const;
 
@@ -68,18 +70,18 @@ export const X = {
   l1: [520, 1100] as const, thread1: 544, l2: [100, 520] as const, thread2: 500,
   /** 6 the fork at the top: the roof starts at the stair's top; the nook up a thread over it, west, with a heart */
   nook: [100, 560] as const, thread3: 584, heart: 320,
-  /** 7 the roof walk: the roof ledge from the stair's top to its lip over the hub; the let-down root at that lip (24 px off it), its knot
-   *  8 px in from where root R1 starts. Every root joins two ledges as the level check reads a join (its ends 44 px over each lip:
-   *  levelCheck.ts 3b), so he catches R1 at the roof's lip and crosses the knot at once, before he hangs over the hub (a catch already
-   *  past the knot: the engine line's call, DIRECT-37 1:12 PM) */
-  roofW: [524, 7900] as const, letDown: 7924, knotAt: 7900 - OVER + 8, r1: [7900 - OVER, 9300 + OVER] as const,
-  /** the roof ledge over the Hall's middle (700 long: R1 drops him on its west end, R2 is caught at its east lip), R2 over the Hall's end,
-   *  the roof's east ledge over the chasm, the thread down at its lip, the far ledge's lip 20 px under the east ledge's end (the bots'
-   *  route goes down where the floor under a thin ledge begins: with the far ledge further under it every bot paced the ledge, bots r3,
-   *  r4, r6). A SECOND let-down root at the middle ledge's east lip, its knot 8 px in on R2 (the lead's ruling, 1:15 PM): a missed R2 catch
-   *  drops him into the Hall, and that root takes him back up to the middle ledge, one climb (13 of 15 rescues in bots r7 were that
-   *  miss). Rolled until he hangs from R2, so the Hall at the start still leads only to the dead end */
-  roofM: [9300, 10000] as const, r2: [10000 - OVER, 10400 + OVER] as const, letDown2: 10024, knot2: 10000 - OVER + 8, roofE: [10400, 10800] as const, threadDown: 10824,
+  /** 7 the roof walk: the roof ledge from the stair's top to its lip over the hub; the let-down root ROLLED at that lip (24 px off it), its
+   *  knot 8 px past the roll on root R1, which starts 200 px in over the roof ledge: a catch west of the knot crosses it going east, a
+   *  catch past it lets it down at once (ENG-37C, letDownPiece.ts), so the root is down before he hangs over the hub. R1 ends 150 px in
+   *  over the middle ledge (levelCheck 3b joins a rope end at least 36 px over its ledge: ENG-37C) */
+  roofW: [524, 7900] as const, letDown: 7924, knotAt: 7924 + 8, r1: [7900 - IN, 9300 + 150] as const,
+  /** the roof ledge over the Hall's middle (700 long: R1 drops him 150 px in on its west end, 350 px of plain ledge, R2 caught 200 px in from
+   *  its east lip), R2 over the Hall's end and 150 px in over the roof's east ledge, the thread down at that ledge's lip, the far ledge's
+   *  lip 20 px under the east ledge's end (the bots' route goes down where the floor under a thin ledge begins: with the far ledge further
+   *  under it every bot paced the ledge, bots r3, r4, r6). A SECOND let-down root rolled at the middle ledge's east lip, its knot 8 px past
+   *  it on R2 (the lead's ruling, 1:15 PM): a missed R2 catch drops him into the Hall, and that root takes him back up to the middle
+   *  ledge, one climb. Rolled until he hangs from R2, so the Hall at the start still leads only to the dead end */
+  roofM: [9300, 10000] as const, r2: [10000 - IN, 10400 + 150] as const, letDown2: 10024, knot2: 10024 + 8, roofE: [10400, 10800] as const, threadDown: 10824,
   /** 8-9 the far ledge, the hidden door (the mouth), the tunnel wall's end (the dark ends there: within GLOW_REACH.ahead of the lip), the
    *  river's middle; the waking line on the wall's specks, 100 apart */
   far: [10780, 14700] as const, mouth: 11400, tunnel: 12400, river: 13200, line: { x0: 11500, x1: 12400, step: 100 },
