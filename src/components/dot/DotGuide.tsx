@@ -180,6 +180,9 @@ interface Plan {
   /** she is flying after him with her bubble up (hovering, he walked on): it stays where it is, clear, and is not put up again on landing */
   follow?: boolean;
   noPerch?: boolean;
+  /** she hovers by the thing a struggle line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
+   *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
+  point?: boolean;
   /** how much of the keep-outs (the HUD, the thumbs, a carving) the bubble covered when it was placed */
   ko?: number;
   /** 3-4's hum (dotLight.ts): a line said from the light (her place, or the light's edge nearest him in view), or her REST between lines
@@ -845,6 +848,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const side = tx > v.cssW / 2 ? -1 : 1;
         p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
         p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+        p.point = true;
       } else if (l.anyway) {
         // (1-1's help ladder lines point at nothing: she hovers in the band under the top HUD, over the middle, and her bubble finds room
         // there. Beside him it sat over the step it names, sideways (the Critic, INT-1-1 delta 3); the grown steps are hard keep-outs)
@@ -1254,7 +1258,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
         }
       }
-      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
+      // (not while she hovers as the pointer, Plan.point: her spot is held inside the safe rect, so she never leaves the screen; the card's
+      // end ends it)
+      if (p && p.mode === 'hover' && !p.point && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
         // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
         const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
         if (Math.abs(h.x - p.sx) > v.cssW * 0.22 || Math.abs(h.y - p.sy) > v.cssH * 0.2) {
