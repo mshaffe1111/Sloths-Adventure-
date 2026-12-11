@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -511,6 +511,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   skips the 4 traces; castBots 40, lock and new-flag stills re-run), DIRECT-38 final by 6:35, ENG-TESTS early hash by ~5:50. The lead's
   messages typed "5:04 PM" at 5:03 (a typed time: miss). THE LEAD'S EARLY 3-8 PLAY running on t-direct-38 5b81ec895 (pagebot, REL's fixed
   copy, vite :5238; registrycheck 3-8 PASS, CHECKED): adult Normal upright, kid Easy sideways.
+  5:04 PM: ENG-TESTS EARLY HEAD 12cfa4fded73c8b7e27ca0f180c76b3d6e4517f7 [skip ci] on d465c3eb7 (started 4:59 PM, 4 min). CHECKED (diff READ): levels.test
+  flagGaps (a stage whose flags carry order: met order from the spawn, each |dx| < 2300, last < 2000 to the exit; else by x as before;
+  planted 2400 RED in its own unit test); stageQuality ROWS_0107 (3-6/3-7/3-8 rows from bdd0b7720 put back in STAGE_PLAN for oldStage's
+  one build, restored after); thread.test one LAYS map held exactly both settings (TIGHTER: 3-3 was Normal only), planted 3-4 eye pair
+  RED; gates.md slotcheck row renumbered 8f, its words and slotcheck.ts's header now true. Asked for proof, not assumption: ROWS_0107
+  equals S()'s output then; the fork counts on the RC merge equal f55b1115b's. Sent to DIRECT-37, DIRECT-38, REL-1211 (merge it, not
+  d465c3eb7 alone; each level adds its own LAYS line). Messages typed "5:05 PM" at 5:04 (typed time: miss).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
