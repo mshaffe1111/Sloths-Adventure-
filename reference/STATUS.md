@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -53,7 +53,9 @@ Start: "Do you hear humming? I don't like humming I can't see." / Dead end: "Dea
 Across. Where we can't go." / First dark rope: "It was hanging there the whole time?!" / Over the start: "That's the big knot! We were down
 there! ...We are very high." / Over the dead end: "That's our dead end. I hate it from up here too." / The river: "It's a river. A glowing
 river." + "Okay, I take back some of what I said about the dark." / Pokey at the river: "We just weren't listening yet." / Lost (help rung 1):
-"Do you hear that? It's louder this way." (the "humming wall" line REPLACED by the lead at 11:32 AM: this 3-7 has no wall). ADDED 11:32 AM in
+"Do you hear that? It's louder this way." (the "humming wall" line REPLACED by the lead at 11:32 AM: this 3-7 has no wall). REPLACED 1:28 PM: lost
+place 1 "The humming's this way. Past the sleepy vines. Quietly." -> "The humming's this way. Through the big hall. Quietly." (the Hall has no
+sleeping vines, the lead's 12:29 ruling: the lead's own miss). ADDED 11:32 AM in
 DIRECT-37's brief (briefs-1211/direct37.txt): a lost line per place in loop order (dead end, west crawl, stair, roof, far ledge, door);
 the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'); the clue 'The Humming Dark' /
 'Something past the dead end is humming. Dead ends do not hum.'; way.3-7 "I can still hear it humming. It's being very patient with us."
@@ -252,6 +254,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
+  LANE LOOK 6 (1:28 PM, branches READ): DIRECT-37 35cb29c4c: words verbatim in dotLinesData, stage row, clue, way.3-7, wayside comment,
+  journal line; the 3-7 paintcheck id off the known list (diff CHECKED). Sent: the lost line replaced (above); its logs/ moved from the repo
+  root into its report folder; drawcheck 3-85/3-86 on the merged base and the "Too dark? Stand still" answer still owed. ENG-37C 1:25 PM
+  (REPORTED): loopBots 3-86 108/108 0 rescues on job 2; validate/world1 base vs head 38 pass / 12 fail, names identical; a validation lock
+  of all 102 stages x 4 layouts x 2 settings (its own addition) running. ENG-38B: lock record + touched in flight (f7230fd4a).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
