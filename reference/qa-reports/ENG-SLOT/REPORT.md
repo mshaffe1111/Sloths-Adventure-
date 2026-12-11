@@ -1,8 +1,9 @@
 # ENG-SLOT: the level check refuses a walk-under slot
 
 Base f55b1115bb9a46461768f9b19358912cc3b1e89c (release-0.10.10). Branch t-eng-slot. Opus 5.5, high. Same session as ENG-37C/38C.
-Start 3:30 PM ET (date). End: FILL. Budget 45 min, hard stop 1 h 30. Checkpoint a045b43e6 at 3:38 PM (rule + 3-7 red).
-Heads: a045b43e6 (rule), 8f8d548a0 (known list + tests). FINAL CODE HEAD: FILL.
+Start 3:30 PM ET (date). Final pushed 4:58 PM (date): about 1 h 29 from start; budget 45 min, hard stop moved by the lead to 5:30 PM. Budget 45 min, hard stop 1 h 30. Checkpoint a045b43e6 at 3:38 PM (rule + 3-7 red).
+Heads: a045b43e6 (rule), 8f8d548a0 (known list + tests). Then fe2eb5148 (the gate), e2fc46470 (slots:false in the rolls). FINAL CODE HEAD: e2fc4647035e037bfcac187ff6a91725385a9cbb (the
+final commit adds only this report and logs, without [skip ci]).
 
 ## What changed
 - `src/game/levelCheck.ts`, its own section "WALK-UNDER SLOTS" (clear of the dark-zone section ENG-38C changed): `walkUnderSlotsAll`
@@ -69,18 +70,19 @@ first live scan ran with the rule inside the generator, so it never saw slots in
 | the rule on every live stage BUILT ON BASE, layouts 1-16 x 2 | `slotbase: 3264 base builds (layouts 1-16, both settings), 32 distinct walk-under slots` EXIT 0 | rule-on-base-builds-L1-16.txt |
 | tsc | exit 0 | inline |
 | walkUnderSlot.test.ts (final code) | `# tests 7 # pass 7 # fail 0` EXIT 0, 89 s | walkunder-test.txt |
-| slotcheck (final code, layouts 1-16) | FILL | slotcheck.txt (fe2eb5148's: slotcheck-fe2eb5148.txt) |
+| slotcheck (final code, layouts 1-16) | `slotcheck: 3264 builds (layouts 1-16, both settings) in 626 s; 32 slots found, 32 listed; 0 new, 0 fixed-still-listed` EXIT 0 | slotcheck.txt (fe2eb5148's: slotcheck-fe2eb5148.txt) |
 | PLANTED: the rule off | roof + bump tests RED `# fail 2` | planted-rule-off.txt |
 | PLANTED: a known entry taken off (9-entry list, layouts 1-4) | RED: `NEW walk-under slots on live stages: 4-1|x2044|left|...` | planted-known-pk1.txt |
 | PLANTED: a stale entry added (same) | RED: `FIXED, still listed (take them off walkUnderSlot.known.json): 4-2|x100|...` | planted-known-pk2.txt |
-| the 109 levelCheck/validate test files + the direct importers of petalPass, w4Normal, w1mix = 111 (bar-test-list.txt; the lead's ruling 4:48 PM). NOT run here: the direct importers of gen2/pipeline (191) and stageGenerator (115): with slots:false the generator acts exactly as on base (the lock below), and they ride on the release's full set | FILL | bar-tests.txt, bar-test-list.txt |
+| the 109 levelCheck/validate test files + the direct importers of petalPass, w4Normal, w1mix = 111 (bar-test-list.txt; the lead's ruling 4:48 PM). NOT run here: the direct importers of gen2/pipeline (191) and stageGenerator (115): with slots:false the generator acts exactly as on base (the lock below), and they ride on the release's full set | RUNNING at the final push: 133 top-level results, 0 not ok; its counts line follows in a logs-only [skip ci] commit and a message | bar-tests.txt, bar-test-list.txt |
 | validate + world1 base vs bd28d3eed (levelCheck then = final but the inclusive window) | both `# pass 38 # fail 12`, the 12 fail names identical (diff) | validate-world1-*.txt |
 | validation lock (102 x layouts 1-4 x 2), base vs 8f8d548a0 (the first known list) | 2 builds differed: 1-1 Normal L3, L4 (the reroll finding above); superseded by the lock at 16 on the final list | stale run not kept |
-| lock --layouts 16 vs f55b1115 (the release lock's), rule on, final code: HOW NO SEED REROLLED (every build's fingerprint, gen2 and its seed included, equal to the base's) | FILL | lock16-base.txt, lock16-head.txt |
+| lock --layouts 16 vs f55b1115 (the release lock's), rule on, final code: HOW NO SEED REROLLED (every build's fingerprint, gen2 and its seed included, equal to the base's) | `lock: 102/102 stages unchanged` EXIT 0 (fe2eb5148, rule in the rolls: 100/102, 8-2 and 8-5 moved) | lock16-base.txt, lock16-head.txt |
 
 ## Learned
 - Read a scan's whole log before naming what it found: I reported 4-1's slots from one layout and had to correct it.
 - A new refusal in validateStage moves live layouts wherever the generator rerolls until valid: scan the BASE's builds (no rule in the
   generator) for what to list, over the release lock's layouts, and prove it with that lock.
 
-Cost: FILL.
+Cost: ENG-SLOT and ENG-HUSH ran side by side in one session: $14.32 together to 4:42 PM (get_session usage.cost_usd $14.81 at
+ENG-SLOT's start, $29.13 at 4:42 PM); the rest of ENG-SLOT after that in the lead's next read of get_session.
