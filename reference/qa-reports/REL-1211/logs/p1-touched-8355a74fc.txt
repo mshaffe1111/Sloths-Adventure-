@@ -10587,3 +10587,18 @@ ok 1729 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED lig
   duration_ms: 0.703605
   type: 'test'
   ...
+# BUILT normal 1 w3-31-sig-fungus-steps: 357-536 y3878 | 548-717 y4003 | 726-886 y4141 | 896-1056 y4274; drops 125, 138, 133
+# BUILT normal 1 w3-31-sig-root-gap: 899-1102 y4621 | 671-886 y4834 | 344-581 y4834; drops 213, 0
+# BUILT normal 1 w3-31-sig-spray-drop: 298-479 y5185 | 487-642 y5297 | 705-968 y5536; drops 112, 239
+# BUILT easy 1 w3-31-sig-fungus-steps: 839-1018 y4159 | 610-827 y4284 | 393-601 y4422 | 175-383 y4555; drops 125, 138, 133
+# BUILT easy 1 w3-31-sig-root-gap: 129-332 y4902 | 345-608 y5115 | 698-983 y5115; drops 213, 0
+# BUILT easy 1 w3-31-sig-spray-drop: 848-1029 y5466 | 637-840 y5578 | 263-574 y5817; drops 112, 239
+# BUILT normal 2 w3-31-sig-spray-drop: 1044-1240 y3036 | 887-1036 y3146 | 566-828 y3379; drops 110, 233
+# BUILT normal 2 w3-31-sig-root-gap: 135-331 y5147 | 344-559 y5367 | 648-887 y5367; drops 220, 0
+# BUILT normal 2 w3-31-sig-fungus-steps: 753-933 y5718 | 569-741 y5857 | 390-556 y5979 | 214-382 y6101; drops 139, 122, 122
+# BUILT easy 2 w3-31-sig-spray-drop: 24-220 y3317 | 228-425 y3427 | 484-794 y3660; drops 110, 233
+# BUILT easy 2 w3-31-sig-root-gap: 1045-1241 y5428 | 769-1032 y5648 | 393-680 y5648; drops 220, 0
+# BUILT easy 2 w3-31-sig-fungus-steps: 347-527 y5999 | 539-759 y6138 | 772-986 y6260 | 994-1210 y6382; drops 139, 122, 122
+# WIDEST w3-31-sig-fungus-steps: 906 of 1026
+# WIDEST w3-31-sig-root-gap: 876 of 1026
+# WIDEST w3-31-sig-spray-drop: 814 of 1026
