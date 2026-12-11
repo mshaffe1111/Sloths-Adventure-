@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:01 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -56,7 +56,9 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   UI-22 reads stageDescription, stagePlanGoals.test.ts; tools/team/touched.ts). Job 7 LOOK ACCEPTED (the lead looked at door 2 before/after,
   both ways). CHECKED by the lead at 10:39 AM: job 8 green 1/1 and the planted Normal-count-on-Easy RED (logs, diff in the header); drawcheck
   3-6/3-88 PASS 4 of 4; touched.ts lists stagePlanGoals.test.ts for 39708af4b..HEAD, and vs 98be3f7e7 lists fernArt + stagePlanGoals,
-  the lead ran both: 5/5. REPORTED: its 280-file importer run, 524+ tests 0 fails, still running; the final hash and counts line to come.
+  the lead ran both: 5/5. Its 280-file importer run (vs 39708af4b, all 8 jobs): files 1-221 run, 0 new fails (REPORTED). STOPPED by the
+  lead 11:14 AM: files 222-279 are covered by REL-1210's full set on the shipping head within 2 h (RULES 6, no repeat). Closing out: logs
+  as they are, report final, then archived. Its lane goes to ENG-37B.
 - DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36. Part 1 DONE (c953864cc; castBots 1-40 rows CHECKED). PART 2 GO at 10:39 AM on
   3aa4ebf5c (not waiting on 36R's long run; a red there stops it): merge, tsc, touched.ts vs c953864cc and every file, registrycheck,
   drawcheck 3-6, every still (door 2 and the grotto mouth first). Budget 45 min, hard stop 1 h 15. The lead looks at every still.
@@ -67,8 +69,12 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   It might be the wind." (stageClue.ts:44) against Matt's glint -> 'A Glinting Fern' / 'One fern glints in the dark. The rest only look like
   it.' DIRECT-36 makes that one line, touched, 11-card re-shot (20 min); then its head goes to REL-1210 as PHASE 2. 3-7's clue ("Rude
   Ferns", now 3-6's idea) is DIRECT-37's to replace; 3-8's ("Something Still", the Prowler's eyes) stays.
-- REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at d0cdc534f (What's New 0.10.10 CHECKED; no freeze). Idle: PHASE 2 gets
-  DIRECT-36's part-2 hash.
+  11:12 AM: head 28364721822e (code 1b3d4dae2: stageClue.ts:44 only, CHECKED by diff). REPORTED: tsc 0; touched 4 files + 8 by grep,
+  136/136. CHECKED by the lead: 11-card Easy upright reads the new clue; Pokey's "It's a door." card on screen upright and sideways
+  (stills-doorline; the stills harness never shows it, the walked probe does, 1.18 s). DONE; idle (kept until 3-6 ships).
+- REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at d0cdc534f (What's New 0.10.10 CHECKED; nothing in it names the old clue).
+  PHASE 2 GO 11:14 AM on t-direct-36 28364721822e: merge, registrycheck, tsc, lock, FREEZE, the full set once, test page + pagebot, REPORT,
+  PR-BODY; no PR, no deploy. Budget 2 h, hard stop 2 h 45. Then the lead plays the built page both ways and republishes Matt's link.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
   let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
   hard stop 3 h (~1:21 PM). LOOK 1 (the lead, 10:46 AM, diff + planted log + loopbots-1 READ at f96ec0351): live code moves only for flags
@@ -85,7 +91,10 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   (the builder's toss check) RED when planted; the painted bead wired (one catalog row). CHECKED by the lead 11:01 AM: pics 1-6 upright
   and 6 sideways: UPRIGHT THE LANDED BEAD IS OFF SCREEN (its own finding) -> P7, ENG-38A's: the camera leans to a flying or landed bead
   so the bead and its ledge are in view with Pokey, both ways; eases there and back; nothing live moves.
-- WAITING: ENG-37B (brief briefs-1211/eng-37b.txt, toy 3-85) starts on 3aa4ebf5c when ENG-36R ends. ENG-38B (brief briefs-1211/eng-38b.txt,
+- ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
+  "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
+  hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
+- WAITING: ENG-38B (brief briefs-1211/eng-38b.txt,
   toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
 - ART DONE (the lead, one HF sandbox 10:24-10:42 AM, ~$0.85 estimated; HF-SPEND.md): 11 pieces in reference/art/hf37/cut/ (README: each
   file and its world size against Pokey), commit 9236948325d8. 3-7: root knot, glowing river, river mouth, tunnel wall, rolled root, let-down
