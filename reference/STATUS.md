@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -448,6 +448,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   joint (World 8 step columns); base 1-8 scan 18 slots (1-1 x3, 4-1 x11, 4-6 x4); 1-16 scan + lock running. The live game rolls layouts
   1..1,000,000 (stageGenerator.ts:2851) and rerolls until validateStage passes: past the lock's 16 the rule steers a roll away from a slot.
   ACCEPTED by the lead (those rolls drop him; the 16 locked stay pinned by the known list); into the release report.
+  4:13 PM: REL-1211 pagebot side job DONE in 9 min (REPORTED; 34da673ee): the harness's RealPlay shell had no `taps`, so realPlay.ts:359-360
+  dropped every punch/kick (the bead's taps and throws) on the page; castBots' FakeInput takes them directly. Fixed copy:
+  qa-reports/REL-1211/trace/pagebot.mjs (`taps: true`, as TouchController does). 3-8 adult Normal upright on 27cf7712e: SHRINE twice (150 /
+  149.9 s), 0 rescues/lives/hits/errors; the old harness stuck at the first bead. The lead's 3-8 play will use this copy. (The lead typed a
+  hash again, '27cf7712e4': paste from git.)
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
