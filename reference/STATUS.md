@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -475,6 +475,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   0 new; test 7/7; validate+world1 identical). RULED (A): the rule judges finished stages only (`slots: false` at the reroll call sites; direct
   levels' tests and CI's slotcheck judge built stages); no layout can move; the live game no longer steers rolls off slots. Hard stop moved
   to 5:30 PM (the lead's call). ENG-HUSH done (lock 16 102/102): told to push its final now. Next list: World 8 trunks laid after validation.
+  4:47 PM: ENG-HUSH ACCEPTED at 41fc2065ff29777397667bb7f08c3c331b3ed537 (CHECKED: branch head; src vs f55b1115b = dotGuide.ts + dotGuideRoom.test only;
+  its first message typed a wrong hash, corrected from git). REPORTED: 3/3, planted 3/3 RED, touched 257/257, lock 16 102/102, 3-8 probe 9/10, 3-6
+  7/7. Sent to DIRECT-38 (merge, probe, full trace with the fixed pagebot; the blink line decides) and REL-1211 (its own merge step).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
