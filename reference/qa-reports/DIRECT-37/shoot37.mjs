@@ -100,6 +100,7 @@ try {
       }
       // THE RIVER ROOM'S END (12-11, the lead's 5:21 PM): the world ends at the river picture's right edge: no hard edge anywhere he stands
       if (want('H')) {
+      await stand(12450, 1800, Y.far); await clear(); await step(300); await shot('H0-the-longer-tunnel');
       await stand(13700, 1500, Y.far); await clear(); await step(300); await shot('H1-river-room-middle');
       await stand(X.exit - 150, 1500, Y.far); await clear(); await step(300); await shot('H2-river-room-end-by-the-shrine');
       await stand(X.width - 40, 1500, Y.far); await clear(); await step(300); await shot('H3-river-room-world-edge');
