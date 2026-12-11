@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -66,7 +66,7 @@ Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss u
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
-light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
+light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. The book find's hint (finds.ts DOT_HINTS w3_book, 2:40 PM): "Throw the Light: after the pits, rest where it's quiet." Both level briefs merge the 3-6 release's frozen head 5d5c2a2e8 too (12:13 PM: not t-direct-36, which lacks the paintcheck fix);
 the release that ships 3-7 and 3-8 together expects union conflicts in registry.ts / stagePlan.ts / wayside.ts / dotLinesData.ts (keep both).
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
@@ -327,6 +327,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   rescues (20 named R2 miss + 2 kid crawl roots); the dead-end pair SEEN in order by a page probe (upright + sideways, both settings, 0 page errors);
   Too-dark 0. Her second river card LATE in all 4 traces (626-663 vs the 600 bar). RULED (A): lay it at 14150 (lines only) and re-run traces + lock
   on that head; castBots need not re-run for a lines-only move (diff to show it).
+  2:40 PM: DIRECT-38 2:39 PM (REPORTED): merged c18794439 (431bd8c71, clean); registrycheck 3-8 clean, nothing held. Unit suite find: 3-8 is World 3's
+  book stage (finds.ts FIND_STAGE): w3_book laid in the breather by a fern (finds/findsPlaced green; stageSheets row props2). WORDS (the lead):
+  w3_book hint 'Between the thorn-vine swings...' (the old 3-8) -> "Throw the Light: after the pits, rest where it's quiet."
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
