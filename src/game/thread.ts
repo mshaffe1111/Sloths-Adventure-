@@ -56,7 +56,9 @@ export interface Thread {
   note?: ThreadNote;
   /** a knotted hum climb's knots hang this far apart (px), the lowest this far over his paws at a standing grab at its foot: a steady
    *  climb at a knot a beat reaches one on every beat after the grab's (threadKnots). Unset: knots evenly down it, as every thread before */
-  knotGap?: number;
+  knotGap?: number;  /** FAINT GLINTS down it (glint.ts, ENG-37A; 3-7): a dark thread that is always there shows a line of cool pinpoints over the dark,
+   *  gone in a light. For a 'dark' thread with no fuse (a fuse's thread is shown by its front) */
+  glints?: true;
 }
 
 /** a hum thread's note (3-4): which phrase it is in and the beat it is due on */
@@ -352,6 +354,7 @@ export function checkThreads(threads: readonly Thread[], fuses: readonly Fuse[],
     if (t.beat && 'clock' in t.beat && !clocks.includes(t.beat.clock)) bad.push(`thread ${t.id}: it swings on clock ${t.beat.clock}, and the stage has no clock of that name`);
     if (t.needsLight && (t.look !== 'dark' || t.fuse === undefined)) bad.push(`thread ${t.id}: needsLight is for a dark thread on a fuse (nothing else would ever light it)`);
     if (t.needsLight && !t.climb) bad.push(`thread ${t.id}: needsLight is for a thread he climbs`);
+    if (t.glints && (t.look !== 'dark' || t.fuse !== undefined)) bad.push(`thread ${t.id}: glints are for a dark thread on no fuse (a lit one shows itself; a fuse's front shows its own)`);
     if (t.climbSpeed !== undefined && !(t.climb && t.climbSpeed > 0)) bad.push(`thread ${t.id}: a climb speed is for a thread he climbs, above 0 (px/s)`);
     if (t.knotGap !== undefined && !(t.note && t.climb && (t.knots ?? 0) > 0)) bad.push(`thread ${t.id}: knotGap is for a knotted hum thread he climbs`);
     const n = t.note;

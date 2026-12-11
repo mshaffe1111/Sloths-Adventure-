@@ -1949,7 +1949,19 @@ export interface RouteFlag { x: number; y: number; s: number }
  */
 export function flagFurther(stage: object, mode: { further(cp: { x: number; y: number }, cur: { x: number; y: number }): boolean }, cp: { x: number; y: number }, cur: { x: number; y: number }): boolean {
   const route = (stage as { gen2?: { tower?: { route?: Route } } }).gen2?.tower?.route;
-  return route ? routeAt(route, cp.x, cp.y) > routeAt(route, cur.x, cur.y) + 1 : mode.further(cp, cur);
+  if (route) return routeAt(route, cp.x, cp.y) > routeAt(route, cur.x, cur.y) + 1;
+  // (a LOOP's flags, laid in the order he meets them (direct/lay.ts DirectLayout.flagsMet): further is later in that order; the place
+  //  he holds, when it is no flag of that list (the spawn), is before them all. x runs both ways on a loop: by x the flags west of the
+  //  start and the roof's were never taken, ENG-37A)
+  const at = metOrder(stage, cp);
+  if (at !== undefined) return at > (metOrder(stage, cur) ?? -1);
+  return mode.further(cp, cur);
+}
+
+/** the order he meets the flag at this place in, on a stage laid as a loop (its checkpoints carry `order`); undefined on any other */
+export function metOrder(stage: object, at: { x: number; y: number }): number | undefined {
+  const cps = (stage as { checkpoints?: ReadonlyArray<{ x: number; y: number; order?: number }> }).checkpoints;
+  return cps?.find((c) => c.order !== undefined && c.x === at.x && c.y === at.y)?.order;
 }
 
 /**

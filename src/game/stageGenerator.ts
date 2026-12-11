@@ -102,8 +102,9 @@ export interface GeneratedStage {
   daisyY?: number;
   /** boss levels: the fenced fighting area (the player is kept inside while the boss lives) */
   arena?: { left: number; right: number; floor: number };
-  /** mid-level respawn flags (Mario-style) */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean }>;
+  /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
+   *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number }>;
   /** y of the water/pit surface; falling below it costs a life */
   waterY?: number;
   /**
@@ -181,6 +182,11 @@ export interface GeneratedStage {
   hollows?: import('./fernPiece.ts').Hollow[];
   /** GLOWING MUSHROOMS (ENG-36G; direct/lay.ts Dark.mushrooms): where each stands (x, its floor's y); fernArt.ts draws them */
   glowMushrooms?: Array<{ x: number; y: number }>;
+  /** THE FAINT GLINTS (glint.ts, ENG-37A; 3-7): the dark threads (their line, top, tail) and the dark ledges (their lip) that carry a line
+   *  of cool pinpoints over the veil, seen from afar, gone in a light (pieces/glintPiece.ts) */
+  glints?: { threads: Array<{ x: number; top: number; bottom: number }>; ledges: Array<{ x0: number; x1: number; y: number }> };
+  /** THE LET-DOWN ROOTS (pieces/letDownPiece.ts, ENG-37A; 3-7): rolled at a roof ledge's lip until he crosses the knot on their root */
+  letDowns?: import('./pieces/letDownPiece.ts').LetDown[];
   countWords?: { one: string; many: string };
   /** what the generator built (for tests and debugging) */
   meta?: {
