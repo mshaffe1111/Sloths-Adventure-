@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+ok 1 - ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  ---
+  duration_ms: 118.506121
+  type: 'test'
+  ...
+# Subtest: ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+ok 2 - ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  ---
+  duration_ms: 48.331712
+  type: 'test'
+  ...
+# Subtest: ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead's light)
+ok 3 - ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead's light)
+  ---
+  duration_ms: 73.7111
+  type: 'test'
+  ...
+# Subtest: ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did
+ok 4 - ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did
+  ---
+  duration_ms: 39.787233
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1300.309576
+EXIT 0

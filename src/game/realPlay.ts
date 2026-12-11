@@ -338,22 +338,26 @@ export class RealPlay {
    * triggerTouchClimb. FakeInput's bare press is a hop no thumb makes (0.30 s / 83 px / 30 px up): a touch flick is a full jump by design
    * (0.63 s / 175 px / 97 px up) and the Pad button's tap the shortest real hop (0.43 s / 119 px / 62 px up): gen2 rideLay PAD_HOP, flown
    */
-  useRealInput(holdMs?: number): InputEngine {
+  useRealInput(holdMs?: number, taps = false): InputEngine {
     const inp = new InputEngine();
-    this.real = { inp, holdMs, last: { dir: 0, climb: 0, jump: false } };
+    this.real = { inp, holdMs, taps, last: { dir: 0, climb: 0, jump: false } };
     this.e.input = inp;
     return inp;
   }
-  private real: { inp: InputEngine; holdMs?: number; last: { dir: number; climb: number; jump: boolean } } | null = null;
+  /** (`taps`: a punch and a kick reach the engine as the touch layer's tap and double tap, triggerTouchPunch / triggerTouchKick; unset,
+   *  they are dropped as before, so no run that set none moves: ENG-38A, the glow-bead's tap, toss and throw flown on the InputEngine) */
+  private real: { inp: InputEngine; holdMs?: number; taps: boolean; last: { dir: number; climb: number; jump: boolean } } | null = null;
 
   /** one frame with these controls */
   frame(pad: Pad = {}) {
     if (this.real) {
-      const { inp, holdMs, last } = this.real;
+      const { inp, holdMs, taps, last } = this.real;
       const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
       if (dir !== last.dir) inp.triggerTouchMove(dir > 0 ? 'right' : dir < 0 ? 'left' : 'none');
       const climb = pad.down ? 1 : pad.up && !pad.jump && !pad.press ? -1 : 0;
       if (climb !== last.climb) inp.triggerTouchClimb(climb as -1 | 0 | 1);
+      if (taps && pad.punch) inp.triggerTouchPunch();
+      if (taps && pad.kick !== undefined) inp.triggerTouchKick(pad.kick);
       if (pad.press) inp.triggerTouchUp(0, holdMs);
       else if (last.jump && !pad.jump) inp.releaseTouchUp();
       this.real.last = { dir, climb, jump: !!pad.jump || !!pad.press };

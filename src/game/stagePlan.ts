@@ -101,7 +101,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     //  them (the lead's ruling A, DIRECT-36 1:53 PM; the board's 3-6.md "the exit is never locked"); the end card still counts all five)
     { ...S('relic_hunt', "Grandma's Things", "Dot hid Grandma's things in the ferns. Find {n} of them.", 2), count: 2 },
     S('relic_hunt', 'Which Fern?', 'All ferns look alike. Find {n} more of Grandma\'s things.', 6),
-    S('vine_runner', 'Thorn Vine Swing', 'Swing past the thorn vines without touching the thorns.'),
+    // (3-8 is a direct level (direct/level38.ts): the glow-bead, thrown up and followed)
+    S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the light.'),
     S('gauntlet', "The Prowler's Ring", "Break out of the Prowler's ring and reach the shrine."),
   ],
   // ACT II · THE COST

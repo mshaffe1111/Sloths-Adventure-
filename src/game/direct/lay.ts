@@ -33,6 +33,7 @@ import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStri
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
+import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
 import { mushroomFernFaults, mushroomLight, THINGS, thingWords, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
 
@@ -162,6 +163,20 @@ export interface Beat {
    * Laid as a kit room with no way on to open (a pile is all it is). Checked: on a floor, n 1..3
    */
   pebbles?: Array<Spot & { n?: number; say?: string }>;
+  /**
+   * THE GLOW-BEAD (World 3, 3-8; puzzleKit.ts ITEM.bead): a thread drips one bead onto the floor at `drip` (the kit's source, a fall from
+   * KIT.dropFrom over it). Carried it is dim (it lights nothing: a key, not a lantern); set down, thrown or landed, its light shows the
+   * `ledges` (the kit's light-only ledge: `x` its middle, `y` its top, `w` wide), each solid only while a light finds it. Lost (a throw
+   * that misses, a fall into a pit) it rolls back to his feet (BEAD.roll). The room runs from `x0` to `x1`, `up` px over the drip's floor
+   * (default 420) and `down` px under it (default 200: a pit's floor); a bead may rest on any floor whose top is inside it, and on the
+   * ledges. `say`: Dot's line the first time he holds it. `cradles` (ENG-38B, puzzleKit.ts 'cradle'): each a stone pot on a floor at
+   * `x`; the bead set or thrown into it latches it for good, the kit's latching gate at `gate` (its door's foot on `gate.floor`, default
+   * the cradle's floor; `h` its wall's height, default KIT.gateH) lifts, and the bead rolls home to his feet. The room's way on is its
+   * last cradle's gate. `rolled`: Dot's line the first time a bead he threw is lost and rolls home (the kit's RoomTips.roll). Checked:
+   * the drip on a floor, inside x0..x1, each ledge inside the room, each cradle and gate on a floor in it
+   */
+  beads?: Array<{ drip: Spot; x0: number; x1: number; up?: number; down?: number; ledges?: Array<{ x: number; y: number; w: number }>; say?: string; rolled?: string;
+    cradles?: Array<Spot & { gate: { x: number; floor?: number; h?: number } }> }>;
   /** DOT CARRIES THE LIGHT from x0 (to x1, default the world's end): a glowworm rides on her back and her light follows him (dotLamp.ts,
    *  pieces/lampPiece.ts); every hazard in it glows on its own or is in her full light 200 px before he reaches it (lampCheck.ts) */
   lamp?: { x0: number; x1?: number };
@@ -216,6 +231,7 @@ export interface DirectLevel { id: string; layouts: Array<Record<Setting, Direct
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
+  const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
@@ -298,6 +314,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false }); }
     for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
     for (const q of b.pebbles ?? []) pebbleRows.push({ ...q, beat: b.name });
+    for (const q of b.beads ?? []) beadRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     if (b.lamp) lamp.push({ x0: b.lamp.x0, x1: b.lamp.x1 ?? L.width });
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
@@ -385,9 +402,17 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (bad.length) throw new Error(`direct level ${config.id}: glowing mushroom in beat '${m.beat}': ${bad.join('; ')}`);
   }
   const pebbled = pebbleKit(pebbleRows, platforms, config.id);
-  const kit = pebbled || ferned.rooms.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms] } : null;
-  // (a fern door's gate: its door and the wall over it, laid once, so the game and the check see the same ground; a pile adds none)
-  if (kit && ferned.rooms.length) addKitPlatforms(platforms, kit);
+  const beaded = beadRooms(beadRows, platforms, config.id);
+  // (the bead rooms come last: every room before them keeps its index, and so its kit platforms' ids, kitPlatId)
+  const kit = pebbled || ferned.rooms.length || beaded.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms, ...beaded] } : null;
+  // (a fern door's gate: its door and the wall over it, a bead room's ledges, laid once, so the game and the check see the same ground;
+  // a pile adds none)
+  if (kit && (ferned.rooms.length || beaded.length)) addKitPlatforms(platforms, kit);
+  // (the builder's check on the bead rooms: every light-only ledge is one a toss or throw lands the bead on, lit by it; beadCheck.ts)
+  if (kit && beaded.length) {
+    const bad = beadFaults(kit.rooms, platforms);
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
@@ -434,6 +459,62 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
     };
   });
   return { rooms };
+}
+
+/** a bead room's cradles' and their gates' piece ids, in order (plain words, as the ledges') */
+const BEAD_CRADLE_IDS = ['cradle1', 'cradle2', 'cradle3', 'cradle4', 'cradle5', 'cradle6'] as const;
+const BEAD_GATE_IDS = ['gate1', 'gate2', 'gate3', 'gate4', 'gate5', 'gate6'] as const;
+/** a bead room's ledges' piece ids, in order (plain words, never a template: tools/art/artuse.mjs reads a template as an art name) */
+export const BEAD_LEDGE_IDS = ['ledge1', 'ledge2', 'ledge3', 'ledge4', 'ledge5', 'ledge6', 'ledge7', 'ledge8', 'ledge9', 'ledge10', 'ledge11', 'ledge12',
+  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24',
+  'ledge25', 'ledge26', 'ledge27', 'ledge28', 'ledge29', 'ledge30', 'ledge31', 'ledge32'] as const;
+
+/** the bead rows as the kit's rooms (Beat.beads: a drip, its bead, its light-only ledges, the floors inside it as ground); a bad row throws */
+function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {
+  return rows.map((q, i) => {
+    const up = q.up ?? 420, down = q.down ?? 200;
+    const fl = platforms.find((p) => p.x <= q.drip.x && p.x + p.width >= q.drip.x && Math.abs(p.y - q.drip.floor) < 1);
+    const out = (l: { x: number; y: number; w: number }) => l.x - l.w / 2 < q.x0 || l.x + l.w / 2 > q.x1 || l.y < q.drip.floor - up || l.y > q.drip.floor + down;
+    const floorAt = (x: number, y: number) => platforms.find((p) => p.type === 'solid' && p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 1);
+    const cradles = q.cradles ?? [];
+    const bad = [
+      cradles.length > BEAD_CRADLE_IDS.length && `${cradles.length} cradles (${BEAD_CRADLE_IDS.length} at most in one room)`,
+      ...cradles.flatMap((c) => [
+        !floorAt(c.x, c.floor) && `the cradle at x ${c.x} is on no floor at y ${c.floor}`,
+        !floorAt(c.gate.x, c.gate.floor ?? c.floor) && `the cradle at x ${c.x}: its gate at x ${c.gate.x} is on no floor at y ${c.gate.floor ?? c.floor}`,
+        (c.x <= q.x0 || c.x >= q.x1 || c.gate.x <= q.x0 || c.gate.x >= q.x1) && `the cradle at x ${c.x} or its gate is outside the room ${q.x0}..${q.x1}`,
+        (c.floor < q.drip.floor - up || c.floor > q.drip.floor + down) && `the cradle at x ${c.x} y ${c.floor} is over or under the room`,
+      ]),
+      (q.ledges?.length ?? 0) > BEAD_LEDGE_IDS.length && `${q.ledges!.length} ledges (${BEAD_LEDGE_IDS.length} at most in one room)`,
+      !fl && `the drip at x ${q.drip.x} is on no floor at y ${q.drip.floor}`,
+      !(q.x0 < q.drip.x && q.drip.x < q.x1) && `the drip at x ${q.drip.x} is outside the room ${q.x0}..${q.x1}`,
+      ...(q.ledges ?? []).filter(out).map((l) => `the ledge at x ${l.x} y ${l.y} is outside the room`),
+    ].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: beads in beat '${q.beat}': ${bad.join('; ')}`);
+    const f = fl!;
+    // (an anchor on the drip's floor: `at` 0 and the rest as dx, so a point past the floor's ends is still exact)
+    const at = (x: number, y = f.y): Anchor => ({ on: f.id, at: 0, dx: x - f.x, dy: y - f.y });
+    // (a cradle and its gate stand on their own floor: the anchor names it, so the cradle knows its floor and the gate's door its foot)
+    const on = (x: number, y: number): Anchor => { const p = floorAt(x, y)!; return { on: p.id, at: 0, dx: x - p.x }; };
+    const last = cradles.length ? cradles[cradles.length - 1] : undefined;
+    const ground = platforms.filter((p) => p.type === 'solid' && !p.broken && p.x < q.x1 && p.x + p.width > q.x0 && p.y >= f.y - up && p.y <= f.y + down).map((p) => p.id);
+    return {
+      id: `beads-${i + 1}`, left: at(q.x0), right: at(q.x1), above: up, below: down,
+      pieces: [
+        { kind: 'source' as const, id: 'drip', variant: 'bead' as const, at: at(q.drip.x), look: 'tree' as const },
+        { kind: 'item' as const, id: 'bead', variant: 'bead' as const, source: 'drip' },
+        ...(q.ledges ?? []).map((l, k) => ({ kind: 'ledge' as const, id: BEAD_LEDGE_IDS[k], at: at(l.x, l.y), w: l.w })),
+        ...cradles.flatMap((c, k) => [
+          { kind: 'cradle' as const, id: BEAD_CRADLE_IDS[k], at: on(c.x, c.floor) },
+          { kind: 'gate' as const, id: BEAD_GATE_IDS[k], at: on(c.gate.x, c.gate.floor ?? c.floor), open: BEAD_CRADLE_IDS[k], latch: true, ...(c.gate.h ? { h: c.gate.h } : {}) },
+        ]),
+      ],
+      // (with cradles the way on is the last one's gate, and past it; else the drip, as before)
+      exit: last ? BEAD_GATE_IDS[cradles.length - 1] : 'drip',
+      beyond: last ? { ...on(last.gate.x, last.gate.floor ?? last.floor), dx: on(last.gate.x, last.gate.floor ?? last.floor).dx! + 120 * Math.sign(last.gate.x - last.x || 1) } : at(q.drip.x), ground,
+      ...(q.say || q.rolled ? { tips: { ...(q.say ? { hold: q.say } : {}), ...(q.rolled ? { roll: q.rolled } : {}) } } : {}),
+    };
+  });
 }
 
 /**

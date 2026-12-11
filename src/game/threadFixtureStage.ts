@@ -25,6 +25,9 @@ import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
+import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
+import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
+import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
 
@@ -240,6 +243,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lamp: { id: LAMP_TOY, layout: lampToyLayout },
   ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
   walls: { id: WALL_TOY, layout: wallToyLayout },
+  liana: { id: LIANA_TOY, layout: lianaToyLayout },
+  beads: { id: BEAD_TOY, layout: beadToyLayout },
+  shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

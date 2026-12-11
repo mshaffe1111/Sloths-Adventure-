@@ -9,11 +9,13 @@ import { drawW7Piece } from './w7PuzzleArt.ts';
 import { drawW6Wheel, wheelFor } from './w6WheelArt.ts';
 import { drawHollowMouth } from './fernArt.ts';
 import {
-  anchorAt, BEETLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
+  anchorAt, BEAD, BEETLE, CRADLE, CHAIR, evalWire, knotBox, GLOW, SAPLING, SILK, TEA, tipText, type TipLine, falseLeaves, flowRate, flyStep, ITEM, itemLight, KIT, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox,
   aimUp, seesawDy, seesawTilt, setDownX, sluiceFlow, stepBeetle, stepFlow, throwStart, THROW, tradeTakes, useReach, isLit, type BeetleState, type Body,
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
 import { drawKitArt, handOf, kitArtReady, kitSize } from './puzzleArt.ts';
+import { drawBead, warmBeadArt } from './beadArt.ts';
+import { drawCradleArt, drawLedgeArt, warmBeadRoomArt } from './beadRoomArt.ts';
 import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
 import { drawSeedPile, drawSeedPod } from './batArt.ts';
 import { KIT_ART, type KitArtName } from './puzzleAtlasData.ts';
@@ -100,7 +102,8 @@ export interface KitIntents {
 /** what holds him now (a phase 2b trap or ride): the engine takes his steering, jumping and climbing away while it does */
 export type KitHold = 'chair' | 'pop' | 'silk' | 'shake' | 'bend' | 'sip' | null;
 
-type ItemMode = 'rest' | 'held' | 'fly' | 'basket' | 'wait' | 'gone' | 'trader';
+/** ('roll': the glow-bead lost, rolling back to his feet: ITEM.rollHome, BEAD) */
+type ItemMode = 'rest' | 'held' | 'fly' | 'basket' | 'wait' | 'gone' | 'trader' | 'roll';
 interface ItemRun {
   spec: Extract<PieceSpec, { kind: 'item' }>;
   variant: ItemVariant;
@@ -130,6 +133,10 @@ interface ItemRun {
   tried: boolean;
   /** the trader that holds it at the start (an index), or -1 */
   trader: number;
+  /** rolling home (mode 'roll'): where it was lost and how far along (s) */
+  roll?: { x: number; y: number; t: number };
+  /** a glow-bead lying out of his reach over him (BEAD.high): for how long (s) */
+  high?: number;
 }
 interface PlateRun { spec: Extract<PieceSpec, { kind: 'plate' }>; x: number; y: number; plat: number; w: number; down: boolean; show: number }
 interface GateRun { spec: Extract<PieceSpec, { kind: 'gate' }>; x: number; y: number; door: Platform; wall: Platform; open: boolean; latched: boolean; show: number; panned: boolean; opened: boolean; openAt: number }
@@ -163,6 +170,10 @@ interface KnotRun { spec: Extract<PieceSpec, { kind: 'knot' }>; x: number; y: nu
 interface LadderRun { spec: Extract<PieceSpec, { kind: 'ladder' }>; x: number; y: number; vine: Vine | undefined; down: boolean; show: number }
 interface TeapotRun { spec: Extract<PieceSpec, { kind: 'teapot' }>; x: number; y: number; plat: number; tipped: boolean; t: number; full: boolean; path: Array<{ x: number; y: number }>; spills: number }
 interface GlowRun { spec: Extract<PieceSpec, { kind: 'glow' }>; x: number; y: number; on: boolean }
+/** a latched cradle's framing (camFocus): him, it and its gate in one view this long (s) */
+const CRADLE_FRAME = 2.2;
+/** the cradle (ENG-38B): where its foot stands, the floor it sits on, latched (for good), and its glow coming up (0..1) */
+interface CradleRun { spec: Extract<PieceSpec, { kind: 'cradle' }>; x: number; y: number; plat: number; lit: boolean; show: number; at: number }
 interface MoonRun { spec: Extract<PieceSpec, { kind: 'moonflower' }>; x: number; y: number; open: boolean; show: number; at: number }
 
 /** where the bell hangs in Matt's belfry (from its top, a share of the frame's height) and how tall the bell is in it */
@@ -213,6 +224,7 @@ interface RoomRun {
   teapots: TeapotRun[];
   glows: GlowRun[];
   moons: MoonRun[];
+  cradles: CradleRun[];
   /** search ferns (ENG-36F): each one's hidden thing, found or not, is its output */
   ferns: Array<{ spec: Extract<PieceSpec, { kind: 'fern' }>; c: Collectible | undefined }>;
   /** the Butler's tea: how many cups he has poured her */
@@ -293,7 +305,8 @@ type Focus = { x: number; y: number; r: number; id?: string };
 /** Pokey's pose while he carries, throws or sets down (null: his own sprite) */
 type Pose = { kind: 'pick' | 'throw' | 'set'; t: number; dur: number } | { kind: 'use'; n: KitArtName; t: number; dur: number; facing: 1 | -1; at: { x: number; y: number } } | null;
 
-const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango' };
+/** (the glow-bead is drawn from its own picture, beadArt.ts; its entry here only sizes his hands' pose round it, as the pebble's) */
+const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango', bead: 'pebble' };
 /** Pokey's carry poses are painted holding an acorn: carrying anything else, the same pose with the acorn painted out (packkit.py e*) */
 const EMPTY_OF: Partial<Record<KitArtName, KitArtName>> = { p2: 'e2', p3: 'e3', p4: 'e4', p5: 'e5', p6: 'e6', p7: 'e7', p8: 'e8', p9: 'e9', p13: 'e13' };
 const PILE_OF: Partial<Record<ItemVariant, KitArtName>> = { acorn: 'acornPile', stone: 'stonePile', pebble: 'stonePile' };
@@ -383,7 +396,7 @@ export class KitPlay {
       const room: RoomRun = {
         spec, ri, box: roomBox(spec, byId), beyond: anchorAt(spec.beyond, byId), items: [], plates: [], gates: [], levers: [], baskets: [], lifts: [], beetles: [], sources: [], resets: [],
         seesaws: [], bells: [], ledges: [], marks: [], shutters: [], pinwheels: [], sluices: [], traders: [],
-        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], ferns: [], cups: 0,
+        chairs: [], saplings: [], silks: [], knots: [], ladders: [], teapots: [], glows: [], moons: [], cradles: [], ferns: [], cups: 0,
         ground: new Set([...spec.ground, ...kitGround(spec, ri)]), changes: 0, calm: 0, turns: 0, fails: 0, lastDir: 0, easyHelped: false, helped: 0, told: new Set(),
       };
       for (const pc of spec.pieces) {
@@ -450,6 +463,7 @@ export class KitPlay {
         }
         if (pc.kind === 'glow') room.glows.push({ spec: pc, x: 0, y: 0, on: false });
         if (pc.kind === 'moonflower' && a) room.moons.push({ spec: pc, x: a.x, y: a.y, open: false, show: 0, at: -9 });
+        if (pc.kind === 'cradle' && a) room.cradles.push({ spec: pc, x: a.x, y: a.y, plat: pc.at.on, lit: false, show: 0, at: -9 });
         if (pc.kind === 'beetle' && a) {
           const p = byId.get(pc.at.on)!;
           room.beetles.push({ spec: pc, home: a.x, span: { x0: p.x, x1: p.x + p.width }, told: false, st: { mode: 'idle', x: a.x, plat: pc.at.on, dir: -1, t: 0, food: -1 } });
@@ -472,6 +486,12 @@ export class KitPlay {
       }
       this.rooms.push(room);
     });
+    // (the glow-bead's painted picture, loaded and baked once when a room holds one: beadArt.ts)
+    if (this.rooms.some((r) => r.items.some((q) => q.variant === 'bead'))) {
+      warmBeadArt();
+      // (the bead room's own painted pieces: the cradle dead and lit, the light-only ledge; beadRoomArt.ts, ENG-38B)
+      warmBeadRoomArt();
+    }
   }
 
   /** his hands are full */
@@ -502,6 +522,7 @@ export class KitPlay {
     for (const l of room.lifts) s += l.level >= 0.999 ? 'U' : 'u';
     s += room.ledges.filter((l) => l.lit).length;
     for (const m of room.moons) s += m.open ? 'M' : 'm';
+    for (const c of room.cradles) s += c.lit ? 'C' : 'c';
     return s;
   }
   /** a room's way on is open */
@@ -566,6 +587,8 @@ export class KitPlay {
     if (fe) return !!fe.c?.collected;
     const mf = room.moons.find((p) => p.spec.id === id);
     if (mf) return mf.open;
+    const cr = room.cradles.find((p) => p.spec.id === id);
+    if (cr) return cr.lit;
     return false;
   }
 
@@ -624,7 +647,7 @@ export class KitPlay {
     const out: Array<{ x: number; y: number; r: number }> = [];
     for (const room of this.rooms) {
       for (const it of room.items) {
-        const r = ITEM[it.variant].light;
+        const r = itemLight(it.variant, it.mode === 'held');
         if (!r || it.mode === 'wait' || it.mode === 'gone' || it.mode === 'trader') continue;
         const b = room.baskets[it.basket];
         const pos = it.mode === 'fly' ? { x: it.body.x, y: it.body.y } : it.mode === 'basket' && b ? { x: b.x, y: this.mouthY(room, b) + 20 } : { x: it.x, y: it.y };
@@ -632,6 +655,7 @@ export class KitPlay {
       }
       for (const g of room.glows) if (g.on) out.push({ x: g.x, y: g.y, r: g.spec.r });
       for (const m of room.moons) if (m.show > 0.02) out.push({ x: m.x, y: m.y - 40, r: m.spec.r * m.show });
+      for (const c of room.cradles) if (c.show > 0.02) out.push({ x: c.x, y: c.y - CRADLE.h / 2, r: CRADLE.light * c.show });
     }
     return out;
   }
@@ -961,7 +985,9 @@ export class KitPlay {
       return;
     }
     // on a plate in reach (snapped onto it), else in front of his feet: it drops from his hands there
-    const plateXs = room.plates.filter((q) => q.plat === h.standingOn).map((q) => q.x);
+    // (a cradle on his ground is snapped to as a plate is: a tap in reach puts a glowing thing in it, ENG-38B)
+    const plateXs = [...room.plates.filter((q) => q.plat === h.standingOn).map((q) => q.x),
+      ...(ITEM[it.variant].light ? room.cradles.filter((c) => !c.lit && c.plat === h.standingOn).map((c) => c.x) : [])];
     const x = setDownX(p.x, f, plateXs, reach);
     it.body = { x, y: p.y - 4, vx: 0, vy: 0 };
     it.thrown = false;
@@ -1022,14 +1048,107 @@ export class KitPlay {
       room.fails++;
       return;
     }
+    room.fails++;
+    h.sfx('lost');
+    if (ITEM[it.variant].rollHome) {
+      // (the glow-bead: it rolls back to his feet from where it went, never to its source and never gone)
+      it.roll = { x: it.body.x, y: it.body.y, t: 0 };
+      it.mode = 'roll';
+      // (a throw of his that was lost: the room's 'roll' line, the first time, ENG-38B)
+      if (it.thrown) this.told(room, 'roll', h, 3.5);
+      return;
+    }
     it.mode = it.fromSource ? 'wait' : 'gone';
     it.wait = KIT.respawn;
-    h.sfx('lost');
-    room.fails++;
   }
 
-  /** he lost a life (or was sent back to a flag): what he held goes back to its source */
+  /**
+   * The glow-bead rolling home (mode 'roll'): along a low arc from where it was lost to the spot in front of his feet, over BEAD.roll s,
+   * following him if he moves. It comes to rest there once he stands on the room's ground; while he is in the air (or off the room's
+   * ground) it waits at his feet's spot, in the air, until he stands again.
+   */
+  private rollStep(room: RoomRun, it: ItemRun, h: KitHost, dt: number, byId: (id: number) => Platform | undefined) {
+    const p = h.player;
+    const g = p.grounded && room.ground.has(h.standingOn) ? byId(h.standingOn) : undefined;
+    const tx = g ? Math.max(g.x + it.r, Math.min(g.x + g.width - it.r, p.x + p.facing * KIT.setDown)) : p.x + p.facing * KIT.setDown;
+    const ty = g ? g.y : p.y;
+    const r = it.roll!;
+    r.t = Math.min(BEAD.roll, r.t + dt);
+    const u = r.t / BEAD.roll;
+    const k = u * u * (3 - 2 * u);
+    it.x = r.x + (tx - r.x) * k;
+    it.y = r.y + (ty - r.y) * k - 4 * u * (1 - u) * BEAD.lift;
+    it.spin += dt * (tx >= r.x ? 9 : -9);
+    if (u >= 1 && g) {
+      it.mode = 'rest';
+      it.plat = g.id;
+      it.x = tx;
+      it.y = g.y;
+      it.roll = undefined;
+      h.sfx('land');
+    }
+  }
+
+  /** the cradle (ENG-38B) a glowing thing lying on the ground is in the mouth of (an unlatched one) */
+  private cradleAt(room: RoomRun, it: ItemRun): CradleRun | undefined {
+    if (!room.cradles.length || !ITEM[it.variant].light) return undefined;
+    return room.cradles.find((c) => !c.lit && it.plat === c.plat && Math.abs(it.x - c.x) <= CRADLE.mouth);
+  }
+
+  /** the cradle (ENG-38B) a glowing thing falling from `py0` to where it is now passed down through the mouth of (an unlatched one) */
+  private cradleUnder(room: RoomRun, it: ItemRun, py0: number): CradleRun | undefined {
+    if (!room.cradles.length || !ITEM[it.variant].light || it.body.vy <= 0) return undefined;
+    return room.cradles.find((c) => {
+      const my = c.y - CRADLE.mouthY;
+      return !c.lit && py0 <= my && it.body.y >= my && Math.abs(it.body.x - c.x) <= CRADLE.mouth;
+    });
+  }
+
+  /** a glowing thing goes into a cradle: it latches for good (its gate lifts) and glows; a glow-bead leaves it at once and rolls home
+   *  to his feet (rollStep), so he has it for the next room; any other glowing thing lies in it */
+  private latch(room: RoomRun, c: CradleRun, it: ItemRun, h: KitHost) {
+    c.lit = true;
+    c.at = this.t;
+    room.changes++;
+    h.sfx('bloom');
+    it.thrown = false;
+    it.tried = false;
+    if (ITEM[it.variant].rollHome) {
+      it.roll = { x: c.x, y: c.y - CRADLE.mouthY, t: 0 };
+      it.mode = 'roll';
+    } else {
+      it.mode = 'rest';
+      it.plat = c.plat;
+      it.x = c.x;
+      it.y = c.y;
+    }
+  }
+
+  /** him, as the last step saw him (the engine's own player, moved to the flag before onRespawn is called) */
+  private him: { x: number; y: number } | null = null;
+
+  /** he lost a life (or was sent back to a flag): what he held goes back to its source. A glow-bead (ITEM.rollHome), held or lying
+   *  anywhere, rolls home to him where he now stands when that is inside its room (a child never loses it, nor is left without it), and
+   *  drips again from its thread when it is not */
   onRespawn() {
+    const at = this.him;
+    if (at) {
+      for (const room of this.rooms) {
+        for (const it of room.items) {
+          if (!ITEM[it.variant].rollHome || it.mode === 'wait' || it.mode === 'gone') continue;
+          if (this.held && this.rooms[this.held.room] === room && room.items[this.held.item] === it) this.held = null;
+          const b = room.box;
+          if (at.x >= b.x0 && at.x <= b.x1 && at.y >= b.y0 && at.y <= b.y1) {
+            it.roll = { x: it.x, y: it.y, t: 0 };
+            it.mode = 'roll';
+          } else {
+            it.mode = it.fromSource ? 'wait' : 'rest';
+            it.wait = KIT.respawn;
+            if (!it.fromSource) this.home(it);
+          }
+        }
+      }
+    }
     if (!this.held) return;
     const room = this.rooms[this.held.room];
     const it = room.items[this.held.item];
@@ -1057,6 +1176,7 @@ export class KitPlay {
 
   /** step every room; returns what carrying does to his run speed (1: nothing) */
   step(dt: number, h: KitHost, platforms: readonly Platform[]): number {
+    this.him = h.player;
     this.t += dt;
     prune(this.noises, h.t);
     const p = h.player;
@@ -1110,6 +1230,10 @@ export class KitPlay {
         continue;
       }
       if (it.mode === 'trader') continue;
+      if (it.mode === 'roll') {
+        this.rollStep(room, it, h, dt, byId);
+        continue;
+      }
       if (it.mode === 'wait') {
         it.wait -= dt;
         if (it.wait <= 0) {
@@ -1128,7 +1252,14 @@ export class KitPlay {
         it.spin += dt * (it.body.vx >= 0 ? 9 : -9);
         while (it.acc >= THROW.dt && it.mode === 'fly') {
           it.acc -= THROW.dt;
+          const py0 = it.body.y;
           const end = flyStep(it.body, world, it.knocked, it.r);
+          // (falling through a cradle's mouth, a glowing thing goes in: ENG-38B)
+          const cr = this.cradleUnder(room, it, py0);
+          if (cr) {
+            this.latch(room, cr, it, h);
+            break;
+          }
           if (end.kind === 'flying') continue;
           if (end.kind === 'ground') {
             if (room.ground.has(end.plat)) {
@@ -1137,6 +1268,12 @@ export class KitPlay {
               it.x = end.x;
               it.y = byId(end.plat)?.y ?? it.body.y;
               h.sfx('land');
+              // (it came down in a cradle's mouth (a set-down snapped there): in it at once, ENG-38B)
+              const cr = this.cradleAt(room, it);
+              if (cr) {
+                this.latch(room, cr, it, h);
+                break;
+              }
               if (it.tried) landedQuiet = true;
               // a thrown stone, pebble or acorn lands with a clack the watchers hear (noise.ts)
               if (it.thrown && ITEM[it.variant].noisy) this.noise(it.x, it.y, 'land', h);
@@ -1182,6 +1319,24 @@ export class KitPlay {
         continue;
       }
       if (it.mode === 'rest') {
+        // (set down in a cradle's mouth, a glowing thing goes in: ENG-38B)
+        const cr = this.cradleAt(room, it);
+        if (cr) {
+          this.latch(room, cr, it, h);
+          continue;
+        }
+        // (a glow-bead lying too high over the ground he stands on to reach (a toss up a shaft that came down two ledges up) for a moment
+        //  rolls home to his feet: never a dead end, ENG-38B)
+        if (ITEM[it.variant].rollHome) {
+          const g0 = p.grounded && room.ground.has(h.standingOn) ? byId(h.standingOn) : undefined;
+          it.high = g0 && g0.y - it.y > BEAD.high ? (it.high ?? 0) + dt : 0;
+          if (it.high >= BEAD.wait) {
+            it.high = 0;
+            it.roll = { x: it.x, y: it.y, t: 0 };
+            it.mode = 'roll';
+            continue;
+          }
+        }
         const g = byId(it.plat);
         if (!g || g.broken) {
           // the ground went from under it (a gate's top opening): it falls
@@ -1286,8 +1441,9 @@ export class KitPlay {
         room.changes++;
         h.sfx('gate');
         g.openAt = this.t;
-        // the first time a far gate opens, the view goes to it for a moment
-        if (!g.panned && Math.abs(g.x - p.x) > 420 * ROOM_CAM.far) {
+        // the first time a far gate opens, the view goes to it for a moment (a cradle's gate: camFocus frames him, the cradle and the gate
+        // together instead, ENG-38B: the pan to the gate alone left him off an upright screen)
+        if (!g.panned && !room.cradles.some((c) => c.spec.id === g.spec.open) && Math.abs(g.x - p.x) > 420 * ROOM_CAM.far) {
           g.panned = true;
           this.pan = { x: g.x, y: g.y - 90, t: ROOM_CAM.pan };
         }
@@ -1627,6 +1783,7 @@ export class KitPlay {
       }
       m.show = Math.min(1, m.show + (m.open ? dt / 1.6 : 0));
     }
+    for (const c of room.cradles) c.show = Math.min(1, c.show + (c.lit ? dt / 0.8 : 0));
     if (this.yawnAt >= 0 && this.t >= this.yawnAt && this.yawnRoom === room) {
       this.yawnAt = -1;
       this.told(room, 'yawn', h, 2.6, true);
@@ -1742,6 +1899,16 @@ export class KitPlay {
     }
     const e = this.where(room, room.spec.exit);
     return e ? { ...e, id: room.spec.exit } : { x: (room.box.x0 + room.box.x1) / 2, y: room.box.y1 - 80, r: 40 };
+  }
+
+  /** where the view leans in a bead room (camFocus): the bead in the air or rolling (its box round it), lying on a ledge (the whole
+   *  ledge its light shows), lying on other ground (round it), dripping fresh (its drip's floor) */
+  private beadFocus(room: RoomRun, it: ItemRun): Focus {
+    if (it.mode === 'wait') return { x: it.home.x, y: it.home.y - 20, r: 40 };
+    const x = it.mode === 'fly' ? it.body.x : it.x, y = it.mode === 'fly' ? it.body.y : it.y;
+    const ld = it.mode === 'rest' ? room.ledges.find((l) => l.plat.id === it.plat) : undefined;
+    if (ld) return { x: ld.plat.x + ld.plat.width / 2, y: ld.plat.y - 20, r: ld.plat.width / 2 + 24 };
+    return { x, y: y - it.r, r: 40 };
   }
 
   /** a piece's box (world), by id: what must show of it (a cage and its floor, a seesaw's whole plank and its raised end, a gate) */
@@ -1882,7 +2049,23 @@ export class KitPlay {
     this.ears = ears;
     if (this.pan) return { x: this.pan.x, y: this.pan.y, zoom: 1, pan: true };
     if (this.inRoom < 0) return (this.framed = null);
-    const f = this.focusPt;
+    // (a glow-bead room: "see first, then go". While the bead is out of his hands, flying, rolling home or lying where it landed, the
+    //  view leans to it and frames the ledge it lies on with him (beadFocus); in his hands the room lets go and the view follows him as
+    //  it does anywhere, eased out over ROOM_CAM.blend by the engine. Every other room as before)
+    const room = this.rooms[this.inRoom];
+    // (a cradle just latched (ENG-38B): him, the cradle and the gate it lifts, in one view, for CRADLE_FRAME s, eased in and out by the
+    //  engine's room blend; the bead rolling home to him is between them)
+    const cr = room.cradles.find((c) => c.lit && this.t - c.at < CRADLE_FRAME);
+    if (cr) {
+      const g = room.gates.find((q) => q.spec.open === cr.spec.id);
+      let box = unionBox(heroBox(p.x, p.y), { x0: cr.x - CRADLE.w / 2 - 12, x1: cr.x + CRADLE.w / 2 + 12, y0: cr.y - CRADLE.h - 20, y1: cr.y + 8 });
+      if (g) box = unionBox(box, this.pieceBox(room, g.spec.id)!);
+      this.framed = box;
+      return { x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2, zoom: fitZoom(vw, vh, box, floor), pan: false, box };
+    }
+    const bead = room.items.find((q) => ITEM[q.variant].rollHome);
+    if (bead && (bead.mode === 'held' || bead.mode === 'gone')) return (this.framed = null);
+    const f = bead ? this.beadFocus(room, bead) : this.focusPt;
     const hero = heroBox(p.x, p.y);
     const keys = this.keyBox(this.rooms[this.inRoom], f, vw / floor, vh / floor, ears, hero);
     const box = unionBox(keys, hero);
@@ -1961,7 +2144,10 @@ export class KitPlay {
       }
       for (const g of room.gates) this.drawGate(ctx, g, room);
       for (const m of room.marks) if (m.show > 0.02) drawKitArt(ctx, m.spec.look ?? 'fernStone', m.x, m.y + 3, { alpha: m.show });
-      for (const l of room.ledges) this.drawLedge(ctx, l);
+      // (in a glow-bead room the light-only ledge is the lead's painted grotto slab, beadRoomArt.ts; every other room keeps the kit's)
+      const beadRoom = room.items.some((q) => ITEM[q.variant].rollHome);
+      for (const l of room.ledges) this.drawLedge(ctx, l, beadRoom);
+      for (const c of room.cradles) this.drawCradle(ctx, c);
       for (const s of room.shutters) this.drawShutter(ctx, s);
       for (const w of room.pinwheels) this.drawPinwheel(ctx, w);
       for (const sl of room.sluices) {
@@ -2000,6 +2186,7 @@ export class KitPlay {
   drawFront(ctx: CanvasRenderingContext2D, p: Player, drewPose: boolean) {
     for (const room of this.rooms) {
       for (const it of room.items) if (it.mode === 'fly') this.drawItem(ctx, it, it.body.x, it.body.y, it.spin);
+      for (const it of room.items) if (it.mode === 'roll') this.drawItem(ctx, it, it.x, it.y, it.spin);
     }
     if (this.held && !drewPose) {
       const it = this.rooms[this.held.room].items[this.held.item];
@@ -2063,6 +2250,12 @@ export class KitPlay {
   private drawItem(ctx: CanvasRenderingContext2D, it: ItemRun, x: number, y: number, rot: number, scale = 1) {
     // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
     if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
+    if (it.variant === 'bead') {
+      // (the lead's painted bead, beadArt.ts: the same picture carried or lying; a touch dimmer in his hands, its light is the engine's.
+      //  Until the picture has loaded, the small code bead)
+      if (!drawBead(ctx, x, y - it.r * scale, scale, rot, it.mode === 'held' ? 0.8 : 1)) drawBeadStandIn(ctx, x, y - it.r * scale, it.r * scale, it.mode !== 'held');
+      return;
+    }
     if (drawKitArt(ctx, this.artOf(it.variant), x, y + 2, { rot, scale })) return;
     ctx.save();
     ctx.fillStyle = it.variant === 'cake' ? '#f9a8d4' : it.variant === 'stone' ? '#94a3b8' : '#92400e';
@@ -2086,7 +2279,20 @@ export class KitPlay {
       drawKitArt(ctx, 'acorn', s.x - 26, ly + Math.sin(this.t * 1.7) * 2, { scale: 0.75 });
       drawKitArt(ctx, 'acorn', s.x + 18, ly + 22 + Math.sin(this.t * 1.3 + 1) * 2, { scale: 0.7 });
     }
-    if (pile) drawKitArt(ctx, pile, s.x - 44, s.y + 3, { scale: 0.7 });
+    if (s.spec.variant === 'bead') {
+      // (the glow-bead's drip: the glowworm thread it drips from, a thin code-drawn line hanging out of the dark over the spot a fresh
+      //  bead falls to (a small touch: STAGE-RULES §4), the painted bead small and dim forming at its tip)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(190, 242, 100, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y - KIT.dropFrom - 160);
+      ctx.lineTo(s.x + Math.sin(this.t * 0.9) * 3, s.y - KIT.dropFrom + 10);
+      ctx.stroke();
+      ctx.restore();
+      const tx = s.x + Math.sin(this.t * 0.9) * 3, ty = s.y - KIT.dropFrom + 16;
+      if (!drawBead(ctx, tx, ty, 0.45, 0, 0.7)) drawBeadStandIn(ctx, tx, ty, 5, false);
+    } else if (pile) drawKitArt(ctx, pile, s.x - 44, s.y + 3, { scale: 0.7 });
     else if (s.spec.variant === 'mushroom') {
       // the dim mushrooms the glowing one grew among
       drawKitArt(ctx, 'mushroomDim', s.x - 46, s.y + 3, { scale: 0.8 });
@@ -2467,9 +2673,10 @@ export class KitPlay {
     }
   }
 
-  private drawLedge(ctx: CanvasRenderingContext2D, l: LedgeRun) {
+  private drawLedge(ctx: CanvasRenderingContext2D, l: LedgeRun, painted = false) {
     if (l.show < 0.02) return;
     const pl = l.plat;
+    if (painted && drawLedgeArt(ctx, pl.x, pl.y, pl.width, l.show)) return;
     if (!drawKitArt(ctx, 'stonePlate', pl.x + pl.width / 2, pl.y + 26, { w: pl.width + 16, h: 44, alpha: l.show })) {
       ctx.save();
       ctx.globalAlpha *= l.show;
@@ -2477,6 +2684,18 @@ export class KitPlay {
       ctx.fillRect(pl.x, pl.y, pl.width, pl.height);
       ctx.restore();
     }
+  }
+
+  /** the cradle (ENG-38B): the lead's painted pot, dead, its glowing bands fading in once latched; a code stand-in until it loads */
+  private drawCradle(ctx: CanvasRenderingContext2D, c: CradleRun) {
+    if (drawCradleArt(ctx, c.x, c.y, c.show)) return;
+    // (STAND-IN until the picture loads: a squat pot on the floor, its bands teal once lit)
+    ctx.save();
+    ctx.fillStyle = '#5b4a3a';
+    ctx.fillRect(c.x - CRADLE.w * 0.3, c.y - CRADLE.h * 0.85, CRADLE.w * 0.6, CRADLE.h * 0.85);
+    ctx.fillStyle = c.show > 0 ? `rgba(94, 234, 212, ${0.4 + 0.6 * c.show})` : '#8a8a8a';
+    ctx.fillRect(c.x - CRADLE.w * 0.3, c.y - CRADLE.h * 0.5, CRADLE.w * 0.6, 6);
+    ctx.restore();
   }
 
   private drawShutter(ctx: CanvasRenderingContext2D, s: ShutterRun) {
@@ -2758,4 +2977,27 @@ export class KitPlay {
     return y;
   }
 
+}
+
+/**
+ * The glow-bead drawn in code, only until its painted picture has loaded (beadArt.ts): a soft pale-green ball with a brighter core,
+ * `lit` when it lies, flies or rolls, dim in his hands. Flat fills only (no gradient made in a frame: PERFORMANCE-RULES §8).
+ */
+export function drawBeadStandIn(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lit: boolean): void {
+  ctx.save();
+  ctx.globalAlpha = lit ? 0.35 : 0.15;
+  ctx.fillStyle = '#d9f99d';
+  ctx.beginPath();
+  ctx.arc(x, y, r * 1.7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = lit ? '#bef264' : '#65a30d';
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = lit ? '#f7fee7' : '#a3e635';
+  ctx.beginPath();
+  ctx.arc(x - r * 0.25, y - r * 0.25, r * 0.45, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }

@@ -1,0 +1,12 @@
+SEEN    450 639 Who turned the threads off? Not me. I want that on record.
+SEEN    1700 2055 Put it down! Let it look for us.
+SEEN    2250 2605 It's heavy enough to hold a door.
+SEEN    2450 2307 Like me. Okay, not like me.
+SEEN    3050 3381 Throw it up! It knows the way.
+SEEN    3650 4005 Toss it over first. Then we follow the light.
+MISSING 10860 - Did... the dark just blink?
+SEEN    13350 14011 Throw it up, follow it up. That's the whole trick?
+SEEN    13450 13307 It always was.
+SEEN    16640 16829 Every light I throw is somewhere I can stand.
+no page errors
+EXIT 0

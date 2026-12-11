@@ -111,6 +111,9 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  W3_CAP_STAGES; ENG-36R: the row was missing, and the registration check now walks the direct levels)
   '3-6': ['props2'],
   '3-7': ['foe:eagle', 'props2'],
+  // (3-8 the direct level, direct/level38.ts: the fern its book hides by (props2: a fern is a bush); its bead, cradles, light-only ledges
+  //  and shaft wall draw from their own baked pictures, beadArt.ts and beadRoomArt.ts)
+  '3-8': ['props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],

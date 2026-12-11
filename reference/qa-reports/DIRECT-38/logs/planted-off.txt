@@ -1,0 +1,11 @@
+planted (bead skill OFF) castRun 3-8 seeds 1-2 on 97adf11bf, 4:26 PM
+kid normal: 0/2 FAIL
+kid easy: 0/2 FAIL
+adult normal: 0/2 FAIL
+adult easy: 0/2 FAIL
+child normal: 0/2 FAIL
+child easy: 0/2 FAIL
+middle normal: 0/2 FAIL
+middle easy: 0/2 FAIL
+expert normal: 0/2 FAIL
+3-8, skill OFF (planted): 9 bot/setting lines FAIL; put-pasts 18

@@ -120,7 +120,9 @@ export class EyesPiece implements StagePiece {
   }
 
   step(dt: number, host: PieceHost) {
-    for (let i = 0; i < this.pairs.length; i++) eyeStep(this.pairs[i], this.runs[i], dt, host.player.x - this.pairs[i].x);
+    // (a pair that leaves in the light reads the kit's glowing things: a bead lying, landed or flying, a lit cradle; eyes.ts `lit`)
+    const lights = this.pairs.some((p) => p.lit !== undefined) ? host.kitLights?.() : undefined;
+    for (let i = 0; i < this.pairs.length; i++) eyeStep(this.pairs[i], this.runs[i], dt, host.player.x - this.pairs[i].x, lights);
   }
 
   respawn() {
