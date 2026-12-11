@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -79,6 +79,12 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   on rolls 26/34/39 (270.7/282.3/274.5 s), on: shrine, 0 rescues (80 pairs, seeds 25-40, five bots). Plant re-founded on roll 26 against the
   real head (no old-clamp hook): ACCEPTED. Doors: things at 5694 and 31544 (gates 5710-5800, 31560-31650); 3-88 1194 (gate 1210-1300).
   registrycheck now walks 3-2..3-6 as built (a second fix: buildStage is gen2-only): NO miss in the live 3-2..3-5.
+  LOOK 20 (8:02 PM), t-eng-36r at 95f66006e: the lead LOOKED at 3-6 door 1 closed and parted (Normal, upright: the glint on the fern before the
+  rock; parted: the hole open, 'GRANDMA'S SPECTACLES!', the chip 'Grandma's things 1 of 5', the plaque 2 slots), Easy parted (the plaque ONE
+  slot, ticked) and the map card on Easy ('Dot hid Grandma's things in the ferns. Find 1 of them.'). Good. 95f66006e: withGoals keeps Normal's
+  goal on a direct level's Easy build (its lock showed 3-6 Easy normalGoal 2 -> 1). Due: lock, castBots 3-6 1-12, touched set, final.
+  REL-1210 (8:02 PM, REPORTED): phase 1 done; validate+world1 50 tests, 12 fail = the same 12 names as 0.10.9 (CI does not run them);
+  gait 23/23; castBots.test 28/29 (#29 to 36R). Its container restarted ~8:01 PM, files intact.
   DIRECT-36 on the 36K head dc8cae9c7 (pushed 4f240a3db), READ: castBots 1-40 all 9 lines PASS 40/40, 0 hits, 0 lives, medians 150-430 s
   (its own count line 'dark.unlit 0' REPORTED: the rows are not in the log); the WALKED crouch probe (no teleport; the rude fern from flag
   13200): 'Nope...' on screen 1.69 s (upright) / 1.70 s (sideways) after the crouch; 'See? Rude...' 6.76 / 6.84 s, held behind Pokey's
