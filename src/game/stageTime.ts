@@ -44,6 +44,13 @@ export const MODEL_SLOW: ModelParams = { name: 'slow', alpha: 0.55, fightGround:
 export const MODELS = [MODEL_FAST, MODEL_TYPICAL, MODEL_SLOW] as const;
 
 export const TIME = {
+  /**
+   * a BEAD ROOM's work (ENG-BEADLINE, 3-8): each light-only ledge and each cradle a bead room holds costs the typical player this (s) over
+   * walking: a fetch, a toss or throw, the wait while it flies and lands, the follow (scaled by the player's speed as climbs are). MEASURED,
+   * never more than the bots take: castBots on 3-8 (12-11, seeds 1-4, both settings, logs ENG-BEADLINE/castbots-3-8-beads.txt), the kid's
+   * quickest run 151.0 s less the model's 90.6 s without it, over its 29 pieces (26 ledges, 3 cradles) = 2.08 s, taken down to 2.0
+   */
+  beadPiece: 2.0,
   /** the tree climb moves the hero this many px per second (engine.ts) */
   climbSpeed: 220,
   /** jumping at the trunk, grabbing, the vault onto the branch, and walking to the next edge */
@@ -210,6 +217,12 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   for (const e of stage.enemies) {
     if (inLane.foes.has(e.id)) continue;
     fight += e.type === 'eagle' ? P.fightFlier : P.fightGround;
+  }
+
+  // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
+  for (const r of stage.kit?.rooms ?? []) {
+    if (!r.pieces.some((q) => q.kind === 'item' && q.variant === 'bead')) continue;
+    special += r.pieces.filter((q) => q.kind === 'ledge' || q.kind === 'cradle').length * TIME.beadPiece * (MODEL_TYPICAL.alpha / P.alpha);
   }
 
   let collect = 0;
