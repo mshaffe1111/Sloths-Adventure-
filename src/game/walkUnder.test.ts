@@ -72,6 +72,6 @@ function built(id: string, s: 'normal' | 'easy', v: number) {
   finally { setLayoutVariant(null); }
 }
 
-test('1-1\'s finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4, Normal L126)', () => {
-  for (const [s, v] of [['normal', 3], ['easy', 4], ['normal', 126]] as const) assert.deepEqual(bandJoints(built('1-1', s, v).platforms), [], `1-1 ${s} L${v}`);
+test('1-1\'s finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4, Normal L126, Easy L133)', () => {
+  for (const [s, v] of [['normal', 3], ['easy', 4], ['normal', 126], ['easy', 133]] as const) assert.deepEqual(bandJoints(built('1-1', s, v).platforms), [], `1-1 ${s} L${v}`);
 });

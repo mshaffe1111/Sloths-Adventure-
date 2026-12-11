@@ -2038,6 +2038,38 @@ export function pitHoleFill(floor: Platform, side: 1 | -1, platforms: readonly P
 }
 
 /**
+ * ENG-FALL (the lead 12-11): no soft pit floor and no catch bough meets a piece's side in the band where he can neither walk up onto the
+ * higher of the two nor meet it as a wall (levelCheck walkUnder); walking along the lower one he passed under the higher and fell (1-1's
+ * finale: a seam's floor, too narrow for a stair, a hop under the far lip, lay level with the near lip's thin log, ~750-1100 px; a catch
+ * bough cut at a chain's low log 1 px over it, or run out past its gap to a low log 24 px under it, ~690 px). Run once the stage is laid,
+ * after joinPitFloors, so every piece beside them is there (a part run out past its gap, or a seam's far lip, belongs to a later section):
+ * - a pit floor beside such a thin piece is LIFTED to a step he walks up onto it (STEP_WALK - 2 under its top), and only where it stays
+ *   under every lip beside it (it still catches a fall); lowering it would only move it out of the band, and he would still walk off
+ *   its end into the hole under the piece;
+ * - a catch bough part that meets such a piece is laid level with it, if that is still a catch for its gap (under the lip it hangs a
+ *   catchDrop under, and no more than 60 px past the catch: catchUnder's own reach).
+ * Returns how many it moved. Pure but for the pieces it moves.
+ */
+export function fallJoints(platforms: Platform[], pitFloors: readonly Platform[], catchDrop?: number): number {
+  let moved = 0;
+  const meets = (c: Platform, q: Platform) => q !== c && q.type === 'solid' && !q.broken && (Math.abs(q.x + q.width - c.x) <= SLOT.joint || Math.abs(q.x - (c.x + c.width)) <= SLOT.joint);
+  for (const f of pitFloors) {
+    const side = platforms.filter((q) => meets(f, q) && q.y < f.y);
+    const thin = side.filter((q) => walkUnder(q, f.y));
+    if (!thin.length) continue;
+    const lifted = Math.min(...thin.map((q) => q.y)) + STEP_WALK - 2;
+    if (side.every((q) => lifted > q.y)) { f.y = lifted; moved++; }
+  }
+  if (catchDrop) for (const c of platforms) {
+    if (!(c as Platform & { catch?: boolean }).catch) continue;
+    const lip = c.y - catchDrop;
+    const q = platforms.find((q) => meets(c, q) && q.y > lip && q.y <= c.y + 60 && (walkUnder(q, c.y) || walkUnder(c, q.y)));
+    if (q) { c.y = q.y; moved++; }
+  }
+  return moved;
+}
+
+/**
  * The soft pits' floors once the stage is laid, each reaching the next earth beside it (R-165.246, ENG-16H: no floor ends at a hole under a
  * perch, pitHoleFill), as ONE piece (INT-10b 11-15, every stage): a fill laid as its own piece left a floor END inside a continuous floor,
  * and a pit's stair stood on its own floor flush against that end (1-6's creaky landing and gorge, every Normal roll: the later pit's way
@@ -2279,16 +2311,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     let at = x0 - 30;
     for (const q of own) { if (q.x > at) parts.push([at, q.x]); at = Math.max(at, q.x + q.width); }
     if (x1 + 50 > at) parts.push([at, x1 + 50]);
-    const y0 = lowerLip + FR.catchDrop;
     for (const [a, b] of own.length ? parts.filter(([a, b]) => b - a >= 32) : parts) {
-      // (ENG-FALL, the lead 12-11: a part that meets a piece in the band where he can neither walk up onto the higher of the two nor meet it
-      // as a wall (levelCheck walkUnder) is laid level with that piece, a catch still: cut at its side at the bough's own height, walking
-      // along the lower of the two he passed under the higher and fell (1-1 Easy L4, a chain's low log 1 px over the bough, ~690 px; 1-1
-      // Normal L126, a low log 24 px under the bough's top)
-      const bough = { y: y0, height: 24, type: 'solid' as const };
-      // (any piece at the part's end, within the catch's reach: a part run out past the gap (x1 + 50) can meet a low log beyond it)
-      const meets = platforms.find((q) => q.type === 'solid' && q.y > lowerLip && q.y <= reach && (Math.abs(q.x + q.width - a) <= SLOT.joint || Math.abs(q.x - b) <= SLOT.joint) && (walkUnder(q, y0) || walkUnder(bough, q.y)));
-      const c = mk(a, meets ? meets.y : y0, b - a, 'branch', 24, styles[catches++ % styles.length]);
+      const c = mk(a, lowerLip + FR.catchDrop, b - a, 'branch', 24, styles[catches++ % styles.length]);
       (c as Platform & { catch?: boolean }).catch = true;
     }
   };
@@ -2321,18 +2345,6 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       return;
     }
     const out = pitSteps(x0, x1, lipY, farY, shallow ? Math.min(hop, PIT.wade) : depthNow, hop);
-    // (ENG-FALL, the lead 12-11: a floor too narrow for a stair lies a hop under the far lip, and where a lip beside it is a THIN piece (a
-    // log or bough, never deepened into a bank) that put the floor's top in the band where he can neither walk up onto that piece nor
-    // meet it as a wall (levelCheck walkUnder): walking along the floor into its side he passed under it and fell (1-1's finale, ~750-
-    // 1100 px). The floor is lifted to a step he walks up onto that piece, never above the lower lip: it still catches a fall)
-    if (!out.steps.length) {
-      const lower = Math.max(lipY, farY);
-      for (const q of platforms) {
-        if (Math.abs(q.x + q.width - x0) > SLOT.joint && Math.abs(q.x - x1) > SLOT.joint) continue;
-        const lifted = q.y + STEP_WALK - 2;
-        if (walkUnder(q, out.floor) && lifted > lower) out.floor = lifted;
-      }
-    }
     deepen(out.floor);
     floorPit(mk(x0, out.floor, x1 - x0, 'block', M.ground.bankH, 'moss_stone'), hop);
     for (const s of out.steps) mk(s.x, s.top, s.w, 'block', out.floor - s.top, 'moss_stone');
@@ -3526,6 +3538,8 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     const { gone, walls } = joinPitFloors(platforms, pitFloors, (x) => gaps.find((g) => Math.abs(g.x1 - x) <= 4)?.y, riseCap(false, 1, budget) * PIT.hop, M.ground.bankH);
     for (const p of gone) for (const q of sections) { const k = q.seam.indexOf(p); if (k >= 0) q.seam.splice(k, 1); }
     for (const w of walls) sections.find((q) => w.mid >= q.x0 && w.mid <= q.x1)?.seam.push(mk(w.x, w.y, w.w, 'block', w.h + M.ground.bankH, 'moss_stone'));
+    // (ENG-FALL: no walk-under joint at a soft pit's floor or a catch bough, once every piece beside them is laid)
+    fallJoints(platforms, pitFloors.filter((f) => platforms.includes(f)), FR?.catchDrop);
   }
   // (R-165.226: each piece drawn on its own ground, the world's settle (World 1: a stone kept back from its lip by its painted margin).
   // A moved piece takes what stands on it and the jumps that start or end at its edges with it; the checks below and the verdicts read

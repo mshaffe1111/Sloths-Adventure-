@@ -72,9 +72,18 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   const c = generateAllLevels().find((q) => q.id === '4-1')!;
   const st = withGoals(generateStage({ ...c, unlocked: true }, 'normal'));
   setLayoutVariant(null);
-  assert.equal(walkUnderSlotsAll(st).length, 2, '4-1 layout 1 has two known slots');
-  assert.ok(!validateStage(st).errors.some((e) => e.includes('walk-under slot')), 'known: not refused');
-  assert.equal(walkUnderSlots(st, new Set()).length, 2, 'unlisted: refused');
+  // (ENG-FALL, the lead 12-11: 4-1 layout 1's two live slots are fixed where they were made (protoStage closeGap): none now, none refused)
+  assert.equal(walkUnderSlotsAll(st).length, 0, '4-1 layout 1: its two slots fixed (ENG-FALL)');
+  assert.ok(!validateStage(st).errors.some((e) => e.includes('walk-under slot')), 'fixed: nothing refused');
+  // (planted: a shelf laid with its bottom level with a plank's top, at its end, nothing past it: refused unlisted, passed when listed)
+  const end = (p: Platform) => p.x + p.width;
+  const plank = st.platforms.find((p) => p.height === 24 && p.type === 'solid' && !st.platforms.some((q) => q !== p && q.x < end(p) + 300 && q.x + q.width > end(p) && Math.abs(q.y - p.y) < 160))!;
+  assert.ok(plank, 'a plank with room past its end');
+  const planted = { ...st, platforms: [...st.platforms, { id: 99999, x: end(plank), y: plank.y - 24, width: 200, height: 24, type: 'solid' as const, style: 'branch' as const }] };
+  const ids = walkUnderSlotsAll(planted).map((q) => q.id);
+  assert.equal(ids.length, 1, 'the planted slot is found');
+  assert.equal(validateStage(planted).errors.filter((e) => e.includes('walk-under slot')).length, 1, 'unlisted: refused (validateStage)');
+  assert.equal(walkUnderSlots(planted, new Set(ids)).length, 0, 'known: not refused');
 });
 
 test('the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)', () => {
