@@ -1,0 +1,17 @@
+adult normal seed 25: OFF shrine 244s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 26: OFF shrine 247s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 27: OFF shrine 255.9s rescues 0 lives 0 | ON shrine 247.1s rescues 0 lives 0
+adult normal seed 28: OFF shrine 249.4s rescues 0 lives 0 | ON shrine 287s rescues 0 lives 0
+adult normal seed 29: OFF shrine 248.3s rescues 0 lives 0 | ON shrine 246.9s rescues 0 lives 0
+adult normal seed 30: OFF shrine 248.3s rescues 0 lives 0 | ON shrine 287s rescues 0 lives 0
+adult normal seed 31: OFF shrine 245.3s rescues 0 lives 0 | ON shrine 287s rescues 0 lives 0
+adult normal seed 32: OFF shrine 248.9s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 33: OFF shrine 252.9s rescues 0 lives 0 | ON shrine 246.9s rescues 0 lives 0
+adult normal seed 34: OFF shrine 258.4s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 35: OFF shrine 244.7s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 36: OFF shrine 250.5s rescues 0 lives 0 | ON shrine 246.9s rescues 0 lives 0
+adult normal seed 37: OFF shrine 250.9s rescues 0 lives 0 | ON shrine 287s rescues 0 lives 0
+adult normal seed 38: OFF shrine 245.1s rescues 0 lives 0 | ON shrine 247s rescues 0 lives 0
+adult normal seed 39: OFF shrine 249.5s rescues 0 lives 0 | ON shrine 287s rescues 0 lives 0
+adult normal seed 40: OFF shrine 248.7s rescues 0 lives 0 | ON shrine 246.9s rescues 0 lives 0
+EXIT 0

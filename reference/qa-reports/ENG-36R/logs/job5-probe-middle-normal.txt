@@ -1,0 +1,17 @@
+middle normal seed 25: OFF shrine 288.6s rescues 0 lives 0 | ON shrine 320s rescues 0 lives 0
+middle normal seed 26: OFF shrine 266s rescues 0 lives 0 | ON shrine 320.1s rescues 0 lives 0
+middle normal seed 27: OFF shrine 267s rescues 0 lives 0 | ON shrine 321.1s rescues 0 lives 0
+middle normal seed 28: OFF shrine 275.8s rescues 0 lives 0 | ON shrine 322.1s rescues 0 lives 0
+middle normal seed 29: OFF shrine 261.2s rescues 0 lives 0 | ON shrine 252.5s rescues 0 lives 0
+middle normal seed 30: OFF shrine 274.7s rescues 0 lives 0 | ON shrine 320.2s rescues 0 lives 0
+middle normal seed 31: OFF shrine 277.4s rescues 0 lives 0 | ON shrine 320.8s rescues 0 lives 0
+middle normal seed 32: OFF shrine 282.2s rescues 0 lives 0 | ON shrine 320.5s rescues 0 lives 0
+middle normal seed 33: OFF shrine 272.6s rescues 0 lives 0 | ON shrine 321.7s rescues 0 lives 0
+middle normal seed 34: OFF shrine 266.2s rescues 0 lives 0 | ON shrine 321.2s rescues 0 lives 0
+middle normal seed 35: OFF shrine 263s rescues 0 lives 0 | ON shrine 320.3s rescues 0 lives 0
+middle normal seed 36: OFF shrine 277s rescues 0 lives 0 | ON shrine 357.6s rescues 0 lives 0
+middle normal seed 37: OFF shrine 273s rescues 0 lives 0 | ON shrine 353.6s rescues 0 lives 0
+middle normal seed 38: OFF shrine 252.7s rescues 0 lives 0 | ON shrine 318.1s rescues 0 lives 0
+middle normal seed 39: OFF shrine 270s rescues 0 lives 0 | ON shrine 326s rescues 0 lives 0
+middle normal seed 40: OFF shrine 268.9s rescues 0 lives 0 | ON shrine 341.5s rescues 0 lives 0
+EXIT 0

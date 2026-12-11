@@ -1,0 +1,17 @@
+kid easy seed 25: OFF shrine 225.3s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
+kid easy seed 26: OFF shrine 226.9s rescues 0 lives 0 | ON shrine 275.8s rescues 0 lives 0
+kid easy seed 27: OFF shrine 234.7s rescues 0 lives 0 | ON shrine 351.6s rescues 0 lives 0
+kid easy seed 28: OFF shrine 240.6s rescues 0 lives 0 | ON shrine 351.9s rescues 0 lives 0
+kid easy seed 29: OFF shrine 226.4s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
+kid easy seed 30: OFF shrine 225.5s rescues 0 lives 0 | ON shrine 351.6s rescues 0 lives 0
+kid easy seed 31: OFF shrine 245.9s rescues 0 lives 0 | ON shrine 351.6s rescues 0 lives 0
+kid easy seed 32: OFF shrine 225.2s rescues 0 lives 0 | ON shrine 351.8s rescues 0 lives 0
+kid easy seed 33: OFF shrine 240.2s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
+kid easy seed 34: OFF shrine 226.3s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
+kid easy seed 35: OFF shrine 226.9s rescues 0 lives 0 | ON shrine 351.7s rescues 0 lives 0
+kid easy seed 36: OFF shrine 244.1s rescues 0 lives 0 | ON shrine 351.8s rescues 0 lives 0
+kid easy seed 37: OFF shrine 243s rescues 0 lives 0 | ON shrine 351.8s rescues 0 lives 0
+kid easy seed 38: OFF shrine 234.9s rescues 0 lives 0 | ON shrine 351.9s rescues 0 lives 0
+kid easy seed 39: OFF shrine 225.9s rescues 0 lives 0 | ON shrine 297.9s rescues 0 lives 0
+kid easy seed 40: OFF shrine 227s rescues 0 lives 0 | ON shrine 351.8s rescues 0 lives 0
+EXIT 0
