@@ -56,7 +56,8 @@ export interface Thread {
   note?: ThreadNote;
   /** a knotted hum climb's knots hang this far apart (px), the lowest this far over his paws at a standing grab at its foot: a steady
    *  climb at a knot a beat reaches one on every beat after the grab's (threadKnots). Unset: knots evenly down it, as every thread before */
-  knotGap?: number;  /** FAINT GLINTS down it (glint.ts, ENG-37A; 3-7): a dark thread that is always there shows a line of cool pinpoints over the dark,
+  knotGap?: number;
+  /** FAINT GLINTS down it (glint.ts, ENG-37A; 3-7): a dark thread that is always there shows a line of cool pinpoints over the dark,
    *  gone in a light. For a 'dark' thread with no fuse (a fuse's thread is shown by its front) */
   glints?: true;
 }
