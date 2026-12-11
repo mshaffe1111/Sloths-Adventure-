@@ -51,7 +51,8 @@ export function shaftToyLayout(_setting: Setting): DirectLayout {
       { name: 'B the cradle', x0: 600, x1: 1150, dark: [{ x0: 600, x1: 1150, floor: T.low }], flags: [{ x: 1100, floor: T.low }] },
       {
         name: 'C the shaft', x0: 1150, x1: T.shelf0,
-        dark: [{ x0: 1150, x1: T.shelf0, floor: T.low }],
+        // (a dark row is 320 px over its floor line and 260 under it: stacked up the shaft every 580 px, so the climb is dark to its top)
+        dark: [0, 1, 2].map((k) => ({ x0: 1150, x1: T.shelf0, floor: T.low - 580 * k })),
         eyes: T.eyes.map((e) => ({ x: e.x, y: e.y, lit: 100 })),
         backdrops: [{ kind: 'shaft', x: (T.ledges[3].x + T.ledges[7].x) / 2, floor: T.low }],
       },
