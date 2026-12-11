@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:52 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:57 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -96,6 +96,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   hand-built 3-6's breach, gone now 3-6 is direct (the same as 3-5 at REL-0109 9b79720d9, and 3-2/3-3). Taking it off the shrink-only list
   TIGHTENS the check. SENT: remove that one line, paintcheck --stages 3-6 --known logged, commit WITHOUT [skip ci] = the NEW FROZEN HEAD,
   cancel run 48825399288, local checks carry over only with `git diff --stat` proving the one JSON line. One new CI run (~1 h); 4 PM holds.
+  REFROZEN 11:52 AM (REPORTED, accepted): NEW HEAD 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c, run 48829976904; 48825399288 cancelled;
+  diff vs 92313b3e0 outside its report = that one line only. Done on 92313b3e0 and carried: drawcheck 48/48 PASS; castBots 3-6 and 3-5 s1-40
+  9/9 PASS 360 rows each, rescues 0; validate/world1; gait 23/23; huntedBots toy. Now on 5d5c2a2e8: castBots.test, build, clipcheck, sayspage, page.
+  ITS FINDING, RULED by the lead 11:57 AM: `huntedBots --pebbles` child Easy 1/3, 2 strands (main 3/3), bisected to ENG-RAIL 739b3ffd9.
+  NOT a blocker: ENG-RAIL changed only tools/inspect/ (CHECKED by diff), the run is in neither gates.yml nor gates.md, the live 3-5's
+  castBots are clean. Filed in Next.
 - ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
   let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
   hard stop 3 h (~1:21 PM). LOOK 1 (the lead, 10:46 AM, diff + planted log + loopbots-1 READ at f96ec0351): live code moves only for flags
@@ -149,6 +155,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+0. Bots (engine line): `huntedBots --pebbles` child Easy strands 2 of 3 at the puzzle pebbles (x1607/x1704) since ENG-RAIL 739b3ffd9's
+   wait-out-a-sleeping-head (tools only; main 3/3). Logs on release-0.10.10 reference/qa-reports/REL-1210/final/huntedBots-pebbles-*.txt.
 0. A CHECK IN CODE (candidate for today's one change): registrycheck (or addlevel.ts) fails when a direct stage still lists its old
    hand-built ids in tools/engine/paintcheck.known.json. 3-2, 3-3, 3-5 and 3-6 each met 'FIXED, still listed' only in the release's CI
    (a re-run each). Until then DIRECT-37/38's briefs carry the step (paintcheck --stages 3-N --known; fixed ids off the list).
