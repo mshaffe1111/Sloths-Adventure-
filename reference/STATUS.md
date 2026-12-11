@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -156,6 +156,16 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   merged base (draw order) before a row. Told 12:51 PM: merge 37B's final 4c58a1f40 now; set hum.reach ~4500, report the gains. ALSO SENT: the
   door toy's generic card "Too dark? Stand still. The glowworms will wake." (seen in 37B's shot 1): say where it shows in 3-7; away from the
   door it is an engine question, not a level patch.
+  (b) ~1:08 PM (REPORTED; its message typed "1:12 PM": told): 3-7 LAID AND RUNS: castBots 40 seeds both settings every tier to the exit,
+  no run under 2:00, quick medians kid 151.8 / adult 147.9 s. ENGINE FAULT FOUND (CHECKED by the lead in letDownPiece.ts): the let-down
+  root lets down only on a CROSSING of the knot while hanging (`was` is NaN on the first hanging step), and levelCheck 3b needs the roof
+  root's ends 44 px over a lip, so a catch past a knot at the lip never lets it down (37A's toy root started 250 in; its test asserted only
+  one message absent). Not patched in the level. RULED: ENG-37C builds it (below); the 44 px join rule stays. Also found: castBots' route
+  goes down from a thin roof ledge wherever a floor starts under it (tools; Next).
+- ENG-37C session_01FhBbYN7SzvU6DC7Zr5f8rR, t-eng-37c from 37A's final 4cbd04c4a, high, started 1:11 PM (brief briefs-1211/eng-37c.txt):
+  the first hanging step at or past the knot (far side from the roll) lets the root down; crossing still does; 3-86's root join-compliant
+  and its level check tightened to an EMPTY error list; planted REDs; loopBots 3-86, lock 102/102, drawcheck, touched. 45 min, hard stop
+  1 h 15. Early [skip ci] hash after fix + tests goes straight to DIRECT-37. (4 active: DIRECT-37, ENG-38B, DIRECT-38 plan-only, ENG-37C.)
 - ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
   helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
   beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
