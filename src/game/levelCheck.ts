@@ -1006,7 +1006,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   let lastX = -1;
   // (a stage with a route, a gen2 tower: its flags run both ways in x, storey by storey, so the order that matters is the engine's
   // own, each flag further ALONG THE ROUTE than the one before, gen2/tower.ts flagFurther. Every other stage: as ever)
-  const routed = !!(stage as { gen2?: { tower?: { route?: unknown } } }).gen2?.tower?.route;
+  // (a LOOP's flags, laid in the order he meets them (DirectLayout.flagsMet), are judged in that order the same way: flagFurther)
+  const routed = !!(stage as { gen2?: { tower?: { route?: unknown } } }).gen2?.tower?.route || (stage.checkpoints ?? []).some((c) => c.order !== undefined);
   let lastCp: { x: number; y: number } | undefined;
   for (const cp of stage.checkpoints ?? []) {
     const p = plats.find((q2) => cp.x >= ext(q2)[0] && cp.x <= ext(q2)[1] && Math.abs(q2.y - cp.y) < 6);

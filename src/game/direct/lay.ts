@@ -66,7 +66,7 @@ const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 export type RailKind = 'oldThorn';
 export type Animal = keyof typeof BODY;
 
-export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true }
+export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'moss_stone' | 'branch' | 'fungus_shelf'; /** a thin shelf this deep (px), not a block down to the bed */ thin?: number; /** a CRUMBLING shelf (the engine's 'fragile': it breaks under him and grows back) */ crumble?: true; /** a DARK LEDGE's faint glints along its lip (glint.ts, ENG-37A; 3-7): seen from afar in the dark, gone in a light */ glints?: true }
 /** a root under the roof: its two ends, the floor it hangs over and how far over it (the rope he hangs and creeps under) */
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
@@ -185,7 +185,13 @@ export interface Beat {
    * face, or the dark behind the curtain) hides it from outside and fades as he goes in. Checked: a floor under it, room for him to stand
    * (FERN_DOOR.room), and its way in
    */
-  hollows?: Array<{ x0: number; x1: number; floor: number; top: number; roof: number; way: 'fern' | 'curtain'; shut?: true; /** its painted back wall: 'grotto' the glowworm grotto (the last, biggest hollow); unset, the small hollow */ back?: 'grotto'; /** a curtain's hollow may face back the way he came (its mouth at x1: an optional room he turns back for); a fern door's mouth is x0 */ mouth?: 'left' | 'right' }>;
+  hollows?: Array<{ x0: number; x1: number; floor: number; top: number; roof: number; way: 'fern' | 'curtain'; shut?: true; /** its painted back wall: 'grotto' the glowworm grotto (the last, biggest hollow); unset, the small hollow */ back?: 'grotto'; /** a curtain's hollow may face back the way he came (its mouth at x1: an optional room he turns back for); a fern door's mouth is x0 */ mouth?: 'left' | 'right' }>;  /**
+   * LET-DOWN ROOTS (pieces/letDownPiece.ts, ENG-37A; 3-7): a root lies ROLLED at a roof ledge's lip (`x`, its line: 24 px off the ledge's
+   * end, as a climb beside a cliff; `top` the ledge's top) with its KNOT at `knot` on a root of THIS beat. Crossing the knot while he hangs
+   * from that root lets it down: a climb from `top` to `bottom` (the floor under it) from then on, kept after a respawn and on a flag
+   * (the flags of every LATER beat count as past it). Checked: the knot on a root of this beat, top over bottom
+   */
+  letDowns?: Array<{ x: number; top: number; bottom: number; knot: number }>;
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -217,6 +223,13 @@ export interface DirectLayout {
   /** the level's PLACES in the order he meets them, each with the level's own words (lostWatch.ts): Dot names the next one when he has
    *  found no new ground for a while, then flies a little way toward it */
   places?: LostPlace[];
+  /**
+   * a LOOP (ENG-37A, 3-7's shape): the way runs both ways in x (west from the start, up, east over it, down to the exit), so its flags
+   * are taken in the order he MEETS them, the order the beats list them (beats in the order he walks them, flags in each beat in its
+   * order), never by x: each checkpoint carries that `order` and the stage's list is in it (gen2/tower.ts flagFurther, levelCheck).
+   * Unset (every layout before 3-7): by x, as always
+   */
+  flagsMet?: true;
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
@@ -226,7 +239,9 @@ export interface DirectLevel { id: string; layouts: Array<Record<Setting, Direct
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
-  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
+  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
+  // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
+  const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
@@ -238,11 +253,16 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
+  const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
+  const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
-  for (const b of L.beats) {
-    for (const f of b.floors ?? []) platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+  for (const [bi, b] of L.beats.entries()) {
+    for (const f of b.floors ?? []) {
+      platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+      if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
+    }
     for (const r of b.roots ?? []) {
       const rope: Rope = { id: ropes.length + 1, x0: r.x0, x1: r.x1, y: r.floor - r.up, g0: r.floor, g1: r.floor, required: !!r.required, look: 'root', speed: ROOT_SPEED };
       ropes.push(rope);
@@ -250,11 +270,20 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       // (petals hang where his paws pass: a reward for the roof road)
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
     }
+    for (const d of b.letDowns ?? []) {
+      const R = (b.roots ?? []).find((r) => d.knot > r.x0 && d.knot < r.x1);
+      if (!R) throw new Error(`direct level ${config.id}: let-down root in beat '${b.name}': its knot (x ${d.knot}) is on no root of the beat`);
+      if (!(d.bottom > d.top)) throw new Error(`direct level ${config.id}: let-down root in beat '${b.name}': its top (${d.top}) is not over its bottom (${d.bottom})`);
+      const vineId = vines.length + 1;
+      vines.push({ id: vineId, x: d.x, topY: d.top, bottomY: d.bottom, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb', rope: true, off: true } as Vine);
+      letDowns.push({ vineId, x: d.x, top: d.top, bottom: d.bottom, knot: d.knot, rope: { x0: R.x0, x1: R.x1, y: R.floor - R.up }, after: [], bi });
+    }
     for (const c of b.climbs ?? []) vines.push({ id: vines.length + 1, x: c.x, topY: c.top, bottomY: c.bottom, swaySpeed: 1.1, swayPhase: (c.x * 0.013) % 6.28, vineType: 'tree_climb' } as Vine);
     for (const t of b.threads ?? []) {
       const th: Thread = { ...t, id: threads.length + 1 };
       if (th.climb) vines.push(vineOfThread(th, (th.vineId = vines.length + 1)));
       threads.push(th);
+      if (th.glints) glints.threads.push({ x: th.x, top: th.top, bottom: th.bottom });
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
@@ -305,9 +334,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       } as Enemy);
     }
     for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
-    for (const f of b.flags ?? []) checkpoints.push({ x: f.x, y: f.floor, reached: false });
+    for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
     // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
-    for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false }); }
+    for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false, ...met() }); flagBeat.push({ x: l.x, y: l.floor, bi }); }
     for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
     for (const q of b.pebbles ?? []) pebbleRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
@@ -413,7 +442,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     // (a goal the design sets (LevelConfig.countSet) is asked on Easy as the game asks it, round(goal x 0.6) (goals.ts heldEasyGoal,
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
-    spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: checkpoints.sort((a, b) => a.x - b.x),
+    spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
@@ -424,6 +453,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(mushrooms.length ? { glowMushrooms: mushrooms.map((m) => ({ x: m.x, y: m.floor })) } : {}),
     ...(L.count ? { countWords: { ...L.count } } : {}),
     ...(riverDoors.length ? { riverDoors } : {}), ...(L.hum ? { humPoint: { ...L.hum } } : {}), ...(L.places?.length ? { lostPlaces: L.places.map((q) => ({ ...q })) } : {}),
+    ...(glints.threads.length || glints.ledges.length ? { glints } : {}),
+    ...(letDowns.length ? { letDowns: letDowns.map(({ bi, ...d }) => ({ ...d, after: flagBeat.filter((f) => f.bi > bi).map((f) => ({ x: f.x, y: f.y })) })) } : {}),
     direct: true, proto,
   } as GeneratedStage;
 }

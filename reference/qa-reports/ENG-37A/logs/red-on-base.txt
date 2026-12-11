@@ -1,0 +1,40 @@
+RED on the base 98be3f7e7: the toy's test file and its four new files copied onto the base (loopToy.test.ts, direct/loopHarness.ts, glint.ts, pieces/letDownPiece.ts: unregistered there, so nothing on the base runs them), the base's own lay/tower/levelCheck/pieces; Fri Dec 11 10:34:41 EST 2026
+not ok 1 - P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+  error: |-
+not ok 2 - P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+  error: |-
+ok 3 - P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+ok 4 - P5 the level check reads a loop's flags in its met order (no "checkpoints are out of order")
+not ok 5 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  error: "Cannot read properties of undefined (reading 'runs')"
+not ok 6 - P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  error: "Cannot read properties of undefined (reading 'runs')"
+ok 7 - P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+not ok 8 - P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+  error: "Cannot read properties of undefined (reading 'threads')"
+ok 9 - P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 10 - P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 11 - P2 the knot: crossed either way; not by standing on it
+not ok 12 - P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+  error: "Cannot read properties of undefined (reading 'runs')"
+not ok 13 - P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+  error: "Cannot read properties of undefined (reading 'runs')"
+not ok 14 - P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  error: "Cannot read properties of undefined (reading 'runs')"
+not ok 15 - P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  error: "Cannot read properties of undefined (reading 'runs')"
+# tests 15
+# pass 6
+# fail 9
+EXIT 1
+=== P5b (the HUD bar), the test file as of now copied onto the base again, Fri Dec 11 10:51:23 EST 2026
+not ok 1 - P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  error: 'normal: the bar went back at x 1497: 0.312 -> 0.311'
+not ok 2 - P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  error: 'easy: the bar went back at x 1497: 0.312 -> 0.311'
+not ok 3 - P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+  error: 'metBarOf is not a function'
+# tests 3
+# pass 0
+# fail 3
+EXIT 1

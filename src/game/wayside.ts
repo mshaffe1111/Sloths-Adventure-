@@ -271,8 +271,11 @@ export const WAYSIDE: Record<number, WorldWay> = {
 };
 
 /** does a stage get asides at all? Not the guardian fights (they have their own scenes), not the hidden Hollow, not the guided first stage */
-export function waysideApplies(level: { worldIndex: number; miniIndex: number; secret?: unknown; objectiveType?: string }): boolean {
+export function waysideApplies(level: { worldIndex: number; miniIndex: number; secret?: unknown; objectiveType?: string; asides?: false }): boolean {
   if (level.secret) return false;
+  // (`asides: false`: a stage that carries none, a toy row on another stage's config: threadFixtureStage.ts TOYS cfg; ENG-37A, toy 3-86
+  //  borrowed 3-2's config at mini 9 and said 3-9's line once its bar passed half)
+  if (level.asides === false) return false;
   if (level.objectiveType === 'boss_lair') return false;
   // the control test stands in for 1-2, whose petal lines would make no sense there (and would cover the middle of the screen)
   if (ctestEnabled()) return false;
