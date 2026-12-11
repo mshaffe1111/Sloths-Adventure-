@@ -377,7 +377,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   };
 
   // ── the ground for a layout (which doors are open, how high each lift is), from the level check's graph ──
-  interface Layout { g: RoomGraph; plats: Platform[]; flight: FlightWorld; piece: (pid: number, x: number) => Platform | null; free: Map<string, Set<string>>; carry: Map<string, Set<string>>; /** the flight a GLOWING thing flies in: every light-only ledge solid, as its own light makes each one as it comes (beadCheck.ts) */ flightLit: FlightWorld; throws: Map<string, Array<{ plat: number; x: number } | { basket: number } | { lost: true } | { knocked: number[]; rest: { plat: number; x: number } | { basket: number } | { lost: true } }>> }
+  interface Layout { g: RoomGraph; plats: Platform[]; flight: FlightWorld; piece: (pid: number, x: number) => Platform | null; free: Map<string, Set<string>>; carry: Map<string, Set<string>>; /** the flight the glow-BEAD flies in: every light-only ledge solid, as its own light makes each one as it comes (beadCheck.ts) */ flightLit: FlightWorld; throws: Map<string, Array<{ plat: number; x: number } | { basket: number } | { lost: true } | { knocked: number[]; rest: { plat: number; x: number } | { basket: number } | { lost: true } }>> }
   const layouts = new Map<string, Layout>();
   const layoutOf = (s: State, o: Map<string, boolean>): Layout => {
     const open = gates.map((g) => o.get(g.spec.id)!);
@@ -753,7 +753,11 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     });
     // throw it, up or forward, from anywhere along here, facing either way
     const r = ITEM[items[held].pc.variant].r;
-    const glowing = !!ITEM[items[held].pc.variant].light;
+    // (the glow-BEAD flies with the light-only ledges solid: its own light shows each before its body can touch it (r 12, light 200),
+    //  puzzlePlay.ts lights() lights a flying thing, the ledges re-light each frame and the flight steps against them. A flying MUSHROOM
+    //  lights ledges the same way in play, and the check does not yet model it: 3-2's glowHigh-2 (seed 1) then has a second way, a
+    //  mushroom thrown up onto the high ledge instead of the light lifted (the lead's ruling 12-11, a next-list item; ENG-38C))
+    const glowing = items[held].pc.variant === 'bead';
     const fw = glowing ? L.flightLit : L.flight;
     const tk = `${hk}:${r}:${glowing ? 'lit' : ''}`;
     let outs = L.throws.get(tk);
