@@ -109,7 +109,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // the dark: glowworms, footprints in a circle, and something that can stand as still as he can
-  // 2 Glowworm Path · 3 Footprints in a Circle · 4 The Sinkhole · 5 Sleeping Vines · 6 Grandma's Things · 7 Which Fern? · 8 Thorn Vine Swing · 9 The Prowler's Ring
+  // 2 Glowworm Path · 3 Footprints in a Circle · 4 The Sinkhole · 5 Sleeping Vines · 6 Grandma's Things · 7 The Hidden Door · 8 Throw the Light · 9 The Prowler's Ring
   3: {
     stages: {
       2: dot('start', 'Can\'t see you. Stay where I can hear you.'),
@@ -118,7 +118,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       5: pokey('start', 'I used to be good at quiet. In here, quiet is a thing that listens back.'),
       // (he is picking up Grandma's things here, the bell among them: the garden memory's supper line and the finale's bell answer these)
       6: pokey('start', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
-      7: dot('half', 'Find the bell, don\'t ring it, it\'s for coming home, not now.'),
+      7: dot('half', 'I can still hear it humming. It\'s being very patient with us.'),
       8: dot('start', 'Old vines only watch for things in a hurry. So don\'t hurry. You\'re very good at that.'),
       9: pokey('half', 'Seems to me a ring is just a road that forgot where it was going.'),
     },
