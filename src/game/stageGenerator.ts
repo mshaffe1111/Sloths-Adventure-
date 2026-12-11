@@ -85,6 +85,13 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
+  humPoint?: { x: number; y: number };
+  /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
+   *  one when he is lost */
+  lostPlaces?: import('./lostWatch.ts').LostPlace[];
+  /** a direct level's painted hidden doors to the glowing river (pieces/riverDoorPiece.ts; doorArt.ts) */
+  riverDoors?: import('./pieces/riverDoorPiece.ts').RiverDoor[];
   /** the hunted ground's rows (hush.ts; direct/lay.ts lays them): its lanterns (each also a checkpoint and a lure post), dry-leaf strips and border */
   hush?: { lanterns: import('./hush.ts').Lantern[]; leaves: import('./hush.ts').LeafStrip[]; border?: import('./hush.ts').Border };
   /** pods that fall down a vine field's columns, each on a stage beat (podfall.ts; run by fieldPlay.ts) */

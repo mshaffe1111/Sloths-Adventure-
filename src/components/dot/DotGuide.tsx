@@ -3,7 +3,7 @@ import { easeRoomTop, glideCard, newCardGlide, publishRoom, roomPush } from '../
 import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
-import type { GameEngine } from '../../game/engine.ts';
+import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from '../../game/lessons.ts';
@@ -94,7 +94,9 @@ export interface GuideFeed {
   laid?: true;
   /** where the thing the line is about stands (engine.ts GuideOpts `pastX`): once it is behind him the tip is old news, GuideLine.pastX */
   pastX?: number;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number }>;
+  /** Dot's help when he is lost (engine.ts GuideOpts `lost`; lostWatch.ts): its key, and where she flies at rung 2 */
+  lost?: LostLine;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -345,7 +347,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -354,7 +356,7 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX });
+    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -589,7 +591,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (g.passed) run.passedLine(g.text);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -1547,7 +1549,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (run.puzzle && Math.abs(v.px - run.puzzle.x) > PUZZLE_NEAR) run.puzzle = null;
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
-        const s = v.kit.length || helpLadderOn() ? null : run.struggle.step(dt, v.px, v.py);
+        // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
+        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;

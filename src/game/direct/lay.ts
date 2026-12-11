@@ -28,6 +28,8 @@ import type { TempoSpec } from '../tempo.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
+import { riverDoorBoxes, type RiverDoor } from '../pieces/riverDoorPiece.ts';
+import type { LostPlace } from '../lostWatch.ts';
 import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
@@ -148,6 +150,9 @@ export interface Beat {
    *  the x of its middle and the floor line its pool stands on; checked (backdropFaults: in the world, a floor under its middle, no two
    *  overlapping) */
   backdrops?: Backdrop[];
+  /** the HIDDEN DOOR to the glowing river, painted (pieces/riverDoorPiece.ts; doorArt.ts): the mouth's middle and floor, its tunnel wall's
+   *  end (x), and the river's middle (x). Art only: what he walks on is the beat's floors, what wakes in the tunnel its dark's glows */
+  riverDoors?: RiverDoor[];
   /** THE HUNTED GROUND (hush.ts, ENG-35G): LANTERNS (a glow hollow: a checkpoint, and a lure post a hunter that fears 'lantern' will not
    *  enter; Dot waits at the last one behind him), dry LEAVES along a floor (every step on them is a noise; creeping is quieter, standing
    *  silent) and moss CURTAINS (a cover on the floor, drawn in front of him: in one and still, he is hidden from every watcher) */
@@ -207,6 +212,11 @@ export interface DirectLayout {
   beats: Beat[];
   /** the words the stage's count is said in (the counter and the end card: "Grandma's things"); unset: the world's own (stagePlan.ts) */
   count?: { one: string; many: string };
+  /** the HUM COMPASS (humPoint.ts): a low hum at this point, louder as he nears it. For the ear only: nothing depends on hearing it */
+  hum?: { x: number; y: number };
+  /** the level's PLACES in the order he meets them, each with the level's own words (lostWatch.ts): Dot names the next one when he has
+   *  found no new ground for a while, then flies a little way toward it */
+  places?: LostPlace[];
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
 export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
@@ -224,6 +234,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
   const backdrops: Backdrop[] = [];
+  const riverDoors: RiverDoor[] = [];
   const lamp: Array<{ x0: number; x1: number }> = [];
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
@@ -253,6 +264,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
     for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
+    for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
     for (const d of b.dark ?? []) {
       zones.push({
@@ -359,6 +371,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   if (barred.length) throw new Error(`direct level ${config.id}: ${barred.join('; ')}`);
   const badBack = backdropFaults(backdrops, platforms, { width: L.width, height: L.height });
   if (badBack.length) throw new Error(`direct level ${config.id}: ${badBack.join('; ')}`);
+  const badDoor = riverDoorFaults(riverDoors, platforms, L);
+  if (badDoor.length) throw new Error(`direct level ${config.id}: ${badDoor.join('; ')}`);
   // (the builder's phrase check, ENG-34E: every note on its beat from its ledge, and no hazard he can fail by design in a phrase's reach)
   const phrased = phraseFaults({ platforms, vines, ropes, threads, safeWater, width: L.width }, checked, L.tempo, easy);
   if (phrased.length) throw new Error(`direct level ${config.id}: ${phrased.join('; ')}`);
@@ -406,8 +420,33 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(ferned.hollows.length ? { hollows: ferned.hollows } : {}),
     ...(mushrooms.length ? { glowMushrooms: mushrooms.map((m) => ({ x: m.x, y: m.floor })) } : {}),
     ...(L.count ? { countWords: { ...L.count } } : {}),
+    ...(riverDoors.length ? { riverDoors } : {}), ...(L.hum ? { humPoint: { ...L.hum } } : {}), ...(L.places?.length ? { lostPlaces: L.places.map((q) => ({ ...q })) } : {}),
     direct: true, proto,
   } as GeneratedStage;
+}
+
+/**
+ * the hidden doors' checks, the hum's and the places' (ENG-37B), in lay.ts's style (what is wrong, in words): a door's mouth stands on a
+ * floor laid at its x, its tunnel runs on from it (rightward), and its boxes stay inside the world; the hum and each place inside it
+ */
+export function riverDoorFaults(rows: readonly RiverDoor[], platforms: readonly Platform[], L: Pick<DirectLayout, 'width' | 'height' | 'hum' | 'places'>): string[] {
+  const out: string[] = [];
+  for (const d of rows) {
+    const at = `the river door at x ${Math.round(d.x)}`;
+    if (!platforms.some((q) => Math.abs(q.y - d.floor) <= 0.5 && d.x >= q.x && d.x <= q.x + q.width)) out.push(`${at}: no floor laid at y ${Math.round(d.floor)} under its mouth`);
+    if (d.tunnel < d.x) out.push(`${at}: its tunnel ends at x ${Math.round(d.tunnel)}, before its mouth`);
+    const b = riverDoorBoxes(d);
+    for (const [name, box] of [['mouth', b.mouth], ['tunnel wall', b.tunnel], ['river', b.river]] as const) {
+      if (box && (box.x < 0 || box.x + box.w > L.width || box.y < 0)) out.push(`${at}: its ${name} (x ${Math.round(box.x)} to ${Math.round(box.x + box.w)}, top y ${Math.round(box.y)}) runs out of the world (${L.width} wide)`);
+    }
+  }
+  const inside = (p: { x: number; y: number }) => p.x >= 0 && p.x <= L.width && p.y >= 0 && p.y <= L.height;
+  if (L.hum && !inside(L.hum)) out.push(`the hum at (${L.hum.x}, ${L.hum.y}) is outside the world`);
+  for (const q of L.places ?? []) {
+    if (!inside(q)) out.push(`the place '${q.say}' at (${q.x}, ${q.y}) is outside the world`);
+    if (!q.say.trim()) out.push(`the place at x ${q.x} has no words`);
+  }
+  return out;
 }
 
 /** how far either side of its pile a pebble can be picked up again (px): past a forward throw from the pile's edge (THROW.fwd ~290 px) */

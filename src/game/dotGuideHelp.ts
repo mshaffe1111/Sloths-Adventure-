@@ -128,7 +128,8 @@ export function helpAllows(l: TipsLine, help: DotHelp, seen: ReadonlySet<string>
   if (help === 'teach') return true;
   // Tips (dotTips.ts): a nudge after real struggle; help after two deaths in one spot (not the clock's stuck help, not the kicks)
   if (l.step === 'nudge') return true;
-  if (l.kind === 'struggle') return l.source === 'struggle' && !!l.key?.startsWith('struggle:death');
+  // (and Dot's help when he is lost, lostWatch.ts: a child lost on Normal's default is helped too; never on Quiet)
+  if (l.kind === 'struggle') return l.source === 'struggle' && (!!l.key?.startsWith('struggle:death') || !!l.key?.startsWith('struggle:lost'));
   // a puzzle's first line only when its thing is brand new; its other moments are chatter
   if (l.step) return !!l.mech && !seen.has(`mech:${l.mech}`);
   // the first time: a lesson, the first stage's coach, a move never done, a new thing, a warning

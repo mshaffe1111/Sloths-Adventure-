@@ -23,6 +23,7 @@ import type { LurePost } from './predators/lure.ts';
 import type { ProtoExtras } from './protoStage.ts';
 import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
 import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
+import { DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
 import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
 import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 
@@ -240,6 +241,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lamp: { id: LAMP_TOY, layout: lampToyLayout },
   ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
   walls: { id: WALL_TOY, layout: wallToyLayout },
+  door: { id: DOOR_TOY, layout: doorToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

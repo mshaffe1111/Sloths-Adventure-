@@ -1,0 +1,56 @@
+/**
+ * doorArt — 3-7's HIDDEN DOOR, painted (ENG-37B; the lead's Hugging Face cut, reference/art/hf37/cut, README there; catalog rows w3-37#*):
+ *   - 'mouth'   the river's MOUTH: a mossy rock arch, blue-green glow deep inside (~260 world px wide, 2.9 Pokey), its foot on the floor line
+ *   - 'tunnel'  the TUNNEL's back wall: a band of cave wall with a moss lip and a row of glowing specks along it (where the waking glowworm
+ *               line runs), a stone floor at its foot; it TILES left to right (TUNNEL.w a tile, never stretched)
+ *   - 'river'   the GLOWING RIVER: the room behind the door, a cave river of glowworm light (~1600 world px wide), stood behind the ground
+ * Each is baked ONCE (the mouth at twice its drawn size, a sharp phone; the tunnel and the river at their own pixels, which are already
+ * over their drawn size or near it), never the cut scaled every frame. A piece that fails to load stays undrawn. Pure sizes are exported
+ * for the lay check and the toys (no canvas needed to read them).
+ */
+const U = (n: string) => new URL(`../assets/w3-37/${n}`, import.meta.url).href;
+
+export type DoorPiece = 'mouth' | 'tunnel' | 'river';
+
+/** the mouth's world size (its picture 537 x 440, drawn 260 wide at its own shape) and the row of its height on the floor line */
+export const MOUTH = { w: 260, h: Math.round((260 * 440) / 537), foot: 0.95 } as const;
+/**
+ * the tunnel band's world size (its picture 723 x 600, drawn 360 tall at its own shape), the row of its height on the floor line (the top
+ * of its painted stone floor) and the row of its glowing specks: a sleeping glowworm hung `speckUp` px over the floor sits on them, inside
+ * the stop's reach up (zones.ts GLOW_REACH.up 240)
+ */
+export const TUNNEL = (() => {
+  const h = 360, w = Math.round((723 * h) / 600), foot = 0.83, speck = 0.233;
+  return { w, h, foot, speck, speckUp: Math.round((foot - speck) * h) } as const;
+})();
+/** the river's world size (its picture 1344 x 768, drawn 1600 wide at its own shape) and how far its foot runs on under the floor line
+ *  (the ground's earth covers it there: the river's near water reads as running under the bank he stands on) */
+export const RIVER = { w: 1600, h: Math.round((1600 * 768) / 1344), under: 150 } as const;
+
+const URLS: Record<DoorPiece, string> = { mouth: U('river-mouth.webp'), tunnel: U('tunnel-wall.webp'), river: U('glow-river.webp') };
+const DRAWN: Record<DoorPiece, number> = { mouth: MOUTH.w, tunnel: TUNNEL.w, river: RIVER.w };
+const baked: Partial<Record<DoorPiece, HTMLCanvasElement>> = {};
+let started = false;
+
+/** load and bake every piece (once a page) */
+export function warmDoorArt(): void {
+  if (started || typeof Image === 'undefined' || typeof document === 'undefined') return;
+  started = true;
+  for (const [k, url] of Object.entries(URLS) as Array<[DoorPiece, string]>) {
+    const img = new Image();
+    img.onload = () => {
+      // (the mouth at twice its drawn width; the others at their own pixels, never over them)
+      const w = k === 'mouth' ? Math.min(img.naturalWidth, DRAWN[k] * 2) : img.naturalWidth;
+      const h = Math.max(1, Math.round((img.naturalHeight / Math.max(1, img.naturalWidth)) * w));
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d')?.drawImage(img, 0, 0, w, h);
+      baked[k] = c;
+    };
+    img.src = url;
+  }
+}
+
+/** a piece's baked picture, or null while it loads (or headless) */
+export const doorArt = (k: DoorPiece): HTMLCanvasElement | null => baked[k] ?? null;

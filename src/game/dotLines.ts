@@ -179,6 +179,8 @@ export const PUZZLE_NAME_WAIT_MS = 45000;
 export const SCENE_WAIT_MS = 150000;
 /** a stage's own story moment from the engine (a race's end, GuideOpts `who`): news for seconds, not a minute; a line up may hold it this long */
 export const RACE_END_WAIT_MS = 9000;
+/** how long Dot's help when he is lost may wait its turn (ms): he is lost until he finds new ground, so it keeps a while (lostWatch.ts) */
+export const LOST_WAIT_MS = 20000;
 /** a tip about a new thing rather than a new move (dotGuide.ts GuideLine.thing): World 5's first-time tips */
 /** how long a thing's tip stays up at most (ms): read, then gone, done or not */
 export const THING_CAP_MS = 6000;
@@ -191,13 +193,17 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  */
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
-export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number } = {}): GuideLine | null {
+export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } } } = {}): GuideLine | null {
   // (a stage's own story moment, its speaker named by its data (engine.ts GuideOpts `who`: a race's end): a story line in those words,
   // on the story switch on every help setting, as the wayside's beats are (dotGuideHelp.ts helpAllows). Dot's words are never put in
   // Pokey's mouth: with her away, her line is not said)
   // (a story line the stage's data LAYS at a place, StageHint.story (`laid`), is the level's own words for that moment: it waits as the
   // stage's own teach line does and the queue sees that it is shown, GuideLine.laid. A race's end keeps its 9 s: it is old news after)
   if (o.who) return o.who === 'Dot' && o.dot === false ? null : { key: `engine:${text}`, text, kind: 'story', who: o.who, source: 'story', waitMs: o.laid ? TEACH_WAIT_MS : RACE_END_WAIT_MS, ...(o.laid ? { laid: true as const } : {}) };
+  // (Dot's help when he is lost (lostWatch.ts, ENG-37B): the level's own words for the next place, struggle help in its own key, so Tips
+  // says it as it says help after struggle (dotGuideHelp.ts helpAllows) and Quiet does not; at rung 2 she flies to `at`, a little way
+  // toward the place (DotGuide.tsx: a struggle line with a point is flown to). Dot's words are never put in Pokey's mouth)
+  if (o.lost) return o.dot === false ? null : { key: o.lost.key, text, kind: 'struggle', who: 'Dot', source: 'struggle', waitMs: LOST_WAIT_MS, ...(o.ms ? { ms: o.ms } : {}), ...(o.lost.at ? { at: { ...o.lost.at } } : {}) };
   const sw = swapLine(text, stageId);
   if (sw && sw.text === null) return null;
   // (a puzzle's later step, the move itself, is never said as he walks up: only after struggle there, dotTips.ts)
