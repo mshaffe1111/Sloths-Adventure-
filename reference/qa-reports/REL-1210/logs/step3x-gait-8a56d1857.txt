@@ -2,3 +2,4 @@
 Thu Dec 10 19:31:14 EST 2026
 TAP version 13
 # toy, bare: 80 runs, 80 clean
+# toy, stoppers: 252 runs, 252 clean
