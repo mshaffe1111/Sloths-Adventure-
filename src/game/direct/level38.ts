@@ -60,6 +60,8 @@ export const X = {
   pitD: [7400, 8180] as const, pitDLedges: [{ x: 7520, y: Y.sh2 }, { x: 7760, y: Y.sh2 }, { x: 8000, y: Y.sh2 }] as const,
   /** beat 5: the breather: a heart after the pits, a flag; a soft dip whose one ledge lies under an eye pair (a bead there sends it away);
    *  her line past it */
+  /** World 3's book (finds.ts w3_book, hidden: a photo album in a fern): in the breather, by a fern, past the heart */
+  fern: 8600, book: 8680,
   heart: 8350, soft2: [9300, 9560] as const, soft2Ledge: 9430, eyes2: { x: 9430, y: Y.sh2 - 190 }, sayBlink: 9660,
   /** beat 6, every job once more in a new order. THE TWIST (TWIST): pit C, 400 px (past any jump), the cradle on a rock island in it
    *  (only a throw reaches it: from the near lip a throw comes down through its mouth, ENG-38B's ~263 px at mouth height; a throw past it
@@ -163,6 +165,8 @@ function layout(s: Setting): DirectLayout {
       name: '5 breather', x0: 8300, x1: 9750,
       floors: [fl(X.pitD[1], X.soft2[0], Y.sh2), fl(X.soft2[1], X.pitC[0], Y.sh2)],
       hearts: [{ x: X.heart, floor: Y.sh2 }],
+      ferns: [{ x: X.fern, floor: Y.sh2 }],
+      finds: [{ x: X.book, floor: Y.sh2, id: 'w3_book' }],
       softWater: [{ x0: X.soft2[0], x1: X.soft2[1], back: { x: X.soft2[0] - 100, floor: Y.sh2 } }],
       eyes: [{ x: X.eyes2.x, y: X.eyes2.y, lit: 160 }],
       says: [{ x: X.sayBlink, text: LINES_38.blink, story: 'Dot' }],
