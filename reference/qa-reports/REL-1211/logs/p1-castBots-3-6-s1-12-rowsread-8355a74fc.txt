@@ -1,0 +1,12 @@
+head 8355a74fc03401a07b73750f5705def388e3357d rows of castBots 3-6 s1-12
+3-6 adult  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 adult  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 child  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 child  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 expert normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 kid    easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 kid    normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 middle easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-6 middle normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+# rows 108; R2-miss rescues (3-7, named) 0; lives rows 0; RED rows 0
+EXIT 0

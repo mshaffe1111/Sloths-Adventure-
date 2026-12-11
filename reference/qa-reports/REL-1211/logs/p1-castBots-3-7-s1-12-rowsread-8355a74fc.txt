@@ -1,0 +1,17 @@
+head 8355a74fc03401a07b73750f5705def388e3357d rows of castBots 3-7 s1-12
+3-7 adult  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-7 adult  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-7 child  easy   runs 12 shrine 12 pass 10 rescues 2 (R2 2) lives 0 hits 0 unlit-rows 0
+3-7 child  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-7 expert normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    normal runs 12 shrine 12 pass 10 rescues 2 (R2 2) lives 0 hits 0 unlit-rows 0
+3-7 middle easy   runs 12 shrine 12 pass 11 rescues 1 (R2 1) lives 0 hits 0 unlit-rows 0
+3-7 middle normal runs 12 shrine 12 pass 12 rescues 0 (R2 0) lives 0 hits 0 unlit-rows 0
+# rows 108; R2-miss rescues (3-7, named) 5; lives rows 0; RED rows 0
+  R2 (('3-7', 'child', 'easy'), 3, 1, [{'x': 10024, 'what': 'on a vine at 10024,1388 with no way on'}])
+  R2 (('3-7', 'kid', 'normal'), 1, 1, [{'x': 10400, 'what': 'fell back down from here 3 times'}])
+  R2 (('3-7', 'middle', 'easy'), 1, 1, [{'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'kid', 'normal'), 11, 1, [{'x': 10400, 'what': 'fell back down from here 3 times'}])
+  R2 (('3-7', 'child', 'easy'), 11, 1, [{'x': 10024, 'what': 'on a vine at 10024,1419 with no way on'}])
+EXIT 0
