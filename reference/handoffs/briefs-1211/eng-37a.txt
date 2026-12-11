@@ -1,0 +1,36 @@
+ENG-37A: 3-7'S PIECES, PLAN FIRST, THEN THE FIRST HALF. Engine line, Opus 5.5 high. Base t-eng-36r 98be3f7e7f5f0574955d58e11daa94c7f69e41b9
+(every 3-6 engine piece, accepted), branch t-eng-37a. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; and 3-7's design page,
+`git show origin/t-board-37:reference/design/v2/3-7.md`, sections 2 (pitch 1) and 6 (the recommendation). Nothing else unless named.
+
+WHAT 3-7 IS (Matt 12-04: the board's mix WITH THE LEAD'S CHANGE). "The Dead End Was the Door": a loop around a hub; the obvious way (the
+Sleeping Hall) ends at a chasm with the river's dark mouth high across it, seen at 30 s; he goes west, up a tall shaft, east along the roof
+over the hub, and climbs DOWN to the far ledge from above; the hidden door; the glowworm river. THE CHANGE: NOT stillness. The threads and
+ledges are ALWAYS THERE, dark; FAINT GLINTS show them from afar, and Dot's light (3-6's glowworm on her back) shows them plainly. From below,
+the chasm threads hang out of reach; from the top he climbs down them. About 12,000-14,000 px of path, over 2 minutes for the quickest bot.
+RULED OUT by the lead: the still-look camera, the trail of lights where he stood still, any stillness key, Grandma's things (they are 3-6's),
+Dot scouting, enemies. Matt's words for 3-7 are asked separately; no new line goes in code here.
+
+THE PIECES (the lead's list; your plan may correct it with file:line):
+ P1 the dark thread and the dark ledge (M): always climbable/solid; drawn dark; faint glints along it visible from afar; plain in Dot's
+    light (reuse 3-6's glint and lamp: lightAt, FERN.litAt). A thread is a vine for climbing (straight up or down always climbs).
+ P2 the let-down root (S): rolled on the roof; drops when he crosses its knot; stays down after a respawn and a flag (rope.ts).
+ P3 the hum compass (S): one looping sound at a point, louder as he nears it; obeys the sound settings; nothing depends on hearing it.
+ P4 the glowworms waking in a line down the tunnel at the door (S; 3-4/3-6's sleeping lights may already do it).
+ P5 the exit beyond the start's far side, and the loop's camera (S: check direct/lay.ts and the camera both ways, upright first).
+ P6 Dot's help when he is lost ("no new ground for N s": names a place first): check helpLadder.ts / dotGuideHelp.ts fit; a gap is a job.
+ Each piece lands on a toy row with its BOT SKILL (castBots flies it, both settings), a test RED on the base and GREEN after, and stills.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: for P1-P6: what exists (file:line), what is new, size, its toy row id (free ids only),
+and its bot skill; the PAINTED ART list (each picture, drawn size against Pokey, upright and sideways: the lead makes it on Hugging Face,
+you never do); and a split into two halves of about equal hours (you build half A; the lead starts ENG-37B on half B). Then WAIT for GO.
+
+THE BAR for your half, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; the whole test file of every
+file you touch and every test importing it; castBots on each toy, seeds 1-12, both settings, every line PASS, the rows in the log; a planted
+fault per piece RED; the lock vs 98be3f7e7 (gates.md): only your toys move, NOTHING LIVE; drawcheck on your toys; stills of each piece upright
+390x844 and sideways 844x390 (the lead looks at every one). Code-drawn stand-ins are allowed on toys only, named as stand-ins.
+CHECKPOINTS (priority now): (a) above; (b) every 30 minutes one line: what is pushed, what is next; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-37A/REPORT.md, one page. Push t-eng-37a after each piece.
+CLOCK: plan 25 min; build budget 2 h from GO, hard stop 3 h from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
