@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -256,6 +256,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   RULED 1:36 PM: engine line, ENG-38C (brief briefs-1211/eng-38c.txt), done by the ENG-37C session after its 3-7 final, branch t-eng-38c from
   b86576263, early hash to DIRECT-38. No glowworms to pass the check; DIRECT-38's FINAL validateStage [] with nothing held as known.
   ENG-38B 1:34 PM (REPORTED): lock 102/102 unchanged on b86576263; the full shaft; touched 283 running (~570 subtests, 0 fails); bar ~2:20-2:35.
+  LANE LOOK 7 (1:58 PM): ENG-38B's 13 stills both ways LOOKED AT (c3e9a2797): cradle dead -> lit, bead rolling home; Pokey + cradle in one
+  upright screen; the eye pair slides off in sequence over 1.35 s; ledge dark then lit by a landed bead; the climb; the painted shaft from
+  below. ASKED before acceptance: which object is the gate and does shot 3 read OPEN (the stone pillar still seems to stand on the floor).
+  DIRECT-37: origin still 35cb29c4c (its later heads local only): told to push [skip ci].
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
