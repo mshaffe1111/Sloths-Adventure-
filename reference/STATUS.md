@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -157,6 +157,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - ENG-38B session_01FhBbYKajVFR3zreLvb8ZjN, t-eng-38b from 34aa5e276 (38A's final: its merge step done), high, STARTED 12:17 PM in 38A's
   lane (brief briefs-1211/eng-38b.txt + start prompt: art at c04d0d25b, words are the level's, [skip ci] but its final). Budget 2 h 15,
   hard stop 3 h from its start. Then DIRECT-38 merges its head + the 3-6 release head.
+  (a) 12:27 PM (READ, accepted 12:27 PM): started 12:19 (budget to 2:34, hard stop 3:19). P3 ledge = 38A's behaviour (puzzlePlay itemLight/
+  ledgeLit) + the painted light-ledge; P4 kit piece 'cradle' latching the kit's gate (latch:true), the bead rolls home; Beat.beads[].cradle
+  {x, floor, gate}; P5 EyePair leaves when a kit light reaches its span; P6 bead bots up an 8-ledge shaft (~170 px each) + the cradle step.
+  Toy 3-82 direct/shaftHarness.ts. Asked: the cradle, gate and Pokey in one upright screen; the eyes leave in a sequence, never pop.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
