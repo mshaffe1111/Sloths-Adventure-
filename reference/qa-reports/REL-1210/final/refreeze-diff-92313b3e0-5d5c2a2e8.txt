@@ -1,0 +1,33 @@
+# refreeze diff 92313b3e0 -> 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+Fri Dec 11 11:53:25 EST 2026
+## git diff --stat 92313b3e0 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+ .../REL-1210/final/drawcheck-92313b3e0.txt         |   5 +
+ .../REL-1210/locks/lock-p2-92313b3e0.json.gz       | Bin 0 -> 323030 bytes
+ .../REL-1210/logs/lockall-p2-92313b3e0.txt         |  10 ++
+ .../lockdiff-main-717888b01-vs-p2-92313b3e0.txt    |   5 +
+ .../logs/lockdiff-p1-8a56d1857-vs-p2-92313b3e0.txt |   5 +
+ .../REL-1210/logs/registrycheck-92313b3e0.txt      |   5 +
+ reference/qa-reports/REL-1210/tools/batch-final.sh |  32 +++++
+ reference/qa-reports/REL-1210/tools/batch-page.sh  |  23 ++++
+ reference/qa-reports/REL-1210/tools/pagebot.mjs    | 136 +++++++++++++++++++++
+ reference/qa-reports/REL-1210/tools/says35.mts     |  11 ++
+ reference/qa-reports/REL-1210/tools/says36.mts     |  11 ++
+ reference/qa-reports/REL-1210/tools/sheet.py       |  14 +++
+ reference/qa-reports/REL-1210/tools/trace.py       |  26 ++++
+ tools/engine/paintcheck.known.json                 |   1 -
+ 14 files changed, 283 insertions(+), 1 deletion(-)
+## outside reference/qa-reports/REL-1210:
+ tools/engine/paintcheck.known.json | 1 -
+ 1 file changed, 1 deletion(-)
+diff --git a/tools/engine/paintcheck.known.json b/tools/engine/paintcheck.known.json
+index 19e5a65e2d..2ea24aef78 100644
+--- a/tools/engine/paintcheck.known.json
++++ b/tools/engine/paintcheck.known.json
+@@ -1,7 +1,6 @@
+ {
+  "defect": "R-165.292: breaches present when paintcheck started (11-18). Owner: the lead (ruling: no painter or data change until shown to Matt). Shrink-only: knowncheck.mjs fails an added id; paintcheck fails a fixed id still listed.",
+  "known": [
+-  "3-6|moss_stone|h52|pillar",
+   "3-7|moss_stone|h52|pillar",
+   "3-8|moss_stone|h52|pillar",
+   "3-8|moss_stone|h60|ground",

@@ -1,0 +1,9 @@
+# lines trace 3-6-middle-easy-sideways on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+ok         1700 -> x1758   lag    58 @  13.2s  Dot    I'm holding the light.
+ok         2100 -> x2177   lag    77 @  16.3s  Dot    Not because I'm brave. Because then I ca
+ok         5900 -> x5982   lag    82 @  39.7s  Pokey  It's a door.
+ok         6950 -> x7194   lag   244 @  44.8s  Dot    A fern AND a door? Ferns are worse than 
+ok        12900 -> x12985  lag    85 @  73.3s  Dot    That was just dew. Dew is a liar.
+ok        14300 -> x14549  lag   249 @  80.4s  Pokey  Hold it steady. I'll do the crouching.
+ok        33750 -> x33823  lag    73 @ 190.4s  Dot    Some! Of... however many. I didn't count
+BAR PASS
