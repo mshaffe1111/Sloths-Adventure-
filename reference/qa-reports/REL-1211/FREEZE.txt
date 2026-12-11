@@ -1,0 +1,7 @@
+REL-1211 FREEZE of the 0.10.10 candidate (3-6 "Grandma's Things", 3-7 "The Hidden Door", 3-8 "Throw the Light"), pushed WITHOUT [skip ci].
+Its code is e211e23f77219cdba91bfa919637413b9b862780's (git diff --quiet outside reference/qa-reports/REL-1211). In order, by hash, --no-ff:
+  f55b1115b (REL-1210's frozen 3-6 5d5c2a2e8 + reports) -> t-direct-37 09c55760f (8355a74fc) -> What's New 3-6+3-7 (f91fdcf0d)
+  -> t-eng-hush 41fc2065f (3d1c7e466) -> t-eng-slot d465c3eb7 (09f1db76f) -> t-eng-tests 2c04f866c (a93ceb0c3)
+  -> t-eng-slot a00c1dd14 (1721bef9f) -> t-eng-slot 49edfce34 (da43d41e1) -> t-direct-37 57864a2e3 (0a859a102)
+  -> t-direct-38 8c84a38fe (3b7bca69b) -> What's New 3-8 (e211e23f7).
+The lead's word to freeze: 6:44 PM ET 12-11 (ruling (1): the two 3-8 water lives at pit E / pit F are known).
