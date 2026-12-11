@@ -1,4 +1,5 @@
-# touched (direct importers, engine card rule 7; tools/team/touched.ts is not in the repo) 98be3f7e7..b86576263: 26 changed source files (backdrop, beadArt, beadCamera.test, beadCheck.test, beadCheck, beadHall.test, beadRoomArt, beadHarness, lay, lianaHarness, shaftHarness, engine, eyes, helpRungFlight.test, backdropPiece, eyesPiece, puzzleKit, puzzlePlay, realPlay, shaftHall.test, stagePiece.types, threadFixtureStage, beadshoot, beadBots, castBots, firsttimer)
+# tools/team/touched.ts (from origin/release-0.10.10) 98be3f7e7 b86576263; the same 283 as my import-graph list; vs 34aa5e276 it lists 133, all inside these
+# touched.ts 98be3f7e7..b86576263: 21 changed source files (backdrop, beadArt, beadCheck, beadRoomArt, beadHarness, lay, lianaHarness, shaftHarness, engine, eyes, backdropPiece, eyesPiece, puzzleKit, puzzlePlay, realPlay, stagePiece.types, threadFixtureStage, beadshoot, beadBots, castBots, firsttimer)
 src/components/ctestPicker.test.ts
 src/components/keepAwake.test.ts
 src/game/barRows.test.ts
@@ -282,3 +283,4 @@ tools/inspect/wheelBoard.test.ts
 tools/inspect/wheelRide.test.ts
 tools/inspect/wheelStepOff.test.ts
 tools/validate/validate.test.ts
+# 283 test files
