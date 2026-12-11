@@ -1,0 +1,9 @@
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot F1-roof-ditch-close-upright.png {"t":3.77,"px":5190,"py":890,"hp":5,"hang":false,"down":false,"said":""}
+shot F2-roof-ditch-beside-upright.png {"t":6.07,"px":5320,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot F3-roof-shelf-from-the-crawl-upright.png {"t":8.4,"px":5200,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot F1-roof-ditch-close-sideways.png {"t":3.67,"px":5190,"py":890,"hp":5,"hang":false,"down":false,"said":""}
+shot F2-roof-ditch-beside-sideways.png {"t":5.97,"px":5320,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot F3-roof-shelf-from-the-crawl-sideways.png {"t":8.27,"px":5200,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+no page errors

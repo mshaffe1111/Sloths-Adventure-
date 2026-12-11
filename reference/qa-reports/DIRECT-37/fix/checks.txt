@@ -1,0 +1,6 @@
+# head da068cfb6
+tsc exit 0
+registrycheck 3-7: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+# bots to the exit: 8/8; the quickest 153.5 s
+# pass 12
+# fail 0
