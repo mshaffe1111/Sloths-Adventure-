@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 12:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -19,8 +19,8 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
 
 ## Live
 - 0.10.9 LIVE since 11:27 PM 12-09 (3-4, 3-5, the help ladder): main 717888b01 (CHECKED 12-11: origin/main unchanged), APK v0.10.9-53.
-- Matt's test link EnK5 = 1796946719-93be (12-10 6:52 PM): 3-6 at 39708af4b with the PROPOSED words (now approved), before ENG-36R's
-  fixes: it still shows "BUTTONTIN" and the lime shape at the last hollow.
+- Matt's test link EnK5 = 1797012136-e3b4 (1:02 PM): the 0.10.10 candidate, release head 5d5c2a2e8 (3-6 as it ships). Built by the lead
+  (build.py, 426 files; against the live link by checksum 10 changed, 9 removed: code only); dist-published kept locally.
 
 ## Today, Fri 12-11: what reaches Matt, and by when
 - MATT 10:16 AM: "Need to get up to 3-8 done today. Im challenging your management skill and pushing you hard today to start figuring out
@@ -96,6 +96,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   hand-built 3-6's breach, gone now 3-6 is direct (the same as 3-5 at REL-0109 9b79720d9, and 3-2/3-3). Taking it off the shrink-only list
   TIGHTENS the check. SENT: remove that one line, paintcheck --stages 3-6 --known logged, commit WITHOUT [skip ci] = the NEW FROZEN HEAD,
   cancel run 48825399288, local checks carry over only with `git diff --stat` proving the one JSON line. One new CI run (~1 h); 4 PM holds.
+  THE LEAD'S PLAY (1:02 PM, CHECKED): pagebot on vite dev at 5d5c2a2e8, 3-6 adult Normal upright and kid Easy sideways: both to the SHRINE
+  (154.8 / 158.0 s), lives 0, hits 0, rescues 0, page/console errors 0, every line in order (stills LOOKED AT: checkpoint, grotto, end
+  card both ways). The BUILT page (tools/testlink/dist served): 3-6 opens upright and sideways, 0 errors, Pokey's bell line on screen.
   CI 48829976904 at 12:51 PM (CHECKED): 25 success, 0 failure, 5 running.
   REFROZEN 11:52 AM (REPORTED, accepted): NEW HEAD 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c, run 48829976904; 48825399288 cancelled;
   diff vs 92313b3e0 outside its report = that one line only. Done on 92313b3e0 and carried: drawcheck 48/48 PASS; castBots 3-6 and 3-5 s1-40
