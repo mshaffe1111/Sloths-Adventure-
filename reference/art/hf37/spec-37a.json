@@ -1,0 +1,173 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "rootknot-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one enormous ancient gnarled knot of tree roots, thick twisting roots braided and knotted together into a great round tangle taller than it is wide, roots reaching down into the ground and up out of view, deep brown bark with blue-green cave moss, a few tiny glowing blue-green specks in its cracks, old and gentle, a landmark in a dark cave, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootknot-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one enormous ancient gnarled knot of tree roots, thick twisting roots braided and knotted together into a great round tangle taller than it is wide, roots reaching down into the ground and up out of view, deep brown bark with blue-green cave moss, a few tiny glowing blue-green specks in its cracks, old and gentle, a landmark in a dark cave, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootknot-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one enormous ancient gnarled knot of tree roots, thick twisting roots braided and knotted together into a great round tangle taller than it is wide, roots reaching down into the ground and up out of view, deep brown bark with blue-green cave moss, a few tiny glowing blue-green specks in its cracks, old and gentle, a landmark in a dark cave, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "river-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground a hidden glowing river flowing through a long cave, the water itself glowing soft blue-green from thousands of glowworms on the low rock roof reflected in it, silk threads hanging from the roof, mossy rocks along both banks, the river winding away into the distance, dark teal and deep blue shadows, wonder and calm, the big reveal, no characters",
+   "seed": 11,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "river-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground a hidden glowing river flowing through a long cave, the water itself glowing soft blue-green from thousands of glowworms on the low rock roof reflected in it, silk threads hanging from the roof, mossy rocks along both banks, the river winding away into the distance, dark teal and deep blue shadows, wonder and calm, the big reveal, no characters",
+   "seed": 23,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "river-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, deep underground a hidden glowing river flowing through a long cave, the water itself glowing soft blue-green from thousands of glowworms on the low rock roof reflected in it, silk threads hanging from the roof, mossy rocks along both banks, the river winding away into the distance, dark teal and deep blue shadows, wonder and calm, the big reveal, no characters",
+   "seed": 37,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "rivermouth-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the dark arched mouth of a cave tunnel in a mossy blue rock wall, the tunnel going back into the rock, soft blue-green light glowing from deep inside the tunnel, a few hanging roots over the arch, mossy rim, only the rock around the opening, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rivermouth-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the dark arched mouth of a cave tunnel in a mossy blue rock wall, the tunnel going back into the rock, soft blue-green light glowing from deep inside the tunnel, a few hanging roots over the arch, mossy rim, only the rock around the opening, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rivermouth-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the dark arched mouth of a cave tunnel in a mossy blue rock wall, the tunnel going back into the rock, soft blue-green light glowing from deep inside the tunnel, a few hanging roots over the arch, mossy rim, only the rock around the opening, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "tunnel-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, inside a low narrow rock tunnel deep underground, seen flat from the side, the back wall of smooth dark blue cave rock with damp moss, a row of tiny sleeping glowworms along the low roof, dim, dark teal and deep blue shadows, an even repeating wall that can tile left to right, no opening, no characters",
+   "seed": 11,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "tunnel-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, inside a low narrow rock tunnel deep underground, seen flat from the side, the back wall of smooth dark blue cave rock with damp moss, a row of tiny sleeping glowworms along the low roof, dim, dark teal and deep blue shadows, an even repeating wall that can tile left to right, no opening, no characters",
+   "seed": 23,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "tunnel-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, inside a low narrow rock tunnel deep underground, seen flat from the side, the back wall of smooth dark blue cave rock with damp moss, a row of tiny sleeping glowworms along the low roof, dim, dark teal and deep blue shadows, an even repeating wall that can tile left to right, no opening, no characters",
+   "seed": 37,
+   "w": 1344,
+   "h": 768,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion"
+  },
+  {
+   "name": "rootroll-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick cave root rolled up into a tight round coil like a rolled rope, tied with a twist of thinner root, brown bark with green moss, hanging from a short stub, friendly and simple, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootroll-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick cave root rolled up into a tight round coil like a rolled rope, tied with a twist of thinner root, brown bark with green moss, hanging from a short stub, friendly and simple, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootroll-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick cave root rolled up into a tight round coil like a rolled rope, tied with a twist of thinner root, brown bark with green moss, hanging from a short stub, friendly and simple, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootstrand-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick cave root hanging straight down, a single climbable root strand from top to bottom, knobbly brown bark with green moss and small leaf sprouts, evenly thick all the way down, a knot where it is tied at the very top, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootstrand-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick cave root hanging straight down, a single climbable root strand from top to bottom, knobbly brown bark with green moss and small leaf sprouts, evenly thick all the way down, a knot where it is tied at the very top, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  },
+  {
+   "name": "rootstrand-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long thick cave root hanging straight down, a single climbable root strand from top to bottom, knobbly brown bark with green moss and small leaf sprouts, evenly thick all the way down, a knot where it is tied at the very top, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, cast shadow, sky, scenery behind, cave walls, sloth, people, gore, blood, cropped, cut off"
+  }
+ ]
+}
