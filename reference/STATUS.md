@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -344,6 +344,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   within 26 px), toy shaftHarness.ts (twist: 220 px deadly pit, cradle on the far lip), shaftHall.test. REPORTED: (A) planted RED x2, touched 36
   files 345/345, registrycheck PASS, lock 102/102; (B) castBots 3-82/3-83 108/108 each, bead tests 30/30, planted skill-off 9 lines FAIL (8/108
   runs still latch without it, untraced: named). Sent to DIRECT-38 (its island top must be within 60 px of the near floor for the skill).
+  2:49 PM: ENG-38B laid 3-8's exact beat-6 shape on a side toy (t-eng-38b-cradlegap 918dfd059, NOT merged): 108/108 with AND without the skill (the old
+  send-it-on move lands the bead in the island cradle's mouth). RULED (a): 58385dfe0 stands; beat 6 does not hang on the new skill.
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
