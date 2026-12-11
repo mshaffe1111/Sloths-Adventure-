@@ -59,3 +59,19 @@ export function beadFaults(rooms: readonly RoomSpec[], platforms: readonly Platf
   });
   return out;
 }
+
+/**
+ * where a bead room's bead can lie and light (ENG-38C; levelCheck's dark-zone gap rule reads it): landed on each light-only ledge where
+ * beadThrows lands it, or set down anywhere on the room's ground (lying on it, its middle `r` over it). The bead's light is the game's
+ * own (ITEM.bead.light). `null` for a room with no bead.
+ */
+export function beadLight(room: RoomSpec, ri: number, platforms: readonly Platform[]): { box: ReturnType<typeof roomBox>; lights: (x: number, y: number) => boolean } | null {
+  if (!room.pieces.some((q) => q.kind === 'item' && q.variant === 'bead')) return null;
+  const r = ITEM.bead.r, light = ITEM.bead.light ?? 0;
+  const landed = beadThrows(room, ri, platforms).found.map((t) => ({ x: t.land, y: platforms.find((p) => p.id === kitPlatId(ri, t.ledge))!.y - r }));
+  const ground = room.ground.map((id) => platforms.find((p) => p.id === id)).filter((p): p is Platform => !!p && p.width > 2 * r);
+  const lights = (x: number, y: number): boolean =>
+    landed.some((b) => Math.hypot(b.x - x, b.y - y) <= light) ||
+    ground.some((g) => Math.hypot(Math.max(g.x + r, Math.min(g.x + g.width - r, x)) - x, g.y - r - y) <= light);
+  return { box: roomBox(room, platforms), lights };
+}

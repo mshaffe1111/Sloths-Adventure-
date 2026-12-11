@@ -21,6 +21,7 @@ import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
 import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
+import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
@@ -54,6 +55,10 @@ import {
   TIMED,
   type AirBody,
 } from './physics.ts';
+
+type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
+/** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
+const beadRoomsOf = (stage: GeneratedStage): BeadRoomLight[] => (stage.kit?.rooms ?? []).map((room, ri) => beadLight(room, ri, stage.platforms)).filter((b): b is BeadRoomLight => !!b);
 
 export interface CheckResult {
   ok: boolean;
@@ -447,6 +452,9 @@ export interface CheckOptions {
    * by its room, so none is a reach error, and the room solver was most of a room stage's build (8-3 about 0.9 s of 1.1 s, 2026-10-31)
    */
   rooms?: boolean;
+  /** the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight): handed by the puzzle-room path to its solved walk,
+   *  which carries no kit (ENG-38C). Unset: read from the stage's own kit */
+  beads?: () => BeadRoomLight[];
   /** 1-1 only (R-165.61, gen2 checkStage): the flown arcs (gen2/reach.ts linkArcs). A level jump (the landing no more than 20 px up) is
    *  linked when a flown move crosses it, besides the closed form; every other stage passes none and links exactly as before */
   arcs?: JumpArcs;
@@ -525,7 +533,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   // a stage with puzzle rooms (puzzleKit.ts): the stage is walked as it is once every room is solved (its gates open, its lifts up), and
   // each room is checked on its own, symbolically, that it can be solved (puzzleCheck.ts), on this graph with its gates shut as walls
   if (stage.kit?.rooms.length && !opts.walls) {
-    const res = validateStage(kitSolved(stage), { ...opts, walls: [] });
+    // (the solved walk carries no kit: its dark-zone gap rule is handed the bead rooms of the stage as laid, worked out only if asked)
+    let beads: BeadRoomLight[] | null = null;
+    const res = validateStage(kitSolved(stage), { ...opts, walls: [], beads: () => (beads ??= beadRoomsOf(stage)) });
     if (opts.rooms === false) return res;
     const graphFor = (platforms: GeneratedStage['platforms'], walls: readonly KitWall[], vines?: GeneratedStage['vines']) => {
       let g: CheckGraph | null = null;
@@ -1144,6 +1154,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     if ((!near || !far) && !r.wheelPond) errors.push(`river at x=${Math.round(r.x0)} has no bank at one end`);
   }
 
+  // the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight), worked out once, only when a dark gap asks
+  let beadMemo: BeadRoomLight[] | null = null;
+  const beadRooms = () => (beadMemo ??= opts.beads ? opts.beads() : beadRoomsOf(stage));
+
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
   for (const z of stage.zones ?? []) {
@@ -1159,17 +1173,23 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
     if (z.kind === 'dark') {
-      // every gap in the dark must have fireflies close enough to light it
+      // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
+      // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);
       // (a gap is open ground between the furthest anything has reached so far and the next piece: a stone standing on a floor that runs
       // on past it leaves no gap)
       let reach = solids.length ? solids[0].x + solids[0].width : 0;
+      let lip = solids[0];
       for (let i = 1; i < solids.length; i++) {
         const gap = solids[i].x - reach;
         const mid = reach + gap / 2;
-        reach = Math.max(reach, solids[i].x + solids[i].width);
+        // (the gap's middle at the height between its two lips: the piece it opens from and the piece it closes on)
+        const y = (lip.y + solids[i].y) / 2;
+        if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
-        if (!(z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
+        if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
+        if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
+        errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
       }
     }
     if (z.kind === 'crumble') {
