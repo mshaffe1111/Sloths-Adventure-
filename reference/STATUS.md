@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -323,6 +323,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:35 PM: ENG-38B FOLLOW-UP (A) EARLY c18794439 [skip ci] on e143ed46e. CHECKED diff: lay.ts BEAD_LEDGE_IDS 24 -> 32, stageDrawKeys.ts hum-grotto only for
   'grotto' (the shaft warms itself in backdropPiece start(); not drawn until loaded, no wait), beadCheck/stageSheets tests. REPORTED tsc 0, 5/5,
   new stageSheets test green; planted, touched 36, registrycheck, lock running. Sent to DIRECT-38 to merge. (B) next, hard stop 3:45 PM.
+  2:39 PM: DIRECT-37 2:39 PM on 4503b8e80 (REPORTED): castBots 40 both all to the exit, none under 2:00, medians kid 156.4/155.4 adult 152.3/152.8; 22/360
+  rescues (20 named R2 miss + 2 kid crawl roots); the dead-end pair SEEN in order by a page probe (upright + sideways, both settings, 0 page errors);
+  Too-dark 0. Her second river card LATE in all 4 traces (626-663 vs the 600 bar). RULED (A): lay it at 14150 (lines only) and re-run traces + lock
+  on that head; castBots need not re-run for a lines-only move (diff to show it).
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
