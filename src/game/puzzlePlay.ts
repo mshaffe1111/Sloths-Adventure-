@@ -170,6 +170,8 @@ interface KnotRun { spec: Extract<PieceSpec, { kind: 'knot' }>; x: number; y: nu
 interface LadderRun { spec: Extract<PieceSpec, { kind: 'ladder' }>; x: number; y: number; vine: Vine | undefined; down: boolean; show: number }
 interface TeapotRun { spec: Extract<PieceSpec, { kind: 'teapot' }>; x: number; y: number; plat: number; tipped: boolean; t: number; full: boolean; path: Array<{ x: number; y: number }>; spills: number }
 interface GlowRun { spec: Extract<PieceSpec, { kind: 'glow' }>; x: number; y: number; on: boolean }
+/** a latched cradle's framing (camFocus): him, it and its gate in one view this long (s) */
+const CRADLE_FRAME = 2.2;
 /** the cradle (ENG-38B): where its foot stands, the floor it sits on, latched (for good), and its glow coming up (0..1) */
 interface CradleRun { spec: Extract<PieceSpec, { kind: 'cradle' }>; x: number; y: number; plat: number; lit: boolean; show: number; at: number }
 interface MoonRun { spec: Extract<PieceSpec, { kind: 'moonflower' }>; x: number; y: number; open: boolean; show: number; at: number }
@@ -1439,8 +1441,9 @@ export class KitPlay {
         room.changes++;
         h.sfx('gate');
         g.openAt = this.t;
-        // the first time a far gate opens, the view goes to it for a moment
-        if (!g.panned && Math.abs(g.x - p.x) > 420 * ROOM_CAM.far) {
+        // the first time a far gate opens, the view goes to it for a moment (a cradle's gate: camFocus frames him, the cradle and the gate
+        // together instead, ENG-38B: the pan to the gate alone left him off an upright screen)
+        if (!g.panned && !room.cradles.some((c) => c.spec.id === g.spec.open) && Math.abs(g.x - p.x) > 420 * ROOM_CAM.far) {
           g.panned = true;
           this.pan = { x: g.x, y: g.y - 90, t: ROOM_CAM.pan };
         }
@@ -2050,6 +2053,16 @@ export class KitPlay {
     //  view leans to it and frames the ledge it lies on with him (beadFocus); in his hands the room lets go and the view follows him as
     //  it does anywhere, eased out over ROOM_CAM.blend by the engine. Every other room as before)
     const room = this.rooms[this.inRoom];
+    // (a cradle just latched (ENG-38B): him, the cradle and the gate it lifts, in one view, for CRADLE_FRAME s, eased in and out by the
+    //  engine's room blend; the bead rolling home to him is between them)
+    const cr = room.cradles.find((c) => c.lit && this.t - c.at < CRADLE_FRAME);
+    if (cr) {
+      const g = room.gates.find((q) => q.spec.open === cr.spec.id);
+      let box = unionBox(heroBox(p.x, p.y), { x0: cr.x - CRADLE.w / 2 - 12, x1: cr.x + CRADLE.w / 2 + 12, y0: cr.y - CRADLE.h - 20, y1: cr.y + 8 });
+      if (g) box = unionBox(box, this.pieceBox(room, g.spec.id)!);
+      this.framed = box;
+      return { x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2, zoom: fitZoom(vw, vh, box, floor), pan: false, box };
+    }
     const bead = room.items.find((q) => ITEM[q.variant].rollHome);
     if (bead && (bead.mode === 'held' || bead.mode === 'gone')) return (this.framed = null);
     const f = bead ? this.beadFocus(room, bead) : this.focusPt;
