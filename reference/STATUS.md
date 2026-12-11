@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -700,6 +700,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   RULE is a second step (slotcheck 1-16 with it on the fixed head: 0 or a list; anything outside the three shapes STOPS to the lead, never listed);
   generator fixes first. Every push [skip ci] tonight, the final too. Hard stop 9:28 PM. NEXT LIST (its finding): a soft pit floor ending at a thin
   lip's side at any depth lets him walk off into the hole under the lip (pitHoleFill fills only to earth within PIT_JOIN; 1-1 softFalls sets him back).
+  6:44 PM: ENG-FALL rise probe (CHECKED by it in RealPlay, REPORTED): W4 Normal falls from rise 15; Easy and 1-1 from 21 (assist +6): band (14, plank+2].
+  REL-1211 PRE-FREEZE (REPORTED, on e211e23f7, pushed 8efd3eb56): lock x2 vs main 99/102, only 3-6/3-7/3-8, run1 == run2; vs REL-1210's lock only 3-7/3-8
+  (3-6 byte-for-byte the approved one); registrycheck PASS (7 hand-made); 16 critical files 245/246 + 1 todo; castBots 3-7 s1-12 108 to the shrine, 4
+  rescues all R2; castBots 3-8 s1-12 108 to the shrine, 0 rescues, 2 water lives (kid N s8 pit F, child E s4 pit E; both reach the shrine). RULED:
+  FREEZE NOW; the two lives are deadly pits doing their job, the same class as DIRECT-38's s1-40 counts (kid N 5, child N 2, child E 4); named in REPORT.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
