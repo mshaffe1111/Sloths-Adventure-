@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -330,6 +330,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   2:40 PM: DIRECT-38 2:39 PM (REPORTED): merged c18794439 (431bd8c71, clean); registrycheck 3-8 clean, nothing held. Unit suite find: 3-8 is World 3's
   book stage (finds.ts FIND_STAGE): w3_book laid in the breather by a fern (finds/findsPlaced green; stageSheets row props2). WORDS (the lead):
   w3_book hint 'Between the thorn-vine swings...' (the old 3-8) -> "Throw the Light: after the pits, rest where it's quiet."
+  2:42 PM: DIRECT-37 FROZEN HEAD e4f3903d7. CHECKED: diff vs 4503b8e80 = one line, say.river2 14050 -> 14150 (castBots counts on 4503b8e80 stand).
+  Traces, lock and stills running on it; final push with report ~3:15 PM. DIRECT-38 typed two wrong hashes (now pastes from git): daily-close note.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
