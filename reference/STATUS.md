@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:19 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -47,6 +47,9 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
 - ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r at 98be3f7e7 (jobs 1-6 ACCEPTED 12-10). JOB 7 GO 10:09 AM: the rock cover draws its
   one face at its own scale, k = max(1, h/fh), mirrored copies across (fernArt.ts coverBake :392-399); bar: planted stretch RED, before/after
   stills of every rock cover both ways (the lead looks at each), tsc, fernArt importers green, drawcheck 3-6 + 3-88, lock nothing laid moves.
+  10:19 AM: c0b3427d0 (code 51dbbf233). Job 7 LOOK ACCEPTED: the lead LOOKED at door 2 closed before/after, upright and sideways: the lime
+  shape gone, the face at its own scale, the first mirror join ~570 px in from the mouth (not behind the door). REPORTED: 37/37, planted
+  old scale RED, lock 3-6 unchanged, 3-88 hashed identical. Job 8 (UI-22 reads stageDescription) + tools/team/touched.ts: runs in flight.
 - DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36 at 0860ea831. GO 10:10 AM (budget 1 h 15, hard stop 2 h). Part 1: merge
   98be3f7e7; tsc, directLevel36 + touched, registrycheck 3-6, castBots 1-40 with rows, 4 traces, walked crouch probe; the approved-words
   comment (dotLinesData.ts:207). Part 2 after job 7: merge, tsc, drawcheck 3-6, every still (door 2 and the grotto mouth first).
