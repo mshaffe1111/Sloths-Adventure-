@@ -30,8 +30,10 @@ export const SHAFT_ROW = {
   ledges: COLS.map((x, k) => ({ x, y: LOW - RISE * (k + 1), w: W })),
   shelf: LOW - RISE * 9, shelf0: BASE + STEP + W / 2 + 20,
   /** the twist: the pit across the shelf (its near and far lips), the light-only ledge in it, the cradle on its far lip, the gate, the way out */
-  pit: [2260, 2500] as const, pitLedge: { x: 2380, y: LOW - RISE * 9, w: 100 },
-  topCradle: 2520, topGate: 2700, exit: 2880,
+  //  (the cradle sits on the far lip, its pot over the edge; a throw in from the near lip lands 230-280 px out, so the spot is 8-54 px back
+  //  from the lip; the light-only ledge is near the near lip, so a bead sent on from it (a forward throw, ~263 px) flies past the cradle)
+  pit: [2260, 2480] as const, pitLedge: { x: 2310, y: LOW - RISE * 9, w: 80 },
+  topCradle: 2495, topGate: 2760, exit: 2900,
   /** the eye pairs: on the shaft's dark left side, low and high (each leaves as the bead lights the span under it) */
   eyes: [{ x: 1250, y: LOW - 300 }, { x: 1250, y: LOW - 800 }],
 } as const;
