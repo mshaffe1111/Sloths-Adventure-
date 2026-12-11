@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -663,6 +663,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   thread.test.ts), tsc 0; running registrycheck, the delta's tests (directLevel37, thread, levels, stageQuality), castBots 3-7 s1-12 both. WHAT'S
   NEW (decided 4:29/4:31 PM, re-confirmed): title 'Deeper into the dark'; 3-6 x3, 3-7 x2, 3-8: "New stage: Throw the Light. I carry a warm
   glow-bead." / "I throw it up or across, then follow its light. If I miss, it rolls back to me." Stand as written ('warm' still in the hold card).
+  6:15 PM: REL-1211 PHASE 2a GREEN (REPORTED, pushed f44fdb1af) on 0a859a102: registrycheck PASS (6 hand-made levels' sheets, 3-2..3-7); directLevel37 +
+  thread + levels + stageQuality 70/70 (the old 3-7's four CI reds gone); castBots 3-7 s1-12 both 108 rows to the shrine, 0 lives/hits/dark.unlit,
+  4 rescues all the named R2 miss, none under the floor. Union set still running (next line 6:26). Waiting: 3-8's final.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
