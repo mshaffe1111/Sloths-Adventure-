@@ -1,0 +1,24 @@
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":150.1,"x":15563,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.5s x8154: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.6s x7868: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.7s x7613: DotFlick up into the trunk to grab it.Skip tips
+  SAID 9.7s x7267: DotSlide your thumb to creep along.
+  SAID 21.1s x6202: Dot+1Slide your thumb to creep along.
+  SAID 24.7s x5806: DotFlick up to hop up or over.
+  SAID 31.8s x5211: Dot+1Flick up to hop up or over.
+  SAID 69s x1662: DotIt was hanging there the whole time?!
+  SAID 72.6s x1124: Dot+1It was hanging there the whole time?!
+  SAID 74.1s x969: Dot+2It was hanging there the whole time?!
+  SAID 74.6s x831: DotSlide your thumb down to climb down.
+  SAID 75.1s x693: Dot+1Slide your thumb down to climb down.
+  SAID 81.2s x1454: DotSlide your thumb down to climb down.
+  SAID 89.9s x3858: Dot+1Slide your thumb down to climb down.
+  SAID 104.2s x7800: DotI can still hear it humming. It's being very patient with us.
+  SAID 109.3s x8310: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 127.1s x10198: DotThat's our dead end. I hate it from up here too.
+  SAID 140.9s x13120: DotIt's a river. A glowing river.
+  SAID 145s x14244: Dot+1It's a river. A glowing river.
+  SAID 146.5s x14658: DotOkay, I take back some of what I said about the dark.
+  SAID 147.6s x14962: Dot+1Okay, I take back some of what I said about the dark.
+  SAID 149.1s x15362: Dot+2Okay, I take back some of what I said about the dark.
+EXIT 0
