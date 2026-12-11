@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -84,6 +84,15 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   13200 through Pokey's line: on screen during the crouch (2-4 ms after release, REPORTED); the wrong fern's line 1.70-1.73 s. ACCEPTED 7:27 PM.
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
+  CHECKPOINT 2 (7:28 PM), lock READ by the lead (5510fabfb): main 717888b01 'wrote 3264 builds of 102 stages' EXIT 0; phase-1 8a56d1857
+  '--check main --intended 3-6' EXIT 0; lockdiff 101/102, only 3-6 (32 builds). CHECKED. Branch pushed [skip ci] (0 runs, REPORTED).
+  WHAT'S NEW 0.10.10 APPROVED 7:28 PM: "Ferns in the dark": 1 "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark."
+  2 "A glowworm rides on Dot. In her light, the right fern glints, and I crouch to look." 3 "Dot says her words at the right spot now,
+  not after I've walked past." (each with file:line; re-checked on phase 2).
+  FOUND by REL-1210: 3-6's old stage hints (dotLinesData.ts:175 hint.3-6.search 'Crouch beside one that rustles' / 'Slide down by a
+  rustling fern to search.'; :183 hint.3-6.dark 'Stand still, and the glowworms help you look') were written for the old 3-6 and break
+  Matt's 12-04 ruling (glint, not rustle). RULED: DIRECT-36 swaps rustles/rustling -> glints/glinting; retires hint.3-6.dark if untrue
+  (no new words); where and when each shows first. Both go to Matt with his words answer.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
   brief briefs-1210/rel-1210.txt. Started 6:54 PM, early on purpose: PHASE 1 now = t-direct-36 d5b8b8a41 (code 6c0887576) then
   t-eng-headdrift 6080db08e; PHASE 2 = DIRECT-36's final hash (adds 36K 39708af4b and reports). Expected lock: only 3-6 moves.
