@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:15 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -58,7 +58,9 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
   3-6/3-88 PASS 4 of 4; touched.ts lists stagePlanGoals.test.ts for 39708af4b..HEAD, and vs 98be3f7e7 lists fernArt + stagePlanGoals,
   the lead ran both: 5/5. Its 280-file importer run (vs 39708af4b, all 8 jobs): files 1-221 run, 0 new fails (REPORTED). STOPPED by the
   lead 11:14 AM: files 222-279 are covered by REL-1210's full set on the shipping head within 2 h (RULES 6, no repeat). Closing out: logs
-  as they are, report final, then archived. Its lane goes to ENG-37B.
+  as they are, report final. FINAL b88d41a88 (logs only after 3aa4ebf5c: CHECKED by diff): runner 1 files 1-130 ok 1067, runner 2
+  files 131-160 ok 231, file 280 2/2, only the known TODO R-165.312 not ok, 0 fail (REPORTED). ARCHIVED 11:15 AM; cost $16.79 (12-10 6:08 PM
+  to now, the session's own usage). Its lane went to ENG-37B.
 - DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36. Part 1 DONE (c953864cc; castBots 1-40 rows CHECKED). PART 2 GO at 10:39 AM on
   3aa4ebf5c (not waiting on 36R's long run; a red there stops it): merge, tsc, touched.ts vs c953864cc and every file, registrycheck,
   drawcheck 3-6, every still (door 2 and the grotto mouth first). Budget 45 min, hard stop 1 h 15. The lead looks at every still.
