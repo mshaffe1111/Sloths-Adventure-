@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 1:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -260,6 +260,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   upright screen; the eye pair slides off in sequence over 1.35 s; ledge dark then lit by a landed bead; the climb; the painted shaft from
   below. ASKED before acceptance: which object is the gate and does shot 3 read OPEN (the stone pillar still seems to stand on the floor).
   DIRECT-37: origin still 35cb29c4c (its later heads local only): told to push [skip ci].
+  2:04 PM: ENG-38B checkpoint (b) 2:02 PM (REPORTED): FINAL CODE HEAD e143ed46e (bf5151b02 a latched cradle frames him + cradle + gate
+  2.2 s; toy 3-82 dark rows up the shaft, the low eye pair at 300 px); castBots 3-82/3-83 108/108 each; drawcheck PASS; importers 313/313;
+  planted all RED; lock re-check and touched 283 in flight. CHECKED: c3e9a2797 after e143ed46e is report + pics only (33 files, all under
+  reference/qa-reports/ENG-38B). Rough spot named: sideways the low eye pair is not in the eyes frames (accepted as named). Gate question re-asked.
+  2:04 PM: THE LEAD'S MISS: ENG-38C's brief was committed 1:36 PM but NEVER SENT (the session sat idle after its 1:56 final; no t-eng-38c on origin).
+  SENT now, BASE CHANGED to e143ed46ed7b0ea794f9578dfb6dd6f0476d19c4 (38B's toy rows changed after b86576263, and they are what the fix must
+  validate to []); clock 40 min from its start, hard stop 1 h (~3:05-3:10). Cost of the miss: about 30 minutes on 3-8's path.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
