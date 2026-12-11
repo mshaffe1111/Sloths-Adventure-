@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 3:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -373,6 +373,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Hall's end; 'So dark' only in 2 stills; plain dark earth under the far ledge upright). Two non-skip CI pushes (owned).
   2:59 PM: THE LEAD'S CHECK of 3-7 (rule 1): registrycheck --stage 3-7 on 09c55760f PASS (CHECKED). Page plays running (adult Normal upright, kid
   Easy sideways, pagebot on vite dev from a worktree of 09c55760f).
+  3:01 PM: REL-1211 BRIEF written (briefs-1211/rel-1211.txt): ONE release on release-0.10.10 (stays 0.10.10, never shipped) from f55b1115b;
+  phase 1 = DIRECT-37 09c55760f (after the lead's play accepts it), phase 2 = DIRECT-38's final; lock: 3-6/3-7/3-8 move, nothing else; the
+  whatsNew 0.10.10 entry gains a 3-7 and a 3-8 line (the lead's word); freeze push is the one CI run; xhigh; hard stop 6 h. Starts when 3-7 is
+  accepted, so the merge and early checks run while DIRECT-38 finishes.
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
   pit H the carry ledge), 25 ledges, 16,290 wide, 10 flags re-spaced; layout tests 9/9; validateStage [] both, rooms on. Unit suite run 1 cut by
   the 30-min background limit at 1,730 (3 reds = the find, fixed); whole suite restarted on fb6e5be0e (~90 min). castBots s1-3 running.
