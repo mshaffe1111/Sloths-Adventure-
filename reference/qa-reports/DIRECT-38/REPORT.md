@@ -43,7 +43,8 @@ no throw down onto a ledge under the lip: engine line's list).
   - Quick median (kid and adult) about 157 s; no run under 2:00 (min 145.7). **The one rescue:** child Normal seed 35 at x 13329, in the
     shaft (the 3-82 toy's numbers), retraced: shrine 390.7 s, rescueXs [13329]. **Pit C:** no rescue in any tier; cradle=3 in every
     passing run; the kid's lives there fell from 66 to 5 (Normal) and 34 to 0 (Easy) when the island went from 80 to 120 wide.
-- **Planted skill-off FAILS:** PLANTED
+- **Planted skill-off FAILS:** `3-8, skill OFF (planted): 9 bot/setting lines FAIL` (seeds 1-2, every line 0/2; logs/planted-off.txt).
+  **Put-pasts 0:** `3-8, skill on: 0 bot/setting lines FAIL; put-pasts 0` (seeds 1-3, all 9 lines 3/3; logs/putpast-on.txt; probes/planted38.ts).
 - **seedlist --check:** not run: "no listed stage 3-8" (a direct level has one fixed layout; accepted by the lead 3:06 PM).
 - **paintcheck 3-8 --known:** PASS, 0 known ids seen; the old 3-8's 9 ids came OFF paintcheck.known.json (shrink-only); knowncheck PASS.
 - **The lock vs the base** (the head minus 3-8's files): `lock: 101/102 stages unchanged`; only 3-8 moved, intended (logs/lock-check.txt).
