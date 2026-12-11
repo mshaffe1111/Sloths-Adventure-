@@ -240,3 +240,22 @@ for (const setting of ['easy', 'normal'] as const) {
     }
   });
 }
+
+// ───────────── the room check knows the cradle and the light-only ledge (ENG-38C) ─────────────
+// puzzleCheck's solver said "room beads-1: its way on (gate2) can never be opened" on this toy: it knew no cradle (a glowing thing set or
+// thrown in latches it, and its latching gate lifts), it flew a thrown bead through every unlit light-only ledge (in play the thing's own
+// light makes each solid as it comes: it can only touch a ledge it lights), and it took the ledge he stood on away once he picked the bead
+// up (in play a shown ledge never goes out from under his feet). Taught all three, the toy validates CLEAN, both settings.
+{
+  const { layDirect } = await import('./direct/lay.ts');
+  const { validateStage } = await import('./levelCheck.ts');
+  for (const s of ['normal', 'easy'] as const) {
+    test(`ENG-38C ${s}: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges`, () => {
+      setDifficulty(s);
+      DIRECT_LEVELS[SHAFT_TOY] = { id: SHAFT_TOY, layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
+      const cfg = threadFixtureLevel(SHAFT_TOY);
+      const st = withFixtureConfig(cfg, () => layDirect(cfg, layout(s), s));
+      assert.deepEqual(validateStage(st).errors, [], s);
+    });
+  }
+}
