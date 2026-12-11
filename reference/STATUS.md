@@ -13,6 +13,9 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
 - 12-04 (archive 2026-12-04-log.md:20-37): 3-6 = the board's mix WITH THE LEAD'S CHANGE: the right fern GLINTS IN DOT'S LIGHT (not
   stillness). The page: `git show origin/t-board-36:reference/design/v2/3-6.md` section 6. 3-7, 3-8, 3-9 picked the same day.
 - 12-11 10:08 AM, Matt: "Start up... Let get a few done today."
+- 12-11 2:49 PM, Matt: "3-6 is good to go.  Lets wait until later to merge and see how many of these other 3 will make it too." = 3-6
+  APPROVED, merge HELD (no PR yet; not a "push"). ONE merge later: release-0.10.10 (3-6) + whichever of 3-7 / 3-8 are ready, one PR on his
+  "push". Tonight's release session therefore builds ON release-0.10.10 (f55b1115b) and adds 3-7 and 3-8. 3-9 has not started (no pieces).
 - 12-11 10:11 AM, Matt APPROVED 3-6's words, all as written (nine lines incl. the lamp line split in two; thimble, spectacles, button tin,
   brooch, locket). 3-7 = the board's mix WITH THE LEAD'S CHANGE: threads and ledges ALWAYS THERE, dark, faint glints show them; not
   stillness (archive 2026-12-04-log.md:34). Its page: `git show origin/t-board-37:reference/design/v2/3-7.md` sections 2 and 6.
@@ -23,7 +26,7 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
   (build.py, 426 files; against the live link by checksum 10 changed, 9 removed: code only); dist-published kept locally.
 
 ## Today, Fri 12-11: what reaches Matt, and by when
-- **3-6 READY FOR PUSH, told Matt 1:07 PM** (ahead of the ~4 PM estimate): CI 48829976904 completed SUCCESS 30/30 on head_sha 5d5c2a2e8
+- **3-6 APPROVED by Matt 2:49 PM, merge HELD** to go in ONE merge with 3-7/3-8 (above). Was: **3-6 READY FOR PUSH, told Matt 1:07 PM** (ahead of the ~4 PM estimate): CI 48829976904 completed SUCCESS 30/30 on head_sha 5d5c2a2e8
   (CHECKED); REL-1210's full set REPORTED green (REPORT/PR-BODY on release-0.10.10 f55b1115b, report-only after the freeze, CHECKED by
   diff); the lead played it both ways and republished the test link (below). On "push": a non-draft PR release-0.10.10 -> main with
   PR-BODY.md, then the deploy and the APK checks (methods/release.md). REL-1210 ARCHIVED 1:07 PM; cost $25.42.
