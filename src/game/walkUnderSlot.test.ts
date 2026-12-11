@@ -59,18 +59,18 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   const c = generateAllLevels().find((q) => q.id === '4-1')!;
   const st = withGoals(generateStage({ ...c, unlocked: true }, 'normal'));
   setLayoutVariant(null);
-  assert.equal(walkUnderSlotsAll(st).length, 2, '4-1 layout 1 has two of its known slots');
+  assert.equal(walkUnderSlotsAll(st).length, 2, '4-1 layout 1 has two known slots');
   assert.ok(!validateStage(st).errors.some((e) => e.includes('walk-under slot')), 'known: not refused');
   assert.equal(walkUnderSlots(st, new Set()).length, 2, 'unlisted: refused');
 });
 
-test('the known list: exactly the live slots (layouts 1-4, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8', () => {
+test('the known list: exactly the live slots (layouts 1-16, as the release lock builds them, both settings); a listed slot that is gone fails as FIXED, still listed; never 3-6, 3-7 or 3-8', () => {
   const ids = (KNOWN.known as Array<{ id: string }>).map((k) => k.id);
   assert.equal(new Set(ids).size, ids.length, 'no entry twice');
   assert.deepEqual([...SLOT_KNOWN].sort(), [...ids].sort());
   for (const id of ids) assert.ok(!/^3-[678]\|/.test(id), `${id}: 3-6, 3-7 and 3-8 must never be on the known list`);
   const found = new Set<string>();
-  for (const c of generateAllLevels().filter((q) => !q.secret)) for (const s of ['normal', 'easy'] as const) for (let v = 1; v <= 4; v++) {
+  for (const c of generateAllLevels().filter((q) => !q.secret)) for (const s of ['normal', 'easy'] as const) for (let v = 1; v <= 16; v++) {
     setLayoutVariant(v);
     try {
       const st = s === 'easy' ? easyStage(withGoals(generateStage({ ...c, unlocked: true }, 'easy'))) : withGoals(generateStage({ ...c, unlocked: true }, 'normal'));

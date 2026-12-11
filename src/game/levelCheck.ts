@@ -29,6 +29,7 @@ import {
   PHYS,
   SAFE,
   WALL_H,
+  blockBeside,
   SIM_DTS,
   LAND_HALF,
   TAKEOFF_SLACK,
@@ -538,17 +539,20 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
  * A "walk-under slot": a solid shelf too shallow to be his wall (under WALL_H, physics.ts: engine.ts's side-wall pass skips a solid
  * lower than that) whose BOTTOM is level (within 2 px) with the top of a floor that runs up to its side. Walking along that floor into
  * the shelf, his feet are at its bottom: the shelf is no wall, nothing is under it, so he walks out under it and falls (3-7's roof walk:
- * shelves 40 thick cut by ditches 40 deep, ~750 px down to the crawl; CHECKED by the lead in RealPlay). Nothing holds him just past the
- * joint unless another floor's top runs on there at the same height (1-3's and 1-5's 25 px bumps stand on the floor they sit on: no
- * slot). A shelf 50 deep or more is a wall: he stops in the ditch and hops out. Pure: reads the stage's platforms only.
+ * shelves 40 thick cut by ditches 40 deep, ~750 px down to the crawl; CHECKED by the lead in RealPlay). Nothing holds him past the
+ * joint unless another floor's top at the same height starts within SLOT.walk of it (1-3's and 1-5's 25 px bumps stand on the floor they
+ * sit on; a short block over a short gap is walked across: no slot), or a wall at his height stands at the joint (a shallow shelf
+ * that caps a taller column is the column's top: he stops at its face). A shelf 50 deep or more is a wall: he stops in the ditch and hops out. Pure: reads the stage's platforms only.
  */
 export const SLOT = {
   /** his floor's top and the shelf's bottom count as level within this (px) */
   level: 2,
   /** the floor ends at the shelf's side within this (px) */
   joint: 6,
-  /** how far past the joint (px, his body's width: engine.ts's side pass half 19 each side) a floor must run on at that height to hold him */
-  past: 38,
+  /** a gap under the shelf he walks across with no jump (px): another floor at his height starting this near past the joint holds him.
+   *  MEASURED in RealPlay (ENG-SLOT, 1-1 layout 4's shelf widened, Normal, from rest and from a run): <= 60 walked across (a dip of up to
+   *  17 px), >= 70 fell. (STAND_SIDE keeps a foot on ~11 px past an end; his speed and the landing carry him the rest) */
+  walk: 60,
 } as const;
 /** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
 export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
@@ -570,9 +574,13 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
         // walking right: b ends where a starts; walking left: b starts where a ends
         const joint = dir > 0 ? a.x : a.x + a.width;
         if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
-        // (held: another floor's top at his feet's height runs on past the joint, under the shelf)
-        const x0 = dir > 0 ? joint : joint - SLOT.past, x1 = dir > 0 ? joint + SLOT.past : joint;
+        // (held: another floor's top at his feet's height starts within SLOT.walk past the joint: he walks across onto it)
+        const x0 = dir > 0 ? joint : joint - SLOT.walk, x1 = dir > 0 ? joint + SLOT.walk : joint;
         if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x < x1 && q.x + q.width > x0)) continue;
+        // (held: a WALL stands at the joint at his height, so engine.ts's side pass stops him there (blockBeside, his BODY_H): a shallow
+        //  shelf that only caps a taller column, World 8's step columns)
+        if (P.some((q) => q !== b && q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q)
+          && (dir > 0 ? q.x <= joint + SLOT.joint && q.x + q.width > joint : q.x + q.width >= joint - SLOT.joint && q.x < joint))) continue;
         const way = dir > 0 ? 'right' : 'left';
         out.push({
           id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${r(a.x)}-${r(a.x + a.width)} y${r(a.y)}`,
