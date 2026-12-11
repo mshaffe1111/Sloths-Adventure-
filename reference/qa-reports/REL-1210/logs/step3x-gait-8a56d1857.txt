@@ -1,0 +1,4 @@
+# gaitBare + gaitLearn + gaitBots on 8a56d18574515066ce4219ef0aabe2ab2857038a (phase-1 head)
+Thu Dec 10 19:31:14 EST 2026
+TAP version 13
+# toy, bare: 80 runs, 80 clean
