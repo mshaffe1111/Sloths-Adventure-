@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 7:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -79,6 +79,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   Pokey's line clears it (the dew card 12700/12900 holds it). APPROVED (A), data: the first rude fern (Matt's line) moves 15000 -> 17400 (an
   existing rude slot); 15000 and 15600 become wrong ferns; rude 5 -> 4. Bar: walked within 2 s both ways, the first rude fern still taught
   (stills), directLevel36 green. (B) crouch rows as kind 'info': refused (the queue rule by another door).
+  LAID 9a3b344f2 (logs 6822773ef): the lead READ the diff (15000/15600 rude -> wrong; rude1 15000 -> 17400, with its reason in a comment)
+  and LOOKED at both from-13200 stills: Dot's 'See? Rude. I told you.' up while he crouches at the fern, upright and sideways. Walked from
+  13200 through Pokey's line: on screen during the crouch (2-4 ms after release, REPORTED); the wrong fern's line 1.70-1.73 s. ACCEPTED 7:27 PM.
   REL-1210 checkpoint 1 (7:06 PM, clock from 6:57 PM): phase-1 head 8a56d1857 (local; its first push is the freeze), no conflicts, tsc 0 after
   each merge, registrycheck PASS (REPORTED). Lock and step 3 next.
 - REL-1210 (the candidate for 0.10.10), session_01FhBbYJYxZ6DEwNe5tRmu7q, xhigh (integration), release-0.10.10 from main 717888b01,
