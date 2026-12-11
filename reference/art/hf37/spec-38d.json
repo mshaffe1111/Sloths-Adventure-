@@ -1,0 +1,38 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "shaft2-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, an empty tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high on both sides, old dead grey silk threads hanging from the top, a few mossy lumps on the rock, very dark, deep blue and teal shadows, nothing climbing, empty scenery only, no ladder, no rope, no characters",
+   "seed": 11,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, ladder, rope, chain, figure, character, climber, monkey, bear, koala, person, silhouette"
+  },
+  {
+   "name": "shaft2-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, an empty tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high on both sides, old dead grey silk threads hanging from the top, a few mossy lumps on the rock, very dark, deep blue and teal shadows, nothing climbing, empty scenery only, no ladder, no rope, no characters",
+   "seed": 23,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, ladder, rope, chain, figure, character, climber, monkey, bear, koala, person, silhouette"
+  },
+  {
+   "name": "shaft2-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, an empty tall narrow vertical cave shaft deep underground, seen flat from the side, dark blue rock walls rising high on both sides, old dead grey silk threads hanging from the top, a few mossy lumps on the rock, very dark, deep blue and teal shadows, nothing climbing, empty scenery only, no ladder, no rope, no characters",
+   "seed": 37,
+   "w": 768,
+   "h": 1344,
+   "lora": "style",
+   "neg": "sky, stars, night sky, moon, mountains, outdoors, opening to the outside, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, creature, gore, perspective distortion, ladder, rope, chain, figure, character, climber, monkey, bear, koala, person, silhouette"
+  }
+ ]
+}

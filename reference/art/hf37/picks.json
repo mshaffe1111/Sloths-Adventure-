@@ -1,0 +1,51 @@
+{
+ "root-knot": {
+  "take": "a-rootknot-s11",
+  "h": 640
+ },
+ "glow-river": {
+  "take": "a-river-s23",
+  "h": 768,
+  "bg": true
+ },
+ "river-mouth": {
+  "take": "a-rivermouth-s23",
+  "h": 440
+ },
+ "tunnel-wall": {
+  "take": "c-wall-s23",
+  "h": 600,
+  "bg": true,
+  "tile": true,
+  "box": [
+   0.2,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "root-roll": {
+  "take": "a-rootroll-s23",
+  "h": 120
+ },
+ "root-strand": {
+  "take": "a-rootstrand-s37",
+  "h": 672
+ },
+ "glow-bead": {
+  "take": "b-bead-s11",
+  "h": 96
+ },
+ "cradle-dead": {
+  "take": "b-cradledead-s11",
+  "h": 192
+ },
+ "cradle-lit": {
+  "take": "b-cradlelit-s11",
+  "h": 192
+ },
+ "light-ledge": {
+  "take": "b-ledge-s11",
+  "h": 120
+ }
+}

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:29 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:39 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -51,37 +51,30 @@ there! ...We are very high." / Over the dead end: "That's our dead end. I hate i
 river." + "Okay, I take back some of what I said about the dark." / Pokey at the river: "We just weren't listening yet." / Lost (help rung 1):
 "Do you hear that? It's louder this way." and "Remember that humming wall? I bet it's above us now."
 
-## Lanes (at most 4; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r at 98be3f7e7 (jobs 1-6 ACCEPTED 12-10). JOB 7 GO 10:09 AM: the rock cover draws its
-  one face at its own scale, k = max(1, h/fh), mirrored copies across (fernArt.ts coverBake :392-399); bar: planted stretch RED, before/after
-  stills of every rock cover both ways (the lead looks at each), tsc, fernArt importers green, drawcheck 3-6 + 3-88, lock nothing laid moves.
-  10:19 AM: c0b3427d0 (code 51dbbf233). Job 7 LOOK ACCEPTED: the lead LOOKED at door 2 closed before/after, upright and sideways: the lime
-  shape gone, the face at its own scale, the first mirror join ~570 px in from the mouth (not behind the door). REPORTED: 37/37, planted
-  old scale RED, lock 3-6 unchanged, 3-88 hashed identical. Job 8 (UI-22 reads stageDescription) + tools/team/touched.ts: runs in flight.
-- DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36 at 0860ea831. GO 10:10 AM (budget 1 h 15, hard stop 2 h). Part 1: merge
-  98be3f7e7; tsc, directLevel36 + touched, registrycheck 3-6, castBots 1-40 with rows, 4 traces, walked crouch probe; the approved-words
-  comment (dotLinesData.ts:207). Part 2 after job 7: merge, tsc, drawcheck 3-6, every still (door 2 and the grotto mouth first).
-  10:16 AM: merged at 170b83f9e (the comment changed, no line text). REPORTED: tsc 0; registrycheck 3-6 PASS; 120 tests, 1 FAIL:
-  stagePlanGoals.test.ts:13 (UI-22) '3-6 easy: the map says 2, the stage asks 1': the test reads l.description, the map now shows
-  stageDescription(l, d) ('Find 1' on Easy). RULED (c): ENG-36R JOB 8 (with job 7, one hash) makes the test read the map as shown; planted
-  Normal's count on Easy -> RED; and re-runs its touched set by grep of every importer (its touched.txt missed this importer of worldsData.ts).
-  PART 1 DONE 10:29 AM (head c953864cc; code 170b83f9e, the logs-only commits after it CHECKED: no src/tools change). CHECKED by the lead:
-  castBots 3-6 1-40 both settings, 9 lines PASS 40/40, the 360 rows read: dark.unlit none, lives 0, rescues 0 (quick median 153 s N,
-  151 s E). REPORTED: tsc 0, registrycheck 3-6 PASS, 4 traces BAR PASS, walked probe (wrong 1.7 s; rude during the crouch). Waits for 36R.
-- REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at 5abd5b4a3 (no freeze, 0 runs: CHECKED 12-10). Resumed 10:10 AM (~1 h 30
-  used of 4.5 h): What's New in the code + version 0.10.10, [skip ci], then waits for PHASE 2.
-  DONE 10:13 AM at d0cdc534f: CHECKED by the lead: whatsNew.ts 0.10.10 '2026-12-11' 'Ferns in the dark', the three approved lines
-  verbatim; package.json:4 "0.10.10"; 0 workflow runs (no freeze). REPORTED: tsc 0, whatsNew+playerText 86/86. Waits for PHASE 2.
-- ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a from 98be3f7e7, high, started 10:13 AM, brief briefs-1211/eng-37a.txt: 3-7's
-  pieces P1-P6 (dark threads and ledges with faint glints, the let-down root, the hum compass, the waking line, the exit and loop camera,
-  Dot's help when lost); checkpoint (a) the plan + the art list + a split into halves, within 25 min, BEFORE code. ENG-37B (half B)
-  starts when ENG-36R is done (four lanes).
-- ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a from 98be3f7e7, high, started 10:18 AM, brief briefs-1211/eng-38a.txt: P0 the liana
-  tests off 3-8's generated roll onto a toy; 3-8's pieces with the lead's CUT (keep: the glow-bead carried dim, set down, toss up, throw
-  forward, the miss rolls back; the cradle; light-only ledges lit by the bead; the shaft; the eye pairs. Cut: the hook and fuse, the mushroom
-  bounce, the basket lift, the bud ledge); checkpoint (a) plan + art list + split within 25 min. ENG-38B (half B) when a lane frees.
-  LANE ORDER (four active at most; REL-1210 idle until phase 2): ~11:40 ENG-36R ends -> ENG-37B; ~12:15 DIRECT-36 ends -> REL-1210 runs;
-  ~1:15 ENG-37A ends -> ENG-38B; ~2 PM ENG-37B ends -> DIRECT-37 (merges 37A + 37B itself); ~3:30 REL-1210 ends -> DIRECT-38 when 38A/B land.
+## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
+- ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r. CODE FINAL 3aa4ebf5c (job 7 the rock cover at its own scale, fernArt.ts; job 8
+  UI-22 reads stageDescription, stagePlanGoals.test.ts; tools/team/touched.ts). Job 7 LOOK ACCEPTED (the lead looked at door 2 before/after,
+  both ways). CHECKED by the lead at 10:39 AM: job 8 green 1/1 and the planted Normal-count-on-Easy RED (logs, diff in the header); drawcheck
+  3-6/3-88 PASS 4 of 4; touched.ts lists stagePlanGoals.test.ts for 39708af4b..HEAD, and vs 98be3f7e7 lists fernArt + stagePlanGoals,
+  the lead ran both: 5/5. REPORTED: its 280-file importer run, 524+ tests 0 fails, still running; the final hash and counts line to come.
+- DIRECT-36 session_01FhBbYJy58buGm2udUQ19df, t-direct-36. Part 1 DONE (c953864cc; castBots 1-40 rows CHECKED). PART 2 GO at 10:39 AM on
+  3aa4ebf5c (not waiting on 36R's long run; a red there stops it): merge, tsc, touched.ts vs c953864cc and every file, registrycheck,
+  drawcheck 3-6, every still (door 2 and the grotto mouth first). Budget 45 min, hard stop 1 h 15. The lead looks at every still.
+- REL-1210 session_01FhBbYJYxZ6DEwNe5tRmu7q, release-0.10.10 at d0cdc534f (What's New 0.10.10 CHECKED; no freeze). Idle: PHASE 2 gets
+  DIRECT-36's part-2 hash.
+- ENG-37A session_01FhBbYLbA58tP6exk1P3KPh, t-eng-37a, half A GO 10:21 AM (P1 dark threads/ledges with faint cool glints, P2 the
+  let-down root, P5 met-order flags and the loop camera; toy 3-86). Pushed 1b42ffb53 + 8da2a070e (P1 P2 P5 on the toy). Budget 2 h 15,
+  hard stop 3 h (~1:21 PM).
+- ENG-38A session_01FhBbYJvdHrBYAaymhyjHxP, t-eng-38a, half A GO 10:27 AM. REPORTED 10:35 AM: fa972ef3a = P0 (liana toy 3-84,
+  helpRungFlight 22/22, planted RED) + P1 the glow-bead (ITEM.bead, dim carried, lit set down) + P2 toss/throw and the roll home (toy 3-83,
+  beadHall.test.ts 9/9, planted REDs). Next: the bead's bot skill + castBots on 3-83, the builder's toss check. Hard stop ~1:42 PM.
+- WAITING: ENG-37B (brief briefs-1211/eng-37b.txt, toy 3-85) starts on 3aa4ebf5c when ENG-36R ends. ENG-38B (brief briefs-1211/eng-38b.txt,
+  toy 3-82, base fa972ef3a; merges 38A's final itself so DIRECT-38 merges one head) starts when the next lane frees.
+- ART (the lead, HF sandbox 6b1c1596cc12545d6560fbe4, ~10:24 AM): 3-7's 18 takes + 3-8's 16 done; re-takes: the tunnel wall (every take had
+  a hole: picked one, cropped clean) and the shaft (every take had a sloth painted in it). Picks CHECKED by eye; cut of 10 pieces done,
+  the shaft re-take next; then the files go to reference/art/hf37/ and to the lanes.
+  LANE ORDER: ENG-36R ends -> ENG-37B; DIRECT-36 part 2 ends -> REL-1210 phase 2; ENG-37A ends -> ENG-38B; ENG-37B ends -> DIRECT-37
+  (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
 0. Before DIRECT-38: helpRungFlight's liana-over-water tests read 3-8's GENERATED roll 1 (ENG-36R, 12-10): move them to a toy row first.
