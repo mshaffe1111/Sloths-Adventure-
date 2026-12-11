@@ -1,9 +1,10 @@
 /**
  * THE WALK-UNDER SLOT GATE (ENG-SLOT, the lead 12-11; levelCheck.ts walkUnderSlots): every live stage, layouts 1-16 (the release lock's),
  * both settings, built as the game builds it; every walk-under slot found must be on src/game/walkUnderSlot.known.json, and every entry
- * there must still be found (shrink-only both ways: a NEW slot fails, and so does one FIXED but still listed). The rule itself refuses an
- * unlisted slot inside validateStage, so the generator rerolls it away: this gate is what notices a listed slot that went, and a new one
- * in a stage that does not reroll. Never passes on nothing: 0 builds fails.
+ * there must still be found (shrink-only both ways: a NEW slot fails, and so does one FIXED but still listed). The generator never
+ * judges slots (its rolls and repairs pass validateStage `slots: false`, the lead's ruling A: World 8 lays its fungus trunks after the
+ * roll); a FINISHED stage's own test refuses an unlisted slot (validateStage's default), and this gate catches a slot in a live roll,
+ * layouts 1-16. Never passes on nothing: 0 builds fails.
  *   npx tsx tools/engine/slotcheck.ts [--layouts 16]      (about 9 min here; CI's slotcheck job)
  */
 import '../../src/game/headlessDom.ts';
