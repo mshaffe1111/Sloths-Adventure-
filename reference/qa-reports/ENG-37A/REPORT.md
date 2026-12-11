@@ -40,9 +40,9 @@ Every bar item on the code head f28a7383f (later commits are logs and this repor
 | RED on base 98be3f7e7 | `# tests 15 # pass 6 # fail 9` (P1, P2, P5); P5b `# tests 3 # pass 0 # fail 3` ('the bar went back at x 1497: 0.312 -> 0.311') | logs/red-on-base.txt |
 | planted fault per piece | P5 flagFurther by x: fail 4; P1 glints in a light: fail 1; P1 dark thread no climb: fail 2; P1 a climbable thread within the hall's reach: fail 2 (first stayed green: the flight watched one thread; widened, unplanted pass 2); P2 respawn rolls it up: fail 1; P2 knot never lets down: fail 3; P5b no met bar: fail 4; the toy row without `asides: false`: fail 1 | logs/planted.txt |
 | castBots on the toy (loopBots: castRun), seeds 1-12, both settings, five bots | `loopBots 3-86: 108/108 runs pass (the exit, the goal full, no rescue)`; each row PASS 12/12, rescues 0, lives 0 | logs/loopbots-final.txt (+ rows .jsonl); first run 107/108: logs/loopbots-1.txt |
-| the lock vs 98be3f7e7 (lockall --layouts 8, all 102 stages, both settings) | `lock: 102/102 stages unchanged` (1632 builds) on f28a7383f; only the toy moves (3-86 is in no world's list, so not in the lock). LOCK_FINAL | logs/lock-base.txt, logs/lock-head.txt |
+| the lock vs 98be3f7e7 (lockall --layouts 8, all 102 stages, both settings) | `lock: 102/102 stages unchanged` (1632 builds) on f28a7383f; only the toy moves (3-86 is in no world's list, so not in the lock). On the FINAL code head f09787639: `lock: 102/102 stages unchanged`, EXIT 0 (logs/lock-head-final.txt, base run reused). | logs/lock-base.txt, logs/lock-head.txt |
 | drawcheck 3-86 alone | `✓ 3-86 port` `✓ 3-86 land` `PASS (60 s)` | logs/drawcheck-3-86.txt |
-| touched (36R's tools/team/touched.ts as at 3aa4ebf5c, run from scratch, vs 98be3f7e7) | TOUCHED_LINE | logs/touched-final.txt, list logs/touched-list-final.txt (256 files); two earlier runs stopped by me on stale heads (449 and 451 subtests, 0 not ok): logs/touched-partial-*.txt |
+| touched (36R's tools/team/touched.ts as at 3aa4ebf5c, run from scratch, vs 98be3f7e7) | PARTIAL, stopped on the lead's word 12:12 PM: files 1-140 of 256, `1118 subtests, 0 not ok` (loopToy.test.ts is file 171: run alone, 19/19). Files 141-256: the lead's CI candidate run 48824736577 on 65bef456a (= f09787639 + report); a red there comes back to me | logs/touched-final.txt, list logs/touched-list-final.txt (256 files); two earlier runs stopped by me on stale heads (449 and 451 subtests, 0 not ok): logs/touched-partial-*.txt |
 | art | catalog + inventory: w3.json 991 -> 993, cast.json 7380 -> 7381, nothing else; art tests `# tests 35 # pass 35` | (this report) |
 
 ## Stills (stills/, upright 390x844 and sideways 844x390, 2x; each shot's line in logs/stills.txt)
@@ -77,4 +77,7 @@ the light at the point, the bar) in logs/stills.txt. No page errors.
 - A toy on a borrowed config borrows that stage's story lines too: look at every word on screen in the stills, not only the piece.
 
 ## Hours and cost
-Session from 10:13 AM ET (get_session created_at), GO 10:21, this report about 11:20: about 1 h 05 of the 2 h 15 budget. Cost: get_session shows no cost field.
+Session from 10:13 AM ET (get_session created_at), GO 10:21, final report 12:18 PM: about 1 h 57 from GO (budget 2 h 15, hard stop 3 h); the touched run alone took 47 min before it was stopped. Cost: get_session shows no cost field.
+
+## Misses I own
+- One checkpoint (b) time was typed ("11:32" when the clock read 11:24-11:25), and the 11:55 (b) was missed while I waited on the touched run.
