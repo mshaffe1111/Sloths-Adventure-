@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -65,7 +65,7 @@ the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the 
 
 ## 3-8's words (DECIDED by the lead at 11:34 AM, from the board's pitches; in briefs-1211/direct38.txt; Dot unless marked)
 Start: "Who turned the threads off? Not me. I want that on record." / The bead: "Ooh, it's warm." + "Put it down! Let it look for us." /
-Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
+Cradle: "Heavy enough to hold a door. Like me. Okay, not like me." (ONE card, 5:16 PM: the opening was too dense) / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
 over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
 "Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." (CUT 3:20 PM: nothing lit below the shaft's top) / Out, Pokey:
 "Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
@@ -535,6 +535,17 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   t-eng-tests, early hash 5:50, hard stop 6:10): the dark fallback silent under a bead room (as ENG-36L's lamp rule), the hold line shown at
   the first hold, proved on the page both ways. DIRECT-38 does NOT work around it; its final page trace after the merge. The 6:35 cut-off
   for 3-8 likely slips ~10-15 min (the release's freeze with it).
+  5:11 PM: ENG-TESTS FINAL ACCEPTED 2c04f866c6c2078920524afab1f2833c3d2df201 (code 5884f478f; CHECKED: after 12cfa4fde only stageQuality.test.ts, the 3-8
+  row's goal key: its own field-for-field proof caught it; REPORTED 58/58; generateAllLevels no cache, fork counts equal). Sent to REL-1211
+  (own merge step) and DIRECT-37. DIRECT-38 (its 5:14 message) on 5b81ec895: its lines trace shows the same two faults + BAR FAIL x3, the
+  opening LATE (cradle2 lag 858, "Throw it up!" 1168, "Toss it over first." 1421 px: 6-7 cards in ~3,200 px, ~6 s apart); levels.test
+  PASS; thread.test red (map comes with t-eng-tests); stageQuality.test.ts:60 3-8 ESTIMATE typical 91 / fast 74 s (floors 125/95; real bots
+  145-165 s quick); t-eng-tests merge conflict levelCheck CheckOptions both-adds. RULED: (1) WORDS (the lead): the hold line becomes ONE card
+  "Ooh, it's warm. Put it down! Let it look for us." (the laid bead2 REMOVED); the cradle ONE card "Heavy enough to hold a door. Like me.
+  Okay, not like me." (12 words; cradle2 REMOVED): the opening 7 cards -> 5, lines-only, castBots not re-run; (2) ENG-BEADLINE base (A) =
+  merge of 2c04f866c + t-direct-38 5b81ec895 (keep both), engine + tests commits only after it, reaches the release INSIDE 3-8's final;
+  (3) the time model learns the bead room from measured bot times (added to ENG-BEADLINE, hard stop 6:20 PM; only 3-8 and the bead toys may
+  move). 3-8's final ~6:45-6:50.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
