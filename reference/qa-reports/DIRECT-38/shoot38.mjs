@@ -143,8 +143,8 @@ try {
         await stand(X.pitJLedges[0].x, X.pitJLedges[0].y); await bead({ ledge: LI.pitJ + 1 }); await step(1200); await shot('14d-pitJ-second-ledge');
       }
       if (want('9')) {
-        await stand(X.soft2Ledge - 286, Y.sh2b); await step(1200); await shot('15-eyes-watching');
-        await bead({ held: true }); await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
+        await stand(X.soft2Ledge - 286, Y.sh2b); await bead({ held: true }); await step(1500); await shot('15-eyes-watching');
+        await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
       }
       if (want('10')) {
         await stand(X.pitC[0] - 8, Y.sh2b); await bead({ held: true }); await step(600); await shot('18-cradle-across-pitC');
@@ -167,7 +167,9 @@ try {
       if (want('16')) {
         await stand(X.exit - 160, Y.top2);
         for (let i = 0; i < 60; i++) { await page.keyboard.down('ArrowRight'); await step(100); }
-        await page.keyboard.up('ArrowRight'); await step(2500); await shot('29-card', true);
+        await page.keyboard.up('ArrowRight'); await step(2500);
+        for (let i = 0; i < 20 && !(await read(() => !!window.__engine()?.stageComplete || !!document.querySelector('[data-end-card], .end-card'))); i++) await step(500);
+        await step(1500); await shot('29-card', true);
       }
       await ctx.close();
     }
