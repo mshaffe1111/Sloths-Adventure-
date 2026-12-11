@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 2:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -291,6 +291,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   thrown into the mouth latches it; a glowing flight has light-only ledges solid; a shown ledge stays under his feet). CHECKED: diff puzzleCheck.ts +
   shaftHall.test only. REPORTED: tsc 0; 39/39; 3-82 and 3-83 [] both settings; each of the 3 facts planted RED alone. Sent to DIRECT-38 to merge.
   Bar running (levelCheck + puzzleCheck + beadCheck importers, validate/world1, validation lock, lock vs e143ed46e); hard stop 3:04 PM.
+  2:20 PM: DIRECT-38 2:21 PM (REPORTED): pushed 308002f47 (the level) + paintcheck known list loses the old 3-8's 9 ids (paintcheck 3-8 --known PASS);
+  merged 524d498d8 (89e55b39b, clean, tsc 0); validateStage 3-8 [] both settings, also with the room check ON; drawcheck 3-8 PASS both ways
+  (shrunkOver2_5x 3.00 reported only: asked which picture). Unit suite running on 308002f47. Waits on 38B's follow-up.
   ENG-37C job 2 EARLY HEAD 4bd4b3bd8 [skip ci] (1:24 PM): levelCheck 3b superset (diff READ by the lead: a ledge under the rope's middle
   cannot join); REPORTED loopToy 23/23, planted exact-44 RED. Sent to DIRECT-37 to merge with generous rope ends. Its 107 importers,
   validate/world1, loopBots, lock, drawcheck running.
