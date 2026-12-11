@@ -20,7 +20,7 @@ was running.
 | 1. registrycheck on 8a56d1857 | DONE | "registrycheck: PASS (18 stages: 1-1 ... 3-1, each registered everywhere; 18 lists checked in CI; 188 s)", EXIT 0 (3-6 is a direct level, no seed list) |
 | 2. lock vs main 717888b01 (two runs + lockdiff) | DONE, as expected | main: "wrote 3264 builds of 102 stages" EXIT 0; phase-1 `--check --intended 3-6`: "101/102 stages unchanged" EXIT 0; lockdiff: 3264 vs 3264, keys only in either 0, **3-6 only** (32 builds, normal 16 easy 16). `logs/lockall-*.txt`, `logs/lockdiff-*.txt`, `locks/` |
 | 3. affected checks on 8a56d1857 | DONE (counts accepted by the lead, 7:30 PM) | below |
-| 4. Version + What's New | DONE 12-11 10:14 AM ET on the lead's word (10:11 AM), commit `f099e3625` [skip ci] | package.json:4 "0.10.10"; src/game/whatsNew.ts:22-31 (0.10.10, dated 2026-12-11 from `date`, "Ferns in the dark", the three lines VERBATIM to the lead's STATUS.md:132-134, checked by script); tsc EXIT 0; whatsNew.test + playerText.test # tests 86 # pass 86 # fail 0 (`logs/*-f099e3625.txt`); the file:line claims re-checked on phase 2 |
+| 4. Version + What's New | DONE 12-11 10:12 AM ET (the commit's own time, git log) on the lead's word (10:11 AM), commit `f099e3625` [skip ci] | package.json:4 "0.10.10"; src/game/whatsNew.ts:22-31 (0.10.10, dated 2026-12-11 from `date`, "Ferns in the dark", the three lines VERBATIM to the lead's STATUS.md:132-134, checked by script); tsc EXIT 0; whatsNew.test + playerText.test # tests 86 # pass 86 # fail 0 (`logs/*-f099e3625.txt`); the file:line claims re-checked on phase 2 |
 | 5-9. freeze, full set, test page, PR-BODY | NOT RUN (wait for phase 2) | - |
 
 ## Step 3 on the phase-1 head 8a56d1857 (each log's first line names the head)
