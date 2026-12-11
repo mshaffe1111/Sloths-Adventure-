@@ -14,6 +14,7 @@ import {
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
 import { drawKitArt, handOf, kitArtReady, kitSize } from './puzzleArt.ts';
+import { drawBead, warmBeadArt } from './beadArt.ts';
 import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
 import { drawSeedPile, drawSeedPod } from './batArt.ts';
 import { KIT_ART, type KitArtName } from './puzzleAtlasData.ts';
@@ -296,7 +297,7 @@ type Focus = { x: number; y: number; r: number; id?: string };
 /** Pokey's pose while he carries, throws or sets down (null: his own sprite) */
 type Pose = { kind: 'pick' | 'throw' | 'set'; t: number; dur: number } | { kind: 'use'; n: KitArtName; t: number; dur: number; facing: 1 | -1; at: { x: number; y: number } } | null;
 
-/** (the glow-bead's picture is the lead's painting job: until it lands the bead is a CODE STAND-IN (drawBeadStandIn), sized as the pebble) */
+/** (the glow-bead is drawn from its own picture, beadArt.ts; its entry here only sizes his hands' pose round it, as the pebble's) */
 const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango', bead: 'pebble' };
 /** Pokey's carry poses are painted holding an acorn: carrying anything else, the same pose with the acorn painted out (packkit.py e*) */
 const EMPTY_OF: Partial<Record<KitArtName, KitArtName>> = { p2: 'e2', p3: 'e3', p4: 'e4', p5: 'e5', p6: 'e6', p7: 'e7', p8: 'e8', p9: 'e9', p13: 'e13' };
@@ -476,6 +477,8 @@ export class KitPlay {
       }
       this.rooms.push(room);
     });
+    // (the glow-bead's painted picture, loaded and baked once when a room holds one: beadArt.ts)
+    if (this.rooms.some((r) => r.items.some((q) => q.variant === 'bead'))) warmBeadArt();
   }
 
   /** his hands are full */
@@ -2130,7 +2133,9 @@ export class KitPlay {
     // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
     if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
     if (it.variant === 'bead') {
-      drawBeadStandIn(ctx, x, y - it.r * scale, it.r * scale, it.mode !== 'held');
+      // (the lead's painted bead, beadArt.ts: the same picture carried or lying; a touch dimmer in his hands, its light is the engine's.
+      //  Until the picture has loaded, the small code bead)
+      if (!drawBead(ctx, x, y - it.r * scale, scale, rot, it.mode === 'held' ? 0.8 : 1)) drawBeadStandIn(ctx, x, y - it.r * scale, it.r * scale, it.mode !== 'held');
       return;
     }
     if (drawKitArt(ctx, this.artOf(it.variant), x, y + 2, { rot, scale })) return;
@@ -2157,8 +2162,8 @@ export class KitPlay {
       drawKitArt(ctx, 'acorn', s.x + 18, ly + 22 + Math.sin(this.t * 1.3 + 1) * 2, { scale: 0.7 });
     }
     if (s.spec.variant === 'bead') {
-      // (CODE STAND-IN for the glow-bead's drip, until the lead's painting lands: the glowworm thread it drips from, hanging out of
-      //  the dark over the spot a fresh bead falls to, a dim bead forming at its tip)
+      // (the glow-bead's drip: the glowworm thread it drips from, a thin code-drawn line hanging out of the dark over the spot a fresh
+      //  bead falls to (a small touch: STAGE-RULES §4), the painted bead small and dim forming at its tip)
       ctx.save();
       ctx.strokeStyle = 'rgba(190, 242, 100, 0.55)';
       ctx.lineWidth = 2;
@@ -2167,7 +2172,8 @@ export class KitPlay {
       ctx.lineTo(s.x + Math.sin(this.t * 0.9) * 3, s.y - KIT.dropFrom + 10);
       ctx.stroke();
       ctx.restore();
-      drawBeadStandIn(ctx, s.x + Math.sin(this.t * 0.9) * 3, s.y - KIT.dropFrom + 16, 5, false);
+      const tx = s.x + Math.sin(this.t * 0.9) * 3, ty = s.y - KIT.dropFrom + 16;
+      if (!drawBead(ctx, tx, ty, 0.45, 0, 0.7)) drawBeadStandIn(ctx, tx, ty, 5, false);
     } else if (pile) drawKitArt(ctx, pile, s.x - 44, s.y + 3, { scale: 0.7 });
     else if (s.spec.variant === 'mushroom') {
       // the dim mushrooms the glowing one grew among
@@ -2843,8 +2849,8 @@ export class KitPlay {
 }
 
 /**
- * The glow-bead's CODE STAND-IN (ENG-38A, until the lead's painted bead lands): a knot of glowworm thread, a soft pale-green ball with a
- * brighter core, `lit` when it lies, flies or rolls, dim in his hands. Flat fills only (no gradient made in a frame: PERFORMANCE-RULES §8).
+ * The glow-bead drawn in code, only until its painted picture has loaded (beadArt.ts): a soft pale-green ball with a brighter core,
+ * `lit` when it lies, flies or rolls, dim in his hands. Flat fills only (no gradient made in a frame: PERFORMANCE-RULES §8).
  */
 export function drawBeadStandIn(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, lit: boolean): void {
   ctx.save();

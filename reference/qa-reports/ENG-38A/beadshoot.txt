@@ -1,0 +1,19 @@
+stills of the glow-bead (the lead's painted bead) on the bead hall 3-83, t-eng-38a tree, Fri Dec 11 10:57:14 EST 2026
+upright {"stage":"3-83","beads":1}
+shot 1-carried-upright.png {"bead":"held","x":1136,"y":660,"lit":"0000","px":1120,"py":700}
+shot 2-set-down-upright.png {"bead":"rest","x":1180,"y":700,"lit":"1100","px":1110,"py":700}
+shot 3-tossed-flying-upright.png {"bead":"fly","x":1306,"y":468,"lit":"1100","px":1265,"py":700}
+shot 4-tossed-landed-upright.png {"bead":"rest","x":1377,"y":560,"lit":"1100","px":1265,"py":700}
+shot 5-thrown-flying-upright.png {"bead":"fly","x":2662,"y":391,"lit":"1110","px":2520,"py":490}
+shot 6-thrown-landed-upright.png {"bead":"rest","x":2814,"y":490,"lit":"0011","px":2520,"py":490}
+shot 7-drip-upright.png {"bead":"rest","x":420,"y":700,"lit":"0011","px":260,"py":700}
+sideways {"stage":"3-83","beads":1}
+shot 1-carried-sideways.png {"bead":"held","x":1136,"y":660,"lit":"0000","px":1120,"py":700}
+shot 2-set-down-sideways.png {"bead":"rest","x":1180,"y":700,"lit":"1100","px":1110,"py":700}
+shot 3-tossed-flying-sideways.png {"bead":"fly","x":1306,"y":468,"lit":"1100","px":1265,"py":700}
+shot 4-tossed-landed-sideways.png {"bead":"rest","x":1377,"y":560,"lit":"1100","px":1265,"py":700}
+shot 5-thrown-flying-sideways.png {"bead":"fly","x":2646,"y":389,"lit":"1110","px":2520,"py":490}
+shot 6-thrown-landed-sideways.png {"bead":"rest","x":2814,"y":490,"lit":"0011","px":2520,"py":490}
+shot 7-drip-sideways.png {"bead":"rest","x":420,"y":700,"lit":"0011","px":260,"py":700}
+no page errors
+EXIT 0

@@ -456,6 +456,10 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
   return { rooms };
 }
 
+/** a bead room's ledges' piece ids, in order (plain words, never a template: tools/art/artuse.mjs reads a template as an art name) */
+const BEAD_LEDGE_IDS = ['ledge1', 'ledge2', 'ledge3', 'ledge4', 'ledge5', 'ledge6', 'ledge7', 'ledge8', 'ledge9', 'ledge10', 'ledge11', 'ledge12',
+  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24'] as const;
+
 /** the bead rows as the kit's rooms (Beat.beads: a drip, its bead, its light-only ledges, the floors inside it as ground); a bad row throws */
 function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {
   return rows.map((q, i) => {
@@ -463,6 +467,7 @@ function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { be
     const fl = platforms.find((p) => p.x <= q.drip.x && p.x + p.width >= q.drip.x && Math.abs(p.y - q.drip.floor) < 1);
     const out = (l: { x: number; y: number; w: number }) => l.x - l.w / 2 < q.x0 || l.x + l.w / 2 > q.x1 || l.y < q.drip.floor - up || l.y > q.drip.floor + down;
     const bad = [
+      (q.ledges?.length ?? 0) > BEAD_LEDGE_IDS.length && `${q.ledges!.length} ledges (${BEAD_LEDGE_IDS.length} at most in one room)`,
       !fl && `the drip at x ${q.drip.x} is on no floor at y ${q.drip.floor}`,
       !(q.x0 < q.drip.x && q.drip.x < q.x1) && `the drip at x ${q.drip.x} is outside the room ${q.x0}..${q.x1}`,
       ...(q.ledges ?? []).filter(out).map((l) => `the ledge at x ${l.x} y ${l.y} is outside the room`),
@@ -477,7 +482,7 @@ function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { be
       pieces: [
         { kind: 'source' as const, id: 'drip', variant: 'bead' as const, at: at(q.drip.x), look: 'tree' as const },
         { kind: 'item' as const, id: 'bead', variant: 'bead' as const, source: 'drip' },
-        ...(q.ledges ?? []).map((l, k) => ({ kind: 'ledge' as const, id: `ledge${k + 1}`, at: at(l.x, l.y), w: l.w })),
+        ...(q.ledges ?? []).map((l, k) => ({ kind: 'ledge' as const, id: BEAD_LEDGE_IDS[k], at: at(l.x, l.y), w: l.w })),
       ],
       exit: 'drip', beyond: at(q.drip.x), ground,
       ...(q.say ? { tips: { hold: q.say } } : {}),
