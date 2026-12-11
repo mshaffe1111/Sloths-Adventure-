@@ -3,7 +3,7 @@
 Base t-eng-38a 34aa5e276 (ENG-38A's final, code e308f42f1). Branch t-eng-38b. **Final code head e143ed46e** (engine code as of
 bf5151b02; after it only the toy's data and the stills tool). b86576263 was the first code head (the one push without [skip ci], so CI
 ran there); the cradle camera framing (bf5151b02) and the toy's dark rows and eye pair came after the first stills. Every log's first line
-names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM ET start; FINISH_TBD. Cost: COST_TBD.
+names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM - 2:25 PM ET (budget 2 h 15 to 2:34). Cost: $14.60 by get_session at 2:26 PM (its usage figure looked stale; the true cost is that or more).
 
 ## What changed (file:line on b86576263)
 - **P4 the cradle** `puzzleKit.ts:150` kit piece `'cradle'`, `:76 CRADLE` (80x48 drawn, mouth ±30 px at 34 px over its foot, light 150).
@@ -61,7 +61,7 @@ names its head and time. Lock and touched base 98be3f7e7. Hours: 12:19 PM ET sta
 |---|---|---|
 | tsc | `EXIT 0` (b86576263 and every head after it) | (run inline, no log file) |
 | generalitycheck | `97 engine files (309 exempt ...), 26 literals, 26 known` `PASS` | (inline) |
-| touched (tools/team/touched.ts from release-0.10.10, 98be3f7e7..b86576263, 283 files, run BESIDE the lock, the lead's yes) | TOUCHED_TBD | touched-list.txt, touched-run.txt |
+| touched (tools/team/touched.ts from release-0.10.10, 98be3f7e7..b86576263, 283 files, run BESIDE the lock, the lead's yes) | `# tests 2324` `# pass 2315` `# fail 5` (+4 todo); the 5 are all tools/validate/validate.test.ts (chase outrun, 3 route, 1 beats), INHERITED: alone on 98be3f7e7 `# tests 43` `# pass 38` `# fail 5`, alone on e143ed46e the same 5 (validate-alone.txt; ENG-38A found the same). Run on b86576263 BESIDE the lock (the lead's yes, 1:12 PM); the 5 fails re-run alone as the lead asked | touched-list.txt, touched-run.txt |
 | own tests + puzzlePlay's direct importers on the final head | `# tests 313` `# pass 313` `# fail 0` (every touched test file that imports puzzlePlay, the toy, beadRoomArt or backdrop) | own-tests.txt |
 | shaftHall.test.ts (12: cradle set in; thrown in 28 px / just outside 34 px; shaft ledges lit; out of reach rolls home; eye pairs; the roll line) | `# tests 12` `# pass 12` `# fail 0` | planted.txt (unplanted run) |
 | castBots 3-82, seeds 1-12, both settings, final head | `bead toy 3-82, skill on: 0 bot/setting lines FAIL`, every line `12/12 PASS`; 108 rows: 108 pass, 0 put-pasts, 0 rescues, 0 lives lost; per run fetch 11, toss 9 (1 from the floor + 8 up the shaft), cradle 2; times 36-101 s | beadbots-3-82-final.txt |
