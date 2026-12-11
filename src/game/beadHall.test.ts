@@ -71,7 +71,7 @@ for (const setting of ['easy', 'normal'] as const) {
       const x0 = h.e.player.x;
       for (let i = 0; i < 600 && h.e.player.x < 1170; i++) {
         h.r.frame({ right: true });
-        assert.equal(h.lit(), '000', `carried, it shows no ledge (x ${Math.round(h.e.player.x)})`);
+        assert.equal(h.lit(), '0000', `carried, it shows no ledge (x ${Math.round(h.e.player.x)})`);
         assert.ok(!h.e.kit.lights().length, 'carried, it gives no light that finds a ledge');
       }
       assert.ok(h.e.player.x - x0 > 700, 'he carried it to the stair');
@@ -80,7 +80,7 @@ for (const setting of ['easy', 'normal'] as const) {
       assert.equal(h.bead.mode, 'rest', 'a tap sets it down');
       assert.ok(Math.abs(h.bead.x - (h.e.player.x + KIT.setDown)) < 3, 'in front of his feet');
       h.n(10);
-      assert.equal(h.lit(), '110', 'set down, its light shows both ledges of the stair (and not the pit\'s)');
+      assert.equal(h.lit(), '1100', 'set down, its light shows both ledges of the stair (and not the pit\'s)');
     } finally {
       h.done();
     }
@@ -97,14 +97,14 @@ for (const setting of ['easy', 'normal'] as const) {
       assert.equal(h.e.player.y, y0, 'the flick tossed it: he did not jump');
       assert.equal(h.bead.mode, 'rest');
       assert.equal(h.bead.plat, h.ledgeId(1), 'it came down on the top ledge (its own light made it solid under it)');
-      assert.equal(h.lit(), '110', 'lying there it lights both');
+      assert.equal(h.lit(), '1100', 'lying there it lights both');
       // he climbs: back to the foot, a jump onto the lower ledge, where he stands a while: both stay lit
       h.go(1150);
       h.hop();
       assert.equal(h.r.standingOn, h.ledgeId(0), 'he stands on the lower ledge');
       for (let i = 0; i < 90; i++) {
         h.r.frame();
-        assert.equal(h.lit(), '110', 'the landed bead keeps the stair lit while he climbs to it');
+        assert.equal(h.lit(), '1100', 'the landed bead keeps the stair lit while he climbs to it');
       }
       h.hop();
       assert.equal(h.r.standingOn, h.ledgeId(1), 'and the top ledge');
@@ -122,7 +122,7 @@ for (const setting of ['easy', 'normal'] as const) {
     }
   });
 
-  test(`P2 ${setting}: thrown forward from the shelf it lands on the pit's middle ledge; he follows it across and on to the far floor`, () => {
+  test(`P2 ${setting}: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each`, () => {
     const h = hall(setting);
     try {
       h.go(T.drip - 30);
@@ -132,7 +132,7 @@ for (const setting of ['easy', 'normal'] as const) {
       h.n(5);
       h.go(2520);
       assert.equal(h.bead.mode, 'held');
-      assert.equal(h.lit()[2], '0', 'the pit\'s ledge is dark');
+      assert.equal(h.lit().slice(2), '00', 'the pit\'s ledges are dark');
       h.thro();
       assert.equal(h.bead.mode, 'rest');
       assert.equal(h.bead.plat, h.ledgeId(2), 'it landed on the middle ledge, lit by itself');
@@ -143,11 +143,21 @@ for (const setting of ['easy', 'normal'] as const) {
       h.toBead();
       h.tap();
       assert.equal(h.bead.mode, 'held');
-      h.go(T.mid.x + T.mid.w / 2 - 20);
+      h.go(T.mid.x - 20);
       h.thro();
       assert.equal(h.bead.mode, 'rest');
-      assert.ok(h.bead.x > T.pit[1] && h.bead.y === T.shelf, 'thrown on to the far floor');
+      assert.equal(h.bead.plat, h.ledgeId(3), 'thrown on to the second ledge, lit by itself');
       h.go(T.mid.x + T.mid.w / 2 - 14);
+      h.hop();
+      assert.equal(h.r.standingOn, h.ledgeId(3), 'he followed it');
+      h.toBead();
+      h.tap();
+      assert.equal(h.bead.mode, 'held');
+      h.go(T.mid2.x - 20);
+      h.thro();
+      assert.equal(h.bead.mode, 'rest');
+      assert.ok(h.bead.x > T.pit[1] && h.bead.y === T.shelf, `thrown on to the far floor (${Math.round(h.bead.x)})`);
+      h.go(T.mid2.x + T.mid2.w / 2 - 14);
       h.hop();
       assert.ok(h.e.player.x > T.pit[1] && h.e.player.y === T.shelf, 'he followed it over');
     } finally {
@@ -181,6 +191,45 @@ for (const setting of ['easy', 'normal'] as const) {
       assert.ok(Math.abs(h.bead.x - (at + KIT.setDown)) < 3, `at his feet (${Math.round(h.bead.x)} by ${Math.round(at)})`);
       h.tap();
       assert.equal(h.bead.mode, 'held', 'and he picks it up again');
+    } finally {
+      h.done();
+    }
+  });
+}
+
+for (const setting of ['easy', 'normal'] as const) {
+  test(`P2 ${setting}: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)`, () => {
+    const h = hall(setting);
+    // (the engine's own loseLife, not RealPlay's stub: a fall into the pit is a lost life and a respawn at the flag)
+    delete (h.r.e as unknown as { loseLife?: unknown }).loseLife;
+    (h.r.e as unknown as { lives: number; maxLives: number }).lives = 9;
+    try {
+      h.go(T.drip - 30);
+      h.tap();
+      h.r.stand(1600, T.shelf);
+      h.n(5);
+      h.go(2520);
+      h.thro();
+      assert.equal(h.bead.plat, h.ledgeId(2), 'the bead lies out on the first pit ledge');
+      if (setting === 'easy') {
+        // (Easy: a fall into the pit is a soft fall, no life lost: he is put back on the shelf, the bead still lit where he can jump to it)
+        for (let i = 0; i < 150 && h.e.player.y < T.shelf + 400; i++) h.r.frame({ right: true });
+        h.n(90);
+        assert.ok(h.e.player.y === T.shelf && h.e.player.x < T.pit[0], 'put back on the shelf');
+        assert.ok(h.bead.mode === 'rest' && h.bead.plat === h.ledgeId(2) && h.lit()[2] === '1', 'the bead still lit on the ledge');
+        return;
+      }
+      // he walks off the shelf's lip into the pit
+      for (let i = 0; i < 150 && h.e.player.y < T.shelf + 400; i++) h.r.frame({ right: true });
+      let rolled = false;
+      for (let i = 0; i < 30 * 5 && !(rolled && h.bead.mode === 'rest'); i++) {
+        h.r.frame();
+        if (h.bead.mode === 'roll') rolled = true;
+      }
+      assert.ok(rolled, `it rolled home (he at ${Math.round(h.e.player.x)}, ${Math.round(h.e.player.y)}, lives ${(h.r.e as unknown as { lives: number }).lives}, bead ${h.bead.mode} ${Math.round(h.bead.x)})`);
+      assert.equal(h.bead.mode, 'rest');
+      assert.ok(Math.abs(h.e.player.x - 1700) < 80 && h.e.player.y === T.shelf, `he is back at the flag (${Math.round(h.e.player.x)}, ${Math.round(h.e.player.y)})`);
+      assert.ok(Math.abs(h.bead.x - (h.e.player.x + h.e.player.facing * KIT.setDown)) < 3 && h.bead.y === T.shelf, `at his feet (${Math.round(h.bead.x)})`);
     } finally {
       h.done();
     }

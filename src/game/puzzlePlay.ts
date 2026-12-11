@@ -1065,8 +1065,31 @@ export class KitPlay {
     }
   }
 
-  /** he lost a life (or was sent back to a flag): what he held goes back to its source */
+  /** him, as the last step saw him (the engine's own player, moved to the flag before onRespawn is called) */
+  private him: { x: number; y: number } | null = null;
+
+  /** he lost a life (or was sent back to a flag): what he held goes back to its source. A glow-bead (ITEM.rollHome), held or lying
+   *  anywhere, rolls home to him where he now stands when that is inside its room (a child never loses it, nor is left without it), and
+   *  drips again from its thread when it is not */
   onRespawn() {
+    const at = this.him;
+    if (at) {
+      for (const room of this.rooms) {
+        for (const it of room.items) {
+          if (!ITEM[it.variant].rollHome || it.mode === 'wait' || it.mode === 'gone') continue;
+          if (this.held && this.rooms[this.held.room] === room && room.items[this.held.item] === it) this.held = null;
+          const b = room.box;
+          if (at.x >= b.x0 && at.x <= b.x1 && at.y >= b.y0 && at.y <= b.y1) {
+            it.roll = { x: it.x, y: it.y, t: 0 };
+            it.mode = 'roll';
+          } else {
+            it.mode = it.fromSource ? 'wait' : 'rest';
+            it.wait = KIT.respawn;
+            if (!it.fromSource) this.home(it);
+          }
+        }
+      }
+    }
     if (!this.held) return;
     const room = this.rooms[this.held.room];
     const it = room.items[this.held.item];
@@ -1094,6 +1117,7 @@ export class KitPlay {
 
   /** step every room; returns what carrying does to his run speed (1: nothing) */
   step(dt: number, h: KitHost, platforms: readonly Platform[]): number {
+    this.him = h.player;
     this.t += dt;
     prune(this.noises, h.t);
     const p = h.player;
