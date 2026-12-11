@@ -55,7 +55,8 @@ second card, laid as 3-6 laid its two-card line; Dot unless marked):
  REPLACED (old relic-hunt 3-7): stagePlan.ts world 3 row 7 -> S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way
  round.'); stageClue.ts '3-7' -> C('The Humming Dark', 'Something past the dead end is humming. Dead ends do not hum.'); the wayside
  line way.3-7 (wayside.ts and its dotLinesData row) -> dot('half', "I can still hear it humming. It's being very patient with us.");
- wayside.ts's list comment "7 Which Fern?" -> "7 The Hidden Door". The old hand-built 3-7 and its hint.3-7.* rows go dead as 3-6's did:
+ wayside.ts's list comment "7 Which Fern? · 8 Thorn Vine Swing" -> "7 The Hidden Door · 8 Throw the Light" (both
+ in one edit: 3-8's level is built beside yours and they ship together). The old hand-built 3-7 and its hint.3-7.* rows go dead as 3-6's did:
  not yours to delete, but NONE may show in a still. A test that holds the OLD relic-hunt 3-7 (w3Puzzles.test.ts's 3-7 rows) is replaced
  by what the new 3-7 is, named in your report; a check that reads every stage is never loosened.
 

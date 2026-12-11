@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:32 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:34 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -53,6 +53,15 @@ river." + "Okay, I take back some of what I said about the dark." / Pokey at the
 DIRECT-37's brief (briefs-1211/direct37.txt): a lost line per place in loop order (dead end, west crawl, stair, roof, far ledge, door);
 the stage row S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'); the clue 'The Humming Dark' /
 'Something past the dead end is humming. Dead ends do not hum.'; way.3-7 "I can still hear it humming. It's being very patient with us."
+
+## 3-8's words (DECIDED by the lead at 11:34 AM, from the board's pitches; in briefs-1211/direct38.txt; Dot unless marked)
+Start: "Who turned the threads off? Not me. I want that on record." / The bead: "Ooh, it's warm." + "Put it down! Let it look for us." /
+Cradle: "It's heavy enough to hold a door. Like me. Okay, not like me." / Toss up: "Throw it up! It knows the way." / Throw: "Toss it
+over first. Then we follow the light." / First miss: "It came back! It likes us." / Eyes close: "Did... the dark just blink?" / Shaft:
+"Throw it up, follow it up. That's the whole trick?" + Pokey "It always was." / Look down: "Pokey. Look down. We did that." / Out, Pokey:
+"Every light I throw is somewhere I can stand." Stage row S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the
+light.'); way.3-8 pokey('half', "It goes the speed it goes."); the clue 'Something Still' kept. Both level briefs merge t-direct-36 too;
+the release that ships 3-7 and 3-8 together expects union conflicts in registry.ts / stagePlan.ts / wayside.ts / dotLinesData.ts (keep both).
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-36R session_01FhBbYKTiZVgzev2ySoXuE6, t-eng-36r. CODE FINAL 3aa4ebf5c (job 7 the rock cover at its own scale, fernArt.ts; job 8

@@ -1,0 +1,66 @@
+DIRECT-38: 3-8 "THROW THE LIGHT", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+BASE, built by you as your FIRST step (no separate merge box): branch t-direct-38 (check it is free) from ENG-38B's final head (it already
+holds ENG-38A's final), then `git merge --no-edit` t-direct-36's final 28364721822e62f36b78c4f260afb18402d440cd (3-6 as it ships). The lead
+gives ENG-38B's hash (full 40 characters) in your start prompt. A merge conflict in engine code is an engine fault: STOP and tell the lead.
+If you start before ENG-38B's head is accepted, READ AND PLAN ONLY until GO.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf37/README.md (3-8's pieces: glow-bead, cradle, light
+ledge, shaft). The design: `git show origin/t-board-38:reference/design/v2/3-8.md` section 6 and pitch 1 (section 2). On your base:
+src/game/direct/lay.ts (Beat.beads and the rows ENG-38B added for the light-only ledge, the cradle and the eye pairs), level36.ts (how a
+direct level is written), toys 3-82 (the shaft hall), 3-83 (the bead hall), 3-84 (the liana), beadCheck.ts (the builder's toss check),
+and the reports' "what changed" and "found" lines only: ENG-38A and ENG-38B (reference/qa-reports/ on your base).
+
+THE LEVEL (the board's spine WITH THE LEAD'S CUT, 12-11): one glow-bead in his hands, a new job for it each beat. Dim while carried (a key,
+not a lantern); set down or landed, it lights the ledges only its light shows. He cannot jump while carrying; a held thing never adds lift.
+A missed throw ROLLS BACK to his feet: a seven-year-old never loses it. About 10,000 px of path and 1,500 px up.
+1 lights out: dark threads; two amber eyes far apart (scenery); a thread drips the bead; he picks it up (dim). Dot's start line, then hers.
+2 set it down: its light shows the ledges. The cradle, taught on flat moss: it latches the lit bead, a gate lifts, the bead rolls home.
+3 toss up: onto a high ledge its light shows; he climbs to it.
+4 throw forward: see first, then go; across a soft dip first, then real pits. The first miss rolls back (Dot's line).
+5 breather: a flag, a heart; an eye pair slides away and closes as a span lights (Dot's blink line).
+6 the twist: a cradle across a gap that only a throw reaches; every job so far once more, in a new order.
+7 the shaft: throw it up, follow it up, about 8 times; a landed bead keeps its ledge lit while he climbs to it (the painted shaft).
+8 look down: a high shelf over the rooms he lit, if the layout gives the view (Dot's look-down line; cut the line if it does not).
+9 out: Pokey's line; the exit.
+Flags every 1,500-1,900 px, one before the shaft. Every first appearance is SAFE and TAUGHT by its line, with time to read. Keep a quick
+player's total carrying under about 40 s. UPRIGHT: the bead, the ledge it lit and Pokey in view (ENG-38A's camera lean).
+RULED OUT (the cut): the thread hook and fuse, the mushroom bounce, the basket lift, the bud ledge, glowworms as the bead, the Prowler as
+anything but eyes (no hit box, he says nothing), anything from another game's names, characters, art or layout.
+
+THE WORDS (decided by the lead under Matt's 12-11 hand-over; verbatim; held in ONE place each and in directLevel38.test.ts; "+" = a
+second card; Dot unless marked):
+ start: "Who turned the threads off? Not me. I want that on record."
+ the bead, picked up: "Ooh, it's warm." + "Put it down! Let it look for us."
+ the cradle: "It's heavy enough to hold a door. Like me. Okay, not like me."
+ toss up: "Throw it up! It knows the way."
+ throw forward: "Toss it over first. Then we follow the light."
+ the first miss rolls back: "It came back! It likes us."
+ an eye pair closes: "Did... the dark just blink?"
+ the shaft: "Throw it up, follow it up. That's the whole trick?" + Pokey: "It always was."
+ look down: "Pokey. Look down. We did that."
+ out, Pokey: "Every light I throw is somewhere I can stand."
+ REPLACED (old 3-8 "Thorn Vine Swing"): stagePlan.ts world 3 row 8 -> S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then
+ follow the light.'); the wayside line way.3-8 (wayside.ts and its dotLinesData row) -> pokey('half', "It goes the speed it goes.")
+ (wayside.ts's list comment is DIRECT-37's: it renames 7 and 8 in one edit). KEPT: the clue 'Something Still' (stageClue.ts). The old 3-8's
+ hint rows go dead as 3-6's did: not yours to delete, but NONE may show in a still. A test that holds the OLD 3-8 is replaced by what the
+ new 3-8 is, named in your report; a check that reads every stage is never loosened.
+
+THE JOB (data only): src/game/direct/level38.ts, its line in direct/registry.ts, directLevel38.test.ts, and the text rows above. An engine
+or piece fault STOPS you: one line to the lead with the log; never patch it in the level.
+
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 9 beats with x and y ranges, every bead drip, set-down spot, toss and throw and
+where it lands, each light-only ledge, each cradle and gate, the shaft's 8 landings, the eyes, each flag and heart, where each line is
+said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; registrycheck 3-8 PASS; the whole unit suite once in the background right after it is laid (every
+red read); beadCheck on 3-8 both settings (every toss lands where its own light shows a ledge); directLevel38.test.ts green; castBots 3-8
+seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median >= 2:20, 0 strands, 0 put-pasts, rescues named; a
+planted skill-off FAILS; seedlist --check both settings; the lock vs your merged base: ONLY 3-8 moved; drawcheck 3-8 ALONE both ways; the
+lines trace on 3-8 (says.mts + trace.py, lessons off AND a fresh save): every line ok; stills of every beat from the real game, 390x844
+and 844x390 (the drip, set down and lit, the cradle and its gate, a toss up, a throw forward, a miss rolling home, the eyes closing, the
+shaft from below and mid-climb, the look down, the card). Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-38/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 2 h, cost, every counts line,
+the stills, "Learned". CLOCK: budget 2 h from GO; the lead re-decides at 3 h. Done only when the lead has played it to the exit.
