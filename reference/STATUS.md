@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 4:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -478,6 +478,23 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   4:47 PM: ENG-HUSH ACCEPTED at 41fc2065ff29777397667bb7f08c3c331b3ed537 (CHECKED: branch head; src vs f55b1115b = dotGuide.ts + dotGuideRoom.test only;
   its first message typed a wrong hash, corrected from git). REPORTED: 3/3, planted 3/3 RED, touched 257/257, lock 16 102/102, 3-8 probe 9/10, 3-6
   7/7. Sent to DIRECT-38 (merge, probe, full trace with the fixed pagebot; the blink line decides) and REL-1211 (its own merge step).
+  4:59 PM (the lead's messages typed "5:00 PM": a typed time, a miss): REL-1211 4:53 PM touched set on 8355a74fc 3615 tests, 3601 pass, 10 fail:
+  7 inherited, 3 NEW from 3-7, all in CI: levels.test.ts:54 '3-7 flag gap 8050' (walks flags in array order from x 0; 3-7's are in met
+  order), stageQuality.test.ts:283 (FORK_POP_0107 builds 3-7 from its NEW row, sprint, not relic_hunt 'Which Fern?': 15 lone builds 8
+  reversed), thread.test.ts:219 '3-7 lays one'. CHECKED by the lead in the tests and level37.ts (156d5bb58). RULED: the READS are the engine
+  line: ENG-TESTS, the ENG-SLOT session after its final, t-eng-tests from f55b1115b, hard stop 6:15 PM: (1) a loop's flags walked in met
+  order from the spawn (flagFurther; levelCheck already does), (2) FORK_POP builds each id from its 0.10.7 row (3-6, 3-7, 3-8 at bdd0b7720),
+  (3) thread.test one map of what each direct level lays. The DATA is the levels': in met order 3-7 breaks the flag rule three times
+  (3350->800 2550, 6400->9540 3140, last 12300 -> exit 15600 3300): DIRECT-37 adds three flags NOW, re-runs castBots 40 both, traces, lock,
+  stills of the new flags; adds its own thread-map line. DIRECT-38 runs the three files on its head now (3-8 will hit (2) and (3)).
+  REL-1211 4:54 PM PHASE 2 EARLY WARNING: trial merge of t-direct-38 4b34bc8db into the candidate: 16 conflicted files, 7 expected row
+  lists; NOT expected: backdrop.ts (3-7's KINDS map vs 3-8's 'shaft' branch), backdropPiece.ts, lay.ts (flag order vs beadRows),
+  threadFixtureStage.ts, the inventory json/CSV (generated: re-emit), the cradle cut webps (binary add/add). RULED: REL-1211 resolves them
+  (a merge of two accepted engine heads is the release's job), NOW in a scratch with rerere, tsc + touched + registrycheck + drawcheck 3-7/3-8
+  on it, the resolution diff to the lead before phase 2; the cradle bytes that match src/assets/w3-38 kept. REL-1211 4:58 PM: ENG-HUSH
+  merged as its own step 3d1c7e466 (257/257 touched). DIRECT-38 4:58 PM: ENG-HUSH in (4b34bc8db); page probe 9/10, blink line missing
+  because the probe stood him in soft2's dip (accepted: the real trace decides); wayside 28/28; lines trace running. 9:30 PM: tighter
+  (3-7 re-runs its bots); the freeze aimed by 7:15 PM.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
