@@ -1,7 +1,7 @@
 # ENG-37B report: 3-7's pieces, half B (the hum, the door's glowworms, Dot's help when lost) + P7 (a line on a loop)
 
-Base t-eng-36r FINAL 3aa4ebf5c, branch t-eng-37b, final head FINAL_HEAD. Toy 3-85 "the door" (`?fixture=door`, `window.__play('3-85')`, DEV only).
-Started Fri Dec 11 11:17 AM ET; report written REPORT_TIME (from `TZ=America/New_York date`).
+Base t-eng-36r FINAL 3aa4ebf5c, branch t-eng-37b. Final CODE head d4a026445; this report's commit is the branch head (pushed without [skip ci]: CI runs the whole suite there). Toy 3-85 "the door" (`?fixture=door`, `window.__play('3-85')`, DEV only).
+Started Fri Dec 11 11:17 AM ET; report written Fri Dec 11 12:44 PM ET (both from `TZ=America/New_York date`).
 
 ## What changed (file:line)
 - **P3 the hum compass.** `src/game/humPoint.ts` (pure `humGain(d, easy)`: silent past 2600 px, loudest inside 160, Easy x1.35, never over 1);
@@ -24,20 +24,67 @@ Started Fri Dec 11 11:17 AM ET; report written REPORT_TIME (from `TZ=America/New
 - **Lay rows** (`direct/lay.ts`): layout `hum`, layout `places`, beat `riverDoors`, with `riverDoorFaults` (floor under the mouth, tunnel not
   backwards, art inside the world, hum and places inside it, a place with words). `stageGenerator.ts` fields `humPoint`, `lostPlaces`, `riverDoors`.
 - **P7 a line on a loop** (the lead, 11:30 AM): `lay.ts` `Say.beforeX` passed to StageHint.beforeX, refused under its x.
+- **Dot's flight when she points** (found on my own sideways still): `DotGuide.tsx` `pointBy` + `Plan.point`: a pointing line whose
+  perch has no room for its card hovers by the thing, not back beside him; and a pointing hover is not pulled back beside him after 2 s.
+  Sideways, rung 2 perched on the floor by the arch, found no card room and came back to him: her flight never showed. Any level's
+  pointing help gets this (puzzle nudges too); tests importing DotGuide 167/167.
 - Toy `src/game/direct/doorHarness.ts` (registered in `threadFixtureStage.ts` TOYS as `door`); tools `tools/inspect/doorBots.ts`,
   `tools/engine/doorshoot.mjs`. Tests `humPoint.test.ts`, `riverDoor.test.ts`, `lostWatch.test.ts`, `loopSay.test.ts`.
 
 ## The bar (every log's first line names its head)
-PROOF_TABLE
+| bar item | counts line (copied) | log |
+|---|---|---|
+| tsc | `TSC OK` (exit 0) on d4a026445 | (run before each commit) |
+| generalitycheck | `97 engine files ... 26 literals, 26 known` `PASS` `EXIT 0` | logs/generality.txt |
+| touched list (36R's tool vs 3aa4ebf5c) | `# 373 test files` | logs/touched-list.txt |
+| touched run | STOPPED at 12:31 PM by the lead's word (critical path): `2363 ok, 4 not ok` = 1 marked `# TODO R-165.312` + 3 INHERITED (stumps.test.ts, support.test.ts, petals.test.ts: the same 3 fail alone on the base, `# tests 8 # pass 5 # fail 3`). The rest: CI on this head and DIRECT-37's whole suite | logs/touched-tests.txt, logs/inherited-base.txt |
+| my tests | humPoint 4/4, riverDoor 4/4, lostWatch 3/3, loopSay 2/2; tests importing DotGuide.tsx `# tests 167 # pass 167 # fail 0` on d4a026445 | logs/dot-tests.txt |
+| castBots on 3-85 (doorBots: kid, adult, child, middle, expert; seeds 1-12; both settings) | `doorBots: PASS (0 failing lines)`, 132 PASS lines: every bot 12/12 to the exit, 0 heard the lost help, 12/12 the same run with the hum row taken out | logs/doorBots.txt |
+| wanderer (P6) | `wanderer normal: 12/12 heard rung 1 then rung 2 toward the arch; rung 1 at 22 s`; `wanderer easy: 12/12 ...; rung 1 at 14 s` (rows with t, x, key, the point) | logs/doorBots.txt |
+| planted faults | 12/12 RED: P3 x4 (level ignores distance; voice off the effects bus; not let go when muted; the hum moves him), P4 x2 (line over the reach up; line past the reach ahead), P6 x4 (new ground never restarts; rung 2 past the place; Tips drops it; stuck watch not told), P7 (beforeX not passed), art (door floor check gone) | logs/planted.txt |
+| lock vs base (lockall --layouts 8) | `lock: wrote 1632 builds of 102 stages` (base) / `lock: 102/102 stages unchanged` (head 2bb2244cb; later commits are drawing, the Dot component, the toy and tools only: nothing a stage build reads). NOTHING LIVE moved; 3-85 is in no world's list | logs/lock-base.txt, logs/lock-head.txt |
+| drawcheck 3-85 alone | `✓ 3-85 port` `✓ 3-85 land` `PASS (65 s)` | logs/drawcheck-3-85.txt |
+| stills | `PASS: 12 stills, normal` (0b96dc0e3) + sideways rung 1/2 re-shot on d4a026445 | logs/doorshoot-normal.txt, logs/doorshoot-land-reshoot.txt |
+| art | catalog +3 rows; inventory cast.json +3 rows, 0 removed, other keys equal; art tests 17/17 | (this report) |
 
 ## Stills (normal; upright 390x844 and sideways 844x390 at 2x; `stills/`)
-STILLS
+`door-normal-{port,land}-N.jpg`: 1-mouth (the painted arch at the hall's end), 2-tunnel-waking (3 of 10 lit, nearest first), 3-tunnel-lit
+(the whole line on the wall's specks), 4-river (the glowing river room), 5-lost-rung1 (Dot's card names the arch), 6-lost-rung2 (she flies
+toward the arch with rung 2's words). The lost shots wind the watch's quiet clock to just under the rung (doorshoot.mjs says so); the rung,
+its words, the queue and her flight are the game's. Code-drawn stand-ins: none (all three door pictures are the lead's painted cut).
 
 ## Polish check
-POLISH
+- Tunnel band top edge: a hard straight line across the cave on the first still -> feathered at the bake (port/land 3-tunnel-lit).
+- Tunnel band left edge sticking up over the arch -> its first tile fades in from behind the mouth (port 2-tunnel-waking).
+- The line at 215 px up hung under the HUD's bar sideways -> band drawn 300 tall (the README's), line 179 px up (land 2, land 3).
+- River still dimmed (my script held the frame before the dark faded) -> script holds after the scene settles (port/land 4-river).
+- Sideways rung 2: Dot never flew and sat under her card -> DotGuide fix above (land 6-lost-rung2; her box 228,157 -> 463,114 css).
+- Left as is, named: the dark's own teach card ("Too dark? Stand still...") comes up at the lip (the engine's stage teach, not mine);
+  Dot's first card offers "Skip tips" (the game's once-a-device offer). Both are the game's, both tapped away for the scene stills.
 
 ## Found, not mine
-FOUND
+- 3 inherited reds on the base (mixer/stumps "a log on a stump is thin...", mixer/support "a stone step seated on a deep bank...", petals
+  "spread out ... at most 2 screens without a petal"): `# tests 8 # pass 5 # fail 3` alone on 3aa4ebf5c.
+- One touched test file runs ~25 min (it held the whole run's count still); the touched run is ~3 files a minute for 373 files.
+- Merge note: ENG-37A's branch also edits `threadFixtureStage.ts` TOYS, `CATALOG-MASTER.csv`'s tail and `cast.json`: expect small
+  conflicts there (both add rows; keep both).
+
+## HOW A LEVEL LAYS IT (DIRECT-37: rows only, no code)
+```ts
+// layout-level rows
+hum: { x, y },                                     // the river's mouth or past it; silent past 2600 px, louder near (Easy louder)
+places: [                                          // in the order he MEETS them; Dot names the first not yet reached
+  { x, y, say: '<the level\'s words: rung 1>', fly: '<optional rung 2 words>', r?: 220 },
+  ...
+],
+// in the door's beat
+riverDoors: [{ x: <mouth middle>, floor: <its floor y>, tunnel: <x where the tunnel wall ends>, river: <x of the river's middle> }],
+dark: [{ x0: <mouth x>, x1: <tunnel end>, floor, glows: [ /* sleeping, y = floor - 179 (the wall's specks: doorArt TUNNEL.speckUp), every x within 1050 ahead of the lip */ ] }],
+// a line for a place WEST of the start on the loop
+says: [{ x: <its x>, beforeX: <x a little east of it, >= x>, text: '...', story: 'Dot' }],
+```
+Checked at lay time (lay.ts riverDoorFaults): a floor under the mouth, the tunnel not backwards, mouth/tunnel/river inside the world, the hum
+and every place inside it, every place with words, beforeX >= x. The level needs nothing else for P3/P4/P6/P7.
 
 ## Learned
 - `globalCompositeOperation = 'destination-in'` clears every pixel the fill does not cover: a feather mask must fill the whole canvas
@@ -45,4 +92,4 @@ FOUND
 - A stills script that HOLDS the frame must hold after the scene settles (the dark's fade, the camera), not on the first frame there.
 
 ## Hours and cost
-HOURS
+Session start 11:14 AM ET (get_session created_at), report 12:44 PM ET: about 1 h 30 of the 2 h 15 budget. Opus 5.5, high. Dollar cost is not reported by get_session; the lead's ledger has it.
