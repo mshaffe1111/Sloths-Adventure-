@@ -2274,16 +2274,21 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     // a chain's petal low log out past its start log, R-165.124, lay under a bough that took the walk off the start log first)
     const styles = FR.catchStyles?.length ? FR.catchStyles : (['branch'] as const);
     const reach = lowerLip + FR.catchDrop + 60;
-    // (ENG-FALL, the lead 12-11: a piece whose side would stand at a part's end in the band where he can neither walk up onto it nor meet a
-    // wall (levelCheck walkUnder) does not cut the bough: cut at its side, walking along the bough he passed under it and fell (1-1 Easy,
-    // a chain's low log 1 px over the bough, ~690 px). The bough runs on under it; it rests on the bough, as a bump on its floor)
-    const own = platforms.filter((q) => q.type !== 'bouncy' && q.x < x1 && q.x + q.width > x0 && q.y > lowerLip && q.y <= reach && !walkUnder(q, lowerLip + FR.catchDrop!)).sort((a, b) => a.x - b.x);
+    const own = platforms.filter((q) => q.type !== 'bouncy' && q.x < x1 && q.x + q.width > x0 && q.y > lowerLip && q.y <= reach).sort((a, b) => a.x - b.x);
     const parts: Array<[number, number]> = [];
     let at = x0 - 30;
     for (const q of own) { if (q.x > at) parts.push([at, q.x]); at = Math.max(at, q.x + q.width); }
     if (x1 + 50 > at) parts.push([at, x1 + 50]);
+    const y0 = lowerLip + FR.catchDrop;
     for (const [a, b] of own.length ? parts.filter(([a, b]) => b - a >= 32) : parts) {
-      const c = mk(a, lowerLip + FR.catchDrop, b - a, 'branch', 24, styles[catches++ % styles.length]);
+      // (ENG-FALL, the lead 12-11: a part that meets a piece in the band where he can neither walk up onto the higher of the two nor meet it
+      // as a wall (levelCheck walkUnder) is laid level with that piece, a catch still: cut at its side at the bough's own height, walking
+      // along the lower of the two he passed under the higher and fell (1-1 Easy L4, a chain's low log 1 px over the bough, ~690 px; 1-1
+      // Normal L126, a low log 24 px under the bough's top)
+      const bough = { y: y0, height: 24, type: 'solid' as const };
+      // (any piece at the part's end, within the catch's reach: a part run out past the gap (x1 + 50) can meet a low log beyond it)
+      const meets = platforms.find((q) => q.type === 'solid' && q.y > lowerLip && q.y <= reach && (Math.abs(q.x + q.width - a) <= SLOT.joint || Math.abs(q.x - b) <= SLOT.joint) && (walkUnder(q, y0) || walkUnder(bough, q.y)));
+      const c = mk(a, meets ? meets.y : y0, b - a, 'branch', 24, styles[catches++ % styles.length]);
       (c as Platform & { catch?: boolean }).catch = true;
     }
   };
