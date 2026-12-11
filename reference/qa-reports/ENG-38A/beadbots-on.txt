@@ -1,4 +1,4 @@
-castBots (beadBots.ts: castRun + the first-timer's put-past count) on the bead hall 3-83, seeds 1-12, both settings, skill ON, t-eng-38a tree over 98be3f7e7, Fri Dec 11 10:50:04 EST 2026
+castBots (beadBots.ts: castRun + the first-timer's put-past count) on the bead hall 3-83, seeds 1-12, both settings, skill ON, final head e308f42f1 (clean worktree), Fri Dec 11 12:04:04 EST 2026
 {"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":27.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4},"stuck":[]}
 {"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":27.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4},"stuck":[]}
 {"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":24.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":6,"refetch":0,"set":0,"toss":2,"throw":4},"stuck":[]}

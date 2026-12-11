@@ -1,4 +1,4 @@
-PLANTED: castBots (beadBots.ts --off: SKILLS.bead off) on the bead hall 3-83, seeds 1-12, both settings, t-eng-38a tree over 98be3f7e7, Fri Dec 11 10:47:15 EST 2026
+PLANTED: castBots (beadBots.ts --off: SKILLS.bead off) on the bead hall 3-83, seeds 1-12, both settings, final head e308f42f1 (clean worktree), Fri Dec 11 12:04:19 EST 2026
 {"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":false,"time":30.6,"lives":3,"rescues":2,"putPast":0,"beads":null,"stuck":[{"x":1421,"what":"the puzzle \"beads\", the way on is 175 px up"}]}
 {"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":false,"time":30.3,"lives":3,"rescues":2,"putPast":0,"beads":null,"stuck":[{"x":1421,"what":"the puzzle \"beads\", a 210 px wall ahead, an open drop ahead, the way on is 175 px up"}]}
 {"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":false,"time":30.4,"lives":3,"rescues":2,"putPast":0,"beads":null,"stuck":[{"x":1421,"what":"the puzzle \"beads\", a 210 px wall ahead, an open drop ahead, the way on is 175 px up"}]}

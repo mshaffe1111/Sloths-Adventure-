@@ -1,0 +1,2 @@
+tsc on final head e308f42f1 (clean worktree), Fri Dec 11 12:15:15 EST 2026
+EXIT 0
