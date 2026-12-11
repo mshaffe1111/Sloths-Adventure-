@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 5:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -588,6 +588,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   merged 1721bef9f (layoutMemory 11/11); trial T3b 4b5b2081d (rerere replayed all 15; 3-7's stageSheets row; catalog re-emit identical;
   tsc 0; stageSheets 9/9; registrycheck PASS, 7 hand-made levels). THE UNION SET on T3b started 5:24 PM, alone, conc 3, 527 files, ETA
   ~6:40-6:50. The read: freeze ~7:30 PM, full set ~8:45-9:00, the lead's play ~9:15, ready ~9:30 if nothing else breaks.
+  5:28 PM: DIRECT-37 CHOICE (2) at 76dca7c58cc96b9bf270f4c2ffb52dfdf2697016: the world ends at the river picture's right edge (width 14400, far floor to it,
+  exit 14280 inside it); the 14500 flag gone (last flag 12300, 1980 from the exit); river cards 12500 / 13850, Pokey's 14150 (at the shrine,
+  as ruled); a petal row past the edge gone. STILLS LOOKED AT by the lead (e1fc0b09c, fix/stills-end/: H1, H2, H3 sideways, H3 upright):
+  ACCEPTED: the glowing river behind him to the shrine, no hard edge either way, the far floor's rock lip at the world's edge reads as a
+  cliff. Running: castBots 40 both (the exit moved), the 4 traces (lines moved), the lock; final by 6:15 PM. The lead replays 3-7 on it.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
