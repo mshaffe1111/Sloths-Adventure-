@@ -10,6 +10,7 @@ import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { stageSpec } from './stagePlan.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { DOT_HINTS } from './finds.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { LEVEL_38, LINES_38, LINE_IDS_38, pathLen, pathY, SHAFT, SHAFT_LEDGES, TWIST, X, Y } from './direct/level38.ts';
@@ -70,6 +71,8 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     assert.equal(rows[0][1], '3-8', id);
   }
   for (const w of Object.values(WORDS)) assert.equal(DOT_LINES.filter((r) => r[4] === w || r[5] === w || r[6] === w).length, 1, w);
+  // (the book's hint, the lead's words 12-11: the old 3-8's thorn-vine swings are gone)
+  assert.equal(DOT_HINTS.w3_book, "Throw the Light: after the pits, rest where it's quiet.");
   const way = DOT_LINES.find((r) => r[0] === 'way.3-8')!;
   assert.equal(way[5], 'It goes the speed it goes.');
   for (const s of SETTINGS) {
