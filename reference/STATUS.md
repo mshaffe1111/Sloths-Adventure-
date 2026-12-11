@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-10, updated 8:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `reference/archive/status/2026-12-09.md`; earlier days beside it.
@@ -37,6 +37,9 @@ Yesterday in full (0.10.8 and 0.10.9 shipped, every lane, every check): `referen
   the face at its own scale, k = max(1, h/fh), mirrored copies across like the back walls. TOMORROW'S FIRST ENGINE JOB (ENG-36R, kept
   open), bar: before/after stills of every rock cover (3-6's hollows, 3-88) closed and parted both ways, a test that fails on a stretch,
   drawcheck 3-6 + 3-88, tsc, lock nothing laid moved. Then DIRECT-36 merges ENG-36R's final.
+  REL-1210 PAUSED: release-0.10.10 at 5abd5b4a3 (ls-remote CHECKED), 0 workflow runs on the branch (CHECKED: no freeze); phase-1 code
+  8a56d1857; What's New approved but not yet in the code (version still 0.10.9); it ran castBots.test on 934e38803 itself: 29/29 (REPORTED).
+  Its own check-in trigger is gone. NIGHT WRAPPED 8:29 PM: three lanes stopped and open for tomorrow; no look armed tonight.
 - Dot's lines on time (ENG-DQ): ON MATT'S TEST LINK since 12:11 PM (EnK5 version 1796922670-8919, built from 6deb66932 in wtrel; 424 files;
   smoke OK; dist-published updated). The lead's four page plays first, all SHRINE, 0 lives, BAR PASS 7/7 (reference/qa-reports/LEAD-1210/
   trace-6deb66932-*.txt). DQ's whole suite READ by the lead (5193, 0 fail). It ships with 3-6's release (or alone, if Matt wants it sooner).
