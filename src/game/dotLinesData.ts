@@ -215,7 +215,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.3-6.steady", "3-6", "stage hint", "story", "Hold it steady. I'll do the crouching.", "Hold it steady. I'll do the crouching.", null, null, null],
   ["say.3-6.exit", "3-6", "stage hint", "story", "Some! Of... however many. I didn't count. I was busy being fast.", "Some! Of... however many. I didn't count. I was busy being fast.", null, null, null],
   ["way.3-7", "3-7", "wayside", "story", "Find the bell, don't ring it, it's for coming home, not now.", "Find the bell, don't ring it, it's for coming home, not now.", null, null, null],
-  ["way.3-8", "3-8", "wayside", "story", "It goes the speed it goes.", "It goes the speed it goes.", null, null, null],
+  ["way.3-8", "3-8", "wayside", "story", "It goes the speed it goes. So do I.", "It goes the speed it goes. So do I.", null, null, null],
   // (3-8's own lines, said where direct/level38.ts lays them (LINE_IDS_38): the lead's words under Matt's 12-11 hand-over; one row each)
   ["say.3-8.start", "3-8", "stage hint", "story", "Who turned the threads off? Not me. I want that on record.", "Who turned the threads off? Not me. I want that on record.", null, null, null],
   ["say.3-8.bead", "3-8", "stage hint", "story", "Ooh, it's warm.", "Ooh, it's warm.", null, null, null],

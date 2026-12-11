@@ -74,7 +74,7 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
   // (the book's hint, the lead's words 12-11: the old 3-8's thorn-vine swings are gone)
   assert.equal(DOT_HINTS.w3_book, "Throw the Light: after the pits, rest where it's quiet.");
   const way = DOT_LINES.find((r) => r[0] === 'way.3-8')!;
-  assert.equal(way[5], 'It goes the speed it goes.');
+  assert.equal(way[5], 'It goes the speed it goes. So do I.');
   for (const s of SETTINGS) {
     const said = all(s, 'says');
     assert.deepEqual(said.map((x) => x.text).sort(), SAYS.map(([k]) => WORDS[k]).sort(), `${s}: the lines laid as says`);

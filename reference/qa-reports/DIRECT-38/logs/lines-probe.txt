@@ -1,0 +1,21 @@
+lines probe on 4b34bc8db (ENG-HUSH merged), 3-8 then the 3-6 control, 4:49 PM
+SEEN    450 639 Who turned the threads off? Not me. I want that on record.
+SEEN    1700 2055 Put it down! Let it look for us.
+SEEN    2250 2605 It's heavy enough to hold a door.
+SEEN    2450 2307 Like me. Okay, not like me.
+SEEN    3050 3381 Throw it up! It knows the way.
+SEEN    3650 4005 Toss it over first. Then we follow the light.
+MISSING 10860 - Did... the dark just blink?
+SEEN    13350 14011 Throw it up, follow it up. That's the whole trick?
+SEEN    13450 13307 It always was.
+SEEN    16640 16829 Every light I throw is somewhere I can stand.
+no page errors
+--- 3-6 control
+SEEN    1700 1889 I'm holding the light.
+SEEN    2100 2281 Not because I'm brave. Because then I can see.
+SEEN    5900 6089 It's a door.
+SEEN    6950 7305 A fern AND a door? Ferns are worse than I thought.
+SEEN    12900 13255 That was just dew. Dew is a liar.
+SEEN    14300 14501 Hold it steady. I'll do the crouching.
+SEEN    33750 33831 Some! Of... however many. I didn't count. I was busy being fast.
+no page errors
