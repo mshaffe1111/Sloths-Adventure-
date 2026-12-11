@@ -228,6 +228,8 @@ test('the toy is a DEV fixture only: outside a dev build its id is no stage, and
   const LAYS: Record<string, { threads: boolean; fuses: boolean; eyes: boolean }> = {
     '3-3': { threads: true, fuses: true, eyes: true },
     '3-4': { threads: true, fuses: false, eyes: false },
+    // (3-8, direct/level38.ts: its eye pairs (one far back, three that leave in the bead's light); no thread, no fuse)
+    '3-8': { threads: false, fuses: false, eyes: true },
   };
   const none = { threads: false, fuses: false, eyes: false };
   for (const id of [...new Set([...Object.keys(LAYS), ...Object.keys(DIRECT_LEVELS), '1-1', '3-1', '6-3'])]) {
