@@ -1,0 +1,21 @@
+BUILT upright {"stage":"1-1","easy":false,"roots":0,"animals":0,"width":33185}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-normal-L3-joint-upright.jpg {"x":28710,"y":596,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"1-1","easy":false,"roots":0,"animals":0,"width":33185}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-normal-L3-joint-sideways.jpg {"x":28710,"y":596,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT upright {"stage":"1-1","easy":true,"roots":0,"animals":0,"width":35944}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-easy-L4-joint-upright.jpg {"x":28640,"y":749,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-easy-L4-bough-upright.jpg {"x":28030,"y":804,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"1-1","easy":true,"roots":0,"animals":0,"width":35944}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-easy-L4-joint-sideways.jpg {"x":28640,"y":749,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/1-1-easy-L4-bough-sideways.jpg {"x":28030,"y":804,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT upright {"stage":"4-1","easy":false,"roots":5,"animals":0,"width":3200}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-1-normal-L1-joint-upright.jpg {"x":2100,"y":4569,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-1-normal-L1-step-upright.jpg {"x":2000,"y":4557,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-1","easy":false,"roots":5,"animals":0,"width":3200}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-1-normal-L1-joint-sideways.jpg {"x":2100,"y":4569,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-1-normal-L1-step-sideways.jpg {"x":2000,"y":4557,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT upright {"stage":"4-6","easy":false,"roots":7,"animals":3,"width":3200}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-6-normal-L1-joint-upright.jpg {"x":1900,"y":7482,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-6","easy":false,"roots":7,"animals":3,"width":3200}
+shot /tmp/claude-0/s/224460825557/scratchpad/stills/after-final/4-6-normal-L1-joint-sideways.jpg {"x":1900,"y":7482,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 0
