@@ -219,3 +219,33 @@ ride the wind, fast down, floors, around.
 
 Round 2 end: Fri Dec 11 22:30:12 EST 2026
 
+## Round 3 (the vote)
+
+Round 3 start: Fri Dec 11 22:30:51 EST 2026
+
+Read whole: Rater 2's round 2 (fbe651bea) and Rater 3's round 2 (a0bbafcff). After round 2 the other two hold two whole, consistent slates
+that use the same games in a different order. My vote picks one order, so no stage splits three ways. I vote with Rater 3's order. It is
+closest to my own round 1 (the leaf and its loop, stillness that builds, the soldiers' ropes with the chicks in their nets, the spire last),
+and it teaches the leaf cleanly before anything rides on it. Where that undoes a round 2 concession of mine, the line says why.
+
+| Stage | Final beat | Final game | Why (one line) |
+|---|---|---|---|
+| 4-1 | Out of the gorge: the act card climbed, Dot on his claw | Ninja Gaiden (14) | All three agree: the story told in scenes between the climb's pitches, so the climb IS the act card. |
+| 4-2 | The falls, the feather, the leaf: "Look at the up" | Wonder Boy III (19) | Back to my round 1 pick, now Rater 3's: the leaf, then the way back loops over the gaps he couldn't cross, the clearest "aha" for a kid. The leaf is his learned move, not a power-up; it only slows a fall. |
+| 4-3 | Thunder or horn: Dot's listening, at the foot of the falls | Jungle Hunt (2) | I concede: the list's own reason is "leaping over obstacles" as well as vines. It is the world's only read-and-dodge stage, played by ear (rocks on the mountain's slow beat; the soldiers' after a horn). |
+| 4-4 | Meeca's note: "not in a hurry", "slow is not stopped" | Braid (76) | One rule, every room a fair twist: the fronds unroll only while he stands still. Rater 3 backs stillness, which builds here where World 3's hid, over pace (no slow walk on a phone pad). |
+| 4-5 | Feathers: the netting where Dot lost hers; he goes back for her | Shadow Dancer (24) | All three agree: a real partner. She picks the knots he can't reach, he holds the mesh, and once he frees her. |
+| 4-6 | Mid-dive: the Sovereign with orders; he rides her wake | Ori and the Blind Forest (84) | What was meant to hit him becomes his way up (Ori's Bash, done with his leaf). It needs the leaf taught in 4-2 first. Her dive seen far off from the falls in 4-2 sets it up. |
+| 4-7 | Not falling: down the gorge by choice, then the step off the last lip | Sonic the Hedgehog (28) | All three agree: the ground throws the slowest animal, and he rides it. My chosen step off the edge into the white is its last beat. |
+| 4-8 | The chicks in the soldiers' nets, on the General's rope-road | Bionic Commando (11) | My round 1 placement, now Rater 3's: no ground, only the army's lines, and the Sovereign's young freed from his nets. Rater 2's "both hands" storm lives here as its hardest stretch. |
+| 4-9 | Nothing climbs my cliffs: "How?" "Slowly." Her spire | Tower Toppler (Matt's favourite) | All three agree: the spire turns as he climbs, with a flag at each ring and a respawn in about 2 s. Kung-Fu Master's floors (4) are the fallback if the turning tower (L) costs too much. |
+
+Undone from my round 2, and why: Demon's Crest (4-2): both other raters dropped it, and Wonder Boy III's loop teaches the same leaf more
+clearly. Bionic Commando at 4-4: only Rater 2 has a reason for it there; the chicks beat at 4-8 has two raters, and Bionic carries it best.
+Kung-Fu Master (4-8): I'd dropped the eaglets on Rater 3's point, and Rater 3 has since taken them back. Yoshi's Island loses to the carry
+rule (STAGE-RULES §1) and Matt's Mario warning.
+The spread: B1 x5 (14, 19, 2, 24, 11), B2 x1 (28), B4 x2 (76, 84), favourite x1. No Mario, no Celeste, no Donkey Kong, no series twice.
+The mix: ↑ → → ↑ ↑ → ↓ → ↑. Climb, glide, dodge, puzzle, team, ride, speed, swing, spire.
+
+Round 3 end: Fri Dec 11 22:31:44 EST 2026
+
