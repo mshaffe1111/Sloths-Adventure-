@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -827,6 +827,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   report carries rollGuard slots ON (3-1 the one red), fallScan every live W1-4 stage (only 3-1 left), the 4-1 expert OPEN finding with
   80-seed numbers, the slots:false removal step (REPORTED; the 4-1 and step lines read by the lead in REPORT.md); touched counts at 9:20.
   Lane look 21 armed +30 min.
+- 8:50 PM: READY FOR PUSH, TOLD MATT (push + session text). CI 48911206870 completed SUCCESS 31/31 on head_sha
+  4a0c214f02c04599b7a5bcd6bebd784e855402b6 (CHECKED). TEST LINK REPUBLISHED by the lead: version 1797040178-7668 (428 files; 14 new/changed,
+  12 removed; built from ce4e06fc5 = freeze 2's code); the live file list CHECKED sha256 against the build (all 428 equal but index.html,
+  the server's base-style wrapper, as before); build.py --published run in the main checkout (dist-published = this build). The lead
+  played these files (built page, 3-6/3-7/3-8 both ways, 0 errors) and 3-8 to the shrine both ways on this code. On Matt's "push": a
+  NON-DRAFT PR release-0.10.10 -> main with REL's PR-BODY.md, then the deploy and APK checks (methods/release.md).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
