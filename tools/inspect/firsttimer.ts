@@ -6120,7 +6120,11 @@ export class FirstTimerRun {
     for (const [ci, c] of cs.entries()) c.f.pieces.forEach((q, i) => {
       if (c.run.pieces[i].phase !== 'landed') return;
       landed++;
-      const used = (q.plat !== undefined && p.grounded && e.standingOnId === q.plat) || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
+      // (a step is used when he stands on it, or his feet touch its top: a jump pressed in the air fires the frame he lands on it, Easy's
+      //  buffer, and that frame he is already off it again)
+      const pl = q.plat !== undefined ? this.sim.platforms.find((r) => r.id === q.plat) : undefined;
+      const onTop = !!pl && !pl.broken && Math.abs(p.y - pl.y) <= 3 && p.x >= pl.x - 14 && p.x <= pl.x + pl.width + 14;
+      const used = (q.plat !== undefined && e.standingOnId === q.plat) || onTop || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
       if (used) this.friendsUsed.add(`${ci}:${i}`);
     });
     this.friends.landed = Math.max(this.friends.landed, landed);
