@@ -1,3 +1,9 @@
 # clipcheck on f059af149cf5e2236101ce04d4f024e79991cd4b
 Fri Dec 11 19:30:24 EST 2026
 clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  planted never-opening screen (fresh side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (done side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (fresh up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  planted never-opening screen (done up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
