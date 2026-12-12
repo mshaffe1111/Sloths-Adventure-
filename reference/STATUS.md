@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -937,6 +937,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 10:09 PM: STARTED (Opus high, designer tags, base main db2b3351a, round 1 alone): W4-RATER-1 session_01FhBbYNFf7XFeUQ2i3wzkoC
   t-w4-rater-1 (game); W4-RATER-2 session_01FhBbYNz9jSN37zsF2dHo2m t-w4-rater-2 (story); W4-RATER-3 session_01FhBbYNqmx4S26ct1ompB2z
   t-w4-rater-3 (player). 3 lanes open. The lead relays each round's go with the other two branches, and opens every file.
+- 10:16 PM: MATT 10:15 PM: "make sure they use the list. If I get everything that's Donkey Kong Jr., Celeste, Mario, I'm going to be
+  furious." Sent verbatim to all three raters at priority now, with what it adds: read the 100 whole first; a shortlist of 4+ list games
+  (by number, from 2+ blocks) per stage and why the pick beat them; no pick on fame; the nine spread across the list. Added to the brief.
+  The lead checks each round-1 file for the shortlists and list numbers before any go; a file without them goes back.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)

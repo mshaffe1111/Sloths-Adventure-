@@ -18,6 +18,11 @@ READ (base origin/main db2b3351a66747d12f98b99d6ea5dae50279aa42; everything belo
 4. How a level is built now: src/game/direct/level38.ts (one hand-made level in one file).
 World 4 has nine stages, 4-1 to 4-9. Dot's flight, the hidden stage and the guardian fight (the Sky Sovereign) are not yours.
 
+USE THE LIST (Matt, 10:15 PM ET 12-11, sent to all three raters 10:16 PM): "make sure they use the list. If I get everything that's Donkey
+Kong Jr., Celeste, Mario, I'm going to be furious." So: read PLATFORMER-100-MATT.md WHOLE, all 100 entries, before picking. For every
+stage, a shortlist of at least 4 games from the list (each with its list number) from at least 2 blocks of the list, one line each on
+its best thing; then the pick and why it beat the rest. No pick on fame; spread the nine across the list.
+
 ONE RULE: each game is used for one level in the whole game. ALREADY USED, so not yours to pick:
 - World 3: Oddworld: Abe's Oddysee, Inside, Rayman Legends, Metroid Dread, Donkey Kong Country, Metroid, Klonoa, Undertale.
 - World 1 and 2 levels are built on: Pitfall!, Donkey Kong, Donkey Kong Jr., Frogger, Wario Land 4.
