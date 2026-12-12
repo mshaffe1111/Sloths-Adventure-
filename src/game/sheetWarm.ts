@@ -38,6 +38,8 @@ export interface StageDraws {
   /** walking giants (gait.ts): the painted giant, its prints, its ring and the wall it breaks (giantArt.ts) */
   gaits?: readonly unknown[];
   vines?: ReadonlyArray<{ vineType?: string; rope?: boolean }>;
+  /** a friends' chimney (friends.ts): a root its bats hang later */
+  friends?: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string }> }>;
   /** shimmy ropes (Pokey's rope sheet and the painted rope; a vine's trees and vine are on World 1's trap sheet: Rope.look) */
   ropes?: ReadonlyArray<{ look?: string }>;
   proto?: {
@@ -76,9 +78,11 @@ export function stageExtras(st: StageDraws): { vine: boolean; props2: boolean; r
   const vine = (st.vines ?? []).some((v) => !v.rope && v.vineType !== 'tree_climb');
   // (a reed clump is World 2's painting, engine.ts drawBushes -> drawReedClump: not this sheet, BUILD-23b)
   const props2 = !!st.proto?.bushes?.some((b) => b.kind !== 'reeds') || !!st.proto?.hollows?.length;
-  const rope = !!st.ropes?.length;
+  // (a friends' chimney's root is hung later, as its bats land: its look is warmed with the stage's, friends.ts)
+  const late = !!st.friends?.some((f) => f.pieces.some((p) => p.kind === 'root'));
+  const rope = !!st.ropes?.length || late;
   // (and a draped pair of climbing strands, pairArt.ts, or a vine field, vineFieldArt.ts: the same painted vine)
-  const vineRope = !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field);
+  const vineRope = late || !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field);
   return { vine, props2, rope, vineRope };
 }
 

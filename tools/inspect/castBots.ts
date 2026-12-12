@@ -46,6 +46,8 @@ export interface CastRun {
   beads?: FTRun['beads'];
   /** the want kit's moves (FTRun.wants; absent: none) */
   wants?: FTRun['wants'];
+  /** the friends' chimney (FTRun.friends; absent: none) */
+  friends?: FTRun['friends'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
@@ -76,6 +78,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     ...(r.dark ? { dark: r.dark } : {}),
     ...(r.beads ? { beads: r.beads } : {}),
     ...(r.wants ? { wants: r.wants } : {}),
+    ...(r.friends ? { friends: r.friends } : {}),
   };
 }
 

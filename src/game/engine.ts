@@ -877,6 +877,13 @@ export class GameEngine {
     },
     lightAt: (x, y) => e.lightAt(x, y),
     kitLights: () => e.kit?.lights() ?? [],
+    wantOut: (id) => !!e.wants?.output(id),
+    addRope: (r) => {
+      // (onto the engine's own list: a stage laid with no ropes has a list of the engine's own, never the stage's)
+      const rope = { ...r, id: e.ropes.reduce((m, q) => Math.max(m, q.id), 0) + 1 } as Rope;
+      e.ropes.push(rope);
+      return rope;
+    },
     view: {
       get x() { return e.camera.x; },
       get y() { return e.camera.y; },
@@ -1323,7 +1330,7 @@ export class GameEngine {
     // every sheet this stage can draw starts loading now (its creatures' clips: a snake's is the golden snake's; the eagle over a
     // watched stretch, a ring's drop-ins, Pokey on a liana, the bushes), not as each first comes on screen; and each is drawn once the
     // frame it arrives, not when he meets it (sheetWarm.ts: QA's 'blank wait' lines and the freezes after a sheet)
-    this.arrivals = new ArrivalWarm(warmStageSheets({ enemies: this.enemies, vines: this.vines, proto: this.proto, ropes: this.ropes }));
+    this.arrivals = new ArrivalWarm(warmStageSheets({ enemies: this.enemies, vines: this.vines, proto: this.proto, ropes: this.ropes, friends: this.currentStage.friends }));
     if (this.proto) for (const h of this.proto.hints) h.shown = false;
     // (1-1: since R-165.86 every fall there is soft, so Dot's "No soft moss up here!" (gen2 w1.ts's hint.1-1.noMoss socket) is false: never
     // said, R-165.62. Marked heard, not taken out of the stage the next roll reads)

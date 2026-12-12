@@ -21,6 +21,7 @@ import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
 import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
+import { friendsSolved } from './friends.ts';
 import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
@@ -535,6 +536,8 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  * plays: 7-9 layout 2's Easy read as unfinishable). Inside a build the dials are already the stage's (R-165.258), so it changes nothing there.
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
+  // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
+  stage = friendsSolved(stage);
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
   const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
   // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)

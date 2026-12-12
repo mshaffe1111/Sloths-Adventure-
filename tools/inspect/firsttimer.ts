@@ -46,6 +46,15 @@ import { MoveWatch, StruggleWatch, inDanger, type StruggleHelp } from '../../src
 import { emptyGuideView, type GuideView } from '../../src/game/dotGuideView.ts';
 import { findTarget } from '../../src/game/dotGuidePerch.ts';
 
+/** the next friend's piece he waits for is over him by no more than `up` (a double jump's rise and a hand's catch) and within `along` px */
+const FRIEND_REACH = { up: 240, along: 300 } as const;
+/** a friends' chimney as the bot reads it off the engine's piece (pieces/friendsPiece.ts) */
+type FriendsChimney = {
+  f: { foot: number; pieces: Array<({ kind: 'steps'; x: number; floor: number } | { kind: 'root'; x0: number; x1: number; floor: number; up: number } | { kind: 'light'; x: number; y: number; ledge?: { x: number; y: number } }) & { plat?: number }> };
+  run: { started: boolean; pieces: Array<{ phase: string }> };
+  ropes: Array<{ id: number } | undefined>;
+};
+
 /** a move tip about one of these is over once none is in view (as DotGuide.tsx has it) */
 const GONE_TOPICS = new Set<TopicId>(['trunk', 'vine', 'rope', 'log', 'foe']);
 import { driftCycle, driftX, DRIFT_CATCH, lianasOver, LOG_DROP, logClock, onRiver, riverAt, riverEnd, type RiverZone } from '../../src/game/river.ts';
@@ -1135,7 +1144,7 @@ const RAIL_CREEP_PACE = [25, 65] as const;
 const RAIL_WAIT_PERIODS = 2;
 /** ...and his creep's pace (px/s) when he judges going on in past a loop's near end before its head comes (the measured 41-50, rounded down) */
 const RAIL_ADVANCE_PACE = 40;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true };
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, friends: true };
 /**
  * (ENG-39A) `want`, the want kit (wants/types.ts; wantPlay.ts; direct/lay.ts Beat.wants): read off what a person sees, a creature that
  * wants something and what its tell shows. Near a want not yet calmed:
@@ -1285,6 +1294,9 @@ export interface FTRun {
   beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number; /** put in a cradle (ENG-38B) */ cradle: number };
   /** the want kit's moves (SKILLS.want): hangs on a hook, sits beside a cub, drops stepped out of, wants calmed; absent: none */
   wants?: { hangs: number; sits: number; dodges: number; calmed: number };
+  /** the friends' chimney (SKILLS.friends): pieces landed, pieces he used (stood on a step or the lit ledge, hung on the root), and his
+   *  longest stand at a piece not yet come (s); absent: none */
+  friends?: { landed: number; used: number; longest: number; /** which pieces he used, 'chimney:piece' */ which?: string[] };
   /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
   beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
@@ -1983,6 +1995,9 @@ export class FirstTimerRun {
   readonly beads = { fetch: 0, refetch: 0, set: 0, toss: 0, throw: 0, cradle: 0 };
   /** the want kit's moves (wantPlan) */
   readonly wants = { hangs: 0, sits: 0, dodges: 0, calmed: 0 };
+  readonly friends: { landed: number; used: number; longest: number; which?: string[] } = { landed: 0, used: 0, longest: 0 };
+  private readonly friendsUsed = new Set<string>();
+  private friendsSince = -1;
   /** wantPlan: what he did last frame (each move counted once as it starts), and the wants he has seen calmed */
   private wantDoing = '';
   private readonly wantsCalmed = new Set<string>();
@@ -3741,6 +3756,8 @@ export class FirstTimerRun {
     if (p.grounded) for (const r of (sim.stage as Stage).rivers ?? []) if (r.spur && Math.abs(p.x - r.spur.x) < 70 && Math.abs(p.y - r.spur.y) < 10) this.spursMet.add(r.x0);
     // (at a flood's fork, the road the line can make, read before the way on is: lead-the-line)
     this.floodRoad(p);
+    // (the friends' chimney: what has come, and what he has used of it, FTRun.friends)
+    this.friendsSeen();
     const tgt = p.isVineSwinging ? this.pastLiana(p) : this.prog.target(p);
     if (p.isVineSwinging && p.swingVineId != null) this.swungOn = p.swingVineId;
     if (this.dropOff && ((p.grounded && e.standingOnId !== this.dropOff.id) || t - this.dropOff.t > 6)) this.dropOff = null;
@@ -3813,6 +3830,9 @@ export class FirstTimerRun {
     // the glow-bead: fetching it, carrying it to a throw, waiting while it flies, setting it down (beadPlan). Any stage by its bead rooms
     const bp = this.beadPlan(fdir);
     if (bp) return bp;
+    // the friends' chimney: at its foot or on a piece it lent, the next friend over him not come yet, he stands (friendsWait)
+    const fw = this.friendsWait();
+    if (fw) return fw;
     // the want kit: a creature that wants something, given with one of his moves (wantPlan). Any stage by its wants
     const wp = this.wantPlan();
     if (wp) return wp;
@@ -6077,6 +6097,61 @@ export class FirstTimerRun {
     if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
     this.steady = true;
     return { punch: true };
+  }
+
+  /** the friends' chimneys as the engine runs them (pieces/friendsPiece.ts), or none */
+  private chimneys(): FriendsChimney[] {
+    const ps = (this.e as unknown as { pieces?: Array<{ kind: string; chimneys?: FriendsChimney[] }> }).pieces ?? [];
+    return ps.find((q) => q.kind === 'friends')?.chimneys ?? [];
+  }
+
+  /** FTRun.friends: the pieces landed, and each he has used (stood on its platform, hung on its root) */
+  private friendsSeen(): void {
+    const cs = this.chimneys();
+    if (!cs.length) return;
+    const p = this.sim.p, e = this.e as unknown as { standingOnId: number; ropeId: number };
+    let landed = 0;
+    for (const [ci, c] of cs.entries()) c.f.pieces.forEach((q, i) => {
+      if (c.run.pieces[i].phase !== 'landed') return;
+      landed++;
+      const used = (q.plat !== undefined && p.grounded && e.standingOnId === q.plat) || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
+      if (used) this.friendsUsed.add(`${ci}:${i}`);
+    });
+    this.friends.landed = Math.max(this.friends.landed, landed);
+    this.friends.used = this.friendsUsed.size;
+    this.friends.which = [...this.friendsUsed];
+  }
+
+  /**
+   * The friends' chimney (SKILLS.friends; friends.ts, pieces/friendsPiece.ts; any stage by its friends row): read off what a person sees,
+   * the friends coming. Grounded at a chimney he has reached the foot of (in its span, from the foot to its last piece), with the lowest
+   * piece not yet landed OVER his feet (a step's top, the root, the lit ledge), he stands: it is coming. Its longest stand is counted
+   * (FTRun.friends.longest: the 2 s rule). SKILLS.friends off: he never waits (he jumps at the empty shaft)
+   */
+  private friendsWait(): Pad | null {
+    if (!SKILLS.friends) return null;
+    const p = this.sim.p, t = this.t;
+    let wait = false;
+    for (const c of this.chimneys()) {
+      if (!c.run.started) continue;
+      const xs = c.f.pieces.map((q) => (q.kind === 'root' ? q.x0 : q.kind === 'light' ? q.ledge?.x ?? q.x : q.x));
+      const lo = Math.min(c.f.foot, ...xs) - 60, hi = Math.max(...xs) + 60;
+      if (!p.grounded || p.x < lo || p.x > hi) continue;
+      const i = c.run.pieces.findIndex((q) => q.phase !== 'landed');
+      if (i < 0) continue;
+      const q = c.f.pieces[i];
+      // (only the piece he would take next from where he stands: over him, inside a double jump's reach and its catch, near along the way)
+      const top = q.kind === 'steps' ? q.floor - 38 : q.kind === 'root' ? q.floor - q.up : q.ledge?.y ?? q.y;
+      const qx = q.kind === 'root' ? q.x0 : q.kind === 'light' ? q.ledge?.x ?? q.x : q.x;
+      if (top < p.y - 10 && p.y - top <= FRIEND_REACH.up && Math.abs(qx - p.x) <= FRIEND_REACH.along) wait = true;
+    }
+    if (!wait) {
+      this.friendsSince = -1;
+      return null;
+    }
+    if (this.friendsSince < 0) this.friendsSince = t;
+    this.friends.longest = Math.max(this.friends.longest, +(t - this.friendsSince).toFixed(2));
+    return {};
   }
 
   /** SKILLS.want: the want kit's moves (see SKILLS), or null when no want near him asks anything of him */
@@ -8373,6 +8448,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     puzzles: run.puzzles,
     ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
     ...(Object.values(run.wants).some((n) => n > 0) ? { wants: { ...run.wants } } : {}),
+    ...(run.friends.landed > 0 ? { friends: { ...run.friends } } : {}),
     ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,
