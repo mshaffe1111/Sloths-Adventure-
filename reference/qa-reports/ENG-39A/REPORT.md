@@ -46,7 +46,7 @@ logs and the stills sit on top, reference/ only). Every log's first line names t
 | planted: the skill off | 3-81 and 3-80: `9 bot/setting lines FAIL` each (0/3 every line) | bots.txt |
 | validateStage on each toy, both settings | `[]` x 4 (and wantFaults in layDirect: none) | validate.txt |
 | planted faults, one per piece or more | 10 plants, every one RED (`# fail` >= 1), `# restored: 0 files differ from the head` | planted.txt |
-| the lock vs db2b3351a | LOCK | lock-base.txt, lock-check.txt |
+| the lock vs db2b3351a (16 layouts, both settings) | base `lock: wrote 3264 builds of 102 stages`; head `lock: 102/102 stages unchanged`, `EXIT 0`: NOTHING LIVE moved (the toys are in no world's list) | lock-base.txt, lock-check.txt |
 | drawcheck on 3-81, 3-80 | DRAW | drawcheck.txt |
 | stills, upright 390x844 and sideways 844x390 | 36 frames plus the 2 FOUND pictures, no page errors; the lead looked at 12 and ACCEPTED | stills.txt, pics/ |
 
