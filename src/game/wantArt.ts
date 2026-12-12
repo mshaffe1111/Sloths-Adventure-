@@ -89,15 +89,13 @@ function drawRing(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   });
 }
 
-/** the wall a want opens (the bar, the gap): the painted thorn-wood post, rising up into the rock over it as it lifts (seen only under
- *  the rock: clipped at the wall's own top, where the rock meets it); a stand-in bar while the picture loads */
+/** the wall a want opens (the bar, the gap): the painted thorn-wood post scaled to the wall, rising and fading as it lifts; a stand-in
+ *  bar while the picture loads */
 function drawWall(ctx: CanvasRenderingContext2D, r: WantRun): void {
   const w = r.wall;
   if (!w || r.risen >= w.height) return;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(w.x - 40, w.y, w.width + 80, w.height + 4);
-  ctx.clip();
+  ctx.globalAlpha *= 1 - r.risen / w.height;
   const drawn = drawPost(ctx, w.x + w.width / 2, w.y + w.height - r.risen, w.height);
   ctx.restore();
   if (drawn) return;
@@ -255,35 +253,41 @@ export function drawWantsFront(ctx: CanvasRenderingContext2D, w: WantPlay, t: nu
   for (const r of w.runs) if (r.body && onScreen(r.body.x, r.body.y)) drawCollar(ctx, r, t);
 }
 
-/** the pose a want's body shows now: its calm's part, else its kind's phase (wantPlay.ts CalmPart; predators Phase) */
-export function cubPose(r: WantRun): CubPose {
+/** the walk: stand and stride alternated, a step every this many seconds */
+const CUB_STEP = 0.22;
+/** the shoulder push: the crouch tipped head end up this far (radians; the lead's call, no push picture) */
+const CUB_PUSH_TIP = 0.16;
+
+/** the pose a want's body shows now, and its tip: its calm's part, else its kind's phase (wantPlay.ts CalmPart; predators Phase) */
+export function cubPose(r: WantRun, t: number): { pose: CubPose; tip: number } {
   const e = r.body!;
+  const walk = (): CubPose => (Math.floor(t / CUB_STEP) % 2 ? 'stride' : 'stand');
   if (r.s.phase === 'calm') {
     switch (r.part) {
-      case 'lie': return 'lie-down';
-      case 'collar': return 'chin-up';
-      case 'go': return 'stride';
-      case 'lift': return 'shoulder-push';
-      case 'beside': return Math.abs((e.vx ?? 0)) > 5 || r.walking ? 'stride' : 'stand';
-      case 'done': return 'sit';
+      case 'lie': return { pose: 'lie', tip: 0 };
+      case 'collar': return { pose: 'chin', tip: 0 };
+      case 'go': return { pose: r.dropping ? 'pounce' : walk(), tip: 0 };
+      case 'lift': return { pose: 'crouch', tip: CUB_PUSH_TIP };
+      case 'beside': return { pose: r.walking ? walk() : 'stand', tip: 0 };
+      case 'done': return { pose: 'sit', tip: 0 };
     }
   }
   const ph = e.kit?.phase;
-  if (ph === 'tell') return 'crouch-growl';
-  if (ph === 'act') return 'pounce';
-  if (ph === 'recover') return 'crouch-growl';
+  if (ph === 'tell' || ph === 'recover') return { pose: 'crouch', tip: 0 };
+  if (ph === 'act') return { pose: 'pounce', tip: 0 };
   // (climbing back up to its post after a drop: on its way)
-  if (e.kit && (Math.abs(e.kit.x - e.kit.homeX) > 6 || Math.abs(e.kit.y - e.kit.homeY) > 6)) return 'stride';
-  return 'stand';
+  if (e.kit && (Math.abs(e.kit.x - e.kit.homeX) > 6 || Math.abs(e.kit.y - e.kit.homeY) > 6)) return { pose: walk(), tip: 0 };
+  return { pose: 'stand', tip: 0 };
 }
 
 /**
  * A want's BODY in its painted pictures (the cub: cubArt.ts), drawn by the engine in the animal's place (engine.ts, before its kind's own
  * sprite). False when the animal is no want's body or its picture is not ready: the engine draws it as its kind then
  */
-export function drawWantBody(ctx: CanvasRenderingContext2D, e: Enemy, w: WantPlay): boolean {
+export function drawWantBody(ctx: CanvasRenderingContext2D, e: Enemy, w: WantPlay, t: number): boolean {
   const r = w.runs.find((q) => q.body === e);
   if (!r || r.def.body !== 'jaguar') return false;
+  const { pose, tip } = cubPose(r, t);
   // (its feet: FEET (24) under its middle, fight.ts bodyRect)
-  return drawCub(ctx, cubPose(r), e.x, e.y + 24, e.facing);
+  return drawCub(ctx, pose, e.x, e.y + 24, e.facing, tip);
 }

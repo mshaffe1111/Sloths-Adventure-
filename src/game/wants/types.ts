@@ -56,6 +56,12 @@ export interface WantDef {
   blocks?: { w: number; h: number };
   /** the PredatorDef kind its body plays (it can hurt: its act is the endure's danger). Absent: it never hurts */
   body?: string;
+  /**
+   * what its body does once calmed. 'walk' (the cub): it lies down, shows its collar, goes down to its `opens` wall, lifts it with its
+   * shoulder and walks beside him past it. 'stay' (absent: the default; the pangolin mum, curled with her pup): it keeps its calm where it
+   * is, and its wall lifts at once, as a bodyless want's does (ENG-39B's finding 12-12: every bodied want walked to its wall)
+   */
+  calm?: 'walk' | 'stay';
 }
 
 /** where a level puts one (direct/lay.ts Beat.wants): the level's data, never the kit's */

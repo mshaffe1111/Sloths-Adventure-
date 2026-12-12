@@ -93,6 +93,10 @@ try {
     await stand(1000, 770);
     await step(600);
     await shot('bat-1-want');
+    // 1b: beside the gap's post (its height read against his: the lead's check, 12-12)
+    await read(() => { const e = window.__engine(); const w = e.wants.runs[0].wall; const p = e.player; p.x = w.x - 22; p.y = 770; p.vx = 0; p.vy = 0; p.grounded = true; p.facing = 1; });
+    await step(500);
+    await shot('bat-0-beside-post');
     // 2: its tell: it looks at the empty hook
     await read(() => { const r = window.__engine().wants.runs[0]; r.s.phase = 'want'; r.s.t = r.def.tell.every - 0.05; });
     await step(300);
@@ -123,8 +127,14 @@ try {
     await stand(1300, 770);
     await step(500);
     await shot('cub-1-arena');
-    // 8: its taught drop, landing on the fruit (he is past the line, out of reach)
-    await stand(1420, 770);
+    // 7b: beside the bar (its height read against his; out of the cub's sight, past its bough)
+    await read(() => { const e = window.__engine(); const w = e.wants.runs[0].wall; const p = e.player; p.x = w.x - 22; p.y = 770; p.vx = 0; p.vy = 0; p.grounded = true; p.facing = 1; });
+    await step(500);
+    await shot('cub-0-beside-bar');
+    await stand(1300, 770);
+    await step(300);
+    // 8: its taught drop, landing on the fruit (he is past its line, CUB_ROW.teachAt, out of reach; the drop hurts nobody)
+    await stand(1575, 770);
     for (let i = 0; i < 40; i++) { await step(50); const s = await state(); if (s.body.phase === 'act' && s.body.y > 700) break; }
     await shot('cub-2-taught-drop');
     await step(1500);
@@ -133,8 +143,9 @@ try {
     await step(4000);
     await stand(1690, 770, 1);
     for (let i = 0; i < 60; i++) {
-      await read(() => { const p = window.__engine().player; if (p.x < 1785) p.vx = 160; });
-      await step(50);
+      // (walked in a few px a frame: moving, so the world's stillness does not hide him)
+      await read(() => { const p = window.__engine().player; if (p.x < 1785) { p.x += 6; p.vx = 180; p.facing = 1; } else p.vx = 0; });
+      await step(34);
       const s = await state();
       if (s.body.phase === 'tell') break;
     }
@@ -156,7 +167,7 @@ try {
     await shot('cub-7-calmed-lies-down');
     await step(1400);
     await shot('cub-8-shows-collar');
-    await step(2600);
+    for (let i = 0; i < 80; i++) { await step(50); const s = await state(); if (s.part === 'lift' && s.wall && s.wall.risen > 30) break; }
     await shot('cub-9-lifts-bar');
     // 12: it walks him across
     await stand(2000, 770, 1);

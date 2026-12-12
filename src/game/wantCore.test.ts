@@ -25,7 +25,8 @@ test('every want kind is fair (checkWant), and a planted bad kind is caught', ()
   for (const d of Object.values(WANT_KINDS)) assert.deepEqual(checkWant(d), [], d.kind);
   const bad: WantDef = { ...JAGUAR_CUB, body: undefined, test: { kind: 'endured', rounds: { normal: 2, easy: 3 }, sit: { r: 0, seconds: 1 } }, dotAfter: { normal: 1, easy: 2 } };
   const got = checkWant(bad);
-  assert.equal(got.length, 4, got.join('; '));
+  // (five: no body for an endure, its walk after the calm with no body, rounds more on Easy, no sit reach, Dot later on Easy)
+  assert.equal(got.length, 5, got.join('; '));
 });
 
 test('the tell loop: it shows its want every `every` s for `seconds` s, again and again', () => {
