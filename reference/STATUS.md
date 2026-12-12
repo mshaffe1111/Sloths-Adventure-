@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -186,3 +186,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   e7b597dbe merged ENG-39A's final; its stills script now stages the mum held and calmed; final runs. ENG-41A: 66498fe03, drawcheck
   PASS, bots 132/132 x3 toys (REPORTED); touched 245 then lock. ENG-TOOLS: rollGuard 36/36, fallScan 3-1 0 slots, seed 87 passes
   both settings (REPORTED) on 2858ab855, which was NOT pushed: told to push. Look 29 armed (trig_01NL6qr5AQyxuhQZYtwTsmTa).
+- 5:33 PM ENG-TOOLS pushed 2858ab855. Lock16 98/102 (moves only 1-1, 3-1, 4-1, 4-6); 3-1: 19 of 32 builds re-lay, exactly the builds
+  with a band joint within the walk-across crack (7 at the 6 px joint walked in RealPlay, 12 at gaps 7-58 px by ENG-SLOT's flat-crack
+  measure, REPORTED). RULED: the rule stays at SLOT.walk 60 (his feet cross any crack under 60, so it is a joint); proof decides.
