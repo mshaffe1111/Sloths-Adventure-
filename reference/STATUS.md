@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -26,7 +26,9 @@ Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/sta
   stillness (archive 2026-12-04-log.md:34). Its page: `git show origin/t-board-37:reference/design/v2/3-7.md` sections 2 and 6.
 
 ## Live
-- 0.10.9 LIVE since 11:27 PM 12-09 (3-4, 3-5, the help ladder): main 717888b01 (CHECKED 12-11: origin/main unchanged), APK v0.10.9-53.
+- 0.10.10 LIVE (3-6, 3-7, 3-8) since the publish at 10:53 PM 12-11: main db2b3351a (PR #86 merged by Matt 9:57 PM), APK v0.10.10-54 on Releases.
+  CHECKED: Publish run 48922322099 SUCCESS, pages run 48926978369 SUCCESS, gh-pages cf29f26f9 "Publish db2b335" loads a bundle holding
+  0.10.10 (read via raw.githubusercontent; the github.io host itself is refused by this session's proxy). Was: 0.10.9 since 12-09.
 - Matt's test link EnK5 = 1797012136-e3b4 (1:02 PM): the 0.10.10 candidate, release head 5d5c2a2e8 (3-6 as it ships). Built by the lead
   (build.py, 426 files; against the live link by checksum 10 changed, 9 removed: code only); dist-published kept locally.
 
@@ -974,6 +976,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   last panel; each marks ~5 new Dot lines for approval (the lead decides words, Matt 12-11). 4-9 fallbacks: R1 two faces + tunnels,
   R2 two faces + doors, R3 a two-face spire with Castlevania (7). Matt 10:43 PM: "Looks good". NEXT: the lead takes the best parts
   per stage from the three sets (World 3's board way) and shows Matt with the sketches. Raters idle, wakes off; archived after that.
+- 10:53 PM 0.10.10 DEPLOY DONE (above, CHECKED). Matt's test link EnK5 already holds this code (ce4e06fc5 vs db2b3351a: no diff in src,
+  public, index.html, package.json, vite.config.ts), so no rebuild. World 4 sketch page for Matt: https://claude.ai/artifact/WVh1d9zQqZEDeySQZMt4z6
+  (27 sketches by stage + each rater's line). Three extraction helpers (in-session agents, no picks) are writing a per-stage comparison
+  of the three sets to the lead's scratchpad; the lead picks the best parts.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
