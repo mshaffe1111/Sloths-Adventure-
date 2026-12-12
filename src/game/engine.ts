@@ -269,6 +269,9 @@ import { lineFaces, type Face } from './followFaces.ts';
 import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
 import { raceEndLine, type RaceEndWho } from './pacer.ts';
+import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
+import { STAGE_PANELS } from './storyStage.ts';
+import type { StoryPanel } from './story.ts';
 
 /** how far right of the painted tea table the Queen stands for her tea (her pot hangs over it as she faces left) */
 const TEA_STAND = 150;
@@ -320,6 +323,15 @@ const INTRO_ZOOM_SECS = 1.3;
 /** the fastest Meeca's stage's view moves (world px a second, across and up and down): meecaCamCap */
 export const MEECA_CAM_V = { x: 900, y: 700 } as const;
 
+/** what the card shows of a story panel holding play (GameEngineCallbacks.onStagePanel) */
+export interface StagePanelView {
+  id: string;
+  lines: readonly StoryPanel[];
+  line: number;
+  side: PanelSide;
+  whole: boolean;
+}
+
 export interface GameEngineCallbacks {
   onProgressUpdate: (
     current: number,
@@ -357,6 +369,11 @@ export interface GameEngineCallbacks {
   onLesson?: (id: LessonId) => void;
   /** 1-1's help offer holds the stage (true) or has let go of it (false): the app lets the phone sleep behind it */
   onHelpOffer?: (up: boolean) => void;
+  /**
+   * THE IN-STAGE STORY PANEL (stagePanel.ts): a panel is holding play, showing line `line` of `lines` on the card on side `side` of the
+   * screen (away from him and Dot); `whole`: a tap finished its typing. null: the hold is over and play goes on
+   */
+  onStagePanel?: (view: StagePanelView | null) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
   /** Meeca's stage: its title card or its ending is up (the HUD steps aside), or not */
   onCinematic?: (on: boolean) => void;
@@ -1027,6 +1044,9 @@ export class GameEngine {
   private lessonWaiting: { id: LessonId; at: number } | null = null;
   /** finds picked up while stopping was not safe: the reader opens once he is (the same rule as the lesson cards) */
   private findsWaiting: string[] = [];
+  /** THE IN-STAGE STORY PANEL (stagePanel.ts): the panels played this visit (a respawn never plays one again), and the one holding play */
+  private panelSeen = new Set<string>();
+  private panelHold: (PanelHold & { lines: readonly StoryPanel[]; side: PanelSide }) | null = null;
   private coyoteTimer: number = 0;
   /** px/s: the sideways speed of what carried him this step (a drifting log, a swaying or riding platform; 0 on still ground), which a jump
    *  off it keeps by RIDE.keep (the one carry rule for every carrier and any rider, the lead's ruling 11:36 AM ET 11-15) */
@@ -1993,6 +2013,13 @@ export class GameEngine {
       this.humStep();
       return;
     }
+    // (a story panel: the world holds while its lines show, on the engine's own steps: stagePanel.ts)
+    if (this.panelHold) {
+      this.stepPanel(dt);
+      this.drumStep();
+      this.humStep();
+      return;
+    }
     // (a tangle: the world holds while the tangle curls round him and the warm fade closes, then he is at his last lantern)
     if (this.tangle) {
       this.stepTangle(dt);
@@ -2102,6 +2129,7 @@ export class GameEngine {
       }
     }
 
+    this.panelTick();
     this.lessonTick();
     // the puzzle kit reads the intents again (puzzlePlay.ts control): a tap by a piece uses it, and carrying, the jump and kick throw
     if (this.kit) this.kitControls();
@@ -7651,6 +7679,56 @@ export class GameEngine {
     this.swingLeapWait = RELEASE.early;
     this.input.state.jumpPressed = false;
     return true;
+  }
+
+  /** a story panel laid here, not yet played, and he is at it, standing or holding on, safe to stop: play holds for it (stagePanel.ts) */
+  private panelTick() {
+    const spots = this.currentStage.panels;
+    if (!spots?.length || this.panelHold || this.isGameOver || this.boss || this.entrance) return;
+    const p = this.player;
+    const spot = panelDue(spots, this.panelSeen, p.x, p.y);
+    if (!spot || !this.safeToStop()) return;
+    const lines = STAGE_PANELS[spot.id];
+    if (!lines?.length) return;
+    this.panelSeen.add(spot.id);
+    p.vx = 0;
+    // (the card sits away from him and Dot: the box round them both, Dot about his shoulder, in the view's own units)
+    const cam = this.camera;
+    const box = { x0: p.x - 110 - cam.x, x1: p.x + 110 - cam.x, y0: p.y - p.height - 140 - cam.y, y1: p.y + 10 - cam.y };
+    this.panelHold = { ...startHold(spot.id, lines), lines, side: panelSide(box, cam.viewportWidth, cam.viewportHeight) };
+    recorder.event('panel', spot.id);
+    this.panelShow(false);
+  }
+
+  private panelShow(whole: boolean) {
+    const h = this.panelHold;
+    this.callbacks.onStagePanel?.(h ? { id: h.id, lines: h.lines, line: h.line, side: h.side, whole } : null);
+  }
+
+  /** one step of a story panel's hold: its line moves on by itself; the last one done, play goes on */
+  private stepPanel(dt: number) {
+    const h = this.panelHold!;
+    const was = h.line;
+    if (!stepHold(h, dt)) {
+      this.panelHold = null;
+      this.panelShow(false);
+    } else if (h.line !== was) this.panelShow(false);
+  }
+
+  /** a story panel is holding play (the bots and the app read it) */
+  public get panelHolding(): string | null {
+    return this.panelHold?.id ?? null;
+  }
+
+  /** a tap on a story panel: still typing, its line shows whole; shown whole, the next line (the last one done, play goes on) */
+  public hurryPanel() {
+    const h = this.panelHold;
+    if (!h) return;
+    const was = h.line;
+    if (!hurryHold(h)) {
+      this.panelHold = null;
+      this.panelShow(false);
+    } else this.panelShow(h.line === was);
   }
 
   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */

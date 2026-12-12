@@ -40,6 +40,8 @@ export const ENGINE_FILES = [
   // (Dot carries the light, ENG-36L: the light query, the lamp, its no-blind-jump check, its painted pieces and its stage piece)
   'src/game/lightField.ts', 'src/game/dotLamp.ts', 'src/game/lampCheck.ts', 'src/game/lampArt.ts', 'src/game/pieces/lampPiece.ts',
   // (the frog line and the walker with no body that writes a footfall beat, K7)
+  // (the in-stage story panel, ENG-41A: its hold and its check)
+  'src/game/stagePanel.ts',
   'src/game/frogLine.ts', 'src/game/frogLineArt.ts', 'src/game/beatScript.ts', 'src/game/pieces/frogLinePiece.ts', 'src/game/pieces/beatScriptPiece.ts',
 ];
 /** gen2's machinery: every .ts below these, unless EXEMPT */

@@ -33,15 +33,25 @@ test('no line a stage panel plays is also said in any scene the game plays', () 
 
 test('a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels', () => {
   const seen = new Set<string>();
-  for (const [id, p] of Object.entries(STAGE_PANELS)) {
-    assert.ok(p.lines.length >= 1 && p.lines.length <= 3, `${id}: ${p.lines.length} lines`);
-    assert.ok(p.art, `${id}: names its painting`);
-    for (const l of p.lines) {
+  for (const [id, lines] of Object.entries(STAGE_PANELS)) {
+    assert.ok(lines.length >= 1 && lines.length <= 3, `${id}: ${lines.length} lines`);
+    for (const l of lines) {
+      assert.ok(['Pokey', 'Dot', 'Narrator'].includes(l.speaker), `${id}: said by ${l.speaker}`);
       assert.ok(l.text.trim(), `${id}: an empty line`);
       assert.ok(!seen.has(norm(l.text)), `${id}: "${l.text}" is in another panel`);
       seen.add(norm(l.text));
     }
   }
+});
+
+test('the panels are the act card lines, in its order, with the pictures it gave them', () => {
+  assert.deepEqual(Object.keys(STAGE_PANELS), ['cost.hang', 'cost.ledge', 'cost.top', 'cost.sorry', 'cost.horn']);
+  const all = stagePanelLines();
+  assert.equal(all.length, 10);
+  assert.equal(all[0].text, 'I\'m looking down.');
+  assert.equal(all[0].scene.plate, 'gorge', 'the hang is drawn on the gorge plate, as the chapter drew it');
+  assert.equal(all[9].text, 'It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is.');
+  assert.ok(all[4].scene.actors.some((a) => a.kind === 'dot'), 'the top: Dot in the picture');
 });
 
 test('the act card keeps the fall and her grip: the chapter opens World 4, its climb is played', () => {

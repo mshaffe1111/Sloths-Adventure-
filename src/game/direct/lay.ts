@@ -34,6 +34,8 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
+import { panelFaults, type PanelSpot } from '../stagePanel.ts';
+import { STAGE_PANELS } from '../storyStage.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
@@ -185,6 +187,10 @@ export interface Beat {
   /** DOT CARRIES THE LIGHT from x0 (to x1, default the world's end): a glowworm rides on her back and her light follows him (dotLamp.ts,
    *  pieces/lampPiece.ts); every hazard in it glows on its own or is in her full light 200 px before he reaches it (lampCheck.ts) */
   lamp?: { x0: number; x1?: number };
+  /** STORY PANELS (stagePanel.ts, ENG-41A): at `x`, standing on the floor at `floor` (or holding a climb there, his feet at `floor`), play
+   *  holds once while the panel's lines show (storyStage.ts STAGE_PANELS, by `id`). Checked (panelFaults): a panel that exists, laid once,
+   *  on firm ground or a climb, with no foe's way or falling rock near it */
+  panels?: Array<{ id: string; x: number; floor: number }>;
   /**
    * SEARCH FERNS (fernPiece.ts, ENG-36F): ferns that all look alike. `holds` 'thing': one of the stage's things in it (a hidden relic,
    * crouched for, counted by the relic_hunt goal; `thing` its name on its card), and it GLINTS while a light is on it; 'wrong': nothing,
@@ -268,6 +274,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const backdrops: Backdrop[] = [];
   const riverDoors: RiverDoor[] = [];
   const lamp: Array<{ x0: number; x1: number }> = [];
+  const panels: PanelSpot[] = [];
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
@@ -359,6 +366,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const q of b.beads ?? []) beadRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     if (b.lamp) lamp.push({ x0: b.lamp.x0, x1: b.lamp.x1 ?? L.width });
+    for (const q of b.panels ?? []) panels.push({ id: q.id, x: q.x, y: q.floor });
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     // (a fern that holds a thing is a hidden relic, as the old builder's (protoStage.ts thingFern): its search, find and count are the
     //  engine's; the fern row keeps what the fern itself does: fernPiece.ts)
@@ -435,6 +443,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's light: no blind jump, lampCheck.ts; both settings' lamps, the smaller on its own setting)
   const blind = lampFaults({ lamp, platforms, zones, enemies, width: L.width }, easy);
   if (blind.length) throw new Error(`direct level ${config.id}: ${blind.join('; ')}`);
+  // (the story panels: each where play may hold, panelFaults)
+  const badPanels = panelFaults(panels, { platforms, vines, enemies, known: new Set(Object.keys(STAGE_PANELS)) });
+  if (badPanels.length) throw new Error(`direct level ${config.id}: ${badPanels.join('; ')}`);
   const border: Border | undefined = L.border ? { x: L.border.x, dir: L.border.dir ?? 1 } : undefined;
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
@@ -469,7 +480,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

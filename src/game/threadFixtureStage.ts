@@ -29,6 +29,7 @@ import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
+import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -230,11 +231,11 @@ function devBuild(): boolean {
 
 /** a toy's config: 3-2's (a hand-made World 3 stage), renamed, in no world's list */
 export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig {
-  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id, miniIndex: 9, unlocked: true, ...toyOf(id)?.cfg } as LevelConfig;
+  return { ...generateAllLevels().find((l) => l.id === (toyOf(id)?.from ?? '3-2'))!, id, miniIndex: 9, unlocked: true, ...toyOf(id)?.cfg } as LevelConfig;
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false } }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -250,6 +251,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
   liana: { id: LIANA_TOY, layout: lianaToyLayout },
   beads: { id: BEAD_TOY, layout: beadToyLayout },
+  // (World 4's toys, ENG-41A: on 4-1's config, its world's look)
+  panels: { id: PANEL_TOY, layout: panelToyLayout, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
