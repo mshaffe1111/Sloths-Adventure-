@@ -27,13 +27,14 @@ export const FRIENDS_ROW = {
   crowd: { x0: 1450, x1: 40, trigger: 260 },
   /** the bat (ENG-39A's bat toy, moved on): its post, its hook beside it, its wall; the flag past it */
   bat: 2400, hook: [2235, 2310] as const, hookUp: 160, wall: 2480, wallH: 330, flag1: 2700,
-  /** the chimney: its foot; the step; the cliff over the foot (200 px: a double's 185 falls short, the
-   *  step's 38 + 185 = 223 clears it by 23; flush against the cliff, both settings); the pit with its climb back; the root over it; the
-   *  far ledge; the dark; the crack and its lit ledge (95 over the far ledge, one jump up from its lip, over the well, flush against the top's
-   *  face, 135 under the top:
-   *  the top is 230 over the far ledge, out of a double's 185 without it); the top floor */
-  foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 870 }, pitClimb: 3520,
-  root: { x0: 3420, x1: 3960, up: 150 }, far: { x0: 3900, x1: 4100, y: 820 }, well: { x0: 4100, x1: 4180, climb: 4140 },
+  /** the chimney: its foot; the step (the painted curl, 38 tall), flush against the cliff, both settings; the cliff over the foot: 207 px,
+   *  out of his reach alone (a double flown at 30 fps rises 174.75, protoCheck.ts maxRise, and the lip's hoist, physics.ts FORGIVE.mantle,
+   *  adds 26: 200.75, short by 6.25) and in a plain double's reach from the step (207 - 38 = 169, under 174.75 by 5.75). A 38 px step
+   *  leaves only that window (200.75..212.75): THE BOTS DECIDE IT, on both settings; the gap under the root, soft water that sets him back
+   *  on the cliff; the root over it; the far ledge; the dark; the crack and its lit ledge (95 over the far ledge, one jump up from its lip,
+   *  over a soft-water well, flush against the top's face, 135 under the top); the top floor, 230 over the far ledge (out of 200.75) */
+  foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 863 }, water: 1250,
+  root: { x0: 3420, x1: 3960, up: 150 }, far: { x0: 3900, x1: 4100, y: 820 }, well: { x0: 4100, x1: 4180 },
   dark: { x0: 3850, x1: 4300 }, crack: { x: 4040, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
   top: { x0: 4180, x1: 5800, y: 590 }, flag2: 4300,
   /** beat 10's parade on the top floor, the hall mouth far back and its eyes */
@@ -56,7 +57,7 @@ export function friendsChimney(setting: Setting, want = 'want:bat'): FriendsRow 
 export function friendsToyLayout(setting: Setting, chimney: FriendsRow = friendsChimney(setting)): DirectLayout {
   const T = FRIENDS_ROW;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.top.y },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.top.y }, waterY: T.water,
     beats: [
       {
         name: 'A the wrong way', x0: 0, x1: 2000, floors: [{ x0: 0, x1: T.cliff.x0, y: T.floor, style: 'moss_stone' }],
@@ -78,14 +79,11 @@ export function friendsToyLayout(setting: Setting, chimney: FriendsRow = friends
         name: 'C the friends\' chimney', x0: 2900, x1: T.top.x0,
         floors: [
           { x0: T.cliff.x0, x1: T.cliff.x1, y: T.cliff.y, style: 'moss_stone' },
-          // (the pit under the root, with a climb back up to the cliff: a fall costs the creep again, never the way)
-          { x0: T.cliff.x1, x1: T.far.x0, y: T.floor, style: 'moss_stone' },
           { x0: T.far.x0, x1: T.far.x1, y: T.far.y, style: 'moss_stone' },
-          // (the well under the lit ledge, between the far ledge and the top's face: the ledge never hangs over his walk, so he jumps up
-          //  to it from the far ledge's lip; a fall into the well climbs back out)
-          { x0: T.well.x0, x1: T.well.x1, y: T.floor, style: 'moss_stone' },
         ],
-        climbs: [{ x: T.pitClimb, top: T.cliff.y, bottom: T.floor }, { x: T.well.climb, top: T.far.y, bottom: T.floor }],
+        // (the gap under the root and the well under the lit ledge: soft water, a splash and back on the ledge before it, never a heart;
+        //  the lit ledge never hangs over his walk, so he jumps up to it from the far ledge's lip)
+        softWater: [{ x0: T.cliff.x1, x1: T.far.x0, back: { x: T.cliff.x1 - 50, floor: T.cliff.y } }, { x0: T.well.x0, x1: T.well.x1, back: { x: T.far.x1 - 50, floor: T.far.y } }],
         dark: [{ x0: T.dark.x0, x1: T.dark.x1, floor: T.far.y }],
         friends: chimney,
       },

@@ -5,9 +5,9 @@
  * he USED, his longest stand at a piece not come). Then each bot and setting PASS or FAIL, and EXIT 1 on any FAIL. A run passes when
  * castBots' row does (the door, no rescue: never put past the chimney), every want on the toy was calmed, every piece of the chimney
  * landed AND was used (stood on, hung on), and he never stood more than FRIENDS_WAIT s at a piece not come.
- *   npx tsx tools/inspect/friendsBots.ts [--seeds 1-12] [--bots kid,adult] [--off] [--plant never]
- *   --off: SKILLS.friends off (he never waits). --plant never: the chimney's root on a want nobody calms, laid past the guard (a piece
- *   that never comes): every run must FAIL
+ *   npx tsx tools/inspect/friendsBots.ts [--seeds 1-12] [--bots kid,adult] [--off] [--plant never[:steps|:root|:light]]
+ *   --off: SKILLS.friends off (he never waits). --plant never:<kind>: that piece of the chimney on a want nobody calms, laid past the
+ *   guard (a piece that never comes): every run must FAIL, no bot getting up without it (a rescue is a FAIL)
  */
 import '../../src/game/headlessDom.ts';
 import { castRun, CAST_BOTS } from './castBots.ts';
@@ -28,10 +28,12 @@ if (process.argv.includes('--off')) (SKILLS as { friends: boolean }).friends = f
 const plant = arg('--plant');
 const id = FRIENDS_TOY;
 const layout = (s: Setting) => {
-  if (plant !== 'never') return friendsToyLayout(s);
-  // (the plant: its root on the bat's want in the check, then pointed at a want nobody calms as laid: it never comes)
+  if (!plant?.startsWith('never')) return friendsToyLayout(s);
+  // (the plant: that piece (steps, root or light; `never` alone: the root) on a Wire that names the bat's want for the guard and is never
+  //  on as laid: it never comes, and he must not get up without it)
+  const kind = plant.split(':')[1] ?? 'root';
   const L = friendsToyLayout(s);
-  for (const beat of L.beats) if (beat.friends) beat.friends = { ...friendsChimney(s), pieces: friendsChimney(s).pieces.map((p) => (p.kind === 'root' ? { ...p, on: { all: ['want:bat', { not: 'want:bat' }] } } : p)) };
+  for (const beat of L.beats) if (beat.friends) beat.friends = { ...friendsChimney(s), pieces: friendsChimney(s).pieces.map((p) => (p.kind === kind ? { ...p, on: { all: ['want:bat', { not: 'want:bat' }] } } : p)) };
   return L;
 };
 DIRECT_LEVELS[id] = { id, layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
