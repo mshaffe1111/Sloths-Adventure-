@@ -934,6 +934,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Matt's 100-game list, the stage rules and the used-games rule ONLY; each lays the story over 4-1..4-9 and picks its own games; rounds:
   alone, debate, vote (2 of 3; a three-way split to Matt and the lead), then each writes the directions for the winners. The lead only
   relays the rounds. Hard stop 2 h 30.
+- 10:09 PM: STARTED (Opus high, designer tags, base main db2b3351a, round 1 alone): W4-RATER-1 session_01FhBbYNFf7XFeUQ2i3wzkoC
+  t-w4-rater-1 (game); W4-RATER-2 session_01FhBbYNz9jSN37zsF2dHo2m t-w4-rater-2 (story); W4-RATER-3 session_01FhBbYNqmx4S26ct1ompB2z
+  t-w4-rater-3 (player). 3 lanes open. The lead relays each round's go with the other two branches, and opens every file.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
