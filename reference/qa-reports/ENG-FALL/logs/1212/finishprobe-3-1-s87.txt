@@ -1,0 +1,6 @@
+# finishProbe 3-1 seed 87 (tools/engine/finishProbe.ts finishVerdict, as seedlist --check), base db2b3351a / e2151c7aa (ENG-FALL+main, no tower-catch mark) / 105060ce1 (tower catches marked), 5:14 PM ET
+## base db2b3351a: normal refuse [] ; easy refuse []
+## e2151c7aa: normal refuse [] ; easy refuse []
+## 105060ce1: normal refuse [] ; easy refuse [no way to the exit (easy): 101 pieces reached with the climb down, the lowest the floor at y 6964 (piece #48)]
+## fallJoints moves on 105060ce1, seed 87 easy (instrumented copy): catch 520,6943 w180 -> 6964 (beside moss_stone 702-903 @6964 h90); catch 56,6943 w464 -> 6964 (beside the moved 520-700); catch 0,6943 w56 -> 6964 (cascade)
+## experiment (not committed): no cascade (only the 520-700 move): seed 87 both settings refuse [], BUT leaves 56-520 @6943 beside 520-700 @6964: a new slot

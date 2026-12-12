@@ -1,0 +1,4 @@
+# seedlist 1-1 --check on 105060ce1d77f5fa06a6e236835740e08abc8e6d, Sat Dec 12 16:00:33 EST 2026
+seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
+seedlist 1-1: PASS (161 seeds, each clean on both settings)
+EXIT 0

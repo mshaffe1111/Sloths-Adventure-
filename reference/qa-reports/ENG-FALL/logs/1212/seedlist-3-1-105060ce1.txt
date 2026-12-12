@@ -1,0 +1,7 @@
+# seedlist 3-1 --check on 105060ce1d77f5fa06a6e236835740e08abc8e6d, Sat Dec 12 16:03:34 EST 2026
+seedlist 3-1: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 1 of 100 listed seeds refused ('no way to the exit'), 688 s
+seedlist 3-1: REPORTED, 'a closed floor whose only way down is a climb down': 100 of 100 (normal), 99 of 100 (easy)
+seedlist 3-1: the verdicts refuse 0 of 100 listed seeds
+seedlist 3-1: FAIL
+  3-1 seed 87: no way to the exit (easy): 101 pieces reached with the climb down, the lowest the floor at y 6964 (piece #48)
+EXIT 1
