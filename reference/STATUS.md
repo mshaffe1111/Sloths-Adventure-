@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 11:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -980,6 +980,14 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   public, index.html, package.json, vite.config.ts), so no rebuild. World 4 sketch page for Matt: https://claude.ai/artifact/WVh1d9zQqZEDeySQZMt4z6
   (27 sketches by stage + each rater's line). Three extraction helpers (in-session agents, no picks) are writing a per-stage comparison
   of the three sets to the lead's scratchpad; the lead picks the best parts.
+- 11:02 PM WORLD 4 MIX WRITTEN by the lead: reference/design/v2/w4-mix.md (49ed852d6), from the three extractions (each rater's beats,
+  distinct ideas, disagreements, needs and risks checked against the code and the story). 11 world rulings, chiefly: 4-D (Dot's netting
+  flight, Matt 10-25) sits between 4-5 and 4-6, so 4-5 becomes 'Together' on the soldiers' rope nets BEFORE she is hurt; the Sovereign
+  never attacks Pokey before 4-10 (4-6: she fishes, her wake lifts him); no story line plays twice (chapters lose what moves into
+  stages); the leaf required from 4-2 (skills.ts); no long single glide (1.35 s); the horn thread 4-1 > 4-4 > 4-8. Six new lines
+  APPROVED by the lead (listed in the file). Matt's page: https://claude.ai/artifact/PmoQwr4ok6Znrrs6BwE8WV (nine sketches, tagged parts).
+  Raters ARCHIVED (costs R1 $7.10, R2 $8.42, R3 $6.50 = $22.02); lane look 24 disabled (no lanes running). Next for World 4: Matt reads the
+  plan; then World 4's piece briefs one level at a time AFTER 3-9 (3-9 first, Matt's order).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
