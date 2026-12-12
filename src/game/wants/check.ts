@@ -9,8 +9,8 @@
  *              while he is out of reach
  *   delivered  a trader of its id stands in the stage (the kit's)
  *   ledHome    its follower is laid in the stage
- *   opens      its wall stands on a floor, under a roof that meets its top, flush with it on a side (shut means shut: never a step to
- *              climb over, never a roof to jump up into: the engine has no ceilings)
+ *   opens      its wall stands on a floor and is SHUT: under a roof that meets its top, flush with it on a side (never a roof to jump up
+ *              into: the engine has no ceilings), or standing free with its top out of every jump from anything near (SHUT)
  */
 import { HAND_REACH, HANG_DROP } from '../rope.ts';
 import { DOUBLE_RISE, JUMP_RISE } from '../physics.ts';
@@ -38,6 +38,9 @@ export interface WantWorld {
 const GRAB_UP = 12;
 /** a hop from a lower floor reaches a seat up to this far over it (px; a double jump's rise, less a margin for his toes to land) */
 const HOP_UP = DOUBLE_RISE - 25;
+/** a free-standing wall is shut when nothing he stands or hangs on within `near` px of it (a double's carry off a ledge, and more) lies
+ *  under `over` px below its top (a double jump's rise and a margin for his toes) */
+export const SHUT = { near: 450, over: DOUBLE_RISE + 30 } as const;
 /** a climb's top is at the seat when it is this close to the seat's floor (px), and stands this close to the seat's floor's ends */
 const CLIMB_AT = { dy: 40, dx: 80 } as const;
 
@@ -109,13 +112,23 @@ export function wantFaults(rows: ReadonlyArray<WantRow & { wall?: number; beat?:
       if (!floorAt(w.platforms, row.opens.x, row.opens.floor)) say(`no floor under what it opens (x ${row.opens.x}, y ${row.opens.floor})`);
       const wall = row.wall !== undefined ? w.platforms.find((p) => p.id === row.wall) : undefined;
       if (!wall) say('what it opens is not laid');
-      // (shut means shut: a roof meets the wall's top, so no jump lands on it and walks over: a wall standing free is a step, not a bar.
-      //  And the roof is FLUSH with the wall on a side (the side he comes from): the engine has no ceilings, so a roof that overhangs him
-      //  before the wall is jumped up into from under it and walked through, over the wall)
+      // (shut means shut, one of two ways. A ROOF meets the wall's top, FLUSH with it on a side (the side he comes from: the engine has no
+      //  ceilings, so a roof that overhangs him before the wall is jumped up into from under it and walked through, over the wall). Or the
+      //  wall STANDS FREE and its top is OUT OF REACH: nothing he stands or hangs on within SHUT.near px of it lies under SHUT.over px
+      //  below its top, so no jump, nor a fall from above, lands him on it)
       else {
         const roofs = w.platforms.filter((p) => p !== wall && !p.broken && p.type === 'solid' && Math.abs(p.y + p.height - wall.y) <= 2 && p.x <= wall.x + 1 && p.x + p.width >= wall.x + wall.width - 1);
-        if (!roofs.length) say(`what it opens (x ${Math.round(wall.x)}, top y ${Math.round(wall.y)}) has no roof meeting its top: he could land on it and walk over`);
-        else if (!roofs.some((p) => p.x >= wall.x - 1 || p.x + p.width <= wall.x + wall.width + 1)) say(`the roof over what it opens (x ${Math.round(wall.x)}) overhangs it on both sides: he could jump up into the roof before the wall and walk through it`);
+        const flush = roofs.some((p) => p.x >= wall.x - 1 || p.x + p.width <= wall.x + wall.width + 1);
+        if (roofs.length && !flush) say(`the roof over what it opens (x ${Math.round(wall.x)}) overhangs it on both sides: he could jump up into the roof before the wall and walk through it`);
+        if (!roofs.length) {
+          const gap = (x0: number, x1: number) => Math.max(0, wall.x - x1, x0 - (wall.x + wall.width));
+          const near = [
+            ...w.platforms.filter((p) => p !== wall && !p.broken && gap(p.x, p.x + p.width) < SHUT.near).map((p) => ({ what: `the floor at x ${Math.round(p.x)}..${Math.round(p.x + p.width)}`, y: p.y })),
+            ...w.ropes.filter((r) => gap(r.x0, r.x1) < SHUT.near).map((r) => ({ what: `the rope at x ${Math.round(r.x0)}..${Math.round(r.x1)} (his feet as he hangs)`, y: r.y + HANG_DROP })),
+          ];
+          const reach = near.find((q) => q.y - wall.y < SHUT.over);
+          if (reach) say(`what it opens (x ${Math.round(wall.x)}, top y ${Math.round(wall.y)}) has no roof and ${reach.what} (y ${Math.round(reach.y)}) is within ${SHUT.near} px and under ${SHUT.over} px below its top: a jump could land him on it`);
+        }
       }
     }
   }

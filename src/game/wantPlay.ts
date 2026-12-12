@@ -21,7 +21,7 @@ import type { Enemy, Platform } from './types.ts';
 export type WantLaid = WantRow & { wall?: number };
 
 /** the calm a want with a body walks through (seconds into the calm each part starts; then the walk to its bar at `walk` px/s) */
-export const CALM_WALK = { lie: 0, collar: 1.6, go: 3.0, walk: 150, beside: 70, past: 260 } as const;
+export const CALM_WALK = { lie: 0, collar: 1.6, go: 3.0, walk: 150, down: 420, beside: 70, past: 260 } as const;
 /** the wall it opens rises this fast (px/s) once lifted (the post's 110 px in about 0.7 s: the cub's push is seen); a bodyless want's wall
  *  lifts the step it is calmed */
 export const WALL_LIFT = 150;
@@ -53,8 +53,9 @@ export interface WantRun {
   bumpAt: number;
   /** game time Dot pointed at its answer (-1: not yet) */
   pointAt: number;
-  /** its body moved this step in its calm (the art: striding or standing) */
+  /** its body moved this step in its calm (the art: striding or standing), or is jumping down from its post to its bar's floor */
   walking: boolean;
+  dropping: boolean;
 }
 
 /** what a step hands back to the engine */
@@ -90,7 +91,7 @@ export class WantPlay {
       const body = def.body ? enemies.find((e) => e.kitWant === row.id) : undefined;
       // (the fallen fruit lies on the first floor under its body's post: its taught act comes straight down onto it)
       const fruit = row.teach ? { x: row.teach.fruit, y: floorUnder(platforms, row.teach.fruit, row.floor + 1), hit: -1 } : undefined;
-      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1, walking: false });
+      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1, walking: false, dropping: false });
     }
   }
 
@@ -199,16 +200,16 @@ export class WantPlay {
       const footY = wall ? wall.y + wall.height : body.y;
       const step = CALM_WALK.walk * dt;
       if (r.part === 'go') {
-        const dx = footX - body.x, dy = footY - body.y, d = Math.hypot(dx, dy);
+        // (down from its post first, straight, as its drop comes down (it jumps down: the art's leap), then along the floor to its bar)
+        const dx = footX - body.x;
         if (Math.abs(dx) > 1) body.facing = dx > 0 ? 1 : -1;
-        if (d <= step) {
+        r.dropping = body.y < footY - 1;
+        if (r.dropping) body.y = Math.min(footY, body.y + CALM_WALK.down * dt);
+        else if (Math.abs(dx) <= step) {
           body.x = footX;
           body.y = footY;
           r.part = 'lift';
-        } else {
-          body.x += (dx / d) * step;
-          body.y += (dy / d) * step;
-        }
+        } else body.x += Math.sign(dx) * step;
       } else if (r.part === 'lift' && wall) {
         // (its shoulder under the post until the post is all the way up: the push is seen, never a one-frame flash)
         if (r.risen >= wall.height) r.part = 'beside';

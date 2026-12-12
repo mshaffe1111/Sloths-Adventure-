@@ -134,7 +134,7 @@ try {
     await stand(1690, 770, 1);
     for (let i = 0; i < 60; i++) {
       // (walked in a few px a frame: moving, so the world's stillness does not hide him)
-      await read(() => { const p = window.__engine().player; if (p.x < 1785) { p.x += 6; p.facing = 1; } });
+      await read(() => { const p = window.__engine().player; if (p.x < 1785) { p.x += 6; p.vx = 180; p.facing = 1; } else p.vx = 0; });
       await step(34);
       const s = await state();
       if (s.body.phase === 'tell') break;

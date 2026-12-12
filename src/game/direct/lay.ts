@@ -66,7 +66,8 @@ const GROUND_MIN = 90;
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
 const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, jaguar: { width: 64, height: 38, up: 24, hp: 3 } } as const;
 /** a want's `opens` wall (the gap, the bar): this wide and, when its row says nothing, this tall (px): the painted thorn-wood post's own
- *  size (cubArt.ts, 21 x 110 world), about 1.2 Pokey; the rock over it meets its top (wantFaults) */
+ *  size (cubArt.ts, 21 x 110 world), about 1.2 Pokey. A taller wall is the post scaled, its width with it. Shut: wantFaults (a flush
+ *  roof meets its top, or its top is out of every jump) */
 export const WANT_WALL = { w: 22, h: 110 } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
 const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
@@ -357,8 +358,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       // (what it opens: a wall on its floor, drawn by the want's art, lifted when it is calmed)
       if (w.opens) {
         const h = w.opens.h ?? WANT_WALL.h;
+        // (the post's picture scaled to the wall's height: its width with it, so what he bumps is what he sees)
+        const ww = Math.round((WANT_WALL.w * h) / WANT_WALL.h);
         laid.wall = pid;
-        platforms.push({ id: pid++, x: w.opens.x - WANT_WALL.w / 2, y: w.opens.floor - h, width: WANT_WALL.w, height: h, type: 'solid', style: 'log', art: 'kit' } as Platform);
+        platforms.push({ id: pid++, x: w.opens.x - ww / 2, y: w.opens.floor - h, width: ww, height: h, type: 'solid', style: 'log', art: 'kit' } as Platform);
       }
       // (its body: the animal it plays, laid under its want)
       if (def.body) {

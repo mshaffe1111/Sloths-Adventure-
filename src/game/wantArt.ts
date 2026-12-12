@@ -89,15 +89,13 @@ function drawRing(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   });
 }
 
-/** the wall a want opens (the bar, the gap): the painted thorn-wood post, rising up into the rock over it as it lifts (seen only under
- *  the rock: clipped at the wall's own top, where the rock meets it); a stand-in bar while the picture loads */
+/** the wall a want opens (the bar, the gap): the painted thorn-wood post scaled to the wall, rising and fading as it lifts; a stand-in
+ *  bar while the picture loads */
 function drawWall(ctx: CanvasRenderingContext2D, r: WantRun): void {
   const w = r.wall;
   if (!w || r.risen >= w.height) return;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(w.x - 40, w.y, w.width + 80, w.height + 4);
-  ctx.clip();
+  ctx.globalAlpha *= 1 - r.risen / w.height;
   const drawn = drawPost(ctx, w.x + w.width / 2, w.y + w.height - r.risen, w.height);
   ctx.restore();
   if (drawn) return;
@@ -268,7 +266,7 @@ export function cubPose(r: WantRun, t: number): { pose: CubPose; tip: number } {
     switch (r.part) {
       case 'lie': return { pose: 'lie', tip: 0 };
       case 'collar': return { pose: 'chin', tip: 0 };
-      case 'go': return { pose: walk(), tip: 0 };
+      case 'go': return { pose: r.dropping ? 'pounce' : walk(), tip: 0 };
       case 'lift': return { pose: 'crouch', tip: CUB_PUSH_TIP };
       case 'beside': return { pose: r.walking ? walk() : 'stand', tip: 0 };
       case 'done': return { pose: 'sit', tip: 0 };

@@ -79,14 +79,22 @@ test('wantFaults: the toys are clean, and a planted fault of every test kind is 
   caught([{ ...b, wall: undefined }], bat, /what it opens is not laid/);
   caught([{ ...b, opens: { x: 5000, floor: 770 } }], bat, /no floor under what it opens/);
   {
-    // (a wall standing free, no roof meeting its top, is a step he climbs over: planted by lifting the rock away)
-    const roofless = { ...world(bat), platforms: (bat.platforms as Platform[]).filter((p) => !(p.y === 0 && p.type === 'solid')) };
-    const f = wantFaults([b], roofless);
-    assert.ok(f.some((m) => /no roof meeting its top/.test(m)), f.join('; '));
-    // (a roof overhanging the wall on both sides: jumped up into before the wall; planted by widening the rock to the left)
-    const wide = { ...world(bat), platforms: (bat.platforms as Platform[]).map((p) => (p.y === 0 && p.type === 'solid' ? { ...p, x: p.x - 60, width: p.width + 60 } : p)) };
-    const g = wantFaults([b], wide);
-    assert.ok(g.some((m) => /overhangs it on both sides/.test(m)), g.join('; '));
+    // (a free-standing wall with a ledge near it, within a double jump of its top: a step, not a bar; planted by laying one 150 px off)
+    const wall = (bat.platforms as Platform[]).find((p) => p.id === b.wall)!;
+    const ledge = { id: 9999, x: wall.x - 300, y: wall.y + 120, width: 150, height: 30, type: 'solid' } as Platform;
+    const f = wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), ledge] });
+    assert.ok(f.some((m) => /a jump could land him on it/.test(m)), f.join('; '));
+    // (a rope near it hung so his feet are within reach of its top: the same)
+    const rope = { id: 99, x0: wall.x - 200, x1: wall.x - 100, y: wall.y - 20, g0: 770, g1: 770, required: false, look: 'root', speed: 85 } as unknown as Rope;
+    const g = wantFaults([b], { ...world(bat), ropes: [...((bat.ropes ?? []) as Rope[]), rope] });
+    assert.ok(g.some((m) => /the rope at .* a jump could land him on it/.test(m)), g.join('; '));
+    // (a roof that overhangs the wall on both sides: jumped up into before the wall; planted)
+    const roof = { id: 9998, x: wall.x - 60, y: 0, width: wall.width + 120, height: wall.y, type: 'solid' } as Platform;
+    const h = wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), roof] });
+    assert.ok(h.some((m) => /overhangs it on both sides/.test(m)), h.join('; '));
+    // (and flush on its near side, it is shut by its roof)
+    const flush = { ...roof, x: wall.x, width: wall.width + 60 };
+    assert.deepEqual(wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), flush] }), []);
   }
   // (an unknown kind)
   caught([{ ...b, kind: 'nobody' }], bat, /no want kind/);
@@ -215,6 +223,42 @@ test("tellAt (the taught act): only from rest at home, cool; the act comes only 
 });
 
 for (const setting of ['normal', 'easy'] as const) {
+  test(`3-81 ${setting}: the bat's shut gap: no jump from the floor at it, nor off its hook, gets him past its post (real flights)`, () => {
+    const { r, e, n, done } = play(WANT_BAT_TOY, setting);
+    try {
+      const wall = e.wants.runs[0].wall!;
+      const p = e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; hanging: boolean; facing: number };
+      const doubleRight = () => {
+        r.frame({ press: true, right: true, up: true });
+        for (let i = 0; i < 12; i++) r.frame({ jump: true, right: true });
+        for (let i = 0; i < 4; i++) r.frame({ right: true });
+        r.frame({ press: true, right: true });
+        for (let i = 0; i < 12; i++) r.frame({ jump: true, right: true });
+        let most = -Infinity;
+        for (let i = 0; i < 90; i++) { r.frame({ right: true }); most = Math.max(most, p.x); }
+        return most;
+      };
+      for (const x0 of [wall.x - 200, wall.x - 60]) {
+        Object.assign(p, { x: x0, y: BAT_ROW.floor, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
+        n(40);
+        for (let i = 0; i < 8; i++) r.frame({ right: true });
+        const most = doubleRight();
+        assert.ok(most < wall.x, `from x ${x0} he reached x ${most.toFixed(0)}, the post is at ${wall.x}`);
+      }
+      // (off the hook: caught at its right end, then a jump and a double toward the post)
+      Object.assign(p, { x: (BAT_ROW.hook[0] + BAT_ROW.hook[1]) / 2, y: BAT_ROW.floor, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
+      n(40);
+      r.frame({ press: true, jump: true, up: true });
+      for (let i = 0; i < 30 && !p.hanging; i++) r.frame({ jump: true, up: true });
+      assert.ok(p.hanging, 'he caught the hook');
+      for (let i = 0; i < 40; i++) r.frame({ right: true });
+      const most = doubleRight();
+      assert.ok(most < wall.x, `off the hook he reached x ${most.toFixed(0)}, the post is at ${wall.x}`);
+    } finally {
+      done();
+    }
+  });
+
   test(`3-80 ${setting}: the shut bar is the way's end: no jump off the bough's end, nor from the bridge, gets him past it (real flights)`, () => {
     const { r, e, n, done } = play(WANT_CUB_TOY, setting);
     try {
