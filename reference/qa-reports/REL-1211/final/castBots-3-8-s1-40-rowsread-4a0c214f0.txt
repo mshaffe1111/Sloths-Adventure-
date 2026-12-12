@@ -1,0 +1,22 @@
+# rows of castBots 3-8 s1-40 on 4a0c214f02c04599b7a5bcd6bebd784e855402b6
+3-8 adult  easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 adult  normal runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 child  easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 4 hits 0 unlit-rows 0
+3-8 child  normal runs 40 shrine 40 pass 39 rescues 1 (R2 0, crawl-known 0) lives 2 hits 0 unlit-rows 0
+3-8 expert normal runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 kid    easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 kid    normal runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 5 hits 0 unlit-rows 0
+3-8 middle easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-8 middle normal runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+# rows 360; R2-miss rescue rows (3-7, named) 0; crawl-known rows (3-7 kid N s35, s36) 0; lives rows 9; RED rows 1
+  LIVES (('3-8', 'kid', 'normal'), 8, 1, {'water': 1}, [])
+  LIVES (('3-8', 'child', 'normal'), 23, 1, {'water': 1}, [{'x': 10823, 'what': 'the puzzle "beads"'}, {'x': 13090, 'what': 'the puzzle "beads", an open drop ahead'}])
+  LIVES (('3-8', 'child', 'normal'), 38, 1, {'water': 1}, [{'x': 5593, 'what': 'the puzzle "beads"'}, {'x': 10840, 'what': 'the puzzle "beads"'}, {'x': 13965, 'what': 'the puzzle "beads", a 140 px wall ahead, an open drop ahead, the way on is 117 px up'}])
+  LIVES (('3-8', 'kid', 'normal'), 15, 2, {'water': 2}, [])
+  LIVES (('3-8', 'kid', 'normal'), 21, 1, {'water': 1}, [])
+  LIVES (('3-8', 'child', 'easy'), 15, 2, {'water': 2}, [{'x': 13667, 'what': 'the puzzle "beads", the way on is 70 px up'}, {'x': 15367, 'what': 'the puzzle "beads"'}])
+  LIVES (('3-8', 'kid', 'normal'), 13, 1, {'water': 1}, [])
+  LIVES (('3-8', 'child', 'easy'), 4, 1, {'water': 1}, [])
+  LIVES (('3-8', 'child', 'easy'), 13, 1, {'water': 1}, [{'x': 12262, 'what': 'the puzzle "beads"'}])
+  RED (('3-8', 'child', 'normal'), 35, 'rescues 1 stuck [{\'x\': 6530, \'what\': \'the puzzle "beads"\'}, {\'x\': 9021, \'what\': \'the puzzle "beads", an open drop ahead, the way on is 117 px up\'}, {\'x\': 13359, \'what\': \'the puzzle "beads", the way on is 117 px up\'}]')
+EXIT 1

@@ -1,2 +1,20 @@
 # pagebot 3-8-middle-easy-sideways on 4a0c214f02c04599b7a5bcd6bebd784e855402b6 (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
 Fri Dec 11 20:26:23 EST 2026
+{"stage":"3-8","bot":"middle","setting":"easy","orient":"sideways","wall":206,"end":"shrine","g":193.9,"x":16907,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey +1 Every light I throw is somewhere I can stand."}
+  SAID 2.9s x640: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1230: DotOoh, warm! Put it down. Let it look.
+  SAID 8.7s x1532: Dot+1Ooh, warm! Put it down. Let it look.
+  SAID 13.2s x2336: DotHeavy enough to hold a door. Unlike me.
+  SAID 14.3s x2528: Dot+1Heavy enough to hold a door. Unlike me.
+  SAID 17.3s x2669: DotHeavy enough to hold a door. Unlike me.
+  SAID 20.9s x3144: DotThrow it up! It knows the way.
+  SAID 29.7s x3812: DotToss it over first. Then we follow the light.
+  SAID 91.8s x9762: DotSlide down beside the fern to search it.Skip tips
+  SAID 101s x10922: DotDid... the dark just blink?
+  SAID 137.6s x13405: DotThrow it up, follow it up. That's the whole trick?
+  SAID 138.1s x13469: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 145.2s x13803: PokeyIt always was.
+  SAID 192.4s x16622: DotReach the shrine to finish the stage.
+  SAID 192.9s x16705: Dot+1Reach the shrine to finish the stage.
+EXIT 0
+Fri Dec 11 20:29:54 EST 2026
