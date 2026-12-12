@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -968,6 +968,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 10:37 PM MATT DECIDED 4-2: Wonder Boy III (19) (asked between the two left after Ori won 4-6). Sent to all three raters: write 4-2 in
   full, a-f + sketch, in the same round 4 budget. WORLD 4's NINE: 4-1 Ninja Gaiden 14, 4-2 Wonder Boy III 19, 4-3 Braid 76, 4-4 Bionic
   Commando 11, 4-5 Shadow Dancer 24, 4-6 Ori BF 84, 4-7 Sonic 28, 4-8 Kung-Fu Master 4, 4-9 Tower Toppler. Lane look 24 set for 11:05 PM.
+- 10:43 PM ROUND 4 DONE, all three ACCEPTED by the lead (CHECKED: each file's nine a-f sections listed, each set of nine 390x844 PNGs
+  looked at on one sheet): R1 e446f902b (after one send-back: 4-2 in full, three sketches' labels unreadable, fixed), R3 6dfb79e4f,
+  R2 06057c367. Files reference/design/v2/w4-directions-rater-N.md + w4-sketches/rater-N/. All three play Dot's horn line in 4-1's
+  last panel; each marks ~5 new Dot lines for approval (the lead decides words, Matt 12-11). 4-9 fallbacks: R1 two faces + tunnels,
+  R2 two faces + doors, R3 a two-face spire with Castlevania (7). Matt 10:43 PM: "Looks good". NEXT: the lead takes the best parts
+  per stage from the three sets (World 3's board way) and shows Matt with the sketches. Raters idle, wakes off; archived after that.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
