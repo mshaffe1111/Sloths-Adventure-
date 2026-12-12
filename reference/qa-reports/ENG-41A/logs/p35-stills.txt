@@ -1,4 +1,4 @@
-ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 31a3eaac8, clean worktree
+ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 66498fe03, clean worktree
 upright normal {"stage":"4-82","claw":true}
 shot 1-ground-upright.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":870,"on":true,"tug":false,"scr":{"x":116,"y":640}},"guideDotShown":false}
 shot 2-vine-upright.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":686,"y":693,"on":true,"tug":false,"scr":{"x":123,"y":484}},"guideDotShown":false}

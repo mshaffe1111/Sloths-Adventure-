@@ -1,0 +1,4 @@
+ENG-41A planted fault on 66498fe03 (clean worktree): a lip's root-end check off
+not ok 3 - a lip's root end sits in rock at its height, never floating (planted)
+# pass 3
+# fail 1
