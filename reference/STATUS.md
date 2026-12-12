@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -172,3 +172,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   drop); the base bots rode the bug (5-9 s1: 8 hoists, 4 at one lip). Widening 5 stages to seeds 1-24. The lead's rule: within 2 per
   stage, the fix stands; down 3+, trace; a miss at a lip means fix the engine; old hazards go to the engine list, not blocking 3-9.
   ENG-39A's 21724b52a merged into t-eng-39b (e7b597dbe). ENG-TOOLS: seedlist 3-1 still running (one seed refused, not yet named).
+- 5:16 PM ENG-TOOLS STOP-AND-SEND: seedlist 3-1 FAIL, seed 87 Easy has no way to the exit at 105060ce1; base and e2151c7aa PASS
+  (REPORTED, log 74cb3d8f4). Cause: its own tower-catch mark (pipeline post-pass fallJoints lowers one bough, the storey cascades
+  21 px down). RULED A: the mark comes out of pipeline.ts; the fix goes where the tower lays (tower.ts slotted refuses a catch whose
+  end meets wood in the walk-under band). B (drop 3-1) refused: it leaves the live slot. Proof order sent; hard stop 7:45 PM.
+  ENG-FALL still rides 3-9's release.
