@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -219,3 +219,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   its re-lay on the fixed tower; filled in place with 293; t-eng-fall db26fe4ae (list files only after 2858ab855). ASKED: the cause
   of seed 91, and the finish-probe rate on raw seeds 1-100 base vs head (a fix that makes more unfinishable towers is a tower fault
   to fix, not to filter). seedlist --check running.
+- 6:09 PM ENG-39B (REPORTED): the red ring was the engine's danger rim on every live animal every frame; now a want's body wears it
+  only on its tell into a hurting act and the act (dangerRim.ts, test 3/3, aa92cdbba). ITS OWN MISS, caught by its touched run: its
+  updateLeads line split the follow/watch else-if, so on 2-3's follow stages the watcher also ran (follow.test RED); fixed, 22/22.
+  KID_RUNS_59 re-recorded 18->17 by the lip fix (goal 5 unchanged, as the test says). Head 25193ec42; touched again, drawcheck,
+  stills; (c) ~7:00, inside its 7:22 hard stop.
