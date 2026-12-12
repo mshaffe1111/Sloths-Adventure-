@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -974,13 +974,30 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 3-7 (accepted 3:03 PM, not live yet): pieces from 10:13 AM (ENG-37A $23.32, ENG-37B $18.74, ENG-37C $6.24), the level GO 12:46 PM to final
   2:57 PM (DIRECT-37 $33.67, archive record; its own reading of $2.20 was stale): about $82 + its share of the release. Hours: 4 h 44 from the
   first piece brief to the lead's play (pieces ran beside 3-6's release); the level itself 2 h 11 from GO (target ~2 h).
-- 3-8 (in build): ENG-38A $20.63, ENG-38B $27.82, ENG-38C ~$7.45 (session $14.81 incl. ENG-37C), DIRECT-38 running.
+- 3-7 + 3-8 (READY FOR PUSH 8:50 PM 12-11, in 0.10.10 with 3-6): about $340 together, about $170 a level; 10 h 37 for both side by side
+  (about 5 h 20 a level). Detail and causes: the section below. (The 3-7 line above is its 3:03 PM reading; it reopened for the world-end
+  cut and closed at DIRECT-37 $53.49.)
 
-## Where the hours went on 3-6 (the one change, for 3-7)
-- The level was laid by about 4 PM; its own whole-suite run came only at the end (6:30-7:08 PM) and found 10 reds: 4 engine faults (the
-  Easy goal and map card, a liana test reading 3-6, a door's thing inside its gate, a missing preload row), 2 data (petal gaps, the rude
-  line late) and the known todo. Fixing them after the fact cost ENG-36R plus a second round of DIRECT-36's checks and held the release
-  about 3 h. Two more (the BUTTONTIN words and the lime shape at the last hollow) were in the 5 PM stills and missed by the builder and the lead.
-- THE ONE CHANGE (cards/level.md step 3, 12-10): the level runs the whole unit suite once in the background right after it is laid and
-  registered, and every red is read before the bots; the release still runs the full set once. (3-4/3-5's change, the line trace in the
-  engine bar, stays: DQ's queue held on 3-6 except the reaction wait, now Next item 0.)
+## Where the hours went on 3-7 and 3-8 (12-11 daily close, the lead; the 3-6 page is in archive/status/2026-12-10.md)
+- CLOCK: first piece briefs 10:13 AM (ENG-37A) / 10:18 AM (ENG-38A) -> both levels ready for push 8:50 PM: 10 h 37 for TWO levels built side by
+  side (about 5 h 20 a level), against Matt's 9:30 PM target told at 10:18 AM (missed by 1 h 20 at the worst estimate given; the slip told
+  at 7:00 PM, the same hour it was known).
+- DOLLARS (archive records, get_session): ENG-37A $23.32, ENG-37B $18.74, ENG-38A $22.35, ENG-38B $27.82, the shared engine session
+  $64.88 (ENG-37C, ENG-38C, ENG-BEADLINE, ENG-QUICK and others), DIRECT-37 $53.49, DIRECT-38 $57.66, REL-1211 $70.70 (also merged 3-6), HF
+  ~$0.85: about $340 for 3-7 + 3-8, about $170 a level (3-5 ~$55, 3-4 ~$165, 3-3 ~$375). ENG-FALL (next release's fix) is NOT in this.
+- WHERE THE HOURS WENT, by cause:
+  1. Engine faults met only when a level composed the pieces (5: the let-down catch, the exact-44 join, the bead bot's cradle across a gap,
+     BEAD_LEDGE_IDS 24, the dark rule blind to the bead's light) and a test pinning words as a literal: about 2 h of level rework + ENG-37C/38C.
+  2. Release reds a lane should have caught (freeze 1, 7:00 PM): 3-8 had NO petals (accepted without its whole unit suite), a known-list file
+     with no roadmap row, rollGuard's slot rule + 3-8's route clock: the refreeze cost about 1 h 50 (7:00 -> 8:50 PM).
+  3. 3-8's opening cards too long (late on the page): a second word round, about 40 min.
+  4. Container restarts (REL x2, ENG-FALL x1): about 15 min each, plus a lost touched run.
+- WHAT WORKED (kept): the next level's pieces ran beside the current one; the level builder merged its own piece heads; words decided by
+  the lead (Matt 10:28 AM); art painted early (10:24-10:42 AM); the touched set built by a tool; the lead's pre-built test link (saved
+  ~30 min at the end).
+- THE ONE CHANGE (for 3-9; a check in code, not a sentence): the lead's acceptance of a head is refused without its counts line. A tool,
+  tools/team/accept.ts <lane-branch> <hash> (tomorrow's first engine job, XS): it finds the lane's logs at that code hash and fails unless a
+  LEVEL head has a whole-unit-suite log ending `# fail 0` and an ENGINE head has a touched-run log (touched.ts's file list) ending `# fail 0`
+  plus a lock line. Today the lead accepted DIRECT-38's petals without it (the miss behind red 1) and then ENG-QUICK with it (no red).
+- THE LEAD'S OWN MISSES today: typed times and hashes (caught by the hook); the 6 PM slot description ('can't get under', corrected 6:28);
+  two roadmap-row misses (a taken id, a wrong size); accepting a level head on a partial suite; naming 3-6 by its working title to Matt.
