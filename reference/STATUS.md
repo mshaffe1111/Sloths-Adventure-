@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -124,3 +124,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   lead opened pics-claw): every sideways claw still has NO Pokey, three are byte-identical; prove shooter vs camera in a real run; a
   face gap top-left sideways. Dot on the ground accepted (perched + lean, no grip paint); the hang must show her feet on his claw.
   The lead's own art miss fixed: ledge-lip.webp had a white top rim (5eb93dd13). ENG-TOOLS: seedlist 1-1 PASS 161; 3-1 running.
+- 4:50 PM ENG-39C BRIEF WRITTEN (reference/handoffs/briefs-1212/eng-39c.txt): B4 the outflow parade (beats 1 and 10, reused art, the
+  hall mouth from prowler-lair.webp graded dark) + B5 the friends' chimney (pangolin steps, the bats' root, the salamander's light;
+  the cub not in it, it runs in beat 10). Base ENG-39A b8eb7a322, ENG-39B merged by hash when final. Starts when a lane ends.

@@ -1,0 +1,81 @@
+ENG-39C: 3-9'S LAST TWO PIECES: THE OUTFLOW PARADE AND THE FRIENDS' CHIMNEY. Engine line, Opus 5.5 high.
+Base ENG-39A's head b8eb7a322cbabe2b7e86a5b57c8b78a4c12bb1d0 (the want kit, the cub; it already holds ENG-39B's kit merge), branch
+t-eng-39c. ENG-39B (the pangolin mum and pup, the salamander) is still proving its half; when it reports its final head the lead sends
+you that hash and you MERGE it by hash (`git fetch origin t-eng-39b && git merge --no-edit <hash>`). Until then, build B4 and the
+chimney's frame on what your base has (the bat's want is ENG-39A's). You never edit src/game/wants/types.ts: an interface change goes
+to the lead. You never edit the sister lanes' pieces: a fault you find in one goes to the lead, with file:line.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always). Matt 12-12 3:08 PM: "Lets begin and get through a few
+levels." Speed matters: plan fast, build the smallest thing that is right, prove it once.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md, and the sister briefs
+reference/handoffs/briefs-1212/eng-39a.txt and eng-39b.txt (what 3-9 is, the bar). 3-9's design page: `git show
+origin/t-board-39:reference/design/v2/3-9.md` section 6 (beats 1, 9 and 10) and section 2 beats 9-10. On your base:
+src/game/wants/types.ts (the want kit's interface: a calmed want's output `want:<id>` is readable by any kit Wire), eyes.ts and
+frogLine.ts (scenery rows: no hit box, the shape to copy), direct/lay.ts (how a beat lays rows). Nothing else unless named.
+
+WHAT 3-9 IS, FOR YOUR TWO PIECES: every creature Pokey meets wants something different and he is kind to each. Beat 1: little animals
+pour past him out of the dark, the wrong way; nothing hurts. Beat 9: the last chimney cannot be climbed alone; the ones he helped come
+back and each lends its thing. Beat 10: everyone he helped runs out past him, each looks at him once, the Prowler's eye pair far off in
+the dark mouth of his hall, and Pokey walks in. The cast he helps: the fruit bat (wants company), the pangolin mum and her pup, the blind
+salamander (and its sibling), the young jaguar cub in its iron collar. Left out of 3-9 (the board): the millipede and the cricket. Nothing
+is beaten, only helped.
+
+YOUR PIECES (sizes are ENG-39A's; your plan corrects them with file:line):
+ B4 THE OUTFLOW PARADE (S, ~30 min): scenery rows laid by a beat (like eyes/frogs, lay.ts:140-142): runners that go AGAINST him (toward
+    the level's start), from x0 to x1, at their own speed and spacing, started when he passes a trigger x (and, optional, only while a
+    Wire is on: e.g. `want:bat`, so only the calmed ones come out). No hit box, never blocks, never hurts, nothing reads them; drawn
+    behind him so they never cover him. Two options a row may set:
+      `look`: as it passes him (within ~120 px) it slows, turns its face to him ~0.5 s (flip in code), and runs on (beat 10: "each
+      looks at him once");
+      `bloom`: it wears the want kit's calmed bloom (the code-drawn warm sign, as the kit draws it) so the player knows who it is.
+    Art: REUSE, no new paint unless your plan shows a gap the lead agrees to. Beat 1's crowd from the catalog (src/game/art/
+    inventory.ts reads it): the puzzle beetles (puzzle-kit#b1-b16), the cave frogs (frogLine's picture), the fruit bat frames, the
+    ocelot walk (enemies/ocelot), each at its catalog size against Pokey. Beat 10's helped ones from src/assets/w3-39/ (cub-stride,
+    mum-stride, ball-curl rocked never spun, pup-stand, sal-walk) and the bat frames.
+    THE PROWLER'S HALL MOUTH (in B4): the far-back dark at the level's end, reusing the painted lair (src/assets/lairs/prowler-lair.webp,
+    lairProwler.ts:21) graded nearly black inside a dark rock mouth, on a slow far layer like eyes.ts's (eyeDrawnX), with an eyes.ts pair
+    laid in it by the level. If it cannot read as "a dark hall far off" in your stills, say so: the lead paints one instead.
+    A run of 12 or more on screen costs next to nothing on a phone: a fixed pool, no allocation per frame, drawImage only.
+    After a lost heart behind its trigger, a parade runs again when he passes the trigger again.
+ B5 THE FRIENDS' CHIMNEY (M, ~60 min): a tall shaft the level lays (rock, floors, roots, climbs: level data) that he cannot climb alone.
+    When he reaches its foot (a trigger x) the friends come, each only on its want's output, and each lends its thing:
+      the pangolin mum and pup roll in (ball-curl, rocked) and curl into STEPS: solid platforms with the mum-curl and pup-curl pictures;
+      the bats fly in carrying a root and hang it across the shaft: a real lay.ts Root he hangs and creeps, appearing when they land;
+      the salamander climbs into the crack and LIGHTS it: the top of the shaft is a lay.ts Dark row, its glow lights it. Your plan says,
+      with file:line, what light does today to a hold inside a Dark row (3-6's reveal). If a dark hold can already be grabbed unseen,
+      say so and the lead decides whether the light is the sign or the key.
+    The cub is NOT in the chimney (the lead's call: it already walked him across the bar in beat 8); it runs in beat 10's parade.
+    Arrivals are staggered bottom to top so he climbs while the next one comes: never more than 2 s waiting at a step. Easy: the same
+    chimney, steps 20% closer.
+    SOFTLOCK GUARD: a chimney piece that names a want the path does not REQUIRE before the chimney (one he could skip) is refused by
+    the builder's check, the way layDirect refuses a bad want row (wants/check.ts wantFaults). A lost heart in or after the chimney
+    comes back with every piece in place (STAGE-RULES: a required platform is whole again on respawn); the arrivals never replay at
+    more than 1 s.
+    How the pieces show on `want:<id>`: your plan picks the kit piece or a new row, with file:line (puzzleKit.ts has wired pieces,
+    e.g. `ladder` open: Wire, puzzleKit.ts:140), and says how a direct level lays it.
+ Each piece on toy 3-77 (B4 and B5 share it; 3-76 if you need two; grep first, free ids only), a *Harness.ts like
+ direct/salamanderHarness.ts, with its bot skill (the bot CLIMBS the friends' pieces; a bot that is put past the chimney proves
+ nothing), a test RED on your base and GREEN after, and stills.
+
+ART: none to paint. You use the painted pieces above as they are in src/assets/w3-39/ (sizes in reference/art/hf39/cut/sizes.json and
+the README beside it, world units, Pokey ~89 tall), the same world size upright and sideways. A gap you find goes to the lead with the
+picture, the pose and its size against Pokey; the lead decides reuse or paint. You never paint.
+
+WORDS: none in code. The level's lines are DIRECT-39's (the lead's); your rows take a `say` only if the kit's interface already has one.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: for B4 and B5: what exists (file:line), what is new, size, toy row id, bot skill, how
+B5's pieces read `want:<id>`, the softlock guard, what light does in a Dark row today, the hall mouth from the lair painting (yes/no from
+one quick look), anything the want kit's interface LACKS for you, and your hours. Then WAIT for GO.
+
+THE BAR, on your final head, every log's first line naming its code hash: tsc EXIT 0; generalitycheck PASS; the touched run: `npx tsx
+tools/team/touched.ts <base>` where <base> is your last merge of the sister lanes' heads (the commit before your own first code commit:
+name it), the log's first line `# touched <code hash> base <base>`, a `# file <path>` line per test file, ending `# fail 0`
+(reference/methods/gates.md, "Accepting a lane's head"; the lead runs tools/team/accept.ts on your head); castBots on 3-77, seeds 1-12,
+both settings, every line PASS, the rows in the log; validateStage [] on 3-77 both settings; a planted fault per piece RED (a parade
+runner given a hit box; a chimney piece that never appears; a chimney piece naming a skippable want); the lock vs main db2b3351a
+(gates.md), its line `lock: N/M stages unchanged`: only the 3-9 toys move (3-76 to 3-81), NOTHING LIVE; drawcheck on 3-77; stills of each
+piece upright 390x844 and sideways 844x390, Pokey in every frame (the lead looks at every one).
+CHECKPOINTS (priority now): (a) above; (b) after each piece is proven, or every 45 minutes, one line: what is pushed, what is next;
+(c) the final head and the bar. REPORT: reference/qa-reports/ENG-39C/REPORT.md, one page. Push t-eng-39c after each piece.
+CLOCK: plan 25 min; build budget 2 h from GO, hard stop 2 h 45 from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
