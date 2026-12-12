@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -94,3 +94,15 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ~1 h (castBots 648 runs + 543 touched files): NO CUT. ENG-39C takes ENG-41A's slot when 41A ends. ENG-41A dc34e0358: both fixes
   in (a panel waits for the intro card; the Menu tap test); level-line rule for DIRECT-41: an overhang the bots can reach reads as
   the way on. 3-9 paint round 1 running (27 bases).
+- 4:11 PM 3-9 WORDS DECIDED (the lead; quoted against the code, ruling 12). The code already has Meeca's note (storyWorlds.ts:128, W2_MID:
+  'Every guardian wears an iron collar with thorns on the inside... Be kind to them.'), the jaguar lore ('Some of them wear collars
+  now') and the Prowler's 'Everyone hurries' / 'I never learned how to hurry' (storyBosses.ts:71-72). So the board's collar pair ('Thorns.
+  On his neck... who did that?' / 'Someone in a hurry.') is stale and is replaced. Lines: beat 1 D 'Everybody's going the other way.'
+  P 'More room for us.' / beat 6 D 'Can we hurry? Just a little?' P 'They're hurrying enough for all of us.' / beat 8 (the collar)
+  D 'Pokey. He's wearing one. He's only little.' P 'Meeca said be kind to them.' / beat 10 D 'They're all running from where we're
+  going.' P 'Then somebody should go.' Beat 5 KEPT (the salamander's sibling across the pangolin's lane: one more row of B3's piece).
+  ART CORRECTION (the lead's own miss): the cub was painted in a thorny-vine wreath; the story's collar is IRON with thorns inside (the
+  Prowler's painted collar). The pose run was stopped after 3 takes; the iron collar is re-painted first (spec-39f, 1bfd89ae4), then
+  the cub's poses from it. ENG-39A cub-s11 base, mum-s37, ball-s23, pup-s23, pupball-s23, sal-s11 (flipped), crack-s11, bar-s23.
+  ENG-39A's want-way commit c31012696 opened and sent to ENG-39B. Look 26 (early): ENG-41A sent back a flat pale-blue box behind the
+  climbing vine (487a882f3 / 2f9084e29 stills) and asked whether the ledge lip art is drawn.
