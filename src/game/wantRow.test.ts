@@ -289,3 +289,29 @@ for (const setting of ['normal', 'easy'] as const) {
     }
   });
 }
+
+test("a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's) keeps still where it was calmed, and its wall lifts at once", async () => {
+  const { JAGUAR_CUB } = await import('./wants/kinds.ts');
+  const was = JAGUAR_CUB.calm;
+  (JAGUAR_CUB as { calm?: 'walk' | 'stay' }).calm = undefined;
+  const { r, e, n, done } = play(WANT_CUB_TOY, 'normal');
+  try {
+    const run = e.wants.runs[0];
+    const m = e.cast.member(run.body!)!;
+    // (calmed on its post: the last round's sit, as the bots earn it)
+    run.s.rounds = 3;
+    run.acts = run.s.acts + 1;
+    Object.assign(e.player, { x: (CUB_ROW.seat[0] + CUB_ROW.seat[1]) / 2, y: CUB_ROW.boughY, vx: 0, vy: 0, grounded: true });
+    for (let i = 0; i < 60 && run.s.phase !== 'calm'; i++) r.frame();
+    assert.equal(run.s.phase, 'calm');
+    const at = { x: m.s.x, y: m.s.y };
+    n(10);
+    assert.equal(run.wall!.broken, true, 'its wall lifted at once');
+    n(150);
+    assert.deepEqual({ x: m.s.x, y: m.s.y }, at, 'it stayed where it was calmed');
+    assert.equal(run.part, 'done');
+  } finally {
+    (JAGUAR_CUB as { calm?: 'walk' | 'stay' }).calm = was;
+    done();
+  }
+});

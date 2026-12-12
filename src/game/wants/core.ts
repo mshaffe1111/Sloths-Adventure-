@@ -140,5 +140,6 @@ export function checkWant(def: WantDef): string[] {
     if (!def.body) say('an endured want has a body whose act is the danger');
   }
   if (def.blocks && (!pos(def.blocks.w) || !pos(def.blocks.h))) say('its block needs w and h above 0');
+  if (def.calm === 'walk' && !def.body) say("only a want with a body walks after its calm ('walk')");
   return bad;
 }

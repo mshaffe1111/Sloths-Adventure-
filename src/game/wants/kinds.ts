@@ -34,6 +34,8 @@ export const JAGUAR_CUB: WantDef = {
   notThat: { push: 0, on: ['punch'] },
   dotAfter: { normal: 2, easy: 1 },
   body: 'jaguar',
+  // (calmed, it lies down, shows its collar, lifts its bar and walks him across: 3-9 beat 8)
+  calm: 'walk',
 };
 
 /** every want kind, by its name */

@@ -166,12 +166,13 @@ export class WantPlay {
       if (ev.calmed) {
         r.calmAt = t;
         if (m) beat(m.def, m.s, 'want', t);
-        else r.part = 'done';
+        // (only a body that walks after its calm walks: every other want's wall lifts at once, its body keeping its calm where it is)
+        if (!m || (def.calm ?? 'stay') !== 'walk') r.part = 'done';
       }
       if (s.phase === 'calm') {
         this.walkCalm(r, h, dt, t, m?.s);
         // (lying down is drawn as its sleeping pose: head on its paws; walking after, as it walks)
-        if (r.body && m) {
+        if (r.body && m && def.calm === 'walk') {
           // (lying down, and sitting once he is past: its settled crouch, the landing clip held at its end; showing its collar and
           //  walking: up on its feet)
           const down = r.part === 'lie' || r.part === 'done';
@@ -224,7 +225,8 @@ export class WantPlay {
         if (wall && h.x > wall.x + wall.width + CALM_WALK.past) r.part = 'done';
       }
     }
-    // the wall: lifted the moment its want lets it (a bodyless want's at once, a body's when it has reached it); it rises out of the way
+    // the wall: lifted the moment its want lets it (a bodyless or staying want's at once, a walking body's when it has reached it); it
+    // rises out of the way
     if (wall && (r.part === 'lift' || r.part === 'beside' || r.part === 'done' || !body)) {
       if (!wall.broken) wall.broken = true;
       r.risen = Math.min(wall.height, r.risen + WALL_LIFT * dt);
