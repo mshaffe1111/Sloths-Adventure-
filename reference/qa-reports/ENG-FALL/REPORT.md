@@ -58,7 +58,7 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 | 5. tsc | exit 0 | inline |
 | generalitycheck (no stage id, world or seed in engine code) | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS EXIT 0 | generality-f8e09024b.txt |
 | knowncheck (no known list gains an entry; walkUnderSlot.known.json 32 -> 0) | PASS EXIT 0 | knowncheck-f8e09024b.txt |
-| 5. the touched set (tools/team/touched.ts vs base: 336 files) | PENDING | touched-f8e09024b.txt |
+| 5. the touched set (tools/team/touched.ts vs base: 336 files), one file per process on f8e09024b (src = code head 8ee4c43f5) | **NOT FINISHED** at the 9:28 stop: `touched: 203 passed, 0 failed, 133 not run (of 336 files)` at 9:17 PM. The first run (all 336 in one runner) was killed by the 8:10 PM container restart at 1,010+ results, 0 not ok (not counted: not nameable by file). The 133 not run are named in the log: tomorrow's first job, or the release's full set | touched-perfile.txt, touched-list-f8e09024b.txt |
 | 6. stills before/after, upright and sideways | 1-1 Normal L3 x28670, 1-1 Easy L4 x28602 and its bough x28065, 4-1 L1 (joint and the halfway step), 4-6 L1 | stills/ |
 
 ### castBots (base -> head), s1-40
@@ -134,7 +134,7 @@ the joints are clear of it.
   x1003 (823-1003 y9414). And rollGuard's roll ?layout=217225 x397. The shelf is neither a pit floor nor a catch bough (the tower's own
   storey/ledge lay); its fix belongs where the tower lays it, as these three were fixed.
 - **4-1 expert bot strandings** with the halfway steps (above): trace expert N 4-1 seed 10, head vs base.
-- **The touched set's rest** (below), if the release's full set does not cover it first.
+- **The touched set's rest**: 133 of 336 files not run (named in logs/touched-perfile.txt), if the release's full set does not cover it first.
 
 ## Learned
 - A fix in the generator that reads neighbours must run where every neighbour exists: a later section's piece and a world's own finish
