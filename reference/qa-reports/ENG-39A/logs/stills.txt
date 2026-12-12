@@ -1,0 +1,43 @@
+# stills shot from the working tree of c944da466 (21:52 UTC run, 4:52 PM ET): tools/engine/wantshoot.mjs; src identical to 21724b52a except WantDef.calm (the cub walks as before; the bat has no body)
+upright {"stage":"3-81","wants":1}
+shot bat-1-want-upright.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1000,"py":770,"hanging":false}
+shot bat-0-beside-post-upright.png {"want":"want","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1257,"py":770,"hanging":false}
+shot bat-2-tell-upright.png {"want":"tell","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1257,"py":770,"hanging":false}
+shot bat-3-not-that-upright.png {"want":"tell","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1143,"py":770,"hanging":false}
+shot bat-4-dot-points-upright.png {"want":"want","wrong":2,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1143,"py":770,"hanging":false}
+shot bat-5-hanging-upright.png {"want":"want","wrong":2,"rounds":0,"progress":0.48,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1073,"py":708,"hanging":true}
+shot bat-6-calmed-upright.png {"want":"calm","wrong":2,"rounds":0,"progress":1,"part":"done","wall":{"broken":true,"risen":180},"body":null,"px":1073,"py":708,"hanging":true}
+upright {"stage":"3-80","wants":1}
+shot cub-1-arena-upright.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":560},"px":1300,"py":770,"hanging":false}
+shot cub-0-beside-bar-upright.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"tell","x":1760,"y":560},"px":2245,"py":770,"hanging":false}
+shot cub-2-taught-drop-upright.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"act","x":1760,"y":723},"px":1575,"py":770,"hanging":false}
+shot cub-3-fruit-squashed-upright.png {"want":"tell","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":740},"px":1575,"py":770,"hanging":false}
+shot cub-4-tell-upright.png {"want":"tell","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"tell","x":1760,"y":560},"px":1706,"py":770,"hanging":false}
+shot cub-5-drop-dodged-upright.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"recover","x":1760,"y":770},"px":1620,"py":770,"hanging":false}
+shot cub-6-sit-half-ring-upright.png {"want":"want","wrong":0,"rounds":2,"progress":0.5,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-7-calmed-lies-down-upright.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-8-shows-collar-upright.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"collar","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-9-lifts-bar-upright.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"go","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":2180,"y":770},"px":1650,"py":560,"hanging":false}
+shot cub-10-walks-across-upright.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"lift","wall":{"broken":true,"risen":290},"body":{"phase":"calm","x":2237,"y":770},"px":2150,"py":770,"hanging":false}
+sideways {"stage":"3-81","wants":1}
+shot bat-1-want-sideways.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1000,"py":770,"hanging":false}
+shot bat-0-beside-post-sideways.png {"want":"want","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1257,"py":770,"hanging":false}
+shot bat-2-tell-sideways.png {"want":"tell","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1257,"py":770,"hanging":false}
+shot bat-3-not-that-sideways.png {"want":"tell","wrong":1,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1143,"py":770,"hanging":false}
+shot bat-4-dot-points-sideways.png {"want":"want","wrong":2,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1143,"py":770,"hanging":false}
+shot bat-5-hanging-sideways.png {"want":"want","wrong":2,"rounds":0,"progress":0.48,"part":"lie","wall":{"broken":false,"risen":0},"body":null,"px":1073,"py":708,"hanging":true}
+shot bat-6-calmed-sideways.png {"want":"calm","wrong":2,"rounds":0,"progress":1,"part":"done","wall":{"broken":true,"risen":180},"body":null,"px":1073,"py":708,"hanging":true}
+sideways {"stage":"3-80","wants":1}
+shot cub-1-arena-sideways.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":560},"px":1300,"py":770,"hanging":false}
+shot cub-0-beside-bar-sideways.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"tell","x":1760,"y":560},"px":2245,"py":770,"hanging":false}
+shot cub-2-taught-drop-sideways.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"act","x":1760,"y":723},"px":1575,"py":770,"hanging":false}
+shot cub-3-fruit-squashed-sideways.png {"want":"tell","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":740},"px":1575,"py":770,"hanging":false}
+shot cub-4-tell-sideways.png {"want":"tell","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"tell","x":1760,"y":560},"px":1706,"py":770,"hanging":false}
+shot cub-5-drop-dodged-sideways.png {"want":"want","wrong":0,"rounds":0,"progress":0,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"recover","x":1760,"y":770},"px":1620,"py":770,"hanging":false}
+shot cub-6-sit-half-ring-sideways.png {"want":"want","wrong":0,"rounds":2,"progress":0.5,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"rest","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-7-calmed-lies-down-sideways.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"lie","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-8-shows-collar-sideways.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"collar","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":1760,"y":560},"px":1650,"py":560,"hanging":false}
+shot cub-9-lifts-bar-sideways.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"go","wall":{"broken":false,"risen":0},"body":{"phase":"calm","x":2180,"y":770},"px":1650,"py":560,"hanging":false}
+shot cub-10-walks-across-sideways.png {"want":"calm","wrong":0,"rounds":4,"progress":1,"part":"lift","wall":{"broken":true,"risen":290},"body":{"phase":"calm","x":2237,"y":770},"px":2150,"py":770,"hanging":false}
+no page errors
+EXIT 0
