@@ -212,3 +212,28 @@ My round 2 lineup: 4-1 Ninja Gaiden, 4-2 Ori (the falls and her dive), 4-3 Braid
 horn beat (R3), the Dot rescue (R1), the chosen-step ending (R1). Spread: B1 x4 (14, 11, 24, 2), B2 x2 (28, 44), B4 x2 (84, 76), favourite x1.
 
 Round 2 end: Fri Dec 11 22:30:11 EST 2026
+
+## Round 3 (the vote)
+
+Round 3 start: Fri Dec 11 22:30:49 EST 2026
+
+Read whole: rater 1's round 2 (67b5ef02), rater 3's round 2 (a0bbafcf). Fact checked before conceding: eaglet.ts:5 says "A phone pad has no
+walk-slowly", so my pace rule comes down to creep-or-not on one thumb; rater 1 was right.
+
+| Stage | Final beat | Final game | Why, in one line |
+|---|---|---|---|
+| 4-1 | Out of the gorge: the act card climbed, Dot on his claw | Ninja Gaiden (14) | All three: the story told in short scenes between pitches, so the fall gets its weight in play. |
+| 4-2 | The falls: the feather, "Look at the up!", the first leaf | Demon's Crest (49) | Dot's own act-card line becomes the lesson: the air by the falls has rooms only the leaf reaches; I concede her dive to 4-6, so the leaf is taught calm first. |
+| 4-3 | Meeca's note: "only opens for people who aren't in a hurry" | Braid (76) | One rule, every room a fair twist; I concede rater 1's rule (stillness grows the frond path, eaglet.ts:5 sinks my pace rule) and keep the note at 4-3. |
+| 4-4 | Both hands: the storm, no ground; thunder or horn | Bionic Commando (11) | "He still had hold of the vine. Both hands." The swing is the whole way, and Dot's horn line rides in it (rater 1's merge, which takes rater 3's best idea). |
+| 4-5 | Still here: the netting, the two of them as a team; once he goes back for her | Shadow Dancer (24) | All three: a partner who does what you can't; the nets that tore her feathers are a ladder to him, and "Dot. Turn around." ends with him freeing her. |
+| 4-6 | Mid-dive: "I'll wait till she's done", then ride her wake | Ori and the Blind Forest (84) | Both others put it here, and they're right: the wake ride needs the leaf already learned; what was meant to hit him lifts him. |
+| 4-7 | Off the edge: the chosen fall, fast, ending in the step into the white | Sonic the Hedgehog (28) | The slowest animal is the fastest thing on the mountain for a minute because the ground throws him; rater 1's chosen step is the last beat. |
+| 4-8 | Her cliff, floor by floor: on each floor one of the General's works holds one of her chicks | Kung-Fu Master (4) | I concede Yoshi's Island (a Mario game by name, and STAGE-RULES §1's carry means no climb on a cliff); rater 1's floors, each with a new problem and "floor 3 of 5" you can see, with my chicks as what each floor is for, because they're why she ends "relieved". |
+| 4-9 | Nothing climbs my cliffs: "How?" "Slowly." Her spire, to her door | Tower Toppler (Matt's favourite) | All three after round 2: the spire turns as he climbs round it, the longest look down, the act card's fear finished; a flag per ring, with Kung-Fu Master's floors as the fallback if the tower is too big. |
+
+Dropped from my round 2: Jungle Hunt (its horn line lives in 4-4), Yoshi's Island (4-8), the pace rule (4-3), Ori at 4-2 (moved to 4-6).
+The set: B1 x4 (14, 11, 24, 4), B2 x2 (49, 28), B4 x2 (76, 84), Matt's favourite x1. No series twice, no Mario, no Celeste, no Donkey Kong.
+The mix: up, look up, still, swing, together, ride, fast down, floors, around. Wind matters in 4-4, 4-6 and 4-9; the eagle in 4-6 and 4-8.
+
+Round 3 end: Fri Dec 11 22:31:35 EST 2026
