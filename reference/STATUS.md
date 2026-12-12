@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -758,6 +758,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   8-2/8-5 identical: fallJoints now applies the check's held cases); slotcheck 1-16 0; fallScan 1-200 the three stages base 892 rule slots
   / 1184 band joints -> head 0/0; fallWalk 11 joints base 11 fell -> head 0; castBots 1-1 head = base; 4-1 0/40 EVERY tier on BASE too
   (main's state: a finding, its own item). Told: add rollGuard slots ON, fallScan over every live stage (3-1 the proof), the 4-1 finding.
+- 7:30 PM: REFREEZE pieces 1 and 3 ON release-0.10.10 (CHECKED by the lead: 0a7c09082 merge = level38.ts +6 only vs f059af149; d4205d9a7 =
+  ROADMAP +1 row). REPORTED by REL: petals.test + directLevel38 15/15; registrycheck PASS; roadmapcheck PASS. CI 48900395973 ended failure
+  (CHECKED), 3 of 31 jobs red = the three known (REPORTED counts). ENG-QUICK head 7a36c9c9521b8fad745be5d05412945823bfe596 (base f059af149):
+  the lead READ the diff (stageTime.ts beadRoomSeconds, the one count; eraRoll.ts variantRoute adds it for MODEL_FAST; guardRoll
+  checkRoll(st, { slots: false }) naming R-165.698) and its logs: quick before/after differs ONLY on 3-8, 92 -> 139 on all 10 rolls;
+  rollGuard.test 36/36; planted beadPiece 0 RED '92 s ... (needs 120)'. NOT YET ACCEPTED: the touched set and lock 16 counts lines come
+  first (today's rule). The slots:false is a HOLD for ENG-FALL, which removes it when it merges (told; in its report by name).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
