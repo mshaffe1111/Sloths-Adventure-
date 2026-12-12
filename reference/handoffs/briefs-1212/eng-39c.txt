@@ -1,6 +1,6 @@
 ENG-39C: 3-9'S LAST TWO PIECES: THE OUTFLOW PARADE AND THE FRIENDS' CHIMNEY. Engine line, Opus 5.5 high.
-Base ENG-39A's head b8eb7a322cbabe2b7e86a5b57c8b78a4c12bb1d0 (the want kit, the cub; it already holds ENG-39B's kit merge), branch
-t-eng-39c. ENG-39B (the pangolin mum and pup, the salamander) is still proving its half; when it reports its final head the lead sends
+Base ENG-39A's ACCEPTED FINAL head 21724b52aa9c2b5ccfda114c98108280300d33cb (the want kit, the cub, WantDef.calm; it already holds
+ENG-39B's kit merge), branch t-eng-39c. ENG-39B (the pangolin mum and pup, the salamander) is still proving its half; when it reports its final head the lead sends
 you that hash and you MERGE it by hash (`git fetch origin t-eng-39b && git merge --no-edit <hash>`). Until then, build B4 and the
 chimney's frame on what your base has (the bat's want is ENG-39A's). You never edit src/game/wants/types.ts: an interface change goes
 to the lead. You never edit the sister lanes' pieces: a fault you find in one goes to the lead, with file:line.
@@ -70,7 +70,8 @@ one quick look), anything the want kit's interface LACKS for you, and your hours
 THE BAR, on your final head, every log's first line naming its code hash: tsc EXIT 0; generalitycheck PASS; the touched run: `npx tsx
 tools/team/touched.ts <base>` where <base> is your last merge of the sister lanes' heads (the commit before your own first code commit:
 name it), the log's first line `# touched <code hash> base <base>`, a `# file <path>` line per test file, ending `# fail 0`
-(reference/methods/gates.md, "Accepting a lane's head"; the lead runs tools/team/accept.ts on your head); castBots on 3-77, seeds 1-12,
+(reference/methods/gates.md, "Accepting a lane's head"; the lead runs tools/team/accept.ts on your head; six failures are INHERITED from main and known: src/game/mixer/stumps.test.ts (1) and
+tools/validate/validate.test.ts (5): never touch them, name them if your list reaches them); castBots on 3-77, seeds 1-12,
 both settings, every line PASS, the rows in the log; validateStage [] on 3-77 both settings; a planted fault per piece RED (a parade
 runner given a hit box; a chimney piece that never appears; a chimney piece naming a skippable want); the lock vs main db2b3351a
 (gates.md), its line `lock: N/M stages unchanged`: only the 3-9 toys move (3-76 to 3-81), NOTHING LIVE; drawcheck on 3-77; stills of each

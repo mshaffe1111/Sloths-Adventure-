@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -208,3 +208,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   walk-off / jump-down / fall-zone; 43 rotten wood), and no workflow runs it. NEXT LIST, one engine job, FIRST after ENG-FALL: every
   test file in a workflow (ciTests proves it), then stumps.test (1) and validate.test (5) fixed for real (the validator's own route
   tests failing matters: validateStage is on every bar). ENG-39A's touched accepted on the base evidence; drawcheck running.
+- 6:07 PM ENG-39A ACCEPTED (final code head 21724b52aa9c2b5ccfda114c98108280300d33cb; tip a5107f544, reference only after it).
+  accept.ts (b70dfd33d) says FAIL on 'touched # fail 6' alone, lock 102/102; the lead read every 'not ok' in its touched log: exactly
+  the 6 inherited (stumps 1, validate 5, both CHECKED failing on main) plus 2 TODOs. Accepted BY HAND on that evidence. Its bar
+  (REPORTED): tsc 0, generality PASS, bots 18/18 12/12, validateStage [] x4, 10 plants RED, skill-off 18/18 FAIL, drawcheck PASS.
+  2 h 24 of 3 h 20; $49.05. ENG-39C starts now in its slot (brief updated: base 21724b52a; the 6 inherited fails named).
