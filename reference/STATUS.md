@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -65,3 +65,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 3:13 PM START (12-12). Drill run: RULES, STATUS, sessions (none active; raters archived 12-11), triggers (none of the lead's enabled),
   clock. Yesterday saved to archive/status/2026-12-11.md; this page rewritten. Matt 3:08 PM "Lets begin and get through a few levels".
   STARTED: ENG-39A (xhigh: the want kit is new core engine), ENG-41A, ENG-TOOLS, all from main db2b3351a, briefs a29e01135. Lane look 25 set.
+- 3:23 PM ENG-41A plan (a) read against the brief: GO. Toy rows 4-81/82/83. P5 found one new row (rocks, S). Words (lead): the STORY DOC's text, not the code's
+  ("Twice.", "Both hands.", the horn line with "Thunder doesn't"); top split 3a/3b (one painting). Adds: a line holds 3-9 s, the card never covers
+  Pokey or Dot, pause works in a hold. t-eng-41a NEVER ships without the 4-1 level (the chapter loses its lines). Art: 8 items, lead paints.
