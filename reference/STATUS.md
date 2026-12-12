@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -276,3 +276,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   px); the upright crowd is thin (1 bat, 1 frog, 2 beetles; 5+ at its peak asked); a bat crosses the HUD timer upright. Easy keeps
   the same chimney (a lower step lets a double reach the cliff alone). FOR DIRECT-39: the exit door glows green beside the dark
   hall; set the door INSIDE the hall mouth's span so Pokey walks into the dark.
+- 6:44 PM ENG-TOOLS (b) 6:45 PM (REPORTED): seedlist 3-1 --check on db26fe4ae PASS, all 4 parts 0 of 25 refused, EXIT 0. Seed 91's
+  cause: NOT an unmended gap. The band rule refuses more catches, so the pipeline rerolls; seed 91's head build is its 7th roll,
+  whose first climb-down trunk starts off the upright view, and the probe refuses it as 'not an introduce' (teach-first). The
+  tool's count line labels every probe refusal 'no way to the exit' (a mislabel that misled the lead): split by reason, now if
+  <=10 min, else Next. Rerolls 3-1 seeds 1-100 Normal: base 89, head 100 (6 seeds differ). RULED: the raw probe-rate run stops
+  (it ran beside the touched run, against its brief); touched (557 files, from 6:43) then castBots; ETA asked against 7:45.
