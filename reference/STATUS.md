@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -163,3 +163,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   4-4, 4-7, 4-9, and no such rock within 700 px of the spawn, so live players almost surely never see it; even in view it drops a
   few frames, it does not end a stage. The lead had told Matt 'the picture can freeze': corrected to him the same hour. Rides
   3-9's release.
+- 5:11 PM ENG-39A (b): lock 102/102 unchanged on 21724b52a (REPORTED, log b99a9ed52); touched 405 then drawcheck running.
+  ENG-41A code head 66498fe03: the lip root-end check in gorgeFaults (planted RED); its 12 pics-claw stills ACCEPTED (the lead
+  CHECKED all 12: Pokey and Dot in every sideways frame, Dot on his claw, lips out of rock). Rough, toy only: 5-root-creep sideways,
+  the cut ledge's left end is a straight cut in the air. FOR DIRECT-41's brief: every visible ledge end sits in rock or wears a lip.
