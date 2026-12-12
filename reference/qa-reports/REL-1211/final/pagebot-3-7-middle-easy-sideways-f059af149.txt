@@ -1,2 +1,27 @@
 # pagebot 3-7-middle-easy-sideways on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
 Fri Dec 11 19:06:46 EST 2026
+{"stage":"3-7","bot":"middle","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":172.5,"x":14649,"exitX":14680,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.6s x8281: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.6s x7995: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 4.6s x7898: Dot+2Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.7s x7715: DotFlick up into the trunk to grab it.Skip tips
+  SAID 6.2s x7672: Dot+1Flick up into the trunk to grab it.Skip tips
+  SAID 11.3s x7242: Dot+2Flick up into the trunk to grab it.Skip tips
+  SAID 12.4s x7145: Dot+1Flick up into the trunk to grab it.Skip tips
+  SAID 12.9s x7103: DotSlide your thumb to creep along.
+  SAID 23.2s x6187: Dot+1Slide your thumb to creep along.
+  SAID 27.9s x5787: DotFlick up to hop up or over.
+  SAID 75.7s x1684: DotIt was hanging there the whole time?!
+  SAID 79.8s x1164: Dot+1It was hanging there the whole time?!
+  SAID 81.3s x1006: DotSlide your thumb down to climb down.
+  SAID 82.3s x759: Dot+1Slide your thumb down to climb down.
+  SAID 88.5s x1125: DotSlide your thumb down to climb down.
+  SAID 105.3s x4414: DotI can still hear it humming. It's being very patient with us.
+  SAID 128.3s x8345: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 145.1s x10192: DotThat's our dead end. I hate it from up here too.
+  SAID 162.7s x13103: DotIt's a river. A glowing river.
+  SAID 170.9s x14494: DotOkay, I take back some of what I said about the dark.
+  SAID 171.4s x14497: Dot+1Okay, I take back some of what I said about the dark.
+  SAID 172s x14640: Dot+2Okay, I take back some of what I said about the dark.
+EXIT 0
+Fri Dec 11 19:09:52 EST 2026
