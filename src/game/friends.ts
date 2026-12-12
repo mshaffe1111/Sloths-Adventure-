@@ -3,8 +3,8 @@
  * reaches its foot the ones he helped come back, each only once its want is calmed (its Wire, `want:<id>`), and each lends its thing,
  * bottom to top, one after another, so he climbs while the next one comes:
  *
- *   'steps'  the pangolin mum, her pup curled in her arms, rolls in (the ball, rocked, never spun) and curls into a STEP: a solid block
- *            the size of her painted curl (FRIENDS.step), laid broken (not there) and made whole the step she lands
+ *   'steps'  the pangolin mum and her pup roll in (the balls, rocked, never spun) and curl into a STEP, the pup on her back: a solid
+ *            block the size of the two painted curls stacked (FRIENDS.step), laid broken (not there) and made whole the step they land
  *   'root'   the bats fly in carrying a root and hang it across the shaft: a real root (a Rope, as direct/lay.ts lays a Root) he hangs
  *            and creeps, added to the stage's ropes the step they land (PieceHost.addRope), never there before
  *   'light'  the salamander climbs into the crack and LIGHTS it: its light opens in the dark (pieces/darkLights.ts), and the ledge its
@@ -52,8 +52,10 @@ export interface FriendsLaid {
 }
 
 export const FRIENDS = {
-  /** the step: the painted curl's own world size (w3-39/mum-curl.webp, 42.0 x 38.2: the pup is in her arms) */
-  step: { w: 42, h: 38 },
+  /** the step: the mum's painted curl (w3-39/mum-curl.webp, 42.0 x 38.2) with her pup curled on her back (pup-curl.webp, 22.2 x 16.0),
+   *  the two pictures stacked at their own sizes: 42 wide, 54 tall (the lead's ruling 12-12: a 38 px curl alone leaves a cliff only a
+   *  6 px window between his reach alone and the check's credit from the step; 54 leaves 28) */
+  step: { w: 42, h: 54, curl: 38 },
   /** the light's ledge is this thick (px) */
   ledgeH: 22,
   /** one piece begins coming this long after the one under it (s), and takes `come` s to land. The first lands `come` s after he reaches

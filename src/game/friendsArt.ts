@@ -285,10 +285,13 @@ export const hallHeight = (r: Pick<HallRow, 'w'>): number => r.w * (1 + RIM * 2)
 
 // ───────────── the chimney's friends ─────────────
 
-/** the pangolins rolling in: the mum's ball, the pup's curl rolling behind her; `u` 0 off at `from` .. 1 home; landed, her curl */
-export function drawPangolinStep(ctx: CanvasRenderingContext2D, x: number, footY: number, from: -1 | 1, u: number, roll: number, t: number): void {
+/** the pangolins rolling in: the mum's ball, the pup's little ball rolling behind her; `u` 0 off at `from` .. 1 home; landed, her curl
+ *  with the pup curled on her back (`curl`: her curl's height, where the pup sits) */
+export function drawPangolinStep(ctx: CanvasRenderingContext2D, x: number, footY: number, from: -1 | 1, u: number, roll: number, t: number, curl = 38): void {
   if (u >= 1) {
     drawPic(ctx, 'mum-curl', x, footY, (-from) as 1 | -1);
+    // (the pup on her back: a little bob as it settles, then still)
+    drawPic(ctx, 'pup-curl', x + from * 3, footY - curl + 1, (-from) as 1 | -1);
     return;
   }
   const e = 1 - (1 - u) * (1 - u);

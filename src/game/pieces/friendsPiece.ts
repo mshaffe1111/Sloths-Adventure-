@@ -103,7 +103,7 @@ export class FriendsPiece implements StagePiece {
         // (the crack stands there dark from the start; every other piece is not there until its friend comes)
         if (q.phase === 'away' && p.kind !== 'light') return;
         const u = comeU(q, host.t);
-        if (p.kind === 'steps' && p.x > x0 && p.x < x1) drawPangolinStep(ctx, p.x, p.floor, p.from, u, FRIENDS.roll, host.t);
+        if (p.kind === 'steps' && p.x > x0 && p.x < x1) drawPangolinStep(ctx, p.x, p.floor, p.from, u, FRIENDS.roll, host.t, FRIENDS.step.curl);
         if (p.kind === 'root' && p.x1 > x0 && p.x0 < x1) drawBatsRoot(ctx, p.x0, p.x1, p.floor - p.up, u, FRIENDS.fly, host.t, (-c.f.dir) as 1 | -1);
         if (p.kind === 'light' && p.x > x0 && p.x < x1) {
           const lit = q.phase === 'landed' ? Math.min(1, (host.t - q.landed) / FRIENDS.glow) : 0;

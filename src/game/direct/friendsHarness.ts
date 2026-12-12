@@ -27,13 +27,14 @@ export const FRIENDS_ROW = {
   crowd: { x0: 1450, x1: 40, trigger: 260 },
   /** the bat (ENG-39A's bat toy, moved on): its post, its hook beside it, its wall; the flag past it */
   bat: 2400, hook: [2235, 2310] as const, hookUp: 160, wall: 2480, wallH: 330, flag1: 2700,
-  /** the chimney: its foot; the step (the painted curl, 38 tall), flush against the cliff, both settings; the cliff over the foot: 207 px,
-   *  out of his reach alone (a double flown at 30 fps rises 174.75, protoCheck.ts maxRise, and the lip's hoist, physics.ts FORGIVE.mantle,
-   *  adds 26: 200.75, short by 6.25) and in a plain double's reach from the step (207 - 38 = 169, under 174.75 by 5.75). A 38 px step
-   *  leaves only that window (200.75..212.75): THE BOTS DECIDE IT, on both settings; the gap under the root, soft water that sets him back
-   *  on the cliff; the root over it; the far ledge; the dark; the crack and its lit ledge (95 over the far ledge, one jump up from its lip,
-   *  over a soft-water well, flush against the top's face, 135 under the top); the top floor, 230 over the far ledge (out of 200.75) */
-  foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 863 }, water: 1250,
+  /** the chimney: its foot; the step (the mum's curl with her pup on her back, 54 tall), flush against the cliff, both settings; the cliff
+   *  over the foot, 215 px: out of his reach alone by 14.25 (a double flown at 30 fps rises 174.75, protoCheck.ts maxRise, and the lip's
+   *  hoist, physics.ts FORGIVE.mantle, adds 26: 200.75) and under what the check credits from the step by 13.75 (54 + 174.75 = 228.75):
+   *  the 28 px window a 54 px step gives, split evenly (the lead's ruling 12-12: 15 each way asked, 14 the most it holds). THE BOTS DECIDE
+   *  IT, both settings, with each piece's never-comes plant; the gap under the root, soft water that sets him back on the cliff; the root
+   *  over it; the far ledge; the dark; the crack and its lit ledge (95 over the far ledge, one jump up from its lip, over a soft-water
+   *  well, flush against the top's face, 135 under the top); the top floor, 230 over the far ledge (out of 200.75) */
+  foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 855 }, water: 1250,
   root: { x0: 3420, x1: 3960, up: 150 }, far: { x0: 3900, x1: 4100, y: 820 }, well: { x0: 4100, x1: 4180 },
   dark: { x0: 3850, x1: 4300 }, crack: { x: 4040, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
   top: { x0: 4180, x1: 5800, y: 590 }, flag2: 4300,

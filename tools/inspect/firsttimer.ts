@@ -27,6 +27,7 @@
  * Nothing here changes the engine: it uses realPlay.ts's harness, puts back the engine's own lessonTick, watchForStuck, updateCamera,
  * loseLife and damagePlayer (the harness stubs them), and sizes the view to a phone held sideways (844 x 390).
  */
+import { FRIENDS } from '../../src/game/friends.ts';
 import { DT, RealPlay, levelConfig, type Pad } from '../../src/game/realPlay.ts';
 import { glanceView, glancing, hurt, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
@@ -6123,7 +6124,7 @@ export class FirstTimerRun {
       // (a step is used when he stands on it, or his feet touch its top: a jump pressed in the air fires the frame he lands on it, Easy's
       //  buffer, and that frame he is already off it again)
       const pl = q.plat !== undefined ? this.sim.platforms.find((r) => r.id === q.plat) : undefined;
-      const onTop = !!pl && !pl.broken && Math.abs(p.y - pl.y) <= 3 && p.x >= pl.x - 14 && p.x <= pl.x + pl.width + 14;
+      const onTop = !!pl && !pl.broken && p.y >= pl.y - 10 && p.y <= pl.y + 3 && p.x >= pl.x - 14 && p.x <= pl.x + pl.width + 14;
       const used = (q.plat !== undefined && e.standingOnId === q.plat) || onTop || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
       if (used) this.friendsUsed.add(`${ci}:${i}`);
     });
@@ -6151,7 +6152,7 @@ export class FirstTimerRun {
       if (i < 0) continue;
       const q = c.f.pieces[i];
       // (only the piece he would take next from where he stands: over him, inside a double jump's reach and its catch, near along the way)
-      const top = q.kind === 'steps' ? q.floor - 38 : q.kind === 'root' ? q.floor - q.up : q.ledge?.y ?? q.floor;
+      const top = q.kind === 'steps' ? q.floor - FRIENDS.step.h : q.kind === 'root' ? q.floor - q.up : q.ledge?.y ?? q.floor;
       const qx = q.kind === 'root' ? q.x0 : q.kind === 'light' ? q.ledge?.x ?? q.x : q.x;
       if (top < p.y - 10 && p.y - top <= FRIEND_REACH.up && Math.abs(qx - p.x) <= FRIEND_REACH.along) wait = true;
     }
