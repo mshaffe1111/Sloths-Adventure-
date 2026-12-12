@@ -1,0 +1,27 @@
+3-7 normal: 12 slots
+   3-7: walk-under slot at x=1660: walking left on the floor x1660-1740 y890, he passes under the shelf x524-1660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=1740: walking right on the floor x1660-1740 y890, he passes under the shelf x1740-2660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=2660: walking left on the floor x2660-2740 y890, he passes under the shelf x1740-2660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=2740: walking right on the floor x2660-2740 y890, he passes under the shelf x2740-3660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=3660: walking left on the floor x3660-3740 y890, he passes under the shelf x2740-3660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=3740: walking right on the floor x3660-3740 y890, he passes under the shelf x3740-5160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5160: walking left on the floor x5160-5240 y890, he passes under the shelf x3740-5160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5240: walking right on the floor x5160-5240 y890, he passes under the shelf x5240-5860 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5860: walking left on the floor x5860-5940 y890, he passes under the shelf x5240-5860 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5940: walking right on the floor x5860-5940 y890, he passes under the shelf x5940-7160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=7160: walking left on the floor x7160-7240 y890, he passes under the shelf x5940-7160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=7240: walking right on the floor x7160-7240 y890, he passes under the shelf x7240-7900 y850 (40 deep, no wall under 50) and falls
+3-7 easy: 12 slots
+   3-7: walk-under slot at x=1660: walking left on the floor x1660-1740 y890, he passes under the shelf x524-1660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=1740: walking right on the floor x1660-1740 y890, he passes under the shelf x1740-2660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=2660: walking left on the floor x2660-2740 y890, he passes under the shelf x1740-2660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=2740: walking right on the floor x2660-2740 y890, he passes under the shelf x2740-3660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=3660: walking left on the floor x3660-3740 y890, he passes under the shelf x2740-3660 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=3740: walking right on the floor x3660-3740 y890, he passes under the shelf x3740-5160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5160: walking left on the floor x5160-5240 y890, he passes under the shelf x3740-5160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5240: walking right on the floor x5160-5240 y890, he passes under the shelf x5240-5860 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5860: walking left on the floor x5860-5940 y890, he passes under the shelf x5240-5860 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=5940: walking right on the floor x5860-5940 y890, he passes under the shelf x5940-7160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=7160: walking left on the floor x7160-7240 y890, he passes under the shelf x5940-7160 y850 (40 deep, no wall under 50) and falls
+   3-7: walk-under slot at x=7240: walking right on the floor x7160-7240 y890, he passes under the shelf x7240-7900 y850 (40 deep, no wall under 50) and falls
+EXIT 0

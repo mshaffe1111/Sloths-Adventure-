@@ -4,6 +4,8 @@ import { targetSeconds } from './stageTime.ts';
 import { STAGE_PLAN, stageSpec } from './stagePlan.ts';
 import { EXTRA_STAGES, withExtraStages } from './extraStages.ts';
 import { readStageResult } from './stageBest.ts';
+import { heldEasyGoal } from './goals.ts';
+import type { Difficulty } from './difficulty.ts';
 
 export const WORLDS_DATA: WorldInfo[] = [
   {
@@ -419,4 +421,17 @@ export function realStageIds(): Set<string> {
     ...EXTRA_STAGES.map((e) => e.config().id),
   ]);
   return stageIds;
+}
+
+/**
+ * The stage's line under its name on the map, for the setting being played: its {n} is the goal THAT setting asks (Normal: the plan's
+ * goal; Easy: a goal the design sets (countSet) asked as round(goal x 0.6), goals.ts heldEasyGoal, as Play asks it, R-165.336). The words
+ * are the stage's own; only the number follows the setting (the lead's ruling B, 12-10: 3-6's Easy card read "Find 2" where Easy asks 1).
+ * goalsEasy.test.ts holds the number equal to Play's goal (engine.ts's path) on both settings for every stage whose line names one.
+ */
+export function stageDescription(l: Pick<LevelConfig, 'worldIndex' | 'miniIndex' | 'targetCount' | 'countSet' | 'description' | 'objectiveType'>, d: Difficulty): string {
+  const spec = l.objectiveType === 'boss_lair' ? undefined : stageSpec(l.worldIndex, l.miniIndex);
+  if (!spec?.desc?.includes('{n}')) return l.description;
+  const n = spec.goal ?? l.targetCount;
+  return spec.desc.replace('{n}', String(d === 'easy' && l.countSet ? heldEasyGoal(n) : n));
 }

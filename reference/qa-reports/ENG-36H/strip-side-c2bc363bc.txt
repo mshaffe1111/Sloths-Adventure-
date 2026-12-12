@@ -1,0 +1,11 @@
+# strip sideways on c2bc363bc56fe97779584a41de2e86fc91da8cef
+card up true
+before {"t":22211,"box":null,"card":[432,88,371,89],"dot":[21,144,42,35],"perch":null}
+frame 0 +49ms {"t":22214,"box":null,"card":[432,88,371,89],"dot":[21,144,42,35],"perch":null}
+frame 1 +144ms {"t":22314,"box":[343,91,158,44],"card":[432,102,371,89],"dot":[21,143,42,35],"perch":null}
+frame 2 +246ms {"t":22415,"box":[343,91,158,44],"card":[432,133,371,89],"dot":[21,145,42,35],"perch":null}
+frame 3 +346ms {"t":22518,"box":[343,91,158,44],"card":[432,143,371,89],"dot":[21,143,42,35],"perch":null}
+frame 4 +446ms {"t":22617,"box":[343,91,158,44],"card":[432,149,371,89],"dot":[21,147,42,35],"perch":null}
+frame 5 +546ms {"t":22718,"box":[343,91,158,44],"card":[432,152,371,89],"dot":[19,150,42,35],"perch":null}
+after the box {"t":26263,"box":null,"card":[432,88,371,89],"dot":[21,149,42,35],"perch":null}
+DONE

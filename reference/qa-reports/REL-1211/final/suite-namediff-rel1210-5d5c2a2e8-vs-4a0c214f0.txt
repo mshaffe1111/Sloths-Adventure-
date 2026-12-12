@@ -1,0 +1,128 @@
+old 5260 tests [761, 819, 1003, 879, 902, 896], new 5374 tests [946, 825, 834, 1089, 795, 885]
+  + 1x (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+  + 1x (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+  + 1x (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  + 1x (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  + 1x (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  + 1x (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  + 1x 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+  + 1x 3-7 in play is the hidden door: the stage the loader gives is the direct level, with no puzzle room and no relic to find
+  - 1x 3-7 in play: beside the right fern nothing says so; the stones show in the carried light; crouching at the marked fern finds the thing
+  + 1x 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+  - 1x 3-8 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-8 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-8 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-8 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-8 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  - 1x 3-8 normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did
+  + 1x ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead's light)
+  + 1x ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  + 1x ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  + 1x ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  + 1x ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  + 1x Easy is never harder in any number: the same floors, ledges, cradles, eyes, flags and lines; a heart by every flag
+  + 1x Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+  + 1x P1 easy: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+  + 1x P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  + 1x P1 normal: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+  + 1x P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  + 1x P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+  + 1x P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+  + 1x P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+  + 1x P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  + 1x P2 easy: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+  + 1x P2 easy: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+  + 1x P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  + 1x P2 easy: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+  + 1x P2 easy: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+  + 1x P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+  + 1x P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+  + 1x P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  + 1x P2 normal: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+  + 1x P2 normal: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+  + 1x P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  + 1x P2 normal: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+  + 1x P2 normal: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+  + 1x P2 the knot: crossed either way; not by standing on it
+  + 1x P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  + 1x P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  + 1x P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  + 1x P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  + 1x P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  + 1x P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  + 1x P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  + 1x P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  + 1x P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+  + 1x P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+  + 1x P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  + 1x P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+  + 1x P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  + 1x P5 the level check reads a loop's flags in its met order, and the toy (each end of its roof root over a roof, levelCheck 3b) is CLEAN
+  + 1x P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  + 1x P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  + 1x P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+  + 1x P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  + 1x P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  + 1x P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  + 1x P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  + 1x a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does
+  + 1x a bead room lays 32 light-only ledges with 32 distinct ids, none another piece's; a 33rd refuses the level
+  + 1x a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+  + 1x a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit; without the roots the Hall is a dead end
+  + 1x a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
+  + 1x a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
+  + 1x a. a stop at the door's lip wakes the whole line down the tunnel, nearest first (the engine's own wake: no new code)
+  + 1x a. the level is a pure function of distance: silent past its reach, loudest near, monotone, Easy louder and never over 1
+  + 1x a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+  + 1x a2. the row's reach (the level's own number): a longer reach is heard further, still monotone, Easy still louder, never over 1
+  + 1x b. never a gate: walked straight through with no stop, nothing wakes, and he is through the tunnel to the exit
+  + 1x b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+  + 1x b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each level, let go when its level goes stale
+  + 1x bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  + 1x bead check easy: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  + 1x bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  + 1x bead check normal: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  + 1x c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+  + 1x c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+  + 1x c. the line hangs on the tunnel wall's painted specks, inside one stop's reach (up and ahead) from the lip
+  + 1x d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+  + 1x d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+  + 1x d. the art at Pokey's scale, and the lay checks refuse a door with no floor, a tunnel backwards, art out of the world
+  + 1x entering a room drops and clears general lines (DotGuide.tsx), but keeps a laid or teach line, waiting or up
+  + 1x every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, an acorn lost go back to where they came from)
+  + 1x flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  + 1x flags every 1,500-1,900 px of path (a climb counts), one just before the shaft
+  + 1x in a room a laid line is SAID; a wayside line and a stock tip wait
+  + 1x levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_OVERLAP - 8 (any further in); less is no join
+  + 1x liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  + 1x played: a missed R2 catch, the real engine: in the Hall at the second root's foot (down) he climbs it, steps onto the middle ledge and reaches its flag (both settings)
+  + 1x played: each of 3-8's says lines is said once, where the file put it, on both settings
+  + 1x played: every bot reaches the shrine on its own feet, both settings, no rescue, the bead thrown and tossed
+  + 1x played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the named R2 miss (the bots do not climb a let-down root: the recovery tests above prove a player does)
+  + 1x played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+  + 1x roomMaySay passes the level's own lines (laid, teach, warn); a wayside line and a stock tip are still hushed
+  + 1x the eye pairs: the first far back and staying; the others leave in the bead's light (lit), none with a hit box
+  + 2x the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  + 1x the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+  + 1x the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+  + 1x the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+  + 1x the lay check: a beforeX under its x could never be said, and is refused
+  + 1x the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+  + 1x the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+  + 1x the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+  + 1x the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges
+  + 1x the nine beats in order, end to end with no hole, both settings the same stretches
+  + 1x the one bead room: one drip, every light-only ledge, three cradles and their gates, the last gate the way on; its box holds every floor and flag
+  + 1x the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+  + 1x the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+  + 1x the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+  + 1x the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+  + 1x the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it
+  + 1x the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+  + 1x validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is

@@ -1,0 +1,26 @@
+# pagebot 3-7-adult-normal-upright on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 18:58:40 EST 2026
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":154,"end":"shrine","g":146.8,"x":14649,"exitX":14680,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.5s x8154: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.5s x7868: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.6s x7613: DotFlick up into the trunk to grab it.Skip tips
+  SAID 9.7s x7267: DotSlide your thumb to creep along.
+  SAID 21.5s x6166: Dot+1Slide your thumb to creep along.
+  SAID 24.5s x5817: DotFlick up to hop up or over.
+  SAID 31.7s x5214: Dot+1Flick up to hop up or over.
+  SAID 68.9s x1667: DotIt was hanging there the whole time?!
+  SAID 72.4s x1162: Dot+1It was hanging there the whole time?!
+  SAID 74.1s x979: Dot+2It was hanging there the whole time?!
+  SAID 74.6s x831: DotSlide your thumb down to climb down.
+  SAID 75.1s x693: Dot+1Slide your thumb down to climb down.
+  SAID 81.2s x1445: DotSlide your thumb down to climb down.
+  SAID 88.3s x3416: Dot+1Slide your thumb down to climb down.
+  SAID 104.6s x7911: DotI can still hear it humming. It's being very patient with us.
+  SAID 109.7s x8344: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 126.9s x10187: DotThat's our dead end. I hate it from up here too.
+  SAID 141.2s x13203: DotIt's a river. A glowing river.
+  SAID 145.3s x14327: Dot+1It's a river. A glowing river.
+  SAID 145.8s x14474: Dot+2It's a river. A glowing river.
+  SAID 146.8s x14649: DotOkay, I take back some of what I said about the dark.
+EXIT 0
+Fri Dec 11 19:01:19 EST 2026

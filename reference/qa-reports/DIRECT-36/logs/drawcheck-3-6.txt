@@ -1,0 +1,14 @@
+# drawcheck 3-6 alone on eaed109f2
+draw check: 3-6 at q0, upright and sideways, 4 spots each
+[port 15:39:47] 3-6 port 44s 4 spots, 32 counted frames, 128 sites 
+[land 15:39:48] 3-6 land 46s 4 spots, 32 counted frames, 143 sites 
+
+✓ 3-6 port
+✓ 3-6 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1110) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (100 s; raw results in /tmp/drawcheck-Zu4Q9M)
+EXIT 0

@@ -1,0 +1,294 @@
+# words fix re-proof on a108699ae: findWords, fernLamp, fernPiece+fernBots, dotLamp, dotOnTime+Engine
+TAP version 13
+# Subtest: the light query: each hole profile is its baked picture's stops; no light leaves the veil at its strength; no veil is all light
+ok 1 - the light query: each hole profile is its baked picture's stops; no light leaves the veil at its strength; no veil is all light
+  ---
+  duration_ms: 5.519537
+  type: 'test'
+  ...
+# Subtest: the lamp's shape: upright 220/120/320/280 and sideways 360/160/200/220 from her, Easy 25% bigger; full light inside, the faint glow outside
+ok 2 - the lamp's shape: upright 220/120/320/280 and sideways 360/160/200/220 from her, Easy 25% bigger; full light inside, the faint glow outside
+  ---
+  duration_ms: 14.549967
+  type: 'test'
+  ...
+# Subtest: the floor in front of his feet is in full light at least 160 px, both ways up, both settings, facing either way
+ok 3 - the floor in front of his feet is in full light at least 160 px, both ways up, both settings, facing either way
+  ---
+  duration_ms: 0.611133
+  type: 'test'
+  ...
+# Subtest: never fully black: with nothing else lit, the darkest point in the lamp's stretch is the grotto's faint glow (15%)
+ok 4 - never fully black: with nothing else lit, the darkest point in the lamp's stretch is the grotto's faint glow (15%)
+  ---
+  duration_ms: 15.412409
+  type: 'test'
+  ...
+# Subtest: Dot keeps close: never more than her leash from his middle (walking, turning, a drop, up and down a vine, along a root, a respawn); a vine's next grip lit
+ok 5 - Dot keeps close: never more than her leash from his middle (walking, turning, a drop, up and down a vine, along a root, a respawn); a vine's next grip lit
+  ---
+  duration_ms: 2.154002
+  type: 'test'
+  ...
+# Subtest: no blind jump: the toy lays clean on both settings; its pits and crumbling shelves glow on their own
+ok 6 - no blind jump: the toy lays clean on both settings; its pits and crumbling shelves glow on their own
+  ---
+  duration_ms: 43.72977
+  type: 'test'
+  ...
+# Subtest: no blind jump: a planted dark hazard (an animal under a drop, out of her reach 200 px before it) is NAMED, and the level is refused
+ok 7 - no blind jump: a planted dark hazard (an animal under a drop, out of her reach 200 px before it) is NAMED, and the level is refused
+  ---
+  duration_ms: 2.122011
+  type: 'test'
+  ...
+# Subtest: on the engine (both settings): the lamp starts at its x, Dot rests at it, keeps close up the vine, cuts one oval and caps the veil at 85%
+ok 8 - on the engine (both settings): the lamp starts at its x, Dot rests at it, keeps close up the vine, cuts one oval and caps the veil at 85%
+  ---
+  duration_ms: 228.322495
+  type: 'test'
+  ...
+# Subtest: a dark Dot's light runs through never says the fallback "stand still" line (the lamp is the light); other darks still do
+ok 9 - a dark Dot's light runs through never says the fallback "stand still" line (the lamp is the light); other darks still do
+  ---
+  duration_ms: 24.995269
+  type: 'test'
+  ...
+# Subtest: 1. waiting together: the line the level lays goes before a general tip queued ahead of it (3-5: the border line waited behind the fern tip)
+ok 10 - 1. waiting together: the line the level lays goes before a general tip queued ahead of it (3-5: the border line waited behind the fern tip)
+  ---
+  duration_ms: 80.011024
+  type: 'test'
+  ...
+# Subtest: 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+ok 11 - 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+  ---
+  duration_ms: 39.826282
+  type: 'test'
+  ...
+# Subtest: 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip's 12 s
+ok 12 - 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip's 12 s
+  ---
+  duration_ms: 21.17906
+  type: 'test'
+  ...
+# Subtest: 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+ok 13 - 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+  ---
+  duration_ms: 41.404933
+  type: 'test'
+  ...
+# Subtest: 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)
+ok 14 - 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)
+  ---
+  duration_ms: 100.385107
+  type: 'test'
+  ...
+# Subtest: 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+ok 15 - 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+  ---
+  duration_ms: 11.998293
+  type: 'test'
+  ...
+# Subtest: 1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays
+ok 16 - 1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays
+  ---
+  duration_ms: 61.630897
+  type: 'test'
+  ...
+# Subtest: 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+ok 17 - 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+  ---
+  duration_ms: 55.911833
+  type: 'test'
+  ...
+# Subtest: 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip came on screen 2,000 px past the fern)
+ok 18 - 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip came on screen 2,000 px past the fern)
+  ---
+  duration_ms: 25.50891
+  type: 'test'
+  ...
+# Subtest: 2. up: a card about a thing he has passed goes once read (its reading time), not after its 3x or its 12 s cap
+ok 19 - 2. up: a card about a thing he has passed goes once read (its reading time), not after its 3x or its 12 s cap
+  ---
+  duration_ms: 18.310548
+  type: 'test'
+  ...
+# Subtest: 2. a card cut short by a warning about a thing he has since passed is not finished later (seen once in this stage is enough)
+ok 20 - 2. a card cut short by a warning about a thing he has since passed is not finished later (seen once in this stage is enough)
+  ---
+  duration_ms: 1.101141
+  type: 'test'
+  ...
+# Subtest: 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before
+ok 21 - 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before
+  ---
+  duration_ms: 39.814556
+  type: 'test'
+  ...
+# Subtest: 2. the level's own lines and the urgent ones are never dropped as behind him
+ok 22 - 2. the level's own lines and the urgent ones are never dropped as behind him
+  ---
+  duration_ms: 23.557913
+  type: 'test'
+  ...
+# Subtest: 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find's fern
+ok 23 - 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find's fern
+  ---
+  duration_ms: 32.623483
+  type: 'test'
+  ...
+# Subtest: 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 px) and the last before he is at the exit
+ok 24 - 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 px) and the last before he is at the exit
+  ---
+  duration_ms: 3.583274
+  type: 'test'
+  ...
+# Subtest: 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else
+ok 25 - 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else
+  ---
+  duration_ms: 0.303838
+  type: 'test'
+  ...
+# Subtest: 1. the level's card, read and left unread, gives way to the level's next line (not its 3x): 3-4's "Ooh" card held "Stand still" 15 s
+ok 26 - 1. the level's card, read and left unread, gives way to the level's next line (not its 3x): 3-4's "Ooh" card held "Stand still" 15 s
+  ---
+  duration_ms: 5.435427
+  type: 'test'
+  ...
+# Subtest: 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level's line takes its place at once, and it comes right after, unseen
+ok 27 - 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level's line takes its place at once, and it comes right after, unseen
+  ---
+  duration_ms: 17.727831
+  type: 'test'
+  ...
+# Subtest: 1. the tap's lesson rode on a card the level's line came in over: the next card that waits to be read carries it
+ok 28 - 1. the tap's lesson rode on a card the level's line came in over: the next card that waits to be read carries it
+  ---
+  duration_ms: 6.969496
+  type: 'test'
+  ...
+# Subtest: 1. the level's own warning (a must), read and left unread, gives way to the level's next line too (3-3 on the page: "I'm not hiding..." waited 19 s behind the warning card's 3x); the game's own must cards stay as they were (storySeen.test)
+ok 29 - 1. the level's own warning (a must), read and left unread, gives way to the level's next line too (3-3 on the page: "I'm not hiding..." waited 19 s behind the warning card's 3x); the game's own must cards stay as they were (storySeen.test)
+  ---
+  duration_ms: 4.463135
+  type: 'test'
+  ...
+# Subtest: the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 30 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+  ---
+  duration_ms: 150.901548
+  type: 'test'
+  ...
+# Subtest: the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 31 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+  ---
+  duration_ms: 129.295213
+  type: 'test'
+  ...
+# Subtest: the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 32 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+  ---
+  duration_ms: 246.967625
+  type: 'test'
+  ...
+# Subtest: the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 33 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+  ---
+  duration_ms: 37.455582
+  type: 'test'
+  ...
+# Subtest: the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+ok 34 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+  ---
+  duration_ms: 3250.126063
+  type: 'test'
+  ...
+# Subtest: the careful player searches the glinting fern and walks through its door, never stuck, both settings
+ok 35 - the careful player searches the glinting fern and walks through its door, never stuck, both settings
+  ---
+  duration_ms: 799.55774
+  type: 'test'
+  ...
+# Subtest: planted: the fern skill off, the kid is held at the shut fern door
+ok 36 - planted: the fern skill off, the kid is held at the shut fern door
+  ---
+  duration_ms: 1519.462147
+  type: 'test'
+  ...
+# Subtest: THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+ok 37 - THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+  ---
+  duration_ms: 1283.878193
+  type: 'test'
+  ...
+# Subtest: planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+ok 38 - planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+  ---
+  duration_ms: 150.374148
+  type: 'test'
+  ...
+# Subtest: a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
+ok 39 - a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
+  ---
+  duration_ms: 0.853267
+  type: 'test'
+  ...
+# Subtest: a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+ok 40 - a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+  ---
+  duration_ms: 538.426149
+  type: 'test'
+  ...
+# Subtest: a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
+ok 41 - a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
+  ---
+  duration_ms: 10.528913
+  type: 'test'
+  ...
+# Subtest: b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
+ok 42 - b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
+  ---
+  duration_ms: 31.877854
+  type: 'test'
+  ...
+# Subtest: c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
+ok 43 - c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
+  ---
+  duration_ms: 331.95296
+  type: 'test'
+  ...
+# Subtest: c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
+ok 44 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
+  ---
+  duration_ms: 22.075277
+  type: 'test'
+  ...
+# Subtest: d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+ok 45 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+  ---
+  duration_ms: 157.214909
+  type: 'test'
+  ...
+# Subtest: e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
+ok 46 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
+  ---
+  duration_ms: 52.787011
+  type: 'test'
+  ...
+# Subtest: a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+ok 47 - a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+  ---
+  duration_ms: 133.952365
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16684.93531
+EXIT 0

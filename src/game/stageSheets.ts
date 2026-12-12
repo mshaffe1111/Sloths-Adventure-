@@ -107,7 +107,18 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (3-5 the direct level, direct/level35.ts: its moss curtains (props2: the hush's bushes), and the Old Thorn on its roof rail, drawn from
   //  its own painted pieces by railArt.ts ('rail': no sprite sheet, so sheetWarm.ts stageAnims does not name it as a creature))
   '3-5': ['props2', 'rail'],
-  '3-7': ['foe:eagle', 'props2'],
+  // (3-6 the direct level, direct/level36.ts: its moss curtains (props2: the hush's bushes); its shelves' caps are World 3's caps sheet,
+  //  W3_CAP_STAGES; ENG-36R: the row was missing, and the registration check now walks the direct levels)
+  '3-6': ['props2'],
+  // (3-7 the direct level, direct/level37.ts: its dark threads (humArt.ts's thread sheet); the painted knot (its rootKnot backdrop) and the
+  //  river door are their own pictures, baked when their pieces start (rootArt.ts warmRootArt, doorArt.ts): no sheet, and no grotto sheet
+  //  since a backdrop keys hum-grotto only for a 'grotto' (stageDrawKeys.ts, ENG-38B; REL-1211's merge, the lead's ruling 5:15 PM 12-11); its
+  //  roots' caps are World 3's caps sheet, asked for by W3_CAP_STAGES (not listed here: stageSheets.test); the old hand-built 3-7's eagle and
+  //  ferns are no longer drawn)
+  '3-7': ['hum-thread'],
+  // (3-8 the direct level, direct/level38.ts: the fern its book hides by (props2: a fern is a bush); its bead, cradles, light-only ledges
+  //  and shaft wall draw from their own baked pictures, beadArt.ts and beadRoomArt.ts)
+  '3-8': ['props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],
@@ -158,7 +169,7 @@ export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-3', '4-5', '4-8',
 /** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
  *  down tower's trunk goes through a floor). The sheet was asked for by every built World 3 stage, so the seven hand-built stages with
  *  neither loaded it for nothing (ENG-REDS 12-04; stageSheets.test.ts holds this set to exactly the stages that draw from it) */
-export const W3_CAP_STAGES: ReadonlySet<string> = new Set(['3-1', '3-2', '3-4']);
+export const W3_CAP_STAGES: ReadonlySet<string> = new Set(['3-1', '3-2', '3-4', '3-6', '3-7']);
 
 /** World 1's stages with puzzle rooms or kit decor: 1-4's nest door (gen2 w1Arc14.ts); 1-6's seesaws and 1-7's acorn meadow left with
  *  their hand-built stages (R-165.238, BUILD-17): stageSheets.test holds this to the stages that build rooms */

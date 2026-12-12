@@ -1,0 +1,7 @@
+# stageQuality.test FORKS counts: first block = merged head 8355a74fc code (run in the main tree at f91fdcf0d's parent tree), second = base f55b1115b (worktree)
+FORKS counts: the old population, designed layouts: odd stages ordinary 20 reversed 20; every old-generator stage ordinary 34 reversed 35. 31 old-generator stages (the fixed 0.10.7 population; 3-5, 3-6, 3-7 now direct, built here as the old generator laid it) x 3 variants: 15 builds with one fork, 8 of them reversed (at most half); 78 builds with 2+ forks, 16 of them not alternating from ordinary 
+FORKS counts: the reversed share 35 of 69 = 51% (at most 60%)
+FORKS counts, AS SHIPPED (printed, not a rule): 28 old-generator stages: designed layouts ordinary 32 reversed 33; 9 builds with one fork, 5 of them reversed
+FORKS counts: the old population, designed layouts: odd stages ordinary 21 reversed 20; every old-generator stage ordinary 35 reversed 35. 31 old-generator stages (the fixed 0.10.7 population; 3-5, 3-6 now direct, built here as the old generator laid it) x 3 variants: 12 builds with one fork, 5 of them reversed (at most half); 81 builds with 2+ forks, 16 of them not alternating from ordinary (prin
+FORKS counts: the reversed share 35 of 70 = 50% (at most 60%)
+FORKS counts, AS SHIPPED (printed, not a rule): 29 old-generator stages: designed layouts ordinary 33 reversed 34; 9 builds with one fork, 5 of them reversed

@@ -1,0 +1,3 @@
+validateStage 3-8 rooms ON on 6559dd54f, 6:20 PM
+3-8 normal validateStage errors 0  pickup 0
+3-8 easy validateStage errors 0  pickup 0

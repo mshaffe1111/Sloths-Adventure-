@@ -1,0 +1,6 @@
+head d8087280d773c1402511a0e8c5f8bba72c8ef688 (= 8355a74fc outside REL-1211) src/game/mixer/support.test.ts ALONE
+not ok 2 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# tests 2
+# pass 1
+# fail 1

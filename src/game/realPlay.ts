@@ -13,6 +13,9 @@ import { headlessCanvas } from './headlessDom.ts';
 import { GameEngine } from './engine.ts';
 import { helpLineOnScreen } from './helpLadder.ts';
 import { guideShown } from './guideShown.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { helpAllows, type DotHelp } from './dotGuideHelp.ts';
+import type { GuideOpts } from './engine.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { EXTRA_STAGES } from './extraStages.ts';
 import { KIT_STAGE_ID, kitStageConfig } from './kitStage.ts';
@@ -143,7 +146,7 @@ export class RealPlay {
   /** a fall into the water, the mist or a pit happened since the last stand/hang */
   died = false;
   /** every line Dot said (the stage hints and the World 4 tips), in order, with where he was */
-  readonly said: Array<{ text: string; x: number; y: number; t: number }> = [];
+  readonly said: Array<{ text: string; x: number; y: number; t: number; o?: GuideOpts; s?: number }> = [];
   /** every line the engine said had passed (taken down, up or waiting: StageHint.passX, a scene walked away from), in order */
   readonly passed: Array<{ text: string; t: number }> = [];
   /** keep him from being hurt (default) */
@@ -168,8 +171,8 @@ export class RealPlay {
     //  none of it is, gait.ts KEEP_IN)
     for (const m of COSMETIC) if (!(m === 'updateCamera' && (e.w5 || e.mc || !!e.currentStage?.gaits?.length))) e[m] = noop;
     const guide = e.guide.bind(e);
-    e.guide = (text: string, seconds: number, o?: { teach?: true; lock?: true }) => {
-      this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime });
+    e.guide = (text: string, seconds: number, o?: GuideOpts) => {
+      this.said.push({ text, x: e.player.x, y: e.player.y, t: e.gameTime, s: seconds, ...(o ? { o } : {}) });
       // (and what the line is, as the stage says: its own teach line, StageHint.teach)
       guide(text, seconds, o);
       // (no bubble here: a help ladder line counts as on screen at once, helpLadder.ts helpLineOnScreen; DotGuide.tsx reports it in play)
@@ -259,6 +262,18 @@ export class RealPlay {
   private placed = false;
 
   /** stand him at (x, y): his feet on the top of a platform there */
+  /**
+   * Would Dot's queue let this said line up on the page, on `help` (Tips 'reminders', Normal's default; Help 'teach', Easy's), with the
+   * story switch on? The line as the page queues it (DotGuide.tsx engineLine: dotLines.ts engineGuideLine with the engine's options)
+   * through her setting's gate (dotSay.ts allows: dotGuideHelp.ts helpAllows), nothing seen yet. `said` records the call; this is what
+   * the call becomes (ENG-36K: the fern's crouch lines were called and never shown on Tips)
+   */
+  shows(line: { text: string; s?: number; o?: GuideOpts }, help: DotHelp): boolean {
+    const o = line.o ?? {};
+    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost });
+    return !!l && helpAllows(l, help, new Set(), true);
+  }
+
   stand(x: number, y: number) {
     this.settle();
     Object.assign(this.p, { x, y, grounded: true });
@@ -323,22 +338,26 @@ export class RealPlay {
    * triggerTouchClimb. FakeInput's bare press is a hop no thumb makes (0.30 s / 83 px / 30 px up): a touch flick is a full jump by design
    * (0.63 s / 175 px / 97 px up) and the Pad button's tap the shortest real hop (0.43 s / 119 px / 62 px up): gen2 rideLay PAD_HOP, flown
    */
-  useRealInput(holdMs?: number): InputEngine {
+  useRealInput(holdMs?: number, taps = false): InputEngine {
     const inp = new InputEngine();
-    this.real = { inp, holdMs, last: { dir: 0, climb: 0, jump: false } };
+    this.real = { inp, holdMs, taps, last: { dir: 0, climb: 0, jump: false } };
     this.e.input = inp;
     return inp;
   }
-  private real: { inp: InputEngine; holdMs?: number; last: { dir: number; climb: number; jump: boolean } } | null = null;
+  /** (`taps`: a punch and a kick reach the engine as the touch layer's tap and double tap, triggerTouchPunch / triggerTouchKick; unset,
+   *  they are dropped as before, so no run that set none moves: ENG-38A, the glow-bead's tap, toss and throw flown on the InputEngine) */
+  private real: { inp: InputEngine; holdMs?: number; taps: boolean; last: { dir: number; climb: number; jump: boolean } } | null = null;
 
   /** one frame with these controls */
   frame(pad: Pad = {}) {
     if (this.real) {
-      const { inp, holdMs, last } = this.real;
+      const { inp, holdMs, taps, last } = this.real;
       const dir = pad.left && !pad.right ? -1 : pad.right && !pad.left ? 1 : 0;
       if (dir !== last.dir) inp.triggerTouchMove(dir > 0 ? 'right' : dir < 0 ? 'left' : 'none');
       const climb = pad.down ? 1 : pad.up && !pad.jump && !pad.press ? -1 : 0;
       if (climb !== last.climb) inp.triggerTouchClimb(climb as -1 | 0 | 1);
+      if (taps && pad.punch) inp.triggerTouchPunch();
+      if (taps && pad.kick !== undefined) inp.triggerTouchKick(pad.kick);
       if (pad.press) inp.triggerTouchUp(0, holdMs);
       else if (last.jump && !pad.jump) inp.releaseTouchUp();
       this.real.last = { dir, climb, jump: !!pad.jump || !!pad.press };

@@ -156,7 +156,9 @@ export function withGoals<T extends GeneratedStage>(st: T): T {
   // (a goal the stage's design sets, LevelConfig.countSet (stagePlan.ts StageSpec.count, R-165.336): that IS the goal, on Normal as laid,
   //  on Easy the share the pipeline held the Easy roll to; never a share of what the stage laid)
   if (st.config.countSet) {
-    const g = st.config.targetCount;
+    // (the goal AS DESIGNED, StageSpec.count: a direct level's Easy build already asks Easy's goal (direct/lay.ts), so its targetCount
+    //  is not Normal's; ENG-36R)
+    const g = stageSpec(st.config.worldIndex, st.config.miniIndex)?.count ?? st.config.targetCount;
     st.normalGoal = g;
     st.easyGoal = heldEasyGoal(g);
     st.easyToday = st.easyGoal;
@@ -180,3 +182,11 @@ export function withGoals<T extends GeneratedStage>(st: T): T {
   if (gen2Easy) st.easyGoal = gen2EasyGoal(goalHave(st as Stage) ?? g);
   return st;
 }
+
+/**
+ * Dot's "That's all of them! The sanctuary's open." (dotLinesData goal.done) is true only when the goal is everything the stage hides
+ * for it: said once the count reaches `target`, and only when the stage hides no more than that (`hides`: engine.ts goalHides, the
+ * right search ferns; undefined where the goal's count is all there is). A stage that hides more things than its goal asks (3-6's ferns:
+ * any two of five) says nothing at the goal (ENG-36H).
+ */
+export const goalDoneSaid = (cur: number, target: number, hides?: number): boolean => target > 1 && cur >= target && (hides === undefined || hides <= target);

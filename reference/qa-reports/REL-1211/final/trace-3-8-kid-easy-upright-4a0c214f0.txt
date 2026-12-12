@@ -1,0 +1,10 @@
+# lines trace 3-8-kid-easy-upright on 4a0c214f02c04599b7a5bcd6bebd784e855402b6
+ok          450 -> x629    lag   179 @   2.6s  Dot    Who turned the threads off? Not me. I wa
+ok         2250 -> x2554   lag   304 @  12.5s  Dot    Heavy enough to hold a door. Unlike me.
+ok         3050 -> x3346   lag   296 @  19.1s  Dot    Throw it up! It knows the way.
+ok         3650 -> x3912   lag   262 @  25.3s  Dot    Toss it over first. Then we follow the l
+ok        10860 -> x10878  lag    18 @  84.0s  Dot    Did... the dark just blink?
+ok        13350 -> x13378  lag    28 @ 116.1s  Dot    Throw it up, follow it up. That's the wh
+ok        13450 -> x13642  lag   192 @ 124.2s  Pokey  It always was.
+ok        16640 -> x16648  lag     8 @ 163.9s  Pokey  Every light I throw is somewhere I can s
+BAR PASS

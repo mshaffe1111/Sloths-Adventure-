@@ -1,0 +1,11 @@
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot G1-flag-crawl-island-upright.png {"t":3.7,"px":2400,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+shot G2-flag-roof-before-the-lip-upright.png {"t":6,"px":7200,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot G3-flag-river-room-upright.png {"t":8.3,"px":14400,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot G3b-flag-river-room-at-it-upright.png {"t":10.1,"px":14540,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot G1-flag-crawl-island-sideways.png {"t":3.93,"px":2400,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+shot G2-flag-roof-before-the-lip-sideways.png {"t":6.2,"px":7200,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot G3-flag-river-room-sideways.png {"t":8.5,"px":14400,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot G3b-flag-river-room-at-it-sideways.png {"t":10.33,"px":14540,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+no page errors

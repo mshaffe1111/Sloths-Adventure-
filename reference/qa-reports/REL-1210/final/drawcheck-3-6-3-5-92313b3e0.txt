@@ -1,0 +1,23 @@
+# drawcheck-3-6-3-5 on 92313b3e0c7157586c927c7586aad6c78bb44adf
+Fri Dec 11 11:47:01 EST 2026
+draw check: 3-6, 3-5 at q0, upright and sideways, 4 spots each
+[land 16:48:04] 3-6 land 45s 4 spots, 32 counted frames, 143 sites 
+[port 16:48:05] 3-6 port 44s 4 spots, 32 counted frames, 128 sites 
+[land 16:48:49] 3-5 land 45s 4 spots, 32 counted frames, 153 sites 
+[port 16:48:50] 3-5 port 45s 4 spots, 32 counted frames, 127 sites 
+
+✓ 3-6 port
+✓ 3-5 port
+✓ 3-6 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1110) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-5 land
+  note shrunkOver2_5x 3.00 at spot 1 (x 10050) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (109 s; raw results in /tmp/drawcheck-GW2f14)
+EXIT 0
+Fri Dec 11 11:48:50 EST 2026

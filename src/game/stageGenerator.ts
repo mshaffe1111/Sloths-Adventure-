@@ -85,6 +85,13 @@ export interface GeneratedStage {
   ledges?: import('./phrase.ts').ListeningLedge[];
   /** a direct level's painted backdrops (backdrop.ts; pieces/backdropPiece.ts): a tall painted scene stood in the world behind everything */
   backdrops?: import('./backdrop.ts').Backdrop[];
+  /** a direct level's HUM COMPASS point (humPoint.ts; pieces/humPiece.ts): a low hum there, louder as he nears it. Read by nothing else */
+  humPoint?: { x: number; y: number; reach?: number };
+  /** a direct level's PLACES in the order he meets them, with its words for each (lostWatch.ts; pieces/lostPiece.ts): Dot names the next
+   *  one when he is lost */
+  lostPlaces?: import('./lostWatch.ts').LostPlace[];
+  /** a direct level's painted hidden doors to the glowing river (pieces/riverDoorPiece.ts; doorArt.ts) */
+  riverDoors?: import('./pieces/riverDoorPiece.ts').RiverDoor[];
   /** the hunted ground's rows (hush.ts; direct/lay.ts lays them): its lanterns (each also a checkpoint and a lure post), dry-leaf strips and border */
   hush?: { lanterns: import('./hush.ts').Lantern[]; leaves: import('./hush.ts').LeafStrip[]; border?: import('./hush.ts').Border };
   /** pods that fall down a vine field's columns, each on a stage beat (podfall.ts; run by fieldPlay.ts) */
@@ -102,8 +109,9 @@ export interface GeneratedStage {
   daisyY?: number;
   /** boss levels: the fenced fighting area (the player is kept inside while the boss lives) */
   arena?: { left: number; right: number; floor: number };
-  /** mid-level respawn flags (Mario-style) */
-  checkpoints?: Array<{ x: number; y: number; reached: boolean }>;
+  /** mid-level respawn flags (Mario-style). `order`: the order he meets it in, on a stage laid as a LOOP (direct/lay.ts DirectLayout
+   *  `flagsMet`: the way runs both ways in x, so a flag counts as further by this, never by x: gen2/tower.ts flagFurther). Unset: by x */
+  checkpoints?: Array<{ x: number; y: number; reached: boolean; order?: number }>;
   /** y of the water/pit surface; falling below it costs a life */
   waterY?: number;
   /**
@@ -118,6 +126,8 @@ export interface GeneratedStage {
   rivers?: import('./river.ts').RiverZone[];
   /** Worlds 3 and 4: spore clouds and wind gusts that wake on a rhythm (see zones.ts) */
   zones?: import('./zones.ts').Zone[];
+  /** DOT CARRIES THE LIGHT in these stretches (world x; dotLamp.ts, pieces/lampPiece.ts; laid from a beat's row, direct/lay.ts Beat.lamp) */
+  lamp?: Array<{ x0: number; x1: number }>;
   /** World 8 Normal's swing and glide gaps (gen2 heartFalls): a fall there costs a heart and sets him back on the ledge he left; a
    *  `soft` one (a level block gap, World 1's double gaps) sets him back with nothing lost */
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is
@@ -173,6 +183,18 @@ export interface GeneratedStage {
   easyToday?: number;
   /** a DIRECT level (direct/lay.ts): hand-made and laid for its setting by its own file, so no later pass softens or moves it (easyMode.ts) */
   direct?: true;
+  /** THE FERNS (fernPiece.ts, ENG-36F): the search ferns (right, wrong, rude), the hollows and their covers, and the words the stage's
+   *  count is said in ("Grandma's things": the counter and the end card) */
+  searchFerns?: import('./fernPiece.ts').SearchFern[];
+  hollows?: import('./fernPiece.ts').Hollow[];
+  /** GLOWING MUSHROOMS (ENG-36G; direct/lay.ts Dark.mushrooms): where each stands (x, its floor's y); fernArt.ts draws them */
+  glowMushrooms?: Array<{ x: number; y: number }>;
+  /** THE FAINT GLINTS (glint.ts, ENG-37A; 3-7): the dark threads (their line, top, tail) and the dark ledges (their lip) that carry a line
+   *  of cool pinpoints over the veil, seen from afar, gone in a light (pieces/glintPiece.ts) */
+  glints?: { threads: Array<{ x: number; top: number; bottom: number }>; ledges: Array<{ x0: number; x1: number; y: number }> };
+  /** THE LET-DOWN ROOTS (pieces/letDownPiece.ts, ENG-37A; 3-7): rolled at a roof ledge's lip until he crosses the knot on their root */
+  letDowns?: import('./pieces/letDownPiece.ts').LetDown[];
+  countWords?: { one: string; many: string };
   /** what the generator built (for tests and debugging) */
   meta?: {
     attempt: number;
@@ -2797,7 +2819,7 @@ export function findValidAttempt(config: LevelConfig, maxAttempts = 14): { attem
   let fallback = -1;
   for (let a = 0; a < maxAttempts; a++) {
     const st = buildStage(config, a);
-    const res = validateStage(st);
+    const res = validateStage(st, { slots: false });
     if (res.ok) {
       if (hasItsForks(st)) return { attempt: a, errors: [] };
       if (fallback < 0) fallback = a;
@@ -2859,7 +2881,7 @@ export function variantAttemptFor(config: LevelConfig, variant: number, maxAttem
   for (let k = 0; k < maxAttempts; k++) {
     const a = VARIANT_BASE + variant * 31 + k;
     const st = buildStage(config, a);
-    const res = validateStage(st);
+    const res = validateStage(st, { slots: false });
     if (res.ok) {
       if (hasItsForks(st)) {
         found = a;

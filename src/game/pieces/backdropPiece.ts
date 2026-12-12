@@ -1,7 +1,8 @@
 /**
  * pieces/backdropPiece — a direct level's painted BACKDROPS (direct/lay.ts `backdrops` rows; GeneratedStage.backdrops): a tall painted
- * scene stood in the world behind everything he touches. Today one kind: the GROTTO (humArtData.ts: grotto-shaft, drawn 1670 x 3000
- * world px), the fall home's shaft, its walls at both sides, the open dark middle he falls down and a pool at its foot on the floor line.
+ * scene stood in the world behind everything he touches: the GROTTO (humArtData.ts: grotto-shaft, drawn 1670 x 3000 world px), the fall
+ * home's shaft, its walls at both sides, the open dark middle he falls down and a pool at its foot on the floor line; and 3-7's ROOT KNOT
+ * (rootArt.ts), the hub's landmark, its foot on the floor line.
  *
  * In the WORLD, not the far layer: it stands where the level puts it and moves with the ground, so as he falls the walls pass him at his
  * own speed and the pool is under him when he lands (a far layer's parallax would slide the pool off his landing). Drawn on 'under':
@@ -12,6 +13,8 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { grottoPic, humArtReady } from '../humArt.ts';
 import { backdropBox, type Backdrop } from '../backdrop.ts';
+import { rootArt, warmRootArt } from '../rootArt.ts';
+import { drawShaftArt, warmBeadRoomArt } from '../beadRoomArt.ts';
 
 class BackdropPiece implements StagePiece {
   readonly kind = 'backdrop';
@@ -25,7 +28,9 @@ class BackdropPiece implements StagePiece {
     for (const b of this.rows) {
       const box = backdropBox(b);
       if (box.x + box.w < x0 || box.x > x1 || box.y + box.h < y0 || box.y > y1) continue;
-      const pic = grottoPic();
+      // (3-8's shaft, ENG-38B: the lead's painted rock wall, baked once, beadRoomArt.ts)
+      if (b.kind === 'shaft') { drawShaftArt(ctx, box.x, box.y, box.w, box.h); continue; }
+      const pic = b.kind === 'rootKnot' ? rootArt('knot') : grottoPic();
       if (!pic) continue;
       ctx.drawImage(pic, box.x, box.y, box.w, box.h);
     }
@@ -36,7 +41,9 @@ export const BACKDROP_PIECE: PieceKind = {
   id: 'backdrop',
   start(stage: GeneratedStage) {
     if (!stage.backdrops?.length) return null;
-    humArtReady(['grotto']);
+    if (stage.backdrops.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
+    if (stage.backdrops.some((b) => b.kind === 'rootKnot')) warmRootArt();
+    if (stage.backdrops.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
     return new BackdropPiece(stage.backdrops);
   },
 };

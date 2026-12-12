@@ -44,9 +44,10 @@ import { loadSeedList, provenSeeds } from '../../src/game/gen2/seedList.ts';
 import { generateAllLevels } from '../../src/game/worldsData.ts';
 import type { LevelConfig } from '../../src/game/types.ts';
 import { LEVEL_ATTEMPTS } from '../../src/game/levelSeeds.ts';
-import { builtOnGen2 } from '../../src/game/stageGenerator.ts';
+import { builtOnGen2, generateStage } from '../../src/game/stageGenerator.ts';
 import { stageSheets } from '../../src/game/stageSheets.ts';
-import { stageAnims, stageExtras } from '../../src/game/sheetWarm.ts';
+import { drawsCapsSheet, stageDrawKeys } from '../../src/game/stageDrawKeys.ts';
+import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { buildStage, SETTINGS } from './libstage.ts';
 import { partIndexes, planBreaches, unitLine } from './listParts.ts';
 
@@ -70,6 +71,9 @@ export interface RegistryInputs {
   /** the sheet keys a stage's rolls draw that its preload list lacks (the slow part: builds; a test stubs it) */
   sheetMisses: (id: string) => Promise<string[]>;
   gatesYml: string;
+  /** the hand-made (direct) levels (src/game/direct/registry.ts): not rows of the stage table, so only their sheets are theirs to
+   *  register; the check walks them too (ENG-36R: 3-6 had no preload row and the check never looked at it) */
+  direct: string[];
 }
 
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8'));
@@ -88,16 +92,23 @@ export async function realSheetMisses(id: string, preload: (cfg: Parameters<type
   if (PROVEN_INDEX[id]) await loadSeedList(id);
   const listed = provenSeeds(id);
   // (its first 3 listed seeds; with no list, the first 3 of seeds 1-24 that build on both settings: a roll that throws checks nothing)
-  const tries = listed.length ? listed.slice(0, 3) : Array.from({ length: 24 }, (_, i) => i + 1);
+  // (a hand-made level is the same stage on every build: built once a setting, as the game builds it, generateStage: direct/registry.ts)
+  const direct = !!DIRECT_LEVELS[id];
+  const tries = direct ? [1] : listed.length ? listed.slice(0, 3) : Array.from({ length: 24 }, (_, i) => i + 1);
   const want = new Set(preload(cfg));
   const out = new Set<string>();
   let checked = 0;
   for (const seed of tries) {
     if (checked >= 3) break;
     let both;
-    try { both = SETTINGS.map((d) => [d, finish(id, buildStage(id, seed, d), d)] as const); } catch (e) { if (listed.length) out.add(`(listed seed ${seed} threw: ${String((e as Error).message).slice(0, 80)})`); continue; }
+    try { both = SETTINGS.map((d) => [d, direct ? (generateStage({ ...cfg }, d) as ReturnType<typeof buildStage>) : finish(id, buildStage(id, seed, d), d)] as const); } catch (e) { if (listed.length || direct) out.add(`(${direct ? "the hand-made build" : "listed seed"} ${seed} threw: ${String((e as Error).message).slice(0, 80)})`); continue; }
     checked++;
-    for (const [d, st] of both) for (const k of [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : [])]) if (!want.has(k)) out.add(`${k} (seed ${seed} ${d})`);
+    // (every key the built roll draws, read as stageSheets.test.ts reads it: src/game/stageDrawKeys.ts; ENG-36R: foe: and props2 alone let
+    //  3-6's w3-caps through)
+    for (const [d, st] of both) {
+      const caps = cfg.worldIndex === 3 && !cfg.secret && drawsCapsSheet(st as never, cfg.travel) ? ['w3-caps'] : [];
+      for (const k of [...stageDrawKeys(st as never), ...caps]) if (!want.has(k)) out.add(`${k} (seed ${seed} ${d})`);
+    }
   }
   if (!checked) out.add(`(no seed of ${tries[0]}-${tries[tries.length - 1]} builds on both settings: its sheets are unchecked)`);
   return [...out];
@@ -118,6 +129,7 @@ export function realInputs(): RegistryInputs {
     judged: JUDGED,
     flown: FLOWN_ARCS,
     sheetMisses: (id) => realSheetMisses(id),
+    direct: Object.keys(DIRECT_LEVELS),
     gatesYml: fs.readFileSync(path.join(root, '.github/workflows/gates.yml'), 'utf8'),
   };
 }
@@ -251,10 +263,18 @@ export async function stageMisses(id: string, I: RegistryInputs): Promise<Miss[]
   return out;
 }
 
+/** a hand-made (direct) level's misses: its rolls' sheets in its preload list (stageSheets.ts STAGE_DRAWS) */
+export async function directMisses(id: string, I: RegistryInputs): Promise<Miss[]> {
+  if (!I.config(id)) return [{ stage: id, need: 'config', line: `src/game/worldsData.ts has no "${id}"` }];
+  const s = await I.sheetMisses(id);
+  return s.length ? [{ stage: id, need: 'sheets', line: `its builds draw sheets its preload list (stageSheets.ts) lacks: ${s.slice(0, 6).join(', ')}` }] : [];
+}
+
 /** every miss in the table, and CI's seed-list check for every list */
 export async function allMisses(I: RegistryInputs): Promise<Miss[]> {
   const out: Miss[] = [];
   for (const id of I.stages) out.push(...(await stageMisses(id, I)));
+  for (const id of I.direct) if (!I.stages.includes(id)) out.push(...(await directMisses(id, I)));
   for (const id of I.lists) if (!ciChecks(I.gatesYml, id)) out.push({ stage: id, need: 'ci-seedlist', line: `.github/workflows/gates.yml does not run \`seedlist.ts ${id} --check\` (nor the loop over \`${CI_LOOP}\`)` });
   return out;
 }
@@ -289,13 +309,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const I = realInputs();
   const one = argv.includes('--stage') ? argv[argv.indexOf('--stage') + 1] : undefined;
   if (one) {
-    const ms = await stageMisses(one, I);
+    const ms = I.direct.includes(one) && !I.stages.includes(one) ? await directMisses(one, I) : await stageMisses(one, I);
     if (I.lists.includes(one) && !ciChecks(I.gatesYml, one)) ms.push({ stage: one, need: 'ci-seedlist', line: `gates.yml does not check its list` });
-    console.log(ms.length ? `registrycheck ${one}: ${ms.length} missing\n${ms.map((x) => `  ${x.need.padEnd(11)} ${x.line}`).join('\n')}` : `registrycheck ${one}: registered everywhere (${NEEDS.join(', ')})`);
+    console.log(ms.length ? `registrycheck ${one}: ${ms.length} missing\n${ms.map((x) => `  ${x.need.padEnd(11)} ${x.line}`).join('\n')}` : I.direct.includes(one) && !I.stages.includes(one) ? `registrycheck ${one}: a hand-made level, its sheets registered (its preload row covers both settings' builds)` : `registrycheck ${one}: registered everywhere (${NEEDS.join(', ')})`);
     process.exit(ms.length ? 1 : 0);
   }
   const t0 = Date.now();
   const fail = (await allMisses(I)).map((x) => `${x.stage} ${x.need}: ${x.line}`);
-  console.log(fail.length ? `registrycheck: FAIL\n  ${fail.join('\n  ')}` : `registrycheck: PASS (${I.stages.length} stages: ${I.stages.join(', ')}, each registered everywhere; ${I.lists.length} lists checked in CI; ${Math.round((Date.now() - t0) / 1000)} s)`);
+  console.log(fail.length ? `registrycheck: FAIL\n  ${fail.join('\n  ')}` : `registrycheck: PASS (${I.stages.length} stages: ${I.stages.join(', ')}, each registered everywhere; ${I.direct.length} hand-made levels' sheets: ${I.direct.join(', ')}; ${I.lists.length} lists checked in CI; ${Math.round((Date.now() - t0) / 1000)} s)`);
   process.exit(fail.length ? 1 : 0);
 }

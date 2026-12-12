@@ -1,0 +1,8 @@
+# paintcheck --stages 3-6 --known on the working tree = 92313b3e0 + only the one paintcheck.known.json line removed
+Fri Dec 11 11:52:40 EST 2026
+paintcheck: stages per part 0/1: 1; this run part 0/1
+3-6 
+paintcheck: 32 builds of 1 stages (listed stages on every listed seed, the rest on layouts 1-16), both settings
+paintcheck: PASS, no new painted style falls through to code terrain (0 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+EXIT 0
+Fri Dec 11 11:52:43 EST 2026

@@ -1,0 +1,19 @@
+# head 6c0887576ec6018c1aeb71c74a68ee5367018d69 (the base), page36k.mjs both
+fern upright lessons=on wrong x 3200: walked to 3171, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern upright lessons=on rude x 15000: walked to 14985, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+fern upright lessons=off wrong x 3200: walked to 3160, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern upright lessons=off rude x 15000: walked to 14977, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+fern sideways lessons=on wrong x 3200: walked to 3171, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern sideways lessons=on rude x 15000: walked to 14996, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+fern sideways lessons=off wrong x 3200: walked to 3163, crouch counted true, "Nope. That one's just a fern. Probably." on screen NEVER in 3 s FAIL
+fern sideways lessons=off rude x 15000: walked to 14977, crouch counted true, "See? Rude. I told you." on screen NEVER in 3 s FAIL
+strip upright: her card up before the find: true
+strip upright: 80 frames sampled over 2000 ms; stills: strip-0-upright.png at 105 ms, strip-1-upright.png at 607 ms, strip-2-upright.png at 900 ms, strip-3-upright.png at 1165 ms, strip-4-upright.png at 1396 ms, strip-5-upright.png at 1626 ms
+strip upright (2) card: 80 frames with her card; largest frame move 11.1 px; frames over her rest ease's step: 1 worst {"over":5.628116838930642,"moved":11.100006103515625,"step":5.471889264584983,"t":367,"from":[16,124],"to":[16,135]}; at 0.1 s: 0ms:(16,103) 100ms:(16,103) 200ms:(16,104) 300ms:(16,124) 400ms:(16,138) 500ms:(16,141) FAIL
+strip upright (3) HUD over her card or her: 1 frame-pieces: 183ms vh-plate.vh-nplate "500" over her card FAIL
+strip sideways: her card up before the find: true
+strip sideways: 73 frames sampled over 2100 ms; stills: strip-0-sideways.png at 184 ms, strip-1-sideways.png at 595 ms, strip-2-sideways.png at 1068 ms, strip-3-sideways.png at 1330 ms, strip-4-sideways.png at 1462 ms, strip-5-sideways.png at 1626 ms
+strip sideways (2) card: 73 frames with her card; largest frame move 0.0 px; frames over her rest ease's step: 0; at 0.1 s: 0ms:(312,293) 100ms:(312,293) 200ms:(312,293) 300ms:(312,293) 400ms:(312,293) 500ms:(312,293) PASS
+strip sideways (3) HUD over her card or her: 0 frame-pieces PASS
+fails 10
+EXIT 1

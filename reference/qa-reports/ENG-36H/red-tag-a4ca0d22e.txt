@@ -1,0 +1,1074 @@
+# RED: the tag-inclusive chipRoom and dotRoomEase tests on a4ca0d22e429d673bf8f01f38611205e58655ba9
+TAP version 13
+# Subtest: the count's box never meets Dot's room (her card) at any phone size, upright or sideways
+not ok 1 - the count's box never meets Dot's room (her card) at any phone size, upright or sideways
+  ---
+  duration_ms: 6.827295
+  type: 'test'
+  location: '/tmp/claude-0/s/929013822321/scratchpad/old/src/components/hud/chipRoom.test.ts:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   "390x844 goal 1 of 1: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 1: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 2: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 2: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 1 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 2: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 2: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 2 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 3: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 4: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 5: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 6: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 3 of 7: box y 141..186, Dot's room from 192",
+    +   "390x844 goal 4 of 4: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 4: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 5: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 5: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 6: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 6: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 7: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 4 of 7: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 5: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 5: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 6: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 6: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 7: box y 187..232, Dot's room from 238",
+    +   "390x844 goal 5 of 7: box y 187..232, Dot's room from 238",
+    +   "844x390 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "844x390 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "412x915 goal 1 of 1: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 1: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 2: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 2: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 1 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 2: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 2: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 2 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 3: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 3 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 4: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 5: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 6: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 4 of 7: box y 142..187, Dot's room from 193",
+    +   "412x915 goal 5 of 5: box y 188..233, Dot's room from 239",
+    +   "412x915 goal 5 of 5: box y 188..233, Dot's room from 239",
+    +   "412x915 goal 5 of 6: box y 188..233, Dot's room from 239",
+    +   "412x915 goal 5 of 6: box y 188..233, Dot's room from 239",
+    +   "412x915 goal 5 of 7: box y 188..233, Dot's room from 239",
+    +   "412x915 goal 5 of 7: box y 188..233, Dot's room from 239",
+    +   "915x412 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "915x412 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "360x740 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "360x740 goal 3 of 3: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 3: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 4: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 4: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 7: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 3 of 7: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 4: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 4: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 7: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 4 of 7: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 5: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 6: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 7: box y 164..209, Dot's room from 215",
+    +   "360x740 goal 5 of 7: box y 164..209, Dot's room from 215",
+    +   "740x360 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 1: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 2: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 1 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 2: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 2 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 3: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 3 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 4: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 4 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 5: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 6: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "740x360 goal 5 of 7: box y 91..136, Dot's room from 142",
+    +   "344x882 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "344x882 goal 3 of 3: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 3: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 4: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 4: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 7: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 3 of 7: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 4: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 4: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 7: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 4 of 7: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 5: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 6: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 7: box y 164..209, Dot's room from 215",
+    +   "344x882 goal 5 of 7: box y 164..209, Dot's room from 215",
+    +   "673x841 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 1: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 2: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 1 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 2: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 2 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 3: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 3 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 4: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 4 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 5: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 6: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 7: box y 118..163, Dot's room from 169",
+    +   "673x841 goal 5 of 7: box y 118..163, Dot's room from 169"
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: "390x844 goal 1 of 1: box y 141..186, Dot's room from 192"
+    1: "390x844 goal 1 of 1: box y 141..186, Dot's room from 192"
+    2: "390x844 goal 1 of 2: box y 141..186, Dot's room from 192"
+    3: "390x844 goal 1 of 2: box y 141..186, Dot's room from 192"
+    4: "390x844 goal 1 of 3: box y 141..186, Dot's room from 192"
+    5: "390x844 goal 1 of 3: box y 141..186, Dot's room from 192"
+    6: "390x844 goal 1 of 4: box y 141..186, Dot's room from 192"
+    7: "390x844 goal 1 of 4: box y 141..186, Dot's room from 192"
+    8: "390x844 goal 1 of 5: box y 141..186, Dot's room from 192"
+    9: "390x844 goal 1 of 5: box y 141..186, Dot's room from 192"
+    10: "390x844 goal 1 of 6: box y 141..186, Dot's room from 192"
+    11: "390x844 goal 1 of 6: box y 141..186, Dot's room from 192"
+    12: "390x844 goal 1 of 7: box y 141..186, Dot's room from 192"
+    13: "390x844 goal 1 of 7: box y 141..186, Dot's room from 192"
+    14: "390x844 goal 2 of 2: box y 141..186, Dot's room from 192"
+    15: "390x844 goal 2 of 2: box y 141..186, Dot's room from 192"
+    16: "390x844 goal 2 of 3: box y 141..186, Dot's room from 192"
+    17: "390x844 goal 2 of 3: box y 141..186, Dot's room from 192"
+    18: "390x844 goal 2 of 4: box y 141..186, Dot's room from 192"
+    19: "390x844 goal 2 of 4: box y 141..186, Dot's room from 192"
+    20: "390x844 goal 2 of 5: box y 141..186, Dot's room from 192"
+    21: "390x844 goal 2 of 5: box y 141..186, Dot's room from 192"
+    22: "390x844 goal 2 of 6: box y 141..186, Dot's room from 192"
+    23: "390x844 goal 2 of 6: box y 141..186, Dot's room from 192"
+    24: "390x844 goal 2 of 7: box y 141..186, Dot's room from 192"
+    25: "390x844 goal 2 of 7: box y 141..186, Dot's room from 192"
+    26: "390x844 goal 3 of 3: box y 141..186, Dot's room from 192"
+    27: "390x844 goal 3 of 3: box y 141..186, Dot's room from 192"
+    28: "390x844 goal 3 of 4: box y 141..186, Dot's room from 192"
+    29: "390x844 goal 3 of 4: box y 141..186, Dot's room from 192"
+    30: "390x844 goal 3 of 5: box y 141..186, Dot's room from 192"
+    31: "390x844 goal 3 of 5: box y 141..186, Dot's room from 192"
+    32: "390x844 goal 3 of 6: box y 141..186, Dot's room from 192"
+    33: "390x844 goal 3 of 6: box y 141..186, Dot's room from 192"
+    34: "390x844 goal 3 of 7: box y 141..186, Dot's room from 192"
+    35: "390x844 goal 3 of 7: box y 141..186, Dot's room from 192"
+    36: "390x844 goal 4 of 4: box y 187..232, Dot's room from 238"
+    37: "390x844 goal 4 of 4: box y 187..232, Dot's room from 238"
+    38: "390x844 goal 4 of 5: box y 187..232, Dot's room from 238"
+    39: "390x844 goal 4 of 5: box y 187..232, Dot's room from 238"
+    40: "390x844 goal 4 of 6: box y 187..232, Dot's room from 238"
+    41: "390x844 goal 4 of 6: box y 187..232, Dot's room from 238"
+    42: "390x844 goal 4 of 7: box y 187..232, Dot's room from 238"
+    43: "390x844 goal 4 of 7: box y 187..232, Dot's room from 238"
+    44: "390x844 goal 5 of 5: box y 187..232, Dot's room from 238"
+    45: "390x844 goal 5 of 5: box y 187..232, Dot's room from 238"
+    46: "390x844 goal 5 of 6: box y 187..232, Dot's room from 238"
+    47: "390x844 goal 5 of 6: box y 187..232, Dot's room from 238"
+    48: "390x844 goal 5 of 7: box y 187..232, Dot's room from 238"
+    49: "390x844 goal 5 of 7: box y 187..232, Dot's room from 238"
+    50: "844x390 goal 1 of 1: box y 91..136, Dot's room from 142"
+    51: "844x390 goal 1 of 1: box y 91..136, Dot's room from 142"
+    52: "844x390 goal 1 of 2: box y 91..136, Dot's room from 142"
+    53: "844x390 goal 1 of 2: box y 91..136, Dot's room from 142"
+    54: "844x390 goal 1 of 3: box y 91..136, Dot's room from 142"
+    55: "844x390 goal 1 of 3: box y 91..136, Dot's room from 142"
+    56: "844x390 goal 1 of 4: box y 91..136, Dot's room from 142"
+    57: "844x390 goal 1 of 4: box y 91..136, Dot's room from 142"
+    58: "844x390 goal 1 of 5: box y 91..136, Dot's room from 142"
+    59: "844x390 goal 1 of 5: box y 91..136, Dot's room from 142"
+    60: "844x390 goal 1 of 6: box y 91..136, Dot's room from 142"
+    61: "844x390 goal 1 of 6: box y 91..136, Dot's room from 142"
+    62: "844x390 goal 1 of 7: box y 91..136, Dot's room from 142"
+    63: "844x390 goal 1 of 7: box y 91..136, Dot's room from 142"
+    64: "844x390 goal 2 of 2: box y 91..136, Dot's room from 142"
+    65: "844x390 goal 2 of 2: box y 91..136, Dot's room from 142"
+    66: "844x390 goal 2 of 3: box y 91..136, Dot's room from 142"
+    67: "844x390 goal 2 of 3: box y 91..136, Dot's room from 142"
+    68: "844x390 goal 2 of 4: box y 91..136, Dot's room from 142"
+    69: "844x390 goal 2 of 4: box y 91..136, Dot's room from 142"
+    70: "844x390 goal 2 of 5: box y 91..136, Dot's room from 142"
+    71: "844x390 goal 2 of 5: box y 91..136, Dot's room from 142"
+    72: "844x390 goal 2 of 6: box y 91..136, Dot's room from 142"
+    73: "844x390 goal 2 of 6: box y 91..136, Dot's room from 142"
+    74: "844x390 goal 2 of 7: box y 91..136, Dot's room from 142"
+    75: "844x390 goal 2 of 7: box y 91..136, Dot's room from 142"
+    76: "844x390 goal 3 of 3: box y 91..136, Dot's room from 142"
+    77: "844x390 goal 3 of 3: box y 91..136, Dot's room from 142"
+    78: "844x390 goal 3 of 4: box y 91..136, Dot's room from 142"
+    79: "844x390 goal 3 of 4: box y 91..136, Dot's room from 142"
+    80: "844x390 goal 3 of 5: box y 91..136, Dot's room from 142"
+    81: "844x390 goal 3 of 5: box y 91..136, Dot's room from 142"
+    82: "844x390 goal 3 of 6: box y 91..136, Dot's room from 142"
+    83: "844x390 goal 3 of 6: box y 91..136, Dot's room from 142"
+    84: "844x390 goal 3 of 7: box y 91..136, Dot's room from 142"
+    85: "844x390 goal 3 of 7: box y 91..136, Dot's room from 142"
+    86: "844x390 goal 4 of 4: box y 91..136, Dot's room from 142"
+    87: "844x390 goal 4 of 4: box y 91..136, Dot's room from 142"
+    88: "844x390 goal 4 of 5: box y 91..136, Dot's room from 142"
+    89: "844x390 goal 4 of 5: box y 91..136, Dot's room from 142"
+    90: "844x390 goal 4 of 6: box y 91..136, Dot's room from 142"
+    91: "844x390 goal 4 of 6: box y 91..136, Dot's room from 142"
+    92: "844x390 goal 4 of 7: box y 91..136, Dot's room from 142"
+    93: "844x390 goal 4 of 7: box y 91..136, Dot's room from 142"
+    94: "844x390 goal 5 of 5: box y 91..136, Dot's room from 142"
+    95: "844x390 goal 5 of 5: box y 91..136, Dot's room from 142"
+    96: "844x390 goal 5 of 6: box y 91..136, Dot's room from 142"
+    97: "844x390 goal 5 of 6: box y 91..136, Dot's room from 142"
+    98: "844x390 goal 5 of 7: box y 91..136, Dot's room from 142"
+    99: "844x390 goal 5 of 7: box y 91..136, Dot's room from 142"
+    100: "412x915 goal 1 of 1: box y 142..187, Dot's room from 193"
+    101: "412x915 goal 1 of 1: box y 142..187, Dot's room from 193"
+    102: "412x915 goal 1 of 2: box y 142..187, Dot's room from 193"
+    103: "412x915 goal 1 of 2: box y 142..187, Dot's room from 193"
+    104: "412x915 goal 1 of 3: box y 142..187, Dot's room from 193"
+    105: "412x915 goal 1 of 3: box y 142..187, Dot's room from 193"
+    106: "412x915 goal 1 of 4: box y 142..187, Dot's room from 193"
+    107: "412x915 goal 1 of 4: box y 142..187, Dot's room from 193"
+    108: "412x915 goal 1 of 5: box y 142..187, Dot's room from 193"
+    109: "412x915 goal 1 of 5: box y 142..187, Dot's room from 193"
+    110: "412x915 goal 1 of 6: box y 142..187, Dot's room from 193"
+    111: "412x915 goal 1 of 6: box y 142..187, Dot's room from 193"
+    112: "412x915 goal 1 of 7: box y 142..187, Dot's room from 193"
+    113: "412x915 goal 1 of 7: box y 142..187, Dot's room from 193"
+    114: "412x915 goal 2 of 2: box y 142..187, Dot's room from 193"
+    115: "412x915 goal 2 of 2: box y 142..187, Dot's room from 193"
+    116: "412x915 goal 2 of 3: box y 142..187, Dot's room from 193"
+    117: "412x915 goal 2 of 3: box y 142..187, Dot's room from 193"
+    118: "412x915 goal 2 of 4: box y 142..187, Dot's room from 193"
+    119: "412x915 goal 2 of 4: box y 142..187, Dot's room from 193"
+    120: "412x915 goal 2 of 5: box y 142..187, Dot's room from 193"
+    121: "412x915 goal 2 of 5: box y 142..187, Dot's room from 193"
+    122: "412x915 goal 2 of 6: box y 142..187, Dot's room from 193"
+    123: "412x915 goal 2 of 6: box y 142..187, Dot's room from 193"
+    124: "412x915 goal 2 of 7: box y 142..187, Dot's room from 193"
+    125: "412x915 goal 2 of 7: box y 142..187, Dot's room from 193"
+    126: "412x915 goal 3 of 3: box y 142..187, Dot's room from 193"
+    127: "412x915 goal 3 of 3: box y 142..187, Dot's room from 193"
+    128: "412x915 goal 3 of 4: box y 142..187, Dot's room from 193"
+    129: "412x915 goal 3 of 4: box y 142..187, Dot's room from 193"
+    130: "412x915 goal 3 of 5: box y 142..187, Dot's room from 193"
+    131: "412x915 goal 3 of 5: box y 142..187, Dot's room from 193"
+    132: "412x915 goal 3 of 6: box y 142..187, Dot's room from 193"
+    133: "412x915 goal 3 of 6: box y 142..187, Dot's room from 193"
+    134: "412x915 goal 3 of 7: box y 142..187, Dot's room from 193"
+    135: "412x915 goal 3 of 7: box y 142..187, Dot's room from 193"
+    136: "412x915 goal 4 of 4: box y 142..187, Dot's room from 193"
+    137: "412x915 goal 4 of 4: box y 142..187, Dot's room from 193"
+    138: "412x915 goal 4 of 5: box y 142..187, Dot's room from 193"
+    139: "412x915 goal 4 of 5: box y 142..187, Dot's room from 193"
+    140: "412x915 goal 4 of 6: box y 142..187, Dot's room from 193"
+    141: "412x915 goal 4 of 6: box y 142..187, Dot's room from 193"
+    142: "412x915 goal 4 of 7: box y 142..187, Dot's room from 193"
+    143: "412x915 goal 4 of 7: box y 142..187, Dot's room from 193"
+    144: "412x915 goal 5 of 5: box y 188..233, Dot's room from 239"
+    145: "412x915 goal 5 of 5: box y 188..233, Dot's room from 239"
+    146: "412x915 goal 5 of 6: box y 188..233, Dot's room from 239"
+    147: "412x915 goal 5 of 6: box y 188..233, Dot's room from 239"
+    148: "412x915 goal 5 of 7: box y 188..233, Dot's room from 239"
+    149: "412x915 goal 5 of 7: box y 188..233, Dot's room from 239"
+    150: "915x412 goal 1 of 1: box y 91..136, Dot's room from 142"
+    151: "915x412 goal 1 of 1: box y 91..136, Dot's room from 142"
+    152: "915x412 goal 1 of 2: box y 91..136, Dot's room from 142"
+    153: "915x412 goal 1 of 2: box y 91..136, Dot's room from 142"
+    154: "915x412 goal 1 of 3: box y 91..136, Dot's room from 142"
+    155: "915x412 goal 1 of 3: box y 91..136, Dot's room from 142"
+    156: "915x412 goal 1 of 4: box y 91..136, Dot's room from 142"
+    157: "915x412 goal 1 of 4: box y 91..136, Dot's room from 142"
+    158: "915x412 goal 1 of 5: box y 91..136, Dot's room from 142"
+    159: "915x412 goal 1 of 5: box y 91..136, Dot's room from 142"
+    160: "915x412 goal 1 of 6: box y 91..136, Dot's room from 142"
+    161: "915x412 goal 1 of 6: box y 91..136, Dot's room from 142"
+    162: "915x412 goal 1 of 7: box y 91..136, Dot's room from 142"
+    163: "915x412 goal 1 of 7: box y 91..136, Dot's room from 142"
+    164: "915x412 goal 2 of 2: box y 91..136, Dot's room from 142"
+    165: "915x412 goal 2 of 2: box y 91..136, Dot's room from 142"
+    166: "915x412 goal 2 of 3: box y 91..136, Dot's room from 142"
+    167: "915x412 goal 2 of 3: box y 91..136, Dot's room from 142"
+    168: "915x412 goal 2 of 4: box y 91..136, Dot's room from 142"
+    169: "915x412 goal 2 of 4: box y 91..136, Dot's room from 142"
+    170: "915x412 goal 2 of 5: box y 91..136, Dot's room from 142"
+    171: "915x412 goal 2 of 5: box y 91..136, Dot's room from 142"
+    172: "915x412 goal 2 of 6: box y 91..136, Dot's room from 142"
+    173: "915x412 goal 2 of 6: box y 91..136, Dot's room from 142"
+    174: "915x412 goal 2 of 7: box y 91..136, Dot's room from 142"
+    175: "915x412 goal 2 of 7: box y 91..136, Dot's room from 142"
+    176: "915x412 goal 3 of 3: box y 91..136, Dot's room from 142"
+    177: "915x412 goal 3 of 3: box y 91..136, Dot's room from 142"
+    178: "915x412 goal 3 of 4: box y 91..136, Dot's room from 142"
+    179: "915x412 goal 3 of 4: box y 91..136, Dot's room from 142"
+    180: "915x412 goal 3 of 5: box y 91..136, Dot's room from 142"
+    181: "915x412 goal 3 of 5: box y 91..136, Dot's room from 142"
+    182: "915x412 goal 3 of 6: box y 91..136, Dot's room from 142"
+    183: "915x412 goal 3 of 6: box y 91..136, Dot's room from 142"
+    184: "915x412 goal 3 of 7: box y 91..136, Dot's room from 142"
+    185: "915x412 goal 3 of 7: box y 91..136, Dot's room from 142"
+    186: "915x412 goal 4 of 4: box y 91..136, Dot's room from 142"
+    187: "915x412 goal 4 of 4: box y 91..136, Dot's room from 142"
+    188: "915x412 goal 4 of 5: box y 91..136, Dot's room from 142"
+    189: "915x412 goal 4 of 5: box y 91..136, Dot's room from 142"
+    190: "915x412 goal 4 of 6: box y 91..136, Dot's room from 142"
+    191: "915x412 goal 4 of 6: box y 91..136, Dot's room from 142"
+    192: "915x412 goal 4 of 7: box y 91..136, Dot's room from 142"
+    193: "915x412 goal 4 of 7: box y 91..136, Dot's room from 142"
+    194: "915x412 goal 5 of 5: box y 91..136, Dot's room from 142"
+    195: "915x412 goal 5 of 5: box y 91..136, Dot's room from 142"
+    196: "915x412 goal 5 of 6: box y 91..136, Dot's room from 142"
+    197: "915x412 goal 5 of 6: box y 91..136, Dot's room from 142"
+    198: "915x412 goal 5 of 7: box y 91..136, Dot's room from 142"
+    199: "915x412 goal 5 of 7: box y 91..136, Dot's room from 142"
+    200: "360x740 goal 1 of 1: box y 118..163, Dot's room from 169"
+    201: "360x740 goal 1 of 1: box y 118..163, Dot's room from 169"
+    202: "360x740 goal 1 of 2: box y 118..163, Dot's room from 169"
+    203: "360x740 goal 1 of 2: box y 118..163, Dot's room from 169"
+    204: "360x740 goal 1 of 3: box y 118..163, Dot's room from 169"
+    205: "360x740 goal 1 of 3: box y 118..163, Dot's room from 169"
+    206: "360x740 goal 1 of 4: box y 118..163, Dot's room from 169"
+    207: "360x740 goal 1 of 4: box y 118..163, Dot's room from 169"
+    208: "360x740 goal 1 of 5: box y 118..163, Dot's room from 169"
+    209: "360x740 goal 1 of 5: box y 118..163, Dot's room from 169"
+    210: "360x740 goal 1 of 6: box y 118..163, Dot's room from 169"
+    211: "360x740 goal 1 of 6: box y 118..163, Dot's room from 169"
+    212: "360x740 goal 1 of 7: box y 118..163, Dot's room from 169"
+    213: "360x740 goal 1 of 7: box y 118..163, Dot's room from 169"
+    214: "360x740 goal 2 of 2: box y 118..163, Dot's room from 169"
+    215: "360x740 goal 2 of 2: box y 118..163, Dot's room from 169"
+    216: "360x740 goal 2 of 3: box y 118..163, Dot's room from 169"
+    217: "360x740 goal 2 of 3: box y 118..163, Dot's room from 169"
+    218: "360x740 goal 2 of 4: box y 118..163, Dot's room from 169"
+    219: "360x740 goal 2 of 4: box y 118..163, Dot's room from 169"
+    220: "360x740 goal 2 of 5: box y 118..163, Dot's room from 169"
+    221: "360x740 goal 2 of 5: box y 118..163, Dot's room from 169"
+    222: "360x740 goal 2 of 6: box y 118..163, Dot's room from 169"
+    223: "360x740 goal 2 of 6: box y 118..163, Dot's room from 169"
+    224: "360x740 goal 2 of 7: box y 118..163, Dot's room from 169"
+    225: "360x740 goal 2 of 7: box y 118..163, Dot's room from 169"
+    226: "360x740 goal 3 of 3: box y 164..209, Dot's room from 215"
+    227: "360x740 goal 3 of 3: box y 164..209, Dot's room from 215"
+    228: "360x740 goal 3 of 4: box y 164..209, Dot's room from 215"
+    229: "360x740 goal 3 of 4: box y 164..209, Dot's room from 215"
+    230: "360x740 goal 3 of 5: box y 164..209, Dot's room from 215"
+    231: "360x740 goal 3 of 5: box y 164..209, Dot's room from 215"
+    232: "360x740 goal 3 of 6: box y 164..209, Dot's room from 215"
+    233: "360x740 goal 3 of 6: box y 164..209, Dot's room from 215"
+    234: "360x740 goal 3 of 7: box y 164..209, Dot's room from 215"
+    235: "360x740 goal 3 of 7: box y 164..209, Dot's room from 215"
+    236: "360x740 goal 4 of 4: box y 164..209, Dot's room from 215"
+    237: "360x740 goal 4 of 4: box y 164..209, Dot's room from 215"
+    238: "360x740 goal 4 of 5: box y 164..209, Dot's room from 215"
+    239: "360x740 goal 4 of 5: box y 164..209, Dot's room from 215"
+    240: "360x740 goal 4 of 6: box y 164..209, Dot's room from 215"
+    241: "360x740 goal 4 of 6: box y 164..209, Dot's room from 215"
+    242: "360x740 goal 4 of 7: box y 164..209, Dot's room from 215"
+    243: "360x740 goal 4 of 7: box y 164..209, Dot's room from 215"
+    244: "360x740 goal 5 of 5: box y 164..209, Dot's room from 215"
+    245: "360x740 goal 5 of 5: box y 164..209, Dot's room from 215"
+    246: "360x740 goal 5 of 6: box y 164..209, Dot's room from 215"
+    247: "360x740 goal 5 of 6: box y 164..209, Dot's room from 215"
+    248: "360x740 goal 5 of 7: box y 164..209, Dot's room from 215"
+    249: "360x740 goal 5 of 7: box y 164..209, Dot's room from 215"
+    250: "740x360 goal 1 of 1: box y 91..136, Dot's room from 142"
+    251: "740x360 goal 1 of 1: box y 91..136, Dot's room from 142"
+    252: "740x360 goal 1 of 2: box y 91..136, Dot's room from 142"
+    253: "740x360 goal 1 of 2: box y 91..136, Dot's room from 142"
+    254: "740x360 goal 1 of 3: box y 91..136, Dot's room from 142"
+    255: "740x360 goal 1 of 3: box y 91..136, Dot's room from 142"
+    256: "740x360 goal 1 of 4: box y 91..136, Dot's room from 142"
+    257: "740x360 goal 1 of 4: box y 91..136, Dot's room from 142"
+    258: "740x360 goal 1 of 5: box y 91..136, Dot's room from 142"
+    259: "740x360 goal 1 of 5: box y 91..136, Dot's room from 142"
+    260: "740x360 goal 1 of 6: box y 91..136, Dot's room from 142"
+    261: "740x360 goal 1 of 6: box y 91..136, Dot's room from 142"
+    262: "740x360 goal 1 of 7: box y 91..136, Dot's room from 142"
+    263: "740x360 goal 1 of 7: box y 91..136, Dot's room from 142"
+    264: "740x360 goal 2 of 2: box y 91..136, Dot's room from 142"
+    265: "740x360 goal 2 of 2: box y 91..136, Dot's room from 142"
+    266: "740x360 goal 2 of 3: box y 91..136, Dot's room from 142"
+    267: "740x360 goal 2 of 3: box y 91..136, Dot's room from 142"
+    268: "740x360 goal 2 of 4: box y 91..136, Dot's room from 142"
+    269: "740x360 goal 2 of 4: box y 91..136, Dot's room from 142"
+    270: "740x360 goal 2 of 5: box y 91..136, Dot's room from 142"
+    271: "740x360 goal 2 of 5: box y 91..136, Dot's room from 142"
+    272: "740x360 goal 2 of 6: box y 91..136, Dot's room from 142"
+    273: "740x360 goal 2 of 6: box y 91..136, Dot's room from 142"
+    274: "740x360 goal 2 of 7: box y 91..136, Dot's room from 142"
+    275: "740x360 goal 2 of 7: box y 91..136, Dot's room from 142"
+    276: "740x360 goal 3 of 3: box y 91..136, Dot's room from 142"
+    277: "740x360 goal 3 of 3: box y 91..136, Dot's room from 142"
+    278: "740x360 goal 3 of 4: box y 91..136, Dot's room from 142"
+    279: "740x360 goal 3 of 4: box y 91..136, Dot's room from 142"
+    280: "740x360 goal 3 of 5: box y 91..136, Dot's room from 142"
+    281: "740x360 goal 3 of 5: box y 91..136, Dot's room from 142"
+    282: "740x360 goal 3 of 6: box y 91..136, Dot's room from 142"
+    283: "740x360 goal 3 of 6: box y 91..136, Dot's room from 142"
+    284: "740x360 goal 3 of 7: box y 91..136, Dot's room from 142"
+    285: "740x360 goal 3 of 7: box y 91..136, Dot's room from 142"
+    286: "740x360 goal 4 of 4: box y 91..136, Dot's room from 142"
+    287: "740x360 goal 4 of 4: box y 91..136, Dot's room from 142"
+    288: "740x360 goal 4 of 5: box y 91..136, Dot's room from 142"
+    289: "740x360 goal 4 of 5: box y 91..136, Dot's room from 142"
+    290: "740x360 goal 4 of 6: box y 91..136, Dot's room from 142"
+    291: "740x360 goal 4 of 6: box y 91..136, Dot's room from 142"
+    292: "740x360 goal 4 of 7: box y 91..136, Dot's room from 142"
+    293: "740x360 goal 4 of 7: box y 91..136, Dot's room from 142"
+    294: "740x360 goal 5 of 5: box y 91..136, Dot's room from 142"
+    295: "740x360 goal 5 of 5: box y 91..136, Dot's room from 142"
+    296: "740x360 goal 5 of 6: box y 91..136, Dot's room from 142"
+    297: "740x360 goal 5 of 6: box y 91..136, Dot's room from 142"
+    298: "740x360 goal 5 of 7: box y 91..136, Dot's room from 142"
+    299: "740x360 goal 5 of 7: box y 91..136, Dot's room from 142"
+    300: "344x882 goal 1 of 1: box y 118..163, Dot's room from 169"
+    301: "344x882 goal 1 of 1: box y 118..163, Dot's room from 169"
+    302: "344x882 goal 1 of 2: box y 118..163, Dot's room from 169"
+    303: "344x882 goal 1 of 2: box y 118..163, Dot's room from 169"
+    304: "344x882 goal 1 of 3: box y 118..163, Dot's room from 169"
+    305: "344x882 goal 1 of 3: box y 118..163, Dot's room from 169"
+    306: "344x882 goal 1 of 4: box y 118..163, Dot's room from 169"
+    307: "344x882 goal 1 of 4: box y 118..163, Dot's room from 169"
+    308: "344x882 goal 1 of 5: box y 118..163, Dot's room from 169"
+    309: "344x882 goal 1 of 5: box y 118..163, Dot's room from 169"
+    310: "344x882 goal 1 of 6: box y 118..163, Dot's room from 169"
+    311: "344x882 goal 1 of 6: box y 118..163, Dot's room from 169"
+    312: "344x882 goal 1 of 7: box y 118..163, Dot's room from 169"
+    313: "344x882 goal 1 of 7: box y 118..163, Dot's room from 169"
+    314: "344x882 goal 2 of 2: box y 118..163, Dot's room from 169"
+    315: "344x882 goal 2 of 2: box y 118..163, Dot's room from 169"
+    316: "344x882 goal 2 of 3: box y 118..163, Dot's room from 169"
+    317: "344x882 goal 2 of 3: box y 118..163, Dot's room from 169"
+    318: "344x882 goal 2 of 4: box y 118..163, Dot's room from 169"
+    319: "344x882 goal 2 of 4: box y 118..163, Dot's room from 169"
+    320: "344x882 goal 2 of 5: box y 118..163, Dot's room from 169"
+    321: "344x882 goal 2 of 5: box y 118..163, Dot's room from 169"
+    322: "344x882 goal 2 of 6: box y 118..163, Dot's room from 169"
+    323: "344x882 goal 2 of 6: box y 118..163, Dot's room from 169"
+    324: "344x882 goal 2 of 7: box y 118..163, Dot's room from 169"
+    325: "344x882 goal 2 of 7: box y 118..163, Dot's room from 169"
+    326: "344x882 goal 3 of 3: box y 164..209, Dot's room from 215"
+    327: "344x882 goal 3 of 3: box y 164..209, Dot's room from 215"
+    328: "344x882 goal 3 of 4: box y 164..209, Dot's room from 215"
+    329: "344x882 goal 3 of 4: box y 164..209, Dot's room from 215"
+    330: "344x882 goal 3 of 5: box y 164..209, Dot's room from 215"
+    331: "344x882 goal 3 of 5: box y 164..209, Dot's room from 215"
+    332: "344x882 goal 3 of 6: box y 164..209, Dot's room from 215"
+    333: "344x882 goal 3 of 6: box y 164..209, Dot's room from 215"
+    334: "344x882 goal 3 of 7: box y 164..209, Dot's room from 215"
+    335: "344x882 goal 3 of 7: box y 164..209, Dot's room from 215"
+    336: "344x882 goal 4 of 4: box y 164..209, Dot's room from 215"
+    337: "344x882 goal 4 of 4: box y 164..209, Dot's room from 215"
+    338: "344x882 goal 4 of 5: box y 164..209, Dot's room from 215"
+    339: "344x882 goal 4 of 5: box y 164..209, Dot's room from 215"
+    340: "344x882 goal 4 of 6: box y 164..209, Dot's room from 215"
+    341: "344x882 goal 4 of 6: box y 164..209, Dot's room from 215"
+    342: "344x882 goal 4 of 7: box y 164..209, Dot's room from 215"
+    343: "344x882 goal 4 of 7: box y 164..209, Dot's room from 215"
+    344: "344x882 goal 5 of 5: box y 164..209, Dot's room from 215"
+    345: "344x882 goal 5 of 5: box y 164..209, Dot's room from 215"
+    346: "344x882 goal 5 of 6: box y 164..209, Dot's room from 215"
+    347: "344x882 goal 5 of 6: box y 164..209, Dot's room from 215"
+    348: "344x882 goal 5 of 7: box y 164..209, Dot's room from 215"
+    349: "344x882 goal 5 of 7: box y 164..209, Dot's room from 215"
+    350: "673x841 goal 1 of 1: box y 118..163, Dot's room from 169"
+    351: "673x841 goal 1 of 1: box y 118..163, Dot's room from 169"
+    352: "673x841 goal 1 of 2: box y 118..163, Dot's room from 169"
+    353: "673x841 goal 1 of 2: box y 118..163, Dot's room from 169"
+    354: "673x841 goal 1 of 3: box y 118..163, Dot's room from 169"
+    355: "673x841 goal 1 of 3: box y 118..163, Dot's room from 169"
+    356: "673x841 goal 1 of 4: box y 118..163, Dot's room from 169"
+    357: "673x841 goal 1 of 4: box y 118..163, Dot's room from 169"
+    358: "673x841 goal 1 of 5: box y 118..163, Dot's room from 169"
+    359: "673x841 goal 1 of 5: box y 118..163, Dot's room from 169"
+    360: "673x841 goal 1 of 6: box y 118..163, Dot's room from 169"
+    361: "673x841 goal 1 of 6: box y 118..163, Dot's room from 169"
+    362: "673x841 goal 1 of 7: box y 118..163, Dot's room from 169"
+    363: "673x841 goal 1 of 7: box y 118..163, Dot's room from 169"
+    364: "673x841 goal 2 of 2: box y 118..163, Dot's room from 169"
+    365: "673x841 goal 2 of 2: box y 118..163, Dot's room from 169"
+    366: "673x841 goal 2 of 3: box y 118..163, Dot's room from 169"
+    367: "673x841 goal 2 of 3: box y 118..163, Dot's room from 169"
+    368: "673x841 goal 2 of 4: box y 118..163, Dot's room from 169"
+    369: "673x841 goal 2 of 4: box y 118..163, Dot's room from 169"
+    370: "673x841 goal 2 of 5: box y 118..163, Dot's room from 169"
+    371: "673x841 goal 2 of 5: box y 118..163, Dot's room from 169"
+    372: "673x841 goal 2 of 6: box y 118..163, Dot's room from 169"
+    373: "673x841 goal 2 of 6: box y 118..163, Dot's room from 169"
+    374: "673x841 goal 2 of 7: box y 118..163, Dot's room from 169"
+    375: "673x841 goal 2 of 7: box y 118..163, Dot's room from 169"
+    376: "673x841 goal 3 of 3: box y 118..163, Dot's room from 169"
+    377: "673x841 goal 3 of 3: box y 118..163, Dot's room from 169"
+    378: "673x841 goal 3 of 4: box y 118..163, Dot's room from 169"
+    379: "673x841 goal 3 of 4: box y 118..163, Dot's room from 169"
+    380: "673x841 goal 3 of 5: box y 118..163, Dot's room from 169"
+    381: "673x841 goal 3 of 5: box y 118..163, Dot's room from 169"
+    382: "673x841 goal 3 of 6: box y 118..163, Dot's room from 169"
+    383: "673x841 goal 3 of 6: box y 118..163, Dot's room from 169"
+    384: "673x841 goal 3 of 7: box y 118..163, Dot's room from 169"
+    385: "673x841 goal 3 of 7: box y 118..163, Dot's room from 169"
+    386: "673x841 goal 4 of 4: box y 118..163, Dot's room from 169"
+    387: "673x841 goal 4 of 4: box y 118..163, Dot's room from 169"
+    388: "673x841 goal 4 of 5: box y 118..163, Dot's room from 169"
+    389: "673x841 goal 4 of 5: box y 118..163, Dot's room from 169"
+    390: "673x841 goal 4 of 6: box y 118..163, Dot's room from 169"
+    391: "673x841 goal 4 of 6: box y 118..163, Dot's room from 169"
+    392: "673x841 goal 4 of 7: box y 118..163, Dot's room from 169"
+    393: "673x841 goal 4 of 7: box y 118..163, Dot's room from 169"
+    394: "673x841 goal 5 of 5: box y 118..163, Dot's room from 169"
+    395: "673x841 goal 5 of 5: box y 118..163, Dot's room from 169"
+    396: "673x841 goal 5 of 6: box y 118..163, Dot's room from 169"
+    397: "673x841 goal 5 of 6: box y 118..163, Dot's room from 169"
+    398: "673x841 goal 5 of 7: box y 118..163, Dot's room from 169"
+    399: "673x841 goal 5 of 7: box y 118..163, Dot's room from 169"
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/929013822321/scratchpad/old/src/components/hud/chipRoom.test.ts:51:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the check catches a planted overlap: the box left out of her room
+ok 2 - the check catches a planted overlap: the box left out of her room
+  ---
+  duration_ms: 2.175357
+  type: 'test'
+  ...
+# Subtest: the box's rect is where VineHud puts it: centred under the counter, under its "+1"
+ok 3 - the box's rect is where VineHud puts it: centred under the counter, under its "+1"
+  ---
+  duration_ms: 0.2215
+  type: 'test'
+  ...
+# Subtest: a card and a hover already up ease out from under the count box within 0.5 s, and back after it, at every size
+not ok 4 - a card and a hover already up ease out from under the count box within 0.5 s, and back after it, at every size
+  ---
+  duration_ms: 3.047455
+  type: 'test'
+  location: '/tmp/claude-0/s/929013822321/scratchpad/old/src/game/dotRoomEase.test.ts:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '390x844 t 533: under the box (card 190.0, Dot 190.0, box to 186)',
+    +   '390x844 t 567: under the box (card 190.4, Dot 190.4, box to 186)',
+    +   '390x844 t 600: under the box (card 190.7, Dot 190.7, box to 186)',
+    +   '390x844 t 633: under the box (card 190.9, Dot 190.9, box to 186)',
+    +   '390x844 t 667: under the box (card 191.1, Dot 191.1, box to 186)',
+    +   '390x844 t 700: under the box (card 191.3, Dot 191.3, box to 186)',
+    +   '390x844 t 733: under the box (card 191.4, Dot 191.4, box to 186)',
+    +   '390x844 t 767: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 800: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 833: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 867: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 900: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 933: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 967: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1000: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1033: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1067: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1100: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1133: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1167: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1200: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1233: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1267: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1300: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1333: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1367: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1400: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1433: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1467: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1500: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1533: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1567: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1600: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1633: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1667: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1700: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1733: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1767: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1800: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1833: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1867: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1900: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1933: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 1967: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2000: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2033: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2067: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2100: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2133: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2167: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2200: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2233: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2267: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2300: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2333: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2367: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2400: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2433: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2467: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2500: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2533: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2567: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2600: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2633: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2667: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2700: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2733: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2767: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2800: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2833: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2867: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2900: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2933: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 2967: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3000: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3033: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3067: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3100: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3133: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3167: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3200: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3233: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3267: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3300: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3333: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3367: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3400: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3433: under the box (card 192.0, Dot 192.0, box to 186)',
+    +   '390x844 t 3467: under the box (card 192.0, Dot 192.0, box to 186)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '390x844 t 533: under the box (card 190.0, Dot 190.0, box to 186)'
+    1: '390x844 t 567: under the box (card 190.4, Dot 190.4, box to 186)'
+    2: '390x844 t 600: under the box (card 190.7, Dot 190.7, box to 186)'
+    3: '390x844 t 633: under the box (card 190.9, Dot 190.9, box to 186)'
+    4: '390x844 t 667: under the box (card 191.1, Dot 191.1, box to 186)'
+    5: '390x844 t 700: under the box (card 191.3, Dot 191.3, box to 186)'
+    6: '390x844 t 733: under the box (card 191.4, Dot 191.4, box to 186)'
+    7: '390x844 t 767: under the box (card 192.0, Dot 192.0, box to 186)'
+    8: '390x844 t 800: under the box (card 192.0, Dot 192.0, box to 186)'
+    9: '390x844 t 833: under the box (card 192.0, Dot 192.0, box to 186)'
+    10: '390x844 t 867: under the box (card 192.0, Dot 192.0, box to 186)'
+    11: '390x844 t 900: under the box (card 192.0, Dot 192.0, box to 186)'
+    12: '390x844 t 933: under the box (card 192.0, Dot 192.0, box to 186)'
+    13: '390x844 t 967: under the box (card 192.0, Dot 192.0, box to 186)'
+    14: '390x844 t 1000: under the box (card 192.0, Dot 192.0, box to 186)'
+    15: '390x844 t 1033: under the box (card 192.0, Dot 192.0, box to 186)'
+    16: '390x844 t 1067: under the box (card 192.0, Dot 192.0, box to 186)'
+    17: '390x844 t 1100: under the box (card 192.0, Dot 192.0, box to 186)'
+    18: '390x844 t 1133: under the box (card 192.0, Dot 192.0, box to 186)'
+    19: '390x844 t 1167: under the box (card 192.0, Dot 192.0, box to 186)'
+    20: '390x844 t 1200: under the box (card 192.0, Dot 192.0, box to 186)'
+    21: '390x844 t 1233: under the box (card 192.0, Dot 192.0, box to 186)'
+    22: '390x844 t 1267: under the box (card 192.0, Dot 192.0, box to 186)'
+    23: '390x844 t 1300: under the box (card 192.0, Dot 192.0, box to 186)'
+    24: '390x844 t 1333: under the box (card 192.0, Dot 192.0, box to 186)'
+    25: '390x844 t 1367: under the box (card 192.0, Dot 192.0, box to 186)'
+    26: '390x844 t 1400: under the box (card 192.0, Dot 192.0, box to 186)'
+    27: '390x844 t 1433: under the box (card 192.0, Dot 192.0, box to 186)'
+    28: '390x844 t 1467: under the box (card 192.0, Dot 192.0, box to 186)'
+    29: '390x844 t 1500: under the box (card 192.0, Dot 192.0, box to 186)'
+    30: '390x844 t 1533: under the box (card 192.0, Dot 192.0, box to 186)'
+    31: '390x844 t 1567: under the box (card 192.0, Dot 192.0, box to 186)'
+    32: '390x844 t 1600: under the box (card 192.0, Dot 192.0, box to 186)'
+    33: '390x844 t 1633: under the box (card 192.0, Dot 192.0, box to 186)'
+    34: '390x844 t 1667: under the box (card 192.0, Dot 192.0, box to 186)'
+    35: '390x844 t 1700: under the box (card 192.0, Dot 192.0, box to 186)'
+    36: '390x844 t 1733: under the box (card 192.0, Dot 192.0, box to 186)'
+    37: '390x844 t 1767: under the box (card 192.0, Dot 192.0, box to 186)'
+    38: '390x844 t 1800: under the box (card 192.0, Dot 192.0, box to 186)'
+    39: '390x844 t 1833: under the box (card 192.0, Dot 192.0, box to 186)'
+    40: '390x844 t 1867: under the box (card 192.0, Dot 192.0, box to 186)'
+    41: '390x844 t 1900: under the box (card 192.0, Dot 192.0, box to 186)'
+    42: '390x844 t 1933: under the box (card 192.0, Dot 192.0, box to 186)'
+    43: '390x844 t 1967: under the box (card 192.0, Dot 192.0, box to 186)'
+    44: '390x844 t 2000: under the box (card 192.0, Dot 192.0, box to 186)'
+    45: '390x844 t 2033: under the box (card 192.0, Dot 192.0, box to 186)'
+    46: '390x844 t 2067: under the box (card 192.0, Dot 192.0, box to 186)'
+    47: '390x844 t 2100: under the box (card 192.0, Dot 192.0, box to 186)'
+    48: '390x844 t 2133: under the box (card 192.0, Dot 192.0, box to 186)'
+    49: '390x844 t 2167: under the box (card 192.0, Dot 192.0, box to 186)'
+    50: '390x844 t 2200: under the box (card 192.0, Dot 192.0, box to 186)'
+    51: '390x844 t 2233: under the box (card 192.0, Dot 192.0, box to 186)'
+    52: '390x844 t 2267: under the box (card 192.0, Dot 192.0, box to 186)'
+    53: '390x844 t 2300: under the box (card 192.0, Dot 192.0, box to 186)'
+    54: '390x844 t 2333: under the box (card 192.0, Dot 192.0, box to 186)'
+    55: '390x844 t 2367: under the box (card 192.0, Dot 192.0, box to 186)'
+    56: '390x844 t 2400: under the box (card 192.0, Dot 192.0, box to 186)'
+    57: '390x844 t 2433: under the box (card 192.0, Dot 192.0, box to 186)'
+    58: '390x844 t 2467: under the box (card 192.0, Dot 192.0, box to 186)'
+    59: '390x844 t 2500: under the box (card 192.0, Dot 192.0, box to 186)'
+    60: '390x844 t 2533: under the box (card 192.0, Dot 192.0, box to 186)'
+    61: '390x844 t 2567: under the box (card 192.0, Dot 192.0, box to 186)'
+    62: '390x844 t 2600: under the box (card 192.0, Dot 192.0, box to 186)'
+    63: '390x844 t 2633: under the box (card 192.0, Dot 192.0, box to 186)'
+    64: '390x844 t 2667: under the box (card 192.0, Dot 192.0, box to 186)'
+    65: '390x844 t 2700: under the box (card 192.0, Dot 192.0, box to 186)'
+    66: '390x844 t 2733: under the box (card 192.0, Dot 192.0, box to 186)'
+    67: '390x844 t 2767: under the box (card 192.0, Dot 192.0, box to 186)'
+    68: '390x844 t 2800: under the box (card 192.0, Dot 192.0, box to 186)'
+    69: '390x844 t 2833: under the box (card 192.0, Dot 192.0, box to 186)'
+    70: '390x844 t 2867: under the box (card 192.0, Dot 192.0, box to 186)'
+    71: '390x844 t 2900: under the box (card 192.0, Dot 192.0, box to 186)'
+    72: '390x844 t 2933: under the box (card 192.0, Dot 192.0, box to 186)'
+    73: '390x844 t 2967: under the box (card 192.0, Dot 192.0, box to 186)'
+    74: '390x844 t 3000: under the box (card 192.0, Dot 192.0, box to 186)'
+    75: '390x844 t 3033: under the box (card 192.0, Dot 192.0, box to 186)'
+    76: '390x844 t 3067: under the box (card 192.0, Dot 192.0, box to 186)'
+    77: '390x844 t 3100: under the box (card 192.0, Dot 192.0, box to 186)'
+    78: '390x844 t 3133: under the box (card 192.0, Dot 192.0, box to 186)'
+    79: '390x844 t 3167: under the box (card 192.0, Dot 192.0, box to 186)'
+    80: '390x844 t 3200: under the box (card 192.0, Dot 192.0, box to 186)'
+    81: '390x844 t 3233: under the box (card 192.0, Dot 192.0, box to 186)'
+    82: '390x844 t 3267: under the box (card 192.0, Dot 192.0, box to 186)'
+    83: '390x844 t 3300: under the box (card 192.0, Dot 192.0, box to 186)'
+    84: '390x844 t 3333: under the box (card 192.0, Dot 192.0, box to 186)'
+    85: '390x844 t 3367: under the box (card 192.0, Dot 192.0, box to 186)'
+    86: '390x844 t 3400: under the box (card 192.0, Dot 192.0, box to 186)'
+    87: '390x844 t 3433: under the box (card 192.0, Dot 192.0, box to 186)'
+    88: '390x844 t 3467: under the box (card 192.0, Dot 192.0, box to 186)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/929013822321/scratchpad/old/src/game/dotRoomEase.test.ts:70:45)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the check catches a planted fault: no push (they stay under the box)
+ok 5 - the check catches a planted fault: no push (they stay under the box)
+  ---
+  duration_ms: 1.257301
+  type: 'test'
+  ...
+# Subtest: the check catches a planted snap: the room top set at once (the card jumps)
+ok 6 - the check catches a planted snap: the room top set at once (the card jumps)
+  ---
+  duration_ms: 0.826963
+  type: 'test'
+  ...
+# Subtest: never faster than her rest ease; held while he presses her card; settles exactly
+ok 7 - never faster than her rest ease; held while he presses her card; settles exactly
+  ---
+  duration_ms: 0.303296
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199.160919
+EXIT 1

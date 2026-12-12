@@ -1,0 +1,11 @@
+# 3-6-kid-easy-sideways-loff on feb754027 (vite dev, the lead's pagebot.mjs, loff)
+{"stage":"3-6","bot":"kid","setting":"easy","orient":"sideways","wall":165,"end":"shrine","g":157.7,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[79,79],"endText":"×3 Dot Some! Of... however many. I didn't count. I was busy being fast."}
+EXIT 0
+ok         1700 -> x1808   lag   108 @  10.6s  Dot    I'm holding the light.
+ok         2100 -> x2463   lag   363 @  13.8s  Dot    Not because I'm brave. Because then I ca
+ok         5900 -> x6058   lag   158 @  30.1s  Pokey  It's a door.
+ok         6950 -> x7272   lag   322 @  34.6s  Dot    A fern AND a door? Ferns are worse than 
+ok        12900 -> x12979  lag    79 @  59.6s  Dot    That was just dew. Dew is a liar.
+ok        14300 -> x14687  lag   387 @  66.7s  Pokey  Hold it steady. I'll do the crouching.
+ok        33750 -> x33751  lag     1 @ 153.7s  Dot    Some! Of... however many. I didn't count
+BAR PASS

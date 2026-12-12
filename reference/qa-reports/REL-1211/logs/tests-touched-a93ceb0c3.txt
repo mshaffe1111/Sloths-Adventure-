@@ -1,0 +1,16 @@
+head a93ceb0c3d35ff9ae1827578725b12225104be37 (ENG-TESTS merge) touched vs a8b54fd94: levels, stageQuality, thread (expected 58: ENG-TESTS files-whole.txt)
+Fri Dec 11 17:16:33 EST 2026
+not ok 1 - every shipped level passes the reachability validator
+  error: |-
+not ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  error: |-
+not ok 12 - random layout variants are always beatable, and the same variant gives the same layout
+  error: |-
+not ok 49 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  error: |-
+# tests 58
+# pass 54
+# fail 4
+# todo 0
+EXIT 1
+Fri Dec 11 17:18:33 EST 2026

@@ -1,0 +1,11 @@
+card up true
+before {"t":16437,"box":null,"card":[16,114,340,97],"dot":[33,388,49,42],"perch":null}
+frame 0 +48ms {"t":16440,"box":null,"card":[16,114,340,97],"dot":[33,388,49,42],"perch":null}
+frame 1 +142ms {"t":16545,"box":[160,94,158,44],"card":[16,115,340,97],"dot":[33,386,49,42],"perch":null}
+frame 2 +241ms {"t":16644,"box":[160,94,158,44],"card":[16,135,340,97],"dot":[34,387,49,42],"perch":null}
+frame 3 +342ms {"t":16744,"box":[160,94,158,44],"card":[16,146,340,97],"dot":[34,387,49,42],"perch":null}
+frame 4 +441ms {"t":16844,"box":[160,94,158,44],"card":[16,152,340,97],"dot":[33,387,49,42],"perch":null}
+frame 5 +542ms {"t":16943,"box":[160,94,158,44],"card":[16,155,340,97],"dot":[33,389,49,42],"perch":null}
+after the box {"t":20484,"box":null,"card":[16,114,340,97],"dot":[31,384,49,42],"perch":null}
+DONE
+EXIT 0 (strip on c2bc363bc56fe97779584a41de2e86fc91da8cef)

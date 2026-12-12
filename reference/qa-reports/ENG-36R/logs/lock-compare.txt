@@ -1,0 +1,4 @@
+# head 95f66006e: lockall --layouts 16 --stages 2-5,2-9,3-1,3-2,3-3,3-4,3-5,3-6,3-7,3-8,3-9,3-10 record
+# compared with: base 39708af4b: lockall --layouts 16 --stages 3-1,3-2,3-3,3-4,3-5,3-6,3-7,3-8,3-9,3-10 record + base 39708af4b: lockall --layouts 16 --stages 2-5,2-9 record (the other countSet stages)
+lock: 384 head builds, 384 base builds; 11/12 stages unchanged
+  3-6: collectibles, size

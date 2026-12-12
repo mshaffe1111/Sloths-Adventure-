@@ -1,0 +1,15 @@
+grep: /tmp/claude-0/s/318421099537/scratchpad/veil-base2.txt: No such file or directory
+grep: /tmp/claude-0/s/318421099537/scratchpad/veil-base2.txt: No such file or directory
+veil-base/3-1-sideways.png vs veil-base2: pixels differing 241894/329160, over 8: 26399, max 209
+veil-base/3-1-sideways.png vs veil-head: pixels differing 237851/329160, over 8: 19655, max 210
+veil-base/3-1-upright.png vs veil-base2: pixels differing 275163/329160, over 8: 9788, max 149
+veil-base/3-1-upright.png vs veil-head: pixels differing 278469/329160, over 8: 23753, max 148
+veil-base/3-4-sideways.png vs veil-base2: pixels differing 134766/329160, over 8: 39243, max 192
+veil-base/3-4-sideways.png vs veil-head: pixels differing 194371/329160, over 8: 32279, max 192
+veil-base/3-4-upright.png vs veil-base2: pixels differing 241313/329160, over 8: 41838, max 127
+veil-base/3-4-upright.png vs veil-head: pixels differing 97258/329160, over 8: 40689, max 125
+/tmp/claude-0/s/318421099537/scratchpad/veil-base.txt:EXIT 0
+/tmp/claude-0/s/318421099537/scratchpad/veil-base2.txt:EXIT 0
+/tmp/claude-0/s/318421099537/scratchpad/veil-head.txt:EXIT 0
+
+[exited with code 0]

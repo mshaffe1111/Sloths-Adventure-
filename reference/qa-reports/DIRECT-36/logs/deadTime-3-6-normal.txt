@@ -1,0 +1,37 @@
+3-6 v1: played 178 s, dead 91.3 s (budget 35.7), longest 3.8
+  2.6 s  x 160-900  t 0  1 the boot-dark doorway
+  2.0 s  x 1430-2005  t 5  1 the boot-dark doorway
+  2.7 s  x 2005-2780  t 8  1 the boot-dark doorway
+  2.5 s  x 3400-4120  t 13  2 the confession clearing
+  2.3 s  x 4200-4860  t 16  2 the confession clearing
+  2.6 s  x 4940-5681  t 19  2 the confession clearing
+  3.3 s  x 5681-6632  t 23  2 the confession clearing
+  2.9 s  x 6728-7560  t 30  3 the first fern door
+  2.0 s  x 8000-8576  t 35  4 vines up into the dark
+  2.0 s  x 8900-9476  t 42  4 vines up into the dark
+  3.2 s  x 10900-11800  t 59  4 vines up into the dark
+  2.1 s  x 12400-13000  t 65  4 vines up into the dark
+  2.6 s  x 13000-13590  t 68  5 the glowworm pool
+  2.2 s  x 13670-14300  t 71  5 the glowworm pool
+  2.1 s  x 14900-15500  t 76  6 all ferns look alike
+  2.5 s  x 15500-16200  t 78  6 all ferns look alike
+  2.2 s  x 16280-16900  t 81  6 all ferns look alike
+  2.5 s  x 16900-17600  t 83  6 all ferns look alike
+  2.2 s  x 17680-18300  t 87  6 all ferns look alike
+  2.5 s  x 18300-19000  t 89  6 all ferns look alike
+  2.2 s  x 19080-19700  t 92  6 all ferns look alike
+  2.5 s  x 19700-20400  t 94  6 all ferns look alike
+  2.2 s  x 20480-21100  t 97  6 all ferns look alike
+  2.5 s  x 21100-21800  t 100  6 all ferns look alike
+  2.2 s  x 21880-22500  t 103  6 all ferns look alike
+  2.7 s  x 23800-24580  t 111  6 all ferns look alike
+  3.0 s  x 24942-25800  t 118  6 all ferns look alike
+  2.3 s  x 27700-28360  t 134  8 the crumbling climb
+  3.8 s  x 28360-29360  t 137  8 the crumbling climb
+  2.3 s  x 29560-30220  t 142  8 the crumbling climb
+  2.3 s  x 30910-31500  t 151  8 the crumbling climb
+  2.3 s  x 31500-32050  t 154  9 the last fern door
+  3.8 s  x 32050-32980  t 156  9 the last fern door
+  2.4 s  x 33619-34290  t 165  9 the last fern door
+  3.6 s  x 34900-35920  t 170  9 the last fern door
+  2.3 s  x 36440-37100  t 176  10 out

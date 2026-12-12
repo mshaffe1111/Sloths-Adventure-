@@ -1,0 +1,167 @@
+# head (working tree on e4f3903d7 + the 3 row fixes)
+TAP version 13
+# Subtest: UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+ok 1 - UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+  ---
+  duration_ms: 9252.564575
+  type: 'test'
+  ...
+# Subtest: 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 2 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+  ---
+  duration_ms: 1.799607
+  type: 'test'
+  ...
+# Subtest: every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code
+ok 3 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code
+  ---
+  duration_ms: 1.533374
+  type: 'test'
+  ...
+# Subtest: every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 4 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+  ---
+  duration_ms: 141.081277
+  type: 'test'
+  ...
+# Subtest: Dot's flight gets her own sheets only (it draws no platforms)
+ok 5 - Dot's flight gets her own sheets only (it draws no platforms)
+  ---
+  duration_ms: 0.24087
+  type: 'test'
+  ...
+# Subtest: a boss lair and a generated stage get only what they draw
+ok 6 - a boss lair and a generated stage get only what they draw
+  ---
+  duration_ms: 2.762152
+  type: 'test'
+  ...
+# Subtest: every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+ok 7 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  ---
+  duration_ms: 140544.800171
+  type: 'test'
+  ...
+# Subtest: a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 8 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+  ---
+  duration_ms: 1.733534
+  type: 'test'
+  ...
+# Subtest: waiting gives up after its time
+ok 9 - waiting gives up after its time
+  ---
+  duration_ms: 60.295097
+  type: 'test'
+  ...
+# Subtest: every world has lines, in the right places and the right lengths
+ok 10 - every world has lines, in the right places and the right lengths
+  ---
+  duration_ms: 9.008082
+  type: 'test'
+  ...
+# Subtest: the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+ok 11 - the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+  ---
+  duration_ms: 4.955453
+  type: 'test'
+  ...
+# Subtest: no line is used twice, and none leans on the habits that read as machine-made
+ok 12 - no line is used twice, and none leans on the habits that read as machine-made
+  ---
+  duration_ms: 0.865677
+  type: 'test'
+  ...
+# Subtest: the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+ok 13 - the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+  ---
+  duration_ms: 4.414003
+  type: 'test'
+  ...
+# Subtest: the lines know which stage they are in: flowers, cages, sneaking
+ok 14 - the lines know which stage they are in: flowers, cages, sneaking
+  ---
+  duration_ms: 0.328546
+  type: 'test'
+  ...
+# Subtest: plants and payoffs are where the story needs them
+ok 15 - plants and payoffs are where the story needs them
+  ---
+  duration_ms: 0.19357
+  type: 'test'
+  ...
+# Subtest: a scripted line waits for its moment
+ok 16 - a scripted line waits for its moment
+  ---
+  duration_ms: 0.253409
+  type: 'test'
+  ...
+# Subtest: a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+ok 17 - a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+  ---
+  duration_ms: 0.204131
+  type: 'test'
+  ...
+# Subtest: a fall is answered a beat later, once, and before the scripted line
+ok 18 - a fall is answered a beat later, once, and before the scripted line
+  ---
+  duration_ms: 0.222698
+  type: 'test'
+  ...
+# Subtest: the same stage always says the same thing
+ok 19 - the same stage always says the same thing
+  ---
+  duration_ms: 1.129989
+  type: 'test'
+  ...
+# Subtest: lines stay up long enough to read, but not forever
+ok 20 - lines stay up long enough to read, but not forever
+  ---
+  duration_ms: 0.196888
+  type: 'test'
+  ...
+# Subtest: what has been heard is remembered per stage, and the switch is a device setting
+ok 21 - what has been heard is remembered per stage, and the switch is a device setting
+  ---
+  duration_ms: 0.360008
+  type: 'test'
+  ...
+# Subtest: a saved game carries what was heard, but the switch stays on the device
+ok 22 - a saved game carries what was heard, but the switch stays on the device
+  ---
+  duration_ms: 0.534745
+  type: 'test'
+  ...
+# Subtest: only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+ok 23 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+  ---
+  duration_ms: 0.647761
+  type: 'test'
+  ...
+# Subtest: the fern hint comes first at the start, once, and only while the fern is still waiting
+ok 24 - the fern hint comes first at the start, once, and only while the fern is still waiting
+  ---
+  duration_ms: 0.147767
+  type: 'test'
+  ...
+# Subtest: where Dot is away, the thought is Pokey's own
+ok 25 - where Dot is away, the thought is Pokey's own
+  ---
+  duration_ms: 0.058282
+  type: 'test'
+  ...
+# Subtest: a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+ok 26 - a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+  ---
+  duration_ms: 0.065742
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 144517.867718

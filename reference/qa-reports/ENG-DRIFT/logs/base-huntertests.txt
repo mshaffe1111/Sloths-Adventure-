@@ -1,0 +1,357 @@
+TAP version 13
+# Subtest: a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+ok 1 - a cast animal stands on the ground under it, and only the kinds the stage names are the kit's
+  ---
+  duration_ms: 8.955753
+  type: 'test'
+  ...
+# Subtest: the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+ok 2 - the snake is shy: he walks at it, it backs away; crowded, it rears for half a second or more, THEN strikes, on both settings
+  ---
+  duration_ms: 5.709515
+  type: 'test'
+  ...
+# Subtest: the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+ok 3 - the art reads the kit: asleep, rearing with its warning counting down, striking, dazed
+  ---
+  duration_ms: 1.62927
+  type: 'test'
+  ...
+# Subtest: punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+ok 4 - punch: shoved along its branch and dazed; at the branch end it is knocked off, glides away and is cleared once
+  ---
+  duration_ms: 5.097951
+  type: 'test'
+  ...
+# Subtest: stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+ok 5 - stomp: he vaults it, and it glides off for good like every other ending (Matt, 11-12): cleared once, he is not hurt
+  ---
+  duration_ms: 0.588947
+  type: 'test'
+  ...
+# Subtest: the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+ok 6 - the glide: a chased-off snake lifts, then goes out and down, fading (glide 0..1), and never back
+  ---
+  duration_ms: 0.838195
+  type: 'test'
+  ...
+# Subtest: a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+ok 7 - a drop trap: a blow on its handle, a creak of 0.3 s, the load falls to the branch and lies there; it works once
+  ---
+  duration_ms: 0.168084
+  type: 'test'
+  ...
+# Subtest: the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+ok 8 - the trap on a snake: he shakes the vine from the ledge, out of its reach; the hive comes down; the snake glides off; he is never hurt
+  ---
+  duration_ms: 1.152572
+  type: 'test'
+  ...
+# Subtest: chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+ok 9 - chased off reads as fleeing: whichever side of the hive the snake stood, it glides AWAY from him, never past him
+  ---
+  duration_ms: 10.183982
+  type: 'test'
+  ...
+# Subtest: a trap only clears what is under it: a snake further along the branch stays
+ok 10 - a trap only clears what is under it: a snake further along the branch stays
+  ---
+  duration_ms: 3.513938
+  type: 'test'
+  ...
+# Subtest: the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+ok 11 - the lesson is safe: the first snake sleeps under the first hive; the trap clears it before it can do a thing
+  ---
+  duration_ms: 0.518301
+  type: 'test'
+  ...
+# Subtest: his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+ok 12 - his stillness reaches the cast: a boa rears at a moving sloth and strikes; he goes still inside its rear and it settles back
+  ---
+  duration_ms: 6.676128
+  type: 'test'
+  ...
+# Subtest: a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+ok 13 - a trap is in plain view and worth using, or the stage is refused: its handle, its animal, its reach, and no pickup in front of it
+  ---
+  duration_ms: 0.482829
+  type: 'test'
+  ...
+# Subtest: landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+ok 14 - landing noise, where the ladder has taught it (World 2 on): a hard landing near a sleeper wakes it; a soft one, or a hard one far off, does not
+  ---
+  duration_ms: 1.160992
+  type: 'test'
+  ...
+# Subtest: back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+ok 15 - back at a flag: whatever was after him stands down with a full beat before it may tell again; what is gone stays gone
+  ---
+  duration_ms: 5.045283
+  type: 'test'
+  ...
+# \# normal help events: [] puts [1988,1921,1921]
+# \# easy help events: [] puts [1959,1921,1921]
+# Subtest: a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+ok 16 - a (normal): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+  ---
+  duration_ms: 60.592353
+  type: 'test'
+  ...
+# Subtest: b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+ok 17 - b (normal): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+  ---
+  duration_ms: 36.234876
+  type: 'test'
+  ...
+# Subtest: c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+ok 18 - c (normal): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+  ---
+  duration_ms: 86.966856
+  type: 'test'
+  ...
+# Subtest: d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put-back
+ok 19 - d (normal): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, a heart, one put-back
+  ---
+  duration_ms: 27.96327
+  type: 'test'
+  ...
+# Subtest: e (normal): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+ok 20 - e (normal): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+  ---
+  duration_ms: 2.072296
+  type: 'test'
+  ...
+# Subtest: f (normal): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+ok 21 - f (normal): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+  ---
+  duration_ms: 11.524736
+  type: 'test'
+  ...
+# Subtest: a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+ok 22 - a (easy): steps on the leaves in reach wake it WARY at the step; moss does not; standing still does not
+  ---
+  duration_ms: 29.269755
+  type: 'test'
+  ...
+# Subtest: b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+ok 23 - b (easy): hunting, he steps into the moss curtain and is still: it loses him, searches, sleeps; never caught
+  ---
+  duration_ms: 31.345746
+  type: 'test'
+  ...
+# Subtest: c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+ok 24 - c (easy): a lantern stops it: the chase never enters its reach, and standing in its light ends the hunt
+  ---
+  duration_ms: 42.761707
+  type: 'test'
+  ...
+# Subtest: d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-back
+ok 25 - d (easy): the catch is the tangle: back at the LAST lantern, the hunter asleep at its post, no heart, one put-back
+  ---
+  duration_ms: 32.214755
+  type: 'test'
+  ...
+# Subtest: e (easy): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+ok 26 - e (easy): the cues: the edge pulse on the hunter's side, the lantern's glow on the lantern's side, upright and sideways
+  ---
+  duration_ms: 1.158932
+  type: 'test'
+  ...
+# Subtest: f (easy): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+ok 27 - f (easy): a thrown thing's landing (the puzzle kit's noise) in its reach wakes it WARY to the spot, away from him, heard ONCE; out of its hearing, nothing
+  ---
+  duration_ms: 7.861919
+  type: 'test'
+  ...
+# Subtest: both are fair: a tell of 0.5 s or more, two ways or more, Easy never harder, and the ocelot never looks up past 40 px
+ok 28 - both are fair: a tell of 0.5 s or more, two ways or more, Easy never harder, and the ocelot never looks up past 40 px
+  ---
+  duration_ms: 13.950917
+  type: 'test'
+  ...
+# Subtest: every other kind sees as it did: only the ocelot has an up of its own or a leap (nothing shipped moves)
+ok 29 - every other kind sees as it did: only the ocelot has an up of its own or a leap (nothing shipped moves)
+  ---
+  duration_ms: 0.184348
+  type: 'test'
+  ...
+# Subtest: TOY 1: a sloth hanging 74 px over a prowling ocelot creeps right over it unseen, both settings (plant: sight.up off -> seen)
+ok 30 - TOY 1: a sloth hanging 74 px over a prowling ocelot creeps right over it unseen, both settings (plant: sight.up off -> seen)
+  ---
+  duration_ms: 7.595183
+  type: 'test'
+  ...
+# Subtest: TOY 2: a sloth hanging inside 40 px is seen, told, leapt at from the ground (box 130 tall), one heart an act
+ok 31 - TOY 2: a sloth hanging inside 40 px is seen, told, leapt at from the ground (box 130 tall), one heart an act
+  ---
+  duration_ms: 1.045771
+  type: 'test'
+  ...
+# Subtest: a sloth on the ground still meets its plain pounce, not the leap: the leap is only for one hanging over it
+ok 32 - a sloth on the ground still meets its plain pounce, not the leap: the leap is only for one hanging over it
+  ---
+  duration_ms: 0.372448
+  type: 'test'
+  ...
+# Subtest: its pair, below: a sloth walking 60 px under its feet is still seen (down to tall 80, unchanged); 90 px under is not
+ok 33 - its pair, below: a sloth walking 60 px under its feet is still seen (down to tall 80, unchanged); 90 px under is not
+  ---
+  duration_ms: 0.708313
+  type: 'test'
+  ...
+# Subtest: the leap never leaves its ground: a sloth hanging past the end of its patch is leapt at from the end
+ok 34 - the leap never leaves its ground: a sloth hanging past the end of its patch is leapt at from the end
+  ---
+  duration_ms: 0.358666
+  type: 'test'
+  ...
+# Subtest: ESCAPE 1: creeping on along the rope, away from it, from wherever the tell began, the leap never lands (Easy and Normal)
+ok 35 - ESCAPE 1: creeping on along the rope, away from it, from wherever the tell began, the leap never lands (Easy and Normal)
+  ---
+  duration_ms: 59.978619
+  type: 'test'
+  ...
+# Subtest: the wiring: castPlay hands the kit his hanging (CastHero.hanging), so the engine's hanging sloth is leapt at, one heart
+ok 36 - the wiring: castPlay hands the kit his hanging (CastHero.hanging), so the engine's hanging sloth is leapt at, one heart
+  ---
+  duration_ms: 3.067356
+  type: 'test'
+  ...
+# Subtest: ESCAPE 2 (Easy): freezing on the rope when the tell begins, as late as the tell allows, calls the leap off
+ok 37 - ESCAPE 2 (Easy): freezing on the rope when the tell begins, as late as the tell allows, calls the leap off
+  ---
+  duration_ms: 10.43813
+  type: 'test'
+  ...
+# Subtest: checkPredator refuses a leap a creeping sloth could not escape on Easy, and one a freeze cannot call off
+ok 38 - checkPredator refuses a leap a creeping sloth could not escape on Easy, and one a freeze cannot call off
+  ---
+  duration_ms: 0.2919
+  type: 'test'
+  ...
+# RACE chase as data normal: his top speed 285 px/s (PHYS.maxRun 285); chase 300 px/s; tell 1.00 s from 0.03 s; chase from 1.07 s; he in the light at 2.23 s, its head 267 px behind: MARGIN 0.89 s; touched false
+# RACE chase as data easy: his top speed 285 px/s (PHYS.maxRun 285); chase 170 px/s; tell 1.60 s from 0.03 s; chase from 1.63 s; he in the light at 2.23 s, its head 511 px behind: MARGIN 3.00 s; touched false
+# RACE chase 230 (flown beside) normal: his top speed 285 px/s (PHYS.maxRun 285); chase 230 px/s; tell 1.00 s from 0.03 s; chase from 1.07 s; he in the light at 2.23 s, its head 346 px behind: MARGIN 1.51 s; touched false
+# RACE chase 230 (flown beside) easy: his top speed 285 px/s (PHYS.maxRun 285); chase 130 px/s; tell 1.60 s from 0.03 s; chase from 1.63 s; he in the light at 2.23 s, its head 533 px behind: MARGIN 4.09 s; touched false
+# STOP normal: he stopped at x 2349 (open: the curtains are 1150-1320, 2050-2220); tip shadow at 2.03 s, touch at 2.63 s: shadow showed 0.60 s (rule 0.6 s)
+# STOP easy: he stopped at x 2349 (open: the curtains are 1150-1320, 2050-2220); tip shadow at 3.33 s, touch at 4.33 s: shadow showed 1.00 s (rule 1 s)
+# HIDE normal: hunted true; he let go at x 2143; lost at 1.57 s, asleep again at 7.10 s; touched false
+# HIDE easy: hunted true; he let go at x 2143; lost at 1.63 s, asleep again at 6.13 s; touched false
+# Subtest: the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board's 230 flown beside it)
+ok 39 - the race: his real run to the lantern 600 px on against the chase, both settings (the flown margin; the board's 230 flown beside it)
+  ---
+  duration_ms: 46.001239
+  type: 'test'
+  ...
+# Subtest: the other half: he stops in the OPEN mid-race; its tip finds him after its shadow, both settings
+ok 40 - the other half: he stops in the OPEN mid-race; its tip finds him after its shadow, both settings
+  ---
+  duration_ms: 10.916983
+  type: 'test'
+  ...
+# Subtest: the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, never touching him
+ok 41 - the hide: he runs into a moss curtain and lets go; it loses him, searches the spot, and goes back to sleep, never touching him
+  ---
+  duration_ms: 25.052436
+  type: 'test'
+  ...
+# Subtest: the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+ok 42 - the kind is fair (checkPredator) and its world lists it; a planted fault is caught
+  ---
+  duration_ms: 1.436699
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+ok 43 - Easy is never harder in any number (tell, chase, search, tip shadow, hearing, edge pulse)
+  ---
+  duration_ms: 0.269388
+  type: 'test'
+  ...
+# Subtest: ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+ok 44 - ASLEEP it sees nothing: a sloth walking in its light does not wake it; it drifts its loop and never leaves its rail
+  ---
+  duration_ms: 2.61285
+  type: 'test'
+  ...
+# Subtest: a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+ok 45 - a noise in reach wakes it WARY: it goes to the spot along its rail and looks; seeing nobody it sleeps again
+  ---
+  duration_ms: 5.397732
+  type: 'test'
+  ...
+# Subtest: WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+ok 46 - WARY, a still sloth in the open in its light is safe; moving in its light turns it HUNTING only after its full tell
+  ---
+  duration_ms: 0.555106
+  type: 'test'
+  ...
+# Subtest: losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+ok 47 - losing him: still in cover for the calm-in, or in a lantern's light; then it searches the spot, goes wary, then sleeps
+  ---
+  duration_ms: 7.204553
+  type: 'test'
+  ...
+# Subtest: the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+ok 48 - the feeling tip: while HUNTING it finds a sloth still in the open, only after its shadow; asleep or wary it never touches
+  ---
+  duration_ms: 12.48362
+  type: 'test'
+  ...
+# Subtest: the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+ok 49 - the rail never leaves: a long hunt back and forth keeps the head on its rail and between its ends
+  ---
+  duration_ms: 2.676168
+  type: 'test'
+  ...
+# Subtest: the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+ok 50 - the lay row: a rail is checked (left to right, in the world, its loop on it, its head on its loop) and laid as one cast animal
+  ---
+  duration_ms: 26.895229
+  type: 'test'
+  ...
+# Subtest: the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+ok 51 - the toy on CastPlay: one rail hunter, asleep; a thrown noise wakes it; the catch is raised as a tangle
+  ---
+  duration_ms: 4.292935
+  type: 'test'
+  ...
+# Subtest: the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+ok 52 - the toy's pieces: two moss curtains under its rail, the lantern past them, the rail low enough for the tip
+  ---
+  duration_ms: 0.137075
+  type: 'test'
+  ...
+# Subtest: after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+ok 53 - after a catch (the tangle), the hunter is reset: asleep on its loop, its tip up, no search, its rail kept
+  ---
+  duration_ms: 0.199093
+  type: 'test'
+  ...
+# Subtest: a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+ok 54 - a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+  ---
+  duration_ms: 0.831995
+  type: 'test'
+  ...
+# Subtest: a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+ok 55 - a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+  ---
+  duration_ms: 0.737127
+  type: 'test'
+  ...
+# Subtest: the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+ok 56 - the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+  ---
+  duration_ms: 0.307129
+  type: 'test'
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2547.966628
+EXIT 0

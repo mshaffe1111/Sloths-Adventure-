@@ -1,0 +1,25 @@
+{"stage":"3-7","bot":"kid","setting":"easy","orient":"sideways","wall":155,"end":"shrine","g":148.5,"x":14240,"exitX":14280,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.5s x8283: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.6s x7997: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 6.1s x7623: Dot+2Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 9.3s x7351: DotSlide your thumb up to climb.Skip tips
+  SAID 9.8s x7309: Dot+1Slide your thumb up to climb.Skip tips
+  SAID 10.8s x7221: Dot+2Slide your thumb up to climb.Skip tips
+  SAID 12.4s x7091: DotSlide your thumb to creep along.
+  SAID 22.1s x6177: Dot+1Slide your thumb to creep along.
+  SAID 27.2s x5679: DotFlick up to hop up or over.
+  SAID 70.5s x1667: DotIt was hanging there the whole time?!
+  SAID 74.1s x1124: Dot+1It was hanging there the whole time?!
+  SAID 75.6s x997: Dot+2It was hanging there the whole time?!
+  SAID 76.2s x850: DotSlide your thumb down to climb down.
+  SAID 76.7s x711: Dot+1Slide your thumb down to climb down.
+  SAID 82.8s x931: DotSlide your thumb down to climb down.
+  SAID 90.9s x3188: Dot+1Slide your thumb down to climb down.
+  SAID 99.5s x5564: DotI can still hear it humming. It's being very patient with us.
+  SAID 112.8s x8312: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 130.1s x10170: DotThat's our dead end. I hate it from up here too.
+  SAID 142.9s x12775: DotIt's a river. A glowing river.
+  SAID 146.9s x13899: Dot+1It's a river. A glowing river.
+  SAID 147.4s x14038: Dot+2It's a river. A glowing river.
+  SAID 148.5s x14240: DotOkay, I take back some of what I said about the dark.
+EXIT 0

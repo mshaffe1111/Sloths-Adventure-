@@ -1,0 +1,27 @@
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":164,"end":"shrine","g":153.4,"x":15561,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[45,45],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 3.1s x8310: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 4.2s x7997: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.4s x7726: Dot+2Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 6.3s x7650: DotSlide your thumb to creep along.Skip tips
+  SAID 7.4s x7559: Dot+1Slide your thumb to creep along.Skip tips
+  SAID 21.2s x6285: DotFlick up to hop up or over.
+  SAID 69.7s x1690: DotIt was hanging there the whole time?!
+  SAID 73.5s x1180: Dot+2It was hanging there the whole time?!
+  SAID 75.6s x859: DotFlick up into the trunk to grab it.
+  SAID 76.2s x711: Dot+1Flick up into the trunk to grab it.
+  SAID 78.3s x500: DotSlide your thumb up to climb.
+  SAID 78.8s x507: Dot+1Slide your thumb up to climb.
+  SAID 79.9s x790: Dot+2Slide your thumb up to climb.
+  SAID 82.5s x1509: Dot+1Slide your thumb up to climb.
+  SAID 83s x1647: DotSlide your thumb down to climb down.
+  SAID 92.4s x3911: Dot+1Slide your thumb down to climb down.
+  SAID 113s x8326: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 113.5s x8369: Dot+1That's the big knot! We were down there! ...We are very high.
+  SAID 130.2s x10174: DotThat's our dead end. I hate it from up here too.
+  SAID 130.8s x10222: Dot+1That's our dead end. I hate it from up here too.
+  SAID 144.7s x13213: Dot+1It's a river. A glowing river.
+  SAID 148.5s x14272: Dot+2It's a river. A glowing river.
+  SAID 150.1s x14714: DotOkay, I take back some of what I said about the dark.
+  SAID 150.7s x14861: Dot+1Okay, I take back some of what I said about the dark.
+  SAID 151.3s x15037: Dot+2Okay, I take back some of what I said about the dark.
+EXIT 0

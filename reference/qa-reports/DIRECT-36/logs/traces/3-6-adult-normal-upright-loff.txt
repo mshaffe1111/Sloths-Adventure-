@@ -1,0 +1,15 @@
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":154.5,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 5s x261: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.6s x1798: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12.1s x2222: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 13.8s x2530: DotNot because I'm brave. Because then I can see.
+  SAID 29s x6003: PokeyIt's a door.
+  SAID 32.6s x6989: Pokey+1It's a door.
+  SAID 33.6s x7265: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 37.7s x8055: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 46.8s x10196: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 58.5s x13007: DotThat was just dew. Dew is a liar.
+  SAID 64.1s x14360: Dot+1That was just dew. Dew is a liar.
+  SAID 65.1s x14636: PokeyHold it steady. I'll do the crouching.
+  SAID 151.5s x33831: DotSome! Of... however many. I didn't count. I was busy being fast.
+EXIT 0

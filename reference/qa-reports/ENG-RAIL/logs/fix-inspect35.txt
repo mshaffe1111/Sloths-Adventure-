@@ -1,0 +1,6 @@
+3-5 check 154s beats 76 dead 13s (2281 ms)
+first-timer 3-5 easy: shrine 352s, shrine 352s; 1 findings (3028 ms)
+first-timer 3-5 normal: shrine 247s, shrine 247s; 1 findings (1793 ms)
+wrote /tmp/claude-0/s/609261219603/scratchpad/wt-fix/tools/inspect/out/report.json
+wrote /tmp/claude-0/s/609261219603/scratchpad/logs/fix-inspect35.html
+EXIT 0

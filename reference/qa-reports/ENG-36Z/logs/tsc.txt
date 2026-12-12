@@ -1,0 +1,2 @@
+# tsc on 9ac967d17: npx tsc --noEmit -p .
+EXIT 0

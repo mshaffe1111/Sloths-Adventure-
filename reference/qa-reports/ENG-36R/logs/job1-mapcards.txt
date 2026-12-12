@@ -1,0 +1,3 @@
+# head cfd7dcfca: every stage's map card, both settings, base (level.description) vs fix (stageDescription)
+3-6 easy: base "Dot hid Grandma's things in the ferns. Find 2 of them." -> fix "Dot hid Grandma's things in the ferns. Find 1 of them."
+map cards that change: 1 (base: every card showed level.description on both settings)

@@ -1,0 +1,5 @@
+head 38b1de1ae01fc335b1cacfb2b44dfa90dba2df71 + the R-165.698 row = the lead's a9be04287 row verbatim (scratch worktree wtr) roadmapcheck
+  by tier (helper hours, measured, R-12): Day 1 953, Important 365, Parking lot 147.5, Matt's call 4.1
+  all: 1469.6 helper hours (Matt's own items and the decisions left out: 23)
+PASS
+EXIT 0

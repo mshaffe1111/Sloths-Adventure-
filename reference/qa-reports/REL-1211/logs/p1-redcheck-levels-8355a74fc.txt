@@ -1,0 +1,6 @@
+head d8087280d773c1402511a0e8c5f8bba72c8ef688 (= 8355a74fc outside REL-1211) src/game/levels.test.ts ALONE
+not ok 6 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  error: '3-7 flag gap 8050'
+# tests 13
+# pass 12
+# fail 1

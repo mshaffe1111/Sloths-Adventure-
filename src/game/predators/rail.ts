@@ -255,7 +255,12 @@ export function stepRail(def: PredatorDef, s: PredatorState, sc: Scene, posts: r
       // ASLEEP: it drifts its loop, eyes shut, seeing nothing
       r.mood = 'asleep';
       const [a, b] = r.loop;
-      if (b > a) {
+      if (s.x < a || s.x > b) {
+        // asleep OUTSIDE its loop (it slept where it searched): it drifts back toward its loop at its rest speed, facing that way, and
+        // joins its loop's drift when it gets there. Never in one frame (ENG-DRIFT: the old clamp set it to the loop's end at once)
+        s.facing = s.x < a ? 1 : -1;
+        glide(s, r, s.x < a ? a : b, def.speed.rest * k, dt, lights);
+      } else if (b > a) {
         const v = def.speed.rest * k * dt;
         let nx = s.x + s.facing * v;
         if (nx <= a) { nx = a; s.facing = 1; } else if (nx >= b) { nx = b; s.facing = -1; }

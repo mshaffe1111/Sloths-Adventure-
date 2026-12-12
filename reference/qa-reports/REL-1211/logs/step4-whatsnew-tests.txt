@@ -1,0 +1,4 @@
+head ba518ef92836159c602f9e691cca393d09be9999 + the step-4 entry (working tree) whatsNew.test + playerText.test
+# tests 86
+# pass 86
+# fail 0

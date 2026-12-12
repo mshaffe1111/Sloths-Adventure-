@@ -17,7 +17,7 @@
  * thing with no source can be lost (it would never come back).
  */
 import {
-  anchorAt, beetleSleepX, BEETLE, evalWire, flyAll, GLOW, ITEM, KIT, knotBox, TEA, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox, seesawDy,
+  anchorAt, beetleSleepX, BEETLE, CRADLE, evalWire, flyAll, GLOW, ITEM, KIT, knotBox, TEA, kitGround, kitPlatId, ledgeLit, liftLevel, onPlate, plateDown, roomBox, seesawDy,
   seesawTilt, THROW, throwStart, aimUp, tradeTakes, useReach, type FlightWorld, type PieceSpec, type RoomSpec,
 } from './puzzleKit.ts';
 import { NOISE } from './noise.ts';
@@ -130,9 +130,11 @@ interface State {
   knots: boolean[];
   tipped: boolean[];
   moons: boolean[];
+  /** per cradle (ENG-38C): a glowing thing has gone into it, latched for good */
+  cradled: boolean[];
 }
 const keyOf = (s: State) =>
-  `${s.pid}:${s.rx}:${s.plate}|${s.items.join(',')}|${s.levers.map(Number).join('')}|${s.beetles.join(',')}|${s.latched.map(Number).join('')}|${s.logs.join(',')}|${s.traded.map(Number).join('')}|${s.wound.map(Number).join('')}|${s.bent.map(Number).join('')}${s.knots.map(Number).join('')}${s.tipped.map(Number).join('')}${s.moons.map(Number).join('')}`;
+  `${s.pid}:${s.rx}:${s.plate}|${s.items.join(',')}|${s.levers.map(Number).join('')}|${s.beetles.join(',')}|${s.latched.map(Number).join('')}|${s.logs.join(',')}|${s.traded.map(Number).join('')}|${s.wound.map(Number).join('')}|${s.bent.map(Number).join('')}${s.knots.map(Number).join('')}${s.tipped.map(Number).join('')}${s.moons.map(Number).join('')}|${s.cradled.map(Number).join('')}`;
 
 /**
  * The watchers in a stage that hear the kit's noise (noise.ts): its thorn vines, its snapping turtles, its eagle's watched stretches.
@@ -173,11 +175,15 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   const sluices = kind('sluice');
   const traders = kind('trader');
   const chairs = kind('chair');
+  const fernPieces = kind('fern');
   const saplings = kind('sapling');
   const knots = kind('knot');
   const ladders = kind('ladder');
   const teapots = kind('teapot');
   const moons = kind('moonflower');
+  /** the cradles (ENG-38B's piece; the check learned it in ENG-38C): a glowing thing set in (a tap in reach snaps onto it) or thrown in
+   *  (landing in its mouth) latches it for good, and the bead rolls home to his feet (puzzlePlay.ts cradleAt / cradleUnder / latch) */
+  const cradles = kind('cradle');
   const glows = room.pieces.filter((q) => q.kind === 'glow') as Array<Extract<PieceSpec, { kind: 'glow' }>>;
   const chairIds = new Set(chairs.map((c) => kitPlatId(ri, c.spec.id, 0)));
   const box = roomBox(room, byId);
@@ -316,11 +322,15 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     const here = byId.get(s.pid);
     if (here) for (const g of glows) out.push({ x: s.rx, y: here.y - GLOW.up, r: g.r });
     moons.forEach((m, mi) => { if (s.moons[mi]) out.push({ x: m.x, y: m.y - 40, r: m.spec.r }); });
+    // (a latched cradle glows, puzzlePlay.ts lights())
+    cradles.forEach((c, ci) => { if (s.cradled[ci]) out.push({ x: c.x, y: c.y - CRADLE.h / 2, r: CRADLE.light }); });
     return out;
   };
   const litOf = (s: State, li: number) => {
     const p = byId.get(kitPlatId(ri, ledges[li].spec.id, 0))!;
-    return ledgeLit(p.x, p.x + p.width, p.y, lightsOf(s));
+    // (a shown ledge never goes out from under his feet, puzzlePlay.ts: it fades only once he is off it; ENG-38C, 3-8's shaft, where he
+    //  picks the bead up on the ledge it showed and throws it on from there)
+    return s.pid === p.id || ledgeLit(p.x, p.x + p.width, p.y, lightsOf(s));
   };
   const beetleX = (s: State, bi: number) => (s.beetles[bi][0] === 's' ? Number(s.beetles[bi].slice(1)) : beetles[bi].x);
   const plateWeight = (s: State, pi: number) => {
@@ -347,6 +357,9 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     knots.forEach((k, i) => o.set(k.spec.id, s.knots[i]));
     teapots.forEach((tp, i) => o.set(tp.spec.id, s.tipped[i]));
     moons.forEach((m, i) => o.set(m.spec.id, s.moons[i]));
+    cradles.forEach((c, i) => o.set(c.spec.id, s.cradled[i]));
+    // (a search fern: found by crouching beside it, so on while he stands on its ground; a gate it opens latches: fernPiece.ts)
+    fernPieces.forEach((f) => o.set(f.spec.id, s.pid === f.spec.at.on));
     // (a bell rings only for a moment: it is on only in the instant he rings it, long enough for a latching gate to latch: ringing)
     bells.forEach((b, i) => o.set(b.spec.id, ringing === i));
     // (a gate may listen to another gate, a pinwheel to a shutter, a lift to a pinwheel: settle a few times)
@@ -364,7 +377,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   };
 
   // ── the ground for a layout (which doors are open, how high each lift is), from the level check's graph ──
-  interface Layout { g: RoomGraph; plats: Platform[]; flight: FlightWorld; piece: (pid: number, x: number) => Platform | null; free: Map<string, Set<string>>; carry: Map<string, Set<string>>; throws: Map<string, Array<{ plat: number; x: number } | { basket: number } | { lost: true } | { knocked: number[]; rest: { plat: number; x: number } | { basket: number } | { lost: true } }>> }
+  interface Layout { g: RoomGraph; plats: Platform[]; flight: FlightWorld; piece: (pid: number, x: number) => Platform | null; free: Map<string, Set<string>>; carry: Map<string, Set<string>>; /** the flight the glow-BEAD flies in: every light-only ledge solid, as its own light makes each one as it comes (beadCheck.ts) */ flightLit: FlightWorld; throws: Map<string, Array<{ plat: number; x: number } | { basket: number } | { lost: true } | { knocked: number[]; rest: { plat: number; x: number } | { basket: number } | { lost: true } }>> }
   const layouts = new Map<string, Layout>();
   const layoutOf = (s: State, o: Map<string, boolean>): Layout => {
     const open = gates.map((g) => o.get(g.spec.id)!);
@@ -450,7 +463,8 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
       // (a silk knot is knocked as a lever's handle is: its index comes after the levers', as puzzlePlay.ts does after the bells)
       levers: [...levers.map((l) => ({ x0: l.x - 18, x1: l.x + 18, y0: l.y - 60, y1: l.y })), ...knots.map((k) => knotBox(k))],
     };
-    const L: Layout = { g, plats, flight, piece, free: new Map(), carry, throws: new Map() };
+    const flightLit: FlightWorld = { ...flight, platforms: [...flight.platforms, ...stage.platforms.filter((p) => unlit.has(p.id)).map((p) => ({ ...p, broken: false }))] };
+    const L: Layout = { g, plats, flight, flightLit, piece, free: new Map(), carry, throws: new Map() };
     layouts.set(lk, L);
     return L;
   };
@@ -536,6 +550,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     knots: knots.map(() => false),
     tipped: teapots.map(() => false),
     moons: moons.map(() => false),
+    cradled: cradles.map(() => false),
   };
   // he comes in at the room's left edge: the ground there
   {
@@ -565,8 +580,17 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   };
   const clone = (s: State): State => ({
     ...s, items: [...s.items], levers: [...s.levers], beetles: [...s.beetles], latched: [...s.latched], logs: [...s.logs], traded: [...s.traded], wound: [...s.wound],
-    bent: [...s.bent], knots: [...s.knots], tipped: [...s.tipped], moons: [...s.moons],
+    bent: [...s.bent], knots: [...s.knots], tipped: [...s.tipped], moons: [...s.moons], cradled: [...s.cradled],
   });
+  /** a glowing thing put down or landing at (plat, x): in an unlatched cradle's mouth there it latches it, and rolls home to his feet */
+  const intoCradle = (t: State, k: number, plat: number, x: number): boolean => {
+    if (!ITEM[items[k].pc.variant].light) return false;
+    const ci = cradles.findIndex((c, i) => !t.cradled[i] && c.plat === plat && Math.abs(x - c.x) <= CRADLE.mouth);
+    if (ci < 0) return false;
+    t.cradled[ci] = true;
+    t.items[k] = ground.has(t.pid) ? groundLoc(k, t.pid, t.rx) : lose(k);
+    return true;
+  };
 
   while (queue.length && !solved) {
     const s = queue.shift()!;
@@ -707,6 +731,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     // carrying: set it down here (in front of him, on a plate here, by a beetle), or into a basket in reach
     const spots = new Set<number>([s.rx]);
     for (const pl of plates) if (onHere(pl.plat, pl.x)) spots.add(Math.round(pl.x));
+    for (const c of cradles) if (onHere(c.plat, c.x)) spots.add(Math.round(c.x));
     beetles.forEach((b, bi) => {
       if (s.beetles[bi] !== 'a' || b.plat !== here.id) return;
       for (const dx of [-60, 60, -(b.spec.sight ?? BEETLE.sight) + 12, (b.spec.sight ?? BEETLE.sight) - 12]) spots.add(Math.round(b.x + dx));
@@ -714,7 +739,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     for (const x of spots) {
       if (x < here.x || x > here.x + here.width) continue;
       const t = clone(s);
-      t.items[held] = ground.has(here.id) ? groundLoc(held, here.id, x) : lose(held);
+      if (!intoCradle(t, held, here.id, x)) t.items[held] = ground.has(here.id) ? groundLoc(held, here.id, x) : lose(held);
       t.plate = -1;
       push(t);
     }
@@ -728,7 +753,13 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
     });
     // throw it, up or forward, from anywhere along here, facing either way
     const r = ITEM[items[held].pc.variant].r;
-    const tk = `${hk}:${r}`;
+    // (the glow-BEAD flies with the light-only ledges solid: its own light shows each before its body can touch it (r 12, light 200),
+    //  puzzlePlay.ts lights() lights a flying thing, the ledges re-light each frame and the flight steps against them. A flying MUSHROOM
+    //  lights ledges the same way in play, and the check does not yet model it: 3-2's glowHigh-2 (seed 1) then has a second way, a
+    //  mushroom thrown up onto the high ledge instead of the light lifted (the lead's ruling 12-11, a next-list item; ENG-38C))
+    const glowing = items[held].pc.variant === 'bead';
+    const fw = glowing ? L.flightLit : L.flight;
+    const tk = `${hk}:${r}:${glowing ? 'lit' : ''}`;
     let outs = L.throws.get(tk);
     if (!outs) {
       outs = [];
@@ -738,8 +769,8 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
         if (inGate(x)) continue;
         for (const f of [1, -1] as const) for (const kind of ['up', 'fwd'] as const) {
           const b = throwStart(kind, x, here.y, f);
-          if (kind === 'up') aimUp(b, L.flight);
-          const { end, knocked } = flyAll(b, L.flight, r);
+          if (kind === 'up') aimUp(b, fw);
+          const { end, knocked } = flyAll(b, fw, r);
           const rest = end.kind === 'ground' ? (ground.has(end.plat) ? { plat: end.plat, x: end.x } : { lost: true as const }) : end.kind === 'basket' ? { basket: end.idx } : { lost: true as const };
           outs.push(knocked.length ? { knocked, rest } : rest);
         }
@@ -752,7 +783,7 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
       t.plate = -1;
       const rest = 'knocked' in out ? out.rest : out;
       if ('knocked' in out) for (const li of out.knocked) { if (li < levers.length) t.levers[li] = !t.levers[li]; else t.knots[li - levers.length] = true; }
-      t.items[held] = 'lost' in rest ? lose(held) : 'basket' in rest ? `b${rest.basket}` : groundLoc(held, rest.plat, rest.x);
+      if (!('plat' in rest && intoCradle(t, held, rest.plat, rest.x))) t.items[held] = 'lost' in rest ? lose(held) : 'basket' in rest ? `b${rest.basket}` : groundLoc(held, rest.plat, rest.x);
       const k = keyOf(t);
       if (doneThrows.has(k)) continue;
       doneThrows.add(k);

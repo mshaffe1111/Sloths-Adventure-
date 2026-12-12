@@ -113,6 +113,8 @@ export interface GuideView {
   flight: boolean;
   /** 7-4's slide (w7SlideRun.ts): the view is behind Pokey's back, and no story aside covers the flume ahead */
   slide?: boolean;
+  /** the stage names its places and the lost watch helps (lostWatch.ts, ENG-37B): the back-and-forth stuck watch keeps quiet (one voice) */
+  lostWatch?: boolean;
   levelH: number;
   enemies: readonly GuideEnemy[];
   platforms: readonly GuidePlatform[];
@@ -121,6 +123,8 @@ export interface GuideView {
   collectibles: readonly GuideCollectible[];
   hazards: readonly GuideThing[];
   bushes: readonly GuideBush[];
+  /** the right fern Dot's "Hmm, that fern..." perches on (fernPiece.ts help: world px), NaN with none */
+  fernHelp: { x: number; y: number };
   /** World 5's cocoons and closing orchids (empty elsewhere) */
   w5: readonly GuideW5[];
   /** in a puzzle room, the part of the puzzle that matters now (empty elsewhere) */
@@ -189,6 +193,7 @@ export function emptyGuideView(): GuideView {
     collectibles: NONE,
     hazards: NONE,
     bushes: NONE,
+    fernHelp: { x: NaN, y: NaN },
     kit: NONE,
     moments: NONE,
     w5: NONE,

@@ -1,3 +1,4 @@
+// (ENG-SLOT: the walk-under slot rule off here (`slots: false`): this test judges reachability exactly as on main. ENG-SLOT found World 4's 4-1/4-6 rolls carry walk-under slots at their 24-px shelves (a known live fault, the lead's next list); tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildProtoStage, type StagePlan } from './protoStage.ts';
@@ -50,7 +51,7 @@ test('the climbs: no miss off a hop gap falls more than 450 px (4-1, 4-6, 4-3, 4
 /** the check's fewest moves from the spawn to the shrine's branch */
 function moves(st: GeneratedStage): number {
   let g: CheckGraph | null = null;
-  const res = validateStage(st, { inspect: (q) => (g = q) });
+  const res = validateStage(st, { inspect: (q) => (g = q), slots: false });
   assert.ok(res.ok, res.errors.slice(0, 3).join('; '));
   const graph = g as unknown as CheckGraph;
   const spawn = st.platforms.filter((p) => p.x <= st.spawnX && p.x + p.width >= st.spawnX && p.y >= st.spawnY - 10).sort((p, q) => p.y - q.y)[0];

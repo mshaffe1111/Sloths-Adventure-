@@ -1,0 +1,46 @@
+# 3-5-middle-easy-sideways-loff on 9130c1c79 (the head), vite dev, pagebot2 (the lead's pagebot + Dot's queue's own card events + the exit scene's moment); save: lessons off (&lessons=off)
+{"stage":"3-5","bot":"middle","setting":"easy","orient":"sideways","wall":298,"end":"shrine","g":289.5,"x":28764,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.6s x383: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.6s x639: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.9s x1016: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.4s x1163: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 14.5s x2701: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 21.4s x3975: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 22.4s x4270: Dot+1Nope. I'll be right here. In the light. Where the light is.
+  SAID 38s x7281: DotIn the moss! Hold still!
+  SAID 39.1s x7398: Dot+1In the moss! Hold still!
+  SAID 58.5s x10543: DotDon't. Move.
+  SAID 59s x10700: Dot+1Don't. Move.
+  SAID 63.3s x11072: DotDon't. Move.
+  SAID 134.1s x14437: DotIt stops at the light! ...Can we live here?
+  SAID 148.7s x17098: DotIt goes where the noise goes. So give it one.
+  SAID 269.3s x24443: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 285.2s x27914: DotNearly right is a terrible kind of right.
+  SAID 291.3s x28764: EXIT SCENE (the clear card or the world's scene; Dot's guide off) 1.9 s (wall) after the door
+  CARD 2.5s x356 start #1 info engine:Too dark? Stand still. The glowwo | Too dark? Stand still. The glowworms will wake.
+  CARD 4.73s x710 end:tapped #1 info engine:Too dark? Stand still. The glowwo | Too dark? Stand still. The glowworms will wake.
+  CARD 5.37s x885 start #2 info story:F | One of these plants isn't like the others. Hmm.
+  CARD 17.3s x3202 end:read #2 info story:F | One of these plants isn't like the others. Hmm.
+  CARD 21.33s x3966 start #3 story engine:Nope. I'll be right here. In the  | Nope. I'll be right here. In the light. Where the light is.
+  CARD 37.9s x7263 end:cut #3 story engine:Nope. I'll be right here. In the  | Nope. I'll be right here. In the light. Where the light is.
+  CARD 37.9s x7263 start #4 teach engine:In the moss! Hold still! | In the moss! Hold still!
+  CARD 50.57s x9377 end:read #4 teach engine:In the moss! Hold still! | In the moss! Hold still!
+  CARD 58.37s x10515 start #5 story engine:Don't. Move. | Don't. Move.
+  CARD 71.03s x11107 end:read #5 story engine:Don't. Move. | Don't. Move.
+  CARD 133.77s x14357 start #6 story engine:It stops at the light! ...Can we  | It stops at the light! ...Can we live here?
+  CARD 143.07s x16417 end:cleared #6 story engine:It stops at the light! ...Can we  | It stops at the light! ...Can we live here?
+  CARD 148.17s x16960 start #7 teach engine:It goes where the noise goes. So  | It goes where the noise goes. So give it one.
+  CARD 168.27s x19375 end:read #7 teach engine:It goes where the noise goes. So  | It goes where the noise goes. So give it one.
+  CARD 269.17s x24415 start #8 story engine:It's going back to sleep. Grandma | It's going back to sleep. Grandma was nearly right.
+  CARD 284.27s x27656 end:read #8 story engine:It's going back to sleep. Grandma | It's going back to sleep. Grandma was nearly right.
+  CARD 284.87s x27822 start #9 story engine:Nearly right is a terrible kind o | Nearly right is a terrible kind of right.
+EXIT 0
+# trace.py (easy)
+ok         3950 -> x3975   lag    25 @  21.4s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x7281   lag    31 @  38.0s  teach  In the moss! Hold still!
+ok        10500 -> x10543  lag    43 @  58.5s  Dot    Don't. Move.
+ok        14350 -> x14437  lag    87 @ 134.1s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17098  lag   388 @ 148.7s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24443  lag    43 @ 269.3s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27914  lag   264 @ 285.2s  Dot    Nearly right is a terrible kind of right
+BAR PASS

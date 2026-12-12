@@ -1,0 +1,11 @@
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot H1-river-room-middle-upright.png {"t":3.97,"px":13700,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot H2-river-room-end-by-the-shrine-upright.png {"t":6.23,"px":14130,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot H3-river-room-world-edge-upright.png {"t":8.53,"px":14315,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 10-card
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot H1-river-room-middle-sideways.png {"t":3.97,"px":13700,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot H2-river-room-end-by-the-shrine-sideways.png {"t":6.23,"px":14130,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot H3-river-room-world-edge-sideways.png {"t":8.53,"px":14315,"py":1300,"hp":5,"hang":false,"down":false,"said":""}
+shot 10-card
+no page errors

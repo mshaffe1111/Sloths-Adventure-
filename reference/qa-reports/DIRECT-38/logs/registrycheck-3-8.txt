@@ -1,0 +1,2 @@
+registrycheck 3-8 on 91ec282b4, 6:02 PM
+registrycheck 3-8: a hand-made level, its sheets registered (its preload row covers both settings' builds)

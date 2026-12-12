@@ -97,9 +97,13 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('stealth', 'Footprints in a Circle', 'Something huge is walking in the dark. Follow its footprints.'),
     S('sprint', 'The Humming Glowworms', 'Stand still and listen. Then creep along to the hum.'),
     S('stealth', 'Sleeping Vines', 'The old thorn vines are asleep. Do not wake them.'),
-    S('relic_hunt', "Grandma's Things", "Dot hid Grandma's things in the ferns. Find {n} of them.", 5),
-    S('relic_hunt', 'Which Fern?', 'All ferns look alike. Find {n} more of Grandma\'s things.', 6),
-    S('vine_runner', 'Thorn Vine Swing', 'Swing past the thorn vines without touching the thorns.'),
+    // (3-6 is a direct level (direct/level36.ts): its goal is the two fern doors' things, so the exit is never locked once he is through
+    //  them (the lead's ruling A, DIRECT-36 1:53 PM; the board's 3-6.md "the exit is never locked"); the end card still counts all five)
+    { ...S('relic_hunt', "Grandma's Things", "Dot hid Grandma's things in the ferns. Find {n} of them.", 2), count: 2 },
+    // (3-7 is a direct level (direct/level37.ts): a loop round a hub to the hidden door, no count)
+    S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'),
+    // (3-8 is a direct level (direct/level38.ts): the glow-bead, thrown up and followed)
+    S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the light.'),
     S('gauntlet', "The Prowler's Ring", "Break out of the Prowler's ring and reach the shrine."),
   ],
   // ACT II · THE COST

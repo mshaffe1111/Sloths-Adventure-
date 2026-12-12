@@ -1,0 +1,37 @@
+# pagebot 3-5-middle-easy-sideways on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c (vite dev, the lead's pagebot.mjs, fresh save)
+Fri Dec 11 12:43:33 EST 2026
+{"stage":"3-5","bot":"middle","setting":"easy","orient":"sideways","wall":368,"end":"shrine","g":360.3,"x":28768,"exitX":28800,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[11,11],"endText":"WORLD 3 · ALL FERNS LOOK ALIKE SKIP SCENE WORLD 3 All Ferns Look Alike TAP TO CONTINUE"}
+  SAID 2.5s x347: DotToo dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 3.5s x549: Dot+2Too dark? Stand still. The glowworms will wake.Tap here when you've read it. I'll wait!
+  SAID 5.7s x876: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 6.2s x998: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 12.4s x2095: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 14.4s x2573: Dot+3One of these plants isn't like the others. Hmm.Skip tips
+  SAID 18.5s x3282: DotA flag! Fall, and you start again here.
+  SAID 19s x3392: Dot+1A flag! Fall, and you start again here.
+  SAID 22.1s x4076: DotNope. I'll be right here. In the light. Where the light is.
+  SAID 22.6s x4215: Dot+2Nope. I'll be right here. In the light. Where the light is.
+  SAID 37.5s x7202: DotFlick up by the post to grab on.
+  SAID 38.1s x7217: Dot+2Flick up by the post to grab on.
+  SAID 38.6s x7364: Dot+3Flick up by the post to grab on.
+  SAID 39.6s x7401: DotIn the moss! Hold still!
+  SAID 40.1s x7517: Dot+3In the moss! Hold still!
+  SAID 52.1s x9622: Dot+2In the moss! Hold still!
+  SAID 53.1s x9898: DotFlick up by the post to grab on.
+  SAID 53.6s x9950: Dot+1Flick up by the post to grab on.
+  SAID 57.4s x10349: DotSlide your thumb to creep along.
+  SAID 57.9s x10394: Dot+2Slide your thumb to creep along.
+  SAID 58.9s x10501: Dot+3Slide your thumb to creep along.
+  SAID 59.4s x10501: DotDon't. Move.
+  SAID 59.9s x10501: Dot+3Don't. Move.
+  SAID 63.1s x10501: Dot+2Don't. Move.
+  SAID 64.1s x10501: DotTap to punch it when it's close.
+  SAID 64.7s x10501: Dot+1Tap to punch it when it's close.
+  SAID 67.2s x10501: DotSlide your thumb to creep along.
+  SAID 168.9s x14506: DotIt stops at the light! ...Can we live here?
+  SAID 184.3s x17077: DotIt goes where the noise goes. So give it one.
+  SAID 337.8s x24489: PokeyIt's going back to sleep. Grandma was nearly right.
+  SAID 355.2s x27803: DotNearly right is a terrible kind of right.
+  SAID 359.3s x28574: Dot+1Nearly right is a terrible kind of right.
+EXIT 0
+Fri Dec 11 12:49:45 EST 2026

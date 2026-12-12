@@ -1,0 +1,13 @@
+# 3-7-adult-normal-upright-fresh on ee0fbf787 (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":150.1,"x":15563,"exitX":15600,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+EXIT 0
+ok         8500 -> x8154   lag  -346 @   2.5s  Dot    Do you hear humming? I don't like hummin
+MISSING    9900  Dot    Dead end. Lovely.
+MISSING   10250  Dot    The humming's coming from over there. Across. Wh
+ok         1200 -> x1662   lag   462 @  69.0s  Dot    It was hanging there the whole time?!
+ok         8300 -> x8310   lag    10 @ 109.3s  Dot    That's the big knot! We were down there!
+ok        10100 -> x10198  lag    98 @ 127.1s  Dot    That's our dead end. I hate it from up h
+ok        12850 -> x13120  lag   270 @ 140.9s  Dot    It's a river. A glowing river.
+ok        14150 -> x14658  lag   508 @ 146.5s  Dot    Okay, I take back some of what I said ab
+MISSING   14900  Pokey  We just weren't listening yet.
+BAR FAIL (3)

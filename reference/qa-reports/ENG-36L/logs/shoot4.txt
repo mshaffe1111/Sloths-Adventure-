@@ -1,0 +1,50 @@
+upright normal before {"stage":"3-89","lamp":true,"easy":false}
+shot 1-light-shape-upright-before.png {"lo":0.102,"hi":0.997,"at":0.102,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-upright-before.png {"lo":0.1,"hi":0.997,"at":0.307,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-upright-before.png {"lo":0.1,"hi":1,"at":0.1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-upright-before.png {"lo":0.1,"hi":0.995,"at":0.1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-upright-before.png {"lo":0.1,"hi":0.992,"px":2600,"py":470,"climbing":false}
+upright normal after {"stage":"3-89","lamp":true,"easy":false}
+shot 1-light-shape-upright-after.png {"lo":0.152,"hi":1,"at":1,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-upright-after.png {"lo":0.15,"hi":1,"at":1,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-upright-after.png {"lo":0.15,"hi":1,"at":1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-upright-after.png {"lo":0.15,"hi":1,"at":0.875,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-upright-after.png {"lo":0.15,"hi":1,"px":2600,"py":470,"climbing":false}
+sideways normal before {"stage":"3-89","lamp":true,"easy":false}
+shot 1-light-shape-sideways-before.png {"lo":0.102,"hi":1,"at":0.102,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-sideways-before.png {"lo":0.1,"hi":1,"at":0.309,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-sideways-before.png {"lo":0.1,"hi":1,"at":0.1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-sideways-before.png {"lo":0.1,"hi":1,"at":0.1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-sideways-before.png {"lo":0.1,"hi":1,"px":2600,"py":470,"climbing":false}
+sideways normal after {"stage":"3-89","lamp":true,"easy":false}
+shot 1-light-shape-sideways-after.png {"lo":0.152,"hi":1,"at":1,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-sideways-after.png {"lo":0.15,"hi":1,"at":1,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-sideways-after.png {"lo":0.15,"hi":1,"at":1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-sideways-after.png {"lo":0.15,"hi":1,"at":1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-sideways-after.png {"lo":0.15,"hi":1,"px":2600,"py":470,"climbing":false}
+upright easy before {"stage":"3-89","lamp":true,"easy":true}
+shot 1-light-shape-upright-easy-before.png {"lo":0.102,"hi":0.998,"at":0.102,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-upright-easy-before.png {"lo":0.1,"hi":0.996,"at":0.302,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-upright-easy-before.png {"lo":0.1,"hi":1,"at":0.1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-upright-easy-before.png {"lo":0.1,"hi":0.994,"at":0.1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-upright-easy-before.png {"lo":0.1,"hi":0.993,"px":2600,"py":470,"climbing":false}
+upright easy after {"stage":"3-89","lamp":true,"easy":true}
+shot 1-light-shape-upright-easy-after.png {"lo":0.152,"hi":1,"at":1,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-upright-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-upright-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-upright-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-upright-easy-after.png {"lo":0.15,"hi":1,"px":2600,"py":470,"climbing":false}
+sideways easy before {"stage":"3-89","lamp":true,"easy":true}
+shot 1-light-shape-sideways-easy-before.png {"lo":0.102,"hi":1,"at":0.102,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-sideways-easy-before.png {"lo":0.1,"hi":1,"at":0.316,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-sideways-easy-before.png {"lo":0.1,"hi":1,"at":0.1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-sideways-easy-before.png {"lo":0.1,"hi":1,"at":0.1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-sideways-easy-before.png {"lo":0.1,"hi":1,"px":2600,"py":470,"climbing":false}
+sideways easy after {"stage":"3-89","lamp":true,"easy":true}
+shot 1-light-shape-sideways-easy-after.png {"lo":0.152,"hi":1,"at":1,"px":860,"py":770,"climbing":false}
+shot 2-vine-climb-sideways-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":1276,"py":595,"climbing":true}
+shot 3-pit-rim-sideways-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":1656,"py":470,"climbing":false}
+shot 4-crumble-cracks-sideways-easy-after.png {"lo":0.15,"hi":1,"at":1,"px":2160,"py":470,"climbing":false}
+shot 5-darkest-sideways-easy-after.png {"lo":0.15,"hi":1,"px":2600,"py":470,"climbing":false}
+no page errors
+EXIT 0

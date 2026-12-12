@@ -1,0 +1,143 @@
+TAP version 13
+# Subtest: P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+ok 1 - P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+  ---
+  duration_ms: 6.886041
+  type: 'test'
+  ...
+# Subtest: P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+ok 2 - P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+  ---
+  duration_ms: 2.446968
+  type: 'test'
+  ...
+# Subtest: P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+ok 3 - P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+  ---
+  duration_ms: 1.220286
+  type: 'test'
+  ...
+# Subtest: P5 the level check reads a loop's flags in its met order, and the toy (its roof root join-compliant, as 3-7 hangs it) is CLEAN
+ok 4 - P5 the level check reads a loop's flags in its met order, and the toy (its roof root join-compliant, as 3-7 hangs it) is CLEAN
+  ---
+  duration_ms: 40.143513
+  type: 'test'
+  ...
+# Subtest: P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 5 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 156.681686
+  type: 'test'
+  ...
+# Subtest: P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 6 - P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 78.245374
+  type: 'test'
+  ...
+# Subtest: P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+ok 7 - P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  ---
+  duration_ms: 4.480731
+  type: 'test'
+  ...
+# Subtest: P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+ok 8 - P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  ---
+  duration_ms: 3.571369
+  type: 'test'
+  ...
+# Subtest: P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+ok 9 - P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+  ---
+  duration_ms: 1.28072
+  type: 'test'
+  ...
+# Subtest: the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+ok 10 - the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+  ---
+  duration_ms: 0.459258
+  type: 'test'
+  ...
+# Subtest: P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+ok 11 - P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+  ---
+  duration_ms: 0.330475
+  type: 'test'
+  ...
+# Subtest: P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+ok 12 - P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+  ---
+  duration_ms: 0.841433
+  type: 'test'
+  ...
+# Subtest: P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 13 - P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  ---
+  duration_ms: 49.515746
+  type: 'test'
+  ...
+# Subtest: P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 14 - P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  ---
+  duration_ms: 34.988843
+  type: 'test'
+  ...
+# Subtest: P2 the knot: crossed either way; not by standing on it
+ok 15 - P2 the knot: crossed either way; not by standing on it
+  ---
+  duration_ms: 0.173636
+  type: 'test'
+  ...
+# Subtest: P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+ok 16 - P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+  ---
+  duration_ms: 0.059079
+  type: 'test'
+  ...
+# Subtest: P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+ok 17 - P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+  ---
+  duration_ms: 2.234589
+  type: 'test'
+  ...
+# Subtest: P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+ok 18 - P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 3.119099
+  type: 'test'
+  ...
+# Subtest: P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+ok 19 - P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 2.653446
+  type: 'test'
+  ...
+# Subtest: P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+ok 20 - P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+  ---
+  duration_ms: 5.861972
+  type: 'test'
+  ...
+# Subtest: P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 21 - P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 13.317698
+  type: 'test'
+  ...
+# Subtest: P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 22 - P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 10.132027
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4932.486771
+EXIT 0

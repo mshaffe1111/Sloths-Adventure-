@@ -1,0 +1,12 @@
+HEAD 177ee3955 start 11:06 AM
+tsc exit 0
+whole exit 0
+# speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 39.1 ms median of 75 (min 32, max 56; 58 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 1.48; raw thread CPU p90 228 ms, max 530 ms; scaled p90 339 ms, max 780 ms (25 stages)
+ok 25 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 26 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+# tests 26
+# pass 26
+# fail 0
+lock exit 0
+lock: 102/102 stages unchanged
+EXIT 0 11:09 AM

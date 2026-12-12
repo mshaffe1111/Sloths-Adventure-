@@ -1,0 +1,802 @@
+﻿2026-12-11T17:18:03.0996466Z Current runner version: '2.338.2'
+2026-12-11T17:18:03.1016079Z ##[group]Runner Image Provisioner
+2026-12-11T17:18:03.1016854Z Hosted Compute Agent
+2026-12-11T17:18:03.1017282Z Version: 20261111.635
+2026-12-11T17:18:03.1017777Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T17:18:03.1018320Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T17:18:03.1018814Z Worker ID: {2807f92f-b27f-428f-841c-b892abefebb6}
+2026-12-11T17:18:03.1019346Z Region: us-west-2
+2026-12-11T17:18:03.1019754Z Cloud: AWS
+2026-12-11T17:18:03.1020254Z ##[endgroup]
+2026-12-11T17:18:03.1021422Z ##[group]Operating System
+2026-12-11T17:18:03.1021869Z Ubuntu
+2026-12-11T17:18:03.1022277Z 26.04.1
+2026-12-11T17:18:03.1022638Z LTS
+2026-12-11T17:18:03.1023012Z ##[endgroup]
+2026-12-11T17:18:03.1023418Z ##[group]Runner Image
+2026-12-11T17:18:03.1023850Z Image: ubuntu-26.04
+2026-12-11T17:18:03.1024246Z Version: 20261129.15.1
+2026-12-11T17:18:03.1025201Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T17:18:03.1026548Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T17:18:03.1027237Z ##[endgroup]
+2026-12-11T17:18:03.1028244Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T17:18:03.1029978Z Contents: read
+2026-12-11T17:18:03.1030425Z Metadata: read
+2026-12-11T17:18:03.1030818Z ##[endgroup]
+2026-12-11T17:18:03.1032345Z Secret source: Actions
+2026-12-11T17:18:03.1033019Z Cache mode: write
+2026-12-11T17:18:03.1033500Z Prepare workflow directory
+2026-12-11T17:18:03.1268293Z Prepare all required actions
+2026-12-11T17:18:03.1305073Z Getting action download info
+2026-12-11T17:18:03.6104398Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T17:18:05.6201110Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T17:18:05.9249688Z Uses: mshaffe1111/Sloths-Adventure-/.github/workflows/gates.yml@refs/heads/release-0.10.10 (5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c)
+2026-12-11T17:18:05.9254289Z Complete job name: gates / rolled (6)
+2026-12-11T17:18:05.9956572Z ##[group]Run actions/checkout@v4
+2026-12-11T17:18:05.9957888Z with:
+2026-12-11T17:18:05.9958726Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-11T17:18:05.9966034Z   token: ***
+2026-12-11T17:18:05.9966945Z   ssh-strict: true
+2026-12-11T17:18:05.9967731Z   ssh-user: git
+2026-12-11T17:18:05.9968533Z   persist-credentials: true
+2026-12-11T17:18:05.9969415Z   clean: true
+2026-12-11T17:18:05.9970207Z   sparse-checkout-cone-mode: true
+2026-12-11T17:18:05.9971146Z   fetch-depth: 1
+2026-12-11T17:18:05.9971953Z   fetch-tags: false
+2026-12-11T17:18:05.9972757Z   show-progress: true
+2026-12-11T17:18:05.9973572Z   lfs: false
+2026-12-11T17:18:05.9974306Z   submodules: false
+2026-12-11T17:18:05.9975134Z   set-safe-directory: true
+2026-12-11T17:18:05.9976162Z   allow-unsafe-pr-checkout: false
+2026-12-11T17:18:05.9977373Z ##[endgroup]
+2026-12-11T17:18:08.3353178Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-11T17:18:08.3354890Z ##[group]Getting Git version info
+2026-12-11T17:18:08.3355484Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-11T17:18:08.3356509Z [command]/usr/bin/git version
+2026-12-11T17:18:08.3357931Z git version 2.56.1
+2026-12-11T17:18:08.3370776Z ##[endgroup]
+2026-12-11T17:18:08.3382002Z Temporarily overriding HOME='/home/runner/work/_temp/eb69d652-1e3b-452d-b108-b11b703e2009' before making global git config changes
+2026-12-11T17:18:08.3383226Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T17:18:08.3386187Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-11T17:18:08.3769671Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-11T17:18:08.3783029Z ##[group]Initializing the repository
+2026-12-11T17:18:08.3797122Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-11T17:18:08.4289909Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T17:18:08.4290735Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T17:18:08.4291506Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T17:18:08.4292025Z hint: call:
+2026-12-11T17:18:08.4292333Z hint:
+2026-12-11T17:18:08.4292775Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T17:18:08.4293170Z hint:
+2026-12-11T17:18:08.4293573Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T17:18:08.4294243Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T17:18:08.4294672Z hint:
+2026-12-11T17:18:08.4295018Z hint: 	git branch -m <name>
+2026-12-11T17:18:08.4295325Z hint:
+2026-12-11T17:18:08.4295876Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T17:18:08.4317653Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-11T17:18:08.4326564Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-11T17:18:08.4386614Z ##[endgroup]
+2026-12-11T17:18:08.4387165Z ##[group]Disabling automatic garbage collection
+2026-12-11T17:18:08.4388885Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T17:18:08.4413094Z ##[endgroup]
+2026-12-11T17:18:08.4413644Z ##[group]Setting up auth
+2026-12-11T17:18:08.4418908Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T17:18:08.4441893Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T17:18:08.7860940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T17:18:08.7884417Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T17:18:08.8068492Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T17:18:08.8090992Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T17:18:08.8269797Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T17:18:08.8294316Z ##[endgroup]
+2026-12-11T17:18:08.8294721Z ##[group]Fetching the repository
+2026-12-11T17:18:08.8300595Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c:refs/remotes/origin/release-0.10.10
+2026-12-11T17:20:49.7133673Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-11T17:20:49.7134340Z  * [new ref]           5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c -> origin/release-0.10.10
+2026-12-11T17:20:49.7145077Z ##[endgroup]
+2026-12-11T17:20:49.7146385Z ##[group]Determining the checkout info
+2026-12-11T17:20:49.7157661Z ##[endgroup]
+2026-12-11T17:20:49.7158286Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T17:20:49.7182958Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T17:20:49.7204173Z ##[group]Checking out the ref
+2026-12-11T17:20:49.7206401Z [command]/usr/bin/git checkout --progress --force -B release-0.10.10 refs/remotes/origin/release-0.10.10
+2026-12-11T17:20:50.7741206Z Updating files:   7% (2206/27897)
+2026-12-11T17:20:50.9059831Z Updating files:   8% (2232/27897)
+2026-12-11T17:20:51.0741906Z Updating files:   9% (2511/27897)
+2026-12-11T17:20:51.2377393Z Updating files:  10% (2790/27897)
+2026-12-11T17:20:51.3456763Z Updating files:  11% (3069/27897)
+2026-12-11T17:20:51.4094788Z Updating files:  12% (3348/27897)
+2026-12-11T17:20:51.5538959Z Updating files:  13% (3627/27897)
+2026-12-11T17:20:51.7304383Z Updating files:  14% (3906/27897)
+2026-12-11T17:20:51.7424473Z Updating files:  15% (4185/27897)
+2026-12-11T17:20:51.8537839Z Updating files:  15% (4225/27897)
+2026-12-11T17:20:52.0080849Z Updating files:  16% (4464/27897)
+2026-12-11T17:20:52.2493967Z Updating files:  17% (4743/27897)
+2026-12-11T17:20:52.5092610Z Updating files:  18% (5022/27897)
+2026-12-11T17:20:52.7002233Z Updating files:  19% (5301/27897)
+2026-12-11T17:20:52.7422822Z Updating files:  20% (5580/27897)
+2026-12-11T17:20:52.8208088Z Updating files:  20% (5641/27897)
+2026-12-11T17:20:52.8956943Z Updating files:  21% (5859/27897)
+2026-12-11T17:20:53.0004532Z Updating files:  22% (6138/27897)
+2026-12-11T17:20:53.0729761Z Updating files:  23% (6417/27897)
+2026-12-11T17:20:53.1276363Z Updating files:  24% (6696/27897)
+2026-12-11T17:20:53.2681466Z Updating files:  25% (6975/27897)
+2026-12-11T17:20:53.3133655Z Updating files:  26% (7254/27897)
+2026-12-11T17:20:53.3811888Z Updating files:  27% (7533/27897)
+2026-12-11T17:20:53.4568475Z Updating files:  28% (7812/27897)
+2026-12-11T17:20:53.5278979Z Updating files:  29% (8091/27897)
+2026-12-11T17:20:53.6011264Z Updating files:  30% (8370/27897)
+2026-12-11T17:20:53.6763886Z Updating files:  31% (8649/27897)
+2026-12-11T17:20:53.7433317Z Updating files:  32% (8928/27897)
+2026-12-11T17:20:53.9517465Z Updating files:  32% (8982/27897)
+2026-12-11T17:20:54.0758478Z Updating files:  33% (9207/27897)
+2026-12-11T17:20:54.0841113Z Updating files:  34% (9485/27897)
+2026-12-11T17:20:54.1178415Z Updating files:  35% (9764/27897)
+2026-12-11T17:20:54.1771308Z Updating files:  36% (10043/27897)
+2026-12-11T17:20:54.2041343Z Updating files:  37% (10322/27897)
+2026-12-11T17:20:54.2798566Z Updating files:  38% (10601/27897)
+2026-12-11T17:20:54.3309692Z Updating files:  39% (10880/27897)
+2026-12-11T17:20:54.4447628Z Updating files:  40% (11159/27897)
+2026-12-11T17:20:54.5527968Z Updating files:  41% (11438/27897)
+2026-12-11T17:20:54.6843096Z Updating files:  42% (11717/27897)
+2026-12-11T17:20:54.7430592Z Updating files:  43% (11996/27897)
+2026-12-11T17:20:54.7991995Z Updating files:  43% (12084/27897)
+2026-12-11T17:20:54.8680841Z Updating files:  44% (12275/27897)
+2026-12-11T17:20:54.8889912Z Updating files:  45% (12554/27897)
+2026-12-11T17:20:54.9193797Z Updating files:  46% (12833/27897)
+2026-12-11T17:20:55.0016597Z Updating files:  47% (13112/27897)
+2026-12-11T17:20:55.0224765Z Updating files:  48% (13391/27897)
+2026-12-11T17:20:55.0438385Z Updating files:  49% (13670/27897)
+2026-12-11T17:20:55.0500283Z Updating files:  50% (13949/27897)
+2026-12-11T17:20:55.0838921Z Updating files:  51% (14228/27897)
+2026-12-11T17:20:55.1632828Z Updating files:  52% (14507/27897)
+2026-12-11T17:20:55.1973319Z Updating files:  53% (14786/27897)
+2026-12-11T17:20:55.2248004Z Updating files:  54% (15065/27897)
+2026-12-11T17:20:55.2914466Z Updating files:  55% (15344/27897)
+2026-12-11T17:20:55.3593996Z Updating files:  56% (15623/27897)
+2026-12-11T17:20:55.5026633Z Updating files:  57% (15902/27897)
+2026-12-11T17:20:55.6555509Z Updating files:  58% (16181/27897)
+2026-12-11T17:20:55.7520080Z Updating files:  59% (16460/27897)
+2026-12-11T17:20:55.8082414Z Updating files:  59% (16682/27897)
+2026-12-11T17:20:55.9985968Z Updating files:  60% (16739/27897)
+2026-12-11T17:20:56.3816541Z Updating files:  61% (17018/27897)
+2026-12-11T17:20:56.4158595Z Updating files:  62% (17297/27897)
+2026-12-11T17:20:56.4576871Z Updating files:  63% (17576/27897)
+2026-12-11T17:20:56.4920021Z Updating files:  64% (17855/27897)
+2026-12-11T17:20:56.5477584Z Updating files:  65% (18134/27897)
+2026-12-11T17:20:56.7438227Z Updating files:  66% (18413/27897)
+2026-12-11T17:20:56.8374321Z Updating files:  66% (18591/27897)
+2026-12-11T17:20:56.9225053Z Updating files:  67% (18691/27897)
+2026-12-11T17:20:56.9872600Z Updating files:  68% (18970/27897)
+2026-12-11T17:20:57.0771365Z Updating files:  69% (19249/27897)
+2026-12-11T17:20:57.1905997Z Updating files:  70% (19528/27897)
+2026-12-11T17:20:57.3188045Z Updating files:  71% (19807/27897)
+2026-12-11T17:20:57.4147038Z Updating files:  72% (20086/27897)
+2026-12-11T17:20:57.5909554Z Updating files:  73% (20365/27897)
+2026-12-11T17:20:57.7146466Z Updating files:  74% (20644/27897)
+2026-12-11T17:20:57.7422240Z Updating files:  75% (20923/27897)
+2026-12-11T17:20:57.8214288Z Updating files:  75% (20974/27897)
+2026-12-11T17:20:58.0104412Z Updating files:  76% (21202/27897)
+2026-12-11T17:20:58.2530575Z Updating files:  77% (21481/27897)
+2026-12-11T17:20:58.4196152Z Updating files:  78% (21760/27897)
+2026-12-11T17:20:58.5537339Z Updating files:  79% (22039/27897)
+2026-12-11T17:20:58.7475871Z Updating files:  80% (22318/27897)
+2026-12-11T17:20:58.8028881Z Updating files:  80% (22535/27897)
+2026-12-11T17:20:59.0843435Z Updating files:  81% (22597/27897)
+2026-12-11T17:20:59.1126668Z Updating files:  82% (22876/27897)
+2026-12-11T17:20:59.4305252Z Updating files:  83% (23155/27897)
+2026-12-11T17:20:59.6776949Z Updating files:  84% (23434/27897)
+2026-12-11T17:20:59.7410951Z Updating files:  85% (23713/27897)
+2026-12-11T17:20:59.7418382Z Updating files:  86% (23992/27897)
+2026-12-11T17:20:59.7683559Z Updating files:  86% (24013/27897)
+2026-12-11T17:20:59.7867089Z Updating files:  87% (24271/27897)
+2026-12-11T17:20:59.8070687Z Updating files:  88% (24550/27897)
+2026-12-11T17:20:59.8208117Z Updating files:  89% (24829/27897)
+2026-12-11T17:20:59.8372652Z Updating files:  90% (25108/27897)
+2026-12-11T17:20:59.8552518Z Updating files:  91% (25387/27897)
+2026-12-11T17:20:59.8642702Z Updating files:  92% (25666/27897)
+2026-12-11T17:20:59.9334916Z Updating files:  93% (25945/27897)
+2026-12-11T17:21:00.2513074Z Updating files:  94% (26224/27897)
+2026-12-11T17:21:00.2839859Z Updating files:  95% (26503/27897)
+2026-12-11T17:21:00.3187044Z Updating files:  96% (26782/27897)
+2026-12-11T17:21:00.3407055Z Updating files:  97% (27061/27897)
+2026-12-11T17:21:00.3712969Z Updating files:  98% (27340/27897)
+2026-12-11T17:21:00.3870327Z Updating files:  99% (27619/27897)
+2026-12-11T17:21:00.3870943Z Updating files: 100% (27897/27897)
+2026-12-11T17:21:00.3871316Z Updating files: 100% (27897/27897), done.
+2026-12-11T17:21:00.4409749Z Switched to a new branch 'release-0.10.10'
+2026-12-11T17:21:00.4411149Z branch 'release-0.10.10' set up to track 'origin/release-0.10.10'.
+2026-12-11T17:21:00.4759056Z ##[endgroup]
+2026-12-11T17:21:00.4790612Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T17:21:00.4815772Z 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+2026-12-11T17:21:00.5066724Z ##[group]Run actions/setup-node@v4
+2026-12-11T17:21:00.5066988Z with:
+2026-12-11T17:21:00.5067222Z   node-version: 22
+2026-12-11T17:21:00.5067458Z   always-auth: false
+2026-12-11T17:21:00.5067671Z   check-latest: false
+2026-12-11T17:21:00.5069502Z   token: ***
+2026-12-11T17:21:00.5069734Z ##[endgroup]
+2026-12-11T17:21:00.7917276Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-11T17:21:00.7927260Z (node:2413) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T17:21:00.7928303Z ##[group]Environment details
+2026-12-11T17:21:00.7928780Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T17:21:03.8302997Z node: v22.23.5
+2026-12-11T17:21:03.8303408Z npm: 10.9.9
+2026-12-11T17:21:03.8303800Z yarn: 1.22.22
+2026-12-11T17:21:03.8304450Z ##[endgroup]
+2026-12-11T17:21:03.8423540Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-11T17:21:03.8424034Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-11T17:21:03.8754555Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:21:03.8755059Z ##[endgroup]
+2026-12-11T17:21:07.5913838Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-11T17:21:08.6953155Z 
+2026-12-11T17:21:08.6954101Z added 459 packages in 5s
+2026-12-11T17:21:08.7246135Z ##[group]Run npx tsx tools/engine/rolledplan.ts --run 6/10
+2026-12-11T17:21:08.7246660Z [36;1mnpx tsx tools/engine/rolledplan.ts --run 6/10[0m
+2026-12-11T17:21:08.7264173Z shell: /usr/bin/bash -e {0}
+2026-12-11T17:21:08.7264446Z ##[endgroup]
+2026-12-11T17:21:09.0688006Z == 9 test file(s): npx tsx --test tools/difficulty/wheelChannel.test.ts tools/engine/seedlist.test.ts tools/engine/sideWall.test.ts tools/inspect/firsttimer.test.ts tools/inspect/gaitBare.test.ts tools/inspect/posted.test.ts tools/inspect/snapperTaught.test.ts tools/perf/knowncheck.test.mjs tools/testlink/build.test.ts
+2026-12-11T17:21:09.3197167Z TAP version 13
+2026-12-11T17:21:27.0768375Z # Subtest: THE ROUTE rides a wheel as ONE move, the jetty to the street: never a hop onto a bucket (PLANTED: the old route hopped on and off them)
+2026-12-11T17:21:27.0769864Z ok 1 - THE ROUTE rides a wheel as ONE move, the jetty to the street: never a hop onto a bucket (PLANTED: the old route hopped on and off them)
+2026-12-11T17:21:27.0791101Z   ---
+2026-12-11T17:21:27.0791943Z   duration_ms: 5329.432189
+2026-12-11T17:21:27.0793523Z   type: 'test'
+2026-12-11T17:21:27.0793958Z   ...
+2026-12-11T17:21:27.0795315Z # Subtest: THE CHANNEL prices the board and the step-off from the flown table, the easiest way; an in-street asks no step-off; both settings
+2026-12-11T17:21:27.0797210Z ok 2 - THE CHANNEL prices the board and the step-off from the flown table, the easiest way; an in-street asks no step-off; both settings
+2026-12-11T17:21:27.0799250Z   ---
+2026-12-11T17:21:27.0799797Z   duration_ms: 6516.607409
+2026-12-11T17:21:27.0800459Z   type: 'test'
+2026-12-11T17:21:27.0801324Z   ...
+2026-12-11T17:21:27.0802400Z # Subtest: PLANTED: a wheel whose row was never flown is refused by the channel, never priced from a guess
+2026-12-11T17:21:27.0803819Z ok 3 - PLANTED: a wheel whose row was never flown is refused by the channel, never priced from a guess
+2026-12-11T17:21:27.0804582Z   ---
+2026-12-11T17:21:27.0805086Z   duration_ms: 790.657382
+2026-12-11T17:21:27.0806053Z   type: 'test'
+2026-12-11T17:21:27.0807474Z   ...
+2026-12-11T17:21:27.0808713Z # Subtest: PLANTED: without its channel a stage laying a wheel is refused by the meter and failed by the coverage gate
+2026-12-11T17:21:27.0809782Z ok 4 - PLANTED: without its channel a stage laying a wheel is refused by the meter and failed by the coverage gate
+2026-12-11T17:21:27.0810637Z   ---
+2026-12-11T17:21:27.0810998Z   duration_ms: 1080.650288
+2026-12-11T17:21:27.0811745Z   type: 'test'
+2026-12-11T17:21:27.0812149Z   ...
+2026-12-11T17:21:36.0290726Z # fixture: no still fork: still fork 0: its ground breaks at 20488 (the cover and the post stand on unbroken ground); still fork 0: no ground for its post within 420 px of the cover's start (on one upright screen with him)
+2026-12-11T17:21:55.3787246Z #   3-1: 25 + 25 + 25 + 25 = 100 of 100 listed seeds, in 4 parts; whole-list checks in 1 part
+2026-12-11T17:23:02.6838244Z # Subtest: a listed stage with no list yet fails --check by name, not by a throw (a list taken out of the index, in a scratch worktree)
+2026-12-11T17:23:02.6840131Z ok 5 - a listed stage with no list yet fails --check by name, not by a throw (a list taken out of the index, in a scratch worktree)
+2026-12-11T17:23:02.6867111Z   ---
+2026-12-11T17:23:02.6916780Z   duration_ms: 18817.590335
+2026-12-11T17:23:02.6929172Z   type: 'test'
+2026-12-11T17:23:02.6938269Z   ...
+2026-12-11T17:23:02.6966838Z # Subtest: an id with no row exits 2, by name
+2026-12-11T17:23:02.6997277Z ok 6 - an id with no row exits 2, by name
+2026-12-11T17:23:02.7016572Z   ---
+2026-12-11T17:23:02.7096494Z   duration_ms: 2034.466372
+2026-12-11T17:23:02.7098163Z   type: 'test'
+2026-12-11T17:23:02.7126470Z   ...
+2026-12-11T17:23:02.7146872Z # Subtest: neither tool holds a stage id or a table of its own: both read the listed-stage table
+2026-12-11T17:23:02.7176738Z ok 7 - neither tool holds a stage id or a table of its own: both read the listed-stage table
+2026-12-11T17:23:02.7206568Z   ---
+2026-12-11T17:23:02.7216682Z   duration_ms: 0.708961
+2026-12-11T17:23:02.7226505Z   type: 'test'
+2026-12-11T17:23:02.7256485Z   ...
+2026-12-11T17:23:02.7276800Z # Subtest: searchYield: per graph, seeds tried and kept, and how many each refusing rule refused (a roll once per rule)
+2026-12-11T17:23:02.7277974Z ok 8 - searchYield: per graph, seeds tried and kept, and how many each refusing rule refused (a roll once per rule)
+2026-12-11T17:23:02.7278583Z   ---
+2026-12-11T17:23:02.7278936Z   duration_ms: 9.622434
+2026-12-11T17:23:02.7279272Z   type: 'test'
+2026-12-11T17:23:02.7279563Z   ...
+2026-12-11T17:23:02.7280389Z # Subtest: room for help is the list judge's own rule: planted on 1-1 seed 33825 Easy, as the list's search lays it (dropped by the relist that added it)
+2026-12-11T17:23:02.7281744Z ok 9 - room for help is the list judge's own rule: planted on 1-1 seed 33825 Easy, as the list's search lays it (dropped by the relist that added it)
+2026-12-11T17:23:02.7282468Z   ---
+2026-12-11T17:23:02.7282834Z   duration_ms: 4437.12902
+2026-12-11T17:23:02.7283199Z   type: 'test'
+2026-12-11T17:23:02.7283525Z   ...
+2026-12-11T17:23:02.7284334Z # Subtest: the quiet line sees a laid chase: each stretch and each rolling nut and fruit a beat, judged on the roll as its finish lays it
+2026-12-11T17:23:02.7285502Z ok 10 - the quiet line sees a laid chase: each stretch and each rolling nut and fruit a beat, judged on the roll as its finish lays it
+2026-12-11T17:23:02.7286368Z   ---
+2026-12-11T17:23:02.7287117Z   duration_ms: 2614.608868
+2026-12-11T17:23:02.7287601Z   type: 'test'
+2026-12-11T17:23:02.7287883Z   ...
+2026-12-11T17:23:02.7288615Z # Subtest: the list judges each seed with its row's whole finish, as Play builds it: a finish that throws on a setting is refused by name
+2026-12-11T17:23:02.7289541Z ok 11 - the list judges each seed with its row's whole finish, as Play builds it: a finish that throws on a setting is refused by name
+2026-12-11T17:23:02.7290067Z   ---
+2026-12-11T17:23:02.7290384Z   duration_ms: 413.738057
+2026-12-11T17:23:02.7290703Z   type: 'test'
+2026-12-11T17:23:02.7291017Z   ...
+2026-12-11T17:23:02.7291672Z # Subtest: the list judges each listed seed's dressing rows against its world's inventory: a row the inventory lacks is refused by name
+2026-12-11T17:23:02.7292705Z ok 12 - the list judges each listed seed's dressing rows against its world's inventory: a row the inventory lacks is refused by name
+2026-12-11T17:23:02.7293338Z   ---
+2026-12-11T17:23:02.7293624Z   duration_ms: 426.506812
+2026-12-11T17:23:02.7293971Z   type: 'test'
+2026-12-11T17:23:02.7294267Z   ...
+2026-12-11T17:23:02.7295011Z # Subtest: a lure post as played works on an animal that fears it: the roost boa out of its roost's reach is refused by the list's judge
+2026-12-11T17:23:02.7306860Z ok 13 - a lure post as played works on an animal that fears it: the roost boa out of its roost's reach is refused by the list's judge
+2026-12-11T17:23:02.7336468Z   ---
+2026-12-11T17:23:02.7337033Z   duration_ms: 509.032076
+2026-12-11T17:23:02.7366404Z   type: 'test'
+2026-12-11T17:23:02.7392263Z   ...
+2026-12-11T17:23:02.7446963Z # Subtest: a socket predator stands on its designed piece: read-bare's boa moved onto 's1' is refused by the list's judge (R-165.327)
+2026-12-11T17:23:02.7448462Z ok 14 - a socket predator stands on its designed piece: read-bare's boa moved onto 's1' is refused by the list's judge (R-165.327)
+2026-12-11T17:23:02.7476701Z   ---
+2026-12-11T17:23:02.7506590Z   duration_ms: 424.87059
+2026-12-11T17:23:02.7536512Z   type: 'test'
+2026-12-11T17:23:02.7536877Z   ...
+2026-12-11T17:23:02.7566962Z # Subtest: --fill fills named list indices IN PLACE: every other index keeps its seed, plan, quiet and outro; refusals by name (FILL-14)
+2026-12-11T17:23:02.7597064Z ok 15 - --fill fills named list indices IN PLACE: every other index keeps its seed, plan, quiet and outro; refusals by name (FILL-14)
+2026-12-11T17:23:02.7626485Z   ---
+2026-12-11T17:23:02.7626959Z   duration_ms: 9.958933
+2026-12-11T17:23:02.7656482Z   type: 'test'
+2026-12-11T17:23:02.7686499Z   ...
+2026-12-11T17:23:02.7707199Z # Subtest: --fill names a slot by its layout variant as Play draws it, on both of the game's paths (FILL-14: 1-4 variant 26 is NOT the 26th seed)
+2026-12-11T17:23:02.7717057Z ok 16 - --fill names a slot by its layout variant as Play draws it, on both of the game's paths (FILL-14: 1-4 variant 26 is NOT the 26th seed)
+2026-12-11T17:23:02.7741463Z   ---
+2026-12-11T17:23:02.7766452Z   duration_ms: 2300.611462
+2026-12-11T17:23:02.7796461Z   type: 'test'
+2026-12-11T17:23:02.7806513Z   ...
+2026-12-11T17:23:02.7827086Z # Subtest: --check --part: a part that is not i/k with 1 <= i <= k exits 2 by name, and a part past the list's length FAILS (never a pass on no seed)
+2026-12-11T17:23:02.7856928Z ok 17 - --check --part: a part that is not i/k with 1 <= i <= k exits 2 by name, and a part past the list's length FAILS (never a pass on no seed)
+2026-12-11T17:23:02.7886371Z   ---
+2026-12-11T17:23:02.7886885Z   duration_ms: 8821.433187
+2026-12-11T17:23:02.7916575Z   type: 'test'
+2026-12-11T17:23:02.7946382Z   ...
+2026-12-11T17:23:02.7977435Z # Subtest: --check --part --dry, on every list CI's plan checks in parts: the tool's own parts hold every seed of the list exactly once, their counts sum to its length, and only part 1 runs the whole-list checks
+2026-12-11T17:23:02.7980201Z ok 18 - --check --part --dry, on every list CI's plan checks in parts: the tool's own parts hold every seed of the list exactly once, their counts sum to its length, and only part 1 runs the whole-list checks
+2026-12-11T17:23:02.8006392Z   ---
+2026-12-11T17:23:02.8036543Z   duration_ms: 4978.085948
+2026-12-11T17:23:02.8066367Z   type: 'test'
+2026-12-11T17:23:02.8086779Z   ...
+2026-12-11T17:23:02.8117758Z # Subtest: --check --part for real, on the quickest list: its 3 parts each PASS, their counts sum to the list; planted in a scratch worktree, one listed seed swapped for a seed never proven: ONLY the part that holds it fails, by the seed's name, and ONLY part 1 fails the whole-list check (the index's version)
+2026-12-11T17:23:02.8147758Z ok 19 - --check --part for real, on the quickest list: its 3 parts each PASS, their counts sum to the list; planted in a scratch worktree, one listed seed swapped for a seed never proven: ONLY the part that holds it fails, by the seed's name, and ONLY part 1 fails the whole-list check (the index's version)
+2026-12-11T17:23:02.8149131Z   ---
+2026-12-11T17:23:02.8149431Z   duration_ms: 66976.759167
+2026-12-11T17:23:02.8149823Z   type: 'test'
+2026-12-11T17:23:02.8150113Z   ...
+2026-12-11T17:23:02.8151032Z # Subtest: the whole-list lines part 1 says (listParts.ts wholeListLines) are seedList.ts seedListBreaches' own, word for word: a list too short, a seed listed twice
+2026-12-11T17:23:02.8152500Z ok 20 - the whole-list lines part 1 says (listParts.ts wholeListLines) are seedList.ts seedListBreaches' own, word for word: a list too short, a seed listed twice
+2026-12-11T17:23:02.8153243Z   ---
+2026-12-11T17:23:02.8153567Z   duration_ms: 315.272622
+2026-12-11T17:23:02.8153897Z   type: 'test'
+2026-12-11T17:23:02.8154192Z   ...
+2026-12-11T17:23:03.2197675Z # Subtest: a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+2026-12-11T17:23:03.2217380Z ok 21 - a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+2026-12-11T17:23:03.2229909Z   ---
+2026-12-11T17:23:03.2251328Z   duration_ms: 2596.776191
+2026-12-11T17:23:03.2251915Z   type: 'test'
+2026-12-11T17:23:03.2252299Z   ...
+2026-12-11T17:23:03.2253228Z # Subtest: 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+2026-12-11T17:23:03.2254702Z ok 22 - 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+2026-12-11T17:23:03.2256927Z   ---
+2026-12-11T17:23:03.2257370Z   duration_ms: 3697.365779
+2026-12-11T17:23:03.2257758Z   type: 'test'
+2026-12-11T17:23:03.2258476Z   ...
+2026-12-11T17:23:03.2259248Z # Subtest: spot memory: a single jump that fails at a spot is followed by a double there; two falls back are a loop
+2026-12-11T17:23:03.2260356Z ok 23 - spot memory: a single jump that fails at a spot is followed by a double there; two falls back are a loop
+2026-12-11T17:23:03.2261394Z   ---
+2026-12-11T17:23:03.2261765Z   duration_ms: 1.658194
+2026-12-11T17:23:03.2262163Z   type: 'test'
+2026-12-11T17:23:03.2262529Z   ...
+2026-12-11T17:23:03.2263244Z # Subtest: progress follows him along the route, never jumps to a far part of it, and finds him again after a respawn
+2026-12-11T17:23:03.2264252Z ok 24 - progress follows him along the route, never jumps to a far part of it, and finds him again after a respawn
+2026-12-11T17:23:03.2264942Z   ---
+2026-12-11T17:23:03.2265278Z   duration_ms: 0.625683
+2026-12-11T17:23:03.2265928Z   type: 'test'
+2026-12-11T17:23:03.2266334Z   ...
+2026-12-11T17:23:03.2267493Z # Subtest: after a fall, the way back up is found near him: a level point is taken only within LEVEL_REACH, else the plain nearest (ENG-285; 1-6 kid Normal layout 13 picked one 35,000 px on, BUILD-24b)
+2026-12-11T17:23:03.2269045Z ok 25 - after a fall, the way back up is found near him: a level point is taken only within LEVEL_REACH, else the plain nearest (ENG-285; 1-6 kid Normal layout 13 picked one 35,000 px on, BUILD-24b)
+2026-12-11T17:23:03.2269963Z   ---
+2026-12-11T17:23:03.2270348Z   duration_ms: 0.395887
+2026-12-11T17:23:03.2270726Z   type: 'test'
+2026-12-11T17:23:03.2271115Z   ...
+2026-12-11T17:23:03.2271788Z # Subtest: the thumb: reaction and hold noise as the Gemini research's Stage B, never a flick under 2 frames
+2026-12-11T17:23:03.2272727Z ok 26 - the thumb: reaction and hold noise as the Gemini research's Stage B, never a flick under 2 frames
+2026-12-11T17:23:03.2273338Z   ---
+2026-12-11T17:23:03.2273713Z   duration_ms: 11.237538
+2026-12-11T17:23:03.2274128Z   type: 'test'
+2026-12-11T17:23:03.2274466Z   ...
+2026-12-11T17:23:03.2275232Z # Subtest: Dot: repeats, lines too close (a warning may come at once), lines up 20 s+ with their thing out of reach, re-teaching, wordy lines
+2026-12-11T17:23:03.2276653Z ok 27 - Dot: repeats, lines too close (a warning may come at once), lines up 20 s+ with their thing out of reach, re-teaching, wordy lines
+2026-12-11T17:23:03.2277365Z   ---
+2026-12-11T17:23:03.2277754Z   duration_ms: 0.756857
+2026-12-11T17:23:03.2278110Z   type: 'test'
+2026-12-11T17:23:03.2278453Z   ...
+2026-12-11T17:23:03.2279183Z # Subtest: the first harm of each kind against the first tip that teaches it (on screen a reaction before it)
+2026-12-11T17:23:03.2280074Z ok 28 - the first harm of each kind against the first tip that teaches it (on screen a reaction before it)
+2026-12-11T17:23:03.2280691Z   ---
+2026-12-11T17:23:03.2281139Z   duration_ms: 0.581617
+2026-12-11T17:23:03.2281568Z   type: 'test'
+2026-12-11T17:23:03.2282026Z   ...
+2026-12-11T17:23:03.2282705Z # Subtest: the gates: survival per edge over the tries, and peak stress per burst before a rest
+2026-12-11T17:23:03.2283604Z ok 29 - the gates: survival per edge over the tries, and peak stress per burst before a rest
+2026-12-11T17:23:03.2284199Z   ---
+2026-12-11T17:23:03.2284634Z   duration_ms: 3.814018
+2026-12-11T17:23:03.2285002Z   type: 'test'
+2026-12-11T17:23:03.2285338Z   ...
+2026-12-11T17:23:03.2286297Z # Subtest: in the real engine: a waist-high step is got over with a plain flick; a tall wall stops him and is reported with its height
+2026-12-11T17:23:03.2287371Z ok 30 - in the real engine: a waist-high step is got over with a plain flick; a tall wall stops him and is reported with its height
+2026-12-11T17:23:03.2288114Z   ---
+2026-12-11T17:23:03.2288459Z   duration_ms: 618.103184
+2026-12-11T17:23:03.2288826Z   type: 'test'
+2026-12-11T17:23:03.2289210Z   ...
+2026-12-11T17:23:03.2290008Z # Subtest: in the real engine: after a put-back the game's steer hold is not a wall; the adult runs up to the lip for his next jump (POLISH-9)
+2026-12-11T17:23:03.2291401Z ok 31 - in the real engine: after a put-back the game's steer hold is not a wall; the adult runs up to the lip for his next jump (POLISH-9)
+2026-12-11T17:23:03.2292226Z   ---
+2026-12-11T17:23:03.2292580Z   duration_ms: 864.07086
+2026-12-11T17:23:03.2293101Z   type: 'test'
+2026-12-11T17:23:03.2293478Z   ...
+2026-12-11T17:23:03.2294662Z # Subtest: in the real engine: a log drifting his way across the lip is the floor his boarding hop is for: a single where a single comes down on it, never a double read past it to the next log (SKILLS.boardHop; RED with it off)
+2026-12-11T17:23:03.2296677Z ok 32 - in the real engine: a log drifting his way across the lip is the floor his boarding hop is for: a single where a single comes down on it, never a double read past it to the next log (SKILLS.boardHop; RED with it off)
+2026-12-11T17:23:03.2297814Z   ---
+2026-12-11T17:23:03.2298208Z   duration_ms: 753.710912
+2026-12-11T17:23:03.2298584Z   type: 'test'
+2026-12-11T17:23:03.2299004Z   ...
+2026-12-11T17:23:03.2300166Z # Subtest: in the real engine: a jump from a STAND over a laid pond reads the gap from where he stands, so a single that cannot carry his own ground to the lip and the pond is a double (SKILLS.fromTakeoff; RED with it off)
+2026-12-11T17:23:03.2301985Z ok 33 - in the real engine: a jump from a STAND over a laid pond reads the gap from where he stands, so a single that cannot carry his own ground to the lip and the pond is a double (SKILLS.fromTakeoff; RED with it off)
+2026-12-11T17:23:03.2302971Z   ---
+2026-12-11T17:23:03.2303384Z   duration_ms: 675.922155
+2026-12-11T17:23:03.2303785Z   type: 'test'
+2026-12-11T17:23:03.2304137Z   ...
+2026-12-11T17:23:03.2304594Z # Subtest: the findings name the rule each breaks
+2026-12-11T17:23:03.2305178Z ok 34 - the findings name the rule each breaks
+2026-12-11T17:23:03.2305847Z   ---
+2026-12-11T17:23:03.2306245Z   duration_ms: 0.792911
+2026-12-11T17:23:03.2306639Z   type: 'test'
+2026-12-11T17:23:03.2307004Z   ...
+2026-12-11T17:23:03.2307859Z # Subtest: set down at the same place three times, never getting further (a splash-back costs no life), is a loop: he is put past it
+2026-12-11T17:23:03.2309074Z ok 35 - set down at the same place three times, never getting further (a splash-back costs no life), is a loop: he is put past it
+2026-12-11T17:23:03.2309754Z   ---
+2026-12-11T17:23:03.2310117Z   duration_ms: 135.035375
+2026-12-11T17:23:03.2310535Z   type: 'test'
+2026-12-11T17:23:03.2310941Z   ...
+2026-12-11T17:23:03.2311804Z # Subtest: floorAt: a branch far under a high river is floor; a top in its water is not (R-165.390, the engine reads water by x AND y, river.ts riverAt)
+2026-12-11T17:23:03.2313063Z ok 36 - floorAt: a branch far under a high river is floor; a top in its water is not (R-165.390, the engine reads water by x AND y, river.ts riverAt)
+2026-12-11T17:23:03.2313842Z   ---
+2026-12-11T17:23:03.2314292Z   duration_ms: 0.334363
+2026-12-11T17:23:03.2314688Z   type: 'test'
+2026-12-11T17:23:03.2315046Z   ...
+2026-12-11T17:23:03.2316951Z # Subtest: on the run it was found on, 2-4 kid Easy seed 35: no jump off a drifting log comes down in the water (set down by the game before he stands again); the run-up judge counts the thumb travel still to run (c25; RED on c24: a run / pull-back / run flicker left his steer dropped, the judge pressed "held from now" and he flew on the carry alone)
+2026-12-11T17:23:03.2319821Z ok 37 - on the run it was found on, 2-4 kid Easy seed 35: no jump off a drifting log comes down in the water (set down by the game before he stands again); the run-up judge counts the thumb travel still to run (c25; RED on c24: a run / pull-back / run flicker left his steer dropped, the judge pressed "held from now" and he flew on the carry alone)
+2026-12-11T17:23:03.2321394Z   ---
+2026-12-11T17:23:03.2321773Z   duration_ms: 2239.868317
+2026-12-11T17:23:03.2322251Z   type: 'test'
+2026-12-11T17:23:03.2322619Z   ...
+2026-12-11T17:23:03.2325351Z # Subtest: on the run it was found on, 2-1 child Easy seed 2: landing on a small log running his way (under 220 px), his middle on it, even inside his run-out of its front, he takes the pad pause and is never pulled back; his middle already past its front, no pause is started there (the pull-back, C11); the row ends at the shrine with no rescue (c23; RED on c22 52bcce623: the pull-back turned him on landing on a 200 px log 75 px from its front, his run-out 91, the pause and its draw skipped, and he was rescued at the back river)
+2026-12-11T17:23:03.2329954Z ok 38 - on the run it was found on, 2-1 child Easy seed 2: landing on a small log running his way (under 220 px), his middle on it, even inside his run-out of its front, he takes the pad pause and is never pulled back; his middle already past its front, no pause is started there (the pull-back, C11); the row ends at the shrine with no rescue (c23; RED on c22 52bcce623: the pull-back turned him on landing on a 200 px log 75 px from its front, his run-out 91, the pause and its draw skipped, and he was rescued at the back river)
+2026-12-11T17:23:03.2331912Z   ---
+2026-12-11T17:23:03.2332393Z   duration_ms: 3747.796519
+2026-12-11T17:23:03.2332841Z   type: 'test'
+2026-12-11T17:23:03.2333224Z   ...
+2026-12-11T17:23:03.2335507Z # Subtest: on 2-4 child Normal, the first listed row with a run-up (found by the property, D151; first found on seed 8 before the ENG-QUIET rebuild): the run-up's jump (SKILLS.runUp: runPress passed at every lag, then the judged press) is held at least as long as runPress judged it; the row ends at the shrine with no rescue (c24; RED on c23 ccca3d305: flown at flickHold's draw, 0.065 / 0.093 / 0.114 s against the 0.16 judged, he peaked under the liana's foot and fell in, rescued)
+2026-12-11T17:23:03.2339601Z ok 39 - on 2-4 child Normal, the first listed row with a run-up (found by the property, D151; first found on seed 8 before the ENG-QUIET rebuild): the run-up's jump (SKILLS.runUp: runPress passed at every lag, then the judged press) is held at least as long as runPress judged it; the row ends at the shrine with no rescue (c24; RED on c23 ccca3d305: flown at flickHold's draw, 0.065 / 0.093 / 0.114 s against the 0.16 judged, he peaked under the liana's foot and fell in, rescued)
+2026-12-11T17:23:03.2341444Z   ---
+2026-12-11T17:23:03.2341840Z   duration_ms: 12156.044449
+2026-12-11T17:23:03.2342307Z   type: 'test'
+2026-12-11T17:23:03.2342660Z   ...
+2026-12-11T17:23:03.2344377Z # Subtest: in the real engine, laid: a log drifting his way still mostly under the bank's lip when he comes at it at full run is boarded by a hop, not run onto: no life lost before he has stood 3 s on a log (SKILLS.boardLog; RED with it off: he runs off the lip onto it and off its front into the water; pacerLay's home Easy seed 1 plant laid explicitly)
+2026-12-11T17:23:03.2347174Z ok 40 - in the real engine, laid: a log drifting his way still mostly under the bank's lip when he comes at it at full run is boarded by a hop, not run onto: no life lost before he has stood 3 s on a log (SKILLS.boardLog; RED with it off: he runs off the lip onto it and off its front into the water; pacerLay's home Easy seed 1 plant laid explicitly)
+2026-12-11T17:23:03.2348441Z   ---
+2026-12-11T17:23:03.2348813Z   duration_ms: 1616.164026
+2026-12-11T17:23:03.2349332Z   type: 'test'
+2026-12-11T17:23:03.2349715Z   ...
+2026-12-11T17:23:31.2878460Z # toy, bare: 80 runs, 80 clean
+2026-12-11T17:23:31.2878946Z # toy, stoppers: 252 runs, 252 clean
+2026-12-11T17:23:40.0320492Z # 3-3, bare: 320 runs, 320 clean; at the closing put back 0 times in all (0 standing still); longest stuck 0.0 s
+2026-12-11T17:23:40.0321170Z # 3-3, stoppers: 40 runs, 40 clean
+2026-12-11T17:23:40.3299409Z # plant, toy, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s, never stuck: yes
+2026-12-11T17:23:40.3300525Z # plant, 3-3, ADULT upright: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 147 s, never stuck: yes
+2026-12-11T17:23:40.5631060Z # plant, toy, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s, never stuck: yes
+2026-12-11T17:23:40.5632908Z # plant, 3-3, ADULT sideways: end shrine, rescues 1, harms 0, longest stuck 9.4 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 147 s, never stuck: yes
+2026-12-11T17:23:40.7654374Z # plant, toy, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s, never stuck: yes
+2026-12-11T17:23:40.7656278Z # plant, 3-3, KID upright: end shrine, rescues 1, harms 0, longest stuck 8.6 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 146 s, never stuck: yes
+2026-12-11T17:23:40.9603661Z # plant, toy, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.5 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 21 s, never stuck: yes
+2026-12-11T17:23:40.9605482Z # plant, 3-3, KID sideways: end shrine, rescues 1, harms 0, longest stuck 8.6 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 146 s, never stuck: yes
+2026-12-11T17:23:41.4140461Z # plant, toy, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 2, feet on him in all 2, put back 2, 72 s, never stuck: yes
+2026-12-11T17:23:41.4142280Z # plant, 3-3, CHILD upright: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 269 s, never stuck: yes
+2026-12-11T17:23:41.8043928Z # plant, toy, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 61 s, never stuck: yes
+2026-12-11T17:23:41.8046148Z # plant, 3-3, CHILD sideways: end shrine, rescues 1, harms 0, longest stuck 20.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 288 s, never stuck: yes
+2026-12-11T17:23:42.0187559Z # plant, toy, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s, never stuck: yes
+2026-12-11T17:23:42.0189132Z # plant, 3-3, MIDDLE upright: end shrine, rescues 1, harms 0, longest stuck 13.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 161 s, never stuck: yes
+2026-12-11T17:23:42.2279132Z # plant, toy, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 11.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 28 s, never stuck: yes
+2026-12-11T17:23:42.2281216Z # plant, 3-3, MIDDLE sideways: end shrine, rescues 1, harms 0, longest stuck 13.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 161 s, never stuck: yes
+2026-12-11T17:23:42.4417231Z # plant, toy, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s, never stuck: yes
+2026-12-11T17:23:42.4419059Z # plant, 3-3, EXPERT upright: end shrine, rescues 1, harms 0, longest stuck 13.2 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 160 s, never stuck: yes
+2026-12-11T17:23:42.6527685Z # plant, toy, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 13.8 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 30 s, never stuck: yes
+2026-12-11T17:23:42.6529540Z # plant, 3-3, EXPERT sideways: end shrine, rescues 1, harms 0, longest stuck 14.0 s, wall broken false, feet or a stamp on him standing still 0, feet on him in all 0, put back 0, 158 s, never stuck: yes
+2026-12-11T17:23:42.8419308Z # normal upright: end shrine, 156.2 s, rescues 0, harms 0; met walking on its stretch: run 1 yes, run 2 yes, run 3 yes, run 4 yes; half-step played: run 2 yes; never stuck: yes
+2026-12-11T17:23:43.0262922Z # normal sideways: end shrine, 156.1 s, rescues 0, harms 0; met walking on its stretch: run 1 yes, run 2 yes, run 3 yes, run 4 yes; half-step played: run 2 yes; never stuck: yes
+2026-12-11T17:23:43.2251409Z # easy upright: end shrine, 158.5 s, rescues 0, harms 0; met walking on its stretch: run 1 yes, run 2 yes, run 3 yes, run 4 yes; half-step played: none in the script; never stuck: yes
+2026-12-11T17:23:43.4141299Z # easy sideways: end shrine, 158.3 s, rescues 0, harms 0; met walking on its stretch: run 1 yes, run 2 yes, run 3 yes, run 4 yes; half-step played: none in the script; never stuck: yes
+2026-12-11T17:23:43.5586347Z # normal upright: frames held at its hind leg inside a stop 60; run 1 misses 15, stamps 13, put back 13
+2026-12-11T17:23:43.6837510Z # normal sideways: frames held at its hind leg inside a stop 60; run 1 misses 17, stamps 15, put back 15
+2026-12-11T17:23:43.7923194Z # easy upright: frames held at its hind leg inside a stop 184; run 1 misses 11, stamps 9, put back 9
+2026-12-11T17:23:43.8793297Z # easy sideways: frames held at its hind leg inside a stop 216; run 1 misses 15, stamps 13, put back 13
+2026-12-11T17:24:00.5530651Z # 3-3, bare, seeds 1-4: 80 runs; feet on him in all 1; on one who obeyed, from a giant walking toward him: 0
+2026-12-11T17:24:00.5562705Z # Subtest: THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+2026-12-11T17:24:00.5564104Z ok 41 - THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+2026-12-11T17:24:00.5564849Z   ---
+2026-12-11T17:24:00.5565216Z   duration_ms: 4942.823661
+2026-12-11T17:24:00.5565505Z   type: 'test'
+2026-12-11T17:24:00.5566051Z   ...
+2026-12-11T17:24:00.5567303Z # Subtest: THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+2026-12-11T17:24:00.5569134Z ok 42 - THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+2026-12-11T17:24:00.5569893Z   ---
+2026-12-11T17:24:00.5570114Z   duration_ms: 12242.683279
+2026-12-11T17:24:00.5570402Z   type: 'test'
+2026-12-11T17:24:00.5570616Z   ...
+2026-12-11T17:24:00.5571334Z # Subtest: 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+2026-12-11T17:24:00.5572467Z ok 43 - 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+2026-12-11T17:24:00.5573075Z   ---
+2026-12-11T17:24:00.5573318Z   duration_ms: 105252.037927
+2026-12-11T17:24:00.5573567Z   type: 'test'
+2026-12-11T17:24:00.5573778Z   ...
+2026-12-11T17:24:00.5574529Z # Subtest: 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+2026-12-11T17:24:00.5577133Z ok 44 - 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+2026-12-11T17:24:00.5577871Z   ---
+2026-12-11T17:24:00.5578276Z   duration_ms: 8743.966949
+2026-12-11T17:24:00.5578627Z   type: 'test'
+2026-12-11T17:24:00.5578910Z   ...
+2026-12-11T17:24:00.5579813Z # Subtest: THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+2026-12-11T17:24:00.5581018Z ok 45 - THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+2026-12-11T17:24:00.5581652Z   ---
+2026-12-11T17:24:00.5581909Z   duration_ms: 2620.805795
+2026-12-11T17:24:00.5582165Z   type: 'test'
+2026-12-11T17:24:00.5582398Z   ...
+2026-12-11T17:24:00.5583448Z # Subtest: 3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal and Easy, upright and sideways: every giant run is met walking while he is on its stretch, the half-step is played on Normal, he reaches the shrine clean, and it takes him at least 2 minutes
+2026-12-11T17:24:00.5585377Z ok 46 - 3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal and Easy, upright and sideways: every giant run is met walking while he is on its stretch, the half-step is played on Normal, he reaches the shrine clean, and it takes him at least 2 minutes
+2026-12-11T17:24:00.5586420Z   ---
+2026-12-11T17:24:00.5586633Z   duration_ms: 761.215192
+2026-12-11T17:24:00.5586966Z   type: 'test'
+2026-12-11T17:24:00.5587216Z   ...
+2026-12-11T17:24:00.5588112Z # Subtest: 3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a thumb pressed on into it through a stop is heard as a walk is (missed, then stamped back), Normal and Easy, upright and sideways: being held is never a way through its stops
+2026-12-11T17:24:00.5589417Z ok 47 - 3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a thumb pressed on into it through a stop is heard as a walk is (missed, then stamped back), Normal and Easy, upright and sideways: being held is never a way through its stops
+2026-12-11T17:24:00.5590064Z   ---
+2026-12-11T17:24:00.5590302Z   duration_ms: 465.34453
+2026-12-11T17:24:00.5590538Z   type: 'test'
+2026-12-11T17:24:00.5590810Z   ...
+2026-12-11T17:24:00.5591942Z # Subtest: 3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through, he having set off after it lifted (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch's entry 3 times, Easy upright seed 1)
+2026-12-11T17:24:00.5593757Z ok 48 - 3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through, he having set off after it lifted (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch's entry 3 times, Easy upright seed 1)
+2026-12-11T17:24:00.5595162Z   ---
+2026-12-11T17:24:00.5595429Z   duration_ms: 16673.546656
+2026-12-11T17:24:00.5595920Z   type: 'test'
+2026-12-11T17:24:00.5596181Z   ...
+2026-12-11T17:24:00.6568395Z # Subtest: the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+2026-12-11T17:24:00.6599237Z ok 49 - the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+2026-12-11T17:24:00.6626968Z   ---
+2026-12-11T17:24:00.6627712Z   duration_ms: 0.86702
+2026-12-11T17:24:00.6628597Z   type: 'test'
+2026-12-11T17:24:00.6628937Z   ...
+2026-12-11T17:24:00.6629577Z # Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+2026-12-11T17:24:00.6630231Z ok 50 - a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+2026-12-11T17:24:00.6630676Z   ---
+2026-12-11T17:24:00.6630954Z   duration_ms: 121.531856
+2026-12-11T17:24:00.6631645Z   type: 'test'
+2026-12-11T17:24:00.6632008Z   ...
+2026-12-11T17:24:00.6632559Z # Subtest: a walking animal still reads as a fight or its trick, never the freeze (normal)
+2026-12-11T17:24:00.6633207Z ok 51 - a walking animal still reads as a fight or its trick, never the freeze (normal)
+2026-12-11T17:24:00.6633653Z   ---
+2026-12-11T17:24:00.6633923Z   duration_ms: 104.157515
+2026-12-11T17:24:00.6634177Z   type: 'test'
+2026-12-11T17:24:00.6634502Z   ...
+2026-12-11T17:24:00.6635017Z # Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+2026-12-11T17:24:00.6635791Z ok 52 - a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+2026-12-11T17:24:00.6636295Z   ---
+2026-12-11T17:24:00.6636544Z   duration_ms: 134.196966
+2026-12-11T17:24:00.6636891Z   type: 'test'
+2026-12-11T17:24:00.6637160Z   ...
+2026-12-11T17:24:00.6637671Z # Subtest: a walking animal still reads as a fight or its trick, never the freeze (easy)
+2026-12-11T17:24:00.6638262Z ok 53 - a walking animal still reads as a fight or its trick, never the freeze (easy)
+2026-12-11T17:24:00.6638674Z   ---
+2026-12-11T17:24:00.6638979Z   duration_ms: 118.281022
+2026-12-11T17:24:00.6639266Z   type: 'test'
+2026-12-11T17:24:00.6639534Z   ...
+2026-12-11T17:24:00.6640038Z # Subtest: the move letter: a posted animal stillness beats is L, a plain animal F
+2026-12-11T17:24:00.6640793Z ok 54 - the move letter: a posted animal stillness beats is L, a plain animal F
+2026-12-11T17:24:00.6641412Z   ---
+2026-12-11T17:24:00.6641710Z   duration_ms: 0.197444
+2026-12-11T17:24:00.6642056Z   type: 'test'
+2026-12-11T17:24:00.6642337Z   ...
+2026-12-11T17:24:00.6642959Z # Subtest: enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+2026-12-11T17:24:00.6643948Z ok 55 - enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+2026-12-11T17:24:00.6644478Z   ---
+2026-12-11T17:24:00.6644777Z   duration_ms: 375.884654
+2026-12-11T17:24:00.6645152Z   type: 'test'
+2026-12-11T17:24:00.6645420Z   ...
+2026-12-11T17:24:00.6646615Z # Subtest: (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6647904Z ok 56 - (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6648662Z   ---
+2026-12-11T17:24:00.6648943Z   duration_ms: 11259.925761
+2026-12-11T17:24:00.6649231Z   type: 'test'
+2026-12-11T17:24:00.6649569Z   ...
+2026-12-11T17:24:00.6650275Z # Subtest: (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6651324Z ok 57 - (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6651926Z   ---
+2026-12-11T17:24:00.6652224Z   duration_ms: 6609.669447
+2026-12-11T17:24:00.6652609Z   type: 'test'
+2026-12-11T17:24:00.6652886Z   ...
+2026-12-11T17:24:00.6653728Z # Subtest: (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6654834Z ok 58 - (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6655449Z   ---
+2026-12-11T17:24:00.6657494Z   duration_ms: 4193.710821
+2026-12-11T17:24:00.6657812Z   type: 'test'
+2026-12-11T17:24:00.6658116Z   ...
+2026-12-11T17:24:00.6658824Z # Subtest: (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6660112Z ok 59 - (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6660805Z   ---
+2026-12-11T17:24:00.6661168Z   duration_ms: 4716.904675
+2026-12-11T17:24:00.6661475Z   type: 'test'
+2026-12-11T17:24:00.6661737Z   ...
+2026-12-11T17:24:00.6662270Z # Subtest: (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6663118Z ok 60 - (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6663581Z   ---
+2026-12-11T17:24:00.6663788Z   duration_ms: 3732.353344
+2026-12-11T17:24:00.6664021Z   type: 'test'
+2026-12-11T17:24:00.6664206Z   ...
+2026-12-11T17:24:00.6664654Z # Subtest: (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6665317Z ok 61 - (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6665952Z   ---
+2026-12-11T17:24:00.6666246Z   duration_ms: 2735.77779
+2026-12-11T17:24:00.6666619Z   type: 'test'
+2026-12-11T17:24:00.6667024Z   ...
+2026-12-11T17:24:00.6667863Z # Subtest: (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6668925Z ok 62 - (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6669856Z   ---
+2026-12-11T17:24:00.6670364Z   duration_ms: 2346.099464
+2026-12-11T17:24:00.6670719Z   type: 'test'
+2026-12-11T17:24:00.6670961Z   ...
+2026-12-11T17:24:00.6671675Z # Subtest: (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6672693Z ok 63 - (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6673285Z   ---
+2026-12-11T17:24:00.6673780Z   duration_ms: 7880.626795
+2026-12-11T17:24:00.6674120Z   type: 'test'
+2026-12-11T17:24:00.6674467Z   ...
+2026-12-11T17:24:00.6675207Z # Subtest: (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6676364Z ok 64 - (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6676949Z   ---
+2026-12-11T17:24:00.6677347Z   duration_ms: 6123.033598
+2026-12-11T17:24:00.6677709Z   type: 'test'
+2026-12-11T17:24:00.6677992Z   ...
+2026-12-11T17:24:00.6678749Z # Subtest: (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6679932Z ok 65 - (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6680543Z   ---
+2026-12-11T17:24:00.6681134Z   duration_ms: 3681.157126
+2026-12-11T17:24:00.6681472Z   type: 'test'
+2026-12-11T17:24:00.6681815Z   ...
+2026-12-11T17:24:00.6682454Z # Subtest: (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6683403Z ok 66 - (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+2026-12-11T17:24:00.6683988Z   ---
+2026-12-11T17:24:00.6684242Z   duration_ms: 3546.569715
+2026-12-11T17:24:00.6684637Z   type: 'test'
+2026-12-11T17:24:00.6685001Z   ...
+2026-12-11T17:24:00.6687090Z # Subtest: planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+2026-12-11T17:24:00.6688299Z ok 67 - planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+2026-12-11T17:24:00.6688816Z   ---
+2026-12-11T17:24:00.6689081Z   duration_ms: 15187.138136
+2026-12-11T17:24:00.6689487Z   type: 'test'
+2026-12-11T17:24:00.6689794Z   ...
+2026-12-11T17:24:00.6690685Z # Subtest: planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+2026-12-11T17:24:00.6691744Z ok 68 - planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+2026-12-11T17:24:00.6692315Z   ---
+2026-12-11T17:24:00.6692642Z   duration_ms: 16925.058135
+2026-12-11T17:24:00.6692990Z   type: 'test'
+2026-12-11T17:24:00.6693277Z   ...
+2026-12-11T17:24:00.6693649Z # Subtest: (control) an entry added to a list FAILs
+2026-12-11T17:24:00.6694087Z ok 69 - (control) an entry added to a list FAILs
+2026-12-11T17:24:00.6694491Z   ---
+2026-12-11T17:24:00.6694817Z   duration_ms: 109.024767
+2026-12-11T17:24:00.6695135Z   type: 'test'
+2026-12-11T17:24:00.6695407Z   ...
+2026-12-11T17:24:00.6696163Z # Subtest: (new list) a list the base does not have is a new list, and passes with a note
+2026-12-11T17:24:00.6696923Z ok 70 - (new list) a list the base does not have is a new list, and passes with a note
+2026-12-11T17:24:00.6697480Z   ---
+2026-12-11T17:24:00.6697835Z   duration_ms: 70.626132
+2026-12-11T17:24:00.6698160Z   type: 'test'
+2026-12-11T17:24:00.6698421Z   ...
+2026-12-11T17:24:00.6699097Z # Subtest: (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+2026-12-11T17:24:00.6699814Z ok 71 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+2026-12-11T17:24:00.6700281Z   ---
+2026-12-11T17:24:00.6700511Z   duration_ms: 51.074682
+2026-12-11T17:24:00.6700793Z   type: 'test'
+2026-12-11T17:24:00.6701102Z   ...
+2026-12-11T17:24:00.6701701Z # Subtest: R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+2026-12-11T17:24:00.6702627Z ok 72 - R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+2026-12-11T17:24:00.6703209Z   ---
+2026-12-11T17:24:00.6703459Z   duration_ms: 80.073296
+2026-12-11T17:24:00.6703819Z   type: 'test'
+2026-12-11T17:24:00.6704100Z   ...
+2026-12-11T17:24:00.6704682Z # Subtest: R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+2026-12-11T17:24:00.6705528Z ok 73 - R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+2026-12-11T17:24:00.6706171Z   ---
+2026-12-11T17:24:00.6706485Z   duration_ms: 76.652679
+2026-12-11T17:24:00.6706776Z   type: 'test'
+2026-12-11T17:24:00.6707030Z   ...
+2026-12-11T17:24:00.6707719Z # Subtest: R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+2026-12-11T17:24:00.6716659Z ok 74 - R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+2026-12-11T17:24:00.6717305Z   ---
+2026-12-11T17:24:00.6717577Z   duration_ms: 128.409509
+2026-12-11T17:24:00.6717857Z   type: 'test'
+2026-12-11T17:24:00.6718191Z   ...
+2026-12-11T17:24:00.6718717Z # Subtest: R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+2026-12-11T17:24:00.6719552Z ok 75 - R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+2026-12-11T17:24:00.6720186Z   ---
+2026-12-11T17:24:00.6720469Z   duration_ms: 193.065335
+2026-12-11T17:24:00.6720854Z   type: 'test'
+2026-12-11T17:24:00.6721234Z   ...
+2026-12-11T17:24:00.6722021Z # Subtest: R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+2026-12-11T17:24:00.6723100Z ok 76 - R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+2026-12-11T17:24:00.6723761Z   ---
+2026-12-11T17:24:00.6724063Z   duration_ms: 6383.554925
+2026-12-11T17:24:00.6724402Z   type: 'test'
+2026-12-11T17:24:00.6724702Z   ...
+2026-12-11T17:24:00.6725750Z # Subtest: R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+2026-12-11T17:24:00.6726815Z ok 77 - R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+2026-12-11T17:24:00.6727395Z   ---
+2026-12-11T17:24:00.6727693Z   duration_ms: 257.383879
+2026-12-11T17:24:00.6728038Z   type: 'test'
+2026-12-11T17:24:00.6728340Z   ...
+2026-12-11T17:24:00.6728802Z # Subtest: R-165.252: --published refuses when there is no build to mark
+2026-12-11T17:24:00.6729450Z ok 78 - R-165.252: --published refuses when there is no build to mark
+2026-12-11T17:24:00.6729825Z   ---
+2026-12-11T17:24:00.6730109Z   duration_ms: 40.497729
+2026-12-11T17:24:00.6730413Z   type: 'test'
+2026-12-11T17:24:00.6730679Z   ...
+2026-12-11T17:24:00.6731277Z # Subtest: R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+2026-12-11T17:24:00.6732010Z ok 79 - R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+2026-12-11T17:24:00.6732479Z   ---
+2026-12-11T17:24:00.6732736Z   duration_ms: 793.623874
+2026-12-11T17:24:00.6732976Z   type: 'test'
+2026-12-11T17:24:00.6733193Z   ...
+2026-12-11T17:24:00.6733645Z # Subtest: D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed
+2026-12-11T17:24:00.6734362Z ok 80 - D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed
+2026-12-11T17:24:00.6734770Z   ---
+2026-12-11T17:24:00.6734974Z   duration_ms: 114.899344
+2026-12-11T17:24:00.6735205Z   type: 'test'
+2026-12-11T17:24:00.6735408Z   ...
+2026-12-11T17:24:00.6736091Z # Subtest: D174: once main is merged into the line it builds, printing main's release as the merge-base
+2026-12-11T17:24:00.6736811Z ok 81 - D174: once main is merged into the line it builds, printing main's release as the merge-base
+2026-12-11T17:24:00.6737177Z   ---
+2026-12-11T17:24:00.6737435Z   duration_ms: 119.271363
+2026-12-11T17:24:00.6737725Z   type: 'test'
+2026-12-11T17:24:00.6737997Z   ...
+2026-12-11T17:24:00.6738619Z # Subtest: D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)
+2026-12-11T17:24:00.6739416Z ok 82 - D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)
+2026-12-11T17:24:00.6739838Z   ---
+2026-12-11T17:24:00.6740044Z   duration_ms: 110.561834
+2026-12-11T17:24:00.6740281Z   type: 'test'
+2026-12-11T17:24:00.6740505Z   ...
+2026-12-11T17:24:00.6741005Z # Subtest: D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)
+2026-12-11T17:24:00.6742065Z ok 83 - D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)
+2026-12-11T17:24:00.6742684Z   ---
+2026-12-11T17:24:00.6743012Z   duration_ms: 51.957394
+2026-12-11T17:24:00.6743329Z   type: 'test'
+2026-12-11T17:24:00.6743642Z   ...
+2026-12-11T17:24:00.6743901Z 1..83
+2026-12-11T17:24:00.6744160Z # tests 83
+2026-12-11T17:24:00.6744453Z # suites 0
+2026-12-11T17:24:00.6744714Z # pass 83
+2026-12-11T17:24:00.6744963Z # fail 0
+2026-12-11T17:24:00.6745289Z # cancelled 0
+2026-12-11T17:24:00.6746033Z # skipped 0
+2026-12-11T17:24:00.6746370Z # todo 0
+2026-12-11T17:24:00.6746660Z # duration_ms 171351.398896
+2026-12-11T17:24:00.6830589Z == 9 test file(s): PASS, 2.9 min
+2026-12-11T17:24:00.6832100Z rolledplan shard 6/10: PASS (9 lines: tools/difficulty/wheelChannel.test.ts, tools/engine/seedlist.test.ts, tools/engine/sideWall.test.ts, tools/inspect/firsttimer.test.ts, tools/inspect/gaitBare.test.ts, tools/inspect/posted.test.ts, tools/inspect/snapperTaught.test.ts, tools/perf/knowncheck.test.mjs, tools/testlink/build.test.ts)
+2026-12-11T17:24:00.7126888Z Post job cleanup.
+2026-12-11T17:24:00.8073526Z (node:3375) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T17:24:00.8074204Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T17:24:00.8233766Z Post job cleanup.
+2026-12-11T17:24:00.8877374Z [command]/usr/bin/git version
+2026-12-11T17:24:00.8905384Z git version 2.56.1
+2026-12-11T17:24:00.8929854Z Temporarily overriding HOME='/home/runner/work/_temp/c2940618-d42d-4d61-bfa1-3946d4bc262c' before making global git config changes
+2026-12-11T17:24:00.8931115Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T17:24:00.8933297Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-11T17:24:00.8962033Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T17:24:00.8995025Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T17:24:00.9367062Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T17:24:00.9392607Z http.https://github.com/.extraheader
+2026-12-11T17:24:00.9408196Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T17:24:00.9433280Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T17:24:00.9677006Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T17:24:00.9696131Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T17:24:01.0001774Z Cleaning up orphan processes
+2026-12-11T17:24:01.0267680Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

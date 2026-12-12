@@ -1,0 +1,59 @@
+# shoot36 ONLY=03,09,10,11 on a56854276
+upright normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
+shot 03a-door-closed-upright.png {"t":3.77,"px":5536,"py":1400,"found":0,"hp":5}
+shot 03b-door-parting-upright.png {"t":5.6,"px":5736,"py":1400,"found":1,"hp":5}
+shot 03c-door-parted-upright.png {"t":7.1,"px":5736,"py":1400,"found":1,"hp":5}
+pokey door card up: false
+shot 03d-door-line-upright.png {"t":14.3,"px":5950,"py":1400,"found":1,"hp":5}
+shot 09f-drop-foot-upright.png {"t":18.17,"px":29859,"py":1140,"found":1,"hp":5}
+shot 09a-door-closed-upright.png {"t":20.47,"px":31386,"py":1400,"found":1,"hp":5}
+shot 09b-door-parting-upright.png {"t":22.27,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09c-door-parted-upright.png {"t":23.77,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09d-grotto-mouth-upright.png {"t":26.07,"px":31530,"py":1400,"found":2,"hp":5}
+shot 09e-grotto-upright.png {"t":29.37,"px":32350,"py":1400,"found":2,"hp":5}
+shot 10a-exit-line-upright.png {"t":33.93,"px":33831,"py":1440,"found":2,"hp":5}
+shot 11-card
+sideways normal {"stage":"3-6","ferns":28,"lamp":true,"easy":false}
+shot 03a-door-closed-sideways.png {"t":3.77,"px":5536,"py":1400,"found":0,"hp":5}
+shot 03b-door-parting-sideways.png {"t":5.6,"px":5736,"py":1400,"found":1,"hp":5}
+shot 03c-door-parted-sideways.png {"t":7.1,"px":5736,"py":1400,"found":1,"hp":5}
+pokey door card up: false
+shot 03d-door-line-sideways.png {"t":14.3,"px":5950,"py":1400,"found":1,"hp":5}
+shot 09f-drop-foot-sideways.png {"t":18.17,"px":29859,"py":1140,"found":1,"hp":5}
+shot 09a-door-closed-sideways.png {"t":20.47,"px":31386,"py":1400,"found":1,"hp":5}
+shot 09b-door-parting-sideways.png {"t":22.27,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09c-door-parted-sideways.png {"t":23.77,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09d-grotto-mouth-sideways.png {"t":26.57,"px":31530,"py":1400,"found":2,"hp":5}
+shot 09e-grotto-sideways.png {"t":29.87,"px":32350,"py":1400,"found":2,"hp":5}
+shot 10a-exit-line-sideways.png {"t":34.4,"px":33831,"py":1440,"found":2,"hp":5}
+shot 11-card
+upright easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
+shot 03a-door-closed-upright-easy.png {"t":3.77,"px":5536,"py":1400,"found":0,"hp":5}
+shot 03b-door-parting-upright-easy.png {"t":5.6,"px":5736,"py":1400,"found":1,"hp":5}
+shot 03c-door-parted-upright-easy.png {"t":7.1,"px":5736,"py":1400,"found":1,"hp":5}
+pokey door card up: false
+shot 03d-door-line-upright-easy.png {"t":14.33,"px":5950,"py":1400,"found":1,"hp":5}
+shot 09f-drop-foot-upright-easy.png {"t":18.17,"px":29859,"py":1140,"found":1,"hp":5}
+shot 09a-door-closed-upright-easy.png {"t":20.47,"px":31386,"py":1400,"found":1,"hp":5}
+shot 09b-door-parting-upright-easy.png {"t":22.27,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09c-door-parted-upright-easy.png {"t":23.77,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09d-grotto-mouth-upright-easy.png {"t":26.07,"px":31530,"py":1400,"found":2,"hp":5}
+shot 09e-grotto-upright-easy.png {"t":29.37,"px":32350,"py":1400,"found":2,"hp":5}
+shot 10a-exit-line-upright-easy.png {"t":33.93,"px":33831,"py":1440,"found":2,"hp":5}
+shot 11-card
+sideways easy {"stage":"3-6","ferns":28,"lamp":true,"easy":true}
+shot 03a-door-closed-sideways-easy.png {"t":3.6,"px":5536,"py":1400,"found":0,"hp":5}
+shot 03b-door-parting-sideways-easy.png {"t":5.4,"px":5736,"py":1400,"found":1,"hp":5}
+shot 03c-door-parted-sideways-easy.png {"t":6.9,"px":5736,"py":1400,"found":1,"hp":5}
+pokey door card up: false
+shot 03d-door-line-sideways-easy.png {"t":14.13,"px":5950,"py":1400,"found":1,"hp":5}
+shot 09f-drop-foot-sideways-easy.png {"t":18,"px":29859,"py":1140,"found":1,"hp":5}
+shot 09a-door-closed-sideways-easy.png {"t":20.3,"px":31386,"py":1400,"found":1,"hp":5}
+shot 09b-door-parting-sideways-easy.png {"t":22.1,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09c-door-parted-sideways-easy.png {"t":23.6,"px":31586,"py":1400,"found":2,"hp":5}
+shot 09d-grotto-mouth-sideways-easy.png {"t":25.9,"px":31530,"py":1400,"found":2,"hp":5}
+shot 09e-grotto-sideways-easy.png {"t":29.2,"px":32350,"py":1400,"found":2,"hp":5}
+shot 10a-exit-line-sideways-easy.png {"t":33.7,"px":33831,"py":1440,"found":2,"hp":5}
+shot 11-card
+no page errors
+EXIT 0

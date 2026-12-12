@@ -1,0 +1,8 @@
+# pagebot (REL-1211 copy, taps + bead counts) 3-8 adult normal upright on 27cf7712e65fd2627f4f607d0a6a78325b01db0a (vite dev, fresh save)
+Fri Dec 11 16:09:36 EST 2026
+{"stage":"3-8","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":149.9,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Dot Reach the shrine to finish the stage."}
+  SAID 2.8s x748: DotSo dark. Follow the fireflies.Tap here when you've read it. I'll wait!
+  SAID 70.6s x9819: DotSlide down beside the fern to search it.Skip tips
+  SAID 149.9s x16906: DotReach the shrine to finish the stage.
+EXIT 0
+Fri Dec 11 16:12:23 EST 2026

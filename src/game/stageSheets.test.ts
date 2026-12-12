@@ -1,14 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGE_DRAWS, W1_ROOMS, W3_CAP_STAGES, W4_FALL_STAGES, everyStage, genFoes, stageSheets } from './stageSheets.ts';
-import { throughFloor } from './w3CapsArt.ts';
 import { levelConfig } from './realPlay.ts';
 import { buildProtoStage, HAND_STAGES, type ProtoExtras } from './protoStage.ts';
 import { buildW2Stage, W2_STAGES } from './w2Stages.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { DOT_STAGE_ID, MEECA_STAGE_ID, dotStageConfig } from './extraStages.ts';
 import { generateStage, listedRoll, setLayoutVariant } from './stageGenerator.ts';
-import { stageAnims, stageExtras, stageRails } from './sheetWarm.ts';
+import { drawsCapsSheet, stageDrawKeys } from './stageDrawKeys.ts';
 import { SPRITES } from './spriteSheets.ts';
 import { THORNBARK_LEVEL } from './secret.ts';
 import { isGen2Stage } from './gen2/game.ts';
@@ -98,13 +97,8 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           const st = generateStage(l, d);
           // (rooms, or kit decor: drawKitDecor draws from the kit's pieces sheet (puzzleArt.ts), 1-4's nest door, INT-10c: the check read rooms alone)
           if (l.worldIndex === 1 && !l.secret && (st.kit?.rooms.length || (st as { proto?: { kitDecor?: unknown[] } }).proto?.kitDecor?.length)) w1Rooms.add(l.id);
-          // (and World 2's new sheet where its dressing lays a piece from it: riverArt.ts drawW2Decor `nw`, w2NewArt.ts; 2-3's post, BUILD-23b)
-          const w2New = ((st as { proto?: { decor?: Array<{ nw?: string }> } }).proto?.decor ?? []).some((q) => !!q.nw);
-          // (and a walking giant: its painted pictures, giantArt.ts, ENG-33T)
-          // (and a roof-rail hunter: its painted head, eyes, tip and body, railArt.ts, the 'rail' key; it has no creature sheet, REL-0109)
-          // (and World 3's painted hum pieces, humArt.ts, ENG-34P: a thread, a drip (a pod with no vine), a backdrop; a lit cap is World 3's cap)
-          const hum = [...(st.threads?.length ? ['hum-thread'] : []), ...((st.pods ?? []).some((q) => q.vine === undefined) ? ['hum-drip'] : []), ...(st.backdrops?.length ? ['hum-grotto'] : []), ...(st.platforms.some((q) => q.pad?.look === 'cap') ? ['w3-caps'] : [])];
-          const keys = [...stageAnims(st).map((n) => `foe:${n}`), ...(stageExtras(st).props2 ? ['props2'] : []), ...(w2New ? ['w2-new'] : []), ...(st.gaits?.length ? ['giant'] : []), ...(stageRails(st) ? ['rail'] : []), ...hum];
+          // (what the built stage draws from its own pieces: stageDrawKeys.ts, the one reading the registration check also calls)
+          const keys = stageDrawKeys(st);
           for (const k of keys) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k}`);
           // the painted hazards (zoneArt.ts, w4Play.ts): spore mushrooms on World 3's sheet, web bridges on World 5's and web patches on Dot's, 4-3's pool log on the kit, World 4's falls on its sheet
           const hazards = new Set<string>();
@@ -122,7 +116,7 @@ test('every sheet a built stage draws is in its preload list, for every stage an
           for (const k of hazards) if (!list.has(k)) misses.push(`${l.id} roll ${v} ${d}: ${k} (a painted hazard)`);
           // (World 3's caps sheet, w3CapsArt.ts: a cap over a 'fungus_shelf' piece (protoArt.ts), the snapped trunk top where a down
           //  tower's trunk goes through a floor (engine.ts wayDownTrunks, throughFloor))
-          if (l.worldIndex === 3 && !l.secret && (st.platforms.some((p) => p.style === 'fungus_shelf') || (levelConfig(l.id).travel === 'down' && st.vines.some((q) => q.vineType === 'tree_climb' && throughFloor(q, st.platforms))))) {
+          if (l.worldIndex === 3 && !l.secret && drawsCapsSheet(st, levelConfig(l.id).travel)) {
             withCaps.add(l.id);
             if (!list.has('w3-caps')) misses.push(`${l.id} roll ${v} ${d}: w3-caps`);
           }
@@ -186,4 +180,15 @@ test('waiting gives up after its time', async () => {
   assert.equal(await whenSheetsReady(['slow.webp'], 60), 0);
   assert.ok(Date.now() - t0 < 1000);
   releaseWorldArt();
+});
+
+// ENG-38B follow-up (3): the grotto's sheet (hum-grotto, 10-46 MB) only for a 'grotto' backdrop; a 'shaft' backdrop (3-8's, beadRoomArt.ts,
+// baked when the backdrop piece starts) keys nothing: a stage with only a shaft backdrop is never sent to preload the grotto
+test("a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does", async () => {
+  const { buildThreadFixtureStage, threadFixtureLevel } = await import('./threadFixtureStage.ts');
+  const st = buildThreadFixtureStage(threadFixtureLevel('3-82'), 'normal');
+  assert.deepEqual(st.backdrops?.map((b) => b.kind), ['shaft'], 'the shaft hall stands one shaft backdrop');
+  assert.ok(!stageDrawKeys(st).includes('hum-grotto'), `the shaft hall keys no grotto sheet (${stageDrawKeys(st).join(', ')})`);
+  const withGrotto = { ...st, backdrops: [...(st.backdrops ?? []), { kind: 'grotto' as const, x: 900, floor: 1800 }] };
+  assert.ok(stageDrawKeys(withGrotto).includes('hum-grotto'), 'a grotto backdrop keys its sheet');
 });

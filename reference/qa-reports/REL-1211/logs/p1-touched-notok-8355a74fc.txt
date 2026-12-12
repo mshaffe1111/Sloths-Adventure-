@@ -1,0 +1,12 @@
+not ok 1597 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 2071 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+not ok 2199 - a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 2203 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 2673 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+not ok 2761 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+not ok 2959 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+not ok 3588 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 3612 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 3613 - route: a jump down past ground in between lands on that ground first
+not ok 3614 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 3615 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked

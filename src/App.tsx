@@ -745,9 +745,11 @@ export default function App() {
     };
   }
 
-  // dev only: the stage-cleared card for a stage with this many stars, as if it had just been won (for screenshots)
+  // dev only: the stage-cleared card for a stage with this many stars, as if it had just been won (for screenshots; with a stage's own
+  // count chip, the widest words a stage says today, "Grandma's things", so the screen check judges it: fernPiece.ts; `found` puts other
+  // words and things on that chip, for a still of the widest case)
   if (import.meta.env.DEV && typeof window !== 'undefined') {
-    (window as unknown as { __win?: (id: string, stars: number, medals?: string[]) => void }).__win = (id: string, stars: number, medals?: string[]) => {
+    (window as unknown as { __win?: (id: string, stars: number, medals?: string[], found?: StageStats['found']) => void }).__win = (id: string, stars: number, medals?: string[], found?: StageStats['found']) => {
       const lvl = allLevels.find((l) => l.id === id);
       if (!lvl) return;
       setActiveLevel(lvl);
@@ -755,7 +757,7 @@ export default function App() {
       setClearTime(154);
       setScore(4210);
       setNewBest(true);
-      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id } as StageStats);
+      setLastStats({ win: true, stars, livesLost: 0, heartsLost: 1, floraTotal: 36, floraCollected: 31, timeSec: 154, timeLimit: 300, maxStompChain: 2, maxCombo: 3, stomps: 4, kills: { snake: 3, frog: 2 }, seen: [], id, found: found ?? { words: "Grandma's things", got: 1, of: 2, things: [{ id: 'locket', name: 'locket', found: true }, { id: 'thimble', name: 'thimble', found: false }] } } as StageStats);
       setFreshBadges(medals ? BADGES.filter((b) => medals.includes(b.id)) : []);
       setScreen('victory');
     };
@@ -889,7 +891,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {
@@ -1103,6 +1105,7 @@ export default function App() {
   // the new HUD (beta) flies a pickup from Pokey into its counter
   const heroPoint = useCallback(() => engineRef.current?.heroScreenPoint() ?? null, []);
   const goalCreature = useCallback(() => engineRef.current?.goalCreature(), []);
+  const countChip = useCallback(() => engineRef.current?.countChip() ?? null, []);
   const lineFaces = useCallback(() => engineRef.current?.lineFaces() ?? null, []);
 
   const pauseGame = () => {
@@ -1532,6 +1535,7 @@ export default function App() {
             lives={lives}
             heroPoint={heroPoint}
             goalCreature={goalCreature}
+            countChip={countChip}
             lineFaces={lineFaces}
             runKey={runId}
           />

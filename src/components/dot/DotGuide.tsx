@@ -1,7 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { easeRoomTop, glideCard, newCardGlide, publishRoom, roomPush } from '../../game/dotRoomEase.ts';
+import { goalDoneSaid } from '../../game/goals.ts';
 import { sound } from '../../game/audio.ts';
 import type { LevelConfig } from '../../game/types.ts';
-import type { GameEngine } from '../../game/engine.ts';
+import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from '../../game/lessons.ts';
@@ -15,14 +17,18 @@ import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
 import { emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
+import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
   bubbleMaxW,
   BUBBLE_TAG_H,
   choosePerch,
+  lostPointHolds,
+  noRoomPoints,
   dangerRects,
   findTarget,
   guideSafeArea,
+  guideSafeVersion,
   hoverOrder,
   hoverSpot,
   landingRects,
@@ -47,6 +53,7 @@ import {
 import { HURT_WINDOW_MS, dotPresent, dueLine, hidesFern, markShown, wasShown, waysideApplies, waysideEnabled, type WayFlag } from '../../game/wayside.ts';
 import { findForStage, loadFinds } from '../../game/finds.ts';
 import { DOT_ATLAS_SIZE, DOT_ATLAS_URL, DOT_FRAMES, flyFrame, warmDot } from '../../game/dotSprite.ts';
+import { GLOWWORM_URL } from '../../game/lampArt.ts';
 import { COACH_TEXT } from '../CoachOverlay.tsx';
 import { fadeCovered, measurePieces, type FadePiece } from '../hud/seeThrough.ts';
 import { DOT_PERCH_FRAMES, DOT_PERCH_URL, TAIL_H, TAIL_W, drawBubble, perchArtReady, perchStyle, pieceStyle, useHudArt, type PerchPose } from '../hud/painted.tsx';
@@ -87,7 +94,11 @@ export interface GuideFeed {
   warn?: true;
   /** `who`'s line is one the stage's data lays at a place (engine.ts GuideOpts `laid`, StageHint.story): it is seen, GuideLine.laid */
   laid?: true;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true }>;
+  /** where the thing the line is about stands (engine.ts GuideOpts `pastX`): once it is behind him the tip is old news, GuideLine.pastX */
+  pastX?: number;
+  /** Dot's help when he is lost (engine.ts GuideOpts `lost`; lostWatch.ts): its key, and where she flies at rung 2 */
+  lost?: LostLine;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -145,6 +156,8 @@ const SPARKS = 7;
 
 /** perch: on the scenery by the thing; hover: beside Pokey; pokey: his own thought (no Dot); corner: a boss fight, out of the arena's middle */
 type Mode = 'perch' | 'hover' | 'pokey' | 'corner';
+/** each way of placing her card, for her card's glide (a card placed another way is a new place, not a glide: dotRoomEase.ts glideCard) */
+const MODE_KEY: Record<Mode, number> = { perch: 0, hover: 1, pokey: 2, corner: 3 };
 interface Plan {
   mode: Mode;
   /** perched on the thing itself (a log): she rides it, at this far from its left end */
@@ -169,6 +182,9 @@ interface Plan {
   /** she is flying after him with her bubble up (hovering, he walked on): it stays where it is, clear, and is not put up again on landing */
   follow?: boolean;
   noPerch?: boolean;
+  /** (Dot's lost help only, lostPointHolds) she hovers by the place the line points at (no perch by it): she IS the pointer, so she stays there for the card (her spot is
+   *  screen px, held inside the safe rect) and does not fly back beside him after the settle (sideways the 22%-of-the-screen pull always undid it: ENG-37B, 3-7's lost help) */
+  point?: boolean;
   /** how much of the keep-outs (the HUD, the thumbs, a carving) the bubble covered when it was placed */
   ko?: number;
   /** 3-4's hum (dotLight.ts): a line said from the light (her place, or the light's edge nearest him in view), or her REST between lines
@@ -278,12 +294,22 @@ class GuideRun {
     return !!id && lessonStale(id, this.view);
   };
   gone = (l: GuideLine): boolean => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, this.view);
+  /** one of the level's own lines is still to be said or read: the clear card waits for it at the door (engine.ts linesHold; ENG-DQ) */
+  linesHold = (): boolean => this.queue.ownPending(this.clock);
+  /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
+  behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
   /** when she last landed (ms of play): she says her line from then */
   landedAt = 0;
   lastBx = 16;
   /** the card the touch layer's trail holds (dotCardHit.ts): a trail tap is for this one, not one that has just replaced it */
   trailN = -1;
   lastBy = 80;
+  /** her room's top, eased (dotRoomEase.ts): she and her card stay under it; NaN until the first frame */
+  roomTop = NaN;
+  /** her card's place, glided when it is placed again (dotRoomEase.ts glideCard, ENG-36K); a new plan or a new way of placing it is a new card */
+  glide = newCardGlide();
+  glidePlan: object | null = null;
+  glideN = 0;
 
   constructor(level: LevelConfig, guideN: number) {
     this.world = level.worldIndex;
@@ -301,6 +327,7 @@ class GuideRun {
     // (R-165.175: a card stays till tapped, or about 3x its reading time; the tap is taught on her first card till he has tapped one)
     this.queue.fadeK = FADE_K;
     this.queue.readDone = true;
+    this.queue.seesScreen = true;
     this.queue.tapHint = !tapLearned();
     this.dotSay = new DotSay(this.queue, this.help, this.seen, this.movesBefore, this.storyOn);
   }
@@ -325,7 +352,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -334,7 +361,7 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid });
+    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -432,6 +459,9 @@ const MOVE_IDS: MoveId[] = ['run', 'jump', 'double', 'grab', 'climb', 'leap', 'g
 /** the goals with a count to fill */
 const QUOTA = new Set(['harvest', 'relic_hunt', 'purge', 'gauntlet', 'rescue']);
 
+/** the glowworm on her back (css px; its painting 163 x 96): its size, and where its middle sits in her frame (shares of the frame) */
+const WORM = { w: 24, h: 14, x: 0.46, y: 0.3 } as const;
+
 export const DotGuide: React.FC<DotGuideProps> = (props) => {
   const { level, guide, coachStep, lesson } = props;
   const [run] = useState(() => {
@@ -454,6 +484,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
   const flipRef = useRef<HTMLDivElement>(null);
   /** her wings' count-in glow (3-4's hum, dotLight.ts) */
   const wingRef = useRef<HTMLSpanElement>(null);
+  /** the glowworm riding on her back while she carries the light (dotLamp.ts; DotLight.lamp) */
+  const wormRef = useRef<HTMLSpanElement>(null);
   const sprRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sparkRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const bubRef = useRef<HTMLDivElement>(null);
@@ -564,7 +596,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       if (g.passed) run.passedLine(g.text);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -654,6 +686,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     // her wings' count-in glow, as last written (3-4's hum: a frame writes it only when it changes)
     let wingO = -1;
     let wingS = '';
+    let worm = false;
+    let wormT = '';
     /** her rest in the light between lines (3-4's hum), made once */
     const restPlan: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target: null, bub: null, bubDx: 0, bubDy: 0, placedAt: 0, lit: true, rest: true };
     const lightAt = { x: 0, y: 0 };
@@ -706,9 +740,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     let safeAt = -1e9;
     /** the stage's own keep-outs among them (World 5's carvings): words to read, so her bubble keeps off them as hard as off Pokey */
     const stageKo: Rect[] = [];
+    let safeVerAt = -1;
     const safeNow = (): SafeArea => {
       const t = performance.now();
-      if (safeCache && t - safeAt < 400) return safeCache;
+      // (and at once when the HUD hands her a new room: the count's box after a find, ENG-36H)
+      if (safeCache && t - safeAt < 400 && safeVerAt === guideSafeVersion()) return safeCache;
+      safeVerAt = guideSafeVersion();
       const base = guideSafeArea(v.cssW, v.cssH);
       const keepOut = base.keepOut.slice();
       const never: Rect[] = [];
@@ -756,6 +793,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       return on;
     };
 
+    /** she hovers just above the thing a pointing line is about, a little to the side (she is the pointer: no ring, no arrow) */
+    const pointBy = (p: Plan, target: Target, safe: SafeArea, holds: boolean) => {
+      const tx = toScreenX(v, target.x);
+      const ty = toScreenY(v, target.y);
+      const side = tx > v.cssW / 2 ? -1 : 1;
+      p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
+      p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+      // (held there, Plan.point: Dot's lost help only, lostPointHolds; every other pointing line keeps the follow pull as before)
+      if (holds) p.point = true;
+    };
     /** where she goes for this line, and where her bubble sits */
     const planFor = (l: GuideLine): Plan => {
       const safe = safeNow();
@@ -808,11 +855,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.wy = perch.y;
       } else if (target && l.topic !== 'controls' && pointing(l)) {
         // no perch by it: she hovers just above the thing itself, a little to the side (she is the pointer: no ring, no arrow)
-        const tx = toScreenX(v, target.x);
-        const ty = toScreenY(v, target.y);
-        const side = tx > v.cssW / 2 ? -1 : 1;
-        p.sx = Math.max(safe.rect.x0 + 30, Math.min(safe.rect.x1 - 30, tx + side * 46));
-        p.sy = Math.max(safe.rect.y0 + 40, Math.min(safe.rect.y1 - 30, ty - 56));
+        pointBy(p, target, safe, lostPointHolds(l));
       } else if (l.anyway) {
         // (1-1's help ladder lines point at nothing: she hovers in the band under the top HUD, over the middle, and her bubble finds room
         // there. Beside him it sat over the step it names, sideways (the Critic, INT-1-1 delta 3); the grown steps are hard keep-outs)
@@ -920,12 +963,17 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
-        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead
-        const h = hoverSpot(v);
+        // no room for her bubble beside this perch without covering Pokey, an animal or the HUD: she hovers beside him instead; Dot's
+        // LOST help keeps pointing, hovering by the place (noRoomPoints; ENG-37B: sideways, 3-7's rung 2 perched on the floor ahead, found
+        // no room for its card, and came back beside him: her flight toward the place never showed). Every other line as before
         p.mode = 'hover';
         p.noPerch = true;
-        p.sx = h.x;
-        p.sy = h.y;
+        if (p.target && run.show && noRoomPoints(run.show.line)) pointBy(p, p.target, safe, true);
+        else {
+          const h = hoverSpot(v);
+          p.sx = h.x;
+          p.sy = h.y;
+        }
         p.bub = null;
         run.state = 'flying';
         run.flyT0 = performance.now();
@@ -971,6 +1019,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const P = latest.current;
       const e = P.engine();
       if (e) e.guideView(v);
+      // (the clear card waits at the door for a line of the level's own still to be said or read: ENG-DQ, engine.ts linesHold)
+      if (e && e.linesHold !== run.linesHold) e.linesHold = run.linesHold;
       const live = !!e && v.live && P.playing && v.cssW > 0;
       if (!live) {
         if (!off && rootRef.current) rootRef.current.dataset.off = '1';
@@ -1009,6 +1059,13 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
+      // her room's top, eased (dotRoomEase.ts, ENG-36H): when the HUD's band grows for a moment (the count's box after a find) she and
+      // her card glide down under it at her rest ease and back up after it, never a jump; held while he presses her card
+      const roomY0 = safeNow().rect.y0;
+      run.roomTop = easeRoomTop(run.roomTop, roomY0, dt, cardDown.current);
+      // (the HUD's count box waits for her: which room she has seen, and how far her eased top still has to go; dotRoomEase.ts)
+      publishRoom(guideSafeVersion(), roomY0 - run.roomTop, performance.now());
+      let roomDy = 0;
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
@@ -1031,7 +1088,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.queue.push(l, run.clock);
       }
       run.wasReveal = v.reveal;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1213,7 +1270,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           }
         }
       }
-      if (p && p.mode === 'hover' && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
+      // (not while she hovers as the pointer, Plan.point: her spot is held inside the safe rect, so she never leaves the screen; the card's
+      // end ends it)
+      if (p && p.mode === 'hover' && !p.point && run.state === 'there' && p.bub && run.clock - p.placedAt > 2000 && cur && !(lit && v.light!.fly)) {
         // hovering: she stays beside him even when he walks on (her bubble moves with her, once, after a settle; 3-4's hum: in the light)
         const h = p.lit ? lightSpot(lightAt, true) : hoverSpot(v);
         if (Math.abs(h.x - p.sx) > v.cssW * 0.22 || Math.abs(h.y - p.sy) > v.cssH * 0.2) {
@@ -1239,7 +1298,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (a perched Dot stands on her spot; a flying one is centred on it)
         const ox = frame.w / 2;
         const oy = sitting ? frame.h - 4 : frame.h / 2;
-        dotRef.current.style.transform = `translate3d(${(run.dsx - ox).toFixed(1)}px, ${(run.dsy - oy).toFixed(1)}px, 0)`;
+        // (kept under her eased room's top: dotRoomEase.ts)
+        roomDy = roomPush(run.dsy - oy, run.roomTop);
+        dotRef.current.style.transform = `translate3d(${(run.dsx - ox).toFixed(1)}px, ${(run.dsy + roomDy - oy).toFixed(1)}px, 0)`;
         // 3-4's hum: her wings flash the count-in on the stage's beat, bigger on ONE (dotLight.ts wingFlash; Quiet does not stop it: it
         // is the beat, not a tip). A glow behind her wings: written only when it changes
         const wg = wingRef.current;
@@ -1253,6 +1314,18 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (wg && ws && ws !== wingS) {
           wingS = ws;
           wg.style.transform = ws;
+        }
+        // Dot carries the light (dotLamp.ts): the glowworm rides on her back, its tail light glowing; in her flipped box, so it turns
+        // with her (painted facing right: mirrored on a frame painted facing left)
+        const wm = wormRef.current;
+        const wormOn = !!L?.lamp && vis && !perched;
+        worm = toggle(wm, 'on', wormOn, worm);
+        if (wm && wormOn) {
+          const wt = `translate3d(${(frame.w * WORM.x - WORM.w / 2).toFixed(1)}px, ${(frame.h * WORM.y - WORM.h / 2).toFixed(1)}px, 0)${frame.f < 0 ? ' scaleX(-1)' : ''}`;
+          if (wt !== wormT) {
+            wormT = wt;
+            wm.style.transform = wt;
+          }
         }
       }
       const pe = perchRef.current;
@@ -1275,7 +1348,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const f = DOT_PERCH_FRAMES[pose];
         const flipR = run.face > 0 ? 1 : 0;
         const fx = flipR ? f.w - f.fx : f.fx;
-        pe.style.transform = `translate3d(${(run.dsx - fx * perchK).toFixed(1)}px, ${(run.dsy + 3 - f.fy * perchK).toFixed(1)}px, 0)${flipR ? ' scaleX(-1)' : ''}`;
+        pe.style.transform = `translate3d(${(run.dsx - fx * perchK).toFixed(1)}px, ${(run.dsy + roomDy + 3 - f.fy * perchK).toFixed(1)}px, 0)${flipR ? ' scaleX(-1)' : ''}`;
       }
 
       // the sparkle trail she flies in on
@@ -1334,11 +1407,22 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         p.bubAt = now;
       }
       if (bub && cur && p?.bub && there && run.measuredN === cur.n) {
-        let bx = p.mode === 'perch' ? run.dsx + p.bubDx : p.bub.x;
-        let by = p.mode === 'perch' ? run.dsy + p.bubDy : p.bub.y;
+        // (its place, glided: placed again while up (off something that came under it, off Pokey) it eases there at her rest ease,
+        // never a jump; beside her perch the place is its offset from her, so the stage scrolling under her carries it with her as
+        // before. A new plan, or a new way of placing it, is put at once: dotRoomEase.ts glideCard, ENG-36K)
+        if (run.glidePlan !== p) {
+          run.glidePlan = p;
+          run.glideN++;
+        }
+        const perchCard = p.mode === 'perch';
+        const gl = glideCard(run.glide, run.glideN * 8 + MODE_KEY[p.mode], perchCard ? p.bubDx : p.bub.x, perchCard ? p.bubDy : p.bub.y, dt, cardDown.current);
+        let bx = perchCard ? run.dsx + gl.x : gl.x;
+        let by = perchCard ? run.dsy + gl.y : gl.y;
         const safe = safeNow().rect;
         bx = Math.max(safe.x0, Math.min(safe.x1 - run.bw, bx));
-        by = Math.max(safe.y0, Math.min(safe.y1 - run.bh, by));
+        // (under her eased room's top, not the room's own: a card already up glides out from under the count's box and back, never
+        // jumps: dotRoomEase.ts, ENG-36H)
+        by = Math.max(Number.isFinite(run.roomTop) ? run.roomTop : safe.y0, Math.min(safe.y1 - run.bh, by));
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
         // carried him there, it moves to the half of the screen away from him (at most twice a second)
         const pr = pokeyRect(v, 4);
@@ -1347,11 +1431,10 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           const far = awayHalf(v, safeNow(), pr);
           hardNow();
           const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
-          bx = nb.x;
-          by = nb.y;
+          // (its new place: it glides there from the next frame, ENG-36K)
           if (p.mode === 'perch') {
-            p.bubDx = bx - run.dsx;
-            p.bubDy = by - run.dsy;
+            p.bubDx = nb.x - run.dsx;
+            p.bubDy = nb.y - run.dsy;
           } else p.bub = { ...nb };
         }
         bub.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
@@ -1484,7 +1567,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         if (run.puzzle && Math.abs(v.px - run.puzzle.x) > PUZZLE_NEAR) run.puzzle = null;
         // (not in 1-1 while its help ladder is on: the ladder is the one place that decides help there, helpLadder.ts; "This way,
         // Pokey!" came 2.5 s after the steps grew, before her step line, the Critic's delta 2)
-        const s = v.kit.length || helpLadderOn() ? null : run.struggle.step(dt, v.px, v.py);
+        // (nor where the stage's lost watch helps, lostWatch.ts: on a loop going back is the way, and Dot names the places there)
+        const s = v.kit.length || helpLadderOn() || v.lostWatch ? null : run.struggle.step(dt, v.px, v.py);
         if (s && !run.puzzleHelp()) {
           // (she flies to the way on: the next trunk, vine or ledge ahead; with none in view she says nothing, no promise of an arrow)
           const tp: TopicId | undefined = findTarget('trunk', v) ? 'trunk' : findTarget('vine', v) ? 'vine' : findTarget('ledge', v) ? 'ledge' : undefined;
@@ -1529,7 +1613,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               if (!m) return undefined;
               return { key: `${storyKey(due.flag)}:${i + 1}`, text: swapLine(m.text)?.text ?? m.text, kind: 'story', who: m.who, source: 'story', waitMs: 60000, next: reply(i + 1) };
             };
-            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', waitMs: due.flag === 'H' ? 9000 : 60000, next: reply(0) });
+            // (the fern card is about the stage's hidden find: once its fern is behind him the card is old news, ENG-DQ)
+            const fernX = due.flag === 'F' ? hiddenFindX(v.collectibles) : undefined;
+            run.say({ key: storyKey(due.flag), text: sw?.text ?? due.line.text, kind: due.flag === 'F' ? 'info' : 'story', who: due.line.who, source: 'story', waitMs: due.flag === 'H' ? 9000 : 60000, next: reply(0), ...(fernX !== undefined ? { pastX: fernX } : {}) });
           }
         }
       }
@@ -1538,7 +1624,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the last one of the goal's count is in: Dot closes the loop (research D9)
       const cnt = latest.current.count;
-      if (!run.goalDone && cnt && cnt.target > 1 && cnt.cur >= cnt.target && QUOTA.has(latest.current.level.objectiveType ?? '')) {
+      // (only when the goal is all the stage hides for it: goals.ts goalDoneSaid, ENG-36H)
+      if (!run.goalDone && cnt && goalDoneSaid(cnt.cur, cnt.target, latest.current.engine()?.goalHides()) && QUOTA.has(latest.current.level.objectiveType ?? '')) {
         run.goalDone = true;
         // (a "Still {n}" line still waiting, or up, is old news now)
         q.clear((l) => !!l.counted, run.clock, true);
@@ -1580,6 +1667,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
               style={{ backgroundImage: `url(${DOT_ATLAS_URL})`, transform: i === 1 ? 'translate(-3px,-2px)' : i === 2 ? 'translate(-2px,3px)' : undefined }}
             />
           ))}
+          <span ref={wormRef} className="dg-worm" aria-hidden="true" style={{ backgroundImage: `url(${GLOWWORM_URL})`, width: WORM.w, height: WORM.h }} />
         </div>
       </div>
       {l && (

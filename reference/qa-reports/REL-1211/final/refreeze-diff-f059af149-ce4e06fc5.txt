@@ -1,0 +1,6 @@
+# the refreeze's code vs freeze 1: git diff --stat f059af149 ce4e06fc5 outside reference/qa-reports (the lead: carry over only if it touches 3-8's data + ENG-QUICK's two files + the R-165.698 row)
+ reference/ROADMAP.md       |  1 +
+ src/game/direct/level38.ts |  6 ++++++
+ src/game/stageTime.ts      | 19 +++++++++++++++----
+ tools/inspect/eraRoll.ts   | 18 ++++++++++++------
+ 4 files changed, 34 insertions(+), 10 deletions(-)

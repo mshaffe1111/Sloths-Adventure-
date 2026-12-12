@@ -1,0 +1,16 @@
+head 0a859a1022f99e84c76820bcabb83c10df841cf8 rows of castBots 3-7 s1-12
+3-7 adult  easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 adult  normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 child  easy   runs 12 shrine 12 pass 11 rescues 1 (R2 1, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 child  normal runs 12 shrine 12 pass 11 rescues 1 (R2 1, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 expert normal runs 12 shrine 12 pass 11 rescues 1 (R2 1, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    normal runs 12 shrine 12 pass 11 rescues 1 (R2 1, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 middle easy   runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 middle normal runs 12 shrine 12 pass 12 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+# rows 108; R2-miss rescue rows (3-7, named) 4; crawl-known rows (3-7 kid N s35) 0; lives rows 0; RED rows 0
+  R2 (('3-7', 'child', 'normal'), 11, 1, [{'x': 10024, 'what': 'on a vine at 10024,1388 with no way on'}])
+  R2 (('3-7', 'expert', 'normal'), 5, 1, [{'x': 10361, 'what': 'an open drop ahead, the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'kid', 'normal'), 6, 1, [{'x': 10400, 'what': 'fell back down from here 3 times'}])
+  R2 (('3-7', 'child', 'easy'), 8, 1, [{'x': 10335, 'what': 'the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+EXIT 0

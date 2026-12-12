@@ -1,0 +1,18 @@
+# head 599fb2e10 (t-eng-36r with ENG-DRIFT 6080db08e merged) + a scratch probe (castRun 3-5, waitOutSleeper and railReact OFF then ON, seeds 25-40)
+middle easy seed 25: OFF shrine 274.6s rescues 0 lives 0 | ON shrine 359.8s rescues 0 lives 0
+middle easy seed 26: OFF shrine 270.7s rescues 1 lives 0 | ON shrine 357.3s rescues 0 lives 0
+middle easy seed 27: OFF shrine 276.8s rescues 0 lives 0 | ON shrine 284.9s rescues 0 lives 0
+middle easy seed 28: OFF shrine 267.6s rescues 0 lives 0 | ON shrine 360.9s rescues 0 lives 0
+middle easy seed 29: OFF shrine 276s rescues 0 lives 0 | ON shrine 356.9s rescues 0 lives 0
+middle easy seed 30: OFF shrine 263.6s rescues 0 lives 0 | ON shrine 360s rescues 0 lives 0
+middle easy seed 31: OFF shrine 285.3s rescues 0 lives 0 | ON shrine 358.7s rescues 0 lives 0
+middle easy seed 32: OFF shrine 301.7s rescues 0 lives 0 | ON shrine 362.2s rescues 0 lives 0
+middle easy seed 33: OFF shrine 253.5s rescues 0 lives 0 | ON shrine 360.1s rescues 0 lives 0
+middle easy seed 34: OFF shrine 282.3s rescues 1 lives 0 | ON shrine 360.2s rescues 0 lives 0
+middle easy seed 35: OFF shrine 274.9s rescues 0 lives 0 | ON shrine 359.1s rescues 0 lives 0
+middle easy seed 36: OFF shrine 267.9s rescues 0 lives 0 | ON shrine 358.3s rescues 0 lives 0
+middle easy seed 37: OFF shrine 279.6s rescues 0 lives 0 | ON shrine 361.7s rescues 0 lives 0
+middle easy seed 38: OFF shrine 284s rescues 0 lives 0 | ON shrine 361.9s rescues 0 lives 0
+middle easy seed 39: OFF shrine 274.5s rescues 1 lives 0 | ON shrine 355.8s rescues 0 lives 0
+middle easy seed 40: OFF shrine 265.7s rescues 0 lives 0 | ON shrine 361.4s rescues 0 lives 0
+EXIT 0

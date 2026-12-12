@@ -1,0 +1,3 @@
+kid normal 35 146.5 [{'x': 5122, 'what': 'set down here 3 times'}]
+kid normal 36 142.2 [{'x': 6022, 'what': 'set down here 3 times'}]
+15 rescued {'OTHER': 2, 'R2 miss (Hall)': 13}

@@ -1,0 +1,12 @@
+draw check: 3-7 at q0, upright and sideways, 4 spots each
+[land 18:15:29] 3-7 land 94s 4 spots, 32 counted frames, 126 sites 
+[port 18:15:35] 3-7 port 100s 4 spots, 33 counted frames, 118 sites 
+
+✓ 3-7 port
+  note shrunkOver2_5x 3.00 at spot 1 (x 3456) (reported; fails over 32)
+      src/game/protoArt.ts:979 (drawBranchArt) 0.82/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 3-7 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (140 s; raw results in /tmp/drawcheck-36bgH1)

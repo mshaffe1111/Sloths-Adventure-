@@ -1,0 +1,5 @@
+lockdiff REL-1210 phase-2 92313b3e0 (= frozen 3-6 head 5d5c2a2e8 outside paintcheck.known.json) vs REL-1211 phase-1 8355a74fc
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 101/102
+  3-7: 32 builds moved (normal 16, easy 16); parts: backdrops, checkpoints, collectibles, direct, exitTotemX, exitTotemY, glints, humPoint, kit, lamp, letDowns, lostPlaces, platforms, proto.beats, proto.bushes, proto.dress, proto.hints, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.thorns, proto.w3decor, proto.watch, riverDoors, ropes, safeWater, size, spawnX, spawnY, threads, trees, vines, waterSigns, waterY, zones
+EXIT 0

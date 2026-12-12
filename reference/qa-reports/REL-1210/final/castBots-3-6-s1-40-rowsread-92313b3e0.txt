@@ -1,0 +1,12 @@
+# rows of castBots 3-6 s1-40 on 92313b3e0c7157586c927c7586aad6c78bb44adf
+3-6 adult  easy   runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 adult  normal runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 child  easy   runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 child  normal runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 expert normal runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 kid    easy   runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 kid    normal runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 middle easy   runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+3-6 middle normal runs 40 pass 40 rescues 0 lives 0 hits 0 unlit-rows 0
+# rows 360; strict stages ['3-6']: 0 rows with unlit/lives/rescues/fail
+EXIT 0

@@ -1,0 +1,53 @@
+ENG-37B planted faults, head 87d453219, Fri Dec 11 11:32:30 EST 2026
+=== PLANT P3 hum level ignores distance (always loud): src/game/humPoint.ts
+not ok 1 - a. the level is a pure function of distance: silent past its reach, loudest near, monotone, Easy louder and never over 1
+not ok 4 - d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+# pass 2
+# fail 2
+=== PLANT P3 voice on the music path, not the effects bus: src/audio/humPointVoice.ts
+not ok 2 - b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each level, let go when its level goes stale
+not ok 3 - c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+# pass 2
+# fail 2
+=== PLANT P3 hum not let go when muted: src/audio/conductor.ts
+not ok 3 - c. the conductor makes no hum while muted or while the sound is not running (the app away); it does on the effects bus otherwise
+# pass 3
+# fail 1
+=== PLANT P3 the hum moves him (a level that reads the hum): src/game/pieces/humPiece.ts
+not ok 4 - d. on the toy the level rises as he walks to the point; and a run is frame for frame the same with the hum row and without it
+# pass 3
+# fail 1
+=== PLANT P4 the line hung over the stop's reach (specks 300 up): src/game/direct/doorHarness.ts
+not ok 1 - a. a stop at the door's lip wakes the whole line down the tunnel, nearest first (the engine's own wake: no new code)
+not ok 3 - c. the line hangs on the tunnel wall's painted specks, inside one stop's reach (up and ahead) from the lip
+# pass 2
+# fail 2
+=== PLANT P4 the tunnel line longer than the reach (to 2900): src/game/direct/doorHarness.ts
+not ok 1 - a. a stop at the door's lip wakes the whole line down the tunnel, nearest first (the engine's own wake: no new code)
+not ok 3 - c. the line hangs on the tunnel wall's painted specks, inside one stop's reach (up and ahead) from the lip
+# pass 2
+# fail 2
+=== PLANT P6 new ground never restarts the clock: src/game/lostWatch.ts
+not ok 1 - a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+# pass 2
+# fail 1
+=== PLANT P6 rung 2 flies past the place (no clamp): src/game/lostWatch.ts
+not ok 1 - a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+# pass 2
+# fail 1
+=== PLANT P6 Tips drops lost help: src/game/dotGuideHelp.ts
+not ok 3 - c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+# pass 2
+# fail 1
+=== PLANT P6 the stuck watch not told (view flag off): src/game/engine.ts
+not ok 3 - c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+# pass 2
+# fail 1
+=== PLANT P7 beforeX not passed through: src/game/direct/lay.ts
+not ok 1 - a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+# pass 1
+# fail 1
+=== PLANT art: the river door's floor check gone: src/game/direct/lay.ts
+not ok 4 - d. the art at Pokey's scale, and the lay checks refuse a door with no floor, a tunnel backwards, art out of the world
+# pass 3
+# fail 1

@@ -1,0 +1,6 @@
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/map-3-6-easy-port.jpg easy "Dot hid Grandma's things in the ferns. Find 1 of them."
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/map-3-6-easy-then-normal-port.jpg switched to normal "Dot hid Grandma's things in the ferns. Find 2 of them."
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/map-3-6-normal-port.jpg normal "Dot hid Grandma's things in the ferns. Find 2 of them."
+shot /tmp/claude-0/s/737527875347/scratchpad/stills/map-3-6-normal-then-easy-port.jpg switched to easy "Dot hid Grandma's things in the ferns. Find 1 of them."
+PASS: the card says the setting's goal, and redraws on a switch
+EXIT 0

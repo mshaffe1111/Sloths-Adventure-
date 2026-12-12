@@ -1,0 +1,9 @@
+# lines trace 3-5-kid-easy-upright on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+ok         3950 -> x4056   lag   106 @  15.8s  Dot    Nope. I'll be right here. In the light. 
+ok         7250 -> x7433   lag   183 @  28.1s  teach  In the moss! Hold still!
+ok        10500 -> x10505  lag     5 @  73.1s  Dot    Don't. Move.
+ok        14350 -> x14432  lag    82 @ 168.7s  Dot    It stops at the light! ...Can we live he
+ok        16710 -> x17112  lag   402 @ 182.0s  teach  It goes where the noise goes. So give it
+ok        24400 -> x24478  lag    78 @ 336.2s  Pokey  It's going back to sleep. Grandma was ne
+ok        27650 -> x27877  lag   227 @ 348.5s  Dot    Nearly right is a terrible kind of right
+BAR PASS

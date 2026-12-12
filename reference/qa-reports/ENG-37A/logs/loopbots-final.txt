@@ -1,0 +1,121 @@
+loopBots 3-86 seeds 1-12 both settings, all five bots (castBots' castRun), head 38b892d29, Fri Dec 11 11:13:47 EST 2026
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":33.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"time":33.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"time":33.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"time":33.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"time":33.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":33.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":4,"end":"shrine","pass":true,"time":33.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":5,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":6,"end":"shrine","pass":true,"time":33.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":7,"end":"shrine","pass":true,"time":33.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":8,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":9,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":10,"end":"shrine","pass":true,"time":33.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":11,"end":"shrine","pass":true,"time":33.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":12,"end":"shrine","pass":true,"time":33.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":3,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":4,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":5,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":6,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":7,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":8,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":9,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":10,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":11,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":12,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":3,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":4,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":5,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":6,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":7,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":8,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":9,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":10,"end":"shrine","pass":true,"time":33.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":11,"end":"shrine","pass":true,"time":33.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":12,"end":"shrine","pass":true,"time":33,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"time":58.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"time":70.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":3,"end":"shrine","pass":true,"time":68.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":4,"end":"shrine","pass":true,"time":65.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":5,"end":"shrine","pass":true,"time":60.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":6,"end":"shrine","pass":true,"time":68,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":7,"end":"shrine","pass":true,"time":59.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":8,"end":"shrine","pass":true,"time":64.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":9,"end":"shrine","pass":true,"time":60.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":10,"end":"shrine","pass":true,"time":66.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":11,"end":"shrine","pass":true,"time":60.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"normal","seed":12,"end":"shrine","pass":true,"time":63.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":74.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"time":44.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":3,"end":"shrine","pass":true,"time":54.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":4,"end":"shrine","pass":true,"time":79.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":5,"end":"shrine","pass":true,"time":65.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":6,"end":"shrine","pass":true,"time":51.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":7,"end":"shrine","pass":true,"time":71.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":8,"end":"shrine","pass":true,"time":52.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":9,"end":"shrine","pass":true,"time":67.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":10,"end":"shrine","pass":true,"time":75.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":11,"end":"shrine","pass":true,"time":51.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"child","setting":"easy","seed":12,"end":"shrine","pass":true,"time":50,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":37.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":38.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":3,"end":"shrine","pass":true,"time":38.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":4,"end":"shrine","pass":true,"time":38.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":5,"end":"shrine","pass":true,"time":54.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":6,"end":"shrine","pass":true,"time":39.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":7,"end":"shrine","pass":true,"time":40.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":8,"end":"shrine","pass":true,"time":39.3,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":9,"end":"shrine","pass":true,"time":35.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":10,"end":"shrine","pass":true,"time":38.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":11,"end":"shrine","pass":true,"time":39.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":12,"end":"shrine","pass":true,"time":39.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":39,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"time":37,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":3,"end":"shrine","pass":true,"time":36.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":4,"end":"shrine","pass":true,"time":40.1,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":5,"end":"shrine","pass":true,"time":35.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":6,"end":"shrine","pass":true,"time":37.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":7,"end":"shrine","pass":true,"time":38.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":8,"end":"shrine","pass":true,"time":38.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":9,"end":"shrine","pass":true,"time":35.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":10,"end":"shrine","pass":true,"time":37.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":11,"end":"shrine","pass":true,"time":35.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":12,"end":"shrine","pass":true,"time":36.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":37.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":34.8,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"time":34.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"time":40.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"time":33.9,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"time":35.7,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"time":37.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"time":35.5,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"time":33.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"time":34.6,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"time":35.2,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"time":34.4,"rescues":0,"hits":0,"lives":0,"hitBy":{},"stuck":[]}
+kid    normal PASS 12/12; rescues 0; lives 0; time median 33.5 s (min 33.2)
+kid    easy   PASS 12/12; rescues 0; lives 0; time median 33.6 s (min 33.2)
+adult  normal PASS 12/12; rescues 0; lives 0; time median 33.1 s (min 33)
+adult  easy   PASS 12/12; rescues 0; lives 0; time median 33.1 s (min 33)
+child  normal PASS 12/12; rescues 0; lives 0; time median 64.7 s (min 58.8)
+child  easy   PASS 12/12; rescues 0; lives 0; time median 65.6 s (min 44.6)
+middle normal PASS 12/12; rescues 0; lives 0; time median 39.3 s (min 35.8)
+middle easy   PASS 12/12; rescues 0; lives 0; time median 37.2 s (min 35.6)
+expert normal PASS 12/12; rescues 0; lives 0; time median 35.2 s (min 33.4)
+loopBots 3-86: 108/108 runs pass (the exit, the goal full, no rescue)
+EXIT 0
+ended Fri Dec 11 11:13:53 EST 2026

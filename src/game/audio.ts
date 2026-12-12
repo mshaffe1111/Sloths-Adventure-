@@ -168,6 +168,10 @@ class SoundEngine {
     this.c.humTick(gameNow);
     for (const q of cues) this.c.humCue(q.kind, stepMidi(q.step), q.g, q.dur);
   }
+  /** the HUM COMPASS (humPoint.ts; ENG-37B): its level this step, 0..1 (pieces/humPiece.ts). Steps that stop renewing it let it fade */
+  humPoint(level: number) {
+    this.c.humPoint(level);
+  }
   /** a lost life or a put-back: the hum's cues not yet sounded are cut */
   humHold(gameNow: number) {
     this.c.humHold(gameNow);

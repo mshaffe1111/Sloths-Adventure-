@@ -1,0 +1,10 @@
+# head aaf11ca77 (level code aaf11ca77; ENG-SLOT d465c3eb7 + t-eng-tests 2c04f866c merged)
+tsc exit 0
+registrycheck 3-7: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+normal []
+easy []
+# bots to the exit: 8/8; the quickest 146.5 s
+# tests 77
+# pass 77
+# fail 0
+# todo 0

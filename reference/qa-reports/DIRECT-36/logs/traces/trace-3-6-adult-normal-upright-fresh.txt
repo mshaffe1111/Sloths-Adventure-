@@ -1,0 +1,11 @@
+# 3-6-adult-normal-upright-fresh on feb754027 (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":160,"end":"shrine","g":154.5,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot +1 Some! Of... however many. I didn't count. I was busy being fast."}
+EXIT 0
+ok         1700 -> x1725   lag    25 @  10.6s  Dot    I'm holding the light.
+ok         2100 -> x2438   lag   338 @  13.7s  Dot    Not because I'm brave. Because then I ca
+ok         5900 -> x6068   lag   168 @  29.5s  Pokey  It's a door.
+ok         6950 -> x7329   lag   379 @  34.1s  Dot    A fern AND a door? Ferns are worse than 
+ok        12900 -> x12915  lag    15 @  58.4s  Dot    That was just dew. Dew is a liar.
+ok        14300 -> x14691  lag   391 @  65.6s  Pokey  Hold it steady. I'll do the crouching.
+ok        33750 -> x33806  lag    56 @ 151.5s  Dot    Some! Of... however many. I didn't count
+BAR PASS

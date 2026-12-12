@@ -1,0 +1,5 @@
+ENG-37B tests that import DotGuide.tsx + mine, after the narrowing (uncommitted tree on 5eb99d669), Fri Dec 11 12:47:17 EST 2026
+# tests 179
+# pass 179
+# fail 0
+EXIT 0

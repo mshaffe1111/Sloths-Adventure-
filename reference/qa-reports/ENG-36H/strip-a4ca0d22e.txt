@@ -1,0 +1,11 @@
+card up true
+before {"t":14543,"box":null,"card":[16,114,340,97],"dot":[31,383,49,42],"perch":null}
+frame 0 +61ms {"t":14548,"box":null,"card":[16,114,340,97],"dot":[31,383,49,42],"perch":null}
+frame 1 +155ms {"t":14651,"box":[160,94,158,44],"card":[16,114,340,97],"dot":[33,383,49,42],"perch":null}
+frame 2 +234ms {"t":14750,"box":[160,94,158,44],"card":[16,121,340,97],"dot":[33,387,49,42],"perch":null}
+frame 3 +334ms {"t":14849,"box":[160,94,158,44],"card":[16,132,340,97],"dot":[33,386,49,42],"perch":null}
+frame 4 +433ms {"t":14950,"box":[160,94,158,44],"card":[16,138,340,97],"dot":[34,386,49,42],"perch":null}
+frame 5 +535ms {"t":15049,"box":[160,94,158,44],"card":[16,141,340,97],"dot":[31,388,49,42],"perch":null}
+after the box {"t":18584,"box":null,"card":[16,114,340,97],"dot":[33,389,49,42],"perch":null}
+DONE
+EXIT 0

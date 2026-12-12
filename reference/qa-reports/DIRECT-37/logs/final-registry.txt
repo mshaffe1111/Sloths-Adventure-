@@ -1,0 +1,2 @@
+# head ee98d30eb
+registrycheck 3-7: a hand-made level, its sheets registered (its preload row covers both settings' builds)

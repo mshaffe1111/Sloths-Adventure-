@@ -1,0 +1,38 @@
+# head c8740cea1 + PLANTED: firsttimer.ts the wait-out never holds (band and hold off with the skill on)
+ tools/inspect/firsttimer.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+TAP version 13
+# Subtest: a sleeping roof-rail head over his leaves is waited out, never crept into; with the wait off (the old policy) the hunt-and-hide loop comes back to a rescue (ENG-RAIL, 3-5 roll 26, middle Easy)
+not ok 1 - a sleeping roof-rail head over his leaves is waited out, never crept into; with the wait off (the old policy) the hunt-and-hide loop comes back to a rescue (ENG-RAIL, 3-5 roll 26, middle Easy)
+  ---
+  duration_ms: 1541.871569
+  type: 'test'
+  location: '/tmp/claude-0/s/737527875347/scratchpad/wt5/tools/inspect/castBots.test.ts:823:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    rescued x1
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/737527875347/scratchpad/wt5/tools/inspect/castBots.test.ts:841:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2417.857425
+EXIT 1

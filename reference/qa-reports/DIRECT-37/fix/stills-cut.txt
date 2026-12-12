@@ -1,0 +1,7 @@
+upright normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot F1-roof-walk-close-upright.png {"t":3.6,"px":5200,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot F2-roof-shelf-from-the-crawl-upright.png {"t":6.4,"px":5200,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+sideways normal {"stage":"3-7","lamp":true,"door":true,"easy":false}
+shot F1-roof-walk-close-sideways.png {"t":3.8,"px":5200,"py":850,"hp":5,"hang":false,"down":false,"said":""}
+shot F2-roof-shelf-from-the-crawl-sideways.png {"t":6.6,"px":5200,"py":1600,"hp":5,"hang":false,"down":false,"said":""}
+no page errors

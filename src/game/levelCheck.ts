@@ -21,6 +21,7 @@ import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
 import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
+import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
@@ -28,6 +29,8 @@ import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsC
 import {
   PHYS,
   SAFE,
+  WALL_H,
+  blockBeside,
   SIM_DTS,
   LAND_HALF,
   TAKEOFF_SLACK,
@@ -54,6 +57,11 @@ import {
   TIMED,
   type AirBody,
 } from './physics.ts';
+import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
+
+type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
+/** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
+const beadRoomsOf = (stage: GeneratedStage): BeadRoomLight[] => (stage.kit?.rooms ?? []).map((room, ri) => beadLight(room, ri, stage.platforms)).filter((b): b is BeadRoomLight => !!b);
 
 export interface CheckResult {
   ok: boolean;
@@ -447,6 +455,15 @@ export interface CheckOptions {
    * by its room, so none is a reach error, and the room solver was most of a room stage's build (8-3 about 0.9 s of 1.1 s, 2026-10-31)
    */
   rooms?: boolean;
+  /**
+   * false: no walk-under slot rule (ENG-SLOT). The generator's own rolls and repairs pass it: they judge a stage before its finish
+   * (World 8's fungusTrunks lays the column under each step after the roll), and a new refusal there rerolls live layouts. The rule judges
+   * finished stages only: a level's own test and tools/engine/slotcheck.ts (CI). Unset: on
+   */
+  slots?: boolean;
+  /** the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight): handed by the puzzle-room path to its solved walk,
+   *  which carries no kit (ENG-38C). Unset: read from the stage's own kit */
+  beads?: () => BeadRoomLight[];
   /** 1-1 only (R-165.61, gen2 checkStage): the flown arcs (gen2/reach.ts linkArcs). A level jump (the landing no more than 20 px up) is
    *  linked when a flown move crosses it, besides the closed form; every other stage passes none and links exactly as before */
   arcs?: JumpArcs;
@@ -519,13 +536,87 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
  */
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
-  return d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)
+  if (!opts.walls && opts.slots !== false) {
+    const slots = walkUnderSlots(stage);
+    if (slots.length) {
+      res.errors.push(...slots);
+      res.ok = false;
+    }
+  }
+  return res;
+}
+
+// ───────────── WALK-UNDER SLOTS (ENG-SLOT, the lead 12-11; 3-7's roof walk) ─────────────
+/**
+ * A "walk-under slot": a solid shelf too shallow to be his wall (under WALL_H, physics.ts: engine.ts's side-wall pass skips a solid
+ * lower than that) whose BOTTOM is level (within 2 px) with the top of a floor that runs up to its side. Walking along that floor into
+ * the shelf, his feet are at its bottom: the shelf is no wall, nothing is under it, so he walks out under it and falls (3-7's roof walk:
+ * shelves 40 thick cut by ditches 40 deep, ~750 px down to the crawl; CHECKED by the lead in RealPlay). Nothing holds him past the
+ * joint unless another floor's top at the same height starts within SLOT.walk of it (1-3's and 1-5's 25 px bumps stand on the floor they
+ * sit on; a short block over a short gap is walked across: no slot), or a wall at his height stands at the joint (a shallow shelf
+ * that caps a taller column is the column's top: he stops at its face). A shelf 50 deep or more is a wall: he stops in the ditch and hops out. Pure: reads the stage's platforms only.
+ */
+export const SLOT = {
+  /** his floor's top and the shelf's bottom count as level within this (px) */
+  level: 2,
+  /** the floor ends at the shelf's side within this (px) */
+  joint: 6,
+  /** a gap under the shelf he walks across with no jump (px): another floor at his height starting this near past the joint holds him.
+   *  MEASURED in RealPlay (ENG-SLOT, 1-1 layout 4's shelf widened, Normal, from rest and from a run): <= 60 walked across (a dip of up to
+   *  17 px), >= 70 fell. (STAND_SIDE keeps a foot on ~11 px past an end; his speed and the landing carry him the rest) */
+  walk: 60,
+} as const;
+/** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
+export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
+/** a walk-under slot: its id (stage, joint, the way he walks, the shelf) and what the check says */
+export interface WalkUnderSlot { id: string; text: string }
+/** every walk-under slot on a stage, known ones included (walkUnderSlot.known.json lists the live ones found the day the rule landed) */
+export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
+  const out: WalkUnderSlot[] = [];
+  // (ground he walks on as it stands: a solid floor, or a fragile one before it goes; a moving, drifting or bouncing piece is no place to
+  //  walk into a side from)
+  const P = stage.platforms.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const r = (v: number) => Math.round(v);
+  for (const a of P) {
+    if (a.type !== 'solid' || a.height >= WALL_H) continue;
+    const bottom = a.y + a.height;
+    for (const b of P) {
+      if (b === a || Math.abs(b.y - bottom) > SLOT.level) continue;
+      for (const dir of [1, -1] as const) {
+        // walking right: b ends where a starts; walking left: b starts where a ends
+        const joint = dir > 0 ? a.x : a.x + a.width;
+        if (Math.abs((dir > 0 ? b.x + b.width : b.x) - joint) > SLOT.joint) continue;
+        // (held: another floor's top at his feet's height starts within SLOT.walk past the joint: he walks across onto it)
+        const x0 = dir > 0 ? joint : joint - SLOT.walk, x1 = dir > 0 ? joint + SLOT.walk : joint;
+        if (P.some((q) => q !== a && q !== b && Math.abs(q.y - b.y) <= SLOT.level && q.x <= x1 && q.x + q.width >= x0)) continue;
+        // (held: a WALL stands at the joint at his height, so engine.ts's side pass stops him there (blockBeside, his BODY_H): a shallow
+        //  shelf that only caps a taller column, World 8's step columns)
+        if (P.some((q) => q !== b && q.type === 'solid' && q.height >= WALL_H && blockBeside(b.y, BODY_H, q)
+          && (dir > 0 ? q.x <= joint + SLOT.joint && q.x + q.width > joint : q.x + q.width >= joint - SLOT.joint && q.x < joint))) continue;
+        const way = dir > 0 ? 'right' : 'left';
+        out.push({
+          id: `${stage.config.id}|x${r(joint)}|${way}|shelf ${r(a.x)}-${r(a.x + a.width)} y${r(a.y)}`,
+          text: `${stage.config.id}: walk-under slot at x=${r(joint)}: walking ${way} on the floor x${r(b.x)}-${r(b.x + b.width)} y${r(b.y)}, he passes under the shelf x${r(a.x)}-${r(a.x + a.width)} y${r(a.y)} (${r(a.height)} deep, no wall under ${WALL_H}) and falls`,
+        });
+      }
+    }
+  }
+  return out;
+}
+/** the walk-under slots the check refuses: every one but the known live ones (a NEW slot anywhere is red; the list only shrinks,
+ *  walkUnderSlot.test.ts fails a listed slot that is gone as FIXED, still listed) */
+export function walkUnderSlots(stage: GeneratedStage, known: ReadonlySet<string> = SLOT_KNOWN): string[] {
+  return walkUnderSlotsAll(stage).filter((q) => !known.has(q.id)).map((q) => q.text);
 }
 function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult {
   // a stage with puzzle rooms (puzzleKit.ts): the stage is walked as it is once every room is solved (its gates open, its lifts up), and
   // each room is checked on its own, symbolically, that it can be solved (puzzleCheck.ts), on this graph with its gates shut as walls
   if (stage.kit?.rooms.length && !opts.walls) {
-    const res = validateStage(kitSolved(stage), { ...opts, walls: [] });
+    // (the solved walk carries no kit: its dark-zone gap rule is handed the bead rooms of the stage as laid, worked out only if asked)
+    let beads: BeadRoomLight[] | null = null;
+    const res = validateStage(kitSolved(stage), { ...opts, walls: [], beads: () => (beads ??= beadRoomsOf(stage)) });
     if (opts.rooms === false) return res;
     const graphFor = (platforms: GeneratedStage['platforms'], walls: readonly KitWall[], vines?: GeneratedStage['vines']) => {
       let g: CheckGraph | null = null;
@@ -905,10 +996,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       // (a rope hung over walkable floor its whole length, 3-2's roof root (gen2 place 'root'), crosses no gap: the floor under it already
       //  joins its ends, so it adds no edge and is no fault. Read from the floor, never the rope's look)
       if (floorUnder(plats, r.g0, r.x0, r.x1)) continue;
+      // (a rope joins ledge A and ledge B when each END lies over its ledge by AT LEAST ROPE_OVERLAP - 8: the end over walkable floor,
+      //  as far in as the level likes, so a level can hang a root an easy catch in from the lip (ENG-37C, the lead 12-11: the old
+      //  exact 44 +-8 forced every catch to a 44 px end, and castBots' child missed it). The ledge holds the end (it starts before the
+      //  end's overlap is over) and stops short of the rope's far end, so there is a gap to cross)
       const gapStart = r.x0 + ROPE_OVERLAP;
       const gapEnd = r.x1 - ROPE_OVERLAP;
-      const left = plats.filter((p) => Math.abs(p.y - r.g0) < 3 && Math.abs(ext(p)[1] - gapStart) < 8);
-      const right = plats.filter((p) => Math.abs(p.y - r.g1) < 3 && Math.abs(ext(p)[0] - gapEnd) < 8);
+      const left = plats.filter((p) => Math.abs(p.y - r.g0) < 3 && ext(p)[1] - gapStart > -8 && ext(p)[0] < gapStart + 8 && ext(p)[1] < gapEnd);
+      const right = plats.filter((p) => Math.abs(p.y - r.g1) < 3 && ext(p)[0] - gapEnd < 8 && ext(p)[1] > gapEnd - 8 && ext(p)[0] > gapStart);
       if (!left.length || !right.length) {
         if (firstWalk) errors.push(`rope #${r.id} does not join two ledges`);
         continue;
@@ -1006,7 +1101,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   let lastX = -1;
   // (a stage with a route, a gen2 tower: its flags run both ways in x, storey by storey, so the order that matters is the engine's
   // own, each flag further ALONG THE ROUTE than the one before, gen2/tower.ts flagFurther. Every other stage: as ever)
-  const routed = !!(stage as { gen2?: { tower?: { route?: unknown } } }).gen2?.tower?.route;
+  // (a LOOP's flags, laid in the order he meets them (DirectLayout.flagsMet), are judged in that order the same way: flagFurther)
+  const routed = !!(stage as { gen2?: { tower?: { route?: unknown } } }).gen2?.tower?.route || (stage.checkpoints ?? []).some((c) => c.order !== undefined);
   let lastCp: { x: number; y: number } | undefined;
   for (const cp of stage.checkpoints ?? []) {
     const p = plats.find((q2) => cp.x >= ext(q2)[0] && cp.x <= ext(q2)[1] && Math.abs(q2.y - cp.y) < 6);
@@ -1144,6 +1240,10 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     if ((!near || !far) && !r.wheelPond) errors.push(`river at x=${Math.round(r.x0)} has no bank at one end`);
   }
 
+  // the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight), worked out once, only when a dark gap asks
+  let beadMemo: BeadRoomLight[] | null = null;
+  const beadRooms = () => (beadMemo ??= opts.beads ? opts.beads() : beadRoomsOf(stage));
+
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
   for (const z of stage.zones ?? []) {
@@ -1159,17 +1259,23 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (wall < 2) errors.push(`${at}: no bank at one end of the mudflat`);
     }
     if (z.kind === 'dark') {
-      // every gap in the dark must have fireflies close enough to light it
+      // every gap in the dark must have fireflies close enough to light it; or, inside a bead room (3-8), the room's bead, lying where
+      // it can lie (landed on a ledge where beadCheck lands it, or set down on the room's ground), lights the gap's middle (ENG-38C)
       const solids = plats.filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0).sort((a, b) => a.x - b.x);
       // (a gap is open ground between the furthest anything has reached so far and the next piece: a stone standing on a floor that runs
       // on past it leaves no gap)
       let reach = solids.length ? solids[0].x + solids[0].width : 0;
+      let lip = solids[0];
       for (let i = 1; i < solids.length; i++) {
         const gap = solids[i].x - reach;
         const mid = reach + gap / 2;
-        reach = Math.max(reach, solids[i].x + solids[i].width);
+        // (the gap's middle at the height between its two lips: the piece it opens from and the piece it closes on)
+        const y = (lip.y + solids[i].y) / 2;
+        if (solids[i].x + solids[i].width > reach) { reach = solids[i].x + solids[i].width; lip = solids[i]; }
         if (gap <= 24) continue;
-        if (!(z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
+        if ((z.lights ?? []).some((l) => Math.abs(l.x - mid) <= 120 && l.r >= 150)) continue;
+        if (beadRooms().some((b) => mid >= b.box.x0 && mid <= b.box.x1 && y >= b.box.y0 && y <= b.box.y1 && b.lights(mid, y))) continue;
+        errors.push(`${at}: a ${Math.round(gap)}px gap at x=${Math.round(mid)} has no light on it`);
       }
     }
     if (z.kind === 'crumble') {

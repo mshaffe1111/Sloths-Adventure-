@@ -1,0 +1,9 @@
+2026-12-10T16:00:05.0406356Z # speed: machine AMD EPYC 9V45 96-Core Processor x4; reference 43.0 ms median of 75 (min 27, max 71; 58 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 1.35; raw thread CPU p90 175 ms, max 623 ms; scaled p90 260 ms, max 771 ms (25 stages)
+2026-12-10T16:00:05.0594288Z # tests 996
+2026-12-10T16:00:05.0594391Z # pass 995
+2026-12-10T16:00:05.0594439Z # fail 0
+2026-12-10T16:00:05.0425136Z ok 840 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's
+2026-12-10T16:00:05.0425861Z ok 841 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to
+2026-12-10T16:00:05.0594493Z # cancelled 0
+2026-12-10T16:00:05.0594540Z # skipped 0
+2026-12-10T16:00:05.0594589Z # todo 1

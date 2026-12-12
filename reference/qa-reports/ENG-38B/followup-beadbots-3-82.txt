@@ -1,0 +1,120 @@
+head cbdf0299b, Fri Dec 11 14:27:24 EST 2026, beadBots --toy 3-82 --seeds 1-12
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":41.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":40,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":39.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"time":38.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"time":40.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":true,"time":40.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":true,"time":41.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":true,"time":40.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":true,"time":39.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":true,"time":42.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":true,"time":39.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":true,"time":39.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+kid normal: 12/12 PASS
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":43,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":41.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":39.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":4,"end":"shrine","pass":true,"time":44.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":5,"end":"shrine","pass":true,"time":42.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":6,"end":"shrine","pass":false,"time":62.3,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"kid","setting":"easy","seed":7,"end":"shrine","pass":true,"time":42.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":8,"end":"shrine","pass":true,"time":40.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":9,"end":"shrine","pass":true,"time":42,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":10,"end":"shrine","pass":true,"time":42.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":11,"end":"shrine","pass":true,"time":45.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":12,"end":"shrine","pass":true,"time":41,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+kid easy: 11/12 FAIL
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":38.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":false,"time":56,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"adult","setting":"normal","seed":3,"end":"shrine","pass":true,"time":40.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":4,"end":"shrine","pass":false,"time":56.9,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"adult","setting":"normal","seed":5,"end":"shrine","pass":true,"time":40,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":6,"end":"shrine","pass":false,"time":56.4,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2232,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"adult","setting":"normal","seed":7,"end":"shrine","pass":true,"time":39.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":8,"end":"shrine","pass":true,"time":41.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":9,"end":"shrine","pass":true,"time":41.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":10,"end":"shrine","pass":true,"time":40.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":11,"end":"shrine","pass":true,"time":38.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":12,"end":"shrine","pass":true,"time":39.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+adult normal: 9/12 FAIL
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":42.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"time":43.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":3,"end":"shrine","pass":false,"time":58.8,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2232,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"adult","setting":"easy","seed":4,"end":"shrine","pass":true,"time":42,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":5,"end":"shrine","pass":true,"time":41.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":6,"end":"shrine","pass":true,"time":43.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":7,"end":"shrine","pass":true,"time":44.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":8,"end":"shrine","pass":true,"time":43.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":9,"end":"shrine","pass":true,"time":42.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":10,"end":"shrine","pass":true,"time":43.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":11,"end":"shrine","pass":true,"time":42.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":12,"end":"shrine","pass":true,"time":43.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+adult easy: 11/12 FAIL
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"time":96.6,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[{"x":1356,"what":"the puzzle \"beads\", the way on is 117 px up"}]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"time":81.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":3,"end":"shrine","pass":true,"time":97.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":4,"end":"shrine","pass":true,"time":89.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[{"x":1679,"what":"the puzzle \"beads\", the way on is 70 px up"},{"x":1473,"what":"the puzzle \"beads\", the way on is 70 px up"}]}
+{"bot":"child","setting":"normal","seed":5,"end":"shrine","pass":false,"time":110.6,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"child","setting":"normal","seed":6,"end":"shrine","pass":true,"time":84,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":7,"end":"shrine","pass":true,"time":90.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":8,"end":"shrine","pass":true,"time":89.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[{"x":1357,"what":"the puzzle \"beads\", the way on is 117 px up"}]}
+{"bot":"child","setting":"normal","seed":9,"end":"shrine","pass":true,"time":88.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":10,"end":"shrine","pass":true,"time":102.2,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[{"x":1515,"what":"the puzzle \"beads\", the way on is 93 px up"}]}
+{"bot":"child","setting":"normal","seed":11,"end":"shrine","pass":false,"time":113.8,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2232,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"child","setting":"normal","seed":12,"end":"shrine","pass":true,"time":96.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[{"x":1502,"what":"the puzzle \"beads\", the way on is 117 px up"}]}
+child normal: 10/12 FAIL
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":79.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"time":85.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":3,"end":"shrine","pass":true,"time":74.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":4,"end":"shrine","pass":true,"time":75.6,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":5,"end":"shrine","pass":true,"time":78.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":6,"end":"shrine","pass":false,"time":93.4,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2232,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"child","setting":"easy","seed":7,"end":"shrine","pass":true,"time":72.6,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":8,"end":"shrine","pass":true,"time":67.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":9,"end":"shrine","pass":true,"time":77.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":10,"end":"shrine","pass":true,"time":68.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":11,"end":"shrine","pass":true,"time":88.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":12,"end":"shrine","pass":true,"time":67.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+child easy: 11/12 FAIL
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":50.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":57.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":3,"end":"shrine","pass":true,"time":56.6,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":4,"end":"shrine","pass":true,"time":52.6,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":5,"end":"shrine","pass":true,"time":46.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":6,"end":"shrine","pass":true,"time":53.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":7,"end":"shrine","pass":false,"time":70.4,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"middle","setting":"normal","seed":8,"end":"shrine","pass":false,"time":67.4,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"middle","setting":"normal","seed":9,"end":"shrine","pass":true,"time":46.9,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":10,"end":"shrine","pass":true,"time":51.2,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":11,"end":"shrine","pass":false,"time":75,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2232,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"middle","setting":"normal","seed":12,"end":"shrine","pass":true,"time":51.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+middle normal: 9/12 FAIL
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":56.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"time":54.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":3,"end":"shrine","pass":true,"time":51.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":4,"end":"shrine","pass":true,"time":53.8,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":5,"end":"shrine","pass":true,"time":54.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":6,"end":"shrine","pass":true,"time":55.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":7,"end":"shrine","pass":true,"time":51.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":8,"end":"shrine","pass":true,"time":59.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":9,"end":"shrine","pass":true,"time":51.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":10,"end":"shrine","pass":true,"time":54.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":11,"end":"shrine","pass":true,"time":56.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":12,"end":"shrine","pass":true,"time":52.7,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+middle easy: 12/12 PASS
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":49,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":52.9,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"time":44.1,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"time":42.5,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":false,"time":64.7,"lives":0,"rescues":1,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":1,"toss":9,"throw":0,"cradle":1},"stuck":[{"x":2231,"what":"the puzzle \"beads\", an open drop ahead"}]}
+{"bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"time":47.3,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":true,"time":49,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":true,"time":48.7,"lives":1,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":true,"time":44.4,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":true,"time":46.2,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":true,"time":48,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"time":49.3,"lives":0,"rescues":0,"putPast":0,"beads":{"fetch":11,"refetch":0,"set":0,"toss":9,"throw":1,"cradle":2},"stuck":[]}
+expert normal: 11/12 FAIL
+bead toy 3-82, skill on: 7 bot/setting lines FAIL
+EXIT 1

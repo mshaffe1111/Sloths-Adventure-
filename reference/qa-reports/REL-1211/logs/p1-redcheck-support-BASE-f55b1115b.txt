@@ -1,0 +1,6 @@
+head f55b1115bb9a46461768f9b19358912cc3b1e89c (BASE, REL-1210's f55b1115b = frozen 3-6 5d5c2a2e8 + reports) src/game/mixer/support.test.ts ALONE
+not ok 2 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# tests 2
+# pass 1
+# fail 1

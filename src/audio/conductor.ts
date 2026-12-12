@@ -25,6 +25,7 @@ import { CALM, type MusicState } from './adaptive.ts';
 import { DrumSchedule, type DrumBeat, type DrumKind } from './drum.ts';
 import { taiko, woodblock } from './instruments.ts';
 import { CueClock, HUM_LEVEL, SOFT_TONE, humVoice, type HumBuses } from './humVoice.ts';
+import { HumPointVoice } from './humPointVoice.ts';
 import { STINGS } from './stingers.ts';
 import { busLevels, DEFAULT_MUSIC, DEFAULT_SFX } from './volumeCurve.ts';
 
@@ -640,6 +641,18 @@ export class Conductor {
     const core = this.core;
     if (!core) return;
     if (this.hum.hold(gameNow, core.ctx.currentTime)) this.cutHum(core);
+  }
+
+  /** the HUM COMPASS's level this step (game/humPoint.ts; 0..1): one looping hum on the effects bus (humPointVoice.ts). Muted, hidden or
+   *  not started: none is made (and one playing is let go), so nothing runs while the sound is off */
+  private humPointVoice: HumPointVoice | null = null;
+  humPoint(level: number) {
+    const core = this.core;
+    if (!core || this.muted || core.ctx.state !== 'running') {
+      this.humPointVoice?.stop();
+      return;
+    }
+    (this.humPointVoice ??= new HumPointVoice(core)).set(level);
   }
 
   setMuted(m: boolean) {

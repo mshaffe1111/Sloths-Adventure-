@@ -28,11 +28,18 @@ import { BEAT_SCRIPT_PIECE } from './beatScriptPiece.ts';
 import { FROG_LINE_PIECE } from './frogLinePiece.ts';
 import { LEDGE_PIECE } from './ledgePiece.ts';
 import { BACKDROP_PIECE } from './backdropPiece.ts';
+import { LAMP_PIECE } from './lampPiece.ts';
+import { GLINT_PIECE } from './glintPiece.ts';
+import { LET_DOWN_PIECE } from './letDownPiece.ts';
+import { RIVER_DOOR_PIECE } from './riverDoorPiece.ts';
+import { HUM_PIECE } from './humPiece.ts';
+import { LOST_PIECE } from './lostPiece.ts';
 
 /** every kind of runtime piece, in the order they step and draw. (The walking giant stands before everything that moves on its beat:
  *  the thread and the frog line read this step's footfall, and a beat script on another name steps beside it. The ledges' glow comes after
- *  the thread, which marks each score shown that step; the backdrops only draw) */
-export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, FROG_LINE_PIECE, EYES_PIECE, LEDGE_PIECE, BACKDROP_PIECE];
+ *  the thread, which marks each score shown that step; the backdrops, the river door and the glints only draw; Dot's lamp after them: it
+ *  reads where he ended the step; the hum and the lost watch last, reading where he ended it too: they only hear and speak) */
+export const PIECE_KINDS: PieceKind[] = [RIDE_PIECE, PAD_PIECE, VINE_SNAKE_PIECE, RUNNER_LIANA_PIECE, CHASE_PIECE, ROLLING_PIECE, WHEEL_PIECE, PACER_PIECE, POST_PIECE, COLUMN_DRESS_PIECE, GAIT_PIECE, BEAT_SCRIPT_PIECE, THREAD_PIECE, LET_DOWN_PIECE, FROG_LINE_PIECE, EYES_PIECE, LEDGE_PIECE, BACKDROP_PIECE, RIVER_DOOR_PIECE, GLINT_PIECE, LAMP_PIECE, HUM_PIECE, LOST_PIECE];
 
 /** the stage's pieces: each kind its data lays, in the registry's order */
 export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[] {
@@ -71,9 +78,21 @@ export function exitPieces(pieces: readonly StagePiece[], host: PieceHost): void
   for (const piece of pieces) piece.exit?.(host);
 }
 
+/** the pieces' own lights in the dark veil this frame (world px, onto `out`), and the strongest the veil may be while one lights
+ *  (the least any piece allows), or undefined when none asks */
+export function piecesVeil(pieces: readonly StagePiece[], host: PieceHost, out: import('../lightField.ts').VeilLight[]): number | undefined {
+  let cap: number | undefined;
+  for (const piece of pieces) {
+    const c = piece.veil?.(host, out);
+    if (typeof c === 'number') cap = cap === undefined ? c : Math.min(cap, c);
+  }
+  return cap;
+}
+
 /** what Dot reads of the light this frame (GuideView.light, dotLight.ts): off unless a piece makes her light (3-4's hum threads) */
 export function piecesLight(pieces: readonly StagePiece[], host: PieceHost, out: DotLight): void {
   out.on = false;
+  out.lamp = false;
   for (const piece of pieces) piece.dotLight?.(host, out);
 }
 

@@ -1,0 +1,18 @@
+head 0a859a1022f99e84c76820bcabb83c10df841cf8 castBots 3-7 seeds 1-12 both settings --par 2
+Fri Dec 11 18:14:11 EST 2026
+castBots 3-7, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 11/12; under the floor 0; time median 150.1 s (min 147.5); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 6)
+kid    easy   PASS 12/12; under the floor 0; time median 150.2 s (min 147.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 146 s (min 145.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 147 s (min 146.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 11/12; under the floor 0; time median 287.8 s (min 267.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+child  easy   PASS 11/12; under the floor 0; time median 218.7 s (min 211.1); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 8)
+middle normal PASS 12/12; under the floor 0; time median 173.7 s (min 167.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 170.2 s (min 162.5); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 11/12; under the floor 0; time median 159.2 s (min 155.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+EXIT 0
+Fri Dec 11 18:14:31 EST 2026

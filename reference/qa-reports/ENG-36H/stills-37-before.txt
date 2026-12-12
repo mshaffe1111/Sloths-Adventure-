@@ -1,0 +1,4 @@
+shot 3-7-before-up-1-none.png {"slots":["locket.webp","rattle.webp","teddy.webp","bell.webp","locket.webp","rattle.webp"],"chip":null,"plate":[84,46,222,70],"card":[16,136,300,90],"found":0}
+shot 3-7-before-side-1-none.png {"slots":["locket.webp","rattle.webp","teddy.webp","bell.webp","locket.webp","rattle.webp"],"chip":null,"plate":[317,0,210,68],"card":[256,256,271,85],"found":0}
+DONE
+EXIT 0

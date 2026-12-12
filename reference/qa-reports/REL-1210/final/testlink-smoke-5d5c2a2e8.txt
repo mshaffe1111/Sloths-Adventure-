@@ -1,0 +1,8 @@
+# testlink smoke on 5d5c2a2e87c1e4755cef478c7fc0c925bb787a5c
+Fri Dec 11 12:16:20 EST 2026
+title: load 669 ms, 34 requests, 48.2 MB by load, 52.6 MB in all, 11 <img> decoded, 0 problems
+1-1: load 660 ms, 80 requests, 48.2 MB by load, 83.0 MB in all, 7 <img> decoded, 0 problems
+2-5: load 701 ms, 61 requests, 58.6 MB by load, 75.4 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/876907204565/scratchpad/wt-p3/tools/testlink/smoke-out)
+EXIT 0
+Fri Dec 11 12:17:03 EST 2026

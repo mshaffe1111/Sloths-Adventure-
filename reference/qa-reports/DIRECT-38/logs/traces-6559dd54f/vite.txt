@@ -1,0 +1,10 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:118:27). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+11:07:43 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.3.8  ready in 434 ms
+
+  ➜  Local:   http://127.0.0.1:5231/
+11:07:44 PM [vite] (client) [optimizer] scanning dependencies...
+11:07:54 PM [vite] (client) [optimizer] bundling dependencies...

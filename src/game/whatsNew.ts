@@ -20,6 +20,20 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.10',
+    date: '2026-12-11',
+    title: 'Deeper into the dark',
+    items: [
+      "New stage: Grandma's Things. Dot hid them in the ferns, deep in the dark.",
+      'A glowworm rides on Dot. In her light, the right fern glints, and I crouch to look.',
+      "Dot says her words at the right spot now, not after I've walked past.",
+      'New stage: The Hidden Door. I follow the hum the long way round.',
+      'Dark threads and ledges were there all along. Faint glints show me where.',
+      'New stage: Throw the Light. I carry a warm glow-bead.',
+      'I throw it up or across, then follow its light. If I miss, it rolls back to me.',
+    ],
+  },
+  {
     version: '0.10.9',
     date: '2026-12-09',
     title: 'Glowworms and sleeping vines',

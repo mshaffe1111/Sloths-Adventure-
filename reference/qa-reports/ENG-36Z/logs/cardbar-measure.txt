@@ -1,0 +1,17 @@
+# the end card with 1 to 7 things, on b935ca9eb (vite dev, DEV __win with found), 12:25 PM
+upright 1 things OK {"screenH":844,"lastButtonBottom":737,"smallestIcon":28,"icons":1,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,44],"overflowing":[],"outOfChip":false} pics/card-1-things-upright.jpg
+upright 2 things OK {"screenH":844,"lastButtonBottom":737,"smallestIcon":28,"icons":2,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,44],"overflowing":[],"outOfChip":false} pics/card-2-things-upright.jpg
+upright 3 things OK {"screenH":844,"lastButtonBottom":737,"smallestIcon":28,"icons":3,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,44],"overflowing":[],"outOfChip":false} pics/card-3-things-upright.jpg
+upright 4 things OK {"screenH":844,"lastButtonBottom":752,"smallestIcon":28,"icons":4,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,74],"overflowing":[],"outOfChip":false} pics/card-4-things-upright.jpg
+upright 5 things OK {"screenH":844,"lastButtonBottom":752,"smallestIcon":28,"icons":5,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,74],"overflowing":[],"outOfChip":false} pics/card-5-things-upright.jpg
+upright 6 things OK {"screenH":844,"lastButtonBottom":752,"smallestIcon":28,"icons":6,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,74],"overflowing":[],"outOfChip":false} pics/card-6-things-upright.jpg
+upright 7 things OK {"screenH":844,"lastButtonBottom":752,"smallestIcon":28,"icons":7,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[290,74],"overflowing":[],"outOfChip":false} pics/card-7-things-upright.jpg
+sideways 1 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":1,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-1-things-sideways.jpg
+sideways 2 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":2,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-2-things-sideways.jpg
+sideways 3 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":3,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-3-things-sideways.jpg
+sideways 4 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":4,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-4-things-sideways.jpg
+sideways 5 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":5,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-5-things-sideways.jpg
+sideways 6 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":6,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-6-things-sideways.jpg
+sideways 7 things OK {"screenH":390,"lastButtonBottom":375,"smallestIcon":28,"icons":7,"smallestText":12,"smallestTextAt":"SPAN.mode-chip normal: Normal","chip":[582,34],"overflowing":[],"outOfChip":false} pics/card-7-things-sideways.jpg
+PASS
+EXIT 0

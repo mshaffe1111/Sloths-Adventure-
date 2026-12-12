@@ -560,6 +560,8 @@ export interface Collectible {
   findId?: string;
   /** World 3: one of Grandma's things hidden in a fern (a relic with `hidden`): what it is, for the words when it turns up */
   thing?: string;
+  /** a hidden relic laid in a SEARCH FERN (fernPiece.ts, ENG-36F): the fern piece draws it, alike with the wrong ferns */
+  searchFern?: true;
   /** a hidden find sits in a Hush Fern and is found by crouching beside it; otherwise it is a Keeper's Bell flower you just touch */
   hidden?: boolean;
   /** how far the search has got, 0..1 (hidden finds) */

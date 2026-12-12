@@ -57,6 +57,7 @@ import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
+import { CRADLE, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -70,9 +71,12 @@ import { scares } from '../../src/game/dropTrap.ts';
 import { engageOf, speedOf } from '../../src/game/predators/core.ts';
 import type { SoundPost, TrapPost } from '../../src/game/castPlay.types.ts';
 import type { LurePost } from '../../src/game/predators/lure.ts';
+import { HUSH } from '../../src/game/hush.ts';
+import { hearOf } from '../../src/game/predators/rail.ts';
 import { DROWSY_MIN, zoneEffect, zoneState } from '../../src/game/zones.ts';
 import { landingNoise } from '../../src/game/heroNoise.ts';
 import { NOISE } from '../../src/game/noise.ts';
+import { FERN } from '../../src/game/fernPiece.ts';
 import { findRoute } from './route.ts';
 import { markUp } from './markClimb.ts';
 import { FigPush, type FieldView } from './figPush.ts';
@@ -324,6 +328,13 @@ export const FORK_READ = 300;
  * from the vine, then down. Any world's cage, by its data.
  */
 export const CAGE_SKILL = { punch: true, climb: true };
+/**
+ * The fern skill (ENG-36F; src/game/fernPiece.ts; fernBot.test.ts plants it off -> RED): a search fern that GLINTS (its glint shown: the
+ * light on it, what the screen shows) ahead of him at his height, its thing not yet found: he walks to it, his tier's own hesitation, and
+ * holds down beside it until it gives its thing up, then on (through its door when it is a fern door). A fern that does not glint he
+ * walks past. Any stage's search ferns, by their data.
+ */
+export const FERN_SKILL = { search: true };
 /**
  * A cage `dx` px across from him on a climbing vine (the way he faces) is in his blow's reach: the engine's airKick box (fight.ts MOVES,
  * p.x + 4 to p.x + 78 the way he faces) against the cage's 48 px box (engine.ts strike), 8 px inside it either side. A cage on a post's
@@ -1104,9 +1115,37 @@ const RAIL_PEBBLE_FETCH = 600;
 const RAIL_THROW = 150;
 const RAIL_PEBBLE_GAP = 170;
 const RAIL_PEBBLE_AGAIN = 12;
+/** the glow-bead's follow (beadFollow): a run at a ledge no standing hop reaches starts this far back from his ground's lip (px) */
+const BEAD_RUNUP = 140;
+// (and from a ledge narrower than that, its whole width); going back to that spot he lets go this far short of it (px: his slide)
+const BEAD_BRAKE = 34;
+/** a throw at a ledge is aimed to land the bead at least this far inside its ends (px), where one can be */
+const BEAD_IN = 30;
+/** a throw into a cradle across a gap counts when it drops through the mouth this near its middle (px; the game takes 30: CRADLE.mouth) */
+const CRADLE_IN = 26;
 /** hiding from a hunt (railPlan): he stops this far inside a cover's edge (px), so his late lift-off still ends inside it */
 const RAIL_COVER_IN = 40;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true };
+/** waiting out a sleeping head (railPlan, ENG-RAIL): he holds still on the leaves while his creep, carried on, would come within a sleeping
+ *  head's hearing of it (HUSH.leaves.creep x hearOf) and this much more (px) in the next RAIL_WAIT_LOOK s, the head drifting its loop
+ *  as it does (its facing, turning at the loop's ends), he at any creep pace from RAIL_CREEP_PACE (px/s: his taps' measured pace is
+ *  41-50); at most RAIL_WAIT_PERIODS of its loop's drift (a head parked on his way could hold him for ever) */
+const RAIL_WAIT_MARGIN = 20;
+const RAIL_WAIT_LOOK = 0.6;
+const RAIL_CREEP_PACE = [25, 65] as const;
+const RAIL_WAIT_PERIODS = 2;
+/** ...and his creep's pace (px/s) when he judges going on in past a loop's near end before its head comes (the measured 41-50, rounded down) */
+const RAIL_ADVANCE_PACE = 40;
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true };
+/**
+ * (ENG-38A) `bead`, the glow-bead (puzzleKit.ts ITEM.bead; direct/lay.ts Beat.beads): in a bead room with a light-only ledge still dark
+ * ahead of him, the way on hangs on the bead's light. He fetches it (a tap beside it, facing it) when it lies on his own ground; holding
+ * it (his hands full: no jumping) he walks to the nearest spot on his ground from which the game's own flight (flyAll from throwStart,
+ * the kit's flight world) lands it on that dark ledge, and tosses it (the flick: up) or throws it (the double tap: forward) from there;
+ * with no such spot, to the nearest spot that lands it on other ground ahead (a ledge or a shelf over him: throw it up, follow it up);
+ * with no dark ledge ahead, or nowhere to send it, he sets it down and goes on with his hands free. While it flies or rolls home he
+ * stands; a miss that rolled home is fetched again. Moves counted (FTRun.beads). With it off he walks the room as if the bead were not
+ * there (beadBots.ts: the bead hall's planted run).
+ */
 /**
  * (ENG-26e) `trunkCatch`, a thumb gone to the climb: a jump that catches a trunk straight off the ground (no frame in the air, so no landing
  * ends it) is over the frame he holds the trunk, its hold and its second press with it; the climb is his. With it off the jump runs on
@@ -1206,6 +1245,8 @@ export interface FTRun {
   holdOn: { hit: Harm | null; life: Harm | null };
   /** a tangle kind's catches this run (hush.ts; absent: none) */
   catches?: number;
+  /** waiting out a sleeping roof-rail head (railPlan, ENG-RAIL): his seconds held still so, in all and the longest one (absent: none) */
+  railHeld?: { total: number; longest: number };
   /** hits and lives lost in the bot's own first 5 s */
   opening: Harm[];
   harms: Harm[];
@@ -1231,6 +1272,10 @@ export interface FTRun {
   /** times a face stopped his walk dead, and how many of those a first plain jump did not get over */
   stops: { n: number; firstJumpFailed: number; heights: number[] };
   puzzles: Array<{ id: string; x: number; t: number }>;
+  /** the glow-bead's moves (SKILLS.bead): fetched (refetched after a miss rolled home), set down, tossed up, thrown forward; absent: none */
+  beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number; /** put in a cradle (ENG-38B) */ cradle: number };
+  /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
+  beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
   /** (ENG-SNAP) snapper bonks: the hops he took as a bonk (snapperPlan), and the stomps he came down on without meaning to and took as
    *  his bonk (adoptBonk: a hop off the last snap stone onto it, the landing's re-check) */
@@ -1399,6 +1444,35 @@ export function hopLandsOn(q: Platform, at: (t: number) => number, x: number, y:
       const lx = at(t0 + i * DT);
       return b.x >= lx + margin && b.x <= lx + q.width - margin;
     }
+    if (b.y > y + 200) return false;
+  }
+  return false;
+}
+/** the platforms as a bead's flight meets them: the target ledge solid (its own light will make it), and every other light-only ledge
+ *  near enough to the flight to be lit by it too (ENG-38B: a toss up a shaft came down on the ledge over the one aimed at, lit as it
+ *  passed): all the room's ledges solid, so a throw counted as landing on the target lands there whatever its light finds on the way */
+function beadSolid(plats: readonly Platform[], room: { ledges: Array<{ plat: Platform }> }, target: number): Platform[] {
+  const ids = new Set(room.ledges.map((l) => l.plat.id));
+  return plats.map((q) => (q.id === target || ids.has(q.id) ? { ...q, broken: false } : q));
+}
+/**
+ * hopLandsOn with a SECOND PRESS (ENG-38B: a shaft's next ledge over a single jump): the first press held `hold` s, the second `d2` s
+ * after it (the engine's secondJumpV at `v2`), held `hold2` s from there; steered `dir` throughout. Lands `margin` px or more inside `q`.
+ */
+export function hopDblLandsOn(q: Platform, x: number, y: number, dir: -1 | 1, hold: number, d2: number, hold2: number, vx0: number, v2: number, margin = 24, steerFor = Infinity): boolean {
+  const b = { x, y, vx: vx0, vy: -PHYS.jumpV };
+  let until = hold;
+  for (let i = 1; i < 75; i++) {
+    const age = (i - 1) * DT;
+    const prev = b.y;
+    if (i > 1 && age >= d2 - 1e-6 && age < d2 + DT - 1e-6) { b.vy = secondJumpV(b.vy, v2); until = age + hold2; }
+    const held = age < until;
+    if (!held && b.vy < -PHYS.cutV) b.vy = -PHYS.cutV;
+    // (steered `dir` for its first `steerFor` s, then the thumb lifted: a short way across, straight up a shaft)
+    const st: -1 | 0 | 1 = age < steerFor ? dir : 0;
+    if (i === 1) takeOffStep(b, DT, st, held);
+    else airStep(b, DT, st, held);
+    if (b.vy >= 0 && prev <= q.y && b.y >= q.y) return b.x >= q.x + margin && b.x <= q.x + q.width - margin;
     if (b.y > y + 200) return false;
   }
   return false;
@@ -1894,6 +1968,22 @@ export class FirstTimerRun {
   private wasSwinging = false;
   readonly stuck: StuckSpot[] = [];
   readonly puzzles: Array<{ id: string; x: number; t: number }> = [];
+  /** the glow-bead's moves (beadPlan) */
+  readonly beads = { fetch: 0, refetch: 0, set: 0, toss: 0, throw: 0, cradle: 0 };
+  readonly beadThrows: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }> = [];
+  /** beadPlan: a throw of his on its way (a miss that comes home is fetched again), and the spot he walks to with it */
+  private beadOut: 'none' | 'thrown' | 'missed' = 'none';
+  private beadSpot: { on: number; target: number; x: number; kind: ThrowKind; land?: number; f: -1 | 1 } | null = null;
+  /** beadPlan's follow: a hop to the ground the bead lit and lies on (the way it goes, its frames held, the frame it began) */
+  private beadHop: { dir: -1 | 1; hold: number; t: number; /** a double (ENG-38B: a shaft's ledge over a single jump): its second press, s after the first, and that press's hold */ d2?: number; hold2?: number; pressed2?: boolean; /** steered only this long (s), then the thumb up */ steer?: number } | null = null;
+  /** beadFollow's run-up: the spot it starts from, and whether he is going back to it or running */
+  private beadRunAt: { back: number; phase: 'back' | 'run' } | null = null;
+  /** beadPlan: the last one-frame step toward the bead (a nudge), so each is followed by a stop */
+  private beadNudge = -Infinity;
+  /** beadPlan's cradle across a gap: the spot on his ground (`on`) to throw it in from, and how (none found: x undefined) */
+  private cradleSpot: { on: number; x?: number; kind?: ThrowKind } | null = null;
+  /** beadPlan's cradle: when he last tapped for the bead (a pick-up or putting it in), so the next tap is a fresh one */
+  private beadTapT = -Infinity;
   private view = emptyGuideView();
   private jump: Jump | null = null;
   private lastLand = -1;
@@ -2025,6 +2115,14 @@ export class FirstTimerRun {
   private rearSeen: { m: unknown; at: number } | null = null;
   /** the roof-rail hunter (railPlan): the mood he last saw it in, and when his thumb answers it (his reaction) */
   private railSeen: { mood: 'hunting' | 'awake' | 'asleep'; at: number } | null = null;
+  /** his last rail answer (railPlan): held still, a creep, a run one way, or none; his reaction delay carries it on (ENG-RAIL b) */
+  private railLast: { kind: 'still' | 'creep' | 'run'; pad: Pad } | null = null;
+  /** waiting out a sleeping head (ENG-RAIL a): which head, and since when; and his seconds held so in this run (a toy reads them) */
+  private railWait: { head: unknown; since: number } | null = null;
+  railHeld = 0;
+  railHeldLongest = 0;
+  /** this frame he waits out a sleeping head (its pass): the no-progress clock holds, as for a watcher's pass (ENG-WATCH) */
+  private railWaiting = false;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -2069,6 +2167,8 @@ export class FirstTimerRun {
   /** CAGE_SKILL: the cage he is opening (its id), when his next blow comes (Infinity: not stood at it yet), the climbing vine it hangs
    *  up (its x; null: at his height on the ground), and whether he is on his way back down that vine after it opened */
   private cageAim: { id: number; at: number; vineX: number | null; down: boolean } | null = null;
+  /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
+  private fernAim: { i: number; at: number } | null = null;
   /** LINE_SKILL.fetch: how long (s) he has stood stopped dead on his way back for a spooked little one */
   private fetchStill = 0;
   /** LINE_SKILL.fetch: on his way back for a spooked little one this frame; how many fetches since he last got further (FETCH-CLOCK) */
@@ -3476,6 +3576,30 @@ export class FirstTimerRun {
     return { punch: true };
   }
 
+  /** FERN_SKILL: a glinting fern ahead at his height, its thing not found: beside it, his hesitation, hold down till it is found */
+  private fernPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!FERN_SKILL.search) return null;
+    const e = this.e as unknown as { currentStage: { searchFerns?: Array<{ x: number; y: number; holds: string }> }; fernRuns: Array<{ glint: number }>; fernThings: Array<{ collected: boolean } | undefined> };
+    const ferns = e.currentStage.searchFerns;
+    if (!ferns?.length) return null;
+    let a = this.fernAim;
+    if (a && e.fernThings[a.i]?.collected) {
+      this.fernAim = null;
+      return null;
+    }
+    if (!p.grounded) return null;
+    if (!a) {
+      const i = ferns.findIndex((f, k) => f.holds === 'thing' && !e.fernThings[k]?.collected && e.fernRuns[k].glint > 0.5 && Math.abs(f.y - p.y) < 26 && (f.x - p.x) * fdir > -60 && (f.x - p.x) * fdir < 160);
+      if (i < 0) return null;
+      a = this.fernAim = { i, at: Infinity };
+    }
+    const dx = ferns[a.i].x - p.x;
+    if (Math.abs(dx) > FERN.stand && !p.ducking) return side(dx > 0 ? 1 : -1);
+    if (a.at === Infinity) a.at = t + this.who.hesitate;
+    if (t < a.at) return {};
+    return { down: true };
+  }
+
   /**
    * The little ones (followPlay.ts), LINE_SKILL: a spooked one hiding where it ran to, he goes back for; in the reeds on a watched
    * stretch he waits for the tail and goes right after a look. Null: nothing to do with them this frame (the route goes on).
@@ -3664,6 +3788,9 @@ export class FirstTimerRun {
     this.takeIn();
     this.hiding = false;
     this.fetching = false;
+    // the glow-bead: fetching it, carrying it to a throw, waiting while it flies, setting it down (beadPlan). Any stage by its bead rooms
+    const bp = this.beadPlan(fdir);
+    if (bp) return bp;
     // the glowworms' dark: at a rim whose landing is still dark, he stands until it is lit (glowWait), before any other plan steers him
     // (placed after the freeze, a landing's own steer walked the KID straight over the next rim, 3-1 draft seed 1). Any stage by its zones
     const gw = this.glowWait(dir);
@@ -3695,6 +3822,11 @@ export class FirstTimerRun {
       // (a room with nothing to open, a pile of pebbles (direct/lay.ts Beat.pebbles: its exit is its source): no puzzle; his pebble is
       //  railPlan's)
       if (room.spec.pieces.find((q: { id: string }) => q.id === room.spec.exit)?.kind === 'source') continue;
+      // (a fern door (fernPiece.ts): no puzzle to pass over: his fern skill finds its thing and he walks through it)
+      if (room.spec.pieces.some((q: { kind: string }) => q.kind === 'fern')) continue;
+      // (a glow-bead room, its cradles and their gates too (ENG-38B): his bead skill works it, no puzzle to pass over; with the skill
+      //  off he is put past it, which the bead bots count as a fail)
+      if (SKILLS.bead && room.spec.pieces.some((q: { kind: string; variant?: string }) => q.kind === 'item' && q.variant === 'bead')) continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -3720,6 +3852,9 @@ export class FirstTimerRun {
     // it, middle Normal seed 1), never in a jump he has begun
     const cg = this.jump ? null : this.cagePlan(p, t, fdir, side);
     if (cg) return cg;
+    // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
+    const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
+    if (fn) return fn;
     // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
     if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
@@ -5720,14 +5855,48 @@ export class FirstTimerRun {
     const near = rs.filter((m) => m.s.phase !== 'gone' && m.s.rail && Math.abs(m.s.x - p.x) <= RAIL_NEAR);
     if (!near.length || eng.tangle) {
       this.railSeen = null;
+      this.railLast = null;
+      this.railWait = null;
       return null;
     }
     const mood = near.some((m) => m.s.rail!.mood === 'hunting') ? 'hunting' : near.some((m) => m.s.rail!.mood !== 'asleep') ? 'awake' : 'asleep';
     if (!this.railSeen || this.railSeen.mood !== mood) this.railSeen = { mood, at: t + (mood === 'asleep' ? 0 : this.who.stopReact + Math.max(0, gauss(this.r, this.who.thumb))) };
-    if (t < this.railSeen.at) return null;
+    // (ENG-RAIL b: through his reaction delay his thumb does what it was doing: held still stays still (a sleeper near: the wait), a creep
+    //  stays a creep, a run for the light runs on; never his ordinary walk, which took him 70-80 px on under a waking head (3-5 roll 32,
+    //  middle Easy, f1930 and f2292). Nothing new is answered before the delay is out: a walk it wakes over walks on)
+    if (t < this.railSeen.at) {
+      const l = SKILLS.railReact ? this.railLast : null;
+      if (!l) return null;
+      this.steady = true;
+      if (l.kind === 'creep') {
+        this.figTap = true;
+        return Math.abs(p.vx) < RAIL_CREEP_PRESS ? l.pad : {};
+      }
+      return l.pad;
+    }
+    this.railLast = null;
+    const out = this.railAnswer(near, fdir);
+    return out;
+  }
+
+  /** the longest he waits out one head: RAIL_WAIT_PERIODS of its loop's drift there and back */
+  private railWaitCap(m: { def: PredatorDef; s: PredatorState }, easy: boolean): number {
+    const [a, b] = m.s.rail!.loop;
+    const v = m.def.speed.rest * speedOf(m.def, easy);
+    return v > 0 ? RAIL_WAIT_PERIODS * 2 * Math.max(0, b - a) / v : 0;
+  }
+
+  /** railPlan's answer once his reaction is out (ENG-RAIL: it notes what it chose, so the next delay carries it on) */
+  private railAnswer(near: Array<{ def: PredatorDef; s: PredatorState }>, fdir: -1 | 1): Pad | null {
+    type R = { def: PredatorDef; s: PredatorState };
+    const eng = this.e as unknown as { cast: { railers?: R[]; lures?: readonly LurePost[] } | null; currentStage: { hush?: { leaves?: Array<{ x0: number; x1: number; y: number }> } } };
+    const p = this.sim.p, t = this.t;
+    const mood = near.some((m) => m.s.rail!.mood === 'hunting') ? 'hunting' : near.some((m) => m.s.rail!.mood !== 'asleep') ? 'awake' : 'asleep';
+    const note = (kind: 'still' | 'creep' | 'run', pad: Pad): Pad => ((this.railLast = { kind, pad }), pad);
+    if (mood !== 'asleep') this.railWait = null;
     const lights = (eng.cast?.lures ?? []).filter((l) => near.some((m) => m.def.fears?.includes(l.fear)));
     if (mood === 'hunting') {
-      if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return {};
+      if (lights.some((l) => Math.abs(l.x - p.x) <= l.reach - 40)) return note('still', {});
       const by = (a: LurePost, b: LurePost) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x);
       const go = lights.filter((l) => (l.x - p.x) * fdir > 0).sort(by)[0] ?? [...lights].sort(by)[0];
       // (a ground cover nearer than that lantern (a moss curtain, a fern: stillness.ts Cover, on his ground): into it, thumb off, and
@@ -5743,31 +5912,100 @@ export class FirstTimerRun {
       const cover = covers.filter((c) => Math.abs(mid(c) - p.x) <= c.w / 2 || (mid(c) - p.x) * away > 0)
         .sort((a, b) => Math.abs(mid(a) - p.x) - Math.abs(mid(b) - p.x))[0];
       if (cover && (!go || Math.abs(mid(cover) - p.x) < Math.abs(go.x - p.x))) {
-        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return {};
+        if (Math.abs(mid(cover) - p.x) <= cover.w / 2 - RAIL_COVER_IN) return note('still', {});
         this.steady = true;
-        return mid(cover) > p.x ? { right: true } : { left: true };
+        return note('run', mid(cover) > p.x ? { right: true } : { left: true });
       }
       if (!go) return null;
       // (a run for the light is one steady hold: none of his walk's own pauses, rhythm)
       this.steady = true;
-      return go.x > p.x ? { right: true } : { left: true };
+      return note('run', go.x > p.x ? { right: true } : { left: true });
     }
     // (a pebble thrown past it: while it goes to the sound, away from him and not too near, he goes on)
     if (this.pebble?.phase === 'thrown') {
       const m = near.find((q) => q.s === this.pebble!.head);
       if (!m || t - this.pebble.t > 8 || m.s.rail!.mood === 'asleep' && t - this.pebble.t > 1) this.pebble = null;
       else if ((m.s.x - p.x) * fdir > RAIL_PEBBLE_GAP) return null;
-      else return {};
+      else return note('still', {});
     }
-    if (mood === 'awake') return {};
+    if (mood === 'awake') return note('still', {});
     const pb = this.pebblePlan(near, fdir);
     if (pb) return pb;
-    const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - 40 && p.x < l.x1 : p.x <= l.x1 + 40 && p.x > l.x0));
-    if (!on) return null;
+    // (ENG-RAIL: the lead-in grows with his speed, so a walk brakes to a creep before its first step sounds: the first step onto a strip
+    //  sounds at once, and at a walk it carries the walk's reach (3-5 roll 32, middle Easy: in from 9999 at 285 px/s, his first step at
+    //  10153 at 173 px/s woke a head 136 px on). His stop from a walk is ~30 px and his late lift-off up to 3 frames: 0.3 s of his speed)
+    const lead = 40 + (SKILLS.waitOutSleeper ? Math.abs(p.vx) * 0.3 : 0);
+    const on = (eng.currentStage.hush?.leaves ?? []).some((l) => p.grounded && Math.abs(p.y - l.y) < 12 && (fdir > 0 ? p.x >= l.x0 - lead && p.x < l.x1 : p.x <= l.x1 + lead && p.x > l.x0));
+    if (!on) {
+      this.railWait = null;
+      return null;
+    }
+    // (ENG-RAIL a, waiting it out: a sleeping head his creep would come within its hearing of (HUSH.leaves.creep, x hearOf on Easy) in
+    //  the next few seconds, as it drifts its loop, is one his steps would wake. He holds still (asleep, it sees nothing, even passing over
+    //  him) until his creep would keep clear of it: once it has passed him and drifts on away, or turns back behind him slower than he
+    //  creeps, he goes; ahead and drifting away, he follows short of its reach. A plain distance (its reach and 40 px) held him at a loop's
+    //  end while the head passed, turned and passed again, 32 s still, to the no-progress rescue: 3-5 kid Easy 2 at x10379, 2 s each way.
+    //  Going the moment it slept, 160 px short of it, his creep (~50 px/s) caught its drift (23 px/s, Easy) inside the 105 px it hears:
+    //  3-5 roll 32, middle Easy, woken at f3287 and f3670, the hunt, back to cover, and round again to a rescue. At most
+    //  RAIL_WAIT_PERIODS of its loop's drift (a parked head is waited no longer). Any stage by its heads' data)
+    const easy = this.who.setting === 'easy';
+    const wakes = (m: (typeof near)[number]): boolean => {
+      const [a, b] = m.s.rail!.loop;
+      const v = m.def.speed.rest * speedOf(m.def, easy), reach = HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN;
+      let hx = m.s.x, f = m.s.facing >= 0 ? 1 : -1;
+      for (let k = 0; k <= Math.round(RAIL_WAIT_LOOK * 10); k++) {
+        if (RAIL_CREEP_PACE.some((pace) => Math.abs(hx - (p.x + fdir * pace * k / 10)) <= reach)) return true;
+        if (b > a) {
+          hx += f * v / 10;
+          if (hx <= a) { hx = a; f = 1; } else if (hx >= b) { hx = b; f = -1; }
+        }
+      }
+      return false;
+    };
+    // (and where he waits: a head coming at him turns at its loop's near end (the one behind him). Waiting less than its reach past that
+    //  end, it passes, turns inside his hearing and passes again (3-5 kid Easy 2: 106 px past it, 20 s still to the rescue), so while it
+    //  comes he waits short of that end by its reach, stepping back there while it is still out of reach, and goes in behind it once it
+    //  has turned away. Waiting deeper in, it passes once and he goes)
+    const band = SKILLS.waitOutSleeper ? near.find((m) => {
+      if (m.s.rail!.mood !== 'asleep' || (m.s.x - p.x) * fdir <= 0 || (m.s.facing >= 0 ? 1 : -1) !== -fdir) return false;
+      const back = fdir > 0 ? m.s.rail!.loop[0] : m.s.rail!.loop[1];
+      const reach = HUSH.leaves.creep * hearOf(m.def, easy) + RAIL_WAIT_MARGIN;
+      const into = (p.x - back) * fdir;
+      if (into >= reach) return false;
+      // (it is far enough that he creeps in past the band (its reach past that end) before it comes within its reach: he goes on in)
+      const need = reach - into, v = m.def.speed.rest * speedOf(m.def, easy);
+      if ((m.s.x - p.x) * fdir - need - v * need / RAIL_ADVANCE_PACE > reach + RAIL_WAIT_MARGIN) return false;
+      return into > -reach;
+    }) : undefined;
+    const hold = band ?? (SKILLS.waitOutSleeper ? near.find((m) => m.s.rail!.mood === 'asleep' && wakes(m)) : undefined);
+    if (band && Math.abs(band.s.x - p.x) > HUSH.leaves.creep * hearOf(band.def, easy) + RAIL_WAIT_MARGIN && Math.abs(band.s.x - p.x) > 200) {
+      // (back out of the band at a creep, quiet while it is well out of reach and he goes away from it)
+      if (!this.railWait || this.railWait.head !== band.s) this.railWait = { head: band.s, since: t };
+      this.railWaiting = t - this.railWait.since <= this.railWaitCap(band, easy);
+      this.steady = true;
+      this.figTap = true;
+      const back: Pad = fdir > 0 ? { left: true } : { right: true };
+      note('creep', back);
+      return Math.abs(p.vx) < RAIL_CREEP_PRESS ? back : {};
+    }
+    if (hold) {
+      if (!this.railWait || this.railWait.head !== hold.s) this.railWait = { head: hold.s, since: t };
+      if (t - this.railWait.since <= this.railWaitCap(hold, easy)) {
+        this.railWaiting = true;
+        this.railHeld += 1 / 30;
+        this.railHeldLongest = Math.max(this.railHeldLongest, t - this.railWait.since);
+        // (held as a tap ends: no late lift-off runs his last creep tap on into a second frame, 173 px/s, over the creep's speed and so a
+        //  walk's step, its reach 225 px on Easy: f2520, woken 128 px on)
+        this.steady = true;
+        this.figTap = true;
+        return note('still', {});
+      }
+    } else this.railWait = null;
     // (the creep: a press only while he is near standing, so his speed stays under the leaves' creep speed; each press a tap, kept as it
     //  is (tapped: no late lift-off running taps together), and none of his walk's pauses)
     this.steady = true;
     this.figTap = true;
+    note('creep', fdir > 0 ? { right: true } : { left: true });
     return Math.abs(p.vx) < RAIL_CREEP_PRESS ? (fdir > 0 ? { right: true } : { left: true }) : {};
   }
 
@@ -5814,6 +6052,293 @@ export class FirstTimerRun {
     if ((p.facing >= 0 ? 1 : -1) !== toward) return toward > 0 ? { right: true } : { left: true };
     this.steady = true;
     return { punch: true };
+  }
+
+  /** SKILLS.bead: the glow-bead's moves (see SKILLS), or null when no bead room asks anything of him */
+  private beadPlan(fdir: -1 | 1): Pad | null {
+    type It = { variant: string; mode: string; x: number; y: number; plat: number };
+    type Rm = { ri: number; box: { x0: number; x1: number; y0: number; y1: number }; items: It[]; ground: Set<number>; ledges: Array<{ lit: boolean; plat: Platform }>; cradles: Array<{ x: number; y: number; plat: number; lit: boolean }> };
+    const kit = (this.e as unknown as { kit: { rooms: Rm[]; flightWorld(room: Rm, plats: readonly Platform[]): FlightWorld } | null }).kit;
+    if (!SKILLS.bead || !kit) return null;
+    const p = this.sim.p;
+    const room = kit.rooms.find((r) => r.items.some((q) => q.variant === 'bead') && p.x >= r.box.x0 - 40 && p.x <= r.box.x1 + 40 && p.y >= r.box.y0 - 40 && p.y <= r.box.y1 + 40);
+    if (!room) return null;
+    const bead = room.items.find((q) => q.variant === 'bead')!;
+    const holding = bead.mode === 'held';
+    const on: number = (this.e as unknown as { standingOnId: number }).standingOnId;
+    const plats = this.sim.platforms as Platform[];
+    // (the dark ledges still ahead of him, nearest first: over his ground, either side (a shaft climbs left and right, ENG-38B), or level
+    //  with it and ahead)
+    const gy = plats.find((q) => q.id === on)?.y ?? p.y;
+    // (never over his double jump's reach (DOUBLE_RISE): a ledge two steps up a shaft is a throw he could not follow)
+    const upOrAhead = (q: Platform) => (q.y < gy - 4 && q.y >= gy - DOUBLE_RISE) || (q.y <= gy + 4 && q.y >= gy - 4 && (q.x + q.width / 2 - p.x) * fdir > 0);
+    //  (the lowest first, the next step up a stair or a shaft, then the nearest across: a ledge two steps up is out of his hop)
+    const dark = room.ledges.filter((l) => !l.lit && upOrAhead(l.plat))
+      .sort((a, b) => b.plat.y - a.plat.y || Math.abs(a.plat.x + a.plat.width / 2 - p.x) - Math.abs(b.plat.x + b.plat.width / 2 - p.x));
+    // (a cradle not yet latched on his own ground ahead (ENG-38B): the bead goes into it first, its gate lifts, the bead rolls home)
+    const cradle = (room.cradles ?? []).find((c) => !c.lit && c.plat === on && (c.x - p.x) * fdir > -30);
+    // (a cradle not yet latched ACROSS a gap ahead (3-8 beat 6: on the far lip of a pit, ENG-38B): thrown in from his ground before he
+    //  crosses, when a throw from it drops through the mouth; its gate lifts and the bead rolls home to him)
+    const across = cradle ? undefined : (room.cradles ?? []).find((c) => !c.lit && c.plat !== on && (c.x - p.x) * fdir > 0 && Math.abs(c.x - p.x) < 700 && Math.abs(c.y - gy) < 60);
+    // (his follow hop, in the air: the jump held its frames, steered its way, until he stands)
+    if (this.beadHop) {
+      if (p.grounded && this.t - this.beadHop.t > 0.1) this.beadHop = null;
+      else {
+        const hp = this.beadHop, age = this.t - hp.t;
+        const pad: Pad = age >= (hp.steer ?? Infinity) ? {} : hp.dir > 0 ? { right: true } : { left: true };
+        // (a double's second press on its frame, then held its own hold)
+        if (hp.d2 !== undefined && !hp.pressed2 && age >= hp.d2 - 1e-6) { hp.pressed2 = true; return { ...pad, press: true, jump: true }; }
+        if (hp.d2 !== undefined && hp.pressed2) return age < hp.d2 + (hp.hold2 ?? 0) ? { ...pad, jump: true } : pad;
+        return age < hp.hold ? { ...pad, jump: true } : pad;
+      }
+    }
+    // in the air, or it is on its way (flying, rolling home, dripping fresh): he stands, his hands as they are
+    if (!p.grounded) return holding ? {} : null;
+    if (bead.mode === 'fly' || bead.mode === 'roll' || bead.mode === 'wait') {
+      if (bead.mode === 'roll' && this.beadOut === 'thrown') this.beadOut = 'missed';
+      return holding || this.beadOut !== 'none' || dark.length ? {} : null;
+    }
+    if (this.beadOut === 'thrown' && bead.mode === 'rest') this.beadOut = 'none';
+    const toward = (x: number): Pad => (x > p.x ? { right: true } : { left: true });
+    const face = (d: -1 | 1): Pad | null => (Math.abs(p.vx) > 20 ? {} : (p.facing >= 0 ? 1 : -1) !== d ? (d > 0 ? { right: true } : { left: true }) : null);
+    if (!holding) {
+      // (it lies on other ground ahead of him, sent there by him (a ledge its own light shows, or the far floor past one): he follows it
+      //  there, a hop flown as the engine flies it; the route was planned before those ledges were lit, and does not know them)
+      if (bead.mode !== 'rest' || bead.plat === on) this.beadRunAt = null;
+      const lies = bead.mode === 'rest' ? plats.find((q) => q.id === bead.plat) : undefined;
+      if (bead.mode === 'rest' && bead.plat !== on && lies && (upOrAhead(lies) || (bead.x - p.x) * fdir > -40) && this.beads.toss + this.beads.throw > 0) {
+        const to = plats.find((q) => q.id === bead.plat);
+        const here = plats.find((q) => q.id === on);
+        if (to && here) return this.beadFollow(here, to);
+      }
+      // (fetched when a ledge ahead is still dark, or when he and it are on a light-only ledge: from there it goes on with him)
+      if (!(dark.length || cradle || across || room.ledges.some((l) => l.plat.id === on)) || bead.mode !== 'rest' || bead.plat !== on) return null;
+      // (it lies on his own ground and a ledge ahead is still dark: he fetches it, beside it, facing it)
+      // (walking up to it he lets go BEAD_BRAKE px out and slides in; inside the tap's reach (KIT.reach, x1.25 on Normal) he stands,
+      //  turns to it and taps: no overstepping it off a narrow ledge's end)
+      const d = bead.x - p.x;
+      if (Math.abs(d) > 40 + BEAD_BRAKE) return toward(bead.x);
+      if (Math.abs(p.vx) > 5) return {};
+      if (Math.abs(d) > 40) return this.t - this.beadNudge > 0.2 ? ((this.beadNudge = this.t), toward(bead.x)) : {};
+      // (just behind him is in the tap's reach too, KIT.behind 18 px: no turn, which on a ledge's edge steps him off it)
+      const f = Math.abs(d) <= 16 ? null : face(d >= 0 ? 1 : -1);
+      if (f) return f;
+      this.steady = true;
+      if (this.beadOut === 'missed') this.beads.refetch++;
+      else this.beads.fetch++;
+      this.beadTapT = this.t;
+      this.beadOut = 'none';
+      this.beadSpot = null;
+      return { punch: true };
+    }
+    const here = plats.find((q) => q.id === on);
+    const setDown = (): Pad => {
+      const f = face(fdir);
+      if (f) return f;
+      this.beads.set++;
+      this.beadSpot = null;
+      return { punch: true };
+    };
+    if (!here) return setDown();
+    // (a cradle ahead on his ground: up to it, facing it, and a tap puts the bead in (the game snaps a set-down to it, as to a plate))
+    if (cradle) {
+      const at = cradle.x - fdir * 40;
+      if (Math.abs(at - p.x) > 10 + BEAD_BRAKE) return toward(at);
+      if (Math.abs(p.vx) > 5) return {};
+      if (Math.abs(at - p.x) > 10) return this.t - this.beadNudge > 0.2 ? ((this.beadNudge = this.t), toward(at)) : {};
+      const f = face(fdir);
+      if (f) return f;
+      // (a fresh tap: his thumb up a moment after the tap that picked it up, or the game reads one long press)
+      if (this.t - this.beadTapT < 0.25) return {};
+      this.beadTapT = this.t;
+      this.beads.cradle++;
+      this.beadSpot = null;
+      this.steady = true;
+      return { punch: true };
+    }
+    // (the cradle across the gap: the nearest spot on his ground whose throw (the game's flight) drops through its mouth, within
+    //  CRADLE_IN of its middle; walked to, faced, thrown. None from this ground: on with the rest of the plan)
+    if (across) {
+      if (!this.cradleSpot || this.cradleSpot.on !== on) this.cradleSpot = { on, ...this.cradleThrow(kit, room, here, across, fdir, plats) };
+      const cs = this.cradleSpot;
+      if (cs.x !== undefined && cs.kind) {
+        if (Math.abs(cs.x - p.x) > 10 + BEAD_BRAKE) return toward(cs.x);
+        if (Math.abs(p.vx) > 5) return {};
+        const f = face(fdir);
+        if (f) return f;
+        if (!this.dropsIn(kit, room, here, across, cs.kind, p.x, fdir, plats)) return Math.abs(cs.x - p.x) > 1 && this.t - this.beadNudge > 0.2 ? ((this.beadNudge = this.t), toward(cs.x)) : {};
+        this.cradleSpot = null;
+        this.steady = true;
+        this.beadOut = 'thrown';
+        this.beads.cradle++;
+        if (cs.kind === 'up') { this.beads.toss++; return { press: true, jump: true }; }
+        this.beads.throw++;
+        return { kick: fdir };
+      }
+    }
+    // (nothing dark ahead: set down, his hands free for the jumps on; but on a light-only ledge, which the route was planned without, he
+    //  sends it on to the next ground ahead and follows it there, as over the pit's middle ledge)
+    const onLedge = room.ledges.some((l) => l.plat.id === on);
+    if (!dark.length && !onLedge) return setDown();
+    const target = dark.length ? dark[0].plat : here;
+    // the spot: the nearest on his ground from which the game's own flight lands it on the dark ledge ahead, else on other ground ahead
+    if (!this.beadSpot || this.beadSpot.on !== on || (this.beadSpot.target !== target.id && !dark.some((l) => l.plat.id === this.beadSpot!.target))) {
+      this.beadSpot = this.beadSpotFor(kit, room, here, target, fdir, plats);
+      // (the nearest dark ledge out of every throw's reach (a shaft's high ledge seen from its foot, ENG-38B): the next one that a
+      //  throw reaches, nearest first; never 'other ground' while a dark ledge is in reach)
+      if (!this.beadSpot || this.beadSpot.land !== undefined) {
+        for (const l of dark.slice(1, 8)) {
+          const sp = this.beadSpotFor(kit, room, here, l.plat, fdir, plats);
+          if (sp && sp.land === undefined) { this.beadSpot = sp; break; }
+        }
+      }
+    }
+    const sp = this.beadSpot;
+    if (!sp) return setDown();
+    if (Math.abs(sp.x - p.x) > 14) return toward(sp.x);
+    // (facing the way the throw goes: on up the way, or back across a shaft to its next ledge)
+    const f = face(sp.f);
+    if (f) return f;
+    if (Math.abs(p.vx) > 5) return {};
+    // (stood still near the spot: the flight from where he truly stands, the same game flight; short of it, a nudge toward the spot)
+    const lands = this.beadLands(kit, room, here, sp, sp.f, plats);
+    if (!lands) return Math.abs(sp.x - p.x) > 1 ? toward(sp.x) : setDown();
+    this.beadOut = 'thrown';
+    this.beadSpot = null;
+    this.steady = true;
+    this.beadThrows.push({ x: Math.round(p.x * 10) / 10, y: p.y, kind: sp.kind, facing: sp.f });
+    if (sp.kind === 'up') {
+      this.beads.toss++;
+      return { press: true, jump: true };
+    }
+    this.beads.throw++;
+    return { kick: sp.f };
+  }
+
+  /** a hop from his ground `here` onto `to` (where the bead lies): flown as the engine flies it (hopLandsOn: his speed as he leaves, the
+   *  jump held 0.2-0.4 s), landing 16 px in. Standing, from the nearest take-off on `here` outside `to`'s span on his side; with no such
+   *  take-off, a run at it: back BEAD_RUNUP px from the lip, then running on, pressing on the first frame his speed then carries him on */
+  private beadFollow(here: Platform, to: Platform): Pad {
+    const p = this.sim.p;
+    const dir: -1 | 1 = to.x + to.width / 2 > p.x ? 1 : -1;
+    const side: Pad = dir > 0 ? { right: true } : { left: true };
+    // (a single hop first; else a double (ENG-38B): the second press at the top of the first, held)
+    const DBL = [0.45, 9].flatMap((sf) => ([[0.2, 0.3], [0.2, 0.36], [0.27, 0.36], [0.27, 0.43], [0.33, 0.43]] as const).map(([h1, d2]) => [h1, d2, sf] as const));
+    const v2 = this.v2();
+    const lands = (x: number, vx: number): number | undefined => {
+      const one = [0.2, 0.3, 0.4].find((hold) => hopLandsOn(to, () => to.x, x, here.y, dir, hold, this.t, vx, 16));
+      // (a double when no single lands: up a shaft, or across a gap from a narrow ledge that has no room for a run-up)
+      if (one !== undefined) return one;
+      // (a double comes down fast and slides: well inside, never on the lip)
+      const k = DBL.findIndex(([hold, d2, sf]) => hopDblLandsOn(to, x, here.y, dir, hold, d2, 0.3, vx, v2, Math.min(34, to.width / 2 - 8), sf));
+      return k < 0 ? undefined : 10 + k;
+    };
+    const press = (hold: number): Pad => {
+      this.beadHop = hold >= 10 ? { dir, hold: DBL[hold - 10][0], d2: DBL[hold - 10][1], hold2: 0.3, steer: DBL[hold - 10][2], t: this.t } : { dir, hold, t: this.t };
+      this.beadRunAt = null;
+      this.steady = true;
+      return { press: true, jump: true, ...side };
+    };
+    const xs: number[] = [];
+    for (let x = here.x + 14; x <= here.x + here.width - 14; x += 6) if (dir > 0 ? x <= to.x - 8 : x >= to.x + to.width + 8) xs.push(x);
+    if (!this.beadRunAt) {
+      xs.sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x));
+      for (const x of xs) {
+        const hold = lands(x, 0);
+        if (hold === undefined) continue;
+        // (walking up to it he lets go BEAD_BRAKE px out and slides in, then steps in a frame at a time: never over a narrow ledge's lip)
+        if (Math.abs(x - p.x) > 8 + BEAD_BRAKE) return x > p.x ? { right: true } : { left: true };
+        if (Math.abs(p.vx) > 5) return {};
+        if (Math.abs(x - p.x) > 8 && lands(p.x, 0) === undefined) return this.t - this.beadNudge > 0.2 ? ((this.beadNudge = this.t), x > p.x ? { right: true } : { left: true }) : {};
+        const now = lands(p.x, 0);
+        return now === undefined ? (x > p.x ? { right: true } : { left: true }) : press(now);
+      }
+      // (no standing hop reaches it: a run at it, from BEAD_RUNUP px back from his ground's lip toward it)
+      const lip = dir > 0 ? here.x + here.width : here.x;
+      // (never further back than his own ground's far end: a narrow ledge's whole width is the run)
+      this.beadRunAt = { back: dir > 0 ? Math.max(here.x + 14, lip - BEAD_RUNUP) : Math.min(here.x + here.width - 14, lip + BEAD_RUNUP), phase: 'back' };
+    }
+    const run = this.beadRunAt;
+    if (run.phase === 'back') {
+      // (going back he lets go BEAD_BRAKE px short of the spot: his slide stops him there, never off a narrow ledge's far end)
+      if ((p.x - run.back) * dir > BEAD_BRAKE) return dir > 0 ? { left: true } : { right: true };
+      if (Math.abs(p.vx) > 5) return {};
+      run.phase = 'run';
+    }
+    const hold = p.vx * dir > 0 ? lands(p.x, p.vx) : undefined;
+    if (hold !== undefined) return press(hold);
+    // (past the lip with nothing found: back for another run)
+    const lip = dir > 0 ? here.x + here.width : here.x;
+    if ((p.x - lip) * dir > -6) run.phase = 'back';
+    return side;
+  }
+
+  /** does a throw of `kind` from x on his ground drop through cradle `c`'s mouth (within CRADLE_IN of its middle; the game's flight) */
+  private dropsIn(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, c: { x: number; y: number }, kind: ThrowKind, x: number, fdir: -1 | 1, plats: readonly Platform[]): boolean {
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, -1));
+    const b = throwStart(kind, x, here.y, fdir), my = c.y - CRADLE.mouthY;
+    for (let i = 0; i < 400; i++) {
+      const py = b.y;
+      const end = flyStep(b, world, undefined, 12);
+      if (b.vy > 0 && py <= my && b.y >= my) return Math.abs(b.x - c.x) <= CRADLE_IN;
+      if (end.kind !== 'flying') return false;
+    }
+    return false;
+  }
+
+  /** the nearest spot on his ground to throw the bead into cradle `c` from (dropsIn), and the throw */
+  private cradleThrow(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, c: { x: number; y: number }, fdir: -1 | 1, plats: readonly Platform[]): { x?: number; kind?: ThrowKind } {
+    const xs: number[] = [];
+    for (let x = here.x + 8; x <= here.x + here.width - 8; x += 2) xs.push(x);
+    xs.sort((a, b) => Math.abs(a - this.sim.p.x) - Math.abs(b - this.sim.p.x));
+    for (const x of xs) for (const kind of ['fwd', 'up'] as const) if (this.dropsIn(kit, room, here, c, kind, x, fdir, plats)) return { x, kind };
+    return {};
+  }
+
+  /** from where he stands now, does the planned throw land where the spot was chosen for (the target, or other ground ahead) */
+  private beadLands(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, sp: { target: number; kind: ThrowKind; land?: number }, fdir: -1 | 1, plats: readonly Platform[]): boolean {
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, sp.target));
+    const { end } = flyAll(throwStart(sp.kind, this.sim.p.x, here.y, fdir), world, 12);
+    return end.kind === 'ground' && end.plat === (sp.land ?? sp.target);
+  }
+
+  /** where on his ground (`here`) to send the bead from, facing the way on: onto `target` (forced lit, as its own light will make it),
+   *  else onto other ground of the room ahead of `here` (the nearest such landing); nearest to him first. The game's own flight */
+  private beadSpotFor(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ri: number; ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, target: Platform, fdir: -1 | 1, plats: readonly Platform[]): { on: number; target: number; x: number; kind: ThrowKind; land?: number; f: -1 | 1 } | null {
+    // (a ledge back across a shaft (ENG-38B) is thrown at facing back; the way on otherwise)
+    const back: -1 | 1 = fdir > 0 ? -1 : 1;
+    const tdir: -1 | 1 = target !== here && target.y < here.y - 4 && (target.x + target.width / 2 - this.sim.p.x) * fdir < 0 ? back : fdir;
+    const sp = this.beadSpotFacing(kit, room, here, target, tdir, plats);
+    return sp ? { ...sp, f: tdir } : null;
+  }
+
+  private beadSpotFacing(kit: { flightWorld(room: never, plats: readonly Platform[]): FlightWorld }, room: { ri: number; ground: Set<number>; ledges: Array<{ plat: Platform }> }, here: Platform, target: Platform, fdir: -1 | 1, plats: readonly Platform[]): { on: number; target: number; x: number; kind: ThrowKind; land?: number } | null {
+    const p = this.sim.p;
+    const world = kit.flightWorld(room as never, beadSolid(plats, room, target.id));
+    const xs: number[] = [];
+    for (let x = here.x + 8; x <= here.x + here.width - 8; x += 4) xs.push(x);
+    xs.sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x));
+    let other: { x: number; kind: ThrowKind; ahead: number; land: number; inner: boolean } | null = null;
+    // (a landing BEAD_IN px or more inside the target is taken first; an edge landing only when none is)
+    let edge: { x: number; kind: ThrowKind } | null = null;
+    for (const x of xs) for (const kind of ['up', 'fwd'] as const) {
+      const { end } = flyAll(throwStart(kind, x, here.y, fdir), world, 12);
+      if (end.kind !== 'ground') continue;
+      // (sent on from a ledge to other ground (the target is his own ground): back down on his own ledge is no throw, ENG-38B)
+      if (end.plat === target.id && target.id !== here.id) {
+        if (end.x >= target.x + BEAD_IN && end.x <= target.x + target.width - BEAD_IN) return { on: here.id, target: target.id, x, kind };
+        edge ??= { x, kind };
+        continue;
+      }
+      const ahead = (end.x - (fdir > 0 ? here.x + here.width : here.x)) * fdir;
+      // (never down onto lower ground: from a shaft's ledge that is back to its foot, ENG-38B)
+      const endP = plats.find((q) => q.id === end.plat), endY = endP?.y ?? Infinity;
+      // (and well inside it, as a target is: a bead on a narrow ledge's lip is a follow hop that slides off it, ENG-38B)
+      const inner = !!endP && end.x >= endP.x + BEAD_IN && end.x <= endP.x + endP.width - BEAD_IN;
+      if (end.plat !== here.id && room.ground.has(end.plat) && endY <= here.y + 4 && ahead > 0 && (!other || (inner && !other.inner) || (inner === other.inner && ahead < other.ahead))) other = { x, kind, ahead, land: end.plat, inner };
+    }
+    if (edge) return { on: here.id, target: target.id, x: edge.x, kind: edge.kind };
+    return other ? { on: here.id, target: target.id, x: other.x, kind: other.kind, land: other.land } : null;
   }
 
   private freezePlan(): Pad | null {
@@ -6937,6 +7462,7 @@ export class FirstTimerRun {
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
+    this.railWaiting = false;
     this.rootHeld = false;
     const intended = this.intend();
     if (TRACE_FRAMES) this.meantPad = intended;
@@ -7377,8 +7903,9 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
-      // (holding still for a watcher, its glance or its pass: he is waiting, not stuck. The clock HOLDS, it does not start over, so a spot
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+      // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
+      //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
     } else {
       this.noProg += DT;
@@ -7681,6 +8208,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     goal: run.goalNow(),
     holdOn: hold,
     ...(run.catches ? { catches: run.catches } : {}),
+    ...(run.railHeld > 0 ? { railHeld: { total: +run.railHeld.toFixed(1), longest: +run.railHeldLongest.toFixed(1) } } : {}),
     opening: harms.filter((h) => h.t < 5),
     harms,
     perMin: { hits: +(harms.filter((h) => h.kind === 'hit').length / mins).toFixed(2), lives: +(harms.filter((h) => h.kind === 'life').length / mins).toFixed(2) },
@@ -7695,6 +8223,8 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     loops,
     stops: run.stopsReport(),
     puzzles: run.puzzles,
+    ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
+    ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,
     adopted: run.adopted,

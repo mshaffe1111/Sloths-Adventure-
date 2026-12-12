@@ -1,0 +1,161 @@
+# REL-1211 trial merge 4fd2534ad (local scratch) = merge(3d1c7e466 release head, 4b34bc8db t-direct-38 tip): the RESOLUTION, git show --cc (only lines that differ from BOTH parents: what the resolution itself wrote) for the four structural files
+4fd2534ad44d11afc4f044a053e91dbc4f918230 REL-1211 TRIAL (local scratch, not pushed to the release): merge t-direct-38 4b34bc8db into 3d1c7e466; conflicts resolved per the lead's 5:00 PM ruling (a)-(f)
+
+diff --cc src/game/backdrop.ts
+index cd299b8d4,c4dbbcc8e..b724dbb6a
+--- a/src/game/backdrop.ts
++++ b/src/game/backdrop.ts
+@@@ -1,23 -1,15 +1,23 @@@
+  /**
+   * backdrop — a direct level's painted BACKDROP row (direct/lay.ts `backdrops`; pieces/backdropPiece.ts draws it): a tall painted scene
+-  * stood in the world behind everything he touches. Two kinds: the GROTTO (humArtData.ts GROTTO_ART: the fall home's shaft, drawn
+ - * stood in the world behind everything he touches. Today one kind, the GROTTO (humArtData.ts GROTTO_ART: the fall home's shaft, drawn
+++ * stood in the world behind everything he touches. Three kinds: the GROTTO (humArtData.ts GROTTO_ART: the fall home's shaft, drawn
+   * 1670.4 x 2995.2 world px whatever its picture's pixels), its walls at both sides, the open dark middle he falls down (OPEN: the
+ - * middle share of its width) and a pool at its foot, whose front water (POOL_ROW of its height) stands on the floor line the row names.
+ + * middle share of its width) and a pool at its foot, whose front water (POOL_ROW of its height) stands on the floor line the row names;
+-  * and the ROOT KNOT (rootArt.ts KNOT_SIZE, 3-7's hub landmark, ENG-37A), a great knot of roots whose foot (KNOT_FOOT of its height)
+-  * stands on the floor line.
+++ * the ROOT KNOT (rootArt.ts KNOT_SIZE, 3-7's hub landmark, ENG-37A), a great knot of roots whose foot (KNOT_FOOT of its height)
+++ * stands on the floor line; and the SHAFT (SHAFT_PLACE, 3-8's glow-bead climb, ENG-38B), a tall wall of grotto rock, all of it open.
+   *
+   * Each row has its check, in lay.ts's style: what is wrong, in words, and the level is not laid. Pure (no canvas, no engine, no stage ids).
+   */
+  import { GROTTO_ART } from './humArtData.ts';
+ +import { KNOT_FOOT, KNOT_SIZE } from './rootArt.ts';
+  import type { Platform } from './types.ts';
+  
+- export type BackdropKind = 'grotto' | 'rootKnot';
+- /** each kind's world size and the row of its height that stands on the floor line */
+- const KINDS: Record<BackdropKind, { w: number; h: number; foot: number }> = {
+ -export type BackdropKind = 'grotto' | 'shaft';
+++export type BackdropKind = 'grotto' | 'rootKnot' | 'shaft';
+++/** each kind's world size and the row of its height that stands on the floor line (the shaft has its own box: SHAFT_PLACE, backdropBox) */
+++const KINDS: Record<Exclude<BackdropKind, 'shaft'>, { w: number; h: number; foot: number }> = {
+ +  grotto: { w: GROTTO_ART.w, h: GROTTO_ART.h, foot: 0.86 },
+ +  rootKnot: { w: KNOT_SIZE.w, h: KNOT_SIZE.h, foot: KNOT_FOOT },
+ +};
+  /** a backdrop: its kind, the x of its middle and the floor line its foot stands on (a floor's top) */
+  export interface Backdrop { kind: BackdropKind; x: number; floor: number }
+  
+@@@ -27,9 -22,12 +30,13 @@@ export const SHAFT_PLACE = { w: 600, as
+  
+  /** where a backdrop draws (world px): its box, and its open middle (x) */
+  export function backdropBox(b: Backdrop): { x: number; y: number; w: number; h: number; open: [number, number] } {
++   if (b.kind === 'shaft') {
++     const sw = SHAFT_PLACE.w, sh = SHAFT_PLACE.w * SHAFT_PLACE.aspect, sx = b.x - sw / 2;
++     return { x: sx, y: b.floor - sh, w: sw, h: sh, open: [sx, sx + sw] };
++   }
+ -  const w = GROTTO_ART.w, h = GROTTO_ART.h;
+ -  const x = b.x - w / 2, y = b.floor - h * GROTTO_PLACE.poolRow;
+ +  const K = KINDS[b.kind] ?? KINDS.grotto;
+ +  const w = K.w, h = K.h;
+ +  const x = b.x - w / 2, y = b.floor - h * (b.kind === 'grotto' ? GROTTO_PLACE.poolRow : K.foot);
+    return { x, y, w, h, open: [x + w * GROTTO_PLACE.open[0], x + w * GROTTO_PLACE.open[1]] };
+  }
+  
+@@@ -42,7 -40,7 +49,7 @@@ export function backdropFaults(rows: re
+    const out: string[] = [];
+    rows.forEach((b, i) => {
+      const at = `the ${b.kind} backdrop at x ${Math.round(b.x)}`;
+-     if (!(b.kind in KINDS)) { out.push(`${at}: no painting of that kind`); return; }
+ -    if (b.kind !== 'grotto' && b.kind !== 'shaft') { out.push(`${at}: no painting of that kind`); return; }
+++    if (!(b.kind in KINDS) && b.kind !== 'shaft') { out.push(`${at}: no painting of that kind`); return; }
+      const box = backdropBox(b);
+      if (box.x < 0 || box.x + box.w > world.width) out.push(`${at}: it is ${Math.round(box.w)} px wide and runs past the world (x ${Math.round(box.x)} to ${Math.round(box.x + box.w)}, the world 0 to ${world.width})`);
+      if (box.y < 0) out.push(`${at}: its top stands at y ${Math.round(box.y)}, over the world's top (its foot on y ${Math.round(b.floor)} needs ${Math.round(b.floor - box.y)} px of world over it)`);
+diff --cc src/game/direct/lay.ts
+index c1c32da4a,f916ab643..e1f113cd2
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@@ -240,9 -231,8 +255,10 @@@ export interface DirectLevel { id: stri
+  export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
+    const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
+    const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
++   const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
+ -  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean }> = [];
+ +  const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
+ +  // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
+ +  const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
+    const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
+    const gaits: GaitDef[] = [];
+    const kinds = new Set<string>();
+@@@ -335,11 -309,12 +351,12 @@@
+        } as Enemy);
+      }
+      for (const f of b.ferns ?? []) bushes.push({ x: f.x, w: FERN_W, y: f.floor, kind: 'grotto' });
+ -    for (const f of b.flags ?? []) checkpoints.push({ x: f.x, y: f.floor, reached: false });
+ +    for (const f of b.flags ?? []) { checkpoints.push({ x: f.x, y: f.floor, reached: false, ...met() }); flagBeat.push({ x: f.x, y: f.floor, bi }); }
+      // (a lantern is a checkpoint like a flag, and a lure post: hush.ts)
+ -    for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false }); }
+ +    for (const l of b.lanterns ?? []) { lanterns.push({ x: l.x, y: l.floor }); checkpoints.push({ x: l.x, y: l.floor, reached: false, ...met() }); flagBeat.push({ x: l.x, y: l.floor, bi }); }
+      for (const f of b.leaves ?? []) leaves.push({ x0: f.x0, x1: f.x1, y: f.floor });
+      for (const q of b.pebbles ?? []) pebbleRows.push({ ...q, beat: b.name });
++     for (const q of b.beads ?? []) beadRows.push({ ...q, beat: b.name });
+      for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
+      if (b.lamp) lamp.push({ x0: b.lamp.x0, x1: b.lamp.x1 ?? L.width });
+      for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
+diff --cc src/game/pieces/backdropPiece.ts
+index 4cdbfaabf,4fd18ff8a..62a36a07a
+--- a/src/game/pieces/backdropPiece.ts
++++ b/src/game/pieces/backdropPiece.ts
+@@@ -13,7 -12,7 +13,8 @@@ import type { GeneratedStage } from '..
+  import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+  import { grottoPic, humArtReady } from '../humArt.ts';
+  import { backdropBox, type Backdrop } from '../backdrop.ts';
+ +import { rootArt, warmRootArt } from '../rootArt.ts';
++ import { drawShaftArt, warmBeadRoomArt } from '../beadRoomArt.ts';
+  
+  class BackdropPiece implements StagePiece {
+    readonly kind = 'backdrop';
+@@@ -27,7 -26,9 +28,9 @@@
+      for (const b of this.rows) {
+        const box = backdropBox(b);
+        if (box.x + box.w < x0 || box.x > x1 || box.y + box.h < y0 || box.y > y1) continue;
++       // (3-8's shaft, ENG-38B: the lead's painted rock wall, baked once, beadRoomArt.ts)
++       if (b.kind === 'shaft') { drawShaftArt(ctx, box.x, box.y, box.w, box.h); continue; }
+ -      const pic = grottoPic();
+ +      const pic = b.kind === 'rootKnot' ? rootArt('knot') : grottoPic();
+        if (!pic) continue;
+        ctx.drawImage(pic, box.x, box.y, box.w, box.h);
+      }
+@@@ -39,7 -40,7 +42,8 @@@ export const BACKDROP_PIECE: PieceKind 
+    start(stage: GeneratedStage) {
+      if (!stage.backdrops?.length) return null;
+      if (stage.backdrops.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
+ +    if (stage.backdrops.some((b) => b.kind === 'rootKnot')) warmRootArt();
++     if (stage.backdrops.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
+      return new BackdropPiece(stage.backdrops);
+    },
+  };
+diff --cc src/game/threadFixtureStage.ts
+index 998e19f44,20a6687e2..8d1749400
+--- a/src/game/threadFixtureStage.ts
++++ b/src/game/threadFixtureStage.ts
+@@@ -23,10 -23,11 +23,13 @@@ import type { LurePost } from './predat
+  import type { ProtoExtras } from './protoStage.ts';
+  import { HUSH_FIXTURE_ID, hushToyLayout } from './hushFixtureStage.ts';
+  import { FERN_TOY, fernToyLayout, WALL_TOY, wallToyLayout } from './direct/fernHarness.ts';
+ +import { DOOR_TOY, doorToyLayout } from './direct/doorHarness.ts';
+  import { HUNTED_TOY, huntedToyLayout } from './direct/huntedHarness.ts';
+  import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
+ +import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
++ import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
++ import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
++ import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
+  
+  export const THREAD_FIXTURE_ID = '3-96';
+  
+@@@ -242,9 -243,9 +245,12 @@@ const TOYS: Record<string, { id: string
+    lamp: { id: LAMP_TOY, layout: lampToyLayout },
+    ferns: { id: FERN_TOY, layout: fernToyLayout, cfg: { objectiveType: 'relic_hunt', targetCount: 1 } },
+    walls: { id: WALL_TOY, layout: wallToyLayout },
+ +  door: { id: DOOR_TOY, layout: doorToyLayout },
+ +  // (no asides: on 3-2's config at mini 9 it said 3-9's wayside line once its bar passed half: wayside.ts waysideApplies)
+ +  loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
++   liana: { id: LIANA_TOY, layout: lianaToyLayout },
++   beads: { id: BEAD_TOY, layout: beadToyLayout },
++   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
+  };
+  const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
+  

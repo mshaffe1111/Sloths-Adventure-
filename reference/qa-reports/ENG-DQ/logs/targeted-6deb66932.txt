@@ -1,0 +1,395 @@
+# the 38 Dot / queue / lesson / help-ladder / wayside / direct-level test files, whole, on the working tree = 6deb66932
+ok 1 - SN-5: the shrine plays the short chime; the victory sting waits for the card
+ok 2 - 3-1 list index 4 normal up: the climb-down is in Dot's bubble within the card up's reading time + 1 s
+ok 3 - 3-1 list index 4 normal side: the climb-down is in Dot's bubble within the card up's reading time + 1 s
+ok 4 - 3-1 list index 4 easy up: the climb-down is in Dot's bubble within the card up's reading time + 1 s
+ok 5 - 3-1 list index 4 easy side: the climb-down is in Dot's bubble within the card up's reading time + 1 s
+ok 6 - the registry: 3-2 is its hand-made file on both settings, the same stage on every build
+ok 7 - a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)
+ok 8 - the words are the story keeper's, verbatim (the same lines World 3's kit holds), and each is said once
+ok 9 - the design's 12 beats, in order, end to end with no hole (both settings the same stretches)
+ok 10 - the design's flown numbers: roots 190 Normal / 170 Easy, patches r 90 / r 60, the prowlers as its table says
+ok 11 - Easy is never harder in any number
+ok 12 - each first thing is taught 800+ px before it, nothing new that hurts between; the first prowler walks AWAY
+ok 13 - flags before beats 5 and 9, the heart after 9, flags under 2300 px apart from the start and the last under 2000 from the shrine (the hand-built rule, levels.test.ts), never on a floor a prowler watches; on Easy a heart by every flag
+ok 14 - no place he can be stranded: every rise is a plain jump or has a climb, every gap is soft water under a root he can reach from both banks
+ok 15 - played: the first root is caught from the floor under it by a touch flick, crept along and let go of (both settings); on Easy the Pad's shortest tap catches it too
+ok 16 - played: no place strands him: a walk off into the stream is a splash and back on the bank, a hollow between the stone ledges is one jump out
+ok 17 - played: prowlers never look up: the whole creep over the first prowler in the dark is never noticed (both settings)
+ok 18 - played: but they see him in the glow: creeping through the first lit patch with the prowler facing him starts its tell; the same creep in the dark beside it does not (both settings)
+ok 19 - played: Dot says each of 3-2's four lines once, where the file put it, on both settings
+ok 20 - each root is sized by its seconds at the engine's creep: the teach 7 s, the first prowler 16 s, none over 24 s; every root but the teach is the only way on
+ok 21 - every fern stands where stopping is the right move: just outside a turning point of its prowler, under a root's end, or where he is when it turns back
+ok 22 - no root ends in mid-air: a giant glow-cap stands at each end, the root running in under it, clear of his head, out of a jump's reach
+ok 23 - played: every root can be caught under its very start, under its cap, and crept to its very end (both settings)
+ok 24 - the game's own checks on the stage as built: the level check finds no fault and reaches the shrine, and every petal keeps the petal rules (both settings)
+ok 25 - played: no jump crosses a channel: a double jump at a full run off every channel's near edge, the second press at every moment, ends in a splash and back (both settings)
+ok 26 - played: beat 7's drop: where the first root ends he is in the dark, and letting go there with the prowler's back turned is never noticed, into the fern, on both settings
+ok 27 - played: the level cannot be finished faster than 2 minutes without its idea: with the one optional root taken out, the quickest bots still take 120 s or more (both settings)
+ok 28 - the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 29 - Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+ok 30 - played: each of 3-3's lines is said once, where the file put it, on both settings
+ok 31 - the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+ok 32 - Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+ok 33 - the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+ok 34 - one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+ok 35 - its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+ok 36 - the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+ok 37 - played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+ok 38 - played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+ok 39 - can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+ok 40 - without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+ok 41 - played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+ok 42 - flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+ok 43 - flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+ok 44 - the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 45 - Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+ok 46 - played: each of 3-4's lines is said once, where the file put it, on both settings
+ok 47 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 48 - the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+ok 49 - one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+ok 50 - Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+ok 51 - played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+ok 52 - the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+ok 53 - the registry: 3-5 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 54 - Matt's words, verbatim (his answer "A", 4:08 PM 12-09), each laid once where the file puts it, as its kind; the name, goal, journal and approved rows kept
+ok 55 - played: each of 3-5's lines is said once, where the file put it, on both settings
+ok 56 - the ten beats in order, end to end with no hole, both settings the same stretches; one floor, water only under the gap
+ok 57 - the hunted ground: the border before every head; a lantern between every two heads, their sleeping loops more than a view apart; every curtain hangs from a root right over it; every chase has its next lantern within 600 px of its leaves
+ok 58 - Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more
+ok 59 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 60 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 61 - calm: nothing in the first 2.5 s but a warning or the locked exit
+ok 62 - calm: at least 10 s from one line's start to the next, but a first-time lesson, a warning or the locked exit need not wait
+ok 63 - calm: the same words at most twice a stage, and never again once their move is done
+ok 64 - calm: a move tip goes after 12 s undone, or once its thing has been out of view 2.5 s, and does not come back
+ok 65 - a stage tip for a move done in an earlier stage is cut; first-time lessons, things and the crouch are not
+ok 66 - C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+ok 67 - C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+ok 68 - reading time is 1.5 s + 0.5 s a word, at least 4 s
+ok 69 - one line at a time, and no line is cut short by a later one (the goal line got 1.1 s before a tip replaced it)
+ok 70 - the highest priority waiting line goes next, oldest first within a priority
+ok 71 - only an urgent line comes in over one being read, and the line it interrupted is said again in full
+ok 72 - a move tip stays until the move is done, whatever its reading time
+ok 73 - a move tip not done closes after 20 s, and steps aside after its reading time for a more important line (then comes back)
+ok 74 - no line starts while Pokey is in danger, except the warning itself
+ok 75 - a story aside waits 8 s after the last line; a line waiting too long is dropped as old news
+ok 76 - a move tip is never dropped unseen: it waits until its move is done, however long, and is not needed after that (QA v189)
+ok 77 - every line is up at least 1.5 s, even when its move is done at once or its sender takes it down (QA v189)
+ok 78 - the same line is never queued twice, and the engine can take its line down when the moment has passed
+ok 79 - a story aside gives way to a waiting tip after 2 s, once, and comes back in full
+ok 80 - the pause menu keeps her last three lines
+ok 81 - Dot's help: Help says it all; Tips only what is new, a new hazard, the locked exit and real struggle; Quiet only the must-know and opted-in story
+ok 82 - what an engine line is: the locked exit is must-know, warnings are urgent, tips name the move that closes them
+ok 83 - every lesson is a short Dot line for each kind of controls, and a move lesson stays until its move
+ok 84 - struggle: two deaths at the same spot give one help line about what got him, once per spot
+ok 85 - struggle: stuck is back and forth with no progress, never a clock (DOT-11)
+ok 86 - struggle: three kicks in a row with nothing in reach is a thumb that meant to run
+ok 87 - the move watch sees a jump, a grab, a leap off a vine, a glide and a kick
+ok 88 - danger: hurt, falling, or an animal at hand
+ok 89 - the bubble stays on screen, out of the thumb corners and off Pokey, upright and sideways
+ok 90 - an information line steps aside, after a fair look, for a tip about a thing coming up now, and comes back once in full (QA, 5-5, v198)
+ok 91 - a waiting lesson whose thing is done meanwhile is dropped unsaid: the petals lesson after the petals, the heart lesson at full health (QA 2026-10-29)
+ok 92 - a way down, 390x844: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 93 - a run, 390x844: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 94 - a way down, 360x740: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 95 - a run, 360x740: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 96 - a way down, 844x390: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 97 - a run, 844x390: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 98 - a way down, 740x360: Dot's card sits above Pokey (sideways: beside him, above his feet), off the landing below him (R-165.456)
+ok 99 - a run, 740x360: the same scene keeps the place it had (the travel changes nothing but a way down)
+ok 100 - a way down, 412x915, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 101 - a way down, 412x915, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 102 - a way down, 412x915, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 103 - a way down, 412x915, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 104 - a way down, 390x844, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 105 - a way down, 390x844, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 106 - a way down, 390x844, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 107 - a way down, 390x844, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 108 - a way down, 360x740, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 109 - a way down, 360x740, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 110 - a way down, 360x740, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 111 - a way down, 360x740, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 112 - a way down, 915x412, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 113 - a way down, 915x412, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 114 - a way down, 915x412, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 115 - a way down, 915x412, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 116 - a way down, 844x390, Pokey at the right edge 26% down: the teach card never covers his head (R-165.634)
+ok 117 - a way down, 844x390, Pokey at the right edge 30% down: the teach card never covers his head (R-165.634)
+ok 118 - a way down, 844x390, Pokey at the right edge 34% down: the teach card never covers his head (R-165.634)
+ok 119 - a way down, 844x390, Pokey at the right edge 38% down: the teach card never covers his head (R-165.634)
+ok 120 - a card already up: 9 px over his head is on him, 13 px is clear (R-165.634)
+ok 121 - hovering, Dot keeps off Pokey and his punch reach, even with his back to the screen edge (QA v189, 1-3 at 320x782)
+ok 122 - hovering, she rises off a score pop-up ("+100 FLOWER!")
+ok 123 - her bubble keeps off the landing ahead of him (QA v189: the mossy block in 1-3)
+ok 124 - in a boss fight her bubble never covers the open weak spot (its NOW! marker sits on it), and its lines go within 6 s
+ok 125 - a mushroom tip waits for a bounce, not any jump (QA v189: 1-2 closed on a slide and a hop)
+ok 126 - perched, she talks while she says her line, then points the way to the thing
+ok 127 - Skip tips: offered once per device, never on 1-1 or the coach (DOT-5); tapping it turns tips off (Quiet) but keeps the locked-exit lines
+ok 128 - Skip tips needs a deliberate tap: not in its first moments (a tap meant for the game), and only a touch that began on it
+ok 129 - turning tips off takes the line down at once (no 1.5 s wait), and what Quiet would not say goes with it
+ok 130 - in a boss fight her bubble sits in a corner band away from the boss, off Pokey and the weak spot, with Dot beside it, not on him (QA v189, 1-10)
+ok 131 - no line starts while the stage-start goal card is up, not even a must-know one: Dot's first line waits until it has gone (QA v189, 640x320)
+ok 132 - a move tip for a move already done this stage is not said; one that arrives late closes as soon as the move is done (QA v189)
+ok 133 - upright, with every side of her blocked by a carving and by Pokey, her bubble goes clear of both, name tag and his feet included (QA v194, 5-1)
+ok 134 - 1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delta 3): on screen, each step with the air he stands in over it
+ok 135 - Matt's lines keep to the limits: 8 words for a move tip, 12 for a story line or anything else
+ok 136 - Matt's lines use touch words only: no keys, buttons or sides of the screen
+ok 137 - every id is unique, and every gesture named is one the guide knows
+ok 138 - a line is swapped by its old words, a cut one is not said, and one the review does not have is said as it is
+ok 139 - the goal lines fill their holes: the verb, the count and the noun
+ok 140 - 4-9's goal says guards, as its counter does
+ok 141 - every story aside the stages say has its approved line (or is cut on purpose)
+ok 142 - the move a tip waits for comes from its gesture and what it points at
+ok 143 - Dot's in-play lines keep under the QA rule's 10 words where QA found them over (2026-10-29: 4-3's molting line, the tough lesson, 3-2's fern)
+ok 144 - every line paired as saying the same thing (SAME_TIP) is a line of the review, and the pairs name each other
+ok 145 - 4-3 Easy: the fall's tip is not said 10 s after the stage hint said the same (QA 2026-10-29), and still comes without the hint
+ok 146 - 1. waiting together: the line the level lays goes before a general tip queued ahead of it (3-5: the border line waited behind the fern tip)
+ok 147 - 1. up: the level's line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen
+ok 148 - 1. the wayside fern card up and the fern tip waiting: the line the level lays comes in at once over the card up 3 s, not after its 3x and the tip's 12 s
+ok 149 - 1. the fair minimum: the level's line never cuts a general card short before its minimum time (1.5 s)
+ok 150 - 1. a FIRST-TIME lesson the level's line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)
+ok 151 - 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+ok 152 - 1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays
+ok 153 - 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+ok 154 - 2. waiting: a tip about a thing he has passed is dropped from the queue (3-5: the fern tip came on screen 2,000 px past the fern)
+ok 155 - 2. up: a card about a thing he has passed goes once read (its reading time), not after its 3x or its 12 s cap
+ok 156 - 2. a card cut short by a warning about a thing he has since passed is not finished later (seen once in this stage is enough)
+ok 157 - 2. a card about a thing still AHEAD of him is untouched: it waits and stays as before
+ok 158 - 2. the level's own lines and the urgent ones are never dropped as behind him
+ok 159 - 2. DotGuide's judge of "behind him": past the thing by BEHIND_PX the way the stage travels; never on a climb up or down; the hidden find's fern
+ok 160 - 3. the level's closing lines behind a wayside aside: each comes up at its spot (within 600 px) and the last before he is at the exit
+ok 161 - 3. what the clear card waits for at the door (GuideQueue.ownPending, DotGuide.tsx -> engine.linesHold): a level line still to be said or not yet read, nothing else
+ok 162 - 1. the level's card, read and left unread, gives way to the level's next line (not its 3x): 3-4's "Ooh" card held "Stand still" 15 s
+ok 163 - 1. on the phone a general card not yet on screen (Dot still flying in) has not been seen: the level's line takes its place at once, and it comes right after, unseen
+ok 164 - 1. the tap's lesson rode on a card the level's line came in over: the next card that waits to be read carries it
+ok 165 - 1. the level's own warning (a must), read and left unread, gives way to the level's next line too (3-3 on the page: "I'm not hiding..." waited 19 s behind the warning card's 3x); the game's own must cards stay as they were (storySeen.test)
+ok 166 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 167 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 168 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 169 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 170 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 171 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 172 - C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+ok 173 - an unread card stays about 3x its reading time, then fades (it never goes at its bare reading time)
+ok 174 - a tap clears the card at once (why "tapped"); a tap in its first moments does not (a stray touch as it opens)
+ok 175 - the +N badge counts the cards still to come, and a player tapping each one then sees exactly that many, one at a time, even on Tips
+ok 176 - the badge leaves out a card that has gone stale, and one that came after the tap still waits the gap
+ok 177 - 1-1 teaches the tap on her first card that waits to be read (not a move tip, not Pokey, not a warning), once a stage, until learned
+ok 178 - the tools' reader (fadeK 1, the default) still has each card up its reading time, as before
+ok 179 - a move tip whose move he has done stays up its reading time on the phone (a petal picked up at once), unless a next step follows
+ok 180 - a warning and a scene's line keep their reading time; the rest of the cards stay 3x
+ok 181 - on the phone a newer line never cuts one short mid-read: a plain lesson waits for the read; a hazard lesson or a warning that must cut sends the card back in full
+ok 182 - on the phone the reading time counts from when the card is on screen, however long her flight took
+ok 183 - a done move tip held for reading gives way at once to the stage's teach line or a hazard waiting behind it (1-3: the trap tip came 600 px late)
+ok 184 - a card cut mid-read comes back even when its lesson has since gone stale (1-2: the petals card, cut by the jump tip, was dropped once he had a petal)
+ok 185 - a card cut mid-read on the phone waits through long cards ahead of it (each up 3x, untapped) and is still read in full
+ok 186 - the data makes it a teach line that may wait a minute for a clear moment; without it, a plain line, old news in 9 s
+ok 187 - a teach line stays its full reading time: the stock lesson that comes 2 s later waits behind it, never cuts it
+ok 188 - a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it
+ok 189 - a stage teach line comes in over a stock information line (the flag's card) once that has had its minimum time
+ok 190 - a teach line waits through a long line already up, where a plain line would be dropped as old news
+ok 191 - the stock foe lesson leaves an animal under a set drop trap to the stage's own teach line, and comes at a bare one
+ok 192 - a stage teach line passes Dot's setting on Tips (Normal's default) and Help; Quiet stays quiet (D12, 11-12)
+ok 193 - waiting: the stage teach line goes before stock lessons queued ahead of it
+ok 194 - up: a stock lesson's move tip steps aside for the stage teach line at its 1.5 s minimum, and comes back once after it
+ok 195 - a stage teach line never makes a lesson give way before its minimum time (1.5 s); the lesson comes back once after it
+ok 196 - Tips: at least 30 s between lines that can wait; a new hazard, the locked exit and a first move need not wait
+ok 197 - Tips says only what is new: a stage line about a thing already taught, a reminder or chatter is for Help
+ok 198 - no puzzle gives the answer on entry: a room names the problem; the nudge and the move come only on struggle (the move on Help only)
+ok 199 - a tip is heard only once it has been shown (DOT-1): one the setting dropped, or that waited until it was old news, is kept for later
+ok 200 - a New Game, or "Hear Dot's tips again", teaches it all again
+ok 201 - Tips: no more than two lines start in any 30 s, a warning or a first-time hazard about to hit aside
+ok 202 - a watcher's pass: one call to hide, not three in other words, even when the warning would cut in over a tip
+ok 203 - the control test: the opener teaches the jump and gap 3 the double jump (qa-fix-e, Matt-approved rows ctest.gaps and ctest.gap3)
+ok 204 - no ring and no arrow, for good (Matt, 2026-10-29: "Lets remove this from the game. Its ugly and gives everything away.")
+ok 205 - nothing marks the answer: no ring, arrow, twinkle or sparkle on a puzzle piece, Easy or Normal (Matt, 2026-10-29: "that horrible blue pointer, the helper, I want that out")
+ok 206 - a zone line is the fallback: a dark zone whose lights sleep says darkStill, never where the stage's own teach of the dark already played
+ok 207 - one line for one lesson: zoneLineWaits holds a zone's fallback while the stage's own teach of the same thing is still to come
+ok 208 - World 8 does not share darkStill: no World 8 dark zone has a sleeping light, so zoneLine gives it the fireflies' line
+ok 209 - a zone line is said only when he is near the zone on BOTH axes: never from a zone far below (or above) him
+ok 210 - the schedule: each rung at exactly its count, once, and nothing else (Easy 3/5/8, Normal 3/12, re-ask 8 after a no)
+ok 211 - planted: the thresholds off by one (4/6/9/13) fail the same checks
+ok 212 - the count is per piece: put-backs at another piece neither add to it nor fire its rungs
+ok 213 - the count resets standing on the piece beyond, and on a stage end; not on a pause, time, a refused offer or a step given
+ok 214 - the pad's full jump: Easy at 5 for the piece he is being set back at, until he stands beyond it; never on Normal
+ok 215 - Dot's words are help-lines.md's, and break neither story guard (no slow, late, hurry or "too")
+ok 216 - the steps come from the piece as laid: a rock under every rise over 60 px (leaving 60), a plank in a gap too wide for the last jump
+ok 217 - a rise over 120 px is a stair: rocks standing on the ground, every face 60 px or less, the top tread within 60 under the lip
+ok 218 - a rock never takes in a floating log; ground with a stump resting on it is ground
+ok 219 - a mushroom whose bounce alone reaches the lip gives the rise: nothing grows; one that needs a second jump after it gets a stair
+ok 220 - the move a piece needs, from the piece as laid: a mushroom is the bounce, a join no single jump makes is the double, else a single
+ok 221 - Normal: an offer that could not be shown (its card failed to load) counts as no answer: it is asked again at the next put-back, and a no after that still gets its one re-ask
+ok 222 - 1-1 Easy, seed 9652, w1-last-step-up: the line at 3, the full pad jump at 5, the steps at 8, then the whole piece on plain jumps
+ok 223 - 1-1 Normal, seed 9652: the line at 3, the offer at 12 (the stage held), a no grows nothing, the re-ask at 20, a second no is final
+ok 224 - 1-1 Normal, seed 9652: a yes at 12 grows the steps, the piece is then passed on plain jumps; each step drawn, and gone after a restart
+ok 225 - 1-1 on Quiet (Dot's help setting): no line from her, but Easy's steps still grow at 8 and Normal's offer still shows at 12
+ok 226 - the offer opens over a clear bubble: a ladder line still up is taken down the moment it opens
+ok 227 - 1-1 normal, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+ok 228 - 1-1 easy, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+ok 229 - the harness is honest: standing still 2 s after each set-back, the same line does come up (so the red above is the pace, not the test)
+ok 230 - 1-1 easy, seed 9652, w1-last-step-up: at the same pace the step line at 8 is up in her bubble at least 2 s
+ok 231 - in danger with her clock still: the ladder line takes over from the stage tip at once, and its "passed" takes it down at once
+ok 232 - helpLadderOn: true while 1-1 runs (its ladder on), false on 1-2 and once the stage has ended
+ok 233 - Dot's guide on Help (Easy): the ladder's move line and step line each come up once, after the double was taught
+ok 234 - Dot's guide on Tips (Normal): the ladder's move line and step line each come up once, after the double was taught
+ok 235 - Quiet: no ladder line in her bubble (the step still grows and the offer still shows: the engine does those, helpLadder11.test.ts)
+ok 236 - planted: the old path (her tip rules) holds the help back on Tips: not up in 5 s
+ok 237 - a line that is not the ladder's goes the old way
+ok 238 - the engine's "passed" takes a ladder line down (DotGuide passedLine clears by the engine line's key)
+ok 239 - seed 769 easy, w1-double-teach: plain jumps fail it as laid; after the steps grow, they pass the whole piece
+ok 240 - seed 9652 normal, w1-dip-double-teach: plain jumps fail it as laid; after the steps grow, they pass the whole piece
+ok 241 - seed 5088 normal, w1-bank-double-teach: plain jumps fail it as laid; after the steps grow, they pass the whole piece
+ok 242 - every listed 1-1 seed on easy: every grown rock stands, no face over 60 px, none sunk; Dot promises only a step that grows
+ok 243 - 1-1 on easy, every 10th listed seed: where a step may be promised it grows, and plain jumps then pass the whole piece
+ok 244 - every listed 1-1 seed on normal: every grown rock stands, no face over 60 px, none sunk; Dot promises only a step that grows
+ok 245 - 1-1 on normal, every 10th listed seed: where a step may be promised it grows, and plain jumps then pass the whole piece
+ok 246 - 1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)
+ok 247 - 1-1's ladder line comes as soon as he taps the card ahead
+ok 248 - 1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never once seen
+ok 249 - the 3rd put-back at a piece says its line, a 4th does not; the rung is the ladder's own 3
+ok 250 - counted per piece: three at three pieces say nothing
+ok 251 - standing past resets the count (a run, and a climb); standing short of it does not; the line is still once a run
+ok 252 - the stage ending clears every count and every line told
+ok 253 - NO NEW WORDS: every rung line is a line the game already teaches
+ok 254 - the line by control shape: a liana, a root, a gap, a crumble
+ok 255 - a piece kind with no taught line for a control shape says nothing, and is listed for the lead
+ok 256 - a rung line is help only once the rung says it (a lesson's own words stay a lesson's): struggle help, never on Quiet
+ok 257 - the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.test.ts)
+ok 258 - nothing close, nothing to say
+ok 259 - the first foe gets the fighting lesson, whatever it is
+ok 260 - a foe far off screen, behind a wall of distance, or already beaten is not "here"
+ok 261 - after the fighting lesson, each new kind of foe teaches its own thing once
+ok 262 - a trunk to climb, a vine to swing on, and the special platforms each get their lesson
+ok 263 - a trunk whose top is the floor he stands on gets the climb-down lesson, once the climb lesson is had (R-165.662)
+ok 264 - at a way-down trunk's top the lesson is the climb DOWN, never the grab: its thing, a trunk to flick up into, is not there (R-165.664)
+ok 265 - a gap in the ground ahead gets its lesson, but a step or a join does not
+ok 266 - pick-ups and the exit: one lesson each, the cage before the fruit beside it
+ok 267 - every lesson has words for all three kinds of controls, and what has been shown stays on the device
+ok 268 - a card only opens when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling
+ok 269 - the heart card says what really happens: a heart is for when you are hurt
+ok 270 - the heart lesson only when he is hurt: at 5 of 5 hearts it waits for the next heart after a hit (QA 2026-10-29, 1-7 and 3-1)
+ok 271 - a lesson whose thing he has done already is not said: 5 flowers picked, no "Run through flowers" (QA 2026-10-29, 2-2)
+ok 272 - a lesson is said by whoever is with Pokey: Dot, or his own thought while she is away (all of World 7)
+ok 273 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 274 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 275 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 276 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 277 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 278 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 279 - the locked exit's line is a must whatever its words (planted: the keeper's 1-5 line without the mark read as information)
+ok 280 - Dot's queue on the phone: the sealed line cuts in over the mark card at once (planted: unmarked, it waits behind it)
+ok 281 - the engine says the door's line at once, marked, over a line still up (1-2 a harvest stage, 1-5 the keeper's words)
+ok 282 - the door's plate hangs clear over Pokey's head as the shut door holds him at it
+ok 283 - World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 284 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 285 - engineGuideLine: a story line the stage's data lays waits as the stage's own teach line does and is marked laid; a race's end keeps its 9 s and is not
+ok 286 - the says row, normal, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 287 - the says row, normal, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 288 - the says row, normal, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 289 - the says row, easy, Help: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 290 - the says row, easy, Tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 291 - the says row, easy, Skip tips: both story lines the level lays past the wall are SHOWN, hers then his, each for its reading time, though a card was up when they were said
+ok 292 - a giant's look-back is a moment the camera shows: an aside said as it walks does not come up over the look, the tell or the stamp, and is said after (Normal and Easy)
+ok 293 - a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum time (1.5 s) first, and no more
+ok 294 - the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next
+ok 295 - a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after
+ok 296 - the stage's own teach line waiting with it still goes first (a lesson before the story)
+ok 297 - a line the stage lays that is said DURING a moment the camera shows waits for it and is shown a breath after it ends, however long the moment (60 s of wait, as a teach line has)
+ok 298 - 1-6: pumping, a steer held either way, hands off or climbing down a liana beside the raised ledge never sets him down on it
+ok 299 - QA's v192 repro: grab on 1-6, steer down 400 ms, then steer right, then left (pumping): he stays on the liana
+ok 300 - 1-6: holding down and toward the ledge as the swing carries him past it puts him on it, and he stays there
+ok 301 - 1-6's swing lesson: pumping the lianas it is taught on at full length never sets him down on a ledge beside them
+ok 302 - a floor under the vine is still landed on as he climbs down onto it, pumping or not
+ok 303 - swingLanding: a ledge beside the vine only on down-and-toward; a steer alone or hands off never
+ok 304 - one thumb: after a pump to the right a flick up and left leaps LEFT, after a pump to the left a flick up and right leaps RIGHT, upright and sideways
+ok 305 - a straight-up flick after a pump still climbs the vine and carries no lean
+ok 306 - the other thumb: a flick up that leans 20 degrees or more leaps that way, a nearly straight one climbs (Matt, CT-5)
+ok 307 - letting go of a liana leaps the way the flick leaned, even against the held steer and the way he faces
+ok 308 - leaping off a trunk follows the flick too
+ok 309 - QA's v192 repro: after a pump to the right, lift, then a one-thumb flick up and left (35 degrees): he goes LEFT, at any moment of the swing, upright and sideways
+ok 310 - on the liana, a plain flick straight up still climbs it (no let-go), upright and sideways
+ok 311 - timedLaunch: out of the sweet spot a leaning flick hops that way; without a lean he goes the way the vine carries him, as before
+ok 312 - pickLesson: a liana is near by the part he can catch, not its middle, and comes before the gap it hangs over
+ok 313 - the new look: the swing lesson said while he is already on the vine starts at letting go, not at grabbing it
+ok 314 - 1-6, a fresh player: the swing lesson (Dot's lines) comes before his first let-go, upright and sideways
+ok 315 - the look across a gap shows the liana over it, not the floor of the drop under it
+ok 316 - QA's v192 new-look repro: a gap tip from before the vine waits while he swings, and the swing's tips come through
+ok 317 - 5-1: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 318 - 5-2: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 319 - 5-3: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 320 - 5-4: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 321 - 5-2: the rules, then the sleeping spiders, then the threads: in that order, in both looks
+ok 322 - the new look says a tip about a new thing even when its move was done earlier in the stage
+ok 323 - Matt's line rules: World 5's new tips are 8 words or fewer, and the cake and the Butler say what they do
+ok 324 - 5-1: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+ok 325 - 5-2: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+ok 326 - 5-1 in the real engine: each stump before the lesson climbed with one plain jump (no second jump), running up to it
+ok 327 - World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)
+ok 328 - 5-1, 5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up
+ok 329 - 5-2 upright at 320x782: the first cakes come into view with time to hop them, after their line, and a hop over one lands clear of the next
+ok 330 - 5-5: holding right from the start, every first-time line comes before its thing is within reach, the pouch scene and all
+ok 331 - 5-5, strolling in at a reader's pace or running: the cocoons' line is up before the first cocoon is in reach, ahead of the flag's and the fern's
+ok 332 - 5-1 in the real engine: the first tall stump after the lesson is climbed by a standing double flick, however quick the second flick, and not by one jump
+ok 333 - 5-1 and 5-2: the second jump's tip and the tall stump's go once he is on the ground past their spot, done or not
+ok 334 - World 5 cakes: the touch box is inside the painted cake, and in the real engine a hop or a double jump over each one, taken in time, never eats it
+ok 335 - 5-3: the first orchid is alone on clear grass, one plain hop up from the path, before any row over a pit; nothing needs a second jump
+ok 336 - 5-3 in the real engine: a row of orchids crossed with plain jumps, starting as the first one opens, never into the pit
+ok 337 - 5-2: the cakes' line is followed by one cake on its own, with room to try it, and the pair comes after
+ok 338 - 5-1: the table card is as large on the screen sideways and short as upright at 320x782, where it reads
+ok 339 - 5-2: the rules tip names only the rule on the tree (the others come with their carvings), in 8 words or fewer
+ok 340 - 5-3 upright (320x782, 390x844) and short (640x320): waiting at a row its first orchid is in view, and on each orchid the next
+ok 341 - 5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways
+ok 342 - the goal's "Still {n}" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)
+ok 343 - 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+ok 344 - 5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut
+ok 345 - World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+ok 346 - 5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+ok 347 - the pouch scene's lines are said once: a line that gives way or is cut after it has been mostly read is not said again
+ok 348 - 5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D
+ok 349 - 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+ok 350 - 5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+ok 351 - 5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+ok 352 - the new HUD's goal counter never fades past reading (over a log it stays at least 60% there)
+ok 353 - 5-5 is hand-built: a rescue, about three minutes, in the dusk (the other take from 5-4), free 12 creatures
+ok 354 - 5-5: every roll can be finished, runs its full length, holds the goal half again over, and keeps nothing past the shrine
+ok 355 - 5-5: the first cocoons hang low over the ground, before any that needs a branch, the web or a spider
+ok 356 - 5-5: the high web only a silk line reaches (above any jump), over ground or a soft pit, with its cocoons on top of the goal
+ok 357 - 5-5: the rest branch where the orchids hang in rows, a hop up, with nothing that bites near it, and the keepsake's fern
+ok 358 - the pouch scene keeps the script's lines (12 words or fewer each), with its speakers, and a breath between them
+ok 359 - 5-5 in the real engine: the pouch scene plays at the rest branch in order, and standing there through it the silk never creeps
+ok 360 - 5-5 in the real engine: off the rest branch, while the scene plays, standing still still brings the silk
+ok 361 - 5-5 in the real engine: three taps free a creature, Dot says what to do first, and the goal counts it
+ok 362 - 5-5 in the real engine: every cocoon off the web is freed by three taps from where it hangs
+ok 363 - Meeca's stage is the first of World 5 (before 5-1), as Dot's flight 4-D sits after 4-5: the built stages keep their numbers
+ok 364 - 5-5: the first cocoon is tied across the path: he cannot walk or hop past it until three taps punch it open
+ok 365 - 5-5: the cocoons read: at his head, wriggling, eyes looking out, and Dot's ring on the first, upright and sideways
+ok 366 - 5-5 in the real engine: the pouch scene plays on the calm stretch only: walked on past it, it waits, and the spiders after it are spiders
+ok 367 - 5-1: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+ok 368 - 5-2: standing still, Dot's silk warning is on screen before the wrap, in the old look and the new
+ok 369 - every world has lines, in the right places and the right lengths
+ok 370 - the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+ok 371 - no line is used twice, and none leans on the habits that read as machine-made
+ok 372 - the first stage, the guardians and the hidden Hollow stay quiet; the rest speak
+ok 373 - the lines know which stage they are in: flowers, cages, sneaking
+ok 374 - plants and payoffs are where the story needs them
+ok 375 - a scripted line waits for its moment
+ok 376 - a line can wait on a moment of play, by data: 1-3's "excuse me" waits on the first punch that sends a snake off (P13, 11-12)
+ok 377 - a fall is answered a beat later, once, and before the scripted line
+ok 378 - the same stage always says the same thing
+ok 379 - lines stay up long enough to read, but not forever
+ok 380 - what has been heard is remembered per stage, and the switch is a device setting
+ok 381 - a saved game carries what was heard, but the switch stays on the device
+ok 382 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+ok 383 - the fern hint comes first at the start, once, and only while the fern is still waiting
+ok 384 - where Dot is away, the thought is Pokey's own
+ok 385 - a guiding line stays up long enough to read (the journal note waits that long too), and never past the cap
+# tests 385
+# suites 0
+# pass 385
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247602.124516
+EXIT 0
