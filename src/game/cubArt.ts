@@ -7,8 +7,11 @@
  * The cub's poses DROP IN BY NAME: every src/assets/w3-39/cub-<pose>.webp is found (a bundler glob) and drawn for its pose; a pose not
  * there yet is drawn as the standing one. The cub is painted facing right.
  */
-/** the poses the want kit asks of the cub (wantArt.ts cubPose), by file name: src/assets/w3-39/cub-<pose>.webp */
-export type CubPose = 'stand' | 'stride' | 'crouch-growl' | 'pounce' | 'sit' | 'lie-down' | 'chin-up' | 'shoulder-push';
+/** the cub's painted poses, by file name (src/assets/w3-39/cub-<pose>.webp; the lead's 30f8f31ef): stand and stride (alternated, a walk),
+ *  crouch (low, a growl), pounce (the leap), sit (tail round its paws), lie (head on its paws, eyes shut), chin (sitting, chin up, the
+ *  iron collar shown, one tear). There is no push picture (the lead's call: six takes failed): its shoulder push is the crouch, tipped
+ *  head end up (drawCub `tip`) */
+export type CubPose = 'stand' | 'stride' | 'crouch' | 'pounce' | 'sit' | 'lie' | 'chin';
 
 /** a picture's own size: px / PX_PER_WORLD is its drawn world size (sizes.json pxPerWorld) */
 export const PX_PER_WORLD = 4;
@@ -57,16 +60,22 @@ export const cubArtReady = (): boolean => !!warm('cub-stand');
 export const hasCubPose = (pose: CubPose): boolean => !!files[`../assets/w3-39/cub-${pose}.webp`];
 
 /**
- * Draw the cub in `pose`, its feet's middle at (x, footY), facing `facing` (painted facing right), `alpha`. False when not ready (the
- * caller draws its stand-in then)
+ * Draw the cub in `pose`, its feet's middle at (x, footY), facing `facing` (painted facing right), tipped `tip` radians head end up
+ * about its back feet (the shoulder push), `alpha`. False when not ready (the caller draws its stand-in then)
  */
-export function drawCub(ctx: CanvasRenderingContext2D, pose: CubPose, x: number, footY: number, facing: 1 | -1, alpha = 1): boolean {
+export function drawCub(ctx: CanvasRenderingContext2D, pose: CubPose, x: number, footY: number, facing: 1 | -1, tip = 0, alpha = 1): boolean {
   const b = warm(`cub-${pose}`) ?? warm('cub-stand');
   if (!b) return false;
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.translate(x, footY);
   if (facing < 0) ctx.scale(-1, 1);
+  if (tip) {
+    // (about its back feet: its hind end stays planted, its head and shoulders rise)
+    ctx.translate(-b.w / 2, 0);
+    ctx.rotate(-tip);
+    ctx.translate(b.w / 2, 0);
+  }
   ctx.drawImage(b.c, -b.w / 2, -b.h, b.w, b.h);
   ctx.restore();
   return true;

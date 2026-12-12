@@ -8749,7 +8749,7 @@ export class GameEngine {
       }
       const draw = (ctx: CanvasRenderingContext2D) => {
         // (a want's body, in its own painted pictures: the cub in its iron collar, wantArt.ts; its kind's sprite while they load)
-        if (enemy.kitWant && this.wants && drawWantBody(ctx, enemy, this.wants)) return;
+        if (enemy.kitWant && this.wants && drawWantBody(ctx, enemy, this.wants, this.gameTime)) return;
         if (enemy.type === 'snake') {
           if (!drawGoldSnake(ctx, enemy, this.gameTime) && !drawSnakeSprite(ctx, enemy, this.gameTime)) drawTreeSnake(ctx, enemy, this.gameTime);
           if (enemy.state === 'sleep') this.drawSleepZ(ctx, enemy);

@@ -22,8 +22,9 @@ export type WantLaid = WantRow & { wall?: number };
 
 /** the calm a want with a body walks through (seconds into the calm each part starts; then the walk to its bar at `walk` px/s) */
 export const CALM_WALK = { lie: 0, collar: 1.6, go: 3.0, walk: 150, beside: 70, past: 260 } as const;
-/** the wall it opens rises this fast (px/s) once lifted; a bodyless want's wall lifts the step it is calmed */
-export const WALL_LIFT = 300;
+/** the wall it opens rises this fast (px/s) once lifted (the post's 110 px in about 0.7 s: the cub's push is seen); a bodyless want's wall
+ *  lifts the step it is calmed */
+export const WALL_LIFT = 150;
 /** his body against a want's block: half his width, his height (core.ts HERO_HALF_W, touches' 44) */
 const HALF_W = 14, TALL = 44;
 
@@ -209,7 +210,8 @@ export class WantPlay {
           body.y += (dy / d) * step;
         }
       } else if (r.part === 'lift' && wall) {
-        if (wall.broken) r.part = 'beside';
+        // (its shoulder under the post until the post is all the way up: the push is seen, never a one-frame flash)
+        if (r.risen >= wall.height) r.part = 'beside';
       } else if (r.part === 'beside') {
         // (it walks with him, a little behind, never back past its bar; once he is well past the bar it sits there)
         const goal = Math.max(footX, h.x - CALM_WALK.beside);
