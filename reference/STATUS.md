@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -192,3 +192,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 5:54 PM ENG-41A: its touched run (245 files) finishes ~6:45 PM, past its 6:23 hard stop (its first run was killed by the 30-min
   background cap: its miss). RULED B: finish the touched run, then the head lock at 66498fe03; hard stop moved to 7:10 PM, checks
   only, no new code. Everything else of its bar is in (REPORTED: bots 396/396, drawcheck PASS, planted REDs, tsc, generality).
+- 6:02 PM FOUND BY ENG-39A, CHECKED BY THE LEAD on main db2b3351a (clean worktree): src/game/mixer/stumps.test.ts fails, 'no log
+  on a stump was laid' (# pass 2 # fail 1). It is in NO workflow: deploy.yml's shards glob src/game/*.test.ts and friends, never
+  src/game/mixer/, and ciTests.test.ts did not catch it. NEXT LIST (engine, first after ENG-FALL, ENG-TOOLS' kind of job): the CI
+  gap (every src test file in a workflow; ciTests proves it) and the stumps fault itself (a live 1-1/1-5 look gone, or a stale
+  test: find which). ENG-39A's touched log will end '# fail 1' on that line alone: the lead accepts its head by hand with the
+  base evidence. ENG-TOOLS: seedlist 3-1 passes its probes; 7 stale plans being rebuilt in order (seed 221 4.1 s quiet).
