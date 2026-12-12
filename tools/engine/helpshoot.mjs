@@ -2,8 +2,8 @@
  * Stills of 3-9's want toys (ENG-39B; src/game/direct/pangolinHarness.ts 3-79 and salamanderHarness.ts 3-78) on the real page at phone size,
  * upright 390x844 and sideways 844x390, 2x: node tools/engine/helpshoot.mjs <out dir> [port]   (shaftshoot.mjs's harness, ENG-38B)
  * The pangolin mum standing, curling (her tell), her free roll, her ball under a jump, winded at her lane's end; the pup on the bank,
- * carried, given. The salamander waiting, following, dozing in the spores, turned back, home with its crack lit. Every animal and the
- * crack are CODE-DRAWN STAND-INS until the lead's painted sheets land. Each shot's line names the state it shows.
+ * carried, she held sniffing, given and calmed (curled round it). The salamander waiting, following, dozing in the spores, turned back, home with its crack lit. Every animal and the
+ * crack are the lead's painted pieces (w39Art.ts). Each shot's line names the state it shows.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -98,11 +98,11 @@ try {
         await stand(2250, 580, -1);
         await step(150);
         await shot('3-free-roll');
-        // (he jumps; her ball, rolling left at 300 px/s, comes under him at the top of his jump)
+        // (at the top of his jump, 110 px up, her ball rolling left under him: staged there, since a jump not held is cut short)
         await stand(2400, 580, -1);
-        await mum('act', 2400 + 20 + 300 * 0.3, -1, 1);
-        await read(() => { const p = window.__engine().player; p.y -= 4; p.vy = -620; p.grounded = false; });
-        await step(300);
+        await mum('act', 2400 + 20 + 300 * 0.07, -1, 1);
+        await read(() => { const p = window.__engine().player; p.y = 470; p.vy = 0; p.grounded = false; });
+        await step(70);
         await shot('4-ball-under-jump');
         await mum('recover', 1800, -1, 2, 0.2);
         await stand(2100, 580, -1);
@@ -116,6 +116,16 @@ try {
         await stand(2700, 580, -1);
         await step(600);
         await shot('7-pup-carried');
+        // (he carries the pup into her lane: she is held by her want, up on her hind legs, sniffing)
+        await read(() => { const s = window.__engine().cast.members[0].s; Object.assign(s, { phase: 'tell', t: 0.2, x: 2300, facing: 1, held: true, cool: 99 }); });
+        await stand(2420, 580, -1);
+        await step(200);
+        await shot('8-mum-held-sniffing');
+        // (given: she curls round her pup, calmed, and her wall on the bank is gone)
+        await read(() => { const e = window.__engine(); const k = e.kit; const ri = k.rooms.findIndex((r) => r.traders.some((t) => t.spec.keep)); k.held = null; const it = k.rooms[ri].items[0]; it.mode = 'gone'; it.taken = true; k.rooms[ri].traders[0].done = true; });
+        await stand(2400, 580, -1);
+        await step(1500);
+        await shot('9-mum-calmed-curled');
       } else {
         await stand(700, 580, 1);
         await step(400);
