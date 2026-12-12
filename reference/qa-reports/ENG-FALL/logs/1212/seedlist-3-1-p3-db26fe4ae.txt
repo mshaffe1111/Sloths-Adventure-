@@ -1,0 +1,6 @@
+# seedlist 3-1 --check --part 3/4 on db26fe4ae58a7bbd15ab175af3cb9b652cbcb745, Sat Dec 12 18:08:21 EST 2026
+seedlist 3-1 part 3/4: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 25 listed seeds refused ('no way to the exit'), 339 s
+seedlist 3-1 part 3/4: REPORTED, 'a closed floor whose only way down is a climb down': 25 of 25 (normal), 25 of 25 (easy)
+seedlist 3-1 part 3/4: the verdicts refuse 0 of 25 listed seeds
+seedlist 3-1 part 3/4: PASS (25 of 100 seeds, each clean on both settings; the whole-list checks run in part 1)
+EXIT 0
