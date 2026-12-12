@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -808,6 +808,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   restarted ~8:10 and killed the touched run (1,010+ results, 0 not ok, not counted); re-running 336 files one per process, ETA ~9:15.
   Its report 4f182a29f still lacked rollGuard slots ON and fallScan every live stage: re-sent at priority now (smallest form: rollGuard
   by file; fallScan W1-4 layouts 1-40 + 3-1 layout 217225; anything not reached goes on tomorrow's list).
+- 8:30 PM: ENG-FALL 8:32 (REPORTED): rollGuard.test on 8ee4c43f5 slots ON 35/36: 4-1 and 4-6 rolls now PASS; the one red is 3-1 layout
+  217225 x397 (a gen2 tower floor ending 4 px short of a 24-deep shelf: not one of its three shapes) -> TOMORROW'S LIST. The merge step
+  (remove guardRoll's slots:false) is in its REPORT by name. fallScan W1-4 (41 stages) layouts 1-40 running, counts by ~8:50. Its touched
+  set will NOT finish by 9:28 (71/336 files, 0 failed): at 9:20 it sends counts by file; the rest is tomorrow's first job.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -877,7 +881,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - BEFORE ENG-FALL MERGES (R-165.698, next release): trace 4-1 expert Normal seed 10 head vs base (strands 3 -> 10 over 80 seeds beside the
   new halfway steps); fix the bot or the step; then remove guardRoll's `{ slots: false }` hold (ENG-QUICK, tools/inspect/eraRoll.ts) and rollGuard passes slots ON.
 - (12-11 evening, the lead) IN FLIGHT: ENG-FALL (R-165.698) fixes the 32 live walk-under slots in layouts 1-16 (1-1, 4-1, 4-6) for the NEXT
-  release; it must also reach the live rolls OUTSIDE layouts 1-16 that rollGuard found on f059af149 (3-1 x1 layout 217225 x397, 4-1 x8, 4-6 x3).
+  release. Outside layouts 1-16, rollGuard (slots ON) on ENG-FALL's head: 4-1 and 4-6 rolls PASS; 3-1 layout 217225 x397 (a gen2 tower floor
+  ending 4 px short of a 24-deep shelf) is NOT reached: its own fix, tomorrow. ENG-FALL's touched set finishes tomorrow (71/336 done at 8:32).
   ENG-FALL's finding: a soft pit floor that ends at a thin lip at any depth (same family): its own item if ENG-FALL does not close it tonight.
 - HUD (engine line; the lead's 3-7 play 12-11, named not hidden): upright, Dot's card sits over the shrine caption 'The glowworms light the
   way out.'; sideways, the score badge overlaps 'Touch the door!'. 3-8 upright: at the shrine Pokey stands at the screen's right edge with
