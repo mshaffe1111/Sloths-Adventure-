@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -167,3 +167,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ENG-41A code head 66498fe03: the lip root-end check in gorgeFaults (planted RED); its 12 pics-claw stills ACCEPTED (the lead
   CHECKED all 12: Pokey and Dot in every sideways frame, Dot on his claw, lips out of rock). Rough, toy only: 5-root-creep sideways,
   the cut ledge's left end is a straight cut in the air. FOR DIRECT-41's brief: every visible ledge end sits in rock or wears a lip.
+- 5:12 PM ENG-39B World 5 (REPORTED, logs 496ec542c): head minus the two lip lines = base exactly (99 lines), so the lip fix is the
+  whole change. Traces: 5-7 s3 and 5-9 s1 miss at OLD hazards the base runs also stalled on (a 56 px step; a spider over a 64 px
+  drop); the base bots rode the bug (5-9 s1: 8 hoists, 4 at one lip). Widening 5 stages to seeds 1-24. The lead's rule: within 2 per
+  stage, the fix stands; down 3+, trace; a miss at a lip means fix the engine; old hazards go to the engine list, not blocking 3-9.
+  ENG-39A's 21724b52a merged into t-eng-39b (e7b597dbe). ENG-TOOLS: seedlist 3-1 still running (one seed refused, not yet named).
