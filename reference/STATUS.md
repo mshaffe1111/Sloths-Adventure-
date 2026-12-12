@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -837,6 +837,18 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   PR-BODY ends with the attribution and session link; no model ids or private details in it). Suite 5,374 tests, 0 fail, 3 todo (REPORTED).
   The PR on Matt's "push" opens from release-0.10.10 at 37845f526 (code = 4a0c214f0's). THE LEAD'S MISS: the ready text to Matt
   named 3-6 "All Ferns Look Alike" (DIRECT-36's working title); its name is "Grandma's Things". Corrected to Matt the same hour.
+- 9:19 PM: ENG-FALL CLOSED. FINAL branch t-eng-fall f1924505d18a2851d3ac88412e074c6b4f5f7064 (CHECKED: origin head; 0 src lines after code
+  head 8ee4c43f5c00c39b46d65af39935d931e09d9119, the rest is fallWalk.ts + report/logs, all [skip ci]). Touched set NOT FINISHED (CHECKED in
+  logs/touched-perfile.txt): 203 PASS, 0 failed, 133 NOT RUN of 336, each named. REPORT carries (CHECKED, read by the lead): the 4-1 expert
+  Normal strandings OPEN (80 seeds 3 -> 10, middle 7 -> 7; trace seed 10 head vs base), 3-1's tower shelf slots (layouts 17-40 + 217225 x397,
+  identical on base), the guardRoll slots:false removal step, rollGuard slots ON 35/36 (the red = 3-1 217225). ARCHIVED; cost: get_session
+  shows none for this session (not recorded; the other lanes' costs are their own usage). The release does NOT carry ENG-FALL.
+  THE NEXT RELEASE'S FIRST JOBS (Next, in order): finish ENG-FALL's 133 files; the 4-1 expert trace; 3-1's tower shelf fix; then merge
+  ENG-FALL with the slots:false hold removed and rollGuard green with slots ON. Lane look 22 disabled (its job done here).
+  Also archived (housekeeping, all idle, none running): DIRECT-36 (3-6 done; $60.32 as recorded) and nine idle 12-06/12-07 sessions
+  (ENG-34A, ENG-34B, ENG-THUMB, ENG-33K, ENG-33I, ENG-33J, DIRECT-33G, ENG-SPLIT31, ENG-33C; their work was replaced or merged then).
+  0 lanes open. The PR on Matt's "push" opens from release-0.10.10 at 4e5fa2aba (CHECKED: 0 code lines vs freeze 2 4a0c214f0; the
+  last commit only names 3-8 middle Easy's late Pokey line as known in PR-BODY). Nothing else tonight unless Matt says "push".
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
