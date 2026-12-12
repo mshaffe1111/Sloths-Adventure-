@@ -189,10 +189,31 @@ export function drawRunner(ctx: CanvasRenderingContext2D, look: RunnerLook, x: n
 const HALL_URL = new URL('../assets/lairs/prowler-lair.webp', import.meta.url).href;
 let hallImg: HTMLImageElement | null = null;
 let hallBaked: HTMLCanvasElement | null = null;
-/** the crop's height over its width */
-let hallAspect = 0.6;
+/** the baked mouth's height over its width (its rim included), and the share of its width the rim adds each side */
+let hallAspect = 1.25;
+const RIM = 0.12;
 
-/** the hall mouth's picture: the lair cropped, its colour and light cut, its edge soft into the dark; baked once */
+/** the mouth's outline: an arch over its foot, its rock edge a little rough (fixed points: the same every bake) */
+function archPath(g: CanvasRenderingContext2D, cx: number, foot: number, w: number, h: number, grow: number): void {
+  const hw = w / 2 + grow, top = foot - h - grow, shoulder = foot - h * 0.55;
+  const n = 28;
+  g.beginPath();
+  g.moveTo(cx - hw, foot + grow);
+  g.lineTo(cx - hw, shoulder);
+  for (let i = 1; i < n; i++) {
+    const a = Math.PI + (i / n) * Math.PI;
+    const rough = 1 + 0.035 * Math.sin(i * 2.7) + 0.02 * Math.sin(i * 5.3);
+    g.lineTo(cx + Math.cos(a) * hw * rough, shoulder + Math.sin(a) * (shoulder - top) * rough);
+  }
+  g.lineTo(cx + hw, shoulder);
+  g.lineTo(cx + hw, foot + grow);
+  g.closePath();
+}
+
+/**
+ * the hall mouth, baked once: an arch in the rock. Its rim is rock lit faintly from outside; inside, the lair's back wall (the painting
+ * cropped to the dark passage between its sky shafts, its colour and light cut) going darker inward, to near black at its heart
+ */
 function hallPic(): HTMLCanvasElement | null {
   if (hallBaked) return hallBaked;
   if (hallImg || typeof Image === 'undefined' || typeof document === 'undefined') return null;
@@ -200,57 +221,67 @@ function hallPic(): HTMLCanvasElement | null {
   img.onload = () => {
     const C = HALL.crop, W = img.naturalWidth, Hh = img.naturalHeight;
     const sx = W * C.x0, sy = Hh * C.y0, sw = W * (C.x1 - C.x0), sh = Hh * (C.y1 - C.y0);
-    const cw = 512, ch = Math.round((512 * sh) / sw);
+    const mw = 400, mh = Math.round((mw * sh) / sw), pad = Math.round(mw * RIM);
+    const cw = mw + pad * 2, ch = mh + pad;
     hallAspect = ch / cw;
     const c = document.createElement('canvas');
     c.width = cw;
     c.height = ch;
     const g = c.getContext('2d');
     if (!g) return;
-    g.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
-    // (its colour cut: grey laid over it in 'saturation'; its light cut: black over it)
+    const cx = cw / 2, foot = ch;
+    // (the rim: rock round the mouth, lit faintly from outside, falling to dark toward the mouth's edge)
+    archPath(g, cx, foot, mw, mh, pad);
+    const rim = g.createRadialGradient(cx, foot - mh * 0.45, mw * 0.42, cx, foot - mh * 0.45, mw * 0.5 + pad * 1.6);
+    rim.addColorStop(0, 'rgba(14, 18, 22, 1)');
+    rim.addColorStop(0.55, 'rgba(58, 74, 80, 0.95)');
+    rim.addColorStop(1, 'rgba(58, 74, 80, 0)');
+    g.fillStyle = rim;
+    g.fill();
+    // (inside: the back wall, graded, clipped to the mouth)
+    g.save();
+    archPath(g, cx, foot, mw, mh, 0);
+    g.clip();
+    g.drawImage(img, sx, sy, sw, sh, cx - mw / 2, foot - mh, mw, mh);
     g.globalCompositeOperation = 'saturation';
     g.fillStyle = `rgba(128, 128, 128, ${1 - HALL.colour})`;
     g.fillRect(0, 0, cw, ch);
     g.globalCompositeOperation = 'source-over';
-    g.fillStyle = `rgba(6, 8, 12, ${1 - HALL.light})`;
+    g.fillStyle = `rgba(4, 6, 9, ${1 - HALL.light})`;
     g.fillRect(0, 0, cw, ch);
-    // (its edge soft into the dark: an oval kept, the rest faded out)
-    g.globalCompositeOperation = 'destination-in';
-    g.setTransform(1, 0, 0, ch / cw, 0, 0);
-    const r = cw / 2;
-    const m = g.createRadialGradient(r, r * 1.05, r * 0.45, r, r * 1.05, r * 1.02);
-    m.addColorStop(0, 'rgba(0,0,0,1)');
-    m.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = m;
-    g.fillRect(0, 0, cw, cw * 1.2);
+    // (darker inward: the heart of the hall near black, and a shadow just inside the rim, the rock's thickness)
+    const deep = g.createRadialGradient(cx, foot - mh * 0.42, 4, cx, foot - mh * 0.42, mw * 0.62);
+    deep.addColorStop(0, 'rgba(0, 0, 0, 0.82)');
+    deep.addColorStop(0.7, 'rgba(0, 0, 0, 0.35)');
+    deep.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = deep;
+    g.fillRect(0, 0, cw, ch);
+    archPath(g, cx, foot, mw, mh, 0);
+    g.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+    g.lineWidth = pad * 0.9;
+    g.stroke();
+    g.restore();
+    // (the lip: a thin line of outside light on the rock's edge)
+    archPath(g, cx, foot, mw, mh, pad * 0.18);
+    g.strokeStyle = 'rgba(150, 176, 178, 0.32)';
+    g.lineWidth = 2;
+    g.stroke();
     hallBaked = c;
   };
   img.src = HALL_URL;
   return null;
 }
 
-/** the hall mouth with its foot's middle at (x, y) world px, `w` wide: a dark round of rock behind it first, then the graded room */
+/** the hall mouth with its foot's middle at (x, y) world px, its opening `w` wide (its rim drawn round it) */
 export function drawHall(ctx: CanvasRenderingContext2D, x: number, y: number, w: number): void {
-  const h = w * hallAspect;
-  // (the dark it opens in: a soft black oval a little bigger than the room, so the room reads as seen through a mouth in the rock)
-  ctx.save();
-  ctx.translate(x, y - h / 2);
-  ctx.scale(1, h / w);
-  const g = ctx.createRadialGradient(0, 0, w * 0.3, 0, 0, w * 0.68);
-  g.addColorStop(0, 'rgba(4, 5, 8, 0.95)');
-  g.addColorStop(1, 'rgba(4, 5, 8, 0)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(0, 0, w * 0.68, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
   const p = hallPic();
-  if (p) ctx.drawImage(p, x - w / 2, y - h, w, h);
+  if (!p) return;
+  const W = w * (1 + RIM * 2);
+  ctx.drawImage(p, x - W / 2, y - W * hallAspect, W, W * hallAspect);
 }
 
-/** the hall's drawn height for its width */
-export const hallHeight = (r: Pick<HallRow, 'w'>): number => r.w * hallAspect;
+/** the hall's drawn height for its width (its rim included) */
+export const hallHeight = (r: Pick<HallRow, 'w'>): number => r.w * (1 + RIM * 2) * hallAspect;
 
 // ───────────── the chimney's friends ─────────────
 
@@ -272,23 +303,24 @@ export function drawPangolinStep(ctx: CanvasRenderingContext2D, x: number, footY
 const CARRIED: Rope = { id: -1, x0: 0, x1: 0, y: 0, g0: 0, g1: 0, required: false, look: 'root' } as Rope;
 const CARRIED_LIST = [CARRIED];
 
-/** the bats bringing the root: two bats over its ends, `u` 0 high over it .. 1 hung (the root then the stage's own, drawn as every root
- *  is); landed, they hang at its ends the right way up, as he hangs */
-export function drawBatsRoot(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, u: number, fly: number, t: number): void {
+/** the bats bringing the root: two bats over its ends flying in from his side (`from`), a little over it, `u` 0 off at `fly` px .. 1 hung
+ *  (the root then the stage's own, drawn as every root is); landed, they hang at its ends the right way up, as he hangs. They come in at
+ *  the root's own height, never from over the top of the screen (the HUD's band) */
+export function drawBatsRoot(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: number, u: number, fly: number, t: number, from: -1 | 1 = -1): void {
   if (u >= 1) {
     drawHangBat(ctx, x0 + 6, y, 1, false, true, t);
     drawHangBat(ctx, x1 - 6, y, -1, false, true, t + 0.4);
     return;
   }
   const e = 1 - (1 - u) * (1 - u);
-  const yy = y - fly * (1 - e);
-  CARRIED.x0 = x0;
-  CARRIED.x1 = x1;
-  CARRIED.y = yy;
-  CARRIED.g0 = CARRIED.g1 = yy + 400;
+  const dx = from * fly * (1 - e), dy = -40 * (1 - e) + Math.sin(t * 6) * 3;
+  CARRIED.x0 = x0 + dx;
+  CARRIED.x1 = x1 + dx;
+  CARRIED.y = y + dy;
+  CARRIED.g0 = CARRIED.g1 = CARRIED.y + 400;
   drawRopes(ctx, CARRIED_LIST, t, {});
-  drawBatSweep(ctx, x0, yy - 16, 1, t);
-  drawBatSweep(ctx, x1, yy - 16, -1, t + 0.3);
+  drawBatSweep(ctx, CARRIED.x0, CARRIED.y - 16, (-from) as 1 | -1, t);
+  drawBatSweep(ctx, CARRIED.x1, CARRIED.y - 16, (-from) as 1 | -1, t + 0.3);
 }
 
 /**

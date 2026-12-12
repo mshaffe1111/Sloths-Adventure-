@@ -60,8 +60,8 @@ export const FRIENDS = {
    *  the foot: never more than 2 s standing at a step */
   gap: 1.2,
   come: 1.0,
-  /** the ball rolls in from this far off (px); the bats fly in from this far over the root (px); the salamander walks in from this far
-   *  along its crack's floor (px) */
+  /** the ball rolls in from this far off (px); the bats fly in from this far off along the root, from his side (px); the salamander walks
+   *  in from this far along its crack's floor (px) */
   roll: 320,
   fly: 280,
   walk: 130,

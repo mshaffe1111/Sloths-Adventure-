@@ -93,9 +93,9 @@ try {
     await stand(200, 1070);
     await step(300);
     await stand(330, 1070);
-    await step(3400);
+    await step(4300);
     await shot('parade-1-wrong-way');
-    await step(1700);
+    await step(1500);
     await shot('parade-2-crowd-passing');
     // the bat calmed (its own test is ENG-39A's): its wall lifted
     await read(() => { const e = window.__engine(); const w = e.wants.runs[0]; w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; });
@@ -113,7 +113,7 @@ try {
     await shot('chimney-2-step-curled');
     // 3: on the step, the bats bring the root
     await stand(3279, 1032);
-    await step(300);
+    await step(250);
     await shot('chimney-3-bats-bring-root');
     await step(900);
     // 4: on the cliff, hanging on the root

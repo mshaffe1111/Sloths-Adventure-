@@ -32,8 +32,9 @@ export interface ParadeRow {
   /** px/s, and seconds between one runner's start and the next's */
   speed: number;
   gap: number;
-  /** its runners in the order they come; `up`: a flyer's height over the floor (px) */
-  runners: ReadonlyArray<{ look: RunnerLook; up?: number }>;
+  /** its runners in the order they come; `up`: a flyer's height over the floor (px); `pace`: its own speed, a share of the row's (a
+   *  crowd overtakes itself) */
+  runners: ReadonlyArray<{ look: RunnerLook; up?: number; pace?: number }>;
   /** each looks back at him once as it passes */
   look?: true;
   /** each wears the calmed bloom */
@@ -130,7 +131,7 @@ export function paradeStep(r: ParadeRow, run: ParadeRun, dt: number, t: number, 
       q.facing = u >= PARADE.slow * 0.6 && u < PARADE.slow + PARADE.secs ? (-dir as 1 | -1) : dir;
       if (u >= PARADE.slow * 2 + PARADE.secs) { q.phase = 'run'; q.t = 0; q.pace = 1; q.facing = dir; }
     }
-    const step = r.speed * q.pace * dt;
+    const step = r.speed * (r.runners[i].pace ?? 1) * q.pace * dt;
     q.x += dir * step;
     q.ran += step;
     if (Math.abs(q.x - r.x0) >= len) { q.x = r.x1; q.phase = 'done'; q.t = 0; continue; }
@@ -158,9 +159,9 @@ export function paradeFaults(r: Omit<ParadeRow, 'id'>, width: number): string[] 
 }
 
 /**
- * THE PROWLER'S HALL MOUTH (3-9 beat 10): the far-back dark at the level's end that everyone runs out of and Pokey walks into. The
- * painted lair (src/assets/lairs/prowler-lair.webp) cropped to its back wall under the sky shafts, graded nearly black, with a soft edge
- * into the dark (paradeArt.ts bakes it once). Far back: behind every floor, on a layer that scrolls slower than his ground (eyes.ts
+ * THE PROWLER'S HALL MOUTH (3-9 beat 10): the far-back dark at the level's end that everyone runs out of and Pokey walks into. An arch
+ * in the rock, its rim lit faintly from outside; inside, the painted lair (src/assets/lairs/prowler-lair.webp) cropped to the dark
+ * passage between its sky shafts, graded nearly black and darker inward (friendsArt.ts bakes it once). Far back: behind every floor, on a layer that scrolls slower than his ground (eyes.ts
  * eyeDrawn). The level lays an eye pair (eyes.ts) inside it. Scenery: nothing reads it
  */
 export interface HallRow {
@@ -175,9 +176,9 @@ export interface HallRow {
 
 export const HALL = {
   /** the crop of the lair painting (shares of its width and height): the back wall under the shafts, the floor's dim pools */
-  crop: { x0: 0.3, x1: 0.72, y0: 0.38, y1: 0.98 },
+  crop: { x0: 0.37, x1: 0.63, y0: 0.3, y1: 0.92 },
   /** its colour kept (0..1) and its light kept (0..1): nearly black, a dim room far off */
-  colour: 0.45,
-  light: 0.3,
+  colour: 0.35,
+  light: 0.24,
   depth: 0.6,
 } as const;

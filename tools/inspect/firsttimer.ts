@@ -1146,6 +1146,12 @@ const RAIL_WAIT_PERIODS = 2;
 const RAIL_ADVANCE_PACE = 40;
 export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, friends: true };
 /**
+ * (ENG-39C) `friends`, the friends' chimney (friends.ts; pieces/friendsPiece.ts; direct/lay.ts Beat.friends): read off what a person
+ * sees, the friends coming. Grounded in a chimney he has reached the foot of, with the next piece over him (a step's top, the root, the
+ * lit ledge: inside a double jump's rise and 300 px along) not landed yet, he stands until it lands (friendsWait); then he climbs it as
+ * any ground. FTRun.friends counts the pieces landed, the pieces he used and his longest stand. With it off he never waits.
+ */
+/**
  * (ENG-39A) `want`, the want kit (wants/types.ts; wantPlay.ts; direct/lay.ts Beat.wants): read off what a person sees, a creature that
  * wants something and what its tell shows. Near a want not yet calmed:
  *   hangNear (the bat): he walks under its hook, jumps for it and hangs there, still, until it is calmed; then lets go;
