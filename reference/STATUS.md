@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -818,6 +818,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   sideways: Pokey's last line said late at the shrine, after Dot's Easy finish-help took the slot (the lead LOOKED at the end still: Pokey's
   card on screen) = 3-7's pattern; engine item for tomorrow (the Easy finish-help yields to a laid line near the exit). (2) child N s35's
   one shaft rescue = DIRECT-38's named one (already on Next). Water lives = DIRECT-38's s1-40 counts exactly.
+- 8:38 PM: REL (REPORTED 8:34): CI 48911206870 23 success, 0 failure, 8 running; the three freeze-1 reds green; REPORT on freeze 2 14f1a3dbd.
+  ENG-FALL 8:40 (REPORTED, head 48de2b91c): fallScan every live W1-4 stage (41) layouts 1-40 both settings: base 179 rule slots / 246 band
+  joints -> head 10 / 25, ALL ten on 3-1, identical to base. 3-1 (LIVE since 0.10.6, a gen2 tower): a 180 px shelf 24 deep over a floor
+  edge at layouts 17-40 (N L25 x504, L26 x397, L31 x906, L32 x842, L34 x698; E L23 x854, L25 x600, L26 x541, L32 x890, L38 x1003) + layout
+  217225 x397: its own fix where the tower lays it, TOMORROW. Matt told tonight with the ready word (truth the same hour).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -890,7 +895,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   new halfway steps); fix the bot or the step; then remove guardRoll's `{ slots: false }` hold (ENG-QUICK, tools/inspect/eraRoll.ts) and rollGuard passes slots ON.
 - (12-11 evening, the lead) IN FLIGHT: ENG-FALL (R-165.698) fixes the 32 live walk-under slots in layouts 1-16 (1-1, 4-1, 4-6) for the NEXT
   release. Outside layouts 1-16, rollGuard (slots ON) on ENG-FALL's head: 4-1 and 4-6 rolls PASS; 3-1 layout 217225 x397 (a gen2 tower floor
-  ending 4 px short of a 24-deep shelf) is NOT reached: its own fix, tomorrow. ENG-FALL's touched set finishes tomorrow (71/336 done at 8:32).
+  ending 4 px short of a 24-deep shelf) is NOT reached: its own fix, tomorrow; fallScan W1-4 layouts 1-40 finds 10 more on 3-1 (layouts 17-40,
+  listed in ENG-FALL's REPORT), all 3-1. ENG-FALL's touched set finishes tomorrow (75/336 done at 8:40).
   ENG-FALL's finding: a soft pit floor that ends at a thin lip at any depth (same family): its own item if ENG-FALL does not close it tonight.
 - HUD (engine line; the lead's 3-7 play 12-11, named not hidden): upright, Dot's card sits over the shrine caption 'The glowworms light the
   way out.'; sideways, the score badge overlaps 'Touch the door!'. 3-8 upright: at the shrine Pokey stands at the screen's right edge with
