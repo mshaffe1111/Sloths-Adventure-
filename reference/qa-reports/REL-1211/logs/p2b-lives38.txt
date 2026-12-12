@@ -1,0 +1,9 @@
+head 777d989c8e86b3904bb53016244f471dc0aa01ed (code = e211e23f7) the two 3-8 lives in castBots s1-12, where (firstTimer as castRun calls it)
+3-8 kid normal s8: end shrine time 174 lives [{"t":152.5,"x":15309,"y":2978,"cause":"water"}]
+3-8 child easy s4: end shrine time 290.9 lives [{"t":190.8,"x":13040,"y":3005,"cause":"water"}]
+66:  /** beat 6, every job once more in a new order. The twist: pit C, 400 px (past any jump), the cradle on a rock island in it (only a
+71:  pitC: [11000, 11400] as const, island: [11225, 11345] as const, cradle2: 11265,
+72:  pitCLedge: 11140, gate2: 11490,
+141:          ledge(X.soft2Ledge, Y.sh2b), ledge(X.pitCLedge, Y.sh2b, 100), ledge(X.tossLedge2.x, X.tossLedge2.y), ...X.pitELedges.map((x) => ledge(x, Y.sh3)),
+171:      floors: [fl(X.pitD[1], X.pitJ[0], Y.sh2), fl(X.pitJ[1], X.soft2[0], Y.sh2b), fl(X.soft2[1], X.pitC[0], Y.sh2b)],
+pit E: x13040 in [12450,13170] (its ledges 12570/12810/13050); pit F: x15309 in [15290,15590]

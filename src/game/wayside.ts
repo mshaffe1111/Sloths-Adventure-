@@ -119,7 +119,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (he is picking up Grandma's things here, the bell among them: the garden memory's supper line and the finale's bell answer these)
       6: pokey('start', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
       7: dot('half', 'I can still hear it humming. It\'s being very patient with us.'),
-      8: dot('start', 'Old vines only watch for things in a hurry. So don\'t hurry. You\'re very good at that.'),
+      8: pokey('half', 'It goes the speed it goes. So do I.'),
       9: pokey('half', 'Seems to me a ring is just a road that forgot where it was going.'),
     },
     hurt: [

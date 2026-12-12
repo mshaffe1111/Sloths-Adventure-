@@ -1,0 +1,67 @@
+TAP version 13
+# Subtest: (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+ok 1 - (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+  ---
+  duration_ms: 0.999426
+  type: 'test'
+  ...
+# Subtest: (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+ok 2 - (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+  ---
+  duration_ms: 1754.057693
+  type: 'test'
+  ...
+# Subtest: (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+not ok 3 - (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  ---
+  duration_ms: 1747.445548
+  type: 'test'
+  location: '/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:52:3'
+  failureType: 'testCodeFailure'
+  error: "normal: So dark. Follow the fireflies. | Who turned the threads off? Not me. I want that on record. | Put it down! Let it look for us. | It's heavy enough to hold a door. | Like me. Okay, not like me."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:57:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+not ok 4 - (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  ---
+  duration_ms: 1663.125726
+  type: 'test'
+  location: '/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:52:3'
+  failureType: 'testCodeFailure'
+  error: "easy: So dark. Follow the fireflies. | Who turned the threads off? Not me. I want that on record. | Put it down! Let it look for us. | It's heavy enough to hold a door. | Like me. Okay, not like me."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:57:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6389.320757
+EXIT 1

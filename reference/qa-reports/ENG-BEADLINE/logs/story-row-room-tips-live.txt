@@ -1,0 +1,6 @@
+STORY-ROW ROOM TIP 3-8 normal room beads-1 tips.hold: "Ooh, it's warm."
+STORY-ROW ROOM TIP 3-8 normal room beads-1 tips.roll: "It came back! It likes us."
+STORY-ROW ROOM TIP 3-8 easy room beads-1 tips.hold: "Ooh, it's warm."
+STORY-ROW ROOM TIP 3-8 easy room beads-1 tips.roll: "It came back! It likes us."
+scanned 70 rooms, 174 tips (every live stage, layout 1, both settings): 4 story-row room tips
+EXIT 0

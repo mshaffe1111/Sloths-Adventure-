@@ -1,0 +1,25 @@
+planted on be158fa1a: the throw into a cradle across a gap OFF (across never found), beadBots --toy 3-82 --seeds 1-12, Fri Dec 11 14:38:06 EST 2026
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 3e33678c2..039266495 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -6079,7 +6079,7 @@ export class FirstTimerRun {
+     const cradle = (room.cradles ?? []).find((c) => !c.lit && c.plat === on && (c.x - p.x) * fdir > -30);
+     // (a cradle not yet latched ACROSS a gap ahead (3-8 beat 6: on the far lip of a pit, ENG-38B): thrown in from his ground before he
+     //  crosses, when a throw from it drops through the mouth; its gate lifts and the bead rolls home to him)
+-    const across = cradle ? undefined : (room.cradles ?? []).find((c) => !c.lit && c.plat !== on && (c.x - p.x) * fdir > 0 && Math.abs(c.x - p.x) < 700 && Math.abs(c.y - gy) < 60);
++    const across = true ? undefined : (room.cradles ?? []).find((c) => !c.lit && c.plat !== on && (c.x - p.x) * fdir > 0 && Math.abs(c.x - p.x) < 700 && Math.abs(c.y - gy) < 60);
+     // (his follow hop, in the air: the jump held its frames, steered its way, until he stands)
+     if (this.beadHop) {
+       if (p.grounded && this.t - this.beadHop.t > 0.1) this.beadHop = null;
+kid normal: 4/12 FAIL
+kid easy: 0/12 FAIL
+adult normal: 3/12 FAIL
+adult easy: 0/12 FAIL
+child normal: 0/12 FAIL
+child easy: 0/12 FAIL
+middle normal: 1/12 FAIL
+middle easy: 0/12 FAIL
+expert normal: 0/12 FAIL
+bead toy 3-82, skill on: 9 bot/setting lines FAIL
+EXIT 1

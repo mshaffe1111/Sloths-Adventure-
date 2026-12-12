@@ -1,0 +1,28 @@
+{"stage":"3-8","bot":"kid","setting":"easy","orient":"sideways","wall":179,"end":"shrine","g":165.1,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey Every light I throw is somewhere I can stand."}
+  SAID 2.7s x619: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 3.2s x776: Dot+1Who turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1373: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.6s x1465: Dot+1So dark. Follow the fireflies.Skip tips
+  SAID 8.2s x1755: DotPut it down! Let it look for us.
+  SAID 8.7s x1848: Dot+2Put it down! Let it look for us.
+  SAID 11.3s x2329: Dot+3Put it down! Let it look for us.
+  SAID 12.3s x2514: Dot+4Put it down! Let it look for us.
+  SAID 14.9s x2778: DotIt's heavy enough to hold a door.
+  SAID 15.4s x2871: Dot+3It's heavy enough to hold a door.
+  SAID 16.5s x3068: Dot+4It's heavy enough to hold a door.
+  SAID 21.2s x3314: DotLike me. Okay, not like me.
+  SAID 21.7s x3381: Dot+3Like me. Okay, not like me.
+  SAID 24.2s x3737: Dot+4Like me. Okay, not like me.
+  SAID 27.3s x4236: DotThrow it up! It knows the way.
+  SAID 27.8s x4259: Dot+3Throw it up! It knows the way.
+  SAID 33.5s x4949: DotToss it over first. Then we follow the light.
+  SAID 34s x5041: Dot+2Toss it over first. Then we follow the light.
+  SAID 38.2s x5611: Dot+1Toss it over first. Then we follow the light.
+  SAID 60.2s x8447: DotOoh, it's warm.
+  SAID 76.1s x9742: DotSlide down beside the fern to search it.
+  SAID 84.3s x10844: DotDid... the dark just blink?
+  SAID 116.5s x13440: DotThrow it up, follow it up. That's the whole trick?
+  SAID 117s x13539: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 124.2s x13633: PokeyIt always was.
+  SAID 164s x16667: PokeyEvery light I throw is somewhere I can stand.
+EXIT 0

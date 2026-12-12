@@ -1,0 +1,125 @@
+TAP version 13
+# Subtest: bead check easy: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+ok 1 - bead check easy: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  ---
+  duration_ms: 54.25732
+  type: 'test'
+  ...
+# Subtest: bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+ok 2 - bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  ---
+  duration_ms: 45.606852
+  type: 'test'
+  ...
+# Subtest: bead check normal: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+ok 3 - bead check normal: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  ---
+  duration_ms: 26.498675
+  type: 'test'
+  ...
+# Subtest: bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+ok 4 - bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  ---
+  duration_ms: 42.122053
+  type: 'test'
+  ...
+# Subtest: P1 easy: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+ok 5 - P1 easy: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+  ---
+  duration_ms: 102.308164
+  type: 'test'
+  ...
+# Subtest: P2 easy: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+ok 6 - P2 easy: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+  ---
+  duration_ms: 44.412582
+  type: 'test'
+  ...
+# Subtest: P2 easy: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+ok 7 - P2 easy: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+  ---
+  duration_ms: 43.193054
+  type: 'test'
+  ...
+# Subtest: P2 easy: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+ok 8 - P2 easy: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+  ---
+  duration_ms: 29.911435
+  type: 'test'
+  ...
+# Subtest: P1 normal: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+ok 9 - P1 normal: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+  ---
+  duration_ms: 22.581896
+  type: 'test'
+  ...
+# Subtest: P2 normal: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+ok 10 - P2 normal: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+  ---
+  duration_ms: 33.181806
+  type: 'test'
+  ...
+# Subtest: P2 normal: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+ok 11 - P2 normal: thrown forward from the shelf it lands on the pit's first ledge, then the second, then the far floor; he follows each
+  ---
+  duration_ms: 34.989117
+  type: 'test'
+  ...
+# Subtest: P2 normal: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+ok 12 - P2 normal: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+  ---
+  duration_ms: 26.143642
+  type: 'test'
+  ...
+# Subtest: P2 easy: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+ok 13 - P2 easy: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+  ---
+  duration_ms: 32.655032
+  type: 'test'
+  ...
+# Subtest: P2 normal: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+ok 14 - P2 normal: a life lost with the bead out on a pit ledge: at the flag it rolls home to his feet (Easy: a soft fall, it stays lit)
+  ---
+  duration_ms: 28.065225
+  type: 'test'
+  ...
+# Subtest: every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, an acorn lost go back to where they came from)
+ok 15 - every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, an acorn lost go back to where they came from)
+  ---
+  duration_ms: 0.184197
+  type: 'test'
+  ...
+# Subtest: ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+ok 16 - ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  ---
+  duration_ms: 61.565987
+  type: 'test'
+  ...
+# Subtest: ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+ok 17 - ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, landed on the ledges or set down beside them
+  ---
+  duration_ms: 39.270073
+  type: 'test'
+  ...
+# Subtest: ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead's light)
+ok 18 - ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far floor: no ledge, its middle out of the bead's light)
+  ---
+  duration_ms: 60.63257
+  type: 'test'
+  ...
+# Subtest: ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did
+ok 19 - ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did
+  ---
+  duration_ms: 35.550614
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1501.592761
+EXIT 0

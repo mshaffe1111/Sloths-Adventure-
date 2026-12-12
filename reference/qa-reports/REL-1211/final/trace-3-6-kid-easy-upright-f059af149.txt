@@ -1,0 +1,9 @@
+# lines trace 3-6-kid-easy-upright on f059af149cf5e2236101ce04d4f024e79991cd4b
+ok         1700 -> x1790   lag    90 @  10.6s  Dot    I'm holding the light.
+ok         2100 -> x2454   lag   354 @  13.8s  Dot    Not because I'm brave. Because then I ca
+ok         5900 -> x6197   lag   297 @  30.6s  Pokey  It's a door.
+ok         6950 -> x7419   lag   469 @  35.2s  Dot    A fern AND a door? Ferns are worse than 
+ok        12900 -> x13007  lag   107 @  59.7s  Dot    That was just dew. Dew is a liar.
+ok        14300 -> x14576  lag   276 @  66.3s  Pokey  Hold it steady. I'll do the crouching.
+ok        33750 -> x33831  lag    81 @ 154.2s  Dot    Some! Of... however many. I didn't count
+BAR PASS

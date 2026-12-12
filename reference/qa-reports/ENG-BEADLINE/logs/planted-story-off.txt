@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+ok 1 - (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exactly as before
+  ---
+  duration_ms: 0.664718
+  type: 'test'
+  ...
+# Subtest: (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+not ok 2 - (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other room tip as before
+  ---
+  duration_ms: 1770.246123
+  type: 'test'
+  location: '/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: `the hold line laid by Dot: {"text":"Ooh, it's warm."}`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/925728314027/scratchpad/bl/src/game/beadLine.test.ts:46:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+ok 3 - (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  ---
+  duration_ms: 1737.912368
+  type: 'test'
+  ...
+# Subtest: (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+ok 4 - (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallback
+  ---
+  duration_ms: 1732.298699
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6373.93199
+EXIT 1

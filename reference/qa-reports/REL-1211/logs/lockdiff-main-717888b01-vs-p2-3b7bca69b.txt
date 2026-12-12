@@ -1,0 +1,7 @@
+lockdiff main 717888b01 vs phase-2b 3b7bca69b
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 99/102
+  3-6: 32 builds moved (normal 16, easy 16); parts: checkpoints, collectibles, countWords, direct, easyGoal, easyToday, exitTotemX, exitTotemY, glowMushrooms, hollows, kit, lamp, normalGoal, platforms, proto.beats, proto.bushes, proto.dress, proto.hints, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.w3decor, ropes, safeWater, searchFerns, size, spawnX, spawnY, trees, vines, waterSigns, waterY, zones
+  3-7: 32 builds moved (normal 16, easy 16); parts: backdrops, checkpoints, collectibles, direct, exitTotemX, exitTotemY, glints, humPoint, kit, lamp, letDowns, lostPlaces, platforms, proto.beats, proto.bushes, proto.dress, proto.hints, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.thorns, proto.w3decor, proto.watch, riverDoors, ropes, safeWater, size, spawnX, spawnY, threads, trees, vines, waterSigns, waterY, zones
+  3-8: 32 builds moved (normal 16, easy 16); parts: backdrops, checkpoints, collectibles, direct, exitTotemX, exitTotemY, eyes, kit, platforms, proto.beats, proto.bushes, proto.dress, proto.hints, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.thorns, proto.w3decor, safeWater, size, spawnX, spawnY, vines, waterSigns, waterY, zones
+EXIT 0

@@ -105,6 +105,9 @@ function fill(t: string | null, names: string[], vals: string[]): string | null 
 }
 
 /** the approved line for these old words (said in this stage), or null when the review does not have it (it is said as it is) */
+/** is this line one of a stage's STORY lines (its switchboard row a story line: 3-8's bead row's say), not a tip? (ENG-BEADLINE) */
+export const isStoryRow = (text: string, stage = ''): boolean => swapLine(text, stage)?.line.kind === 'story';
+
 export function swapLine(old: string, stage = ''): Swapped | null {
   const k = normWords(old);
   const list = PLAIN.get(k);

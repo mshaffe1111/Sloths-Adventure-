@@ -1,0 +1,29 @@
+{"stage":"3-8","bot":"kid","setting":"easy","orient":"sideways","wall":178,"end":"shrine","g":164.7,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey +1 Every light I throw is somewhere I can stand."}
+  SAID 3s x767: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 3.5s x905: Dot+1Who turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1434: DotSo dark. Follow the fireflies.Skip tips
+  SAID 6.8s x1546: Dot+2So dark. Follow the fireflies.Skip tips
+  SAID 7.9s x1737: Dot+3So dark. Follow the fireflies.Skip tips
+  SAID 8.4s x1829: DotPut it down! Let it look for us.
+  SAID 8.9s x1922: Dot+3Put it down! Let it look for us.
+  SAID 10.9s x2298: Dot+4Put it down! Let it look for us.
+  SAID 11.9s x2489: Dot+5Put it down! Let it look for us.
+  SAID 15s x2834: DotIt's heavy enough to hold a door.
+  SAID 15.5s x2926: Dot+3It's heavy enough to hold a door.
+  SAID 16.5s x3118: Dot+4It's heavy enough to hold a door.
+  SAID 21.1s x3314: DotLike me. Okay, not like me.
+  SAID 21.7s x3428: Dot+3Like me. Okay, not like me.
+  SAID 23.8s x3688: Dot+4Like me. Okay, not like me.
+  SAID 27.3s x4210: DotThrow it up! It knows the way.
+  SAID 27.8s x4286: Dot+3Throw it up! It knows the way.
+  SAID 33.5s x4980: DotToss it over first. Then we follow the light.
+  SAID 34s x5072: Dot+2Toss it over first. Then we follow the light.
+  SAID 38.1s x5639: Dot+1Toss it over first. Then we follow the light.
+  SAID 60.1s x8457: DotOoh, it's warm.
+  SAID 76s x9754: DotSlide down beside the fern to search it.
+  SAID 84.2s x10843: DotDid... the dark just blink?
+  SAID 115.9s x13373: DotThrow it up, follow it up. That's the whole trick?
+  SAID 116.5s x13471: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 123.6s x13633: PokeyIt always was.
+  SAID 164.2s x16777: Pokey+1Every light I throw is somewhere I can stand.
+EXIT 0

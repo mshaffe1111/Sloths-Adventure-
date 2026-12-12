@@ -1,0 +1,9 @@
+touched tests on 31c2d1d51, 4:45 PM
+# bots to the shrine: 10/10; the quickest 149.9 s
+not ok 74 - the story decides who can speak: Dot is not where he is not, and the petal tells it in the third person
+not ok 83 - lines stay up long enough to read, but not forever
+# tests 89
+# pass 87
+# fail 2
+# todo 0
+end 4:48 PM

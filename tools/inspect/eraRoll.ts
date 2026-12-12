@@ -10,11 +10,12 @@
  */
 import '../../src/game/headlessDom.ts';
 import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.ts';
-import { validateStage } from '../../src/game/levelCheck.ts';
+import { validateStage, type CheckOptions } from '../../src/game/levelCheck.ts';
 import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
+import { beadRoomSeconds, MODEL_FAST } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
 import type { LeafStrip } from '../../src/game/hush.ts';
@@ -115,8 +116,8 @@ export function buildRoll(cfg: LevelConfig, variant: number, easy = false): Stag
  * stand-in bridge at the ground for the check, and a flower along a swing is left to the swing checks (flowerReach.ts). A stage that passes
  * the plain check (every generated stage: its layout search uses it) is never bridged.
  */
-export function checkRoll(st: Stage): { ok: boolean; errors: string[]; bridged: number } {
-  const plain = validateStage(st);
+export function checkRoll(st: Stage, opts: CheckOptions = {}): { ok: boolean; errors: string[]; bridged: number } {
+  const plain = validateStage(st, opts);
   if (plain.ok) return { ok: true, errors: [], bridged: 0 };
   const xs = st.vines.filter(isLiana).map((v) => v.x).sort((a, b) => a - b);
   const spans: number[][] = [];
@@ -127,7 +128,7 @@ export function checkRoll(st: Stage): { ok: boolean; errors: string[]; bridged: 
   }
   const bridges = spans.map((sp, i) => ({ id: 90000 + i, x: sp[0] - 260, y: GROUND, width: sp[1] - sp[0] + 520, height: 20, type: 'solid' as const }));
   if (!bridges.length) return { ok: false, errors: plain.errors, bridged: 0 };
-  const res = validateStage({ ...st, platforms: [...st.platforms, ...bridges] });
+  const res = validateStage({ ...st, platforms: [...st.platforms, ...bridges] }, opts);
   const errors = res.errors.filter((e) => {
     // (a pickup "inside" a stand-in bridge is the bridge's doing, not the stage's)
     if (/inside platform 9\d{4}$/.test(e)) return false;
@@ -196,7 +197,9 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   //  longer of the route's own time there and the head's; a head over bare floor holds him nothing)
   const at = (x: number) => samples.find((p) => p.x >= x);
   const ownX = (x0: number, x1: number) => { const a = at(x0), b = at(x1); return a && b ? Math.max(0, b.base - a.base) : NaN; };
-  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX);
+  // (and a bead room's work, which the route does not walk: each light-only ledge and cradle at the measured TIME.beadPiece, scaled for
+  //  the QUICK player, stageTime.ts beadRoomSeconds, the same count the time model reads; ENG-QUICK, 3-8)
+  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST);
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
@@ -371,7 +374,10 @@ export function measureRoll(cfg: LevelConfig, variant: number, opt: RollOptions 
  */
 export function guardRoll(cfg: LevelConfig, variant: number): { quick: number; floor: number; ok: boolean; errors: string[] } {
   const st = buildRoll(cfg, variant);
-  const check = checkRoll(st);
+  // (the level check judges as on main, `slots: false`: ENG-SLOT's walk-under slot rule found sampled LIVE rolls outside layouts 1-16 that
+  //  carry one (3-1 layout 217225 x397, 4-1 x8, 4-6 x3), a known live fault, R-165.698: ENG-FALL fixes them where they are laid, next
+  //  release; tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
+  const check = checkRoll(st, { slots: false });
   const quick = variantRoute(st, goalTargets(cfg.objectiveType, st)).time;
   return { quick, floor: RULES.minSeconds - (isClimb(cfg, st) ? RULES.climbShort : 0), ok: check.ok, errors: check.errors };
 }

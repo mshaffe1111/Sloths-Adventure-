@@ -1,0 +1,20 @@
+# Play Store §6 diff read: git diff 717888b013f975984c18d987d581ba324549f811 (main 0.10.9) e211e23f77219cdba91bfa919637413b9b862780 (the freeze's code) -- src
+files: 178
+new screens/components: src/components/hud/cardKeepsOff.test.ts src/components/hud/chipRoom.test.ts src/components/hud/fernPlaque.test.ts 
+assets added: 28 (src/assets/w3-36 src/assets/w3-37 src/assets/w3-38 )
+added lines matching /fetch\(/: 0
+added lines matching /XMLHttpRequest/: 0
+added lines matching /sendBeacon/: 0
+added lines matching /WebSocket/: 0
+added lines matching /https?:///: 0
+added lines matching /AudioContext/: 2
++function core(state: AudioContextState = 'running') {
++  const ctx = fakeCtx() as ReturnType<typeof fakeCtx> & { state: AudioContextState };
+added lines matching /wakeLock/: 0
+added lines matching /visibilitychange|document\.hidden/: 0
+added lines matching /history\.|popstate|backbutton/: 0
+added lines matching /localStorage/: 4
++  try { localStorage.clear(); } catch { /* none */ }
++  try { localStorage.clear(); } catch { /* none */ }
++  const saved = { window: g.window, document: g.document, localStorage: g.localStorage };
+added lines matching /indexedDB/: 0

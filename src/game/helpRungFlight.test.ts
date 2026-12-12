@@ -1,7 +1,7 @@
 // The help ladder's first rung OFF 1-1 (ENG-HL1; help.md §4's 3 row), flown in the real engine at 30 fps on real stages: three put-backs
 // at one piece and Dot says, once, the line the game already teaches for that piece's move, in the player's control shape; a 4th says
 // nothing; standing past the piece resets its count; a piece with no taught line for the shape says nothing (logged `untaught`); 1-1
-// keeps its own ladder (no rung there). Every put-back here is a real one: a let-go off 3-8's liana into the water (a life lost, the
+// keeps its own ladder (no rung there). Every put-back here is a real one: a let-go off the liana toy's liana into the water (a life lost, the
 // respawn at the flag), a drop off 3-2's root into its teaching water (back on the bank), a fall into a 1-2 gap (a soft fall on Easy, a
 // life lost to the pit on Normal). The words are read from the game's own data here, never copied: dotLinesData.ts, LESSON_DOT, MOVE_LINES.
 import test from 'node:test';
@@ -17,6 +17,10 @@ import { MOVE_LINES, helpLineOnScreen } from './helpLadder.ts';
 import { stuckLine } from './stuckHelper.ts';
 import { dotHelp, setDotHelp } from './dotGuideHelp.ts';
 import type { Platform, Rope, Vine } from './types.ts';
+import { withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 
 type Shape = 'screen' | 'pad' | 'keys';
 type Setting = 'easy' | 'normal';
@@ -50,7 +54,10 @@ function open(id: string, setting: Setting, s: Shape) {
     events.push(`${what} ${detail ?? ''}`.trim());
     return was.call(this, what, detail);
   } as typeof recorder.event;
-  const r = new RealPlay(id, 1);
+  // (a toy row: laid as a direct level and found by its id while the run is built, as dotLamp.test.ts flies its toy)
+  const toy = id === LIANA_TOY;
+  if (toy) DIRECT_LEVELS[id] = { id, layouts: [{ normal: lianaToyLayout('normal'), easy: lianaToyLayout('easy') }] };
+  const r = toy ? withFixtureConfig(threadFixtureLevel(id), () => new RealPlay(id, 1)) : new RealPlay(id, 1);
   const e = r.e as unknown as Eng;
   // (the engine's own loseLife, not RealPlay's stub: a splash is a real lost life and a respawn at the flag; lives enough for the flight)
   delete (r.e as unknown as { loseLife?: unknown }).loseLife;
@@ -61,6 +68,7 @@ function open(id: string, setting: Setting, s: Shape) {
     r, e, events, puts, helps,
     done() {
       recorder.event = was;
+      if (toy) delete DIRECT_LEVELS[id];
       setDifficulty('normal');
       shape('keys');
       e.stop();
@@ -77,10 +85,9 @@ function settle(f: Flight, n0: number) {
 }
 
 // ───────────── the pieces, read from the stages as laid ─────────────
-/** 3-8's first liana over its water, and the ledge before it: 3-8's GENERATED roll 1 has deadly water under a liana (a let-go is a lost
- *  life), read from the stage as laid. Was 3-6's: the hand-made 3-6 has no liana over water, its pit is moss, ruled 12-10. Not 3-4: its
- *  one liana over water is teaching water (safeWater), which sets him back with no lost life. 3-8 is the next level to be hand-made, so
- *  this moves to a toy row before DIRECT-38 (the lead's Next list; ENG-36R, the lead's ruling 12-10) */
+/** the liana toy's liana over its water, and the ledge before it (direct/lianaHarness.ts, 3-84): deadly water under a liana (a let-go is
+ *  a lost life), read from the stage as laid. Was 3-8's GENERATED roll 1 (ENG-36R, 12-10), and 3-6's before that; moved to its own toy
+ *  row before the hand-made 3-8 replaces the roll (ENG-38A P0). Not 3-4: its one liana over water is teaching water (safeWater) */
 function lianaOverWater(e: Eng): { v: Vine; from: Platform } {
   const water = e.currentStage.waterY!;
   for (const v of e.vines) {
@@ -149,8 +156,8 @@ const CREEP = dotText('lesson.rope.creep');
 
 for (const setting of ['easy', 'normal'] as const) {
   for (const s of ['screen', 'pad', 'keys'] as const) {
-    test(`3-8 ${setting}, ${s}: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing`, () => {
-      const f = open('3-8', setting, s);
+    test(`liana toy ${setting}, ${s}: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing`, () => {
+      const f = open(LIANA_TOY, setting, s);
       try {
         const p = lianaOverWater(f.e);
         const line = LEAP[s];

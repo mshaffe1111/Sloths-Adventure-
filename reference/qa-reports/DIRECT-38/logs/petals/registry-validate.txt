@@ -1,0 +1,5 @@
+registrycheck 3-8 on d205ecbb1, 7:12 PM
+registrycheck 3-8: a hand-made level, its sheets registered (its preload row covers both settings' builds)
+validateStage + pickupCheck:
+3-8 normal validateStage 0  | pickupCheck 0 [] | flowers 40
+3-8 easy validateStage 0  | pickupCheck 0 [] | flowers 40

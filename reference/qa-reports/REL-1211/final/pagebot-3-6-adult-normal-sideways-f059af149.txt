@@ -1,0 +1,30 @@
+# pagebot 3-6-adult-normal-sideways on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 18:49:35 EST 2026
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"sideways","wall":162,"end":"shrine","g":154.8,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot +1 Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 5.1s x242: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 5.6s x380: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
+  SAID 6.6s x656: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.7s x1780: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12.2s x2204: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 13.8s x2511: DotNot because I'm brave. Because then I can see.
+  SAID 14.3s x2649: Dot+1Not because I'm brave. Because then I can see.
+  SAID 23s x4674: DotNot because I'm brave. Because then I can see.
+  SAID 29.7s x6150: PokeyIt's a door.
+  SAID 32.8s x6998: Pokey+1It's a door.
+  SAID 33.8s x7274: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 37.9s x8073: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 39.9s x8376: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 41.5s x8733: DotSlide your thumb up to climb.
+  SAID 42s x8871: Dot+1Slide your thumb up to climb.
+  SAID 58.4s x12924: DotThat was just dew. Dew is a liar.
+  SAID 64.5s x14415: Dot+1That was just dew. Dew is a liar.
+  SAID 65.5s x14701: PokeyHold it steady. I'll do the crouching.
+  SAID 99.7s x23778: DotFlick up by the post to grab on.
+  SAID 102.7s x24228: DotSlide your thumb to creep along.
+  SAID 112.5s x25311: Dot+1Slide your thumb to creep along.
+  SAID 117.5s x26453: DotShaky branches drop. Don't stop on them!
+  SAID 130.8s x28777: DotSlide your thumb down to climb down.
+  SAID 151.2s x33769: DotSome! Of... however many. I didn't count. I was busy being fast.
+  SAID 153.8s x34357: Dot+1Some! Of... however many. I didn't count. I was busy being fast.
+EXIT 0
+Fri Dec 11 18:52:21 EST 2026

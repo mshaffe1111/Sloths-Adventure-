@@ -1,0 +1,31 @@
+drawcheck DRAWCHECK_SCENARIOS=3-82,3-83 on e143ed46e (clean worktree), Fri Dec 11 13:56:44 EST 2026
+draw check: 3-82, 3-83 at q0, upright and sideways, 4 spots each
+[land 18:58:00] 3-82 land 53s 4 spots, 32 counted frames, 148 sites 
+[port 18:58:06] 3-82 port 56s 4 spots, 32 counted frames, 136 sites 
+[land 18:58:51] 3-83 land 51s 4 spots, 32 counted frames, 107 sites 
+[port 18:58:55] 3-83 port 49s 4 spots, 34 counted frames, 104 sites 
+
+✓ 3-82 port
+  note shrunkOver2_5x 3.00 at spot 2 (x 2520) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-83 port
+  note shrunkOver2_5x 2.00 at spot 0 (x 720) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.26/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+✓ 3-82 land
+  note shrunkOver2_5x 6.00 at spot 1 (x 1000) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.50/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+✓ 3-83 land
+  note shrunkOver2_5x 3.00 at spot 0 (x 720) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.25/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (132 s; raw results in /tmp/drawcheck-wQnlqZ)
+EXIT 0

@@ -1,0 +1,12 @@
+levels/stageQuality/thread tests on 5b81ec895, 4:59 PM
+not ok 14 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  location: '/home/user/Sloths-Adventure-/src/game/stageQuality.test.ts:60:1'
+  error: |-
+    +   '3-8@null: typical 91 s',
+    +   '3-8@null: fast 74 s',
+not ok 48 - the toy is a DEV fixture only: outside a dev build its id is no stage, and no stage of the game lays a thread, a fuse or an eye pair
+  location: '/home/user/Sloths-Adventure-/src/game/thread.test.ts:219:1'
+  error: '3-8 lays one'
+# tests 57
+# pass 55
+# fail 2

@@ -33,6 +33,10 @@ export interface EyePair {
   appear?: number;
   /** it leaves when he comes within `near` px along the way: it narrows and slides `dx`, `dy` px over `secs` s (unset: EYES.leave), fading, and is gone */
   leave?: { near: number; dx: number; dy?: number; secs?: number };
+  /** it leaves as a glowing thing LIGHTS THE SPAN UNDER IT (3-8; ENG-38B): once a kit light (a bead set down, landed or flying, a lit
+   *  cradle; never one in his hands, which is dim) reaches within this many px of the pair it narrows, slides away from that light
+   *  (EYES.away px, or its `leave` dx) and is gone. Scenery still: nothing waits on it */
+  lit?: number;
 }
 
 export const EYES = {
@@ -55,6 +59,8 @@ export const EYES = {
   /** it opens over this long when it appears, and slides away over this long (s) */
   open: 0.5,
   leave: 1.1,
+  /** a pair the light finds slides this far away from it (px) as it leaves, when its row gives no `leave` */
+  away: 140,
 } as const;
 
 /** how far the lids are closed at rest in a pose (0 open .. 1 shut) */
@@ -79,13 +85,20 @@ export function lidAt(e: Pick<EyePair, 'pose' | 'every' | 'offset'>, t: number):
 
 export type EyePhase = 'hidden' | 'there' | 'leaving' | 'gone';
 
-/** one pair as it runs: its phase, the seconds it has been in it, and its own count (s; it starts when it appears) */
-export interface EyeRun { phase: EyePhase; t: number; count: number }
+/** one pair as it runs: its phase, the seconds it has been in it, and its own count (s; it starts when it appears); `away` the way it
+ *  slides when a light found it (-1 left, 1 right; unset: its row's leave) */
+export interface EyeRun { phase: EyePhase; t: number; count: number; away?: -1 | 1 }
 
 export const newEyeRun = (e: Pick<EyePair, 'appear'>): EyeRun => ({ phase: e.appear === undefined ? 'there' : 'hidden', t: 0, count: 0 });
 
-/** one fixed step: `dx` how far he is from the pair along the way (px, either side) */
-export function eyeStep(e: EyePair, r: EyeRun, dt: number, dx: number): void {
+/** the first light (world middle and radius) that reaches within the pair's `lit` px of it, or undefined (no `lit`: never) */
+export function eyeLitBy(e: Pick<EyePair, 'x' | 'y' | 'lit'>, lights: ReadonlyArray<{ x: number; y: number; r: number }>): { x: number; y: number; r: number } | undefined {
+  if (e.lit === undefined) return undefined;
+  return lights.find((l) => l.r > 0 && Math.hypot(l.x - e.x, l.y - e.y) <= l.r + e.lit!);
+}
+
+/** one fixed step: `dx` how far he is from the pair along the way (px, either side); `lights` the kit's glowing things (a `lit` pair) */
+export function eyeStep(e: EyePair, r: EyeRun, dt: number, dx: number, lights?: ReadonlyArray<{ x: number; y: number; r: number }>): void {
   r.t += dt;
   if (r.phase === 'hidden') {
     if (Math.abs(dx) <= (e.appear ?? Infinity)) { r.phase = 'there'; r.t = 0; r.count = 0; }
@@ -94,6 +107,10 @@ export function eyeStep(e: EyePair, r: EyeRun, dt: number, dx: number): void {
   if (r.phase === 'gone') return;
   r.count += dt;
   if (r.phase === 'there' && e.leave && Math.abs(dx) <= e.leave.near) { r.phase = 'leaving'; r.t = 0; }
+  if (r.phase === 'there' && lights) {
+    const by = eyeLitBy(e, lights);
+    if (by) { r.phase = 'leaving'; r.t = 0; r.away = by.x > e.x ? -1 : 1; }
+  }
   if (r.phase === 'leaving' && r.t >= (e.leave?.secs ?? EYES.leave)) { r.phase = 'gone'; r.t = 0; }
 }
 
@@ -115,7 +132,8 @@ export function eyeShow(e: EyePair, r: EyeRun, out: EyeShow): EyeShow {
     return out;
   }
   const u = Math.min(1, r.t / (e.leave?.secs ?? EYES.leave)), s = ease(u);
-  out.x = e.x + (e.leave?.dx ?? 0) * s;
+  // (a light found it: away from the light, unless its row says how it leaves)
+  out.x = e.x + (r.away !== undefined && !e.leave ? r.away * EYES.away : e.leave?.dx ?? 0) * s;
   out.y = e.y + (e.leave?.dy ?? 0) * s;
   // (leaving: it narrows first, then shuts as it slides off)
   out.lid = Math.max(blink, Math.min(1, POSE_LID.half * Math.min(1, u / 0.2) + (1 - POSE_LID.half) * Math.max(0, (u - 0.55) / 0.45)));

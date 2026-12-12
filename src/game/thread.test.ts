@@ -230,6 +230,8 @@ test('the toy is a DEV fixture only: outside a dev build its id is no stage, and
     '3-4': { threads: true, fuses: false, eyes: false },
     // (3-7, the hidden door (direct/level37.ts, DIRECT-37): its dark threads (the stair, the chasm, the climb down), NO fuse, NO eye pair)
     '3-7': { threads: true, fuses: false, eyes: false },
+    // (3-8, direct/level38.ts: its eye pairs (one far back, three that leave in the bead's light); no thread, no fuse)
+    '3-8': { threads: false, fuses: false, eyes: true },
   };
   const none = { threads: false, fuses: false, eyes: false };
   for (const id of [...new Set([...Object.keys(LAYS), ...Object.keys(DIRECT_LEVELS), '1-1', '3-1', '6-3'])]) {

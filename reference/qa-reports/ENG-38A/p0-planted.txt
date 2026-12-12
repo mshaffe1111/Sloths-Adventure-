@@ -1,0 +1,16 @@
+P0 PLANTED (the toy's water made teaching water: a let-go costs nothing) on t-eng-38a working tree over 98be3f7e7, Fri Dec 11 10:27:23 EST 2026
+not ok 1 - liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+not ok 2 - liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+not ok 3 - liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+not ok 4 - liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+not ok 5 - liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+not ok 6 - liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+  error: |-
+# pass 0
+# fail 6
+EXIT 0

@@ -1,0 +1,11 @@
+put-pasts (bead skill on) castRun 3-8 seeds 1-3 on 97adf11bf, 4:26 PM
+kid normal: 3/3 PASS
+kid easy: 3/3 PASS
+adult normal: 3/3 PASS
+adult easy: 3/3 PASS
+child normal: 3/3 PASS
+child easy: 3/3 PASS
+middle normal: 3/3 PASS
+middle easy: 3/3 PASS
+expert normal: 3/3 PASS
+3-8, skill on: 0 bot/setting lines FAIL; put-pasts 0

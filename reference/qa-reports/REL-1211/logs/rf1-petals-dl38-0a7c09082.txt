@@ -1,0 +1,8 @@
+head 0a7c09082d1e354c66ecee01087b83590dc55d21 (refreeze piece 1: petals merged) petals.test + directLevel38.test (NOTE: batch B's drawcheck runs in the frozen worktree at the same time)
+Fri Dec 11 19:23:45 EST 2026
+# tests 15
+# pass 15
+# fail 0
+# todo 0
+EXIT 0
+Fri Dec 11 19:25:30 EST 2026

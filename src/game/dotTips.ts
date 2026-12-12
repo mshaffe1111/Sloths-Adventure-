@@ -237,8 +237,13 @@ export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown 
  * GeneratedStage.lamp, a stretch over the zone) never says the dark's "stand still" line: the lamp is that dark's light, and the line
  * would come at its edge, before she takes the glowworm up. Other darks and other zones say theirs as before
  */
-export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; lights?: readonly { sleep?: unknown }[] }, lamp: ReadonlyArray<{ x0: number; x1: number }> | undefined): boolean {
-  return zoneKind(z) === 'darkStill' && z.x0 !== undefined && z.x1 !== undefined && !!lamp?.some((s) => s.x0 < z.x1! && s.x1 > z.x0!);
+export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; lights?: readonly { sleep?: unknown }[] }, lamp: ReadonlyArray<{ x0: number; x1: number }> | undefined, beadRooms?: ReadonlyArray<{ x0: number; x1: number }>): boolean {
+  if (z.x0 === undefined || z.x1 === undefined) return false;
+  const k = zoneKind(z);
+  if (k === 'darkStill' && !!lamp?.some((s) => s.x0 < z.x1! && s.x1 > z.x0!)) return true;
+  // (ENG-BEADLINE: a dark a bead room's box covers says no fallback, "So dark. Follow the fireflies." is false there: the carried glow-bead
+  //  is that dark's light (3-8 lays no fireflies). As the lamp above, its own room's lines teach it)
+  return (k === 'dark' || k === 'darkStill') && !!beadRooms?.some((b) => b.x0 < z.x1! && b.x1 > z.x0!);
 }
 
 /** the zone's line kind: a dark zone whose lights sleep is `darkStill`, every other zone its own kind */

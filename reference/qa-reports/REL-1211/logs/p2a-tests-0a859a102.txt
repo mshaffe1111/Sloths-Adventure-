@@ -1,0 +1,8 @@
+head 0a859a1022f99e84c76820bcabb83c10df841cf8 (phase 2a) the delta's touched (directLevel37, thread) + levels + stageQuality (the old 3-7's CI reds), conc 2
+Fri Dec 11 18:11:29 EST 2026
+# tests 70
+# pass 70
+# fail 0
+# todo 0
+EXIT 0
+Fri Dec 11 18:14:11 EST 2026

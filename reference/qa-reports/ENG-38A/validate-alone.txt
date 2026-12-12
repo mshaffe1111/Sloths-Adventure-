@@ -1,0 +1,20 @@
+validate.test.ts ALONE in the base worktree at 98be3f7e7, Fri Dec 11 12:03:32 EST 2026
+not ok 16 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 41 - route: a jump down past ground in between lands on that ground first
+not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# tests 43
+# pass 38
+# fail 5
+EXIT 1
+validate.test.ts ALONE in the head worktree at e308f42f1, Fri Dec 11 12:03:45 EST 2026
+not ok 16 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 41 - route: a jump down past ground in between lands on that ground first
+not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# tests 43
+# pass 38
+# fail 5
+EXIT 1

@@ -1,0 +1,12 @@
+# 3-8-kid-easy-sideways-fresh on 6559dd54f (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-8","bot":"kid","setting":"easy","orient":"sideways","wall":177,"end":"shrine","g":164.8,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey +1 Every light I throw is somewhere I can stand."}
+EXIT 0
+ok          450 -> x758    lag   308 @   2.9s  Dot    Who turned the threads off? Not me. I wa
+ok         2250 -> x2569   lag   319 @  12.7s  Dot    Heavy enough to hold a door. Unlike me.
+ok         3050 -> x3311   lag   261 @  19.4s  Dot    Throw it up! It knows the way.
+ok         3650 -> x3912   lag   262 @  25.5s  Dot    Toss it over first. Then we follow the l
+ok        10860 -> x10870  lag    10 @  83.7s  Dot    Did... the dark just blink?
+ok        13350 -> x13410  lag    60 @ 116.0s  Dot    Throw it up, follow it up. That's the wh
+ok        13450 -> x13633  lag   183 @ 123.8s  Pokey  It always was.
+ok        16640 -> x16667  lag    27 @ 163.7s  Pokey  Every light I throw is somewhere I can s
+BAR PASS

@@ -1,0 +1,48 @@
+# huntedBots on f059af149cf5e2236101ce04d4f024e79991cd4b
+Fri Dec 11 19:06:58 EST 2026
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":35,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":35,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":true,"time":35,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":25.4,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":25.4,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":25.4,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":30.8,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":true,"time":31.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":3,"end":"shrine","pass":true,"time":30.8,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":24.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"time":24.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":3,"end":"shrine","pass":true,"time":24.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"time":96.5,"hits":1,"lives":0,"catches":1,"hitBy":{"tangle":1},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"time":97.5,"hits":1,"lives":0,"catches":1,"hitBy":{"tangle":1},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"normal","seed":3,"end":"shrine","pass":true,"time":139.2,"hits":3,"lives":0,"catches":3,"hitBy":{"tangle":3},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":54.3,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"time":37.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"child","setting":"easy","seed":3,"end":"shrine","pass":true,"time":55.6,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":42,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":36.6,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":3,"end":"shrine","pass":true,"time":37.7,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":29.2,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"time":29.9,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":3,"end":"shrine","pass":true,"time":30.7,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":39.4,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":36.9,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"time":33.5,"hits":0,"lives":0,"catches":0,"hitBy":{},"rescues":0,"stuck":[]}
+{"bot":"careful","setting":"normal","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"normal","seed":2,"end":"exit","t":17,"x":4060,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"normal","seed":3,"end":"exit","t":17,"x":4064,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":1,"end":"exit","t":17,"x":4066,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":2,"end":"exit","t":17,"x":4060,"hits":0,"lives":0,"puts":0,"still":0}
+{"bot":"careful","setting":"easy","seed":3,"end":"exit","t":17,"x":4064,"hits":0,"lives":0,"puts":0,"still":0}
+kid normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 35,35,35 s
+kid easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 25,25,25 s
+adult normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 31,31,31 s
+adult easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 24,24,24 s
+child normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 5, lives lost 0, times 97,98,139 s
+child easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 54,37,56 s
+middle normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 42,37,38 s
+middle easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 29,30,31 s
+expert normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 39,37,34 s
+careful normal: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 17,17,17 s
+careful easy: 3/3 passed to the door (no rescue), 0 strands (stranded or rescued), 0 stuck-clock notes (a wait he came out of), catches 0, lives lost 0, times 17,17,17 s
+EXIT 0
+Fri Dec 11 19:07:02 EST 2026

@@ -1,0 +1,128 @@
++ (1) a room tip that is a story row is said as the level's own line (laid, Dot); any other  -> src/game/beadLine.test.ts
++ (2) a dark zone a bead room covers says no fallback; outside one, and the lamp's rule, exa -> src/game/beadLine.test.ts
++ (2) easy: walking into 3-8's dark from the start, the engine never says the firefly fallba -> src/game/beadLine.test.ts
++ (2) normal: walking into 3-8's dark from the start, the engine never says the firefly fall -> src/game/beadLine.test.ts
++ (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls h -> src/game/shaftHall.test.ts
++ (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls -> src/game/shaftHall.test.ts
++ 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he w -> src/game/walkUnderSlot.test.ts
++ 3-7 in play is the hidden door: the stage the loader gives is the direct level, with no pu -> src/game/w3Puzzles.test.ts
+- 3-7 in play: beside the right fern nothing says so; the stones show in the carried light;  -> src/game/w3Puzzles.test.ts
++ 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every -> src/game/walkUnderSlot.test.ts
+- 3-8 easy, keys: three splashes off the liana over the water, Dot's let-go line once, at th -> src/game/helpRungFlight.test.ts
+- 3-8 easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the -> src/game/helpRungFlight.test.ts
+- 3-8 easy, screen: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
+- 3-8 normal, keys: three splashes off the liana over the water, Dot's let-go line once, at  -> src/game/helpRungFlight.test.ts
+- 3-8 normal, pad: three splashes off the liana over the water, Dot's let-go line once, at t -> src/game/helpRungFlight.test.ts
+- 3-8 normal, screen: three splashes off the liana over the water, Dot's let-go line once, a -> src/game/helpRungFlight.test.ts
++ ENG-38C a dark gap OUTSIDE any bead room with no zone light still fails, as it always did -> src/game/beadHall.test.ts
++ ENG-38C a gap in a bead room the bead cannot light still fails (a 500 px pit in the far fl -> src/game/beadHall.test.ts
++ ENG-38C easy: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead, la -> src/game/beadHall.test.ts
++ ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the b -> src/game/shaftHall.test.ts
++ ENG-38C normal: the bead hall (3-83) validates CLEAN: its pit's gaps are lit by the bead,  -> src/game/beadHall.test.ts
++ ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the -> src/game/shaftHall.test.ts
++ Easy is never harder in any number: the same floors, ledges, cradles, eyes, flags and line -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ Easy is never harder in any number: the same floors, threads, flags and lines; a heart by  -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ P1 easy: carried, the bead lights nothing and he cannot jump with it; set down at the stai -> src/game/beadHall.test.ts
++ P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any  -> src/game/loopToy.test.ts
++ P1 normal: carried, the bead lights nothing and he cannot jump with it; set down at the st -> src/game/beadHall.test.ts
++ P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (an -> src/game/loopToy.test.ts
++ P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her -> src/game/loopToy.test.ts
++ P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's h -> src/game/loopToy.test.ts
++ P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it  -> src/game/loopToy.test.ts
++ P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never -> src/game/loopToy.test.ts
++ P2 easy: a life lost with the bead out on a pit ledge: at the flag it rolls home to his fe -> src/game/beadHall.test.ts
++ P2 easy: a throw from too far back falls in the pit and rolls back to his feet; never to t -> src/game/beadHall.test.ts
++ P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins -> src/game/loopToy.test.ts
++ P2 easy: thrown forward from the shelf it lands on the pit's first ledge, then the second, -> src/game/beadHall.test.ts
++ P2 easy: tossed up, it lands on the top ledge its own light shows and keeps the stair lit  -> src/game/beadHall.test.ts
++ P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb -> src/game/loopToy.test.ts
++ P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from t -> src/game/loopToy.test.ts
++ P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that nev -> src/game/loopToy.test.ts
++ P2 normal: a life lost with the bead out on a pit ledge: at the flag it rolls home to his  -> src/game/beadHall.test.ts
++ P2 normal: a throw from too far back falls in the pit and rolls back to his feet; never to -> src/game/beadHall.test.ts
++ P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joi -> src/game/loopToy.test.ts
++ P2 normal: thrown forward from the shelf it lands on the pit's first ledge, then the secon -> src/game/beadHall.test.ts
++ P2 normal: tossed up, it lands on the top ledge its own light shows and keeps the stair li -> src/game/beadHall.test.ts
++ P2 the knot: crossed either way; not by standing on it -> src/game/loopToy.test.ts
++ P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he sta -> src/game/shaftHall.test.ts
++ P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he s -> src/game/shaftHall.test.ts
++ P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latch -> src/game/shaftHall.test.ts
++ P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not -> src/game/shaftHall.test.ts
++ P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home  -> src/game/shaftHall.test.ts
++ P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: lat -> src/game/shaftHall.test.ts
++ P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not -> src/game/shaftHall.test.ts
++ P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls hom -> src/game/shaftHall.test.ts
++ P5 a layout that does not declare its order keeps x, exactly as before (every live level) -> src/game/loopToy.test.ts
++ P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof inclu -> src/game/loopToy.test.ts
++ P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair  -> src/game/shaftHall.test.ts
++ P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; -> src/game/loopToy.test.ts
++ P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pai -> src/game/shaftHall.test.ts
++ P5 the level check reads a loop's flags in its met order, and the toy (each end of its roo -> src/game/loopToy.test.ts
++ P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: ev -> src/game/loopToy.test.ts
++ P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down:  -> src/game/loopToy.test.ts
++ P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar) -> src/game/loopToy.test.ts
++ P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never g -> src/game/loopToy.test.ts
++ P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never -> src/game/loopToy.test.ts
++ P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit -> src/game/beadCamera.test.ts
++ P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it l -> src/game/beadCamera.test.ts
++ a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does -> src/game/stageSheets.test.ts
++ a bead room lays 32 light-only ledges with 32 distinct ids, none another piece's; a 33rd r -> src/game/beadCheck.test.ts
++ a line west of the start with beforeX waits until he walks west past it, said once; withou -> src/game/loopSay.test.ts
++ a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level  -> src/game/directLevel37.test.ts
++ a shallow shelf capping a taller column is the column's top: the column walls him at the j -> src/game/walkUnderSlot.test.ts
++ a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a s -> src/game/walkUnderSlot.test.ts
++ a. a stop at the door's lip wakes the whole line down the tunnel, nearest first (the engin -> src/game/riverDoor.test.ts
++ a. the level is a pure function of distance: silent past its reach, loudest near, monotone -> src/game/humPoint.test.ts
++ a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new groun -> src/game/lostWatch.test.ts
++ a2. the row's reach (the level's own number): a longer reach is heard further, still monot -> src/game/humPoint.test.ts
++ b. never a gate: walked straight through with no stop, nothing wakes, and he is through th -> src/game/riverDoor.test.ts
++ b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); -> src/game/lostWatch.test.ts
++ b. the voice: one looping hum on the effects bus, started by a level over 0, eased to each -> src/game/humPoint.test.ts
++ bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses -> src/game/beadCheck.test.ts
++ bead check easy: the bead hall lays clean, and each of its four ledges has a throw that la -> src/game/beadCheck.test.ts
++ bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refus -> src/game/beadCheck.test.ts
++ bead check normal: the bead hall lays clean, and each of its four ledges has a throw that  -> src/game/beadCheck.test.ts
++ c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it r -> src/game/lostWatch.test.ts
++ c. the conductor makes no hum while muted or while the sound is not running (the app away) -> src/game/humPoint.test.ts
++ c. the line hangs on the tunnel wall's painted specks, inside one stop's reach (up and ahe -> src/game/riverDoor.test.ts
++ d. on the toy the level rises as he walks to the point; and a run is frame for frame the s -> src/game/humPoint.test.ts
++ d. only Dot's LOST help points when its perch has no room, and is held there; every other  -> src/game/lostWatch.test.ts
++ d. the art at Pokey's scale, and the lay checks refuse a door with no floor, a tunnel back -> src/game/riverDoor.test.ts
++ entering a room drops and clears general lines (DotGuide.tsx), but keeps a laid or teach l -> src/game/dotGuideRoom.test.ts
++ every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, a -> src/game/beadHall.test.ts
++ flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RE -> src/game/levels.test.ts
++ flags every 1,500-1,900 px of path (a climb counts), one just before the shaft -> src/game/directLevel38.test.ts
++ in a room a laid line is SAID; a wayside line and a stock tip wait -> src/game/dotGuideRoom.test.ts
++ levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_ -> src/game/loopToy.test.ts
++ liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, -> src/game/helpRungFlight.test.ts
++ liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once,  -> src/game/helpRungFlight.test.ts
++ liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line onc -> src/game/helpRungFlight.test.ts
++ liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line onc -> src/game/helpRungFlight.test.ts
++ liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once -> src/game/helpRungFlight.test.ts
++ liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line o -> src/game/helpRungFlight.test.ts
++ played: a missed R2 catch, the real engine: in the Hall at the second root's foot (down) h -> src/game/directLevel37.test.ts
++ played: each of 3-8's says lines is said once, where the file put it, on both settings -> src/game/directLevel38.test.ts
++ played: every bot reaches the shrine on its own feet, both settings, no rescue, the bead t -> src/game/directLevel38.test.ts
++ played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the -> src/game/directLevel37.test.ts
++ played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, wh -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ roomMaySay passes the level's own lines (laid, teach, warn); a wayside line and a stock ti -> src/game/dotGuideRoom.test.ts
++ the eye pairs: the first far back and staying; the others leave in the bead's light (lit), -> src/game/directLevel38.test.ts
++ the game's own checks on the stage as built: the level check finds no fault, and every hea -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its li -> src/game/directLevel37.test.ts
++ the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudes -> src/game/directLevel37.test.ts
++ the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone -> src/game/walkUnderSlot.test.ts
++ the lay check: a beforeX under its x could never be said, and is refused -> src/game/loopSay.test.ts
++ the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts -> src/game/directLevel38.test.ts
++ the lines: laid by speaker, height band and beforeX where the plan put them; none said at  -> src/game/directLevel37.test.ts
++ the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me  -> src/game/loopToy.test.ts
++ the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, c -> src/game/directLevel37.test.ts
++ the nine beats in order, end to end with no hole, both settings the same stretches -> src/game/directLevel38.test.ts
++ the one bead room: one drip, every light-only ledge, three cradles and their gates, the la -> src/game/directLevel38.test.ts
++ the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ the registry: 3-8 is its hand-made file on both settings, the same stage on every build; t -> src/game/directLevel37.test.ts, src/game/directLevel38.test.ts
++ the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is hi -> src/game/walkUnderSlot.test.ts
++ the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on th -> src/game/directLevel38.test.ts
++ the twist: the cradle on an island in pit C, past any jump; a throw from the near lip come -> src/game/directLevel38.test.ts
++ the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows repl -> src/game/directLevel37.test.ts
++ validateStage carries the slot errors (once, from its top call); a known live slot is not  -> src/game/walkUnderSlot.test.ts
+# located 127, not located 0

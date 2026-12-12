@@ -1,0 +1,150 @@
+stills 3-8 on 8796de86f (frozen worktree), 3:03 PM
+normal upright {"stage":"3-8","rooms":1}
+shot 01-lights-out-upright.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":800,"py":2900}
+shot 02-drip-upright.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":1080,"py":2900}
+shot 03-carried-dim-upright.png {"bead":"held","x":2316,"y":2860,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":2300,"py":2900}
+shot 04-cradle-before-upright.png {"bead":"held","x":2576,"y":2860,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":2560,"py":2900}
+shot 05-cradle-latched-upright.png {"bead":"roll","x":2595,"y":2824,"lit":"00000000000000000000000000","cradles":"100","eyes":"","px":2560,"py":2900}
+shot 06-gate-up-bead-home-upright.png {"bead":"rest","x":2590,"y":2900,"lit":"00000000000000000000000000","cradles":"100","eyes":"","px":2560,"py":2900}
+shot 07-toss-up-flying-upright.png {"bead":"fly","x":3226,"y":2644,"lit":"10000000000000000000000000","cradles":"100","eyes":"","px":3179,"py":2900}
+shot 08-toss-up-landed-lit-upright.png {"bead":"rest","x":3291,"y":2760,"lit":"10000000000000000000000000","cradles":"100","eyes":"","px":3179,"py":2900}
+shot 09-throw-flying-upright.png {"bead":"fly","x":4080,"y":2519,"lit":"11000000000000000000000000","cradles":"100","eyes":"","px":3954,"py":2620}
+shot 10-throw-landed-lit-upright.png {"bead":"rest","x":4248,"y":2620,"lit":"01000000000000000000000000","cradles":"100","eyes":"","px":3954,"py":2620}
+shot 11-miss-falling-upright.png {"bead":"fly","x":5350,"y":2702,"lit":"01100000000000000000000000","cradles":"100","eyes":"","px":5000,"py":2620}
+shot 12-miss-rolling-home-upright.png {"bead":"roll","x":5550,"y":3140,"lit":"00100000000000000000000000","cradles":"100","eyes":"","px":5000,"py":2620}
+shot 13-miss-home-upright.png {"bead":"rest","x":5030,"y":2620,"lit":"00100000000000000000000000","cradles":"100","eyes":"","px":5000,"py":2620}
+shot 14-pitD-throw-up-landed-upright.png {"bead":"rest","x":8036,"y":2570,"lit":"00000110000000000000000000","cradles":"100","eyes":"","px":7790,"py":2620}
+shot 15-eyes-watching-upright.png {"bead":"rest","x":8036,"y":2570,"lit":"00000110000000000000000000","cradles":"100","eyes":"","px":10344,"py":3007}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'room')
+    at eval (eval at evaluate (:311:30), <anonymous>:3:44)
+    at async <anonymous>:337:30
+    at read (/tmp/claude-0/s/070684579572/scratchpad/wt/reference/qa-reports/DIRECT-38/shoot38.mjs:66:38)
+    at send (/tmp/claude-0/s/070684579572/scratchpad/wt/reference/qa-reports/DIRECT-38/shoot38.mjs:106:42)
+    at /tmp/claude-0/s/070684579572/scratchpad/wt/reference/qa-reports/DIRECT-38/shoot38.mjs:141:60 {
+  log: []
+}
+
+Node.js v22.23.5
+EXIT 1
+stills 3-8 part 2 (17, 9-16) on 8796de86f (frozen worktree; tool fixed for the sh2b floor), 3:06 PM
+normal upright {"stage":"3-8","rooms":1}
+shot 14b-pitJ-toss-flying-upright.png {"bead":"fly","x":8936,"y":2314,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14c-pitJ-first-ledge-lit-upright.png {"bead":"rest","x":9001,"y":2430,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14d-pitJ-second-ledge-upright.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":9000,"py":2430}
+shot 15-eyes-watching-upright.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-upright.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-upright.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-upright.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-upright.png {"bead":"roll","x":11261,"y":2240,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-upright.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 21-pitE-upright.png {"bead":"held","x":12186,"y":1970,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":12170,"py":2010}
+shot 22-shaft-from-below-upright.png {"bead":"rest","x":13790,"y":1870,"lit":"00000000000100001100000000","cradles":"010","eyes":"","px":13670,"py":2010}
+shot 23-shaft-mid-climb-upright.png {"bead":"rest","x":13490,"y":1310,"lit":"00000000000100000001110000","cradles":"010","eyes":"","px":13340,"py":1450}
+shot 24-shaft-near-top-upright.png {"bead":"rest","x":13940,"y":890,"lit":"00000000000100000000001100","cradles":"010","eyes":"","px":13790,"py":1030}
+shot 25-look-down-upright.png {"bead":"held","x":14054,"y":710,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":14070,"py":750}
+shot 26-pitF-toss-up-landed-upright.png {"bead":"rest","x":15411,"y":610,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":15299,"py":750}
+shot 27-cradle3-upright.png {"bead":"held","x":16066,"y":570,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":16050,"py":610}
+shot 28-out-line-upright.png {"bead":"held","x":16636,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16620,"py":610}
+shot 29-card-upright.png {"bead":"held","x":16991,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+normal sideways {"stage":"3-8","rooms":1}
+shot 14b-pitJ-toss-flying-sideways.png {"bead":"fly","x":8936,"y":2314,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14c-pitJ-first-ledge-lit-sideways.png {"bead":"rest","x":9001,"y":2430,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14d-pitJ-second-ledge-sideways.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":9000,"py":2430}
+shot 15-eyes-watching-sideways.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-sideways.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-sideways.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-sideways.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-sideways.png {"bead":"roll","x":11256,"y":2233,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-sideways.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 21-pitE-sideways.png {"bead":"held","x":12186,"y":1970,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":12170,"py":2010}
+shot 22-shaft-from-below-sideways.png {"bead":"rest","x":13790,"y":1870,"lit":"00000000000100001100000000","cradles":"010","eyes":"","px":13670,"py":2010}
+shot 23-shaft-mid-climb-sideways.png {"bead":"rest","x":13490,"y":1310,"lit":"00000000000100000001110000","cradles":"010","eyes":"","px":13340,"py":1450}
+shot 24-shaft-near-top-sideways.png {"bead":"rest","x":13940,"y":890,"lit":"00000000000100000000001100","cradles":"010","eyes":"","px":13790,"py":1030}
+shot 25-look-down-sideways.png {"bead":"held","x":14054,"y":710,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":14070,"py":750}
+shot 26-pitF-toss-up-landed-sideways.png {"bead":"rest","x":15411,"y":610,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":15299,"py":750}
+shot 27-cradle3-sideways.png {"bead":"held","x":16066,"y":570,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":16050,"py":610}
+shot 28-out-line-sideways.png {"bead":"held","x":16636,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16620,"py":610}
+shot 29-card-sideways.png {"bead":"held","x":16991,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+easy upright {"stage":"3-8","rooms":1}
+shot 14b-pitJ-toss-flying-upright-easy.png {"bead":"fly","x":8936,"y":2314,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14c-pitJ-first-ledge-lit-upright-easy.png {"bead":"rest","x":9001,"y":2430,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14d-pitJ-second-ledge-upright-easy.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":9000,"py":2430}
+shot 15-eyes-watching-upright-easy.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-upright-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-upright-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-upright-easy.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-upright-easy.png {"bead":"roll","x":11261,"y":2240,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-upright-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 21-pitE-upright-easy.png {"bead":"held","x":12186,"y":1970,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":12170,"py":2010}
+shot 22-shaft-from-below-upright-easy.png {"bead":"rest","x":13790,"y":1870,"lit":"00000000000100001100000000","cradles":"010","eyes":"","px":13670,"py":2010}
+shot 23-shaft-mid-climb-upright-easy.png {"bead":"rest","x":13490,"y":1310,"lit":"00000000000100000001110000","cradles":"010","eyes":"","px":13340,"py":1450}
+shot 24-shaft-near-top-upright-easy.png {"bead":"rest","x":13940,"y":890,"lit":"00000000000100000000001100","cradles":"010","eyes":"","px":13790,"py":1030}
+shot 25-look-down-upright-easy.png {"bead":"held","x":14054,"y":710,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":14070,"py":750}
+shot 26-pitF-toss-up-landed-upright-easy.png {"bead":"rest","x":15411,"y":610,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":15299,"py":750}
+shot 27-cradle3-upright-easy.png {"bead":"held","x":16066,"y":570,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":16050,"py":610}
+shot 28-out-line-upright-easy.png {"bead":"held","x":16636,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16620,"py":610}
+shot 29-card-upright-easy.png {"bead":"held","x":16991,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+easy sideways {"stage":"3-8","rooms":1}
+shot 14b-pitJ-toss-flying-sideways-easy.png {"bead":"fly","x":8936,"y":2314,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14c-pitJ-first-ledge-lit-sideways-easy.png {"bead":"rest","x":9001,"y":2430,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":8889,"py":2570}
+shot 14d-pitJ-second-ledge-sideways-easy.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":9000,"py":2430}
+shot 15-eyes-watching-sideways-easy.png {"bead":"rest","x":9150,"y":2290,"lit":"00000000110000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-sideways-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-sideways-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-sideways-easy.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-sideways-easy.png {"bead":"roll","x":11261,"y":2240,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-sideways-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 21-pitE-sideways-easy.png {"bead":"held","x":12186,"y":1970,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":12170,"py":2010}
+shot 22-shaft-from-below-sideways-easy.png {"bead":"rest","x":13790,"y":1870,"lit":"00000000000100001100000000","cradles":"010","eyes":"","px":13670,"py":2010}
+shot 23-shaft-mid-climb-sideways-easy.png {"bead":"rest","x":13490,"y":1310,"lit":"00000000000100000001110000","cradles":"010","eyes":"","px":13340,"py":1450}
+shot 24-shaft-near-top-sideways-easy.png {"bead":"rest","x":13940,"y":890,"lit":"00000000000100000000001100","cradles":"010","eyes":"","px":13790,"py":1030}
+shot 25-look-down-sideways-easy.png {"bead":"held","x":14054,"y":710,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":14070,"py":750}
+shot 26-pitF-toss-up-landed-sideways-easy.png {"bead":"rest","x":15411,"y":610,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":15299,"py":750}
+shot 27-cradle3-sideways-easy.png {"bead":"held","x":16066,"y":570,"lit":"00000000000100000000000001","cradles":"010","eyes":"","px":16050,"py":610}
+shot 28-out-line-sideways-easy.png {"bead":"held","x":16636,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16620,"py":610}
+shot 29-card-sideways-easy.png {"bead":"held","x":16991,"y":570,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+no page errors
+EXIT 0
+stills retakes (eyes 9, pit C 10, card 16, drip 2) on 27cf7712e (frozen worktree), 4:01 PM
+normal upright {"stage":"3-8","rooms":1}
+shot 02-drip-upright.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":1080,"py":2900}
+shot 15-eyes-watching-upright.png {"bead":"held","x":10360,"y":2250,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-upright.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-upright.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-upright.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-upright.png {"bead":"roll","x":11261,"y":2240,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-upright.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 29-card-upright.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+normal sideways {"stage":"3-8","rooms":1}
+shot 02-drip-sideways.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":1080,"py":2900}
+shot 15-eyes-watching-sideways.png {"bead":"held","x":10360,"y":2250,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-sideways.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-sideways.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-sideways.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-sideways.png {"bead":"roll","x":11256,"y":2233,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-sideways.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 29-card-sideways.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+easy upright {"stage":"3-8","rooms":1}
+shot 02-drip-upright-easy.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":1080,"py":2900}
+shot 15-eyes-watching-upright-easy.png {"bead":"held","x":10360,"y":2250,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-upright-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-upright-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-upright-easy.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-upright-easy.png {"bead":"roll","x":11256,"y":2233,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-upright-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 29-card-upright-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+easy sideways {"stage":"3-8","rooms":1}
+shot 02-drip-sideways-easy.png {"bead":"rest","x":1250,"y":2900,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":1080,"py":2900}
+shot 15-eyes-watching-sideways-easy.png {"bead":"held","x":10360,"y":2250,"lit":"00000000000000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 16-eyes-leaving-sideways-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 17-eyes-gone-sideways-easy.png {"bead":"rest","x":10638,"y":2290,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10344,"py":2290}
+shot 18-cradle-across-pitC-sideways-easy.png {"bead":"held","x":11008,"y":2250,"lit":"00000000001000000000000000","cradles":"000","eyes":"","px":10992,"py":2290}
+shot 19-cradle2-latched-sideways-easy.png {"bead":"roll","x":11256,"y":2233,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 20-gate2-up-sideways-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":10992,"py":2290}
+shot 29-card-sideways-easy.png {"bead":"rest","x":10988,"y":2290,"lit":"00000000000100000000000000","cradles":"010","eyes":"","px":16975,"py":610}
+no page errors
+EXIT 0

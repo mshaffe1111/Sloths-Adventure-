@@ -1,0 +1,54 @@
+P0 helpRungFlight.test.ts whole file, t-eng-38a working tree over 98be3f7e7, Fri Dec 11 10:27:28 EST 2026
+# Subtest: liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 1 - liana toy easy, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 2 - liana toy easy, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 3 - liana toy easy, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 4 - liana toy normal, screen: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 5 - liana toy normal, pad: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+ok 6 - liana toy normal, keys: three splashes off the liana over the water, Dot's let-go line once, at the 3rd; a 4th says nothing
+# Subtest: 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
+ok 7 - 3-2 easy, touch: three drops off the root into the water, the creep line once, at the 3rd
+# Subtest: 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
+ok 8 - 3-2 normal, touch: three drops off the root into the water, the creep line once, at the 3rd
+# Subtest: 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+ok 9 - 3-2 easy, pad: the root's creep has no taught words for a pad: three drops say nothing, logged untaught
+# Subtest: 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+ok 10 - 3-2 easy, keys: the root's creep has no taught words for a keys: three drops say nothing, logged untaught
+# Subtest: 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
+ok 11 - 1-2 easy, screen: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
+ok 12 - 1-2 easy, pad: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
+ok 13 - 1-2 easy, keys: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
+ok 14 - 1-2 normal, screen: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
+ok 15 - 1-2 normal, pad: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
+ok 16 - 1-2 normal, keys: three falls short at a gap, the jump line once, at the 3rd
+# Subtest: 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
+ok 17 - 1-2 easy: standing past the piece resets its count; time and a pause between put-backs do not
+# Subtest: 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after
+ok 18 - 1-2 easy: Dot never says two help lines at once: the stuck helper's line waits while the rung's is up, and comes after
+# Subtest: 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said
+ok 19 - 1-2 easy: a rung line still waiting for her card is dropped the moment he stands past its piece, and is not said
+# Subtest: 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again
+ok 20 - 1-2 easy: a rung line dropped unseen (45 s and never on her card) is not said: the next put-back there says it again; once seen, never again
+# Subtest: 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs
+ok 21 - 1-2 easy on Quiet: the line she will never show keeps its mark when it is dropped: not sent again at later put-backs
+# Subtest: 1-1 keeps its own ladder: no rung there
+ok 22 - 1-1 keeps its own ladder: no rung there
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2727.951298
+EXIT 0

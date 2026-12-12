@@ -1,0 +1,13 @@
+P1 PLANTED (the bead lit at full radius while carried: ITEM.bead.carried removed), t-eng-38a tree, Fri Dec 11 10:34:06 EST 2026
+not ok 1 - P1 easy: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+ok 2 - P2 easy: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+ok 3 - P2 easy: thrown forward from the shelf it lands on the pit's middle ledge; he follows it across and on to the far floor
+ok 4 - P2 easy: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+not ok 5 - P1 normal: carried, the bead lights nothing and he cannot jump with it; set down at the stair's foot, it shows both ledges
+ok 6 - P2 normal: tossed up, it lands on the top ledge its own light shows and keeps the stair lit while he climbs; tossed on to the shelf
+ok 7 - P2 normal: thrown forward from the shelf it lands on the pit's middle ledge; he follows it across and on to the far floor
+ok 8 - P2 normal: a throw from too far back falls in the pit and rolls back to his feet; never to the drip, never gone
+ok 9 - every other thing keeps its source: only the glow-bead rolls home (a pebble, a mushroom, an acorn lost go back to where they came from)
+# pass 7
+# fail 2
+EXIT 1

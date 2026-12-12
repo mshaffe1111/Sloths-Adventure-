@@ -1,0 +1,39 @@
+follow-up (A) planted on c18794439, one at a time, reverted, Fri Dec 11 14:34:24 EST 2026
+=== PLANTED (2) BEAD_LEDGE_IDS back to 24
+diff --git a/src/game/direct/lay.ts b/src/game/direct/lay.ts
+index f916ab643..643e782b7 100644
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -466,8 +466,7 @@ const BEAD_CRADLE_IDS = ['cradle1', 'cradle2', 'cradle3', 'cradle4', 'cradle5',
+ const BEAD_GATE_IDS = ['gate1', 'gate2', 'gate3', 'gate4', 'gate5', 'gate6'] as const;
+ /** a bead room's ledges' piece ids, in order (plain words, never a template: tools/art/artuse.mjs reads a template as an art name) */
+ export const BEAD_LEDGE_IDS = ['ledge1', 'ledge2', 'ledge3', 'ledge4', 'ledge5', 'ledge6', 'ledge7', 'ledge8', 'ledge9', 'ledge10', 'ledge11', 'ledge12',
+-  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24',
+-  'ledge25', 'ledge26', 'ledge27', 'ledge28', 'ledge29', 'ledge30', 'ledge31', 'ledge32'] as const;
++  'ledge13', 'ledge14', 'ledge15', 'ledge16', 'ledge17', 'ledge18', 'ledge19', 'ledge20', 'ledge21', 'ledge22', 'ledge23', 'ledge24'] as const;
+ 
+ /** the bead rows as the kit's rooms (Beat.beads: a drip, its bead, its light-only ledges, the floors inside it as ground); a bad row throws */
+ function beadRooms(rows: ReadonlyArray<NonNullable<Beat['beads']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {
+not ok 1 - a bead room lays 32 light-only ledges with 32 distinct ids, none another piece's; a 33rd refuses the level
+# tests 1
+# pass 0
+# fail 1
+=== PLANTED (3) the old any-backdrop line
+diff --git a/src/game/stageDrawKeys.ts b/src/game/stageDrawKeys.ts
+index 230334694..9b2303211 100644
+--- a/src/game/stageDrawKeys.ts
++++ b/src/game/stageDrawKeys.ts
+@@ -17,7 +17,7 @@ export function stageDrawKeys(st: GeneratedStage): string[] {
+     ...((st.pods ?? []).some((q) => q.vine === undefined) ? ['hum-drip'] : []),
+     // (the grotto sheet only for a 'grotto' backdrop: 3-8's 'shaft' is beadRoomArt.ts's own picture, baked when its piece starts,
+     //  pieces/backdropPiece.ts start(): warmBeadRoomArt(); ENG-38B)
+-    ...(st.backdrops?.some((b) => b.kind === 'grotto') ? ['hum-grotto'] : []),
++    ...(st.backdrops?.length ? ['hum-grotto'] : []),
+     ...(st.platforms.some((q) => q.pad?.look === 'cap') ? ['w3-caps'] : []),
+   ];
+   // (a walking giant: its painted pictures, giantArt.ts, ENG-33T; a roof-rail hunter: its painted pieces, railArt.ts, the 'rail' key)
+not ok 1 - a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does
+# tests 1
+# pass 0
+# fail 1
+EXIT 0

@@ -1,0 +1,27 @@
+# pagebot 3-7-adult-normal-sideways on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 19:01:19 EST 2026
+{"stage":"3-7","bot":"adult","setting":"normal","orient":"sideways","wall":154,"end":"shrine","g":146.7,"x":14649,"exitX":14680,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.5s x8191: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.6s x7905: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 9.2s x7321: DotFlick up into the trunk to grab it.Skip tips
+  SAID 10.2s x7236: Dot+1Flick up into the trunk to grab it.Skip tips
+  SAID 12.4s x7055: DotSlide your thumb to creep along.
+  SAID 16.4s x6608: Dot+1Slide your thumb to creep along.
+  SAID 21.5s x6177: Dot+2Slide your thumb to creep along.
+  SAID 25.1s x5783: Dot+1Slide your thumb to creep along.
+  SAID 26.6s x5653: DotFlick up to hop up or over.
+  SAID 68.9s x1676: DotIt was hanging there the whole time?!
+  SAID 72.6s x1171: Dot+1It was hanging there the whole time?!
+  SAID 74.1s x1016: Dot+2It was hanging there the whole time?!
+  SAID 74.6s x877: DotSlide your thumb down to climb down.
+  SAID 75.1s x739: Dot+1Slide your thumb down to climb down.
+  SAID 81.2s x1398: DotSlide your thumb down to climb down.
+  SAID 88.3s x3379: Dot+1Slide your thumb down to climb down.
+  SAID 104.6s x7883: DotI can still hear it humming. It's being very patient with us.
+  SAID 109.7s x8333: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 127.1s x10187: DotThat's our dead end. I hate it from up here too.
+  SAID 141.1s x13120: DotIt's a river. A glowing river.
+  SAID 145.7s x14400: Dot+2It's a river. A glowing river.
+  SAID 146.7s x14649: DotOkay, I take back some of what I said about the dark.
+EXIT 0
+Fri Dec 11 19:03:58 EST 2026

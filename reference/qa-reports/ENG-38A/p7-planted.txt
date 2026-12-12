@@ -1,0 +1,6 @@
+P7 PLANTED: the view leans to the bead only while it flies; landed, back to the drip, Fri Dec 11 11:13:03 EST 2026
+not ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+not ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+# pass 0
+# fail 2
+EXIT 1

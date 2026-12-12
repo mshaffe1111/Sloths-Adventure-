@@ -14,6 +14,7 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import { grottoPic, humArtReady } from '../humArt.ts';
 import { backdropBox, type Backdrop } from '../backdrop.ts';
 import { rootArt, warmRootArt } from '../rootArt.ts';
+import { drawShaftArt, warmBeadRoomArt } from '../beadRoomArt.ts';
 
 class BackdropPiece implements StagePiece {
   readonly kind = 'backdrop';
@@ -27,6 +28,8 @@ class BackdropPiece implements StagePiece {
     for (const b of this.rows) {
       const box = backdropBox(b);
       if (box.x + box.w < x0 || box.x > x1 || box.y + box.h < y0 || box.y > y1) continue;
+      // (3-8's shaft, ENG-38B: the lead's painted rock wall, baked once, beadRoomArt.ts)
+      if (b.kind === 'shaft') { drawShaftArt(ctx, box.x, box.y, box.w, box.h); continue; }
       const pic = b.kind === 'rootKnot' ? rootArt('knot') : grottoPic();
       if (!pic) continue;
       ctx.drawImage(pic, box.x, box.y, box.w, box.h);
@@ -40,6 +43,7 @@ export const BACKDROP_PIECE: PieceKind = {
     if (!stage.backdrops?.length) return null;
     if (stage.backdrops.some((b) => b.kind === 'grotto')) humArtReady(['grotto']);
     if (stage.backdrops.some((b) => b.kind === 'rootKnot')) warmRootArt();
+    if (stage.backdrops.some((b) => b.kind === 'shaft')) warmBeadRoomArt();
     return new BackdropPiece(stage.backdrops);
   },
 };

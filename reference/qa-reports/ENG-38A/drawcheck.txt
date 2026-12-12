@@ -1,0 +1,26 @@
+drawcheck DRAWCHECK_SCENARIOS=3-83,3-84 on e308f42f1 (clean worktree), Fri Dec 11 11:20:46 EST 2026
+draw check: 3-83, 3-84 at q0, upright and sideways, 4 spots each
+[land 16:21:47] 3-83 land 43s 4 spots, 34 counted frames, 107 sites 
+[port 16:21:49] 3-83 port 45s 4 spots, 34 counted frames, 104 sites 
+[port 16:22:31] 3-84 port 43s 4 spots, 33 counted frames, 91 sites 
+[land 16:22:32] 3-84 land 45s 4 spots, 33 counted frames, 98 sites 
+
+✓ 3-83 port
+  note shrunkOver2_5x 2.00 at spot 0 (x 720) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.26/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+✓ 3-84 port
+✓ 3-83 land
+  note shrunkOver2_5x 3.00 at spot 0 (x 720) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.97/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/beadArt.ts:46 (drawBead) 0.26/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+✓ 3-84 land
+  note shrunkOver2_5x 2.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (107 s; raw results in /tmp/drawcheck-UXeD8w)
+EXIT 0

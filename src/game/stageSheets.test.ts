@@ -181,3 +181,14 @@ test('waiting gives up after its time', async () => {
   assert.ok(Date.now() - t0 < 1000);
   releaseWorldArt();
 });
+
+// ENG-38B follow-up (3): the grotto's sheet (hum-grotto, 10-46 MB) only for a 'grotto' backdrop; a 'shaft' backdrop (3-8's, beadRoomArt.ts,
+// baked when the backdrop piece starts) keys nothing: a stage with only a shaft backdrop is never sent to preload the grotto
+test("a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does", async () => {
+  const { buildThreadFixtureStage, threadFixtureLevel } = await import('./threadFixtureStage.ts');
+  const st = buildThreadFixtureStage(threadFixtureLevel('3-82'), 'normal');
+  assert.deepEqual(st.backdrops?.map((b) => b.kind), ['shaft'], 'the shaft hall stands one shaft backdrop');
+  assert.ok(!stageDrawKeys(st).includes('hum-grotto'), `the shaft hall keys no grotto sheet (${stageDrawKeys(st).join(', ')})`);
+  const withGrotto = { ...st, backdrops: [...(st.backdrops ?? []), { kind: 'grotto' as const, x: 900, floor: 1800 }] };
+  assert.ok(stageDrawKeys(withGrotto).includes('hum-grotto'), 'a grotto backdrop keys its sheet');
+});

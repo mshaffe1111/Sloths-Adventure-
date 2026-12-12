@@ -1,0 +1,6 @@
+P7 beadCamera.test.ts GREEN, t-eng-38a tree, Fri Dec 11 11:15:39 EST 2026
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+# pass 2
+# fail 0
+EXIT 0

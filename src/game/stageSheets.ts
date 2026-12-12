@@ -110,10 +110,15 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (3-6 the direct level, direct/level36.ts: its moss curtains (props2: the hush's bushes); its shelves' caps are World 3's caps sheet,
   //  W3_CAP_STAGES; ENG-36R: the row was missing, and the registration check now walks the direct levels)
   '3-6': ['props2'],
-  // (3-7 the direct level, direct/level37.ts: its dark threads (humArt.ts's thread sheet), the painted knot and the river door are their own
-  //  pictures (rootArt.ts, doorArt.ts) drawn beside the grotto sheet's pieces; its roots' caps are World 3's caps sheet, asked for by W3_CAP_STAGES (not listed here: stageSheets.test);
-  //  the old hand-built 3-7's eagle and ferns are no longer drawn)
-  '3-7': ['hum-thread', 'hum-grotto'],
+  // (3-7 the direct level, direct/level37.ts: its dark threads (humArt.ts's thread sheet); the painted knot (its rootKnot backdrop) and the
+  //  river door are their own pictures, baked when their pieces start (rootArt.ts warmRootArt, doorArt.ts): no sheet, and no grotto sheet
+  //  since a backdrop keys hum-grotto only for a 'grotto' (stageDrawKeys.ts, ENG-38B; REL-1211's merge, the lead's ruling 5:15 PM 12-11); its
+  //  roots' caps are World 3's caps sheet, asked for by W3_CAP_STAGES (not listed here: stageSheets.test); the old hand-built 3-7's eagle and
+  //  ferns are no longer drawn)
+  '3-7': ['hum-thread'],
+  // (3-8 the direct level, direct/level38.ts: the fern its book hides by (props2: a fern is a bush); its bead, cradles, light-only ledges
+  //  and shaft wall draw from their own baked pictures, beadArt.ts and beadRoomArt.ts)
+  '3-8': ['props2'],
   '3-9': ['foe:jaguar', 'foe:ocelot'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],

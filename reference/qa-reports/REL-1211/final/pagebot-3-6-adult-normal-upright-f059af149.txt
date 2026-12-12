@@ -1,0 +1,34 @@
+# pagebot 3-6-adult-normal-upright on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 18:46:40 EST 2026
+{"stage":"3-6","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":154.6,"x":34514,"exitX":34550,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[78,78],"endText":"×3 Dot +1 Some! Of... however many. I didn't count. I was busy being fast."}
+  SAID 5.1s x224: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 5.6s x362: Pokey+1Grandma rang a bell when somebody was coming home. Mostly me.
+  SAID 6.6s x647: PokeyGrandma rang a bell when somebody was coming home. Mostly me.
+  SAID 10.6s x1762: DotI'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 12.2s x2185: Dot+1I'm holding the light.Tap here when you've read it. I'll wait!
+  SAID 13.9s x2511: DotNot because I'm brave. Because then I can see.
+  SAID 14.4s x2649: Dot+1Not because I'm brave. Because then I can see.
+  SAID 23s x4674: DotNot because I'm brave. Because then I can see.
+  SAID 29.7s x6150: PokeyIt's a door.
+  SAID 32.8s x6989: Pokey+1It's a door.
+  SAID 34.3s x7413: DotA fern AND a door? Ferns are worse than I thought.
+  SAID 34.8s x7476: Dot+1A fern AND a door? Ferns are worse than I thought.
+  SAID 37.9s x8063: Dot+2A fern AND a door? Ferns are worse than I thought.
+  SAID 39.9s x8376: Dot+3A fern AND a door? Ferns are worse than I thought.
+  SAID 41.9s x8853: DotFlick up to hop up or over.Skip tips
+  SAID 42.4s x8991: Dot+2Flick up to hop up or over.Skip tips
+  SAID 44.5s x9562: DotSlide your thumb up to climb.
+  SAID 45.5s x9792: Dot+1Slide your thumb up to climb.
+  SAID 47s x10206: DotSlide your thumb up to climb.
+  SAID 58.7s x13016: DotThat was just dew. Dew is a liar.
+  SAID 64.3s x14360: Dot+1That was just dew. Dew is a liar.
+  SAID 65.3s x14646: PokeyHold it steady. I'll do the crouching.
+  SAID 100s x23870: DotFlick up by the post to grab on.
+  SAID 102.6s x24219: DotSlide your thumb to creep along.
+  SAID 112.8s x25395: Dot+1Slide your thumb to creep along.
+  SAID 117.9s x26485: DotShaky branches drop. Don't stop on them!
+  SAID 130.6s x28712: DotSlide your thumb down to climb down.
+  SAID 151.6s x33831: DotSome! Of... however many. I didn't count. I was busy being fast.
+  SAID 153.6s x34311: Dot+1Some! Of... however many. I didn't count. I was busy being fast.
+EXIT 0
+Fri Dec 11 18:49:34 EST 2026

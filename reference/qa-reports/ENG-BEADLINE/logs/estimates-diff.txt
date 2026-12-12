@@ -1,0 +1,8 @@
+76,78c76,78
+< 3-8@null: typical 90.6 fast 73.6
+< 3-8@371001: typical 90.6 fast 73.6
+< 3-8@664213: typical 90.6 fast 73.6
+---
+> 3-8@null: typical 148.6 fast 120.7
+> 3-8@371001: typical 148.6 fast 120.7
+> 3-8@664213: typical 148.6 fast 120.7

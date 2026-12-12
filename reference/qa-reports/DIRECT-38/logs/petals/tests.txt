@@ -1,0 +1,15 @@
+tests on f177da2a1 + petals, 7:06 PM
+# bots to the shrine: 10/10; the quickest 149.9 s
+# Subtest: the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+ok 1 - the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+# Subtest: the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+ok 5 - the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+# Subtest: played: each of 3-8's says lines is said once, where the file put it, on both settings
+ok 11 - played: each of 3-8's says lines is said once, where the file put it, on both settings
+# PLAYED World 3: 3-1 169.7 gen2 | 3-2 173.0 | 3-3 160.2 | 3-4 201.3 | 3-5 172.6 | 3-6 212.9 | 3-7 211.7 | 3-8 148.6 | 3-9 337.4
+# FORKS counts: the old population, designed layouts: odd stages ordinary 21 reversed 20; every old-generator stage ordinary 35 reversed 35. 31 old-generator stages (the fixed 0.10.7 population; 3-5, 3-6, 3-8 now direct, built here as the old generator laid it) x 3 variants: 12 builds with one fork, 5 of them reversed (at most half); 81 builds with 2+ forks, 16 of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)
+# tests 73
+# pass 73
+# fail 0
+# todo 0
+end 7:12 PM

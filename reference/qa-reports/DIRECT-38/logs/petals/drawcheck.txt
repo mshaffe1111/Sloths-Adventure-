@@ -1,0 +1,8 @@
+drawcheck 3-8 alone on d205ecbb1, 7:13 PM
+      src/game/beadArt.ts:46 (drawBead) 0.25/frame  | ctx.drawImage(baked, -w / 2, -h / 2, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (78 s; raw results in /tmp/drawcheck-KrITLf)
+EXIT 0

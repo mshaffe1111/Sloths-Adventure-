@@ -1,0 +1,17 @@
+src/game/climbTime.test.ts
+src/game/gaitTime.test.ts
+src/game/gen2/glowStops.test.ts
+src/game/gen2/pipeline.test.ts
+src/game/gen2/tower.test.ts
+src/game/gen2/w5Arena.test.ts
+src/game/gen2/w6Game.test.ts
+src/game/gen2/w6Swing.test.ts
+src/game/gen2/w7Game.test.ts
+src/game/gen2/w7Swing.test.ts
+src/game/gen2/worlds/w3.test.ts
+src/game/gen2/worlds/w5.test.ts
+src/game/gen2/worlds/w6.test.ts
+src/game/gen2/worlds/w7.test.ts
+src/game/meecaStage.test.ts
+src/game/stage11.test.ts
+src/game/stageQuality.test.ts

@@ -1,0 +1,11 @@
+# lines trace 3-7-kid-easy-upright on f059af149cf5e2236101ce04d4f024e79991cd4b
+ok         8500 -> x8191   lag  -309 @   2.6s  Dot    Do you hear humming? I don't like hummin
+MISSING    9900  Dot    Dead end. Lovely.
+MISSING   10250  Dot    The humming's coming from over there. Across. Wh
+ok         1200 -> x1690   lag   490 @  70.0s  Dot    It was hanging there the whole time?!
+ok         8300 -> x8317   lag    17 @ 112.6s  Dot    That's the big knot! We were down there!
+ok        10100 -> x10159  lag    59 @ 129.7s  Dot    That's our dead end. I hate it from up h
+ok        12900 -> x13098  lag   198 @ 143.8s  Dot    It's a river. A glowing river.
+ok        14250 -> x14646  lag   396 @ 149.6s  Dot    Okay, I take back some of what I said ab
+MISSING   14550  Pokey  We just weren't listening yet.
+BAR FAIL (3)

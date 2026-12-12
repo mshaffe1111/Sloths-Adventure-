@@ -1,0 +1,23 @@
+# pagebot 3-8-adult-normal-upright on 4a0c214f02c04599b7a5bcd6bebd784e855402b6 (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 20:17:34 EST 2026
+{"stage":"3-8","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":149.9,"x":16906,"exitX":16940,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":42,"refetch":1,"set":0,"toss":21,"throw":20,"cradle":3},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"×3 Pokey +1 Every light I throw is somewhere I can stand."}
+  SAID 2.5s x619: DotWho turned the threads off? Not me. I want that on record.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1317: DotOoh, warm! Put it down. Let it look.
+  SAID 6.7s x1508: Dot+1Ooh, warm! Put it down. Let it look.
+  SAID 10.8s x2273: Dot+2Ooh, warm! Put it down. Let it look.
+  SAID 12.3s x2537: DotHeavy enough to hold a door. Unlike me.
+  SAID 12.9s x2559: Dot+1Heavy enough to hold a door. Unlike me.
+  SAID 15.4s x2820: DotHeavy enough to hold a door. Unlike me.
+  SAID 16.9s x3104: Dot+1Heavy enough to hold a door. Unlike me.
+  SAID 19s x3225: DotThrow it up! It knows the way.
+  SAID 23.1s x3663: Dot+1Throw it up! It knows the way.
+  SAID 25.1s x3915: DotToss it over first. Then we follow the light.
+  SAID 70.5s x9776: DotSlide down beside the fern to search it.Skip tips
+  SAID 78.6s x10911: DotDid... the dark just blink?
+  SAID 106.1s x13394: DotThrow it up, follow it up. That's the whole trick?
+  SAID 106.6s x13486: Dot+1Throw it up, follow it up. That's the whole trick?
+  SAID 113.8s x13633: PokeyIt always was.
+  SAID 148.9s x16667: PokeyEvery light I throw is somewhere I can stand.
+  SAID 149.9s x16906: Pokey+1Every light I throw is somewhere I can stand.
+EXIT 0
+Fri Dec 11 20:20:30 EST 2026

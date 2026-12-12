@@ -1,0 +1,26 @@
+# pagebot 3-7-kid-easy-upright on f059af149cf5e2236101ce04d4f024e79991cd4b (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 19:03:59 EST 2026
+{"stage":"3-7","bot":"kid","setting":"easy","orient":"upright","wall":158,"end":"shrine","g":149.6,"x":14646,"exitX":14680,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[33,33],"endText":"×3 Dot +2 Okay, I take back some of what I said about the dark."}
+  SAID 2.6s x8191: DotDo you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 3.1s x8043: Dot+1Do you hear humming? I don't like humming I can't see.Tap here when you've read it. I'll wait!
+  SAID 5.8s x7626: DotFlick up into the trunk to grab it.Skip tips
+  SAID 10.4s x7235: DotSlide your thumb to creep along.
+  SAID 21.8s x6180: Dot+1Slide your thumb to creep along.
+  SAID 24.9s x5832: DotFlick up to hop up or over.
+  SAID 32.7s x5119: Dot+1Flick up to hop up or over.
+  SAID 35.7s x4833: DotA flag! Fall, and you start again here.
+  SAID 70s x1690: DotIt was hanging there the whole time?!
+  SAID 73.5s x1253: Dot+1It was hanging there the whole time?!
+  SAID 75.5s x960: Dot+2It was hanging there the whole time?!
+  SAID 76s x822: DotSlide your thumb down to climb down.
+  SAID 76.5s x684: Dot+1Slide your thumb down to climb down.
+  SAID 82.7s x986: DotSlide your thumb down to climb down.
+  SAID 99.6s x5666: DotI can still hear it humming. It's being very patient with us.
+  SAID 112.6s x8317: DotThat's the big knot! We were down there! ...We are very high.
+  SAID 129.7s x10159: DotThat's our dead end. I hate it from up here too.
+  SAID 143.8s x13098: DotIt's a river. A glowing river.
+  SAID 148s x14268: Dot+1It's a river. A glowing river.
+  SAID 148.5s x14415: Dot+2It's a river. A glowing river.
+  SAID 149.6s x14646: DotOkay, I take back some of what I said about the dark.
+EXIT 0
+Fri Dec 11 19:06:46 EST 2026

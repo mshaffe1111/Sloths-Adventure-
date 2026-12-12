@@ -11,7 +11,7 @@ import type { LevelConfig } from './types.ts';
 // (the hand-built 3-1 went with its plan, KIT-W3a-al by the lead's ruling 12-02: new replaces old; the listed 3-1's beats are w3Row31.test's
 // (the design's 14 in order, every roll), its darks dark.test/darkBots/w3Dark31's, its way to the exit the finish probe's)
 type W3 = '3-2' | '3-3' | '3-4' | '3-5' | '3-6' | '3-7' | '3-8' | '3-9';
-const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-2': 'stealth', '3-3': 'purge', '3-4': 'ascent', '3-5': 'stealth', '3-6': 'relic_hunt', '3-7': 'relic_hunt', '3-8': 'vine_runner', '3-9': 'gauntlet' };
+const TYPE: Record<W3, LevelConfig['objectiveType']> = { '3-2': 'stealth', '3-3': 'purge', '3-4': 'ascent', '3-5': 'stealth', '3-6': 'relic_hunt', '3-7': 'relic_hunt', '3-8': 'sprint', '3-9': 'gauntlet' };
 const cfg = (id: W3): LevelConfig =>
   ({
     worldIndex: 3, miniIndex: Number(id.split('-')[1]), id, name: id, objectiveType: TYPE[id], targetCount: 1, timeLimit: 0, levelWidth: 9000,

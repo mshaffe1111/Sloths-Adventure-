@@ -76,7 +76,7 @@ export const STAGE_LINES: Record<string, string> = {
   '3-5': 'Grandma always said these vines were asleep. Most of them were. I threw a pebble for the one that wasn\'t.',
   '3-6': "Grandma's things, tucked in among the ferns. I crouched and said hello to a great many ferns.",
   '3-7': "Past the dead end, something hummed. We went the long way round to find it. The long way is my best way.",
-  '3-8': "Swung past the thorns without touching one. Hanging still is the thing I'm best at. It finally paid off.",
+  '3-8': "Threw a glow-bead up and climbed after it, eight times. Dot calls it a trick. I'm just good at waiting.",
   '3-9': 'They closed a ring around me, ocelots and a jaguar. I broke out of it. Slowly, but out.',
   '3-10': "Outwaited the Prowler in the dark. Two hours. I've waited longer than that for a vine to end.",
   // World 4 · Mist Cascades

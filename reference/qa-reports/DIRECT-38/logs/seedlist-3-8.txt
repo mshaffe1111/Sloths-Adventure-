@@ -1,0 +1,3 @@
+seedlist 3-8 --check on 8796de86f, 3:03 PM
+seedlist: no listed stage "3-8" (src/game/gen2/listed.ts)
+EXIT 2
