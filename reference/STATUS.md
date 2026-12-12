@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -154,3 +154,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   lead CHECKED 12 frames: the post 330 tall reads unjumpable beside Pokey; the bat's flip and bloom; the cub lying down and the lift).
   Final runs on 21724b52a running (tsc, generality, validateStage, bots 1-12 + --off, plants, lock, touched, drawcheck). Stills go in
   as JPG from now on (54 MB of PNG this round).
+- 5:00 PM Look 27 fired (done at 4:53 PM; everything since answered). ENG-39A REPORTED on 21724b52a: tsc 0, generality PASS,
+  validateStage [] 3-81/3-80, bots 1-12 18/18 PASS and --off 18/18 FAIL, 10 plants RED; lock, touched, drawcheck running. Its
+  stills now JPG (ddbd81bbb). RELEASE NOTE: t-eng-39a's history holds ~54 MB of PNG (2d8f12b76, 0b913fb6b): 3-9's release takes
+  the lane by squash, never a merge commit. Look 28 armed (trig_01BpBV6vnpEfywQXJHYWvXuD). ENG-39C starts when ENG-39A is accepted.
