@@ -2833,10 +2833,6 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
       }
       const b = mk(cx, c.y, c.w, 'branch', 0);
       layIds.add(b.id);
-      // (the tower's own catch is a catch bough too: fallJoints lays it level with a floor it meets in the walk-under band, if it still
-      //  catches; 3-1's down tower laid a 180 px catch with its bottom flush with a stair stone's top beside it, and he walked under it,
-      //  layouts 17-40 and rollGuard's roll 217225; ENG-TOOLS 12-12. Its lip is a storey's clearance over it, TOWER.catchW's rule)
-      FALL_MARKS.catches.set(b, TOWER.clear);
       (mine.find((q) => q.pieces.some((pp) => pp.platform.x < cx + c.w && pp.platform.x + pp.platform.width > cx && pp.platform.y < c.y && pp.platform.y > c.y - TOWER.fall)) ?? sections[sections.length - 1])?.seam.push(b);
     }
   };
