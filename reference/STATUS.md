@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -224,3 +224,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   updateLeads line split the follow/watch else-if, so on 2-3's follow stages the watcher also ran (follow.test RED); fixed, 22/22.
   KID_RUNS_59 re-recorded 18->17 by the lip fix (goal 5 unchanged, as the test says). Head 25193ec42; touched again, drawcheck,
   stills; (c) ~7:00, inside its 7:22 hard stop.
+- 6:14 PM ENG-39C PLAN (a) at 6:12 PM, GO from the lead. B4: parade.ts + paradePiece + paradeArt (Beat.parades: run, trigger, on Wire,
+  look, bloom; fixed pool), the hall mouth a dimmed crop of prowler-lair.webp on a far layer (Beat.hall). B5: NOT a kit room (bots
+  are put past rooms): Beat.friends with pieces on `want:<id>`: steps (pup on the mum's back, ONE step; mum-curl alone if it already
+  holds the pup), root (Rope.off until the bats land), light. LIGHT: today a dark hold can be grabbed unseen (CHECKED by it in code);
+  RULED: the light is the KEY via 3-8's light-only ledge if it costs 20 min or less, else the sign. friendsFaults: every piece's want
+  must be required (an opens wall between spawn and foot). Cut: the ocelot from beat 1. Kept: the look turn. Budget 2 h 30, hard
+  stop 3 h from GO. 3-9 for Matt: pieces ~9:30 PM, then DIRECT-39 (2-3 h), then the release: 'push' tomorrow morning, honestly.
