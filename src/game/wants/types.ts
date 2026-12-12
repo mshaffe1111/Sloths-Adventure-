@@ -22,10 +22,13 @@ import type { ItemVariant } from '../puzzleKit.ts';
 export type WantTest =
   /** hang STILL on the row's hook rope (WantRow.hook) for `seconds`; letting go, or creeping along it, starts the count again (the bat) */
   | { kind: 'hangNear'; seconds: number }
-  /** the puzzle kit's trader whose id is this want's id has taken `item` (puzzlePlay.ts trader done: the pangolin mum and her pup) */
+  /**
+   * the puzzle kit's trader whose id is this want's id has taken `item` (WantFacts.traded: the pangolin mum and her pup). While he
+   * carries `item` (WantFacts.carrying) inside its lane (WantRow.lane), its body is HELD: it tells, and never acts (WantState.hold)
+   */
   | { kind: 'delivered'; item: ItemVariant }
-  /** its follower (by id) has reached its home (the salamander led home at its own pace) */
-  | { kind: 'ledHome'; follower: string }
+  /** its follower (the one whose id is this want's id) has reached its home (the salamander led home at its own pace: WantFacts.home) */
+  | { kind: 'ledHome' }
   /**
    * `rounds` rounds endured (Easy its own count). A round: its body's act has run since the last round (a drop, dodged or not), AND he
    * has come back within `sit.r` px of its post (WantRow.seat) and held still `sit.seconds` (the jaguar cub: he climbs back to sit
@@ -67,6 +70,9 @@ export interface WantRow {
   facing?: 1 | -1;
   /** hangNear: the empty root beside it (laid as a direct/lay.ts Root: its ends, and how far over this want's floor) */
   hook?: { x0: number; x1: number; up: number };
+  /** its body's ground (a body that moves: the pangolin's rolling lane), x0..x1; absent, its body stays at its post. A 'delivered'
+   *  want holds its body while he carries its item inside this lane */
+  lane?: { x0: number; x1: number };
   /** endured: where he sits beside it (x0..x1 on the floor at y), outside its act's reach */
   seat?: { x0: number; x1: number; y: number };
   /** endured: when he first comes past x `at`, its first act aims at the fallen fruit at x `fruit` (its full tell first: the one door) */
@@ -99,6 +105,22 @@ export interface WantState {
   acts: number;
   taught: boolean;
   bump: number;
+  /** its body is held this step (a 'delivered' want while he carries its item in its lane): it tells, and never acts. The want step
+   *  sets it (wants/core.ts) and the runner hands it to the body (PredatorState.held); nothing else writes it */
+  hold: boolean;
+}
+
+/**
+ * The world as the core step reads it, through facts the engine fills beside its want step (engine.ts stepWants): the core never imports
+ * the puzzle kit or the follower. Each reads by the WANT's id (its trader's and its follower's ids are the want's own)
+ */
+export interface WantFacts {
+  /** the kit's trader with this id has taken what it wants (puzzlePlay.ts) */
+  traded(id: string): boolean;
+  /** the follower with this id is home */
+  home(id: string): boolean;
+  /** he is carrying this item now (the puzzle kit's carry) */
+  carrying(item: ItemVariant): boolean;
 }
 
 /** what happened on a step, for the sounds, the art and Dot */
