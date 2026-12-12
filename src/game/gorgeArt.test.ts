@@ -35,6 +35,20 @@ test('the check refuses a face, a lip or a mist outside the world (planted)', ()
   assert.throws(() => layDirect(threadFixtureLevel(CLAW_TOY), bad, 'normal'), /gorge face/);
 });
 
+test('a lip\'s root end sits in rock at its height, never floating (planted)', () => {
+  const W = { width: 3000, height: 1000 };
+  const rock = [{ x: 0, y: 200, width: 400, height: 300, type: 'solid' }];
+  // (its break at the right: the root end is its left, x 390, inside the rock; mirrored, its right end, x 1128, over nothing)
+  assert.deepEqual(gorgeFaults({ faces: [], lips: [{ x: 390, y: 210 }], mists: [] }, W, rock), []);
+  assert.match(gorgeFaults({ faces: [], lips: [{ x: 390, y: 210, flip: true }], mists: [] }, W, rock).join(), /root end \(x 1128\) floats/);
+  assert.match(gorgeFaults({ faces: [], lips: [{ x: 600, y: 210 }], mists: [] }, W, rock).join(), /floats/, 'out in the air');
+  assert.match(gorgeFaults({ faces: [], lips: [{ x: 390, y: 600 }], mists: [] }, W, rock).join(), /floats/, 'under the rock, not at its height');
+  // and the level's own check: 4-82 without its cut ledge's rock does not lay
+  const bad = clawToyLayout('normal');
+  bad.beats[1].floors = bad.beats[1].floors!.slice(0, 2);
+  assert.throws(() => layDirect(threadFixtureLevel(CLAW_TOY), bad, 'normal'), /root end .* floats/);
+});
+
 test('the toys lay the gorge, the lip just over the creep\'s root, and the engine runs it on its three layers', () => {
   for (const s of ['normal', 'easy'] as const) {
     const st = layDirect(threadFixtureLevel(CLAW_TOY), clawToyLayout(s), s);

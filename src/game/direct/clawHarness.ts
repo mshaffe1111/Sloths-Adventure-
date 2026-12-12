@@ -32,6 +32,8 @@ export const CLAW_ROW = {
   lipOver: 8, mistTop: 790,
   /** the overhang's lip runs this far past the shelf on its break side (px: the painted break starts about this far inside the picture) */
   lipPast: 110,
+  /** the cut ledge's rock mass over the walk (x), its underside this far over the floor (px: he walks under it) */
+  mass: [1650, 1838] as const, massFoot: 140,
   flag: 2620,
   /** the hop gaps (110 px: a single jump) and their catch floors 100 down */
   gaps: [[2900, 3010], [3250, 3360]] as const, catchDown: 100,
@@ -41,6 +43,8 @@ export const CLAW_ROW = {
 
 export function clawToyLayout(setting: Setting): DirectLayout {
   const T = CLAW_ROW;
+  /** the creep lip's top (its underside `lipOver` over the root): the cut ledge's top */
+  const lipTop = T.ledge - T.rootUp[setting] - T.lipOver - 140;
   const [g1, g2] = T.gaps;
   return {
     width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.ledge },
@@ -59,6 +63,9 @@ export function clawToyLayout(setting: Setting): DirectLayout {
         floors: [
           { x0: T.face, x1: T.pit[0], y: T.ledge, style: 'moss_stone' },
           { x0: T.overhang[0], x1: T.overhang[1], y: T.ledge - T.overhangUp, thin: 30, style: 'moss_stone' },
+          // (THE CUT LEDGE: rock over his head, its underside `massFoot` over the floor, out of his reach; both lips come out of it, the
+          //  overhang's to the left and the creep's to the right: a lip's root end always sits in rock, lay.ts gorgeFaults)
+          { x0: T.mass[0], x1: T.mass[1], y: lipTop, thin: T.ledge - T.massFoot - lipTop, style: 'moss_stone' },
         ],
         tug: { x: T.tugAt, toward: (T.overhang[0] + T.overhang[1]) / 2 },
         // (the overhang drawn as the cut ledge's lip, its break toward the rock, over the shelf's plank: never the kit's floating plank)
@@ -71,7 +78,7 @@ export function clawToyLayout(setting: Setting): DirectLayout {
         name: 'C the creep', x0: T.pit[0], x1: T.pit[1],
         roots: [{ x0: T.pit[0] - T.over, x1: T.pit[1] + T.over, floor: T.ledge, up: T.rootUp[setting], required: true }],
         // (the cut ledge's lip over the creep: its dark underside the root's ceiling, a few px over the root)
-        lips: [{ x: T.pit[0] - T.over - 20, y: T.ledge - T.rootUp[setting] - T.lipOver - 140 }],
+        lips: [{ x: T.pit[0] - T.over - 20, y: lipTop }],
       },
       {
         name: 'D the hop gaps', x0: T.pit[1], x1: T.crumbleGap[0],

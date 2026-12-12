@@ -1,4 +1,4 @@
-ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 4730957dc, clean worktree
+ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 31a3eaac8, clean worktree
 upright normal {"stage":"4-82","claw":true}
 shot 1-ground-upright.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":870,"on":true,"tug":false,"scr":{"x":116,"y":640}},"guideDotShown":false}
 shot 2-vine-upright.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":686,"y":693,"on":true,"tug":false,"scr":{"x":123,"y":484}},"guideDotShown":false}
@@ -11,7 +11,7 @@ shot 1-ground-sideways.png {"px":420,"py":900,"climbing":false,"hanging":false,"
 shot 2-vine-sideways.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":686,"y":693,"on":true,"tug":false,"scr":{"x":323,"y":139}},"guideDotShown":false}
 shot 3-tug-at-the-rock-sideways.png {"px":1034,"py":700,"climbing":false,"hanging":false,"dot":{"x":1070,"y":670,"on":true,"tug":true,"scr":{"x":342,"y":193}},"guideDotShown":false}
 shot 4-under-the-overhang-sideways.png {"px":1510,"py":700,"climbing":false,"hanging":false,"dot":{"x":1540,"y":670,"on":true,"tug":false,"scr":{"x":336,"y":193}},"guideDotShown":false}
-shot 5-root-creep-sideways.png {"px":2026,"py":605,"climbing":false,"hanging":true,"dot":{"x":2034,"y":517,"on":true,"tug":false,"scr":{"x":322,"y":151}},"guideDotShown":false}
+shot 5-root-creep-sideways.png {"px":2026,"py":605,"climbing":false,"hanging":true,"dot":{"x":2034,"y":517,"on":true,"tug":false,"scr":{"x":321,"y":151}},"guideDotShown":false}
 shot 6-crumble-shelf-sideways.png {"px":3410,"py":700,"climbing":false,"hanging":false,"dot":{"x":3440,"y":670,"on":true,"tug":false,"scr":{"x":336,"y":193}},"guideDotShown":false}
 shots 12
 no page errors

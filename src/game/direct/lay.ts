@@ -489,7 +489,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const blind = lampFaults({ lamp, platforms, zones, enemies, width: L.width }, easy);
   if (blind.length) throw new Error(`direct level ${config.id}: ${blind.join('; ')}`);
   // (4-1's painted gorge: each piece inside the world, gorgeFaults)
-  const badGorge = gorgeFaults(gorge, { width: L.width, height: L.height });
+  const badGorge = gorgeFaults(gorge, { width: L.width, height: L.height }, platforms);
   if (badGorge.length) throw new Error(`direct level ${config.id}: ${badGorge.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
   const badRocks = rockRowFaults(rocks, platforms);
@@ -730,8 +730,14 @@ export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArr
   return out;
 }
 
-/** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span) */
-export function gorgeFaults(g: GorgeRow, world: { width: number; height: number }): string[] {
+/** a lip's ROOT END (the end away from its break) sits in rock: a solid within this far of it across, standing from at most `top` px
+ *  under the lip's top to at least `foot` px over its underside (the lead, 12-12: "the level line lays each lip with its root end against
+ *  rock at its height", never floating in air) */
+export const LIP_ROOT = { across: 12, top: 24, foot: 24 } as const;
+
+/** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span), and each lip's
+ *  root end in rock at its height (`platforms` given) */
+export function gorgeFaults(g: GorgeRow, world: { width: number; height: number }, platforms?: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>): string[] {
   const out: string[] = [];
   const inside = (x0: number, x1: number, y0: number, y1: number) => x0 >= 0 && x1 <= world.width && y0 >= 0 && y1 <= world.height && x1 > x0 && y1 > y0;
   for (const f of g.faces) if (!inside(f.x0, f.x1, f.top, f.bottom)) out.push(`gorge face ${f.x0}..${f.x1}, ${f.top}..${f.bottom}: not inside the world`);
@@ -739,6 +745,13 @@ export function gorgeFaults(g: GorgeRow, world: { width: number; height: number 
     const w = l.w ?? GORGE_ART.lip.w;
     if (!(w > 0 && w <= GORGE_ART.lip.w)) out.push(`ledge lip at x ${l.x}: width ${w} (1..${GORGE_ART.lip.w}: a lip is cropped, never stretched)`);
     else if (!inside(l.x, l.x + w, l.y, l.y + GORGE_ART.lip.h)) out.push(`ledge lip at x ${l.x}, y ${l.y}: not inside the world`);
+    else if (platforms) {
+      // (its break is at the picture's right: the root end is its left, or its right when mirrored)
+      const root = l.flip ? l.x + w : l.x;
+      const held = platforms.some((p) => p.type !== 'fragile' && root >= p.x - LIP_ROOT.across && root <= p.x + p.width + LIP_ROOT.across
+        && p.y <= l.y + LIP_ROOT.top && p.y + p.height >= l.y + GORGE_ART.lip.h - LIP_ROOT.foot);
+      if (!held) out.push(`ledge lip at x ${l.x}, y ${l.y}: its root end (x ${Math.round(root)}) floats: lay it against rock at its height (a solid from y ${Math.round(l.y + LIP_ROOT.top)} or over down to y ${Math.round(l.y + GORGE_ART.lip.h - LIP_ROOT.foot)} or under)`);
+    }
   }
   for (const m of g.mists) if (!inside(m.x0, m.x1, m.top, m.bottom)) out.push(`mist ${m.x0}..${m.x1} from y ${m.top}: not inside the world`);
   return out;
