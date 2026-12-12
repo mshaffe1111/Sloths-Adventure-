@@ -244,3 +244,11 @@
 # file tools/inspect/wheelBoard.test.ts
 # file tools/inspect/wheelRide.test.ts
 # file tools/inspect/wheelStepOff.test.ts
+not ok 1195 - a log on a stump is thin and its stump meets its underside (conditions 1)
+not ok 1199 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+# EXIT 1
+# tests 1996
+# pass 1993
+# fail 2
+# cancelled 0
+# skipped 0

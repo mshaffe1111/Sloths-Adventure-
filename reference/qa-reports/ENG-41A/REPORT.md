@@ -43,7 +43,7 @@ Also shipped separately on the lead's word: **t-eng-w4grit** 4f2b1f74e (the w4Gr
 |---|---|---|
 | tsc | `tsc EXIT 0` (66498fe03) | logs/tsc-generality.txt |
 | generalitycheck | `103 engine files ... 26 literals, 26 known` PASS | logs/tsc-generality.txt |
-| touched tests (tools/team/touched.ts vs db2b3351a) | TOUCHED_LINE | logs/touched.txt |
+| touched tests (tools/team/touched.ts vs db2b3351a) | 245 files: `# tests 1996 # pass 1993 # fail 2`, EXIT 1. The 2 fails (mixer/stumps.test.ts:40 'no log on a stump was laid', mixer/support.test.ts:27 'no seated island-earth stone in gen2 1-1 seeds 1-24') are INHERITED: alone on base db2b3351a, `# tests 5 # pass 3 # fail 2`, the same two (logs/inherited-base.txt). The first run was killed at 26 min by the 30-min background cap: my miss | logs/touched.txt |
 | castBots + careful, each toy, seeds 1-12, both settings | `4-81 132/132 PASS`, `4-82 132/132 PASS`, `4-83 132/132 PASS`, EXIT 0 | logs/p6-bots-final.txt |
 | validateStage, each toy, both settings | all six `[]`, EXIT 0 | logs/tsc-generality.txt |
 | planted faults, one per piece | P1: 6 plants, 5 caught at once; 'a hold in the air' was NOT caught until I added a jump over the ledge's spot to the test, then caught (p1-planted.txt); the intro card 2 RED (p16-planted.txt), P2 RED on base 2 fail (p2-red-base.txt), P3/P4/P5 7/7 (p345-planted.txt), P6 5/22 vs 22/22 (p16-planted.txt), grit (grit-planted.txt), lip root (lip-planted.txt) | logs/ |
