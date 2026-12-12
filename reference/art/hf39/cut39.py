@@ -1,5 +1,5 @@
 # cut39.py: key the flat light-grey background off 3-9's painted takes, trim, scale one creature's poses alike, save keyed WebP.
-# usage: python cut39.py plan.json OUTDIR   (plan: {"groups": [{"name", "pxPerWorld", "worldLong", "base", "items": [[out, src, flip, grade]]}]})
+# usage: python cut39.py plan.json OUTDIR   (plan: {"groups": [{"name", "pxPerWorld", "worldLong", "base", "items": [[out, src, flip, grade, fit?]]}]})
 import json, sys, os
 import numpy as np
 from PIL import Image
@@ -50,18 +50,21 @@ for g in plan['groups']:
     bb = base.getchannel('A').point(lambda v: 255 if v > 128 else 0).getbbox()
     long_px = max(bb[2] - bb[0], bb[3] - bb[1])
     s = g['pxPerWorld'] * g['worldLong'] / long_px  # one scale for every pose of this creature
-    for name, src, flip, gr in g['items']:
+    for it in g['items']:
+        name, src, flip, gr = it[:4]
+        fit = len(it) > 4 and it[4]  # a walking pose: its long side is drawn the base's length, so the animal never grows or shrinks mid-walk
         im, bg = key(Image.open(src))
         if flip == 'rot': im = im.rotate(90, expand=True)
         elif flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
         if gr: im = grade(im, gr[0], gr[1])
         bx = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
         im = im.crop((max(0, bx[0] - 4), max(0, bx[1] - 4), min(im.width, bx[2] + 4), min(im.height, bx[3] + 4)))
-        im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+        k = g['pxPerWorld'] * g['worldLong'] / max(im.width, im.height) if fit else s
+        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
         im.save(f'{out}/{name}.webp', 'WEBP', lossless=True, exact=True)
         a = np.asarray(im.getchannel('A'))
         sizes[name] = {'px': [im.width, im.height], 'world': [round(im.width / g['pxPerWorld'], 1), round(im.height / g['pxPerWorld'], 1)],
                        'pxPerWorld': g['pxPerWorld'], 'src': src, 'flip': bool(flip), 'grade': gr, 'clear': round(float((a == 0).mean()), 3),
-                       'bg': [int(v) for v in bg]}
+                       'bg': [int(v) for v in bg], 'fit': bool(fit)}
         print(name, im.size, sizes[name]['clear'])
 json.dump(sizes, open(f'{out}/sizes.json', 'w'), indent=1)
