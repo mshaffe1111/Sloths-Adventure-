@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -792,6 +792,16 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   blink, shaft pair, Pokey's out line); stills looked at: dark with light pools, the petals glowing along the floors. The built page's 3-8
   start is LIT on a fresh profile, same on dev: 3-8's dark zone starts at x 500 (level38.ts X.dark), past the start; by design, not a fault.
   REL: lock 2 run 1 byte-identical to the pre-ENG-QUICK lock; run 2 cut by REL's container restart, re-running; refreeze after it.
+- 8:13 PM: LANE LOOK 19. FREEZE 2 = 4a0c214f02c04599b7a5bcd6bebd784e855402b6 (REL), CI run 48911206870 in progress (CHECKED: created on
+  that head). CHECKED by the lead: freeze 2's code = ce4e06fc5 exactly (0 lines outside reference/), and vs freeze 1 only level38.ts,
+  stageTime.ts, eraRoll.ts: the pre-built test link IS the release code. REPORTED by REL: castBots 3-8 s1-12 on ce4e06fc5 108 rows to the
+  shrine, 0 rescues, 0 hits, 0 unlit, 2 water lives = the known kid N s8 / child E s4; lock run 1 on ce4e06fc5 byte-identical to
+  775b3d97f's (ENG-QUICK moves no build). ENG-QUICK DONE: lock 16 base vs head `lock: 102/102 stages unchanged` (CHECKED in its log);
+  report final 9ee822d8c; engine session ARCHIVED, cost $64.88 whole session (ENG-37C + ENG-QUICK; ENG-QUICK about $11).
+  ENG-FALL report 812f714ec (all but the touched line): the lead looked at three before/after pairs (1-1 N L3 joint sideways, 4-1 N L1
+  step sideways, 1-1 E L4 joint upright): the new halfway step on 4-1 is a short stone slab in the stage's own art; the 1-1 joints read
+  as ground; no rough spot seen. Its report does not yet carry rollGuard slots ON / fallScan every live stage / the 4-1 OPEN finding /
+  the slots:false removal step (asked 7:25 and 7:50): checked at its final. Lane look 20 armed +30 min.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
