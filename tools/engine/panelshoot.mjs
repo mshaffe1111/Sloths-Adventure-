@@ -59,6 +59,8 @@ try {
       if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
       const page = await ctx.newPage();
       page.on('pageerror', (e) => errors.push(`${orient.id}: ${e.message.slice(0, 200)}`));
+      // (a draw that throws is caught by the engine's frame guard and logged, never a page error: read the console too)
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(`${orient.id} console: ${m.text().slice(0, 300)}`); });
       const T0 = Date.UTC(2026, 11, 12, 20);
       await page.clock.install({ time: T0 });
       await page.clock.pauseAt(T0 + 1000);
@@ -85,7 +87,9 @@ try {
         const e = window.__engine(); const z = e.zoom || 1; const p = e.player;
         const card = document.querySelector('.stage-panel')?.getBoundingClientRect();
         const dotEl = document.querySelector('.dg-dot');
-        const dot = dotEl?.getBoundingClientRect();
+        // (Dot on his claw is drawn on the stage, pieces/clawPiece.ts: her box round her place there; else the guide's own)
+        const cl = e.pieces.find((q) => q.kind === 'claw')?.st;
+        const dot = cl?.on ? { x0: (cl.x - 30 - e.camera.x) * z, x1: (cl.x + 30 - e.camera.x) * z, y0: (cl.y - 50 - e.camera.y) * z, y1: (cl.y + 6 - e.camera.y) * z, width: 1 } : dotEl?.getBoundingClientRect();
         // (his drawn body: about 90 px tall and 80 wide round his middle, POKEY_H, with a little room)
         const he = { x0: (p.x - 44 - e.camera.x) * z, x1: (p.x + 44 - e.camera.x) * z, y0: (p.y - 100 - e.camera.y) * z, y1: (p.y + 4 - e.camera.y) * z };
         const r = (b) => b && { x0: Math.round(b.left ?? b.x0), x1: Math.round(b.right ?? b.x1), y0: Math.round(b.top ?? b.y0), y1: Math.round(b.bottom ?? b.y1) };

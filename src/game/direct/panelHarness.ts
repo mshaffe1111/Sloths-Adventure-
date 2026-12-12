@@ -35,6 +35,8 @@ export function panelToyLayout(_setting: Setting): DirectLayout {
         panels: [{ id: 'cost.hang', x: T.vine, floor: T.hangFeet }],
         // (4-1's painted gorge: the face behind the whole row, the white mist under it)
         face: { x0: 0, x1: T.width, top: 0 },
+        // (Dot on his claw through the climb, as on 4-1: the hang's panel shows her feet on his claw while he hangs)
+        claw: { x0: 0 },
         mist: { x0: 0, x1: T.width, top: T.mistTop },
       },
       {

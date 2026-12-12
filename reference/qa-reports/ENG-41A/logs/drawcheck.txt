@@ -1,11 +1,11 @@
-ENG-41A drawcheck on the toys 4-81,4-82,4-83 (DRAWCHECK_SCENARIOS), head 9ed1d1521, clean worktree
+ENG-41A drawcheck on the toys 4-81,4-82,4-83 (DRAWCHECK_SCENARIOS), head 4730957dc, clean worktree
 draw check: 4-81, 4-82, 4-83 at q0, upright and sideways, 4 spots each
-[land 21:20:47] 4-81 land 43s 4 spots, 34 counted frames, 85 sites 
-[port 21:20:48] 4-81 port 43s 4 spots, 32 counted frames, 67 sites 
-[port 21:21:30] 4-82 port 42s 4 spots, 32 counted frames, 94 sites 
-[land 21:21:46] 4-82 land 59s 4 spots, 32 counted frames, 92 sites 
-[port 21:22:12] 4-83 port 41s 4 spots, 32 counted frames, 59 sites 
-[land 21:22:27] 4-83 land 41s 4 spots, 33 counted frames, 79 sites 
+[port 21:40:31] 4-81 port 40s 4 spots, 32 counted frames, 67 sites 
+[land 21:40:32] 4-81 land 41s 4 spots, 32 counted frames, 85 sites 
+[port 21:41:11] 4-82 port 40s 4 spots, 32 counted frames, 94 sites 
+[land 21:41:29] 4-82 land 58s 4 spots, 32 counted frames, 92 sites 
+[port 21:41:48] 4-83 port 37s 4 spots, 32 counted frames, 59 sites 
+[land 21:42:08] 4-83 land 39s 4 spots, 32 counted frames, 79 sites 
 
 ✓ 4-81 port
 ✓ 4-82 port
@@ -20,5 +20,5 @@ draw check: 4-81, 4-82, 4-83 at q0, upright and sideways, 4 spots each
 
 played 6 of 6 asked (scenario x orientation)
 
-PASS (163 s; raw results in /tmp/drawcheck-buLkIg)
+PASS (154 s; raw results in /tmp/drawcheck-foBhvq)
 EXIT 0

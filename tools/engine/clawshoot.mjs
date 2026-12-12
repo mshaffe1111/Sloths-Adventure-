@@ -42,12 +42,14 @@ try {
     await page.close();
   }
   for (const setting of settings) {
-    for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+    for (const orient of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.SHOOT_ONLY || o.id === process.env.SHOOT_ONLY)) {
       const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await ctx.route(/script\.google\.com/, (r) => r.abort());
       if (setting === 'easy') await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'easy'); } catch { /* */ } });
       const page = await ctx.newPage();
       page.on('pageerror', (e) => errors.push(`${orient.id}: ${e.message.slice(0, 200)}`));
+      // (a draw that throws is caught by the engine's frame guard and logged, never a page error: read the console too)
+      page.on('console', (m) => { if (m.type() === 'error' || /draw|render|frame/i.test(m.text()) && m.type() === 'warning') errors.push(`${orient.id} console: ${m.text().slice(0, 300)}`); });
       const T0 = Date.UTC(2026, 11, 12, 20);
       await page.clock.install({ time: T0 });
       await page.clock.pauseAt(T0 + 1000);
