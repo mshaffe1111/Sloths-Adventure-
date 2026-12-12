@@ -946,6 +946,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   mechanics (WORLD-MAP.html:223-231) as fixed. Sent to ALL THREE (same words, no game named): Matt's 12-04 rule, pick by "the feel and
   the mood of the story at this point in the game... Not what we have now"; the old stages are not fixed. Rater 3 redoes round 1.
   Its roadmapcheck FAIL (13 'commit not in this history') is the main base lacking lead-branch rows: not its diff (docs only).
+- 10:22 PM: APK (CHECKED by the API): run 48922322094 attempt 2 completed SUCCESS; Releases shows v0.10.10-54 "Sloths Adventure v0.10.10
+  (Dec 11, 2026)", app-debug.apk 191,877,054 bytes, published 03:09:35Z. Publish run 48922322099 in progress (the tests, then gh-pages).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
