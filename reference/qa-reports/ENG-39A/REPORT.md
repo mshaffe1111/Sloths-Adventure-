@@ -2,7 +2,7 @@
 
 Base db2b3351a (main, 0.10.10). Branch t-eng-39a. **Final code head 21724b52aa9c2b5ccfda114c98108280300d33cb** (this report, the
 logs and the stills sit on top, reference/ only). Every log's first line names that head and its time (ET, from `date`). Hours: plan
-3:17-3:23 PM; GO 3:41 PM; final head 4:57 PM; final runs 4:57 PM onward. Cost: $41.19 (get_session at about 5:00 PM).
+3:17-3:23 PM; GO 3:41 PM; final head 4:57 PM; final runs 4:57-6:05 PM (2 h 24 from GO, inside the 3 h 20 budget). Cost: $49.05 (get_session, 6:06 PM ET).
 
 ## What changed (file:line on the final head)
 - **P1 THE WANT KIT** (the interface the lead fixed, ENG-39B builds on it):
@@ -41,13 +41,13 @@ logs and the stills sit on top, reference/ only). Every log's first line names t
 |---|---|---|
 | tsc | `EXIT 0` | tsc.txt |
 | generalitycheck | `generality check: 97 engine files ..., 26 literals, 26 known` `PASS` | generality.txt |
-| touched run (touched.ts db2b3351a..head, base's and t-eng-accept's lists, union) | TOUCHED | touched.txt |
+| touched run (touched.ts db2b3351a..head, the base's and t-eng-accept's lists, union: 408 `# file` lines) | `# tests 3428 # pass 3418 # fail 6 # todo 4`, EXIT 1. All 6 are **INHERITED**: run alone, each file fails the same on base db2b3351a as on the head (stumps.test 1, `# pass 2 # fail 1`; validate.test 5, `# pass 38 # fail 5`). The lead CHECKED both on main and accepted on that evidence; no workflow runs either file | touched.txt, inherited-stumps.txt, inherited-validate.txt |
 | castBots (castRun) on each toy, seeds 1-12, every bot, both settings | 3-81: 9/9 lines `12/12 PASS`; 3-80: 9/9 lines `12/12 PASS` (`0 bot/setting lines FAIL` each) | bots.txt |
 | planted: the skill off | 3-81 and 3-80: `9 bot/setting lines FAIL` each (0/3 every line) | bots.txt |
 | validateStage on each toy, both settings | `[]` x 4 (and wantFaults in layDirect: none) | validate.txt |
 | planted faults, one per piece or more | 10 plants, every one RED (`# fail` >= 1), `# restored: 0 files differ from the head` | planted.txt |
 | the lock vs db2b3351a (16 layouts, both settings) | base `lock: wrote 3264 builds of 102 stages`; head `lock: 102/102 stages unchanged`, `EXIT 0`: NOTHING LIVE moved (the toys are in no world's list) | lock-base.txt, lock-check.txt |
-| drawcheck on 3-81, 3-80 | DRAW | drawcheck.txt |
+| drawcheck on 3-81, 3-80 (upright and sideways, 4 spots each) | `✓` x 4, `PASS`, EXIT 0 (a note: shrunkOver2_5x 1.00 at one spot each sideways, reported, fails over 32) | drawcheck.txt |
 | stills, upright 390x844 and sideways 844x390 | 36 frames plus the 2 FOUND pictures, no page errors; the lead looked at 12 and ACCEPTED | stills.txt, pics/ |
 
 The bots' runs, CHECKED from bots.txt (pass / runs, hits, time median): 3-81 every line 12/12, 0 hits, 9.8-30.8 s. 3-80 every line
