@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -203,3 +203,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (winded), 7: a danger sign always on makes a creature to help read as an enemy; if so, only while her roll can hurt, fixed in the
   engine for every want body. ENG-39A: stumps log pushed 17c6c01c6; touched still running. ENG-41A: stills and logs at 0aff98804.
   ENG-TOOLS: logs on 2858ab855 at 9781a4979. Look 30 armed.
+- 6:05 PM ENG-39A touched on 21724b52a (REPORTED, 408 files): tests 3428, pass 3418, fail 6, todo 4; all 6 INHERITED. The lead
+  CHECKED the second file on main db2b3351a too: tools/validate/validate.test.ts '# pass 38 # fail 5' (16 chase outrun; 40-42 route
+  walk-off / jump-down / fall-zone; 43 rotten wood), and no workflow runs it. NEXT LIST, one engine job, FIRST after ENG-FALL: every
+  test file in a workflow (ciTests proves it), then stumps.test (1) and validate.test (5) fixed for real (the validator's own route
+  tests failing matters: validateStage is on every bar). ENG-39A's touched accepted on the base evidence; drawcheck running.
