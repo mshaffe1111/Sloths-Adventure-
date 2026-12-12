@@ -1,0 +1,48 @@
+# planted REDs at 21724b52aa9c2b5ccfda114c98108280300d33cb (16:57 ET)
+## PLANT P1 kit: a wrong try held is many tries (BUMP_GAP 0): src/game/wants/core.ts :: s/export const BUMP_GAP = 0.8;/export const BUMP_GAP = 0;/
+not ok 4 - the not-that: a wrong try held for a while is ONE try; Dot points after 2 on Normal, after 1 on Easy, once
+# pass 6
+# fail 1
+## PLANT P1 kit: a held body acts (core ignores held): src/game/predators/core.ts :: s/      if (s.held) {/      if (false \&\& s.held) {/
+not ok 10 - tellAt (the taught act): only from rest at home, cool; the act comes only after the WHOLE tell (the one door); a HELD body tells and never acts
+# pass 14
+# fail 1
+## PLANT P2 bat: no push out of the gap: src/game/wantPlay.ts :: s/        o.push = { x: dir < 0/        if (false) o.push = { x: dir < 0/
+not ok 7 - 3-81 normal: the bat's gap holds him with a push that costs no heart; Dot points after the wrong tries; hanging still on its hook 2 s calms it and the gap opens
+not ok 8 - 3-81 easy: the bat's gap holds him with a push that costs no heart; Dot points after the wrong tries; hanging still on its hook 2 s calms it and the gap opens
+# pass 13
+# fail 2
+## PLANT P3 cub: laid as a plain jaguar (no underWant): src/game/castPlay.ts :: s/(e.kitWant ? underWant(kind) : kind)/(kind)/
+not ok 9 - 3-80: the cub is beaten by nothing (a punch glances off), its calm survives a put-back, and its rounds stay through a lost heart
+not ok 15 - a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's) keeps still where it was calmed, and its wall lifts at once
+# pass 13
+# fail 2
+## PLANT P4 check: a free-standing wall in a jump's reach passes: src/game/wants/check.ts :: s/          if (reach) say(/          if (false \&\& reach) say(/
+not ok 5 - wantFaults: the toys are clean, and a planted fault of every test kind is caught
+# pass 14
+# fail 1
+## PLANT P4 check: a roof overhanging both sides passes: src/game/wants/check.ts :: s/        if (roofs.length \&\& !flush) say(/        if (false \&\& roofs.length \&\& !flush) say(/
+not ok 5 - wantFaults: the toys are clean, and a planted fault of every test kind is caught
+# pass 14
+# fail 1
+## PLANT P2 bat: the gap's post too low to shut it (110), its check off too: src/game/direct/wantHarness.ts :: s/wall: 1280, wallH: 330,/wall: 1280, wallH: 110,/
+not ok 1 - 3-81 normal: lays CLEAN (validateStage []), its want row laid with its hook, wall and body
+not ok 2 - 3-81 easy: lays CLEAN (validateStage []), its want row laid with its hook, wall and body
+not ok 5 - wantFaults: the toys are clean, and a planted fault of every test kind is caught
+not ok 6 - wantFaults: 'delivered' needs its trader and 'ledHome' its follower, each by the want's own id (planted)
+not ok 7 - 3-81 normal: the bat's gap holds him with a push that costs no heart; Dot points after the wrong tries; hanging still on its hook 2 s calms it and the gap opens
+not ok 8 - 3-81 easy: the bat's gap holds him with a push that costs no heart; Dot points after the wrong tries; hanging still on its hook 2 s calms it and the gap opens
+not ok 11 - 3-81 normal: the bat's shut gap: no jump from the floor at it, nor off its hook, gets him past its post (real flights)
+not ok 13 - 3-81 easy: the bat's shut gap: no jump from the floor at it, nor off its hook, gets him past its post (real flights)
+# pass 7
+# fail 8
+## PLANT P4 check: a seat inside its sight passes: src/game/wants/check.ts :: s/else if (!(near > sight))/else if (false)/
+not ok 5 - wantFaults: the toys are clean, and a planted fault of every test kind is caught
+# pass 14
+# fail 1
+## PLANT P3 calm: every bodied want walks to its wall (no stay): src/game/wantPlay.ts :: s/        if (!m || (def.calm ?? 'stay') !== 'walk') r.part = 'done';/        if (!m) r.part = 'done';/
+not ok 15 - a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's) keeps still where it was calmed, and its wall lifts at once
+# pass 14
+# fail 1
+# restored: 0 files differ from the head
+EXIT 0

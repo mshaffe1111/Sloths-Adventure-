@@ -1,0 +1,3 @@
+# lock base db2b3351a: npx tsx tools/engine/lockall.ts --layouts 16 --out <record>, run in a clean worktree at db2b3351a, 16:16-16:28 ET (the first half of the dry run, whose head half checked f9d228253: 102/102 unchanged)
+lock: wrote 3264 builds of 102 stages
+EXIT 0
