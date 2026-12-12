@@ -320,3 +320,79 @@ everything.
   world's three peaks, with 4-8 rising into 4-9.
 
 Round 1 (revised) end: Fri Dec 11 22:24:18 EST 2026
+
+---
+
+## ROUND 2, the debate
+
+Round 2 start: Fri Dec 11 22:28:41 EST 2026
+
+Read whole: Rater 1's round 1 (t-w4-rater-1 at 3e1aee55029d49d073300038a321f0bffd6e2808) and Rater 2's round 1 (t-w4-rater-2 at
+62a3cfd9d3e1adc070854f2305ad4a64568dbaca). Mine is the revised round 1 above. Where all three agree, I say so in one line.
+
+**4-1 (all three: the climb out of the gorge, Ninja Gaiden 14).** Agreed. Nothing to argue. Rater 1's still-falling rock from the cut ledge
+(rockfall.ts) and Rater 2's creep under the broken lip are both good late-stage additions for the grown-up.
+
+**4-2: the leaf. I concede the game to Rater 1's Wonder Boy III (19), and keep the leaf in 4-2.**
+- Rater 1's strongest point: it passes gaps he can't cross, then the way back loops over them, open. That's the world's clearest "aha" for
+  a seven-year-old, the leaf shown, not told. My Demon's Crest side rooms are a quieter version, and Rater 2 is right that its mood is war.
+- Against Rater 1's Contra III: a sky-sized dive is a moment, not 2 minutes, and a stage of watching is a freeze (4-5, World 3). It becomes 4-6's opening.
+- Against Rater 2's Castle of Illusion: its best thing is a look, not a way to play. Its "the world exhaling" mood becomes 4-2's art brief.
+- The leaf stays in stage 2, not Rater 1's 4-3: the world's move goes in the player's hands early (STAGE-RULES §0b.6, X-2 teaches).
+
+**4-3: Thunder or Horn, Jungle Hunt (2). I hold.**
+- Rater 2's strongest point (its 4-4): "He still had hold of the vine. Both hands." It's lovely, but it closes the act card, which 4-1 plays.
+  The horn line is about LISTENING ("I always listen for which one it is"), and a stage you play by ear teaches exactly that.
+- "Jungle Hunt's vines are World 1's" (both): I'm taking its boulders, not its vines: things coming at him that he reads and answers. That's
+  the only dodge stage in all three line-ups, and without it World 4 has no hurry stage before 4-7.
+- For the kid: thunder rocks fall in a slow, steady rhythm, and a horn sounds before the soldiers' rocks, so the warning is part of the game.
+
+**4-4: Meeca's note. I concede to Braid (76), with Rater 1's rule (stillness grows the path), not Rater 2's (pace).**
+- Both raters' strongest point beats mine: one rule, every room a fair twist, no filler. My Tower Toppler hollows were one trick (wait at a
+  door) repeated, and they leaned on the old map's bark-on-a-beat.
+- I back Rater 1's frond bridge that unrolls only while he stands still: stillness is NO input, so a kid gets it first try, and the
+  grown-up gets rooms where the ORDER of stillness matters. Rater 2's pace rule asks one thumb to judge speed on glass, the hardest
+  control there is for a kid. Rater 2's "World 3 was be-still" is answered by Rater 1: there it hid, and here it builds.
+
+**4-5: Feathers, Shadow Dancer (24), all three. I concede the PLACE (the netting) and keep the turn (Pokey looks after Dot).**
+- Rater 2's strongest point: the nets that tore Dot's feathers are a ladder to a sloth. He climbs and holds the mesh, and she picks the
+  knots: the halfway scene is set where it happened. That beats my "hide from the eagle" setting, which belongs to the dive stage.
+- I keep Rater 1's turn, which was mine too: once she tangles in old netting and Pokey goes to HER. "Dot. Turn around." is him noticing,
+  so the stage should end with him helping her. Dot never costs a life.
+
+**4-6: the dive. I drop my 4-6 (the netting moved into 4-5), and back Rater 2's Ori and the Blind Forest (84) over Rater 1's Strider (18).**
+- Rater 2's strongest point: "I'll wait till she's done." Her dive leaves a great wind, and he rides the wake up on the leaf: the attack is
+  the way forward. It is the one stage where the boss shapes the play before the fight, and Rater 1's Contra III dive is its opening.
+- Rater 1's strongest point for Strider: a stage spent hanging under her cliffs. But hang and creep were World 3's (Rater 1 names 3-2's
+  roots), and a long upside-down stretch is slow for a kid. One underside makes a rest in 4-6, not the whole stage.
+- For the kid: her shadow and the parting mist are the tell, and "jump into the wake, hold" is one input.
+
+**4-7: Not Falling, Sonic (28): Rater 2 and me. I hold against Rater 1's The Lion King (37), and I take its last moment.**
+- Rater 1's strongest point: you remember a stage because something terrible happened there and you played through it. The chosen step off
+  the edge into the white, with rock letting go above, is World 4's one moment of courage. I want that moment as 4-7's last beat.
+- But the game that fills the stage is the question. The Lion King's chase is 1-8's shape (the Long Branch), and the list itself names its
+  "famous difficulty spikes", which is the opposite of what a kid needs here. Sonic gives two minutes of joy: hold right, and the slope throws you.
+
+**4-8: I concede the beat (the Sovereign's chicks in the netting) to both raters, and back Rater 1's Bionic Commando (11) over Rater 2's Yoshi's Island (44).**
+- Rater 2's strongest point: Dot couldn't hold Pokey, and now he won't let one fall. It mirrors the act card and gives "I did not cut your
+  ledge" weight. Two raters reached it alone, and my "floors of guards" had no line as strong.
+- Against Yoshi's Island: it's a Mario game by name (Super Mario World 2), which Matt warned off, and Rater 1 refused Yoshi for that reason.
+  Its best moment becomes the mix-in: a gust knocks a chick loose, and it flutters down slowly for him to catch.
+- So Bionic Commando goes here: the soldiers' rope-road with no ground, and the chicks in its nets.
+
+**4-9: Nothing Climbs My Cliffs. I concede to Tower Toppler (Matt's favourite), with both raters, and keep Super Meat Boy's respawn rule as the mix-in.**
+- Their strongest point: "Nothing climbs my cliffs." "How?" "Slowly." A spire climbed around and up, the longest look down, the act
+  card's fear finished at her door. That is the story's last climb, and both reached it alone.
+- What I keep from my Super Meat Boy case: the world's last stage is its hardest, so a ring-by-ring flag and a respawn in about 2 s
+  (STAGE-RULES §0b.8) keep it fair for the kid while the grown-up gets the real climb. It also answers Rater 1's cost note: if the turning
+  tower is too big a piece (L), Kung-Fu Master's floors are its fallback.
+
+### Where I stand after round 2
+
+4-1 Ninja Gaiden (14) · 4-2 Wonder Boy III (19), the leaf · 4-3 Jungle Hunt (2), thunder or horn · 4-4 Braid (76), stillness grows
+the path · 4-5 Shadow Dancer (24), in the netting · 4-6 Ori and the Blind Forest (84), ride her dive · 4-7 Sonic (28), the chosen
+fall at the end · 4-8 Bionic Commando (11), the chicks in the nets · 4-9 Tower Toppler (Matt's favourite), the spire.
+The mix check still holds: ↑ → → ↑ ↑ ↑ ↓ → ↑ (4-4 to 4-6 all go up, but they are a puzzle, a team climb and a ride on air, three tempos).
+Wind is in 4-2, 4-6, 4-8 and 4-9; birds in 4-5 (Dot), 4-6 (the dive) and 4-8 (the chicks).
+
+Round 2 end: Fri Dec 11 22:30:29 EST 2026
