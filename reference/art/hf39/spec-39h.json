@@ -1,0 +1,18 @@
+{
+ "tag": "39h",
+ "edits": [
+  {
+   "name": "cub-shove",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub braces on all four legs, low and leaning forward, its head tucked down and one shoulder raised, straining as if shoving something heavy upward with its shoulder; its back legs push hard against the ground. Nothing else is in the picture. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar, beam, log, plank, wood, bar, post, board, stick, standing on hind legs, upright, arms",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "w": 1216,
+   "h": 928
+  }
+ ]
+}
