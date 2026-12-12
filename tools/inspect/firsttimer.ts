@@ -1135,7 +1135,16 @@ const RAIL_CREEP_PACE = [25, 65] as const;
 const RAIL_WAIT_PERIODS = 2;
 /** ...and his creep's pace (px/s) when he judges going on in past a loop's near end before its head comes (the measured 41-50, rounded down) */
 const RAIL_ADVANCE_PACE = 40;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true };
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true };
+/**
+ * (ENG-39A) `want`, the want kit (wants/types.ts; wantPlay.ts; direct/lay.ts Beat.wants): read off what a person sees, a creature that
+ * wants something and what its tell shows. Near a want not yet calmed:
+ *   hangNear (the bat): he walks under its hook, jumps for it and hangs there, still, until it is calmed; then lets go;
+ *   endured (the cub): with no drop since his last sit, he goes down to the floor under it and waits there inside its reach; the
+ *     moment its tell starts (its crouch, the '!') he steps back out of its reach and waits out its drop; then he climbs back up to
+ *     its seat beside it and sits, still, until the round is counted, again until it is calmed.
+ * Moves counted (FTRun.wants). With it off he walks on as if it were not there (wantBots.ts: the planted run, every run fails).
+ */
 /**
  * (ENG-38A) `bead`, the glow-bead (puzzleKit.ts ITEM.bead; direct/lay.ts Beat.beads): in a bead room with a light-only ledge still dark
  * ahead of him, the way on hangs on the bead's light. He fetches it (a tap beside it, facing it) when it lies on his own ground; holding
@@ -1274,6 +1283,8 @@ export interface FTRun {
   puzzles: Array<{ id: string; x: number; t: number }>;
   /** the glow-bead's moves (SKILLS.bead): fetched (refetched after a miss rolled home), set down, tossed up, thrown forward; absent: none */
   beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number; /** put in a cradle (ENG-38B) */ cradle: number };
+  /** the want kit's moves (SKILLS.want): hangs on a hook, sits beside a cub, drops stepped out of, wants calmed; absent: none */
+  wants?: { hangs: number; sits: number; dodges: number; calmed: number };
   /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
   beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
@@ -1970,6 +1981,16 @@ export class FirstTimerRun {
   readonly puzzles: Array<{ id: string; x: number; t: number }> = [];
   /** the glow-bead's moves (beadPlan) */
   readonly beads = { fetch: 0, refetch: 0, set: 0, toss: 0, throw: 0, cradle: 0 };
+  /** the want kit's moves (wantPlan) */
+  readonly wants = { hangs: 0, sits: 0, dodges: 0, calmed: 0 };
+  /** wantPlan: what he did last frame (each move counted once as it starts), and the wants he has seen calmed */
+  private wantDoing = '';
+  private readonly wantsCalmed = new Set<string>();
+  /** wantPlan: he is working a want this frame (the stall clock holds, as it does while he hides), and a want moved on (a drop, a
+   *  round, a hang's count, the calm: the stall clock starts over, as at any step further); each want's last progress key */
+  private wantWorking = false;
+  private wantMore = false;
+  private readonly wantKeys = new Map<string, string>();
   readonly beadThrows: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }> = [];
   /** beadPlan: a throw of his on its way (a miss that comes home is fetched again), and the spot he walks to with it */
   private beadOut: 'none' | 'thrown' | 'missed' = 'none';
@@ -3788,9 +3809,13 @@ export class FirstTimerRun {
     this.takeIn();
     this.hiding = false;
     this.fetching = false;
+    this.wantWorking = false;
     // the glow-bead: fetching it, carrying it to a throw, waiting while it flies, setting it down (beadPlan). Any stage by its bead rooms
     const bp = this.beadPlan(fdir);
     if (bp) return bp;
+    // the want kit: a creature that wants something, given with one of his moves (wantPlan). Any stage by its wants
+    const wp = this.wantPlan();
+    if (wp) return wp;
     // the glowworms' dark: at a rim whose landing is still dark, he stands until it is lit (glowWait), before any other plan steers him
     // (placed after the freeze, a landing's own steer walked the KID straight over the next rim, 3-1 draft seed 1). Any stage by its zones
     const gw = this.glowWait(dir);
@@ -6054,6 +6079,121 @@ export class FirstTimerRun {
     return { punch: true };
   }
 
+  /** SKILLS.want: the want kit's moves (see SKILLS), or null when no want near him asks anything of him */
+  private wantPlan(): Pad | null {
+    type Run = {
+      row: { id: string; x: number; floor: number; hook?: { x0: number; x1: number; up: number }; seat?: { x0: number; x1: number; y: number }; teach?: { at: number }; opens?: { x: number } };
+      def: { test: { kind: string } };
+      s: { phase: string; acts: number };
+      acts: number;
+      body?: { kit?: { phase: string; x: number; homeX: number; homeY: number; y: number } };
+    };
+    const w = (this.e as unknown as { wants: { runs: Run[] } | null }).wants;
+    if (!SKILLS.want || !w) return null;
+    const p = this.sim.p;
+    const doing = (what: string): void => {
+      this.wantWorking = true;
+      if (what !== this.wantDoing) {
+        if (what === 'hang') this.wants.hangs++;
+        if (what === 'dodge') this.wants.dodges++;
+      }
+      this.wantDoing = what;
+    };
+    for (const r of w.runs) {
+      // (a want moving on is progress: its body's drops, its rounds, a hang's count, its calm)
+      const key = `${r.acts}|${(r.s as unknown as { rounds: number }).rounds}|${Math.floor((r.s as unknown as { held: number }).held * 4)}|${r.s.phase === 'calm'}`;
+      const was = this.wantKeys.get(r.row.id);
+      if (was !== key) {
+        if (was !== undefined) this.wantMore = true;
+        // (a round counted: a sit of his beside it)
+        if (was !== undefined && Number(was.split('|')[1]) < (r.s as unknown as { rounds: number }).rounds) this.wants.sits++;
+        this.wantKeys.set(r.row.id, key);
+      }
+      if (r.s.phase === 'calm') {
+        if (!this.wantsCalmed.has(r.row.id)) {
+          this.wantsCalmed.add(r.row.id);
+          this.wants.calmed++;
+        }
+        // (calmed with him still on its hook: he lets go and goes on)
+        const k = r.row.hook;
+        if (k && p.hanging && p.x >= k.x0 - 4 && p.x <= k.x1 + 4) return { down: true };
+        continue;
+      }
+      const t = r.def.test.kind;
+      if (t === 'hangNear' && r.row.hook) {
+        const k = r.row.hook;
+        // (near it: from a little before its hook to its post)
+        if (p.x < k.x0 - 320 || p.x > r.row.x + 60) continue;
+        const hx = (k.x0 + k.x1) / 2;
+        if (p.hanging) {
+          doing('hang');
+          // (on the hook: hold still; on another rope, creep toward the hook)
+          if (p.x >= k.x0 + 6 && p.x <= k.x1 - 6) return {};
+          return p.x < hx ? { right: true } : { left: true };
+        }
+        doing('to hook');
+        if (!p.grounded) return { jump: true, up: true };
+        if (Math.abs(p.x - hx) > 10) return p.x < hx ? { right: true } : { left: true };
+        return { jump: true, press: true, up: true };
+      }
+      if (t === 'endured' && r.row.seat && r.body?.kit) {
+        const seat = r.row.seat, b = r.body.kit, R = r.row;
+        // (the arena: from its taught drop's start to its bar)
+        const x0 = Math.min(R.teach?.at ?? R.x - 400, seat.x0 - 300), x1 = R.opens ? R.opens.x : R.x + 120;
+        if (p.x < x0 || p.x > x1 + 20) continue;
+        const owed = r.acts > r.s.acts;
+        const onBough = p.grounded && Math.abs(p.y - seat.y) < 3;
+        if (owed) {
+          // a drop since his last sit: back up beside it, and sit still
+          if (onBough) {
+            const mid = (seat.x0 + seat.x1) / 2;
+            // (on the seat, well inside its ends: sit still; anywhere else on the bough, to its middle)
+            const on = p.x >= seat.x0 + 6 && p.x <= seat.x1 - 6;
+            if (!on || (this.wantDoing !== 'sit' && Math.abs(p.x - mid) > 8)) {
+              doing('to seat');
+              return p.x < mid ? { right: true } : { left: true };
+            }
+            doing('sit');
+            return {};
+          }
+          // (up the climb nearest the seat)
+          const vines = this.sim.vines as Array<{ x: number; topY: number; bottomY: number; off?: boolean }>;
+          const v = vines.filter((q) => !q.off && Math.abs(q.topY - seat.y) < 40).sort((a, c) => Math.abs(a.x - seat.x0) - Math.abs(c.x - seat.x0))[0];
+          if (!v) return null;
+          doing('climb');
+          if (p.climbing) return p.y > seat.y + 2 ? { up: true } : { right: v.x < seat.x0, left: v.x > seat.x1, up: true };
+          if (!p.grounded) return {};
+          if (Math.abs(v.x - p.x) > 12) return v.x > p.x ? { right: true } : { left: true };
+          return { up: true };
+        }
+        // no drop yet: down to the floor under it, inside its reach; step back out the moment its tell starts
+        if (onBough || p.climbing) {
+          doing('down');
+          if (p.climbing) return { down: true };
+          return { left: true };
+        }
+        if (!p.grounded) return {};
+        const out = b.homeX - 110;
+        if (b.phase === 'tell' || b.phase === 'act') {
+          doing('dodge');
+          return p.x > out ? { left: true } : {};
+        }
+        // (it is climbing back up, or not ready: wait out of its reach)
+        const home = Math.abs(b.x - b.homeX) < 6 && Math.abs(b.y - b.homeY) < 6;
+        if (!home || b.phase === 'recover') {
+          doing('wait');
+          return p.x > out ? { left: true } : {};
+        }
+        doing('under');
+        const under = b.homeX + 20;
+        if (Math.abs(p.x - under) > 6) return p.x < under ? { right: true } : { left: true };
+        return {};
+      }
+    }
+    if (this.wantDoing) this.wantDoing = '';
+    return null;
+  }
+
   /** SKILLS.bead: the glow-bead's moves (see SKILLS), or null when no bead room asks anything of him */
   private beadPlan(fdir: -1 | 1): Pad | null {
     type It = { variant: string; mode: string; x: number; y: number; plat: number };
@@ -7899,11 +8039,14 @@ export class FirstTimerRun {
     const fetched = LINE_SKILL.fetchClock && this.wasFetching && !this.fetching && this.fetchLoops < this.tries3;
     this.wasFetching = this.fetching;
     if (more) this.fetchLoops = 0;
-    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack) {
+    const wantMore = this.wantMore;
+    this.wantMore = false;
+    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || wantMore) {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+      // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it: the clock holds, as for hiding)
       // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
       //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
@@ -8224,6 +8367,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     stops: run.stopsReport(),
     puzzles: run.puzzles,
     ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
+    ...(Object.values(run.wants).some((n) => n > 0) ? { wants: { ...run.wants } } : {}),
     ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,

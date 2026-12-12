@@ -53,7 +53,9 @@ export const TAUGHT: Record<Way | 'noise' | 'bell' | 'landing', number> = {
   // (`landing`: his own hard landing waking a sleeper, "quiet feet": World 2's lesson (the sleeping caiman). Before that world no
   // landing makes a noise event at all, so nothing in World 1 wakes to a mechanic nobody has taught: the lead, 11-12)
   landing: 2,
-  bell: 2, noise: 3, drum: 3, wind: 4, dew: 5, break: 7, push: 7, light: 8, geyser: 9,
+  bell: 2, noise: 3, drum: 3,
+  // (`want`: a want met calms the animal laid under it, World 3's last stretch, 3-9 (ENG-39A, wants/types.ts))
+  want: 3, wind: 4, dew: 5, break: 7, push: 7, light: 8, geyser: 9,
 };
 
 /** who else is about in a world that a cast animal may fear (not hunters of Pokey, so not in a cast) */

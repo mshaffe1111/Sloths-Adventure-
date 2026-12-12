@@ -23,3 +23,10 @@ export function inWorld(def: PredatorDef, world: number): PredatorDef {
   for (const w of ways) if (keep(w)) Object.assign(beatenBy, { [w]: def.beatenBy[w] });
   return { ...def, beatenBy, hears: deaf ? undefined : def.hears };
 }
+
+/**
+ * An animal as it plays laid UNDER A WANT (the want kit, wants/types.ts; Enemy.kitWant): its body, its habit and its act are its own (the
+ * jaguar cub drops as the jaguar does, and a drop that lands costs what the jaguar's does), but nothing beats it: its want met is the one
+ * way that ends it, and it ends calmed (Outcome 'calmed'). Every other way (a punch, a trap, the drum, a light) does nothing to it
+ */
+export const underWant = (def: PredatorDef): PredatorDef => ({ ...def, beatenBy: { want: { ends: 'calmed' } }, first: 'want', fears: undefined });

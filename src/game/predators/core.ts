@@ -334,7 +334,7 @@ const open = (def: PredatorDef, s: PredatorState): boolean => s.asleep || s.phas
  */
 export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fromX?: number): boolean {
   const o = def.beatenBy[way];
-  if (!o || s.phase === 'gone' || s.leaving) return false;
+  if (!o || s.phase === 'gone' || s.phase === 'calm' || s.leaving) return false;
   if (o.when === 'open' && !open(def, s)) return false;
   if (o.when === 'behind' && !(fromX !== undefined && (fromX - s.x) * s.facing < 0)) return false;
   s.beatenBy = way;
@@ -361,6 +361,9 @@ export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fr
   } else if (o.ends === 'dozes') {
     s.asleep = true;
     enter(s, 'rest');
+  } else if (o.ends === 'calmed') {
+    // (the want kit: it stays where it is, for good; wantPlay.ts moves it from here)
+    enter(s, 'calm');
   } else {
     s.leaving = true;
     s.facing = fromX === undefined || fromX === s.x ? (s.facing > 0 ? -1 : 1) : fromX < s.x ? 1 : -1;
@@ -439,6 +442,21 @@ function startTell(def: PredatorDef, s: PredatorState, hero: Prey, ev: PredatorE
   s.aimY = a.aim === 'up' ? s.y : hero.y;
   enter(s, 'tell');
   ev.tell = true;
+}
+
+/**
+ * Its tell starts NOW, aimed at (aimX, aimY), whoever is there (the want kit's taught act, wantPlay.ts WantRow.teach: the jaguar cub's
+ * first drop lands on a fallen fruit before he is in reach). Through the one door all the same: the tell runs its full length before the
+ * act. Only from rest, at home, cool; false (nothing changed) otherwise
+ */
+export function tellAt(def: PredatorDef, s: PredatorState, aimX: number, aimY: number): boolean {
+  if (s.phase !== 'rest' || s.asleep || s.cool > 0 || Math.abs(s.x - s.homeX) > AT || Math.abs(s.y - s.homeY) > AT) return false;
+  s.leaping = false;
+  s.facing = aimX >= s.x ? 1 : -1;
+  s.aimX = def.act.aim === 'below' ? s.x : aimX;
+  s.aimY = aimY;
+  enter(s, 'tell');
+  return true;
 }
 
 /** a beaten animal on its way: home for a while, or out of the stage */
@@ -523,7 +541,7 @@ function endPass(def: PredatorDef, s: PredatorState, sc: Scene, ev: PredatorEven
  */
 export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): PredatorEvents {
   const ev: PredatorEvents = {};
-  if (s.phase === 'gone') return ev;
+  if (s.phase === 'gone' || s.phase === 'calm') return ev;
   const { dt, hero, easy } = sc;
   s.t += dt;
   s.cool = Math.max(0, s.cool - dt);
@@ -695,6 +713,12 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
         }
         ev.lostHim = true;
         enter(s, sweep || (!posted(def) && (def.speed.hunt > 0 || def.shy !== undefined)) ? 'hunt' : 'rest');
+        break;
+      }
+      // (held by its want, wants/core.ts: the tell ran, and it stands down instead of acting)
+      if (s.held) {
+        enter(s, 'rest');
+        s.cool = coolOf(def, easy, s.ownCool);
         break;
       }
       // THE ONE DOOR into the phase that hurts

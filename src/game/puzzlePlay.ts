@@ -499,6 +499,20 @@ export class KitPlay {
     return !!this.held;
   }
 
+  /** the want kit's wires (wantPlay.ts output): a Wire `want:<id>` reads it. Unset: every want reads as not calmed */
+  wantOut?: (id: string) => boolean;
+
+  /** the want kit's facts (wants/types.ts WantFacts): has the trader with this id taken what it wants? */
+  traded(id: string): boolean {
+    return this.rooms.some((r) => r.traders.some((t) => t.spec.id === id && t.done));
+  }
+
+  /** the want kit's facts: is he carrying an item of this kind now? */
+  carrying(variant: ItemVariant): boolean {
+    const h = this.held;
+    return !!h && this.rooms[h.room]?.items[h.item]?.variant === variant;
+  }
+
   /**
    * What a room has done so far, as a short word (Meeca's stage: Flicker's nudges, meecaPlay.ts stepNudge; a word never seen before in
    * the room is progress): the plates down, the gates open, where the beetles sleep, where the things are (on a plate, in hand), the
@@ -551,6 +565,8 @@ export class KitPlay {
 
   /** a room's pieces' outputs, for its wires */
   private output(room: RoomRun, id: string): boolean {
+    // (a want calmed: the want kit's output, wantPlay.ts; ENG-39A)
+    if (id.startsWith('want:')) return !!this.wantOut?.(id.slice(5));
     const pl = room.plates.find((p) => p.spec.id === id);
     if (pl) return pl.down;
     const lv = room.levers.find((p) => p.spec.id === id);
