@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -955,6 +955,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   84, Sonic 28, Yoshi's Island 44, Tower Toppler. R3 player d29ea983e (revised): Ninja Gaiden 14, Demon's Crest 49, Jungle Hunt 2,
   Tower Toppler, Shadow Dancer 24, Bionic Commando 11, Sonic 28, Kung-Fu Master 4, Super Meat Boy 77. No Mario, Celeste or Donkey Kong
   from any. GO FOR ROUND 2 (the debate) sent to all three with the other two branches; budget 15 min.
+- 10:30 PM: ROUND 2 DONE, all three (REPORTED; files on 67b5ef027 / fbe651bea / a0bbafcff): real concessions both ways (Demon's Crest
+  vs Wonder Boy III at 4-2, Braid's rule stillness vs pace, the eaglets/netting at 4-8, Ori riding her dive's wake). GO FOR ROUND 3 (the
+  vote) sent to all three with the other two heads; budget 15 min. The lead counts: 2 of 3 wins, a three-way split to Matt and the lead.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
