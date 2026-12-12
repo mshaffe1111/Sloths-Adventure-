@@ -33,7 +33,7 @@ Out of the vote, as in World 3:
 ## The pairs (the levels follow the chapter's beats in order)
 | Stage: the story beat | A | B | Matt's pick |
 |---|---|---|---|
-| 4-1: the cost; the slow climb back up out of the gorge, Dot holding his claw | Celeste: a climb up a mountain while afraid; every screen a short climb you can retry; a fall to the bottom and the climb back | Ice Climber: a straight-up climb where the view only rises; a slip drops you back a floor | |
+| 4-1: the cost; the slow climb back up out of the gorge, Dot holding his claw | Celeste: a climb up a mountain while afraid; every screen a short climb you can retry; a fall to the bottom and the climb back | Ice Climber: a straight-up climb where the view only rises; a slip drops you back a floor || **A Celeste** (Matt 9:59 PM) |
 | 4-2: the falls; a feather drifts down (World 4's leaf glide is learned here) | Ori and the Blind Forest: a great bird's feather lets you float down and ride rising wind up a shaft; huge, sad, beautiful | Super Mario World: the cape feather; take off, float, find secret exits; joyful and playful | |
 | 4-3: Her Majesty mid-dive; be polite and keep out of her way | Kirby Super Star (Dyna Blade): a giant bird sweeps over the land and you cross her mountain under her; scary at first, then not | Mega Man X (Storm Eagle's sky deck): gusts push you toward the edge; a proud eagle who plays fair | |
 | 4-4: Meeca's note: "only for people who aren't in a hurry"; wet, crumbling cliffs in the mist | Prince of Persia (1989): every step weighed; loose floor falls when you stand on it; grab the ledge, never rush | Hollow Knight: a hushed world where patient explorers find the hidden way (its windy cliffs in the mist) | |
