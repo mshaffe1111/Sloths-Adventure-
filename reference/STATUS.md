@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -30,7 +30,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
-- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, hard stop 7:45 PM; rides 3-9's release with t-eng-w4grit.
+- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~9:30 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. Final runs on 25193ec42; (c) ~7:00 PM, hard stop 7:22 PM.
@@ -38,7 +38,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Merges ENG-39B's final hash when the lead accepts it.
 - ENG-CI session_01FhBbYMM7VRpWuy81ehCR19, Opus high: every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
   Brief briefs-1212/eng-ci.txt; base main db2b3351a, t-eng-ci; plan (a) in 25 min, then GO.
-- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. seedlist --check, touched, castBots; hard stop 7:45 PM.
+- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
+  10:00 PM, checks only.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1). Both idle. Next lane: DIRECT-39 when ENG-39C is accepted.
 
@@ -51,7 +52,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
    beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
-   castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
@@ -290,3 +291,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   as the after; world1.test stays on the known list (2 entries end, not 1), its why naming each fail + owner; the padding reader
   joins ENG-ROUTE ('the fun validator's dead readers on gen2'). The World 1 numbers are LEVEL FINDINGS from an old validator on
   stages Matt has played: weighed by the lead with a play, not fixed blind.
+- 6:55 PM ENG-39C's send-backs fixed at 74f506b75: the lead LOOKED at the redone stills and ACCEPTED them (the hall an arch with
+  the eyes in it, both orientations; the upright crowd 4 bats + frogs + beetles; the bats bring the root below the HUD upright).
+  For DIRECT-39: hang the root lower than the toy's (sideways, the arriving bats pass the HUD's left end). 4 plants RED (REPORTED).
+  ENG-TOOLS ETA (REPORTED): touched ~7:35, castBots (648 runs) ~9:00-9:30. Past its 7:45 stop, RULED (a): castBots runs whole,
+  no cut (ENG-FALL isn't on the critical path: 3-9's release waits on DIRECT-39); new hard stop 10:00 PM, checks only. The
+  seedlist count-line split goes to Next (any tool change now moves the head and the 557-file run goes again).
