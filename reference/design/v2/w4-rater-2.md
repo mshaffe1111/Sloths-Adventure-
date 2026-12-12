@@ -145,3 +145,70 @@ the fall has weight, and the slow sloth learns to fall on purpose. Dot pays for 
   Block 3 (four Block 3 games are on my shortlists, but none fit a beat best). No Celeste, no Mario, no Donkey Kong.
 
 Round 1 end: Fri Dec 11 22:24:37 EST 2026
+
+## Round 2 (the debate)
+
+Round 2 start: Fri Dec 11 22:28:42 EST 2026
+
+Read whole: rater 1 at 3e1aee55 (w4-rater-1.md), rater 3 at d29ea983 (w4-rater-3.md, its revised round 1 is the one that counts).
+Where we stand: all three of us pick Ninja Gaiden for 4-1 and Shadow Dancer for 4-5. Bionic Commando and Tower Toppler are in all three
+files, in different slots. Below, every stage where I differ, with my answer. My round 2 position is in **bold** at the end of each stage.
+
+**4-1** All three: the act card climbed, Ninja Gaiden. No debate. **Keep: Ninja Gaiden (14).**
+
+**4-2** R1: Contra III, the Sovereign's dive as the set piece, "I'll wait till she's done", stand still. R3: Demon's Crest, "look at the up", side rooms in the air.
+- R1's strongest point is right and I concede it: "I'll wait till she's done" is in the falls scene itself, so her dive belongs HERE, not at my 4-6.
+- But standing still while a huge thing passes is W3's own move (3-3, 3-5). Story answer: he waits till she's done, then opens the leaf in the
+  wind she leaves; her feather already showed him how slow a fall can be. That is Ori's best thing (Bash: the attack becomes your way up).
+- R3's air side rooms are good play, but this scene is about HER, not exploring. Castle of Illusion: I concede both of them: it gives a look, not a way to play.
+- **Move: Ori and the Blind Forest (84) to 4-2: the falls, her dive, his first leaf on her wake.**
+
+**4-3** R1: Wonder Boy III, learn the leaf and loop back over the old gaps. R3: Jungle Hunt, thunder or horn, rocks to read and dodge.
+- R1's strongest point: the second half reads the first half again. Answer: that is a layout any stage can use; Wonder Boy III's best thing
+  is turning into something else, a power-up in spirit (R3 says the same), and the story teaches the leaf at the falls (4-2), with her feather.
+- R3's strongest point: the player learns to listen like Dot. Answer: a good beat, but rocks falling on him two stages after 4-1's cut ledge
+  repeats; I take it later (4-6, below), where the soldiers are closer.
+- **Keep: Braid (76), Meeca's note, the pace rule.**
+
+**4-4** R1: Braid, the note, plants that grow while he stands still. R3: Tower Toppler, "a plant, not a door", hollows that open in their own time.
+- R1 and I agree on Braid and the note; we differ on the rule. The note says "aren't in a HURRY", not "stand still"; W3 was stillness three times,
+  and World 5 opens with "Don't sit" (stillness becomes the danger). A rule about pace (mist that holds under a slow walk) keeps World 4 its own.
+- R3's strongest point: "not a door" made into real doors. Answer: hollows that open in their own time are waiting again, and Tower Toppler's
+  best thing is the tower turning (R1 and I both say so), which belongs to the last, tallest climb.
+- **Keep: Bionic Commando (11) at 4-4, "both hands": no ground through the storm, the soldiers' lines strung across it (R3's army ropes, taken).**
+
+**4-5** All three: Shadow Dancer, Dot as partner. R1: Pokey goes to her when she tangles in netting. R3: hide from the eagle's shadow and cover Dot.
+- R1's twist is the best story moment of the three: "Dot. Turn around." Pokey notices, and here he is the one who goes back. I take it.
+- R3's shadow-hiding is the W3 stealth mood; and with her dive at 4-2 she has been met. Answer: keep the netting, which is where the scratches come from.
+- **Keep: Shadow Dancer (24): the netting, a team, and the one time Pokey frees her.**
+
+**4-6** R1: Strider, under her cliffs, hanging upside-down. R3: Bionic Commando, the netting, army ropes. Me (round 1): the dive, now moved to 4-2.
+- R1's strongest point: "Nothing climbs my cliffs" so he goes under them. Answer: hanging and creeping under roofs is 3-2's whole level
+  ("Prowlers Never Look Up", direct/level32.ts:2-3); outdoors doesn't make it new. And "Nothing climbs" is answered best by climbing (4-9).
+- R3's netting is taken at 4-4 and 4-5. My 4-6 is now R3's own beat, moved: "Horns have somebody on the other end. Thunder doesn't." After the
+  halfway, the soldiers are above him; the mountain's rocks fall in a slow rhythm, the soldiers' after a horn. He learns to tell them apart.
+- **Change: Jungle Hunt (2) at 4-6, R3's thunder-or-horn beat (conceded as the best use of Dot's horn line).**
+
+**4-7** R3 and I: Sonic. R1: The Lion King, rock lets go above and he steps off the edge into the white on purpose.
+- R1's strongest point: the set piece is the story; you play through the terrible thing. Answer: The Lion King's best thing in the list is
+  the stampede chase, which R1 leaves out and 1-8 already has; without it, "a set piece" is no one game's.
+- I take R1's ending for Sonic's run: the last lip is the cliff edge, the rock lets go, and he steps off into the white because he chose to.
+- **Keep: Sonic the Hedgehog (28), ending in R1's chosen step off the edge.**
+
+**4-8** R1: Bionic Commando, the soldiers' rope-road with eaglets in its nets. R3: Kung-Fu Master, her cliffs floor by floor, collared capuchins; eaglets dropped.
+- R3's strongest point: the story never names eaglets. Answer: the story names the netting, and that the General's hand "does not ask"; her young
+  in his nets is that line shown, and it is why a proud eagle with orders ends "relieved". R1 keeps them too.
+- R3's capuchin guards rest on "mind the next collar", which points to World 5's guardian; R1 dropped them for that reason. Bionic (R1) is at 4-4.
+- **Keep: Yoshi's Island (44): carry the chicks home; one knocked loose flutters down and he catches it, as Dot tried to catch him.**
+
+**4-9** R1 and I: Tower Toppler. R3: Super Meat Boy, short dares with instant respawn.
+- R3's strongest point: the world's hardest stage must stay fair to a seven-year-old, and instant retries make a hard room a dare.
+  Answer: respawn in about 2 s is already our rule for every hard stretch (STAGE-RULES §0b.8), so it is not what this level is about.
+- Tower Toppler gives the thing a player tells a friend: the spire turning as he climbs round it. That answers "Nothing climbs my cliffs".
+- **Keep: Tower Toppler (Matt's favourite), the Sovereign's spire.**
+
+My round 2 lineup: 4-1 Ninja Gaiden, 4-2 Ori (the falls and her dive), 4-3 Braid, 4-4 Bionic Commando, 4-5 Shadow Dancer, 4-6 Jungle Hunt
+(thunder or horn), 4-7 Sonic, 4-8 Yoshi's Island, 4-9 Tower Toppler. Conceded: the dive's place (R1), Castle of Illusion (R1, R3), the
+horn beat (R3), the Dot rescue (R1), the chosen-step ending (R1). Spread: B1 x4 (14, 11, 24, 2), B2 x2 (28, 44), B4 x2 (84, 76), favourite x1.
+
+Round 2 end: Fri Dec 11 22:30:11 EST 2026
