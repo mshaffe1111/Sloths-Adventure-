@@ -258,7 +258,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   start lays it empty, the softlock guard, the parade never touches him. No new type fields. Its firsttimer.ts hunks don't
   overlap t-eng-fall's (7725 vs 6079/8373): clean for the release merge. ENG-39B: no push since dafccd883 (touched running).
   ENG-TOOLS: no push since e9476ebd7 (seedlist --check). ENG-CI: branch pushed at base, plan due ~6:47. Look 31 armed.
-- 6:38 PM ENG-CI PLAN (a) at 6:37 PM (REPORTED, each of the 16 run alone on db2b3351a): 11 PASS; 5 FAIL, 15 tests. CORRECTIONS to the
+- 6:38 PM ENG-CI PLAN (a) at 6:37 PM (REPORTED, each of the 16 run alone on db2b3351a): 12 PASS; 4 FAIL, 14 tests (its own count fixed 6:37). CORRECTIONS to the
   lead: validate.test is the FUN validator (tools/validate), NOT validateStage (its tests run in CI and pass); and a 5th file,
   world1.test.ts, fails 7/7, stale by its own header (the World 1 'before'). Causes: stumps, support, validate 16 (chase) and
   world1 are STALE readers of code changed on purpose (first-bad commits named). validate 40-43 NEVER passed on main: they hold
