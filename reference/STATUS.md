@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -719,6 +719,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   WHY IT GOT HERE (the lead's miss, for the daily close): DIRECT-38's unit suite was REPORTED partial and the lead accepted its final without the
   whole suite's counts line; REL's union set was cut with 128 files unreached. The same rule as the engine's: no level head accepted before the
   whole unit suite's counts line.
+  7:02 PM: REL-1211's hard stop was 9:04 PM (6 h from 3:04); refreeze ~8:20, CI green ~9:30. RULED: REL's stop EXTENDED to 10:00 PM (one owner to the
+  end): the 3-8-independent checks on the current freeze NOW, carried to the refreeze only with a diff --stat proving 3-8's data + reports alone; 3-8's
+  own (castBots s1-40, drawcheck, pagebot x4, lines trace) on the refreeze; watch CI to green; REPORT/PR-BODY final (if not green by 9:50: pushed
+  with CI RUNNING, the lead watches). LANE LOOK 17 (READ): t-eng-fall f08b6606a [skip ci]: the gen2 fixes moved into one pass fallJoints after
+  joinPitFloors (CHECKED: pipeline.ts:3542, during laying, BEFORE the roll's validateStage at :4746+, so validation judges the fixed stage);
+  walkUnderSlot.known.json EMPTIED (all 32 fixed, REPORTED); walkUnder.test RED on base / GREEN on head (REPORTED); fallScan tool. Look 18 armed +30.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
