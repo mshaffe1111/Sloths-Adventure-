@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -908,6 +908,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   more board sessions on 4-3..4-9 after the verdict. Briefs: briefs-1211/debate-w4.txt, board-w4.txt. Base main db2b3351a.
   Estimate (World 3: $5.80 and 7-15 min a board): about $6-10 a stage, the debate about $15; about $70-100 for World 4's design.
   Matt and the lead go through the pages; the lead takes only the best parts.
+- 10:04 PM: STARTED (Opus high, designer tags, base main db2b3351a): DEBATE-W4 session_01FhBbYMhByxvrL9qdjx1vFx, t-debate-w4
+  (budget 45 min, hard stop 1 h 15); BOARD-W4A session_01FhBbYN7XTRwLZrypuQ48AK, t-board-w4a (4-1 Celeste, 4-2 Super Mario World;
+  40 min a level, hard stop 1 h a level). 2 lanes open. Lane look armed +30 min.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
