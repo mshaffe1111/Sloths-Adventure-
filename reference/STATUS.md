@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -85,3 +85,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   B4 parade + B5 chimney = ENG-39C when a lane frees (ENG-TOOLS). Four lanes. Lead's error found: the 12-12 briefs named
   tools/inspect/touched.ts; the tool is tools/team/touched.ts (both lanes told). ENG-TOOLS: job 1 accepted; step c found the bots
   have NO frond/patience skill (4-1 0/40 bot passes on main) -> Next, with 4-3's pieces; placeAt stale-wait fixed (general).
+- 3:46 PM LANE LOOK 25: ENG-39A types.ts pushed (236d10512, opened; sent to ENG-39B). ENG-41A P1-P5 pushed by 3:45 (b3a09b7e0); the lead
+  opened its 8 stills: card = the story's own picture, never over Pokey, pause holds. Sent back: panel 1 opens over the stage intro card
+  (two cards at once), a yellow ring on the Menu button in 3 stills. Lane look 26 set (send_later, ~4:17).
