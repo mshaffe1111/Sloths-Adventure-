@@ -33,7 +33,7 @@ Base db2b3351a66747d12f98b99d6ea5dae50279aa42 (main). Branch t-eng-accept. Opus 
 | generalitycheck / knowncheck | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS; knowncheck PASS | inline |
 | the touched set, written as the check asks (`--list touched db2b3351a`: 1 file) | `# tests 4 # pass 4 # fail 0` EXIT 0 | touched-c11359dff....txt |
 | lock vs base db2b3351a, `--layouts 4`, both settings (a tools-only change) | `lock: 102/102 stages unchanged` EXIT 0 | lock4-c11359dff....txt, lock4-base-db2b3351a.txt |
-| accept.ts on ITS OWN head (pushed): see below | | |
+| accept.ts on ITS OWN head, pushed (`t-eng-accept c11359dff --lane ENG-TOOLS --base db2b3351a`) | `accept: PASS ENG-TOOLS engine head c11359dff: touched logs/touched-c11359dff2374529fd1335ac58b8d9a6dfee60bd.txt (1 files, # tests 4 # pass 4 # fail 0); lock logs/lock4-c11359dff2374529fd1335ac58b8d9a6dfee60bd.txt (lock: 102/102 stages unchanged)` EXIT 0 | inline |
 | accept.ts on t-eng-fall today (real lane, old-format logs) | `8ee4c43f5`: FAIL, "the branch tip changes code after 8ee4c43f5 ... tools/engine/fallValidate.ts, tools/engine/fallWalk.ts"; `80045379f`: FAIL, no touched log, no lock log naming it | inline |
 
 ## Found, not mine
