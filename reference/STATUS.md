@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -730,6 +730,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   RULED: one open ROADMAP row in the lead's words, R-165.488 (Source src/game/walkUnderSlot.known.json; owner ENG-FALL, then the next release), REL
   adds it in the refreeze beside 3-8's petals and runs roadmapcheck to PASS first. The rest of that gates job PASSED (REPORTED: tsc, artcheck, build,
   chunkcheck, knowncheck, generality, coverage, timecheck, clipcheck, kbdcheck).
+  7:06 PM: ENG-FALL COUNTS (REPORTED, on f08b6606a1a714e5f30475e65b3c3b0f780373b5): slotcheck 1-16 '3264 builds ... 0 slots found, 0 listed' (known list EMPTY);
+  fallScan layouts 1-200 on 1-1/4-1/4-6 both: head 0 rule slots, 0 band joints; BASE 892 rule slots, 1184 band joints (the live fault is far wider than
+  1-16's 32); walkUnder.test base RED 2/4, head 4/4. Two more 1-1 base faults found and fixed (Normal L126, Easy L133). STOP (right): lock 97/102,
+  8-2 and 8-5 moved too: World 8's fungus columns are laid by the finish AFTER fallJoints, so it lifted pit floors beside bare steps. RULED A:
+  fallJoints once on the FINISHED stage (stageGenerator.ts:3006-3007), marks kept off the stage; CONDITION: it runs after the roll's validateStage, so
+  validateStage (slots on) over the finished post-fix builds of 1-1/4-1/4-6 layouts 1-16 both settings must be []; lock 99/102 only 1-1/4-1/4-6.
+  Hard stop 9:28; by 8:45 it says which bar items move to tomorrow.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
