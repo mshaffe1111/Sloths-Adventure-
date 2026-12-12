@@ -8,12 +8,15 @@ import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { PANGOLIN_ROW, PANGOLIN_TOY, pangolinToyLayout } from './direct/pangolinHarness.ts';
+import type { DirectLayout } from './direct/lay.ts';
 import { LIP_IN } from './engine.ts';
 
 for (const setting of ['normal', 'easy'] as const) {
   test(`walking off a ledge's end with his hands full is never hoisted back onto its lip (${setting})`, () => {
     setDifficulty(setting);
-    DIRECT_LEVELS[PANGOLIN_TOY] = { id: PANGOLIN_TOY, layouts: [{ normal: pangolinToyLayout('normal', { mum: false }), easy: pangolinToyLayout('easy', { mum: false }) }] };
+    // (the toy without her want: the kit's carry, or the engine's lip, alone; her rolls are pangolinLane.test.ts's and helpBots.ts's)
+    const noMum = (L: DirectLayout): DirectLayout => ({ ...L, beats: L.beats.map(({ wants: _w, ...b }) => b) });
+    DIRECT_LEVELS[PANGOLIN_TOY] = { id: PANGOLIN_TOY, layouts: [{ normal: noMum(pangolinToyLayout('normal')), easy: noMum(pangolinToyLayout('easy')) }] };
     const r = withFixtureConfig(threadFixtureLevel(PANGOLIN_TOY), () => new RealPlay(PANGOLIN_TOY, 1));
     const e = r.e as unknown as { player: { x: number; y: number; vx: number; grounded: boolean; width: number }; kit: { heldThing(): unknown } };
     const p = e.player;

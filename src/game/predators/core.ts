@@ -52,10 +52,10 @@ export const engageOf = (def: PredatorDef, easy: boolean): number => def.engage 
 export const coolOf = (def: PredatorDef, easy: boolean, own?: number): number => (own ?? def.cool) * (easy ? Math.max(1, def.easy.cool) : 1);
 
 /** a sweeper's pass over him that cannot hurt: its first over its stretch when it was laid free, and on Easy always (watcher.ts freeFirst).
- *  A charger laid free (Post.free; 3-9's pangolin mum, ENG-39B B1): its first run, on both settings, slow (FREE_RUN) and harmless; a
- *  charger not laid free is unchanged (World 6's tayra) */
+ *  A charger laid free (Post.free), and every lane roller (PredatorDef.lane; 3-9's pangolin mum, ENG-39B B1): its first run, on both
+ *  settings, slow (FREE_RUN) and harmless; a charger neither is unchanged (World 6's tayra) */
 export const sparedPass = (def: PredatorDef, s: PredatorState, easy: boolean): boolean =>
-  s.passes === 0 && ((def.habit === 'sweep' && (s.free || easy)) || (def.habit === 'charge' && s.free));
+  s.passes === 0 && ((def.habit === 'sweep' && (s.free || easy)) || (def.habit === 'charge' && (s.free || !!def.lane)));
 /** a charger's free first run goes at this share of its speed: it shows the lane, and there is time to watch it pass */
 export const FREE_RUN = 0.6;
 /** every speed's multiple on a setting: 1 on Normal, never over 1 on Easy */

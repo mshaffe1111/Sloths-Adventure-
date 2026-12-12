@@ -6563,6 +6563,19 @@ export class FirstTimerRun {
       this.gaveMet.add(tr.spec.id);
       if (it.mode === 'held') {
         if (!p.grounded) return {};
+        // (his hands full he cannot jump: a lane roller rolling his way near him, he waits outside its lane until it is winded; inside
+        //  its lane carrying its want's thing, the want holds it)
+        //  its lane carrying its want's thing, the want holds it). Her reach runs past her lane's ends (her act's box): he keeps clear of it
+        //  while she curls or rolls, stepping back out of it, and goes in when she is winded or resting
+        const c = this.e.cast as { members: Array<{ def: PredatorDef; s: PredatorState }> } | null;
+        for (const m of c?.members ?? []) {
+          if (!m.def.lane || (m.s.phase !== 'act' && m.s.phase !== 'tell') || (p.x >= m.s.minX && p.x <= m.s.maxX)) continue;
+          const clear = m.def.act.reach + p.width / 2 + 24;
+          if (p.x > m.s.maxX && p.x < m.s.maxX + clear) return { right: true };
+          if (p.x < m.s.minX && p.x > m.s.minX - clear) return { left: true };
+          if (p.x >= m.s.maxX + clear - 30 && p.x <= m.s.maxX + clear + 30) return {};
+          if (p.x <= m.s.minX - clear + 30 && p.x >= m.s.minX - clear - 30) return {};
+        }
         const dx = tr.x - p.x;
         if (Math.abs(dx) > KIT.tradeReach - 30) return dx > 0 ? { right: true } : { left: true };
         return tap();

@@ -540,7 +540,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   }
   // (the builder's check on the wants: every calm test one he can meet, wants/check.ts)
   if (wantRows.length) {
-    const bad = wantFaults(wantRows, { platforms, ropes, vines, enemies, width: L.width, world: config.worldIndex });
+    const traders = L.beats.flatMap((b) => (b.gives ?? []).map((g) => g.id)), followers = leads.map((r) => r.id);
+    const bad = wantFaults(wantRows, { platforms, ropes, vines, enemies, width: L.width, world: config.worldIndex, traders, followers });
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   const proto = {
