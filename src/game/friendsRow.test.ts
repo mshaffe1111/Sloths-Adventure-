@@ -122,7 +122,7 @@ for (const s of ['normal', 'easy'] as const) {
       n(Math.ceil(FRIENDS.gap * 30) + 2);
       assert.equal(ledge.broken, false, "the ledge is whole once the salamander's light is up");
       n(30);
-      const lit = (e.currentStage.zones ?? []).flatMap((z) => z.lights ?? []).find((l) => l.x === (light as { x: number }).x && l.y === (light as { y: number }).y);
+      const lit = (e.currentStage.zones ?? []).flatMap((z) => z.lights ?? []).find((l) => l.x === (light as { x: number }).x && l.y === (light as { floor: number }).floor - FRIENDS.crackUp);
       assert.ok(lit && lit.r === (light as { r: number }).r, `its light is up (r ${lit?.r})`);
       // (a lost heart: every piece still in place, the root kept, nothing twice)
       e.respawnAtCheckpoint('pit');

@@ -50,7 +50,7 @@ import { findTarget } from '../../src/game/dotGuidePerch.ts';
 const FRIEND_REACH = { up: 240, along: 300 } as const;
 /** a friends' chimney as the bot reads it off the engine's piece (pieces/friendsPiece.ts) */
 type FriendsChimney = {
-  f: { foot: number; pieces: Array<({ kind: 'steps'; x: number; floor: number } | { kind: 'root'; x0: number; x1: number; floor: number; up: number } | { kind: 'light'; x: number; y: number; ledge?: { x: number; y: number } }) & { plat?: number }> };
+  f: { foot: number; pieces: Array<({ kind: 'steps'; x: number; floor: number } | { kind: 'root'; x0: number; x1: number; floor: number; up: number } | { kind: 'light'; x: number; floor: number; ledge?: { x: number; y: number } }) & { plat?: number }> };
   run: { started: boolean; pieces: Array<{ phase: string }> };
   ropes: Array<{ id: number } | undefined>;
 };
@@ -6141,7 +6141,7 @@ export class FirstTimerRun {
       if (i < 0) continue;
       const q = c.f.pieces[i];
       // (only the piece he would take next from where he stands: over him, inside a double jump's reach and its catch, near along the way)
-      const top = q.kind === 'steps' ? q.floor - 38 : q.kind === 'root' ? q.floor - q.up : q.ledge?.y ?? q.y;
+      const top = q.kind === 'steps' ? q.floor - 38 : q.kind === 'root' ? q.floor - q.up : q.ledge?.y ?? q.floor;
       const qx = q.kind === 'root' ? q.x0 : q.kind === 'light' ? q.ledge?.x ?? q.x : q.x;
       if (top < p.y - 10 && p.y - top <= FRIEND_REACH.up && Math.abs(qx - p.x) <= FRIEND_REACH.along) wait = true;
     }

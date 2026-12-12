@@ -29,9 +29,10 @@ export type FriendRow =
   /** the bats hang a root across: its ends, the floor under its near end and how far over it (as a lay.ts Root), and the floor under
    *  its far end when that is another height (the ledge across the shaft; unset: the same floor) */
   | { kind: 'root'; on: Wire; x0: number; x1: number; floor: number; up: number; far?: number }
-  /** the salamander climbs up the crack at `x` to `y` (from `from` px under it) and lights `r` px round; `ledge` the hold its light makes
-   *  (its middle, its top, its width) */
-  | { kind: 'light'; on: Wire; x: number; y: number; r: number; from?: number; ledge?: { x: number; y: number; w: number } };
+  /** its home crack (the painted crack, w3-39/crack.webp) stands on the floor at `floor`, its middle at `x`: the salamander comes along
+   *  that floor from that side (`from`, unset -1), slips in and LIGHTS it, `r` px round the crack's middle (FRIENDS.crackUp over its
+   *  foot); `ledge` the hold its light makes (its middle, its top, its width) */
+  | { kind: 'light'; on: Wire; x: number; floor: number; r: number; from?: -1 | 1; ledge?: { x: number; y: number; w: number } };
 
 export interface FriendsRow {
   /** he reaches the chimney's foot at this x (the way he walks): the friends come */
@@ -59,12 +60,14 @@ export const FRIENDS = {
    *  the foot: never more than 2 s standing at a step */
   gap: 1.2,
   come: 1.0,
-  /** the ball rolls in from this far off (px); the bats fly in from this far over the root (px); the salamander climbs from this far
-   *  under its crack when its row says nothing (px) */
+  /** the ball rolls in from this far off (px); the bats fly in from this far over the root (px); the salamander walks in from this far
+   *  along its crack's floor (px) */
   roll: 320,
   fly: 280,
-  climb: 220,
-  /** its light opens over this long once it is home (s), and glows this far round it while it climbs (px) */
+  walk: 130,
+  /** the light's middle stands this far over the crack's foot (px: the painted crack's middle, 108 tall) */
+  crackUp: 54,
+  /** its light opens over this long once it is home (s), and glows this far round it while it walks in (px) */
   glow: 0.6,
   climbGlow: 46,
 } as const;
@@ -156,7 +159,8 @@ export function friendPlatforms(row: FriendsRow, next: () => number): { laid: Fr
     }
     if (p.kind === 'light' && p.ledge) {
       const id = next();
-      platforms.push({ id, x: p.ledge.x - p.ledge.w / 2, y: p.ledge.y, width: p.ledge.w, height: FRIENDS.ledgeH, type: 'solid', style: 'fungus_shelf', broken: true } as Platform);
+      // (drawn by the friends' art once the light is up, as World 3's glow-cap shelf: 'kit' art, never the ground's)
+      platforms.push({ id, x: p.ledge.x - p.ledge.w / 2, y: p.ledge.y, width: p.ledge.w, height: FRIENDS.ledgeH, type: 'solid', art: 'kit', broken: true } as Platform);
       return { ...p, plat: id };
     }
     return { ...p };
@@ -208,7 +212,8 @@ export function friendsFaults(row: FriendsRow, w: FriendsWorld, beat?: string): 
     }
     if (p.kind === 'light') {
       if (!w.zones.some((z) => z.kind === 'dark' && p.x >= z.x0 && p.x <= z.x1)) say(`${what} at x ${p.x} is in no dark row: its light would show nothing`);
-      if (p.ledge && Math.hypot(p.ledge.x - p.x, p.ledge.y - p.y) > p.r) say(`${what}: its ledge (x ${p.ledge.x}, y ${p.ledge.y}) is outside its light (${p.r} px)`);
+      if (!floorAt(w.platforms, p.x, p.floor)) say(`${what}: its crack stands on no floor (x ${p.x}, y ${p.floor})`);
+      if (p.ledge && Math.hypot(p.ledge.x - p.x, p.ledge.y - (p.floor - FRIENDS.crackUp)) > p.r) say(`${what}: its ledge (x ${p.ledge.x}, y ${p.ledge.y}) is outside its light (${p.r} px)`);
     }
   });
   return out;

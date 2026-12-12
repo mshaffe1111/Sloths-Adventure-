@@ -6,8 +6,8 @@
  *        A  the walk in: beat 1's crowd (beetles, cave frogs, fruit bats) pours past him the wrong way, out of the dark; nothing hurts
  *        B  the fruit bat that wants company (ENG-39A's want, `bat`) in the only gap: hang beside it 2 s, it is calmed and its wall lifts; a flag
  *        C  the chimney: a cliff 200 px over the foot (no jump reaches it alone); the pangolins roll in and curl into a step at its foot;
- *           over the pit beyond, the bats hang a root he creeps across; up in the dark the salamander climbs into its crack and its light
- *           makes the top hold. Each piece reads a calmed want, and every want it reads is calmed before the foot (the guard)
+ *           over the pit beyond, the bats hang a root he creeps across; up in the dark the salamander comes home to its crack on the far
+ *           ledge, slips in, and its light makes the top hold. Each piece reads a calmed want, and every want it reads is calmed before the foot (the guard)
  *        D  beat 10: everyone he helped runs out past him on the top floor, each looks back at him once, wearing its bloom; the Prowler's
  *           hall mouth far back with its eye pair; the door
  *
@@ -22,9 +22,9 @@ export const FRIENDS_TOY = '3-77';
 
 /** the toy's numbers (the tests and the stills read them here) */
 export const FRIENDS_ROW = {
-  floor: 1070, width: 5800, height: 1400, spawn: 160, exit: 5500,
+  floor: 1070, width: 5800, height: 1400, spawn: 160, exit: 5650,
   /** beat 1's crowd: from out of sight ahead back to the start, once he is past `trigger` */
-  crowd: { x0: 1950, x1: 40, trigger: 260 },
+  crowd: { x0: 1450, x1: 40, trigger: 260 },
   /** the bat (ENG-39A's bat toy, moved on): its post, its hook beside it, its wall; the flag past it */
   bat: 2400, hook: [2235, 2310] as const, hookUp: 160, wall: 2480, wallH: 330, flag1: 2700,
   /** the chimney: its foot; the step; the cliff over the foot (200 px: a double's 185 falls short, the
@@ -34,10 +34,10 @@ export const FRIENDS_ROW = {
    *  the top is 230 over the far ledge, out of a double's 185 without it); the top floor */
   foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 870 }, pitClimb: 3520,
   root: { x0: 3420, x1: 3960, up: 150 }, far: { x0: 3900, x1: 4100, y: 820 }, well: { x0: 4100, x1: 4180, climb: 4140 },
-  dark: { x0: 3850, x1: 4300 }, crack: { x: 4100, y: 750, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
+  dark: { x0: 3850, x1: 4300 }, crack: { x: 4040, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
   top: { x0: 4180, x1: 5800, y: 590 }, flag2: 4300,
   /** beat 10's parade on the top floor, the hall mouth far back and its eyes */
-  out: { x0: 5600, x1: 4200, trigger: 4350 }, hall: { x: 5650, w: 520, depth: 0.6 },
+  out: { x0: 5600, x1: 4200, trigger: 4350 }, hall: { x: 5300, w: 520, depth: 0.6 },
 } as const;
 
 /** the chimney row: every piece on `want` (the toy's calmed-before-the-foot want) */
@@ -48,7 +48,7 @@ export function friendsChimney(setting: Setting, want = 'want:bat'): FriendsRow 
     pieces: [
       { kind: 'steps', on: want, x: T.step[setting], floor: T.floor, from: -1 },
       { kind: 'root', on: want, x0: T.root.x0, x1: T.root.x1, floor: T.cliff.y, up: T.root.up, far: T.far.y },
-      { kind: 'light', on: want, x: T.crack.x, y: T.crack.y, r: T.crack.r, ledge: { ...T.ledge } },
+      { kind: 'light', on: want, x: T.crack.x, floor: T.far.y, r: T.crack.r, ledge: { ...T.ledge } },
     ],
   };
 }

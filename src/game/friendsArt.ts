@@ -9,6 +9,8 @@
  *   the fruit bats                                                 batArt.ts (the fly cycle, the roost clip's hang)
  *   the puzzle beetles                                             the puzzle kit's beetle frames (puzzle-kit#b1-b8)
  *   the cave frogs                                                 frogLineArt.ts (frog-atlas: crouch, hop, land)
+ *   the home crack, dark and lit                                   src/assets/w3-39/crack.webp, crack-lit.webp (75 x 108)
+ *   the hold the light makes                                       w3CapsArt.ts drawW3Cap (World 3's glow-cap shelf)
  *   the root the bats carry                                        ropeArt.ts drawRopes, the root as every root is drawn
  *   the hall mouth                                                 the painted lair (lairProwler.ts's picture), cropped and graded once
  * The calmed bloom is the want kit's (wantArt.ts drawBloom), the same light and motes at the same size, drawn round a runner.
@@ -19,6 +21,7 @@ import { drawFrogs, warmFrogLine, type FrogShow } from './frogLineArt.ts';
 import { drawKitArt } from './puzzleArt.ts';
 import type { KitArtName } from './puzzleAtlasData.ts';
 import { drawRopes } from './ropeArt.ts';
+import { drawW3Cap } from './w3CapsArt.ts';
 import { HALL, type HallRow, type RunnerLook } from './parade.ts';
 import type { Rope } from './types.ts';
 
@@ -58,7 +61,7 @@ function pic(name: string): Baked | null {
 }
 
 /** the pictures the friends use */
-const FRIEND_PICS = ['mum-stand', 'mum-stride', 'mum-curl', 'ball-curl', 'pup-stand', 'pup-curl', 'sal-walk', 'cub-stand', 'cub-stride'] as const;
+const FRIEND_PICS = ['mum-stand', 'mum-stride', 'mum-curl', 'ball-curl', 'pup-stand', 'pup-curl', 'sal-walk', 'cub-stand', 'cub-stride', 'crack', 'crack-lit'] as const;
 
 /** start loading every picture the parade, the chimney and the hall draw (as the stage starts: nothing loads on first sight) */
 export function warmFriendsArt(): void {
@@ -288,11 +291,30 @@ export function drawBatsRoot(ctx: CanvasRenderingContext2D, x0: number, x1: numb
   drawBatSweep(ctx, x1, yy - 16, -1, t + 0.3);
 }
 
-/** the salamander climbing the crack from `fromY` up to (x, y), head up; home, it lies along the crack's lip, glowing */
-export function drawSalamanderClimb(ctx: CanvasRenderingContext2D, x: number, y: number, fromY: number, u: number, t: number): void {
-  const yy = fromY + (y - fromY) * Math.min(1, u);
-  // (head up: the walking picture turned a quarter, wiggling as it climbs; home, along the lip)
-  if (u >= 1) drawPic(ctx, 'sal-walk', x, y, 1, 0, Math.sin(t * 1.3) * 0.03);
-  else drawPic(ctx, 'sal-walk', x, yy, 1, -Math.PI / 2, Math.sin((fromY - yy) * 0.12) * GAIT.skew);
+/**
+ * the salamander's home crack standing on its floor at (x, footY), and the salamander: `u` 0 off at `from` .. 1 home, walking in along
+ * the floor; home it has slipped in, and the crack is lit (`lit` 0..1, the painted crack cross-faded to the lit one)
+ */
+export function drawSalamanderHome(ctx: CanvasRenderingContext2D, x: number, footY: number, from: -1 | 1, u: number, lit: number, walk: number, t: number): void {
+  if (lit < 1) drawPic(ctx, 'crack', x, footY, 1);
+  if (lit > 0) drawPic(ctx, 'crack-lit', x, footY, 1, 0, 0, lit);
+  if (u <= 0 || u >= 1) return;
+  // (it walks in, wiggling, and shrinks into the crack's foot over its last fifth)
+  const at = x + from * walk * (1 - u);
+  const into = Math.max(0, (u - 0.8) / 0.2);
+  drawPic(ctx, 'sal-walk', at, footY, (-from) as 1 | -1, 0, Math.sin(walk * u * 0.12) * GAIT.skew, 1 - into);
 }
+
+/** the hold the light makes: World 3's glow-cap shelf (w3CapsArt.ts), its stalk down to `floor` (or a short one), fading in with `lit` */
+export function drawLitLedge(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, lit: number, floor?: number): void {
+  if (lit <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= lit;
+  LEDGE.x = x;
+  LEDGE.y = y;
+  LEDGE.width = w;
+  drawW3Cap(ctx, LEDGE, floor);
+  ctx.restore();
+}
+const LEDGE = { x: 0, y: 0, width: 0 };
 

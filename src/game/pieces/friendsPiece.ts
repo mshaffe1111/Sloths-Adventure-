@@ -13,7 +13,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import { FRIENDS, comeU, friendOn, friendRope, friendsRespawn, friendsStep, newFriendsRun, type FriendLaid, type FriendsLaid, type FriendsRun } from '../friends.ts';
 import { addDarkLight, darkZoneAt, darkZones, type DarkLight } from './darkLights.ts';
-import { drawBatsRoot, drawPangolinStep, drawSalamanderClimb, warmFriendsArt } from '../friendsArt.ts';
+import { drawBatsRoot, drawLitLedge, drawPangolinStep, drawSalamanderHome, warmFriendsArt } from '../friendsArt.ts';
 import type { Wire } from '../puzzleKit.ts';
 import type { Rope } from '../types.ts';
 
@@ -49,8 +49,9 @@ export class FriendsPiece implements StagePiece {
       run: newFriendsRun(f),
       lights: f.pieces.map((p) => {
         if (p.kind !== 'light') return undefined;
-        const z = darkZoneAt(dark, p.x, p.y);
-        return z ? addDarkLight(z, { x: p.x, y: p.y, r: 0 }, OURS) : undefined;
+        const y = p.floor - FRIENDS.crackUp;
+        const z = darkZoneAt(dark, p.x, y);
+        return z ? addDarkLight(z, { x: p.x, y, r: 0 }, OURS) : undefined;
       }),
       ropes: f.pieces.map(() => undefined),
     }));
@@ -99,11 +100,16 @@ export class FriendsPiece implements StagePiece {
     for (const c of this.chimneys) {
       c.f.pieces.forEach((p, i) => {
         const q = c.run.pieces[i];
-        if (q.phase === 'away') return;
+        // (the crack stands there dark from the start; every other piece is not there until its friend comes)
+        if (q.phase === 'away' && p.kind !== 'light') return;
         const u = comeU(q, host.t);
         if (p.kind === 'steps' && p.x > x0 && p.x < x1) drawPangolinStep(ctx, p.x, p.floor, p.from, u, FRIENDS.roll, host.t);
         if (p.kind === 'root' && p.x1 > x0 && p.x0 < x1) drawBatsRoot(ctx, p.x0, p.x1, p.floor - p.up, u, FRIENDS.fly, host.t);
-        if (p.kind === 'light' && p.x > x0 && p.x < x1) drawSalamanderClimb(ctx, p.x, p.y, p.y + (p.from ?? FRIENDS.climb), u, host.t);
+        if (p.kind === 'light' && p.x > x0 && p.x < x1) {
+          const lit = q.phase === 'landed' ? Math.min(1, (host.t - q.landed) / FRIENDS.glow) : 0;
+          drawSalamanderHome(ctx, p.x, p.floor, p.from ?? -1, u, lit, FRIENDS.walk, host.t);
+          if (p.ledge && q.phase === 'landed') drawLitLedge(ctx, p.ledge.x - p.ledge.w / 2, p.ledge.y, p.ledge.w, lit);
+        }
       });
     }
   }
