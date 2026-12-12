@@ -92,7 +92,7 @@ export interface CastStep {
 const EYE_OUT: ReadonlySet<PredatorState['phase']> = new Set(['hunt', 'tell', 'act', 'recover']);
 
 const PHASE_STATE: Record<PredatorState['phase'], string> = {
-  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol', calm: 'patrol',
+  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol', calm: 'calm',
 };
 
 export class CastPlay {
@@ -444,7 +444,8 @@ export class CastPlay {
     e.groundY = e.y;
     e.facing = s.facing;
     e.asleep = s.asleep;
-    e.state = s.asleep ? 'sleep' : PHASE_STATE[s.phase];
+    // (held by its want, wants/core.ts: 'held' for the art, while it is not acting: the pangolin mum's sniff, ENG-39B pangolinArt.ts)
+    e.state = s.asleep ? 'sleep' : s.held && s.phase !== 'act' && s.phase !== 'calm' ? 'held' : PHASE_STATE[s.phase];
     e.stateT = s.t;
     e.isAttacking = s.phase === 'tell' || s.phase === 'act';
     e.telegraphTimer = s.phase === 'tell' ? Math.max(0, tellOf(def, easy) - s.t) : 0;
