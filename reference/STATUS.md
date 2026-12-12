@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -740,6 +740,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   7:11 PM: The roadmap row's id: R-165.488 is TAKEN on the lead branch (REL caught it; the release line stops at .487) -> R-165.698, reserved on the lead
   branch a9be04287 (roadmapcheck rows pass; its size S, not M: the lead's first row failed 'size M doesn't match 2 h'); REL adds the same row on the
   refreeze. CI gates/drawcheck SUCCESS on f059af149 (REPORTED).
+  7:13 PM: THIRD RED ON THE FREEZE: CI 48900395973 test (4) rollGuard.test.ts:42 x4 (1085/1089): (A) the slot rule on sampled LIVE rolls outside 1-16: 3-1
+  x1 (layout 217225 x397: NEW to the slot class), 4-1 x8, 4-6 x3 (ENG-SLOT's sweep missed this file); (B) 3-8 '92 s for a quick player (needs 120)':
+  guardRoll (eraRoll.ts:372-376) takes the inspector's route clock, which does not see the bead room's work. RULED: ENG-QUICK, the engine session
+  UNARCHIVED, one head on t-eng-quick from f059af149: (1) the route clock learns the bead room (TIME.beadPiece; only 3-8 moves; >= 120, <= ~146);
+  (2) rollGuard judges as on main (slots:false, R-165.698 named); touched counts line before final; lock 102/102; hard stop ~8:00 PM. ENG-FALL told:
+  3-1 and the other rolls; fallScan over EVERY live stage; rollGuard with slots ON in its bar. 3-7 kid N s36 (x6022 crawl set-down, 1 rescue): RULED
+  KNOWN (DIRECT-37's 6:02 final named s35 x5122 + s36 x6022). REL batch A on f059af149 (REPORTED): castBots 3-6 s1-40 0 rescues; 3-7 s1-40 all to the
+  shrine; huntedBots = REL-1210; validate/world1 12 names identical; gait 23/23; castBots.test 29/29; build + chunkcheck + build:store PASS; pagebot
+  3-7 x4 to the shrine, 0 errors. THE REFREEZE = DIRECT-38's petals + ENG-QUICK + R-165.698.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
