@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -250,3 +250,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   cause (live fault: engine fix + planted RED, stop if a layout moves; stale test: replaced by the truth, the commit named).
 - 6:21 PM ENG-CI STARTED: session_01FhBbYMM7VRpWuy81ehCR19, from main db2b3351a; plan (a) due in 25 min. Lanes: ENG-39B, ENG-39C,
   ENG-TOOLS, ENG-CI (four).
+- 6:36 PM LANE LOOK 30 (the lead opened each branch). ENG-39C aed691250 (6:28 PM, B4+B5 on toy 3-77, 25 files): the lead READ the
+  engine side. The root goes onto the engine's OWN rope list through PieceHost.addRope with the next free id; the chimney's root
+  look is warmed at load (sheetWarm stageExtras `late`); friendsRow.test names no-other-rope, own id, kept on respawn, a fresh
+  start lays it empty, the softlock guard, the parade never touches him. No new type fields. Its firsttimer.ts hunks don't
+  overlap t-eng-fall's (7725 vs 6079/8373): clean for the release merge. ENG-39B: no push since dafccd883 (touched running).
+  ENG-TOOLS: no push since e9476ebd7 (seedlist --check). ENG-CI: branch pushed at base, plan due ~6:47. Look 31 armed.
