@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -106,3 +106,13 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the cub's poses from it. ENG-39A cub-s11 base, mum-s37, ball-s23, pup-s23, pupball-s23, sal-s11 (flipped), crack-s11, bar-s23.
   ENG-39A's want-way commit c31012696 opened and sent to ENG-39B. Look 26 (early): ENG-41A sent back a flat pale-blue box behind the
   climbing vine (487a882f3 / 2f9084e29 stills) and asked whether the ledge lip art is drawn.
+- 4:29 PM LANE LOOK 26 (the lead read 11 queued lane messages up to 28 min late while painting: the lead's miss; notifications
+  first at every look from now). ENG-39A 7e26d1c25: the painted cub-stand and bar-post wired (cubArt.ts loads cub-<pose> by name);
+  walls get flush roofs (a real flight went over the bar; planted RED); final runs held for the cub poses. ENG-39B 9492d6972: B1 lane
+  roller + B3 salamander, 12-seed bots 0 FAIL, planted OFF fails; an ENGINE fault fixed (the lip hoist caught a sloth walking off a
+  ledge end; lipWalkOff.test RED/GREEN): accepted, proof = castBots W3+W5 base vs head no worse. The runner/kit circle (ENG-39A owns
+  WantFacts, ENG-39B the kit): the two lanes now trade hashes DIRECTLY on that interface, copying the lead. ENG-41A 9ed1d1521: the
+  slab was World 4's trunk piece, now the vine alone on the face (every stage); calls: every 4-1 overhang/ledge break draws ledge-lip,
+  never the plank; Dot's grip = her perch frame with her toes ON his claw + the code lean (paint only if it still hovers). ENG-TOOLS:
+  lock 98/102 unchanged (moved only 1-1, 3-1, 4-1, 4-6: ENG-FALL's own fixes). 3-9 art at 32c76690e (14 pieces); no faceless ball
+  (both takes kept the face): the ball is drawn unrotated. Look 27 set (send_later trig_01ERjXQDek37J4eAtHk5MpgW, ~5:00).
