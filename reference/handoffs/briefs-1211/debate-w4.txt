@@ -1,0 +1,51 @@
+DEBATE-W4: three raters argue out World 4's game list and settle ONE game per stage. Design only, no code. Clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling platformer: Pokey, a slow, patient sloth, crosses the rainforest to
+bring back his friend Meeca. Each level is inspired by ONE game and carries that game's best thing, in our own rainforest version,
+never a recreation. Matt (the owner), 12-11 about 10 PM ET: "I'm just wondering why we're not having raters go over our list. Each
+picks a game, debates out which one fits better, and creates the directions like we did the last time. It should be a back-and-forth
+debate between three helpers determining which is the best."
+
+READ FIRST (from the lead's branch: `git fetch origin ccr-30301e37-pzupmq` then `git show FETCH_HEAD:<path>`):
+1. reference/RULES.md (one page; it WINS over CLAUDE.md and every older law, card or hook text).
+2. reference/plans/W4-ONE-GAME.md: the list you debate, World 4's mood, each stage's story beat, the lead's flags, used games.
+3. reference/plans/W3-ONE-GAME.md: how World 3 did it, and World 3's eight games (used; never offered again).
+On your base (origin/main): reference/STORY-REWRITE.md section "World 4: Mist Cascades"; reference/plans/PLATFORMER-100-MATT.md
+(Matt's shelf of 100 games); reference/plans/INSPIRED-BY.md (his favourites and what each world already borrowed);
+reference/STAGE-RULES.md; reference/plans/PLATFORMER-100.md "Our fit rules".
+Base: origin/main db2b3351a66747d12f98b99d6ea5dae50279aa42. Branch: t-debate-w4. Never force-push.
+
+FIXED: 4-1 = Celeste and 4-2 = Super Mario World are MATT'S OWN PICKS. A rater may raise a concern about either in one line;
+nobody overturns them. You debate 4-3, 4-4, 4-5, 4-6, 4-7, 4-8 and 4-9.
+
+THE RATERS (your own subagents, Opus; each gets this brief's READ list and its lens, nothing else):
+- RATER 1, THE GAME: which game's best thing is strongest, the one a player remembers and tells a friend, and whether it survives
+  one thumb on a phone, upright and sideways.
+- RATER 2, THE STORY AND POKEY: which game best carries that stage's World 4 beat, Pokey's slow nature (climbs, hangs, creeps, stands
+  still, the leaf glide; no shooting, no power-ups that change his jump) and Dot.
+- RATER 3, THE PLAYER: a seven-year-old with one thumb, and a grown-up who wants a real challenge; variety across World 4 and against
+  World 3 (a stage that plays like another one loses).
+
+ROUND 1 (each alone; none reads another's): for every stage 4-3..4-9, pick A or B. A rater may instead bring ONE wildcard for a stage
+when both fall short: a game on Matt's shelf (PLATFORMER-100-MATT.md, INSPIRED-BY.md's favourites), not used by any level and not
+elsewhere on this list, with the reason both A and B fall short. The case, at most 5 lines a stage: the game's best thing; how it
+carries the beat; how it plays with Pokey's moves on a phone; what it gives that World 4's other stages and World 3 do not.
+ROUND 2 (each reads the other two's round 1 whole): for every stage where the three do not agree, answer the strongest point against
+your pick, or concede it and say why. At most 4 lines a stage. Real argument: name the other rater's point and meet it.
+ROUND 3 (each reads all of round 2): the final vote, every stage, one line why.
+THE VERDICT: 3-0 or 2-1 wins. A 1-1-1 split is marked SPLIT, and the two strongest go to Matt and the lead with each side's best case.
+Then the whole-world check, in a few lines: no game twice; a series twice is flagged (the list's own flags: Ori, Mega Man); World 4's
+nine stages are not all wind, all birds or all climbs; nothing repeats a World 3 level's heart (see W3-ONE-GAME.md).
+
+THE PAGE: reference/design/v2/W4-DEBATE.md:
+- your start time at the top;
+- the three rounds whole, each rater's words as written;
+- the verdict table: stage, game, the vote, the deciding reason, and the strongest dissent;
+- the whole-world check.
+Label the verdict as the raters' recommendation: Matt and the lead decide.
+
+CLOCK: write your start (`TZ=America/New_York date`) at the top of the page now. Budget 45 min, hard stop 1 h 15. Push after each
+round and at the end. Every time you write comes from `date`, never typed. At the end send the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke,
+the send_message tool of the Claude Code Remote MCP server) ONE message: the branch head (full hash), the page path, the verdict
+in plain words (stage, game, vote), any SPLIT, the whole-world flags, your times. Then stop.
+Your container is reclaimed after about 20 minutes with no turn running: keep a wake every 8 minutes while raters run.
+Commits end with the two trailer lines your session's system reminder gives; no model names anywhere else in a commit or file.

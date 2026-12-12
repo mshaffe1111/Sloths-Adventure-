@@ -1,0 +1,54 @@
+BOARD-W4: pitch World 4 levels of Sloths Rainforest Adventures, each around ONE game. Design only, no code. Clock on.
+Sloths Rainforest Adventures is a phone-first side-scrolling platformer: Pokey, a slow, patient sloth, crosses the rainforest to
+bring back his friend Meeca. Each level is inspired by ONE game and carries that game's best thing, in our own rainforest version,
+never a recreation. Your session prompt names your levels and each one's game. Run one board per level, in the order given.
+
+READ FIRST (from the lead's branch: `git fetch origin ccr-30301e37-pzupmq` then `git show FETCH_HEAD:<path>`):
+1. reference/RULES.md (one page; it WINS over CLAUDE.md and every older law, card or hook text).
+2. reference/plans/W4-ONE-GAME.md: World 4's mood, every stage's story beat and game (your neighbours'), the used games.
+3. reference/plans/W3-ONE-GAME.md: World 3's games and levels (your level must not repeat one's heart).
+A finished board page to copy the shape of: `git fetch origin t-board-38` then `git show FETCH_HEAD:reference/design/v2/3-8.md`.
+On your base (origin/main): reference/STORY-REWRITE.md section "World 4: Mist Cascades" (the story; the level follows its beat);
+reference/STAGE-RULES.md (the stage rules and their numbers); reference/plans/PLATFORMER-100.md "Our fit rules".
+How levels are built now: src/game/direct/level38.ts (one hand-made level in one file) and reference/qa-reports/DIRECT-38/REPORT.md.
+World 4's pieces the engine already has (read what you need, cite file names): src/game/glide.ts (the leaf glide), w4Kit.ts,
+capuchin.ts (the cheeky monkeys), rockfall.ts, zones.ts (wind and other zones), w4Play.ts, w4Nests.ts, rope.ts, puzzleKit.ts
+(carry, toss), dotFlight*.ts (Dot's flight), sovereign*.ts and lairSovereign.ts (the Sky Sovereign). Today's World 4 stages were
+built the old way (w4Sections.ts, w4Stage43.ts, w4LongDrop.ts, w4Stage49.ts); the new levels replace them.
+Base: origin/main db2b3351a66747d12f98b99d6ea5dae50279aa42. Branch: the one your prompt names. Never force-push.
+
+THE BOARD, one per level (members are your own subagents, Opus, each given only what it needs):
+1. THE EXPERT (one, first): the game's BEST THING, the one a player remembers and tells a friend. What players loved (quote 2-3
+   sources it opened, with the page), how the game taught it, why it worked. Then what that best thing needs from a player's hands,
+   and whether it survives one thumb on a phone, upright and sideways. One page.
+2. THREE DESIGNERS, each pitching the WHOLE level alone (none reads another's pitch), from the expert's page:
+   - Designer 1 leans into the GAME: the level as strongly about that game's best thing as it can be.
+   - Designer 2 leans into the STORY and POKEY: the World 4 beat this level carries, Pokey's slow nature, Dot.
+   - Designer 3 leans into the PLAYER: a seven-year-old with one thumb on a phone, and a grown-up who wants a real challenge.
+   EACH PITCH, at most one page, in plain words:
+   a. The one line a player says ("the one where ..."). The game's best thing in one sentence.
+   b. HOW THE LEVEL IS ABOUT THAT GAME: the beats in order (6-12), what he does and feels in each, and where the best thing lands.
+      What it took from the game and what it left out, and why.
+   c. HOW IT IS STILL POKEY'S ADVENTURE: his moves (slow, climbs, hangs, creeps, stands still, the leaf glide; no shooting, no
+      power-ups that change his jump), World 4's place (waterfalls, mist, wind, high cliffs) and mood, the story beat, Dot's part.
+      What makes it unmistakably ours, not a copy.
+   d. HOW IT IS DIFFERENT from World 4's other levels and World 3's, by name (W4-ONE-GAME.md, W3-ONE-GAME.md).
+   e. WHAT IT NEEDS: pieces the engine already has (file names); new engine pieces (one line each, size S/M/L); new painted art (one
+      line each). Be honest: a pitch that needs a new camera or new physics says so.
+   f. The rules it meets: at least 2 minutes for a quick player; the first appearance of anything taught before it can hurt; Easy
+      never harder; touch only, upright and sideways; nothing from the game's name, characters, art or layouts.
+3. THE BOARD'S PAGE: reference/design/v2/<level>.md (4-1.md, 4-2.md, ...):
+   - the expert's page and the three pitches whole;
+   - a table "the best part of each pitch", saying for each part whether it serves the SAME one game (a part that drags in another
+     game's idea is marked so);
+   - the board's recommendation, labelled as only a recommendation: Matt and the lead decide;
+   - one rough picture per pitch of its key moment (an SVG or a quick HTML drawing rendered to PNG at 390x844 with the
+     pre-installed Playwright), in reference/design/v2/<level>-sketches/. Shapes and labels are fine: it is a sketch for Matt, not art.
+
+CLOCK: write each level's start (`TZ=America/New_York date`) at the top of its page. Budget 40 min a level, hard stop 1 h a level.
+Push after each level's expert page, its pitches, and its finished page. Every time you write comes from `date`, never typed.
+After EACH level, send the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke, the send_message tool of the Claude Code Remote MCP server) one
+message: the branch head (full hash), the page path, the three one-liners, the board's recommendation in two lines, your times.
+After the last level, stop.
+Your container is reclaimed after about 20 minutes with no turn running: keep a wake every 8 minutes while members run.
+Commits end with the two trailer lines your session's system reminder gives; no model names anywhere else in a commit or file.

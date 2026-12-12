@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -899,6 +899,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Sent DIRECT-37 the final hash.
 - 9:59 PM: WORLD 4 PICK (Matt, one question at a time): 4-1 = A Celeste. Matt answered '1' = A. Recorded in W4-ONE-GAME.md.
 - 10:00 PM: WORLD 4 PICK (Matt, one question at a time): 4-2 = B Super Mario World. Recorded in W4-ONE-GAME.md.
+- 10:03 PM: MATT (instead of answering 4-3): "why we're not having raters go over our list. Each picks a game, debates out which
+  one fits better, and creates the directions like we did the last time. It should be a back-and-forth debate between three helpers
+  determining which is the best. And then you and I can go through these, but you should only be picking the best aspects of them."
+  THE LEAD'S PLAN: DEBATE-W4 (one designer session, three rater subagents: the game / the story and Pokey / the player; three rounds,
+  alone, rebut, final vote; 2-1 wins, 1-1-1 goes to Matt) settles 4-3..4-9; 4-1 Celeste and 4-2 Super Mario World stay Matt's picks.
+  Then the boards (World 3's way: expert + three pitches + the best-part table + sketches) per stage: BOARD-W4A 4-1 and 4-2 NOW; three
+  more board sessions on 4-3..4-9 after the verdict. Briefs: briefs-1211/debate-w4.txt, board-w4.txt. Base main db2b3351a.
+  Estimate (World 3: $5.80 and 7-15 min a board): about $6-10 a stage, the debate about $15; about $70-100 for World 4's design.
+  Matt and the lead go through the pages; the lead takes only the best parts.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
