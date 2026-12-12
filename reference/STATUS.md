@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -177,3 +177,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   21 px down). RULED A: the mark comes out of pipeline.ts; the fix goes where the tower lays (tower.ts slotted refuses a catch whose
   end meets wood in the walk-under band). B (drop 3-1) refused: it leaves the live slot. Proof order sent; hard stop 7:45 PM.
   ENG-FALL still rides 3-9's release.
+- 5:23 PM ENG-39B WIDENING (REPORTED, seeds 1-24, 216 runs a stage): 5-1 212->210, 5-4 114->111, 5-6 98->100, 5-7 207->204, 5-9
+  153->148; every bot line within 2 but 5-7 child N 15->12, its two new misses traced at OLD 56-57 px waist-high steps, not lips.
+  By the lead's rule THE LIP FIX STANDS. NEXT LIST (engine): the World 5 child bot at 5-7's ~56 px steps (x ~17760, ~19007) and the
+  spider over a 64 px drop on 5-9 (x ~18550). ENG-39B on to its final runs. ENG-TOOLS: tower fix 2858ab855, tests 99/99, planted RED.
