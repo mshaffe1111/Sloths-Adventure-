@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -941,6 +941,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   furious." Sent verbatim to all three raters at priority now, with what it adds: read the 100 whole first; a shortlist of 4+ list games
   (by number, from 2+ blocks) per stage and why the pick beat them; no pick on fame; the nine spread across the list. Added to the brief.
   The lead checks each round-1 file for the shortlists and list numbers before any go; a file without them goes back.
+- 10:22 PM: W4-RATER-3 ROUND 1 (REPORTED 10:21 PM; file READ by the lead: t-w4-rater-3 61e112f52, w4-rater-3.md, docs only): every stage
+  has a 4-game shortlist with list numbers from 2+ blocks (CHECKED in the file). BUT it took today's World 4 stage names, directions and
+  mechanics (WORLD-MAP.html:223-231) as fixed. Sent to ALL THREE (same words, no game named): Matt's 12-04 rule, pick by "the feel and
+  the mood of the story at this point in the game... Not what we have now"; the old stages are not fixed. Rater 3 redoes round 1.
+  Its roadmapcheck FAIL (13 'commit not in this history') is the main base lacking lead-branch rows: not its diff (docs only).
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
