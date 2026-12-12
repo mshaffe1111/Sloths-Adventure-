@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -88,3 +88,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 3:46 PM LANE LOOK 25: ENG-39A types.ts pushed (236d10512, opened; sent to ENG-39B). ENG-41A P1-P5 pushed by 3:45 (b3a09b7e0); the lead
   opened its 8 stills: card = the story's own picture, never over Pokey, pause holds. Sent back: panel 1 opens over the stage intro card
   (two cards at once), a yellow ring on the Menu button in 3 stills. Lane look 26 set (send_later, ~4:17).
+- 3:59 PM ENG-39A's interface change 1bc8644ad (wants/types.ts only) sent to ENG-39B. ENG-39B is blocked only on Way 'want' +
+  {ends:'calmed'} + checkPredator accepting a want-only kind: ENG-39A told to ship those as ONE small commit ahead of P1, with a
+  planted RED. ENG-TOOLS: guardRoll slots ON, rollGuard 36/36 (3-1 tower catch fixed where laid); it expects to pass its 2 h by
+  ~1 h (castBots 648 runs + 543 touched files): NO CUT. ENG-39C takes ENG-41A's slot when 41A ends. ENG-41A dc34e0358: both fixes
+  in (a panel waits for the intro card; the Menu tap test); level-line rule for DIRECT-41: an overhang the bots can reach reads as
+  the way on. 3-9 paint round 1 running (27 bases).
