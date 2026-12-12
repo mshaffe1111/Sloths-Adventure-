@@ -1,0 +1,254 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "cub-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one young jaguar cub, small and round with a big head, big soft paws and short legs, golden fur with dark rosette spots, big round worried eyes, a tight collar of tangled dark thorny vine wrapped around its neck, standing on all four legs facing right, wary and lonely, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1344,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, big cat, fangs, open mouth"
+  },
+  {
+   "name": "cub-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one young jaguar cub, small and round with a big head, big soft paws and short legs, golden fur with dark rosette spots, big round worried eyes, a tight collar of tangled dark thorny vine wrapped around its neck, standing on all four legs facing right, wary and lonely, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1344,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, big cat, fangs, open mouth"
+  },
+  {
+   "name": "cub-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one young jaguar cub, small and round with a big head, big soft paws and short legs, golden fur with dark rosette spots, big round worried eyes, a tight collar of tangled dark thorny vine wrapped around its neck, standing on all four legs facing right, wary and lonely, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1344,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, big cat, fangs, open mouth"
+  },
+  {
+   "name": "cub-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one young jaguar cub, small and round with a big head, big soft paws and short legs, golden fur with dark rosette spots, big round worried eyes, a tight collar of tangled dark thorny vine wrapped around its neck, standing on all four legs facing right, wary and lonely, full body, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 1344,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, big cat, fangs, open mouth"
+  },
+  {
+   "name": "mum-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one mother pangolin walking on all fours facing right, long low body covered in overlapping warm brown pine-cone scales, small pointed pale face with tiny gentle eyes, long thick scaly tail, short strong legs with curved claws, kind and calm, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1536,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, baby, ball"
+  },
+  {
+   "name": "mum-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one mother pangolin walking on all fours facing right, long low body covered in overlapping warm brown pine-cone scales, small pointed pale face with tiny gentle eyes, long thick scaly tail, short strong legs with curved claws, kind and calm, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1536,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, baby, ball"
+  },
+  {
+   "name": "mum-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one mother pangolin walking on all fours facing right, long low body covered in overlapping warm brown pine-cone scales, small pointed pale face with tiny gentle eyes, long thick scaly tail, short strong legs with curved claws, kind and calm, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1536,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, baby, ball"
+  },
+  {
+   "name": "mum-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one mother pangolin walking on all fours facing right, long low body covered in overlapping warm brown pine-cone scales, small pointed pale face with tiny gentle eyes, long thick scaly tail, short strong legs with curved claws, kind and calm, full body, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 1536,
+   "h": 896,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, baby, ball"
+  },
+  {
+   "name": "ball-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one pangolin curled up into a tight round ball of overlapping warm brown pine-cone scales, its tail wrapped around the outside, no face showing, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, legs, face, eyes"
+  },
+  {
+   "name": "ball-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one pangolin curled up into a tight round ball of overlapping warm brown pine-cone scales, its tail wrapped around the outside, no face showing, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, legs, face, eyes"
+  },
+  {
+   "name": "ball-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one pangolin curled up into a tight round ball of overlapping warm brown pine-cone scales, its tail wrapped around the outside, no face showing, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, legs, face, eyes"
+  },
+  {
+   "name": "pup-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin standing on all fours facing right, round and chubby, soft pale brown baby scales, small pointed face with big shiny eyes, short little tail, sweet and curious, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, ball"
+  },
+  {
+   "name": "pup-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin standing on all fours facing right, round and chubby, soft pale brown baby scales, small pointed face with big shiny eyes, short little tail, sweet and curious, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, ball"
+  },
+  {
+   "name": "pup-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin standing on all fours facing right, round and chubby, soft pale brown baby scales, small pointed face with big shiny eyes, short little tail, sweet and curious, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult, ball"
+  },
+  {
+   "name": "pupball-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin curled up asleep into a small round ball of soft pale brown baby scales, its little tail wrapped round, one tiny paw showing, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult"
+  },
+  {
+   "name": "pupball-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin curled up asleep into a small round ball of soft pale brown baby scales, its little tail wrapped round, one tiny paw showing, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult"
+  },
+  {
+   "name": "pupball-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tiny baby pangolin curled up asleep into a small round ball of soft pale brown baby scales, its little tail wrapped round, one tiny paw showing, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, adult"
+  },
+  {
+   "name": "sal-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one blind cave salamander crawling facing right, long slender pale pink-white body, four small thin legs, no eyes, feathery pink gills on the sides of its head, a long flat tail ending in a softly glowing pale blue tip, gentle, full body, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1536,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, eyes, frog, lizard, dragon"
+  },
+  {
+   "name": "sal-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one blind cave salamander crawling facing right, long slender pale pink-white body, four small thin legs, no eyes, feathery pink gills on the sides of its head, a long flat tail ending in a softly glowing pale blue tip, gentle, full body, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1536,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, eyes, frog, lizard, dragon"
+  },
+  {
+   "name": "sal-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one blind cave salamander crawling facing right, long slender pale pink-white body, four small thin legs, no eyes, feathery pink gills on the sides of its head, a long flat tail ending in a softly glowing pale blue tip, gentle, full body, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1536,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, eyes, frog, lizard, dragon"
+  },
+  {
+   "name": "sal-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game character, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one blind cave salamander crawling facing right, long slender pale pink-white body, four small thin legs, no eyes, feathery pink gills on the sides of its head, a long flat tail ending in a softly glowing pale blue tip, gentle, full body, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 1536,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, front view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, grass, cast shadow, scenery, background objects, cropped, cut off, extra legs, extra heads, extra tails, people, sloth, gore, blood, scary, monster, eyes, frog, lizard, dragon"
+  },
+  {
+   "name": "crack-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the front, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall boulder of dark blue cave rock with damp blue-green moss, a narrow tall crack opening down its middle, pitch dark inside the crack, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, floor, cast shadow, light, glow, door, sloth, animal, people, cropped"
+  },
+  {
+   "name": "crack-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the front, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall boulder of dark blue cave rock with damp blue-green moss, a narrow tall crack opening down its middle, pitch dark inside the crack, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, floor, cast shadow, light, glow, door, sloth, animal, people, cropped"
+  },
+  {
+   "name": "crack-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the front, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall boulder of dark blue cave rock with damp blue-green moss, a narrow tall crack opening down its middle, pitch dark inside the crack, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, floor, cast shadow, light, glow, door, sloth, animal, people, cropped"
+  },
+  {
+   "name": "bar-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long heavy straight beam of dark twisted thorn wood lying horizontal, a rough branch log bristling with long sharp thorns along its length, both ends cut, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, ground, cast shadow, leaves, flowers, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "bar-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long heavy straight beam of dark twisted thorn wood lying horizontal, a rough branch log bristling with long sharp thorns along its length, both ends cut, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, ground, cast shadow, leaves, flowers, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "bar-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long heavy straight beam of dark twisted thorn wood lying horizontal, a rough branch log bristling with long sharp thorns along its length, both ends cut, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, text, letters, watermark, frame, border, photo, 3d render, blurry, gradient background, sky, scenery, ground, cast shadow, leaves, flowers, sloth, animal, people, cropped, cut off"
+  }
+ ]
+}

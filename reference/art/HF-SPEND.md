@@ -168,3 +168,14 @@ reference/art/hf41/spec-41a.json: 11 takes, style 0.8, tools/art/w6to10/stillsgp
 |---|---|---|---|---|
 | 3:27 PM | sandbox 6b1dae5bcc12545d6565f52c (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 30 min): spec-41a 11 takes, spec-41b 7 re-takes (faces: no pillar, no shelves; mists); cut in the sandbox and locally; TERMINATED 3:38 PM (~10 min) | the lead | ~$0.47 (ESTIMATED from ~10 min at ~$2.75/hour; not read from the bill) | 4 pieces in reference/art/hf41/cut/ (README.md there): the gorge face x2, the cut ledge's lip, the white mist; 18 takes. Bucket writes are refused to the sandbox's token (403): sheets come back by hf_sandbox_fs cat in 95000-byte parts, which this session saves to files, so they cost no context. |
 Balance after: ~$24.03 (estimated; ~$10 stays in reserve). Logged 3:40 PM.
+
+## 2026-12-12 (3-9's painted pieces, round 1: the LEAD, one sandbox, cap $4)
+Decided by the lead (3:51 PM ET) from ENG-39A's and ENG-39B's plan art lists: PAINT the collared jaguar cub (its base, then by image edit:
+stride, crouch-growl, pounce, sit watching, lie down head on paws, chin up showing the collar, shoulder pushing), the pangolin mum (walk,
+stride, sniff-up, the ball, curled round the pup), the pup (standing, curled), the blind cave salamander (crawl, doze), the home crack
+(dark, then lit by edit), the thorn-wood bar. NOT painted (reused or code, the lead's ruling): the fruit bat (its frames; the flip in code),
+the roof ring (3-7's glowworm thread code), the calmed bloom (code). Specs reference/art/hf39/spec-39a.json (27 bases, Qwen-Image +
+style 0.8, tools/art/w6to10/stillsgpu.py), then edits from the picked bases (tools/art/hfpokey/pokeygpu.py, Qwen-Image-Edit-2511).
+Sandbox limit 75 min. Balance before: ~$24.03.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
