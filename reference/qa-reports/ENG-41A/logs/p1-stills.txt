@@ -1,26 +1,15 @@
-ENG-41A P1 stills, head d25798a2d+wip
+ENG-41A P1 stills (panel toy 4-81), head ae15760fa, clean worktree
 upright normal {"stage":"4-81","panels":5}
-shot 1-hang-upright.png {"holding":"cost.hang","side":"top","card":{"x0":16,"x1":374,"y0":64,"y1":327},"hero":{"x0":328,"x1":374,"y0":536,"y1":578},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: I'm looking down."}
-shot 2-ledge-upright.png {"holding":"cost.ledge","side":"bottom","card":{"x0":16,"x1":374,"y0":564,"y1":826},"hero":{"x0":328,"x1":374,"y0":447,"y1":489},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: Dot. Let go. If I fall, I'm not t"}
-pause upright {"before":{"line":0,"t":1.5666666666666682},"paused":{"isPaused":true,"line":0,"t":1.5666666666666682},"ok":true}
-shot 3-top-upright.png {"holding":"cost.top","side":"bottom","card":{"x0":16,"x1":374,"y0":544,"y1":826},"hero":{"x0":328,"x1":374,"y0":372,"y1":415},"dot":null,"coversHero":false,"coversDot":false,"text":"Narrator: She didn't let go. It took Pok"}
-shot 4-sorry-upright.png {"holding":"cost.sorry","side":"bottom","card":{"x0":16,"x1":374,"y0":564,"y1":826},"hero":{"x0":276,"x1":322,"y0":383,"y1":425},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: The Prowler said sorry. He was st"}
-shot 5-horn-upright.png {"holding":"cost.horn","side":"bottom","card":{"x0":16,"x1":374,"y0":564,"y1":826},"hero":{"x0":328,"x1":374,"y0":391,"y1":434},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: That was a loud horn."}
-sideways normal {"stage":"4-81","panels":5}
-shot 1-hang-sideways.png {"holding":"cost.hang","side":"left","card":{"x0":16,"x1":356,"y0":64,"y1":318},"hero":{"x0":466,"x1":503,"y0":148,"y1":182},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: I'm looking down."}
-shot 2-ledge-sideways.png {"holding":"cost.ledge","side":"left","card":{"x0":16,"x1":356,"y0":64,"y1":318},"hero":{"x0":550,"x1":587,"y0":152,"y1":187},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: Dot. Let go. If I fall, I'm not t"}
-pause sideways {"before":{"line":0,"t":1.5666666666666682},"paused":{"isPaused":true,"line":0,"t":1.5666666666666682},"ok":true}
-shot 3-top-sideways.png {"holding":"cost.top","side":"left","card":{"x0":16,"x1":356,"y0":64,"y1":337},"hero":{"x0":791,"x1":829,"y0":152,"y1":187},"dot":null,"coversHero":false,"coversDot":false,"text":"Narrator: She didn't let go. It took Pok"}
+shot 1-hang-upright.png {"holding":"cost.hang","side":"top","card":{"x0":16,"x1":374,"y0":64,"y1":327},"hero":{"x0":78,"x1":156,"y0":485,"y1":577},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: I'm looking down."}
+shot 2-ledge-upright.png {"holding":"cost.ledge","side":"bottom","card":{"x0":16,"x1":374,"y0":564,"y1":826},"hero":{"x0":84,"x1":162,"y0":401,"y1":493},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: Dot. Let go. If I fall, I'm not t"}
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
 
-page.evaluate: Execution context was destroyed, most likely because of a navigation
-    at read (/home/user/Sloths-Adventure-/tools/engine/panelshoot.mjs:78:38)
-    at /home/user/Sloths-Adventure-/tools/engine/panelshoot.mjs:128:43 {
-  log: [],
-  name: 'Error'
+page.evaluate: Target page, context or browser has been closed
+    at read (/tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/panelshoot.mjs:78:38)
+    at /tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/panelshoot.mjs:143:43 {
+  log: []
 }
 
 Node.js v22.23.5
-EXIT 1

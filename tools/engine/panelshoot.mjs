@@ -91,7 +91,8 @@ try {
         const r = (b) => b && { x0: Math.round(b.left ?? b.x0), x1: Math.round(b.right ?? b.x1), y0: Math.round(b.top ?? b.y0), y1: Math.round(b.bottom ?? b.y1) };
         const hit = (a, b) => !!a && !!b && a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
         const c = r(card), h = r(he), d = dot && dot.width > 0 ? r(dot) : null;
-        return { holding: e.panelHolding, side: document.querySelector('.stage-panel')?.getAttribute('data-side'), card: c, hero: h, dot: d, coversHero: hit(c, h), coversDot: hit(c, d), text: document.querySelector('.stage-panel')?.getAttribute('aria-label')?.slice(0, 40) };
+        const band = innerHeight >= innerWidth ? 140 : 112;
+        return { underHud: !c || c.y0 >= band || c.y1 > innerHeight - 30, holding: e.panelHolding, side: document.querySelector('.stage-panel')?.getAttribute('data-side'), card: c, hero: h, dot: d, coversHero: hit(c, h), coversDot: hit(c, d), text: document.querySelector('.stage-panel')?.getAttribute('aria-label')?.slice(0, 40) };
       });
       for (const s of SPOTS) {
         // set him short of the spot (standing; or low on the vine for the hang), let the view settle on him, then walk (or climb) in with
@@ -114,6 +115,7 @@ try {
         await page.screenshot({ path: file });
         shots++;
         if (b.coversHero || b.coversDot) covers++;
+        if (!b.underHud) errors.push(`${s.name} ${orient.id}: the card runs under the HUD band`);
         console.log('shot', path.basename(file), JSON.stringify(b));
         if (b.holding !== s.id) errors.push(`${s.name} ${orient.id}: holding ${b.holding}, want ${s.id}`);
         if (s.name === '5-horn') {

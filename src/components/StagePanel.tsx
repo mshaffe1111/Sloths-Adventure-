@@ -17,10 +17,13 @@ import { withWorldPlate } from '../game/plateData.ts';
 import { typeSchedule } from '../game/storyTyping.ts';
 import { typeMs } from '../audio/voiceLine.ts';
 import { SpeakerMark } from './SpeakerMark.tsx';
+import { HUD_BAND } from '../game/cameraFollow.ts';
 
 /** the card's size (css px): upright across the screen less the gutters, at most `w`; sideways at most `wSide` wide. The picture is
- *  `pic` of the card's width tall (a wide shot: the story player's own sideways framing) */
-export const PANEL_CARD = { w: 420, gutter: 16, wSide: 340, sideShare: 0.42, pic: 0.5, hudTop: 64, bottom: 18 } as const;
+ *  `pic` (sideways `picSide`) of the card's width tall (a wide shot: the story player's own sideways framing). A card on top or at the
+ *  side starts under the HUD band (cameraFollow.ts HUD_BAND: the band the view keeps his head under; the progress plaque covered the
+ *  card's picture at 64 px) */
+export const PANEL_CARD = { w: 420, gutter: 16, wSide: 340, sideShare: 0.42, pic: 0.5, picSide: 0.4, bottom: 18, font: 15, fontSide: 14 } as const;
 
 export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> = ({ view, onTap }) => {
   const line = view.lines[view.line];
@@ -35,7 +38,9 @@ export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> =
   const side = view.side;
   const upright = side === 'top' || side === 'bottom';
   const cardW = upright ? Math.min(PANEL_CARD.w, size.w - 2 * PANEL_CARD.gutter) : Math.min(PANEL_CARD.wSide, Math.round(size.w * PANEL_CARD.sideShare));
-  const picH = Math.round(cardW * PANEL_CARD.pic);
+  const picH = Math.round(cardW * (upright ? PANEL_CARD.pic : PANEL_CARD.picSide));
+  // (under the HUD band: upright or sideways by the screen itself, as the view's own band is)
+  const hudTop = size.h >= size.w ? HUD_BAND.port : HUD_BAND.land;
 
   // the plates and the cast, warm while a panel is up; let go after
   useEffect(() => {
@@ -96,12 +101,12 @@ export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> =
   }, [line, at, view.whole]);
 
   const pos: React.CSSProperties = side === 'top'
-    ? { top: `calc(env(safe-area-inset-top, 0px) + ${PANEL_CARD.hudTop}px)`, left: '50%', transform: 'translateX(-50%)' }
+    ? { top: `calc(env(safe-area-inset-top, 0px) + ${hudTop}px)`, left: '50%', transform: 'translateX(-50%)' }
     : side === 'bottom'
       ? { bottom: `calc(env(safe-area-inset-bottom, 0px) + ${PANEL_CARD.bottom}px)`, left: '50%', transform: 'translateX(-50%)' }
       : side === 'left'
-        ? { left: `calc(env(safe-area-inset-left, 0px) + ${PANEL_CARD.gutter}px)`, top: `calc(env(safe-area-inset-top, 0px) + ${PANEL_CARD.hudTop}px)` }
-        : { right: `calc(env(safe-area-inset-right, 0px) + ${PANEL_CARD.gutter}px)`, top: `calc(env(safe-area-inset-top, 0px) + ${PANEL_CARD.hudTop}px)` };
+        ? { left: `calc(env(safe-area-inset-left, 0px) + ${PANEL_CARD.gutter}px)`, top: `calc(env(safe-area-inset-top, 0px) + ${hudTop}px)` }
+        : { right: `calc(env(safe-area-inset-right, 0px) + ${PANEL_CARD.gutter}px)`, top: `calc(env(safe-area-inset-top, 0px) + ${hudTop}px)` };
   const narrator = line.speaker === 'Narrator';
   return (
     <>
@@ -116,7 +121,7 @@ export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> =
         style={{ position: 'fixed', zIndex: 33, width: cardW, pointerEvents: 'none', borderRadius: 14, overflow: 'hidden', background: 'rgba(12,18,14,0.94)', boxShadow: '0 6px 22px rgba(0,0,0,0.45)', border: '2px solid rgba(214,196,150,0.55)', ...pos }}
       >
         <canvas ref={canvasRef} style={{ display: 'block', width: cardW, height: picH }} />
-        <div style={{ padding: '8px 12px 10px', color: '#f4ecd8', fontSize: 15, lineHeight: 1.35 }}>
+        <div style={{ padding: '8px 12px 10px', color: '#f4ecd8', fontSize: upright ? PANEL_CARD.font : PANEL_CARD.fontSide, lineHeight: 1.35 }}>
           {!narrator && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13, marginBottom: 3, color: '#e9d9a8' }}>
               <SpeakerMark name={line.speaker} size={18} talking={shown < line.text.length} />
