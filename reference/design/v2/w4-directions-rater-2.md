@@ -2,8 +2,8 @@
 
 Round 4 start: Fri Dec 11 22:35:01 EST 2026
 
-Base: origin/main db2b3351a. The vote stands as the lead counted it at 10:34 PM. 4-2 waits for Matt and the lead (Wonder Boy III or Demon's
-Crest); it is at the end. Every pitch here is mine alone, written after the vote; other raters' ideas taken in the debate are named where used.
+Base: origin/main db2b3351a. The vote stands as the lead counted it at 10:34 PM. 4-2 was decided by Matt at 10:37 PM (Wonder Boy III), sent by
+the lead; it is written in order below. Every pitch here is mine alone, written after the vote; other raters' ideas taken in the debate are named where used.
 New dialogue is marked "(new, needs Matt's approval)"; every other quoted line is STORY-REWRITE.md's World 4, word for word.
 Pokey's drawn height is 89.1 units (heroSprite.ts, LESSONS D41); sizes below are in Pokey-heights (P).
 
@@ -60,6 +60,55 @@ for a whole level (direct/level32.ts:2-3); this creep is 15 s in daylight mist.
 counted). Rocks are taught in pitch 1 over a ledge (a miss lands on stone, not the drop). Easy: longer shadow warning, half the drop points,
 same panels; never harder. Touch only: up climbs, jump, tap to close a panel. Upright, the tall face fits; sideways, the camera leads up.
 Nothing of Ninja Gaiden's name, ninja, sword, art or acts.
+
+---
+
+## 4-2 The falls: Wonder Boy III: The Dragon's Trap (19). Decided by Matt, 10:37 PM. Normal target 31.
+
+**a. The line:** "The one where you watch the eagle's feather float down, then float down like it, back over every gap you walked under."
+
+**b. The beats, in order:**
+1. **The foot of the falls (0:00).** Falls as tall as the sky, the water running cloudy. He walks right along the low path. Above him, high
+   ledges with gaps between them and finds on them, plainly out of reach. The player sees the places first.
+2. **The feather.** A feather as long as his arm drifts down out of the mist, slow, swaying, over a gap, and settles on the far side. Dot:
+   "That's Her Majesty the Sky Sovereign, so please, please be polite." The player has just watched how slow a fall can be.
+3. **Up the side of the falls** (a short climb of ledges and vines), to the start of the high ledges.
+4. **The first step off (introduce, taught calm).** A low drop onto soft moss. He stops at the edge and looks down, the day after the fall.
+   Hold jump while falling and the leaf opens (glide.ts; the skill card came at 4-1's end). Dot, beside him: "I've got you." (new, needs
+   Matt's approval; it is "Hold on, I've got you" from the act card, now true.) A miss lands on moss.
+5. **Rising spray.** At the foot of each fall the spray climbs; a leaf held in it lifts gently (glide.ts lift, zones.ts ventLift). Calm air,
+   no gusts: the wind's teeth wait for 4-4, the eagle's wake for 4-6.
+6. **Back over the old places (develop).** The high path turns back left above the low path. **This is Wonder Boy III's best thing landing:**
+   moving a new way, he crosses the gaps he walked under on the way in, and reaches the ledges he could only look at.
+7. **The keepsake.** On the highest of those ledges, past a glide that needs the spray to reach, the hidden keepsake: half of a pink ribbon,
+   a knot still tied in it. Optional; the main path never needs a leaf-only crossing (skills.ts: required only from 4-7).
+8. **A chain of glides down the terraces (twist):** each drop wider, the last ones over the falls' pool, with a lower ledge always under a miss.
+9. **The long drift (master, 15-20 s).** From the top of the falls down to the shrine, the feather (or another) drifting beside him most of
+   the way. He lands before it does.
+- **What it took:** becoming something that moves differently, so places you already passed open up ("Hawk-Man flies freely"; each form
+  reaches places others cannot, en.wikipedia.org/wiki/Wonder_Boy_III:_The_Dragon%27s_Trap, fetched; the page doesn't say outright that you
+  go back to places you passed, so that half is my own reading of the game, said plainly). The feeling of the world opening.
+- **What it left out:** the transformations and the curse, the forms, shops, armour, the sword and every enemy, the hurt-by-water rule.
+  Why: the leaf only slows a fall (no power-up that changes his jump), and Pokey never fights.
+
+**c. Still Pokey's:** walk, climb, jump, the leaf, one pause at an edge. The falls, the cloudy water (the Heartbloom closed too long), spray
+and mist. The beat is the falls scene and his first trust in the air. Dot names the eagle, says one line at his first step off, and then
+lets him fly: no tips after the first glide unless he struggles (STAGE-RULES §1, Dot is a guide).
+
+**d. How it differs:** 4-6 rides the eagle's wake under threat; 4-7 is fast and downhill; 4-1 climbs out of the gorge; 4-3 is a puzzle
+grove. World 3 never had open sky; its Klonoa level was about grabbing, not the air. The only World 4 stage whose second half reads its first.
+
+**e. What it needs:**
+- Have: glide.ts (the leaf, GLIDE.lift and liftMax), zones.ts ventLift (the spray), skills.ts (learned at 4-1), w4FallsArt.ts and
+  w4FallsData.ts (the falls), dotGuide.ts.
+- New engine: **the drifting feather**, a prop that falls at the leaf's speed on a sway and settles (S); **spray lift** at a fall's foot, the
+  vent lift with World 4's look (S). The loop-back is layout data, no engine.
+- New art: the feather, arm-long (about 0.8 P), painted on Hugging Face; spray columns at the falls' feet; the half-ribbon keepsake.
+
+**f. Rules met:** walk in about 40 s, climb about 30 s, the loop back about 60 s and the long drift about 20 s: over 2 min for a quick
+player. The leaf is taught over a low drop onto moss before any drop can hurt. Easy: wider landings and a stronger spray lift; never
+harder. Touch only: hold jump. Upright, the tall falls fit; sideways shows the high ledges over the low path. Nothing of Wonder Boy III's
+name, hero, dragon, forms, Monster Land or art.
 
 ---
 
@@ -355,13 +404,16 @@ a tall spire; sideways it stands in the middle with sky either side. Nothing of 
 
 ## The world, after the vote (rater 2's view)
 
-- **The tempos:** tense (4-1), calm (4-2), patient (4-3), daring (4-4), together (4-5), riding (4-6), fast (4-7), steady (4-8), the long climb (4-9).
+- **The tempos:** tense (4-1), calm, opening up (4-2), patient (4-3), daring (4-4), together (4-5), riding (4-6), fast (4-7), steady (4-8), the long climb (4-9).
 - **Dot's arc:** on his claw, unable to fly (4-1); names the eagle (4-2); reads Meeca's note (4-3); calls the horn (4-4); partner, then rescued
   (4-5); calls the dive (4-6); left behind, breathless (4-7); keeps her bare side from the nets (4-8); quiet, then "I'm telling everybody" (after 4-9).
-- **New engine pieces, all for any stage:** in-level story panel (S-M), Dot-on-claw (S), grow-while-still (M), bud lift (S), slack line (S),
+- **New engine pieces, all for any stage:** in-level story panel (S-M), Dot-on-claw (S), drifting feather (S), spray lift (S), grow-while-still (M), bud lift (S), slack line (S),
   climbable mesh (M), hold-open (S), Dot caught (S), dive pass with wake (M), moss slide (M-L), floor count (S), two tugs (S), turning spire (L, fallback M).
 
 **Sketches** (390x844, rough, key moment each; reference/design/v2/w4-sketches/rater-2/, drawn by src/gen.py, rendered by src/shot.cjs with
 the pre-installed Playwright; each read at full size before committing, overlapping labels fixed twice): 4-1.png (the hang and panel 1),
+4-2.png (the feather drifts; his leaf back over the low path),
 4-3.png (stand still, the frond unrolls), 4-4.png (the soldiers' lines, a horn slackens one), 4-5.png (he holds the gap, Dot slips through),
 4-6.png (her dive, his leaf in the wake), 4-7.png (the lip throws him; the last lip), 4-8.png (floor 3 of 5, the snare), 4-9.png (the spire turns).
+
+Round 4 end: Fri Dec 11 22:43:07 EST 2026

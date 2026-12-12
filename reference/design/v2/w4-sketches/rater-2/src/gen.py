@@ -273,6 +273,30 @@ s += label(195, 690, "the gorge, far below", 13, "middle", "#64748b")
 s += caption("4-9", "Nothing climbs my cliffs (Tower Toppler)", "“How?” “Slowly.” Round and up her spire,", "doors through it, a flag each ring, to her door.")
 S["4-9"] = s
 
+
+# 4-2: the feather drifts; he glides back over the gaps he walked under
+s = sky("#8fc0dc", "#f0f7fb")
+s += falls(250, 110, 0, 700)
+s += '<rect x="0" y="600" width="390" height="100" fill="#4d7c47" stroke="#284a24" stroke-width="3"/>'
+s += label(120, 640, "the low path (walked first)", 12, "middle", "#f0fdf4")
+for (x0, x1, yy) in [(0, 70, 330), (150, 220, 440), (270, 340, 330)]:
+    s += f'<rect x="{x0}" y="{yy}" width="{x1-x0}" height="16" fill="#6f6a62" stroke="#3f3b35" stroke-width="2"/>'
+s += '<circle cx="305" cy="318" r="8" fill="#f472b6" stroke="#9d174d" stroke-width="2"/>'
+s += label(305, 300, "a find he saw from below", 11, "middle", "#0f172a", bg="#f8fafc", weight="normal")
+s += leaf(100, 330, 0.9)
+s += pokey(100, 400, 0.9, "hang")
+s += '<path d="M62,328 Q80,340 100,360 Q130,400 165,438" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 5" fill="none"/>'
+s += label(150, 490, "back over the gap", 13, "middle", "#0f172a", bg="#f8fafc")
+# the feather
+s += ('<g transform="translate(200,170) rotate(-25)"><path d="M0,-46 Q14,0 0,46 Q-14,0 0,-46Z" fill="#e7e5e4" stroke="#57534e" stroke-width="2"/>'
+      '<path d="M0,-46 L0,52" stroke="#57534e" stroke-width="2"/></g>')
+s += '<path d="M240,60 Q170,100 220,130 Q260,150 205,175" stroke="#64748b" stroke-width="2" stroke-dasharray="3 5" fill="none"/>'
+s += label(150, 110, "her feather drifts down", 12, "middle", "#0f172a", bg="#f8fafc")
+s += dot(40, 380, 0.9)
+s += label(48, 410, "\u201cI've got you.\u201d", 11, "middle", "#1e3a8a", weight="normal")
+s += caption("4-2", "The falls (Wonder Boy III)", "He moves a new way, like the feather, and the high", "ledges he walked under on the way in are his now.")
+S["4-2"] = s
+
 for k, v in S.items():
     with open(os.path.join(OUT, f"{k}.html"), "w") as fh:
         fh.write(page(v))
