@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -269,3 +269,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ROUTE fix is its own job ENG-ROUTE AFTER 3-9's release (it moves the meter, bot plans, seed lists and calibration while 3-9's
   lists are proven); validate.test.ts stays on the known list with its why reworded to tests 40-43 and ENG-ROUTE. Budget 1 h 30
   from GO, hard stop 2 h 30. NEXT LIST gains ENG-ROUTE.
+- 6:40 PM ENG-39C (b) 6:38 PM at 2602b3973 (REPORTED: bots seeds 1-2 every line PASS using all 3 pieces, longest wait 1.0 s, any
+  piece missing = no way to the door, validateStage [], friendsRow 10/10). The lead LOOKED at all 30 stills: ACCEPTED the chimney
+  (step, the root slung between two bats, the salamander at the painted crack, the glow-cap shelf drawn only once lit) and the
+  helped ones running out with blooms + the look back. SENT BACK: the hall mouth reads as a dim patch, not an opening (eyes a few
+  px); the upright crowd is thin (1 bat, 1 frog, 2 beetles; 5+ at its peak asked); a bat crosses the HUD timer upright. Easy keeps
+  the same chimney (a lower step lets a double reach the cliff alone). FOR DIRECT-39: the exit door glows green beside the dark
+  hall; set the door INSIDE the hall mouth's span so Pokey walks into the dark.
