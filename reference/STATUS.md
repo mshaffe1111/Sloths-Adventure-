@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -215,3 +215,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   2 h 24 of 3 h 20; $49.05. ENG-39C starts now in its slot (brief updated: base 21724b52a; the 6 inherited fails named).
 - 6:07 PM ENG-39C STARTED: session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a, Opus 5.5 high; plan within 25 min, then GO.
   Lanes now: ENG-39B, ENG-39C, ENG-41A, ENG-TOOLS (four). ENG-39A done, left idle.
+- 6:08 PM ENG-TOOLS: 3-1 list rebuilt in order (REPORTED): 99 of 100 kept; seed 91 (index 19) dropped, the finish probe refuses
+  its re-lay on the fixed tower; filled in place with 293; t-eng-fall db26fe4ae (list files only after 2858ab855). ASKED: the cause
+  of seed 91, and the finish-probe rate on raw seeds 1-100 base vs head (a fix that makes more unfinishable towers is a tower fault
+  to fix, not to filter). seedlist --check running.
