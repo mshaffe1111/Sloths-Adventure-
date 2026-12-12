@@ -1,0 +1,11 @@
+# inherited: src/game/mixer/stumps.test.ts alone, on the base db2b3351a and on the head 21724b52a (18:00 ET)
+## base db2b3351a
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  error: 'no log on a stump was laid: the test reads nothing'
+# pass 2
+# fail 1
+## head 21724b52a
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  error: 'no log on a stump was laid: the test reads nothing'
+# pass 2
+# fail 1
