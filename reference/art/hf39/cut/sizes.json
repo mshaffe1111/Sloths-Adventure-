@@ -1,0 +1,185 @@
+{
+ "cub-stand": {
+  "px": [
+   271,
+   203
+  ],
+  "world": [
+   67.8,
+   50.8
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-iron-s11.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.472,
+  "bg": [
+   229,
+   229,
+   230
+  ]
+ },
+ "mum-stand": {
+  "px": [
+   362,
+   145
+  ],
+  "world": [
+   90.5,
+   36.2
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/mum-s37.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.454,
+  "bg": [
+   229,
+   229,
+   229
+  ]
+ },
+ "ball-curl": {
+  "px": [
+   145,
+   132
+  ],
+  "world": [
+   36.2,
+   33.0
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/ball-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.186,
+  "bg": [
+   232,
+   232,
+   232
+  ]
+ },
+ "pup-stand": {
+  "px": [
+   105,
+   57
+  ],
+  "world": [
+   26.2,
+   14.2
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/pup-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.346,
+  "bg": [
+   237,
+   237,
+   237
+  ]
+ },
+ "pup-curl": {
+  "px": [
+   89,
+   64
+  ],
+  "world": [
+   22.2,
+   16.0
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/pupball-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.167,
+  "bg": [
+   237,
+   237,
+   237
+  ]
+ },
+ "sal-walk": {
+  "px": [
+   286,
+   78
+  ],
+  "world": [
+   71.5,
+   19.5
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/sal-s11m.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.461,
+  "bg": [
+   229,
+   229,
+   229
+  ]
+ },
+ "crack": {
+  "px": [
+   299,
+   432
+  ],
+  "world": [
+   74.8,
+   108.0
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/crack-s11.png",
+  "flip": false,
+  "grade": [
+   0.65,
+   0.85
+  ],
+  "clear": 0.325,
+  "bg": [
+   229,
+   229,
+   230
+  ]
+ },
+ "bar-lying": {
+  "px": [
+   442,
+   83
+  ],
+  "world": [
+   110.5,
+   20.8
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/bar-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.481,
+  "bg": [
+   223,
+   222,
+   221
+  ]
+ },
+ "bar-post": {
+  "px": [
+   83,
+   442
+  ],
+  "world": [
+   20.8,
+   110.5
+  ],
+  "pxPerWorld": 4,
+  "src": "a/stills/bar-s23.png",
+  "flip": true,
+  "grade": null,
+  "clear": 0.48,
+  "bg": [
+   223,
+   222,
+   221
+  ]
+ }
+}
