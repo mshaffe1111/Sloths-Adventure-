@@ -14,6 +14,7 @@ import { GameEngine } from '../../src/game/engine.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import { FirstTimerRun, FT_ADULT, FT_KID, firstTimer, type FirstTimer, type FTRun } from '../inspect/firsttimer.ts';
 import type { Platform } from '../../src/game/types.ts';
+import { caughtInRun, frontBehind, type ChaseRun } from '../../src/game/chase.ts';
 import type { Setting } from './core.ts';
 
 type Eng = Record<string, any>;
@@ -215,9 +216,31 @@ export const EAGLE_WAITS = [0, 1.5, 3, 4.5, 6, 7.5];
 export function eagleOutrun(id: string, layout: number, setting: Setting, portrait = false): EagleVerdict | null {
   return eagleOutrunWith(() => sim(id, layout, setting), portrait);
 }
+/**
+ * The eagles a stage lays, as stretches with their phases each frame. Two kinds (ENG-CI 12-12): a WATCHED stretch (proto.watch, one watcher
+ * stepped as e.watch: warn, then pass, `seen` once it finds him), or, on a stage with none, each CAST eagle (an eagle enemy the creature kit
+ * runs, castPlay.ts; its state is the enemy's `kit`): its stretch is its own (patrolMinX..patrolMaxX), its warn is its eye shown at the end
+ * before it starts across ('hunt', predators/core.ts), `seen` once it saw him, its pass the dive ('act', then 'recover'). World 1's eagles are cast since
+ * its rebuild, so this read only proto.watch and judged none of 1-7's nine.
+ */
+type EyeNow = { k: number | null; phase: 'calm' | 'warn' | 'pass'; seen: boolean };
+function eaglesOf(s: RealPlay): { zones: Array<{ x0: number; x1: number }>; now: () => EyeNow[] } {
+  const e = s.e as Eng;
+  const watched = ((e.proto?.watch ?? []) as Array<{ x0: number; x1: number; setback?: number }>).filter((q) => q.setback === undefined).sort((p, q) => p.x0 - q.x0);
+  if (watched.length) {
+    return { zones: watched, now: () => [{ k: null, phase: e.watch?.phase === 'warn' ? 'warn' : e.watch?.phase === 'pass' ? 'pass' : 'calm', seen: !!e.watch?.seen }] };
+  }
+  const cast = ((e.enemies ?? []) as Array<{ type: string; kit?: { phase: string; saw?: boolean }; patrolMinX: number; patrolMaxX: number }>)
+    .filter((q) => q.type === 'eagle' && q.kit).sort((p, q) => p.patrolMinX - q.patrolMinX);
+  return {
+    zones: cast.map((q) => ({ x0: q.patrolMinX, x1: q.patrolMaxX })),
+    // (its pass is the dive and the pull-up out of it, 'act' and 'recover': the kit lands the hurt on the frame it goes from one to the other,
+    // probed on 1-7, ENG-CI logs/eagle-stand.txt)
+    now: () => cast.map((q, k): EyeNow => ({ k, phase: q.kit!.phase === 'hunt' ? 'warn' : q.kit!.phase === 'act' || q.kit!.phase === 'recover' ? 'pass' : 'calm', seen: !!q.kit!.saw })),
+  };
+}
 export function eagleOutrunWith(make: () => RealPlay, portrait = false): EagleVerdict | null {
-  const zones = ((make().e as Eng).proto?.watch ?? []) as Array<{ x0: number; x1: number; setback?: number }>;
-  const z = zones.filter((q) => q.setback === undefined).sort((p, q) => p.x0 - q.x0);
+  const z = eaglesOf(make()).zones;
   if (!z.length) return null;
   const x0 = z[0].x0, x1 = Math.max(...z.map((q) => q.x1));
   const zv: ZoneVerdict[] = z.map((q) => ({ x0: Math.round(q.x0), x1: Math.round(q.x1), ran: 0, unhurt: 0, hits: 0, warned: 0, seen: 0, hitLeads: [], outrun: false }));
@@ -232,42 +255,48 @@ export function eagleOutrunWith(make: () => RealPlay, portrait = false): EagleVe
     s.p.invincibleTimer = 0;
     for (let i = 0; i < wait * 30; i++) s.frame();
     const e = s.e as Eng;
+    const eyes = eaglesOf(s);
     const covered = zv.map(() => 0);
     const hit = zv.map(() => 0);
-    let lastX = s.p.x, hp = s.p.hp, wasSeen = false, wasPhase = e.watch?.phase;
-    // (the stretch the current pass first saw him in, or that it warned in: a pass under way finishes after he leaves the stretch, and its
-    // dive counts against the stretch it came over)
-    let passZone = -1, warnT = -1, passT = -1, seenT = -1, seenInView = false, ft = 0;
+    let lastX = s.p.x, hp = s.p.hp, ft = 0;
+    // (each eye's own: the stretch its pass first saw him in, or that it warned in (a pass under way finishes after he leaves the stretch,
+    // and its dive counts against the stretch it came over; a cast eagle's is always its own), and its warn, pass and sight times)
+    const own = new Map<number, { phase: EyeNow['phase']; seen: boolean; passZone: number; warnT: number; passT: number; seenT: number; seenInView: boolean }>();
     const leads: Array<Array<ZoneVerdict['hitLeads'][number]>> = zv.map(() => []);
     const r = holdRight(s, x1 + 200, 240, () => {
       const x = s.p.x, k = inZone(x);
       if (k >= 0 && x > lastX && x - lastX < 40) covered[k] += x - lastX;
-      const w = e.watch;
       ft += 1 / 30;
-      if (w?.phase === 'warn' && wasPhase !== 'warn') {
-        warnT = ft;
-        passZone = k;
-        if (k >= 0) zv[k].warned++;
-      }
-      if (w?.phase === 'pass' && wasPhase !== 'pass') passT = ft;
-      if (w?.seen && !wasSeen) {
-        seenT = ft;
-        const cam = e.camera as { x: number; viewportWidth: number } | undefined;
-        seenInView = !cam || (s.p.x > cam.x && s.p.x < cam.x + cam.viewportWidth);
-        if (k >= 0) passZone = k;
-        if (passZone >= 0) zv[passZone].seen++;
-      }
-      // (an eagle hit: hurt while the pass that saw him dives)
-      if (s.p.hp < hp && w?.phase === 'pass' && w.seen) {
-        hitsAll++;
-        if (passZone >= 0) {
-          hit[passZone]++;
-          const wl = +(ft - warnT).toFixed(2), sl = +(ft - seenT).toFixed(2);
-          leads[passZone].push({ warn: wl, seen: sl, inView: seenInView, shadowFor: +(passT - warnT).toFixed(2), warned: warnT >= 0 && passT >= warnT && passT - warnT >= 0.5 && sl >= 0.5 && seenInView });
+      const hurt = s.p.hp < hp;
+      eyes.now().forEach((w, i) => {
+        const o = own.get(i) ?? { phase: 'calm' as EyeNow['phase'], seen: false, passZone: -1, warnT: -1, passT: -1, seenT: -1, seenInView: false };
+        const zk = w.k ?? k;
+        if (w.phase === 'warn' && o.phase !== 'warn') {
+          o.warnT = ft;
+          o.passZone = zk;
+          if (zk >= 0) zv[zk].warned++;
         }
-      }
-      wasSeen = !!w?.seen;
-      wasPhase = w?.phase;
+        if (w.phase === 'pass' && o.phase !== 'pass') o.passT = ft;
+        if (w.seen && !o.seen) {
+          o.seenT = ft;
+          const cam = e.camera as { x: number; viewportWidth: number } | undefined;
+          o.seenInView = !cam || (s.p.x > cam.x && s.p.x < cam.x + cam.viewportWidth);
+          if (zk >= 0) o.passZone = zk;
+          if (o.passZone >= 0) zv[o.passZone].seen++;
+        }
+        // (an eagle hit: hurt while the pass that saw him dives)
+        if (hurt && w.phase === 'pass' && w.seen) {
+          hitsAll++;
+          if (o.passZone >= 0) {
+            hit[o.passZone]++;
+            const wl = +(ft - o.warnT).toFixed(2), sl = +(ft - o.seenT).toFixed(2);
+            leads[o.passZone].push({ warn: wl, seen: sl, inView: o.seenInView, shadowFor: +(o.passT - o.warnT).toFixed(2), warned: o.warnT >= 0 && o.passT >= o.warnT && o.passT - o.warnT >= 0.5 && sl >= 0.5 && o.seenInView });
+          }
+        }
+        o.seen = w.seen;
+        o.phase = w.phase;
+        own.set(i, o);
+      });
       hp = s.p.hp;
       lastX = x;
       s.p.invincibleTimer = Math.min(s.p.invincibleTimer, 1.2); // (the harness's safe timer off: real hits)
@@ -360,17 +389,18 @@ export function botRun(id: string, layout: number, setting: Setting, o: BotOpts 
     // (breaking pieces broken during the run, as they break: they grow back before it ends)
     for (const q of this.platforms as Platform[]) if (q.type === 'fragile' && q.broken && !brokeSeen.has(q)) brokeSeen.add(q);
     state.set(this, st);
-    const ch = (this.e as Eng).chase;
-    if (ch?.active && ch.hold <= 0) {
+    // (the laid chase's running front behind him, its piece's run: the engine's own e.chase is deleted since 7e40e1988, ENG-CI 12-12)
+    const front = runningFront(chaseRunOn(this.e as Eng), p.x);
+    if (front !== null) {
       const c = chase.get(this) ?? { min: Infinity, caught: 0, was: false, frames: 0, seen: 0, at: null };
-      const gap = p.x - ch.front;
-      if (gap < c.min) c.at = { x: Math.round(p.x), front: Math.round(ch.front), t: +(this.e as Eng).gameTime.toFixed(1) };
+      const gap = p.x - front;
+      if (gap < c.min) c.at = { x: Math.round(p.x), front: Math.round(front), t: +(this.e as Eng).gameTime.toFixed(1) };
       c.min = Math.min(c.min, gap);
       // (is the collapse front on screen? the camera's view this frame)
       const cam = (this.e as Eng).camera;
       c.frames++;
-      if (ch.front >= cam.x && ch.front <= cam.x + cam.viewportWidth) c.seen++;
-      const now = gap <= 24;
+      if (front >= cam.x && front <= cam.x + cam.viewportWidth) c.seen++;
+      const now = caughtInRun(chaseRunOn(this.e as Eng)!, p.x);
       if (now && !c.was) c.caught++;
       c.was = now;
       chase.set(this, c);
@@ -427,23 +457,40 @@ export interface ChaseVerdict { start: number; end: number; reached: boolean; ca
  * reaches the end uncaught with the front never within 150 px (about half a second at his run: the pressure never really bites).
  */
 export const CHASE_CLOSE = 150;
+/** the laid chase's run on an engine (its chase piece's fronts, pieces/chasePiece.ts); undefined on a stage with no chase */
+export function chaseRunOn(e: Eng): ChaseRun | undefined {
+  return (e.pieces as Array<{ kind: string; run?: ChaseRun }> | undefined)?.find((q) => q.kind === 'chase')?.run;
+}
+/** the front of a stretch that is running and not waiting (its hold after a restart), nearest behind him at x; null when none is */
+export function runningFront(run: ChaseRun | undefined, x: number): number | null {
+  let best: number | null = null;
+  run?.lay.stretches.forEach((st, i) => {
+    const f = run.fronts[i];
+    if (f.active && f.hold <= 0 && f.front < st.end && f.front <= x && (best === null || f.front > best)) best = f.front;
+  });
+  return best;
+}
 export function chaseOutrun(id: string, layout: number, setting: Setting): ChaseVerdict | null {
   return chaseOutrunWith(() => sim(id, layout, setting));
 }
 export function chaseOutrunWith(make: () => RealPlay): ChaseVerdict | null {
   const s = make();
-  const plan = (s.e as Eng).proto?.chase as { start: number; end: number } | undefined;
-  if (!plan) return null;
+  // (the LAID chase, stage.chase, run by its piece, pieces/chasePiece.ts: since 7e40e1988 (ENG-LOOK, 11-15) the engine's own one-plan
+  // collapse, proto.chase stepped as e.chase, is deleted, and this read it, so it judged nothing on any stage: ENG-CI 12-12)
+  const lay = s.stage.chase;
+  if (!lay?.stretches.length) return null;
+  const run = chaseRunOn(s.e as Eng);
+  if (!run) return null;
+  const plan = { start: lay.stretches[0].start, end: lay.stretches[lay.stretches.length - 1].end };
   s.safe = false;
   const ground = s.platforms.filter((p) => !p.broken && p.type !== 'bouncy' && p.x < plan.start - 200 && p.x + p.width > plan.start - 200).sort((a, b) => a.y - b.y)[0];
   s.stand(plan.start - 200, ground?.y ?? s.stage.spawnY);
   s.p.invincibleTimer = 0;
-  const e = s.e as Eng;
   let minGap = Infinity, caught = 0, was = false;
   const r = holdRight(s, plan.end - 40, 240, () => {
-    const c = e.chase;
-    if (c?.active) minGap = Math.min(minGap, s.p.x - c.front);
-    const now = !!c?.active && s.p.x - c.front <= 24;
+    const front = frontBehind(run, s.p.x);
+    if (front !== null) minGap = Math.min(minGap, s.p.x - front);
+    const now = caughtInRun(run, s.p.x);
     if (now && !was) caught++;
     was = now;
     // (no skipping ahead here: a player stuck in the chase is a player the chase catches; the fixture with a wall proved a skip hid it)
