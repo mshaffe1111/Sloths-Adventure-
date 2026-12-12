@@ -1,7 +1,7 @@
-ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 487a882f3, clean worktree
+ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 6b09d80c5, clean worktree
 upright normal {"stage":"4-82","claw":true}
 shot 1-ground-upright.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":852,"on":true,"tug":false,"scr":{"x":116,"y":624}},"guideDotShown":false}
-shot 2-vine-upright.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":690,"y":705,"on":true,"tug":false,"scr":{"x":127,"y":494}},"guideDotShown":false}
+shot 2-vine-upright.png {"px":676,"py":768,"climbing":true,"hanging":false,"dot":{"x":690,"y":683,"on":true,"tug":false,"scr":{"x":126,"y":475}},"guideDotShown":false}
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
@@ -11,7 +11,7 @@ page.evaluate: TypeError: Cannot read properties of undefined (reading 'find')
     at UtilityScript.evaluate (<anonymous>:313:16)
     at UtilityScript.<anonymous> (<anonymous>:1:44)
     at read (/tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:67:38)
-    at /tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:100:13 {
+    at /tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:102:13 {
   log: []
 }
 

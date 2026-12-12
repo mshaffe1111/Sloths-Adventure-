@@ -71,7 +71,7 @@ try {
       const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(15); } };
       const where = () => read(() => {
         const e = window.__engine(); const p = e.player; const c = e.pieces.find((q) => q.kind === 'claw').st; const z = e.zoom || 1;
-        const r4 = e.w4?.rocks?.[0];
+        
         return { px: Math.round(p.x), py: Math.round(p.y), climbing: p.climbing, hanging: !!p.hanging, dot: { x: Math.round(c.x), y: Math.round(c.y), on: c.on, tug: !!c.tug, scr: { x: Math.round((c.x - e.camera.x) * z), y: Math.round((c.y - e.camera.y) * z) } }, guideDotShown: document.querySelector('.dg-dot')?.classList.contains('on') ?? null };
       });
       const shot = async (name) => {
@@ -99,13 +99,13 @@ try {
       await page.keyboard.up('ArrowUp');
       // 3: the tug at the first loose rock, as its shadow warns (the rock's cycle set so its warning shows as he gets there)
       await stand(R.tugAt - 160, R.ledge, 1200);
-      await read((rx) => { const e = window.__engine(); const r = e.w4.rocks.find((q) => q.x === rx); const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; r.offset = ((e.gameTime + 1.2 - warnAt) % r.every + r.every) % r.every; }, R.rock);
+      await read((rx) => { const e = window.__engine(); const r = e.proto.w4.rocks.find((q) => q.x === rx); const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; r.offset = ((e.gameTime + 1.2 - warnAt) % r.every + r.every) % r.every; }, R.rock);
       await walk('ArrowRight', () => !!window.__engine().pieces.find((q) => q.kind === 'claw').st.tug, 40);
       await step(400);
       await shot('3-tug-at-the-rock');
       // 4: under the overhang as the rock falls
       await stand(R.overhang, R.ledge, 600);
-      for (let i = 0; i < 80 && (await read((rx) => { const e = window.__engine(); const r = e.w4.rocks.find((q) => q.x === rx); const ph = (() => { const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; const s = (((e.gameTime - r.offset) % r.every) + r.every) % r.every; return s < warnAt ? 'idle' : s < warnAt + r.warn ? 'warn' : s < warnAt + r.warn + fallT ? 'fall' : 'shatter'; })(); return ph !== 'fall'; }, R.rock)); i++) await step(100);
+      for (let i = 0; i < 80 && (await read((rx) => { const e = window.__engine(); const r = e.proto.w4.rocks.find((q) => q.x === rx); const ph = (() => { const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; const s = (((e.gameTime - r.offset) % r.every) + r.every) % r.every; return s < warnAt ? 'idle' : s < warnAt + r.warn ? 'warn' : s < warnAt + r.warn + fallT ? 'fall' : 'shatter'; })(); return ph !== 'fall'; }, R.rock)); i++) await step(100);
       await step(150);
       await shot('4-under-the-overhang');
       // 5: creeping on the root over the pit

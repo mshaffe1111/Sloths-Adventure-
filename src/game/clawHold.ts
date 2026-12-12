@@ -13,8 +13,9 @@
 /** where his front claw is, by what he is doing (from his middle x and his feet y; px): she hangs on to it */
 export const CLAW = {
   ground: { dx: 30, dy: -48 },
-  climb: { dx: 14, dy: -92 },
-  hang: { dx: 10, dy: -100 },
+  // (up a climb and under a root, beside his raised arm, never over his face: at dx 14 her perch sat on his head, ENG-41A still 2-vine)
+  climb: { dx: 40, dy: -96 },
+  hang: { dx: 36, dy: -96 },
   /** her drawn size: her perch frame at this scale (about 0.45 of his height) */
   k: 0.42,
 } as const;
