@@ -196,13 +196,13 @@ const RIM = 0.12;
 /** the mouth's outline: an arch over its foot, its rock edge a little rough (fixed points: the same every bake) */
 function archPath(g: CanvasRenderingContext2D, cx: number, foot: number, w: number, h: number, grow: number): void {
   const hw = w / 2 + grow, top = foot - h - grow, shoulder = foot - h * 0.55;
-  const n = 28;
+  const n = 56;
   g.beginPath();
   g.moveTo(cx - hw, foot + grow);
   g.lineTo(cx - hw, shoulder);
   for (let i = 1; i < n; i++) {
     const a = Math.PI + (i / n) * Math.PI;
-    const rough = 1 + 0.035 * Math.sin(i * 2.7) + 0.02 * Math.sin(i * 5.3);
+    const rough = 1 + 0.022 * Math.sin(i * 1.3) + 0.01 * Math.sin(i * 3.1);
     g.lineTo(cx + Math.cos(a) * hw * rough, shoulder + Math.sin(a) * (shoulder - top) * rough);
   }
   g.lineTo(cx + hw, shoulder);

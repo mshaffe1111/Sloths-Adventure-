@@ -37,7 +37,7 @@ export const FRIENDS_ROW = {
   dark: { x0: 3850, x1: 4300 }, crack: { x: 4040, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
   top: { x0: 4180, x1: 5800, y: 590 }, flag2: 4300,
   /** beat 10's parade on the top floor, the hall mouth far back and its eyes */
-  out: { x0: 5600, x1: 4200, trigger: 4350 }, hall: { x: 5300, w: 330, depth: 0.6 },
+  out: { x0: 5600, x1: 4200, trigger: 4350 }, hall: { x: 5300, w: 210, depth: 0.6 },
 } as const;
 
 /** the chimney row: every piece on `want` (the toy's calmed-before-the-foot want) */
@@ -98,7 +98,7 @@ export function friendsToyLayout(setting: Setting, chimney: FriendsRow = friends
           runners: [{ look: 'bat', up: 120 }, { look: 'mum' }, { look: 'pup' }, { look: 'sal' }, { look: 'ball' }, { look: 'cub' }],
         }],
         halls: [{ x: T.hall.x, y: T.top.y, w: T.hall.w, depth: T.hall.depth }],
-        eyes: [{ x: T.hall.x, y: T.top.y - 170, w: 44, depth: T.hall.depth, every: 3.2 }],
+        eyes: [{ x: T.hall.x, y: T.top.y - 120, w: 40, depth: T.hall.depth, every: 3.2 }],
       },
     ],
   };
