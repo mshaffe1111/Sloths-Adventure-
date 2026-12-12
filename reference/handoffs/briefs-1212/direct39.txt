@@ -75,7 +75,8 @@ chimney's pieces and the wants they name; the two parades and their rows; the ha
 line is said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
 THE BAR (the level card, plus): tsc; registrycheck 3-9 PASS; the whole unit suite once in the background right after it is laid (every
 red read); layDirect's checks clean on 3-9 both settings (wantFaults, the chimney's softlock guard, the gate rule); directLevel39.test.ts
-green; castBots 3-9 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median >= 2:20, 0 strands, 0
+green; NEEDED, on the real engine (validateStage under-credits his reach by the 26 px lip hoist, so it can't prove this): with
+each want's act or each friend withheld in turn, every bot line FAILS to pass its wall; castBots 3-9 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median >= 2:20, 0 strands, 0
 put-pasts (a bot put past a want proves nothing), rescues named; a planted skill-off FAILS (each want skill off in turn: hang, deliver,
 lead, sit); seedlist --check both settings; paintcheck on 3-9 (`npx tsx tools/engine/paintcheck.ts --stages 3-9 --known`): the old
 3-9's ids in tools/engine/paintcheck.known.json that your level fixed come OFF that shrink-only list in your branch; the lock vs your

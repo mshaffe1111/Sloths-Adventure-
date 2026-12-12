@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -46,7 +46,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
-3. Carried engine items: Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
+3. Carried engine items: validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
+   verdicts are unsound: ENG-39C 12-12); Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
    sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
@@ -297,3 +298,12 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ENG-TOOLS ETA (REPORTED): touched ~7:35, castBots (648 runs) ~9:00-9:30. Past its 7:45 stop, RULED (a): castBots runs whole,
   no cut (ENG-FALL isn't on the critical path: 3-9's release waits on DIRECT-39); new hard stop 10:00 PM, checks only. The
   seedlist count-line split goes to Next (any tool change now moves the head and the 557-file run goes again).
+- 6:58 PM ENG-39C FINDING (REPORTED, seeds 1-12 at 74f506b75: child N 11/12, child E 4/12, middle E 8/12): the child and middle got
+  onto the chimney's 200 px cliff WITHOUT the step. The lip hoist (physics.ts FORGIVE.mantle 26, both settings) adds 26 px to a
+  flown double (174.75), so his real reach alone is ~200.75; validateStage does NOT credit the hoist. Its 38 px step left a 6 px
+  window each way. RULED: a boost of S px gives an S px window, so the step is the pup on the mum's back (~54, ONE step); the cliff
+  >= 15 px over his real reach alone AND >= 15 px under the validator's credit from the step; the bots + the never-comes plant
+  on the real engine prove each piece is needed. A fall under the root stranded the child: the gap and the well are soft water
+  now (accepted). NEXT LIST (engine): validateStage under-credits his reach by the 26 px hoist, so its 'not reachable without X'
+  verdicts (wantFaults, friendsFaults, gates) are unsound; only the bots prove a piece is needed. DIRECT-39's bar gains the
+  never-comes plant for each friend and each want wall, on the real engine.
