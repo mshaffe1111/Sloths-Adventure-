@@ -30,7 +30,7 @@ export interface Anchor {
 /** what a gate (or a lift) listens to: a piece's output by its id, or all / any / not of others */
 export type Wire = string | { all: Wire[] } | { any: Wire[] } | { not: Wire };
 
-export type ItemVariant = 'acorn' | 'stone' | 'pinecone' | 'cake' | 'pebble' | 'mushroom' | 'mango' | 'bead';
+export type ItemVariant = 'acorn' | 'stone' | 'pinecone' | 'cake' | 'pebble' | 'mushroom' | 'mango' | 'bead' | 'pup';
 export interface ItemInfo {
   /** how much it weighs on a plate, in a basket or on a seesaw's end */
   weight: number;
@@ -63,6 +63,8 @@ export const ITEM: Record<ItemVariant, ItemInfo> = {
   mango: { weight: 1, r: 15, food: false, fruit: true },
   // (World 3's glow-bead, 3-8: a knot of glowworm thread; about a quarter of Pokey's height across)
   bead: { weight: 1, r: 12, food: false, light: 200, carried: 0, rollHome: true },
+  // (3-9's pangolin pup, ENG-39B B2: curled, about a quarter of Pokey; carried down to its mum, a want's trader: direct/lay.ts Beat.gives)
+  pup: { weight: 1, r: 12, food: false },
 };
 
 /** the glow-bead's roll home: how long it takes (s) from where it was lost to his feet, and how high its path rises over the higher end
@@ -118,7 +120,10 @@ export type PieceSpec =
   | { kind: 'sluice'; id: string; at: Anchor; river: number; open: Wire; opened?: Flow; shut?: Flow }
   /** a creature that trades (World 4's capuchin on its stump): offered a `wants` (a tap by it while carrying one) it takes it and drops
    * the thing it holds (the item whose `with` is this trader's id) */
-  | { kind: 'trader'; id: string; at: Anchor; wants: ItemVariant }
+  | { kind: 'trader'; id: string; at: Anchor; wants: ItemVariant;
+      /** a want's trader (ENG-39B B2, direct/lay.ts Beat.gives: its id is the want's): the trade is KEPT through a room reset (its taken
+       *  thing never comes back), it draws nothing of its own (the want's body is the cast's) and it may be moved to that body (moveTrader) */
+      keep?: true }
   // ── phase 2b (Meeca's stage, 2026-10-28): the trap chair, the sapling, the silk line, the knot and its ladder, the teapot, the light
   // that follows him (Flicker), the moonflower ──
   /** a soft armchair: its seat (`seat` px up) is a step anyone would use, but sat on it holds you in silk until you wiggle free (slide one
