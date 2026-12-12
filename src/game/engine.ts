@@ -142,6 +142,7 @@ import { drawWantBody, drawWantsBack, drawWantsFront } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
+import { wearsDangerRim } from './dangerRim.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
@@ -8755,7 +8756,9 @@ export class GameEngine {
       // (a cast sweeper is drawn from its eye, in the sky: drawCastSky)
       if (enemy.kit && this.isSweeper(enemy)) return;
       // (a cast animal gliding off for good wears no rim: it can no longer hurt)
-      if (!enemy.defeated && enemy.glide === undefined && enemy.kit?.phase !== 'calm') {
+      // (a want's body wears it only while its act can hurt him: dangerRim.ts; ENG-39B, the lead's ruling 12-12)
+      const castM = enemy.kitWant ? this.cast?.members.find((m) => m.e === enemy) : undefined;
+      if (wearsDangerRim(enemy, !!castM && this.cast!.spares(castM, this.easy))) {
         // the ember rim (see readable.ts): everything that can hurt you wears it (a calmed one can no longer hurt: no rim)
         ctx.save();
         ctx.translate(enemy.x, enemy.y);
