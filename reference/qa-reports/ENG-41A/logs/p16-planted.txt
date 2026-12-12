@@ -1,0 +1,10 @@
+ENG-41A planted faults on dc34e0358 in a clean worktree (a RED is the fault caught)
+== PLANT P1 a panel opens over the intro card
+not ok 8 - normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+not ok 9 - easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+# pass 7
+# fail 2
+== PLANT P6 the bot's stuck clock runs through a story hold (panelBots 4-81 seeds 1-2)
+careful normal: 2/2 PASS, times 11,11 s
+careful easy: 2/2 PASS, times 11,11 s
+panelBots 4-81 seeds 1-2: 5/22 PASS
