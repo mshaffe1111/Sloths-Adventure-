@@ -92,6 +92,10 @@ back/history handlers, indexedDB: 0 hits; AudioContext: 2 hits, localStorage: 4 
   rescued once each; every run reaches the shrine, 0 lives (DIRECT-37's 6:02 PM final named these 15).
 - **3-8's water lives:** kid Normal s8 (pit F, x15309) and child Easy s4 (pit E, x13040) of seeds 1-12: deadly pits doing their job; both
   reach the shrine (DIRECT-38's seeds 1-40: kid N 5, child N 2, child E 4 water lives).
+- **3-8, middle Easy sideways page play:** Pokey's last line ("Every light I throw is somewhere I can stand.") is said late, at the
+  shrine (it is on the end still), after Dot's Easy finish-help "Reach the shrine to finish the stage." took the slot at x16622; the trace
+  reads it MISSING. The same pattern as 3-7's Pokey line. Engine item for tomorrow (the lead): Dot's Easy finish-help should not take the
+  slot when a laid line is within reach of the exit.
 - **R-165.698, 32 live walk-under slots** (1-1's finale x3, 4-1 x21, 4-6 x8, in layouts 1-16; and 3-1 on one sampled roll): live before
   12-11, Matt told 12-11; ENG-FALL fixes them where they are laid, for the next release.
 - **huntedBots --pebbles, child Easy 1 of 3** (the rail toy with pebbles, not a stage): as REL-1210, filed on the engine line.
