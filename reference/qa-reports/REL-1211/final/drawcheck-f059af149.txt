@@ -5,3 +5,5 @@ draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 
 [port 00:14:30] ctest-mix14 port 35s 4 spots, 32 counted frames, 101 sites 
 [land 00:15:01] 1-1 land 32s 4 spots, 34 counted frames, 109 sites 
 [port 00:15:01] 1-1 port 32s 4 spots, 34 counted frames, 101 sites 
+[port 00:15:34] 1-3 port 33s 4 spots, 32 counted frames, 103 sites 
+[land 00:15:34] 1-3 land 33s 4 spots, 32 counted frames, 116 sites 
