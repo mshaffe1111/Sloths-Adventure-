@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -230,3 +230,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   3-7's needsLight threads clear it), no new Rope.off; the light goes through darkLights addDarkLight (as a thread opens its own
   light), no new zone-light field, unless it shows a line that forces one. direct39.txt: no ocelot in beat 1; the mum's, bats' and
   salamander's rows each need an `opens` before the chimney; the pup on the mum's back is ONE step. Top of this page rewritten.
+- 6:17 PM ENG-39C showed the root must be a Rope (a Vine never hangs-and-creeps; the hang grab reads only this.ropes): the lead
+  CHECKED lay.ts and engine.ts:1252/:6091 and ACCEPTED: the Rope is added the step the bats land, no new field; the light is
+  addDarkLight r 0 grown; the KEY is the top hold laid broken:true, made whole when the light comes (inside the 20 min box).
+  Toy must prove: a stage with no other rope (engine.ts:1252 makes a fresh [] when stage.ropes is missing), the root's look
+  warmed at load, a unique id, kept on respawn. The lead read ENG-39B's aa92cdbba: animals that aren't wants keep the same three
+  no-rim conditions, so only the want bodies change.
