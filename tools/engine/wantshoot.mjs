@@ -93,6 +93,10 @@ try {
     await stand(1000, 770);
     await step(600);
     await shot('bat-1-want');
+    // 1b: beside the gap's post (its height read against his: the lead's check, 12-12)
+    await read(() => { const e = window.__engine(); const w = e.wants.runs[0].wall; const p = e.player; p.x = w.x - 22; p.y = 770; p.vx = 0; p.vy = 0; p.grounded = true; p.facing = 1; });
+    await step(500);
+    await shot('bat-0-beside-post');
     // 2: its tell: it looks at the empty hook
     await read(() => { const r = window.__engine().wants.runs[0]; r.s.phase = 'want'; r.s.t = r.def.tell.every - 0.05; });
     await step(300);
@@ -123,6 +127,12 @@ try {
     await stand(1300, 770);
     await step(500);
     await shot('cub-1-arena');
+    // 7b: beside the bar (its height read against his; out of the cub's sight, past its bough)
+    await read(() => { const e = window.__engine(); const w = e.wants.runs[0].wall; const p = e.player; p.x = w.x - 22; p.y = 770; p.vx = 0; p.vy = 0; p.grounded = true; p.facing = 1; });
+    await step(500);
+    await shot('cub-0-beside-bar');
+    await stand(1300, 770);
+    await step(300);
     // 8: its taught drop, landing on the fruit (he is past its line, CUB_ROW.teachAt, out of reach; the drop hurts nobody)
     await stand(1575, 770);
     for (let i = 0; i < 40; i++) { await step(50); const s = await state(); if (s.body.phase === 'act' && s.body.y > 700) break; }
