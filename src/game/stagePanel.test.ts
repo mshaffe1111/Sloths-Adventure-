@@ -139,8 +139,14 @@ for (const setting of ['normal', 'easy'] as const) {
       const n = waitOut({ up: true, jump: true });
       const want = STAGE_PANELS['cost.hang'].reduce((a, l) => a + lineSecs(l), 0);
       assert.ok(Math.abs(n * DT - want) <= 2 * DT + 1e-9, `no tap: it lasts its lines' time (${(n * DT).toFixed(2)} vs ${want.toFixed(2)})`);
-      // up onto the ledge and along it: the ledge's panel, standing; tapped through
-      for (let i = 0; i < 400 && !e.panelHolding && e.player.x < T.step - 40; i++) frame(e.player.y > T.ledge + 4 ? { up: true, right: true } : { right: true });
+      // up onto the ledge, then a running jump OVER the ledge's spot: never a hold in the air; it holds once he stands at it
+      for (let i = 0; i < 400 && e.player.x < T.ledgeAt - 170; i++) frame(e.player.y > T.ledge + 4 ? { up: true, right: true } : { right: true });
+      assert.equal(e.panelHolding, null);
+      frame({ right: true, press: true, jump: true });
+      let airborne = 0;
+      for (let i = 0; i < 90 && !e.player.grounded; i++) { frame({ right: true, jump: true }); airborne++; assert.ok(e.panelHolding === null || e.player.grounded, 'no hold in the air'); }
+      assert.ok(airborne > 5, 'he jumped');
+      for (let i = 0; i < 300 && !e.panelHolding; i++) frame(e.player.x > T.ledgeAt ? { left: true } : { right: true });
       assert.equal(e.panelHolding, 'cost.ledge');
       let taps = 0;
       while (e.panelHolding && taps < 10) { e.hurryPanel(); taps++; frame(); }

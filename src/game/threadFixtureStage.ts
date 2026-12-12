@@ -30,6 +30,7 @@ import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
 import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
+import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -253,6 +254,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   beads: { id: BEAD_TOY, layout: beadToyLayout },
   // (World 4's toys, ENG-41A: on 4-1's config, its world's look)
   panels: { id: PANEL_TOY, layout: panelToyLayout, from: '4-1', cfg: { asides: false } },
+  claw: { id: CLAW_TOY, layout: clawToyLayout, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);

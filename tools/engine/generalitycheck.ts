@@ -42,6 +42,8 @@ export const ENGINE_FILES = [
   // (the frog line and the walker with no body that writes a footfall beat, K7)
   // (the in-stage story panel, ENG-41A: its hold and its check)
   'src/game/stagePanel.ts',
+  // (Dot on his claw, ENG-41A: the rule and its piece)
+  'src/game/clawHold.ts', 'src/game/pieces/clawPiece.ts',
   'src/game/frogLine.ts', 'src/game/frogLineArt.ts', 'src/game/beatScript.ts', 'src/game/pieces/frogLinePiece.ts', 'src/game/pieces/beatScriptPiece.ts',
 ];
 /** gen2's machinery: every .ts below these, unless EXEMPT */

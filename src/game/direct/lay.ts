@@ -36,6 +36,8 @@ import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
+import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
+import { clawFaults, type ClawRow } from '../clawHold.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
@@ -192,6 +194,20 @@ export interface Beat {
    *  on firm ground or a climb, with no foe's way or falling rock near it */
   panels?: Array<{ id: string; x: number; floor: number }>;
   /**
+   * FALLING ROCKS (World 4's loose rock, rockfall.ts RockDrop; drawn with its shadow and grit, w4Grit.ts drawRockFx; ENG-41A P5): a drop
+   * point at `x` lets go of a rock from `top` (default ROCK_ROW.top over the floor: high above) onto the floor at `floor`, every `every` s,
+   * its shadow on the face (grit trickling, `air`: no ground under it) `warn` s first, `offset` s into its cycle. `say`: Dot's line when
+   * the first one warns near him (w4Play.ts rockTip; the level's words). Checked: its cycle fits (rockFits), a floor under it (not
+   * `air`), and its column clear: no shelf between `top` and its floor across it (a shelf over the column is an OVERHANG, the shelter he
+   * waits under, and a rock never falls there)
+   */
+  /** DOT ON HIS CLAW from x0 (to x1, default the world's end): she hangs on to his front claw (clawHold.ts, pieces/clawPiece.ts) */
+  claw?: { x0: number; x1?: number };
+  /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
+   *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
+  tug?: { x: number; toward: number };
+  rocks?: Array<{ x: number; floor: number; top?: number; every: number; warn: number; offset?: number; air?: true; say?: string }>;
+  /**
    * SEARCH FERNS (fernPiece.ts, ENG-36F): ferns that all look alike. `holds` 'thing': one of the stage's things in it (a hidden relic,
    * crouched for, counted by the relic_hunt goal; `thing` its name on its card), and it GLINTS while a light is on it; 'wrong': nothing,
    * its dew flashes once as a light comes over it, a crouch gives a leaf puff; 'rude': the same, and a sneeze puff. `say`: Dot's line at
@@ -275,6 +291,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const riverDoors: RiverDoor[] = [];
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
+  const rocks: RockDrop[] = [];
+  const claw: ClawRow = { stretches: [], tugs: [] };
+  let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
@@ -367,6 +386,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     if (b.lamp) lamp.push({ x0: b.lamp.x0, x1: b.lamp.x1 ?? L.width });
     for (const q of b.panels ?? []) panels.push({ id: q.id, x: q.x, y: q.floor });
+    if (b.claw) claw.stretches.push({ x0: b.claw.x0, x1: b.claw.x1 ?? L.width });
+    if (b.tug) claw.tugs.push({ x: b.tug.x, toward: b.tug.toward });
+    for (const q of b.rocks ?? []) {
+      rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
+      rockTip ??= q.say;
+    }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     // (a fern that holds a thing is a hidden relic, as the old builder's (protoStage.ts thingFern): its search, find and count are the
     //  engine's; the fern row keeps what the fern itself does: fernPiece.ts)
@@ -443,8 +468,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's light: no blind jump, lampCheck.ts; both settings' lamps, the smaller on its own setting)
   const blind = lampFaults({ lamp, platforms, zones, enemies, width: L.width }, easy);
   if (blind.length) throw new Error(`direct level ${config.id}: ${blind.join('; ')}`);
+  // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
+  const badRocks = rockRowFaults(rocks, platforms);
+  if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
+  // (Dot on his claw: each tug at the first loose rock, toward an overhang, clawFaults)
+  const badClaw = claw.stretches.length || claw.tugs.length ? clawFaults(claw, { platforms, rocks }) : [];
+  if (badClaw.length) throw new Error(`direct level ${config.id}: ${badClaw.join('; ')}`);
   // (the story panels: each where play may hold, panelFaults)
-  const badPanels = panelFaults(panels, { platforms, vines, enemies, known: new Set(Object.keys(STAGE_PANELS)) });
+  const badPanels = panelFaults(panels, { platforms, vines, enemies, rocks, known: new Set(Object.keys(STAGE_PANELS)) });
   if (badPanels.length) throw new Error(`direct level ${config.id}: ${badPanels.join('; ')}`);
   const border: Border | undefined = L.border ? { x: L.border.x, dir: L.border.dir ?? 1 } : undefined;
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
@@ -473,6 +504,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   }
   const proto = {
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
+    ...(rocks.length ? { w4: { rocks, ...(rockTip ? { rockTip } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -480,7 +512,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -655,4 +687,22 @@ function fernRooms(
   const loose = ferns.find((f) => f.doorRow && !f.door);
   if (loose) throw new Error(`direct level ${id}: search fern in beat '${loose.beat}': a door fern with no hollow ${FERN_DOOR.gap} px past it`);
   return { rooms, hollows };
+}
+
+/** a falling rock row's defaults (direct/lay.ts Beat.rocks): it lets go this far over its floor (px) when no `top` is given */
+export const ROCK_ROW = { top: 460 } as const;
+
+/** the builder's check on the falling rocks: why each is refused (empty when all are fine) */
+export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const out: string[] = [];
+  for (const r of rocks) {
+    const at = `falling rock at x ${r.x}`;
+    if (!rockFits(r)) out.push(`${at}: its cycle (${r.every} s) leaves no room for the warning, the fall and the shatter (rockFits)`);
+    if (r.top >= r.land) out.push(`${at}: it lets go at y ${r.top}, not over its floor at y ${r.land}`);
+    const on = platforms.some((p) => p.x <= r.x - ROCK.radius && p.x + p.width >= r.x + ROCK.radius && Math.abs(p.y - r.land) < 2);
+    if (!r.air && !on) out.push(`${at}: no floor under it at y ${r.land}`);
+    const shelf = platforms.find((p) => p.y > r.top + 2 && p.y < r.land - 2 && p.x < r.x + ROCK.radius && p.x + p.width > r.x - ROCK.radius);
+    if (shelf) out.push(`${at}: a shelf (x ${Math.round(shelf.x)}..${Math.round(shelf.x + shelf.width)}, y ${Math.round(shelf.y)}) is over its column: an overhang is shelter, a rock never falls under it`);
+  }
+  return out;
 }

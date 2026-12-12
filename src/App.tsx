@@ -8,7 +8,7 @@ import { generateAllLevels } from './game/worldsData.ts';
 import { mergeBest, type StageBest } from './game/stageBest.ts';
 import { runDifficulty, startRun } from './game/difficulty.ts';
 import { InputEngine } from './game/inputEngine.ts';
-import { GameEngine } from './game/engine.ts';
+import { GameEngine, type StagePanelView } from './game/engine.ts';
 import { enterWorld } from './game/atlasLoader.ts';
 import { setExtraLives, startingLives } from './game/assist.ts';
 import { rollLayoutVariant, setLayoutVariant } from './game/stageGenerator.ts';
@@ -36,6 +36,7 @@ import { sound, storyScreen } from './game/audio.ts';
 import { usePWAInstall } from './utils/usePWAInstall.ts';
 import { enterWideMode, leaveWideMode } from './game/wideMode.ts';
 import { FindReader } from './components/FindReader.tsx';
+import { StagePanel } from './components/StagePanel.tsx';
 import { FIND_BY_ID, allFound, loadFinds, saveFinds, withFind } from './game/finds.ts';
 import { THORNBARK_LEVEL, gateFound, hasThornHeart, markGateFound, markThornHeart, maxHearts } from './game/secret.ts';
 import { warmHeroAtlas } from './game/heroSprite.ts';
@@ -364,6 +365,8 @@ export default function App() {
     });
   };
   const [reading, setReading] = useState<string | null>(null);
+  /** a story panel holding play (stagePanel.ts): its card shows until the engine says the hold is over */
+  const [stagePanel, setStagePanel] = useState<StagePanelView | null>(null);
   /** 1-1's help offer holds the stage (engine.ts onHelpOffer): the phone may sleep behind it */
   const [helpOffer, setHelpOffer] = useState(false);
   /** the find on screen was the last of the 30 */
@@ -883,8 +886,10 @@ export default function App() {
 
         let engine: GameEngine;
         try {
+        setStagePanel(null);
         engine = new GameEngine(canvasRef.current, lvl, inputEngineRef.current, {
           onFatal: () => setScreen('world_map'),
+          onStagePanel: (v) => setStagePanel(v),
           onSlowDevice: () => {
             if (!slowTipShown()) setSlowTip(slowTipText(navigator.userAgent));
           },
@@ -1492,6 +1497,9 @@ export default function App() {
           }}
         />
       )}
+
+      {/* (a story panel holding play: under the HUD, so its Menu button still pauses; StagePanel.tsx) */}
+      {stagePanel && (screen === 'playing' || screen === 'paused') && <StagePanel view={stagePanel} onTap={() => engineRef.current?.hurryPanel()} />}
 
       {reading && FIND_BY_ID[reading] && <FindReader find={FIND_BY_ID[reading]} onClose={closeReader} completes={readingCompletes} />}
 
