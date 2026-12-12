@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -802,6 +802,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   step sideways, 1-1 E L4 joint upright): the new halfway step on 4-1 is a short stone slab in the stage's own art; the 1-1 joints read
   as ground; no rough spot seen. Its report does not yet carry rollGuard slots ON / fallScan every live stage / the 4-1 OPEN finding /
   the slots:false removal step (asked 7:25 and 7:50): checked at its final. Lane look 20 armed +30 min.
+- 8:14 PM: REL REFROZEN 8:12 PM: freeze 2 4a0c214f0, CI candidate.yml 48911206870; green ETA ~9:20-9:30 PM (REPORTED). Lock run 2 re-run
+  99/102 (only 3-6/3-7/3-8), run1 == run2, byte-identical to the pre-ENG-QUICK lock (REPORTED). 3-8's own checks on freeze 2 running beside
+  CI. So READY FOR PUSH ~9:45-10 PM if CI is green (the lead publishes the pre-built link, plays it, tells Matt). ENG-FALL: its container
+  restarted ~8:10 and killed the touched run (1,010+ results, 0 not ok, not counted); re-running 336 files one per process, ETA ~9:15.
+  Its report 4f182a29f still lacked rollGuard slots ON and fallScan every live stage: re-sent at priority now (smallest form: rollGuard
+  by file; fallScan W1-4 layouts 1-40 + 3-1 layout 217225; anything not reached goes on tomorrow's list).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
