@@ -1,0 +1,41 @@
+ENG-41A: 4-1'S PIECES (WORLD 4'S FIRST LEVEL), PLAN FIRST, THEN BUILD. Engine line, Opus 5.5 high.
+Base main db2b3351a66747d12f98b99d6ea5dae50279aa42, branch t-eng-41a. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority
+now always). Matt 12-12 3:08 PM: "Lets begin and get through a few levels." 4-1's pieces run BESIDE 3-9's (ENG-39A/B), so 4-1's level can
+start when 3-9's is laid. Speed matters: build the smallest thing that is right, prove it once.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
+reference/design/v2/w4-mix.md: "Rulings across the world" and "4-1 Out of the Gorge" only. Nothing else unless named.
+
+WHAT 4-1 IS (World 4 by three raters and the lead's mix, 12-11): the act card "the cost", climbed. Pokey climbs out of the gorge with Dot
+hanging on to his claw, and the story happens on the ledges between pitches, in panels. 4-1 becomes a hand-made level (direct/, like
+level38.ts); the generated 4-1 it replaces stays live until then. No new jump, no new physics.
+
+THE PIECES (your plan corrects the list with file:line):
+ P1 THE IN-STAGE STORY PANEL (S-M; 4-2 uses it next for the falls scene, so build it once for any stage): at a laid spot on a safe ledge or
+    at the opening hang, play holds and 1-3 painted panels show a story exchange, line by line from the story's own data; a panel needs NO
+    tap (a tap only hurries the text; about 4 s a line); never over a hazard or mid-jump (the builder's check refuses a laid panel that is);
+    the hold ends and play goes on. Painted panels come from the lead; code-drawn stand-ins on toys only.
+ P2 NO STORY LINE TWICE (S): storyWorlds.ts already plays the act card (W4_ACT, "ACT II · THE COST") as a chapter. Every line 4-1's panels
+    play comes OUT of that chapter (the ledge cut and the fall stay in it). A test: no line text appears in both a chapter and a stage panel.
+ P3 DOT ON HIS CLAW (S): through 4-1 Dot holds his claw (a pose layer on his climb, hang and creep); at the first loose rock she tugs his
+    claw toward the overhang, once (her one way to point here).
+ P4 THE HORN FAR ABOVE (S): a horn sound in play at a laid spot, no words, no hazard (the first sound of the General in World 4).
+ P5 CHECK, DO NOT REBUILD: the soft catch ledge hidden in the mist under the opening hang, loose rock with shadow and grit (rockfall.ts,
+    w4Grit.ts), the creep under a lip (rope.ts root look), catch ledges under hop gaps, a crumble ledge whole on respawn (regrow.ts), and the
+    leaf's skill card at the end (skills.ts, unlockedBy '4-1'). Say what a hand-made level needs to lay each, with file:line.
+ P6 the bot skill: a bot that waits out a panel and climbs on, on toys, both settings.
+ Each piece on a toy row (free ids only), a test RED on the base and GREEN after, stills.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: for P1-P6: what exists (file:line), what is new, size, toy row id; the exact lines P2 moves
+(quote them from storyWorlds.ts and STORY-REWRITE.md, in the mix's order); the PAINTED ART list (four panel paintings, the gorge face with
+crack lines, the cut ledge's lip and underside, the white mist below, Dot gripping his claw: each with its drawn size against Pokey, upright
+and sideways; the lead paints on Hugging Face, you never do). Then WAIT for GO.
+
+THE BAR, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; the whole test file of every file you touch
+and EVERY test that imports it (tools/inspect/touched.ts's list, logged); castBots on each toy, seeds 1-12, both settings, every line PASS;
+validateStage [] on each toy both settings; a planted fault per piece RED; the lock vs db2b3351a (gates.md): only your toys and the W4_ACT
+chapter move, nothing else live; drawcheck on your toys; stills upright 390x844 and sideways 844x390 (the lead looks at every one).
+CHECKPOINTS (priority now): (a) above; (b) every 30 minutes one line; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-41A/REPORT.md, one page. Push t-eng-41a after each piece.
+CLOCK: plan 25 min; build budget 2 h from GO, hard stop 3 h from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.

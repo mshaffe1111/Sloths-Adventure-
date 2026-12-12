@@ -1,0 +1,29 @@
+ENG-TOOLS: THE ACCEPT CHECK, THEN ENG-FALL TO MERGEABLE. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now always). Two jobs in order, each pushed and reported before the next.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; for job 2,
+reference/handoffs/briefs-1211/eng-fall.txt and `git show origin/t-eng-fall:reference/qa-reports/ENG-FALL/REPORT.md`. Nothing else unless named.
+
+JOB 1 (XS, budget 40 min; base main db2b3351a66747d12f98b99d6ea5dae50279aa42, branch t-eng-accept). The lead's one change from 12-11's
+daily close: the lead accepted a level head on a partial suite and a release went red. Build tools/team/accept.ts <lane-branch> <hash>:
+it fetches the branch, finds the lane's logs (reference/qa-reports/<LANE>/...) at that CODE hash, and EXITS 1 unless a LEVEL head has a
+whole-unit-suite log ending `# fail 0` naming that hash on its first line, and an ENGINE head has a touched-run log (touched.ts's file list)
+ending `# fail 0` plus a lock line, both naming that hash. Prints one line saying which log it read. A test with a planted RED (a log
+ending `# fail 1`, a log for another hash, a missing log) and GREEN cases. Document it in reference/methods/gates.md in three lines.
+
+JOB 2 (budget 2 h from job 1's push; branch t-eng-fall, head 80045379fdc99ed85bf0366ca89503fda509b663). ENG-FALL fixed the live walk-under
+slots (1-1 finale, 4-1, 4-6) for the NEXT release; it is not mergeable yet. In order:
+ a. Merge main db2b3351a66747d12f98b99d6ea5dae50279aa42 into t-eng-fall by hash (0.10.10 went live after ENG-FALL branched). A conflict
+    in engine code: stop and report it to the lead with the files; do not resolve by guess.
+ b. Run ENG-FALL's whole touched set (tools/inspect/touched.ts against 0a859a102's merge base): 133 files were NOT RUN on 12-11. Every
+    file PASS, or each failure traced to its cause and fixed at the cause (never a loosened test).
+ c. Trace 4-1 expert Normal seed 10, head against base (strands rose 3 -> 10 of 80 seeds beside the new halfway steps): fix the bot or the
+    step, whichever is wrong, with the trace in the log.
+ d. Remove guardRoll's `{ slots: false }` hold (tools/inspect/eraRoll.ts, ENG-QUICK's); rollGuard passes with slots ON for every World on
+    the head. src/game/walkUnderSlot.known.json shrinks by what ENG-FALL fixed; it never grows.
+ e. tools/team/accept.ts (job 1) on your final head prints PASS.
+THE BAR (job 2): tsc EXIT 0; generalitycheck PASS; the touched set all PASS (logged, first line naming the hash); rollGuard slots ON PASS;
+castBots on 1-1, 4-1 and 4-6 seeds 1-12 both settings no worse than base; the lock vs db2b3351a: only the fixed layouts move (named).
+CHECKPOINTS (priority now): job 1's head; job 2 step a's result within 20 minutes of starting it; every 30 minutes one line; the final head.
+REPORT: reference/qa-reports/ENG-TOOLS/REPORT.md (job 1) and ENG-FALL's REPORT.md updated (job 2). Long runs in the background with a log
+ending `EXIT n`, never two long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.

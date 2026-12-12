@@ -1,0 +1,47 @@
+ENG-39A: 3-9'S PIECES, PLAN FIRST, THEN THE FIRST HALF. Engine line, Opus 5.5 extra high (the want kit is new core engine).
+Base main db2b3351a66747d12f98b99d6ea5dae50279aa42 (0.10.10 live: 3-6, 3-7, 3-8), branch t-eng-39a.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always). Matt 12-12 3:08 PM: "Lets begin and get through a few
+levels." 3-9 is World 3's last level; its pieces come first (RULES 2). Speed matters: plan fast, build the smallest thing that is right,
+prove it once.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; and 3-9's design
+page, `git show origin/t-board-39:reference/design/v2/3-9.md`, section 6 (the recommendation) and the pitch rows it names. Nothing else
+unless named.
+
+WHAT 3-9 IS (Matt 12-04, 2:11 PM: the board's mix, beat 9 = THE FRIENDS' CHIMNEY, the cub's thorn collar KEPT). "Everyone Who Hurried":
+every creature wants something different and Pokey gives it with one of his own moves; nothing is beaten, only helped. Hang beside the
+bat; jump the pangolin mum's rolls and carry her pup down to her; lead the blind salamander home at its pace; endure the collared jaguar
+cub's drops until it lies down and lifts the bar for him; the friends he helped come back to help him up the chimney; then they all run
+out past him and he walks into the Prowler's dark. Pokey's moves and jump are untouched; no new camera, no new physics.
+THE LEAD'S CUT (to land today): KEEP the bat, the pangolin mum and pup, ONE salamander, the cub and its collar bar, the friends' chimney,
+the outflow ending. CUT beat 5's second salamander unless the follower supports two as data only (say which in the plan). No new line goes
+in code here: the lead decides 3-9's words in the level brief.
+
+THE PIECES (your plan corrects the list with file:line):
+ P1 THE WANT KIT (L, the whole level rides on it): a creature with a tell loop; its own calm test over Pokey's state (hung near for N s /
+    an item delivered / led home at its pace / N rounds endured); one calmed sign; one cheap "not that" bump (never a heart for a wrong
+    kind act); Dot's point after N wrong tries; a new outcome beside PredatorDef.beatenBy's four (predators/types.ts:40-43). One interface
+    every creature uses: define it first and put it in the plan, because ENG-39B builds its creatures on it.
+ P2 the fruit bat that wants company (S on P1): hang on the empty hook beside it ~2 s; it flips to match him; the loop taught.
+ P3 the cub's endure arena (S-M on P1): the collared jaguar cub drops where he was (the jaguar's existing drop); its first drop hits a fallen
+    fruit (taught); he climbs back to sit beside it; a roof ring lights a quarter a round; round 4 (Easy 3) it lies down; it shows its thorn
+    collar, lifts the bar with its shoulder and walks him across. Fair: every drop warned, a drop that hits costs what the jaguar's does today.
+ P4 the bot skill for P1-P3 on toys, both settings, and the builder's check that every want in a level can be met (a calm test reachable).
+ Each piece on a toy row (free ids only) with its bot skill, a test RED on the base and GREEN after, and stills.
+ HALF B (ENG-39B, started by the lead after your plan): the pangolin roller (S) + the pup carried to her (puzzleKit carry, the mum a trader);
+ the salamander follower (M: its pace, turns back when left 300 px, dozes in spores, its crack lights the way on); the outflow parade
+ (S, scenery); the friends' chimney (M). Your plan sizes these too and names what each needs from P1.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: P1's interface (types, where it lives, how a creature registers, how a level lays one);
+for every piece of both halves: what exists (file:line), what is new, size, toy row id, bot skill; the PAINTED ART list (each picture and
+pose, drawn size against Pokey, upright and sideways: the lead paints on Hugging Face, you never do); the hours of each half. Then WAIT for GO.
+
+THE BAR for your half, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; the whole test file of every
+file you touch and EVERY test that imports it (tools/inspect/touched.ts's list, logged); castBots on each toy, seeds 1-12, both settings,
+every line PASS, the rows in the log; validateStage [] on each toy both settings; a planted fault per piece RED; the lock vs db2b3351a
+(gates.md): only your toys move, NOTHING LIVE; drawcheck on your toys; stills of each piece upright 390x844 and sideways 844x390 (the lead
+looks at every one). Code-drawn stand-ins on toys only, named as stand-ins.
+CHECKPOINTS (priority now): (a) above; (b) every 30 minutes one line: what is pushed, what is next; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-39A/REPORT.md, one page. Push t-eng-39a after each piece.
+CLOCK: plan 25 min; build budget 2 h 30 from GO, hard stop 3 h 30 from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
