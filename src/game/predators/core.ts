@@ -68,7 +68,12 @@ export function checkPredator(def: PredatorDef): string[] {
   if (!(def.tell >= TELL_MIN) || !Number.isFinite(def.tell)) say(`its tell is ${def.tell} s; no tell is under ${TELL_MIN} s`);
   const ways = Object.keys(def.beatenBy) as Way[];
   // the noise lure (`hears`) is a way too, but it never stands in for a way that ends the fight
-  if (ways.length + (def.hears ? 1 : 0) < 2) say('it needs two ways or more to beat it');
+  // (a WANT-ONLY kind (the want kit, ENG-39A: 3-9's pangolin mum, the cub) is beaten by nothing: helped, its want met is its one way,
+  //  and that way is never a hit. Every other kind still needs two ways or more)
+  const wantOnly = ways.length === 1 && ways[0] === 'want';
+  if (!wantOnly && ways.length + (def.hears ? 1 : 0) < 2) say('it needs two ways or more to beat it');
+  if (def.beatenBy.want && def.beatenBy.want.ends !== 'calmed') say("its want met ends it calmed, never another way ('want' ends 'calmed')");
+  for (const w of ways) if (w !== 'want' && (def.beatenBy[w] as Outcome).ends === 'calmed') say(`only its want calms it (${w} ends 'calmed')`);
   if (ways.every((w) => w === 'stomp')) say('it is beaten by only the stomp');
   if (!def.beatenBy[def.first]) say(`the first way its world teaches (${def.first}) is not on its list`);
   for (const w of ways) {
@@ -334,7 +339,7 @@ const open = (def: PredatorDef, s: PredatorState): boolean => s.asleep || s.phas
  */
 export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fromX?: number): boolean {
   const o = def.beatenBy[way];
-  if (!o || s.phase === 'gone' || s.leaving) return false;
+  if (!o || s.phase === 'gone' || s.phase === 'calm' || s.leaving) return false;
   if (o.when === 'open' && !open(def, s)) return false;
   if (o.when === 'behind' && !(fromX !== undefined && (fromX - s.x) * s.facing < 0)) return false;
   s.beatenBy = way;
@@ -361,6 +366,9 @@ export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fr
   } else if (o.ends === 'dozes') {
     s.asleep = true;
     enter(s, 'rest');
+  } else if (o.ends === 'calmed') {
+    // (the want kit: it stays where it is, for good; wantPlay.ts moves it from here)
+    enter(s, 'calm');
   } else {
     s.leaving = true;
     s.facing = fromX === undefined || fromX === s.x ? (s.facing > 0 ? -1 : 1) : fromX < s.x ? 1 : -1;
@@ -523,7 +531,7 @@ function endPass(def: PredatorDef, s: PredatorState, sc: Scene, ev: PredatorEven
  */
 export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): PredatorEvents {
   const ev: PredatorEvents = {};
-  if (s.phase === 'gone') return ev;
+  if (s.phase === 'gone' || s.phase === 'calm') return ev;
   const { dt, hero, easy } = sc;
   s.t += dt;
   s.cool = Math.max(0, s.cool - dt);

@@ -27,7 +27,9 @@ export type Habit =
   | 'seek'; // asleep or pacing until it hears something; goes to the noise and looks around
 
 /** every way Pokey has to beat one. No kind is beaten only by the stomp (core.ts `checkPredator`) */
-export type Way = 'stomp' | 'punch' | 'kick' | 'trap' | 'lure' | 'still' | 'drum' | 'break' | 'push' | 'light' | 'geyser' | 'wind' | 'dew';
+export type Way = 'stomp' | 'punch' | 'kick' | 'trap' | 'lure' | 'still' | 'drum' | 'break' | 'push' | 'light' | 'geyser' | 'wind' | 'dew'
+  /** its want met (the want kit, wants/types.ts: an animal laid under a want is helped, never beaten; ways.ts underWant) */
+  | 'want';
 
 /**
  * How being beaten ends. `stunned`: it sits dazed for `seconds`, then carries on. `flees`: it gives up and goes home for `seconds`.
@@ -40,7 +42,9 @@ export type Outcome =
   | { ends: 'stunned'; seconds: number; when?: When; /** the blow also shoves it this far (px) along its ground, away from where it came from; shoved past the end of its ground it is off it, and leaves as a chased-off animal does (the tree snake knocked off its branch end) */ knock?: number }
   | { ends: 'flees'; seconds: number; when?: When }
   | { ends: 'dozes'; when?: When }
-  | { ends: 'chasedOff'; when?: When };
+  | { ends: 'chasedOff'; when?: When }
+  /** `calmed` (the want kit, ENG-39A): its want was met. It stays where it is, and never tells, acts or hurts again (Phase 'calm') */
+  | { ends: 'calmed'; when?: When };
 
 /**
  * An act. `aim`: 'ahead' runs or strikes along the ground the way it faces; 'below' comes straight down to where he was when the tell
@@ -250,7 +254,9 @@ export interface Post {
   rail?: ReadonlyArray<{ x: number; y: number }>;
 }
 
-export type Phase = 'rest' | 'hunt' | 'tell' | 'act' | 'recover' | 'stunned' | 'flee' | 'gone';
+export type Phase = 'rest' | 'hunt' | 'tell' | 'act' | 'recover' | 'stunned' | 'flee' | 'gone'
+  /** calmed (Outcome 'calmed'): it stays, never tells, acts or hurts again; the want kit moves it after (wantPlay.ts) */
+  | 'calm';
 
 /** one predator in a running stage. It is a heroNoise `Listener`: a noise wakes it and the drum stuns it by the same rule as everything else */
 export interface PredatorState extends Listener {

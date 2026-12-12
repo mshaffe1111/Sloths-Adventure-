@@ -91,7 +91,7 @@ export interface CastStep {
 const EYE_OUT: ReadonlySet<PredatorState['phase']> = new Set(['hunt', 'tell', 'act', 'recover']);
 
 const PHASE_STATE: Record<PredatorState['phase'], string> = {
-  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol',
+  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol', calm: 'patrol',
 };
 
 export class CastPlay {
@@ -415,7 +415,8 @@ export class CastPlay {
     this.made = [];
     for (const m of this.members) {
       const s = m.s;
-      if (s.phase === 'gone' || s.phase === 'flee' || s.phase === 'stunned' || s.asleep) continue;
+      // (a calmed one stays calmed through a put-back: the want kit's calm is for good)
+      if (s.phase === 'gone' || s.phase === 'flee' || s.phase === 'stunned' || s.phase === 'calm' || s.asleep) continue;
       s.phase = 'rest';
       s.t = 0;
       s.drawn = false;
