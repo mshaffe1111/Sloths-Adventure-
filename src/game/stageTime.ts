@@ -220,10 +220,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   }
 
   // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
-  for (const r of stage.kit?.rooms ?? []) {
-    if (!r.pieces.some((q) => q.kind === 'item' && q.variant === 'bead')) continue;
-    special += r.pieces.filter((q) => q.kind === 'ledge' || q.kind === 'cradle').length * TIME.beadPiece * (MODEL_TYPICAL.alpha / P.alpha);
-  }
+  special += beadRoomSeconds(stage, P);
 
   let collect = 0;
   for (const c of stage.collectibles) {
@@ -231,6 +228,20 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
     else if (c.type === 'cage') collect += TIME.cageSec;
   }
   return { total: walk + special + zone + fight + collect, walk, special, zone, fight, collect, forks: forkOut };
+}
+
+/**
+ * a stage's BEAD ROOMS' work over walking (s, ENG-BEADLINE): each light-only ledge and cradle of a room whose item is the glow-bead costs
+ * TIME.beadPiece for the typical player, scaled by the player's speed as climbs are. The one count both clocks read: this model and the
+ * inspector's route clock (tools/inspect/eraRoll.ts variantRoute, the roll guard's quick time; ENG-QUICK)
+ */
+export function beadRoomSeconds(stage: Pick<GeneratedStage, 'kit'>, P: ModelParams): number {
+  let n = 0;
+  for (const r of stage.kit?.rooms ?? []) {
+    if (!r.pieces.some((q) => q.kind === 'item' && q.variant === 'bead')) continue;
+    n += r.pieces.filter((q) => q.kind === 'ledge' || q.kind === 'cradle').length;
+  }
+  return n * TIME.beadPiece * (MODEL_TYPICAL.alpha / P.alpha);
 }
 
 function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
