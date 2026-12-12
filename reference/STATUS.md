@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -833,6 +833,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   the server's base-style wrapper, as before); build.py --published run in the main checkout (dist-published = this build). The lead
   played these files (built page, 3-6/3-7/3-8 both ways, 0 errors) and 3-8 to the shrine both ways on this code. On Matt's "push": a
   NON-DRAFT PR release-0.10.10 -> main with REL's PR-BODY.md, then the deploy and APK checks (methods/release.md).
+- 8:51 PM: REL-1211 END: REPORT.md + PR-BODY.md FINAL at 37845f52621527b2ef8f069f79cae9c7fd595357 (CHECKED: 0 code lines vs 4a0c214f0;
+  PR-BODY ends with the attribution and session link; no model ids or private details in it). Suite 5,374 tests, 0 fail, 3 todo (REPORTED).
+  The PR on Matt's "push" opens from release-0.10.10 at 37845f526 (code = 4a0c214f0's). THE LEAD'S MISS: the ready text to Matt
+  named 3-6 "All Ferns Look Alike" (DIRECT-36's working title); its name is "Grandma's Things". Corrected to Matt the same hour.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
