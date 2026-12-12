@@ -1,0 +1,94 @@
+ENG-39B: 3-9'S PIECES, THE SECOND HALF, ON THE WANT KIT. Engine line, Opus 5.5 high.
+Base main db2b3351a66747d12f98b99d6ea5dae50279aa42 (0.10.10 live), branch t-eng-39b. The want kit's interface comes from ENG-39A
+(t-eng-39a): it pushes src/game/wants/types.ts as one commit first; the lead sends you its hash; you MERGE that commit by hash into
+t-eng-39b (`git fetch origin t-eng-39a && git merge --no-edit <hash>`), and build on it. You never edit types.ts: an interface change goes
+to the lead, who decides it with ENG-39A.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always). Matt 12-12 3:08 PM: "Lets begin and get through a few
+levels." Speed matters: plan fast, build the smallest thing that is right, prove it once.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md, and this brief's sister
+reference/handoffs/briefs-1212/eng-39a.txt (what 3-9 is, the cut, the bar). 3-9's design page: `git show
+origin/t-board-39:reference/design/v2/3-9.md` section 6 and the beats it names. ENG-39A's plan (the interface you build on) is pasted at
+the end of this brief. Nothing else unless named.
+
+YOUR PIECES (ENG-39A's sizes; your plan corrects them with file:line):
+ B1 the pangolin mum's roller (S): she rolls a lane both ways (habit 'charge' exists, predators/types.ts:24, core.ts); her first roll is
+    free (Post.free beyond sweepers, types.ts:183); jumped, never beaten. Toy 3-79. No P1 needed.
+ B2 her pup carried down to her (S): puzzleKit carry + trader exist (puzzleKit.ts:121, puzzlePlay.ts:748, 911); new ItemVariant 'pup';
+    the mum is a want with test 'delivered' (P1). TWO WARNINGS from ENG-39A: puzzlePlay.ts:1016 a reset clears trader.done (it must not
+    undo her calm), and the bots are PUT PAST puzzle rooms (firsttimer.ts:15), so build a carry-and-deliver bot skill or the bot passes
+    without proving it.
+ B3 the blind salamander follower (M): follow.ts exists for ONE follower with one home before the exit; make it PER ROW (home x, pace,
+    leash per row): pace ~110, home = its crack, it turns back when he is 300 px ahead (Easy 450), it dozes in an active spore puff
+    (zones.ts:51 sporeClock), its crack's light comes on when it is home; test 'ledHome' (P1). Per row means two salamanders are data only
+    (the lead decides beat 5 at the level). Toy 3-78.
+ B4 + B5 are NOT yours (ENG-39C: the outflow parade and the friends' chimney), unless the lead moves them to you.
+ Each piece on its toy row (free ids only: grep first) with its bot skill, a test RED on the base and GREEN after, and stills.
+
+ART: code-drawn STAND-INS on toys only, named as stand-ins. The lead paints the pangolin mum, the pup, the salamander and the crack on
+Hugging Face from your plan's art list; you never paint. Your plan's art list gives each picture and pose with its drawn size against
+Pokey (89 px), the same world size upright and sideways.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: for B1-B3: what exists (file:line), what is new, size, toy row id, bot skill, what each
+takes from P1 (and anything P1's interface LACKS for you: say it now, before ENG-39A builds on it); the painted art list; your hours. Then
+WAIT for GO.
+
+THE BAR for your half, on your final head, every log's first line naming its code hash: tsc EXIT 0; generalitycheck PASS; the touched
+run: `npx tsx tools/team/touched.ts db2b3351a` lists the test files your change reaches (run more if you like, never fewer); the log's first
+line `# touched <code hash> base db2b3351a`, a `# file <path>` line per test file, ending `# fail 0` (reference/methods/gates.md,
+"Accepting a lane's head"; the lead runs tools/team/accept.ts on your head); castBots on each toy, seeds 1-12, both settings, every line
+PASS, the rows in the log; validateStage [] on each toy both settings; a planted fault per piece RED; the lock vs db2b3351a (gates.md),
+its line `lock: N/M stages unchanged`: only your toys move, NOTHING LIVE; drawcheck on your toys; stills of each piece upright 390x844 and
+sideways 844x390 (the lead looks at every one).
+CHECKPOINTS (priority now): (a) above; (b) after each piece is proven, or every 45 minutes, one line: what is pushed, what is next;
+(c) the final head and the bar. REPORT: reference/qa-reports/ENG-39B/REPORT.md, one page. Push t-eng-39b after each piece.
+CLOCK: plan 25 min; build budget 2 h 45 from GO, hard stop 3 h 30 from GO. Long runs in the background with a log ending `EXIT n`, never two
+long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
+
+ENG-39A'S PLAN, AS SENT TO THE LEAD (3:23 PM; GO 3:41 PM on the interface as written; the lead's decisions after it):
+== P1 THE WANT KIT: interface (ENG-39B builds on this) ==
+Where: NEW src/game/wants/types.ts (types), wants/core.ts (pure step, checkWant), wants/kinds.ts (the rows), src/game/wantPlay.ts (the
+runner, like castPlay.ts:97 CastPlay), src/game/wantArt.ts (code-drawn STAND-INS, toys only). Laid by direct/lay.ts: new
+`Beat.wants?: WantRow[]` (beside animals, lay.ts:120) -> stage proto.wants; builder's check `wantFaults` called in layDirect like
+lampFaults/beadFaults (lay.ts:37-38).
+  type WantTest =
+    | { kind: 'hangNear'; seconds: number }       // bat: hang still on the row's hook rope (CastHero.hanging + rope id, castPlay.ts:43-47) N s; letting go resets
+    | { kind: 'delivered'; item: ItemVariant }    // pangolin (B): the kit trader whose id = want id took it (puzzlePlay.ts:574 td.done)
+    | { kind: 'ledHome'; follower: string }       // salamander (B): its follower reached its home x
+    | { kind: 'endured'; rounds: {normal:number; easy:number}; sit: { r: number; seconds: number } }  // cub
+  interface WantDef { kind: string; test: WantTest;
+    tell: { every: number; seconds: number };     // the tell loop: art pose 'tell'
+    notThat: { push: number; on: Array<'touch'|'punch'|'stomp'> };  // the cheap bump: a soft push back px, a flinch; NEVER a heart, never a stun
+    dotAfter: { normal: number; easy: number };   // wrong tries before Dot's point (Easy: 1)
+    blocks?: { w: number; h: number };            // stands in the gap until calmed (the bat)
+    body?: string }                               // a predator kind it rides (the cub: a PredatorDef row), else none
+  interface WantRow { id: string; kind: string; x: number; floor: number; facing?: 1|-1;
+    hook?: { x0: number; x1: number; up: number };   // hangNear: the empty root beside it (laid as a lay.ts Root)
+    seat?: { x0: number; x1: number; y: number };    // endured: where he sits beside it
+    teach?: { at: number; fruit: number };           // endured: its first act aims at the fallen fruit
+    opens?: { x: number; floor: number; h?: number };  // the gap/bar that lifts when calmed
+    say?: { point?: string; calmed?: string } }      // THE LEVEL'S words (none in code)
+  WantState { id; phase: 'want'|'tell'|'calm'; t; progress 0..1 (the ring); wrong; pointed; rounds }
+  WantEvents { tell, notThat, point, progress, calmed }   // for sound/art/Dot
+How a creature registers: one row in wants/kinds.ts (+ a PredatorDef row in predators/world3.ts if it has a hurting body). How a level
+lays one: one WantRow in a beat. Outputs: `want:<id>` readable by any kit Wire (puzzlePlay.ts:553 output() falls through to the want
+runner), so the chimney's steps/roots/light appear on `want:<id>` with no new wiring.
+THE NEW OUTCOME (predators/types.ts:25,40-43): Way + 'want'; Outcome + { ends: 'calmed' }; Phase + 'calm' (types.ts:224): it stays, never
+tells, acts or hurts again; core.ts:335 beat() enters it. Plus PredatorState.held. One calmed sign for every creature: the warm bloom round
+it (code-drawn: the lead's ruling). Engine: engine.ts stepWants(dt) right after stepCast (engine.ts:3338).
+
+== HALF B sizes (ENG-39A's) ==
+B1 pangolin roller (S): habit 'charge' exists (types.ts:24, core.ts); new: lane roll both ways, first roll free (extend Post.free beyond
+sweepers, types.ts:183). Toy 3-79. ~40 min.
+B2 pup carried to mum (S): puzzleKit carry + trader exist (puzzleKit.ts:121, puzzlePlay.ts:748,911); new: ItemVariant 'pup'; WARN
+puzzlePlay.ts:1016 a reset clears trader.done (must not undo her calm); WARN firsttimer.ts:15 the bot is PUT PAST puzzle rooms, so B needs
+a carry-and-deliver skill or the bot passes without proving it. Needs P1: test 'delivered'. ~45 min.
+B3 salamander follower (M): follow.ts exists but is ONE line, one home = before the exit (follow.ts FollowRow.home, line ~31). New: per-row
+pace 110, home x (the crack), leash 300 px turn back (Easy 450), doze in an active spore puff (zones.ts:51 sporeClock), the crack's light
+on. Needs P1: test 'ledHome'. Toy 3-78. ~75 min. SECOND SALAMANDER: per row, two is data only.
+ART (B): pangolin mum: walk, roll ball, stop-and-sniff-up (tell), curl with pup (calmed); ~0.6 Pokey. Pup: curled (carried, ~0.25
+Pokey), trot. Blind cave salamander: walk, turn back, doze, slip in, glowing tail; ~0.25 tall x 0.8 long. Home crack, dark and lit;
+~1.2 Pokey.
+
+THE LEAD'S DECISIONS (3:41 PM): no cut in half A; the calmed bloom is code-drawn; the roof ring reuses 3-7's glowworm thread drawing;
+ENG-39A pushes types.ts first and an interface change goes through the lead; the follower is per row; the lead decides beat 5 at the level.
