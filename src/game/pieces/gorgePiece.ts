@@ -1,8 +1,8 @@
 /**
  * pieces/gorgePiece — 4-1's painted GORGE on a stage (ENG-41A; gorgeArt.ts is the art): what the stage's beats lay (GeneratedStage.gorge,
  * from direct/lay.ts Beat.face, Beat.lips, Beat.mist):
- *   - the GORGE FACE ('under': behind the ground's earth and every platform, in the world, so it moves with the cliff): its tiles in a
- *     checker of the two takes over its box, only those in view;
+ *   - the GORGE FACE ('under': behind the ground's earth and every platform, in the world, so it moves with the cliff): its one tile
+ *     repeated over its box, only those in view;
  *   - the CUT LEDGE's LIPS ('world': after the platforms, behind him): each at its box, mirrored for a break at the left;
  *   - the WHITE MIST ('front': over the platforms and him, hiding what lies in it, a soft ledge under the opening hang): its band repeated
  *     across from its top, and solid white under it to the world's foot.
@@ -10,7 +10,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { faceTake, GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
+import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
 
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
@@ -37,13 +37,13 @@ class GorgePiece implements StagePiece {
     const v = host.view, vx0 = v.x, vx1 = v.x + v.w / v.zoom, vy0 = v.y, vy1 = v.y + v.h / v.zoom;
     if (layer === 'under') {
       const T = GORGE_ART.face;
+      const pic = gorgePic('face');
+      if (!pic) return;
       for (const f of this.row.faces) {
         const x0 = Math.max(f.x0, vx0), x1 = Math.min(f.x1, vx1), y0 = Math.max(f.top, vy0), y1 = Math.min(f.bottom, vy1);
         if (x0 >= x1 || y0 >= y1) continue;
         for (let i = Math.floor((x0 - f.x0) / T.w); f.x0 + i * T.w < x1; i++) {
           for (let j = Math.floor((y0 - f.top) / T.h); f.top + j * T.h < y1; j++) {
-            const pic = gorgePic(faceTake(i, j));
-            if (!pic) continue;
             const tx = f.x0 + i * T.w, ty = f.top + j * T.h;
             // (the last column and row are cropped to the box, never squeezed)
             const w = Math.min(T.w, f.x1 - tx), h = Math.min(T.h, f.bottom - ty);

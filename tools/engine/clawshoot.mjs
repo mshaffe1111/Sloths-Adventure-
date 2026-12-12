@@ -81,10 +81,12 @@ try {
         console.log('shot', path.basename(file), JSON.stringify(await where()));
       };
       const stand = async (x, y, settle = 1600) => {
-        await read(([x, y]) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 2 }); e.lives = 9; }, [x, y]);
+        await read(([x, y]) => { const e = window.__engine(); const p = e.player; Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1, invincibleTimer: 0 }); e.lives = 9; }, [x, y]);
         await step(settle);
       };
       const walk = async (key, until, n = 120) => { await page.keyboard.down(key); for (let i = 0; i < n && !(await read(until)); i++) await step(100); await page.keyboard.up(key); };
+      // (the stage's intro card has its few seconds first)
+      await step(5500);
       // 1: on the ground, Dot at his paw
       await stand(420, R.low);
       await shot('1-ground');

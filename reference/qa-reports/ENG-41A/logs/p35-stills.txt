@@ -1,3 +1,19 @@
-ENG-41A P3/P5 stills (claw toy 4-82), head dc34e0358, clean worktree
-/bin/bash: line 1:  9824 Killed                  timeout 1200 node tools/engine/clawshoot.mjs $R/pics-claw 5402 2>&1
-EXIT 137
+ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 487a882f3, clean worktree
+upright normal {"stage":"4-82","claw":true}
+shot 1-ground-upright.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":852,"on":true,"tug":false,"scr":{"x":116,"y":624}},"guideDotShown":false}
+shot 2-vine-upright.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":690,"y":705,"on":true,"tug":false,"scr":{"x":127,"y":494}},"guideDotShown":false}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'find')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:61)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at read (/tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:67:38)
+    at /tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:100:13 {
+  log: []
+}
+
+Node.js v22.23.5
+EXIT 1
