@@ -77,6 +77,16 @@ home, 14 pit D, 14b-d pit J's two tosses, 15-17 the eyes watching and leaving, 1
 accepted by the lead); 12 (a miss rolling home): the bead is below in the pit, off the upright frame for a moment; the stills tool
 places him by hand, so the card's 0:17 is not a play time.
 
+## Petals (reopened 7:02 PM: release CI failed petals.test 'spread out', "3-8: 16780 px from 160")
+- Fix, data only (level38.ts `X.petals` + one line in layout()): 19 rows of 1-3, 170 apart, 40 petals on both settings, main floors
+  only; none over a pit, a soft dip or a bead-only ledge; clear of flags, hearts, cradles, gates and the drip; no petal-free stretch over
+  ~1,500 px; one on the breather (9,650) and a row on the shrine shelf (16,450). Words and geometry unchanged.
+- Bar (logs/petals/): tsc 0; petals.test + directLevel38 + stageQuality + levels + finds + findsPlaced + dotLines 73/73; validateStage []
+  rooms on and pickupCheck 0, both settings; registrycheck 3-8 clean; drawcheck 3-8 PASS; castBots 3-8 seeds 1-12 both settings: every
+  line PASS 12/12, under the floor 0, every run to the shrine (adult Normal median 148.6 s, kid Easy 161.9 s, child Normal 377.3 s).
+- Stills 30-petals-start and 31-petals-breather, upright and sideways: the petals glow and read in the dark; no page errors.
+- Not run: the whole unit suite (over 2 h on this box; past the 50-min stop). CI runs it on this head.
+
 ## Known (the lead's ruling 4:26 PM)
 - **child Normal, seed 35, x 13329, in the shaft: "the puzzle \"beads\", the way on is 117 px up"; rescues 1; end shrine (390.7 s).**
   1 of 80 child runs. The shaft is the 3-82 piece's proven numbers (rise 140, step 150, w 140); the level keeps the piece as proven. The
