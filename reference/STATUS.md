@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -75,3 +75,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (~$0.47 est.; balance ~$24.03). NOT painted, reused: the panel pictures (the story player's plates and poses) and Dot's grip (her atlas);
   ENG-41A told. ENG-41A's P2 opened (79579dcb4): the panel lines are the code's, word for word; its duplicate touched tool goes (tools/team/touched.ts
   is the one). ENG-TOOLS job 1 (accept.ts) pushed; t-eng-fall has main merged (5f27161e0). ENG-39A's plan not in yet (due ~3:40).
+- 3:43 PM ENG-39A's plan had come at 3:23 (read 17 min late: lead's miss). GO 3:41 on the interface as written and ALL of half A, no cut:
+  budget its honest 3 h 20 from 3:41, hard stop 4 h; types.ts pushed first, interface changes through the lead. Art (lead): calmed bloom code;
+  roof ring = 3-7's glowworm thread code; bat = its existing frames, the flip turned in code; the CUB IS PAINTED (the adult jaguar art reads
+  as an adult: new sit, lie-down, chin-up-collar, shoulder poses); the bar painted. ENG-39B STARTED 3:42 (session_01FhBbYLdedt1Af1ymqaNRDw,
+  high, t-eng-39b from db2b3351a, brief 55bbeb240): B1 pangolin roller, B2 pup carry + carry-deliver bot skill, B3 salamander per row.
+  B4 parade + B5 chimney = ENG-39C when a lane frees (ENG-TOOLS). Four lanes. Lead's error found: the 12-12 briefs named
+  tools/inspect/touched.ts; the tool is tools/team/touched.ts (both lanes told). ENG-TOOLS: job 1 accepted; step c found the bots
+  have NO frond/patience skill (4-1 0/40 bot passes on main) -> Next, with 4-3's pieces; placeAt stale-wait fixed (general).
