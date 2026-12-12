@@ -1707,6 +1707,9 @@ export interface ProtoSceneState {
   movedAt: Map<number, number>;
   /** the climb trunks are the wet stone pillar of World 4's waterfall set with the trunk's own vine over it (4-3, by its falls) */
   pillars?: boolean;
+  /** 4-1's PAINTED GORGE FACE boxes (pieces/gorgePiece.ts; GeneratedStage.gorge.faces): a climb standing on a face is its vine alone,
+   *  on the painted rock, never the kit's stone pillar in front of it (it read as a flat pale slab on the face: ENG-41A, the lead's look 26) */
+  faces?: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number }>;
 }
 
 /** three painted brown vines hanging from a wall's lip down its face to the floor, each its own length and side */
@@ -2413,7 +2416,13 @@ export function drawProtoScene(
     ctx.beginPath();
     ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
-    const vine = st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
+    const onFace = !!st.faces?.some((f) => v.x >= f.x0 && v.x <= f.x1 && top >= f.top && bottom <= f.bottom);
+    const vine = onFace ? trunkVine() : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
+    // (on a face and its vine not cut yet: nothing this frame, never the slab)
+    if (onFace && !vine) {
+      ctx.restore();
+      continue;
+    }
     // (the pieces stay where they were, counted up from the ground; only those on screen are drawn)
     const pieces = (y0: number, y1: number) => {
       for (let y = bottom + 10 - th; y > top - th; y -= th - 6) {
