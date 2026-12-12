@@ -23,7 +23,7 @@ export const FRUIT_BAT: WantDef = {
 };
 
 /**
- * THE JAGUAR CUB IN THE THORN COLLAR (3-9 beats 7-8, the endure). Its body is the jaguar's: it waits on its bough and drops where he
+ * THE JAGUAR CUB IN THE IRON COLLAR, thorns on the inside (3-9 beats 7-8, the endure). Its body is the jaguar's: it waits on its bough and drops where he
  * was, and a drop that lands costs what the jaguar's does. He cannot fight it (laid under its want, nothing beats it). The kind thing is
  * to keep climbing back up to sit beside it: a round is a drop, then him sitting still beside it 1 s. Round 4 (Easy 3) it lies down
  */

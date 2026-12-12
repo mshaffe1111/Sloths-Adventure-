@@ -90,7 +90,7 @@ try {
     // ---- 3-81, the bat that wants company
     await open('3-81');
     // 1: the bat in its gap, the empty hook before it, Pokey walking up
-    await stand(900, 770);
+    await stand(1000, 770);
     await step(600);
     await shot('bat-1-want');
     // 2: its tell: it looks at the empty hook
@@ -129,11 +129,16 @@ try {
     await shot('cub-2-taught-drop');
     await step(1500);
     await shot('cub-3-fruit-squashed');
-    // 9: under it, its tell (the crouch, the '!')
+    // 9: walked in under it (a still sloth is hidden from it, the world's stillness: he walks in), its tell (the '!')
     await step(4000);
-    await stand(1780, 770, -1);
-    for (let i = 0; i < 40; i++) { await step(50); const s = await state(); if (s.body.phase === 'tell') break; }
-    await step(200);
+    await stand(1690, 770, 1);
+    for (let i = 0; i < 60; i++) {
+      await read(() => { const p = window.__engine().player; if (p.x < 1785) p.vx = 160; });
+      await step(50);
+      const s = await state();
+      if (s.body.phase === 'tell') break;
+    }
+    await step(250);
     await shot('cub-4-tell');
     await stand(1620, 770, -1);
     await step(900);

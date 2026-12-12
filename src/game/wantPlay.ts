@@ -168,7 +168,11 @@ export class WantPlay {
         this.walkCalm(r, h, dt, t, m?.s);
         // (lying down is drawn as its sleeping pose: head on its paws; walking after, as it walks)
         if (r.body && m) {
-          r.body.state = r.part === 'lie' || r.part === 'collar' ? 'sleep' : r.part === 'done' ? 'sleep' : 'patrol';
+          // (lying down, and sitting once he is past: its settled crouch, the landing clip held at its end; showing its collar and
+          //  walking: up on its feet)
+          const down = r.part === 'lie' || r.part === 'done';
+          r.body.state = down ? 'recover' : 'patrol';
+          if (down) r.body.stateT = 5;
           r.body.x = m.s.x;
           r.body.y = m.s.y - m.foot;
           r.body.facing = m.s.facing;

@@ -4,7 +4,8 @@
  *   - THE ROOF RING: the glowworm threads' own drawing (threadArt.ts drawThread, 3-7's and 3-8's), four quarters, each lit by a round.
  *   - THE FRUIT BAT: its painted roost frames (batArt.ts drawHangBat); calmed, the hang frame turned the right way up in code.
  *   - THE FALLEN FRUIT: the kit's painted mango (puzzleArt.ts), squashed once the cub's taught drop lands on it.
- *   - STAND-INS (toys only, until painted): the bar or gap wall (the lead paints the thorn-wood bar) and the cub's thorn collar.
+ *   - STAND-INS (toys only, until painted): the bar or gap wall (the lead paints the thorn-wood bar) and the cub's collar: IRON, with
+ *     thorns on the inside (the story's: every guardian wears one, storyWorlds.ts; the Prowler's painted collar is iron).
  * Every piece is drawn where the runner says it is; nothing here decides anything.
  */
 import { drawHangBat } from './batArt.ts';
@@ -17,6 +18,8 @@ import type { WantPlay, WantRun } from './wantPlay.ts';
 const BLOOM = { r: 70, in: 0.8 } as const;
 /** the roof ring: its threads (a quarter is 3), how far either side of the post they hang, how far over the post they are tied and long */
 const RING = { n: 12, half: 150, up: 150, len: 56 } as const;
+/** the wall is drawn this far up into the rock over it (px) */
+const WALL_INTO = 70;
 /** Dot's point: a ring over the answer (the hook, the seat) for this long (s) after she points */
 const POINT = { secs: 5, r: 26 } as const;
 
@@ -86,14 +89,15 @@ function drawRing(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
 function drawWall(ctx: CanvasRenderingContext2D, r: WantRun): void {
   const w = r.wall;
   if (!w || r.risen >= w.height) return;
-  const y = w.y - r.risen;
+  // (drawn from a little inside the rock over it, so its top never shows a gap of daylight under the roof's painted edge)
+  const y = w.y - r.risen - WALL_INTO;
   ctx.save();
   ctx.fillStyle = '#5b3a22';
-  ctx.fillRect(w.x + 6, y, w.width - 12, w.height);
+  ctx.fillRect(w.x + 6, y, w.width - 12, w.height + WALL_INTO);
   ctx.fillStyle = '#7a4f2e';
-  for (let yy = y + 20; yy < y + w.height - 10; yy += 60) ctx.fillRect(w.x, yy, w.width, 14);
+  for (let yy = y + 20; yy < y + w.height + WALL_INTO - 10; yy += 60) ctx.fillRect(w.x, yy, w.width, 14);
   ctx.fillStyle = '#c9b07a';
-  for (let yy = y + 12; yy < y + w.height; yy += 34) {
+  for (let yy = y + 12; yy < y + w.height + WALL_INTO; yy += 34) {
     ctx.beginPath();
     ctx.moveTo(w.x + 6, yy);
     ctx.lineTo(w.x - 4, yy + 5);
@@ -161,36 +165,46 @@ function drawBat(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   }
 }
 
-/** the cub's thorn collar: a STAND-IN ring of thorns at its neck (the lead decides its painted look) */
+/** the cub's collar: a STAND-IN iron band at its neck, its thorns on the inside (the painted cub replaces it) */
 function drawCollar(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   const e = r.body;
   if (!e || e.defeated) return;
   // (at its neck: the painted body is drawn larger than its box, its head forward and up)
   const nx = e.x + e.width / 2 + e.facing * e.width * 0.55;
   const ny = e.y - e.height * 0.02;
-  // (shown: it lifts its chin, the collar drawn bigger and brighter for the moment)
-  const show = r.part === 'collar' ? 1 + 0.25 * Math.sin(Math.min(1, (t - r.calmAt - 1.6) / 1.4) * Math.PI) : 1;
+  // (shown: it lifts its chin, the collar drawn bigger for the moment, and the thorns pressing in catch the light)
+  const k = r.part === 'collar' ? Math.sin(Math.min(1, Math.max(0, (t - r.calmAt - 1.6) / 1.4)) * Math.PI) : 0;
+  const show = 1 + 0.25 * k;
   ctx.save();
   ctx.translate(nx, ny);
   ctx.scale(show * e.facing, show);
-  // (a band of twisted thorn-vine round the neck, seen from the side: a narrow upright loop, leaning with the neck, thorns out)
   ctx.rotate(-0.35);
-  ctx.strokeStyle = '#4a3320';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 4, 12, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = '#7b5a38';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.fillStyle = '#e2cf9a';
+  // (the thorns, inside the band, pointing in at the neck)
+  ctx.fillStyle = k > 0 ? '#f1e2b8' : '#cdbb8e';
   for (let i = 0; i < 5; i++) {
     const a = -Math.PI / 2 + (i * Math.PI) / 4;
-    const cx = Math.cos(a) * 4, cy = Math.sin(a) * 12;
+    const cx = Math.cos(a) * 5, cy = Math.sin(a) * 13;
     ctx.beginPath();
     ctx.moveTo(cx, cy - 2);
-    ctx.lineTo(cx + 6, cy);
+    ctx.lineTo(cx * 0.35, cy * 0.75);
     ctx.lineTo(cx, cy + 2);
+    ctx.fill();
+  }
+  // (the iron band: dark, a cold highlight, two rivets)
+  ctx.strokeStyle = '#3b3f45';
+  ctx.lineWidth = 4.5;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 5, 13, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = '#8a929c';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 5, 13, 0, -1.2, 0.6);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa3ad';
+  for (const y of [-7, 7]) {
+    ctx.beginPath();
+    ctx.arc(5, y, 1.3, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();

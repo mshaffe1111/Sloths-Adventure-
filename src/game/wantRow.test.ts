@@ -14,7 +14,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { BAT_ROW, CUB_ROW, WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
 import { validateStage } from './levelCheck.ts';
 import { wantFaults } from './wants/check.ts';
-import { newPredator, stepPredator, tellAt, tellOf } from './predators/core.ts';
+import { hurt, newPredator, stepPredator, tellAt, tellOf } from './predators/core.ts';
 import { JAGUAR } from './predators/world3.ts';
 import { underWant } from './predators/ways.ts';
 import type { WantRow } from './wants/types.ts';
@@ -196,6 +196,9 @@ test("tellAt (the taught act): only from rest at home, cool; the act comes only 
   assert.equal(s.phase, 'tell', 'still telling just before the tell is up');
   for (let i = 0; i < 6; i++) stepPredator(def, s, sc((t += 1 / 30)));
   assert.equal(s.phase, 'act', 'its act after the whole tell');
+  assert.equal(hurt(def, s), null, 'the taught act hurts nobody (it is there to be seen)');
+  for (let i = 0; i < 60 && s.phase === 'act'; i++) stepPredator(def, s, sc((t += 1 / 30)));
+  assert.equal(s.taught, false, 'taught once: its next act is its own');
   assert.equal(tellAt(def, s, 500, 500), false, 'not mid-act');
   // a held body: its tell runs, then it stands down, never acting
   const h = newPredator(def, { x: 500, y: 300, minX: 500, maxX: 500 });

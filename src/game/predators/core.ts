@@ -308,7 +308,8 @@ export function reachBox(def: PredatorDef, s: PredatorState): Box {
 
 /** the box that hurts this frame: its strike's while it acts; its coil's (PredatorDef.coil) while it watches or rears */
 export function hurt(def: PredatorDef, s: PredatorState): Box | null {
-  if (s.phase === 'act') return reachBox(def, s);
+  // (the want kit's taught act hurts nobody: tellAt)
+  if (s.phase === 'act') return s.taught ? null : reachBox(def, s);
   const c = def.coil;
   return c && !s.leaving && (s.phase === 'rest' || s.phase === 'hunt' || s.phase === 'tell') ? { x: s.x, y: s.y - c.tall, w: c.w, h: c.tall } : null;
 }
@@ -452,11 +453,12 @@ function startTell(def: PredatorDef, s: PredatorState, hero: Prey, ev: PredatorE
 /**
  * Its tell starts NOW, aimed at (aimX, aimY), whoever is there (the want kit's taught act, wantPlay.ts WantRow.teach: the jaguar cub's
  * first drop lands on a fallen fruit before he is in reach). Through the one door all the same: the tell runs its full length before the
- * act. Only from rest, at home, cool; false (nothing changed) otherwise
+ * act, and that act hurts nobody (PredatorState.taught: it is there to be seen). Only from rest, at home, cool; false otherwise
  */
 export function tellAt(def: PredatorDef, s: PredatorState, aimX: number, aimY: number): boolean {
   if (s.phase !== 'rest' || s.asleep || s.cool > 0 || Math.abs(s.x - s.homeX) > AT || Math.abs(s.y - s.homeY) > AT) return false;
   s.leaping = false;
+  s.taught = true;
   s.facing = aimX >= s.x ? 1 : -1;
   s.aimX = def.act.aim === 'below' ? s.x : aimX;
   s.aimY = aimY;
@@ -758,7 +760,10 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
           s.y += ((s.aimY - s.y) / gap) * step;
         }
       }
-      if (done) enter(s, 'recover');
+      if (done) {
+        enter(s, 'recover');
+        s.taught = false;
+      }
       break;
     }
 

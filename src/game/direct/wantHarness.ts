@@ -5,7 +5,7 @@
  *
  *   3-81 THE BAT THAT WANTS COMPANY (`?fixture=bat`): a walk in; the fruit bat hangs in the only gap and flaps him back; the empty root
  *        hook beside it; hang there, still, 2 s: it flips the right way up and the gap opens; a flag; the door.
- *   3-80 THE CUB'S ENDURE ARENA (`?fixture=cub`): a walk in and a flag; the collared jaguar cub on its bough over the barred bridge; its
+ *   3-80 THE CUB'S ENDURE ARENA (`?fixture=cub`): a walk in and a flag; the jaguar cub in its iron collar on its bough over the barred bridge; its
  *        first drop lands on a fallen fruit (taught); it drops where he was; he climbs back up the vine to sit beside it; the roof ring
  *        lights a quarter a round; round 4 (Easy 3) it lies down, shows its collar, lifts the bar and walks him across; the door.
  *
@@ -33,7 +33,7 @@ export function batToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'B the bat in the gap', x0: 800, x1: 1400,
         // (the rock over the gap: the gap is the only way, its wall meets the rock)
-        floors: [{ x0: T.wall - 30, x1: T.wall + 160, y: 0, thin: T.floor - T.wallH, style: 'moss_stone' }],
+        floors: [{ x0: T.wall - 30, x1: T.wall + 420, y: 0, thin: T.floor - T.wallH, style: 'moss_stone' }],
         wants: [{ id: 'bat', kind: 'fruitBat', x: T.bat, floor: T.floor, facing: -1, hook: { x0: T.hook[0], x1: T.hook[1], up: T.hookUp }, opens: { x: T.wall, floor: T.floor, h: T.wallH } }],
       },
       { name: 'C the way on', x0: 1400, x1: T.width, flags: [{ x: T.flag, floor: T.floor }] },
@@ -48,7 +48,7 @@ export const CUB_ROW = {
   bough: [1480, 1790] as const, boughY: 560, cub: 1760, seat: [1620, 1680] as const, vine: 1456,
   /** where its taught drop starts (he crosses it), the fruit under its post, and the bar across the bridge past it: farther than a
    *  double jump off the bough's end carries him over its top (so the bar is the kit's gate height, not a pole) */
-  teachAt: 1400, bar: 2100, barH: 330,
+  teachAt: 1560, bar: 2100, barH: 330,
 } as const;
 
 export function cubToyLayout(_setting: Setting): DirectLayout {
@@ -67,7 +67,7 @@ export function cubToyLayout(_setting: Setting): DirectLayout {
         }],
       },
       // (the rock over the bridge at the bar: the bar closes the way under it)
-      { name: 'C across', x0: 2000, x1: T.width, floors: [{ x0: T.bar - 30, x1: T.bar + 160, y: 0, thin: T.floor - T.barH, style: 'moss_stone' }] },
+      { name: 'C across', x0: 2000, x1: T.width, floors: [{ x0: T.bar - 30, x1: T.bar + 420, y: 0, thin: T.floor - T.barH, style: 'moss_stone' }] },
     ],
   };
 }
