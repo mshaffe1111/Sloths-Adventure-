@@ -1,6 +1,6 @@
 # ENG-39B: 3-9's second half (the pangolin mum, her pup, the blind salamander) on the want kit
 
-Engine line, Opus 5.5 high. Base main db2b3351a, branch t-eng-39b. GO 3:52 PM ET 12-12. Final code head: d59cb7840 (later commits add only logs, pictures and this report).
+Engine line, Opus 5.5 high. Base main db2b3351a, branch t-eng-39b. GO 3:52 PM ET 12-12. Final code head: 25193ec42 (later commits add only logs, pictures and this report).
 Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all merged by hash.
 
 ## What changed (file:line on the final head)
@@ -24,15 +24,21 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
   - Bot skill `lead` (firsttimer.ts:6598 leadPlan).
 - **Engine fault found on the way (RULES 3).** `engine.ts:3049` lip hoist (lipL/lipR): it put a sloth walking OFF a ledge's end back on the lip every other frame. Carrying the pup, the kid sat 40 s at the bank's lip. The hoist now never takes one moving away.
 - **Art.** `w39Art.ts`: the lead's 11 painted pieces, each baked once at 2x. The ball is never spun: it rocks a few degrees, squashes on each bounce and leaves dust. The crack cross-fades to crack-lit. mum-curl shows when calmed and mum-sniff when held. Catalog rows w3-39#..., inventory emitted. `pangolinArt.ts` and `salamanderArt.ts` keep code stand-ins only until a picture loads.
+- **The danger rim (the lead's ruling 12-12).** `dangerRim.ts` wearsDangerRim, used by engine.ts's ember rim: a want's body (Enemy.kitWant) wears it only on its tell into a hurting act and the act itself. Never standing, held, winded, calmed, or on a free roll. For every want body, the cub included. `dangerRim.test.ts`.
+- **My own faults, caught by the touched run and fixed (25193ec42).**
+  - engine.ts: my `updateLeads` line sat between `if (this.follow) updateFollow` and its `else if (proto.watch) updateWatch`. On every follow stage (2-3) the eagle watcher also ran and read him (follow.test toy 4 RED since 9492d6972); it is now its own line.
+  - lureLay.test's cast count is 12.
+  - KID_RUNS_59 re-recorded (gen2/game.ts): the lip fix moves one run 18 -> 17; without the lip lines, the old record. The goal stays 5.
+  - The misplaced line changed nothing on a stage with no followers (updateWatch ran there as before), so the toy bot runs, the lock and the World 3/5 castBots comparison taken before the fix stand.
 - **Tools.** `tools/inspect/helpBots.ts` (the toy bots, `--off <skill>`), `tools/engine/helpshoot.mjs` (the stills).
 
 ## Proof (each log's first line names its code hash; logs in `logs/`)
 | Bar item | Result (counts line, copied) | Log |
 |---|---|---|
-| tsc | `EXIT 0` at d59cb7840's code | logs/F-tsc.txt |
+| tsc | `EXIT 0` (tsc and generalitycheck re-run at 25193ec42 before its commit: 0 errors, PASS) | logs/F-tsc.txt |
 | generalitycheck | `26 literals, 26 known` `PASS` | logs/F-generality.txt |
-| touched run | TOUCHED | logs/F-touched.txt |
-| castBots 3-79, seeds 1-12, all bots, both settings | `want toy 3-79, every skill on: 0 bot/setting lines FAIL` (9 lines, each 12/12; every run's pup given and mum calmed) | logs/F-bots79-on.txt |
+| touched run | TOUCHED | logs/F2-touched.txt |
+| castBots 3-79, seeds 1-12, all bots, both settings (at d59cb7840: the later code changes are the rim, which draws, and the watch line, which acts only on follow stages) | `want toy 3-79, every skill on: 0 bot/setting lines FAIL` (9 lines, each 12/12; every run's pup given and mum calmed) | logs/F-bots79-on.txt |
 | castBots 3-78, seeds 1-12, all bots, both settings | `want toy 3-78, every skill on: 0 bot/setting lines FAIL` (each 12/12; every run led home and calmed) | logs/F-bots78-on.txt |
 | planted B1: jumpRoll off | `skill jumpRoll OFF (planted): 9 bot/setting lines FAIL` | logs/F-bots79-off-jumpRoll.txt |
 | planted B2: deliver off | `skill deliver OFF (planted): 9 bot/setting lines FAIL` (0/12 on every line) | logs/F-bots79-off-deliver.txt |
@@ -40,7 +46,7 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 | test RED on base, GREEN after | pangolinLane, lead, pupCarry, lipWalkOff: none exists on the base (RED). Planted inside them: reset undoing a kept trade, and the lip lines reverted: each RED (`a reset never undoes it`; `he walked off ... (at 2938, 523)`) | in session |
 | validateStage on each toy, both settings | `3-79 normal []`, `3-79 easy []`, `3-78 normal []`, `3-78 easy []` | in session |
 | lock vs db2b3351a (8 layouts, both settings) | `lock: 102/102 stages unchanged` | logs/F-lock.txt |
-| drawcheck on the toys | `PASS (96 s)` | logs/F-draw-toys.txt |
+| drawcheck on the toys | DRAW2 | logs/F2-draw-toys.txt |
 | the lip fix, castBots World 3 and 5 | base vs head, seeds 1-8, 21 stages: World 3 no pass count moved. World 5: 8 lines worse, 4 better. ISOLATED: head minus the 2 lip lines = base (99 lines, 0 changes). Widened to seeds 1-24 on 5-1/5-4/5-6/5-7/5-9: every line within 2 except 5-7 child N 15->12. Its two new misses, traced: rescued at "a 56/57 px waist-high step ahead" (x 17760, x 19007), not at a lip. The base bots rode the bug (5-9 seed 1: 8 walk-away hoists, 4 at one lip). The lead's ruling: the fix stands | logs/cmp-*.txt, wide-*.txt |
 
 
@@ -51,9 +57,11 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 - ENG-39A's wantPlay walkCalm walked every bodied want to its wall. It is fixed by ENG-39A (WantDef.calm, 21724b52a).
 - The old World 5 hazards that the lip fix's shifted timing now trips (for the lead's engine list): the 5-7 child bot at its ~56 px waist-high steps (x ~17760, ~19007), and a spider over a 64 px drop on 5-9 (x ~18550).
 - 3-1 passes 0/8 on every bot on the base too (castBots seeds 1-8), so it is not this change.
+- stumps.test.ts "a log on a stump is thin and its stump meets its underside" fails on the base too (inherited).
 - Stray branch `t-eng-39b-kit` (4ce4ac9ee, also on t-eng-39b): my delete fails ("remote end hung up"). Please delete it.
 
 ## Learned
+- Inserting a line into engine.ts's update, read the line after it: an `else if` hangs off whatever comes before it. The lock (layouts) and bots on your own world cannot see it; only the touched run did.
 - A charge aimed at Pokey always ends behind him, so on flat ground it never threatens. A rolling hazard he must cross is a LANE roller (end to end), and it must see a still sloth.
 - Before adding a bot skill, grep for the names you plan to use: ENG-39A and I both made tools/inspect/wantBots.ts, tools/engine/wantshoot.mjs and a private `wantWorking`. Lanes building side by side should name their files by their own piece (helpBots, leadPlan).
 
