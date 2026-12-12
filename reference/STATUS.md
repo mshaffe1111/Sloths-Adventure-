@@ -903,6 +903,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- FIRST (12-12, the daily close's one change, XS engine job): tools/team/accept.ts <lane-branch> <hash>: refuses the lead's acceptance unless a
+  level head has a whole-unit-suite log ending `# fail 0` at that code hash, and an engine head a touched-run log + a lock line. With a planted RED.
 - (12-11, REL-1211 on 3-8) Dot's Easy finish-help ('Reach the shrine to finish the stage.') takes the slot from a laid line near the exit
   (Pokey's last line on 3-8 middle E sideways, 3-7's Pokey line too): the finish-help yields when a laid line is within reach of the exit.
 - BEFORE ENG-FALL MERGES (R-165.698, next release): trace 4-1 expert Normal seed 10 head vs base (strands 3 -> 10 over 80 seeds beside the
