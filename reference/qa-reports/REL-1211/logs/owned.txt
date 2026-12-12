@@ -6,3 +6,4 @@
 5. 7:12 PM message (R-165.698 PASS / batch A): typed "7:12 PM"; date read 7:11 PM just before it.
 6. My touched sets (touched.ts, direct importers) missed rollGuard.test.ts (it reaches the changed engine through eraRoll/guardRoll, not by a direct import) and the union run was cut before petals.test.ts; both reds were first seen by CI's full suite on the freeze. The release's whole-tree proof did its job; a direct-import set is not one.
 7. 7:42 PM: a report-only commit (just before the ENG-QUICK merge) carries the LEAD's session id in its Claude-Session trailer (session_01FhBbYNaMzqjyr4Y3Ldjhke), not mine: typed, not pasted; pushed, left as is (no rewrite).
+8. 8:01 PM: two uncompressed 1.8 MB lock files (lock-rf-775b3d97f.json, lock-rf2-3a66ed208-run1.json) went into report commits (REL-1210's owned 5, repeated); replaced at the refreeze by one gzipped lock-rf2-ce4e06fc5.json.gz (all three were byte-identical).

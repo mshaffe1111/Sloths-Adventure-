@@ -1,7 +1,10 @@
-REL-1211 FREEZE of the 0.10.10 candidate (3-6 "Grandma's Things", 3-7 "The Hidden Door", 3-8 "Throw the Light"), pushed WITHOUT [skip ci].
-Its code is e211e23f77219cdba91bfa919637413b9b862780's (git diff --quiet outside reference/qa-reports/REL-1211). In order, by hash, --no-ff:
-  f55b1115b (REL-1210's frozen 3-6 5d5c2a2e8 + reports) -> t-direct-37 09c55760f (8355a74fc) -> What's New 3-6+3-7 (f91fdcf0d)
-  -> t-eng-hush 41fc2065f (3d1c7e466) -> t-eng-slot d465c3eb7 (09f1db76f) -> t-eng-tests 2c04f866c (a93ceb0c3)
-  -> t-eng-slot a00c1dd14 (1721bef9f) -> t-eng-slot 49edfce34 (da43d41e1) -> t-direct-37 57864a2e3 (0a859a102)
-  -> t-direct-38 8c84a38fe (3b7bca69b) -> What's New 3-8 (e211e23f7).
-The lead's word to freeze: 6:44 PM ET 12-11 (ruling (1): the two 3-8 water lives at pit E / pit F are known).
+REL-1211 FREEZE 2 (the refreeze) of the 0.10.10 candidate (3-6 "Grandma's Things", 3-7 "The Hidden Door", 3-8 "Throw the Light"), pushed
+WITHOUT [skip ci]. Its code is ce4e06fc55f4704ba717f67485e6f191caac8486's (git diff --quiet outside reference/qa-reports/REL-1211).
+Freeze 1 was f059af149 (CI 48900395973: 28 of 31 jobs green; reds: petals.test 3-8, roadmapcheck walkUnderSlot.known.json, rollGuard x4).
+Freeze 1's code -> this one, by hash, --no-ff: + t-direct-38 37e5ba40a (petals; 0a7c09082) + ROADMAP R-165.698 (the lead's a9be04287 row;
+d4205d9a7) + t-eng-quick 7a36c9c95 (ce4e06fc5). The diff vs freeze 1 outside reports: reference/ROADMAP.md (1 row), src/game/direct/level38.ts
+(+6), src/game/stageTime.ts (a pure extraction), tools/inspect/eraRoll.ts (final/refreeze-diff-f059af149-ce4e06fc5.txt).
+Freeze 1's merges, in order: f55b1115b -> t-direct-37 09c55760f (8355a74fc) -> What's New 3-6+3-7 (f91fdcf0d) -> t-eng-hush 41fc2065f
+(3d1c7e466) -> t-eng-slot d465c3eb7 (09f1db76f) -> t-eng-tests 2c04f866c (a93ceb0c3) -> t-eng-slot a00c1dd14 (1721bef9f) -> t-eng-slot
+49edfce34 (da43d41e1) -> t-direct-37 57864a2e3 (0a859a102) -> t-direct-38 8c84a38fe (3b7bca69b) -> What's New 3-8 (e211e23f7).
+The lead's word to refreeze: 7:42 PM ET 12-11 (piece 2 accepted; "then REFREEZE non-skip").
