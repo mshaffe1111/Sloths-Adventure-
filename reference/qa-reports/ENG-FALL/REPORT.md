@@ -7,7 +7,7 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 [skip ci], the final included (the lead's rule tonight).
 
 ## 12-12 (ENG-TOOLS, brief briefs-1212/eng-tools.txt job 2): made mergeable
-Start 3:27 PM ET (job 1's push). CODE HEAD **2858ab8552e608278d8e569fbe1caf5e7f5e25fa** (later commits: logs and this report only). Logs: `logs/1212/`.
+Start 3:27 PM ET (job 1's push). CODE HEAD **db26fe4ae58a7bbd15ab175af3cb9b652cbcb745** (2858ab855's fix plus the rebuilt 3-1 list; later commits: logs and this report only). Logs: `logs/1212/`.
 
 ### What changed (on top of ENG-FALL's 80045379f)
 - **a. main db2b3351a merged** (5f27161e0): clean, no conflict. The one code file both sides changed, src/game/levelCheck.ts: main's bead-room
@@ -55,6 +55,7 @@ Start 3:27 PM ET (job 1's push). CODE HEAD **2858ab8552e608278d8e569fbe1caf5e7f5
 | 3-1's moved builds = its band joints | 19 of 32 moved (Normal 1,2,4,6,8,9,11,12,13,14,15; Easy 1,2,4,7,10,11,13,14); EXACTLY the 19 builds with a band joint within SLOT.walk on e2151c7aa; none other moved. 7 are at the 6 px joint ENG-SLOT walked in RealPlay (Normal 9, 11, 13, 14; Easy 11, 13, 14); **12 are at a crack of 7-58 px** (Normal 1 gap 58, 2 gap 44, 4 gap 55, 6 gaps 20/46, 8 gap 33, 12 gap 24, 15 gap 8; Easy 1 gap 58, 2 gap 9, 4 gap 22, 7 gap 57, 10 gap 7), refused on ENG-SLOT's flat-crack measure (<= 60 walked across), not walked under a shelf in RealPlay by me; the lead kept the 60 px rule (5:33 PM) | lock16-31-moved-2858ab855.txt, band31-crack-e2151c7aa.txt |
 | seedlist 1-1 --check (105060ce1; 1-1 unchanged since) | `seedlist 1-1: PASS (161 seeds, each clean on both settings)` EXIT 0 | seedlist-1-1-105060ce1.txt |
 | seedlist 3-1 --check (4 parts) | finish probe 0 of 100 refused; verdicts refuse 0 of 100; FAIL: 7 stale plans (seeds 10, 32, 91, 177, 219, 221, 276: `replay differs from its search ... rebuild the list`) and seed 221 4.1 s quiet (line 4 s): the list is REBUILT, below | seedlist-3-1-p*-2858ab855.txt |
+| 3-1 list REBUILT with the tool, order kept (seed-list.md steps 3-4: `--merge cI.json --in-order --part` x4, then `--combine` in the old order) | 99 of 100 re-laid and kept (25/25/25/24; seed 221 now quiet 3 s); **seed 91 (index 19) dropped: the finish probe refuses its re-lay** on the fixed tower. Filled IN PLACE with 293 (the first new seed above the list's max 292 the keep rule passes: sweep `2 kept of 2 fresh seeds tried`, re-laid by --merge): `seedlist 3-1: combined 100 of 100 ordered seeds (16261 bytes); left out: 0`. The list is the old order but index 19 (91 -> 293); provenIndex version 43a96120 -> d68c1624. Code head db26fe4ae58a7bbd15ab175af3cb9b652cbcb745 (only the two list files after 2858ab855) | seedlist31-rebuild/ |
 
 ## What changed
 - `src/game/levelCheck.ts` (beside SLOT): `STEP_WALK = 14` (engine.ts onFloor's landing catch at no assist, `14 + ASSIST.catchDrop * assist`;
