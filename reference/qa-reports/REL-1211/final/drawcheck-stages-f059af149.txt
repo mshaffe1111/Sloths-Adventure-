@@ -1,3 +1,23 @@
 # drawcheck-stages on f059af149cf5e2236101ce04d4f024e79991cd4b
 Fri Dec 11 19:28:52 EST 2026
 draw check: 3-6, 3-7 at q0, upright and sideways, 4 spots each
+[land 00:29:43] 3-6 land 36s 4 spots, 34 counted frames, 143 sites 
+[port 00:29:44] 3-6 port 37s 4 spots, 32 counted frames, 128 sites 
+[land 00:30:21] 3-7 land 37s 4 spots, 32 counted frames, 123 sites 
+[port 00:30:23] 3-7 port 40s 4 spots, 33 counted frames, 118 sites 
+
+✓ 3-6 port
+✓ 3-7 port
+✓ 3-6 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1110) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-7 land
+  note shrunkOver2_5x 2.00 at spot 3 (x 12790) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (92 s; raw results in /tmp/drawcheck-XeyxyU)
+EXIT 0
+Fri Dec 11 19:30:24 EST 2026
