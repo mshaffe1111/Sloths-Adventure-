@@ -3,3 +3,5 @@
 2. 3:29 PM checkpoint 2: time typed before reading (it matched: date 3:29:17).
 3. 4:58 PM ENG-HUSH message: typed "4:58 PM"; date read 4:57 PM.
 4. 6:11 PM phase-2a message: typed "6:11 PM"; date read 6:09 PM just before it.
+5. 7:12 PM message (R-165.698 PASS / batch A): typed "7:12 PM"; date read 7:11 PM just before it.
+6. My touched sets (touched.ts, direct importers) missed rollGuard.test.ts (it reaches the changed engine through eraRoll/guardRoll, not by a direct import) and the union run was cut before petals.test.ts; both reds were first seen by CI's full suite on the freeze. The release's whole-tree proof did its job; a direct-import set is not one.
