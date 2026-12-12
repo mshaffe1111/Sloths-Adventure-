@@ -1,0 +1,27 @@
+# rows of castBots 3-7 s1-40 on f059af149cf5e2236101ce04d4f024e79991cd4b
+3-7 adult  easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 adult  normal runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 child  easy   runs 40 shrine 40 pass 38 rescues 2 (R2 2, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 child  normal runs 40 shrine 40 pass 38 rescues 2 (R2 2, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 expert normal runs 40 shrine 40 pass 39 rescues 1 (R2 1, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    easy   runs 40 shrine 40 pass 40 rescues 0 (R2 0, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 kid    normal runs 40 shrine 40 pass 37 rescues 3 (R2 1, crawl-known 1) lives 0 hits 0 unlit-rows 0
+3-7 middle easy   runs 40 shrine 40 pass 36 rescues 4 (R2 4, crawl-known 0) lives 0 hits 0 unlit-rows 0
+3-7 middle normal runs 40 shrine 40 pass 37 rescues 3 (R2 3, crawl-known 0) lives 0 hits 0 unlit-rows 0
+# rows 360; R2-miss rescue rows (3-7, named) 13; crawl-known rows (3-7 kid N s35) 1; lives rows 0; RED rows 1
+  R2 (('3-7', 'kid', 'normal'), 6, 1, [{'x': 10400, 'what': 'fell back down from here 3 times'}])
+  R2 (('3-7', 'child', 'easy'), 8, 1, [{'x': 10335, 'what': 'the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'middle', 'normal'), 14, 1, [{'x': 10024, 'what': 'on a vine at 10024,909 with no way on'}])
+  R2 (('3-7', 'middle', 'normal'), 38, 1, [{'x': 10371, 'what': 'the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'middle', 'easy'), 16, 1, [{'x': 10024, 'what': 'on a vine at 10024,916 with no way on'}])
+  R2 (('3-7', 'middle', 'easy'), 40, 1, [{'x': 10024, 'what': 'on a vine at 10024,916 with no way on'}])
+  R2 (('3-7', 'child', 'normal'), 11, 1, [{'x': 10024, 'what': 'on a vine at 10024,1388 with no way on'}])
+  R2 (('3-7', 'child', 'normal'), 37, 1, [{'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'child', 'easy'), 23, 1, [{'x': 10024, 'what': 'on a vine at 10024,1388 with no way on'}])
+  R2 (('3-7', 'middle', 'normal'), 13, 1, [{'x': 10378, 'what': 'the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+  R2 (('3-7', 'middle', 'easy'), 23, 1, [{'x': 10024, 'what': 'on a vine at 10024,909 with no way on'}])
+  R2 (('3-7', 'middle', 'easy'), 25, 1, [{'x': 10024, 'what': 'on a vine at 10024,916 with no way on'}])
+  R2 (('3-7', 'expert', 'normal'), 5, 1, [{'x': 10361, 'what': 'an open drop ahead, the way on is 750 px up'}, {'x': 10400, 'what': 'fell back down from here 8 times'}])
+  CRAWL-KNOWN (('3-7', 'kid', 'normal'), 35, 1, [{'x': 5122, 'what': 'set down here 3 times'}])
+  RED (('3-7', 'kid', 'normal'), 36, "rescues 1 stuck [{'x': 6022, 'what': 'set down here 3 times'}]")
+EXIT 1
