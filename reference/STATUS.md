@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -68,3 +68,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 3:23 PM ENG-41A plan (a) read against the brief: GO. Toy rows 4-81/82/83. P5 found one new row (rocks, S). Words (lead): the STORY DOC's text, not the code's
   ("Twice.", "Both hands.", the horn line with "Thunder doesn't"); top split 3a/3b (one painting). Adds: a line holds 3-9 s, the card never covers
   Pokey or Dot, pause works in a hold. t-eng-41a NEVER ships without the 4-1 level (the chapter loses its lines). Art: 8 items, lead paints.
+- 3:24 PM CORRECTION (lead's error, caught by checking the history): the words are the CODE's live lines, not the story doc's. Matt's story
+  review SR-3/12/13 changed "Twice.", "Both hands." and the horn line; STORY-REWRITE.md is stale there. ENG-41A told (panel 3b one line,
+  panel 4 the code's). w4-mix.md fixed (4-1's top, 4-2's "sandwich" -> SR-14's line) and ruling 12 added: quote the code, never the doc.

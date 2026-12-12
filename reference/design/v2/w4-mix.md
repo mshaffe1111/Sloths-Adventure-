@@ -27,6 +27,8 @@ World 4 comes after 3-9.
 9. **Easy softens, never removes** (STAGE-RULES §1b). Every Easy note below follows it.
 10. **Normal targets** (the lead's, R2's ramp): 4-1 32, 4-2 31, 4-3 33, 4-4 36, 4-5 34, 4-6 37, 4-7 35, 4-8 38, 4-9 40.
 11. **Only pieces that exist are called "have"**: w4Water.ts, ropeCatch, eagleFair/eagleKit and vineSelfSwing are tests only.
+12. **A story line is quoted from the code** (src/game/story*.ts, finds.ts), never from STORY-REWRITE.md: Matt's story review
+    (reference/story-report/story-review-SR-1-to-SR-43.txt) changed lines after that page was written (the lead, 12-12, after quoting two stale ones).
 
 ## 4-1 Out of the Gorge: Ninja Gaiden (14)
 **The one where** you climb out of the gorge with Dot hanging on to your claw, and the story happens on the ledges. (R2/R3's line)
@@ -40,8 +42,10 @@ World 4 comes after 3-9.
 - Pitch 3: hop gaps between crack lines with a catch ledge under each (R3), and one crumble ledge, whole again on respawn. (R1)
 - Pitch 4, the master 15-20 s: rocks on two rhythms, the overhang only half-way up; a horn sounds far above, the first sound of the
   General in World 4, no words yet. (R2)
-- The top, panels: Dot sits down hard; the Prowler and the General, "I know.", "The Prowler said sorry. Twice."; "Both hands." as
-  narration; the horn exchange in full. Then the leaf's skill card. (story order; R2)
+- The top, panels: Dot sits down hard; the Prowler and the General, "I know.", "The Prowler said sorry. He was still saying it when
+  the ledge went."; the horn exchange in full ("A horn has somebody on the other end. I always listen for which one it is."). The code's
+  live lines, word for word: Matt's story review SR-3/12/13 changed them, and STORY-REWRITE.md is stale there (no "Twice.", no
+  "Both hands." narration). Then the leaf's skill card. (story order; R2)
 - Panels need no tap; a tap only hurries the text (R3); never over a hazard or mid-jump (R1). About 2.5 minutes quick.
 - Easy: half the drop points (R2), wider catch ledges (R3), a flag at every panel (R1).
 - Left out: R1's three-panel cut-in before play (the chapter already shows the fall); R2's crumbling climb holds (no such piece).
@@ -54,7 +58,7 @@ World 4 comes after 3-9.
 - The low path along sky-tall falls; three gaps above, too wide for any jump, each with a soft ledge under it (R1); a plain rock
   fence keeps him from the edge, and later turns out to be the launch (R3).
 - The feather drifts down and lands across a gap (R2/R3). Panel, the falls scene word for word, out of its chapter: "That's Her
-  Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive." ... the far dive ... "I'll wait till she's done." ... "She took a sandwich." (R1/R3)
+  Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive." ... the far dive ... "I'll wait till she's done." ... "She started it this morning. It's a very long way down." (R1/R3; the code's line, SR-14)
 - The leaf, taught over moss hollows: a step-off, then a wider one, then a real gap over moss (R1/R3). At the first step-off Dot:
   "I've got you." (R2's new line, the act card's "Hold on, I've got you" now true; the lead approves it)
 - The first gust, a tailwind, taught on flat moss: the chimes swing first, no gap yet. (R1; w4Kit.ts chimes, zones.ts)
