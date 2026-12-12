@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 6:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -710,6 +710,15 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   48894423560, t-eng-beadline 48893397081, t-eng-tests 48886212384: each lane's final, now merged and covered by the release's run): CANCELLED by the
   lead. Green ETA ~8:00-8:15 PM. Beside it: the 179-file delta, drawcheck alone, 6c/6d/6f, step 8's page plays. Then the lead publishes the test link
   and plays the built page; ready for Matt's push ~9:00-9:30.
+  7:01 PM: RED ON THE FREEZE. CI 48900395973 job test (3): 'not ok 612 - spread out (Matt, 2026-10-30)' petals.test.ts:55, actual ['3-8: 16780 px
+  from 160'] (CHECKED by the lead in the pushed CI log: # tests 834 # pass 833 # fail 1). 3-8 LAYS NO PETALS. RULED: 3-8 lays petals (Matt's rule;
+  no exemption, it is no special stage). DIRECT-38 UNARCHIVED: petal rows along the route (~40-50, no stretch over ~1,500 px, none over deadly pits
+  or throw-only spots), bar (petals.test, directLevel38, stageQuality, levels, finds, validateStage, pickupCheck, registrycheck, drawcheck, castBots
+  s1-12, 2 stills, the whole unit suite if it fits); hard stop ~7:50 PM. REL keeps CI going for every other red (15 success, 1 failure, 15 running);
+  refreeze after the fix. Stale lane runs: all four CANCELLED (CHECKED). TOLD MATT (push): the slip, ready ~9:45-10 PM instead of 9:30.
+  WHY IT GOT HERE (the lead's miss, for the daily close): DIRECT-38's unit suite was REPORTED partial and the lead accepted its final without the
+  whole suite's counts line; REL's union set was cut with 128 files unreached. The same rule as the engine's: no level head accepted before the
+  whole unit suite's counts line.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
