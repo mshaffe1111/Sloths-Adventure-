@@ -6,6 +6,56 @@ the finished stage, with fallValidate as the condition). Budget 2 h from 6:28, h
 FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add only the calibration recommit, tools and logs). Every push
 [skip ci], the final included (the lead's rule tonight).
 
+## 12-12 (ENG-TOOLS, brief briefs-1212/eng-tools.txt job 2): made mergeable
+Start 3:27 PM ET (job 1's push). CODE HEAD **2858ab8552e608278d8e569fbe1caf5e7f5e25fa** (later commits: logs and this report only). Logs: `logs/1212/`.
+
+### What changed (on top of ENG-FALL's 80045379f)
+- **a. main db2b3351a merged** (5f27161e0): clean, no conflict. The one code file both sides changed, src/game/levelCheck.ts: main's bead-room
+  light (ENG-38C) and ENG-FALL's STEP_WALK/walkUnder are disjoint hunks, auto-merged; tsc 0.
+- **c. tools/inspect/firsttimer.ts `placeAt`: a put-somewhere clears a pending puzzle-room wait.** The 4-1 expert Normal seed 10 strand
+  (trace below) was this bot fault, not the halfway step. New test `tools/inspect/rescueWait.test.ts` (rolled unit in rolled.units.json).
+- **d. tools/inspect/eraRoll.ts guardRoll: `checkRoll(st)`** (ENG-QUICK's `{ slots: false }` hold removed). With the slot rule on, rollGuard
+  went red on the 3-1 tower slot ENG-FALL had listed for tomorrow (roll 217225 x397), live on main too. Fixed where the tower lays it:
+  - `src/game/walkBand.ts` (new): SLOT, STEP_WALK, walkUnder moved out of levelCheck.ts (which re-exports them), so the tower reads the one
+    definition with no tower <-> levelCheck import loop; tools/perf/chunkplan.mjs puts it in the stagekit layer beside levelCheck.
+  - `src/game/gen2/tower.ts` `slotted` (the down tower's own no-slot rule, applied by fair, merges and the mend): also refuses a catch whose
+    end meets other wood's end, or lies within SLOT.walk (60, ENG-SLOT's RealPlay measure: <= 60 walked straight across, >= 70 fell) of it,
+    in the walk-under band, either way round. The tower then lays a legal catch with its own checks and down invariant.
+  - New test `src/game/gen2/towerBand.test.ts` (in the suite glob).
+  - FIRST TRY, TAKEN OUT (the lead was told, 5:17 PM; ruled A): marking the tower's catches for ENG-FALL's post-lay fallJoints (105060ce1).
+    seedlist 3-1 --check refused **seed 87 Easy** ('no way to the exit ... the lowest the floor at y 6964'): base PASS, e2151c7aa PASS,
+    105060ce1 FAIL. fallJoints lowered catch 520-700 @6943 to 6964 beside a stone, then CASCADED along the storey (56-520, 0-56) and closed the
+    way down; moving only the first bough left a new slot. A post-lay pass cannot see the tower's vines and invariant (logs/1212/finishprobe-3-1-s87.txt).
+- **walkUnderSlot.known.json**: 32 (main) -> 0 (ENG-FALL's emptying kept through the merge); it never grew.
+
+### Step c: the trace (logs/1212/trace/)
+4-1 expert Normal seed 10, head 5f27161e0 vs base db2b3351a, FT_TRACE + FT_FRAMES, and the stuck list with y:
+- He crosses the halfway step (2208-2276 @4712) and the plank (2005-2208 @4699) cleanly on EVERY pass (frames: 33.13, 230.33, 311.97, 362.73 s).
+- The "fell back down from here 8 times" spots are x2068 and x2138 at **y 400** (the cliff top beside the shrine at 2298,400), not at the
+  step 4,300 px below: ENG-FALL's report read them by x only. Base has the same y 400 fall-back (x2044).
+- The strand: 277.67 s he drops into the knot-pulley room's box (a 3 s puzzle wait starts); 277.87 a rescue sets him on the shrine ledge
+  2138,400; 280.70 the STALE wait puts him back past the room at 2658,4111 (3,700 px down: `STAND 2658 4111 at placeAt <- intend:3814`).
+  He climbs again, the same spot's fall-back finds no rescue point further on, and he is stranded at 448.2 s. Base never met it only
+  because its walk-under slot dropped him 1,931 px at 33 s, so its timing differed.
+- Fixed: `stranded 448.2, rescues 1` -> `shrine 278.4, rescues 1` (base: shrine 425.8, rescues 2).
+- Found, not mine (the lead has it, 4-3's pieces): **the bots have no frond / patience skill**; 4-1's cliff-top fern bridge appears only
+  for a sloth who stands still, so every tier crosses it only by rescue: why 4-1 is 0 passes for every bot on main.
+
+### Proof so far (logs/1212/; code head 2858ab855 unless named)
+| bar item | counts line | log |
+|---|---|---|
+| tsc | `npx tsc --noEmit -p .` exit 0 | inline |
+| tower tests (tower, towerBand, walkUnder, walkUnderSlot, legs, legsHome, legsLay) | `# tests 99 # pass 99 # fail 0` EXIT 0 | tower-tests-2858ab855.txt |
+| PLANTED: the band rule out of `slotted` | towerBand.test FAIL, listing base's joints (normal L9 floor 688-892@9541 -> shelf 505-685@9523; L11; L13; L14 x3; easy L11, L13, L14; roll 217225 x397 and x518) | towerBand-planted.txt |
+| rescueWait.test (step c) | head `# pass 1 # fail 0`; planted (firsttimer.ts of 5f27161e0) `# fail 1`: `put back past the room at [{"x":2658,"y":4111,"t":3.03}]` | rescueWait-head.txt, rescueWait-planted.txt |
+| rollGuard, slots ON | `# tests 36 # pass 36 # fail 0` EXIT 0 (e2151c7aa, before the tower fix: 35/36, 3-1 roll 217225) | rollGuard-2858ab855.txt, rollGuard-e2151c7aa.txt |
+| fallScan 3-1 L1-40 both settings | `fallScan: 80 builds (1 stages, layouts 1-40, both settings) in 39 s; 0 rule slots, 0 band joints, 0 errors` EXIT 0 (ENG-FALL's base: 10 / 25) | fallscan31-2858ab855.txt |
+| 3-1 seed 87 finish probe | normal refuse [], easy refuse [] | probe87-2858ab855.txt |
+| lock16 vs db2b3351a | `lock: 98/102 stages unchanged`: 1-1, 3-1 (platforms, zones, gen2, proto.gen2, vines), 4-1, 4-6 | lock16-2858ab855.txt |
+| 3-1's moved builds = its band joints | 19 of 32 moved (Normal 1,2,4,6,8,9,11,12,13,14,15; Easy 1,2,4,7,10,11,13,14); EXACTLY the 19 builds with a band joint within SLOT.walk on e2151c7aa; none other moved. 7 are at the 6 px joint ENG-SLOT walked in RealPlay (Normal 9, 11, 13, 14; Easy 11, 13, 14); **12 are at a crack of 7-58 px** (Normal 1 gap 58, 2 gap 44, 4 gap 55, 6 gaps 20/46, 8 gap 33, 12 gap 24, 15 gap 8; Easy 1 gap 58, 2 gap 9, 4 gap 22, 7 gap 57, 10 gap 7), refused on ENG-SLOT's flat-crack measure (<= 60 walked across), not walked under a shelf in RealPlay by me; the lead kept the 60 px rule (5:33 PM) | lock16-31-moved-2858ab855.txt, band31-crack-e2151c7aa.txt |
+| seedlist 1-1 --check (105060ce1; 1-1 unchanged since) | `seedlist 1-1: PASS (161 seeds, each clean on both settings)` EXIT 0 | seedlist-1-1-105060ce1.txt |
+| seedlist 3-1 --check (4 parts) | finish probe 0 of 100 refused; verdicts refuse 0 of 100; FAIL: 7 stale plans (seeds 10, 32, 91, 177, 219, 221, 276: `replay differs from its search ... rebuild the list`) and seed 221 4.1 s quiet (line 4 s): the list is REBUILT, below | seedlist-3-1-p*-2858ab855.txt |
+
 ## What changed
 - `src/game/levelCheck.ts` (beside SLOT): `STEP_WALK = 14` (engine.ts onFloor's landing catch at no assist, `14 + ASSIST.catchDrop * assist`;
   engine.ts untouched, pinned by a test that reads that line) and `walkUnder(shelf, floorTop)`: a thin solid (< WALL_H) beside a floor whose
@@ -134,7 +184,7 @@ castBots on base 0a859a10, seeds 1-40, both settings: **0/40 passes for EVERY bo
 shrine only with rescues (rocks and snakes), some stranded at the knot-pulley or out of time. This is main's state, not a pass and not caused
 here; head is beside it in the castBots table above.
 
-## OPEN (a condition of the merge, the lead's ruling 7:49 PM): 4-1 expert Normal strandings with the halfway steps
+## RESOLVED 12-12 (was OPEN): 4-1 expert Normal strandings with the halfway steps: a bot fault (placeAt's stale puzzle wait), not the step; see the 12-12 section
 80 seeds (1-80): **expert Normal stranded 3 -> 10, middle Normal 7 -> 7** (base -> head). Five new expert strandings are 'fell back down from
 here 8 times' on a plank beside a halfway step (seeds 10, 16, 38, 48, 71; seed 10 on 2005-2208 @4699 beside the step 2208-2276 @4712). Three
 are NOT at a step: seed 25 (fell back at x898, x1021, x372, x1025), seed 28 (x2748, x1167, x1692, x1346, x1585), seed 62 (x2223, x1338, x441,
@@ -143,7 +193,7 @@ expert N 4-1 seed 10, head vs base (what it picks on the 2005-2208 plank and why
 step wrong for a player is fixed in closeGap/fallJoints. Not started tonight (ruled).
 
 ## For tomorrow's list (found, not reached by this fix)
-- **3-1 (gen2 tower): walk-under slots at a 180 px shelf, 24 deep, in layouts 17-40 only** (so slotcheck's 1-16 never saw them), identical on
+- **FIXED 12-12 (tower.ts slotted, see the 12-12 section).** **3-1 (gen2 tower): walk-under slots at a 180 px shelf, 24 deep, in layouts 17-40 only** (so slotcheck's 1-16 never saw them), identical on
   base and head: Normal L25 x504 (shelf 324-504 y8070), L26 x397 (397-577 y7582), L31 x906 (726-906 y9504), L32 x842 (662-842 y9072), L34
   x698 (518-698 y8020); Easy L23 x854 (674-854 y2229), L25 x600 (420-600 y8079), L26 x541 (541-721 y7591), L32 x890 (710-890 y9060), L38
   x1003 (823-1003 y9414). And rollGuard's roll ?layout=217225 x397. The shelf is neither a pit floor nor a catch bough (the tower's own

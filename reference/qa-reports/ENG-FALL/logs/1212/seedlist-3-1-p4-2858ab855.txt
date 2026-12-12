@@ -1,0 +1,13 @@
+# seedlist 3-1 --check --part 4/4 on 2858ab8552e608278d8e569fbe1caf5e7f5e25fa, Sat Dec 12 17:32:26 EST 2026
+seedlist 3-1 part 4/4: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 25 listed seeds refused ('no way to the exit'), 168 s
+seedlist 3-1 part 4/4: REPORTED, 'a closed floor whose only way down is a climb down': 25 of 25 (normal), 25 of 25 (easy)
+seedlist 3-1 part 4/4: the verdicts refuse 0 of 25 listed seeds
+seedlist 3-1 part 4/4: FAIL
+  3-1 seed 91 normal: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 91 easy: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 177 normal: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 177 easy: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 221 normal: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 221 easy: its replay differs from its search (platforms, vines, collectibles, exitTotemY): rebuild the list
+  3-1 seed 221: 4.1 s quiet, over the line 4 s (the outro excluded)
+EXIT 1
