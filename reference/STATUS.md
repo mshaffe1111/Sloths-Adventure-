@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:48 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -775,6 +775,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   REL's lock x2 on the merged head, byte-compared with the 775b3d97f lock, is the lock proof (ENG-QUICK's own lock 16 still lands to the
   lead); then rollGuard whole, castBots 3-8 s1-12, REFREEZE non-skip + the new CI run id; 3-8's own checks beside CI; CI not green by 9:50
   = push with CI running, the lead watches.
+- 7:48 PM: REL merged ENG-QUICK -> ce4e06fc55f4704ba717f67485e6f191caac8486 (CHECKED: outside reference/ only stageTime.ts + eraRoll.ts, identical
+  to 7a36c9c95). Refreeze ETA ~8:10 PM (REPORTED). ENG-FALL counts (REPORTED, b748e0305): fallValidate 96 finished builds 0 errors; seedlist
+  1-1 PASS 161; tierBots.test 9/9; castBots s1-40 both trees: 1-1 head = base, 4-6 about even. OPEN FINDING: 4-1 EXPERT Normal strands more
+  (80 seeds 3 -> 10; middle N 7 -> 7), five of the new ones 'fell back down 8 times' on a plank beside a halfway step (seed 10, 2005-2208
+  @4699 beside 2208-2276 @4712). RULED: not a block for ENG-FALL's final tonight (it ships next release); a CONDITION OF ITS MERGE: the trace
+  (expert N 4-1 seed 10, head vs base) done first and the bot or the step fixed. Touched set (336 files) running.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -841,6 +847,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- BEFORE ENG-FALL MERGES (R-165.698, next release): trace 4-1 expert Normal seed 10 head vs base (strands 3 -> 10 over 80 seeds beside the
+  new halfway steps); fix the bot or the step; then remove guardRoll's `{ slots: false }` hold (ENG-QUICK, tools/inspect/eraRoll.ts) and rollGuard passes slots ON.
 - (12-11 evening, the lead) IN FLIGHT: ENG-FALL (R-165.698) fixes the 32 live walk-under slots in layouts 1-16 (1-1, 4-1, 4-6) for the NEXT
   release; it must also reach the live rolls OUTSIDE layouts 1-16 that rollGuard found on f059af149 (3-1 x1 layout 217225 x397, 4-1 x8, 4-6 x3).
   ENG-FALL's finding: a soft pit floor that ends at a thin lip at any depth (same family): its own item if ENG-FALL does not close it tonight.
