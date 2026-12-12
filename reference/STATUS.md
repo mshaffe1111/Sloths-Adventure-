@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -198,3 +198,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   gap (every src test file in a workflow; ciTests proves it) and the stumps fault itself (a live 1-1/1-5 look gone, or a stale
   test: find which). ENG-39A's touched log will end '# fail 1' on that line alone: the lead accepts its head by hand with the
   base evidence. ENG-TOOLS: seedlist 3-1 passes its probes; 7 stale plans being rebuilt in order (seed 221 4.1 s quiet).
+- 6:04 PM LANE LOOK 29 (the lead opened each branch). ENG-39B: its 24 stills at a04d7c3dc LOOKED AT: the salamander reads (follow,
+  doze in spores, turn back, home crack lit); the pup carried reads. ASKED: a RED RING round the mum in 3-79-1 (standing), 4, 5
+  (winded), 7: a danger sign always on makes a creature to help read as an enemy; if so, only while her roll can hurt, fixed in the
+  engine for every want body. ENG-39A: stumps log pushed 17c6c01c6; touched still running. ENG-41A: stills and logs at 0aff98804.
+  ENG-TOOLS: logs on 2858ab855 at 9781a4979. Look 30 armed.
