@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -898,6 +898,7 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   validation lock 816/816 byte-identical; drawcheck 3-86 PASS; 3 planted RED. 41 min, $6.24. The session goes on as ENG-38C (not archived).
   Sent DIRECT-37 the final hash.
 - 9:59 PM: WORLD 4 PICK (Matt, one question at a time): 4-1 = A Celeste. Matt answered '1' = A. Recorded in W4-ONE-GAME.md.
+- 10:00 PM: WORLD 4 PICK (Matt, one question at a time): 4-2 = B Super Mario World. Recorded in W4-ONE-GAME.md.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
