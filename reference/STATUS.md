@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -754,6 +754,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (30/31, both ways) looked at: the petals glow and read in the dark. Sent to REL-1211 (merge now; petals.test + directLevel38 +
   registrycheck 3-8 on the merge while ENG-QUICK runs). DIRECT-38 ARCHIVED, cost $57.66 (whole session, both openings).
   ENG-QUICK (engine session, t-eng-quick on f059af149): code in, tsc 0, before/after quick scan running (REPORTED by its transcript).
+- 7:25 PM: ENG-FALL counts (REPORTED): code 8ee4c43f5c00c39b46d65af39935d931e09d9119, branch f8e09024b; lock 16 99/102 (only 1-1/4-1/4-6;
+  8-2/8-5 identical: fallJoints now applies the check's held cases); slotcheck 1-16 0; fallScan 1-200 the three stages base 892 rule slots
+  / 1184 band joints -> head 0/0; fallWalk 11 joints base 11 fell -> head 0; castBots 1-1 head = base; 4-1 0/40 EVERY tier on BASE too
+  (main's state: a finding, its own item). Told: add rollGuard slots ON, fallScan over every live stage (3-1 the proof), the 4-1 finding.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
