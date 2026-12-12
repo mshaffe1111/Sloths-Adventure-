@@ -16,7 +16,11 @@ rows = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 CRAWL = {('3-7', 'kid', 'normal', 35): (1, [(5122, 'set down here 3 times')]),
          # (the lead's ruling 7:13 PM 12-11: on the new 3-7 head s36 is x6022 alone, the same crawl-root set-down as s35; DIRECT-37's 6:02 PM
          #  final named exactly these two: "15 rescues = 13 R2 + kid N s35 x5122 + s36 x6022")
-         ('3-7', 'kid', 'normal', 36): (1, [(6022, 'set down here 3 times')])}
+         ('3-7', 'kid', 'normal', 36): (1, [(6022, 'set down here 3 times')]),
+         # (the lead's ruling 8:31 PM 12-11: 3-8 child Normal s35's one rescue in the shaft = DIRECT-38's named one, its REPORT: "child Normal
+         #  seed 35 at x 13329, in the shaft (the 3-82 toy's numbers), retraced: shrine 390.7 s"; the youngest tier's 117 px step, the lead's
+         #  Next list)
+         ('3-8', 'child', 'normal', 35): (1, [(6530, 'the puzzle "beads"'), (9021, 'the puzzle "beads", an open drop ahead, the way on is 117 px up'), (13359, 'the puzzle "beads", the way on is 117 px up')])}
 def crawl(r):
     c = CRAWL.get((r['stage'], r['bot'], r['setting'], r['seed']))
     return bool(c) and r.get('end') == 'shrine' and r.get('rescues') == c[0] and [(s['x'], s['what']) for s in r.get('stuck') or []] == c[1]
@@ -41,7 +45,7 @@ for r in rows:
     if why: bad.append((k, r['seed'], '; '.join(why)))
 for k, a in sorted(agg.items()):
     print(f"{k[0]} {k[1]:6} {k[2]:6} runs {a['n']} shrine {a['shrine']} pass {a['p']} rescues {a['resc']} (R2 {a['r2']}, crawl-known {a['crawl']}) lives {a['lives']} hits {a['hits']} unlit-rows {a['unlit']}")
-print(f"# rows {len(rows)}; R2-miss rescue rows (3-7, named) {len(named)}; crawl-known rows (3-7 kid N s35, s36) {len(known)}; lives rows {len(lives)}; RED rows {len(bad)}")
+print(f"# rows {len(rows)}; R2-miss rescue rows (3-7, named) {len(named)}; known rows (3-7 kid N s35, s36; 3-8 child N s35) {len(known)}; lives rows {len(lives)}; RED rows {len(bad)}")
 for n in named: print("  R2", n)
 for n in known: print("  CRAWL-KNOWN", n)
 for l in lives: print("  LIVES", l)
