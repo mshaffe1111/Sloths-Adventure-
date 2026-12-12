@@ -1,9 +1,14 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
 
 ## Matt's rulings (standing)
+- NO TUNNEL VISION (Matt 11-18 5:15 PM: "we have to keep switching out the builders because I don't want tunnel vision"; restated
+  12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead gives them the story and the rules,
+  NEVER a game, a pair to choose from or his own picks. "You tell them what the story is behind it. They decide it. They pick what they
+  think should be based upon what makes the game great." Three helpers, back-and-forth, then the directions; Matt and the lead take
+  only the best parts. (Lost when RULES.md replaced the old notes 12-03; the lead's miss 12-11 was handing World 4's raters games.)
 - World 3 goes one level at a time, each released when ready (pieces, then the level, then its release). Levels built direct.
 - WORDS: Matt 12-11 10:28 AM, asked 3-7's words: "Going forward you can make these decisions." The LEAD now decides each level's new Dot and
   Pokey lines (12-word cap per card; from the board's pitches; in character) and names them to Matt in a line when the level ships. 3-7's set
@@ -922,6 +927,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   each board its game. Matt's process: the raters read THE LIST (his 100 games) themselves, each picks a game, they argue it out, then
   they write the directions. W4-ONE-GAME.md's pairs and briefs-1211 debate-w4.txt / board-w4.txt are WITHDRAWN (nobody is to use them).
   0 lanes open.
+- 10:09 PM: MATT 10:07 PM: "You tell them what the fucking story is behind it. They decide it. They pick what they think should be
+  based upon what makes the game great." 10:08 PM: "This is how we keep from going into fucking tunnel vision. Thought this is in your
+  fucking notes." It was (11-18, LEADER-STANDARD-WORK.md; the 11-12/11-13 idea rounds) and was lost with the 12-03 rewrite: now the first
+  standing ruling above. NEW BRIEF briefs-1211/w4-raters.txt: three fresh raters (game / story / player lens), given the World 4 story,
+  Matt's 100-game list, the stage rules and the used-games rule ONLY; each lays the story over 4-1..4-9 and picks its own games; rounds:
+  alone, debate, vote (2 of 3; a three-way split to Matt and the lead), then each writes the directions for the winners. The lead only
+  relays the rounds. Hard stop 2 h 30.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)

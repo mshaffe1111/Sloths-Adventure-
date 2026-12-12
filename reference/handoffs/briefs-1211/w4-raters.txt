@@ -1,0 +1,61 @@
+W4-RATER: one of three raters who decide World 4 of Sloths Rainforest Adventures. Design only, no code. Clock on.
+You are one of three fresh helpers. The lead gives you the STORY and the rules. YOU decide which game inspires each stage. Nobody
+hands you a game. Matt (the owner), 12-11 about 10:07 PM ET: "You tell them what the story is behind it. They decide it. They pick
+what they think should be based upon what makes the game great." And: "This is how we keep from going into tunnel vision."
+
+THE GAME: a phone-first side-scrolling platformer (touch only, upright and sideways). Pokey, a slow, patient three-toed sloth,
+crosses the rainforest to bring back his friend Meeca, taken by the General's soldiers. Dot, a small bird, is his friend and
+helper. Pokey's moves: walk, jump, climb, hang and creep under things, stand still (his signature), and in World 4 the leaf glide.
+No shooting, and no power-ups that change his jump. Each level is inspired by ONE game and carries the BEST THING about that game
+(what makes it great), in our own rainforest version, never a recreation.
+
+READ (base origin/main db2b3351a66747d12f98b99d6ea5dae50279aa42; everything below is on it):
+1. reference/STORY-REWRITE.md: section "World 4: Mist Cascades", whole. This is the story behind World 4. Also read
+   "What changed in World 3, and why" for where Pokey is coming from, and the first part of "World 5: Orchid Sanctuary" for where he goes.
+2. reference/plans/PLATFORMER-100-MATT.md: THE LIST, Matt's 100 side-scrollers with why people loved each. You pick from here.
+   Matt's own favourites are at the top of reference/plans/INSPIRED-BY.md; you may pick from those too.
+3. reference/STAGE-RULES.md (the stage rules and their numbers) and reference/plans/PLATFORMER-100.md "Our fit rules".
+4. How a level is built now: src/game/direct/level38.ts (one hand-made level in one file).
+World 4 has nine stages, 4-1 to 4-9. Dot's flight, the hidden stage and the guardian fight (the Sky Sovereign) are not yours.
+
+ONE RULE: each game is used for one level in the whole game. ALREADY USED, so not yours to pick:
+- World 3: Oddworld: Abe's Oddysee, Inside, Rayman Legends, Metroid Dread, Donkey Kong Country, Metroid, Klonoa, Undertale.
+- World 1 and 2 levels are built on: Pitfall!, Donkey Kong, Donkey Kong Jr., Frogger, Wario Land 4.
+Also no game twice inside World 4. A second game from one series is allowed only if you say why it earns its place.
+
+YOUR LENS (your session prompt names your number; the lens is where you look first, not a limit):
+- RATER 1, THE GAME: what makes each game great, the one thing a player remembers and tells a friend, and whether it survives one
+  thumb on a phone.
+- RATER 2, THE STORY: what World 4's story asks of each stage, Pokey's slow nature, and Dot.
+- RATER 3, THE PLAYER: a seven-year-old with one thumb, a grown-up who wants a real challenge, and nine stages that never feel alike.
+
+THE ROUNDS. Each round ends with a push and ONE message to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke, the send_message tool of the
+Claude Code Remote MCP server): your branch head (full hash), the file, and "round N done". Then WAIT: the lead sends the go for the
+next round with the other two raters' branches. Do not read another rater's work before the lead's go.
+- ROUND 1, ALONE: lay World 4's story out over the nine stages, in order (the beat each stage carries, one line each). Then pick the
+  game for each stage. For each: the game; its best thing in one sentence; why that game is the right one for this beat; how it plays
+  with Pokey's moves on a phone; what it gives that no other World 4 stage and no World 3 level gives. At most 6 lines a stage. Then a
+  short note on the whole world (the mix: not all wind, all birds or all climbs).
+- ROUND 2, THE DEBATE: read the other two raters' round 1 whole. For every stage where you differ (beat or game): name their strongest
+  point and answer it, or concede and say why. Argue for real. At most 5 lines a stage.
+- ROUND 3, THE VOTE: read the other two's round 2. Your final beat and game for every stage, one line why. The lead counts: two of
+  three wins; a three-way split goes to Matt and the lead with each side's case.
+- ROUND 4, THE DIRECTIONS (after the lead sends the result): for every stage, your own pitch for the winning game, alone:
+  a. the one line a player says ("the one where ..");
+  b. the beats in order (6-12), what Pokey does and feels in each, and where the game's best thing lands; what it took from the game,
+     what it left out, and why;
+  c. how it is still Pokey's adventure: his moves, World 4's place (waterfalls, mist, wind, high cliffs), the story beat, Dot's part;
+  d. how it differs from the other World 4 stages and World 3's levels, by name;
+  e. what it needs: pieces the engine has (file names: src/game/glide.ts, w4Kit.ts, capuchin.ts, rockfall.ts, zones.ts, rope.ts,
+     puzzleKit.ts and others you find), new engine pieces (one line each, S/M/L), new painted art (one line each);
+  f. the rules it meets: at least 2 minutes for a quick player; anything new taught before it can hurt; Easy never harder; touch
+     only, upright and sideways; nothing from the game's name, characters, art or layouts;
+  and one rough picture of its key moment (SVG or quick HTML rendered to PNG at 390x844 with the pre-installed Playwright), in
+  reference/design/v2/w4-sketches/rater-<N>/. Use your own subagents to write stages in parallel if you want; every pitch is yours.
+
+FILES: reference/design/v2/w4-rater-<N>.md (rounds 1-3, each round added below the last, never rewritten) and
+reference/design/v2/w4-directions-rater-<N>.md (round 4). Branch: t-w4-rater-<N>. Never force-push.
+CLOCK: write your start (`TZ=America/New_York date`) at the top of your file now, and each round's start and end. Every time you
+write comes from `date`, never typed. Budgets: round 1 30 min; rounds 2 and 3 15 min each; round 4 1 h. Hard stop 2 h 30 in all.
+Keep a wake every 8 minutes while you wait or while subagents run: your container is reclaimed after about 20 minutes idle.
+Commits end with the two trailer lines your session's system reminder gives; no model names anywhere else in a commit or file.
