@@ -166,3 +166,5 @@ plates and cast poses; plates/gorge.webp already is panel 1) and Dot's grip fram
 reference/art/hf41/spec-41a.json: 11 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 30 min. Balance before: ~$24.50.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+| 3:27 PM | sandbox 6b1dae5bcc12545d6565f52c (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 30 min): spec-41a 11 takes, spec-41b 7 re-takes (faces: no pillar, no shelves; mists); cut in the sandbox and locally; TERMINATED 3:38 PM (~10 min) | the lead | ~$0.47 (ESTIMATED from ~10 min at ~$2.75/hour; not read from the bill) | 4 pieces in reference/art/hf41/cut/ (README.md there): the gorge face x2, the cut ledge's lip, the white mist; 18 takes. Bucket writes are refused to the sandbox's token (403): sheets come back by hf_sandbox_fs cat in 95000-byte parts, which this session saves to files, so they cost no context. |
+Balance after: ~$24.03 (estimated; ~$10 stays in reserve). Logged 3:40 PM.

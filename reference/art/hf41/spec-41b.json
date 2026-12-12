@@ -1,0 +1,74 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "face2-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background texture, flat straight-on view, rich deep colour, painterly detail, a close-up of a sheer flat rock wall, grey-green slate stone covering the entire picture edge to edge with no gaps, long vertical and slanting crack lines running down the stone, blocky fractured slabs, thin streaks of pale moss in the cracks, cool teal shadows, soft even daylight, a seamless repeating cliff wall texture",
+   "seed": 11,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, background, distance, horizon, mountains, pillar, column, tower, gap, edge of cliff, ledge, ledges, shelf, shelves, platform, outcrop, step, steps, stairs, overhang, waterfall, water, mist, fog, ground, floor, plants, ferns, tree, cave mouth, hole, doorway, ladder, rope, vine, text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face2-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background texture, flat straight-on view, rich deep colour, painterly detail, a close-up of a sheer flat rock wall, grey-green slate stone covering the entire picture edge to edge with no gaps, long vertical and slanting crack lines running down the stone, blocky fractured slabs, thin streaks of pale moss in the cracks, cool teal shadows, soft even daylight, a seamless repeating cliff wall texture",
+   "seed": 23,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, background, distance, horizon, mountains, pillar, column, tower, gap, edge of cliff, ledge, ledges, shelf, shelves, platform, outcrop, step, steps, stairs, overhang, waterfall, water, mist, fog, ground, floor, plants, ferns, tree, cave mouth, hole, doorway, ladder, rope, vine, text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face2-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background texture, flat straight-on view, rich deep colour, painterly detail, a close-up of a sheer flat rock wall, grey-green slate stone covering the entire picture edge to edge with no gaps, long vertical and slanting crack lines running down the stone, blocky fractured slabs, thin streaks of pale moss in the cracks, cool teal shadows, soft even daylight, a seamless repeating cliff wall texture",
+   "seed": 37,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, background, distance, horizon, mountains, pillar, column, tower, gap, edge of cliff, ledge, ledges, shelf, shelves, platform, outcrop, step, steps, stairs, overhang, waterfall, water, mist, fog, ground, floor, plants, ferns, tree, cave mouth, hole, doorway, ladder, rope, vine, text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face2-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background texture, flat straight-on view, rich deep colour, painterly detail, a close-up of a sheer flat rock wall, grey-green slate stone covering the entire picture edge to edge with no gaps, long vertical and slanting crack lines running down the stone, blocky fractured slabs, thin streaks of pale moss in the cracks, cool teal shadows, soft even daylight, a seamless repeating cliff wall texture",
+   "seed": 53,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, background, distance, horizon, mountains, pillar, column, tower, gap, edge of cliff, ledge, ledges, shelf, shelves, platform, outcrop, step, steps, stairs, overhang, waterfall, water, mist, fog, ground, floor, plants, ferns, tree, cave mouth, hole, doorway, ladder, rope, vine, text, letters, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "mist2-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, a long low bank of soft hazy white fog seen from the side, gentle rounded billowing tops, soft blurry edges, no outlines, dense pure white at the bottom, thinning softly upward, on a flat plain pure black background",
+   "seed": 11,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "outline, line art, wind lines, swirls, curls, spirals, ribbons, grass, ground, soil, rocks, cliffs, mountains, trees, water, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  },
+  {
+   "name": "mist2-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, a long low bank of soft hazy white fog seen from the side, gentle rounded billowing tops, soft blurry edges, no outlines, dense pure white at the bottom, thinning softly upward, on a flat plain pure black background",
+   "seed": 23,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "outline, line art, wind lines, swirls, curls, spirals, ribbons, grass, ground, soil, rocks, cliffs, mountains, trees, water, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  },
+  {
+   "name": "mist2-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, a long low bank of soft hazy white fog seen from the side, gentle rounded billowing tops, soft blurry edges, no outlines, dense pure white at the bottom, thinning softly upward, on a flat plain pure black background",
+   "seed": 37,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "outline, line art, wind lines, swirls, curls, spirals, ribbons, grass, ground, soil, rocks, cliffs, mountains, trees, water, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  }
+ ]
+}

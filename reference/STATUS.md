@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 3:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -71,3 +71,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 3:24 PM CORRECTION (lead's error, caught by checking the history): the words are the CODE's live lines, not the story doc's. Matt's story
   review SR-3/12/13 changed "Twice.", "Both hands." and the horn line; STORY-REWRITE.md is stale there. ENG-41A told (panel 3b one line,
   panel 4 the code's). w4-mix.md fixed (4-1's top, 4-2's "sandwich" -> SR-14's line) and ruling 12 added: quote the code, never the doc.
+- 3:40 PM 4-1's ART PAINTED (CHECKED, the lead looked at every take): gorge face x2, the cut ledge's lip, the mist band, in reference/art/hf41/cut/
+  (~$0.47 est.; balance ~$24.03). NOT painted, reused: the panel pictures (the story player's plates and poses) and Dot's grip (her atlas);
+  ENG-41A told. ENG-41A's P2 opened (79579dcb4): the panel lines are the code's, word for word; its duplicate touched tool goes (tools/team/touched.ts
+  is the one). ENG-TOOLS job 1 (accept.ts) pushed; t-eng-fall has main merged (5f27161e0). ENG-39A's plan not in yet (due ~3:40).
