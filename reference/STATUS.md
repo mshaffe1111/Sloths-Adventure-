@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -725,6 +725,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   with CI RUNNING, the lead watches). LANE LOOK 17 (READ): t-eng-fall f08b6606a [skip ci]: the gen2 fixes moved into one pass fallJoints after
   joinPitFloors (CHECKED: pipeline.ts:3542, during laying, BEFORE the roll's validateStage at :4746+, so validation judges the fixed stage);
   walkUnderSlot.known.json EMPTIED (all 32 fixed, REPORTED); walkUnder.test RED on base / GREEN on head (REPORTED); fallScan tool. Look 18 armed +30.
+  7:03 PM: SECOND RED ON THE FREEZE: CI 48900395973 gates/gates roadmapcheck: 'src/game/walkUnderSlot.known.json still lists 32 known defects, but no open
+  R-item cites it in its Source' FAIL (1) (ENG-SLOT added the list; no row; the lead's miss in accepting it: roadmapcheck runs only in CI's gates).
+  RULED: one open ROADMAP row in the lead's words, R-165.488 (Source src/game/walkUnderSlot.known.json; owner ENG-FALL, then the next release), REL
+  adds it in the refreeze beside 3-8's petals and runs roadmapcheck to PASS first. The rest of that gates job PASSED (REPORTED: tsc, artcheck, build,
+  chunkcheck, knowncheck, generality, coverage, timecheck, clipcheck, kbdcheck).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
