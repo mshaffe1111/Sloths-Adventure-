@@ -1,0 +1,43 @@
+# touched 3dcdb028e00c393e7efb2d0f9d3771b3e166dff3 base db2b3351a66747d12f98b99d6ea5dae50279aa42
+# file tools/team/accept.test.ts
+TAP version 13
+# Subtest: the suite is deploy.yml's globs as CI's bash expands them; the lane and kind come from the branch
+ok 1 - the suite is deploy.yml's globs as CI's bash expands them; the lane and kind come from the branch
+  ---
+  duration_ms: 152.292666
+  type: 'test'
+  ...
+# Subtest: ending: green only on a finished run whose every `\# fail` is 0
+ok 2 - ending: green only on a finished run whose every `\# fail` is 0
+  ---
+  duration_ms: 0.410387
+  type: 'test'
+  ...
+# Subtest: LEVEL head: GREEN on a whole-suite log naming the hash; RED on \# fail 1, another hash, a missing log, a partial suite, code after
+ok 3 - LEVEL head: GREEN on a whole-suite log naming the hash; RED on \# fail 1, another hash, a missing log, a partial suite, code after
+  ---
+  duration_ms: 638.879812
+  type: 'test'
+  ...
+# Subtest: ENGINE head: GREEN on a touched log covering touched.ts's list plus a lock line; RED on \# fail 1, another hash, no lock, a short list
+ok 4 - ENGINE head: GREEN on a touched log covering touched.ts's list plus a lock line; RED on \# fail 1, another hash, no lock, a short list
+  ---
+  duration_ms: 1230.090579
+  type: 'test'
+  ...
+# Subtest: the lane folder: the branch name when it exists, else the ONE qa-reports folder the branch wrote (t-eng-accept -> ENG-TOOLS)
+ok 5 - the lane folder: the branch name when it exists, else the ONE qa-reports folder the branch wrote (t-eng-accept -> ENG-TOOLS)
+  ---
+  duration_ms: 410.096391
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2514.994543
+EXIT 0

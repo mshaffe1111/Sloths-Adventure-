@@ -47,3 +47,10 @@ Base db2b3351a66747d12f98b99d6ea5dae50279aa42 (main). Branch t-eng-accept. Opus 
   lane the list (`--list`) and holds the log to it.
 
 Hours and cost: 3:16 PM to 3:27 PM ET (date), about 15 min against 40. Cost: get_session gives no cost field; the lead reads it from its view.
+
+## Follow-up (the lead, 12-12 3:43 PM: find the lane folder without --lane)
+- `accept.ts laneFor()`: the branch's own name when `reference/qa-reports/<NAME>/` exists at the tip; else the ONE qa-reports folder the
+  branch's own commits (not on origin/main) wrote; else FAIL asking for `--lane`. A 5th test (branch-name folder wins; one folder found;
+  two folders: no guess). gates.md line 1 says so. Code head 3dcdb028e00c393e7efb2d0f9d3771b3e166dff3.
+- Proof: accept.test.ts `# tests 5 # pass 5 # fail 0`; tsc 0; touched log `touched-3dcdb028e...txt` (1 file, # fail 0, EXIT 0); lock
+  `lock4-3dcdb028e...txt` `lock: 102/102 stages unchanged` EXIT 0; `accept.ts t-eng-accept <head>` with NO flag: see the commit after this.
