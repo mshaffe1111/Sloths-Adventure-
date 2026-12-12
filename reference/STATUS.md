@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -307,3 +307,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   now (accepted). NEXT LIST (engine): validateStage under-credits his reach by the 26 px hoist, so its 'not reachable without X'
   verdicts (wantFaults, friendsFaults, gates) are unsound; only the bots prove a piece is needed. DIRECT-39's bar gains the
   never-comes plant for each friend and each want wall, on the real engine.
+- 6:59 PM The lead CHECKED the want kit's shut rule at 21724b52a: wants/check.ts:43 SHUT.over = DOUBLE_RISE + 30, while the hoist
+  (physics.ts:49-50 mantle 26) takes his real reach to DOUBLE_RISE + 26: a free-standing want wall was shut by 4 px. Sent to
+  ENG-39C (it holds the kit's branch): over = DOUBLE_RISE + FORGIVE.mantle + 15, read from physics.ts, a planted RED, the want-wall
+  toys re-run; no live stage lays a want wall (the lock proves it).
