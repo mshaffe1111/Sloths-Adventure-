@@ -15,6 +15,14 @@ def key(im):
     lab, n = ndimage.label(near)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     clear = np.isin(lab, list(edge))
+    # a painted cast shadow (a grey ellipse under the feet) and a white sticker rim are near-neutral and light: they go too, when they
+    # touch the background already cleared; the dark outline keeps the flood out of the animal
+    chroma = a.max(axis=2) - a.min(axis=2)
+    lum = a.mean(axis=2)
+    neutral = (chroma < 16) & (lum >= 140)
+    lab3, _ = ndimage.label(neutral | clear)
+    keep = set(np.unique(lab3[clear])) - {0}
+    clear = np.isin(lab3, list(keep))
     # enclosed holes of plain background (between a curled tail and the legs): tighter test, and big enough to be a hole
     tight = d < 9
     lab2, n2 = ndimage.label(tight & ~clear)
