@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -127,3 +127,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 4:50 PM ENG-39C BRIEF WRITTEN (reference/handoffs/briefs-1212/eng-39c.txt): B4 the outflow parade (beats 1 and 10, reused art, the
   hall mouth from prowler-lair.webp graded dark) + B5 the friends' chimney (pangolin steps, the bats' root, the salamander's light;
   the cub not in it, it runs in beat 10). Base ENG-39A b8eb7a322, ENG-39B merged by hash when final. Starts when a lane ends.
+- 4:53 PM LANE LOOK 27 (the lead opened each lane). ENG-39A: its stills found a rock slab drawn ~45 px inside its box over the
+  gate post (CHECKED: two FOUND-roof-inset pictures at 2d8f12b76; the post stands in open air, reads 'hop over'). GO on its fix: the
+  post scaled up whole (330 tall), box on the drawn post, a new wantFaults rule (nothing near sits low enough to clear it) with a
+  planted RED; no paint. NEXT LIST: artDress.ts:103 dresses solid blocks >=420 px with painted ground whose face may sit inside
+  its box: a possible live fault wherever a dressed block's side or underside meets him (the lead's read, not checked).
+  ENG-41A: acting on the send-back; lock head 102/102 identical (REPORTED); stopped its chain to find why sideways frames freeze
+  (a draw error the frame guard swallows?). ENG-TOOLS: seedlist 3-1 found 1/100 seeds with no way to the exit; it compares base vs
+  head the moment the seed is named. ENG-39B: last push 101b1dc4b, tracing one-hit runs on 3-79.
