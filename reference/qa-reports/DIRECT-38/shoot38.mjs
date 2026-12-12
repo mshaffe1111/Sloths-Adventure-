@@ -142,6 +142,11 @@ try {
         await step(330); await shot('14b-pitJ-toss-flying'); await step(900); await shot('14c-pitJ-first-ledge-lit');
         await stand(X.pitJLedges[0].x, X.pitJLedges[0].y); await bead({ ledge: LI.pitJ + 1 }); await step(1200); await shot('14d-pitJ-second-ledge');
       }
+      if (want('18')) {
+        // (the petals reading in the dark: the first row on the drip's floor, and the breather's reward)
+        await stand(560, Y.low); await bead({ x: X.drip, y: Y.low }); await step(1500); await shot('30-petals-start');
+        await stand(9560, Y.sh2b); await bead({ held: true }); await step(1500); await shot('31-petals-breather');
+      }
       if (want('9')) {
         await stand(X.soft2Ledge - 286, Y.sh2b); await bead({ held: true }); await step(1500); await shot('15-eyes-watching');
         await step(300); await send('fwd'); await step(900); await shot('16-eyes-leaving'); await step(1500); await shot('17-eyes-gone');
