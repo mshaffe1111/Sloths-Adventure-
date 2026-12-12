@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -189,3 +189,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 5:33 PM ENG-TOOLS pushed 2858ab855. Lock16 98/102 (moves only 1-1, 3-1, 4-1, 4-6); 3-1: 19 of 32 builds re-lay, exactly the builds
   with a band joint within the walk-across crack (7 at the 6 px joint walked in RealPlay, 12 at gaps 7-58 px by ENG-SLOT's flat-crack
   measure, REPORTED). RULED: the rule stays at SLOT.walk 60 (his feet cross any crack under 60, so it is a joint); proof decides.
+- 5:54 PM ENG-41A: its touched run (245 files) finishes ~6:45 PM, past its 6:23 hard stop (its first run was killed by the 30-min
+  background cap: its miss). RULED B: finish the touched run, then the head lock at 66498fe03; hard stop moved to 7:10 PM, checks
+  only, no new code. Everything else of its bar is in (REPORTED: bots 396/396, drawcheck PASS, planted REDs, tsc, generality).
