@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:57 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -150,3 +150,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   25 min box. (3) ENG-39A: YES to WantDef.calm 'walk'|'stay' (default stay; the cub walks), for the mum's 1450 px walk ENG-39B found.
   CORRECTION to the 4:53 PM next-list line: the inset is the bank painter's end face (groundPaint.ts:373, protoArt.ts:1265), not
   artDress.ts (ENG-39A, CHECKED by it in code): a live candidate wherever he meets a deep bank side or a hanging bank.
+- 4:59 PM ENG-39A FINAL CODE HEAD 21724b52a (WantDef.calm added; hash sent to ENG-39B). Its gate stills at 0b913fb6b ACCEPTED (the
+  lead CHECKED 12 frames: the post 330 tall reads unjumpable beside Pokey; the bat's flip and bloom; the cub lying down and the lift).
+  Final runs on 21724b52a running (tsc, generality, validateStage, bots 1-12 + --off, plants, lock, touched, drawcheck). Stills go in
+  as JPG from now on (54 MB of PNG this round).
