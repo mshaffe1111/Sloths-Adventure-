@@ -1,0 +1,48 @@
+# rescueWait.test.ts with firsttimer.ts from 5f27161e0 (the fix reverted, planted RED)
+TAP version 13
+# Subtest: a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+not ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+  ---
+  duration_ms: 322.671703
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/tools/inspect/rescueWait.test.ts:12:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    rescued to 2398,4371, then put back past the room at [{"x":2658,"y":4111,"t":3.03}]
+    + actual - expected
+    
+    + [
+    +   {
+    +     t: 3.03,
+    +     x: 2658,
+    +     y: 4111
+    +   }
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      x: 2658
+      y: 4111
+      t: 3.03
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/tools/inspect/rescueWait.test.ts:33:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1101.547048
+EXIT 1

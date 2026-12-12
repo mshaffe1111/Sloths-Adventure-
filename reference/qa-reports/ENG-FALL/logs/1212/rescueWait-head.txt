@@ -1,0 +1,18 @@
+# rescueWait.test.ts on 105060ce1 (the fix in)
+TAP version 13
+# Subtest: a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+  ---
+  duration_ms: 361.720961
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1167.528524
+EXIT 0
