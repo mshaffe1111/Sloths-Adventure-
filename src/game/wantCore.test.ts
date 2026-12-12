@@ -2,9 +2,9 @@
 // Dot's point after the setting's count, and the calm that stays. RED on db2b3351a (the module was not there), GREEN after.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkWant, newWant, stepWant, type WantScene } from './core.ts';
-import { FRUIT_BAT, JAGUAR_CUB, WANT_KINDS } from './kinds.ts';
-import type { WantDef, WantHero, WantRow, WantState } from './types.ts';
+import { checkWant, newWant, stepWant, type WantScene } from './wants/core.ts';
+import { FRUIT_BAT, JAGUAR_CUB, WANT_KINDS } from './wants/kinds.ts';
+import type { WantDef, WantHero, WantRow, WantState } from './wants/types.ts';
 
 const DT = 1 / 30;
 const hero = (o: Partial<WantHero> = {}): WantHero => ({ x: 0, y: 700, vx: 0, vy: 0, grounded: true, still: false, hanging: false, ...o });
