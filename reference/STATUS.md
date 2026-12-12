@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -158,3 +158,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   validateStage [] 3-81/3-80, bots 1-12 18/18 PASS and --off 18/18 FAIL, 10 plants RED; lock, touched, drawcheck running. Its
   stills now JPG (ddbd81bbb). RELEASE NOTE: t-eng-39a's history holds ~54 MB of PNG (2d8f12b76, 0b913fb6b): 3-9's release takes
   the lane by squash, never a merge commit. Look 28 armed (trig_01BpBV6vnpEfywQXJHYWvXuD). ENG-39C starts when ENG-39A is accepted.
+- 5:01 PM WORLD 4 GRIT, SIZED: t-eng-w4grit 4f2b1f74e from main (w4Grit.ts gritOf + w4GritFrames.test.ts, planted RED; the lead
+  READ the diff: CHECKED). ENG-41A's live scan (REPORTED; layouts 1-4 only): bad frames only in a rock's first 0-0.23 s on 4-1, 4-3,
+  4-4, 4-7, 4-9, and no such rock within 700 px of the spawn, so live players almost surely never see it; even in view it drops a
+  few frames, it does not end a stage. The lead had told Matt 'the picture can freeze': corrected to him the same hour. Rides
+  3-9's release.
