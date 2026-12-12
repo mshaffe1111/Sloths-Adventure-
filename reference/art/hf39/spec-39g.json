@@ -1,0 +1,89 @@
+{
+ "tag": "39g",
+ "edits": [
+  {
+   "name": "cub-stride",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "Change only the legs: the jaguar cub is mid-stride, walking forward to the right, one front leg reaching forward and the opposite back leg pushing back. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-crouch",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub crouches low and flat, ready to pounce: its head down, ears back, shoulders up, its mouth a little open in a small growl, its tail low. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-pounce",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub leaps forward and down in a pounce: its body stretched long in the air, front paws reaching forward and down, back legs trailing. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-sit",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub sits upright on its haunches, front legs straight, its tail curled round its front paws, watching quietly. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-lie",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub lies down flat on its belly, its chin resting on its crossed front paws, eyes half closed, calm and tired. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-chin",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub sits and lifts its chin up high, its head tipped back, so the tight plain iron collar round its neck is clearly shown; its eyes sad. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "cub-push",
+   "src": "b:hfpokey/edits/cub-iron-s11.png",
+   "prompt": "The jaguar cub braces low and pushes upward with its shoulders and the top of its head, its legs planted wide, as if lifting a heavy beam resting on its back. It still wears its plain iron collar. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, wreath, spiked collar",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1216,
+   "h": 928
+  }
+ ]
+}
