@@ -146,3 +146,76 @@ Round 1 check against the lead's rule (Matt, 12-04: pick by the story's feel and
   the old 4-7 switchback layout as a given (the beat is the chosen fall, not the layout) and the capuchins (no story beat calls for them).
 - Edited above in this same round: 4-7 no longer leans on w4LongDrop.ts's layout.
 Round 1 end (after the check): Fri Dec 11 22:22:07 EST 2026
+## Round 2 (the debate)
+
+Round 2 start: Fri Dec 11 22:28:42 EST 2026
+
+Read whole: Rater 2 (t-w4-rater-2 @ 62a3cfd9d) and Rater 3's revised round 1 (t-w4-rater-3 @ d29ea983e). Where all three agree I say so in
+one line. Where we differ, I name their strongest point and answer it or concede it. Game lens first: what's best about the game, and does it
+survive one thumb.
+
+**4-1: agreed by all three (beat and game).** Ninja Gaiden (14), the act card played as scenes between the climb's pitches. No debate.
+
+**4-2 The falls: I concede my game and my order. Now Demon's Crest (49), with the falls carrying the first glide.**
+- R3's strongest point: in Demon's Crest flying is exploring, not a longer jump: the air by the falls has rooms only gliding reaches, and Dot's
+  "Look at the up!" becomes the lesson. R2's: the feather drifting down shows him how, the day after the fall. Both are right. Teaching the
+  leaf here, where the feather falls, beats my 4-3 slot.
+- Contra III loses on my own lens: a set piece you stand and watch is one moment, not a stage. Wonder Boy III loses to both rebuttals: a
+  change of form is a power-up in spirit. Against R2's Castle of Illusion: its best thing is a look, and every World 4 stage gets painted layers.
+
+**4-3 Meeca's note: Braid (76), with R2 on the slot and on the game. I hold my rule: stillness builds, not pace.**
+- R2's strongest point: pace ("not in a hurry") isn't stillness, and World 3 already made stillness its rule (3-3, 3-4, 3-5, 1-7).
+- Answer: there's no slow walk on a phone pad (eaglet.ts's own header: "A phone pad has no walk-slowly"), so a pace rule on one thumb comes
+  down to creep or don't. Stillness is a clean yes/no a seven-year-old gets at once. It is also Grandma's line word for word, and World 3
+  hid with it where this builds with it (a frond bridge unrolls, a bud lifts him).
+- R3's 4-3, Jungle Hunt's boulders by ear: the boulders aren't Jungle Hunt's best thing (the list says vine swings and mixed modes), and
+  rocks falling on a rhythm is 4-1's rockfall. Its idea, Dot's thunder or horn, is too good to lose, so I put it in 4-4.
+
+**4-4 Both hands: Bionic Commando (11), R2's slot and beat, R3's horn line inside it. I move it from my 4-8.**
+- All three of us picked Bionic Commando; we only differ on where. R2's strongest point: "He still had hold of the vine. Both hands." A
+  sloth who just fell doesn't let go, so a stretch with no ground is the act card's fear turned into a strength. It belongs early.
+- I add R3's "Horns have somebody on the other end. Thunder doesn't." A storm, and the soldiers' horn somewhere above. The chimes swing
+  before a gust, and a horn means a line goes slack. Dot listens, the player learns to. One stage, two story lines, one game.
+- Against R3's Tower Toppler here: its doors as "a plant, not a door" are a nice match, but its best thing is the turning tower. That
+  belongs to the world's last climb (4-9), not a quiet middle.
+
+**4-5 Feathers: agreed game (Shadow Dancer, 24). On the beat I take R2's netting.**
+- R2's strongest point: the nets that tore Dot's feathers are a ladder to a sloth. He climbs the mesh and holds a gap open, and she picks
+  the knots he can't reach. That is better than my "tangle once": they trade what each can do, which is Shadow Dancer's best thing. Keep my
+  one beat inside it: once Dot catches in old netting and Pokey goes to her.
+- R3's shadow-hunt version puts the Sovereign here and leaves no room for 4-6's dive. I'd keep the eagle for 4-6.
+
+**4-6 Mid-dive: I concede Strider. Ori and the Blind Forest (84), R2's pick.**
+- R2's strongest point: "I'll wait till she's done" becomes "use what was meant to hit you". Her dive tears down the falls, and in its
+  wake he opens the leaf and rides it up. That is Ori's Bash, the thing players tell a friend about, done with Pokey's own leaf. It
+  turns my Contra III set piece from something watched into something played.
+- Strider loses: its best thing is speed and a sword. Pokey's hang under the cliffs is World 3's root creep again (3-2), only outdoors. R3's
+  Bionic here is answered at 4-4.
+
+**4-7 The chosen fall: I concede The Lion King. Sonic the Hedgehog (28), with R2 and R3.**
+- Their strongest point (both): the ground throws him and he rides it, so the slowest animal is the fastest thing on the mountain for a
+  minute, and "I'd rather not do it twice" becomes a fall he controls. It survives one thumb (hold right, tap for the leaf).
+- R3 is right that a chase is 1-8's shape. The Lion King's moment survives only as this stage's last beat: off the final lip on purpose,
+  into the white, and the leaf holds.
+
+**4-8 The General's hand: Kung-Fu Master (4), R3's pick. I drop the eaglets.**
+- R3's strongest point: the story never names eaglets, and the Sovereign's relief already has its reason in her orders and her honour.
+  "Mind the next collar... the General's hand is on every one of them" is the beat: collared lookouts holding her cliff, floor by floor.
+- Kung-Fu Master's best thing survives one thumb: you always know how far you've come (floor 3 of 5), each floor its own guard, got past
+  by a gust or a look away, never a punch. Its floors are long runs that switch direction, not a vertical climb, so it doesn't steal 4-9's climb.
+- Against R2's Yoshi's Island: STAGE-RULES §1 says carrying means no jump, no climb, no swing, which kills a cliff stage. Followers are
+  already World 2's (PLATFORMER-100.md lists Yoshi's Island there), and it is Matt's "Mario" warning.
+
+**4-9 The aerie: Tower Toppler (Matt's favourite), with R2. I hold it against R3's Super Meat Boy.**
+- R3's strongest point: the world's peak should be fair to both players, with short hard rooms and a respawn in about 2 s.
+- Answer: instant respawn is already in every stage (PLATFORMER-100.md marks Super Meat Boy "have": flags, safe-fall), so a stage built on
+  it has no idea of its own. Tower Toppler gives the peak an idea nobody has played in this game: the spire turns as he climbs, the
+  longest look down, "Nothing climbs my cliffs" answered with "Slowly". Short rooms with a flag at each go inside it, as Kung-Fu Master's floors do.
+
+**My slate after round 2:** 4-1 Ninja Gaiden (14), 4-2 Demon's Crest (49), 4-3 Braid (76), 4-4 Bionic Commando (11), 4-5 Shadow Dancer (24),
+4-6 Ori and the Blind Forest (84), 4-7 Sonic the Hedgehog (28), 4-8 Kung-Fu Master (4), 4-9 Tower Toppler (Matt's favourite).
+That's B1 x4, B2 x2, B4 x2 and the favourite. No series twice, no Mario, no Celeste, no Donkey Kong. The mix: up, glide, still, swing, together,
+ride the wind, fast down, floors, around.
+
+Round 2 end: Fri Dec 11 22:30:12 EST 2026
+
