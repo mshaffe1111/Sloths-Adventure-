@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -737,6 +737,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   fallJoints once on the FINISHED stage (stageGenerator.ts:3006-3007), marks kept off the stage; CONDITION: it runs after the roll's validateStage, so
   validateStage (slots on) over the finished post-fix builds of 1-1/4-1/4-6 layouts 1-16 both settings must be []; lock 99/102 only 1-1/4-1/4-6.
   Hard stop 9:28; by 8:45 it says which bar items move to tomorrow.
+  7:11 PM: The roadmap row's id: R-165.488 is TAKEN on the lead branch (REL caught it; the release line stops at .487) -> R-165.698, reserved on the lead
+  branch a9be04287 (roadmapcheck rows pass; its size S, not M: the lead's first row failed 'size M doesn't match 2 h'); REL adds the same row on the
+  refreeze. CI gates/drawcheck SUCCESS on f059af149 (REPORTED).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
