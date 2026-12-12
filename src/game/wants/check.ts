@@ -13,7 +13,7 @@
  *              into: the engine has no ceilings), or standing free with its top out of every jump from anything near (SHUT)
  */
 import { HAND_REACH, HANG_DROP } from '../rope.ts';
-import { DOUBLE_RISE, JUMP_RISE } from '../physics.ts';
+import { DOUBLE_RISE, FORGIVE, JUMP_RISE } from '../physics.ts';
 import { HERO_HALF_W } from '../predators/core.ts';
 import { castRow } from '../predators/registry.ts';
 import { WANT_KINDS } from './kinds.ts';
@@ -39,8 +39,11 @@ const GRAB_UP = 12;
 /** a hop from a lower floor reaches a seat up to this far over it (px; a double jump's rise, less a margin for his toes to land) */
 const HOP_UP = DOUBLE_RISE - 25;
 /** a free-standing wall is shut when nothing he stands or hangs on within `near` px of it (a double's carry off a ledge, and more) lies
- *  under `over` px below its top (a double jump's rise and a margin for his toes) */
-export const SHUT = { near: 450, over: DOUBLE_RISE + 30 } as const;
+ *  under `over` px below its top: his REAL reach, a double jump's rise and the lip's hoist onto a face whose top is that much over his feet
+ *  (physics.ts FORGIVE.mantle: 26 px, both settings), and a 15 px margin (ENG-39C's finding 12-12, the lead's ruling: DOUBLE_RISE + 30
+ *  left a wall shut by 4 px) */
+export const SHUT_MARGIN = 15;
+export const SHUT = { near: 450, over: DOUBLE_RISE + Math.max(FORGIVE.normal.mantle, FORGIVE.easy.mantle) + SHUT_MARGIN } as const;
 /** a climb's top is at the seat when it is this close to the seat's floor (px), and stands this close to the seat's floor's ends */
 const CLIMB_AT = { dy: 40, dx: 80 } as const;
 

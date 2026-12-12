@@ -13,7 +13,8 @@ import { layDirect, type DirectLayout, type Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { BAT_ROW, CUB_ROW, WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
 import { validateStage } from './levelCheck.ts';
-import { wantFaults } from './wants/check.ts';
+import { SHUT, wantFaults } from './wants/check.ts';
+import { DOUBLE_RISE, FORGIVE } from './physics.ts';
 import { hurt, newPredator, stepPredator, tellAt, tellOf } from './predators/core.ts';
 import { JAGUAR } from './predators/world3.ts';
 import { underWant } from './predators/ways.ts';
@@ -84,6 +85,16 @@ test('wantFaults: the toys are clean, and a planted fault of every test kind is 
     const ledge = { id: 9999, x: wall.x - 300, y: wall.y + 120, width: 150, height: 30, type: 'solid' } as Platform;
     const f = wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), ledge] });
     assert.ok(f.some((m) => /a jump could land him on it/.test(m)), f.join('; '));
+    // (ENG-39C's planted RED for the lip's hoist: a floor near it at the OLD shut line, DOUBLE_RISE + 30 under its top + 4, passed the old
+    //  rule; his real reach is DOUBLE_RISE + the 26 px hoist, so the new rule (that + 15) refuses it; and a floor past the new line passes)
+    {
+      const old = { id: 9997, x: wall.x - 300, y: wall.y + DOUBLE_RISE + 34, width: 150, height: 30, type: 'solid' } as Platform;
+      const f2 = wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), old] });
+      assert.ok(f2.some((m) => /a jump could land him on it/.test(m)), `the old shut line is in his real reach: ${f2.join('; ')}`);
+      assert.equal(SHUT.over, DOUBLE_RISE + FORGIVE.normal.mantle + 15);
+      const past = { ...old, y: wall.y + SHUT.over + 1 };
+      assert.deepEqual(wantFaults([b], { ...world(bat), platforms: [...(bat.platforms as Platform[]), past] }), []);
+    }
     // (a rope near it hung so his feet are within reach of its top: the same)
     const rope = { id: 99, x0: wall.x - 200, x1: wall.x - 100, y: wall.y - 20, g0: 770, g1: 770, required: false, look: 'root', speed: 85 } as unknown as Rope;
     const g = wantFaults([b], { ...world(bat), ropes: [...((bat.ropes ?? []) as Rope[]), rope] });
