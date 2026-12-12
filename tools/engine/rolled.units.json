@@ -5,6 +5,7 @@
     {"test": "tools/engine/seedlist.test.ts", "minutes": 2.4},
     {"test": "tools/engine/finishProbe.test.ts", "minutes": 6.7},
     {"test": "tools/engine/yield.test.ts", "minutes": 0.1},
+    {"test": "tools/team/accept.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/travelBots.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/sweeper.test.ts", "minutes": 0.1},
     {"test": "tools/inspect/chaseBots.test.ts", "minutes": 0.3},

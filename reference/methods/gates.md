@@ -37,6 +37,10 @@ Last proven: 2026-11-01, kaizen-gates (built clipcheck, playerText.test, knownch
 
 In CI (`.github/workflows/deploy.yml`): the test shards and `gates.yml` (artcheck, the build and chunkcheck, knowncheck and clipcheck on one runner; drawcheck on its own runner) run side by side. `publish` needs all of them, so a failing gate blocks the live site.
 
+## Accepting a lane's head (ENG-TOOLS, 12-12)
+`npx tsx tools/team/accept.ts <lane-branch> <code-hash>` exits 1 unless reference/qa-reports/<LANE>/ (t-eng-fall -> ENG-FALL) holds, FIRST LINE naming the hash: LEVEL (DIRECT-/LEVEL-) a `# unit <hash>` log; ENGINE (ENG-) a `# touched <hash> base <base>` log AND a lock log with its `lock: N/M stages unchanged` line. Each run log lists its files as `# file <path>` lines (every file of deploy.yml's suite, or touched.ts's base..hash list) and ends `# fail 0` (`EXIT 0` if any); code changed after the hash fails it. One line out names the log read.
+Write a run log: `H=$(git rev-parse HEAD); L=$(npx tsx tools/team/accept.ts --list unit); { echo "# unit $H"; printf '# file %s\n' $L; npx tsx --test $L; echo "EXIT $?"; } > logs/unit-$H.txt 2>&1` (engine: `--list touched <base>`, first line `# touched $H base <base>`). The lead runs it before accepting any head; tests: tools/team/accept.test.ts.
+
 ## Reading a breach
 - **clipcheck**: each line is `✗ <kind> <selector> "<text>" (<detail>)`, then where it was seen: `<screen> @ <up|side>/<fresh|old|done>`.
   - Kinds: `cut` (past an overflow-hidden box, or off the screen's side); `overflow` (bigger than a box that doesn't scroll); `small` (tap area under 44 px; the size is printed); `inset` (a tap target inside the notch, status-bar or gesture band).
