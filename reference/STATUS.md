@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -49,7 +49,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
-4. Tools: castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
+   beats.ts's rot hop; validate.test 40-43 green, then into CI; it moves the meter, bot plans, seed lists, calibration: plan first);
+   castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
@@ -256,3 +258,14 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   start lays it empty, the softlock guard, the parade never touches him. No new type fields. Its firsttimer.ts hunks don't
   overlap t-eng-fall's (7725 vs 6079/8373): clean for the release merge. ENG-39B: no push since dafccd883 (touched running).
   ENG-TOOLS: no push since e9476ebd7 (seedlist --check). ENG-CI: branch pushed at base, plan due ~6:47. Look 31 armed.
+- 6:38 PM ENG-CI PLAN (a) at 6:37 PM (REPORTED, each of the 16 run alone on db2b3351a): 11 PASS; 5 FAIL, 15 tests. CORRECTIONS to the
+  lead: validate.test is the FUN validator (tools/validate), NOT validateStage (its tests run in CI and pass); and a 5th file,
+  world1.test.ts, fails 7/7, stale by its own header (the World 1 'before'). Causes: stumps, support, validate 16 (chase) and
+  world1 are STALE readers of code changed on purpose (first-bad commits named). validate 40-43 NEVER passed on main: they hold
+  engine-mixer abd5a588b's route rules (never merged); today tools/inspect/route.ts draws moves the game can't make (a drop
+  through his own branch, a jump through a ledge) = a fault in the CHECKING TOOLS (the meter, the bots' planning, teachFirstScan),
+  not in game code (the lead CHECKED: no src/ importer of route.ts). RULED: GO on stumps, support, validate 16, world1 (A: flip to
+  the after; any old fault still shown comes to the lead as a level finding), the files named on deploy.yml + candidate.yml. The
+  ROUTE fix is its own job ENG-ROUTE AFTER 3-9's release (it moves the meter, bot plans, seed lists and calibration while 3-9's
+  lists are proven); validate.test.ts stays on the known list with its why reworded to tests 40-43 and ENG-ROUTE. Budget 1 h 30
+  from GO, hard stop 2 h 30. NEXT LIST gains ENG-ROUTE.

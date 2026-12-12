@@ -10,8 +10,8 @@ WHY: src/game/ciTests.test.ts requires every test file to be run by a workflow O
 shrink-only debt). Three of them fail on live main (the lead CHECKED in a clean main worktree): src/game/mixer/stumps.test.ts
 'no log on a stump was laid' (1 fail), src/game/mixer/support.test.ts 'a stone step seated on a deep bank stands; the same stone
 moved over air still FAILS' (1), tools/validate/validate.test.ts (5: tests 16 chase outrun; 40-42 route walk-off / jump-down /
-fall-zone; 43 rotten wood). validateStage is on every builder's bar, so its own tests failing matters most. A test never run
-guards nothing.
+fall-zone; 43 rotten wood). (CORRECTED 12-12 by ENG-CI: that is the FUN validator, tools/validate; validateStage's own tests
+run in CI and pass.) A test never run guards nothing.
 
 THE JOB: ciTests.known.json goes to EMPTY. For each of its 16 files, in this order (validate.test, stumps, support, then the rest):
  1. Run it on the base; log its result.
