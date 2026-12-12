@@ -396,3 +396,37 @@ The mix check still holds: ↑ → → ↑ ↑ ↑ ↓ → ↑ (4-4 to 4-6 all g
 Wind is in 4-2, 4-6, 4-8 and 4-9; birds in 4-5 (Dot), 4-6 (the dive) and 4-8 (the chicks).
 
 Round 2 end: Fri Dec 11 22:30:29 EST 2026
+
+---
+
+## ROUND 3, the vote
+
+Round 3 start: Fri Dec 11 22:30:51 EST 2026
+
+Read whole: Rater 1's round 2 (t-w4-rater-1 at 67b5ef027b42dc32baf1f74b8999b882f8baa673) and Rater 2's round 2 (t-w4-rater-2 at
+fbe651bea146988c3d3490ac76aefac0860aeac1). In round 2, Rater 1 and I crossed: each of us took the other's case. So I vote below on the
+merits as they stand now, with the player lens first, and say where my round 2 changes.
+
+| Stage | Beat | Game | Why (one line) |
+|---|---|---|---|
+| 4-1 | Out of the gorge: the act card climbed, Dot on his claw | Ninja Gaiden (14) | All three agree: the story played in scenes between the pitches, so the fall has weight in play. |
+| 4-2 | The falls: the feather, her dive, "I'll wait till she's done", his first leaf on her wake | Ori and the Blind Forest (84) | Changed from Wonder Boy III, which Rater 1 itself dropped: Rater 2 is right that the dive is in the falls scene, and riding her wake is one input a kid gets, the leaf taught gently where the feather shows how. |
+| 4-3 | Meeca's note: "only opens for people who aren't in a hurry" | Braid (76), rule: stillness grows the path | Slot moved to 4-3 with both raters. Stillness is no input, so a seven-year-old gets it first try. A pace rule on one thumb is creep or don't (eaglet.ts's header: "A phone pad has no walk-slowly"). |
+| 4-4 | Both hands: the storm, the soldiers' lines strung across, no ground | Bionic Commando (11) | All three chose this game, and two put it here: the act card's "both hands" turned from fear into strength, with the jump given up. |
+| 4-5 | Feathers: the netting that tore Dot's feathers, climbed as a team; once, Pokey frees her | Shadow Dancer (24) | All three: the partner who does what you can't, and the one time Pokey goes back for her ("Dot. Turn around."). |
+| 4-6 | Thunder or horn: after the halfway the soldiers are above; mountain rocks fall slow, soldiers' rocks follow a horn | Jungle Hunt (2) | With Rater 2: the world's only dodge stage and its only hurry stage before 4-7. The player learns to listen like Dot, and Jungle Hunt's best thing is "leaping over obstacles" with arcade timing (list #2), not only its vines. |
+| 4-7 | Not falling: down the gorge fast by choice, ending in the chosen step off the last lip into the white | Sonic the Hedgehog (28) | All three now: two minutes of joy for one thumb (hold right, tap the leaf), and Rater 1's chosen fall is the last beat. |
+| 4-8 | The General's hand: collared lookouts hold her cliff floor by floor ("it does not ask") | Kung-Fu Master (4) | With Rater 1: the kid always sees how far he's come (floor 3 of 5), each floor got past by a gust or a look away, never a punch. Yoshi's Island fails STAGE-RULES §1's carry rule on a cliff, and it's a Mario game. |
+| 4-9 | Nothing climbs my cliffs: "How?" "Slowly." Her spire, climbed around to her door | Tower Toppler (Matt's favourite) | All three: the turning spire is what a player tells a friend. A flag on every ring keeps the peak fair to the kid. |
+
+My vote's spread: block 1 x5 (14, 11, 24, 2, 4), block 2 x1 (28), block 4 x2 (84, 76), plus Matt's favourite. No series twice, no
+Mario, no Celeste, no Donkey Kong, no Metroid. The mix runs climb, ride the air, puzzle, swing, team climb, dodge, speed, floors, around.
+The tempo runs patient, gentle, still, committed, together, hurry, joy, steady, mastery, and no two neighbours share one.
+
+Changed since my round 2, and why: 4-2 Wonder Boy III to Ori (Wonder Boy III's own champion dropped it, and Rater 2's falls-scene point is
+right); 4-3/4-4 slots swapped to match both raters; 4-6 Ori to Jungle Hunt (Ori is now 4-2, and Rater 2 took my horn beat to 4-6); 4-8 Bionic
+Commando to Kung-Fu Master (Bionic is at 4-4 with both raters, and Rater 1's carry-rule case against Yoshi's Island holds). For the lead's count, I expect:
+4-2 Ori (Rater 2 and me), 4-6 Jungle Hunt (Rater 2 and me), 4-8 Kung-Fu Master (Rater 1 and me), and every other stage agreed by all three
+or by two. Rater 1's 4-2 Demon's Crest and 4-6 Ori, and Rater 2's 4-8 Yoshi's Island, are the single votes.
+
+Round 3 end: Fri Dec 11 22:31:38 EST 2026
