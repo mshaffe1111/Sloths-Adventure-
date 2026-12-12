@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -948,6 +948,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Its roadmapcheck FAIL (13 'commit not in this history') is the main base lacking lead-branch rows: not its diff (docs only).
 - 10:22 PM: APK (CHECKED by the API): run 48922322094 attempt 2 completed SUCCESS; Releases shows v0.10.10-54 "Sloths Adventure v0.10.10
   (Dec 11, 2026)", app-debug.apk 191,877,054 bytes, published 03:09:35Z. Publish run 48922322099 in progress (the tests, then gh-pages).
+- 10:28 PM: WORLD 4 ROUND 1 DONE, all three (files READ by the lead: a 4+ game shortlist with list numbers on every stage; beats from
+  the story; docs only). Their own picks (list number): R1 game 3e1aee550: 4-1 Ninja Gaiden 14, 4-2 Contra III 34, 4-3 Wonder Boy III 19,
+  4-4 Braid 76, 4-5 Shadow Dancer 24, 4-6 Strider 18, 4-7 The Lion King 37, 4-8 Bionic Commando 11, 4-9 Tower Toppler (fav).
+  R2 story 62a3cfd9d: Ninja Gaiden 14, Castle of Illusion 26, Braid 76, Bionic Commando 11, Shadow Dancer 24, Ori and the Blind Forest
+  84, Sonic 28, Yoshi's Island 44, Tower Toppler. R3 player d29ea983e (revised): Ninja Gaiden 14, Demon's Crest 49, Jungle Hunt 2,
+  Tower Toppler, Shadow Dancer 24, Bionic Commando 11, Sonic 28, Kung-Fu Master 4, Super Meat Boy 77. No Mario, Celeste or Donkey Kong
+  from any. GO FOR ROUND 2 (the debate) sent to all three with the other two branches; budget 15 min.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
