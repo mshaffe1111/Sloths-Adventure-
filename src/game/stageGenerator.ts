@@ -63,6 +63,7 @@ import { buildFork, forkDelta, planFork, FORK_MIN_DELTA } from './stageForks.ts'
 import { hazardBlocks, jumpEdges } from './stageMetrics.ts';
 import { MODEL_FAST, MODEL_TYPICAL, fastFloor, modelStage, targetSeconds } from './stageTime.ts';
 import { driftX, logLayout, riverRecipes, LOG_DROP, LOG_HEIGHT, surfaceBelowBank, type RiverRecipe, type RiverZone } from './river.ts';
+import { fallJoints } from './gen2/pipeline.ts';
 
 export interface GeneratedStage {
   config: LevelConfig;
@@ -3005,6 +3006,9 @@ function generateStageOn(config: LevelConfig, difficulty: Difficulty): Generated
     const stage = listed
       ? playFinish(listed, buildPlayStage(config, listed.kit(), playSeedFor(config.id, layoutVariant ?? 1), difficulty), difficulty)
       : roll11 ? w1Finish(buildPlayStage(config, w1World(), seed11, difficulty)) : buildGen2ForGame(config, difficulty, layoutVariant ?? 1);
+    // (ENG-FALL, the lead's ruling A 12-11: no walk-under joint at a soft pit's floor or a catch bough, judged on the FINISHED stage, so a
+    // world's own finish (World 8's fungus columns) is there first: gen2/pipeline.ts fallJoints)
+    fallJoints(stage.platforms);
     // (Easy's own goal for the stage, as the first-timer kid bot measured it: easyStage sets it, withGoals leaves it)
     const easyGoal = GEN2_STAGES[config.id]?.easyGoal;
     if (difficulty === 'easy' && easyGoal !== undefined) stage.easyGoal = Math.min(easyGoal, stage.enemies.length);
