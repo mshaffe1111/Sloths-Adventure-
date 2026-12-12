@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -853,6 +853,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   lines vs f1924505d; code head still 8ee4c43f5). Adds (CHECKED in the logs): the live rolls rollGuard named, fallScan both settings, base
   -> head: 4-1 L72140 2/2 -> 0/0; 4-6 L217225 2/2 -> 0/0, L654936 0/2 -> 0/0, L978723 4/4 -> 0/0. Named NOT DONE: fallScan of every live
   stage at layouts 1-200 (done: W1-4 at 1-40, the three stages at 1-200). It says it stopped every process it started; the session is archived.
+- 9:35 PM: MATT 9:34 PM: "you can release the games, the levels. We'll have to also design what level or world 4 is going to be like."
+  = his "push". PR #86 OPENED by the lead (NON-DRAFT): release-0.10.10 -> main, head 4e5fa2ababb24487634926453c2abacd0c3f00f4, body =
+  REL-1211's PR-BODY.md + Matt's test link line, ending with the lead's session link (CHECKED: draft=false; mergeable true, state clean).
+  Matt merges; the lead never merges. After the merge: the three runs on the merge commit, the live title 0.10.10, the APK on Releases
+  (methods/release.md). WORLD 4: the lead told Matt 3-9 ("The Prowler's Ring", World 3's finale) is still unbuilt, and asks ONE
+  question on how World 4 is designed (its 11-19 outline: WORLD-3-PLAN.md section 5 at 9b3ef69f2; 4-1's bots fail on main, ENG-FALL).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
