@@ -108,14 +108,18 @@ try {
       for (let i = 0; i < 80 && (await read((rx) => { const e = window.__engine(); const r = e.proto.w4.rocks.find((q) => q.x === rx); const ph = (() => { const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; const s = (((e.gameTime - r.offset) % r.every) + r.every) % r.every; return s < warnAt ? 'idle' : s < warnAt + r.warn ? 'warn' : s < warnAt + r.warn + fallT ? 'fall' : 'shatter'; })(); return ph !== 'fall'; }, R.rock)); i++) await step(100);
       await step(150);
       await shot('4-under-the-overhang');
-      // 5: creeping on the root over the pit
-      await stand(R.pit[0] - 20, R.ledge, 1000);
+      // 5: creeping on the root over the pit, under the cut ledge's lip: hung on the root a little way out (as the engine's own grab
+      //    sets him: engine.ts, the rope's hang), then the real right key creeps him along it
+      await read((px) => {
+        const e = window.__engine(); const p = e.player; const r = e.ropes.find((q) => q.look === 'root');
+        e.ropeId = r.id; e.ropeGrace = 0.25;
+        Object.assign(p, { x: px, y: r.y + 86, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true, isVineSwinging: false, facing: 1, invincibleTimer: 0 });
+      }, R.pit[0] + 120);
+      await step(1200);
       await page.keyboard.down('ArrowRight');
-      await page.keyboard.down('ArrowUp');
-      for (let i = 0; i < 60 && !(await read(() => window.__engine().player.hanging)); i++) await step(100);
-      await page.keyboard.up('ArrowUp');
-      for (let i = 0; i < 25; i++) await step(100);
+      for (let i = 0; i < 20; i++) await step(100);
       await page.keyboard.up('ArrowRight');
+      await step(300);
       await shot('5-root-creep');
       // 6: the crumbling shelf, from its near lip
       await stand(R.crumble - 140, R.ledge, 1400);
