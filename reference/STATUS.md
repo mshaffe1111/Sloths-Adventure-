@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -135,3 +135,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ENG-41A: acting on the send-back; lock head 102/102 identical (REPORTED); stopped its chain to find why sideways frames freeze
   (a draw error the frame guard swallows?). ENG-TOOLS: seedlist 3-1 found 1/100 seeds with no way to the exit; it compares base vs
   head the moment the seed is named. ENG-39B: last push 101b1dc4b, tracing one-hit runs on 3-79.
+- 4:56 PM DIRECT-39 BRIEF WRITTEN (reference/handoffs/briefs-1212/direct39.txt), so the level starts the moment ENG-39C is accepted.
+  The lead's words for 3-9, beyond the 4:11 PM pairs (Matt's hand-over): bat teach 'That bat's all on its own. I think it wants
+  company.' / point 'The empty hook! Hang there next to it.' / calmed 'Look! It's copying you.'; mum point 'Her baby's up there!
+  Bring it down to her.'; salamander point 'Too fast! It can't see. It follows your footsteps.'; cub teach 'It's scared of us. Let's
+  show it we're not scary.' / point 'Climb back up and sit by it. Every time.'; chimney 'They came back. For us!'. Map row: 'Everyone
+  Who Hurried' / 'Every creature here wants something. Find out what, and help.'; wayside (Pokey) 'Slow is how you notice who needs
+  you.'; the clue 'Claw Marks' kept.

@@ -1,0 +1,83 @@
+DIRECT-39: 3-9 "EVERYONE WHO HURRIED", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+BASE, built by you as your FIRST step: branch t-direct-39 (check it is free) from ENG-39C's final head, which already holds ENG-39A's and
+ENG-39B's finals on main db2b3351a (0.10.10 live). The lead gives ENG-39C's hash (full 40 characters) in your start prompt. A merge
+conflict in engine code is an engine fault: STOP and tell the lead. If you start before ENG-39C's head is accepted, READ AND PLAN ONLY
+until GO.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf39/README.md (3-9's painted pieces and their sizes). The
+design: `git show origin/t-board-39:reference/design/v2/3-9.md` section 6 (the beats and the numbers) and section 2 beats 9-10. On your
+base: src/game/wants/types.ts (WantRow: hook, seat, teach, opens, say) and wants/kinds.ts (the bat, the cub, the pangolin mum, the blind
+salamander), src/game/direct/lay.ts (Beat.wants, the parade and chimney rows ENG-39C added, eyes, dark), level38.ts (how a direct level is
+written), the toys 3-77 to 3-81 (each piece laid alone), and the reports' "what changed" and "found" lines only: ENG-39A, ENG-39B,
+ENG-39C (reference/qa-reports/ on your base).
+
+THE LEVEL (the board's mix, Matt 12-04: beat 9 is THE FRIENDS' CHIMNEY, the cub's collar kept): every creature wants something different,
+and Pokey is kind to each with one of his own moves (hang beside, carry, lead slow, sit with). Nothing is beaten, only helped. One calmed
+sign for every creature (the kit's bloom); one cheap "not that" bump, never a stun; Dot points after 2 wrong tries (Easy 1). About
+21,600 px. It ends with nobody calmed: Pokey walks into the dark the others are leaving.
+ 1 wrong way (~3,000 px): little animals pour past him out of the dark (the parade, the beat-1 crowd); nothing hurts. Dot's start pair.
+ 2 the bat that wants company (~1,600 px): it hangs by an empty hook over a shut gap; he hangs on the hook beside it 2 s; it flips to
+   match him; the gap opens. THE LOOP IS TAUGHT HERE: the tell, the kind act, the calmed sign, with Dot's teach line before it.
+ 3 the pangolin mum (~2,600 px): her first roll slow and harmless; then jump her rolls, climb to her pup, carry it down to her.
+ 4 the blind salamander (~2,800 px): lead it home at its pace (110 px/s) past spore puffs; get 300 px ahead and it turns back; its
+   crack lights the way on.
+ 5 two at once (~2,400 px): lead the salamander's sibling across the pangolin's rolling lane: the order and the timing are the puzzle.
+ 6 flag, heart, breather at the end of 5 (no length of its own): Dot's hurry pair.
+ 7 the cub on the bridge (~1,800 px, about 28 s, Easy 3 rounds): the collared cub drops where he was; its first drop hits a fallen fruit
+   (taught, safe); he climbs back up to sit beside it; the roof ring lights a quarter a round; round 4 it lies down; Dot sits with it.
+ 8 the collar (~1,400 px): it shows its iron collar; Dot's collar pair; it lifts the bar with its shoulder and walks him across.
+ 9 the friends' chimney (~3,200 px): it cannot be climbed alone; the pangolins curl into steps, the bats hang a root, the salamander
+   lights the crack. Dot's one line when the first friend comes.
+ 10 against the flow (~2,800 px): everyone he helped runs out past him, each looks at him once, wearing its bloom; the Prowler's hall
+   mouth far off with its eye pair; Dot's last pair; Pokey walks in. The exit.
+Flags under 2,300 px apart, one before the cub and one at the chimney's foot. Every first appearance is SAFE and TAUGHT, with time to
+read. EASY (never harder in any number): rolls slower and fewer; the salamander follows from 450 px; the bats never come down; the cub
+needs 3 rounds; Dot points after 1 wrong try; a heart by every flag. UPRIGHT: each creature, its tell and Pokey in one screen.
+RULED OUT: the millipede, the cricket, the porcupine, the horn, every stun (punch, drum), the chamber; the Prowler as anything but his
+eyes and his hall's dark; anything from another game's names, characters, art or layout.
+
+THE WORDS (decided by the lead under Matt's hand-over; verbatim; held in ONE place each and in directLevel39.test.ts; "+" = a second card;
+Dot unless marked; a want's point and calmed lines go in its row's `say`):
+ start (beat 1): "Everybody's going the other way." + Pokey: "More room for us."
+ the bat, before it (teach): "That bat's all on its own. I think it wants company."
+ the bat, point: "The empty hook! Hang there next to it."
+ the bat, calmed: "Look! It's copying you."
+ the mum, point: "Her baby's up there! Bring it down to her."
+ the salamander, point: "Too fast! It can't see. It follows your footsteps."
+ the breather (beat 6): "Can we hurry? Just a little?" + Pokey: "They're hurrying enough for all of us."
+ the cub, before it (teach): "It's scared of us. Let's show it we're not scary."
+ the cub, point: "Climb back up and sit by it. Every time."
+ the collar (beat 8): "Pokey. He's wearing one. He's only little." + Pokey: "Meeca said be kind to them."
+ the chimney, the first friend: "They came back. For us!"
+ out (beat 10): "They're all running from where we're going." + Pokey: "Then somebody should go."
+ REPLACED (old 3-9 "The Prowler's Ring"): stagePlan.ts world 3 row 9 -> S('sprint', 'Everyone Who Hurried', 'Every creature here wants
+ something. Find out what, and help.') with a comment like 3-8's; the wayside line way.3-9 (dotLinesData.ts) -> Pokey: "Slow is how you
+ notice who needs you." (both columns, as way.3-8's row). KEPT: the clue 'Claw Marks' (src/components/stageClue.ts:47). The old 3-9's
+ hint rows go dead as 3-8's did: not yours to delete, but NONE may show in a still. A test that holds the OLD 3-9 is replaced by what the
+ new 3-9 is, named in your report; a check that reads every stage is never loosened.
+
+THE JOB (data only): src/game/direct/level39.ts, its line in direct/registry.ts, directLevel39.test.ts, and the text rows above. An engine
+or piece fault STOPS you: one line to the lead with the log; never patch it in the level.
+
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 10 beats with x and y ranges; each want row: its kind, hook or seat or teach,
+opens; the pup's ledge and the mum's lane; each salamander's home crack and the spore puffs; the cub's bridge, fruit, seat and bar; the
+chimney's pieces and the wants they name; the two parades and their rows; the hall mouth and its eyes; each flag and heart; where each
+line is said) and WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): tsc; registrycheck 3-9 PASS; the whole unit suite once in the background right after it is laid (every
+red read); layDirect's checks clean on 3-9 both settings (wantFaults, the chimney's softlock guard, the gate rule); directLevel39.test.ts
+green; castBots 3-9 seeds 1-40 both settings: every tier to the exit, no run under 2:00, the quick median >= 2:20, 0 strands, 0
+put-pasts (a bot put past a want proves nothing), rescues named; a planted skill-off FAILS (each want skill off in turn: hang, deliver,
+lead, sit); seedlist --check both settings; paintcheck on 3-9 (`npx tsx tools/engine/paintcheck.ts --stages 3-9 --known`): the old
+3-9's ids in tools/engine/paintcheck.known.json that your level fixed come OFF that shrink-only list in your branch; the lock vs your
+base: ONLY 3-9 moved; drawcheck 3-9 ALONE both ways; the lines trace on 3-9 (says.mts + trace.py, lessons off AND a fresh save): every
+line ok; stills of every beat from the real game, 390x844 and 844x390 (the crowd going past; the bat's tell, his hang, its flip and the
+gap opening; the mum's first roll, the pup carried, her curl; the salamander turning back, dozing, home and lit; the two at once; the
+cub's first drop on the fruit, him seated, the ring by quarters, it lying down, Dot beside it; the collar and the bar lifting; the chimney
+from below with each friend arriving and mid-climb; the friends going past him with their blooms; the hall mouth and its eyes; the card).
+Say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-39/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 2 h, cost, every counts line,
+the stills, "Learned". CLOCK: budget 2 h from GO; the lead re-decides at 3 h. Done only when the lead has played it to the exit.
