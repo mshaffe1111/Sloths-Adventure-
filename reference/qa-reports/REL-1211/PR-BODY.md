@@ -1,7 +1,7 @@
 # Release 0.10.10: three new World 3 stages: Grandma's Things (3-6), The Hidden Door (3-7) and Throw the Light (3-8)
 
 **Candidate:** `release-0.10.10` @ `4a0c214f02c04599b7a5bcd6bebd784e855402b6` (FREEZE 2, the refreeze; code = `ce4e06fc5`). Commits after it
-on the branch are report-only (`reference/qa-reports/REL-1211`, `[skip ci]`). Its full candidate run: **48911206870**, CI_RESULT_PENDING.
+on the branch are report-only (`reference/qa-reports/REL-1211`, `[skip ci]`). Its full candidate run: **48911206870, success, 31 of 31 jobs**, with head_sha = that commit.
 Freeze 1 (`f059af149`, run 48900395973: 28 of 31 jobs green) found three reds, each fixed at its root before the refreeze (below).
 
 **Built on 0.10.9** (main `717888b01`, PR #85). It carries no other release. 0.10.10 never shipped alone: 3-6 was held for this one merge
@@ -49,8 +49,24 @@ its re-emitted inventory, two reference cradle cuts), resolved per the lead's ru
 | rollGuard.test.ts: 3-8's quick-player clock 92 s (needs 120); walk-under slots on sampled 3-1/4-1/4-6 rolls outside layouts 1-16 | CI 48900395973 test (4) | ENG-QUICK `7a36c9c95`: the route clock counts the bead room (3-8 92 -> 139 s); the roll guard judges as on main, naming R-165.698 |
 | 3-7's sheet row listed the grotto sheet once 3-8's grotto-only key met it | the scratch trial's stageSheets.test | 3-7's row `['hum-thread']` (the lead's ruling 5:15 PM) |
 
-## The checks
-CHECKS_TABLE_PENDING (REPORT.md has every row; filled with run 48911206870's jobs when it ends)
+## The checks (REPORT.md has every row with its log; on freeze 2 `4a0c214f0` unless the row names freeze 1 `f059af149`, whose code differs
+only by level38.ts's petals, stageTime.ts's extraction, eraRoll.ts and the ROADMAP row: `final/refreeze-diff-f059af149-ce4e06fc5.txt`)
+| Check | Counts line | Result |
+|---|---|---|
+| CI candidate run 48911206870 | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 8:12-8:48 PM ET | success |
+| CI suite, 6 shards | 946 / 825 / 834 / 1089 / 795 / 885 = **5,374** tests, 0 fail, 3 todo (the same three as 0.10.10's 3-6 run); by name vs REL-1210's 5,260: +120 / -7, all 127 located in a changed test file | PASS |
+| CI gates | tsc; "art check: 1072 images"; "chunkcheck: PASS"; knowncheck ("paintcheck.known.json: 361 entries, 11 fewer than the base"); generality 26/26 known; coveragecheck; "roadmap: 508 open, 62 done"; timecheck; clipcheck "PASS (83 known)"; kbdcheck "PASS" | success |
+| CI drawcheck / slotcheck / paintcheck / rolled / seedlists | "played 48 of 48", PASS; "32 slots found, 32 listed; 0 new"; PASS x3, 0 new; 573 tests (572 + 1 todo), names identical to REL-1210's; 7 of 7 | success |
+| lock x2 vs 0.10.9 (main `717888b01`), 16 layouts x both settings | "99/102 stages unchanged", only 3-6, 3-7, 3-8; run1 == run2; byte-identical before and after ENG-QUICK | EXIT 0 |
+| registrycheck; roadmapcheck | PASS (7 hand-made levels' sheets 3-2 ... 3-8); PASS | EXIT 0 |
+| castBots seeds 1-40, both settings, every tier, rows read | 3-6: 0 rescues, 0 lives; 3-7: 13 R2-miss + 2 crawl-root rescues (known), 0 lives; 3-8: 1 shaft rescue (known), 11 water lives (known); all 1,080 runs to the shrine; 0 RED | EXIT 0 |
+| rollGuard + petals + directLevel38; the delta (189 files) | 51/51; "# tests 1789 # pass 1788 # fail 0 # todo 1" (f059af149) | EXIT 0 |
+| drawcheck alone (f059af149) + 3-6/3-7 + 3-8 | "played 48 of 48", "PASS (911 s)"; 4/4 PASS; 2/2 PASS (freeze 2) | EXIT 0 |
+| clipcheck; vite build + chunkcheck; build:store (f059af149) | "PASS (83 known)"; "chunkcheck: PASS"; "Store build check passed" | EXIT 0 |
+| huntedBots / --pebbles; validate + world1; gait; castBots.test (f059af149) | 3/3 every tier / child Easy 1/3 (known, REL-1210's); 38/50, the 12 fails identical to REL-1210's (inherited); 23/23; 29/29 | as REL-1210 |
+| sayspage 3-6, 3-7 | "no engine, or the stage's last giant is no closing": CANNOT RUN (no closing giant), NOT a pass; the page traces stand in | see traces |
+| page plays (vite dev, fresh saves): 3-6, 3-7 (f059af149), 3-8 (freeze 2), each adult N upright / adult N sideways / kid E upright / middle E sideways | all twelve to the SHRINE, 0 lives, 0 hits, 0 rescues, 0 page errors, 0 console errors; lines traces: 3-6 BAR PASS x4; 3-7 the three ruled lines; 3-8 BAR PASS x3 + Pokey's last line said at the shrine (known) | EXIT 0 x12 |
+| test page build + smoke (freeze 2) | "427 new/changed, 0 removed"; "smoke: OK" | EXIT 0; not published (the lead publishes) |
 
 ## Google Play: PLAY-STORE-RULES §6
 What 0.10.10 changes in the app (`git diff 717888b01 e211e23f7 -- src`, 178 files, `final/playstore-diff-e211e23f7.txt`; freeze 2 adds

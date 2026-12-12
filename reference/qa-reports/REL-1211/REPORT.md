@@ -1,11 +1,14 @@
 # REL-1211: the 0.10.10 candidate (3-6 "Grandma's Things", 3-7 "The Hidden Door", 3-8 "Throw the Light")
 
-**NEXT STEP (the lead):** CI_NEXT_STEP_PENDING
+**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `4a0c214f0` (CI run 48911206870: success, 31 of 31 jobs) and every
+local check below is run. Publish Matt's test link (your own pre-built one, same code `ce4e06fc5`; I built and smoke-tested one on the frozen
+head and did NOT publish it), and on Matt's word "push" open the PR `release-0.10.10` -> `main` with `reference/qa-reports/REL-1211/PR-BODY.md`
+(not a draft). Nothing else is open against main.
 
 **FROZEN HEAD (freeze 2, the refreeze): `4a0c214f02c04599b7a5bcd6bebd784e855402b6`** on `release-0.10.10`, pushed 8:12:11 PM ET 12-11 (from
 `date`), no [skip ci]; code = `ce4e06fc55f4704ba717f67485e6f191caac8486` (`git diff --quiet` outside this folder). Every commit after it is
 report-only (`[skip ci]`; CHECKED: the branch's runs list shows no run after 48911206870). Its CI run: **48911206870** (head_sha 4a0c214f0):
-CI_RESULT_PENDING. Freeze 1 `f059af149` (6:44:52 PM; run 48900395973: 28 of 31 jobs green) found three reds; each fixed at its root (below).
+**completed success, 31 of 31 jobs** (01:12:13Z-01:48:23Z = 8:12-8:48 PM ET). Freeze 1 `f059af149` (6:44:52 PM; run 48900395973: 28 of 31 jobs green) found three reds; each fixed at its root (below).
 Clock (all from `date`): started 3:04 PM; phase 1 3:09; step 3 3:29-4:45; ENG-HUSH 4:56; ENG-SLOT 5:01; ENG-TESTS 5:16; SLOT f-ups 5:23 and
 5:37; new 3-7 6:08; 3-8 6:26; freeze 1 6:44; refreeze pieces 7:23 / 7:28 / 7:42; container restart ~7:58 (only the lock's run 2 lost,
 re-run); freeze 2 8:12. The lead extended my stop to 10:00 PM.
@@ -31,7 +34,10 @@ The refreeze diff vs freeze 1 outside reports (`final/refreeze-diff-f059af149-ce
 (the lock: byte-identical builds before and after ENG-QUICK). 3-8's own checks ran again on freeze 2.
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate run 48911206870 (freeze 2) | CI_ROWS_PENDING | |
+| CI candidate run 48911206870 (head_sha 4a0c214f0) | "completed success"; 31 jobs, 31 success (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7); logs `ci-48911206870/` | success, 31 of 31 |
+| CI test (1)-(6), the suite | "# tests" 946 / 825 / 834 / 1089 / 795 / 885 = **5,374**; "# fail 0" in every shard; 3 todo, the same three as REL-1210 (R-165.312 roost boa; the two boulder wall-check todos) | PASS |
+| CI gates job | tsc PASS; "art check: 1072 images" (REL-1210 1061, + 3-7's 6 + 3-8's 5); "chunkcheck: PASS"; knowncheck PASS ("paintcheck.known.json: 361 entries, 11 fewer than the base"); "generality check: 97 engine files ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done" (R-165.698 added); timecheck PASS; clipcheck "PASS (83 known) (509 s)"; kbdcheck "PASS (116 s)" | success |
+| CI drawcheck; slotcheck; paintcheck 0-2; rolled 1-10; seedlists 1-7 | "played 48 of 48 asked", "PASS (982 s)"; "slotcheck: 3264 builds ... 32 slots found, 32 listed; 0 new, 0 fixed-still-listed"; paintcheck "PASS ... (159 / 101 / 101 known ids seen ...)", 0 new; rolled 573 tests, 572 pass, 0 fail, 1 todo, names IDENTICAL to REL-1210's (`final/rolled-namediff-rel1210-vs-4a0c214f0.txt`); seedlists 1-7 success | success |
 | tsc (after every merge) | no output | EXIT 0 |
 | registrycheck | "PASS (18 stages ...; 7 hand-made levels' sheets: 3-2, 3-3, 3-4, 3-5, 3-6, 3-7, 3-8; 18 lists checked in CI; 144 s)" (0a7c09082) | EXIT 0 |
 | roadmapcheck with R-165.698 | "PASS" | EXIT 0 |
@@ -54,7 +60,7 @@ The refreeze diff vs freeze 1 outside reports (`final/refreeze-diff-f059af149-ce
 | pagebot 3-6 x4 (f059af149) | SHRINE 154.6 / 154.8 / 157.7 / 195.0 s; 0 lives, 0 hits, 0 rescues, 0 page/console errors; lines trace BAR PASS x4 | EXIT 0 |
 | pagebot 3-7 x4 (f059af149) | SHRINE 146.8 / 146.7 / 149.6 / 172.5 s; 0 lives/hits/rescues/errors; trace: the 3 ruled MISSING (dead-end pair; Pokey's shrine line) | EXIT 0 |
 | pagebot 3-8 x4 (4a0c214f0; REL-1211's pagebot copy, taps on) | SHRINE 149.9 / 149.7 / 164.9 / 193.9 s; 0 lives/hits/rescues/errors; beads fetch 42, toss 21, throw 20, cradle 3 each; trace BAR PASS x3, middle Easy sideways "BAR FAIL (1)": Pokey's last line said at the shrine (on the end still), KNOWN | EXIT 0 |
-| CI suite by name vs REL-1210's 5,260 | NAMEDIFF_PENDING | |
+| CI suite by name vs REL-1210's 5,260 (run 48829976904) | 5,260 -> 5,374: **+120 names, -7** (`final/suite-namediff-rel1210-5d5c2a2e8-vs-4a0c214f0.txt`); every one located in a test file a merged branch changed (`final/suite-names-located-4a0c214f0.txt`: 127 of 127): + loopToy 23, beadHall 15, shaftHall 14, directLevel38 9, directLevel37 8 (+6 named in both), walkUnderSlot 7, helpRungFlight 6, humPoint 5, beadCheck 5, riverDoor 4, lostWatch 4, beadLine 4, dotGuideRoom 3, loopSay 2, beadCamera 2, w3Puzzles 1, stageSheets 1, levels 1; - helpRungFlight's six OLD 3-8 liana cases (3-8 is no liana stage now; six new names took their place) and w3Puzzles' old 3-7 fern case (3-7 is no fern stage now) | every name located |
 | Play Store §6 | PR-BODY's table | 1-7 by the diff and the checks; 4 (airplane) and 8 (kill test) NOT RUN (no phone) |
 
 ## Known, named (the lead's rulings)
