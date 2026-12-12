@@ -820,6 +820,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- (12-11 evening, the lead) IN FLIGHT: ENG-FALL (R-165.698) fixes the 32 live walk-under slots in layouts 1-16 (1-1, 4-1, 4-6) for the NEXT
+  release; it must also reach the live rolls OUTSIDE layouts 1-16 that rollGuard found on f059af149 (3-1 x1 layout 217225 x397, 4-1 x8, 4-6 x3).
+  ENG-FALL's finding: a soft pit floor that ends at a thin lip at any depth (same family): its own item if ENG-FALL does not close it tonight.
+- HUD (engine line; the lead's 3-7 play 12-11, named not hidden): upright, Dot's card sits over the shrine caption 'The glowworms light the
+  way out.'; sideways, the score badge overlaps 'Touch the door!'. 3-8 upright: at the shrine Pokey stands at the screen's right edge with
+  dark below (the world ends 60 px past the exit; pre-existing, the camera clamps).
 - LIVE 1-1 FINALE walk-under slot (ENG-SLOT 12-11, layoutMemory.test's rolls): ~10% of live 1-1 rolls (6 of 60) carry a 24-deep shelf level with the
   floor near 1-1's end (walking LEFT under it, he falls). Fix the finale chunk (shelf at the floor's height) with World 4's slots; then
   layoutMemory.test judges slots again.
