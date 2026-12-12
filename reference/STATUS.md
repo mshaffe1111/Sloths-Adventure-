@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 7:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -749,6 +749,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   KNOWN (DIRECT-37's 6:02 final named s35 x5122 + s36 x6022). REL batch A on f059af149 (REPORTED): castBots 3-6 s1-40 0 rescues; 3-7 s1-40 all to the
   shrine; huntedBots = REL-1210; validate/world1 12 names identical; gait 23/23; castBots.test 29/29; build + chunkcheck + build:store PASS; pagebot
   3-7 x4 to the shrine, 0 errors. THE REFREEZE = DIRECT-38's petals + ENG-QUICK + R-165.698.
+- 7:23 PM: REFREEZE PIECE 1 ACCEPTED: DIRECT-38 petals final 37e5ba40a4e161fe198067208ca0814d630c6ad4. CHECKED by the lead: code vs
+  8c84a38fe = level38.ts +6 only (40 petals, 19 rows); petals.test 3/3 on 37e5ba40a (the lead's own run, 130 s); the 4 petal stills
+  (30/31, both ways) looked at: the petals glow and read in the dark. Sent to REL-1211 (merge now; petals.test + directLevel38 +
+  registrycheck 3-8 on the merge while ENG-QUICK runs). DIRECT-38 ARCHIVED, cost $57.66 (whole session, both openings).
+  ENG-QUICK (engine session, t-eng-quick on f059af149): code in, tsc 0, before/after quick scan running (REPORTED by its transcript).
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
