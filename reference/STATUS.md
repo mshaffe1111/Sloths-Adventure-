@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -142,3 +142,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   show it we're not scary.' / point 'Climb back up and sit by it. Every time.'; chimney 'They came back. For us!'. Map row: 'Everyone
   Who Hurried' / 'Every creature here wants something. Find out what, and help.'; wayside (Pokey) 'Slow is how you notice who needs
   you.'; the clue 'Claw Marks' kept.
+- 4:57 PM THREE RULINGS. (1) ENG-41A found a LIVE World 4 fault: w4Grit.ts:285 reads W4_PEBBLES at cycle -1 (CHECKED in main's
+  code); the throw freezes the canvas while a rock sits in its first idle in view (REPORTED from a real run, base too). Fixed at
+  31a3eaac8; the fix goes ALONE to t-eng-w4grit from main and rides 3-9's release; ENG-41A names the live stages it bites. Lips: no
+  paint; the level lays each lip's root end against rock, a builder's check refuses a floating one. (2) ENG-39B: castBots World 5
+  8 lines worse / 4 better at 101b1dc4b vs base (seeds 1-8); isolate the lip fix now, trace 2 worse runs, no level workaround,
+  25 min box. (3) ENG-39A: YES to WantDef.calm 'walk'|'stay' (default stay; the cub walks), for the mum's 1450 px walk ENG-39B found.
+  CORRECTION to the 4:53 PM next-list line: the inset is the bank painter's end face (groundPaint.ts:373, protoArt.ts:1265), not
+  artDress.ts (ENG-39A, CHECKED by it in code): a live candidate wherever he meets a deep bank side or a hanging bank.
