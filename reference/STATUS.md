@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -915,6 +915,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   not resolve kotlin-stdlib 2.2.0, httpmime, commons-io, asm from repo.maven.apache.org: 'Received status code 429 from server: Too
   Many Requests' (the job log). External (Maven Central's rate limit), no file of the diff touches the Android build: ONE re-run of the
   failed job requested (no second). Publish run 48922322099 queued. Lane look 23 (trig_01XGqs4e7wzPioFj1irSWVUn) checks all three.
+- 10:07 PM: MATT 10:06 PM: "Stop the goddamn people... They're supposed to look at the fucking list themselves and pick a game
+  themselves. You're not supposed to give them the goddamn game. That defeats the whole fucking purpose." STOPPED at once: DEBATE-W4
+  and BOARD-W4A interrupted and ARCHIVED (DEBATE-W4 $0.20, had not started a round; BOARD-W4A had not started). Lane look 23 cut to the
+  deploy check only. THE LEAD'S MISS: the debate brief handed the raters my two-game pairs and fixed 4-1/4-2; the board brief handed
+  each board its game. Matt's process: the raters read THE LIST (his 100 games) themselves, each picks a game, they argue it out, then
+  they write the directions. W4-ONE-GAME.md's pairs and briefs-1211 debate-w4.txt / board-w4.txt are WITHDRAWN (nobody is to use them).
+  0 lanes open.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)

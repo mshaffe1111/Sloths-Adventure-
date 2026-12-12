@@ -1,3 +1,5 @@
+WITHDRAWN 10:07 PM 12-11 by Matt's order: helpers pick the games themselves from his list; this file handed them games. Do not use.
+
 # World 4, one game per level (Matt, 12-11, about 9:40 PM ET)
 Matt: "we're going to have to go out, pick the games that we're going to portray, and do what we did with level 3, with world 4,
 before we start building." The process is World 3's (reference/plans/W3-ONE-GAME.md):
