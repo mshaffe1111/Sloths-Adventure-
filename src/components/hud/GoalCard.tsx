@@ -14,6 +14,7 @@ import { fillStyle, useHudArt } from './painted.tsx';
 import { ModeChip } from '../ModeChip.tsx';
 import { easeInLine } from '../../game/difficulty.ts';
 import { startGoalCard, type CardPhase } from './goalCardClock.ts';
+import { setIntroCardUp } from '../../game/introCard.ts';
 
 /** stages whose full card has been shown this session (a retry gets the short one) */
 const SEEN = new Set<string>();
@@ -54,6 +55,8 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
     SEEN.add(stageId);
     const root = document.documentElement;
     root.dataset.hudCard = '1';
+    // (an in-stage story panel waits while it is up: introCard.ts)
+    setIntroCardUp(true);
     // (the reading time of its main line, 1.5 s + 0.5 s a word: about 4 s, never past 4.5 s)
     // (and a moment more for the easing's line, LV-7)
     const ease = easeInLine(stageId);
@@ -71,7 +74,10 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       },
       onPhase: (p) => {
         setPhase(p);
-        if (p === 'done') delete root.dataset.hudCard;
+        if (p === 'done') {
+          delete root.dataset.hudCard;
+          setIntroCardUp(false);
+        }
       },
     });
     // the first move (a touch anywhere, or a key) sends it to the counter, once it has been seen for a moment
@@ -86,6 +92,7 @@ export const GoalCard: React.FC<Props> = ({ stageId, label, info, target, lane, 
       window.removeEventListener('touchstart', onMove, opts);
       window.removeEventListener('keydown', onMove, opts);
       delete root.dataset.hudCard;
+      setIntroCardUp(false);
     };
   }, [stageId, quick, reduced, counter]);
 

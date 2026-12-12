@@ -1,5 +1,6 @@
 /**
- * The bots on the panel ledge (ENG-41A P6; src/game/direct/panelHarness.ts, 4-81, and the claw pitch, 4-82, once laid): castBots' tier
+ * The bots on 4-1's toys (ENG-41A P6: the panel ledge, src/game/direct/panelHarness.ts, 4-81; the claw pitch, clawHarness.ts, 4-82; the
+ * horn, hornHarness.ts, 4-83): castBots' tier
  * bots and the first-timer (castRun) and the plain bots' careful player with the never-stuck guard (plainPlay), both settings, on the
  * real engine, the toy found by id while the run lasts (realPlay.ts withFixtureConfig). A story panel holds play on the engine's own
  * steps: the bot's thumbs do nothing while it holds, it waits it out, then climbs on. Each run counts the holds that started and ended
@@ -16,12 +17,16 @@ import { DIRECT_LEVELS } from '../../src/game/direct/registry.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 import { PANEL_TOY, panelToyLayout } from '../../src/game/direct/panelHarness.ts';
+import { CLAW_TOY, clawToyLayout } from '../../src/game/direct/clawHarness.ts';
+import { HORN_TOY, hornToyLayout } from '../../src/game/direct/hornHarness.ts';
 
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const [a, b] = (arg('--seeds') ?? '1-12').split('-').map(Number);
 const seeds = Array.from({ length: (b ?? a) - a + 1 }, (_, i) => a + i);
 /** the toys this file plays: id, the fixture word, the layout */
-const TOYS: Record<string, { word: string; lay: (s: Setting) => DirectLayout }> = { [PANEL_TOY]: { word: 'panels', lay: panelToyLayout } };
+const TOYS: Record<string, { word: string; lay: (s: Setting) => DirectLayout }> = {
+  [PANEL_TOY]: { word: 'panels', lay: panelToyLayout }, [CLAW_TOY]: { word: 'claw', lay: clawToyLayout }, [HORN_TOY]: { word: 'horn', lay: hornToyLayout },
+};
 const id = arg('--toy') ?? PANEL_TOY;
 const toy = TOYS[id];
 if (!toy) throw new Error(`no toy ${id}`);

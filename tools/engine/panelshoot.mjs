@@ -116,21 +116,29 @@ try {
         if (b.coversHero || b.coversDot) covers++;
         console.log('shot', path.basename(file), JSON.stringify(b));
         if (b.holding !== s.id) errors.push(`${s.name} ${orient.id}: holding ${b.holding}, want ${s.id}`);
-        if (s.name === '2-ledge') {
-          // the Menu button mid-hold: the game pauses, the hold waits; resumed, it goes on
+        if (s.name === '5-horn') {
+          // LAST (so no still before it can carry its marks): the Menu button TAPPED mid-hold, as a thumb does: the game pauses, the
+          // hold waits; resumed, it goes on. Then a still of the Menu button after the tap: no focus ring left on it
           const before = await read(() => { const e = window.__engine(); return { line: e.panelHold?.line, t: e.panelHold?.t }; });
-          await page.locator('.vh-menu').first().click({ force: true, timeout: 5000 }).catch((err) => errors.push(`menu: ${err.message.slice(0, 80)}`));
+          await page.locator('.vh-menu').first().tap({ force: true, timeout: 5000 }).catch((err) => errors.push(`menu: ${err.message.slice(0, 80)}`));
           await step(3000);
           const paused = await read(() => { const e = window.__engine(); return { isPaused: e.isPaused, line: e.panelHold?.line, t: e.panelHold?.t }; });
-          await page.screenshot({ path: path.join(outDir, `2b-ledge-paused-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`) });
+          await page.screenshot({ path: path.join(outDir, `5b-horn-paused-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`) });
           const ok = paused.isPaused && paused.line === before.line && Math.abs((paused.t ?? 0) - (before.t ?? 0)) < 0.2;
           if (ok) pauseOk++;
           console.log('pause', orient.id, JSON.stringify({ before, paused, ok }));
-          await read(() => window.__engine().resume());
-          await page.keyboard.press('Escape').catch(() => {});
-          await step(600);
+          // resume with the pause menu's own Resume button (a tap), as a player does
+          await page.getByRole('button', { name: /resume|play/i }).first().tap({ timeout: 5000 }).catch(async () => { await read(() => window.__engine().resume()); });
+          await step(800);
+          const ring = await read(() => {
+            const m = document.querySelector('.vh-menu');
+            const cs = m && getComputedStyle(m);
+            return { focused: document.activeElement === m, focusVisible: !!m?.matches(':focus-visible'), outline: cs ? `${cs.outlineStyle} ${cs.outlineWidth}` : null, holding: window.__engine().panelHolding };
+          });
+          await page.screenshot({ path: path.join(outDir, `5c-horn-after-tap-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`) });
+          console.log('menu after a tap', orient.id, JSON.stringify(ring));
+          if (ring.focusVisible) errors.push(`${orient.id}: a focus ring shows on the Menu button after a tap`);
         }
-        // let the rest of the hold run out by itself (no tap)
         // (the next panel may start straight after at the same spot: 'cost.top' then 'cost.sorry')
         for (let i = 0; i < 240 && (await read(() => window.__engine().panelHolding)) === s.id; i++) await step(100);
         if ((await read(() => window.__engine().panelHolding)) === s.id) errors.push(`${s.name} ${orient.id}: the hold did not end`);

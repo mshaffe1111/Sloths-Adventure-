@@ -2768,6 +2768,11 @@ export class FirstTimerRun {
   }
 
   /** what is at a spot, in words */
+  /** a story panel is holding play now (engine.ts panelHolding, stagePanel.ts): the stage stands still for it */
+  private storyHeld(): boolean {
+    return !!(this.e as unknown as { panelHolding?: string | null }).panelHolding;
+  }
+
   describe(dir: -1 | 1): { what: string; step: number | null; dip: number | null; puzzle: boolean } {
     const p = this.sim.p, e = this.e;
     const step = this.faceAhead(dir, 60);
@@ -7903,7 +7908,9 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+      // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;
+      //  he is waiting it out, as a player reads it, never stuck. The clock HOLDS, so a real stall after it still counts from where it was)
       // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
       //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')

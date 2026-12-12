@@ -271,6 +271,7 @@ import type { PodCost } from './podfall.ts';
 import { raceEndLine, type RaceEndWho } from './pacer.ts';
 import { hurryHold, panelDue, panelSide, startHold, stepHold, type PanelHold, type PanelSide } from './stagePanel.ts';
 import { STAGE_PANELS } from './storyStage.ts';
+import { introCardUp } from './introCard.ts';
 import type { StoryPanel } from './story.ts';
 
 /** how far right of the painted tea table the Queen stands for her tea (her pot hangs over it as she faces left) */
@@ -7684,7 +7685,8 @@ export class GameEngine {
   /** a story panel laid here, not yet played, and he is at it, standing or holding on, safe to stop: play holds for it (stagePanel.ts) */
   private panelTick() {
     const spots = this.currentStage.panels;
-    if (!spots?.length || this.panelHold || this.isGameOver || this.boss || this.entrance) return;
+    // (never over the stage's intro card: the hold waits for it to finish, introCard.ts)
+    if (!spots?.length || this.panelHold || this.isGameOver || this.boss || this.entrance || introCardUp()) return;
     const p = this.player;
     const spot = panelDue(spots, this.panelSeen, p.x, p.y);
     if (!spot || !this.safeToStop()) return;

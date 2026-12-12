@@ -20,6 +20,7 @@ import { PANEL_TOY, PANEL_ROW as T, panelToyLayout } from './direct/panelHarness
 import { hurryHold, lineSecs, PANEL, panelDue, panelFaults, panelSide, startHold, stepHold, type PanelSpot } from './stagePanel.ts';
 import { STAGE_PANELS, stagePanelLines } from './storyStage.ts';
 import type { StagePanelView } from './engine.ts';
+import { setIntroCardUp } from './introCard.ts';
 
 type Setting = 'easy' | 'normal';
 const DT = 1 / 30;
@@ -168,6 +169,26 @@ for (const setting of ['normal', 'easy'] as const) {
       assert.equal(starts.length, 5, 'a panel plays once a visit');
       assert.ok(e.player.x >= T.exit - 20, 'and play goes on to the exit');
     } finally {
+      s.done();
+    }
+  });
+}
+
+for (const setting of ['normal', 'easy'] as const) {
+  test(`${setting}: a panel never opens over the stage's intro card: the hold waits for it to finish`, () => {
+    const s = ledge(setting);
+    try {
+      const { e, frame } = s;
+      setIntroCardUp(true);
+      for (let i = 0; i < 300 && e.player.x < T.vine - 6; i++) frame({ right: true });
+      for (let i = 0; i < 60; i++) frame({ up: e.player.y > T.hangFeet });
+      assert.ok(Math.abs(e.player.y - T.hangFeet) <= PANEL.feet && e.player.climbing, `he holds the vine at the hang's spot (y ${Math.round(e.player.y)})`);
+      assert.equal(e.panelHolding, null, 'no hold while the intro card is up');
+      setIntroCardUp(false);
+      frame();
+      assert.equal(e.panelHolding, 'cost.hang', 'the card done, the hold starts');
+    } finally {
+      setIntroCardUp(false);
       s.done();
     }
   });
