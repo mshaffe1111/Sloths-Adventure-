@@ -5162,10 +5162,11 @@ export class GameEngine {
     if (this.cast?.railers.length) railArtReady();
   }
 
-  /** the want kit's facts (wants/types.ts WantFacts), read from the kit; a follower's homecoming is ENG-39B's (none home yet) */
+  /** the want kit's facts (wants/types.ts WantFacts): the kit's trade and carry; the led one's homecoming (ENG-39B's ledHome: until it
+   *  lands, nobody is led, so nobody is home) */
   private readonly wantFacts = {
     traded: (id: string): boolean => !!this.kit?.traded(id),
-    home: (_id: string): boolean => false,
+    home: (id: string): boolean => !!(this as unknown as { ledHome?: (id: string) => boolean }).ledHome?.(id),
     carrying: (item: import('./puzzleKit.ts').ItemVariant): boolean => !!this.kit?.carrying(item),
   };
   private readonly wantHero = { x: 0, y: 0, vx: 0, vy: 0, grounded: false, still: false, hanging: false, rope: undefined as number | undefined };
@@ -5185,6 +5186,11 @@ export class GameEngine {
     h.hanging = !!p.hanging;
     h.rope = p.hanging ? this.ropeId : undefined;
     const r = this.wants!.step(h, dt, this.gameTime, this.easy, this.cast, this.wantFacts);
+    // (a 'delivered' want's trader stands where its body is, on its floor: his offer within the kit's trade reach of HER counts)
+    if (this.kit) for (const run of this.wants!.runs) {
+      if (run.def.test.kind !== 'delivered' || !run.body?.kit) continue;
+      this.kit.moveTrader(run.row.id, run.body.kit.x, run.body.kit.y);
+    }
     if (r.push) {
       // (the soft push back out of its gap: he is put just clear of it and shoved a little further; off a rope he lets go)
       p.x = r.push.x;

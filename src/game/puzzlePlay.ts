@@ -504,12 +504,12 @@ export class KitPlay {
   /** the want kit's wires (wantPlay.ts output): a Wire `want:<id>` reads it. Unset: every want reads as not calmed */
   wantOut?: (id: string) => boolean;
 
-  /** the want kit's facts (wants/types.ts WantFacts): has the trader with this id taken what it wants? */
   /** a want's trader stands where its body is now (the pangolin mum moves along her lane): its trade reach is measured from here */
   moveTrader(id: string, x: number, y: number): void {
     for (const r of this.rooms) for (const t of r.traders) if (t.spec.id === id && t.spec.keep) { t.x = x; t.y = y; }
   }
 
+  /** the want kit's facts (wants/types.ts WantFacts): has the trader with this id taken what it wants? */
   traded(id: string): boolean {
     return this.rooms.some((r) => r.traders.some((t) => t.spec.id === id && t.done));
   }
