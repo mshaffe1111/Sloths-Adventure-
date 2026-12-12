@@ -1,0 +1,19 @@
+# src/game/mixer/stillSpots.test.ts on db2b3351a Sat Dec 12 18:25:42 EST 2026
+TAP version 13
+# Subtest: stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+ok 1 - stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+  ---
+  duration_ms: 1.102016
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 131.428281
+# seconds 1
+EXIT 0
