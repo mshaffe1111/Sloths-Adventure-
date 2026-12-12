@@ -28,6 +28,8 @@ export const CLAW_ROW = {
   /** the creep: the pit under the root, the root (OVER past each lip: 3-2's, level32.ts), how high over the floor it hangs (3-2's: Normal
    *  190, Easy 170) */
   pit: [1900, 2500] as const, over: 44, rootUp: { normal: 190, easy: 170 },
+  /** the lip's underside this far over the root (px); the mist's top (under the ledges) */
+  lipOver: 8, mistTop: 790,
   flag: 2620,
   /** the hop gaps (110 px: a single jump) and their catch floors 100 down */
   gaps: [[2900, 3010], [3250, 3360]] as const, catchDown: 100,
@@ -46,6 +48,9 @@ export function clawToyLayout(setting: Setting): DirectLayout {
         floors: [{ x0: 0, x1: T.face, y: T.low, style: 'moss_stone' }],
         climbs: [{ x: T.vine, top: T.ledge, bottom: T.low }],
         claw: { x0: 0 },
+        // (4-1's painted gorge: the face behind the whole row, the white mist under the ledges)
+        face: { x0: 0, x1: T.width, top: 0 },
+        mist: { x0: 0, x1: T.width, top: T.mistTop },
       },
       {
         name: 'B the loose rock', x0: T.face, x1: T.pit[0],
@@ -59,6 +64,8 @@ export function clawToyLayout(setting: Setting): DirectLayout {
       {
         name: 'C the creep', x0: T.pit[0], x1: T.pit[1],
         roots: [{ x0: T.pit[0] - T.over, x1: T.pit[1] + T.over, floor: T.ledge, up: T.rootUp[setting], required: true }],
+        // (the cut ledge's lip over the creep: its dark underside the root's ceiling, a few px over the root)
+        lips: [{ x: T.pit[0] - T.over - 20, y: T.ledge - T.rootUp[setting] - T.lipOver - 140 }],
       },
       {
         name: 'D the hop gaps', x0: T.pit[1], x1: T.crumbleGap[0],

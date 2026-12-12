@@ -38,6 +38,8 @@ import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
+import type { GorgeRow } from '../pieces/gorgePiece.ts';
+import { GORGE_ART } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
@@ -205,6 +207,15 @@ export interface Beat {
   claw?: { x0: number; x1?: number };
   /** THE HORN FAR ABOVE (pieces/hornPiece.ts, ENG-41A P4): heard once a visit as he passes each x. No words, no hazard, no hold */
   horns?: Array<{ x: number }>;
+  /** THE GORGE FACE (gorgeArt.ts 'face', ENG-41A): painted cliff rock tiled over x0..x1 from `top` down to `bottom` (default the world's
+   *  foot), behind the ground and every platform. Checked: inside the world */
+  face?: { x0: number; x1: number; top: number; bottom?: number };
+  /** THE CUT LEDGE's LIP (gorgeArt.ts 'lip'): art only, drawn GORGE_ART.lip big with its left at `x` and its top at `y` (its dark underside
+   *  the creep's ceiling); `flip`: its break at the left. Checked: inside the world */
+  lips?: Array<{ x: number; y: number; flip?: true }>;
+  /** THE WHITE MIST (gorgeArt.ts 'mist'): its band from `top`, across x0..x1, solid white under it to the world's foot, drawn over the
+   *  platforms and him (it hides what lies in it). Checked: inside the world */
+  mist?: { x0: number; x1: number; top: number };
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
@@ -296,6 +307,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const rocks: RockDrop[] = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
+  const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
@@ -392,6 +404,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (b.claw) claw.stretches.push({ x0: b.claw.x0, x1: b.claw.x1 ?? L.width });
     if (b.tug) claw.tugs.push({ x: b.tug.x, toward: b.tug.toward });
     for (const h of b.horns ?? []) horns.push(h.x);
+    if (b.face) gorge.faces.push({ x0: b.face.x0, x1: b.face.x1, top: b.face.top, bottom: b.face.bottom ?? L.height });
+    for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.flip ? { flip: true } : {}) });
+    if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -472,6 +487,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's light: no blind jump, lampCheck.ts; both settings' lamps, the smaller on its own setting)
   const blind = lampFaults({ lamp, platforms, zones, enemies, width: L.width }, easy);
   if (blind.length) throw new Error(`direct level ${config.id}: ${blind.join('; ')}`);
+  // (4-1's painted gorge: each piece inside the world, gorgeFaults)
+  const badGorge = gorgeFaults(gorge, { width: L.width, height: L.height });
+  if (badGorge.length) throw new Error(`direct level ${config.id}: ${badGorge.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
   const badRocks = rockRowFaults(rocks, platforms);
   if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
@@ -516,7 +534,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -708,5 +726,15 @@ export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArr
     const shelf = platforms.find((p) => p.y > r.top + 2 && p.y < r.land - 2 && p.x < r.x + ROCK.radius && p.x + p.width > r.x - ROCK.radius);
     if (shelf) out.push(`${at}: a shelf (x ${Math.round(shelf.x)}..${Math.round(shelf.x + shelf.width)}, y ${Math.round(shelf.y)}) is over its column: an overhang is shelter, a rock never falls under it`);
   }
+  return out;
+}
+
+/** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span) */
+export function gorgeFaults(g: GorgeRow, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  const inside = (x0: number, x1: number, y0: number, y1: number) => x0 >= 0 && x1 <= world.width && y0 >= 0 && y1 <= world.height && x1 > x0 && y1 > y0;
+  for (const f of g.faces) if (!inside(f.x0, f.x1, f.top, f.bottom)) out.push(`gorge face ${f.x0}..${f.x1}, ${f.top}..${f.bottom}: not inside the world`);
+  for (const l of g.lips) if (!inside(l.x, l.x + GORGE_ART.lip.w, l.y, l.y + GORGE_ART.lip.h)) out.push(`ledge lip at x ${l.x}, y ${l.y}: not inside the world`);
+  for (const m of g.mists) if (!inside(m.x0, m.x1, m.top, m.bottom)) out.push(`mist ${m.x0}..${m.x1} from y ${m.top}: not inside the world`);
   return out;
 }

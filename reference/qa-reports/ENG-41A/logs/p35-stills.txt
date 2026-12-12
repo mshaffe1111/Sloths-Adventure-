@@ -1,0 +1,3 @@
+ENG-41A P3/P5 stills (claw toy 4-82), head dc34e0358, clean worktree
+/bin/bash: line 1:  9824 Killed                  timeout 1200 node tools/engine/clawshoot.mjs $R/pics-claw 5402 2>&1
+EXIT 137

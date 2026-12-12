@@ -1,0 +1,58 @@
+/**
+ * 4-1's PAINTED GORGE (ENG-41A; gorgeArt.ts, pieces/gorgePiece.ts, direct/lay.ts Beat.face / Beat.lips / Beat.mist): each piece drawn at
+ * the world size the lead's cut gives (reference/art/hf41/cut/sizes.json), its file in the build, the two face takes in a checker, the
+ * builder's check refuses a piece outside the world (planted), and the toys lay it and the engine runs it.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import './headlessDom.ts';
+import { faceTake, GORGE_ART } from './gorgeArt.ts';
+import { gorgeFaults, layDirect } from './direct/lay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
+import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
+import { GORGE_PIECE } from './pieces/gorgePiece.ts';
+
+test('each piece is drawn at the world size the cut gives, and its file is in the build', () => {
+  const sizes = JSON.parse(fs.readFileSync(new URL('../../reference/art/hf41/cut/sizes.json', import.meta.url), 'utf8')) as Record<string, { world: [number, number] }>;
+  const name: Record<keyof typeof GORGE_ART, string> = { face: 'gorge-face', faceB: 'gorge-face-b', lip: 'ledge-lip', mist: 'mist-band' };
+  for (const [k, n] of Object.entries(name) as Array<[keyof typeof GORGE_ART, string]>) {
+    assert.deepEqual([GORGE_ART[k].w, GORGE_ART[k].h], sizes[n].world, `${k}: ${n}'s world size`);
+    assert.ok(fs.existsSync(new URL(`../assets/w4-41/${n}.webp`, import.meta.url)), `${n}.webp in src/assets/w4-41`);
+  }
+});
+
+test('the two face takes lie in a checker: no tile has its own take beside it or over it', () => {
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+    assert.notEqual(faceTake(i, j), faceTake(i + 1, j));
+    assert.notEqual(faceTake(i, j), faceTake(i, j + 1));
+  }
+});
+
+test('the check refuses a face, a lip or a mist outside the world (planted)', () => {
+  const W = { width: 2000, height: 1000 };
+  assert.deepEqual(gorgeFaults({ faces: [{ x0: 0, x1: 2000, top: 0, bottom: 1000 }], lips: [{ x: 100, y: 300 }], mists: [{ x0: 0, x1: 2000, top: 800, bottom: 1000 }] }, W), []);
+  assert.match(gorgeFaults({ faces: [{ x0: 0, x1: 2400, top: 0, bottom: 1000 }], lips: [], mists: [] }, W).join(), /gorge face/);
+  assert.match(gorgeFaults({ faces: [], lips: [{ x: 1500, y: 300 }], mists: [] }, W).join(), /ledge lip/);
+  assert.match(gorgeFaults({ faces: [], lips: [], mists: [{ x0: 0, x1: 2000, top: 1100, bottom: 1000 }] }, W).join(), /mist/);
+  const bad = clawToyLayout('normal');
+  bad.beats[0].face = { x0: 0, x1: 99999, top: 0 };
+  assert.throws(() => layDirect(threadFixtureLevel(CLAW_TOY), bad, 'normal'), /gorge face/);
+});
+
+test('the toys lay the gorge, the lip just over the creep\'s root, and the engine runs it on its three layers', () => {
+  for (const s of ['normal', 'easy'] as const) {
+    const st = layDirect(threadFixtureLevel(CLAW_TOY), clawToyLayout(s), s);
+    const g = st.gorge!;
+    assert.equal(g.faces.length, 1);
+    assert.equal(g.mists.length, 1);
+    const root = st.ropes.find((r) => r.look === 'root')!;
+    const under = g.lips[0].y + GORGE_ART.lip.h;
+    assert.ok(under < root.y && root.y - under <= 12, `${s}: the lip's underside just over the root (${under} vs ${root.y})`);
+    const piece = GORGE_PIECE.start(st, {} as never)!;
+    assert.deepEqual([...piece.layers], ['under', 'world', 'front']);
+    const p2 = layDirect(threadFixtureLevel(PANEL_TOY), panelToyLayout(s), s);
+    assert.ok(p2.gorge?.faces.length && p2.gorge.mists.length);
+  }
+});

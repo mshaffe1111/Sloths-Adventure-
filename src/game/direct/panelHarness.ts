@@ -19,6 +19,8 @@ export const PANEL_ROW = {
   cliff: 760, vine: 736, hangFeet: 800,
   /** the ledge's panel; the step up to the top; the top's two panels at one spot; the horn's */
   ledgeAt: 1040, step: 1300, topAt: 1700, hornAt: 2250,
+  /** the white mist's top (under the low floor: the long white nothing below the climb) */
+  mistTop: 960,
 } as const;
 
 export function panelToyLayout(_setting: Setting): DirectLayout {
@@ -31,6 +33,9 @@ export function panelToyLayout(_setting: Setting): DirectLayout {
         floors: [{ x0: 0, x1: T.cliff, y: T.low, style: 'moss_stone' }],
         climbs: [{ x: T.vine, top: T.ledge, bottom: T.low }],
         panels: [{ id: 'cost.hang', x: T.vine, floor: T.hangFeet }],
+        // (4-1's painted gorge: the face behind the whole row, the white mist under it)
+        face: { x0: 0, x1: T.width, top: 0 },
+        mist: { x0: 0, x1: T.width, top: T.mistTop },
       },
       {
         name: 'B the ledge', x0: T.cliff, x1: T.step,
