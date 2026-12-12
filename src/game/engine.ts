@@ -3033,8 +3033,11 @@ export class GameEngine {
           const fromRight = prevX - half >= plat.x + plat.width - 2;
           // World 5: a body a little way over the edge already (he came over the corner in the air, a foot short of standing) with his
           // feet just under the top is at the lip too. He used to slide down inside the face to the foot of it
-          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2;
-          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2;
+          // (never one walking OFF that end, moving away from the ledge: on its first frame in the air his feet are just under the top and
+          //  his body still over the corner, and the hoist put him back on the lip, frame after frame, for as long as he walked away;
+          //  ENG-39B, carrying the pup off the bank on the lane toy 3-79, 40 s at the lip)
+          const lipL = this.stepHelp && !fromLeft && !fromRight && p.vx >= 0 && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2;
+          const lipR = this.stepHelp && !fromLeft && !fromRight && p.vx <= 0 && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2;
           if (!fromLeft && !fromRight && !lipL && !lipR) continue;
           // (only a lip with room above it to stand: a gate's door has its wall standing on it, and hoisted onto the door's top she was
           // pushed back off by the wall, dropped and hoisted again, frame after frame, held in the air beside the Butler's arch in 5-M's

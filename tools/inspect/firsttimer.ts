@@ -58,7 +58,7 @@ import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
-import { CRADLE, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
+import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
 import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitPiece.ts';
@@ -1144,7 +1144,14 @@ const ROLL_JUMP_AT = 0.22;
 const ROLL_JUMP_HOLD = 0.25;
 /** ...and a ball from behind, this many seconds off, stops him first (it passes under a jump straight up at its own speed) */
 const ROLL_STOP_AT = 0.9;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, jumpRoll: true, lead: true };
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, jumpRoll: true, lead: true, deliver: true };
+/**
+ * (ENG-39B) `deliver`, a thing carried to a want (puzzleKit.ts trader.keep; 3-9's pup carried down to its mum, direct/lay.ts Beat.gives):
+ * in such a room (never put past it, as a bead room) with the want not yet given its thing: lying on his own ground (within a step of his
+ * feet) he walks to it and picks it up (a tap); holding it (hands full: no jump is ever pressed) he walks to the want (its trader, where its
+ * body is) and gives it (a tap within the trade reach). Off his ground (a shelf), the way on brings him to it. Counted (FTRun.gives).
+ * With it off he is put past the room and the want is never given (wantBots.ts --off deliver: the planted run).
+ */
 /**
  * (ENG-39B) `lead`, a little one he leads home at its pace (lead.ts; 3-9's blind salamander, direct/lay.ts Beat.leads): read off what a
  * person sees. While one he has met is not home: it follows him and has fallen more than LEAD_WAIT of its leash behind, he stops and waits
@@ -1297,6 +1304,8 @@ export interface FTRun {
   puzzles: Array<{ id: string; x: number; t: number }>;
   /** the glow-bead's moves (SKILLS.bead): fetched (refetched after a miss rolled home), set down, tossed up, thrown forward; absent: none */
   beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number; /** put in a cradle (ENG-38B) */ cradle: number };
+  /** the things carried to a want (SKILLS.deliver): the wants he met, and how many were given theirs by the run's end; absent: none */
+  gives?: { met: number; done: number };
   /** the led little ones (SKILLS.lead): how many he met, and how many were home at the run's end; absent: none */
   leads?: { met: number; home: number };
   /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
@@ -2198,6 +2207,11 @@ export class FirstTimerRun {
   private fetchStill = 0;
   /** LINE_SKILL.fetch: on his way back for a spooked little one this frame; how many fetches since he last got further (FETCH-CLOCK) */
   private fetching = false;
+  /** (ENG-39B) doing a want's own work this frame (deliverPlan's carry back to it, leadPlan's wait or walk back): the stuck clock HOLDS, as
+   *  it does while he hides: the want's demand, not a spot he cannot pass */
+  private wantWorking = false;
+  /** the furthest he stood while a want's work took him back (deliverPlan, leadPlan): until he is there again the clock holds too */
+  private wantBack: number | null = null;
   private wasFetching = false;
   private fetchLoops = 0;
   /** where the game last set him down (a splash-back, a put-back), his best progress then, and how often in a row at that place */
@@ -3813,9 +3827,22 @@ export class FirstTimerRun {
     this.takeIn();
     this.hiding = false;
     this.fetching = false;
+    this.wantWorking = false;
     // the glow-bead: fetching it, carrying it to a throw, waiting while it flies, setting it down (beadPlan). Any stage by its bead rooms
     const bp = this.beadPlan(fdir);
     if (bp) return bp;
+    // the want kit's own work (ENG-39B): a thing carried to its want (deliverPlan), a little one led home at its pace (leadPlan). Any
+    // stage by its kit rooms and its leads
+    const dv = this.deliverPlan();
+    const ld = dv ? null : this.leadPlan();
+    if (dv || ld) {
+      // (where the want's work took him back from: walking that ground again after it is the want's demand too, wantBack)
+      if (this.wantBack === null || (p.x - this.wantBack) * fdir > 0) this.wantBack = p.x;
+      this.wantWorking = true;
+      return (dv ?? ld)!;
+    }
+    if (this.wantBack !== null && (this.wantBack - p.x) * fdir > 40) this.wantWorking = true;
+    else this.wantBack = null;
     // the glowworms' dark: at a rim whose landing is still dark, he stands until it is lit (glowWait), before any other plan steers him
     // (placed after the freeze, a landing's own steer walked the KID straight over the next rim, 3-1 draft seed 1). Any stage by its zones
     const gw = this.glowWait(dir);
@@ -3852,6 +3879,8 @@ export class FirstTimerRun {
       // (a glow-bead room, its cradles and their gates too (ENG-38B): his bead skill works it, no puzzle to pass over; with the skill
       //  off he is put past it, which the bead bots count as a fail)
       if (SKILLS.bead && room.spec.pieces.some((q: { kind: string; variant?: string }) => q.kind === 'item' && q.variant === 'bead')) continue;
+      // (a thing carried to a want (ENG-39B): his deliver skill works it, no puzzle to pass over)
+      if (SKILLS.deliver && room.spec.pieces.some((q: { kind: string; keep?: true }) => q.kind === 'trader' && q.keep)) continue;
       const again = this.visited.has(room.ri);
       const b = room.box;
       // (and only fallen back down into it, under the spot he is put at: 1-4's lift puts him on its own top, inside its box, and the way
@@ -4428,8 +4457,6 @@ export class FirstTimerRun {
     if (bt) return bt;
     const rt = this.rootTake(fdir);
     if (rt) return rt;
-    const ld = this.leadPlan();
-    if (ld) return ld;
     const jr = this.ballPlan(fdir);
     if (jr) return jr;
     const fz = this.freezePlan();
@@ -6370,6 +6397,44 @@ export class FirstTimerRun {
     return other ? { on: here.id, target: target.id, x: other.x, kind: other.kind, land: other.land } : null;
   }
 
+  /** SKILLS.deliver: the wants he has met with a thing to carry to them (their ids), and the last tap */
+  readonly gaveMet = new Set<string>();
+  private giveTap = -Infinity;
+  private deliverPlan(): Pad | null {
+    type It = { variant: string; mode: string; x: number; y: number; taken?: boolean };
+    type Tr = { spec: { id: string; wants: string; keep?: true }; x: number; y: number; done: boolean };
+    const kit = (this.e as unknown as { kit: { rooms: Array<{ box: { x0: number; x1: number }; items: It[]; traders: Tr[] }> } | null }).kit;
+    if (!SKILLS.deliver || !kit) return null;
+    const p = this.sim.p, t = this.t;
+    const tap = (): Pad => {
+      if (Math.abs(p.vx) > 20 || t - this.giveTap < 0.5) return {};
+      this.giveTap = t;
+      return { punch: true };
+    };
+    for (const room of kit.rooms) {
+      const tr = room.traders.find((q) => q.spec.keep && !q.done);
+      if (!tr || p.x < room.box.x0 - 40 || p.x > room.box.x1 + 40) continue;
+      const it = room.items.find((q) => q.variant === tr.spec.wants && !q.taken);
+      if (!it) continue;
+      this.gaveMet.add(tr.spec.id);
+      if (it.mode === 'held') {
+        if (!p.grounded) return {};
+        const dx = tr.x - p.x;
+        if (Math.abs(dx) > KIT.tradeReach - 30) return dx > 0 ? { right: true } : { left: true };
+        return tap();
+      }
+      if (it.mode === 'rest') {
+        if (!p.grounded || Math.abs(it.y - p.y) > 40) return null;
+        const dx = it.x - p.x;
+        if (Math.abs(dx) > 16) return dx > 0 ? { right: true } : { left: true };
+        return tap();
+      }
+      // (it is on its way somewhere, flying or coming back: he stands)
+      return p.grounded ? {} : null;
+    }
+    return null;
+  }
+
   /** SKILLS.lead: the led little ones he has met (lead.ts), and whether he is waiting for one now */
   readonly ledMet = new Set<string>();
   private leadWaiting = false;
@@ -6402,7 +6467,9 @@ export class FirstTimerRun {
   private ballPlan(dir: -1 | 0 | 1): Pad | null {
     const c = this.e.cast as { members: Array<{ def: PredatorDef; s: PredatorState }> } | null;
     const p = this.sim.p;
-    if (!SKILLS.jumpRoll || !c || !p.grounded || p.climbing || p.hanging || this.jump) return null;
+    // (his hands full, a jump press would throw what he holds: never)
+    const holding = !!(this.e as unknown as { kit?: { heldThing(): unknown } | null }).kit?.heldThing();
+    if (!SKILLS.jumpRoll || !c || !p.grounded || p.climbing || p.hanging || this.jump || holding) return null;
     const easy = this.who.setting === 'easy';
     const half = p.width / 2;
     for (const m of c.members) {
@@ -7998,7 +8065,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
       //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')
@@ -8320,6 +8387,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     puzzles: run.puzzles,
     ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
     ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
+    ...(run.gaveMet.size ? { gives: { met: run.gaveMet.size, done: ((run.e as unknown as { kit?: { rooms: Array<{ traders: Array<{ spec: { keep?: true }; done: boolean }> }> } | null }).kit?.rooms ?? []).flatMap((r) => r.traders).filter((q) => q.spec.keep && q.done).length } } : {}),
     ...(run.ledMet.size ? { leads: { met: run.ledMet.size, home: ((run.e as unknown as { leads?: Array<{ l: Led }> }).leads ?? []).filter((q) => q.l.phase === 'home').length } } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,

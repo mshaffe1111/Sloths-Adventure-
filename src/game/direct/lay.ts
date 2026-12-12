@@ -10,7 +10,7 @@
  */
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { Anchor, KitExtras, RoomSpec } from '../puzzleKit.ts';
+import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
@@ -119,6 +119,11 @@ export interface Say { x: number; text: string; /** a stage's own teach line */ 
 export interface Beat {
   name: string; x0: number; x1: number;
   floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
+  /** A THING CARRIED TO A WANT (ENG-39B B2; 3-9's pangolin pup carried down to its mum): the thing (`item`, the puzzle kit's: picked up
+   *  with a tap, carried, his hands full: no jump) lies at `at`; the want whose id is `id` takes it at `to` (a kept trader, PieceSpec
+   *  trader.keep: its body is the cast's, so the trader moves with it, KitPlay.moveTrader). Laid as a kit room x0..x1 whose ground is every
+   *  floor inside it. Checked: `at` and `to` on floors, both inside x0..x1 */
+  gives?: Array<{ id: string; item: ItemVariant; at: Spot; to: Spot; x0: number; x1: number }>;
   /** little ones he LEADS home at their own pace (lead.ts; 3-9's blind salamander, ENG-39B B3): one per row, its id its want's id.
    *  Checked: it waits on a floor, its home 200 px or more away, and the walk between never steps more than LEAD.step (leadFaults) */
   leads?: LeadRow[];
@@ -472,7 +477,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const pebbled = pebbleKit(pebbleRows, platforms, config.id);
   const beaded = beadRooms(beadRows, platforms, config.id);
   // (the bead rooms come last: every room before them keeps its index, and so its kit platforms' ids, kitPlatId)
-  const kit = pebbled || ferned.rooms.length || beaded.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms, ...beaded] } : null;
+  // (the things carried to a want come after the bead rooms: every room before them keeps its index, ENG-39B)
+  const given = giveRooms(L.beats.flatMap((b) => (b.gives ?? []).map((g) => ({ ...g, beat: b.name }))), platforms, config.id);
+  const kit = pebbled || ferned.rooms.length || beaded.length || given.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms, ...beaded, ...given] } : null;
   // (a fern door's gate: its door and the wall over it, a bead room's ledges, laid once, so the game and the check see the same ground;
   // a pile adds none)
   if (kit && (ferned.rooms.length || beaded.length)) addKitPlatforms(platforms, kit);
@@ -567,6 +574,31 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
     };
   });
   return { rooms };
+}
+
+/** the things carried to a want as the kit's rooms (Beat.gives): the thing at its spot and the want's kept trader at `to`; a bad row throws */
+function giveRooms(rows: ReadonlyArray<NonNullable<Beat['gives']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {
+  return rows.map((q) => {
+    const on = (s: Spot) => platforms.find((p) => p.x <= s.x && p.x + p.width >= s.x && Math.abs(p.y - s.floor) < 1);
+    const fa = on(q.at), ft = on(q.to);
+    const bad = [
+      !fa && `its ${q.item} at x ${q.at.x} is on no floor at y ${q.at.floor}`,
+      !ft && `its want's spot at x ${q.to.x} is on no floor at y ${q.to.floor}`,
+      !(q.x0 < Math.min(q.at.x, q.to.x) && Math.max(q.at.x, q.to.x) < q.x1) && `the ${q.item} and its want are not both inside ${q.x0}..${q.x1}`,
+    ].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: the ${q.item} carried to '${q.id}' in beat '${q.beat}': ${bad.join('; ')}`);
+    const at = (f: Platform, x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
+    const ground = platforms.filter((p) => p.x < q.x1 && p.x + p.width > q.x0 && (p.type === 'solid' || p.type === 'fragile')).map((p) => p.id);
+    return {
+      // (its box is x0..x1, measured off the want's floor: the thing may lie on a shelf over it)
+      id: `give-${q.id}`, left: { on: ft!.id, at: 0, dx: q.x0 - ft!.x }, right: { on: ft!.id, at: 1, dx: q.x1 - (ft!.x + ft!.width) }, above: 700, below: 200,
+      pieces: [
+        { kind: 'item' as const, id: `${q.id}-${q.item}`, variant: q.item, at: at(fa!, q.at.x) },
+        { kind: 'trader' as const, id: q.id, at: at(ft!, q.to.x), wants: q.item, keep: true as const },
+      ],
+      exit: q.id, beyond: at(ft!, q.to.x), ground,
+    };
+  });
 }
 
 /** a bead room's cradles' and their gates' piece ids, in order (plain words, as the ledges') */

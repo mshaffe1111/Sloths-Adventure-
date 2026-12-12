@@ -46,6 +46,8 @@ export interface CastRun {
   beads?: FTRun['beads'];
   /** the led little ones (FTRun.leads; absent: none) */
   leads?: FTRun['leads'];
+  /** the things carried to a want (FTRun.gives; absent: none) */
+  gives?: FTRun['gives'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
@@ -76,6 +78,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     ...(r.dark ? { dark: r.dark } : {}),
     ...(r.beads ? { beads: r.beads } : {}),
     ...(r.leads ? { leads: r.leads } : {}),
+    ...(r.gives ? { gives: r.gives } : {}),
   };
 }
 

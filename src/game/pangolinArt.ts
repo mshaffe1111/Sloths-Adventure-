@@ -101,3 +101,32 @@ export function drawPangolinMum(ctx: CanvasRenderingContext2D, e: Enemy, t: numb
   }
   ctx.restore();
 }
+
+/**
+ * her pup, a CODE-DRAWN STAND-IN (ENG-39B B2; puzzleKit.ts ITEM.pup): curled, ~22 px across (0.25 Pokey), lying or carried. `x`, `y`: the
+ * spot under it (the kit's item spot); carried, it peeks out (its snout).
+ */
+export function drawPupStandIn(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, held: boolean): void {
+  const r = 11 * scale;
+  ctx.save();
+  ctx.translate(x, y - r);
+  ctx.fillStyle = '#a0714f';
+  ctx.strokeStyle = SCALE_DARK;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath();
+    ctx.arc(-r * 0.3 + i * r * 0.3, -r * 0.1, r * 0.45, Math.PI * 1.1, Math.PI * 1.9);
+    ctx.stroke();
+  }
+  if (held) {
+    ctx.fillStyle = SKIN;
+    ctx.beginPath();
+    ctx.ellipse(r * 0.8, r * 0.35, r * 0.4, r * 0.28, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
