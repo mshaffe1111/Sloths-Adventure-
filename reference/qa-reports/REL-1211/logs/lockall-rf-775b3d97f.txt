@@ -1,0 +1,3 @@
+head 775b3d97f1330b622dca1e4d67ff6da9f570bac1 (refreeze piece 1+3: petals + R-165.698; ENG-QUICK pending) lockall --layouts 16: run 1 --out A; run 2 --out B + --check main 717888b01 --intended 3-6,3-7,3-8
+Fri Dec 11 19:29:01 EST 2026
+1-1 1-2 1-3 1-4 
