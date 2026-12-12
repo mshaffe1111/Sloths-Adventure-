@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55606a"/><stop offset="1" stop-color="#a9b2b6"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+<radialGradient id="mist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="844" fill="url(#sk)"/><path d="M250,92 l-20,90 l24,0 l-30,110" stroke="#fff8c0" stroke-width="5" fill="none"/><path d="M0,92 L40,92 L40,844 L0,844Z" fill="#4d4a42" stroke="#4a463c" stroke-width="3"/><path d="M350,92 L390,92 L390,844 L350,844Z" fill="#4d4a42" stroke="#4a463c" stroke-width="3"/><path d="M40,330 Q200,380 350,330" stroke="#c9b27a" stroke-width="5" fill="none"/><line x1="230" y1="355" x2="270" y2="560" stroke="#c9b27a" stroke-width="5"/>
+<g transform="translate(270,650) scale(1) rotate(-14)">
+  
+  <line x1="-14" y1="-40" x2="-26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="14" y1="-40" x2="26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-30" rx="24" ry="32" fill="#9b7a55" stroke="#5a4029" stroke-width="3"/>
+  <circle cx="0" cy="-72" r="18" fill="#c9ab84" stroke="#5a4029" stroke-width="3"/>
+  <ellipse cx="-7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/><ellipse cx="7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/>
+  <circle cx="-6" cy="-73" r="1.8" fill="#fff"/><circle cx="8" cy="-73" r="1.8" fill="#fff"/>
+  <path d="M-5,-64 Q0,-60 5,-64" stroke="#3b2a1a" stroke-width="2" fill="none"/>
+  <line x1="-10" y1="0" x2="-14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="10" y1="0" x2="14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(150,340) scale(0.9,0.9)">
+  <ellipse cx="0" cy="0" rx="13" ry="10" fill="#3d8fd6" stroke="#1d4f80" stroke-width="2"/>
+  <circle cx="11" cy="-7" r="7" fill="#58a8ea" stroke="#1d4f80" stroke-width="2"/>
+  <circle cx="13" cy="-8" r="1.6" fill="#111"/>
+  <path d="M17,-7 l7,2 l-7,2z" fill="#f0a020"/>
+  <path d="M-4,-4 q-10,-16 -20,-4 q8,2 20,4z" fill="#2c76b8"/>
+  <path d="M-12,2 l-12,6 l12,0z" fill="#2c76b8"/>
+</g><g transform="translate(60,250)"><line x1="0" y1="0" x2="0" y2="80" stroke="#6b4a2a" stroke-width="5"/><line x1="-10" y1="6" x2="-18" y2="40" stroke="#cdb86a" stroke-width="5" transform="rotate(18)"/><line x1="-5" y1="6" x2="-8" y2="40" stroke="#cdb86a" stroke-width="5" transform="rotate(18)"/><line x1="0" y1="6" x2="2" y2="40" stroke="#cdb86a" stroke-width="5" transform="rotate(18)"/><line x1="5" y1="6" x2="12" y2="40" stroke="#cdb86a" stroke-width="5" transform="rotate(18)"/></g><text x="76" y="236" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">chimes swing: a gust</text><rect x="300" y="110" width="16" height="30" fill="#2a2a2a"/><text x="296" y="160" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">a horn above:</text><text x="296" y="178" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">the line will jerk</text><line x1="250" y1="700" x2="330" y2="620" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/><text x="16" y="760" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">no ground: swing, let go at the top, catch</text><text x="16" y="812" font-family="Georgia,serif" font-size="14" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Thunder is the wind. A horn is somebody.</text>
+<rect x="0" y="0" width="390" height="92" fill="#ffffffe6"/>
+<text x="16" y="30" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#1b2a22">4-4 Both Hands</text>
+<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Bionic Commando (11)</text>
+<text x="16" y="78" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#1b2a22">no ground, the soldiers’ ropes, a storm</text></svg>

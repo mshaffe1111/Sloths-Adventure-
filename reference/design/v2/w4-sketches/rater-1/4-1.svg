@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8d6"/><stop offset="1" stop-color="#f4f6f5"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+<radialGradient id="mist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="844" fill="url(#sk)"/><rect x="0" y="700" width="390" height="144" fill="#ffffff" opacity=".75"/><ellipse cx="120" cy="700" rx="180" ry="40" fill="url(#mist)"/><ellipse cx="300" cy="710" rx="160" ry="36" fill="url(#mist)"/><path d="M60,92 L330,92 L330,260 L280,250 L290,700 L80,700 L70,420 L40,400 Z" fill="#6f6a5c" stroke="#4a463c" stroke-width="3"/><path d="M200,250 L330,250 L330,282 L210,282Z" fill="#57534a" stroke="#4a463c" stroke-width="3"/><path d="M170,300 L175,690" stroke="#3f5a2a" stroke-width="6"/><path d="M178,300 C190,420 160,520 178,690" stroke="#4f6e34" stroke-width="4" fill="none"/>
+<g transform="translate(176,540) scale(1) rotate(0)">
+  
+  <line x1="-14" y1="-40" x2="-26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="14" y1="-40" x2="26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-30" rx="24" ry="32" fill="#9b7a55" stroke="#5a4029" stroke-width="3"/>
+  <circle cx="0" cy="-72" r="18" fill="#c9ab84" stroke="#5a4029" stroke-width="3"/>
+  <ellipse cx="-7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/><ellipse cx="7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/>
+  <circle cx="-6" cy="-73" r="1.8" fill="#fff"/><circle cx="8" cy="-73" r="1.8" fill="#fff"/>
+  <path d="M-5,-64 Q0,-60 5,-64" stroke="#3b2a1a" stroke-width="2" fill="none"/>
+  <line x1="-10" y1="0" x2="-14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="10" y1="0" x2="14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(200,455) scale(-1.1,1.1)">
+  <ellipse cx="0" cy="0" rx="13" ry="10" fill="#3d8fd6" stroke="#1d4f80" stroke-width="2"/>
+  <circle cx="11" cy="-7" r="7" fill="#58a8ea" stroke="#1d4f80" stroke-width="2"/>
+  <circle cx="13" cy="-8" r="1.6" fill="#111"/>
+  <path d="M17,-7 l7,2 l-7,2z" fill="#f0a020"/>
+  <path d="M-4,-4 q-10,-16 -20,-4 q8,2 20,4z" fill="#2c76b8"/>
+  <path d="M-12,2 l-12,6 l12,0z" fill="#2c76b8"/>
+</g><line x1="194" y1="458" x2="188" y2="452" stroke="#1d4f80" stroke-width="3"/><ellipse cx="250" cy="420" rx="26" ry="9" fill="#00000055"/><circle cx="250" cy="300" r="12" fill="#5c574c" stroke="#333" stroke-width="2"/><line x1="250" y1="315" x2="250" y2="400" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/><text x="266" y="360" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">loose rock:</text><text x="266" y="378" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">shadow first</text><g><rect x="16" y="108" width="230" height="96" fill="#fffaf0" stroke="#1b2a22" stroke-width="3" rx="4"/><text x="26" y="132" font-family="Georgia,serif" font-size="14" fill="#1b2a22">DOT: Don’t you dare say that.</text><text x="26" y="152" font-family="Georgia,serif" font-size="14" fill="#1b2a22">Don’t you dare.</text><text x="26" y="172" font-family="Georgia,serif" font-size="14" fill="#1b2a22">(a painted panel on the ledge,</text><text x="26" y="192" font-family="Georgia,serif" font-size="14" fill="#1b2a22">between two pitches)</text></g><text x="16" y="740" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">the long white nothing below</text><text x="16" y="800" font-family="Georgia,serif" font-size="14" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Climb a pitch, earn a scene, climb the next.</text>
+<rect x="0" y="0" width="390" height="92" fill="#ffffffe6"/>
+<text x="16" y="30" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#1b2a22">4-1 Out of the Gorge</text>
+<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Ninja Gaiden (14)</text>
+<text x="16" y="78" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#1b2a22">the story plays on the ledges between climbs</text></svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7ea"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+<radialGradient id="mist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="844" fill="url(#sk)"/><rect x="0" y="560" width="390" height="284" fill="#ffffff" opacity=".75"/><ellipse cx="120" cy="560" rx="180" ry="40" fill="url(#mist)"/><ellipse cx="300" cy="570" rx="160" ry="36" fill="url(#mist)"/><path d="M0,320 L120,360 L230,430 L250,430 L250,470 L0,470Z" fill="#4f6b3c" stroke="#4a463c" stroke-width="3"/><path d="M0,320 L120,360 L230,430" stroke="#86b86a" stroke-width="8" fill="none"/><circle cx="60" cy="250" r="16" fill="#5c574c" stroke="#333" stroke-width="2"/><line x1="60" y1="268" x2="60" y2="300" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/>
+<g transform="translate(300,560) scale(1) rotate(0)">
+  <path d="M-70,-120 Q0,-190 70,-120 Q0,-140 -70,-120Z" fill="#5fa04a" stroke="#2f5d25" stroke-width="3"/><line x1="0" y1="-150" x2="0" y2="-60" stroke="#2f5d25" stroke-width="3"/>
+  <line x1="-14" y1="-40" x2="-26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="14" y1="-40" x2="26" y2="-95" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-30" rx="24" ry="32" fill="#9b7a55" stroke="#5a4029" stroke-width="3"/>
+  <circle cx="0" cy="-72" r="18" fill="#c9ab84" stroke="#5a4029" stroke-width="3"/>
+  <ellipse cx="-7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/><ellipse cx="7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/>
+  <circle cx="-6" cy="-73" r="1.8" fill="#fff"/><circle cx="8" cy="-73" r="1.8" fill="#fff"/>
+  <path d="M-5,-64 Q0,-60 5,-64" stroke="#3b2a1a" stroke-width="2" fill="none"/>
+  <line x1="-10" y1="0" x2="-14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="10" y1="0" x2="14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+</g><line x1="250" y1="440" x2="290" y2="470" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/><text x="374" y="300" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">the last lip</text><text x="374" y="318" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">into the white,</text><text x="374" y="336" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">on purpose</text><text x="16" y="700" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Dot says nothing. He steps off.</text><text x="16" y="720" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Hold: the leaf holds.</text><text x="16" y="812" font-family="Georgia,serif" font-size="14" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">4-1’s fall, answered by choice.</text>
+<rect x="0" y="0" width="390" height="92" fill="#ffffffe6"/>
+<text x="16" y="30" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#1b2a22">4-7 Not Falling</text>
+<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Sonic the Hedgehog (28)</text>
+<text x="16" y="78" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#1b2a22">down fast, then a step off the edge on purpose</text></svg>

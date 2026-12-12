@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6d8"/><stop offset="1" stop-color="#eef6f0"/></linearGradient>
+<marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c0392b"/></marker>
+<radialGradient id="mist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="390" height="844" fill="url(#sk)"/><rect x="0" y="760" width="390" height="84" fill="#ffffff" opacity=".75"/><ellipse cx="120" cy="760" rx="180" ry="40" fill="url(#mist)"/><ellipse cx="300" cy="770" rx="160" ry="36" fill="url(#mist)"/><path d="M0,560 L150,560 L150,844 L0,844Z" fill="#5e7d48" stroke="#4a463c" stroke-width="3"/><path d="M270,560 L390,560 L390,844 L270,844Z" fill="#5e7d48" stroke="#4a463c" stroke-width="3"/><path d="M150,560 C190,548 230,548 262,560" stroke="#3e7b32" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M262,560 c14,-4 18,-22 4,-26 c-10,-2 -14,10 -4,12" stroke="#3e7b32" stroke-width="8" fill="none"/>
+<g transform="translate(110,556) scale(1) rotate(0)">
+  
+  <line x1="-14" y1="-40" x2="-30" y2="-10" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <line x1="14" y1="-40" x2="30" y2="-10" stroke="#7a5a3a" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="0" cy="-30" rx="24" ry="32" fill="#9b7a55" stroke="#5a4029" stroke-width="3"/>
+  <circle cx="0" cy="-72" r="18" fill="#c9ab84" stroke="#5a4029" stroke-width="3"/>
+  <ellipse cx="-7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/><ellipse cx="7" cy="-73" rx="7" ry="4" fill="#3b2a1a"/>
+  <circle cx="-6" cy="-73" r="1.8" fill="#fff"/><circle cx="8" cy="-73" r="1.8" fill="#fff"/>
+  <path d="M-5,-64 Q0,-60 5,-64" stroke="#3b2a1a" stroke-width="2" fill="none"/>
+  <line x1="-10" y1="0" x2="-14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+  <line x1="10" y1="0" x2="14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
+</g><circle cx="110" cy="520" r="64" fill="none" stroke="#7fc08a" stroke-width="3" stroke-dasharray="4 6"/><text x="16" y="640" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">he stands still... the frond unrolls</text><text x="16" y="660" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">a step, and it stops where it is</text><ellipse cx="330" cy="545" rx="30" ry="22" fill="#d46a8c" stroke="#8a3352" stroke-width="3"/><text x="374" y="500" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">a bud lifts him</text><rect x="300" y="250" width="70" height="44" fill="#fffaf0" stroke="#8a7a5a" stroke-width="2" transform="rotate(-6 335 272)"/><line x1="250" y1="300" x2="390" y2="300" stroke="#5a4029" stroke-width="8"/><text x="374" y="240" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Meeca’s note</text><text x="16" y="812" font-family="Georgia,serif" font-size="13.5" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">“Slow is not stopped.” One rule, a new twist each room.</text>
+<rect x="0" y="0" width="390" height="92" fill="#ffffffe6"/>
+<text x="16" y="30" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#1b2a22">4-3 Not in a Hurry</text>
+<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Braid (76)</text>
+<text x="16" y="78" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#1b2a22">the ferns grow you a bridge while you stand still</text></svg>
