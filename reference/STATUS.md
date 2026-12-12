@@ -213,3 +213,5 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the 6 inherited (stumps 1, validate 5, both CHECKED failing on main) plus 2 TODOs. Accepted BY HAND on that evidence. Its bar
   (REPORTED): tsc 0, generality PASS, bots 18/18 12/12, validateStage [] x4, 10 plants RED, skill-off 18/18 FAIL, drawcheck PASS.
   2 h 24 of 3 h 20; $49.05. ENG-39C starts now in its slot (brief updated: base 21724b52a; the 6 inherited fails named).
+- 6:07 PM ENG-39C STARTED: session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a, Opus 5.5 high; plan within 25 min, then GO.
+  Lanes now: ENG-39B, ENG-39C, ENG-41A, ENG-TOOLS (four). ENG-39A done, left idle.
