@@ -113,7 +113,7 @@ export function clawFaults(
     const at = `tug at x ${t.x}`;
     if (!row.stretches.some((s) => t.x >= s.x0 && t.x <= s.x1)) out.push(`${at}: outside every claw stretch`);
     if (!g.rocks.some((r) => Math.abs(r.x - t.x) <= 400)) out.push(`${at}: no falling rock within 400 px (she tugs at the first loose rock)`);
-    const shelf = g.platforms.find((q) => q.x <= t.toward && q.x + q.width >= t.toward && q.height <= 60 && g.platforms.some((f) => f !== q && f.x <= t.toward && f.x + f.width >= t.toward && f.y > q.y + 90 && f.y < q.y + 260));
+    const shelf = g.platforms.find((q) => q.x <= t.toward && q.x + q.width >= t.toward && q.height <= 60 && g.platforms.some((f) => f !== q && f.x <= t.toward && f.x + f.width >= t.toward && f.y > q.y + 90 && f.y < q.y + 360));
     if (!shelf) out.push(`${at}: no overhang over x ${t.toward} (a thin shelf with a floor under it)`);
   }
   return out;

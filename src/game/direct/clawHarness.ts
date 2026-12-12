@@ -4,9 +4,8 @@
  * HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. On World 4's own config (4-1's):
  *
  *   A 'the face'          a vine up from the low floor to the first ledge
- *   B 'the loose rock'    on the ledge, the first loose rock (its shadow, then the rock, rockfall.ts) with an OVERHANG a step past it: the
- *                         next ledge up's lip, jutting back over the floor; he waits under it (never under a rock's column), then goes
- *                         on up onto that ledge from beyond the rock
+ *   B 'the loose rock'    on the ledge, the first loose rock (its shadow, then the rock, rockfall.ts) with an OVERHANG a step past it: a
+ *                         lip of the face over the floor, which he waits under (never under a rock's column), and walks on under
  *   C 'the creep'         a root under the cut ledge's lip over a pit: the one creep (rope.ts ROOT_SPEED)
  *   D 'the hop gaps'      two hop gaps, a catch floor 100 px down in each (a miss costs a hop, never a life)
  *   E 'the crumble'       a crumbling shelf over a gap, a catch floor under it; whole again when he respawns (engine.ts crumbledWhole)
@@ -18,14 +17,14 @@ import type { DirectLayout, Setting } from './lay.ts';
 export const CLAW_TOY = '4-82';
 /** where everything stands (x, and the floors' y): the tests, the bots and the stills read them here */
 export const CLAW_ROW = {
-  low: 900, ledge: 700, upper: 550, width: 4600, height: 1100, spawn: 160, exit: 4350,
+  low: 900, ledge: 700, width: 4600, height: 1100, spawn: 160, exit: 4350,
   /** the face's vine (24 px before the ledge's face) */
   face: 700, vine: 676,
-  /** the loose rock: where it falls, its cycle; the overhang (the upper ledge's lip, 30 px thick, jutting back over the floor from where
-   *  the upper ledge starts) a step past it */
+  /** the loose rock: where it falls, its cycle; the overhang (a lip of the face, 30 px thick, `overhangUp` over the floor: he stands
+   *  under it, his head clear) a step past it */
   rock: { x: 1250, every: 5, warn: 1.4, offset: 0 },
   /** the tug: she pulls his claw toward the overhang here, short of the rock */
-  tugAt: 1060, overhang: [1460, 1640] as const,
+  tugAt: 1060, overhang: [1460, 1640] as const, overhangUp: 300,
   /** the creep: the pit under the root, the root (OVER past each lip: 3-2's, level32.ts), how high over the floor it hangs (3-2's: Normal
    *  190, Easy 170) */
   pit: [1900, 2500] as const, over: 44, rootUp: { normal: 190, easy: 170 },
@@ -40,7 +39,7 @@ export function clawToyLayout(setting: Setting): DirectLayout {
   const T = CLAW_ROW;
   const [g1, g2] = T.gaps;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.upper },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.ledge },
     beats: [
       {
         name: 'A the face', x0: 0, x1: T.face,
@@ -51,34 +50,33 @@ export function clawToyLayout(setting: Setting): DirectLayout {
       {
         name: 'B the loose rock', x0: T.face, x1: T.pit[0],
         floors: [
-          { x0: T.face, x1: T.overhang[1], y: T.ledge, style: 'moss_stone' },
-          { x0: T.overhang[0], x1: T.overhang[1], y: T.upper, thin: 30, style: 'moss_stone' },
-          { x0: T.overhang[1], x1: T.pit[0], y: T.upper, style: 'moss_stone' },
+          { x0: T.face, x1: T.pit[0], y: T.ledge, style: 'moss_stone' },
+          { x0: T.overhang[0], x1: T.overhang[1], y: T.ledge - T.overhangUp, thin: 30, style: 'moss_stone' },
         ],
         tug: { x: T.tugAt, toward: (T.overhang[0] + T.overhang[1]) / 2 },
         rocks: [{ x: T.rock.x, floor: T.ledge, every: T.rock.every, warn: T.rock.warn, offset: T.rock.offset, say: 'Rocks are coming loose! Wait for the shadow, then go once it has fallen' }],
       },
       {
         name: 'C the creep', x0: T.pit[0], x1: T.pit[1],
-        roots: [{ x0: T.pit[0] - T.over, x1: T.pit[1] + T.over, floor: T.upper, up: T.rootUp[setting], required: true }],
+        roots: [{ x0: T.pit[0] - T.over, x1: T.pit[1] + T.over, floor: T.ledge, up: T.rootUp[setting], required: true }],
       },
       {
         name: 'D the hop gaps', x0: T.pit[1], x1: T.crumbleGap[0],
         floors: [
-          { x0: T.pit[1], x1: g1[0], y: T.upper, style: 'moss_stone' },
-          { x0: g1[0], x1: g1[1], y: T.upper + T.catchDown, style: 'moss_stone' },
-          { x0: g1[1], x1: g2[0], y: T.upper, style: 'moss_stone' },
-          { x0: g2[0], x1: g2[1], y: T.upper + T.catchDown, style: 'moss_stone' },
-          { x0: g2[1], x1: T.crumbleGap[0], y: T.upper, style: 'moss_stone' },
+          { x0: T.pit[1], x1: g1[0], y: T.ledge, style: 'moss_stone' },
+          { x0: g1[0], x1: g1[1], y: T.ledge + T.catchDown, style: 'moss_stone' },
+          { x0: g1[1], x1: g2[0], y: T.ledge, style: 'moss_stone' },
+          { x0: g2[0], x1: g2[1], y: T.ledge + T.catchDown, style: 'moss_stone' },
+          { x0: g2[1], x1: T.crumbleGap[0], y: T.ledge, style: 'moss_stone' },
         ],
-        flags: [{ x: T.flag, floor: T.upper }],
+        flags: [{ x: T.flag, floor: T.ledge }],
       },
       {
         name: 'E the crumble', x0: T.crumbleGap[0], x1: T.width,
         floors: [
-          { x0: T.crumbleGap[0], x1: T.crumbleGap[1], y: T.upper + T.crumbleCatch, style: 'moss_stone' },
-          { x0: T.crumble[0], x1: T.crumble[1], y: T.upper, thin: 30, style: 'moss_stone', crumble: true },
-          { x0: T.crumbleGap[1], x1: T.width, y: T.upper, style: 'moss_stone' },
+          { x0: T.crumbleGap[0], x1: T.crumbleGap[1], y: T.ledge + T.crumbleCatch, style: 'moss_stone' },
+          { x0: T.crumble[0], x1: T.crumble[1], y: T.ledge, thin: 30, style: 'moss_stone', crumble: true },
+          { x0: T.crumbleGap[1], x1: T.width, y: T.ledge, style: 'moss_stone' },
         ],
       },
     ],

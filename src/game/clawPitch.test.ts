@@ -112,13 +112,13 @@ for (const setting of ['normal', 'easy'] as const) {
       assert.ok(root && root.required && root.x0 < T.pit[0] && root.x1 > T.pit[1], 'the creep\'s root spans the pit');
       // a hop gap's catch floor: a miss lands 100 px down, no life
       r.died = false;
-      stand((T.gaps[0][0] + T.gaps[0][1]) / 2, T.upper - 40);
+      stand((T.gaps[0][0] + T.gaps[0][1]) / 2, T.ledge - 40);
       e.player.grounded = false;
       for (let i = 0; i < 40 && !e.player.grounded; i++) r.frame();
-      assert.ok(e.player.grounded && Math.abs(e.player.y - (T.upper + T.catchDown)) < 2, `caught 100 down (y ${e.player.y})`);
+      assert.ok(e.player.grounded && Math.abs(e.player.y - (T.ledge + T.catchDown)) < 2, `caught 100 down (y ${e.player.y})`);
       assert.equal(r.died, false, 'never a life');
       // the crumbling shelf breaks under him, and is whole again on a set-back
-      stand((T.crumble[0] + T.crumble[1]) / 2, T.upper);
+      stand((T.crumble[0] + T.crumble[1]) / 2, T.ledge);
       const shelf = e.platforms.find((q) => q.type === 'fragile')!;
       for (let i = 0; i < 120 && !shelf.broken; i++) { e.player.x = (T.crumble[0] + T.crumble[1]) / 2; r.frame(); }
       assert.ok(shelf.broken, 'it crumbled under him');
@@ -156,7 +156,7 @@ for (const setting of ['normal', 'easy'] as const) {
       for (let i = 0; i < 200 && e.player.x < T.tugAt + 80; i++) { r.frame({ right: true }); const on = !!claw().tug; if (on && !was) tugs++; was = on; }
       assert.equal(tugs, 1, 'she tugs once, the first time');
       // on the root over the pit
-      stand(T.pit[0] - 10, T.upper);
+      stand(T.pit[0] - 10, T.ledge);
       for (let i = 0; i < 120 && !e.player.hanging; i++) r.frame({ right: true, up: true, press: i === 0, jump: i < 8 });
       for (let i = 0; i < 8 && e.player.hanging; i++) r.frame({ right: true });
       if (e.player.hanging) assert.ok(near(clawSpot(e.player)), `at his paw on the root: Dot ${Math.round(claw().x)},${Math.round(claw().y)} paw ${JSON.stringify(clawSpot(e.player))} climbing ${e.player.climbing}`);
