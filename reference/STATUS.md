@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -50,7 +50,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
-   beats.ts's rot hop; validate.test 40-43 green, then into CI; it moves the meter, bot plans, seed lists, calibration: plan first);
+   beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
    castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
@@ -282,3 +282,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   tool's count line labels every probe refusal 'no way to the exit' (a mislabel that misled the lead): split by reason, now if
   <=10 min, else Next. Rerolls 3-1 seeds 1-100 Normal: base 89, head 100 (6 seeds differ). RULED: the raw probe-rate run stops
   (it ran beside the touched run, against its brief); touched (557 files, from 6:43) then castBots; ETA asked against 7:45.
+- 6:47 PM ENG-CI (b) (REPORTED): chase and eagle readers re-pointed to today's engine (the laid chase; World 1's CAST eagles),
+  validate 16 green, stumps 3/3 and support 2/2 on planted fixtures, each with a planted RED; supportBreaches gains an optional
+  `feet` (default unchanged). It confirms route.ts has no src/ importer. world1.test as the AFTER: alike, 1-2/1-7 bite, 1-7's
+  eagles FIXED; still FAILING on live level data: 1-1 nothing bites (33 free / 0 setback), 1-5's branches outrun by holding right
+  (9 of 11), 8 of 9 W1 stages never tight, 1-4 0/0/0 beats; the padding reader dead on gen2 (a tool fault). RULED: write all 7
+  as the after; world1.test stays on the known list (2 entries end, not 1), its why naming each fail + owner; the padding reader
+  joins ENG-ROUTE ('the fun validator's dead readers on gen2'). The World 1 numbers are LEVEL FINDINGS from an old validator on
+  stages Matt has played: weighed by the lead with a play, not fixed blind.
