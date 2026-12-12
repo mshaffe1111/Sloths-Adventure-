@@ -179,3 +179,5 @@ style 0.8, tools/art/w6to10/stillsgpu.py), then edits from the picked bases (too
 Sandbox limit 75 min. Balance before: ~$24.03.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+| 3:52 PM | sandbox 6b1db47383f78225c4a1c779 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 75 min): spec-39a 27 bases; edits spec-39e (stopped after 3: the vine collar), spec-39f 15 (iron collar first, mum, ball-roll, sal-doze, cracks lit), spec-39g 14 (the cub's poses in iron), spec-39h 3 (push re-takes, all rejected); cut in the sandbox (cut39.py); TERMINATED 4:42 PM (~50 min) | the lead | ~$2.29 (ESTIMATED from ~50 min at ~$2.75/hour; not read from the bill) | 20 pieces in reference/art/hf39/cut/ (README.md there): the cub in its iron collar + 6 poses, the thorn post, the pangolin mum + 3 poses, her ball, the pup standing and curled, the salamander walking and asleep, the crack dark and lit. Not got: a faceless rolling ball, a shoulder push (both reuse) |
+Balance after: ~$21.74 (estimated; ~$10 stays in reserve). Logged 4:42 PM.

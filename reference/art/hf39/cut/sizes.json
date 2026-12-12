@@ -292,5 +292,131 @@
    229
   ],
   "fit": false
+ },
+ "cub-stride": {
+  "px": [
+   268,
+   197
+  ],
+  "world": [
+   67.0,
+   49.2
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-stride-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.473,
+  "bg": [
+   231,
+   231,
+   232
+  ],
+  "fit": true
+ },
+ "cub-crouch": {
+  "px": [
+   259,
+   160
+  ],
+  "world": [
+   64.8,
+   40.0
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-crouch-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.394,
+  "bg": [
+   231,
+   231,
+   231
+  ],
+  "fit": false
+ },
+ "cub-pounce": {
+  "px": [
+   236,
+   202
+  ],
+  "world": [
+   59.0,
+   50.5
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-pounce-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.533,
+  "bg": [
+   231,
+   231,
+   231
+  ],
+  "fit": false
+ },
+ "cub-sit": {
+  "px": [
+   196,
+   200
+  ],
+  "world": [
+   49.0,
+   50.0
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-sit-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.442,
+  "bg": [
+   231,
+   231,
+   231
+  ],
+  "fit": false
+ },
+ "cub-lie": {
+  "px": [
+   263,
+   124
+  ],
+  "world": [
+   65.8,
+   31.0
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-lie-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.372,
+  "bg": [
+   231,
+   231,
+   231
+  ],
+  "fit": false
+ },
+ "cub-chin": {
+  "px": [
+   243,
+   209
+  ],
+  "world": [
+   60.8,
+   52.2
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cub-chin-s23.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.502,
+  "bg": [
+   231,
+   231,
+   231
+  ],
+  "fit": false
  }
 }
