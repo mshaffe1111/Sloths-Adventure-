@@ -53,6 +53,8 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 | 1-1: seedlist --check | `seedlist 1-1: the verdicts refuse 0 of 161 listed seeds`; `seedlist 1-1: PASS (161 seeds, each clean on both settings)` EXIT 0 | seedlist11-f8e09024b.txt |
 | tierBots.test.ts on the recommit (f8e09024b) | `# tests 9 # pass 9 # fail 0` EXIT 0 | tierBots-test-f8e09024b.txt |
 | 5. tsc | exit 0 | inline |
+| generalitycheck (no stage id, world or seed in engine code) | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` PASS EXIT 0 | generality-f8e09024b.txt |
+| knowncheck (no known list gains an entry; walkUnderSlot.known.json 32 -> 0) | PASS EXIT 0 | knowncheck-f8e09024b.txt |
 | 5. the touched set (tools/team/touched.ts vs base: 336 files) | PENDING | touched-f8e09024b.txt |
 | 6. stills before/after, upright and sideways | 1-1 Normal L3 x28670, 1-1 Easy L4 x28602 and its bough x28065, 4-1 L1 (joint and the halfway step), 4-6 L1 | stills/ |
 
