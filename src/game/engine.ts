@@ -137,7 +137,8 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay } from './wantPlay.ts';
-import { drawWantsBack, drawWantsFront } from './wantArt.ts';
+import { drawWantBody, drawWantsBack, drawWantsFront } from './wantArt.ts';
+import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
@@ -1340,6 +1341,8 @@ export class GameEngine {
     this.kit = this.currentStage.kit ? new KitPlay(this.currentStage.kit, this.platforms, { zones: this.currentStage.zones, rivers: this.currentStage.rivers, collectibles: this.collectibles, world: config.worldIndex, stage: config.miniIndex, vines: this.vines, ...(this.proto?.meeca ? { noClock: true, night: true } : {}) }) : null;
     // (the want kit, after the cast and the kit: its bodies are cast animals, and a kit Wire reads its calm as `want:<id>`)
     this.wants = this.proto?.wants?.length ? new WantPlay(this.proto.wants, this.platforms, this.enemies) : null;
+    // (its painted pieces load with the stage, so the first frame has them: cubArt.ts)
+    if (this.wants) warmCubArt();
     if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
@@ -8739,6 +8742,8 @@ export class GameEngine {
         ctx.restore();
       }
       const draw = (ctx: CanvasRenderingContext2D) => {
+        // (a want's body, in its own painted pictures: the cub in its iron collar, wantArt.ts; its kind's sprite while they load)
+        if (enemy.kitWant && this.wants && drawWantBody(ctx, enemy, this.wants)) return;
         if (enemy.type === 'snake') {
           if (!drawGoldSnake(ctx, enemy, this.gameTime) && !drawSnakeSprite(ctx, enemy, this.gameTime)) drawTreeSnake(ctx, enemy, this.gameTime);
           if (enemy.state === 'sleep') this.drawSleepZ(ctx, enemy);

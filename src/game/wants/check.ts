@@ -9,7 +9,8 @@
  *              while he is out of reach
  *   delivered  a trader of its id stands in the stage (the kit's)
  *   ledHome    its follower is laid in the stage
- *   opens      its wall stands on a floor, under a roof that meets its top (shut means shut: never a step to climb over)
+ *   opens      its wall stands on a floor, under a roof that meets its top, flush with it on a side (shut means shut: never a step to
+ *              climb over, never a roof to jump up into: the engine has no ceilings)
  */
 import { HAND_REACH, HANG_DROP } from '../rope.ts';
 import { DOUBLE_RISE, JUMP_RISE } from '../physics.ts';
@@ -108,9 +109,13 @@ export function wantFaults(rows: ReadonlyArray<WantRow & { wall?: number; beat?:
       if (!floorAt(w.platforms, row.opens.x, row.opens.floor)) say(`no floor under what it opens (x ${row.opens.x}, y ${row.opens.floor})`);
       const wall = row.wall !== undefined ? w.platforms.find((p) => p.id === row.wall) : undefined;
       if (!wall) say('what it opens is not laid');
-      // (shut means shut: a roof meets the wall's top, so no jump lands on it and walks over: a wall standing free is a step, not a bar)
-      else if (!w.platforms.some((p) => p !== wall && !p.broken && p.type === 'solid' && Math.abs(p.y + p.height - wall.y) <= 2 && p.x <= wall.x && p.x + p.width >= wall.x + wall.width)) {
-        say(`what it opens (x ${Math.round(wall.x)}, top y ${Math.round(wall.y)}) has no roof meeting its top: he could land on it and walk over`);
+      // (shut means shut: a roof meets the wall's top, so no jump lands on it and walks over: a wall standing free is a step, not a bar.
+      //  And the roof is FLUSH with the wall on a side (the side he comes from): the engine has no ceilings, so a roof that overhangs him
+      //  before the wall is jumped up into from under it and walked through, over the wall)
+      else {
+        const roofs = w.platforms.filter((p) => p !== wall && !p.broken && p.type === 'solid' && Math.abs(p.y + p.height - wall.y) <= 2 && p.x <= wall.x + 1 && p.x + p.width >= wall.x + wall.width - 1);
+        if (!roofs.length) say(`what it opens (x ${Math.round(wall.x)}, top y ${Math.round(wall.y)}) has no roof meeting its top: he could land on it and walk over`);
+        else if (!roofs.some((p) => p.x >= wall.x - 1 || p.x + p.width <= wall.x + wall.width + 1)) say(`the roof over what it opens (x ${Math.round(wall.x)}) overhangs it on both sides: he could jump up into the roof before the wall and walk through it`);
       }
     }
   }

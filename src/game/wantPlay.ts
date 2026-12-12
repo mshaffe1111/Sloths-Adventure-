@@ -52,6 +52,8 @@ export interface WantRun {
   bumpAt: number;
   /** game time Dot pointed at its answer (-1: not yet) */
   pointAt: number;
+  /** its body moved this step in its calm (the art: striding or standing) */
+  walking: boolean;
 }
 
 /** what a step hands back to the engine */
@@ -87,7 +89,7 @@ export class WantPlay {
       const body = def.body ? enemies.find((e) => e.kitWant === row.id) : undefined;
       // (the fallen fruit lies on the first floor under its body's post: its taught act comes straight down onto it)
       const fruit = row.teach ? { x: row.teach.fruit, y: floorUnder(platforms, row.teach.fruit, row.floor + 1), hit: -1 } : undefined;
-      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1 });
+      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1, walking: false });
     }
   }
 
@@ -211,7 +213,8 @@ export class WantPlay {
       } else if (r.part === 'beside') {
         // (it walks with him, a little behind, never back past its bar; once he is well past the bar it sits there)
         const goal = Math.max(footX, h.x - CALM_WALK.beside);
-        if (Math.abs(goal - body.x) > 1) {
+        r.walking = Math.abs(goal - body.x) > 1;
+        if (r.walking) {
           body.facing = goal > body.x ? 1 : -1;
           body.x += Math.sign(goal - body.x) * Math.min(step * 1.6, Math.abs(goal - body.x));
         }

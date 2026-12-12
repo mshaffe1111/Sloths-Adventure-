@@ -65,8 +65,9 @@ const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
 const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, jaguar: { width: 64, height: 38, up: 24, hp: 3 } } as const;
-/** a want's `opens` wall (the gap, the bar): this wide (px), and this tall when its row says nothing (the kit gate's height) */
-export const WANT_WALL = { w: 40, h: KIT.gateH } as const;
+/** a want's `opens` wall (the gap, the bar): this wide and, when its row says nothing, this tall (px): the painted thorn-wood post's own
+ *  size (cubArt.ts, 21 x 110 world), about 1.2 Pokey; the rock over it meets its top (wantFaults) */
+export const WANT_WALL = { w: 22, h: 110 } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
 const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 /** the roof-rail hunters a direct level may lay (predators/world3.ts) */

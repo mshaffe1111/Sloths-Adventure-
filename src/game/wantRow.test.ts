@@ -83,6 +83,10 @@ test('wantFaults: the toys are clean, and a planted fault of every test kind is 
     const roofless = { ...world(bat), platforms: (bat.platforms as Platform[]).filter((p) => !(p.y === 0 && p.type === 'solid')) };
     const f = wantFaults([b], roofless);
     assert.ok(f.some((m) => /no roof meeting its top/.test(m)), f.join('; '));
+    // (a roof overhanging the wall on both sides: jumped up into before the wall; planted by widening the rock to the left)
+    const wide = { ...world(bat), platforms: (bat.platforms as Platform[]).map((p) => (p.y === 0 && p.type === 'solid' ? { ...p, x: p.x - 60, width: p.width + 60 } : p)) };
+    const g = wantFaults([b], wide);
+    assert.ok(g.some((m) => /overhangs it on both sides/.test(m)), g.join('; '));
   }
   // (an unknown kind)
   caught([{ ...b, kind: 'nobody' }], bat, /no want kind/);
@@ -234,6 +238,8 @@ for (const setting of ['normal', 'easy'] as const) {
       assert.ok(offBough < wall.x, `off the bough's end he reached x ${offBough.toFixed(0)}, the bar is at ${wall.x}`);
       const fromBridge = fly(wall.x - 200, CUB_ROW.floor);
       assert.ok(fromBridge < wall.x, `from the bridge he reached x ${fromBridge.toFixed(0)}`);
+      const atIt = fly(wall.x - 40, CUB_ROW.floor);
+      assert.ok(atIt < wall.x, `from right at it he reached x ${atIt.toFixed(0)}`);
     } finally {
       done();
     }

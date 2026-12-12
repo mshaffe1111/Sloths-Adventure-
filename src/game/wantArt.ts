@@ -4,11 +4,14 @@
  *   - THE ROOF RING: the glowworm threads' own drawing (threadArt.ts drawThread, 3-7's and 3-8's), four quarters, each lit by a round.
  *   - THE FRUIT BAT: its painted roost frames (batArt.ts drawHangBat); calmed, the hang frame turned the right way up in code.
  *   - THE FALLEN FRUIT: the kit's painted mango (puzzleArt.ts), squashed once the cub's taught drop lands on it.
- *   - STAND-INS (toys only, until painted): the bar or gap wall (the lead paints the thorn-wood bar) and the cub's collar: IRON, with
- *     thorns on the inside (the story's: every guardian wears one, storyWorlds.ts; the Prowler's painted collar is iron).
+ *   - THE CUB AND THE POST: the lead's paintings (cubArt.ts): the cub in its IRON collar (thorns on the inside: the story's, every
+ *     guardian wears one, storyWorlds.ts), a picture a pose, and the thorn-wood post a want's wall is drawn as, rising into the rock
+ *     over it. Until a picture loads: code-drawn STAND-INS (a plain bar; the engine's jaguar with a code-drawn iron collar).
  * Every piece is drawn where the runner says it is; nothing here decides anything.
  */
 import { drawHangBat } from './batArt.ts';
+import { cubArtReady, drawCub, drawPost, type CubPose } from './cubArt.ts';
+import type { Enemy } from './types.ts';
 import { drawKitArt } from './puzzleArt.ts';
 import { drawThread, type ThreadShow } from './threadArt.ts';
 import { threadWorms, type Thread } from './thread.ts';
@@ -25,7 +28,8 @@ const POINT = { secs: 5, r: 26 } as const;
 
 /** where a run's creature is drawn (its body's middle, or its post) */
 function at(r: WantRun): { x: number; y: number } {
-  if (r.body) return { x: r.body.x + r.body.width / 2, y: r.body.y + r.body.height / 2 };
+  // (an animal's x is its middle; its feet are FEET under its y: fight.ts bodyRect)
+  if (r.body) return { x: r.body.x, y: r.body.y };
   return { x: r.row.x, y: r.row.floor - (r.row.hook?.up ?? 120) + 26 };
 }
 
@@ -85,10 +89,18 @@ function drawRing(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   });
 }
 
-/** the wall a want opens (the bar, the gap): a STAND-IN until the lead's thorn-wood bar is painted; it rises as it lifts */
+/** the wall a want opens (the bar, the gap): the painted thorn-wood post, rising up into the rock over it as it lifts (seen only under
+ *  the rock: clipped at the wall's own top, where the rock meets it); a stand-in bar while the picture loads */
 function drawWall(ctx: CanvasRenderingContext2D, r: WantRun): void {
   const w = r.wall;
   if (!w || r.risen >= w.height) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(w.x - 40, w.y, w.width + 80, w.height + 4);
+  ctx.clip();
+  const drawn = drawPost(ctx, w.x + w.width / 2, w.y + w.height - r.risen, w.height);
+  ctx.restore();
+  if (drawn) return;
   // (drawn from a little inside the rock over it, so its top never shows a gap of daylight under the roof's painted edge)
   const y = w.y - r.risen - WALL_INTO;
   ctx.save();
@@ -165,12 +177,12 @@ function drawBat(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   }
 }
 
-/** the cub's collar: a STAND-IN iron band at its neck, its thorns on the inside (the painted cub replaces it) */
+/** the cub's collar: a STAND-IN iron band at its neck, its thorns on the inside (drawn only on the stand-in body: the painted cub wears its own) */
 function drawCollar(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   const e = r.body;
-  if (!e || e.defeated) return;
-  // (at its neck: the painted body is drawn larger than its box, its head forward and up)
-  const nx = e.x + e.width / 2 + e.facing * e.width * 0.55;
+  if (!e || e.defeated || cubArtReady()) return;
+  // (at its neck: the engine's jaguar is drawn larger than its box, its head forward and up; its x is its middle)
+  const nx = e.x + e.facing * e.width * 0.55;
   const ny = e.y - e.height * 0.02;
   // (shown: it lifts its chin, the collar drawn bigger for the moment, and the thorns pressing in catch the light)
   const k = r.part === 'collar' ? Math.sin(Math.min(1, Math.max(0, (t - r.calmAt - 1.6) / 1.4)) * Math.PI) : 0;
@@ -241,4 +253,37 @@ export function drawWantsBack(ctx: CanvasRenderingContext2D, w: WantPlay, t: num
 /** the wants in front of the animals: the cub's collar */
 export function drawWantsFront(ctx: CanvasRenderingContext2D, w: WantPlay, t: number, onScreen: (x: number, y: number) => boolean): void {
   for (const r of w.runs) if (r.body && onScreen(r.body.x, r.body.y)) drawCollar(ctx, r, t);
+}
+
+/** the pose a want's body shows now: its calm's part, else its kind's phase (wantPlay.ts CalmPart; predators Phase) */
+export function cubPose(r: WantRun): CubPose {
+  const e = r.body!;
+  if (r.s.phase === 'calm') {
+    switch (r.part) {
+      case 'lie': return 'lie-down';
+      case 'collar': return 'chin-up';
+      case 'go': return 'stride';
+      case 'lift': return 'shoulder-push';
+      case 'beside': return Math.abs((e.vx ?? 0)) > 5 || r.walking ? 'stride' : 'stand';
+      case 'done': return 'sit';
+    }
+  }
+  const ph = e.kit?.phase;
+  if (ph === 'tell') return 'crouch-growl';
+  if (ph === 'act') return 'pounce';
+  if (ph === 'recover') return 'crouch-growl';
+  // (climbing back up to its post after a drop: on its way)
+  if (e.kit && (Math.abs(e.kit.x - e.kit.homeX) > 6 || Math.abs(e.kit.y - e.kit.homeY) > 6)) return 'stride';
+  return 'stand';
+}
+
+/**
+ * A want's BODY in its painted pictures (the cub: cubArt.ts), drawn by the engine in the animal's place (engine.ts, before its kind's own
+ * sprite). False when the animal is no want's body or its picture is not ready: the engine draws it as its kind then
+ */
+export function drawWantBody(ctx: CanvasRenderingContext2D, e: Enemy, w: WantPlay): boolean {
+  const r = w.runs.find((q) => q.body === e);
+  if (!r || r.def.body !== 'jaguar') return false;
+  // (its feet: FEET (24) under its middle, fight.ts bodyRect)
+  return drawCub(ctx, cubPose(r), e.x, e.y + 24, e.facing);
 }
