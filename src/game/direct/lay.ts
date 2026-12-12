@@ -203,6 +203,8 @@ export interface Beat {
    */
   /** DOT ON HIS CLAW from x0 (to x1, default the world's end): she hangs on to his front claw (clawHold.ts, pieces/clawPiece.ts) */
   claw?: { x0: number; x1?: number };
+  /** THE HORN FAR ABOVE (pieces/hornPiece.ts, ENG-41A P4): heard once a visit as he passes each x. No words, no hazard, no hold */
+  horns?: Array<{ x: number }>;
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
@@ -293,6 +295,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
+  const horns: number[] = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
@@ -388,6 +391,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const q of b.panels ?? []) panels.push({ id: q.id, x: q.x, y: q.floor });
     if (b.claw) claw.stretches.push({ x0: b.claw.x0, x1: b.claw.x1 ?? L.width });
     if (b.tug) claw.tugs.push({ x: b.tug.x, toward: b.tug.toward });
+    for (const h of b.horns ?? []) horns.push(h.x);
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -512,7 +516,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

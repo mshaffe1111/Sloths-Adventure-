@@ -133,6 +133,8 @@ export interface GeneratedStage {
   panels?: import('./stagePanel.ts').PanelSpot[];
   /** DOT ON HIS CLAW (clawHold.ts, pieces/clawPiece.ts; laid from beat rows, direct/lay.ts Beat.claw and Beat.tug) */
   claw?: import('./clawHold.ts').ClawRow;
+  /** THE HORN FAR ABOVE at these x (pieces/hornPiece.ts; laid from beat rows, direct/lay.ts Beat.horns): heard once a visit as he passes */
+  horns?: number[];
   /** World 8 Normal's swing and glide gaps (gen2 heartFalls): a fall there costs a heart and sets him back on the ledge he left; a
    *  `soft` one (a level block gap, World 1's double gaps) sets him back with nothing lost */
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is
