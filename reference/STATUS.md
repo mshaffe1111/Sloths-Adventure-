@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -812,6 +812,12 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   217225 x397 (a gen2 tower floor ending 4 px short of a 24-deep shelf: not one of its three shapes) -> TOMORROW'S LIST. The merge step
   (remove guardRoll's slots:false) is in its REPORT by name. fallScan W1-4 (41 stages) layouts 1-40 running, counts by ~8:50. Its touched
   set will NOT finish by 9:28 (71/336 files, 0 failed): at 9:20 it sends counts by file; the rest is tomorrow's first job.
+- 8:31 PM: REL on freeze 2 (REPORTED): CI 48911206870 all green so far incl. gates (roadmapcheck) and test (3) (petals); test (4) (rollGuard)
+  running. 3-8: drawcheck 2/2 PASS; pagebot x4 ALL TO THE SHRINE (adult N up 149.9 / side 149.7, kid E up 164.9, middle E side 193.9), 0 lives,
+  0 hits, 0 rescues, 0 errors; lines trace BAR PASS x3. castBots s1-40 360 rows, 359 without a rescue. TWO RULINGS, both KNOWN: (1) middle E
+  sideways: Pokey's last line said late at the shrine, after Dot's Easy finish-help took the slot (the lead LOOKED at the end still: Pokey's
+  card on screen) = 3-7's pattern; engine item for tomorrow (the Easy finish-help yields to a laid line near the exit). (2) child N s35's
+  one shaft rescue = DIRECT-38's named one (already on Next). Water lives = DIRECT-38's s1-40 counts exactly.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
@@ -878,6 +884,8 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   (merges 37A + 37B itself); REL-1210 ends -> DIRECT-38 when 38B's merged head lands.
 
 ## Next, in order
+- (12-11, REL-1211 on 3-8) Dot's Easy finish-help ('Reach the shrine to finish the stage.') takes the slot from a laid line near the exit
+  (Pokey's last line on 3-8 middle E sideways, 3-7's Pokey line too): the finish-help yields when a laid line is within reach of the exit.
 - BEFORE ENG-FALL MERGES (R-165.698, next release): trace 4-1 expert Normal seed 10 head vs base (strands 3 -> 10 over 80 seeds beside the
   new halfway steps); fix the bot or the step; then remove guardRoll's `{ slots: false }` hold (ENG-QUICK, tools/inspect/eraRoll.ts) and rollGuard passes slots ON.
 - (12-11 evening, the lead) IN FLIGHT: ENG-FALL (R-165.698) fixes the 32 live walk-under slots in layouts 1-16 (1-1, 4-1, 4-6) for the NEXT
