@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 5:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -181,3 +181,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   153->148; every bot line within 2 but 5-7 child N 15->12, its two new misses traced at OLD 56-57 px waist-high steps, not lips.
   By the lead's rule THE LIP FIX STANDS. NEXT LIST (engine): the World 5 child bot at 5-7's ~56 px steps (x ~17760, ~19007) and the
   spider over a 64 px drop on 5-9 (x ~18550). ENG-39B on to its final runs. ENG-TOOLS: tower fix 2858ab855, tests 99/99, planted RED.
+- 5:32 PM LANE LOOK 28 (the lead opened each branch). ENG-39A: its logs at 21724b52a read right (CHECKED heads and tails: tsc 0,
+  generality PASS, validateStage [], bots EXIT 0, planted EXIT 0 restored clean, lock 102/102); touched 405 running. ENG-39B:
+  e7b597dbe merged ENG-39A's final; its stills script now stages the mum held and calmed; final runs. ENG-41A: 66498fe03, drawcheck
+  PASS, bots 132/132 x3 toys (REPORTED); touched 245 then lock. ENG-TOOLS: rollGuard 36/36, fallScan 3-1 0 slots, seed 87 passes
+  both settings (REPORTED) on 2858ab855, which was NOT pushed: told to push. Look 29 armed (trig_01NL6qr5AQyxuhQZYtwTsmTa).
