@@ -1,0 +1,22 @@
+base 4-1 L72140: RULE normal L72140 4-1|x2422|left|shelf 2005-2422 y4142
+base 4-1 L72140: BAND 4-1 normal L72140 x2422 left floor y4164 shelf 2005-2422 y4142
+base 4-1 L72140: RULE easy L72140 4-1|x2422|left|shelf 2005-2422 y4142
+base 4-1 L72140: BAND 4-1 easy L72140 x2422 left floor y4164 shelf 2005-2422 y4142
+base 4-1 L72140: fallScan: 2 builds (1 stages, layouts 72140-72140, both settings) in 0 s; 2 rule slots, 2 band joints, 0 errors
+base 4-6 L217225: RULE normal L217225 4-6|x1650|right|shelf 1650-1924 y8165
+base 4-6 L217225: BAND 4-6 normal L217225 x1650 right floor y8191 shelf 1650-1924 y8165
+base 4-6 L217225: RULE easy L217225 4-6|x1650|right|shelf 1650-1924 y8165
+base 4-6 L217225: BAND 4-6 easy L217225 x1650 right floor y8191 shelf 1650-1924 y8165
+base 4-6 L217225: fallScan: 2 builds (1 stages, layouts 217225-217225, both settings) in 1 s; 2 rule slots, 2 band joints, 0 errors
+base 4-6 L654936: BAND 4-6 normal L654936 x1470 left floor y7992 shelf 1148-1470 y7971
+base 4-6 L654936: BAND 4-6 easy L654936 x1470 left floor y7992 shelf 1148-1470 y7971
+base 4-6 L654936: fallScan: 2 builds (1 stages, layouts 654936-654936, both settings) in 1 s; 0 rule slots, 2 band joints, 0 errors
+base 4-6 L978723: RULE normal L978723 4-6|x2465|right|shelf 2465-2771 y7529
+base 4-6 L978723: RULE normal L978723 4-6|x2007|left|shelf 1701-2007 y6748
+base 4-6 L978723: BAND 4-6 normal L978723 x2465 right floor y7552 shelf 2465-2771 y7529
+base 4-6 L978723: BAND 4-6 normal L978723 x2007 left floor y6772 shelf 1701-2007 y6748
+base 4-6 L978723: RULE easy L978723 4-6|x2465|right|shelf 2465-2771 y7529
+base 4-6 L978723: RULE easy L978723 4-6|x2007|left|shelf 1701-2007 y6748
+base 4-6 L978723: BAND 4-6 easy L978723 x2465 right floor y7552 shelf 2465-2771 y7529
+base 4-6 L978723: BAND 4-6 easy L978723 x2007 left floor y6772 shelf 1701-2007 y6748
+base 4-6 L978723: fallScan: 2 builds (1 stages, layouts 978723-978723, both settings) in 1 s; 4 rule slots, 4 band joints, 0 errors

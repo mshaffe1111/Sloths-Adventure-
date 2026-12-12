@@ -46,6 +46,8 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 | 2c. fallScan, EVERY live W1-4 stage (41), layouts 1-40, both settings (the lead, 8:15 PM) | BASE `fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1025 s; 179 rule slots, 246 band joints, 0 errors` (1-1 15/29, 3-1 10/25, 4-1 120/156, 4-6 34/36). HEAD 8ee4c43f5 `fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1039 s; 10 rule slots, 25 band joints, 0 errors`: ALL 3-1, identical to base (not this fix's shapes; tomorrow's list below) | fallscan-w14-40-base.txt, fallscan-w14-40-8ee4c43f5.txt |
 | 2d. 3-1 layout 217225 by name | base and head the same: `2 rule slots, 2 band joints` (Normal x504 shelf 324-504 y8070; Easy x600 shelf 420-600 y8079) | fallscan-31-217225-*.txt |
 | 2e. rollGuard.test.ts on code head 8ee4c43f5, slot rule ON (10 rolls a W1-4 stage) | `# tests 36 # pass 35 # fail 1`: 4-1 and 4-6 PASS (ENG-QUICK's f059af149 run: 4-1 x8, 4-6 x3); not ok 19 '3-1: every sampled roll ...': `?layout=217225: 3-1: walk-under slot at x=397: walking right on the floor x224-393 y7605, he passes under the shelf x397-577 y7582` (rollGuard builds its rolls its own way, buildRoll, so its x differs from fallScan's at the same layout number). Not this fix's shapes: tomorrow's list | rollGuard-8ee4c43f5.txt |
+| 2f. the live rolls the release's rollGuard named (the lead, 7:13 PM): 4-1 L72140, 4-6 L217225, L654936, L978723, both settings | BASE: 4-1 L72140 2 rule/2 band; 4-6 L217225 2/2, L654936 0/2, L978723 4/4. HEAD 8ee4c43f5: every one `0 rule slots, 0 band joints` (fallScan builds the game's way, so x differs from rollGuard's buildRoll; the slots are gone either way) | named-rolls-base.txt, named-rolls-h4.txt |
+| 2g. NOT DONE: fallScan over EVERY live stage at layouts 1-200 (the lead, 7:13/7:25 PM, received only after 9:17 PM). Done instead: W1-4 at 1-40 (2c) and the three stages at 1-200 (2); W5-10 rest on the lock (identical at 1-16) | — | — |
 | 3. lock --layouts 16 vs base | `lock: 99/102 stages unchanged`: 1-1 (platforms, collectibles, proto.dress), 4-1 (platforms, proto.catches, proto.kitDecor, proto.dress), 4-6 (platforms, proto.catches) | lock16-head-8ee4c43f5.txt, lock16-base.txt |
 | 3. lock 40, the three stages: the seeds that moved | 1-1 Normal 14, Easy 18 of 40; 4-1 34/34; 4-6 16/16 | lock40-moved.txt |
 | 3. castBots s1-40, every bot, both settings, BOTH trees | see the table below | cast-*.txt |
@@ -126,6 +128,19 @@ the joints are clear of it.
   generator now never lays the wider band on these three stages (fallScan BAND 0 at 1-200); widening the RULE was ruling B's second step
   and is NOT done tonight (time): a follow-up.
 - 4-1's expert bot strands more with the halfway steps (above): the lead's call whether it blocks.
+
+## Finding: 4-1's bots fail on MAIN too
+castBots on base 0a859a10, seeds 1-40, both settings: **0/40 passes for EVERY bot tier on 4-1** (kid, adult, child, middle, expert): runs reach the
+shrine only with rescues (rocks and snakes), some stranded at the knot-pulley or out of time. This is main's state, not a pass and not caused
+here; head is beside it in the castBots table above.
+
+## OPEN (a condition of the merge, the lead's ruling 7:49 PM): 4-1 expert Normal strandings with the halfway steps
+80 seeds (1-80): **expert Normal stranded 3 -> 10, middle Normal 7 -> 7** (base -> head). Five new expert strandings are 'fell back down from
+here 8 times' on a plank beside a halfway step (seeds 10, 16, 38, 48, 71; seed 10 on 2005-2208 @4699 beside the step 2208-2276 @4712). Three
+are NOT at a step: seed 25 (fell back at x898, x1021, x372, x1025), seed 28 (x2748, x1167, x1692, x1346, x1585), seed 62 (x2223, x1338, x441,
+x2042, x1971). The bot's "fell back" counts a fall far off the way (firsttimer.ts OFF_WAY), not a 13 px step down. Before the merge: trace
+expert N 4-1 seed 10, head vs base (what it picks on the 2005-2208 plank and why it falls back 8 times): a bot fault becomes a bots item; a
+step wrong for a player is fixed in closeGap/fallJoints. Not started tonight (ruled).
 
 ## For tomorrow's list (found, not reached by this fix)
 - **3-1 (gen2 tower): walk-under slots at a 180 px shelf, 24 deep, in layouts 17-40 only** (so slotcheck's 1-16 never saw them), identical on
