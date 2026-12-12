@@ -1,0 +1,110 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "face-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a flat sheer cliff face of grey-green slate rock filling the whole picture from edge to edge, seen straight on, long vertical and slanting crack lines running down the rock, small shelves of pale moss and a few tiny ferns in the cracks, cool teal shadows, soft misty daylight, an even seamless repeating rock wall that tiles top to bottom, solid rock everywhere",
+   "seed": 11,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, horizon, mountains, distant view, waterfall, water, river, ground, floor, cave mouth, hole, doorway, arch, ladder, rope, vine, path, stairs, steps, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a flat sheer cliff face of grey-green slate rock filling the whole picture from edge to edge, seen straight on, long vertical and slanting crack lines running down the rock, small shelves of pale moss and a few tiny ferns in the cracks, cool teal shadows, soft misty daylight, an even seamless repeating rock wall that tiles top to bottom, solid rock everywhere",
+   "seed": 23,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, horizon, mountains, distant view, waterfall, water, river, ground, floor, cave mouth, hole, doorway, arch, ladder, rope, vine, path, stairs, steps, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a flat sheer cliff face of grey-green slate rock filling the whole picture from edge to edge, seen straight on, long vertical and slanting crack lines running down the rock, small shelves of pale moss and a few tiny ferns in the cracks, cool teal shadows, soft misty daylight, an even seamless repeating rock wall that tiles top to bottom, solid rock everywhere",
+   "seed": 37,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, horizon, mountains, distant view, waterfall, water, river, ground, floor, cave mouth, hole, doorway, arch, ladder, rope, vine, path, stairs, steps, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "face-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background, flat side view, rich deep colour, painterly detail, a flat sheer cliff face of grey-green slate rock filling the whole picture from edge to edge, seen straight on, long vertical and slanting crack lines running down the rock, small shelves of pale moss and a few tiny ferns in the cracks, cool teal shadows, soft misty daylight, an even seamless repeating rock wall that tiles top to bottom, solid rock everywhere",
+   "seed": 53,
+   "w": 768,
+   "h": 1536,
+   "lora": "style",
+   "neg": "sky, horizon, mountains, distant view, waterfall, water, river, ground, floor, cave mouth, hole, doorway, arch, ladder, rope, vine, path, stairs, steps, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, sloth, animal, people, bird, face"
+  },
+  {
+   "name": "lip-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long broken rock ledge jutting out flat, a thick slab of grey-green slate rock with a jagged freshly broken front edge, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at the break, isolated on a flat plain light grey background",
+   "seed": 11,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "lip-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long broken rock ledge jutting out flat, a thick slab of grey-green slate rock with a jagged freshly broken front edge, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at the break, isolated on a flat plain light grey background",
+   "seed": 23,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "lip-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long broken rock ledge jutting out flat, a thick slab of grey-green slate rock with a jagged freshly broken front edge, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at the break, isolated on a flat plain light grey background",
+   "seed": 37,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "lip-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long broken rock ledge jutting out flat, a thick slab of grey-green slate rock with a jagged freshly broken front edge, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at the break, isolated on a flat plain light grey background",
+   "seed": 53,
+   "w": 1792,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off"
+  },
+  {
+   "name": "mist-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, painterly detail, a long low bank of thick soft white mist and cloud seen from the side, rolling billowing tops with wisps, dense pure white at the bottom thinning upward, glowing softly, on a flat plain pure black background",
+   "seed": 11,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "rocks, cliffs, mountains, trees, water, waterfall, ground, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  },
+  {
+   "name": "mist-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, painterly detail, a long low bank of thick soft white mist and cloud seen from the side, rolling billowing tops with wisps, dense pure white at the bottom thinning upward, glowing softly, on a flat plain pure black background",
+   "seed": 23,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "rocks, cliffs, mountains, trees, water, waterfall, ground, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  },
+  {
+   "name": "mist-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game background element, flat side view, painterly detail, a long low bank of thick soft white mist and cloud seen from the side, rolling billowing tops with wisps, dense pure white at the bottom thinning upward, glowing softly, on a flat plain pure black background",
+   "seed": 37,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "rocks, cliffs, mountains, trees, water, waterfall, ground, sky colour, stars, moon, sun, text, letters, watermark, signature, frame, border, photo, 3d render, sloth, animal, people"
+  }
+ ]
+}

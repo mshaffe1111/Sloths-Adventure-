@@ -157,3 +157,12 @@ style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 45 min. Balance before: 
 |---|---|---|---|---|
 | 10:24 AM | sandbox 6b1c1596cc12545d6560fbe4 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 45 min): spec-37a 18 takes, then spec-38a 16 (3-8: bead, cradle dead/lit, ledge, shaft), spec-37c 3 (the tunnel wall again: every take had a hole), spec-38d 3 (the shaft again: every take had a sloth); cut in the sandbox; TERMINATED 10:42 AM (~18 min) | the lead | ~$0.85 (ESTIMATED from ~18 min at ~$2.75/hour; not read from the bill) | 11 pieces in reference/art/hf37/cut/ (README.md there): 6 for 3-7, 5 for 3-8; 40 takes |
 Balance after: ~$24.50 (estimated; ~$10 stays in reserve). Logged 10:44 AM.
+
+## 2026-12-12 (4-1's painted pieces, round 1: the LEAD, one sandbox, cap $1.50)
+Decided by the lead (3:27 PM ET) from ENG-41A's plan art list: PAINT the gorge face (opaque, tiles top to bottom; ~512x1024 drawn, a crack
+about every 180 px), the cut ledge's broken lip and underside (keyed; ~600x140 drawn), the white mist band (white on black, its alpha
+from brightness; ~1200x300 drawn, tiles in x). NOT painted (reused, the lead's ruling): the four panel paintings (the story player's own
+plates and cast poses; plates/gorge.webp already is panel 1) and Dot's grip frames (her atlas: perch, a code lean, dizzy). Spec
+reference/art/hf41/spec-41a.json: 11 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 30 min. Balance before: ~$24.50.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
