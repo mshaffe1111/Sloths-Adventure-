@@ -1,0 +1,110 @@
+{
+ "tag": "39f",
+ "edits": [
+  {
+   "name": "cub-iron",
+   "src": "b:a/stills/cub-s11.png",
+   "prompt": "Replace only the collar: take away the wreath of thorny vine round the jaguar cub's neck and put on a heavy plain iron collar instead: a thick smooth ring of dull dark grey iron with two small rivets, and a few short sharp thorn points showing where its inside edge presses into the fur. Keep everything else exactly the same: the same animal, the same pose, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, vines, leaves, branches, wreath, gold, shiny, glowing, chain, bell, tag",
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "w": 1216,
+   "h": 928
+  },
+  {
+   "name": "mum-stride",
+   "src": "b:a/stills/mum-s37.png",
+   "prompt": "Change only the legs: the pangolin is mid-stride, walking forward to the right, one front leg forward and the opposite back leg back. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1344,
+   "h": 784
+  },
+  {
+   "name": "mum-sniff",
+   "src": "b:a/stills/mum-s37.png",
+   "prompt": "The pangolin stands up on its two back legs, leaning on its long tail, its body upright, its pointed nose lifted high, sniffing the air above it, its small front claws tucked to its chest. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1344,
+   "h": 784
+  },
+  {
+   "name": "mum-curl",
+   "src": "b:a/stills/mum-s37.png",
+   "prompt": "The pangolin lies curled in a loose half circle round one tiny baby pangolin snuggled against her belly, her head bent down gently over the baby, her scaly tail wrapped round them both. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, three animals",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1344,
+   "h": 784
+  },
+  {
+   "name": "ball-roll",
+   "src": "b:a/stills/ball-s23.png",
+   "prompt": "The pangolin is rolled up into a tight perfectly round ball: its head, face, snout, legs and tail are all tucked away inside, so only the overlapping scales show all the way round, like a scaly pine cone ball. Keep everything else exactly the same: the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, face, eyes, snout, legs",
+   "seeds": [
+    11,
+    23
+   ],
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "name": "sal-doze",
+   "src": "b:a/stills/sal-s11m.png",
+   "prompt": "The salamander rests, its body curled into a loose C shape, its head tucked toward its tail, its gills relaxed, asleep. Keep everything else exactly the same: the same animal, the same face, the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle, facing right.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood",
+   "seeds": [
+    11
+   ],
+   "w": 1344,
+   "h": 672
+  },
+  {
+   "name": "cracks11-lit",
+   "src": "b:a/stills/crack-s11.png",
+   "prompt": "Warm soft golden-teal light now glows from deep inside the crack and spills a little onto the rock round its edges. Change nothing else. Keep everything else exactly the same: the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, sun, fire, lamp",
+   "seeds": [
+    11
+   ],
+   "w": 768,
+   "h": 1024
+  },
+  {
+   "name": "cracks23-lit",
+   "src": "b:a/stills/crack-s23.png",
+   "prompt": "Warm soft golden-teal light now glows from deep inside the crack and spills a little onto the rock round its edges. Change nothing else. Keep everything else exactly the same: the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, sun, fire, lamp",
+   "seeds": [
+    11
+   ],
+   "w": 768,
+   "h": 1024
+  },
+  {
+   "name": "cracks37-lit",
+   "src": "b:a/stills/crack-s37.png",
+   "prompt": "Warm soft golden-teal light now glows from deep inside the crack and spills a little onto the rock round its edges. Change nothing else. Keep everything else exactly the same: the same colours and markings, the same size, the same painted storybook style and clean dark outline, the same flat plain light grey background, the same viewing angle.",
+   "neg": "photo, 3d render, blurry, text, letters, watermark, frame, border, scenery, ground, floor, grass, cast shadow, background objects, extra legs, extra heads, extra tails, two animals, people, sloth, mirrored, facing left, cropped, cut off, gore, blood, sun, fire, lamp",
+   "seeds": [
+    11
+   ],
+   "w": 768,
+   "h": 1024
+  }
+ ]
+}
