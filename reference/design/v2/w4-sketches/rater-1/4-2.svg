@@ -13,7 +13,7 @@
   <path d="M-5,-64 Q0,-60 5,-64" stroke="#3b2a1a" stroke-width="2" fill="none"/>
   <line x1="-10" y1="0" x2="-14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
   <line x1="10" y1="0" x2="14" y2="14" stroke="#7a5a3a" stroke-width="9" stroke-linecap="round"/>
-</g><path d="M300,150 q20,40 -10,80 q-14,22 6,40" stroke="#e8dcc0" stroke-width="10" fill="none" stroke-linecap="round"/><text x="232" y="140" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">the feather</text><line x1="150" y1="280" x2="150" y2="230" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/><text x="130" y="268" font-family="Georgia,serif" font-size="13" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">the gaps he walked past,</text><text x="130" y="285" font-family="Georgia,serif" font-size="13" fill="#1b2a22" text-anchor="end" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">now a way across</text><text x="16" y="690" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">soft moss: the leaf, taught calm</text>
+</g><path d="M300,150 q20,40 -10,80 q-14,22 6,40" stroke="#e8dcc0" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="227" y="125" width="92.5" height="22" rx="5" fill="#ffffff" opacity=".88"/><text x="232" y="140" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start">the feather</text><line x1="150" y1="280" x2="150" y2="230" stroke="#c0392b" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/><rect x="165" y="239" width="166" height="20" rx="5" fill="#ffffff" opacity=".88"/><text x="170" y="252" font-family="Georgia,serif" font-size="13" fill="#1b2a22" text-anchor="start">the gaps he walked past,</text><rect x="165" y="259" width="114" height="20" rx="5" fill="#ffffff" opacity=".88"/><text x="170" y="272" font-family="Georgia,serif" font-size="13" fill="#1b2a22" text-anchor="start">now a way across</text><rect x="11" y="675" width="250" height="22" rx="5" fill="#ffffff" opacity=".88"/><text x="16" y="690" font-family="Georgia,serif" font-size="15" fill="#1b2a22" text-anchor="start">soft moss: the leaf, taught calm</text>
 <g transform="translate(60,580) scale(1,1)">
   <ellipse cx="0" cy="0" rx="13" ry="10" fill="#3d8fd6" stroke="#1d4f80" stroke-width="2"/>
   <circle cx="11" cy="-7" r="7" fill="#58a8ea" stroke="#1d4f80" stroke-width="2"/>
@@ -21,8 +21,8 @@
   <path d="M17,-7 l7,2 l-7,2z" fill="#f0a020"/>
   <path d="M-4,-4 q-10,-16 -20,-4 q8,2 20,4z" fill="#2c76b8"/>
   <path d="M-12,2 l-12,6 l12,0z" fill="#2c76b8"/>
-</g><text x="16" y="812" font-family="Georgia,serif" font-size="13.5" fill="#1b2a22" text-anchor="start" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">Hold jump while falling. Then go back over the gaps.</text>
+</g><rect x="11" y="798.5" width="361" height="20.5" rx="5" fill="#ffffff" opacity=".88"/><text x="16" y="812" font-family="Georgia,serif" font-size="13.5" fill="#1b2a22" text-anchor="start">Hold jump while falling. Then go back over the gaps.</text>
 <rect x="0" y="0" width="390" height="92" fill="#ffffffe6"/>
 <text x="16" y="30" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#1b2a22">4-2 Look at the Up</text>
-<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Wonder Boy III (19), my vote; split</text>
+<text x="16" y="52" font-family="Georgia,serif" font-size="14" fill="#55655c">inspired by Wonder Boy III (19)</text>
 <text x="16" y="78" font-family="Georgia,serif" font-size="14.5" font-style="italic" fill="#1b2a22">the gaps you walked past become a way across</text></svg>

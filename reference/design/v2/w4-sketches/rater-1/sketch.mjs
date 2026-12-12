@@ -26,8 +26,11 @@ const dot = (x, y, s = 1, flip = 1) => `
   <path d="M-4,-4 q-10,-16 -20,-4 q8,2 20,4z" fill="#2c76b8"/>
   <path d="M-12,2 l-12,6 l12,0z" fill="#2c76b8"/>
 </g>`;
-const label = (x, y, t, anchor = 'start', size = 15) =>
-  `<text x="${x}" y="${y}" font-family="Georgia,serif" font-size="${size}" fill="#1b2a22" text-anchor="${anchor}" stroke="#ffffffcc" stroke-width="4" paint-order="stroke">${t}</text>`;
+const label = (x, y, t, anchor = 'start', size = 15) => {
+  const w = [...t].length * size * 0.5 + 10, x0 = anchor === 'end' ? x - w + 5 : anchor === 'middle' ? x - w / 2 : x - 5;
+  return `<rect x="${x0}" y="${y - size}" width="${w}" height="${size + 7}" rx="5" fill="#ffffff" opacity=".88"/>` +
+    `<text x="${x}" y="${y}" font-family="Georgia,serif" font-size="${size}" fill="#1b2a22" text-anchor="${anchor}">${t}</text>`;
+};
 const arrow = (x1, y1, x2, y2, c = '#c0392b') =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="4" marker-end="url(#ah)" stroke-dasharray="8 6"/>`;
 const header = (stage, game, line) => `
@@ -63,7 +66,7 @@ const scenes = {
     `<ellipse cx="150" cy="615" rx="60" ry="10" fill="#7fae5a"/>` +
     pokey(150, 520, 0.95, { leaf: true, armsUp: true }) +
     `<path d="M300,150 q20,40 -10,80 q-14,22 6,40" stroke="#e8dcc0" stroke-width="10" fill="none" stroke-linecap="round"/>` + label(232, 140, 'the feather') +
-    arrow(150, 280, 150, 230) + label(130, 268, 'the gaps he walked past,', 'end', 13) + label(130, 285, 'now a way across', 'end', 13) +
+    arrow(150, 280, 150, 230) + label(170, 252, 'the gaps he walked past,', 'start', 13) + label(170, 272, 'now a way across', 'start', 13) +
     label(16, 690, 'soft moss: the leaf, taught calm') + dot(60, 580, 1) +
     label(16, 812, 'Hold jump while falling. Then go back over the gaps.', 'start', 13.5),
   '4-3': () => sky('#cfe6d8', '#eef6f0') + mistBand(760, 84) +
@@ -71,7 +74,7 @@ const scenes = {
     `<path d="M150,560 C190,548 230,548 262,560" stroke="#3e7b32" stroke-width="12" fill="none" stroke-linecap="round"/>` +
     `<path d="M262,560 c14,-4 18,-22 4,-26 c-10,-2 -14,10 -4,12" stroke="#3e7b32" stroke-width="8" fill="none"/>` +
     pokey(110, 556, 1) + `<circle cx="110" cy="520" r="64" fill="none" stroke="#7fc08a" stroke-width="3" stroke-dasharray="4 6"/>` +
-    label(16, 640, 'he stands still... the frond unrolls') + label(16, 660, 'a step, and it stops where it is') +
+    label(16, 400, 'he stands still... the frond unrolls') + label(16, 424, 'a step, and it stops where it is') +
     `<ellipse cx="330" cy="545" rx="30" ry="22" fill="#d46a8c" stroke="#8a3352" stroke-width="3"/>` + label(374, 500, 'a bud lifts him', 'end') +
     `<rect x="300" y="250" width="70" height="44" fill="#fffaf0" stroke="#8a7a5a" stroke-width="2" transform="rotate(-6 335 272)"/>` +
     `<line x1="250" y1="300" x2="390" y2="300" stroke="#5a4029" stroke-width="8"/>` + label(374, 240, 'Meeca’s note', 'end') +
@@ -84,7 +87,7 @@ const scenes = {
     pokey(270, 650, 1, { armsUp: true, rot: -14 }) + dot(150, 340, 0.9) +
     `<g transform="translate(60,250)"><line x1="0" y1="0" x2="0" y2="80" stroke="#6b4a2a" stroke-width="5"/>` +
     [0, 10, 20, 30].map((d) => `<line x1="${-10 + d / 2}" y1="6" x2="${-18 + d}" y2="40" stroke="#cdb86a" stroke-width="5" transform="rotate(18)"/>`).join('') + `</g>` +
-    label(76, 236, 'chimes swing: a gust') + `<rect x="300" y="110" width="16" height="30" fill="#2a2a2a"/>` + label(296, 160, 'a horn above:', 'end') + label(296, 178, 'the line will jerk', 'end') +
+    label(50, 400, 'chimes swing: a gust') + `<rect x="300" y="110" width="16" height="30" fill="#2a2a2a"/>` + label(374, 200, 'a horn above:', 'end') + label(374, 222, 'the line will jerk', 'end') +
     arrow(250, 700, 330, 620) + label(16, 760, 'no ground: swing, let go at the top, catch') +
     label(16, 812, 'Thunder is the wind. A horn is somebody.', 'start', 14),
   '4-5': () => sky('#c6dbe0', '#eef5f6') + falls(0, 70) + mistBand(780, 64) +
@@ -134,7 +137,7 @@ const scenes = {
 };
 const titles = {
   '4-1': ['4-1 Out of the Gorge', 'Ninja Gaiden (14)', 'the story plays on the ledges between climbs'],
-  '4-2': ['4-2 Look at the Up', 'Wonder Boy III (19), my vote; split', 'the gaps you walked past become a way across'],
+  '4-2': ['4-2 Look at the Up', 'Wonder Boy III (19)', 'the gaps you walked past become a way across'],
   '4-3': ['4-3 Not in a Hurry', 'Braid (76)', 'the ferns grow you a bridge while you stand still'],
   '4-4': ['4-4 Both Hands', 'Bionic Commando (11)', 'no ground, the soldiers’ ropes, a storm'],
   '4-5': ['4-5 Feathers', 'Shadow Dancer (24)', 'you climb the mesh, she picks the knots'],

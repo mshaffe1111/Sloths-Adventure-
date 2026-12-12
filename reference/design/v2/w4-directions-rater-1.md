@@ -55,6 +55,64 @@ a flag at every panel. Touch only; the panels need one tap. Climbs read the same
 centred). No ninja, no sword, no scene shot copied: our panels, our words.
 
 ---
+## 4-2 Look at the Up: Wonder Boy III: The Dragon's Trap (19)
+
+(Matt chose it at 10:37 PM ET from the three-way split. The beat is the one all three raters wrote: the falls, the feather, "Look at the
+up!", his first leaf, taught calm.)
+
+**a.** "The one where you can't cross the falls, a feather shows you how, and then every gap you walked past is a way across."
+
+**b. Beats** (out low, back high, on; Normal target about 33, the calm stage after 4-1):
+1. *The falls.* Pokey steps out of the gorge onto a wet ledge, and the falls fill the screen, as tall as the sky, the water cloudy. A
+   wide low path runs right under the spray. Above it, three gaps in the upper ledges he can see and can't cross (too wide for any jump,
+   with a soft ledge below so a try is never a fall into nothing). He feels small and a little stuck. The way goes on low.
+2. *The feather.* An arm-long feather drifts down out of the mist, slow, rocking side to side, and settles at his feet. Dot: "That's Her
+   Majesty the Sky Sovereign, so please, please be polite." Far off up the falls a shape goes into a dive. "I'll wait till she's done." /
+   "She took a sandwich." Wonder and a laugh after 4-1's fear.
+3. *The leaf, taught calm.* A soft moss hollow, a short drop. The feather showed how slow a fall can be: jump, start to fall, hold, and
+   the big leaf (glide.ts) opens over his head and he drifts. Dot: "Look at the up!" (on Tips, once). Nothing here can hurt. Relief: a fall
+   that's gentle.
+4. *A little further each time.* Two more drops, each wider, each over moss, the second with a petal line that only a held leaf collects.
+   He learns how long a leaf lasts (glide.ts maxTime) by seeing where he lands.
+5. *The first gust, taught flat.* A gust lane over flat moss (zones.ts), the chimes (w4Kit.ts) swinging before it blows: open the leaf
+   with the wind behind you and you drift further. Read the chimes, then go. No gap yet.
+6. *The low road ends.* A wall of rock and spray. A vine goes up (straight up always climbs) to the upper ledges, and the way on is BACK,
+   left, along the top. A small "oh" moment.
+7. *Back over the gaps.* The three gaps from beat 1, now from above: each is a jump, a hold, and a drift across. The first is short, the second
+   has the gust behind him, the third is the widest. The game's best thing lands here: the same falls, read again with a new way to move,
+   and each gap he walked under is now a way across. A seven-year-old says "I couldn't do that before!"
+8. *The finds in the air.* Above the third gap, a ledge high in the spray, reachable only by a long glide off the very top. The world's
+   first hidden find for whoever looks up.
+9. *On.* Past the gaps, the path turns right again along the top of the falls to the exit, the mist far below. A flag before the third gap and
+   one before the exit.
+- *Took:* a new way to move that turns the same place into a new one, and the joy of going back to where you were stuck. *Left out:* changing
+  into animals, the shops and gear, the curse, the castle's maze, and any combat. Why: the leaf is Pokey's own learned move, it only slows a
+  fall and never changes his jump (our fit rule), and one level carries one idea.
+
+**c.** Walk, climb, jump and his new leaf. World 4's place: the falls as tall as the sky, the cloudy water ("the Heartbloom has stayed closed
+too long"), the first wind. The story beat is "The falls" scene, played as written (the feather, the dive, the sandwich, "I'll wait till
+she's done"), with the act card's "Look at the up!" now as the lesson. Dot's part: she names the Sovereign and makes the joke, says "Look at
+the up!" once, then lets the feather and the falls do the teaching.
+
+**d.** World 3's levels are in the dark of the Mossy Grotto (its games include Abe's Oddysee, Inside and Metroid Dread, three with
+something hunting or watching him): this is open sky with nothing hunting him, and what opens the way is a move he learned. In World 4: 4-1 climbs and
+tells a story; 4-3 is a puzzle; 4-6 rides a moving force with her dive. This is the only stage that goes back over its own first half, and
+the only one taught with no danger at all.
+
+**e.** *Have:* glide.ts (the leaf), skills.ts (unlockedBy '4-1', skills.ts:50: he has the leaf as 4-2 starts, and this is the stage that
+teaches it; no change), zones.ts gusts, the chimes (w4Kit.ts), climbing, flags, Dot's lines (dotLinesData.ts), World 4's falls art
+(w4FallsArt.ts, w4FallsData.ts). *New engine:* the drifting feather, a slow rocking fall that settles on the ground, a scripted prop (S);
+a far-off backdrop moment of her dive, played once on a trigger (S); a layout that runs out and back along two heights (data only, no
+engine). *New painted art:* the arm-long feather (one piece, two tilts); the sky-tall falls backdrop for this stage (if w4FallsArt's
+doesn't reach high enough, check first); moss hollows (a soft-landing piece, sized to Pokey's 89.1-unit height); the far dive silhouette.
+
+**f.** About 2 minutes quick (out, the lessons, back, on; the return over the gaps doubles the distance). The leaf is taught over moss three
+times before any gap needs it; the gust on a flat before a gap; the three gaps have soft ledges below, so a short drift is a climb back up,
+never a lost life. On Easy the gaps are narrower and the gust gentler. Touch only (jump, hold). Each gap fits one phone view upright and
+sideways. Nothing from the original's name, characters, art or layout: no dragon, no forms, no town, no castle.
+
+---
+
 ## 4-3 Not in a Hurry: Braid (76)
 
 **a.** "The one where the ferns grow you a bridge, but only while you stand still."
@@ -334,31 +392,6 @@ view is taught on the safe base ring. On Easy rings are wider, gusts weaker, and
 turns the spire). Upright suits a tall spire best; sideways shows more of the turn. No bricks, no pogo creatures, no submarine, no sea.
 
 ---
-## 4-2 Look at the Up: Wonder Boy III: The Dragon's Trap (19), my vote (a three-way split; Matt and the lead choose between this and Demon's Crest)
-
-Written Fri Dec 11 22:38:06 EST 2026 with no answer from Matt yet, per the lead's 10:34 PM message: half a page, for the game I voted.
-
-**a.** "The one where you can't cross the falls, a feather shows you how, and then every gap you walked past is a way across."
-
-**b.** 1. *The falls.* Falls as tall as the sky, cloudy water. Gaps he can't cross; the path goes on low, below them. He passes three, seen
-and out of reach. 2. *The feather.* An arm-long feather drifts down out of the mist, slow. "That's Her Majesty the Sky Sovereign." Far off,
-mid-dive, she takes a sandwich. "I'll wait till she's done." 3. *The leaf, taught calm.* A soft moss pit: jump, hold, the leaf (glide.ts)
-opens over his head and he drifts. Two more drops, each a little wider, over moss. 4. *Turn back.* The low path ends at a wall. The way on
-is back the way he came, up a vine, over the three gaps he couldn't cross. The game's best thing lands here: the same falls, read again with
-a new way to move, each gap now a door. 5. *The high road.* Over the gaps and on, along the upper falls, a gust lane taught (chimes) on a
-flat. 6. *Look at the up.* A finds room in the air: a ledge seen high in the spray, reached only by a long glide off the top. *Took:*
-a new way to move, and the world you passed opening behind you. *Left out:* turning into animals, shops, gear, the dragon's curse. The leaf
-is a learned move that only slows a fall: no power-up, no change to his jump.
-
-**c.** Walk, climb, jump, and his new leaf. The falls; "Look at the up!"; Dot names the Sovereign and leaves the lesson to the feather.
-**d.** The only World 4 stage whose second half replays its first; calm, no hunter (4-6 has her dive), no puzzle (4-3).
-**e.** *Have:* glide.ts, skills.ts (unlockedBy '4-1', skills.ts:50: he has the leaf as 4-2 starts, and this is the stage that teaches it; no change),
-zones.ts gusts, the chimes, World 4's falls art. *New:* the drifting feather (S), the far-off dive and sandwich as a backdrop moment (S, art).
-*Art:* the feather, the sky-tall falls backdrop, moss pits.
-**f.** About 2 minutes quick (out, back, on). The leaf is taught over moss three times before a gap needs it, and no gap ever kills while
-it's taught. On Easy the gaps are narrower. Touch only (hold jump). Upright and sideways. No dragon, no forms, no castle.
-
----
 ## The sketches
 
 reference/design/v2/w4-sketches/rater-1/4-1.png to 4-9.png (390x844, upright, rough key moments, with the SVG beside each), drawn by
@@ -378,4 +411,7 @@ riding her wake; 4-7 the step off the last lip; 4-8 the five floors and their ga
 - *Method update (proposed):* a direction's (e) should name each engine piece with the file:line that proves it exists. Two of my first
   claims were wrong until I read the code, and a builder would have built on them.
 
-Round 4 end: Fri Dec 11 22:40:05 EST 2026
+Round 4 first push (before the lead's two redos): Fri Dec 11 22:40:05 EST 2026
+
+Redo (the lead, 10:41 PM): 4-2 written in full (a-f, in stage order, Matt's pick); every sketch label now sits on a light backing; 4-3, 4-4 and 4-6 labels moved into open sky or backed, 4-2's clipped label moved, all nine re-rendered and looked at again as a sheet.
+Round 4 end: Fri Dec 11 22:42:22 EST 2026
