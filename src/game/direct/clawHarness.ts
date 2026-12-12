@@ -30,6 +30,8 @@ export const CLAW_ROW = {
   pit: [1900, 2500] as const, over: 44, rootUp: { normal: 190, easy: 170 },
   /** the lip's underside this far over the root (px); the mist's top (under the ledges) */
   lipOver: 8, mistTop: 790,
+  /** the overhang's lip runs this far past the shelf on its break side (px: the painted break starts about this far inside the picture) */
+  lipPast: 110,
   flag: 2620,
   /** the hop gaps (110 px: a single jump) and their catch floors 100 down */
   gaps: [[2900, 3010], [3250, 3360]] as const, catchDown: 100,
@@ -60,7 +62,9 @@ export function clawToyLayout(setting: Setting): DirectLayout {
         ],
         tug: { x: T.tugAt, toward: (T.overhang[0] + T.overhang[1]) / 2 },
         // (the overhang drawn as the cut ledge's lip, its break toward the rock, over the shelf's plank: never the kit's floating plank)
-        lips: [{ x: T.overhang[0], y: T.ledge - T.overhangUp - 12, w: T.overhang[1] - T.overhang[0], flip: true }],
+        // (its break end is painted a little inside the picture: the lip runs LIP_PAST further on that side, and past the shelf's other
+        //  end, so no plank shows beside it)
+        lips: [{ x: T.overhang[0] - T.lipPast, y: T.ledge - T.overhangUp - 12, w: T.overhang[1] - T.overhang[0] + T.lipPast + 30, flip: true }],
         rocks: [{ x: T.rock.x, floor: T.ledge, every: T.rock.every, warn: T.rock.warn, offset: T.rock.offset, say: 'Rocks are coming loose! Wait for the shadow, then go once it has fallen' }],
       },
       {
