@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -911,6 +911,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 10:04 PM: STARTED (Opus high, designer tags, base main db2b3351a): DEBATE-W4 session_01FhBbYMhByxvrL9qdjx1vFx, t-debate-w4
   (budget 45 min, hard stop 1 h 15); BOARD-W4A session_01FhBbYN7XTRwLZrypuQ48AK, t-board-w4a (4-1 Celeste, 4-2 Super Mario World;
   40 min a level, hard stop 1 h a level). 2 lanes open. Lane look armed +30 min.
+- 10:05 PM: DEPLOY of 0.10.10 (CHECKED by the API): APK run 48922322094 attempt 1 FAILED at 'Build Android Debug APK': Gradle could
+  not resolve kotlin-stdlib 2.2.0, httpmime, commons-io, asm from repo.maven.apache.org: 'Received status code 429 from server: Too
+  Many Requests' (the job log). External (Maven Central's rate limit), no file of the diff touches the Android build: ONE re-run of the
+  failed job requested (no second). Publish run 48922322099 queued. Lane look 23 (trig_01XGqs4e7wzPioFj1irSWVUn) checks all three.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
