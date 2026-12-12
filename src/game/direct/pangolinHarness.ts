@@ -10,7 +10,7 @@
  *                   back DOWN to her (his hands full: no jump; while he carries it in her lane she holds, the want kit), and gives it to her
  *                   (a tap by her); then on up the bank to the exit
  *
- * Read by pangolinLane.test.ts (the real engine, both settings) and tools/inspect/wantBots.ts (castBots' bots on it).
+ * Read by pangolinLane.test.ts (the real engine, both settings) and tools/inspect/helpBots.ts (castBots' bots on it).
  */
 import type { DirectLayout, Setting } from './lay.ts';
 

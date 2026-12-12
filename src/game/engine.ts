@@ -137,6 +137,9 @@ import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
+import { WantPlay } from './wantPlay.ts';
+import { drawWantBody, drawWantsBack, drawWantsFront } from './wantArt.ts';
+import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
 import { tellOf } from './predators/core.ts';
@@ -817,6 +820,8 @@ export class GameEngine {
    */
   /** the stage's cast on the creature kit and its drop traps, when its brief names a cast (castPlay.ts); null on every other stage */
   private cast: CastPlay | null = null;
+  /** the stage's wants (the want kit, wantPlay.ts; ENG-39A), when its layout lays any; null on every other stage */
+  private wants: WantPlay | null = null;
   private readonly castHero: CastHero = { x: 0, y: 0, vx: 0, vy: 0, facing: 1, grounded: false, holding: false };
   /** the cast's sweepers as drawn (sweepPose.ts): the eased pose and the painted body it is drawn with, by the animal's id (never the
    *  kit's own animal: its x and y are the kit's, which the blows and stomps read) */
@@ -1340,6 +1345,11 @@ export class GameEngine {
     this.stepHelp = !!this.w5 || (!this.proto?.meeca && !this.currentStage.arena && !this.currentStage.dot);
     // (Meeca's stage: her night look, and Easy's stuck watch without a clock, Matt's research rule)
     this.kit = this.currentStage.kit ? new KitPlay(this.currentStage.kit, this.platforms, { zones: this.currentStage.zones, rivers: this.currentStage.rivers, collectibles: this.collectibles, world: config.worldIndex, stage: config.miniIndex, vines: this.vines, ...(this.proto?.meeca ? { noClock: true, night: true } : {}) }) : null;
+    // (the want kit, after the cast and the kit: its bodies are cast animals, and a kit Wire reads its calm as `want:<id>`)
+    this.wants = this.proto?.wants?.length ? new WantPlay(this.proto.wants, this.platforms, this.enemies) : null;
+    // (its painted pieces load with the stage, so the first frame has them: cubArt.ts)
+    if (this.wants) warmCubArt();
+    if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
     this.drawnVines = this.vines.filter((v) => !isFalseLiana(v));
@@ -3346,6 +3356,8 @@ export class GameEngine {
     // --- Enemy Behavior & AI ---
     // (a stage that names a cast: those animals are the creature kit's, stepped here with his stillness and his noise)
     if (this.cast) this.stepCast(dt);
+    // (the wants after the cast: a want's body has just acted, or not, this step)
+    if (this.wants) this.stepWants(dt);
     // (a runtime piece that hurts him: through the one damagePlayer, its safe time and its knock away from the piece)
     if (this.pieces.length) {
       const hurt = piecesHurt(this.pieces, this.pieceHost);
@@ -4938,6 +4950,11 @@ export class GameEngine {
       this.hitEnemy(e, m, box, hr, a);
     }
 
+    // a blow on a want's block (the bat in its gap): the not-that, never a hurt (wantPlay.ts)
+    if (this.wants?.strike(box)) {
+      a.connected = true;
+      sound.playWhoosh();
+    }
     // a blow on a drop trap's handle lets its load go (castPlay.ts): shake the vine, cut the tendril
     const sprung = this.cast?.strike(box);
     if (sprung) {
@@ -5156,6 +5173,49 @@ export class GameEngine {
     if (this.cast?.railers.length) railArtReady();
   }
 
+  /** the want kit's facts (wants/types.ts WantFacts), read from the kit; a follower's homecoming is ENG-39B's (none home yet) */
+  private readonly wantFacts = {
+    traded: (id: string): boolean => !!this.kit?.traded(id),
+    home: (_id: string): boolean => false,
+    carrying: (item: import('./puzzleKit.ts').ItemVariant): boolean => !!this.kit?.carrying(item),
+  };
+  private readonly wantHero = { x: 0, y: 0, vx: 0, vy: 0, grounded: false, still: false, hanging: false, rope: undefined as number | undefined };
+
+  /**
+   * One fixed step of the stage's wants (wantPlay.ts; ENG-39A): each want's tell, its calm test over him, the not-that's push (never a
+   * heart), Dot's point and her line when it is calmed (the level's own words, WantRow.say), the calm's sound
+   */
+  private stepWants(dt: number) {
+    const p = this.player;
+    const h = this.wantHero;
+    h.x = p.x;
+    h.y = p.y;
+    h.vx = p.vx;
+    h.vy = p.vy;
+    h.grounded = p.grounded;
+    h.hanging = !!p.hanging;
+    h.rope = p.hanging ? this.ropeId : undefined;
+    const r = this.wants!.step(h, dt, this.gameTime, this.easy, this.cast, this.wantFacts);
+    if (r.push) {
+      // (the soft push back out of its gap: he is put just clear of it and shoved a little further; off a rope he lets go)
+      p.x = r.push.x;
+      p.vx = r.push.vx;
+      if (p.hanging) p.hanging = false;
+    }
+    for (const { run, ev } of r.events) {
+      const say = run.row.say;
+      if (ev.notThat) sound.playWhoosh();
+      if (ev.point && say?.point) this.guide(say.point, 4);
+      if (ev.progress) sound.playWindChime();
+      if (ev.calmed) {
+        sound.playWindChime();
+        if (say?.calmed) this.guide(say.calmed, 4);
+        if (!this.moments.includes(`want:${run.row.kind}`)) this.moments.push(`want:${run.row.kind}`);
+        recorder.event('calmed', run.row.kind);
+      }
+    }
+  }
+
   /**
    * One fixed step of the stage's cast (castPlay.ts): the kit moves every cast animal, with Pokey as stillness reads him and the
    * noise of his landings; this turns what happened into the sounds, the cues, the hurt and the count
@@ -5364,6 +5424,8 @@ export class GameEngine {
     else this.statPunches++;
     this.hitstopTimer = Math.max(this.hitstopTimer, m.hitstop);
     if (!worked) {
+      // (an animal laid under a want: a blow is the wrong kind of try, the want's not-that; wantPlay.ts)
+      if (e.kitWant) this.wants?.wrong(e.kitWant, kick ? 'touch' : 'punch');
       // not a way that works on it now: the blow glances off, as off a shell
       sound.playHitImpact(false, 'armor');
       this.spawnSparkBurst(cp.x, cp.y, '#e2e8f0');
@@ -8676,6 +8738,8 @@ export class GameEngine {
       const view = { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth };
       for (const m of this.cast.railers) drawRailHunter(ctx, m.def, m.s, this.gameTime, tellOf(m.def, this.easy), view, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
     }
+    // the wants behind the animals: the roof ring, the calmed bloom, the fruit, the wall, the bat, Dot's point (wantArt.ts)
+    if (this.wants) drawWantsBack(ctx, this.wants, this.gameTime, (x, y) => this.onScreen(x, y, 500));
     // Render Enemies
     this.enemies.forEach((enemy) => {
       if (enemy.defeated && enemy.koTimer > (enemy.koLife ?? 0)) return;
@@ -8685,14 +8749,16 @@ export class GameEngine {
       // (a cast sweeper is drawn from its eye, in the sky: drawCastSky)
       if (enemy.kit && this.isSweeper(enemy)) return;
       // (a cast animal gliding off for good wears no rim: it can no longer hurt)
-      if (!enemy.defeated && enemy.glide === undefined) {
-        // the ember rim (see readable.ts): everything that can hurt you wears it
+      if (!enemy.defeated && enemy.glide === undefined && enemy.kit?.phase !== 'calm') {
+        // the ember rim (see readable.ts): everything that can hurt you wears it (a calmed one can no longer hurt: no rim)
         ctx.save();
         ctx.translate(enemy.x, enemy.y);
         drawAura(ctx, 'danger', world.id, enemy.width * 0.8, enemy.height * 0.8, this.gameTime, enemy.id * 1.7);
         ctx.restore();
       }
       const draw = (ctx: CanvasRenderingContext2D) => {
+        // (a want's body, in its own painted pictures: the cub in its iron collar, wantArt.ts; its kind's sprite while they load)
+        if (enemy.kitWant && this.wants && drawWantBody(ctx, enemy, this.wants)) return;
         if (enemy.type === 'snake') {
           if (!drawGoldSnake(ctx, enemy, this.gameTime) && !drawSnakeSprite(ctx, enemy, this.gameTime)) drawTreeSnake(ctx, enemy, this.gameTime);
           if (enemy.state === 'sleep') this.drawSleepZ(ctx, enemy);
@@ -8741,6 +8807,8 @@ export class GameEngine {
         ctx.restore();
       } else this.drawWithReaction(ctx, enemy, draw);
     });
+    // (the wants in front of the animals: the cub's collar, wantArt.ts)
+    if (this.wants) drawWantsFront(ctx, this.wants, this.gameTime, (x, y) => this.onScreen(x, y, 400));
 
     // Render Boss
     if (this.skyPillars && this.currentStage.arena) {

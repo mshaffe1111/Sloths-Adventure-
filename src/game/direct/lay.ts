@@ -39,6 +39,10 @@ import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
 import { mushroomFernFaults, mushroomLight, THINGS, thingWords, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
+import type { WantRow } from '../wants/types.ts';
+import { WANT_KINDS } from '../wants/kinds.ts';
+import { wantFaults } from '../wants/check.ts';
+import type { WantLaid } from '../wantPlay.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -61,7 +65,10 @@ export const CAP = { w: 110, h: 26, over: 30 } as const;
 const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
-const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, /** (3-9's pangolin mum, ENG-39B: her ball 0.4 Pokey, predators/world3.ts) */ pangolinMum: { width: 52, height: 34, up: 17, hp: 2 } } as const;
+const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, jaguar: { width: 64, height: 38, up: 24, hp: 3 }, /** (3-9's pangolin mum, ENG-39B: her ball 0.4 Pokey, predators/world3.ts) */ pangolinMum: { width: 52, height: 34, up: 17, hp: 2 } } as const;
+/** a want's `opens` wall (the gap, the bar): this wide and, when its row says nothing, this tall (px): the painted thorn-wood post's own
+ *  size (cubArt.ts, 21 x 110 world), about 1.2 Pokey; the rock over it meets its top (wantFaults) */
+export const WANT_WALL = { w: 22, h: 110 } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
 const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 /** the roof-rail hunters a direct level may lay (predators/world3.ts) */
@@ -220,6 +227,12 @@ export interface Beat {
    * (the flags of every LATER beat count as past it). Checked: the knot on a root of this beat, top over bottom
    */
   letDowns?: Array<{ x: number; top: number; bottom: number; knot: number }>;
+  /**
+   * WANTS (the want kit, wants/types.ts WantRow; ENG-39A, 3-9): creatures that want something, given with one of his own moves. Each row
+   * names its kind (wants/kinds.ts); a `hook` is laid as a bare root, an `opens` as a wall (WANT_WALL) that lifts when it is calmed, and
+   * a kind with a body (the jaguar cub) as that animal, laid under its want (Enemy.kitWant). Checked: wantFaults (every calm test reachable)
+   */
+  wants?: WantRow[];
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -276,6 +289,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
+  const wantRows: Array<WantLaid & { beat: string }> = [];
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -359,6 +373,31 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
         id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
         patrolMinX: a.min, patrolMaxX: a.max, ...(a.free ? { kitFree: true } : {}), attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
       } as Enemy);
+    }
+    for (const w of b.wants ?? []) {
+      const def = WANT_KINDS[w.kind];
+      if (!def) throw new Error(`direct level ${config.id}: want '${w.id}' in beat '${b.name}': no want kind '${w.kind}' (wants/kinds.ts)`);
+      const laid: WantLaid = { ...w };
+      // (its hook: a bare root, the empty one beside it that he hangs from)
+      if (w.hook) ropes.push({ id: ropes.length + 1, x0: w.hook.x0, x1: w.hook.x1, y: w.floor - w.hook.up, g0: w.floor, g1: w.floor, required: false, look: 'root', speed: ROOT_SPEED } as Rope);
+      // (what it opens: a wall on its floor, drawn by the want's art, lifted when it is calmed)
+      if (w.opens) {
+        const h = w.opens.h ?? WANT_WALL.h;
+        laid.wall = pid;
+        platforms.push({ id: pid++, x: w.opens.x - WANT_WALL.w / 2, y: w.opens.floor - h, width: WANT_WALL.w, height: h, type: 'solid', style: 'log', art: 'kit' } as Platform);
+      }
+      // (its body: the animal it plays, laid under its want)
+      if (def.body) {
+        const kind = def.body as Animal;
+        const body = BODY[kind];
+        if (!body) throw new Error(`direct level ${config.id}: want '${w.id}' in beat '${b.name}': its body '${def.body}' is no animal a direct level lays`);
+        kinds.add(kind);
+        enemies.push({
+          id: eid++, type: kind, x: w.x, y: w.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: w.facing ?? -1,
+          patrolMinX: w.lane?.x0 ?? w.x, patrolMaxX: w.lane?.x1 ?? w.x, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0, kitWant: w.id,
+        } as Enemy);
+      }
+      wantRows.push({ ...laid, beat: b.name });
     }
     for (const r of b.rails ?? []) {
       const bad = railFaults(r.pts);
@@ -499,9 +538,15 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (leads.filter((q) => q.id === r.id).length > 1) bad.push(`its id '${r.id}' is used twice`);
     if (bad.length) throw new Error(`direct level ${config.id}: led little one '${r.id}' in beat '${beat}': ${bad.join('; ')}`);
   }
+  // (the builder's check on the wants: every calm test one he can meet, wants/check.ts)
+  if (wantRows.length) {
+    const bad = wantFaults(wantRows, { platforms, ropes, vines, enemies, width: L.width, world: config.worldIndex });
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   const proto = {
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
+    ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {

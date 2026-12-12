@@ -16,6 +16,7 @@ import { TRAP, handleBox, limbGone, newTrap, scares, shake, stepTrap, type TrapS
 import { bellNoise, landingNoise, newFall, stepFall, type Sound } from './heroNoise.ts';
 import { DROWSY, GONE_AFTER, beat, coolOf, foodChain, hear, hurt, landed, newPredator, reachBox, sparedPass, stepPredator, tellOf, touches, FLEE_OFF } from './predators/core.ts';
 import { castDef } from './predators/registry.ts';
+import { underWant } from './predators/ways.ts';
 import { lureGates, stepLures, type LurePost } from './predators/lure.ts';
 import { hearRail, newRail, railHurt, railY, resetRail, stepRail } from './predators/rail.ts';
 import { TAUGHT } from './predators/roster.ts';
@@ -144,7 +145,8 @@ export class CastPlay {
       if (!kind || e.defeated) continue;
       // (an animal laid on a stage clock keeps it: the kind run on the beat, by the animal's data, never by its kind; the lead's 11-15 rule)
       // (a kind the stage plays with the tangle catch, CastData.tangle: hush.ts)
-      const def: PredatorDef = { ...kind, ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
+      // (an animal laid under a want is helped, never beaten: its want is the one way that ends it, ways.ts underWant)
+      const def: PredatorDef = { ...(e.kitWant ? underWant(kind) : kind), ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
       // (a roof-rail hunter's ground is its rail: its head is on it, at the rail's y for its x, predators/rail.ts)
       const rail = def.rail && e.kitRail?.length ? e.kitRail : undefined;
       const ground = rail ? railY(rail, e.x) : groundUnder(platforms, e);
@@ -360,6 +362,11 @@ export class CastPlay {
       this.sync(m, 0, 0, false);
     }
     this.calm(easy);
+  }
+
+  /** the cast member for an animal (the want kit reads and calms the one laid under its want: wantPlay.ts) */
+  member(e: Enemy): CastMember | undefined {
+    return this.members.find((q) => q.e === e);
   }
 
   /** this animal's act just took a heart (the engine's hurt): one act, one heart, it pulls up (core.ts landed) */

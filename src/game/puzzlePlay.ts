@@ -502,6 +502,25 @@ export class KitPlay {
     return !!this.held;
   }
 
+  /** the want kit's wires (wantPlay.ts output): a Wire `want:<id>` reads it. Unset: every want reads as not calmed */
+  wantOut?: (id: string) => boolean;
+
+  /** a want's trader stands where its body is now (the pangolin mum moves along her lane): its trade reach is measured from here */
+  moveTrader(id: string, x: number, y: number): void {
+    for (const r of this.rooms) for (const t of r.traders) if (t.spec.id === id && t.spec.keep) { t.x = x; t.y = y; }
+  }
+
+  /** the want kit's facts (wants/types.ts WantFacts): has the trader with this id taken what it wants? */
+  traded(id: string): boolean {
+    return this.rooms.some((r) => r.traders.some((t) => t.spec.id === id && t.done));
+  }
+
+  /** the want kit's facts: is he carrying an item of this kind now? */
+  carrying(variant: ItemVariant): boolean {
+    const h = this.held;
+    return !!h && this.rooms[h.room]?.items[h.item]?.variant === variant;
+  }
+
   /**
    * What a room has done so far, as a short word (Meeca's stage: Flicker's nudges, meecaPlay.ts stepNudge; a word never seen before in
    * the room is progress): the plates down, the gates open, where the beetles sleep, where the things are (on a plate, in hand), the
@@ -554,6 +573,8 @@ export class KitPlay {
 
   /** a room's pieces' outputs, for its wires */
   private output(room: RoomRun, id: string): boolean {
+    // (a want calmed: the want kit's output, wantPlay.ts; ENG-39A)
+    if (id.startsWith('want:')) return !!this.wantOut?.(id.slice(5));
     const pl = room.plates.find((p) => p.spec.id === id);
     if (pl) return pl.down;
     const lv = room.levers.find((p) => p.spec.id === id);
@@ -633,16 +654,6 @@ export class KitPlay {
     return null;
   }
   /** the room's carried thing, as Meeca's stage draws it in her hands: what it is, and the pick, throw or set-down under way */
-  /** a want's trader (PieceSpec trader.keep, by its id: the want's) has taken its thing (WantFacts.traded) */
-  traded(id: string): boolean {
-    return this.rooms.some((r) => r.traders.some((t) => t.spec.id === id && t.done));
-  }
-
-  /** a want's trader stands where its body is now (the pangolin mum moves along her lane): its trade reach is measured from here */
-  moveTrader(id: string, x: number, y: number): void {
-    for (const r of this.rooms) for (const t of r.traders) if (t.spec.id === id && t.spec.keep) { t.x = x; t.y = y; }
-  }
-
   heldThing(): { variant: ItemVariant; pose: 'pick' | 'throw' | 'set' | null; u: number } | null {
     // (a use pose, pulling or cranking, is Pokey's: Meeca's own sheet draws her at a piece, so only carrying counts here)
     const pose = this.pose?.kind === 'use' ? null : this.pose;

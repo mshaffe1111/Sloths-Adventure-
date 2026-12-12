@@ -318,6 +318,11 @@ export interface PredatorState extends Listener {
   gl?: GlanceState;
   /** a roof-rail hunter's own state (predators/rail.ts) */
   rail?: RailState;
+  /** its act now is the want kit's TAUGHT act (core.ts tellAt; WantRow.teach): it comes down on the fallen fruit it was aimed at and hurts
+   *  nobody, so its first drop is seen and never felt (3-9: the cub's first drop lands on a fruit). Cleared as the act ends */
+  taught?: boolean;
+  /** HELD by its want (the want kit, wants/types.ts WantState.hold; set only by wantPlay.ts): its tell runs, and never becomes its act */
+  held?: boolean;
 }
 
 /** what a predator reads of Pokey on a frame */

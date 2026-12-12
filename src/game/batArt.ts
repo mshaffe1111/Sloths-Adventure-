@@ -179,3 +179,21 @@ export function drawW8Hide(ctx: CanvasRenderingContext2D, b: { x: number; w: num
   ctx.restore();
   return true;
 }
+
+/**
+ * ONE fruit bat hanging at (x, its grip's y): the want kit's bat that wants company (3-9 beat 2; wantArt.ts), from the roost clip's own
+ * frames. `face`: the way it looks (its tell looks at the empty hook); `flap`: its wings open (the not-that, flapping in his face);
+ * `upright`: calmed, the same hang frame turned the right way up, as Pokey hangs (code, not a new painting: the lead's call 12-12).
+ * False while the sheet loads
+ */
+export function drawHangBat(ctx: CanvasRenderingContext2D, x: number, y: number, face: 1 | -1, flap: boolean, upright: boolean, t: number): boolean {
+  if (!ANIM.ready()) return false;
+  const name = flap ? FLAP[Math.floor(t * 12) % FLAP.length] : HANG[Math.floor(t * 4) % HANG.length];
+  ctx.save();
+  ctx.translate(x, y + 4);
+  if (face < 0) ctx.scale(-1, 1);
+  if (upright) ctx.scale(1, -1);
+  ANIM.draw(ctx, name, ROOST_K);
+  ctx.restore();
+  return true;
+}

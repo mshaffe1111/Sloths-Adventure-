@@ -7,7 +7,7 @@
  *                   is gone; a step down on the way (it follows him down a step). Get 300 px ahead of it (Easy 450) and it turns back
  *   C 'the crack'   its home crack in the rock: it slips in and the crack's light comes on; the exit past it
  *
- * Read by salamanderWalk.test.ts (the real engine, both settings) and tools/inspect/wantBots.ts (castBots' bots on it).
+ * Read by salamanderWalk.test.ts (the real engine, both settings) and tools/inspect/helpBots.ts (castBots' bots on it).
  */
 import type { DirectLayout, Setting } from './lay.ts';
 

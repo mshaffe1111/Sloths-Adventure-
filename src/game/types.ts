@@ -235,6 +235,9 @@ export interface Enemy {
   /** a cast animal that KEEPS a stage clock (ENG-25; 2-5.md NEW 2: the snapper on its stones' bar, gen2/worlds/w2Cast.ts): the kit runs it
    *  as an `onBeat` kind, its tell only on the clock's 'warn' and its act only on its 'on' (castPlay.ts hands it the clock's read) */
   kitBeat?: import('./beat.ts').OnBeat;
+  /** a cast animal laid UNDER A WANT (the want kit, wants/types.ts WantRow.id; direct/lay.ts `wants`): it is helped, never beaten. Its
+   *  want met is the only way that ends it (ways.ts underWant), into the calm (Outcome 'calmed') */
+  kitWant?: string;
   /** a ROOF-RAIL hunter's rail (predators/rail.ts; direct/lay.ts `rails`): the points of the roof path its head moves along and never leaves */
   kitRail?: ReadonlyArray<{ x: number; y: number }>;
   /** a cast animal leaving for good, 0..1 through its glide away (castPlay.ts): the art fades and flattens it */
