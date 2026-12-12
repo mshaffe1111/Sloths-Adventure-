@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -787,6 +787,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   build.py: 428 files, 14 new/changed, 12 removed vs the last publish; NOT published: waits for CI green and the refreeze's code = ce4e06fc5).
   Built page boot check (the lead, static server, 3-6/3-7/3-8 both ways): 0 page errors each; stills looked at (a fresh profile shows the
   first-petal coach card on 3-8: the test's fresh profile, not a fault). pagebot 3-8 adult N upright + kid E sideways on ce4e06fc5 running.
+- 8:11 PM: THE LEAD'S 3-8 PLAY WITH THE PETALS (pagebot, dev server on ce4e06fc5): adult Normal upright SHRINE 150.0 s, kid Easy sideways
+  SHRINE 165.2 s; both 0 lives lost, 0 hits, 0 rescues, 0 page/console errors; every line in order (threads, hold, cradle, throw up, toss,
+  blink, shaft pair, Pokey's out line); stills looked at: dark with light pools, the petals glowing along the floors. The built page's 3-8
+  start is LIT on a fresh profile, same on dev: 3-8's dark zone starts at x 500 (level38.ts X.dark), past the start; by design, not a fault.
+  REL: lock 2 run 1 byte-identical to the pre-ENG-QUICK lock; run 2 cut by REL's container restart, re-running; refreeze after it.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
