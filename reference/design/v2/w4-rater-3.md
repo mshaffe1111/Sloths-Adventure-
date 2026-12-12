@@ -166,3 +166,157 @@ Goblins (6, block 1): a hard approach to the castle.
   For the grown-up: 4-3, 4-7 and 4-9 are the three peaks of the world.
 
 Round 1 end: Fri Dec 11 22:19:54 EST 2026
+
+---
+
+## ROUND 1 (revised)
+
+Round 1 (revised) start: Fri Dec 11 22:23:23 EST 2026
+
+Why revised: the lead passed on Matt's 12-04 rule. Picks follow "the feel and the mood of the story at this point in the game... Not what we
+have now". My first round 1 had taken today's stage names, directions and mechanics from WORLD-MAP.html:223-231 as fixed, so these
+rested on the old map: 4-3 (rocks on a beat), 4-4 (swing in wind), 4-6 (bark on a beat), 4-8 (the eaglets) and 4-9 (the gauntlet).
+Below, the beats come from STORY-REWRITE.md "World 4: Mist Cascades" alone. I kept a map idea only where a line of the story calls for it,
+and the line is quoted. The first round 1 stays above, unchanged (never rewritten); this one replaces it as my round 1.
+
+### Where the story stands (the mood)
+
+World 4 is "the cost" (the act card). Pokey has just been dropped into the gorge by the General, "using the Prowler like a hand". He is
+afraid of the down. Dot is paying for every note with feathers ("nine scratches", from the soldiers' netting) and hiding it. The General's
+hand is on the land: horns, netting, collars ("the General's hand is on every one of them"). Two quiet answers run under it all. Meeca's
+note says the Heartbloom "only opens for people who aren't in a hurry". Grandma says "Slow is not stopped". The guardian says "Nothing
+climbs out of that gorge. How?" and Pokey answers "Slowly." So the world goes from fear, to his slowness beating the General's
+machinery, to climbing what nobody climbs. World 5 begins with "Don't sit": the next world turns his patience into a danger, so World 4 is
+the last world where patience is purely his strength.
+
+### The story over nine stages (my beats; working titles, not the old names)
+
+| Stage | Working title | Way | The beat it carries (the story line it rests on) |
+|---|---|---|---|
+| 4-1 | Out of the Gorge | ↑ | The act card, played: hanging over "the long white nothing", Dot on his claw, "Let go" / "Don't you dare", the hour-long climb out. Mood: fear, then tenderness. |
+| 4-2 | Look at the Up | → | "Don't look at the down! Look at the up!" The falls "as tall as the sky", the cloudy water, the arm-long feather drifting down, and the leaf. Mood: awe, the first trust in the air after a fall. |
+| 4-3 | Thunder or Horn | → | "Horns have somebody on the other end. Thunder doesn't. I always listen for which one it is." Along the foot of the falls, rocks come down: some are the mountain (thunder), some are dropped by soldiers after a horn. Mood: uneasy, listening. |
+| 4-4 | Not a Door | ↑ | Meeca's note: "It's a plant, not a door... only opens for people who aren't in a hurry." Hollows in the cliff behind the falls that open in their own time, never for force. Mood: quiet; patience as instructions. |
+| 4-5 | Feathers | → | Halfway. "Still here." The bare patch: "Dot. Turn around." The Sovereign "has orders concerning whatever follows her": her shadow hunts them, and Pokey keeps Dot covered too. Mood: tender, protective. |
+| 4-6 | The Netting | → | Where Dot got her nine scratches: the soldiers' lines and nets across the gorge. Pokey crosses on the army's own ropes, no ground, in the wind. Mood: angry on Dot's behalf; the General's machinery. |
+| 4-7 | Not Falling | ↓ | "I fell off the last ledge. I'd rather not do it twice." So he goes down by choice, with the leaf, fast: a fall he controls. Mood: relief, joy; the fear from 4-1 turned over. |
+| 4-8 | Nothing Climbs My Cliffs | ↑ | The Sovereign's cliffs, which "nothing climbs". The General's collared lookouts guard them floor by floor. Mood: defiance, done slowly. |
+| 4-9 | Mid-Dive | → | Her aerie in open sky, the run-up to "State your business, sloth, and keep it short. I was mid-dive." Everything the world taught, in short dares, ending at her ledge. Mood: the peak. |
+
+Kept from the old map only where the story asks: the leaf glide (the brief's World 4 move); falling rocks (now from the horn line);
+hollows that open in their own time (now from "plant, not a door"); the eagle's shadow (from "orders concerning whatever follows her");
+capuchin guards (from "mind the next collar... the General's hand is on every one of them"). Dropped: the eaglet rescue. The story never
+mentions eaglets, and the Sovereign's "I am relieved" already has its reason in the story: her orders and her honour ("I did not cut your
+ledge").
+
+### The picks (shortlists with list numbers, at least 4 from at least 2 blocks)
+
+**4-1 Out of the Gorge: Ninja Gaiden (14)** (unchanged; it rested on the act card, not the map)
+Shortlist: Ninja Gaiden (14, block 1): story scenes inside the play, and wall-climbing. Ori and the Blind Forest (84, block 4): a storybook
+opening that makes you care. Bionic Commando (11, block 1): swing instead of jump. Castlevania (7, block 1): deliberate, chosen steps.
+- Best thing: the story doesn't stop for the game. Short scenes cut in on the ledges, so you play the drama.
+- Why: the act card is a climb with a conversation in it. Each ledge is a line ("I'm looking down" / "Look at the up!"). Ori's storybook is
+  stronger as a quiet scene than as a fall. Castlevania's care is already how Pokey moves.
+- Phone: straight up with one thumb; nothing chases. Kid: never rushed. Grown-up: the last wall sheds stones, with hop gaps and catch ledges.
+- Only here: the story plays inside the climb. No World 3 level plays its drama on its ledges.
+
+**4-2 Look at the Up: Demon's Crest (49)** (kept; the reason is now the story's)
+Shortlist: Demon's Crest (49, block 2): hovering as a way to explore. Castle of Illusion (26, block 2): a world that feels magical in its
+layers. Wonder Boy III (19, block 1): moving like another creature. Muramasa (65, block 3): a hand-painted world you stop to look at.
+- Best thing: flight is exploring, not a long jump; the air has side rooms that only hovering reaches.
+- Why: Dot's "look at the up" becomes the stage's lesson: the finds and the second way are UP, in the air by the falls, where the feather
+  came from. Castle of Illusion and Muramasa give a look, not a way to play. Wonder Boy III's change of form is a power-up in spirit.
+- Phone: hold to glide, let go to drop; gusts show as drifting mist. Kid: glide right onto wide ledges. Grown-up: ride gusts to high ledges.
+- Only here: the calm, wide sky stage whose secrets are in the air.
+
+**4-3 Thunder or Horn: Jungle Hunt (2)** (kept; now it rests on Dot's horn line)
+Shortlist: Jungle Hunt (2, block 1): boulders rolling at you, each one a clean read-and-react. Limbo (78, block 4): dread you hear before
+you see. Castlevania (7, block 1): enemies in rhythm, met with timing. Bit.Trip Runner (75, block 3): every move on the beat.
+- Best thing: the boulders. You read each one coming, and it's a clean choice: jump, duck aside or wait.
+- Why: Dot "always listens for which one it is". Thunder rocks are the mountain, falling in a slow steady rhythm. Horn rocks are soldiers
+  above, and the horn is the warning that comes first. The player learns to listen like Dot. Limbo is too close to Inside (World 3).
+  Bit.Trip's music runs close to Rayman Legends (World 3).
+- Phone: read the sound and the shadow, then hop or tuck into a nook. Kid: the horn gives a long warning. Grown-up: thunder and horn overlap.
+- Only here: the stage you play by ear, and the one with things falling on him in time. No World 3 game was a dodge-what-falls game.
+
+**4-4 Not a Door: Tower Toppler (Matt's favourite, Atari 7800)** (kept; now it rests on Meeca's note)
+Shortlist: Tower Toppler (Matt's favourite): a tower climbed round, doors that take you through it. Kung-Fu Master (4, block 1): a
+building climbed floor by floor. Super Castlevania IV (29, block 2): rooms that turn. Hollow Knight (88, block 4): finding a way through
+somewhere you can't see whole.
+- Best thing: the doors. You go into the tower and come out on another face, so the climb has an inside and an outside.
+- Why: "a plant, not a door". Here the doors are living hollows in the cliff behind the falls. They open in their own time, never for a
+  push, and the one who waits gets through. Meeca's note is in the stage's quiet middle. Kung-Fu Master fits 4-8's floors better.
+  Super Castlevania IV's turning rooms need new physics. Hollow Knight's not-seeing is World 3's dark again.
+- Phone: climb, stand still at the hollow until it opens, go through, climb the far face. Kid: slow, wide openings. Grown-up: an
+  opening timed against a falling rock, and a ledge to remember from the other side.
+- Only here: a climb that goes through the cliff, front and back.
+
+**4-5 Feathers: Shadow Dancer (24)** (unchanged; it rested on the halfway scene)
+Shortlist: Shadow Dancer (24, block 1): a loyal animal friend who scouts and helps. Smurf: Rescue in Gargamel's Castle (Matt's
+favourite): a gentle walk with swooping creatures. Limbo (78, block 4): a huge creature you only half see. Ghosts 'n Goblins (6, block 1):
+the pride of a hard layout beaten.
+- Best thing: the companion is useful, and you start looking after it as much as it looks after you.
+- Why: Dot has a bare patch and hides it. She scouts the shadow and calls the dive, and Pokey must get her under cover too ("Turn around").
+  Smurf's swoopers are a hazard with no story. Limbo is too close to Inside. Ghosts 'n Goblins is about punishment, and this is about care.
+- Phone: walk; freeze when she calls (standing still is no input at all). Kid: follow Dot. Grown-up: later, she is tired and calls late,
+  so he reads the shadow himself.
+- Only here: Dot is a partner you protect. World 3's stealth (Oddworld, Inside, Metroid Dread) was alone in the dark.
+
+**4-6 The Netting: Bionic Commando (11)** (kept; now it rests on Dot's "netting", not on the map's swing stage)
+Shortlist: Bionic Commando (11, block 1): getting into an army's ground by swinging, with no jump. Earthworm Jim (41, block 2): the
+whip as a swing hook. Ori and the Will of the Wisps (92, block 4): the grapple at speed. Strider (18, block 1): acrobatics across huge
+enemy works.
+- Best thing: you give up the jump. Every crossing is one swing you commit to, and the one choice is when to let go.
+- Why: the soldiers strung lines and nets over the gorge, and the nets took Dot's feathers. Pokey crosses on the army's own ropes, which
+  is Bionic Commando's heart: getting through an army's works by swinging. The nets are the hazard he must not drop into. Earthworm
+  Jim's hook comes with a gun. The other two are speed.
+- Phone: the catch is automatic; one tap lets go. Kid: a tailwind carries each release. Grown-up: crosswinds swing the lines out of time.
+- Only here: no ground at all. Donkey Kong Country (World 3) mixes swings with running; here there is nothing but the lines.
+
+**4-7 Not Falling: Sonic the Hedgehog (28)** (kept; now it rests on "I'd rather not do it twice")
+Shortlist: Sonic the Hedgehog (28, block 2): speed from slopes. The Lion King (37, block 2): the stampede that chases you. Strider (18,
+block 1): fast acrobatics before huge backdrops. Pulseman (50, block 2): charge and dash.
+- Best thing: speed you didn't earn by pressing faster. The ground throws you, and you ride it.
+- Why: he won't fall twice, so he goes down on his own terms. Wet moss slides, the leaf over the drops, and the slowest animal on the
+  mountain is the fastest thing on it for a minute. The Lion King's chase is 1-8's shape already. Strider and Pulseman are their own moves.
+- Phone: hold right; one tap opens the leaf. Kid: just rides. Grown-up: the high line with the finds, where a late tap means the low road.
+- Only here: the one fast, downhill stage. None of World 3's games is a speed game.
+
+**4-8 Nothing Climbs My Cliffs: Kung-Fu Master (4)** (new: replaces Ori, which rested on the map's eaglets)
+Shortlist: Kung-Fu Master (4, block 1): a tower taken floor by floor, a new guard on each, the big one at the top. Ghosts 'n Goblins
+(6, block 1): the pride of beating what people say can't be beaten. Ori and the Blind Forest (84, block 4): a feather glide on rising
+air. Prince of Persia: The Lost Crown (99, block 4): finding the way round a fortress.
+- Best thing: you always know how far you've come. Floor 3 of 5, each with its own guard, and the boss waiting on the top floor.
+- Why: "Nothing climbs my cliffs." "How?" "Slowly." The cliff goes up in floors, each held by one of the General's collared capuchins,
+  and Pokey gets past each by patience and wind, never a punch. A seven-year-old can SEE the progress. Ghosts 'n Goblins punishes.
+  Ori's glide fits the old eaglets, which the story doesn't have. Lost Crown is mostly its time powers.
+- Phone: each floor is a short run, one guard to get past (wait for the gust that blows him off, or slip by while he looks away), then
+  a climb. Kid: slow guards and wide gusts. Grown-up: two guards and a crumbling floor near the top.
+- Only here: a climb counted out in floors, guarded. 4-1 is the story climb and 4-4 goes through the cliff; this one climbs against an army.
+
+**4-9 Mid-Dive: Super Meat Boy (77)** (kept; now it rests on the run-up line, not on the map's "gauntlet")
+Shortlist: Super Meat Boy (77, block 4): instant respawns that make a hard course feel fair. Mario Bros. (Matt's favourite): one
+screen at a time. Ghosts 'n Goblins (6, block 1): a hard approach to the boss's home. Mega Man 2 (16, block 1): a final stretch that tests
+everything.
+- Best thing: failing costs nothing. You are back in a second, so a really hard room feels like a dare, not a punishment.
+- Why: it is her open-sky aerie and the world's peak, and the only way it is fair to both players is short rooms with a flag at each and
+  respawn in about 2 s (STAGE-RULES §0b.8). Every World 4 move is in it: leaf, gusts, swing, freeze, climb. Ghosts 'n Goblins punishes.
+  Mario Bros. is a good mix-in for one room in round 4. Mega Man 2's final castle is its boss rush, which isn't ours.
+- Phone: rooms of a few seconds each. Kid keeps trying because it costs nothing. Grown-up gets real precision.
+- Only here: the world's mastery test, in the open sky, where World 3 was the dark world.
+
+### The whole world (revised)
+
+- The mood runs fear (4-1), awe (4-2), unease (4-3), quiet (4-4), care (4-5), anger (4-6), joy (4-7), defiance (4-8) and the peak (4-9).
+- The tempo alternates: patient, calm, alert, still, still/hiding, committed swings, speed, steady, mastery. The directions go ↑ → → ↑ → → ↓ ↑ →.
+  4-2 and 4-3 both go right, but one floats and one dodges. 4-5 and 4-6 both go right, but one walks and freezes and one has no ground at all.
+- Not all wind: gusts (4-2), crosswinds on the lines (4-6), a gust that clears a guard (4-8), everything (4-9). Not all birds: the eagle
+  in 4-5, and Dot as partner in 4-5. Not all climbs: 4-1 the story, 4-4 through the cliff, 4-8 floor by floor.
+- The spread: 5 from block 1, 2 from block 2, 1 from block 4, plus Matt's Tower Toppler. Block 3 was read whole. It is mostly games whose
+  best thing is combat, power-ups or a series already used (the Castlevanias and Mega Mans, Klonoa, Oddworld, Wario Land 4, Donkey Kong
+  Country Returns, NSMB), which our rules or the one-use rule rule out. Muramasa (65) and Bit.Trip Runner (75) were the nearest, and
+  they lost on reasons given above. Block 1 is where the simplest one-thumb ideas live, and that is the player lens.
+- For the kid: every stage has a one-thumb line to the exit (hold, release, freeze, climb). For the grown-up: 4-3, 4-7 and 4-9 are the
+  world's three peaks, with 4-8 rising into 4-9.
+
+Round 1 (revised) end: Fri Dec 11 22:24:18 EST 2026
