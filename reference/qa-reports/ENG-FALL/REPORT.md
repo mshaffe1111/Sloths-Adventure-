@@ -43,6 +43,9 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 | 2. HEADLINE: fallScan 1-200, 1-1/4-1/4-6, both settings, BASE | `fallScan: 1200 builds (3 stages, layouts 1-200, both settings) in 176 s; 892 rule slots, 1184 band joints, 0 errors` EXIT 1 (1-1 54/118, 4-1 582/766, 4-6 256/300) | fallscan-200-3stages-base.txt |
 | 2. the same, HEAD 8ee4c43f5 | `fallScan: 1200 builds (3 stages, layouts 1-200, both settings) in 255 s; 0 rule slots, 0 band joints, 0 errors` EXIT 0 | fallscan200-8ee4c43f5.txt |
 | 2b. the other live stages that lay the changed code (gen2 fallJoints) | the lock: every other stage byte-identical on layouts 1-16 (below); not scanned at 1-200 (time) | — |
+| 2c. fallScan, EVERY live W1-4 stage (41), layouts 1-40, both settings (the lead, 8:15 PM) | BASE `fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1025 s; 179 rule slots, 246 band joints, 0 errors` (1-1 15/29, 3-1 10/25, 4-1 120/156, 4-6 34/36). HEAD 8ee4c43f5 `fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1039 s; 10 rule slots, 25 band joints, 0 errors`: ALL 3-1, identical to base (not this fix's shapes; tomorrow's list below) | fallscan-w14-40-base.txt, fallscan-w14-40-8ee4c43f5.txt |
+| 2d. 3-1 layout 217225 by name | base and head the same: `2 rule slots, 2 band joints` (Normal x504 shelf 324-504 y8070; Easy x600 shelf 420-600 y8079) | fallscan-31-217225-*.txt |
+| 2e. rollGuard.test.ts on code head 8ee4c43f5, slot rule ON (10 rolls a W1-4 stage) | `# tests 36 # pass 35 # fail 1`: 4-1 and 4-6 PASS (ENG-QUICK's f059af149 run: 4-1 x8, 4-6 x3); not ok 19 '3-1: every sampled roll ...': `?layout=217225: 3-1: walk-under slot at x=397: walking right on the floor x224-393 y7605, he passes under the shelf x397-577 y7582` (rollGuard builds its rolls its own way, buildRoll, so its x differs from fallScan's at the same layout number). Not this fix's shapes: tomorrow's list | rollGuard-8ee4c43f5.txt |
 | 3. lock --layouts 16 vs base | `lock: 99/102 stages unchanged`: 1-1 (platforms, collectibles, proto.dress), 4-1 (platforms, proto.catches, proto.kitDecor, proto.dress), 4-6 (platforms, proto.catches) | lock16-head-8ee4c43f5.txt, lock16-base.txt |
 | 3. lock 40, the three stages: the seeds that moved | 1-1 Normal 14, Easy 18 of 40; 4-1 34/34; 4-6 16/16 | lock40-moved.txt |
 | 3. castBots s1-40, every bot, both settings, BOTH trees | see the table below | cast-*.txt |
@@ -110,6 +113,12 @@ Before (base) and after (head f8e09024b, the shipping code), each upright and si
 Rough spot, named: Dot's teaching card is up in the 1-1 stills (the shot's first frame keeps her line), covering some of the lower screen;
 the joints are clear of it.
 
+## For the merge
+- **Remove guardRoll's `{ slots: false }` (ENG-QUICK, tools/inspect/eraRoll.ts); rollGuard passes slots ON.** (On this branch's base, guardRoll's
+  checkRoll calls plain validateStage, so the slot rule is already on here; ENG-QUICK's `slots: false` is on its own branch and comes off
+  when the two meet.) rollGuard on this head, slots on: see the proof table.
+- tierBots' calibration-main.jsonl is recommitted here: any other branch that moves 1-1 recommits it again after this one.
+
 ## Found, not mine
 - A soft pit floor ending at a thin lip's side at ANY depth still lets him walk off its end into the hole under the lip (pitHoleFill fills
   only to earth within PIT_JOIN; 1-1 is softFalls, so it sets him back). On the lead's next list.
@@ -117,6 +126,15 @@ the joints are clear of it.
   generator now never lays the wider band on these three stages (fallScan BAND 0 at 1-200); widening the RULE was ruling B's second step
   and is NOT done tonight (time): a follow-up.
 - 4-1's expert bot strands more with the halfway steps (above): the lead's call whether it blocks.
+
+## For tomorrow's list (found, not reached by this fix)
+- **3-1 (gen2 tower): walk-under slots at a 180 px shelf, 24 deep, in layouts 17-40 only** (so slotcheck's 1-16 never saw them), identical on
+  base and head: Normal L25 x504 (shelf 324-504 y8070), L26 x397 (397-577 y7582), L31 x906 (726-906 y9504), L32 x842 (662-842 y9072), L34
+  x698 (518-698 y8020); Easy L23 x854 (674-854 y2229), L25 x600 (420-600 y8079), L26 x541 (541-721 y7591), L32 x890 (710-890 y9060), L38
+  x1003 (823-1003 y9414). And rollGuard's roll ?layout=217225 x397. The shelf is neither a pit floor nor a catch bough (the tower's own
+  storey/ledge lay); its fix belongs where the tower lays it, as these three were fixed.
+- **4-1 expert bot strandings** with the halfway steps (above): trace expert N 4-1 seed 10, head vs base.
+- **The touched set's rest** (below), if the release's full set does not cover it first.
 
 ## Learned
 - A fix in the generator that reads neighbours must run where every neighbour exists: a later section's piece and a world's own finish
