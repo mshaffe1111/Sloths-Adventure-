@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 10:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -958,6 +958,13 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
 - 10:30 PM: ROUND 2 DONE, all three (REPORTED; files on 67b5ef027 / fbe651bea / a0bbafcff): real concessions both ways (Demon's Crest
   vs Wonder Boy III at 4-2, Braid's rule stillness vs pace, the eaglets/netting at 4-8, Ori riding her dive's wake). GO FOR ROUND 3 (the
   vote) sent to all three with the other two heads; budget 15 min. The lead counts: 2 of 3 wins, a three-way split to Matt and the lead.
+- 10:34 PM ROUND 3 COUNTED by the lead from the three files (CHECKED: R1 e3d083191, R2 213e0a704, R3 ec0091c70, each Round 3 section read).
+  Settled: 4-1 Ninja Gaiden 14 (3/3); 4-3 Braid 76 (R2+R3); 4-4 Bionic Commando 11 (R2+R3); 4-5 Shadow Dancer 24 (3/3); 4-6 Ori BF 84 (R1+R2);
+  4-7 Sonic 28 (3/3); 4-8 Kung-Fu Master 4 (R2+R3); 4-9 Tower Toppler (3/3; KFM can no longer be its fallback). No game wins twice.
+  4-2 THREE-WAY SPLIT (R1 Wonder Boy III 19 / R2 Demon's Crest 49 / R3 Ori 84); Ori won 4-6, so 4-2 is Wonder Boy III or Demon's Crest:
+  to Matt with each side's case. Jungle Hunt (2) won no stage. GO FOR ROUND 4 (directions a-f + a 390x844 sketch per stage) sent to all
+  three at priority now: the eight settled stages first; 4-2 when Matt answers, else each writes its own vote, half a page. Budget 1 h;
+  hard stop of the raters 2 h 30 from their start. Deploy 0.10.10: APK run SUCCESS (CHECKED); Publish run 48922322099 still running.
 - ENG-37B session_01FhBbYKaRPYbseCt5KVXz9j, t-eng-37b from 3aa4ebf5c, high, started 11:14 AM (brief briefs-1211/eng-37b.txt; toy 3-85
   "the door": P3 the hum, P4 the door's glowworms, P6 Dot's help when lost, + the river, river mouth and tunnel wall art). Budget 2 h 15,
   hard stop 3 h. (Five sessions for a few minutes while ENG-36R writes its last log: said here, not hidden.)
