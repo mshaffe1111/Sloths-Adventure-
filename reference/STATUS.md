@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 4:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -116,3 +116,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   never the plank; Dot's grip = her perch frame with her toes ON his claw + the code lean (paint only if it still hovers). ENG-TOOLS:
   lock 98/102 unchanged (moved only 1-1, 3-1, 4-1, 4-6: ENG-FALL's own fixes). 3-9 art at 32c76690e (14 pieces); no faceless ball
   (both takes kept the face): the ball is drawn unrotated. Look 27 set (send_later trig_01ERjXQDek37J4eAtHk5MpgW, ~5:00).
+- 4:44 PM 3-9 ART DONE: 20 pieces at 30f8f31ef (README + check sheets there); sandbox 3:52-4:42 PM, ~$2.29 ESTIMATED, balance
+  ~$21.74. Calls: the shoulder push = cub-crouch tipped up (6 push takes failed: a beam, standing like a person, an extra paw); no
+  faceless ball. ENG-39A has the cub poses for its last code commit, then final runs. ENG-39A/39B traded the kit/runner hashes directly
+  (4ce4ac9ee -> 65ed7c6a9 -> ENG-39B 101b1dc4b: B1-B3 on the want kit, the painted pieces wired). ENG-41A 4730957dc SENT BACK (the
+  lead opened pics-claw): every sideways claw still has NO Pokey, three are byte-identical; prove shooter vs camera in a real run; a
+  face gap top-left sideways. Dot on the ground accepted (perched + lean, no grip paint); the hang must show her feet on his claw.
+  The lead's own art miss fixed: ledge-lip.webp had a white top rim (5eb93dd13). ENG-TOOLS: seedlist 1-1 PASS 161; 3-1 running.
