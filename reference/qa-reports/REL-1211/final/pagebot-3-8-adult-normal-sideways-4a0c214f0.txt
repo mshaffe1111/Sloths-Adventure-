@@ -1,0 +1,2 @@
+# pagebot 3-8-adult-normal-sideways on 4a0c214f02c04599b7a5bcd6bebd784e855402b6 (vite dev, REL-1211/trace/pagebot.mjs = DIRECT-36s with taps on, fresh save)
+Fri Dec 11 20:20:31 EST 2026
