@@ -21,3 +21,7 @@ snow-capped stone walls); mist-s11 (a hard flat bottom), mist-s23 (a grass strip
 w4-mid.webp's rock (60% saturation, 72% brightness): the raw takes were a bright teal that would fight the play pieces. The lip was
 keyed locally (the sandbox key left the grey under the ledge); clear pixels are black (WebP `exact`), so no light fringe. Every piece
 is new: no other game's art.
+
+Fix (the lead, 12-12 ~4:50 PM, found by ENG-41A in its stills): ledge-lip.webp carried a one-pixel white sticker rim along its top
+edge (the first row near-white at alpha ~236). Re-cut: light neutral pixels touching the clear area are cleared (3-9's cut39.py rule),
+1.3% of the opaque pixels; the top edge is now the dark outline. Same file, same size.
