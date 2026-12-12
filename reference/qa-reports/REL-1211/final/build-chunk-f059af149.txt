@@ -1,2 +1,30 @@
 # BASE_PATH vite build + chunkcheck on f059af149cf5e2236101ce04d4f024e79991cd4b
 Fri Dec 11 19:10:00 EST 2026
+dist/assets/cast-AU8KV0N5.js                                            1,805.39 kB │ gzip: 105.30 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.47s
+
+PWA v2.0.0
+mode      generateSW
+precache  1217 entries (188314.28 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+vite EXIT 0
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,805,397 B    2,188,907 spare  assets/cast-AU8KV0N5.js
+  ok       978,003 B    3,016,301 spare  assets/oldgen-D0sn9iWP.js
+  ok       948,412 B    3,045,892 spare  assets/stagekit-BJhnL_le.js
+  ok       868,599 B    3,125,705 spare  assets/index-zGRcRNzZ.js
+  ok       405,344 B    3,588,960 spare  assets/sheets-BJXB8TUC.js
+  ok       292,420 B    3,701,884 spare  assets/world-1-parts-B8Fi5OKs.js
+  ok       290,005 B    3,704,299 spare  assets/story-CB8JwMbC.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+chunkcheck EXIT 0
+Fri Dec 11 19:10:10 EST 2026
