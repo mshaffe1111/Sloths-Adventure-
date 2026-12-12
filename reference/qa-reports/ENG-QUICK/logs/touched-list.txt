@@ -1,0 +1,24 @@
+# touched.ts f059af149cf5e2236101ce04d4f024e79991cd4b..HEAD: 2 changed source files (stageTime, eraRoll)
+src/game/climbTime.test.ts
+src/game/gaitTime.test.ts
+src/game/gen2/glowStops.test.ts
+src/game/gen2/pipeline.test.ts
+src/game/gen2/tower.test.ts
+src/game/gen2/w5Arena.test.ts
+src/game/gen2/w6Game.test.ts
+src/game/gen2/w6Swing.test.ts
+src/game/gen2/w6SwingRoute.test.ts
+src/game/gen2/w7Game.test.ts
+src/game/gen2/w7Swing.test.ts
+src/game/gen2/w7SwingRoute.test.ts
+src/game/gen2/worlds/w3.test.ts
+src/game/gen2/worlds/w5.test.ts
+src/game/gen2/worlds/w6.test.ts
+src/game/gen2/worlds/w7.test.ts
+src/game/meecaStage.test.ts
+src/game/rollGuard.test.ts
+src/game/stage11.test.ts
+src/game/stageQuality.test.ts
+tools/engine/seedlist.test.ts
+tools/inspect/letGoBeat.test.ts
+# 22 test files
