@@ -6127,8 +6127,12 @@ export class FirstTimerRun {
         const hx = (k.x0 + k.x1) / 2;
         if (p.hanging) {
           doing('hang');
-          // (on the hook: hold still; on another rope, creep toward the hook)
-          if (p.x >= k.x0 + 6 && p.x <= k.x1 - 6) return {};
+          // (anywhere on the hook, its ends too: hold still, never creep for its middle (a slow thumb carries a creep end to end, the
+          //  kid's); off it, creep to it. Steady: held still by intent, as railPlan's wait)
+          if (p.x >= k.x0 - 2 && p.x <= k.x1 + 2) {
+            this.steady = true;
+            return {};
+          }
           return p.x < hx ? { right: true } : { left: true };
         }
         doing('to hook');
@@ -6154,6 +6158,7 @@ export class FirstTimerRun {
               return p.x < mid ? { right: true } : { left: true };
             }
             doing('sit');
+            this.steady = true;
             return {};
           }
           // (up the climb nearest the seat)

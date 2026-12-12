@@ -165,25 +165,32 @@ function drawBat(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
 function drawCollar(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   const e = r.body;
   if (!e || e.defeated) return;
-  const nx = e.x + e.width / 2 + e.facing * e.width * 0.3;
-  const ny = e.y + e.height * 0.35;
+  // (at its neck: the painted body is drawn larger than its box, its head forward and up)
+  const nx = e.x + e.width / 2 + e.facing * e.width * 0.55;
+  const ny = e.y - e.height * 0.02;
   // (shown: it lifts its chin, the collar drawn bigger and brighter for the moment)
   const show = r.part === 'collar' ? 1 + 0.25 * Math.sin(Math.min(1, (t - r.calmAt - 1.6) / 1.4) * Math.PI) : 1;
   ctx.save();
   ctx.translate(nx, ny);
-  ctx.scale(show, show);
-  ctx.strokeStyle = '#6b4a2b';
-  ctx.lineWidth = 3;
+  ctx.scale(show * e.facing, show);
+  // (a band of twisted thorn-vine round the neck, seen from the side: a narrow upright loop, leaning with the neck, thorns out)
+  ctx.rotate(-0.35);
+  ctx.strokeStyle = '#4a3320';
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.ellipse(0, 0, 7, 11, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 4, 12, 0, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = '#d6c08a';
-  for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3;
+  ctx.strokeStyle = '#7b5a38';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = '#e2cf9a';
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 4;
+    const cx = Math.cos(a) * 4, cy = Math.sin(a) * 12;
     ctx.beginPath();
-    ctx.moveTo(Math.cos(a) * 7, Math.sin(a) * 11);
-    ctx.lineTo(Math.cos(a) * 12, Math.sin(a) * 16);
-    ctx.lineTo(Math.cos(a + 0.3) * 7, Math.sin(a + 0.3) * 11);
+    ctx.moveTo(cx, cy - 2);
+    ctx.lineTo(cx + 6, cy);
+    ctx.lineTo(cx, cy + 2);
     ctx.fill();
   }
   ctx.restore();

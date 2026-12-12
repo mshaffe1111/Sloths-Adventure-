@@ -98,15 +98,13 @@ try {
     await step(300);
     await shot('bat-2-tell');
     // 3: walked into the gap: the flap and the push back (the not-that)
-    await stand(1120, 770);
-    for (let i = 0; i < 8; i++) { await read(() => window.__engine().player.vx = 200); await step(34); }
-    await step(120);
+    await stand(1158, 770);
+    await step(130);
     await shot('bat-3-not-that');
     // 4: again: Dot points at the hook
-    await step(900);
-    await stand(1120, 770);
-    for (let i = 0; i < 8; i++) { await read(() => window.__engine().player.vx = 200); await step(34); }
-    await step(400);
+    await step(1200);
+    await stand(1158, 770);
+    await step(500);
     await shot('bat-4-dot-points');
     // 5: hanging on the hook, still (a second in)
     await read(() => {

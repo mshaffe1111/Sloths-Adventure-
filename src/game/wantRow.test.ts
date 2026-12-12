@@ -78,6 +78,12 @@ test('wantFaults: the toys are clean, and a planted fault of every test kind is 
   // (the opens wall must stand on a floor and be laid)
   caught([{ ...b, wall: undefined }], bat, /what it opens is not laid/);
   caught([{ ...b, opens: { x: 5000, floor: 770 } }], bat, /no floor under what it opens/);
+  {
+    // (a wall standing free, no roof meeting its top, is a step he climbs over: planted by lifting the rock away)
+    const roofless = { ...world(bat), platforms: (bat.platforms as Platform[]).filter((p) => !(p.y === 0 && p.type === 'solid')) };
+    const f = wantFaults([b], roofless);
+    assert.ok(f.some((m) => /no roof meeting its top/.test(m)), f.join('; '));
+  }
   // (an unknown kind)
   caught([{ ...b, kind: 'nobody' }], bat, /no want kind/);
 });
@@ -200,3 +206,33 @@ test("tellAt (the taught act): only from rest at home, cool; the act comes only 
     assert.notEqual(h.phase, 'act', 'held: never its act');
   }
 });
+
+for (const setting of ['normal', 'easy'] as const) {
+  test(`3-80 ${setting}: the shut bar is the way's end: no jump off the bough's end, nor from the bridge, gets him past it (real flights)`, () => {
+    const { r, e, n, done } = play(WANT_CUB_TOY, setting);
+    try {
+      const wall = e.wants.runs[0].wall!;
+      const fly = (x: number, y: number) => {
+        const p = e.player as unknown as { x: number; y: number; vx: number; vy: number; grounded: boolean; climbing: boolean; facing: number };
+        Object.assign(p, { x, y, vx: 0, vy: 0, grounded: true, climbing: false, facing: 1 });
+        n(5);
+        // (a run-up, the flick held, the second jump at the top, steering right all the way down)
+        for (let i = 0; i < 8; i++) r.frame({ right: true });
+        r.frame({ press: true, right: true });
+        for (let i = 0; i < 12; i++) r.frame({ jump: true, right: true });
+        for (let i = 0; i < 4; i++) r.frame({ right: true });
+        r.frame({ press: true, right: true });
+        for (let i = 0; i < 12; i++) r.frame({ jump: true, right: true });
+        let most = -Infinity;
+        for (let i = 0; i < 90; i++) { r.frame({ right: true }); most = Math.max(most, e.player.x); }
+        return most;
+      };
+      const offBough = fly(CUB_ROW.bough[1] - 60, CUB_ROW.boughY);
+      assert.ok(offBough < wall.x, `off the bough's end he reached x ${offBough.toFixed(0)}, the bar is at ${wall.x}`);
+      const fromBridge = fly(wall.x - 200, CUB_ROW.floor);
+      assert.ok(fromBridge < wall.x, `from the bridge he reached x ${fromBridge.toFixed(0)}`);
+    } finally {
+      done();
+    }
+  });
+}
