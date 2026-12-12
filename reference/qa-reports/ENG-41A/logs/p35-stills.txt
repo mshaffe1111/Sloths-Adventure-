@@ -1,19 +1,18 @@
-ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 6b09d80c5, clean worktree
+ENG-41A P3/P5 + gorge art stills (claw toy 4-82), head 9ed1d1521, clean worktree
 upright normal {"stage":"4-82","claw":true}
 shot 1-ground-upright.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":852,"on":true,"tug":false,"scr":{"x":116,"y":624}},"guideDotShown":false}
-shot 2-vine-upright.png {"px":676,"py":768,"climbing":true,"hanging":false,"dot":{"x":690,"y":683,"on":true,"tug":false,"scr":{"x":126,"y":475}},"guideDotShown":false}
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.evaluate: TypeError: Cannot read properties of undefined (reading 'find')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:61)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at read (/tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:67:38)
-    at /tmp/claude-0/s/678170252513/scratchpad/wt-base/tools/engine/clawshoot.mjs:102:13 {
-  log: []
-}
-
-Node.js v22.23.5
-EXIT 1
+shot 2-vine-upright.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":716,"y":701,"on":true,"tug":false,"scr":{"x":150,"y":491}},"guideDotShown":false}
+shot 3-tug-at-the-rock-upright.png {"px":1034,"py":700,"climbing":false,"hanging":false,"dot":{"x":1090,"y":652,"on":true,"tug":true,"scr":{"x":161,"y":447}},"guideDotShown":false}
+shot 4-under-the-overhang-upright.png {"px":1510,"py":700,"climbing":false,"hanging":false,"dot":{"x":1540,"y":652,"on":true,"tug":false,"scr":{"x":143,"y":447}},"guideDotShown":false}
+shot 5-root-creep-upright.png {"px":1278,"py":700,"climbing":false,"hanging":false,"dot":{"x":1299,"y":652,"on":true,"tug":false,"scr":{"x":129,"y":447}},"guideDotShown":false}
+shot 6-crumble-shelf-upright.png {"px":3410,"py":700,"climbing":false,"hanging":false,"dot":{"x":3440,"y":652,"on":true,"tug":false,"scr":{"x":141,"y":447}},"guideDotShown":false}
+sideways normal {"stage":"4-82","claw":true}
+shot 1-ground-sideways.png {"px":420,"py":900,"climbing":false,"hanging":false,"dot":{"x":450,"y":852,"on":true,"tug":false,"scr":{"x":325,"y":245}},"guideDotShown":false}
+shot 2-vine-sideways.png {"px":676,"py":790,"climbing":true,"hanging":false,"dot":{"x":716,"y":701,"on":true,"tug":false,"scr":{"x":344,"y":145}},"guideDotShown":false}
+shot 3-tug-at-the-rock-sideways.png {"px":1034,"py":700,"climbing":false,"hanging":false,"dot":{"x":1090,"y":652,"on":true,"tug":true,"scr":{"x":356,"y":180}},"guideDotShown":false}
+shot 4-under-the-overhang-sideways.png {"px":1510,"py":700,"climbing":false,"hanging":false,"dot":{"x":1540,"y":652,"on":true,"tug":false,"scr":{"x":336,"y":180}},"guideDotShown":false}
+shot 5-root-creep-sideways.png {"px":1278,"py":700,"climbing":false,"hanging":false,"dot":{"x":1299,"y":652,"on":true,"tug":false,"scr":{"x":354,"y":180}},"guideDotShown":false}
+shot 6-crumble-shelf-sideways.png {"px":3410,"py":700,"climbing":false,"hanging":false,"dot":{"x":3440,"y":652,"on":true,"tug":false,"scr":{"x":336,"y":180}},"guideDotShown":false}
+shots 12
+no page errors
+EXIT 0

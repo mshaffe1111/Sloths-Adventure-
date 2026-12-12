@@ -1,4 +1,4 @@
-ENG-41A P1 + gorge art stills (panel toy 4-81), head 6b09d80c5, clean worktree
+ENG-41A P1 + gorge art stills (panel toy 4-81), head 9ed1d1521, clean worktree
 upright normal {"stage":"4-81","panels":5}
 shot 1-hang-upright.png {"underHud":true,"holding":"cost.hang","side":"top","card":{"x0":16,"x1":374,"y0":140,"y1":403},"hero":{"x0":78,"x1":156,"y0":485,"y1":577},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: I'm looking down."}
 shot 2-ledge-upright.png {"underHud":true,"holding":"cost.ledge","side":"bottom","card":{"x0":16,"x1":374,"y0":564,"y1":826},"hero":{"x0":84,"x1":162,"y0":401,"y1":493},"dot":null,"coversHero":false,"coversDot":false,"text":"Pokey: Dot. Let go. If I fall, I'm not t"}
