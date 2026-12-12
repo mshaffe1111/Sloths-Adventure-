@@ -11,7 +11,8 @@
  *   npx tsx tools/team/accept.ts <lane-branch> <hash> [--lane NAME] [--kind level|engine] [--base <hash>]
  *   npx tsx tools/team/accept.ts --list unit                 the files a unit log must cover (at HEAD)
  *   npx tsx tools/team/accept.ts --list touched <base>       the files a touched log must cover (base..HEAD)
- * The lane is the branch without `t-`, upper case (t-eng-fall -> ENG-FALL); ENG-* is an engine head, DIRECT-* / LEVEL-* a level head.
+ * The lane is the branch without `t-`, upper case (t-eng-fall -> ENG-FALL), or, with no such folder, the one qa-reports folder the branch's
+ * own commits wrote (laneFor); ENG-* is an engine head, DIRECT-* / LEVEL-* a level head.
  * Writing the logs: reference/methods/gates.md, "Accepting a lane's head".
  */
 import { execFileSync } from 'node:child_process';
@@ -128,6 +129,21 @@ export function accept(o: { tip: string; hash: string; lane: string; kind: Kind;
 }
 
 export const laneOf = (branch: string) => branch.replace(/^(origin\/)?t-/, '').toUpperCase();
+/**
+ * The lane's folder at <tip>: the branch's own name (t-eng-fall -> ENG-FALL) when reference/qa-reports/ holds that folder; else the ONE
+ * qa-reports folder the branch's own commits (not on <main>) wrote to (t-eng-accept's logs are under ENG-TOOLS, its brief's name; the
+ * lead 12-12). Null, with the folders found, when neither settles it (then pass --lane).
+ */
+export function laneFor(tip: string, branch: string, o: { cwd?: string; main?: string } = {}): { lane: string | null; how: string } {
+  const named = laneOf(branch);
+  if (git(o.cwd, 'ls-tree', '--name-only', tip, '--', `reference/qa-reports/${named}/`).trim()) return { lane: named, how: 'the branch name' };
+  let own: string[] = [];
+  try {
+    own = [...new Set(git(o.cwd, 'log', '--name-only', '--format=', `${o.main ?? 'origin/main'}..${tip}`, '--', 'reference/qa-reports/').split('\n')
+      .map((f) => f.split('/')[2]).filter((d): d is string => !!d && !d.includes('.')))];
+  } catch { /* no main here: the branch name only */ }
+  return own.length === 1 ? { lane: own[0], how: `the one qa-reports folder the branch wrote (no ${named}/)` } : { lane: null, how: `no ${named}/; the branch wrote ${own.length ? own.join(', ') : 'no qa-reports folder'}` };
+}
 export const kindOf = (lane: string): Kind | null => (/^ENG-/.test(lane) ? 'engine' : /^(DIRECT|LEVEL)-/.test(lane) ? 'level' : null);
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -142,11 +158,13 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const laneArg = opt('--lane'), kindArg = opt('--kind'), base = opt('--base');
   const [branch, hash] = argv;
   if (!branch || !hash) { console.error('usage: npx tsx tools/team/accept.ts <lane-branch> <hash> [--lane NAME] [--kind level|engine] [--base <hash>]'); process.exit(2); }
-  const lane = laneArg ?? laneOf(branch);
+  try { git(undefined, 'fetch', '--quiet', 'origin', branch.replace(/^origin\//, '')); } catch (e) { console.log(`accept: FAIL ${branch}: could not fetch it: ${String((e as Error).message).split('\n')[0]}`); process.exit(1); }
+  const tip = git(undefined, 'rev-parse', 'FETCH_HEAD').trim();
+  const found = laneArg ? { lane: laneArg, how: '--lane' } : laneFor(tip, branch);
+  if (!found.lane) { console.log(`accept: FAIL ${branch}: which lane? ${found.how}: pass --lane NAME`); process.exit(1); }
+  const lane = found.lane;
   const kind = (kindArg ?? kindOf(lane)) as Kind | null;
   if (kind !== 'level' && kind !== 'engine') { console.error(`accept: lane ${lane} is neither ENG-* nor DIRECT-*/LEVEL-*: pass --kind level|engine`); process.exit(2); }
-  try { git(undefined, 'fetch', '--quiet', 'origin', branch.replace(/^origin\//, '')); } catch (e) { console.log(`accept: FAIL ${lane}: could not fetch ${branch}: ${String((e as Error).message).split('\n')[0]}`); process.exit(1); }
-  const tip = git(undefined, 'rev-parse', 'FETCH_HEAD').trim();
   const v = accept({ tip, hash, lane, kind, base });
   console.log(v.line);
   process.exit(v.ok ? 0 : 1);

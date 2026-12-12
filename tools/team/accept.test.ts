@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { accept, ending, kindOf, laneOf, suiteFiles } from './accept.ts';
+import { accept, ending, kindOf, laneFor, laneOf, suiteFiles } from './accept.ts';
 
 function repo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'accept-'));
@@ -119,4 +119,19 @@ test('ENGINE head: GREEN on a touched log covering touched.ts\'s list plus a loc
   r.put('x.txt', 'x');
   v = run(r.commit('off the branch'));
   assert.equal(v.ok, false); assert.match(v.line, /is not on the branch tip/);
+});
+
+test('the lane folder: the branch name when it exists, else the ONE qa-reports folder the branch wrote (t-eng-accept -> ENG-TOOLS)', () => {
+  const r = repo();
+  r.git('branch', 'main');
+  r.put('reference/qa-reports/ENG-TOOLS/REPORT.md', 'x');
+  const tip = r.commit('logs under the brief\'s name');
+  assert.deepEqual(laneFor(tip, 't-eng-accept', { cwd: r.dir, main: 'main' }).lane, 'ENG-TOOLS');
+  r.put('reference/qa-reports/ENG-ACCEPT/REPORT.md', 'x');
+  const tip2 = r.commit('and one by the branch name');
+  assert.equal(laneFor(tip2, 't-eng-accept', { cwd: r.dir, main: 'main' }).lane, 'ENG-ACCEPT', 'the branch name wins when its folder exists');
+  r.put('reference/qa-reports/OTHER/REPORT.md', 'x');
+  const tip3 = r.commit('two folders');
+  const v = laneFor(tip3, 't-eng-nope', { cwd: r.dir, main: 'main' });
+  assert.equal(v.lane, null, 'two candidate folders: no guess'); assert.match(v.how, /ENG-ACCEPT, ENG-TOOLS, OTHER|wrote/);
 });
