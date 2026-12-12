@@ -1,0 +1,37 @@
+ENG-CI: EVERY TEST FILE RUN BY CI, AND THE ONES FAILING ON LIVE FIXED AT THEIR CAUSE. Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
+reference/methods/gates.md. Nothing else unless named.
+
+BASE main db2b3351a66747d12f98b99d6ea5dae50279aa42 (0.10.10 live). Branch t-eng-ci (checked free). Budget 2 h from GO, hard stop 3 h.
+
+WHY: src/game/ciTests.test.ts requires every test file to be run by a workflow OR to sit on src/game/ciTests.known.json (16 files,
+shrink-only debt). Three of them fail on live main (the lead CHECKED in a clean main worktree): src/game/mixer/stumps.test.ts
+'no log on a stump was laid' (1 fail), src/game/mixer/support.test.ts 'a stone step seated on a deep bank stands; the same stone
+moved over air still FAILS' (1), tools/validate/validate.test.ts (5: tests 16 chase outrun; 40-42 route walk-off / jump-down /
+fall-zone; 43 rotten wood). validateStage is on every builder's bar, so its own tests failing matters most. A test never run
+guards nothing.
+
+THE JOB: ciTests.known.json goes to EMPTY. For each of its 16 files, in this order (validate.test, stumps, support, then the rest):
+ 1. Run it on the base; log its result.
+ 2. Each failure traced to its cause, one of two kinds, named in the log:
+    LIVE FAULT (the code is wrong): fixed in the engine or the tool, with a planted RED. If the fix moves any live stage's layout
+    (the lock), STOP and send the lead which stages and why before going on.
+    STALE TEST (the code changed on purpose and the test still holds the old truth): the test is replaced by what the code truly is
+    now, with the commit that changed it named. Never loosened, never skipped, never a todo.
+ 3. Added to a workflow's `tsx --test` line (gates.yml or a deploy.yml shard; say which and the minutes it adds), and taken off
+    the known list. ciTests.test.ts passes.
+NOT YOURS: t-eng-fall (ENG-TOOLS) changes tools/inspect/firsttimer.ts, tools/inspect/eraRoll.ts and tools/engine/rolled.units.json.
+If you must touch any of those three, ask the lead first. No level data, no art, no seed lists.
+
+CHECKPOINT (a), within 25 min, then WAIT FOR GO: the 16 files, each pass or fail on the base with the failing test names, your
+read of each failure's kind (live or stale, with the line that shows it), the CI minutes each adds and the job it goes in, and your
+hours. (b) one line every 30 min. (c) the final head.
+THE BAR: tsc EXIT 0; generalitycheck PASS; the 16 files all PASS; ciTests.test.ts PASS with the known list empty; the touched run
+(npx tsx tools/team/touched.ts db2b3351a, log first line `# touched <hash> base db2b3351a`, ending `# fail 0`); the lock vs
+db2b3351a with `lockall.ts --layouts 16 --check` (the bar's form: tools/team/accept.ts reads its `lock: N/M stages unchanged`
+line): no stage moved unless the lead ruled it; tools/team/accept.ts t-eng-ci <head> --kind engine prints PASS.
+REPORT: reference/qa-reports/ENG-CI/REPORT.md (each file: its result, the cause, the fix, the commit), logs in logs/. Long runs in
+the background with a log ending `EXIT n`, each with its own timeout under 30 minutes or split; never two long runs side by side.
+Every time you write comes from `TZ=America/New_York date`, never typed.

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -28,16 +28,19 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
   ENG-39B finishing (pangolin, salamander, danger rim), (c) ~7:00 PM; ENG-39C building (parade, chimney), GO 6:14 PM, ~8:45 PM.
   Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
-- 4-1 "Out of the Gorge": pieces ENG-41A in checks only, hard stop 7:10 PM; art PAINTED; the level after 3-9's level is laid.
+- 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
+  starts after 3-9).
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, hard stop 7:45 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. Final runs on 25193ec42; (c) ~7:00 PM, hard stop 7:22 PM.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merges ENG-39B's final hash when the lead accepts it.
-- ENG-41A session_01FhBbYLH1fYPpb2uhVMekXj, t-eng-41a, code head 66498fe03. Checks only; hard stop 7:10 PM. Ships only with 4-1.
+- ENG-CI (starting): every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
+  Brief briefs-1212/eng-ci.txt; base main db2b3351a, t-eng-ci; plan (a) in 25 min, then GO.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. seedlist --check, touched, castBots; hard stop 7:45 PM.
-- Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a, idle. Next lane: DIRECT-39 when ENG-39C is accepted.
+- Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
+  accepted at 66498fe03 (ships only with 4-1). Both idle. Next lane: DIRECT-39 when ENG-39C is accepted.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
@@ -236,3 +239,12 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Toy must prove: a stage with no other rope (engine.ts:1252 makes a fresh [] when stage.ropes is missing), the root's look
   warmed at load, a unique id, kept on respawn. The lead read ENG-39B's aa92cdbba: animals that aren't wants keep the same three
   no-rim conditions, so only the want bodies change.
+- 6:20 PM ENG-41A ACCEPTED, final code head 66498fe03 (its (c) at 6:18 PM). accept.ts (b70dfd33d) FAIL on two counts, both read by
+  the lead: touched '# fail 2' = stumps.test + mixer/support.test.ts, and the lead CHECKED support.test fails on main db2b3351a too
+  (1 fail: 'a stone step seated on a deep bank stands...'); no `lock: N/M` line because it ran --out + cmp, not --check: the lead
+  CHECKED the three lock json files are ONE git blob (6f694d3e7): no stage moved. Its bar REPORTED: tsc 0, generality PASS, bots
+  132/132 x3, validateStage [], planted REDs, drawcheck PASS, stills (accepted 5:11 PM). 2 h 55 from GO; $44.74. t-eng-41a ships
+  only with 4-1. CORRECTION to the 6:02 PM line: ciTests DID see those files; ciTests.known.json lists 16 test files no workflow
+  runs, as shrink-only debt (stumps, support and validate.test among them). Inherited fails on live: 7 (stumps 1, support 1,
+  validate 5). ENG-CI takes ENG-41A's slot NOW (brief briefs-1212/eng-ci.txt): the known list to empty, each fail fixed at its
+  cause (live fault: engine fix + planted RED, stop if a layout moves; stale test: replaced by the truth, the commit named).
