@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -864,6 +864,9 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   not draft, mergeable clean; the link re-given plainly. WORLD 4 PAIRS written by the lead from the story chapter's beats (not the old
   designs), two games a stage for 4-1..4-9, used games left out: reference/plans/W4-ONE-GAME.md. Matt picks one game a stage, one
   question at a time; then the boards (World 3's way; the first board's cost to Matt before the rest). 3-9 is built first.
+- 9:58 PM: PR #86 MERGED BY MATT (GitHub merged_at 02:57:43Z = 9:57 PM ET; CHECKED by the API): merge commit
+  db2b3351a66747d12f98b99d6ea5dae50279aa42. 0.10.10 (3-6, 3-7, 3-8) is on main; the deploy checks are running (publish, pages, APK;
+  methods/release.md). The 4-1 game question was cut off by this session's worker restart before Matt saw it: asked again.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
