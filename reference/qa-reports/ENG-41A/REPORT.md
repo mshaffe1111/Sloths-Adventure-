@@ -47,7 +47,7 @@ Also shipped separately on the lead's word: **t-eng-w4grit** 4f2b1f74e (the w4Gr
 | castBots + careful, each toy, seeds 1-12, both settings | `4-81 132/132 PASS`, `4-82 132/132 PASS`, `4-83 132/132 PASS`, EXIT 0 | logs/p6-bots-final.txt |
 | validateStage, each toy, both settings | all six `[]`, EXIT 0 | logs/tsc-generality.txt |
 | planted faults, one per piece | P1: 6 plants, 5 caught at once; 'a hold in the air' was NOT caught until I added a jump over the ledge's spot to the test, then caught (p1-planted.txt); the intro card 2 RED (p16-planted.txt), P2 RED on base 2 fail (p2-red-base.txt), P3/P4/P5 7/7 (p345-planted.txt), P6 5/22 vs 22/22 (p16-planted.txt), grit (grit-planted.txt), lip root (lip-planted.txt) | logs/ |
-| the lock vs db2b3351a | LOCK_LINE | logs/lock-head.txt, lock-base.txt, lock-*.json |
+| the lock vs db2b3351a | `lockall --layouts 16 --out` on base db2b3351a and on 66498fe03: `lock: wrote 3264 builds of 102 stages` each, EXIT 0; `cmp: the two locks are IDENTICAL: no stage moved` (also at 4730957dc) | logs/lock-head.txt, lock-base.txt, lock-*.json |
 | drawcheck on the toys | `PASS (150 s)`, 4-81/4-82/4-83 port and land all ✓ | logs/drawcheck.txt |
 | stills upright + sideways | pics 10 + pause pair, card covers him/Dot 0, under the HUD, Menu tap pauses the hold, no focus ring; pics-claw 12; no errors, no duplicates | logs/p1-stills.txt, p35-stills.txt |
 | only the toys and W4_ACT move | lock identical (no stage moved); storyNoTwice + story tests 38/38 (p2-green.txt) | |
@@ -81,4 +81,4 @@ Also shipped separately on the lead's word: **t-eng-w4grit** 4f2b1f74e (the w4Gr
 - Every time written comes from `TZ=America/New_York date`, never from memory (I sent one typed time 10 minutes off).
 
 ## Hours and cost
-GO 3:23 PM ET to the bar at END_TIME. get_session: COST.
+Plan 3:16-3:19 PM ET; GO 3:23 PM; the bar complete at 6:18 PM ET (budget 2 h, hard stop moved by the lead to 7:10 PM for checks only, after my 30-min background cap killed the first touched run). Over budget: the mid-job art (the gorge, the lips), the lead's looks (the slab, the sideways freeze, the lip root ends) and the w4Grit fault each added a fix and a re-shoot. get_session usage: $44.74 (cost_usd), 290,871 output tokens.
