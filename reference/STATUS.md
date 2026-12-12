@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -36,7 +36,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. Final runs on 25193ec42; (c) ~7:00 PM, hard stop 7:22 PM.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merges ENG-39B's final hash when the lead accepts it.
-- ENG-CI (starting): every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
+- ENG-CI session_01FhBbYMM7VRpWuy81ehCR19, Opus high: every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
   Brief briefs-1212/eng-ci.txt; base main db2b3351a, t-eng-ci; plan (a) in 25 min, then GO.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. seedlist --check, touched, castBots; hard stop 7:45 PM.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
@@ -248,3 +248,5 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   runs, as shrink-only debt (stumps, support and validate.test among them). Inherited fails on live: 7 (stumps 1, support 1,
   validate 5). ENG-CI takes ENG-41A's slot NOW (brief briefs-1212/eng-ci.txt): the known list to empty, each fail fixed at its
   cause (live fault: engine fix + planted RED, stop if a layout moves; stale test: replaced by the truth, the commit named).
+- 6:21 PM ENG-CI STARTED: session_01FhBbYMM7VRpWuy81ehCR19, from main db2b3351a; plan (a) due in 25 min. Lanes: ENG-39B, ENG-39C,
+  ENG-TOOLS, ENG-CI (four).
