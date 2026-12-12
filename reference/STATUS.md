@@ -12,7 +12,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - WORDS: Matt 12-11 10:28 AM: "Going forward you can make these decisions." The LEAD decides each level's new Dot and Pokey lines (12-word
   cap per card; from the board's or raters' pitches; in character) and names them to Matt in a line when the level ships. Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
-- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$24.50 (keep ~$10 in reserve).
+- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$21.74 ESTIMATED (keep ~$10 in reserve).
 - 3-9 (Matt 12-04 2:11 PM): the board's mix, beat 9 = THE FRIENDS' CHIMNEY, the cub's thorn collar KEPT. Page:
   `git show origin/t-board-39:reference/design/v2/3-9.md` section 6.
 - World 4 (12-11): the raters' games, 4-2 Wonder Boy III = Matt's pick 10:37 PM; the lead's mix `reference/design/v2/w4-mix.md`
@@ -31,8 +31,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   late tonight at best, more likely tomorrow.
 - 4-1 "Out of the Gorge": pieces beside 3-9's (ENG-41A, started 3:13 PM); its level after 3-9's level is laid.
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6, Matt told "fixed next"): ENG-TOOLS job 2 makes it mergeable for 3-9's release.
-- Art the lead paints on HF as soon as each plan lists it: 3-9's bat flip, pangolin mum and pup, blind salamander, collared jaguar cub,
-  roof ring, the Prowler's hall mouth; 4-1's four panels, the gorge face, Dot on his claw.
+- Art: 4-1 PAINTED (hf41: gorge face, ledge lip, mist; panels and Dot's grip reuse). 3-9 PAINTED (hf39, 20 pieces: the cub in its iron
+  collar + 6 poses, the thorn post, the pangolin mum + 3 poses, her ball, the pup, the salamander, the crack dark/lit); reused, not
+  painted: the bat (its frames, flip in code), the roof ring (thread code), the Prowler's hall mouth (prowler-lair.webp, for ENG-39C).
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-39A session_01FhBbYMpNLUQkqpa2hY6UDG, Opus xhigh, t-eng-39a from main db2b3351a. Brief briefs-1212/eng-39a.txt. Plan (a) due ~3:40 PM;
