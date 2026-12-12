@@ -1,0 +1,3 @@
+# seedlist 3-1 --combine p0..p4 in the old order, seed 91 (index 19) -> 293, on 2858ab855 + logs, Sat Dec 12 18:08:05 EST 2026
+seedlist 3-1: combined 100 of 100 ordered seeds (16261 bytes); left out (no part kept them): 0
+EXIT 0
