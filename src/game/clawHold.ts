@@ -16,7 +16,8 @@
  * hand, so she stands over it, never over his face (at his shoulder her perch sat on his face, ENG-41A still 2-vine)
  */
 export const CLAW = {
-  ground: { dx: 22, dy: -40 },
+  // (on the ground his front paw hangs at his hip, at his side's edge: she shows beside him, not hidden behind his shoulder)
+  ground: { dx: 30, dy: -30 },
   climb: { dx: 10, dy: -104 },
   hang: { dx: 8, dy: -88 },
   /** her drawn size: her perch frame at this scale (about 0.45 of his height) */
@@ -28,10 +29,11 @@ export const CLAW = {
 } as const;
 
 export const TUG = {
-  /** how long the tug lasts (s), how far she leans (px) and how far her frame tips (rad) */
+  /** how long the tug lasts (s), how far his claw gives her way (px: a little; her feet stay on it, so it is her body that leans, never
+   *  her place: at 26 px her feet left his paw and she hovered, ENG-41A still 3-tug) and how far further she leans (rad) */
   s: 0.9,
-  lean: 26,
-  tilt: 0.35,
+  lean: 6,
+  tilt: 0.4,
   /** he is at a tug's spot within this far of its x (px) */
   reach: 60,
 } as const;
