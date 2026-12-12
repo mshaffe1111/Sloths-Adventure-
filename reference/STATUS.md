@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 8:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -823,6 +823,10 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   joints -> head 10 / 25, ALL ten on 3-1, identical to base. 3-1 (LIVE since 0.10.6, a gen2 tower): a 180 px shelf 24 deep over a floor
   edge at layouts 17-40 (N L25 x504, L26 x397, L31 x906, L32 x842, L34 x698; E L23 x854, L25 x600, L26 x541, L32 x890, L38 x1003) + layout
   217225 x397: its own fix where the tower lays it, TOMORROW. Matt told tonight with the ready word (truth the same hour).
+- 8:44 PM: LANE LOOK 20. CI 48911206870 (CHECKED): 29 of 31 jobs completed success, 0 failure; test (1) and test (5) running. ENG-FALL's
+  report carries rollGuard slots ON (3-1 the one red), fallScan every live W1-4 stage (only 3-1 left), the 4-1 expert OPEN finding with
+  80-seed numbers, the slots:false removal step (REPORTED; the 4-1 and step lines read by the lead in REPORT.md); touched counts at 9:20.
+  Lane look 21 armed +30 min.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
