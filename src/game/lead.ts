@@ -33,8 +33,8 @@ export const LEAD = {
   hear: 200,
   /** turned back, it comes again when he is this near (px) */
   rejoin: 160,
-  /** how far behind him it walks (px, along his trail) */
-  gap: 48,
+  /** how far behind him it walks (px, along his trail): its 71 px body (its x its middle) clear of his feet, not under them */
+  gap: 80,
   /** the deepest drop it follows him down (px): a step */
   step: 40,
   /** it is home within this of its home x (px) */

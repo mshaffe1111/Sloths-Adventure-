@@ -98,10 +98,11 @@ try {
         await stand(2250, 580, -1);
         await step(150);
         await shot('3-free-roll');
+        // (he jumps; her ball, rolling left at 300 px/s, comes under him at the top of his jump)
         await stand(2400, 580, -1);
-        await mum('act', 2520, -1, 1);
-        await read(() => { const p = window.__engine().player; p.vy = -600; p.grounded = false; });
-        await step(230);
+        await mum('act', 2400 + 20 + 300 * 0.3, -1, 1);
+        await read(() => { const p = window.__engine().player; p.y -= 4; p.vy = -620; p.grounded = false; });
+        await step(300);
         await shot('4-ball-under-jump');
         await mum('recover', 1800, -1, 2, 0.2);
         await stand(2100, 580, -1);
@@ -119,10 +120,10 @@ try {
         await stand(700, 580, 1);
         await step(400);
         await shot('1-waiting');
-        await stand(1150, 580, 1);
-        await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'wait'; q.l.x = 1000; });
-        await step(100);
-        for (let i = 0; i < 20; i++) { await read(() => { const p = window.__engine().player; p.x += 6; }); await step(100); }
+        // (he walks on slowly; it follows behind him at its pace)
+        await stand(980, 580, 1);
+        await step(200);
+        for (let i = 0; i < 40; i++) { await read(() => { const p = window.__engine().player; p.x += 9; p.facing = 1; }); await step(100); }
         await shot('2-following');
         await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'doze'; q.l.was = 'follow'; q.l.x = 1600; q.l.y = 580; e.player.x = 1720; });
         // (the cloud in its active part: the doze shows in it)

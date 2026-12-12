@@ -8813,7 +8813,7 @@ export class GameEngine {
     if (this.leads.length) {
       const x0 = this.camera.x - 200, x1 = this.camera.x + this.camera.viewportWidth + 200;
       for (const q of this.leads) {
-        if (q.row.home > x0 && q.row.home < x1) drawCrack(ctx, q.row.home, q.row.floor, q.l.phase === 'home', this.gameTime);
+        if (q.row.home > x0 && q.row.home < x1) drawCrack(ctx, q.row.home, q.row.floor, q.l.phase === 'home' ? Math.min(1, q.l.t / 0.8) : 0, this.gameTime);
         if (q.l.phase !== 'home' && q.l.x > x0 && q.l.x < x1) drawSalamander(ctx, q.l, this.gameTime);
       }
     }
