@@ -3634,8 +3634,10 @@ export class GameEngine {
     // the watching eagle (1-7): calm, a screech, then its shadow sweeps the ground; seen in the open, it dives (watcher.ts)
     // (a stage whose little ones follow him home: its watchers read THEM, never him, followPlay.ts)
     if (this.follow) this.updateFollow(dt);
-    if (this.leads.length) this.updateLeads(dt);
     else if (this.proto?.watch) this.updateWatch(dt);
+    // (the little ones he leads home at their pace, lead.ts; ENG-39B. Its own line: put between the two above it made every follow
+    //  stage's watcher read him too, follow.test.ts toy 4)
+    if (this.leads.length) this.updateLeads(dt);
     if (this.tide) this.updateTide(dt);
     if (this.proto?.reveal) this.updateReveal(dt);
     if (this.ringDrops.length) this.stepDrops(dt);
