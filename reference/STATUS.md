@@ -50,7 +50,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
-4. Tools: castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed.
+4. Tools: castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
+   accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
    lines behind cards; rail lantern snap; deploy.yml test time limits; Candidate CI runs the full set on docs-only lane pushes (paths filter).
 
