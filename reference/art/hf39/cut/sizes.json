@@ -181,5 +181,116 @@
    222,
    221
   ]
+ },
+ "mum-stride": {
+  "px": [
+   360,
+   142
+  ],
+  "world": [
+   90.0,
+   35.5
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/mum-stride-s11.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.457,
+  "bg": [
+   229,
+   229,
+   230
+  ],
+  "fit": true
+ },
+ "mum-sniff": {
+  "px": [
+   143,
+   180
+  ],
+  "world": [
+   35.8,
+   45.0
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/mum-sniff-s11.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.557,
+  "bg": [
+   229,
+   229,
+   230
+  ],
+  "fit": false
+ },
+ "mum-curl": {
+  "px": [
+   168,
+   153
+  ],
+  "world": [
+   42.0,
+   38.2
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/mum-curl-s11.png",
+  "flip": false,
+  "grade": null,
+  "clear": 0.22,
+  "bg": [
+   229,
+   229,
+   229
+  ],
+  "fit": false
+ },
+ "sal-doze": {
+  "px": [
+   165,
+   86
+  ],
+  "world": [
+   41.2,
+   21.5
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/sal-doze-s11.png",
+  "flip": false,
+  "grade": [
+   0.8,
+   1.03
+  ],
+  "clear": 0.197,
+  "bg": [
+   230,
+   230,
+   230
+  ],
+  "fit": false
+ },
+ "crack-lit": {
+  "px": [
+   298,
+   432
+  ],
+  "world": [
+   74.5,
+   108.0
+  ],
+  "pxPerWorld": 4,
+  "src": "hfpokey/edits/cracks11-lit-s11.png",
+  "flip": false,
+  "grade": [
+   0.65,
+   0.85
+  ],
+  "clear": 0.323,
+  "bg": [
+   229,
+   229,
+   229
+  ],
+  "fit": false
  }
 }
