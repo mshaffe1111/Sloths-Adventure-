@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Fri 12-11, updated 9:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6 built, its fixes, the night call): `reference/archive/status/2026-12-10.md`; earlier days beside it.
@@ -859,6 +859,11 @@ the release that ships 3-7 and 3-8 together expects union conflicts in registry.
   Matt merges; the lead never merges. After the merge: the three runs on the merge commit, the live title 0.10.10, the APK on Releases
   (methods/release.md). WORLD 4: the lead told Matt 3-9 ("The Prowler's Ring", World 3's finale) is still unbuilt, and asks ONE
   question on how World 4 is designed (its 11-19 outline: WORLD-3-PLAN.md section 5 at 9b3ef69f2; 4-1's bots fail on main, ENG-FALL).
+- 9:41 PM: MATT (answer to the World 4 question): "we're going to have to go out, pick the games that we're going to portray, and do
+  what we did with level 3, with world 4, before we start building." MATT 9:37 PM: "I don't see a merge link": PR #86 CHECKED open,
+  not draft, mergeable clean; the link re-given plainly. WORLD 4 PAIRS written by the lead from the story chapter's beats (not the old
+  designs), two games a stage for 4-1..4-9, used games left out: reference/plans/W4-ONE-GAME.md. Matt picks one game a stage, one
+  question at a time; then the boards (World 3's way; the first board's cost to Matt before the rest). 3-9 is built first.
   3:13 PM: REL-1211 checkpoint 1 (REPORTED, started 3:04 PM): phase 1 merged clean (8355a74fc, 09c55760f into release-0.10.10); tsc 0; registrycheck
   PASS (6 hand-made levels incl. 3-7); directLevel37 12/12; lock vs main running (--intended 3-6,3-7). Told to push [skip ci].
   2:47 PM: DIRECT-38 2:47 PM (REPORTED): fb6e5be0e holds the w3_book words; shaped rooms on 32 ids (a2a3eb8c5: pit G the dip, pit E's third ledge,
