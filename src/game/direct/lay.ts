@@ -35,6 +35,7 @@ import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStri
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
+import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
 import { mushroomFernFaults, mushroomLight, THINGS, thingWords, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
@@ -60,7 +61,7 @@ export const CAP = { w: 110, h: 26, over: 30 } as const;
 const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
-const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
+const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, /** (3-9's pangolin mum, ENG-39B: her ball 0.4 Pokey, predators/world3.ts) */ pangolinMum: { width: 52, height: 34, up: 17, hp: 2 } } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
 const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 /** the roof-rail hunters a direct level may lay (predators/world3.ts) */
@@ -83,7 +84,7 @@ export interface Dark {
   /** a plain lit place with nothing hanging in it (water catching the glow): where, and its ring */
   shine?: Array<{ x: number; y: number; r: number }>;
 }
-export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1; /** its kind plays the TANGLE catch on this stage (hush.ts; a kind whose own def has none) */ tangle?: true }
+export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1; /** its kind plays the TANGLE catch on this stage (hush.ts; a kind whose own def has none) */ tangle?: true; /** laid free (Post.free): a charger's first run is slow and harmless (predators/core.ts sparedPass) */ free?: true }
 /**
  * a ROOF-RAIL hunter and its rail (predators/rail.ts; ENG-35H): the roof path's points, left to right (its head moves only along it, and its
  * feeling tip reaches 2.5 Pokey heights under it), where its head starts (`at`, asleep) and the loop it drifts asleep (`loop`, default the
@@ -118,6 +119,13 @@ export interface Say { x: number; text: string; /** a stage's own teach line */ 
 export interface Beat {
   name: string; x0: number; x1: number;
   floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
+  /** little ones he LEADS home at their own pace (lead.ts; 3-9's blind salamander, ENG-39B B3): one per row, its id its want's id.
+   *  Checked: it waits on a floor, its home 200 px or more away, and the walk between never steps more than LEAD.step (leadFaults) */
+  leads?: LeadRow[];
+  /** SPORE PUFFS (zones.ts 'spore', the engine's own clouds; ENG-39B B3): a cloud over x0..x1 on a floor, on its clock (period, then its
+   *  warn and its active seconds at the cycle's end; offset staggers). Pokey grows drowsy in it; a led little one dozes in it. Checked:
+   *  on a floor, the clock's warn and active inside its period */
+  spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
   petals?: Array<Spot & { n: number; apart?: number }>;
   says?: Say[];
@@ -256,6 +264,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
   const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
+  const leads: Array<LeadRow & { beat: string }> = [];
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
@@ -312,6 +321,18 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
+    for (const z of b.spores ?? []) {
+      const bad = [
+        !(z.x1 > z.x0) && `its x0..x1 (${z.x0}..${z.x1}) is empty`,
+        !(z.period > 0 && z.warn >= 0 && z.active > 0 && z.warn + z.active < z.period) && `its clock (period ${z.period}, warn ${z.warn}, active ${z.active}) does not fit`,
+      ].filter(Boolean);
+      if (bad.length) throw new Error(`direct level ${config.id}: spore puff in beat '${b.name}': ${bad.join('; ')}`);
+      zones.push({
+        kind: 'spore', x0: z.x0, x1: z.x1, top: z.floor - 220, bottom: z.floor + 20, baseY: z.floor, dir: 1, period: z.period, warn: z.warn, active: z.active,
+        offset: z.offset ?? 0, force: 0, emit: [Math.round((z.x0 + z.x1) / 2)],
+      } as Zone);
+    }
+    for (const r of b.leads ?? []) leads.push({ ...r, beat: b.name });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -331,7 +352,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       if (a.tangle) tangle.add(a.kind);
       enemies.push({
         id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
-        patrolMinX: a.min, patrolMaxX: a.max, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
+        patrolMinX: a.min, patrolMaxX: a.max, ...(a.free ? { kitFree: true } : {}), attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
       } as Enemy);
     }
     for (const r of b.rails ?? []) {
@@ -460,7 +481,19 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = beadFaults(kit.rooms, platforms);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (the led little ones: each on a floor, and its walk home one it can make, never a climb or a deep drop; lead.ts leadFaults)
+  const floorAt = (x: number, near: number): number | null => {
+    let best: number | null = null;
+    for (const q of platforms) if (q.type !== 'bouncy' && x >= q.x && x <= q.x + q.width && q.y >= near - 60 && (best === null || Math.abs(q.y - near) < Math.abs(best - near))) best = q.y;
+    return best;
+  };
+  for (const { beat, ...r } of leads) {
+    const bad = leadFaults(r, floorAt);
+    if (leads.filter((q) => q.id === r.id).length > 1) bad.push(`its id '${r.id}' is used twice`);
+    if (bad.length) throw new Error(`direct level ${config.id}: led little one '${r.id}' in beat '${beat}': ${bad.join('; ')}`);
+  }
   const proto = {
+    ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };

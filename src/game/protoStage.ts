@@ -195,6 +195,8 @@ export interface ProtoExtras {
    * ones home, not freed (goals.ts rescueCount)
    */
   follow?: import('./follow.ts').FollowRow;
+  /** the little ones he LEADS home at their own pace (3-9's blind salamander: lead.ts, one per row; direct/lay.ts Beat.leads) */
+  leads?: import('./lead.ts').LeadRow[];
   /** World 4's rocks, patience spots, falls and pools, chimes, Dot's knots, capuchins and fruit (w4Play.ts) */
   w4?: import('./w4Play.ts').W4Extras;
   /** World 5's chairs, cakes, teapots, threads, sheets, orchids, cocoons, carvings and spiders (w5Kit.ts, run by w5Play.ts) */

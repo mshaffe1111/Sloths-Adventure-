@@ -44,6 +44,8 @@ export interface CastRun {
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: Array<{ x: number; what: string }>;
   /** the glow-bead's moves (FTRun.beads; absent: none) */
   beads?: FTRun['beads'];
+  /** the led little ones (FTRun.leads; absent: none) */
+  leads?: FTRun['leads'];
   /** a tangle kind's catches (FTRun.catches; absent: none) */
   catches?: number;
   /** his seconds held still waiting out a sleeping roof-rail head (FTRun.railHeld; absent: none) */
@@ -73,6 +75,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     stuck: r.stuck.map((s) => ({ x: Math.round((s as { x: number }).x), what: String((s as { what?: string }).what ?? '') })),
     ...(r.dark ? { dark: r.dark } : {}),
     ...(r.beads ? { beads: r.beads } : {}),
+    ...(r.leads ? { leads: r.leads } : {}),
   };
 }
 

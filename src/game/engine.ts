@@ -130,6 +130,7 @@ import { mayRegrow, regrowDelay } from './regrow.ts';
 import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
+import { zoneState } from './zones.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
@@ -137,6 +138,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
+import { drawPangolinMum } from './pangolinArt.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
@@ -263,6 +265,8 @@ import { FieldPlay, type FieldHost } from './fieldPlay.ts';
 import { beatClock } from './beat.ts';
 import { FollowPlay } from './followPlay.ts';
 import { drawFollowers, drawHerons } from './followArt.ts';
+import { newLed, setBackLed, stepLed, type Led, type LeadRow } from './lead.ts';
+import { drawCrack, drawSalamander, CRACK } from './salamanderArt.ts';
 import { W2_FRAMES } from './w2PropsData.ts';
 import { drawEdgeMarks, edgeMarks, safeInsets, stillMarks, type EdgeMark, type MarkView } from './edgeMarker.ts';
 import { lineFaces, type Face } from './followFaces.ts';
@@ -979,6 +983,8 @@ export class GameEngine {
   private watch: WatchState = newWatch();
   /** the little ones that follow him home and the herons that watch them (2-3: proto.follow, followPlay.ts); null on every other stage */
   follow: FollowPlay | null = null;
+  /** the little ones he leads home at their own pace (3-9's salamander: proto.leads, lead.ts); empty on every other stage */
+  leads: Array<{ row: LeadRow; l: Led }> = [];
   /** a laid flood's clock (flood.ts, gen2/floodLay.ts; 2-8): started by its start cage, never reset by a respawn (nothing drains) */
   floodClock: FloodClock | null = null;
   private watchEagle: Enemy | null = null;
@@ -1438,6 +1444,7 @@ export class GameEngine {
     // (the little ones that follow him start behind him: so once he stands at the start (BUILD-23: called before the player was made, every
     //  real stage carrying proto.follow threw in the constructor; ENG-23's toys started it again after, on a made engine)
     this.startFollow();
+    this.leads = (this.proto?.leads ?? []).map((row) => ({ row, l: newLed(row) }));
 
     // Initialize Camera
     this.camera = {
@@ -3611,6 +3618,7 @@ export class GameEngine {
     // the watching eagle (1-7): calm, a screech, then its shadow sweeps the ground; seen in the open, it dives (watcher.ts)
     // (a stage whose little ones follow him home: its watchers read THEM, never him, followPlay.ts)
     if (this.follow) this.updateFollow(dt);
+    if (this.leads.length) this.updateLeads(dt);
     else if (this.proto?.watch) this.updateWatch(dt);
     if (this.tide) this.updateTide(dt);
     if (this.proto?.reveal) this.updateReveal(dt);
@@ -6662,6 +6670,8 @@ export class GameEngine {
   private crumbledWhole() {
     // (every set-back re-forms the little ones' line behind him where he comes back, followPlay.ts)
     this.follow?.setBack();
+    // (and a led little one not yet home waits where it is for him to come back, lead.ts)
+    for (const q of this.leads) setBackLed(q.l);
     for (const pl of this.platforms) {
       if (pl.type === 'fragile') {
         pl.broken = false;
@@ -7938,6 +7948,8 @@ export class GameEngine {
         // (and its top on the floor, where a down tower draws the snapped trunk top: its teal-lit hollow shows in the dark, w3CapsArt.ts)
         if (this.mode.travel === 'down' && throughFloor(v, this.platforms)) lights.push({ x: v.x - cx0, y: trunkTopBox(v.x, v.topY).holeY - cy0, r: 46 + 6 * b, a: 0.6 + 0.25 * b });
       }
+      // (a led little one's crack, once it is home: its light comes on and shows the way on, lead.ts / salamanderArt.ts CRACK)
+      for (const q of this.leads) if (q.l.phase === 'home') lights.push({ x: q.row.home - cx0, y: q.row.floor - CRACK.h * 0.5 - cy0, r: CRACK.light });
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
       // every flower and leaf glows a little, so a reward is never lost in the dark
@@ -8697,6 +8709,8 @@ export class GameEngine {
           if (!drawCaimanSprite(ctx, enemy, this.gameTime)) drawCaiman(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'tayra') {
           if (!drawTayraSprite(ctx, enemy, this.gameTime)) drawTayra(ctx, enemy, this.gameTime);
+        } else if (enemy.type === 'pangolinMum') {
+          drawPangolinMum(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'turtle') {
           if (enemy.royal) {
             if (!drawGuardSprite(ctx, enemy, this.gameTime)) drawTurtle(ctx, enemy, this.gameTime);
@@ -8792,6 +8806,14 @@ export class GameEngine {
     const mossWash = moss > 0 ? `rgba(${MOSS_TINT.rgb}, ${(MOSS_TINT.alpha * moss).toFixed(3)})` : null;
     // (the little ones walk behind him, under the reeds: the bushes are drawn over them, so in a clump they are hidden)
     if (this.follow) drawFollowers(ctx, this.follow, this.gameTime, this.camera.x, this.camera.x + this.camera.viewportWidth);
+    // (the led little ones and their cracks, code-drawn stand-ins: salamanderArt.ts)
+    if (this.leads.length) {
+      const x0 = this.camera.x - 200, x1 = this.camera.x + this.camera.viewportWidth + 200;
+      for (const q of this.leads) {
+        if (q.row.home > x0 && q.row.home < x1) drawCrack(ctx, q.row.home, q.row.floor, q.l.phase === 'home', this.gameTime);
+        if (q.l.phase !== 'home' && q.l.x > x0 && q.l.x < x1) drawSalamander(ctx, q.l, this.gameTime);
+      }
+    }
     // (qaHideHero: the visibility check draws a frame without her to compare, tools/qa/meecaVisible.cjs)
     if (this.mc && !this.qaHideHero) drawMeecaHero(ctx, this.player, this.mc, this.kit, this.gameTime);
     else if (kitPose) { /* drawn */ }
@@ -9891,6 +9913,27 @@ export class GameEngine {
    * A stage whose little ones follow him home (proto.follow, 2-3): the line and its herons (followPlay.ts), started from the stage's own
    * data. Every other stage: none. (Public: a toy test sets a bare stage's proto and starts it again, follow.test.ts.)
    */
+  /** has the led little one with this id come home (lead.ts; WantFacts.home: its want is 'ledHome')? */
+  ledHome(id: string): boolean {
+    return this.leads.some((q) => q.row.id === id && q.l.phase === 'home');
+  }
+
+  /** the led little ones, once a frame after he has moved (lead.ts): each dozes in an active spore cloud where it stands */
+  private updateLeads(dt: number) {
+    const p = this.player;
+    const hero = { x: p.x, y: p.y, grounded: p.grounded, held: !!(p.climbing || p.hanging || p.isVineSwinging) };
+    const zones = this.currentStage.zones ?? [];
+    for (const q of this.leads) {
+      const doze = zones.some((z) => z.kind === 'spore' && inZone(z, q.l.x, q.l.y - 10) && zoneState(z, this.gameTime).phase === 'active');
+      const ev = stepLed(q.l, q.row, hero, dt, this.easy, doze);
+      if (ev.home) {
+        // (it slips into its crack, and the crack's light comes on: the warm chime of a thing put right)
+        sound.playRelicFound();
+        this.spawnSparkBurst(q.row.home, q.row.floor - CRACK.h * 0.5, '#fde68a');
+      }
+    }
+  }
+
   startFollow() {
     const row = this.proto?.follow;
     if (!row) {

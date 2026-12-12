@@ -28,8 +28,9 @@
  * loseLife and damagePlayer (the harness stubs them), and sizes the view to a phone held sideways (844 x 390).
  */
 import { DT, RealPlay, levelConfig, type Pad } from '../../src/game/realPlay.ts';
-import { glanceView, glancing, hurt, touches } from '../../src/game/predators/core.ts';
+import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
+import { LEAD, leashOf, type Led, type LeadRow } from '../../src/game/lead.ts';
 import { GameEngine, STEP_UP, LIP_IN } from '../../src/game/engine.ts';
 import { frontBehind, type ChaseRun } from '../../src/game/chase.ts';
 import { rollRadius } from '../../src/game/rolling.ts';
@@ -1135,7 +1136,29 @@ const RAIL_CREEP_PACE = [25, 65] as const;
 const RAIL_WAIT_PERIODS = 2;
 /** ...and his creep's pace (px/s) when he judges going on in past a loop's near end before its head comes (the measured 41-50, rounded down) */
 const RAIL_ADVANCE_PACE = 40;
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true };
+/** a led little one (SKILLS.lead): he waits when it is this share of its leash behind him, and goes on when it is within this share again */
+const LEAD_WAIT = 0.55;
+const LEAD_GO = 0.3;
+/** a lane roller's ball (SKILLS.jumpRoll) is jumped when its near edge is this many seconds of its speed from his body, and the jump held */
+const ROLL_JUMP_AT = 0.22;
+const ROLL_JUMP_HOLD = 0.25;
+/** ...and a ball from behind, this many seconds off, stops him first (it passes under a jump straight up at its own speed) */
+const ROLL_STOP_AT = 0.9;
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, jumpRoll: true, lead: true };
+/**
+ * (ENG-39B) `lead`, a little one he leads home at its pace (lead.ts; 3-9's blind salamander, direct/lay.ts Beat.leads): read off what a
+ * person sees. While one he has met is not home: it follows him and has fallen more than LEAD_WAIT of its leash behind, he stops and waits
+ * until it is within LEAD_GO of it; it dozes (the "z"), he waits; it has turned back or waits where a set-back left it (the "?"), he walks
+ * back to it. Counted (FTRun.leads: home and met). With it off he walks on at his own pace (wantBots.ts --off lead: it turns back, is
+ * never home, and the run fails).
+ */
+/**
+ * (ENG-39B) `jumpRoll`, a lane roller's ball (predators/core.ts PredatorDef.lane; 3-9's pangolin mum): standing on the ground he walks,
+ * a ball of the cast rolling on that ground toward him (in its act, not its free run: sparedPass) is jumped. He watches the ball, as a
+ * person does: when its near edge is ROLL_JUMP_AT seconds from his body (its speed and his own toward it) he jumps, a single held at least
+ * ROLL_JUMP_HOLD s: head-on the way he is going; a ball from behind stops him (ROLL_STOP_AT) and he jumps straight up; it rolls under him. Any stage by its data. With it off he walks on into the ball
+ * (wantBots.ts --off jumpRoll: the planted run, hit).
+ */
 /**
  * (ENG-38A) `bead`, the glow-bead (puzzleKit.ts ITEM.bead; direct/lay.ts Beat.beads): in a bead room with a light-only ledge still dark
  * ahead of him, the way on hangs on the bead's light. He fetches it (a tap beside it, facing it) when it lies on his own ground; holding
@@ -1274,6 +1297,8 @@ export interface FTRun {
   puzzles: Array<{ id: string; x: number; t: number }>;
   /** the glow-bead's moves (SKILLS.bead): fetched (refetched after a miss rolled home), set down, tossed up, thrown forward; absent: none */
   beads?: { fetch: number; refetch: number; set: number; toss: number; throw: number; /** put in a cradle (ENG-38B) */ cradle: number };
+  /** the led little ones (SKILLS.lead): how many he met, and how many were home at the run's end; absent: none */
+  leads?: { met: number; home: number };
   /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
   beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
@@ -4403,6 +4428,10 @@ export class FirstTimerRun {
     if (bt) return bt;
     const rt = this.rootTake(fdir);
     if (rt) return rt;
+    const ld = this.leadPlan();
+    if (ld) return ld;
+    const jr = this.ballPlan(fdir);
+    if (jr) return jr;
     const fz = this.freezePlan();
     if (fz) return fz;
     if (this.punchAt === null) {
@@ -6341,6 +6370,67 @@ export class FirstTimerRun {
     return other ? { on: here.id, target: target.id, x: other.x, kind: other.kind, land: other.land } : null;
   }
 
+  /** SKILLS.lead: the led little ones he has met (lead.ts), and whether he is waiting for one now */
+  readonly ledMet = new Set<string>();
+  private leadWaiting = false;
+  private leadPlan(): Pad | null {
+    const leads = (this.e as unknown as { leads?: Array<{ row: LeadRow; l: Led }> }).leads;
+    if (!leads?.length) return null;
+    const p = this.sim.p;
+    for (const q of leads) if (q.l.phase !== 'wait' || q.l.trail) this.ledMet.add(q.row.id);
+    if (!SKILLS.lead || !p.grounded) return null;
+    const easy = this.who.setting === 'easy';
+    for (const q of leads) {
+      const l = q.l;
+      if (l.phase === 'home' || !this.ledMet.has(q.row.id)) continue;
+      const far = Math.hypot(l.x - p.x, l.y - p.y);
+      // (it turned back, or waits where a set-back left it: he goes back to it, until it hears him)
+      const homeward = q.row.home >= q.row.x ? 1 : -1;
+      if (l.phase === 'back' || (l.phase === 'wait' && (far > LEAD.hear - 30 || (p.x - l.x) * homeward < 0))) return l.x < p.x ? { left: true } : { right: true };
+      if (l.phase === 'doze') return {};
+      const leash = leashOf(q.row, easy);
+      if (far > leash * LEAD_WAIT) this.leadWaiting = true;
+      else if (far < leash * LEAD_GO) this.leadWaiting = false;
+      if (this.leadWaiting) return {};
+    }
+    return null;
+  }
+
+  /** SKILLS.jumpRoll: a lane roller's ball coming at him on his ground is jumped (its act's own box and speed, read off the cast): a
+   *  plain jump the way he goes, held at least ROLL_JUMP_HOLD (startJump reads ballHold, as rootTake's rootHold) */
+  private ballHold: { t: number; hold: number } | null = null;
+  private ballPlan(dir: -1 | 0 | 1): Pad | null {
+    const c = this.e.cast as { members: Array<{ def: PredatorDef; s: PredatorState }> } | null;
+    const p = this.sim.p;
+    if (!SKILLS.jumpRoll || !c || !p.grounded || p.climbing || p.hanging || this.jump) return null;
+    const easy = this.who.setting === 'easy';
+    const half = p.width / 2;
+    for (const m of c.members) {
+      // (rolling, or curling for its roll: its tell has set the way it will go; the free run harms nobody)
+      if (!m.def.lane || (m.s.phase !== 'act' && m.s.phase !== 'tell') || m.s.leaving || sparedPass(m.def, m.s, easy) || Math.abs(m.s.y - p.y) > 40) continue;
+      const box = reachBox(m.def, m.s);
+      // (the ball's near edge and his body's, along its way, and how fast they close: its speed and his own toward it; curling, the
+      //  rest of its tell comes first: walked up to her as she curls, the roll began on him, adult Easy seed 2 on the lane toy)
+      const gap = m.s.facing > 0 ? p.x - half - (box.x + box.w) : box.x - (p.x + half);
+      const speed = m.def.act.speed * speedOf(m.def, easy);
+      const closing = Math.max(1, speed - m.s.facing * p.vx);
+      const wait = m.s.phase === 'tell' ? Math.max(0, tellOf(m.def, easy) - m.s.t) : 0;
+      // (it has passed him when his body is wholly behind its box's back edge; standing on her as she curls is not passed, kid Easy seed 7)
+      const passed = m.s.facing > 0 ? p.x + half < box.x : p.x - half > box.x + box.w;
+      if (passed) continue;
+      const until = wait + Math.max(0, gap) / closing;
+      // (a ball from behind: he stops before he jumps, so it passes under him at its own speed; jumping on the move he drifted on with it
+      //  and it caught him coming down, child Normal seeds 2, 3 on the lane toy)
+      const behind = dir !== -m.s.facing;
+      if (behind && Math.abs(p.vx) > 20 && until <= ROLL_STOP_AT) return {};
+      if (until > ROLL_JUMP_AT) continue;
+      this.ballHold = { t: this.t, hold: ROLL_JUMP_HOLD };
+      // (head-on he jumps the way he goes; a ball from behind, straight up)
+      return this.startJump(behind ? 0 : dir, 'single', false);
+    }
+    return null;
+  }
+
   private freezePlan(): Pad | null {
     const c = this.e.cast as { members: Array<{ def: PredatorDef; s: { phase: string; x: number; y: number; leaving?: boolean } }> } | null;
     if (!c || this.who.noFreeze || !this.learned.has('freeze')) {
@@ -7626,6 +7716,11 @@ export class FirstTimerRun {
       }
       this.rootHold = null;
     }
+    // (a lane roller's ball, SKILLS.jumpRoll: held at least ROLL_JUMP_HOLD, single; the draws above are kept, so the stream is as ever)
+    if (this.ballHold) {
+      if (this.t - this.ballHold.t < 0.5) { kind = 'single'; hold = Math.max(hold, this.ballHold.hold); d2 = -1; }
+      this.ballHold = null;
+    }
     // (CI-11: vineFromLog's standing press, single and held exactly as it was judged (catches: the engine's held frames); the draws above
     //  are kept, so the stream is as ever. On CI-10 it flew its own draw, 0.097 s on 2-4 kid Easy 35 at t 47.600, judged at 0.16)
     if (this.standHold) {
@@ -8225,6 +8320,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     puzzles: run.puzzles,
     ...(Object.values(run.beads).some((n) => n > 0) ? { beads: { ...run.beads } } : {}),
     ...(run.beadThrows.length ? { beadThrows: [...run.beadThrows] } : {}),
+    ...(run.ledMet.size ? { leads: { met: run.ledMet.size, home: ((run.e as unknown as { leads?: Array<{ l: Led }> }).leads ?? []).filter((q) => q.l.phase === 'home').length } } : {}),
     rescues: run.rescues,
     bonkHops: run.bonkHops,
     adopted: run.adopted,

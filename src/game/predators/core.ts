@@ -51,8 +51,13 @@ export const engageOf = (def: PredatorDef, easy: boolean): number => def.engage 
 /** the beat between attacks on a setting (s) */
 export const coolOf = (def: PredatorDef, easy: boolean, own?: number): number => (own ?? def.cool) * (easy ? Math.max(1, def.easy.cool) : 1);
 
-/** a sweeper's pass over him that cannot hurt: its first over its stretch when it was laid free, and on Easy always (watcher.ts freeFirst) */
-export const sparedPass = (def: PredatorDef, s: PredatorState, easy: boolean): boolean => def.habit === 'sweep' && s.passes === 0 && (s.free || easy);
+/** a sweeper's pass over him that cannot hurt: its first over its stretch when it was laid free, and on Easy always (watcher.ts freeFirst).
+ *  A charger laid free (Post.free; 3-9's pangolin mum, ENG-39B B1): its first run, on both settings, slow (FREE_RUN) and harmless; a
+ *  charger not laid free is unchanged (World 6's tayra) */
+export const sparedPass = (def: PredatorDef, s: PredatorState, easy: boolean): boolean =>
+  s.passes === 0 && ((def.habit === 'sweep' && (s.free || easy)) || (def.habit === 'charge' && s.free));
+/** a charger's free first run goes at this share of its speed: it shows the lane, and there is time to watch it pass */
+export const FREE_RUN = 0.6;
 /** every speed's multiple on a setting: 1 on Normal, never over 1 on Easy */
 export const speedOf = (def: PredatorDef, easy: boolean): number => (easy ? Math.min(1, def.easy.speed) : 1);
 /** Easy has fewer: the posts a setting uses */
@@ -101,6 +106,7 @@ export function checkPredator(def: PredatorDef): string[] {
   if (def.habit === 'guard' && (def.beatenBy.stomp || def.beatenBy.punch)) say('a guard cannot be stomped or punched: give it a tool of its world');
   if (def.habit === 'sweep' && (!real(def.warn ?? 0) || !real(def.speed.rest))) say('a sweeper needs a warn before its eye starts across, and an eye speed');
   if (def.habit === 'drop' && def.act.aim !== 'below') say("a dropper's act aims 'below'");
+  if (def.lane && (def.habit !== 'charge' || def.act.aim !== 'ahead')) say("a lane roller is a charger whose act aims 'ahead'");
   if ((def.habit === 'stalk' || def.habit === 'seek') && !real(def.speed.hunt)) say(`a ${def.habit} kind needs a hunt speed`);
   if (def.habit === 'seek' && !real(def.hears ?? 0)) say('a seek kind needs hears: the seconds it looks at a noise');
   if (def.gait && !(real(def.gait.go) && real(def.gait.pause))) say('its gait needs go and pause above 0');
@@ -438,7 +444,9 @@ const posted = (def: PredatorDef): boolean =>
   (def.speed.rest === 0 && def.speed.hunt === 0 && def.act.speed === 0 && def.shy === undefined);
 
 function startTell(def: PredatorDef, s: PredatorState, hero: Prey, ev: PredatorEvents): void {
-  if (def.habit !== 'sweep') s.facing = hero.x >= s.x ? 1 : -1;
+  // (a lane roller rolls to the end of its lane it is farther from, whichever side he is on: PredatorDef.lane)
+  if (def.lane) s.facing = s.x - s.minX < s.maxX - s.x ? 1 : -1;
+  else if (def.habit !== 'sweep') s.facing = hero.x >= s.x ? 1 : -1;
   // (a sloth hanging over a kind with a leap gets the leap: decided here, once, for this tell and its act)
   s.leaping = !!def.leap && !!hero.hanging;
   const a = actOf(def, s);
@@ -716,7 +724,8 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
       let done = s.t >= a.seconds;
       if (a.aim === 'ahead') {
         if (a.speed > 0) {
-          const nx = clamp(s.x + s.facing * a.speed * k * dt, s.minX, s.maxX);
+          const free = def.habit === 'charge' && sparedPass(def, s, easy) ? FREE_RUN : 1;
+          const nx = clamp(s.x + s.facing * a.speed * free * k * dt, s.minX, s.maxX);
           if (nx === s.x) done = true; // the end of its ground: a charge stops here
           s.x = nx;
         }
@@ -737,7 +746,11 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
           s.y += ((s.aimY - s.y) / gap) * step;
         }
       }
-      if (done) enter(s, 'recover');
+      if (done) {
+        // (a charger's runs are counted as they end: the first is the free one, Post.free, sparedPass)
+        if (def.habit === 'charge') s.passes++;
+        enter(s, 'recover');
+      }
       break;
     }
 

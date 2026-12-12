@@ -1,0 +1,29 @@
+/**
+ * THE PANGOLIN'S LANE, 3-9's pangolin mum on one toy row (ENG-39B B1; predators/world3.ts PANGOLIN_MUM, predators/core.ts sparedPass):
+ * `window.__play('3-79')`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
+ *
+ *   A 'the ledge'   the flag, then the floor runs on into her lane
+ *   B 'the lane'    she stands at her lane's near end, laid free: as he comes within her engage (far off) she curls and rolls her lane
+ *                   to its far end, slow and harmless the first time (it shows him the lane), and is winded there; then she rolls back,
+ *                   end to end (PredatorDef.lane), and every roll after hurts: he meets her ball in the lane and jumps it
+ *   C 'the bank'    past her lane's far end, out of her reach, the exit
+ *
+ * Read by pangolinLane.test.ts (the real engine, both settings) and tools/inspect/wantBots.ts (castBots' bots on it).
+ */
+import type { DirectLayout, Setting } from './lay.ts';
+
+export const PANGOLIN_TOY = '3-79';
+/** where everything stands: the tests, the bots and the stills read them here */
+export const PANGOLIN_ROW = { floor: 580, width: 3600, spawn: 140, flag: 400, mum: 1900, lane: [1800, 2800] as const, exit: 3400 } as const;
+
+export function pangolinToyLayout(_setting: Setting): DirectLayout {
+  const T = PANGOLIN_ROW;
+  return {
+    width: T.width, height: 1000, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
+    beats: [
+      { name: 'A the ledge', x0: 0, x1: T.lane[0], floors: [{ x0: 0, x1: T.width, y: T.floor }], flags: [{ x: T.flag, floor: T.floor }] },
+      { name: 'B the lane', x0: T.lane[0], x1: T.lane[1], animals: [{ kind: 'pangolinMum', x: T.mum, floor: T.floor, min: T.lane[0], max: T.lane[1], facing: 1, free: true }] },
+      { name: 'C the bank', x0: T.lane[1], x1: T.width },
+    ],
+  };
+}

@@ -113,6 +113,10 @@ export interface PredatorDef {
   cool: number;
   /** seconds on the hunt without seeing him before it gives up (a sweeper: passes that found nobody) */
   giveUp: number;
+  /** a charger that rolls its LANE end to end (3-9's pangolin mum, ENG-39B B1): each run goes to the end it is farther from, whichever side
+   *  he is on, so its lane is a timed hazard he jumps (a run that starts winded at an end rolls back to the other). Absent: it charges
+   *  at him (World 6's tayra) */
+  lane?: boolean;
   /** it stands in the way: he cannot walk through it while it is up */
   blocks?: boolean;
   /** its body hurts on touch while it watches or rears (rest, hunt, tell): a box `w` wide from its post, `tall` over its ground, like
