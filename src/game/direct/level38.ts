@@ -85,6 +85,11 @@ export const X = {
    *  top. Easy: a heart by each, on a floor (120 past it, or 120 before where past it is a pit or a gate) */
   flags: [1500, 3200, 4600, 6200, 7840, 9400, 10920, 12390, 13900, 14200, 15700] as const,
   easyHearts: [1620, 3080, 4480, 6080, 7720, 9520, 10800, 12270, 13780, 14100, 15820] as const,
+  /** PETAL ROWS (x of the first, how many; 170 apart) on the main floors only: never over a pit, a soft dip or a ledge only a bead throw
+   *  shows; clear of every flag, heart, cradle, gate and the drip; no petal-free stretch over ~1,500 px (petals.test 'spread out': two
+   *  screens). A small reward on the breather and on the shrine's shelf */
+  petals: [[400, 1], [700, 3], [1850, 3], [2950, 1], [3550, 3], [4760, 3], [5950, 1], [6300, 1], [6900, 3], [7450, 2], [8710, 1],
+    [9650, 1], [10100, 3], [11600, 3], [12150, 1], [13250, 3], [14850, 3], [15960, 1], [16450, 3]] as const,
 } as const;
 
 /** the shaft's ledges (middle x, top y), from the foot */
@@ -199,6 +204,7 @@ function layout(s: Setting): DirectLayout {
   ];
   const beatAt = (x: number) => beats.find((b) => x >= b.x0 && x < b.x1)!;
   for (const x of X.flags) (beatAt(x).flags ??= []).push(at(x));
+  for (const [x, n] of X.petals) (beatAt(x).petals ??= []).push({ ...at(x), n, apart: 170 });
   // (Easy: a heart by every flag (easyMode.test), on a floor: X.easyHearts)
   if (s === 'easy') for (const x of X.easyHearts) (beatAt(x).hearts ??= []).push(at(x));
   return {
