@@ -15,7 +15,8 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
   faces: Array<{ x0: number; x1: number; top: number; bottom: number }>;
-  lips: Array<{ x: number; y: number; flip?: boolean }>;
+  /** `w`: drawn this wide (default the whole lip), cropped from the end AWAY from its break: the break always shows */
+  lips: Array<{ x: number; y: number; w?: number; flip?: boolean }>;
   mists: Array<{ x0: number; x1: number; top: number; bottom: number }>;
 }
 
@@ -56,14 +57,17 @@ class GorgePiece implements StagePiece {
       if (!pic) return;
       const L = GORGE_ART.lip;
       for (const l of this.row.lips) {
-        if (l.x + L.w < vx0 || l.x > vx1 || l.y + L.h < vy0 || l.y > vy1) continue;
+        const W = Math.min(L.w, l.w ?? L.w);
+        if (l.x + W < vx0 || l.x > vx1 || l.y + L.h < vy0 || l.y > vy1) continue;
+        // (the picture's break is at its RIGHT: a short lip keeps that end, the right W of it)
+        const sw = (pic.naturalWidth * W) / L.w, sx = pic.naturalWidth - sw;
         if (l.flip) {
           ctx.save();
-          ctx.translate(l.x + L.w, l.y);
+          ctx.translate(l.x + W, l.y);
           ctx.scale(-1, 1);
-          ctx.drawImage(pic, 0, 0, L.w, L.h);
+          ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, 0, 0, W, L.h);
           ctx.restore();
-        } else ctx.drawImage(pic, l.x, l.y, L.w, L.h);
+        } else ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
       }
     } else if (layer === 'front') {
       const pic = gorgePic('mist');

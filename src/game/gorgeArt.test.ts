@@ -28,6 +28,7 @@ test('the check refuses a face, a lip or a mist outside the world (planted)', ()
   assert.deepEqual(gorgeFaults({ faces: [{ x0: 0, x1: 2000, top: 0, bottom: 1000 }], lips: [{ x: 100, y: 300 }], mists: [{ x0: 0, x1: 2000, top: 800, bottom: 1000 }] }, W), []);
   assert.match(gorgeFaults({ faces: [{ x0: 0, x1: 2400, top: 0, bottom: 1000 }], lips: [], mists: [] }, W).join(), /gorge face/);
   assert.match(gorgeFaults({ faces: [], lips: [{ x: 1500, y: 300 }], mists: [] }, W).join(), /ledge lip/);
+  assert.match(gorgeFaults({ faces: [], lips: [{ x: 100, y: 300, w: 900 }], mists: [] }, W).join(), /never stretched/);
   assert.match(gorgeFaults({ faces: [], lips: [], mists: [{ x0: 0, x1: 2000, top: 1100, bottom: 1000 }] }, W).join(), /mist/);
   const bad = clawToyLayout('normal');
   bad.beats[0].face = { x0: 0, x1: 99999, top: 0 };
@@ -41,7 +42,9 @@ test('the toys lay the gorge, the lip just over the creep\'s root, and the engin
     assert.equal(g.faces.length, 1);
     assert.equal(g.mists.length, 1);
     const root = (st.ropes ?? []).find((r) => r.look === 'root')!;
-    const under = g.lips[0].y + GORGE_ART.lip.h;
+    const lip = g.lips.find((l) => l.x < root.x0 + 100 && l.x + (l.w ?? GORGE_ART.lip.w) > root.x0 + 100)!;
+    const under = lip.y + GORGE_ART.lip.h;
+    assert.ok(g.lips.some((l) => l.flip && l.w), `${s}: the overhang drawn as a short lip, its break toward the rock`);
     assert.ok(under < root.y && root.y - under <= 12, `${s}: the lip's underside just over the root (${under} vs ${root.y})`);
     const piece = GORGE_PIECE.start(st, {} as never)!;
     assert.deepEqual([...piece.layers], ['under', 'world', 'front']);

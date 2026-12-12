@@ -211,8 +211,9 @@ export interface Beat {
    *  foot), behind the ground and every platform. Checked: inside the world */
   face?: { x0: number; x1: number; top: number; bottom?: number };
   /** THE CUT LEDGE's LIP (gorgeArt.ts 'lip'): art only, drawn GORGE_ART.lip big with its left at `x` and its top at `y` (its dark underside
-   *  the creep's ceiling); `flip`: its break at the left. Checked: inside the world */
-  lips?: Array<{ x: number; y: number; flip?: true }>;
+   *  the creep's ceiling); `flip`: its break at the left. On 4-1 EVERY overhang and ledge break is drawn with it, never the kit's floating
+   *  plank (the lead, 12-12). Checked: inside the world, a width cropped, never stretched */
+  lips?: Array<{ x: number; y: number; /** drawn this wide, cropped keeping its break (default the whole lip) */ w?: number; flip?: true }>;
   /** THE WHITE MIST (gorgeArt.ts 'mist'): its band from `top`, across x0..x1, solid white under it to the world's foot, drawn over the
    *  platforms and him (it hides what lies in it). Checked: inside the world */
   mist?: { x0: number; x1: number; top: number };
@@ -405,7 +406,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (b.tug) claw.tugs.push({ x: b.tug.x, toward: b.tug.toward });
     for (const h of b.horns ?? []) horns.push(h.x);
     if (b.face) gorge.faces.push({ x0: b.face.x0, x1: b.face.x1, top: b.face.top, bottom: b.face.bottom ?? L.height });
-    for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.flip ? { flip: true } : {}) });
+    for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.w !== undefined ? { w: q.w } : {}), ...(q.flip ? { flip: true } : {}) });
     if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
@@ -734,7 +735,11 @@ export function gorgeFaults(g: GorgeRow, world: { width: number; height: number 
   const out: string[] = [];
   const inside = (x0: number, x1: number, y0: number, y1: number) => x0 >= 0 && x1 <= world.width && y0 >= 0 && y1 <= world.height && x1 > x0 && y1 > y0;
   for (const f of g.faces) if (!inside(f.x0, f.x1, f.top, f.bottom)) out.push(`gorge face ${f.x0}..${f.x1}, ${f.top}..${f.bottom}: not inside the world`);
-  for (const l of g.lips) if (!inside(l.x, l.x + GORGE_ART.lip.w, l.y, l.y + GORGE_ART.lip.h)) out.push(`ledge lip at x ${l.x}, y ${l.y}: not inside the world`);
+  for (const l of g.lips) {
+    const w = l.w ?? GORGE_ART.lip.w;
+    if (!(w > 0 && w <= GORGE_ART.lip.w)) out.push(`ledge lip at x ${l.x}: width ${w} (1..${GORGE_ART.lip.w}: a lip is cropped, never stretched)`);
+    else if (!inside(l.x, l.x + w, l.y, l.y + GORGE_ART.lip.h)) out.push(`ledge lip at x ${l.x}, y ${l.y}: not inside the world`);
+  }
   for (const m of g.mists) if (!inside(m.x0, m.x1, m.top, m.bottom)) out.push(`mist ${m.x0}..${m.x1} from y ${m.top}: not inside the world`);
   return out;
 }

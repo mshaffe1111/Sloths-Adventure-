@@ -10,14 +10,21 @@
  * Pure: no canvas, no DOM, no stage id, world number, seed or x of its own. World px in, world px out.
  */
 
-/** where his front claw is, by what he is doing (from his middle x and his feet y; px): she hangs on to it */
+/**
+ * where his front claw is, by what he is doing (from his middle x and his feet y; px): her FEET are on it (the lead, 12-12: "her toes on
+ * the claw's top edge, his claw drawn over her toes, her body leaning back against the pull"). Up a climb and on a root it is his raised
+ * hand, so she stands over it, never over his face (at his shoulder her perch sat on his face, ENG-41A still 2-vine)
+ */
 export const CLAW = {
-  ground: { dx: 30, dy: -48 },
-  // (up a climb and under a root, beside his raised arm, never over his face: at dx 14 her perch sat on his head, ENG-41A still 2-vine)
-  climb: { dx: 40, dy: -96 },
-  hang: { dx: 36, dy: -96 },
+  ground: { dx: 22, dy: -40 },
+  climb: { dx: 10, dy: -104 },
+  hang: { dx: 8, dy: -88 },
   /** her drawn size: her perch frame at this scale (about 0.45 of his height) */
   k: 0.42,
+  /** her toes stand this far down into his claw (px): his claw, drawn over her, covers them */
+  toes: 4,
+  /** her lean back against the pull, away from him (rad, the way he faces) */
+  lean: 0.22,
 } as const;
 
 export const TUG = {
@@ -47,7 +54,8 @@ export interface ClawRow {
 }
 
 export interface ClawState {
-  /** her place now (world px, her middle) and which way she faces */
+  /** his claw's place now as she holds it (world px: her feet; the tug moves it her way) and which way she faces; `tilt` her lean as
+   *  the world sees it (rad, + clockwise) */
   x: number;
   y: number;
   face: 1 | -1;
@@ -73,8 +81,9 @@ export function clawSpot(p: { x: number; y: number; facing: 1 | -1; climbing: bo
 export function stepClaw(s: ClawState, row: ClawRow, p: { x: number; y: number; facing: 1 | -1; climbing: boolean; hanging?: boolean }, dt: number): void {
   s.on = row.stretches.some((q) => p.x >= q.x0 && p.x <= q.x1);
   const at = clawSpot(p);
-  s.face = p.facing;
-  s.tilt = 0;
+  // (she faces him, her body leaning back away from him: the pull)
+  s.face = -p.facing as 1 | -1;
+  s.tilt = CLAW.lean * p.facing;
   if (!s.on) {
     s.tug = null;
     s.x = at.x;
@@ -95,8 +104,9 @@ export function stepClaw(s: ClawState, row: ClawRow, p: { x: number; y: number; 
     const dir = Math.sign(row.tugs[s.tug.i].toward - p.x) || p.facing;
     const k = Math.sin(Math.PI * u);
     dx = dir * TUG.lean * k;
-    s.face = dir as 1 | -1;
-    s.tilt = TUG.tilt * k;
+    // (the tug: she leans further, toward the overhang, still facing his claw)
+    s.face = -dir as 1 | -1;
+    s.tilt = (CLAW.lean + TUG.tilt * k) * dir;
     if (u >= 1) s.tug = null;
   }
   s.x = at.x + dx;

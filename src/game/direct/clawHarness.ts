@@ -59,6 +59,8 @@ export function clawToyLayout(setting: Setting): DirectLayout {
           { x0: T.overhang[0], x1: T.overhang[1], y: T.ledge - T.overhangUp, thin: 30, style: 'moss_stone' },
         ],
         tug: { x: T.tugAt, toward: (T.overhang[0] + T.overhang[1]) / 2 },
+        // (the overhang drawn as the cut ledge's lip, its break toward the rock, over the shelf's plank: never the kit's floating plank)
+        lips: [{ x: T.overhang[0], y: T.ledge - T.overhangUp - 12, w: T.overhang[1] - T.overhang[0], flip: true }],
         rocks: [{ x: T.rock.x, floor: T.ledge, every: T.rock.every, warn: T.rock.warn, offset: T.rock.offset, say: 'Rocks are coming loose! Wait for the shadow, then go once it has fallen' }],
       },
       {
