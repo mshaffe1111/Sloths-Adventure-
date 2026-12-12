@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -25,24 +25,19 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sat 12-12: what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level): pieces started 3:13 PM (ENG-39A plans the want kit and the split; ENG-39B takes half B
-  after the plan). The level after the pieces, then its release. NO DATE until its pieces are proven and the level is laid (rule 1).
-  The lead's honest read for Matt: 3-9 is World 3's biggest engine bill (the want kit L, four new creatures to paint); ready for "push"
-  late tonight at best, more likely tomorrow.
-- 4-1 "Out of the Gorge": pieces beside 3-9's (ENG-41A, started 3:13 PM); its level after 3-9's level is laid.
-- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6, Matt told "fixed next"): ENG-TOOLS job 2 makes it mergeable for 3-9's release.
-- Art: 4-1 PAINTED (hf41: gorge face, ledge lip, mist; panels and Dot's grip reuse). 3-9 PAINTED (hf39, 20 pieces: the cub in its iron
-  collar + 6 poses, the thorn post, the pangolin mum + 3 poses, her ball, the pup, the salamander, the crack dark/lit); reused, not
-  painted: the bat (its frames, flip in code), the roof ring (thread code), the Prowler's hall mouth (prowler-lair.webp, for ENG-39C).
+- 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
+  ENG-39B finishing (pangolin, salamander, danger rim), (c) ~7:00 PM; ENG-39C building (parade, chimney), GO 6:14 PM, ~8:45 PM.
+  Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
+- 4-1 "Out of the Gorge": pieces ENG-41A in checks only, hard stop 7:10 PM; art PAINTED; the level after 3-9's level is laid.
+- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, hard stop 7:45 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-39A session_01FhBbYMpNLUQkqpa2hY6UDG, Opus xhigh, t-eng-39a from main db2b3351a. Brief briefs-1212/eng-39a.txt. Plan (a) due ~3:40 PM;
-  then the want kit (P1, L), the bat, the cub's endure arena and collar bar, the bot skill. Budget 2 h 30 from GO, hard stop 3 h 30.
-- ENG-41A session_01FhBbYLH1fYPpb2uhVMekXj, Opus high, t-eng-41a from db2b3351a. Brief briefs-1212/eng-41a.txt. Plan due ~3:40 PM; the
-  in-stage story panel, no line twice (W4_ACT), Dot on his claw, the horn far above. Budget 2 h from GO, hard stop 3 h.
-- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, Opus high, t-eng-accept then t-eng-fall. Brief briefs-1212/eng-tools.txt. Job 1 accept.ts
-  (XS, 40 min); job 2 ENG-FALL: merge main, the 133 unrun files, the 4-1 expert trace, guardRoll slots ON.
-- (slot 4) ENG-39B after ENG-39A's plan: the pangolin, the salamander, the outflow parade, the friends' chimney.
+- ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. Final runs on 25193ec42; (c) ~7:00 PM, hard stop 7:22 PM.
+- ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
+  Merges ENG-39B's final hash when the lead accepts it.
+- ENG-41A session_01FhBbYLH1fYPpb2uhVMekXj, t-eng-41a, code head 66498fe03. Checks only; hard stop 7:10 PM. Ships only with 4-1.
+- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. seedlist --check, touched, castBots; hard stop 7:45 PM.
+- Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a, idle. Next lane: DIRECT-39 when ENG-39C is accepted.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
@@ -227,7 +222,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 6:14 PM ENG-39C PLAN (a) at 6:12 PM, GO from the lead. B4: parade.ts + paradePiece + paradeArt (Beat.parades: run, trigger, on Wire,
   look, bloom; fixed pool), the hall mouth a dimmed crop of prowler-lair.webp on a far layer (Beat.hall). B5: NOT a kit room (bots
   are put past rooms): Beat.friends with pieces on `want:<id>`: steps (pup on the mum's back, ONE step; mum-curl alone if it already
-  holds the pup), root (Rope.off until the bats land), light. LIGHT: today a dark hold can be grabbed unseen (CHECKED by it in code);
+  holds the pup), root (Rope.off until the bats land), light. LIGHT: today a dark hold can be grabbed unseen (REPORTED by it from the code);
   RULED: the light is the KEY via 3-8's light-only ledge if it costs 20 min or less, else the sign. friendsFaults: every piece's want
   must be required (an opens wall between spawn and foot). Cut: the ocelot from beat 1. Kept: the look turn. Budget 2 h 30, hard
   stop 3 h from GO. 3-9 for Matt: pieces ~9:30 PM, then DIRECT-39 (2-3 h), then the release: 'push' tomorrow morning, honestly.
+- 6:16 PM ENG-39C told to REUSE, not add (the lead CHECKED both in code at 21724b52a): the root is a Vine with `off` (types.ts:496,
+  3-7's needsLight threads clear it), no new Rope.off; the light goes through darkLights addDarkLight (as a thread opens its own
+  light), no new zone-light field, unless it shows a line that forces one. direct39.txt: no ocelot in beat 1; the mum's, bats' and
+  salamander's rows each need an `opens` before the chimney; the pup on the mum's back is ONE step. Top of this page rewritten.

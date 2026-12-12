@@ -19,7 +19,8 @@ THE LEVEL (the board's mix, Matt 12-04: beat 9 is THE FRIENDS' CHIMNEY, the cub'
 and Pokey is kind to each with one of his own moves (hang beside, carry, lead slow, sit with). Nothing is beaten, only helped. One calmed
 sign for every creature (the kit's bloom); one cheap "not that" bump, never a stun; Dot points after 2 wrong tries (Easy 1). About
 21,600 px. It ends with nobody calmed: Pokey walks into the dark the others are leaving.
- 1 wrong way (~3,000 px): little animals pour past him out of the dark (the parade, the beat-1 crowd); nothing hurts. Dot's start pair.
+ 1 wrong way (~3,000 px): little animals pour past him out of the dark (the parade; the crowd is beetles, frogs and bats, no
+   ocelot); nothing hurts. Dot's start pair.
  2 the bat that wants company (~1,600 px): it hangs by an empty hook over a shut gap; he hangs on the hook beside it 2 s; it flips to
    match him; the gap opens. THE LOOP IS TAUGHT HERE: the tell, the kind act, the calmed sign, with Dot's teach line before it.
  3 the pangolin mum (~2,600 px): her first roll slow and harmless; then jump her rolls, climb to her pup, carry it down to her.
@@ -32,6 +33,9 @@ sign for every creature (the kit's bloom); one cheap "not that" bump, never a st
  8 the collar (~1,400 px): it shows its iron collar; Dot's collar pair; it lifts the bar with its shoulder and walks him across.
  9 the friends' chimney (~3,200 px): it cannot be climbed alone; the pangolins curl into steps, the bats hang a root, the salamander
    lights the crack. Dot's one line when the first friend comes.
+   (ENG-39C's guard, friendsFaults: each piece rides a want that is REQUIRED, so the mum's, the bats' and the salamander's rows each
+   need an `opens` wall standing between the spawn and the chimney's foot. The pup curls on the mum's back: ONE step. The light is
+   the key or the sign: read ENG-39C's report.)
  10 against the flow (~2,800 px): everyone he helped runs out past him, each looks at him once, wearing its bloom; the Prowler's hall
    mouth far off with its eye pair; Dot's last pair; Pokey walks in. The exit.
 Flags under 2,300 px apart, one before the cub and one at the chimney's foot. Every first appearance is SAFE and TAUGHT, with time to
