@@ -99,11 +99,49 @@ const SPLASH_DROP = 14;
 interface Body { n: Piece; cx: number; w: number; k: number; flip: boolean; /** its own slot across the fall (x0..x1) */ x0: number; x1: number }
 /**
  * how much of a body picture, at each side, is its ragged spray edge (a share of its width: the falls set's bodies, w4FallsData.ts). A
- * fall's two OUTER sides keep theirs; where two bodies meet inside a fall, each is drawn wider by INNER_SPREAD on that side and cut at
- * their shared slot edge, so the edges' spray is never inside the fall (it read as a pale twisted rope down the middle: ENG-42A P10)
+ * fall's two OUTER sides keep theirs; where two bodies meet inside a fall, each is drawn wider by INNER_SPREAD on that side, its picture
+ * clear (alpha 0) over its spray edge and ramping in to whole past it (fallFade), so the two cross-fade about their shared slot edge: no
+ * spray edge inside the fall (it read as a pale twisted rope down the middle: ENG-42A P10), and no hard line where they meet (a cut did)
  */
 export const FALL_EDGE = 0.16;
 const INNER_SPREAD = 0.3;
+/**
+ * a body's inner-side fade, as shares of its drawn picture from that side: clear to `e0` (its spray edge), whole from `e1`, its middle at
+ * the slot edge it shares with its neighbour (so the neighbour's fade, mirrored, crosses it there and the two sum to about one)
+ */
+export function fallFade(sides: 1 | 2): { e0: number; mid: number; e1: number } {
+  const span = 1 + INNER_SPREAD * sides;
+  const mid = (INNER_SPREAD + 0.5 - (1 - BODY_OVERLAP) / 2) / span;
+  return { e0: FALL_EDGE, mid, e1: 2 * mid - FALL_EDGE };
+}
+/** each body picture with its inner side(s) faded (FALL_EDGE..FALL_FADE), baked once: by piece, flip and which sides are inner */
+const faded = new Map<string, HTMLCanvasElement | null>();
+function fadedBody(n: Piece, flip: boolean, left: boolean, right: boolean): HTMLCanvasElement | null {
+  const key = `${n}:${flip ? 1 : 0}:${left ? 1 : 0}:${right ? 1 : 0}`;
+  if (faded.has(key)) return faded.get(key)!;
+  let cv: HTMLCanvasElement | null = null;
+  if (typeof document !== 'undefined' && img) {
+    const f = FALL_FRAMES[n];
+    cv = document.createElement('canvas');
+    cv.width = f.w;
+    cv.height = f.h;
+    const g = cv.getContext('2d');
+    if (g) {
+      blit(g, n, 0, 0, f.w, f.h, flip);
+      g.globalCompositeOperation = 'destination-in';
+      const gr = g.createLinearGradient(0, 0, f.w, 0);
+      const F = fallFade(left && right ? 2 : 1);
+      gr.addColorStop(0, `rgba(0,0,0,${left ? 0 : 1})`);
+      if (left) { gr.addColorStop(F.e0, 'rgba(0,0,0,0)'); gr.addColorStop(F.e1, 'rgba(0,0,0,1)'); }
+      if (right) { gr.addColorStop(1 - F.e1, 'rgba(0,0,0,1)'); gr.addColorStop(1 - F.e0, 'rgba(0,0,0,0)'); }
+      gr.addColorStop(1, `rgba(0,0,0,${right ? 0 : 1})`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, f.w, f.h);
+    } else cv = null;
+  }
+  faded.set(key, cv);
+  return cv;
+}
 /** the bodies across a fall, the same every frame (from its place): mixed widths, never the same piece twice in a row */
 function bodies(x0: number, width: number): Body[] {
   const picks: Array<{ n: Piece; e: number; flip: boolean }> = [];
@@ -133,15 +171,15 @@ function bodies(x0: number, width: number): Body[] {
 export interface FallBox { x: number; width: number; top: number; bottom: number }
 
 /**
- * where one body of a fall draws (x0..x1) and what of it shows (clip0..clip1), `bw` its width now: a fall's outer sides as the body
- * draws them, its spray past the fall's edge; an inner side spread by INNER_SPREAD and cut at the body's own slot edge, so the spray
- * edge (FALL_EDGE) lies outside what shows (P10)
+ * where one body of a fall draws (x0..x1), `bw` its width now: a fall's outer sides as the body draws them, its spray past the fall's
+ * edge; an inner side spread by INNER_SPREAD, its picture faded there (fadedBody, fallFade: clear over its spray edge), so it
+ * cross-fades with its neighbour about their shared slot edge (P10)
  */
-export function fallBodyRect(b: Pick<Body, 'cx' | 'k' | 'x0' | 'x1'>, bw: number, n: number): { x0: number; x1: number; clip0: number; clip1: number } {
+export function fallBodyRect(b: Pick<Body, 'cx' | 'k' | 'x0' | 'x1'>, bw: number, n: number): { x0: number; x1: number } {
   const firstK = b.k === 0, lastK = b.k === n - 1;
   const x0 = b.cx - bw / 2 - (firstK ? 0 : bw * INNER_SPREAD);
   const x1 = b.cx + bw / 2 + (lastK ? 0 : bw * INNER_SPREAD);
-  return { x0, x1, clip0: firstK ? x0 - 1 : b.x0, clip1: lastK ? x1 + 1 : b.x1 };
+  return { x0, x1 };
 }
 
 /** the bodies of a fall (TEST: P10 reads each one's rect, fallBodyRect) */
@@ -168,13 +206,13 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const speed = FALL_SPEED * (0.85 + 0.3 * hash(b.k * 7.3 + w.x * 0.01));
     const off = (t * speed + hash(b.k * 2.9 + w.x * 0.02) * th) % th;
     const r = fallBodyRect(b, bw, all.length);
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(r.clip0, w.top, r.clip1 - r.clip0, w.bottom - w.top);
-    ctx.clip();
+    const inL = b.k > 0, inR = b.k < all.length - 1;
+    const pic = inL || inR ? fadedBody(b.n, b.flip, inL, inR) : null;
     // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it)
-    for (let y = w.top - th + off; y < w.bottom; y += th) blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip);
-    ctx.restore();
+    for (let y = w.top - th + off; y < w.bottom; y += th) {
+      if (pic) ctx.drawImage(pic, r.x0, y, r.x1 - r.x0, th);
+      else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip);
+    }
   }
   ctx.restore();
   return true;

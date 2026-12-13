@@ -1759,13 +1759,24 @@ function rockCap(pic: HTMLImageElement, sx: number, w: number, seed: number): HT
   rockCaps.set(key, cv);
   return cv;
 }
-/** a climb's rock column from `top` (its broken top's highest point) down to `bottom`, `w` wide about cx; false until the face is in */
-function drawRockColumn(ctx: CanvasRenderingContext2D, cx: number, w: number, top: number, bottom: number): boolean {
+/** a climb's rock column from `top` (its broken top's highest point) down to `bottom`, `w` wide about cx; false until the face is in.
+ *  `flat`: its top carries a perch he stands on, so it is cut level there with the rock's line along it (teeth under his feet read as
+ *  spikes: live 4-2's perches, ENG-42A's after stills) */
+function drawRockColumn(ctx: CanvasRenderingContext2D, cx: number, w: number, top: number, bottom: number, flat = false): boolean {
   warmGorgeArt();
   const pic = gorgePic('face');
   if (!pic || bottom <= top) return false;
   const seed = Math.round(cx);
   const sx = Math.floor(rockHash(seed) * (GORGE_ART.face.w - w));
+  if (flat) {
+    const x = cx - w / 2;
+    faceStrip(ctx, pic, sx, x, top, bottom, w);
+    const sh = rockShade(w);
+    if (sh) ctx.drawImage(sh, x, top, w, bottom - top);
+    ctx.fillStyle = 'rgba(16,24,34,0.85)';
+    ctx.fillRect(x, top, w, 2.2);
+    return true;
+  }
   const cap = rockCap(pic, sx, w, seed);
   if (!cap) return false;
   const x = cx - w / 2;
@@ -2495,7 +2506,8 @@ export function drawProtoScene(
     // (a way up held down by a shut gate's bough is not there to see or take until the bough opens: vineField.ts ClusterGate.ways)
     if (v.off && !v.kit) continue;
     const bottom = (v as { bottomY?: number }).bottomY ?? v.topY + 300;
-    const top = perchTops.find((p) => perchOver(v, p))?.y ?? v.topY - 30;
+    const perchTop = perchTops.find((p) => perchOver(v, p))?.y;
+    const top = perchTop ?? v.topY - 30;
     if (bottom + 14 < vy0 - 40 || top > vy1 + 40) continue;
     // (a draped pair is a liana thrown over the bough, not a trunk: pairArt.ts)
     if (v.pair) {
@@ -2528,7 +2540,7 @@ export function drawProtoScene(
     const onFace = !!st.faces?.some((f) => v.x >= f.x0 && v.x <= f.x1 && top >= f.top && bottom <= f.bottom);
     const vine = onFace ? trunkVine()
       : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine()
-      : ROCK_CLIMBS.has(kitWorld) && drawRockColumn(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
+      : ROCK_CLIMBS.has(kitWorld) && drawRockColumn(ctx, v.x, tw, top, bottom + 14, perchTop !== undefined) ? trunkVine() : null;
     // (on a face and its vine not cut yet: nothing this frame, never the slab)
     if (onFace && !vine) {
       ctx.restore();
