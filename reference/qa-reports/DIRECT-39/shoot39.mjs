@@ -81,7 +81,7 @@ try {
       await page.screenshot({ path: file, type: 'jpeg', quality: 85 });
       console.log('shot', path.basename(file), JSON.stringify(await state()));
     };
-    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 99; }, [x, y, facing]);
+    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hp = p.maxHp; }, [x, y, facing]);
     const walk = async (to, y, px = 24) => { for (let i = 0; i < 400; i++) { const done = await read(([to, y, px]) => { const p = window.__engine().player; if (Math.abs(p.x - to) < px) return true; p.x += Math.sign(to - p.x) * px; p.y = y; p.vx = 0; p.facing = to > p.x ? 1 : -1; return false; }, [to, y, px]); if (done) break; await step(34); } };
     const W = (id, fn) => read(([id, src]) => { const e = window.__engine(); const r = e.wants.runs.find((q) => q.row.id === id); return new Function('e', 'r', src)(e, r); }, [id, fn]);
     const calm = (ids) => read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ids);
@@ -105,7 +105,7 @@ try {
     await clear();
     // (he walks on into them: the crowd left x 2900 as he passed 260; walking toward it they meet near x 1300)
     await walk(1150, F);
-    for (let i = 0; i < 40; i++) { await step(250); const near = await read(() => { const e = window.__engine(); const pa = e.pieces.find((q) => q.kind === 'parade'); return pa ? pa.runs[0].runners.some((q) => q.phase === 'run' && Math.abs(q.x - e.player.x) < 150) : false; }); if (near) break; }
+    for (let i = 0; i < 40; i++) { await step(250); const near = await read(() => { const e = window.__engine(); const pa = e.pieces.find((q) => q.kind === 'parade'); return pa ? pa.runs[0].runners.filter((q) => (q.phase === 'run' || q.phase === 'look') && Math.abs(q.x - e.player.x) < 330).length >= 4 : false; }); if (near) break; }
     await shot('01-crowd-passing');
     await step(1200);
     await shot('01-crowd-passing-2');
@@ -141,11 +141,12 @@ try {
     // ---- beat 3: the pangolin mum: her free first roll, the pup on the bank, carried, given
     await stand(4620, F);
     await step(200);
-    for (let i = 0; i < 40; i++) { await step(100); const s = await state(); if (/mum:act/.test(s.cast)) break; }
-    await step(500);
+    // (her free first roll comes toward him from her lane's far end: shot as her ball is on his screen, then as it reaches the lane's end)
+    const mumX = () => read(() => { const m = window.__engine().cast.members.find((q) => q.e.kitWant === 'mum'); return { phase: m.s.phase, x: m.s.x ?? m.e.x }; });
+    for (let i = 0; i < 120; i++) { await step(100); const m = await mumX(); if (m.phase === 'act' && m.x < 5050) break; }
     await shot('03-mum-first-roll');
-    await step(1500);
-    await shot('03-mum-first-roll-2');
+    for (let i = 0; i < 40; i++) { await step(100); const m = await mumX(); if (m.phase !== 'act') break; }
+    await shot('03-mum-first-roll-ends');
     await stand(6300, 890);
     await step(600);
     await shot('03-pup-on-bank');
