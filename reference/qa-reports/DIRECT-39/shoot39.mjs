@@ -60,10 +60,13 @@ try {
     const read = (fn, arg) => page.evaluate(fn, arg);
     const step = async (ms) => { for (let t = 0; t < ms; t += 100) { await page.clock.runFor(Math.min(100, ms - t)); await sleep(15); } };
     const clear = async () => {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 6; i++) {
         const t = page.getByText("Tap here when you've read it", { exact: false });
-        if (!(await t.count()) || !(await t.first().isVisible().catch(() => false))) break;
-        await t.first().click({ force: true }).catch(() => {});
+        const b = page.locator('.dg-bub');
+        const tv = (await t.count()) && (await t.first().isVisible().catch(() => false));
+        const bv = (await b.count()) && (await b.first().isVisible().catch(() => false));
+        if (!tv && !bv) break;
+        await (tv ? t : b).first().click({ force: true }).catch(() => {});
         await step(400);
       }
     };
@@ -81,7 +84,7 @@ try {
       await page.screenshot({ path: file, type: 'jpeg', quality: 85 });
       console.log('shot', path.basename(file), JSON.stringify(await state()));
     };
-    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hp = p.maxHp; }, [x, y, facing]);
+    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hp = p.maxHp; const c = e.camera; c.x = x - c.viewportWidth * 0.4; c.y = y - c.viewportHeight * 0.62; }, [x, y, facing]);
     const walk = async (to, y, px = 24) => { for (let i = 0; i < 400; i++) { const done = await read(([to, y, px]) => { const p = window.__engine().player; if (Math.abs(p.x - to) < px) return true; p.x += Math.sign(to - p.x) * px; p.y = y; p.vx = 0; p.facing = to > p.x ? 1 : -1; return false; }, [to, y, px]); if (done) break; await step(34); } };
     const W = (id, fn) => read(([id, src]) => { const e = window.__engine(); const r = e.wants.runs.find((q) => q.row.id === id); return new Function('e', 'r', src)(e, r); }, [id, fn]);
     const calm = (ids) => read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ids);
