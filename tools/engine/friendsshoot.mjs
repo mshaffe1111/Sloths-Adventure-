@@ -97,43 +97,43 @@ try {
     await shot('parade-1-wrong-way');
     await step(1500);
     await shot('parade-2-crowd-passing');
-    // the bat calmed (its own test is ENG-39A's): its wall lifted
-    await read(() => { const e = window.__engine(); const w = e.wants.runs[0]; w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; });
+    // its wants calmed (the bat, the mum, the salamander: their own tests are ENG-39A's and ENG-39B's): their walls lifted
+    await read(() => { const e = window.__engine(); for (const w of e.wants.runs) { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } });
     // 2: before the foot: the chimney alone (the cliff, nothing come yet)
-    await stand(3060, 1070);
+    await stand(7060, 1070);
     await step(400);
     await shot('chimney-0-alone');
     // the pangolins roll in
-    await stand(3080, 1070);
+    await stand(7080, 1070);
     await step(400);
-    await stand(3170, 1070);
+    await stand(7170, 1070);
     await step(500);
     await shot('chimney-1-pangolins-roll-in');
     await step(700);
     await shot('chimney-2-step-curled');
     // 3: on the step, the bats bring the root
-    await stand(3279, 1032);
+    await stand(7279, 1016);
     await step(250);
     await shot('chimney-3-bats-bring-root');
     await step(900);
     // 4: on the cliff, hanging on the root
-    await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.look === 'root' && q.x0 === 3420); const p = e.player; p.x = 3640; p.y = r.y + 86; p.vx = 0; p.vy = 0; p.grounded = false; p.hanging = true; p.facing = 1; e.ropeId = r.id; });
+    await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.look === 'root' && q.x0 === 7420); const p = e.player; p.x = 7640; p.y = r.y + 86; p.vx = 0; p.vy = 0; p.grounded = false; p.hanging = true; p.facing = 1; e.ropeId = r.id; });
     await step(400);
     await shot('chimney-4-hanging-the-root');
     // 5: on the far ledge in the dark: the salamander climbs into its crack (a fresh look: stand there first, lights not yet)
-    await stand(3930, 820);
+    await stand(7930, 820);
     await step(600);
     await shot('chimney-5-salamander-lights');
     await step(1200);
     await shot('chimney-6-ledge-lit');
     // 6: on the lit ledge, the top over him
-    await stand(4150, 725);
+    await stand(8150, 725);
     await step(500);
     await shot('chimney-7-on-lit-ledge');
     // 7: beat 10: on the top floor, everyone he helped runs out past him, each looking back once
-    await stand(4330, 590);
+    await stand(8330, 590);
     await step(300);
-    await stand(4420, 590);
+    await stand(8420, 590);
     await step(3200);
     await shot('parade-3-helped-ones-out');
     await step(2600);
@@ -141,10 +141,10 @@ try {
     await step(3000);
     await shot('parade-5-more');
     // 8: the Prowler's hall mouth, far back, its eyes in it
-    await stand(4900, 590);
+    await stand(8900, 590);
     await step(1500);
     await shot('hall-1-mouth');
-    await stand(5250, 590);
+    await stand(9250, 590);
     await step(800);
     await shot('hall-2-walks-in');
     await ctx.close();

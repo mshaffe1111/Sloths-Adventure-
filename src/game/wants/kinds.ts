@@ -38,5 +38,35 @@ export const JAGUAR_CUB: WantDef = {
   calm: 'walk',
 };
 
+/**
+ * THE PANGOLIN MUM (3-9 beat 3, ENG-39B B1/B2). Her body rolls her lane (predators/world3.ts PANGOLIN_MUM, a lane roller: jumped, never
+ * beaten; her first roll free). She wants her pup, lying up on the bank: carried into her lane she holds (she sniffs up, never rolls), and
+ * given to her (a tap by her, the kit's kept trader with her id: direct/lay.ts Beat.gives) she curls round it, calmed
+ */
+export const PANGOLIN_MUM_WANT: WantDef = {
+  kind: 'pangolinMum',
+  test: { kind: 'delivered', item: 'pup' },
+  tell: { every: 3, seconds: 1.2 },
+  notThat: { push: 60, on: ['touch', 'punch', 'stomp'] },
+  dotAfter: { normal: 2, easy: 1 },
+  body: 'pangolinMum',
+};
+
+/**
+ * THE BLIND CAVE SALAMANDER (3-9 beat 4, ENG-39B B3). It cannot see: it follows him home at its own pace (lead.ts, its follower row's id
+ * its want's), turns back when he gets too far ahead, dozes in the spores. Home in its crack it is calmed, and the crack's light shows the
+ * way on. It never hurts; a punch or a landing on it is a wrong try (a flinch, a small push back)
+ */
+export const BLIND_SALAMANDER: WantDef = {
+  kind: 'blindSalamander',
+  test: { kind: 'ledHome' },
+  tell: { every: 3, seconds: 1 },
+  // (a punch or a landing on it is the wrong kind of try: it flinches and he is pushed back a little; walking by it never is)
+  notThat: { push: 30, on: ['punch', 'stomp'] },
+  dotAfter: { normal: 2, easy: 1 },
+};
+
 /** every want kind, by its name */
-export const WANT_KINDS: Readonly<Record<string, WantDef>> = { [FRUIT_BAT.kind]: FRUIT_BAT, [JAGUAR_CUB.kind]: JAGUAR_CUB };
+export const WANT_KINDS: Readonly<Record<string, WantDef>> = {
+  [FRUIT_BAT.kind]: FRUIT_BAT, [JAGUAR_CUB.kind]: JAGUAR_CUB, [PANGOLIN_MUM_WANT.kind]: PANGOLIN_MUM_WANT, [BLIND_SALAMANDER.kind]: BLIND_SALAMANDER,
+};

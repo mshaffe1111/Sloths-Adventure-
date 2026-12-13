@@ -31,6 +31,8 @@ import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
+import { PANGOLIN_TOY, pangolinToyLayout } from './direct/pangolinHarness.ts';
+import { SALAMANDER_TOY, salamanderToyLayout } from './direct/salamanderHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -252,6 +254,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
   liana: { id: LIANA_TOY, layout: lianaToyLayout },
   beads: { id: BEAD_TOY, layout: beadToyLayout },
+  pangolin: { id: PANGOLIN_TOY, layout: pangolinToyLayout },
+  salamander: { id: SALAMANDER_TOY, layout: salamanderToyLayout },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
   // (the want kit's toys, ENG-39A: the bat that wants company, the cub's endure arena; no asides, their own pieces only)
   bat: { id: WANT_BAT_TOY, layout: batToyLayout, cfg: { asides: false } },

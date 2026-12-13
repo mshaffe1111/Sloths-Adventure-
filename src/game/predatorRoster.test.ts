@@ -81,7 +81,9 @@ test('every animal, in every world it is cast in: its first way is taught by the
       const here = inWorld(d, w);
       const ways = Object.keys(here.beatenBy).length + (here.hears ? 1 : 0);
       checked++;
-      if (ONE_WAY.has(`${w} ${d.kind}`)) assert.equal(ways, 1, `${d.kind} in World ${w}`);
+      // (a WANT-ONLY kind, by the lead's ruling 12-12 (checkPredator, ENG-39A): beaten by nothing, its one way its want met, never a hit)
+      const wantOnly = Object.keys(here.beatenBy).join() === 'want';
+      if (ONE_WAY.has(`${w} ${d.kind}`) || wantOnly) assert.equal(ways, 1, `${d.kind} in World ${w}`);
       else {
         assert.ok(ways >= 2, `${d.kind} in World ${w} has ${ways} way(s) left: ${Object.keys(here.beatenBy)}`);
         assert.ok(Object.keys(here.beatenBy).some((x) => x !== 'stomp'), `${d.kind} in World ${w}: never only the stomp`);

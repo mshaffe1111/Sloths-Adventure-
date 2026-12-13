@@ -77,4 +77,17 @@ export const OLD_THORN: PredatorDef = {
   first: 'still',
 };
 
-export const WORLD3: readonly PredatorDef[] = [OCELOT, JAGUAR, OLD_THORN];
+/**
+ * The pangolin mum (3-9, ENG-39B B1): while she sees him (her whole lane and more) she rolls her lane END TO END (PredatorDef.lane):
+ * she curls (her tell), rolls to the far end, is winded there, and rolls back; a timed hazard he crosses by jumping her ball. Her ball is
+ * low (her act's box 30 px tall): a plain jump clears it. Standing still does not stop her (seesStill): her lane is a hazard, not a hunt. Laid free (Post.free, direct/lay.ts Prowler.free) her first roll is slow and harmless (core.ts sparedPass, FREE_RUN).
+ * Nothing beats her: she is calmed only by her want, her pup carried down to her (wants/kinds.ts)
+ */
+export const PANGOLIN_MUM: PredatorDef = {
+  kind: 'pangolinMum', habit: 'charge', lane: true, sight: { ahead: 1500, behind: 1500, tall: 60, seesStill: true }, speed: { rest: 0, hunt: 0 },
+  engage: 1400, tell: 0.7, act: { aim: 'ahead', seconds: 8, speed: 300, reach: 40, tall: 30 }, recover: 0.6, cool: 0.3, giveUp: 4, easy: EASY,
+  beatenBy: { want: { ends: 'calmed' } },
+  first: 'want',
+};
+
+export const WORLD3: readonly PredatorDef[] = [OCELOT, JAGUAR, OLD_THORN, PANGOLIN_MUM];

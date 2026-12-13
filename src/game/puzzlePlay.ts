@@ -14,6 +14,7 @@ import {
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
 import { drawKitArt, handOf, kitArtReady, kitSize } from './puzzleArt.ts';
+import { drawPupStandIn } from './pangolinArt.ts';
 import { drawBead, warmBeadArt } from './beadArt.ts';
 import { drawCradleArt, drawLedgeArt, warmBeadRoomArt } from './beadRoomArt.ts';
 import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
@@ -2275,6 +2276,10 @@ export class KitPlay {
   private drawItem(ctx: CanvasRenderingContext2D, it: ItemRun, x: number, y: number, rot: number, scale = 1) {
     // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
     if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
+    if (it.variant === 'pup') {
+      drawPupStandIn(ctx, x, y, scale, it.mode === 'held');
+      return;
+    }
     if (it.variant === 'bead') {
       // (the lead's painted bead, beadArt.ts: the same picture carried or lying; a touch dimmer in his hands, its light is the engine's.
       //  Until the picture has loaded, the small code bead)

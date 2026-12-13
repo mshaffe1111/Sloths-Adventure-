@@ -1,0 +1,31 @@
+# shoot at 25193ec42 base db2b3351a (6:52 PM)
+shot 3-79-1-mum-standing-upright.png {"px":1650,"py":580,"mum":"rest x1900 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-2-mum-curling-tell-upright.png {"px":1650,"py":580,"mum":"tell x1900 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-3-free-roll-upright.png {"px":2250,"py":580,"mum":"act x2130 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-4-ball-under-jump-upright.png {"px":2400,"py":478,"mum":"act x2421 rolls 1","pup":"rest given false","sal":null}
+shot 3-79-5-winded-at-lane-end-upright.png {"px":2100,"py":580,"mum":"recover x1800 rolls 2","pup":"rest given false","sal":null}
+shot 3-79-6-pup-on-bank-upright.png {"px":3120,"py":520,"mum":"rest x1800 rolls 2","pup":"rest given false","sal":null}
+shot 3-79-7-pup-carried-upright.png {"px":2700,"py":580,"mum":"rest x1800 rolls 2","pup":"held given false","sal":null}
+shot 3-79-8-mum-held-sniffing-upright.png {"px":2420,"py":580,"mum":"tell x2300 rolls 2","pup":"held given false","sal":null}
+shot 3-79-9-mum-calmed-curled-upright.png {"px":2400,"py":580,"mum":"calm x2300 rolls 2","pup":"gone given true","sal":null}
+shot 3-78-1-waiting-upright.png {"px":700,"py":580,"mum":null,"pup":null,"sal":"wait x900"}
+shot 3-78-2-following-upright.png {"px":1340,"py":580,"mum":null,"pup":null,"sal":"follow x1260"}
+shot 3-78-3-dozing-in-spores-upright.png {"px":1720,"py":580,"mum":null,"pup":null,"sal":"doze x1600"}
+shot 3-78-4-turned-back-upright.png {"px":2300,"py":610,"mum":null,"pup":null,"sal":"back x1227"}
+shot 3-78-5-home-crack-lit-upright.png {"px":2800,"py":610,"mum":null,"pup":null,"sal":"home x2900"}
+shot 3-79-1-mum-standing-sideways.png {"px":1650,"py":580,"mum":"rest x1900 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-2-mum-curling-tell-sideways.png {"px":1650,"py":580,"mum":"tell x1900 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-3-free-roll-sideways.png {"px":2250,"py":580,"mum":"act x2130 rolls 0","pup":"rest given false","sal":null}
+shot 3-79-4-ball-under-jump-sideways.png {"px":2400,"py":478,"mum":"act x2421 rolls 1","pup":"rest given false","sal":null}
+shot 3-79-5-winded-at-lane-end-sideways.png {"px":2100,"py":580,"mum":"recover x1800 rolls 2","pup":"rest given false","sal":null}
+shot 3-79-6-pup-on-bank-sideways.png {"px":3120,"py":520,"mum":"rest x1800 rolls 2","pup":"rest given false","sal":null}
+shot 3-79-7-pup-carried-sideways.png {"px":2700,"py":580,"mum":"rest x1800 rolls 2","pup":"held given false","sal":null}
+shot 3-79-8-mum-held-sniffing-sideways.png {"px":2420,"py":580,"mum":"tell x2300 rolls 2","pup":"held given false","sal":null}
+shot 3-79-9-mum-calmed-curled-sideways.png {"px":2400,"py":580,"mum":"calm x2300 rolls 2","pup":"gone given true","sal":null}
+shot 3-78-1-waiting-sideways.png {"px":700,"py":580,"mum":null,"pup":null,"sal":"wait x900"}
+shot 3-78-2-following-sideways.png {"px":1340,"py":580,"mum":null,"pup":null,"sal":"follow x1260"}
+shot 3-78-3-dozing-in-spores-sideways.png {"px":1720,"py":580,"mum":null,"pup":null,"sal":"doze x1600"}
+shot 3-78-4-turned-back-sideways.png {"px":2300,"py":610,"mum":null,"pup":null,"sal":"back x1227"}
+shot 3-78-5-home-crack-lit-sideways.png {"px":2800,"py":610,"mum":null,"pup":null,"sal":"home x2900"}
+no page errors
+EXIT 0

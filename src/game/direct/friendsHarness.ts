@@ -11,8 +11,9 @@
  *        D  beat 10: everyone he helped runs out past him on the top floor, each looks back at him once, wearing its bloom; the Prowler's
  *           hall mouth far back with its eye pair; the door
  *
- * Until ENG-39B's pangolin mum and salamander merge, every piece reads the bat's want (the only one calmed before the foot): the rows
- * switch to `want:mum` and `want:sal` with them. Read by friendsRow.test.ts, tools/inspect/friendsBots.ts and the stills
+ *        (between B and C: ENG-39B's pangolin mum, her pup carried down to her, and its blind salamander led home: each calmed opens its
+ *        wall, so each is required before the foot)
+ * The step reads the mum's want, the root the bat's, the light the salamander's. Read by friendsRow.test.ts, tools/inspect/friendsBots.ts and the stills
  * (tools/engine/friendsshoot.mjs).
  */
 import type { DirectLayout, Setting } from './lay.ts';
@@ -22,11 +23,16 @@ export const FRIENDS_TOY = '3-77';
 
 /** the toy's numbers (the tests and the stills read them here) */
 export const FRIENDS_ROW = {
-  floor: 1070, width: 5800, height: 1400, spawn: 160, exit: 5650,
+  floor: 1070, width: 9800, height: 1400, spawn: 160, exit: 9650,
   /** beat 1's crowd: from out of sight ahead back to the start, once he is past `trigger` */
   crowd: { x0: 1450, x1: 40, trigger: 260 },
   /** the bat (ENG-39A's bat toy, moved on): its post, its hook beside it, its wall; the flag past it */
   bat: 2400, hook: [2235, 2310] as const, hookUp: 160, wall: 2480, wallH: 330, flag1: 2700,
+  /** ENG-39B's pangolin mum (want 'mum': her pup carried down off the bank to her) and its wall past the bank (calmed, it lifts at once:
+   *  her calm 'stay'), a flag; its blind salamander (want 'sal': led home to its crack) and its wall, a flag. Both walls 330 tall,
+   *  standing free (wants/check.ts SHUT) */
+  mum: 3400, lane: [3200, 4200] as const, bank: { x0: 4350, x1: 4900, y: 1010 }, pup: 4600, room: [3100, 4800] as const, mumWall: 5000, flag2: 5200,
+  sal: 5600, salHome: 6600, salWall: 6800, flag3: 7000,
   /** the chimney: its foot; the step (the mum's curl with her pup on her back, 54 tall), flush against the cliff, both settings; the cliff
    *  over the foot, 215 px: out of his reach alone by 14.25 (a double flown at 30 fps rises 174.75, protoCheck.ts maxRise, and the lip's
    *  hoist, physics.ts FORGIVE.mantle, adds 26: 200.75) and under what the check credits from the step by 13.75 (54 + 174.75 = 228.75):
@@ -34,23 +40,23 @@ export const FRIENDS_ROW = {
    *  IT, both settings, with each piece's never-comes plant; the gap under the root, soft water that sets him back on the cliff; the root
    *  over it; the far ledge; the dark; the crack and its lit ledge (95 over the far ledge, one jump up from its lip, over a soft-water
    *  well, flush against the top's face, 135 under the top); the top floor, 230 over the far ledge (out of 200.75) */
-  foot: 3150, step: { normal: 3279, easy: 3279 }, cliff: { x0: 3300, x1: 3500, y: 855 }, water: 1250,
-  root: { x0: 3420, x1: 3960, up: 150 }, far: { x0: 3900, x1: 4100, y: 820 }, well: { x0: 4100, x1: 4180 },
-  dark: { x0: 3850, x1: 4300 }, crack: { x: 4040, r: 170 }, ledge: { x: 4140, y: 725, w: 80 },
-  top: { x0: 4180, x1: 5800, y: 590 }, flag2: 4300,
+  foot: 7150, step: { normal: 7279, easy: 7279 }, cliff: { x0: 7300, x1: 7500, y: 855 }, water: 1250,
+  root: { x0: 7420, x1: 7960, up: 150 }, far: { x0: 7900, x1: 8100, y: 820 }, well: { x0: 8100, x1: 8180 },
+  dark: { x0: 7850, x1: 8300 }, crack: { x: 8040, r: 170 }, ledge: { x: 8140, y: 725, w: 80 },
+  top: { x0: 8180, x1: 9800, y: 590 }, flag4: 8300,
   /** beat 10's parade on the top floor, the hall mouth far back and its eyes */
-  out: { x0: 5600, x1: 4200, trigger: 4350 }, hall: { x: 5300, w: 210, depth: 0.6 },
+  out: { x0: 9600, x1: 8200, trigger: 8350 }, hall: { x: 9300, w: 210, depth: 0.6 },
 } as const;
 
-/** the chimney row: every piece on `want` (the toy's calmed-before-the-foot want) */
-export function friendsChimney(setting: Setting, want = 'want:bat'): FriendsRow {
+/** the chimney row: the step on the mum's want, the root on the bat's, the light on the salamander's (each calmed before the foot) */
+export function friendsChimney(setting: Setting): FriendsRow {
   const T = FRIENDS_ROW;
   return {
     foot: T.foot,
     pieces: [
-      { kind: 'steps', on: want, x: T.step[setting], floor: T.floor, from: -1 },
-      { kind: 'root', on: want, x0: T.root.x0, x1: T.root.x1, floor: T.cliff.y, up: T.root.up, far: T.far.y },
-      { kind: 'light', on: want, x: T.crack.x, floor: T.far.y, r: T.crack.r, ledge: { ...T.ledge } },
+      { kind: 'steps', on: 'want:mum', x: T.step[setting], floor: T.floor, from: -1 },
+      { kind: 'root', on: 'want:bat', x0: T.root.x0, x1: T.root.x1, floor: T.cliff.y, up: T.root.up, far: T.far.y },
+      { kind: 'light', on: 'want:sal', x: T.crack.x, floor: T.far.y, r: T.crack.r, ledge: { ...T.ledge } },
     ],
   };
 }
@@ -77,7 +83,20 @@ export function friendsToyLayout(setting: Setting, chimney: FriendsRow = friends
         flags: [{ x: T.flag1, floor: T.floor }],
       },
       {
-        name: 'C the friends\' chimney', x0: 2900, x1: T.top.x0,
+        name: 'B2 the pangolin mum', x0: 2900, x1: T.flag2 + 100,
+        floors: [{ x0: T.bank.x0, x1: T.bank.x1, y: T.bank.y, style: 'moss_stone' }],
+        wants: [{ id: 'mum', kind: 'pangolinMum', x: T.mum, floor: T.floor, facing: 1, lane: { x0: T.lane[0], x1: T.lane[1] }, opens: { x: T.mumWall, floor: T.floor, h: T.wallH } }],
+        gives: [{ id: 'mum', item: 'pup', at: { x: T.pup, floor: T.bank.y }, to: { x: T.mum, floor: T.floor }, x0: T.room[0], x1: T.room[1] }],
+        flags: [{ x: T.flag2, floor: T.floor }],
+      },
+      {
+        name: 'B3 the blind salamander', x0: T.flag2 + 100, x1: T.flag3 + 100,
+        leads: [{ id: 'sal', x: T.sal, floor: T.floor, home: T.salHome }],
+        wants: [{ id: 'sal', kind: 'blindSalamander', x: T.salHome, floor: T.floor, opens: { x: T.salWall, floor: T.floor, h: T.wallH } }],
+        flags: [{ x: T.flag3, floor: T.floor }],
+      },
+      {
+        name: 'C the friends\' chimney', x0: T.flag3 + 100, x1: T.top.x0,
         floors: [
           { x0: T.cliff.x0, x1: T.cliff.x1, y: T.cliff.y, style: 'moss_stone' },
           { x0: T.far.x0, x1: T.far.x1, y: T.far.y, style: 'moss_stone' },
@@ -91,9 +110,9 @@ export function friendsToyLayout(setting: Setting, chimney: FriendsRow = friends
       {
         name: 'D against the flow', x0: T.top.x0, x1: T.width,
         floors: [{ x0: T.top.x0, x1: T.top.x1, y: T.top.y, style: 'moss_stone' }],
-        flags: [{ x: T.flag2, floor: T.top.y }],
+        flags: [{ x: T.flag4, floor: T.top.y }],
         parades: [{
-          x0: T.out.x0, x1: T.out.x1, floor: T.top.y, trigger: T.out.trigger, on: 'want:bat', speed: 170, gap: 0.9, look: true, bloom: true,
+          x0: T.out.x0, x1: T.out.x1, floor: T.top.y, trigger: T.out.trigger, on: { all: ['want:bat', 'want:mum', 'want:sal'] }, speed: 170, gap: 0.9, look: true, bloom: true,
           runners: [{ look: 'bat', up: 120 }, { look: 'mum' }, { look: 'pup' }, { look: 'sal' }, { look: 'ball' }, { look: 'cub' }],
         }],
         halls: [{ x: T.hall.x, y: T.top.y, w: T.hall.w, depth: T.hall.depth }],

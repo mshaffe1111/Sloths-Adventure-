@@ -60,8 +60,9 @@ test('THE SOFTLOCK GUARD: a piece on a want the stage does not lay, on a want wi
   const st = lay('normal');
   const row = friendsChimney('normal');
   const world = { platforms: st.platforms, zones: st.zones ?? [], spawnX: T.spawn, width: T.width };
-  assert.match(friendsFaults(row, { ...world, wants: [{ id: 'bat', opens: { x: T.foot + 400 } }] }).join(), /at x 3550 is not between the start \(x 160\) and the foot \(x 3150\)/);
-  assert.deepEqual(friendsFaults(row, { ...world, wants: [{ id: 'bat', opens: { x: T.wall } }] }), []);
+  const others = [{ id: 'mum', opens: { x: T.mumWall } }, { id: 'sal', opens: { x: T.salWall } }];
+  assert.match(friendsFaults(row, { ...world, wants: [{ id: 'bat', opens: { x: T.foot + 400 } }, ...others] }).join(), new RegExp(`at x ${T.foot + 400} is not between the start \\(x ${T.spawn}\\) and the foot \\(x ${T.foot}\\)`));
+  assert.deepEqual(friendsFaults(row, { ...world, wants: [{ id: 'bat', opens: { x: T.wall } }, ...others] }), []);
   assert.throws(bad('lever'), /a chimney piece is on a want/);
   // (and the toy as written passes it)
   assert.doesNotThrow(() => lay('normal'));
@@ -83,14 +84,14 @@ test('friendsStep: the first lands FRIENDS.come s after he reaches the foot, eac
   assert.ok(FRIENDS.come <= 2, 'never more than 2 s at the first step');
 });
 
-/** the toy on the real engine, the bat calmed (its own test is ENG-39A's) and him set down before the foot */
+/** the toy on the real engine, its wants calmed (their own tests are ENG-39A's and ENG-39B's) and him set down before the foot */
 function play(s: Setting) {
   setDifficulty(s);
   DIRECT_LEVELS[FRIENDS_TOY] = { id: FRIENDS_TOY, layouts: [{ normal: friendsToyLayout('normal'), easy: friendsToyLayout('easy') }] };
   const r = withFixtureConfig(cfg(), () => new RealPlay(FRIENDS_TOY, 1));
   const e = r.e as unknown as { wants: WantPlay; pieces: StagePiece[]; ropes: Rope[]; platforms: Platform[]; player: { x: number; y: number; vx: number; vy: number; hp: number; hanging?: boolean; grounded: boolean }; currentStage: GeneratedStage; respawnAtCheckpoint(w: string): void; checkpoint: { x: number; y: number }; stop(): void };
   const n = (k: number, pad = {}) => { for (let i = 0; i < k; i++) r.frame(pad); };
-  const calm = () => { const w = e.wants.runs[0]; w.s.phase = 'calm'; w.calmAt = 0; if (w.wall) w.wall.broken = true; };
+  const calm = () => { for (const w of e.wants.runs) { w.s.phase = 'calm'; w.calmAt = 0; if (w.wall) w.wall.broken = true; } };
   const put = (x: number, y: number) => { e.player.x = x; e.player.y = y; e.player.vx = 0; e.player.vy = 0; };
   const friends = () => e.pieces.find((q) => q.kind === 'friends') as unknown as FriendsPiece;
   const parade = () => e.pieces.find((q) => q.kind === 'parade') as unknown as ParadePiece;

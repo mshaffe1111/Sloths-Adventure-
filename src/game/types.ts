@@ -38,6 +38,7 @@ export type EnemyType =
   | 'snake'        // Tree Snake / Emerald Boa
   | 'eagle'        // Harpy Eagle / Hawk
   | 'ocelot'       // Ocelot
+  | 'pangolinMum'  // 3-9's pangolin mum: rolls her lane (predators/world3.ts PANGOLIN_MUM; pangolinArt.ts, a stand-in)
   | 'turtle'       // Snapping turtle (World 2's river snappers): hides in its shell from the front, kick the shell to send it sliding
   | 'jaguar'       // Jaguar: crouch, leap, land (the big sloth predator)
   | 'oldThorn'     // the Old Thorn (3-5): a great vine's head on its own roof rail (predators/rail.ts)
