@@ -57,6 +57,7 @@ every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE betwee
 on release-0.10.11, one page, the exact next step at the top: the check table (each check, its counts line, EXIT n or the job's result),
 the head, the stills. Every log's first line names the exact head it ran on. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
 CLOCK: M1 + M2 + steps 1-2 within 45 minutes; the frozen head within 40 minutes of the M3 hash (after the lead's word on step 4); the
-report within 2 h 30 of the freeze; hard stop 6 hours from your start. No foreground wait over 4 minutes: long runs go in the background
+report within 2 h 30 of the freeze; hard stop 4 h 30 from the M3 hash's arrival (until it comes, after steps 1-2, send
+the lead one line and wait: no runs, no polling). No foreground wait over 4 minutes: long runs go in the background
 with a log ending `EXIT n` (set the background limit longer than 30 minutes when needed), never two long runs side by side. Every time
 you write comes from `TZ=America/New_York date`, never typed. Every hash you write is pasted from git, never typed.
