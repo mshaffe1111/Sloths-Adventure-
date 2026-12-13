@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -26,10 +26,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Today, Sat 12-12: what reaches Matt, and by when
 - 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
-  ENG-39B ACCEPTED 8:03 PM (pangolin, salamander, danger rim; lip fix OUT); ENG-39C (parade, chimney) merged ENG-39B at
-  1c3043be7, its bar running, hard stop 9:14 PM. ENG-CI ACCEPTED (rides the release). NEW ON THE PATH: ENG-LIP (the lip hoist
+  ENG-39B ACCEPTED 8:03 PM (pangolin, salamander, danger rim; lip fix OUT); ENG-39C ACCEPTED 8:16 PM at 1c3043be7 (parade,
+  chimney, ENG-39B merged). ENG-CI ACCEPTED (rides the release). NEW ON THE PATH: ENG-LIP (the lip hoist
   catches a sloth walking off a ledge end; pupCarry.test is RED on it and sits on deploy.yml's suite line), ~3-4 h from GO.
-  Then DIRECT-39 (brief ready, words decided), 2-3 h, beside ENG-LIP; then the release. Honest read for Matt: 'push' tomorrow morning.
+  DIRECT-39 STARTED 8:16 PM (plan due in 15 min), 2-3 h, beside ENG-LIP; then the release. Honest read for Matt: 'push' tomorrow morning.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
@@ -37,16 +37,16 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv, Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. GO 8:13 PM;
   budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
-- ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
-  Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
+  15 min, WAIT for GO; budget 2 h from GO, the lead re-decides at 3 h.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
   new head, castBots whole; hard stop 11:30 PM, checks only.
 - ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
   keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
-  release); ENG-39B (session_01FhBbYLdedt1Af1ymqaNRDw), accepted at e04569e28 (code). All idle. Next lane: DIRECT-39 when
-  ENG-39C is accepted.
+  release); ENG-39B (session_01FhBbYLdedt1Af1ymqaNRDw), accepted at e04569e28 (code); ENG-39C
+  (session_01FhBbYLZAWU9LNEjZ7Z7oeW), accepted at 1c3043be7. All idle. Next lane: DIRECT-41 after 3-9's level is laid.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
@@ -404,3 +404,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   create waited on an approval three times (7:3x, 7:5x, 8:0x) and the session's worker restarted under it each time; the lead
   stopped trying. bossFx 'feather' stays the stand-in; Matt is told; it paints when the approval can be given (4-2's level is
   days off, so nothing waits on it tonight).
+- 8:16 PM ENG-39C ACCEPTED at code 1c3043be713538a5637ce0a7e6995729c9314f04 (everything after is report only; CHECKED). accept.ts:
+  lock 102/102 unchanged, touched FAIL on `# fail 8`; the lead READ the 8 not-ok lines: validate 3727 + 3751-3754 (known list),
+  stumps 2184 + support 2188 (inherited, fixed on ENG-CI 9649a7bfd), pupCarry 2458 (normal) (ENG-LIP). REPORTED: friendsBots 3-77
+  seeds 1-12 all 9 lines 12/12; never-comes plants FAIL on every line; 4 unit plants + SHUT plant RED; drawcheck PASS. The lead
+  OPENED the 16 chimney stills, both settings: the 54 step, the bats' root, the salamander's lit crack and the glow-cap key read;
+  sideways the bats still cross the HUD's ends in the toy (DIRECT-39 hangs the root lower: in its brief). ~2 h, ~$27 (REPORTED).
+  DIRECT-39 STARTED 8:16 PM (session_01FhBbYN71TgqnXyt77syozg, Opus high, role tag content) from 1c3043be7, the known reds named in
+  its start prompt. Lanes: ENG-LIP, ENG-TOOLS, ENG-42A, DIRECT-39 (four).
