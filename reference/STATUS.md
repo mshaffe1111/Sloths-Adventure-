@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -60,6 +60,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
    beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
+   3-1's list against its keep rule (134 kept seeds in 1-292 unlisted; list size, CI minutes, an owner; ENG-TOOLS 12-12);
    touched.ts misses whole-tree text readers (fonts.test) when a new src file is added (12-12: ENG-39B's bare font got past two runs);
    accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); accept.ts reads an inherited red against a
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
@@ -471,3 +472,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ENG-BAT job 4 (brief updated; 1 h 45, hard stop 3 h). DIRECT-39's OWN fault, fixing in data: its pair cards laid 100-120 px apart
   queue ~3 s each, so Pokey's halves came 680-1770 px late; each second card ~950 px after its first, beats 7-10 move 1,200 px east,
   one more flag; width 22,800; bots, trace and stills again.
+- 9:08 PM LANE LOOK 34 (the lead opened each branch). DIRECT-39 8af725b91: the lead OPENED its 126 stills (contact sheets, every beat
+  upright; chimney both ways; one frame full size): every beat reads. Sent back: '01-start-card' and '08-collar-card' show NO card
+  (its pair-card spacing fix is the likely cause; every '-card' frame must show its card on the re-shoot). Plants at cfdad3c37
+  (REPORTED): want/deliver/lead off and never:steps/root/light, each 9/9 lines FAIL. ENG-TOOLS: the 3-1 sweep kept 234 of 292, all
+  100 listed kept, 134 unlisted (old staleness and new, unknown which); RULED (i): add only 5 and 7 (certainly new: libstage passed
+  on base) after the 100, the rest named in its REPORT; '3-1 list vs its keep rule' -> Next. ENG-LIP: castBots running (fee74e33e).
+  ENG-42A: bar running on 4ac040af3. Look 35 armed.
