@@ -1676,7 +1676,10 @@ const vines = new Map<number, HTMLCanvasElement | null>();
  */
 const ROCK_CLIMBS = new Set([4]);
 /** the column's broken top: its depth (px) under the climb's top, the points across it, and the side shade's width (a share) and depth */
-export const ROCK_CLIMB = { cap: 46, teeth: 7, shade: 0.24, dark: 0.55 } as const;
+export const ROCK_CLIMB = { cap: 46, teeth: 7, shade: 0.3, dark: 0.72, scale: 0.45, dim: 0.16, line: 2.2 } as const;
+/* (`scale`: the face picture drawn at this share of its size, so a column 84 px wide crosses its cracks and slabs, not one smooth slab
+ *  (at full size it read as a flat pale panel: ENG-42A's after stills, 4-85); `dim`: a shade over the whole column, so it sits back from
+ *  the lit ledges; `line`: the rock's dark outline down both sides, the kit's own cartoon line) */
 /** each column's broken top (by its strip of the face picture), baked once: the face picture cut to the jagged edge, shaded, outlined */
 const rockCaps = new Map<string, HTMLCanvasElement | null>();
 const rockHash = (n: number) => { const v = Math.sin(n * 91.7 + 13.1) * 43758.5453; return v - Math.floor(v); };
@@ -1705,11 +1708,15 @@ function rockShade(w: number): HTMLCanvasElement | null {
     if (g) {
       const gr = g.createLinearGradient(0, 0, cv.width, 0);
       gr.addColorStop(0, `rgba(10,18,28,${ROCK_CLIMB.dark})`);
-      gr.addColorStop(ROCK_CLIMB.shade, 'rgba(10,18,28,0)');
-      gr.addColorStop(1 - ROCK_CLIMB.shade, 'rgba(10,18,28,0)');
+      gr.addColorStop(ROCK_CLIMB.shade, `rgba(10,18,28,${ROCK_CLIMB.dim})`);
+      gr.addColorStop(1 - ROCK_CLIMB.shade, `rgba(10,18,28,${ROCK_CLIMB.dim})`);
       gr.addColorStop(1, `rgba(10,18,28,${ROCK_CLIMB.dark})`);
       g.fillStyle = gr;
       g.fillRect(0, 0, cv.width, cv.height);
+      // (its outline down both sides)
+      g.fillStyle = 'rgba(16,24,34,0.9)';
+      g.fillRect(0, 0, ROCK_CLIMB.line, cv.height);
+      g.fillRect(cv.width - ROCK_CLIMB.line, 0, ROCK_CLIMB.line, cv.height);
     } else cv = null;
   }
   rockShades.set(w, cv);
@@ -1717,7 +1724,7 @@ function rockShade(w: number): HTMLCanvasElement | null {
 }
 /** a strip of the face picture `w` wide (world px), from `sx` across it (world px of the face tile), drawn from y0 to y1 at x */
 function faceStrip(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, sx: number, x: number, y0: number, y1: number, w: number) {
-  const T = GORGE_ART.face;
+  const T = { w: GORGE_ART.face.w * ROCK_CLIMB.scale, h: GORGE_ART.face.h * ROCK_CLIMB.scale };
   const kx = pic.naturalWidth / T.w, ky = pic.naturalHeight / T.h;
   for (let ty = Math.floor(y0 / T.h) * T.h; ty < y1; ty += T.h) {
     const a = Math.max(y0, ty), b = Math.min(y1, ty + T.h);
@@ -1767,7 +1774,7 @@ function drawRockColumn(ctx: CanvasRenderingContext2D, cx: number, w: number, to
   const pic = gorgePic('face');
   if (!pic || bottom <= top) return false;
   const seed = Math.round(cx);
-  const sx = Math.floor(rockHash(seed) * (GORGE_ART.face.w - w));
+  const sx = Math.floor(rockHash(seed) * (GORGE_ART.face.w * ROCK_CLIMB.scale - w));
   if (flat) {
     const x = cx - w / 2;
     faceStrip(ctx, pic, sx, x, top, bottom, w);
