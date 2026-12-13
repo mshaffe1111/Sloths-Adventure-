@@ -24,8 +24,13 @@ for (let i = 0; i < 30 && !e.player.hanging; i++) r.frame({ jump: true, up: true
 n(90);
 check('bat calmed', LINES_39.batCalmed);
 // the salamander: punch it (a wrong try), twice and more
-for (let j = 0; j < 4; j++) { r.stand(X.sal - 40, pathY(X.sal)); n(8); r.frame({ punch: true } as any); n(40); }
-check('salamander point (punching the walking salamander)', LINES_39.salPoint);
+// the salamander: punch it where it waits (a wrong try: the led one's piece reports it, job 4b)
+for (let j = 0; j < 4; j++) { const q = e.leads.find((l: any) => l.row.id === 'sal').l; r.stand(q.x - 40, pathY(q.x)); e.player.facing = 1; n(4); r.frame({ punch: true } as any); n(40); }
+check('salamander point (punching the waiting salamander)', LINES_39.salPoint);
+// its sibling the same
+for (let j = 0; j < 4; j++) { const q = e.leads.find((l: any) => l.row.id === 'sal2').l; r.stand(q.x - 40, pathY(q.x)); e.player.facing = 1; n(4); r.frame({ punch: true } as any); n(40); }
+{ const l = r.said.filter((x) => x.text === LINES_39.salPoint); out.push(`  (salamander point said ${l.length} times: ${l.map((x) => Math.round(x.x)).join(', ')})`); }
+const s2 = e.wants.runs.find((q: any) => q.row.id === 'sal2'); out.push(`  (sal2 want: wrong ${s2.s.wrong}, pointed ${s2.s.pointed})`);
 for (let j = 0; j < 4; j++) { r.stand(X.salHome - 40, pathY(X.salHome)); n(8); r.frame({ punch: true } as any); n(40); }
 check('salamander point (punching at its home crack, the want row post)', LINES_39.salPoint);
 const sw = e.wants.runs.find((q: any) => q.row.id === 'sal'); out.push(`  (sal want: wrong ${sw.s.wrong}, pointed ${sw.s.pointed})`);
