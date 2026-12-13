@@ -203,6 +203,23 @@ export function drawW8Hide(ctx: CanvasRenderingContext2D, b: { x: number; w: num
   return true;
 }
 
+/** the hanging bat is drawn this far under its grip (px) */
+const HANG_DOWN = 4;
+/** the box a hanging bat (drawHangBat, hanging or flapping, either way it faces) is drawn in, its grip at (x, y), from its frames at
+ *  ROOST_K: what a camera frame keeps whole (engine.ts, a wanting animal near him). Its frames hang mostly over their anchor */
+export function hangBatBox(x: number, y: number): { x0: number; x1: number; y0: number; y1: number } {
+  let up = 0, down = 0, half = 0;
+  for (const n of [...FLAP, ...HANG]) {
+    const f = (FRUITBAT_ANIM as Record<string, { w: number; h: number; ax: number; ay: number } | undefined>)[n];
+    if (!f) continue;
+    up = Math.max(up, f.ay);
+    down = Math.max(down, f.h - f.ay);
+    half = Math.max(half, f.ax, f.w - f.ax);
+  }
+  const k = ROOST_K / FRUITBAT_ANIM_UP;
+  return { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - up * k, y1: y + HANG_DOWN + down * k };
+}
+
 /**
  * ONE fruit bat hanging at (x, its grip's y): the want kit's bat that wants company (3-9 beat 2; wantArt.ts), from the roost clip's own
  * frames. `face`: the way it looks (its tell looks at the empty hook); `flap`: its wings open (the not-that, flapping in his face);
@@ -213,7 +230,7 @@ export function drawHangBat(ctx: CanvasRenderingContext2D, x: number, y: number,
   if (!ANIM.ready()) return false;
   const name = flap ? FLAP[Math.floor(t * 12) % FLAP.length] : HANG[Math.floor(t * 4) % HANG.length];
   ctx.save();
-  ctx.translate(x, y + 4);
+  ctx.translate(x, y + HANG_DOWN);
   if (face < 0) ctx.scale(-1, 1);
   if (upright) ctx.scale(1, -1);
   ANIM.draw(ctx, name, ROOST_K);
