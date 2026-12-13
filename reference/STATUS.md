@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -140,3 +140,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   (x 15728): the collar card sits behind him and the cub it names is not in view. The lead LOOKED, old (de2589f1e) vs new: the same on
   both (pre-existing; the lead missed it at 4:20 PM: he checked each line shows, not its subject). Job 3 to ENG-CAM39: measure; if the
   card covers the calmed cub, the placer keeps clear of a calmed want too; if out of view, numbers first. Hard stop 7:00 PM.
+- 6:09 PM LANE LOOK 4. ENG-CAM39 job 2 ACCEPTED at 4352103bc (the lead RAN accept.ts: `accept: PASS ENG-CAM39 engine head 4352103bc:
+  touched (63 files, # tests 406 # pass 406 # fail 0); lock (102/102 stages unchanged)`). The lead LOOKED at all 13 sideways real-play
+  card frames on ff4404e8e: the cub teach card (cub + ring under the meter) and the bat point card (hook clear) good; TWO cards name a
+  subject that is not on screen: 08 collar (the cub) and 02 bat calmed ("Look! It's copying you.": he mid-air, the bat out of view; on
+  de2589f1e the same card showed late, him running on). Both pre-existing. Job 3 to ENG-CAM39: measure both, propose the fix and its
+  owner (card queue/placer vs the level's laid line) before code. ENG-FALL2 touched still running (87b913b61). REL-1213 waits.
