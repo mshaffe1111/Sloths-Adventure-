@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -70,7 +70,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
-5. Small/old: walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
+5. Small/old: the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
    refuses walkable joints on Easy (ENG-TOOLS 12-12); the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
    (ENG-LIP 12-12; check the release flow: world map -> 1-1 after a 2-x stage); World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
    lines behind cards; rail lantern snap; deploy.yml test time limits; Candidate CI runs the full set on docs-only lane pushes (paths filter).
@@ -570,3 +570,12 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   with the stage list; neither names e9ad5b76e. NOT accepted yet: it re-runs both on a clean e9ad5b76e with the hash printed first
   (never hand-edited) while job 5 waits for ENG-LIP. Job 5 dry run (REPORTED): firstTimerBot 12/12, tierBots 9/9 (W1 has no
   put-back landings, so the 1-1 calibration does not move), W2 so far 3 lines moved on 2-3, time only. DIRECT-39 folds e9ad5b76e in.
+- 10:46 PM LANE LOOK 37. ENG-LIP (b) RULED (REPORT 901bf7c23 proposals read; the lead OPENED base/fix pictures of 3-79 v1, 2-1 v16
+  upright, 1-1 v10, 2-2 v8 sideways: grounded, nothing through anything, he goes down the step where the base put him back).
+  A the feel ACCEPTED: the 1-1 calibration is recommitted on t-eng-lip (34 of 200 runs move, every tier's verdict unchanged, REPORTED).
+  B/C the upstream and waitRise plants re-planted at the SAME bar (their case seeds move because the engine moved; precedent
+  ENG-PLANT/ENG-THUMB). D riverRide #44/#48 (2-1 child N 11) is RED on ENG-LIP's head: a bot fault (firsttimer.ts bankUp); it stays
+  RED there, named, not skipped or re-pointed; ENG-BAT fixes it as JOB 6 on ENG-LIP's accepted head; the release ships only green.
+  E within 2 per line the fix stands; the four set-down loops go to ENG-BAT job 5; 7-7 child N 7's walk-off loop -> Next (bot line).
+  DIRECT-39: diagnosing why the collar card frame shows no card (5 diagnostic commits to 3798470ee); beat 9 not re-shot yet.
+  ENG-TOOLS: touched as information, no new push. Look 38 armed.
