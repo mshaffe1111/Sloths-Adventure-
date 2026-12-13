@@ -44,6 +44,16 @@ Code head **35045c1b2** on t-eng-cam39 (base ee47a6465). Brief: reference/handof
 - Named, not checked: a teach card (Dot's line along the lower middle) while the view sits lower sideways. On the toy stills his feet
   reach css 314 of 390. The stills here were shot with cards cleared, so how a card sits over him then is not shown.
 
+## The card check (the lead, 5:18 PM ET): FAIL, stopped, no code change
+Dot's card SHOWING on 3-9, base vs fix, both shapes (NUMBERS.md second table, cards/, logs/cards.txt). 5 of 6 pass; upright identical.
+FAIL: sideways, Dot's point at the bat ("The empty hook! Hang there next to it."). On the base her card sits low, over the rock
+(y 256..303). With the fix he stands lower (feet 223 → 290) and the card is placed high (16..303 x 145..192): it covers the empty
+hook and her point ring, the answer the line names (cards/card-02-bat-point-sideways-fix.jpg). By box it overlaps the bat by 2 px.
+Cause, from reading the code (not proven): dotGuidePerch.ts:337 placeBubble keeps the card clear of the HUD, the thumbs, Pokey and the
+animals (`avoid`), but not a want's answer (the hook, her point ring) or a bodyless want (the bat is no Enemy). On the base it was low
+by luck of room under his feet; with less room there it takes the spot above. The likely fix is in the card placer: keep the want's
+answer and its drawn box out. That is the lead's call.
+
 ## Found, not mine
 - accept.ts is on t-eng-accept (b70dfd33d), not in this base; I ran it from a scratch copy.
 
