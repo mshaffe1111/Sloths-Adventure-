@@ -119,7 +119,10 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (3-8 the direct level, direct/level38.ts: the fern its book hides by (props2: a fern is a bush); its bead, cradles, light-only ledges
   //  and shaft wall draw from their own baked pictures, beadArt.ts and beadRoomArt.ts)
   '3-8': ['props2'],
-  '3-9': ['foe:jaguar', 'foe:ocelot'],
+  // (3-9 the direct level, direct/level39.ts: the stranger's lane roller in beat 5 (a plain pangolin, foe:pangolinMum) and the cub's body
+  //  (the jaguar); the want kit's creatures, the parades, the chimney and the hall mouth draw from their own baked pictures (w39Art.ts,
+  //  paradeArt.ts, friendsArt.ts); the old hand-built 3-9's ocelots are no longer drawn)
+  '3-9': ['foe:jaguar', 'foe:pangolinMum'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],
   '4-6': ['foe:goldsnake', 'props2'],
