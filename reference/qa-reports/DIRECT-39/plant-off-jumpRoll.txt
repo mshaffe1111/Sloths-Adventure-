@@ -1,0 +1,28 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":205.5,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":true,"time":241,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+kid normal: 2/2 SOME PASS (plant not caught)
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":162,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":157.5,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+kid easy: 2/2 SOME PASS (plant not caught)
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":565.8,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":true,"time":391.7,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+adult normal: 2/2 SOME PASS (plant not caught)
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":true,"time":146.5,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":true,"time":149.1,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+adult easy: 2/2 SOME PASS (plant not caught)
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":true,"time":405,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":true,"time":420.3,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+child normal: 2/2 SOME PASS (plant not caught)
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":true,"time":265.1,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":true,"time":279.6,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+child easy: 2/2 SOME PASS (plant not caught)
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":true,"time":212.8,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":194.2,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+middle normal: 2/2 SOME PASS (plant not caught)
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":true,"time":189.8,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":true,"time":193.3,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+middle easy: 2/2 SOME PASS (plant not caught)
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":185.6,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":187.8,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":3,"used":3},"stuck":[]}
+expert normal: 2/2 SOME PASS (plant not caught)
+3-9 plant off:jumpRoll: 0/9 bot/setting lines FAIL NOT CAUGHT

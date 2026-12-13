@@ -318,18 +318,6 @@
   "why": "unused on 2026-10-31 (start of the gate)"
  },
  {
-  "id": "src/game/puzzleAtlasData.ts#b4",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
-  "id": "src/game/puzzleAtlasData.ts#b9",
-  "owner": "lead (shared art)",
-  "world": "shared",
-  "why": "unused on 2026-10-31 (start of the gate)"
- },
- {
   "id": "src/game/puzzleAtlasData.ts#b14",
   "owner": "lead (shared art)",
   "world": "shared",
