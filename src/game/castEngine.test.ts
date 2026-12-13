@@ -42,12 +42,21 @@ const walkTo = (e: Eng, input: { state: { right: boolean; left: boolean } }, x: 
 const punch = (e: Eng, input: { state: { punchPressed: boolean } }, n = 14) => { input.state.punchPressed = true; step(e, 1); input.state.punchPressed = false; step(e, n); };
 
 test('a stage that names no cast has none: its animals are still predatorAI\'s', () => {
-  // (3-9 The Prowler's Ring: hand-built, its animals on predatorAI, no cast named. 1-9 was this test's stage until it rolled on gen2
-  //  with a boa cast, BUILD-19 11-18)
-  const { e } = makeEngine('3-9');
+  // (5-8: hand-built, its animals on predatorAI, no cast named. 3-9 The Prowler's Ring was this test's stage until 3-9 became the direct
+  //  level "Everyone Who Hurried" with a cast (DIRECT-39, 12-12; held below); 1-9 was before it, until it rolled on gen2 with a boa cast)
+  const { e } = makeEngine('5-8');
   assert.equal(e.cast, null);
   step(e, 30);
   assert.ok(e.enemies.length > 0 && e.enemies.every((q: Enemy) => q.kit === undefined), 'not one of its animals has kit state');
+});
+
+test('3-9 Everyone Who Hurried (direct/level39.ts): its animals are the kit\'s, the want bodies (the mum, the cub) and the stranger\'s lane roller', () => {
+  const { e } = makeEngine('3-9');
+  assert.ok(e.cast, 'a cast');
+  step(e, 30);
+  assert.deepEqual(e.enemies.map((q: Enemy) => q.type).sort(), ['jaguar', 'pangolinMum', 'pangolinMum']);
+  assert.ok(e.enemies.every((q: Enemy) => q.kit !== undefined), 'every one of its animals is the kit\'s');
+  assert.deepEqual(e.enemies.map((q: Enemy) => q.kitWant ?? null).sort(), ['cub', 'mum', null].sort());
 });
 
 test('1-3 Branch Snakes, as the game builds it: the engine starts its cast itself, from the stage\'s own data, on both settings', () => {

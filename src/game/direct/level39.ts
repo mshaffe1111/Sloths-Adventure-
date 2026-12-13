@@ -47,9 +47,10 @@ export const X = {
   crowd: { x0: 2900, x1: 40, trigger: 260 }, sayStart: 400, sayStartPokey: 520,
   /** beat 2: the bat in the only gap (3-81's): her teach line before it; its post, the empty hook beside it, the gap's wall */
   sayBat: 3300, bat: 3900, hook: [3735, 3810] as const, hookUp: 160, batWall: 3980, wallH: 330,
-  /** beat 3: the pangolin mum in her lane, laid free (her first roll slow and harmless); the pup's bank east of it (three steps up, three
-   *  down), her pup on its top; the room the pup is carried in; her wall past the bank */
-  mum: 5000, lane: [4800, 5700] as const,
+  /** beat 3: the pangolin mum in her lane, laid free (her first roll slow and harmless), her post at its FAR end facing him: she sees
+   *  him 1,400 px off (PANGOLIN_MUM.engage), so the free roll comes toward him as he walks up, on his screen, never while he is still
+   *  at the bat; the pup's bank east of it (three steps up, three down), her pup on its top; the room the pup is carried in; her wall */
+  mum: 5650, lane: [4800, 5700] as const,
   bank: [{ x0: 5850, x1: 6000, y: Y.bank[0] }, { x0: 6000, x1: 6150, y: Y.bank[1] }, { x0: 6150, x1: 6550, y: Y.bank[2] },
     { x0: 6550, x1: 6650, y: Y.bank[1] }, { x0: 6650, x1: 6750, y: Y.bank[0] }] as const,
   pup: 6400, room: [4700, 6800] as const, mumWall: 7250,
@@ -143,7 +144,7 @@ function layout(s: Setting): DirectLayout {
       // (her lane: laid free, her first roll comes slow and harmless; her pup on the bank's top, carried DOWN its steps to her: she holds
       //  while he carries it in her lane; given (a tap by her) she curls round it, calmed where she is, and her wall lifts at once)
       wants: [{
-        id: 'mum', kind: 'pangolinMum', x: X.mum, floor: Y.ground, facing: 1, lane: { x0: X.lane[0], x1: X.lane[1] },
+        id: 'mum', kind: 'pangolinMum', x: X.mum, floor: Y.ground, facing: -1, lane: { x0: X.lane[0], x1: X.lane[1] },
         opens: wall(X.mumWall), say: { point: LINES_39.mumPoint },
       }],
       gives: [{ id: 'mum', item: 'pup', at: { x: X.pup, floor: Y.bank[2] }, to: { x: X.mum, floor: Y.ground }, x0: X.room[0], x1: X.room[1] }],

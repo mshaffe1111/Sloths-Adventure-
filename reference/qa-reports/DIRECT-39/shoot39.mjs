@@ -82,7 +82,7 @@ try {
       console.log('shot', path.basename(file), JSON.stringify(await state()));
     };
     const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 99; }, [x, y, facing]);
-    const walk = async (to, y, px = 9) => { for (let i = 0; i < 400; i++) { const done = await read(([to, y, px]) => { const p = window.__engine().player; if (Math.abs(p.x - to) < px) return true; p.x += Math.sign(to - p.x) * px; p.y = y; p.vx = 0; p.facing = to > p.x ? 1 : -1; return false; }, [to, y, px]); if (done) break; await step(34); } };
+    const walk = async (to, y, px = 24) => { for (let i = 0; i < 400; i++) { const done = await read(([to, y, px]) => { const p = window.__engine().player; if (Math.abs(p.x - to) < px) return true; p.x += Math.sign(to - p.x) * px; p.y = y; p.vx = 0; p.facing = to > p.x ? 1 : -1; return false; }, [to, y, px]); if (done) break; await step(34); } };
     const W = (id, fn) => read(([id, src]) => { const e = window.__engine(); const r = e.wants.runs.find((q) => q.row.id === id); return new Function('e', 'r', src)(e, r); }, [id, fn]);
     const calm = (ids) => read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ids);
 
@@ -103,9 +103,11 @@ try {
     await step(600);
     await shot('01-start-card', true);
     await clear();
-    await step(2600);
+    // (he walks on into them: the crowd left x 2900 as he passed 260; walking toward it they meet near x 1300)
+    await walk(1150, F);
+    for (let i = 0; i < 40; i++) { await step(250); const near = await read(() => { const e = window.__engine(); const pa = e.pieces.find((q) => q.kind === 'parade'); return pa ? pa.runs[0].runners.some((q) => q.phase === 'run' && Math.abs(q.x - e.player.x) < 150) : false; }); if (near) break; }
     await shot('01-crowd-passing');
-    await step(1500);
+    await step(1200);
     await shot('01-crowd-passing-2');
 
     // ---- beat 2: the bat
@@ -165,7 +167,7 @@ try {
     await stand(7420, F);
     await step(600);
     await shot('04-sal-waits');
-    await walk(7900, F, 5);
+    await walk(7900, F, 8);
     await shot('04-sal-following');
     await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'doze'; q.l.was = 'follow'; q.l.x = 8200; q.l.y = 1070; e.player.x = 8340; const z = e.currentStage.zones.find((z) => z.kind === 'spore'); const c = z.period; e.gameTime = Math.ceil(e.gameTime / c) * c - z.active * 0.5; });
     await step(200);
@@ -184,9 +186,9 @@ try {
     // ---- beat 5: two at once: the sibling across the stranger's lane
     await stand(9900, F);
     await step(500);
-    await walk(10300, F, 5);
+    await walk(10300, F, 8);
     await shot('05-two-at-once-1');
-    await walk(10560, F, 4);
+    await walk(10560, F, 8);
     await shot('05-two-at-once-2');
     await step(800);
     await shot('05-two-at-once-3');
