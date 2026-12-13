@@ -86,9 +86,7 @@ const w8Entry = (stage: number, o: Partial<Gen2Entry> = {}): Gen2Entry => ({
 // main 73e7bed0's record exactly; the median is 5, so 5-9's Easy goal is unchanged)
 // (re-measured 11-27 by INT-R5 on the release-0.10.4 merge abdc6e4d1, after the bot root fix C14 (t-eng-thumb-wip 35d5252c2): 14, 13,
 // 17, 18, 5, 5; the kid now reaches far more than 5, so the record no longer sets the goal (Matt 11-26 7:30 PM ET, R-165.496: "Keep it at 5"))
-// (re-measured 12-12 by ENG-39B after the lip-hoist fix (engine.ts: never hoisting one walking off a lip): 14, 13, 17, 17, 5, 5; seed 2
-// trial 1 18 -> 17, and the same tree minus the two lip lines measures 14, 13, 17, 18, 5, 5. The goal stays 5)
-export const KID_RUNS_59 = [14, 13, 17, 17, 5, 5] as const;
+export const KID_RUNS_59 = [14, 13, 17, 18, 5, 5] as const;
 /** 5-9's Easy goal: DATA (Matt, R-165.496: 5 of 18), never derived from a bot's runs; firstTimerBot.test.ts only checks the kid can reach it */
 export const EASY_GOAL_59 = 5;
 
