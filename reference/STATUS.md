@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -564,3 +564,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   flipped runs traced: each parts at a refused walk-off hoist, and each new failure is 915 px+ from any refused hoist (the 5-7 56/57 px
   steps ENG-39B saw, set-down loops on 4-2/4-5/6-3/6-7, arena goal counts on 5-9/6-9). By the lead's 5:12 PM rule (within 2 the fix
   stands) the fix stands; (b) names which set-down loops are ENG-BAT job 5's class. (b) ~11:00.
+- 10:36 PM ENG-BAT (c) for jobs 1-4 + 4b: CODE HEAD e9ad5b76e (REPORTED: every planted RED, friendsBots/helpBots identical,
+  drawcheck 3-9 0.00 PASS both, touched 375/375, lock 102/102 vs db2b3351a; pupCarry (normal) the inherited one). The lead ran
+  accept.ts: FAIL on PROOF, not a red: its touched log starts 'TAP version 13' (run from a list, not touched.ts) and its lock log starts
+  with the stage list; neither names e9ad5b76e. NOT accepted yet: it re-runs both on a clean e9ad5b76e with the hash printed first
+  (never hand-edited) while job 5 waits for ENG-LIP. Job 5 dry run (REPORTED): firstTimerBot 12/12, tierBots 9/9 (W1 has no
+  put-back landings, so the 1-1 calibration does not move), W2 so far 3 lines moved on 2-3, time only. DIRECT-39 folds e9ad5b76e in.
