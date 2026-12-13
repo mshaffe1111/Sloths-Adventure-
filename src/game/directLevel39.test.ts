@@ -73,7 +73,7 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
   }
   for (const w of Object.values(WORDS)) assert.equal(DOT_LINES.filter((r) => r[4] === w || r[5] === w || r[6] === w).length, 1, w);
   const way = DOT_LINES.find((r) => r[0] === 'way.3-9')!;
-  assert.deepEqual([way[4], way[5]], ['Slow is how you notice who needs you.', 'Slow is how you notice who needs you.']);
+  assert.deepEqual([way[4], way[5]], ['Slow is how I notice who needs me.', 'Slow is how I notice who needs me.']);
   for (const s of SETTINGS) {
     const said = all(s, 'says');
     assert.deepEqual(said.map((x) => x.text).sort(), SAYS.map(([k]) => WORDS[k]).sort(), `${s}: the lines laid as says`);

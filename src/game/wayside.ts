@@ -120,7 +120,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: pokey('start', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
       7: dot('half', 'I can still hear it humming. It\'s being very patient with us.'),
       8: pokey('half', 'It goes the speed it goes. So do I.'),
-      9: pokey('half', 'Slow is how you notice who needs you.'),
+      9: pokey('half', 'Slow is how I notice who needs me.'),
     },
     hurt: [
       hDot('That was the dark\'s fault. I\'ll keep saying so until we\'re out.'),
