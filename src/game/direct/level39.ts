@@ -64,8 +64,9 @@ export const X = {
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
   /** beat 8: the collar pair, said on the cub's COLLAR moment (want:cub:collar: calmed, it sits up and shows its iron collar, him seated
-   *  beside it on the bough: both on screen), not on his x; x is its floor (the bough's start, before his seat). Hers, then his */
-  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:collar',
+   *  beside it on the bough: both on screen), not on his x; x is its floor (the bough's start, before his seat). Hers, then his on the
+   *  next moment (want:cub:go, 1.4 s on: two lines due in ONE frame say only the last, engine.ts's hint loop) */
+  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:collar', collarPokeyOn: 'want:cub:go',
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
@@ -184,7 +185,7 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '8 the collar', x0: BEATS.b8[0], x1: BEATS.b8[1],
-      says: [{ x: X.sayCollar, text: LINES_39.collar, story: 'Dot', on: X.collarOn }, { x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey', on: X.collarOn }],
+      says: [{ x: X.sayCollar, text: LINES_39.collar, story: 'Dot', on: X.collarOn }, { x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey', on: X.collarPokeyOn }],
     },
     {
       name: '9 the friends\' chimney', x0: BEATS.b9[0], x1: BEATS.b9[1],

@@ -91,7 +91,7 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     assert.ok(at('bat').x < X.hook[0] && X.hook[0] - at('bat').x >= 300, "the bat's teach line well before its hook");
     assert.ok(at('hurry').x > X.sal2 && at('hurry').x < X.sal2Wall + 100 && at('hurryPokey').x > X.sal2Wall && at('hurryPokey').x < X.sayCub, 'the hurry pair at the end of beat 5: hers as he brings the sibling home, his past its wall');
     assert.ok(at('cub').x < X.vine && at('cub').x < X.teachAt - 300, "the cub's teach line before its arena");
-    assert.ok(at('collar').on === 'want:cub:collar' && at('collarPokey').on === 'want:cub:collar', 'the collar pair waits on the cub showing its collar');
+    assert.ok(at('collar').on === 'want:cub:collar' && at('collarPokey').on === 'want:cub:go', 'hers waits on the cub showing its collar, his on it standing to go (two lines due in one frame say only the last)');
     assert.ok(at('collar').x >= X.bough[0] && at('collar').x <= X.seat[0] && at('collarPokey').x === at('collar').x, "its floor at the bough, before his seat");
     assert.ok(said.indexOf(at('collar')) < said.indexOf(at('collarPokey')), "hers, then his");
     assert.deepEqual(at('bat').about, ['bat']);
