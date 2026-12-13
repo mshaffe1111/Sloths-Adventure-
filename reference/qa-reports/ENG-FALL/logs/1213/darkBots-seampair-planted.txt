@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+not ok 1 - a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  ---
+  duration_ms: 19683.125427
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/darkBotsPLANT.test.ts:257:1'
+  failureType: 'testCodeFailure'
+  error: 'no rim gone over again and again (the most over one rim: 33)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/darkBotsPLANT.test.ts:262:10)
+    async onDarkToy (/home/user/Sloths-Adventure-/src/game/gen2/darkHarness.ts:48:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 20520.463381
+EXIT 1
