@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -596,3 +596,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 10:53 PM ENG-BAT scratch pre-check (REPORTED): ENG-LIP 15b77e5b4 + e9ad5b76e merge clean; job 5 leaves the six named loops and 2-1
   child N 11 byte-identical: they are life-loss respawns and short nudges, not a splash-back judged a landing. RULED: not job 5's and
   not ENG-BAT's -> Next (bot line); within ENG-LIP's 'down 2 or less'. riverRide #17/#21 (child N 11) red with or without job 5: job 6.
+- 10:59 PM ENG-BAT JOB 6 VERDICT (REPORTED, traced): 2-1 child N 11 stands at the upstream log's front (firsttimer.ts:4984) when neither
+  the next log (judged with his mean hold) nor the bank (92 px, past its 80) qualifies, and rides back five times. Fix on scratch: in
+  that stand, tablePick over the logs and bank within 200 px (ENG-PLANT-c's rule); riverRide 28/28 on scratch, N 11 to the shrine.
+  ACCEPTED in kind; its sizing markers stay scratch-only (no switch in committed code). Commits on ENG-LIP's accepted hash.
