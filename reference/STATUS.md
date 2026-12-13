@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -29,7 +29,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ENG-39B ACCEPTED 8:03 PM (pangolin, salamander, danger rim; lip fix OUT); ENG-39C ACCEPTED 8:16 PM at 1c3043be7 (parade,
   chimney, ENG-39B merged). ENG-CI ACCEPTED (rides the release). NEW ON THE PATH: ENG-LIP (the lip hoist
   catches a sloth walking off a ledge end; pupCarry.test is RED on it and sits on deploy.yml's suite line), ~3-4 h from GO.
-  DIRECT-39 STARTED 8:16 PM (plan due in 15 min), 2-3 h, beside ENG-LIP; then the release. Honest read for Matt: 'push' tomorrow morning.
+  DIRECT-39 laid and traced (4/4); it waits on ENG-LIP (final ~11:45 PM) and ENG-BAT (jobs 1-4 ~11:30 PM; job 5, the kid bot's
+  put-back, ~2 h after ENG-LIP lands). Then DIRECT-39's re-runs (~1 h), the release's full set (~2-3 h), the lead's play.
+  Honest read for Matt: 'push' tomorrow morning, more likely mid-morning than early.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
@@ -513,3 +515,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 9:56 PM ENG-BAT plan (a) read: GO on all five (glow baked once into an offscreen picture, counted-gradient test; FONT_UI 700;
   PieceHost.focus on him + the coming root, no new camera path; sayLaid for both want lines; job 5 traced first). Holds: the 4x
   before/after still; friendsBots 3-77 1-12 line for line after job 3 alone; job 5's verdict (layout or bot) to the lead before any change.
+- 10:06 PM ENG-BAT (REPORTED): jobs 1, 2, 4 GREEN with planted REDs (batGlow 200 gradients/200 draws -> <=1; fonts.test; want
+  lines laid 17/17); job 3 GREEN via PieceHost.frame (the giants' existing rule; focus alone can't fit 465 px under the band sideways),
+  friendsBots 3-77 1-12 base vs job-3 head IDENTICAL. JOB 5 VERDICT ACCEPTED: THE BOT. 3-9 seed 29 kid N walks off the far ledge,
+  presses late from below the lip, hits the top's face, splashes back 8 px higher than his take-off, and firsttimer.ts after() calls
+  that put-back a landing (ok = p.y < j.y-6); its spot memory then drifts out of its 60 px window, so it repeats a short single.
+  RULED: jobs 1-4 as one code head now (DIRECT-39 merges it); job 5 (a put-back landing is a FAIL) dry-run sized on scratch, then
+  committed on top of ENG-LIP's accepted hash so the 1-1 calibration is recommitted once; job 5's bar = ENG-LIP's for a bot-wide
+  change; 2 h from the merge. ENG-LIP's seed 11 (2-1 back river, the same file) is ruled at its (b).
