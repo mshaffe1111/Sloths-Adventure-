@@ -24,6 +24,8 @@ sign for every creature (the kit's bloom); one cheap "not that" bump, never a st
  2 the bat that wants company (~1,600 px): it hangs by an empty hook over a shut gap; he hangs on the hook beside it 2 s; it flips to
    match him; the gap opens. THE LOOP IS TAUGHT HERE: the tell, the kind act, the calmed sign, with Dot's teach line before it.
  3 the pangolin mum (~2,600 px): her first roll slow and harmless; then jump her rolls, climb to her pup, carry it down to her.
+   (No carry off a bare ledge end: the engine's lip hoist can catch him there, ENG-LIP, not fixed yet; bring the pup down by a
+   slope, a step or a drop off a lip-dressed edge the bots pass.)
  4 the blind salamander (~2,800 px): lead it home at its pace (110 px/s) past spore puffs; get 300 px ahead and it turns back; its
    crack lights the way on.
  5 two at once (~2,400 px): lead the salamander's sibling across the pangolin's rolling lane: the order and the timing are the puzzle.

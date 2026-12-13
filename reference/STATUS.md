@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 6:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -33,7 +33,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~9:30 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. Final runs on 25193ec42; (c) ~7:00 PM, hard stop 7:22 PM.
+- ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. The lip fix taken OUT; touched again, rim stills, drawcheck; hard stop
+  8:30 PM, checks only.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merges ENG-39B's final hash when the lead accepts it.
 - ENG-CI session_01FhBbYMM7VRpWuy81ehCR19, Opus high: every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
@@ -46,7 +47,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
-3. Carried engine items: validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
+3. Carried engine items: ENG-LIP (the lip hoist catches a sloth walking off a ledge end, live; ENG-39B's fix moved 2-1's
+   river-log and 2-2's pad bots and the 1-1 calibration: trace every world's bots, judge the feel, recommit the calibration);
+   validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
    verdicts are unsound: ENG-39C 12-12); Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
    sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
@@ -315,3 +318,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   each way (cliff 215). RULED (a), 54 at 14/14, no paint. Its seeds 1-12 at 963bce336: 8/9 lines PASS; the one FAIL (child E s7)
   was its own 'step used' detector (the never-steps plant on that seed fails, so the step WAS used). It proposed a 10 px band:
   REFUSED as a loosened check; the detector reads the engine's ground contact (grounded ON the step), with the frame in the log.
+- 7:01 PM ENG-39B STOP-AND-SEND 7:01 PM (REPORTED): touched at 25193ec42 3529 pass / 11 fail / 4 todo: 6 inherited (validate 5, stumps 1);
+  4 from ITS LIP FIX on LIVE World 1-2 bots (padRide 2-2, riverRide 2-1 x3: base 55/55, head 51/55, head minus the lip lines
+  55/55); tierBots' 1-1 calibration replay (all 200) fails, likely the lip fix too. RULED (A): the lip fix comes OUT (it changes
+  how Pokey rides live 2-1 logs and 2-2 pads, unjudged, and breaks the 1-1 calibration); it becomes its own engine job ENG-LIP
+  with this evidence. Cost to 3-9: carrying the pup off a 60 px bank can stall at the lip, so DIRECT-39 lays the mum's lane
+  without a carry off a bare ledge end. The 5:23 PM 'THE LIP FIX STANDS' is withdrawn: that proof looked at World 5 only (the
+  lead's rule missed Worlds 1-2's bot tests). ENG-39C merges the post-revert hash at once; hard stop 8:30 PM.
