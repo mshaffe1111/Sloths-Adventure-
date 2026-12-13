@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -42,8 +42,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
   15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
-- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. The 3-1 sweep + fixture into one new head, touched on it,
-  castBots whole; hard stop 1:30 AM (ruled 9:05 PM), checks only. Ruled (B): touched runs on as information; ENG-FALL -> 4-1's release.
+- ENG-TOOLS STOPPED (ruled B): ENG-FALL's code head 5292ced97 not accepted; its EXACT NEXT STEP opens tomorrow's first job (4-1's release).
 - ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat from 1c3043be7. Brief briefs-1212/eng-bat.txt (five jobs:
   the bat glow baked once, the salamander's font, the friends' root framing sideways, the want lines on Normal, the chimney's lit
   ledge vs a kid's short hop). STARTED 9:52 PM; budget 2 h 15, hard stop 3 h 30. DIRECT-39 merges its hash.
@@ -579,3 +578,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   E within 2 per line the fix stands; the four set-down loops go to ENG-BAT job 5; 7-7 child N 7's walk-off loop -> Next (bot line).
   DIRECT-39: diagnosing why the collar card frame shows no card (5 diagnostic commits to 3798470ee); beat 9 not re-shot yet.
   ENG-TOOLS: touched as information, no new push. Look 38 armed.
+- 10:50 PM ENG-TOOLS STOPPED (B). t-eng-fall cfbacc3c8, code head 5292ced97 NOT accepted (REPORT's EXACT NEXT STEP READ: re-point
+  darkBots' seam plant to a walkable seam, assertions unchanged; one new head; touched, lock, castBots, accept). REPORTED: touched on
+  5292ced97 553/557 files (darkBots its own red; stumps, support, validate inherited, base logs named); lock 98/102 (1-1, 3-1, 4-1, 4-6).
+  Job 1 (accept.ts) accepted earlier at b70dfd33d. Cost ~$31.19 (get_session); archived when idle. ENG-BAT (REPORTED): hash-named
+  touched on e9ad5b76e 373/373, extra fonts.test + pupCarry 4/5 (pupCarry (normal) = ENG-LIP's); lock --check running. Job 5 dry run
+  W1-W3 (2160 rows): 56 moved, none pass->fail, 2-7 child N 5 and 7 FAIL->PASS (8 set-downs -> 0), the rest time/lives.
