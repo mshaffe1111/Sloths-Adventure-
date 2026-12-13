@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -559,3 +559,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   e9ad5b76e): the bat's point and calmed, the mum's point, the salamander's point (each of the two salamanders, x 7610 and 9960),
   the cub's point, each laid by Dot with Tips. ENG-BAT (REPORTED): helpBots 3-79/3-78 1-12 IDENTICAL line for line on e9ad5b76e vs
   7552dfd2e; friendsBots 3-77 1-12 identical; touched and lock running; job 5 dry run W1 1-1..1-7: 0 put-back landings.
+- 10:22 PM ENG-LIP (REPORTED): castBots W1-6 base vs head, 558 lines, 268 moved, pass counts: 14 lines lost, 16 gained (most in W5-6;
+  gains up to 6-6 adult N 0/8 -> 6/8; every loss 2: 5-7 child N 5->3, 5-9 kid N 6->4, 6-7 child N 6->4, 6-3 adult N 3->1). All 50
+  flipped runs traced: each parts at a refused walk-off hoist, and each new failure is 915 px+ from any refused hoist (the 5-7 56/57 px
+  steps ENG-39B saw, set-down loops on 4-2/4-5/6-3/6-7, arena goal counts on 5-9/6-9). By the lead's 5:12 PM rule (within 2 the fix
+  stands) the fix stands; (b) names which set-down loops are ENG-BAT job 5's class. (b) ~11:00.
