@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -34,7 +34,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Honest read for Matt: 'push' tomorrow morning, more likely mid-morning than early.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
-- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
+- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): MOVED to the NEXT release (4-1's), ruled 12-12 evening: one test plant
+  (darkBots noSeamWalk) lost its toy's seam to the fix and is re-pointed tomorrow first thing. t-eng-w4grit still rides 3-9's release.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv, Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. GO 8:13 PM;
@@ -69,7 +70,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
-5. Small/old: the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
+5. Small/old: walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
+   refuses walkable joints on Easy (ENG-TOOLS 12-12); the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
    (ENG-LIP 12-12; check the release flow: world map -> 1-1 after a 2-x stage); World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
    lines behind cards; rail lantern snap; deploy.yml test time limits; Candidate CI runs the full set on docs-only lane pushes (paths filter).
 
@@ -528,3 +530,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   and after reads identical (REPORTED max 2/255 per channel); the salamander's z and ? in Outfit 700. friendsBots 3-77 1-12 identical
   (REPORTED). Its bar is running. DIRECT-39 merges 7552dfd2e PROVISIONALLY now for what does not depend on the bots: drawcheck 3-9,
   the lines trace on Normal with Tips, beat 9 and every card frame re-shot; castBots 3-9 waits for ENG-LIP + job 5.
+- 10:09 PM ENG-TOOLS (REPORTED): touched on 5292ced97 301/557 run, 296 pass; darkBots 41/42, 'not ok 10 - a seam read as a way
+  down (noSeamWalk, the plant)', PASSES on e2151c7aa: ENG-FALL's own tower fix removed the plant's seam on draft 3-1 roll 6 (two
+  joints it showed in RealPlay are real walk-under falls on Normal, so the rule is right). The fix is the test's own way (re-point to a
+  roll with a walkable seam, assertions unchanged), but a new head means touched + castBots again, ~2:30 AM. RULED (B): ENG-FALL
+  rides the NEXT release (4-1's); tonight the touched run finishes as information only, every red named; stop at its end or 1:30 AM.
