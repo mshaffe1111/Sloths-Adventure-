@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -14,7 +14,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
 - ART IS THE LEAD'S CALL (Matt 12-12 11:42 PM: "regarding art and feathers and things like that, that's your job to decide. So if
   things are waiting for me, you can go in there and make the decisions."). Nothing waits on Matt but "push" and the app's tool pop-ups.
-- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$21.74 ESTIMATED (keep ~$10 in reserve).
+- Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$21.42 ESTIMATED (keep ~$10 in reserve).
 - 3-9 (Matt 12-04 2:11 PM): the board's mix, beat 9 = THE FRIENDS' CHIMNEY, the cub's thorn collar KEPT. Page:
   `git show origin/t-board-39:reference/design/v2/3-9.md` section 6.
 - World 4 (12-11): the raters' games, 4-2 Wonder Boy III = Matt's pick 10:37 PM; the lead's mix `reference/design/v2/w4-mix.md`
@@ -32,8 +32,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   2. DIRECT-39: merges ee47a6465 (provisional), castBots 3-9, drawcheck, traces, want lines, the re-shoot, ~5:35 PM.
   3. REL-1213 (xhigh): the full set once on the exact head (3-9 + ENG-39A/B/C + ENG-CI + ENG-BAT + ENG-LIP + t-eng-w4grit), ~6-9 PM.
   4. The lead plays 3-9 to the exit both ways, republishes Matt's link, pictures to Matt, his "push", the PR (not a draft).
-- Beside it: ENG-FALL to mergeable (the darkBots plant re-pointed) for 4-1's release; the feather painted while Matt is on (his tap on
-  the painting tool's pop-up); DIRECT-41 (4-1's level) once DIRECT-39 closes.
+- Beside it: ENG-FALL to mergeable (the darkBots plant re-pointed) for 4-1's release; the feather PAINTED 4:17 PM (hf42/cut/feather.webp;
+  wiring it is an engine job before 4-2's level); DIRECT-41 (4-1's level) once DIRECT-39 closes.
 - Done before today (accepted, CHECKED): 3-9's pieces ENG-39A/B/C, ENG-CI, ENG-BAT jobs 1-4 + 4b, ENG-LIP; 4-1's pieces + art;
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
@@ -51,7 +51,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (ENG-FALL now rides 4-1's) -> Matt's "push".
 1b. ENG-BAT jobs 5 + 6 (the kid bot's put-back; the bot's stand at a log's front): checks + acceptance, tomorrow's first job.
-2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
+2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release (ENG-FALL rides it). Then 4-2: ENG-42A accepted; the painted feather
+   (reference/art/hf42/cut/feather.webp) wired over bossFx 'feather' (an engine job) and skills.ts requiredFromStage '4-2' before DIRECT-42.
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
    verdicts are unsound: ENG-39C 12-12); Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
@@ -82,3 +83,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 ## Lane log (today)
 - 4:06 PM START (Matt: "Start", 4:02 PM). Yesterday's page saved to archive/status/2026-12-12.md. GO sent 4:05 PM to ENG-BAT (jobs 5 + 6
   checks on ee47a6465) and DIRECT-39 (merge ee47a6465 provisionally; castBots 3-9, drawcheck, traces, lines, re-shoot). main still db2b3351a.
+- 4:19 PM ENG-FALL2 STARTED 4:08 PM (session_01FhBbYMVUnX8FWC2Fy6npdf, Opus high, engine; t-eng-fall cfbacc3c8; brief briefs-1213/eng-fall2.txt:
+  the REPORT's EXACT NEXT STEP 1-6 on its own base; budget 3 h, hard stop 4 h). REL-1213 brief written (briefs-1213/rel-1213.txt; M3 =
+  t-direct-39 by SQUASH). FEATHER PAINTED (the lead): sandbox 4:11-4:17 PM, 4 takes, s11 kept and cut to 256x64 (LOOKED at the takes and
+  the cut at 3x: clean edge, no mint fringe); ~$0.32 est.; HF-SPEND row; not wired yet.
