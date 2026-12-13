@@ -293,10 +293,12 @@ try {
     await stand(15300, F, 1);
     await step(1200);
     // (the collar card: every bubble seen while he walks up to its line and after, logged, so a card that comes and goes is named)
+    await read(() => { const e = window.__engine(); const cb = e.callbacks; if (!cb.__wrapped) { const og = cb.onGuide; window.__g = []; cb.onGuide = (...a) => { window.__g.push(JSON.stringify([a[0]?.slice?.(0, 40), a[1], a[2], a[3]]).slice(0, 220)); return og?.(...a); }; cb.__wrapped = true; } });
     const bubLog = new Set();
     const watchBubs = async () => { const t = await read(() => [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.slice(0, 70)).join(' | ')); if (t && !bubLog.has(t)) { bubLog.add(t); console.log('  bubble:', t); } };
     for (let i = 0; i < 40; i++) { await read(() => { const p = window.__engine().player; if (p.x < 15480) { p.x += 6; p.facing = 1; } }); await step(34); await watchBubs(); }
     for (let i = 0; i < 30; i++) { await step(100); await watchBubs(); }
+    console.log('  guides:', JSON.stringify(await read(() => window.__g)));
     await cardShot('08-collar-card', "He's wearing one");
     await clear();
     await walk(16890, F, 6);
