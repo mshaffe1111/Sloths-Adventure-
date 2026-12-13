@@ -1,5 +1,28 @@
 # ENG-FALL: no walk-under slot is laid (1-1's finale, 4-1, 4-6), fixed where each is made
 
+## EXACT NEXT STEP (12-12, ENG-TOOLS stopped on the lead's ruling (B), 10:09 PM ET: ENG-FALL rides the NEXT release, 4-1's, not 3-9's)
+Code head **5292ced978231581ab7490f471be4749937c6ba1** is NOT accepted: one red of its own is left, and castBots has not run on it.
+1. **Re-point darkBots' seam plant** (src/game/gen2/darkBots.test.ts, `seamRun` and the two tests on it: "a seam he walks over is no way down"
+   GREEN and "a seam read as a way down (noSeamWalk, the plant)" RED, assertions UNCHANGED). Its toy, draft 3-1 roll 6's seam, was a
+   walk-under joint (e2151c7aa: rise 16 across a 20 px gap at y 8027/8011; rise 20 across 9 px at y 10114/10094), which the band rule now
+   refuses (RealPlay on 3-1 Normal: rises 16 and 20 FELL at gaps 0, 9, 20; logs/1212/riseprobe-gap-3-1.txt), so on 5292ced97 the plant has
+   nothing to bite: `not ok 10 ... one rim gone over again and again (the most over one rim: 1; unlit [])` (passes on e2151c7aa). Find a
+   draft 3-1 roll whose seam is a WALKABLE step (rise <= 14, the way on under it) with reference/qa-reports/ENG-DARK/probes/seamscan.mts
+   (the file's own header names it), on the current head; point `seamRun` at that roll; fix the comment's coordinates; both tests green,
+   and the RED one red with `noSeamWalk` (it is the plant). The lead accepted this in kind (10:09 PM).
+2. Commit it as the ONE new head; push.
+3. On that head, in a clean worktree, one long run at a time: the touched set vs 0a859a10 (tools/team/touched.ts; 557 files tonight), ONE
+   FILE A PROCESS, 3600 s a file (darkBots takes ~31 min under load), the log written the accept.ts way (first line `# touched <hash> base
+   0a859a1022f99e84c76820bcabb83c10df841cf8`, `# file` lines, each file's TAP, `EXIT n`; the assembler used tonight:
+   reference/qa-reports/ENG-FALL/logs/1212/assemble.py). Expected reds, INHERITED (the lead accepts them by hand against their base logs,
+   logs/1212/mixer-base-db2b3351a.txt and validate-base-db2b3351a.txt): src/game/mixer/stumps.test.ts, src/game/mixer/support.test.ts,
+   tools/validate/validate.test.ts. Any other red: trace it the same way (base, e2151c7aa, head).
+4. The lock on that head vs db2b3351a (`lockall --layouts 16 --check` against a base record): expect `98/102`, moved 1-1, 3-1, 4-1, 4-6 only.
+5. castBots base db2b3351a and head, 1-1, 4-1, 4-6, seeds 1-12, both settings, every bot (`--par 4 --rows`), then the compare
+   (logs/1212/castcmp.py): any stage worse on the head -> STOP and send the lead the stage and seed first (the lead's rule).
+6. `npx tsx tools/team/accept.ts t-eng-fall <head>` (from t-eng-accept, or once it is merged): its line in the report; the inherited
+   reds make it FAIL on `# fail` lines by design until accept.ts reads an inherited line (STATUS Next, tools): say so, with the base logs.
+
 Base 0a859a1022f99e84c76820bcabb83c10df841cf8. Branch t-eng-fall. Opus 5.5, high. Start 6:30 PM ET (date); plan sent 6:41 PM; the lead's
 rulings 6:42 PM (A: engine.ts untouched; B: the physical band, proven first in RealPlay) and 7:06 PM (ruling A on the stop: fallJoints on
 the finished stage, with fallValidate as the condition). Budget 2 h from 6:28, hard stop 9:28 PM.
@@ -194,6 +217,16 @@ the joints are clear of it.
 - tierBots' calibration-main.jsonl is recommitted here: any other branch that moves 1-1 recommits it again after this one.
 
 ## Found, not mine
+- (12-12, ENG-TOOLS) **walkBand.ts's STEP_WALK is one number for every stage and setting, but the step-up is not**: RealPlay on 3-1 (logs/1212/
+  riseprobe-gap-3-1.txt): Normal steps up 15 and falls from 16; Easy steps up 20 (ENG-FALL: World 4 Normal falls from 15; 1-1 and Easy step
+  up to 20). So the band rule is 1 px strict on 3-1 Normal and refuses joints Easy walks. Safe (it only refuses), but it moves more layouts
+  than needed: a follow-up for walkBand.ts (the lead puts it on Next).
+- (12-12) **3-1's list against its keep rule**: the sweep 1-292 on db26fe4ae keeps 234; the list holds 102 (the 100, then 5 and 7). 132 kept
+  seeds are unlisted: some stale from before ENG-FALL, some new on its tower; which is which needs a base sweep (STATUS Next: list size, CI
+  minutes, who owns it).
+- (12-12) **seedlist's count line labels every finish-probe refusal 'no way to the exit'** (seed 91's was 'the first climb-down is not an
+  introduce'): split it by reason (STATUS Next, after this merges).
+- (12-12) **the bots have no frond / patience skill** (4-1's cliff-top fern bridge: every tier crosses it only by rescue; on the lead's list, 4-3's pieces).
 - A soft pit floor ending at a thin lip's side at ANY depth still lets him walk off its end into the hole under the lip (pitHoleFill fills
   only to earth within PIT_JOIN; 1-1 is softFalls, so it sets him back). On the lead's next list.
 - The level check's slot rule sees only the flush band (bottom within 2 px); RealPlay falls from rise 15 on Normal (21 on Easy and 1-1). The
