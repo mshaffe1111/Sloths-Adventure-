@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -133,3 +133,10 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   Dot's answer also in lawRects, which any clear spot beats; the lead READ the diff); placer test red on 35045c1b2 and 658132a23 (14/15),
   green 15/15 (REPORTED). DIRECT-39 told to merge 4352103bc and re-shoot on it (hard stop 6:55 PM). ENG-FALL2: touched vs 0a859a10
   running on 87b913b61 (154/557 at 5:09, 0 non-zero). REL-1213 waits at 59ad5f335. ENG-BAT done.
+- 5:50 PM ENG-CAM39 job 2 cards on 4352103bc (scratch merge): 10/10 PASS (REPORTED); the lead LOOKED at the 5 sideways fix frames (bat
+  point: card low over the rock, hook + ring clear; bat teach, cub teach, cub point clear) and the mum point base vs fix (identical).
+  Only 3-9 lays wants (its grep), so no other stage's card can move. DIRECT-39 on 5931a6f39 (4352103bc merged): tests 48/48, drawcheck
+  PASS, 130 stills, 24 card frames, every want beat PASS both shapes; head ff4404e8e (REPORTED). ONE FRAME FAILS: 08-collar-card-sideways
+  (x 15728): the collar card sits behind him and the cub it names is not in view. The lead LOOKED, old (de2589f1e) vs new: the same on
+  both (pre-existing; the lead missed it at 4:20 PM: he checked each line shows, not its subject). Job 3 to ENG-CAM39: measure; if the
+  card covers the calmed cub, the placer keeps clear of a calmed want too; if out of view, numbers first. Hard stop 7:00 PM.
