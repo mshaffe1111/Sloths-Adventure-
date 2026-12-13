@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -555,3 +555,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (lead.ts ledBox) and a landing on a want body report 'punch'/'stomp'; puzzlePlay's empty-handed trader tap calls askedEmpty -> the
   mum's 'punch'; kinds.ts mum notThat ['punch','stomp']. REPORTED: wantTries.test RED 6 on 7552dfd2e, GREEN 8/8 incl. walk-ins and the
   delivery never counting; tsc 0; helpBots/friendsBots and touched running. DIRECT-39 merges it provisionally and re-traces its lines.
+- 10:21 PM 3-9's WANT LINES ON NORMAL: ALL SAID. CHECKED by the lead (t-direct-39 5f8cfb1f8, wantlines-normal-job4b.txt, with
+  e9ad5b76e): the bat's point and calmed, the mum's point, the salamander's point (each of the two salamanders, x 7610 and 9960),
+  the cub's point, each laid by Dot with Tips. ENG-BAT (REPORTED): helpBots 3-79/3-78 1-12 IDENTICAL line for line on e9ad5b76e vs
+  7552dfd2e; friendsBots 3-77 1-12 identical; touched and lock running; job 5 dry run W1 1-1..1-7: 0 put-back landings.
