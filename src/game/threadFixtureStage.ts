@@ -35,6 +35,7 @@ import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -264,6 +265,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   leaf: { id: LEAF_TOY, layout: leafToyLayout, from: '4-1', cfg: { asides: false } },
   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+  feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
