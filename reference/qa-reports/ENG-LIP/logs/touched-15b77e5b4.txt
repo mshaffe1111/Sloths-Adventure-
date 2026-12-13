@@ -1,0 +1,36 @@
+# touched 15b77e5b457349a0ebe61ff7a4e1c9cabc9c4fc3 base e04569e28
+# 34 files (tools/team/touched.ts touchedTests at t-eng-accept b70dfd33d: 33, plus src/game/pupCarry.test.ts, the planted RED) 10:47 PM ET
+# file src/components/keepAwake.test.ts
+# file src/game/beadCamera.test.ts
+# file src/game/cameraBounce.test.ts
+# file src/game/cameraLead.test.ts
+# file src/game/cameraTurn.test.ts
+# file src/game/cameraWall.test.ts
+# file src/game/chaseCamera.test.ts
+# file src/game/chaseTip.test.ts
+# file src/game/climbDownLesson.test.ts
+# file src/game/ctestCoach.test.ts
+# file src/game/dotCoachMarked.test.ts
+# file src/game/dotOnTimeEngine.test.ts
+# file src/game/drumEngine.test.ts
+# file src/game/fernLamp.test.ts
+# file src/game/findWords.test.ts
+# file src/game/ghostPress.test.ts
+# file src/game/goalDone.test.ts
+# file src/game/helpOfferCard.test.ts
+# file src/game/lessonResume.test.ts
+# file src/game/lipWalkOff.test.ts
+# file src/game/modeKeptByRun.test.ts
+# file src/game/plainWalk.test.ts
+# file src/game/puzzleCamera.test.ts
+# file src/game/qaW123.test.ts
+# file src/game/snakeCam.test.ts
+# file src/game/sovereignEngine.test.ts
+# file src/game/stageStart.test.ts
+# file src/game/swingCam.test.ts
+# file src/game/tempoResume.test.ts
+# file tools/inspect/clip.test.ts
+# file tools/inspect/pacerRespawn.test.ts
+# file tools/inspect/padRide.test.ts
+# file tools/inspect/riverRide.test.ts
+# file src/game/pupCarry.test.ts

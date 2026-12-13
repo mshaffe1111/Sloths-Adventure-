@@ -1,7 +1,7 @@
 # ENG-LIP: the lip hoist caught a sloth walking off a ledge's end (engine line)
 
 Branch t-eng-lip, base e04569e28 (ENG-39B's accepted head). Brief: reference/handoffs/briefs-1212/eng-lip.txt (lead branch).
-STATUS: DRAFT, filled as the runs land. Checkpoint (b) pending.
+STATUS: ruled at (b) 10:45 PM ET; final code head 15b77e5b4 (the fix fee74e33e plus the rulings' re-plants and recommit). Final runs below.
 
 ## The fault (CHECKED in code and in frames)
 engine.ts's solid-block loop, the lip hoist (`lipL` / `lipR`, only where `stepHelp` is on): a body a little way over a block's corner
@@ -102,7 +102,19 @@ or lands on the same floor by the early stages' wider landing (engine.ts assistN
 PENDING.
 
 
-## For the lead's ruling at (b) (my proposals; nothing below is applied yet)
+## The lead's ruling at (b) (10:45 PM ET, on REPORT 901bf7c23)
+The lead opened the base/fix pictures of 3-79 v1, 2-1 v16 upright and 1-1 v10, 2-2 v8 sideways before ruling.
+- **A. The feel: ACCEPTED.** The 1-1 calibration recommitted (R-165.59/calibration-main.jsonl, BOTS.md's 12-12 line; run on fee74e33e,
+  whose engine, bots and 1-1 the final head 15b77e5b4 carries unchanged). KID_RUNS_59 unchanged, nothing to re-record.
+- **B. riverRide #49: ACCEPTED,** re-planted at the SAME bar because the engine moved it: UPSTREAM_CASES 16 -> 17 (riverRide.test.ts:221-227).
+- **C. padRide #24: ACCEPTED,** the same: RISE_LIVES 7, 26 -> 15, 19 (padRide.test.ts:82-88).
+- **D. riverRide #44 and #48 (2-1 child Normal 11): RED on t-eng-lip, by ruling.** A bot fault (firsttimer.ts, bankUp at 2-1's back river);
+  not touched, skipped or re-pointed here. Base e04569e28: clean (shrine, 0 rescues, 1 life); head: rescued at x 19,465. ENG-BAT fixes it
+  at the cause, its job 6, on this head; the release ships only when it is GREEN.
+- **E.** Within 2 a line, the fix stands. The four set-down loops go to ENG-BAT's job 5 (it re-checks 4-2 middle N 4, 4-5 kid N 2, 6-3 adult
+  N 2, 6-7 adult N 3); 7-7 child N 7's walk-off loop at block 105's right lip, a bot weakness, to the lead's Next list.
+
+## My proposals at (b), as sent (kept for the record)
 - **A. The feel** (above): accept. Then the 1-1 calibration is re-run and recommitted (tierBots.ts --calibrate, all tiers, both settings,
   variants 1-40): 34 of 200 runs move; every tier's verdict is unchanged (logs/calibration-head-scratch.jsonl). KID_RUNS_59 does not move.
 - **B. riverRide #49, the upstream plant (riverRide.test.ts:221-224):** re-plant at the SAME bar, as ENG-PLANT and ENG-THUMB did when
