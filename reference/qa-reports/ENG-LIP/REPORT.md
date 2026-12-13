@@ -98,8 +98,73 @@ or lands on the same floor by the early stages' wider landing (engine.ts assistN
 | 1-1 expert normal v36 | 180.7 s, lives 0, put-backs 0 | 177.7 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 14.367, x 2573: off #5's right end, 267.7 px/s away, thumb right, carry 0; base back on #5 (top 1557); fix on #3 (top 1557) (the step below) |
 
 
-### castBots, all ten worlds, seeds 1-8, base vs head
-PENDING.
+### castBots, all ten worlds (the lock's 102 stages), seeds 1-8, both settings, base e04569e28 vs head fee74e33e (CHECKED)
+Logs: logs/castBots-base-p1..p5.txt, castBots-head-p1..p5.txt (p4 was stopped at its chain's 2 h limit during 8-9; 8-9 and 8-10 re-ran in
+p4b), the per-run rows compared by tools/castCmp.py: logs/castBots-base-vs-head-all.txt. Every moved run is traced (logs/trace-cast-*.txt):
+each parts at a refused walk-off hoist (the floor he stood on, going away, thumb not back); none never parts, none parts at anything else.
+Every run that flipped pass is in logs/castBots-flips-all.md, with where it parts, why it passes or fails now, and every refused hoist in
+its fix run. 34 runs now fail: in the 23 that name a stuck place, the nearest refused hoist is 613 px or more from it, and in each it is a
+walk-off long before (7-7 child N 7's, 613 px, is one walk-off of the loop below); the other 11 end one to four short of an arena's goal (8)
+or are rescued with no place named (3: 6-3 adult N 8, 6-7 adult N 4, 8-5 child N 5). The failures are bot weaknesses on the new timing: a stand at a step (5-7's 56/57 px steps, as ENG-39B
+saw), set-down and fall-back loops (ENG-BAT's job 5 has 4-2, 4-5, 6-3, 6-7), arena goal counts on 5-9, 6-9, 7-3, 7-5, 7-9 (the door stays
+sealed one to four short, and the same flips the other way on others), and 7-7 child N 7's walk-off loop at block 105's right lip (the
+lead's Next list). Pictures: one place a stage for the runs that now fail, and the World 1-2 places whose lives moved by 2+ or hits by 3+
+(at most 2 a stage); three places each set did not reproduce the base's catch on the page (moving hazards differ between tries), named in
+logs/shots-cast-*-base.txt (putBack false).
+
+Totals: 918 lines (stage x bot x setting), 500 unchanged, 418 moved: 23 with fewer passes, 29 with more; 1320 runs moved.
+
+| world | lines moved | fewer passes | more passes |
+|---|---|---|---|
+| 1 | 46 | 0 | 0 |
+| 2 | 45 | 0 | 0 |
+| 3 | 23 | 0 | 0 |
+| 4 | 43 | 2 | 2 |
+| 5 | 44 | 7 | 2 |
+| 6 | 67 | 5 | 12 |
+| 7 | 38 | 5 | 3 |
+| 8 | 47 | 2 | 3 |
+| 9 | 36 | 1 | 6 |
+| 10 | 29 | 1 | 1 |
+
+**Lines with fewer passes (each flipped run: why it fails now, where it parts, the nearest refused hoist to its trouble):**
+
+| line | pass | flipped run: base -> head | parts at | nearest refusal to the trouble |
+|---|---|---|---|---|
+| 4-2 middle normal | 7/8 -> 6/8 | seed 4: shrine, goal 1/1, rescues 1, lives 17, hits 0, stuck: x 25921 set down here 8 times | t 123.7, x 17379, off #101's right end, 56.7 px/s away, thumb right | 8542 px (refusal x 17379, trouble x 25921) |
+| 4-5 kid normal | 8/8 -> 7/8 | seed 2: shrine, goal 1/1, rescues 1, lives 14, hits 1, stuck: x 24241 set down here 3 times | t 35.167, x 5923, off #27's right end, 41 px/s away, thumb none | 7507 px (refusal x 31748, trouble x 24241) |
+| 5-1 child normal | 8/8 -> 7/8 | seed 5: shrine, goal 1/1, rescues 1, lives 2, hits 10, stuck: x 17988 nothing in the way the bot can see; x 34901 nothing in the way the bot can see | t 14.2, x 1481, off #2's right end, 115 px/s away, thumb right | 16507 px (refusal x 1481, trouble x 17988) |
+| 5-4 middle normal | 7/8 -> 6/8 | seed 6: shrine, goal 1/1, rescues 1, lives 0, hits 0, stuck: x 22090 on a vine at 22090,252 with no way on; x 24284 on a vine at 24284,315 with no way on; x 28456 on a vine at 28456,238 with no way on; x 35478 on a vine at 35478,313 with no way on | t 25.633, x 4338, off #14's right end, 285 px/s away, thumb none | 17752 px (refusal x 4338, trouble x 22090) |
+| 5-7 child normal | 5/8 -> 3/8 | seed 3: shrine, goal 1/1, rescues 1, lives 0, hits 0, stuck: x 17760 a 56 px waist-high step ahead | t 225.567, x 15507, off #36's right end, 125.2 px/s away, thumb right | 2253 px (refusal x 15507, trouble x 17760) |
+| 5-7 child normal | 5/8 -> 3/8 | seed 7: shrine, goal 1/1, rescues 1, lives 1, hits 9, stuck: x 19007 a 57 px waist-high step ahead | t 213.267, x 16665, off #38's right end, 115 px/s away, thumb right | 2342 px (refusal x 16665, trouble x 19007) |
+| 5-9 kid normal | 6/8 -> 4/8 | seed 1: sealed door, goal 18/21, rescues 0, lives 0, hits 4 | t 24.1, x 5246, off #17's right end, 125.2 px/s away, thumb right | - |
+| 5-9 kid normal | 6/8 -> 4/8 | seed 5: sealed door, goal 20/21, rescues 0, lives 0, hits 5 | t 25.367, x 4626, off #17's right end, 41 px/s away, thumb none | - |
+| 5-9 adult normal | 6/8 -> 5/8 | seed 7: sealed door, goal 20/21, rescues 0, lives 0, hits 2 | t 18, x 4043, off #14's right end, 125.2 px/s away, thumb right | - |
+| 5-9 child normal | 5/8 -> 4/8 | seed 4: shrine, goal 25/21, rescues 1, lives 0, hits 5, stuck: x 12918 a spider near; x 25796 nothing in the way the bot can see | t 80.967, x 6052, off #16's left end, 191.7 px/s away, thumb left | 6865 px (refusal x 6053, trouble x 12918) |
+| 5-9 child normal | 5/8 -> 4/8 | seed 1: sealed door, goal 20/21, rescues 1, lives 1, hits 10, stuck: x 6161 nothing in the way the bot can see; x 18542 a spider near, the way on is 64 px down | t 16.733, x 1688, off #8's left end, 121.7 px/s away, thumb none | 915 px (refusal x 5246, trouble x 6161) |
+| 5-9 middle normal | 7/8 -> 6/8 | seed 1: sealed door, goal 20/21, rescues 0, lives 0, hits 2 | t 29.6, x 5245, off #17's right end, 142.5 px/s away, thumb right | - |
+| 6-3 adult normal | 3/8 -> 1/8 | seed 2: shrine, goal 1/1, rescues 3, lives 12, hits 0, stuck: x 9065 set down here 3 times; x 25632 set down here 3 times | t 5.2, x 1415, off #5's right end, 143.3 px/s away, thumb right | 7650 px (refusal x 1415, trouble x 9065) |
+| 6-3 adult normal | 3/8 -> 1/8 | seed 8: shrine, goal 1/1, rescues 1, lives 7, hits 2 | t 11.867, x 2726, off #10's right end, 41 px/s away, thumb none | - |
+| 6-3 expert normal | 6/8 -> 5/8 | seed 1: shrine, goal 1/1, rescues 1, lives 0, hits 1, stuck: x 7452 the way on is 228 px down | t 19.533, x 3238, off #13's left end, 39 px/s away, thumb none | 4214 px (refusal x 3238, trouble x 7452) |
+| 6-7 adult normal | 3/8 -> 2/8 | seed 3: shrine, goal 1/1, rescues 1, lives 7, hits 2, stuck: x 14688 set down here 3 times | t 26.267, x 2776, off #10's right end, 41 px/s away, thumb none | 11911 px (refusal x 2777, trouble x 14688) |
+| 6-7 adult normal | 3/8 -> 2/8 | seed 4: shrine, goal 1/1, rescues 1, lives 9, hits 1 | t 12.267, x 958, off #5's right end, 171.7 px/s away, thumb none | - |
+| 6-7 child normal | 6/8 -> 4/8 | seed 5: shrine, goal 1/1, rescues 1, lives 0, hits 1, stuck: x 19367 a 310 px wall ahead, an open drop ahead, the way on is 80 px up | t 153.567, x 17615, off #64's left end, 222.3 px/s away, thumb left | 1061 px (refusal x 20428, trouble x 19367) |
+| 6-7 child normal | 6/8 -> 4/8 | seed 6: shrine, goal 1/1, rescues 1, lives 3, hits 3, stuck: x 29404 fell back down from here 8 times | t 125.767, x 15844, off #63's right end, 211 px/s away, thumb right | 2240 px (refusal x 31644, trouble x 29404) |
+| 6-9 child normal | 1/8 -> 0/8 | seed 5: sealed door, goal 19/23, rescues 0, lives 4, hits 15 | t 16.9, x 2248, off #9's right end, 143.3 px/s away, thumb right | - |
+| 7-1 child normal | 8/8 -> 7/8 | seed 1: shrine, goal 1/1, rescues 1, lives 15, hits 0, stuck: x 23185 set down here 8 times | t 11.7, x 1086, off #3's right end, 143.3 px/s away, thumb right | 1000 px (refusal x 22185, trouble x 23185) |
+| 7-3 child normal | 6/8 -> 5/8 | seed 6: sealed door, goal 3/4, rescues 0, lives 4, hits 5 | t 48.167, x 4121, off #16's right end, 90 px/s away, thumb right | - |
+| 7-3 child easy | 5/8 -> 4/8 | seed 8: sealed door, goal 3/4, rescues 0, lives 0, hits 0 | t 205.067, x 23380, off #118's left end, 52.3 px/s away, thumb none | - |
+| 7-5 expert normal | 2/8 -> 1/8 | seed 8: sealed door, goal 14/17, rescues 0, lives 3, hits 4 | t 47.367, x 3761, off #14's right end, 143.3 px/s away, thumb right | - |
+| 7-7 child normal | 8/8 -> 7/8 | seed 7: shrine, goal 4/4, rescues 1, lives 17, hits 4, stuck: x 26429 set down here 8 times | t 46.933, x 4459, off #16's right end, 285 px/s away, thumb right | 613 px (refusal x 25816, trouble x 26429) |
+| 8-5 child normal | 3/8 -> 1/8 | seed 3: shrine, goal 1/1, rescues 1, lives 3, hits 0, stuck: x 9411 the way on is 266 px up; x 9554 fell back down from here 8 times | t 79.567, x 6246, off #24's right end, 143.3 px/s away, thumb right | 3165 px (refusal x 6246, trouble x 9411) |
+| 8-5 child normal | 3/8 -> 1/8 | seed 5: shrine, goal 1/1, rescues 4, lives 22, hits 0 | t 38.833, x 3689, off #14's right end, 171.7 px/s away, thumb none | - |
+| 8-5 expert normal | 6/8 -> 5/8 | seed 3: shrine, goal 1/1, rescues 1, lives 0, hits 0, stuck: x 28769 the way on is 233 px up | t 125.433, x 22712, off #87's right end, 143.3 px/s away, thumb right | 6057 px (refusal x 22712, trouble x 28769) |
+| 9-5 child normal | 6/8 -> 5/8 | seed 2: shrine, goal 1/1, rescues 1, lives 12, hits 19, stuck: x 4187 set down here 8 times | t 57.8, x 3313, off #8's right end, 285 px/s away, thumb right | 874 px (refusal x 3313, trouble x 4187) |
+| 9-5 child normal | 6/8 -> 5/8 | seed 8: shrine, goal 1/1, rescues 1, lives 20, hits 15, stuck: x 5892 fell back down from here 8 times | t 94.4, x 4905, off #15's right end, 115 px/s away, thumb right | 987 px (refusal x 4905, trouble x 5892) |
+| 10-1 middle normal | 6/8 -> 5/8 | seed 7: shrine, goal 1/1, rescues 1, lives 18, hits 12, stuck: x 18085 set down here 8 times | t 110.533, x 12655, off #44's right end, 143.3 px/s away, thumb right | 5430 px (refusal x 12655, trouble x 18085) |
+
+**Lines with more passes:** 4-2 child normal 6/8 -> 7/8; 4-4 child normal 1/8 -> 3/8; 5-4 child normal 6/8 -> 7/8; 5-9 expert normal 5/8 -> 6/8; 6-1 kid normal 2/8 -> 5/8; 6-1 middle normal 7/8 -> 8/8; 6-3 kid normal 1/8 -> 2/8; 6-3 child normal 5/8 -> 6/8; 6-3 middle normal 5/8 -> 6/8; 6-4 child normal 7/8 -> 8/8; 6-5 adult normal 0/8 -> 2/8; 6-6 kid normal 0/8 -> 2/8; 6-6 adult normal 0/8 -> 6/8; 6-6 middle normal 3/8 -> 4/8; 6-9 kid easy 0/8 -> 1/8; 6-9 middle normal 1/8 -> 2/8; 7-3 middle normal 3/8 -> 4/8; 7-5 child normal 2/8 -> 3/8; 7-9 middle normal 0/8 -> 1/8; 8-1 middle normal 5/8 -> 6/8; 8-5 middle easy 7/8 -> 8/8; 8-8 child normal 0/8 -> 1/8; 9-1 middle easy 6/8 -> 7/8; 9-1 expert normal 5/8 -> 6/8; 9-3 child normal 7/8 -> 8/8; 9-5 middle normal 6/8 -> 7/8; 9-5 expert normal 7/8 -> 8/8; 9-8 child normal 5/8 -> 6/8; 10-1 child normal 5/8 -> 6/8
+
 
 
 ## The lead's ruling at (b) (10:45 PM ET, on REPORT 901bf7c23)

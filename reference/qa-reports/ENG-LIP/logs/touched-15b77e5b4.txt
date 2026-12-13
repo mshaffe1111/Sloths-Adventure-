@@ -34,3 +34,102 @@
 # file tools/inspect/padRide.test.ts
 # file tools/inspect/riverRide.test.ts
 # file src/game/pupCarry.test.ts
+ok 1 - C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+ok 2 - C-12: App.tsx keeps the screen on by that rule
+ok 3 - C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+ok 4 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 5 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 6 - 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+ok 7 - 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+ok 8 - upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+ok 9 - sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+ok 10 - the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+ok 11 - the lead eases in with his speed and fades when he stops; backing up or standing takes none
+ok 12 - stopping after a run brings the view to rest: it does not carry on past him and swing back
+ok 13 - every other screen keeps the plain framing: sideways phones, tablets and desktops
+ok 14 - upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+ok 15 - sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+ok 16 - turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+ok 17 - pumping a swing (each swing back turns him round): the view holds steady, no jump
+ok 18 - turning round at the end of a ledge, the landing across the gap is still in view within half a second
+ok 19 - a tower's left wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 20 - a tower's right wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 21 - no tower wall near: 1-1's camera path on a fixed tape is the same, frame by frame, as before (c8a6ee28d)
+ok 22 - chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+ok 23 - chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+ok 24 - chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+ok 25 - chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+ok 26 - the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+ok 27 - the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+ok 28 - the tip holds while he stands on it; a respawn before it makes the whole branch end again
+ok 29 - the lay refuses a tip on a stretch that is not the last
+ok 30 - the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 31 - the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 32 - the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 33 - the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+ok 34 - 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 35 - 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 36 - the testers' stages are all of World 1 (Matt 11-20 2:39 PM ET: the picker), and each builds and plays on both settings
+ok 37 - a new tester on the \#ctest link is coached on the stage picked; off the link the coach stays on 1-1 alone
+ok 38 - on the real engine, starting a picked \#ctest stage on a new phone makes the coach (and only with \#ctest)
+ok 39 - C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+ok 40 - C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+ok 41 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 42 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 43 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 44 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 45 - the engine plays the court's drum on its tempo row: every step on game time, the hold as a life is lost, game time standing through the down
+ok 46 - a stage with no tempo never touches the drum: no drumTick, no drumHold (1-1)
+ok 47 - THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+ok 48 - planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+ok 49 - ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+ok 50 - a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+ok 51 - control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+ok 52 - a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+ok 53 - a tap (punch) made during the beat must not swing at the flag
+ok 54 - goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+ok 55 - the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+ok 56 - C-10b: the help card's chunk fails to load: play goes on, logged as a failed offer, never as an answer he did not give
+ok 57 - C-10: engine.stop() takes the help card down (a quit, or onFatal, under it)
+ok 58 - C-10: stop() while the card is still loading: it never goes up afterwards
+ok 59 - C-11: the pause menu's Resume resumes the stage with no lesson state to hold it
+ok 60 - C-11: no lesson card: not mounted, not on disk, and the engine has no card to wait for
+ok 61 - walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+ok 62 - walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+ok 63 - one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+ok 64 - (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+ok 65 - (b) the jump buffer is the run's, set by the engine as it builds the stage
+ok 66 - one-jump steps: a straight flick with the thumb lifted climbs every one or carries him past it onto safe ground, and every one climbs from its face (leaning either way), in Worlds 1 and 2, three rolls
+ok 67 - dips: every one is left with single flicks (no double or perfect jump needed), in Worlds 1 and 2, three rolls
+ok 68 - the relative dip check: a dip a single flick climbs out of passes; one only a double climbs out of FAILS (planted)
+ok 69 - one-jump steps still count an eagle that sees him at the face: its tell begun there fails the flick; calm, the face climbs (R-165.328, planted)
+ok 70 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (normal)
+ok 71 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (easy)
+ok 72 - a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carryable
+ok 73 - every puzzle room in Worlds 1 and 2 and the kit test room: what he works and what it works are in view together, upright and sideways
+ok 74 - sideways the room camera is as it was: three quarters at the most; upright it may pull back to the sideways size on that phone
+ok 75 - the room camera centre moves smoothly: no jump as the key box grows past the view
+ok 76 - leaving a room the view eases back out, with no jump in the zoom or the camera
+ok 77 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 78 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 79 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 80 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 81 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 82 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 83 - sideways, held HIGH (the box fits): the snake's tell on the bough is whole in the clear view on >= 90% of its frames (it was 0/6), the view never steps more than CAM_RISE_STEP, he never leaves it
+ok 84 - sideways, held LOW (the box cannot fit): he stays whole at the foot of the clear view and the snake is in it >= SNAKE.seen s before it reaches his hands; no snap
+ok 85 - the verdict and the real engine agree: on the squattest phone a 4 s trip is too quick at a middle hold (the tell cut by the HUD, 118 px of trip seen); a 6 s trip is not
+ok 86 - upright, high and low: the tell is whole in the clear view on >= 90% of its frames (the tall view fits the box)
+ok 87 - a snake rising from the foot: the focus keeps the foot's tell in view under him, sideways, at a middle hold
+ok 88 - focusY: the box between the HUD band and the foot, moved as little as does it; too tall, him whole on the side the box reaches further
+ok 89 - gen2's view verdict: a snake too quick to be seen 1 s on the squattest phone sideways is refused; 1-6.md's beat-7 pace passes
+ok 90 - the level check leaves a FALSE liana out of the route (it drops him the step he takes it): 6-3 with every liana false has no swing edge; and the stage's snake faults name a quick snake, a swinging false liana and a missing beat
+ok 91 - ENG-S4, the level's top on the REAL engine (6-3's geometry: a liana hung 124 px under the top of a level 900 tall): the tell is never in the clear view, on any phone either way, and the verdict refuses it on each; hung where the verdict allows it, the engine shows the tell and the snake
+ok 92 - ENG-S4: the verdict judges the view the engine plays: usualZoom is applyZoom's, and settledView's band, height and top clamp match the real engine at rest on a level shorter than the sideways view, a short and a tall one, both ways
+ok 93 - in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+ok 94 - in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+ok 95 - in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+ok 96 - in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+ok 97 - in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+ok 98 - World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 99 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the
