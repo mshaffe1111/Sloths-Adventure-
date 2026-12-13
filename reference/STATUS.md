@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -43,14 +43,14 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat-56 ee47a6465. GO 4:05 PM: its EXACT NEXT STEP (3), the job 5/6 bar,
-  accept.ts. Budget 2 h (6:05 PM), hard stop 7:05 PM.
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: DONE, jobs 5 + 6 ACCEPTED at ee47a6465 (5:24 PM; branch tip eb01924ed, reference/ only after).
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf, Opus high, t-eng-fall cfbacc3c8. GO 4:08 PM (briefs-1213/eng-fall2.txt). Budget 3 h, hard stop 8:08 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, new branch t-eng-cam39 from ee47a6465. GO 4:29 PM (briefs-1213/eng-cam39.txt):
   a wanting animal near him across hands its box to PieceHost.frame's rule. Budget 1 h 30 (6:00 PM), hard stop 7:00 PM.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: STOPPED at de2589f1e ($52.91); resumes after ENG-CAM39 is accepted (not a lane while idle).
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: RESUMED 5:25 PM on t-direct-39 de2589f1e: merge 35045c1b2 (ENG-CAM39), tsc + tests,
+  castBots 3-9 seeds 1-12, drawcheck, want lines, the re-shoot of every want beat + 24 card frames with cards showing. Budget 1 h, hard stop 1 h 30.
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -115,3 +115,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   lock 102/102 (REPORTED); marker run named 27 stages (job 5: 26, job 6: 2-1, 2-7) + 10 sampled; castBots base vs head 44/74. REL-1213:
   M1 18184d814, M2 779ff101a, lock 102/102 byte-identical (log READ: `lock: 102/102 stages unchanged`), pushed 59ad5f335; waits for M3.
   OWNED by REL: a safe-keeping push without [skip ci] started candidate run 49167752185, cancelled within a minute; a push guard added.
+- 5:19 PM ENG-BAT ACCEPTED at ee47a6465 (jobs 5 + 6): the lead RAN accept.ts: `accept: PASS ENG-BAT engine head ee47a6465: touched ... (108
+  files, # tests 962 # pass 961 # fail 0); lock ... (lock: 102/102 stages unchanged)`; the lead READ the castBots rows base eea70dbce vs
+  head on 37 stages (2664 rows): passes 1383 -> 1386, 0 PASS->FAIL (2-7 child N 5 and 7, 5-8 middle E 2 now pass), rescues 8574 -> 8571.
+  No tierBots recommit. ENG-CAM39 accept.ts RUN by the lead: `accept: PASS ENG-CAM39 engine head 35045c1b2: touched (45 files, 234/234);
+  lock 102/102`; drawcheck 3-9 PASS both (REPORTED). Accepted in code; ONE more check asked of it (Dot's teach card vs him and the subject
+  with the view lower sideways). DIRECT-39 resumed to merge 35045c1b2 and re-shoot with cards showing.
