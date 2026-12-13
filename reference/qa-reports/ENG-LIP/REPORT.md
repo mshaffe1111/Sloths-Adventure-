@@ -1,7 +1,8 @@
 # ENG-LIP: the lip hoist caught a sloth walking off a ledge's end (engine line)
 
 Branch t-eng-lip, base e04569e28 (ENG-39B's accepted head). Brief: reference/handoffs/briefs-1212/eng-lip.txt (lead branch).
-STATUS: ruled at (b) 10:45 PM ET; final code head 15b77e5b4 (the fix fee74e33e plus the rulings' re-plants and recommit). Final runs below.
+STATUS: DONE. Ruled at (b) 10:45 PM ET; final code head 15b77e5b4 (the fix fee74e33e plus the rulings' re-plants and recommit); every
+final run below names that hash on its first line. accept.ts: FAIL only on ruling D's two riverRide cases (2-1 child Normal 11, ENG-BAT's job 6).
 
 ## The fault (CHECKED in code and in frames)
 engine.ts's solid-block loop, the lip hoist (`lipL` / `lipR`, only where `stepHelp` is on): a body a little way over a block's corner
@@ -100,7 +101,8 @@ or lands on the same floor by the early stages' wider landing (engine.ts assistN
 
 ### castBots, all ten worlds (the lock's 102 stages), seeds 1-8, both settings, base e04569e28 vs head fee74e33e (CHECKED)
 Logs: logs/castBots-base-p1..p5.txt, castBots-head-p1..p5.txt (p4 was stopped at its chain's 2 h limit during 8-9; 8-9 and 8-10 re-ran in
-p4b), the per-run rows compared by tools/castCmp.py: logs/castBots-base-vs-head-all.txt. Every moved run is traced (logs/trace-cast-*.txt):
+p4b), the per-run rows compared by tools/castCmp.py: logs/castBots-base-vs-head-all.txt. Every moved run is traced, 1,320 of 1,320
+(logs/trace-cast-batch1..6.txt, one row a run in logs/castBots-moved-runs-traced.md):
 each parts at a refused walk-off hoist (the floor he stood on, going away, thumb not back); none never parts, none parts at anything else.
 Every run that flipped pass is in logs/castBots-flips-all.md, with where it parts, why it passes or fails now, and every refused hoist in
 its fix run. 34 runs now fail: in the 23 that name a stuck place, the nearest refused hoist is 613 px or more from it, and in each it is a
@@ -204,11 +206,11 @@ The lead opened the base/fix pictures of 3-79 v1, 2-1 v16 upright and 1-1 v10, 2
 | pupCarry.test all GREEN | base e04569e28: `# tests 3 # pass 2 # fail 1` (normal RED); head: 3/3 in the touched run | logs/base-pupCarry.txt, touched-15b77e5b4.txt |
 | lipWalkOff RED on base, GREEN on head | base: `# tests 3 # pass 2 # fail 1` (normal: "he walked off down to the floor (at 2938, 523)"); head 3/3; with the thumb not read (scratch): `# fail 1` (the thumb-back case, "at 2931, 580") | logs/base-lipWalkOff.txt, touched-15b77e5b4.txt, nothumb-lipWalkOff.txt |
 | riverRide, padRide | padRide all GREEN (#24 re-planted, ruling C); riverRide #49 GREEN (re-planted, ruling B); riverRide #44 and #48 RED by ruling D (2-1 child N 11; base: shrine, 0 rescues, 1 life) | touched-15b77e5b4.txt, head-rolled-units-*.txt |
-| tierBots (the 1-1 calibration replay) | PENDING (rolled units) | head-rolled-units-*.txt |
+| tierBots (the 1-1 calibration replay) | GREEN on the recommitted file: `ok 235 - the committed calibration runs, judged again, give the committed table`, `ok 238 - every committed run (all 200) replays exactly as committed` | logs/head-rolled-units-2.txt |
 | castBots base vs head, no line worse unless ruled | 918 lines: 23 with fewer passes, each by 1 or 2; ruled E (within 2 the fix stands) | logs/castBots-base-vs-head-all.txt |
 | touched run (accept.ts's list at b70dfd33d: 33 files, plus pupCarry) | `# touched 15b77e5b4... base e04569e28`, 34 files: `# tests 166 # pass 164 # fail 2` `EXIT 1`; the 2 are riverRide #44 and #48 (ruling D). validate.test and stumps.test (the inherited 5 + 1) are not on this list | logs/touched-15b77e5b4.txt |
 | lock vs db2b3351a, --layouts 16 | `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-check-15b77e5b4.txt (base file: logs/lock-db2b3351a.json.gz) |
-| the CI rolled units that step the engine (61 files) | PENDING | logs/head-rolled-units-1.txt, -2.txt |
+| the CI rolled units that can step the engine (61 of rolled.units.json's 63 test files; libstage and registrycheck build layouts only) | part 1 (31 files): `# tests 281 # pass 278 # fail 2 # todo 1` (the 2: riverRide #44/#48, ruling D; the todo: chaseBots.test.ts, on the base too); part 2 (30 files): `# tests 262 # pass 262 # fail 0` `EXIT 0` | logs/head-rolled-units-1.txt, -2.txt |
 | helpBots 3-79 / 3-78 seeds 1-12 | every line 12/12, base and head (fee74e33e) | logs/helpBots-*.txt |
 | KID_RUNS_59 | unchanged: the case GREEN on fee74e33e, `# tests 1 # pass 1` | logs/head-kidruns59.txt |
 | text-readers (gates.md: any engine.ts edit) | 15 files `# tests 227 # pass 227 # fail 0` (fee74e33e; engine.ts unchanged since) | logs/head-textreaders.txt |
@@ -231,4 +233,8 @@ The lead opened the base/fix pictures of 3-79 v1, 2-1 v16 upright and 1-1 v10, 2
   both ways in one process and prints the first frame they differ (tools/lipPart2.mts): the 34 calibration runs were traced in about 5 minutes.
 
 ## Hours and cost
-...
+Brief read 8:05 PM ET, checkpoint (a) 8:10, GO 8:11, (b) ruled 10:45, final code head 15b77e5b4 at 10:46, final runs done 11:03 PM ET:
+about 2.9 h from GO (budget 3 h, hard stop 4 h). Cost from get_session: $45.03 at 10:54 PM ET (the final figure goes in the (c) message).
+Where the hours went: traces and the design (0.3 h); castBots base and head on all ten worlds (about 2 h of machine time, shared); the
+picture tool (lipshoot.mjs: the page's 1-1 built its stand-in until the seed list's wait was respected, then the camera's framing; 0.6 h);
+tracing every moved run and flip (0.4 h); the rulings' changes and the final runs (0.3 h).

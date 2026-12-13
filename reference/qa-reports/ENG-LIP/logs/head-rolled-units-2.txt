@@ -166,4 +166,137 @@ ok 134 - the judged flight's ledge forgiveness is the engine's (ENG-PLANT-CI red
 ok 135 - the judged take-off off a drifting log flies as the engine's (ENG-PLANT-CI red 4, Easy 5's last row): a held run at 268 px/s, under the top, the engine's landing 1.5 px inside the target's margin
 ok 136 - the judged take-off off a drifting log flies as the engine's (ENG-PLANT-CI red 4, Easy 5's last row): a held run at 268 px/s, under the top, the engine's landing 1.5 px outside the target's margin
 ok 137 - the judged take-off off a drifting log flies as the engine's (ENG-PLANT-CI red 4, Easy 5's last row): a held run at 285 px/s, the top, the engine's landing 1.5 px inside the target's margin
-ok 138 - the judged take-off off a drifting log flies as the engine's (ENG-PLANT-CI red 4, Easy 5's last ro
+ok 138 - the judged take-off off a drifting log flies as the engine's (ENG-PLANT-CI red 4, Easy 5's last row): a held run at 285 px/s, the top, the engine's landing 1.5 px outside the target's margin
+ok 139 - a vine from a log pressed from a stand is the catch flown: 2-4 kid Easy 35, standing on a log drifting his way at 75 px/s under liana \#4 (CI-11)
+ok 140 - a vine from a log pressed from a stand is judged at every lag his thumb draws: 2-4 kid Easy 19, on log \#73 drifting his way at 80 px/s under liana \#6 (CI-12)
+ok 141 - a stand on a log running his way is a stop he means: 2-4 kid Easy 19, down on log \#48 at 47.4, handed the stand 52 px from its front (CI-13)
+ok 142 - a beat row is started from a floor that stays only on a breath that crosses it: 2-2 adult Normal 4, the latch carried over pads (CI-14)
+ok 143 - a pause on a small log is a stop he means: he never runs off its front while it runs: 2-1 kid Easy 10, log \#116 (CI-15)
+ok 144 - a bare stand is a stop the thumb lets go, its late lift-off kept: 2-1 kid Normal 40 to t 150 (R-165.465)
+ok 145 - the way he keeps is the way he flew: in the air on a jump the jump steers, never the route point lagging under him: 2-1 kid Easy 25 to t 40 (R-165.465 step 1)
+ok 146 - a pad hop is flown from the pad: padRead judges it with the lag decide() then draws, and no press on its way walks him off the front: 2-2 kid Normal 15 to t 170 (R-165.465 step 2)
+ok 147 - a put-back by the game spends the edge plan: a teaching river splashes him back with no life lost, and the lip he left has no plan left armed for it (2-2 child Easy 21 to t 266, R-165.465)
+ok 148 - landed on the very end of a small log, the pause comes: he never walks off a log unpressed within half a second of landing on it (2-1 middle Normal 17 to t 120, R-165.465 step 3)
+ok 149 - a pull-back due on a log running his way is kept where his middle is past its front: the steer on landing is back onto it, never a stand (2-1 child Normal 20 to t 90, R-165.465 C11)
+ok 150 - landed short of a small floor, the walk-on runs him onto it and no pause is drawn from his feet: the upstream river past \#85 crossed with no set-down loop (2-1 kid Normal 29 to t 125, R-165.465 C11)
+ok 151 - set down behind a stood pin, his place is found where he is: a respawn at a flag before the spur counts no falls back (2-2 middle Normal 7 to t 75, R-165.465 C9)
+ok 152 - his middle past a drifting log's front, the log is read by his feet: the river's judged hop is flown, never the edge plan's late press into the water (2-1 child Easy 3 to t 175, R-165.465 C12)
+ok 153 - a put-back by the game spends the edge plan's stand: a stand drawn for the lip he left never holds him where he is set down (2-1 middle Easy 18 to t 12, R-165.465 C12)
+ok 154 - a log running his way, his middle past its end: the feet read leaves it to the edge plan, which flies him to the liana (lianaRide's catch toy, middle Easy variant 2, R-165.465 C13)
+ok 155 - his middle past the front of a log running at him and no judged hop: never a stand at the lip he has passed (2-1 kid Normal 13 to t 110, R-165.465 C14)
+ok 156 - a let-go or log catch on the route is a move beat, busy for its whole time (2-4 seed 1, Normal)
+ok 157 - a let-go's wait on a LOCKED court is lockedDrops' (one pairing), on an unlocked river lianaDrops' grid (the tempo toy, w2TempoToy)
+ok 158 - the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 159 - keep: middle, normal crosses the pads and reaches the shrine
+ok 160 - keep: middle, easy crosses the pads and reaches the shrine
+ok 161 - keep: child, normal crosses the pads and reaches the shrine
+ok 162 - keep: child, easy crosses the pads and reaches the shrine
+ok 163 - planted: with keepHopping off, the keep pond takes a bot the skill carries across
+ok 164 - the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 165 - rise: middle, normal crosses the pads and reaches the shrine
+ok 166 - rise: middle, easy crosses the pads and reaches the shrine
+ok 167 - rise: child, normal crosses the pads and reaches the shrine
+ok 168 - rise: child, easy crosses the pads and reaches the shrine
+ok 169 - the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 170 - breath: middle, normal crosses the pads and reaches the shrine
+ok 171 - breath: middle, easy crosses the pads and reaches the shrine
+ok 172 - breath: child, normal crosses the pads and reaches the shrine
+ok 173 - breath: child, easy crosses the pads and reaches the shrine
+ok 174 - planted: with breath off, the breath pond takes a bot the skill carries across
+ok 175 - the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 176 - spur: middle, normal crosses the pads and reaches the shrine
+ok 177 - spur: middle, easy crosses the pads and reaches the shrine
+ok 178 - spur: child, normal crosses the pads and reaches the shrine
+ok 179 - spur: child, easy crosses the pads and reaches the shrine
+ok 180 - planted: with outBack off, the spur pond takes a bot the skill carries across
+ok 181 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+ok 182 - OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+ok 183 - OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+ok 184 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+ok 185 - the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+ok 186 - a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+ok 187 - a walking animal still reads as a fight or its trick, never the freeze (normal)
+ok 188 - a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+ok 189 - a walking animal still reads as a fight or its trick, never the freeze (easy)
+ok 190 - the move letter: a posted animal stillness beats is L, a plain animal F
+ok 191 - enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+ok 192 - a fall is held to the engine's fall cap: 5,955 px takes 6.5 s, not 2.6
+ok 193 - a fall off a ledge lands on the first wood under it, never on wood under that
+ok 194 - a stage that travels DOWN is walked floor by floor: every storey is stood on, in order
+ok 195 - PLANTED: a down stage whose tower is cut short reads short
+ok 196 - a jump across a low step to a ledge past it still lands (the arc passes over the step)
+ok 197 - a tall block beside a ledge shuts that way down: the fall does not pass through its body
+ok 198 - a roof root over a floor an animal that leaps holds is crept at the root's speed, not walked under
+ok 199 - a roof root nobody holds is walked under at a run, as the bots walk it
+ok 200 - in the glowworms' dark he stands at a rim until the landing's light wakes; a light an earlier stop woke costs nothing
+ok 201 - the step fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+ok 202 - planted: the step pond with a bar that bites without its creak is refused by the stage's verdict
+ok 203 - step: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 204 - step: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 205 - step: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 206 - planted: with offBefore4 off, the step pond bites a bot the skill carried across unbitten
+ok 207 - the wave fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+ok 208 - planted: the wave pond with a bar that bites without its creak is refused by the stage's verdict
+ok 209 - wave: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 210 - wave: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 211 - wave: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 212 - planted: with offBefore4 off, the wave pond bites a bot the skill carried across unbitten
+ok 213 - (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 214 - (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 215 - (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 216 - (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 217 - (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 218 - (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 219 - (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 220 - (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 221 - (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 222 - (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 223 - (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 224 - planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+ok 225 - planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+ok 226 - a kit sweeper reads as its watched stretch (E), never a fight (normal)
+ok 227 - a kit sweeper reads as its watched stretch (E), never a fight (easy)
+ok 228 - tempo toy cast: the runs that hung on a locked liana finish clean (the press on ONE)
+ok 229 - tempo toy cast (planted): the court without its drum, the expert Normal seed 1 hangs on a liana with no way on, to a rescue
+ok 230 - child easy: every mapped number is its profile field
+ok 231 - child normal: every mapped number is its profile field
+ok 232 - middle easy: every mapped number is its profile field
+ok 233 - middle normal: every mapped number is its profile field
+ok 234 - expert normal: every mapped number is its profile field
+ok 235 - the committed calibration runs, judged again, give the committed table
+ok 236 - every tier and setting in the table has its 40 variants committed, once each
+ok 237 - the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+ok 238 - every committed run (all 200) replays exactly as committed
+ok 239 - boardWatch ON, way -1 (the great toy, child Normal v1): he waits for a bucket, no pond, no scramble
+ok 240 - boardWatch PLANTED OFF, way -1 (the great toy, child Normal v1): the blind hop from near the lip falls in the pond (RED)
+ok 241 - boardWatch ON, way +1 (2-6's row seed 29, the cast child on Easy, the wheel it holds him at): no scramble, no pond
+ok 242 - boardWatch PLANTED OFF, way +1 (2-6's row seed 29, the cast child on Easy, the same wheel): the blind hop scrambles (RED)
+ok 243 - rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+ok 244 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+ok 245 - control: every asked scenario answered upright and sideways passes
+ok 246 - planted: an unknown scenario (nothing played) fails, named, and never prints PASS
+ok 247 - planted: one of two scenarios dropped from one orientation fails, naming it
+ok 248 - planted: a scenario answered twice does not stand in for a missing one
+ok 249 - (a) a history whose commit subjects pass 1 MiB still finds its merged PR
+ok 250 - (b) a git read that fails makes the check FAIL naming the read and its error, never false row lines
+ok 251 - R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+ok 252 - R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+ok 253 - R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+ok 254 - R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+ok 255 - R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+ok 256 - R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+ok 257 - R-165.252: --published refuses when there is no build to mark
+ok 258 - R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+ok 259 - D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed
+ok 260 - D174: once main is merged into the line it builds, printing main's release as the merge-base
+ok 261 - D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)
+ok 262 - D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)
+# tests 262
+# suites 0
+# pass 262
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356738.873316
+EXIT 0
