@@ -88,7 +88,10 @@ stranger's roller, all the kit's).
   (09-pangolins-roll-in, 09-step-curled, 09-bats-bring-root, 09-root-hung, 09-mid-climb-hanging-root, sideways).
 - cards/: every card frame from REAL PLAY (pagebot-cards.mjs, adult Normal, fresh save, to the shrine both screens), named by its line:
   01-start, 01-start-pokey, 02-bat-teach, 02-bat-calmed, 05-hurry, 06-hurry-pokey, 07-cub-teach, 08-collar, 08-collar-pokey,
-  09-first-friend, 10-out, 10-out-pokey, each -upright and -sideways; said-*.json lists every card in order with its x. __CARDS__
+  09-first-friend, 10-out, 10-out-pokey, each -upright and -sideways; said-*.json lists every card in order with its x. All 12 lines show their card on both screens
+  (the frame taken 0.8 s after the card first appears: Dot's bubble fades in beside her). Two generic first-meeting lessons a fresh save gets
+  also show here and clash with the level's idea, named: "Tap to punch it when it's close." by the mum and "Big ones take several hits.
+  Step back when it rears." on the cub (lessons.ts 'foe' and 'tough'; a player arriving from 3-8 has had them; the lead's call).
 
 ## The collar card, plainly
 - What shows: on the real page Dot's "Pokey. He's wearing one. He's only little." shows on time in every run: the four line traces (lag
