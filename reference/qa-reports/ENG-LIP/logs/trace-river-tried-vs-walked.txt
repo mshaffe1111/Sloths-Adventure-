@@ -1,0 +1,178 @@
+== child:normal:2-1:16
+  base: shrine pass true time 357.7 rescues 0 lives 0 stuck [{"x":19658,"what":"water ahead"}]
+  m1:   shrine pass true time 343.2 rescues 0 lives 0 stuck []
+  part at row 1302, t 38.433
+   base {"t":38.333,"x":3360.9,"y":712.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":38.333,"x":3360.9,"y":712.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":38.367,"x":3369.8,"y":723.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":38.367,"x":3369.8,"y":723.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":38.4,"x":3379.3,"y":737.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":38.4,"x":3379.3,"y":737.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":38.433,"x":3386,"y":746,"vx":267.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":38.433,"x":3388.2,"y":754.3,"vx":267.7,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":38.467,"x":3395.5,"y":748.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3160,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":38.467,"x":3397.7,"y":748.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3160,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":38.433,"x":3388.2,"y":754.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3160,"pw":220,"py":746,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":38.433,"x":3388.2,"y":754.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3160,"pw":220,"py":746,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:15
+  base: shrine pass true time 371.4 rescues 0 lives 0 stuck []
+  m1:   shrine pass true time 365.3 rescues 0 lives 1 stuck []
+  part at row 1234, t 36.167
+   base {"t":36.067,"x":3451.1,"y":763.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.067,"x":3451.1,"y":763.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.1,"x":3460.6,"y":774.8,"vx":285,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.1,"x":3460.6,"y":774.8,"vx":285,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.133,"x":3469.5,"y":788.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.133,"x":3469.5,"y":788.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.167,"x":3475,"y":797,"vx":285,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.167,"x":3479,"y":805.3,"vx":285,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.2,"x":3483.9,"y":799.8,"vx":267.7,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3249,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.2,"x":3487.9,"y":799.8,"vx":267.7,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3249,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":36.167,"x":3479,"y":805.3,"vx":285,"vy":500,"side":"R","plat":10,"px":3249,"pw":220,"py":797,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":36.167,"x":3479,"y":805.3,"vx":285,"vy":500,"side":"R","plat":10,"px":3249,"pw":220,"py":797,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:39
+  base: shrine pass true time 351.6 rescues 0 lives 0 stuck []
+  m1:   shrine pass true time 363.1 rescues 0 lives 1 stuck []
+  part at row 921, t 25.733
+   base {"t":25.633,"x":3455.2,"y":759.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":25.633,"x":3455.2,"y":759.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":25.667,"x":3464.1,"y":770.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":25.667,"x":3464.1,"y":770.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":25.7,"x":3473.6,"y":784.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":25.7,"x":3473.6,"y":784.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":25.733,"x":3475,"y":793,"vx":267.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":25.733,"x":3482.6,"y":801.3,"vx":267.7,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":25.767,"x":3484.5,"y":795.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3249,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":25.767,"x":3492.1,"y":795.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3249,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":25.733,"x":3482.6,"y":801.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3249,"pw":220,"py":793,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":25.733,"x":3482.6,"y":801.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3249,"pw":220,"py":793,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:6
+  base: shrine pass true time 360.5 rescues 0 lives 1 stuck []
+  m1:   shrine pass true time 354.1 rescues 0 lives 1 stuck []
+  part at row 1241, t 36.4
+   base {"t":36.3,"x":3473.6,"y":715.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.3,"x":3473.6,"y":715.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.333,"x":3483.1,"y":726.8,"vx":285,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.333,"x":3483.1,"y":726.8,"vx":285,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.367,"x":3492,"y":740.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.367,"x":3492,"y":740.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.4,"x":3491,"y":749,"vx":285,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.4,"x":3501.5,"y":757.3,"vx":285,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":36.433,"x":3499.9,"y":751.8,"vx":267.7,"vy":83.3,"g":true,"on":11,"onType":"solid","onX":3265,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":36.433,"x":3510.4,"y":776.8,"vx":267.7,"vy":583.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":36.4,"x":3501.5,"y":757.3,"vx":285,"vy":500,"side":"R","plat":11,"px":3265,"pw":220,"py":749,"walked":false,"leftId":12,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":36.4,"x":3501.5,"y":757.3,"vx":285,"vy":500,"side":"R","plat":11,"px":3265,"pw":220,"py":749,"walked":false,"leftId":12,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:40
+  base: shrine pass true time 348.8 rescues 0 lives 0 stuck []
+  m1:   shrine pass true time 371.1 rescues 0 lives 0 stuck [{"x":19590,"what":"water ahead"}]
+  part at row 1367, t 40.6
+   base {"t":40.5,"x":4331.5,"y":721.8,"vx":267.7,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":40.5,"x":4331.5,"y":721.8,"vx":267.7,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":40.533,"x":4336.6,"y":721.8,"vx":154.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":40.533,"x":4336.6,"y":721.8,"vx":154.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":40.567,"x":4338,"y":721.8,"vx":41,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":40.567,"x":4338,"y":721.8,"vx":41,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":40.6,"x":4329,"y":719,"vx":97.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":40.633,"x":4335.1,"y":721.8,"vx":184.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":40.633,"x":4346.4,"y":735.7,"vx":154.3,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"side":"R","plat":13,"px":4023,"pw":300,"py":719,"walked":true,"leftId":13,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"side":"R","plat":13,"px":4023,"pw":300,"py":719,"walked":true,"leftId":13,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:11
+  base: shrine pass true time 390.6 rescues 0 lives 1 stuck []
+  m1:   shrine pass false time 386.3 rescues 1 lives 0 stuck [{"x":25739,"what":"water ahead"},{"x":26015,"what":"nothing in the way the bot can see"}]
+  part at row 1329, t 39.333
+   base {"t":39.233,"x":3471.5,"y":726.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":39.233,"x":3471.5,"y":726.7,"vx":267.7,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":39.267,"x":3480.5,"y":737.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":39.267,"x":3480.5,"y":737.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":39.3,"x":3489.4,"y":751.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":39.3,"x":3489.4,"y":751.7,"vx":267.7,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":39.333,"x":3492,"y":760,"vx":267.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":39.333,"x":3498.3,"y":768.3,"vx":267.7,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":39.367,"x":3497.1,"y":762.8,"vx":154.3,"vy":83.3,"g":true,"on":11,"onType":"solid","onX":3266,"L":false,"R":false,"J":false,"carry":0}
+   m1   {"t":39.367,"x":3503.4,"y":762.8,"vx":154.3,"vy":83.3,"g":true,"on":11,"onType":"solid","onX":3266,"L":false,"R":false,"J":false,"carry":0}
+   LIP base {"t":39.333,"x":3498.3,"y":768.3,"vx":267.7,"vy":500,"side":"R","plat":11,"px":3266,"pw":220,"py":760,"walked":false,"leftId":12,"carry":0,"inL":false,"inR":false,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":39.333,"x":3498.3,"y":768.3,"vx":267.7,"vy":500,"side":"R","plat":11,"px":3266,"pw":220,"py":760,"walked":false,"leftId":12,"carry":0,"inL":false,"inR":false,"away":true,"refused":true,"room":true}
+== adult:normal:2-1:16
+  base: shrine pass true time 171.9 rescues 0 lives 0 stuck []
+  m1:   shrine pass true time 171.9 rescues 0 lives 0 stuck []
+  part at row 626, t 15.9
+   base {"t":15.8,"x":3359.5,"y":712.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":15.8,"x":3359.5,"y":712.7,"vx":285,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":15.833,"x":3368.4,"y":723.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":15.833,"x":3368.4,"y":723.8,"vx":267.7,"vy":333.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":15.867,"x":3377.9,"y":737.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":15.867,"x":3377.9,"y":737.7,"vx":285,"vy":416.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":15.9,"x":3386,"y":746,"vx":267.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":15.9,"x":3386.9,"y":754.3,"vx":267.7,"vy":500,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":15.933,"x":3395.5,"y":748.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3160,"L":false,"R":true,"J":false,"carry":0}
+   m1   {"t":15.933,"x":3396.4,"y":748.8,"vx":285,"vy":83.3,"g":true,"on":10,"onType":"solid","onX":3160,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":15.9,"x":3386.9,"y":754.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3160,"pw":220,"py":746,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m1 {"t":15.9,"x":3386.9,"y":754.3,"vx":267.7,"vy":500,"side":"R","plat":10,"px":3160,"pw":220,"py":746,"walked":false,"leftId":11,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+EXIT 0
+== child:normal:2-1:16
+  base: shrine pass true time 357.7 rescues 0 lives 0 stuck [{"x":19658,"what":"water ahead"}]
+  m2:   shrine pass true time 357.7 rescues 0 lives 0 stuck [{"x":19658,"what":"water ahead"}]
+  never part
+== child:normal:2-1:15
+  base: shrine pass true time 371.4 rescues 0 lives 0 stuck []
+  m2:   shrine pass true time 371.4 rescues 0 lives 0 stuck []
+  never part
+== child:normal:2-1:39
+  base: shrine pass true time 351.6 rescues 0 lives 0 stuck []
+  m2:   shrine pass true time 351.6 rescues 0 lives 0 stuck []
+  never part
+== child:normal:2-1:6
+  base: shrine pass true time 360.5 rescues 0 lives 1 stuck []
+  m2:   shrine pass true time 368.6 rescues 0 lives 1 stuck []
+  part at row 7577, t 247.6
+   base {"t":247.5,"x":23329.1,"y":671.1,"vx":226.7,"vy":273.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":247.5,"x":23329.1,"y":671.1,"vx":226.7,"vy":273.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":247.533,"x":23338.6,"y":683,"vx":283.3,"vy":356.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":247.533,"x":23338.6,"y":683,"vx":283.3,"vy":356.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":247.567,"x":23348.1,"y":697.7,"vx":285,"vy":440,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":247.567,"x":23348.1,"y":697.7,"vx":285,"vy":440,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":247.6,"x":23348,"y":698,"vx":267.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":247.6,"x":23357,"y":715.1,"vx":267.7,"vy":523.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":247.633,"x":23357.5,"y":700.8,"vx":285,"vy":83.3,"g":true,"on":101,"onType":"solid","onX":23062,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":247.633,"x":23366.5,"y":735.3,"vx":285,"vy":606.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":247.6,"x":23357,"y":715.1,"vx":267.7,"vy":523.3,"side":"R","plat":101,"px":23062,"pw":280,"py":698,"walked":true,"leftId":101,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m2 {"t":247.6,"x":23357,"y":715.1,"vx":267.7,"vy":523.3,"side":"R","plat":101,"px":23062,"pw":280,"py":698,"walked":true,"leftId":101,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:40
+  base: shrine pass true time 348.8 rescues 0 lives 0 stuck []
+  m2:   shrine pass true time 371.1 rescues 0 lives 0 stuck [{"x":19590,"what":"water ahead"}]
+  part at row 1367, t 40.6
+   base {"t":40.5,"x":4331.5,"y":721.8,"vx":267.7,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":40.5,"x":4331.5,"y":721.8,"vx":267.7,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":40.533,"x":4336.6,"y":721.8,"vx":154.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":40.533,"x":4336.6,"y":721.8,"vx":154.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":40.567,"x":4338,"y":721.8,"vx":41,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":40.567,"x":4338,"y":721.8,"vx":41,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":40.6,"x":4329,"y":719,"vx":97.7,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   base {"t":40.633,"x":4335.1,"y":721.8,"vx":184.3,"vy":83.3,"g":true,"on":13,"onType":"solid","onX":4023,"L":false,"R":true,"J":false,"carry":0}
+   m2   {"t":40.633,"x":4346.4,"y":735.7,"vx":154.3,"vy":250,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":true,"J":false,"carry":0}
+   LIP base {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"side":"R","plat":13,"px":4023,"pw":300,"py":719,"walked":true,"leftId":13,"carry":0,"inL":false,"inR":true,"away":true,"refused":false,"room":true}
+   LIP m2 {"t":40.6,"x":4341.3,"y":727.3,"vx":97.7,"vy":166.7,"side":"R","plat":13,"px":4023,"pw":300,"py":719,"walked":true,"leftId":13,"carry":0,"inL":false,"inR":true,"away":true,"refused":true,"room":true}
+== child:normal:2-1:11
+  base: shrine pass true time 390.6 rescues 0 lives 1 stuck []
+  m2:   shrine pass false time 404 rescues 1 lives 0 stuck [{"x":19465,"what":"an open drop ahead, water ahead"},{"x":19726,"what":"water ahead"}]
+  part at row 2550, t 80.033
+   base {"t":79.933,"x":8039.8,"y":787.1,"vx":170,"vy":356.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":79.933,"x":8039.8,"y":787.1,"vx":170,"vy":356.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":79.967,"x":8045.4,"y":801.8,"vx":170,"vy":440,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":79.967,"x":8045.4,"y":801.8,"vx":170,"vy":440,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":80,"x":8051.1,"y":819.2,"vx":170,"vy":523.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":80,"x":8051.1,"y":819.2,"vx":170,"vy":523.3,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":80.033,"x":8047,"y":830,"vx":170,"vy":0,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":80.033,"x":8056.8,"y":839.4,"vx":170,"vy":606.7,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   base {"t":80.067,"x":8048.9,"y":832.8,"vx":56.7,"vy":83.3,"g":true,"on":37,"onType":"solid","onX":7929,"L":false,"R":false,"J":false,"carry":0}
+   m2   {"t":80.067,"x":8062.4,"y":862.4,"vx":170,"vy":690,"g":false,"on":-1,"onType":"","onX":null,"L":false,"R":false,"J":false,"carry":0}
+   LIP base {"t":80.033,"x":8056.8,"y":839.4,"vx":170,"vy":606.7,"side":"R","plat":37,"px":7929,"pw":112,"py":830,"walked":true,"leftId":37,"carry":0,"inL":false,"inR":false,"away":true,"refused":false,"room":true}
+   LIP m2 {"t":80.033,"x":8056.8,"y":839.4,"vx":170,"vy":606.7,"side":"R","plat":37,"px":7929,"pw":112,"py":830,"walked":true,"leftId":37,"carry":0,"inL":false,"inR":false,"away":true,"refused":true,"room":true}
+== adult:normal:2-1:16
+  base: shrine pass true time 171.9 rescues 0 lives 0 stuck []
+  m2:   shrine pass true time 171.9 rescues 0 lives 0 stuck []
+  never part
+EXIT 0

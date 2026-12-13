@@ -218,7 +218,13 @@ const said = (r: ReturnType<typeof castRun>) => `${r.bot} ${r.setting} seed ${r.
 //  (0 -> 8 lives, kept), 17, 19, 24, 26, 32, 35; 5+ MORE LIVES: 17 child N seeds, 6 (1 -> 13, kept) and 17 (0 -> 12) the widest, then
 //  15 (0 -> 11, kept), 26 (0 -> 11, rescued off), 11 (1 -> 11, a KEPT_CLEAN row), 39 and 40 (0 -> 10; 40 a KEPT_CLEAN row); no middle
 //  seed (best +4). Seed 8 is replaced by seed 39 (0 -> 10, clean both ways, no other test's row))
-const UPSTREAM_CASES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 16]];
+// (ENG-LIP, the lead's ruling B 12-12: re-planted at the SAME bar because the ENGINE moved it. The lip hoist no longer puts him back on a
+//  floor he walks off (engine.ts lipL/lipR), and the child on Normal, seed 16, was 'rescued' off only because that hoist held him on bank
+//  106 at the river (x 25,419, set down 8 times): off he now crosses with 6 more lives and no rescue. The search on fee74e33e (2-1 child on
+//  Normal, seeds 1-40, skill on and off, castRun as here: reference/qa-reports/ENG-LIP/logs/plant-upstream-head*.txt): RESCUED off while
+//  clean on: child N 5, 7, 8, 17, 19, 24, 26, 35; 5+ MORE LIVES: 19 seeds, 15 (0 -> 11), 39 (0 -> 10) and 6 (1 -> 13) kept. Seed 16 is
+//  replaced by seed 17 (0 lives on; off rescued with 12, no other test's row))
+const UPSTREAM_CASES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 17]];
 const UPSTREAM_LIVES: Array<[string, 'normal' | 'easy', number]> = [['child', 'normal', 15], ['child', 'normal', 39], ['child', 'normal', 6]];
 /** with the against-the-flow skill off, at least this many more lives than with it (measured +8 on each of UPSTREAM_LIVES on 11-24; +7, +14, +6 on the re-planted rows 11-25; +17, +11, +6 on the session 12 re-plant, CI-15; +14, +13, +11 on the C12 re-plant, R-165.465; +11, +11, +12 on the C14 re-plant; +11, +10, +12 on the R-165.574 re-plant, release 6) */
 const UPSTREAM_MORE = 5;
@@ -282,7 +288,7 @@ test('2-1, he never runs off the front of the log he just landed on: the child o
   const r = castRun('child', 'normal', '2-1', 11);
   assert.ok(crossedClean(r), said(r));
 });
-test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (16) and loses 5+ more lives (15, 39, 6)', () => {
+test('planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)', () => {
   const withIt = UPSTREAM_LIVES.map(([bot, setting, seed]) => castRun(bot, setting, '2-1', seed));
   SKILLS.upstream = false;
   try {

@@ -79,9 +79,15 @@ for (const row of Object.keys(TOY_PADS) as ToyPad[]) {
 //  castRun as here: reference/qa-reports/ENG-THUMB/d/rise-c11-2-2-childnormal.txt). The skill still saves lives, the work it is planted
 //  for: seeds 1, 4, 6, 7, 20, 26 and 39 lose more without it (3 -> 6, 3 -> 4, 2 -> 7, 4 -> 7, 1 -> 7, 3 -> 4, 0 -> 3: 22 lives over the
 //  seven; the same seven on C8). Four seeds lose fewer without it (9: 2 -> 1, 15: 1 -> 0, 21: 5 -> 2, 25: 3 -> 1): 15 lives net over 40)
-const RISE_LIVES: Array<[string, 'normal' | 'easy', number]> = [1, 4, 6, 7, 20, 26, 39].map((seed) => ['child', 'normal', seed]);
+// (ENG-LIP, the lead's ruling C 12-12: re-planted at the SAME bar because the ENGINE moved it. The lip hoist no longer puts him back on a
+//  floor he walks off (engine.ts lipL/lipR): seeds 7 and 26 part from the base at a walk-off long before the pads (7: t 83.1, x 8,605;
+//  26: t 41.1, x 3,635, off block 10's end over a 113 px gap) and now run the same with the skill on and off. The search on fee74e33e
+//  (2-2 child on Normal, seeds 1-40, waitRise on and off, castRun as here: reference/qa-reports/ENG-LIP/logs/plant-waitrise-head.txt):
+//  more lives without it on 1 (+3), 4 (+1), 6 (+5), 15 (+4), 19 (+2), 20 (+6), 39 (+3); fewer on 21 (-8) and 25 (-2); net +14 over 40.
+//  Seeds 7 and 26 are replaced by 15 and 19)
+const RISE_LIVES: Array<[string, 'normal' | 'easy', number]> = [1, 4, 6, 15, 19, 20, 39].map((seed) => ['child', 'normal', seed]);
 
-test('planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 7, 20, 26, 39: more lives lost without it on each)', async () => {
+test('planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)', async () => {
   const { castRun } = await import('./castBots.ts');
   const said = (r: { bot: string; setting: string; seed: number; end: string; rescues: number; lives: number }) => `${r.bot} ${r.setting} seed ${r.seed}: ${r.end}, rescues ${r.rescues}, lives ${r.lives}`;
   const withIt = RISE_LIVES.map(([bot, setting, seed]) => castRun(bot, setting, '2-2', seed));

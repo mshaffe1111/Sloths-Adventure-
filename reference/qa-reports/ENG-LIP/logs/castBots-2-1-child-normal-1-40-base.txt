@@ -1,0 +1,3 @@
+# castBots 2-1 child normal seeds 1-40 at base e04569e28
+child  normal PASS 40/40; under the floor 0; time median 362.7 s (min 327.5); hits 0 lives 27 (water 27); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0

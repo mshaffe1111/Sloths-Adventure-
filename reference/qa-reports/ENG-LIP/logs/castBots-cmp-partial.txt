@@ -1,0 +1,692 @@
+1-1 kid normal: moved PASS 6/8 -> 6/8; median 154.8 -> 155.7; lives 0 -> 0; hits 0 -> 0; rescues 2 -> 2
+   seed 3: shrine pass True 154.8 s lives 0 hits 0 rescues 0 -> shrine pass True 155.7 s lives 0 hits 0 rescues 0
+1-1 kid easy: moved PASS 8/8 -> 8/8; median 152 -> 152; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 7: shrine pass True 151.8 s lives 0 hits 0 rescues 0 -> shrine pass True 151.7 s lives 0 hits 0 rescues 0
+1-1 child normal: moved PASS 7/8 -> 7/8; median 402.8 -> 402.8; lives 0 -> 0; hits 0 -> 0; rescues 1 -> 1
+   seed 3: shrine pass True 402.6 s lives 0 hits 0 rescues 0 -> shrine pass True 396.5 s lives 0 hits 0 rescues 0
+1-1 child easy: moved PASS 8/8 -> 8/8; median 292.3 -> 293.8; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 274.4 s lives 0 hits 0 rescues 0 -> shrine pass True 293.8 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 308.8 s lives 0 hits 0 rescues 0 -> shrine pass True 314.8 s lives 0 hits 0 rescues 0
+1-1 middle normal: moved PASS 8/8 -> 8/8; median 206.4 -> 208.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 3: shrine pass True 206.4 s lives 0 hits 0 rescues 0 -> shrine pass True 213.5 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 199.2 s lives 0 hits 0 rescues 0 -> shrine pass True 197.5 s lives 0 hits 0 rescues 0
+1-1 middle easy: moved PASS 8/8 -> 8/8; median 193.5 -> 197.7; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 7: shrine pass True 192 s lives 0 hits 0 rescues 0 -> shrine pass True 197.7 s lives 0 hits 0 rescues 0
+1-1 expert normal: moved PASS 8/8 -> 8/8; median 169.5 -> 169.3; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 3: shrine pass True 176.1 s lives 0 hits 0 rescues 0 -> shrine pass True 169.3 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 163.8 s lives 0 hits 0 rescues 0 -> shrine pass True 169.1 s lives 0 hits 0 rescues 0
+1-2 child normal: moved PASS 8/8 -> 8/8; median 302.9 -> 300.2; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 311.1 s lives 0 hits 0 rescues 0 -> shrine pass True 313.7 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 302.9 s lives 0 hits 0 rescues 0 -> shrine pass True 300.2 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 307.6 s lives 0 hits 0 rescues 0 -> shrine pass True 313.9 s lives 0 hits 0 rescues 0
+1-2 child easy: moved PASS 8/8 -> 8/8; median 234.2 -> 237.6; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 7: shrine pass True 226 s lives 0 hits 0 rescues 0 -> shrine pass True 246.5 s lives 0 hits 0 rescues 0
+1-2 middle easy: moved PASS 8/8 -> 8/8; median 160.5 -> 160.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 164.6 s lives 0 hits 0 rescues 0 -> shrine pass True 163.6 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 164.7 s lives 0 hits 0 rescues 0 -> shrine pass True 164.6 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 160.1 s lives 0 hits 0 rescues 0 -> shrine pass True 159 s lives 0 hits 0 rescues 0
+1-2 expert normal: moved PASS 8/8 -> 8/8; median 143.6 -> 142.8; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 154.3 s lives 0 hits 0 rescues 0 -> shrine pass True 142.8 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 144.9 s lives 0 hits 0 rescues 0 -> shrine pass True 144.2 s lives 0 hits 0 rescues 0
+1-3 child easy: moved PASS 8/8 -> 8/8; median 309.3 -> 309.3; lives 0 -> 0; hits 1 -> 2; rescues 0 -> 0
+   seed 8: shrine pass True 291.5 s lives 0 hits 0 rescues 0 -> shrine pass True 303.1 s lives 0 hits 1 rescues 0
+1-3 middle normal: moved PASS 8/8 -> 8/8; median 230.5 -> 229.8; lives 0 -> 0; hits 3 -> 3; rescues 0 -> 0
+   seed 1: shrine pass True 238.8 s lives 0 hits 0 rescues 0 -> shrine pass True 229.8 s lives 0 hits 0 rescues 0
+1-3 expert normal: moved PASS 8/8 -> 8/8; median 193.4 -> 192.7; lives 0 -> 0; hits 2 -> 2; rescues 0 -> 0
+   seed 7: shrine pass True 193.4 s lives 0 hits 0 rescues 0 -> shrine pass True 192.7 s lives 0 hits 0 rescues 0
+1-5 kid normal: moved PASS 8/8 -> 8/8; median 139.2 -> 139.2; lives 1 -> 1; hits 1 -> 1; rescues 0 -> 0
+   seed 4: shrine pass True 148.7 s lives 1 hits 0 rescues 0 -> shrine pass True 150.8 s lives 1 hits 0 rescues 0
+1-5 kid easy: moved PASS 8/8 -> 8/8; median 138.1 -> 137.7; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 8: shrine pass True 138.1 s lives 0 hits 0 rescues 0 -> shrine pass True 137.7 s lives 0 hits 0 rescues 0
+1-5 child normal: moved PASS 8/8 -> 8/8; median 388.7 -> 397.1; lives 7 -> 7; hits 4 -> 5; rescues 0 -> 0
+   seed 2: shrine pass True 383.3 s lives 1 hits 1 rescues 0 -> shrine pass True 397.1 s lives 1 hits 0 rescues 0
+   seed 3: shrine pass True 379.4 s lives 1 hits 0 rescues 0 -> shrine pass True 380.3 s lives 1 hits 1 rescues 0
+   seed 4: shrine pass True 404.1 s lives 1 hits 0 rescues 0 -> shrine pass True 398.7 s lives 1 hits 0 rescues 0
+   seed 8: shrine pass True 388.7 s lives 1 hits 0 rescues 0 -> shrine pass True 394.4 s lives 1 hits 1 rescues 0
+1-5 child easy: moved PASS 8/8 -> 8/8; median 278.4 -> 278.4; lives 0 -> 0; hits 2 -> 2; rescues 0 -> 0
+   seed 6: shrine pass True 272.4 s lives 0 hits 1 rescues 0 -> shrine pass True 267 s lives 0 hits 1 rescues 0
+1-5 middle normal: moved PASS 8/8 -> 8/8; median 200.3 -> 195.6; lives 3 -> 3; hits 1 -> 1; rescues 0 -> 0
+   seed 3: shrine pass True 188.3 s lives 0 hits 0 rescues 0 -> shrine pass True 195.6 s lives 1 hits 0 rescues 0
+   seed 6: shrine pass True 196.2 s lives 0 hits 0 rescues 0 -> shrine pass True 187.2 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 210.8 s lives 1 hits 0 rescues 0 -> shrine pass True 193.2 s lives 0 hits 0 rescues 0
+1-6 child normal: moved PASS 8/8 -> 8/8; median 493.2 -> 490.4; lives 1 -> 1; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 456.4 s lives 0 hits 0 rescues 0 -> shrine pass True 511.9 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 447.7 s lives 0 hits 0 rescues 0 -> shrine pass True 463.1 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 476 s lives 1 hits 0 rescues 0 -> shrine pass True 474.6 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 493.2 s lives 0 hits 0 rescues 0 -> shrine pass True 490.4 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 529.7 s lives 0 hits 0 rescues 0 -> shrine pass True 547.3 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 524.8 s lives 0 hits 0 rescues 0 -> shrine pass True 463 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 535.2 s lives 0 hits 0 rescues 0 -> shrine pass True 459.2 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 446.2 s lives 0 hits 0 rescues 0 -> shrine pass True 493.7 s lives 1 hits 0 rescues 0
+1-6 child easy: moved PASS 8/8 -> 8/8; median 372.5 -> 372.2; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 372.5 s lives 0 hits 0 rescues 0 -> shrine pass True 373.9 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 356.4 s lives 0 hits 0 rescues 0 -> shrine pass True 347.1 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 366.9 s lives 0 hits 0 rescues 0 -> shrine pass True 362.4 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 375.4 s lives 0 hits 0 rescues 0 -> shrine pass True 371.7 s lives 0 hits 0 rescues 0
+1-6 middle normal: moved PASS 8/8 -> 8/8; median 286.1 -> 282.3; lives 2 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 283.6 s lives 1 hits 0 rescues 0 -> shrine pass True 282.4 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 284.1 s lives 0 hits 0 rescues 0 -> shrine pass True 278.8 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 288.4 s lives 1 hits 0 rescues 0 -> shrine pass True 280.8 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 298.1 s lives 0 hits 0 rescues 0 -> shrine pass True 300.3 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 262 s lives 0 hits 0 rescues 0 -> shrine pass True 263.3 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 286.1 s lives 0 hits 0 rescues 0 -> shrine pass True 279.2 s lives 0 hits 0 rescues 0
+1-6 middle easy: moved PASS 8/8 -> 8/8; median 261.1 -> 261.1; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 260.5 s lives 0 hits 0 rescues 0 -> shrine pass True 259.8 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 263.7 s lives 0 hits 0 rescues 0 -> shrine pass True 260.6 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 257.9 s lives 0 hits 0 rescues 0 -> shrine pass True 261.2 s lives 0 hits 0 rescues 0
+1-6 expert normal: moved PASS 8/8 -> 8/8; median 252.8 -> 252.8; lives 0 -> 1; hits 0 -> 0; rescues 0 -> 0
+   seed 5: shrine pass True 242.5 s lives 0 hits 0 rescues 0 -> shrine pass True 264.5 s lives 1 hits 0 rescues 0
+   seed 7: shrine pass True 275.6 s lives 0 hits 0 rescues 0 -> shrine pass True 250.8 s lives 0 hits 0 rescues 0
+1-7 kid normal: moved PASS 8/8 -> 8/8; median 201.9 -> 201.9; lives 0 -> 0; hits 33 -> 29; rescues 0 -> 0
+   seed 4: shrine pass True 209.6 s lives 0 hits 7 rescues 0 -> shrine pass True 204.5 s lives 0 hits 3 rescues 0
+1-7 child normal: moved PASS 8/8 -> 8/8; median 489.5 -> 501; lives 0 -> 0; hits 27 -> 28; rescues 0 -> 0
+   seed 1: shrine pass True 515.2 s lives 0 hits 5 rescues 0 -> shrine pass True 508.8 s lives 0 hits 5 rescues 0
+   seed 2: shrine pass True 509 s lives 0 hits 3 rescues 0 -> shrine pass True 508.4 s lives 0 hits 2 rescues 0
+   seed 5: shrine pass True 461.2 s lives 0 hits 4 rescues 0 -> shrine pass True 470.2 s lives 0 hits 3 rescues 0
+   seed 6: shrine pass True 456.3 s lives 0 hits 3 rescues 0 -> shrine pass True 468.8 s lives 0 hits 4 rescues 0
+   seed 7: shrine pass True 459.9 s lives 0 hits 4 rescues 0 -> shrine pass True 488.2 s lives 0 hits 5 rescues 0
+   seed 8: shrine pass True 489.5 s lives 0 hits 4 rescues 0 -> shrine pass True 504.2 s lives 0 hits 5 rescues 0
+1-7 child easy: moved PASS 8/8 -> 8/8; median 349 -> 349; lives 0 -> 0; hits 11 -> 12; rescues 0 -> 0
+   seed 5: shrine pass True 324.3 s lives 0 hits 2 rescues 0 -> shrine pass True 327.5 s lives 0 hits 1 rescues 0
+   seed 7: shrine pass True 332.5 s lives 0 hits 1 rescues 0 -> shrine pass True 339.6 s lives 0 hits 3 rescues 0
+1-7 middle normal: moved PASS 8/8 -> 8/8; median 280.5 -> 280.5; lives 0 -> 0; hits 20 -> 22; rescues 0 -> 0
+   seed 5: shrine pass True 245.2 s lives 0 hits 2 rescues 0 -> shrine pass True 241.8 s lives 0 hits 5 rescues 0
+   seed 8: shrine pass True 269 s lives 0 hits 3 rescues 0 -> shrine pass True 278.7 s lives 0 hits 2 rescues 0
+1-7 middle easy: moved PASS 8/8 -> 8/8; median 234 -> 237.4; lives 0 -> 0; hits 8 -> 8; rescues 0 -> 0
+   seed 3: shrine pass True 234 s lives 0 hits 1 rescues 0 -> shrine pass True 242.3 s lives 0 hits 2 rescues 0
+   seed 6: shrine pass True 232.1 s lives 0 hits 0 rescues 0 -> shrine pass True 237.4 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 240.2 s lives 0 hits 3 rescues 0 -> shrine pass True 246.7 s lives 0 hits 2 rescues 0
+   seed 8: shrine pass True 251.1 s lives 0 hits 0 rescues 0 -> shrine pass True 231.3 s lives 0 hits 0 rescues 0
+1-7 expert normal: moved PASS 8/8 -> 8/8; median 225.8 -> 224.1; lives 0 -> 0; hits 31 -> 33; rescues 0 -> 0
+   seed 2: shrine pass True 232.7 s lives 0 hits 2 rescues 0 -> shrine pass True 230.9 s lives 0 hits 4 rescues 0
+   seed 5: shrine pass True 235.5 s lives 0 hits 3 rescues 0 -> shrine pass True 224.1 s lives 0 hits 3 rescues 0
+1-8 kid normal: moved PASS 8/8 -> 8/8; median 145.4 -> 147.2; lives 0 -> 0; hits 42 -> 42; rescues 0 -> 0
+   seed 2: shrine pass True 145.4 s lives 0 hits 5 rescues 0 -> shrine pass True 147.3 s lives 0 hits 5 rescues 0
+   seed 3: shrine pass True 143.8 s lives 0 hits 5 rescues 0 -> shrine pass True 142 s lives 0 hits 5 rescues 0
+   seed 6: shrine pass True 144.8 s lives 0 hits 5 rescues 0 -> shrine pass True 142.4 s lives 0 hits 5 rescues 0
+1-8 kid easy: moved PASS 8/8 -> 8/8; median 145.9 -> 145.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 142.4 s lives 0 hits 0 rescues 0 -> shrine pass True 142.9 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 147.6 s lives 0 hits 0 rescues 0 -> shrine pass True 148.6 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 149.5 s lives 0 hits 0 rescues 0 -> shrine pass True 148.8 s lives 0 hits 0 rescues 0
+1-8 adult normal: moved PASS 8/8 -> 8/8; median 142.4 -> 142.4; lives 0 -> 0; hits 41 -> 41; rescues 0 -> 0
+   seed 3: shrine pass True 140.9 s lives 0 hits 5 rescues 0 -> shrine pass True 142 s lives 0 hits 5 rescues 0
+   seed 6: shrine pass True 155.8 s lives 0 hits 6 rescues 0 -> shrine pass True 156 s lives 0 hits 6 rescues 0
+   seed 7: shrine pass True 141.4 s lives 0 hits 5 rescues 0 -> shrine pass True 141.7 s lives 0 hits 5 rescues 0
+1-8 adult easy: moved PASS 8/8 -> 8/8; median 142.2 -> 141.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 142.3 s lives 0 hits 0 rescues 0 -> shrine pass True 142.1 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 142.2 s lives 0 hits 0 rescues 0 -> shrine pass True 141.9 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 142.8 s lives 0 hits 0 rescues 0 -> shrine pass True 142.2 s lives 0 hits 0 rescues 0
+1-8 child normal: moved PASS 7/8 -> 7/8; median 311.3 -> 315.3; lives 7 -> 8; hits 60 -> 62; rescues 1 -> 1
+   seed 4: shrine pass True 321.5 s lives 0 hits 5 rescues 0 -> shrine pass True 315.3 s lives 0 hits 6 rescues 0
+   seed 7: shrine pass True 307.7 s lives 1 hits 9 rescues 0 -> shrine pass True 333.1 s lives 2 hits 10 rescues 0
+1-8 child easy: moved PASS 8/8 -> 8/8; median 232.7 -> 234.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 234.3 s lives 0 hits 0 rescues 0 -> shrine pass True 234.9 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 232.7 s lives 0 hits 0 rescues 0 -> shrine pass True 235.8 s lives 0 hits 0 rescues 0
+1-8 middle normal: moved PASS 8/8 -> 8/8; median 199.5 -> 204.4; lives 3 -> 5; hits 43 -> 51; rescues 0 -> 0
+   seed 1: shrine pass True 199.5 s lives 0 hits 4 rescues 0 -> shrine pass True 207.7 s lives 1 hits 8 rescues 0
+   seed 4: shrine pass True 189.7 s lives 0 hits 5 rescues 0 -> shrine pass True 245.9 s lives 2 hits 11 rescues 0
+   seed 5: shrine pass True 239.8 s lives 2 hits 11 rescues 0 -> shrine pass True 204.4 s lives 0 hits 6 rescues 0
+   seed 6: shrine pass True 203.3 s lives 0 hits 5 rescues 0 -> shrine pass True 226.9 s lives 2 hits 11 rescues 0
+   seed 7: shrine pass True 209.1 s lives 1 hits 7 rescues 0 -> shrine pass True 189.4 s lives 0 hits 4 rescues 0
+1-8 middle easy: moved PASS 8/8 -> 8/8; median 178.9 -> 178.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 7: shrine pass True 185.3 s lives 0 hits 0 rescues 0 -> shrine pass True 181.3 s lives 0 hits 0 rescues 0
+1-8 expert normal: moved PASS 8/8 -> 8/8; median 174.6 -> 170.5; lives 3 -> 1; hits 46 -> 39; rescues 0 -> 0
+   seed 3: shrine pass True 174.6 s lives 0 hits 5 rescues 0 -> shrine pass True 167.2 s lives 0 hits 3 rescues 0
+   seed 5: shrine pass True 166.5 s lives 0 hits 4 rescues 0 -> shrine pass True 204.2 s lives 1 hits 8 rescues 0
+   seed 6: shrine pass True 195.8 s lives 1 hits 8 rescues 0 -> shrine pass True 185.1 s lives 0 hits 6 rescues 0
+   seed 7: shrine pass True 185.3 s lives 1 hits 9 rescues 0 -> shrine pass True 173.8 s lives 0 hits 6 rescues 0
+   seed 8: shrine pass True 203.3 s lives 1 hits 8 rescues 0 -> shrine pass True 165.6 s lives 0 hits 4 rescues 0
+1-9 kid normal: moved PASS 8/8 -> 8/8; median 152.1 -> 152.1; lives 4 -> 4; hits 71 -> 71; rescues 0 -> 0
+   seed 2: shrine pass True 148.5 s lives 0 hits 8 rescues 0 -> shrine pass True 147.6 s lives 0 hits 8 rescues 0
+1-9 adult easy: moved PASS 8/8 -> 8/8; median 151.8 -> 151.8; lives 0 -> 0; hits 26 -> 26; rescues 0 -> 0
+   seed 1: shrine pass True 147.5 s lives 0 hits 3 rescues 0 -> shrine pass True 148.7 s lives 0 hits 3 rescues 0
+1-9 child normal: moved PASS 8/8 -> 8/8; median 349.1 -> 337.8; lives 2 -> 1; hits 51 -> 46; rescues 0 -> 0
+   seed 1: shrine pass True 341.6 s lives 0 hits 7 rescues 0 -> shrine pass True 330.2 s lives 0 hits 5 rescues 0
+   seed 2: shrine pass True 342.1 s lives 0 hits 2 rescues 0 -> shrine pass True 316.3 s lives 0 hits 6 rescues 0
+   seed 3: shrine pass True 349.1 s lives 0 hits 4 rescues 0 -> shrine pass True 357 s lives 0 hits 5 rescues 0
+   seed 4: shrine pass True 340.7 s lives 1 hits 11 rescues 0 -> shrine pass True 346.8 s lives 1 hits 10 rescues 0
+   seed 5: shrine pass True 376.1 s lives 1 hits 12 rescues 0 -> shrine pass True 309.5 s lives 0 hits 9 rescues 0
+   seed 6: shrine pass True 337.7 s lives 0 hits 5 rescues 0 -> shrine pass True 304.5 s lives 0 hits 3 rescues 0
+   seed 7: shrine pass True 356.5 s lives 0 hits 6 rescues 0 -> shrine pass True 337.8 s lives 0 hits 4 rescues 0
+   seed 8: shrine pass True 354.5 s lives 0 hits 4 rescues 0 -> shrine pass True 356.4 s lives 0 hits 4 rescues 0
+1-9 child easy: moved PASS 8/8 -> 8/8; median 261.5 -> 262.9; lives 0 -> 0; hits 17 -> 18; rescues 0 -> 0
+   seed 1: shrine pass True 253.8 s lives 0 hits 1 rescues 0 -> shrine pass True 238 s lives 0 hits 3 rescues 0
+   seed 3: shrine pass True 261.5 s lives 0 hits 4 rescues 0 -> shrine pass True 264.3 s lives 0 hits 2 rescues 0
+   seed 5: shrine pass True 249.7 s lives 0 hits 1 rescues 0 -> shrine pass True 265.4 s lives 0 hits 3 rescues 0
+   seed 8: shrine pass True 274.5 s lives 0 hits 2 rescues 0 -> shrine pass True 242 s lives 0 hits 1 rescues 0
+1-9 middle normal: moved PASS 8/8 -> 8/8; median 194.1 -> 194.1; lives 0 -> 0; hits 25 -> 24; rescues 0 -> 0
+   seed 3: shrine pass True 200.5 s lives 0 hits 2 rescues 0 -> shrine pass True 201.4 s lives 0 hits 2 rescues 0
+   seed 5: shrine pass True 191.4 s lives 0 hits 3 rescues 0 -> shrine pass True 201.9 s lives 0 hits 2 rescues 0
+   seed 7: shrine pass True 196.6 s lives 0 hits 3 rescues 0 -> shrine pass True 192.4 s lives 0 hits 3 rescues 0
+1-9 middle easy: moved PASS 8/8 -> 8/8; median 179.4 -> 179.4; lives 0 -> 0; hits 14 -> 13; rescues 0 -> 0
+   seed 1: shrine pass True 180.4 s lives 0 hits 1 rescues 0 -> shrine pass True 179.9 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 191.6 s lives 0 hits 2 rescues 0 -> shrine pass True 193.5 s lives 0 hits 2 rescues 0
+1-9 expert normal: moved PASS 8/8 -> 8/8; median 167.6 -> 167.6; lives 0 -> 0; hits 22 -> 22; rescues 0 -> 0
+   seed 3: shrine pass True 158.4 s lives 0 hits 4 rescues 0 -> shrine pass True 170.1 s lives 0 hits 4 rescues 0
+   seed 4: shrine pass True 168.5 s lives 0 hits 2 rescues 0 -> shrine pass True 165.8 s lives 0 hits 2 rescues 0
+   seed 5: shrine pass True 178.6 s lives 0 hits 1 rescues 0 -> shrine pass True 178.2 s lives 0 hits 1 rescues 0
+   seed 6: shrine pass True 166.9 s lives 0 hits 6 rescues 0 -> shrine pass True 166.7 s lives 0 hits 6 rescues 0
+2-1 child normal: moved PASS 8/8 -> 8/8; median 365.2 -> 372.1; lives 8 -> 8; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 380.9 s lives 2 hits 0 rescues 0 -> shrine pass True 353.2 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 363 s lives 1 hits 0 rescues 0 -> shrine pass True 404.4 s lives 3 hits 0 rescues 0
+   seed 4: shrine pass True 357.8 s lives 0 hits 0 rescues 0 -> shrine pass True 372.1 s lives 2 hits 0 rescues 0
+   seed 6: shrine pass True 360.5 s lives 1 hits 0 rescues 0 -> shrine pass True 368.6 s lives 1 hits 0 rescues 0
+   seed 7: shrine pass True 357 s lives 1 hits 0 rescues 0 -> shrine pass True 362.3 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 371.4 s lives 1 hits 0 rescues 0 -> shrine pass True 379.6 s lives 0 hits 0 rescues 0
+2-1 child easy: moved PASS 8/8 -> 8/8; median 276.6 -> 276.6; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 291.8 s lives 0 hits 0 rescues 0 -> shrine pass True 292 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 291.9 s lives 0 hits 0 rescues 0 -> shrine pass True 277.9 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 262.1 s lives 0 hits 0 rescues 0 -> shrine pass True 267.7 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 275.2 s lives 0 hits 0 rescues 0 -> shrine pass True 246.1 s lives 0 hits 0 rescues 0
+2-1 middle normal: moved PASS 8/8 -> 8/8; median 204.7 -> 204.1; lives 3 -> 2; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 210.8 s lives 1 hits 0 rescues 0 -> shrine pass True 198.6 s lives 0 hits 0 rescues 0
+2-1 middle easy: moved PASS 8/8 -> 8/8; median 202.9 -> 202.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 206.9 s lives 0 hits 0 rescues 0 -> shrine pass True 206.2 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 207.1 s lives 0 hits 0 rescues 0 -> shrine pass True 215.3 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 206 s lives 0 hits 0 rescues 0 -> shrine pass True 205.2 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 202.8 s lives 0 hits 0 rescues 0 -> shrine pass True 187 s lives 0 hits 0 rescues 0
+2-1 expert normal: moved PASS 8/8 -> 8/8; median 178 -> 178; lives 1 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 178 s lives 0 hits 0 rescues 0 -> shrine pass True 183.4 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 178.5 s lives 1 hits 0 rescues 0 -> shrine pass True 177.8 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 176.2 s lives 0 hits 0 rescues 0 -> shrine pass True 177 s lives 0 hits 0 rescues 0
+2-2 kid normal: moved PASS 8/8 -> 8/8; median 168.6 -> 168.6; lives 10 -> 7; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 172.4 s lives 3 hits 0 rescues 0 -> shrine pass True 169 s lives 0 hits 0 rescues 0
+2-2 child normal: moved PASS 8/8 -> 8/8; median 361.2 -> 376.3; lives 20 -> 26; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 351.1 s lives 3 hits 0 rescues 0 -> shrine pass True 374.3 s lives 3 hits 0 rescues 0
+   seed 5: shrine pass True 355.9 s lives 0 hits 0 rescues 0 -> shrine pass True 376.3 s lives 2 hits 0 rescues 0
+   seed 7: shrine pass True 358.6 s lives 4 hits 0 rescues 0 -> shrine pass True 364.8 s lives 3 hits 0 rescues 0
+   seed 8: shrine pass True 360.9 s lives 0 hits 0 rescues 0 -> shrine pass True 401.5 s lives 5 hits 0 rescues 0
+2-2 child easy: moved PASS 8/8 -> 8/8; median 266.5 -> 260.9; lives 2 -> 1; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 275.6 s lives 1 hits 0 rescues 0 -> shrine pass True 274.8 s lives 1 hits 0 rescues 0
+   seed 3: shrine pass True 259.4 s lives 0 hits 0 rescues 0 -> shrine pass True 248.1 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 266.5 s lives 0 hits 0 rescues 0 -> shrine pass True 260.9 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 275 s lives 1 hits 0 rescues 0 -> shrine pass True 251.2 s lives 0 hits 0 rescues 0
+2-2 middle normal: moved PASS 8/8 -> 8/8; median 210.7 -> 212.3; lives 14 -> 12; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 214.1 s lives 4 hits 0 rescues 0 -> shrine pass True 213.6 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 207.7 s lives 0 hits 0 rescues 0 -> shrine pass True 219.8 s lives 2 hits 0 rescues 0
+2-2 middle easy: moved PASS 8/8 -> 8/8; median 191 -> 193.5; lives 1 -> 2; hits 0 -> 0; rescues 0 -> 0
+   seed 3: shrine pass True 189.4 s lives 0 hits 0 rescues 0 -> shrine pass True 189.3 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 188.7 s lives 0 hits 0 rescues 0 -> shrine pass True 196.9 s lives 2 hits 0 rescues 0
+   seed 6: shrine pass True 191 s lives 1 hits 0 rescues 0 -> shrine pass True 189.6 s lives 0 hits 0 rescues 0
+2-2 expert normal: moved PASS 8/8 -> 8/8; median 180.6 -> 180.6; lives 5 -> 4; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 180 s lives 1 hits 0 rescues 0 -> shrine pass True 178.8 s lives 0 hits 0 rescues 0
+2-3 kid easy: moved PASS 8/8 -> 8/8; median 200 -> 199.6; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 3: shrine pass True 200 s lives 0 hits 0 rescues 0 -> shrine pass True 199.4 s lives 0 hits 0 rescues 0
+2-3 child normal: moved PASS 8/8 -> 8/8; median 407.4 -> 407.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 6: shrine pass True 376.6 s lives 0 hits 0 rescues 0 -> shrine pass True 378.5 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 376.8 s lives 0 hits 0 rescues 0 -> shrine pass True 397.1 s lives 0 hits 0 rescues 0
+2-3 child easy: moved PASS 8/8 -> 8/8; median 302.7 -> 304.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 294.1 s lives 0 hits 0 rescues 0 -> shrine pass True 284 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 302.7 s lives 0 hits 0 rescues 0 -> shrine pass True 309 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 312.2 s lives 0 hits 0 rescues 0 -> shrine pass True 308.1 s lives 0 hits 0 rescues 0
+2-3 middle normal: moved PASS 8/8 -> 8/8; median 241.4 -> 239; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 243.7 s lives 0 hits 0 rescues 0 -> shrine pass True 243.6 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 243.4 s lives 0 hits 0 rescues 0 -> shrine pass True 246.4 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 241.4 s lives 0 hits 0 rescues 0 -> shrine pass True 239 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 241.8 s lives 0 hits 0 rescues 0 -> shrine pass True 241.4 s lives 0 hits 0 rescues 0
+2-3 middle easy: moved PASS 8/8 -> 8/8; median 225.8 -> 225.8; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 224.1 s lives 0 hits 0 rescues 0 -> shrine pass True 224.2 s lives 0 hits 0 rescues 0
+2-3 expert normal: moved PASS 8/8 -> 8/8; median 232.6 -> 232.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 3: shrine pass True 226.2 s lives 0 hits 0 rescues 0 -> shrine pass True 227.2 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 232.6 s lives 0 hits 0 rescues 0 -> shrine pass True 235.6 s lives 0 hits 0 rescues 0
+2-4 child normal: moved PASS 8/8 -> 8/8; median 351.7 -> 355.1; lives 32 -> 29; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 351.7 s lives 6 hits 0 rescues 0 -> shrine pass True 378.8 s lives 3 hits 0 rescues 0
+   seed 3: shrine pass True 339.1 s lives 2 hits 0 rescues 0 -> shrine pass True 380.2 s lives 4 hits 0 rescues 0
+   seed 4: shrine pass True 347.9 s lives 2 hits 0 rescues 0 -> shrine pass True 334.3 s lives 4 hits 0 rescues 0
+   seed 5: shrine pass True 391.6 s lives 6 hits 0 rescues 0 -> shrine pass True 360.5 s lives 5 hits 0 rescues 0
+   seed 8: shrine pass True 379.5 s lives 6 hits 0 rescues 0 -> shrine pass True 332.8 s lives 3 hits 0 rescues 0
+2-4 child easy: moved PASS 8/8 -> 8/8; median 284.7 -> 285.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 258.8 s lives 0 hits 0 rescues 0 -> shrine pass True 289.9 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 293.6 s lives 0 hits 0 rescues 0 -> shrine pass True 285.8 s lives 0 hits 0 rescues 0
+2-4 middle normal: moved PASS 8/8 -> 8/8; median 218.9 -> 218.9; lives 16 -> 17; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 220.1 s lives 2 hits 0 rescues 0 -> shrine pass True 245.3 s lives 3 hits 0 rescues 0
+2-4 expert normal: moved PASS 8/8 -> 8/8; median 207.3 -> 207.5; lives 24 -> 24; hits 0 -> 0; rescues 0 -> 0
+   seed 6: shrine pass True 194.1 s lives 3 hits 0 rescues 0 -> shrine pass True 207.8 s lives 3 hits 0 rescues 0
+2-5 adult normal: moved PASS 8/8 -> 8/8; median 171.1 -> 171.1; lives 0 -> 0; hits 4 -> 5; rescues 0 -> 0
+   seed 2: shrine pass True 171.4 s lives 0 hits 0 rescues 0 -> shrine pass True 171.3 s lives 0 hits 1 rescues 0
+   seed 8: shrine pass True 168.1 s lives 0 hits 0 rescues 0 -> shrine pass True 168 s lives 0 hits 0 rescues 0
+2-5 adult easy: moved PASS 8/8 -> 8/8; median 186.4 -> 186.5; lives 0 -> 0; hits 2 -> 1; rescues 0 -> 0
+   seed 5: shrine pass True 186.4 s lives 0 hits 0 rescues 0 -> shrine pass True 186.5 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 184 s lives 0 hits 1 rescues 0 -> shrine pass True 183.8 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 186.5 s lives 0 hits 0 rescues 0 -> shrine pass True 186.7 s lives 0 hits 0 rescues 0
+2-5 child normal: moved PASS 8/8 -> 8/8; median 369.2 -> 365.8; lives 4 -> 4; hits 8 -> 11; rescues 0 -> 0
+   seed 2: shrine pass True 369.2 s lives 0 hits 0 rescues 0 -> shrine pass True 356.5 s lives 0 hits 3 rescues 0
+   seed 6: shrine pass True 375 s lives 1 hits 2 rescues 0 -> shrine pass True 372.7 s lives 1 hits 2 rescues 0
+2-5 child easy: moved PASS 8/8 -> 8/8; median 278.8 -> 282.4; lives 0 -> 0; hits 2 -> 4; rescues 0 -> 0
+   seed 1: shrine pass True 273.8 s lives 0 hits 0 rescues 0 -> shrine pass True 270.9 s lives 0 hits 1 rescues 0
+   seed 2: shrine pass True 282.4 s lives 0 hits 0 rescues 0 -> shrine pass True 301.1 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 299.6 s lives 0 hits 0 rescues 0 -> shrine pass True 288.6 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 273.1 s lives 0 hits 0 rescues 0 -> shrine pass True 287.6 s lives 0 hits 1 rescues 0
+2-5 middle normal: moved PASS 8/8 -> 8/8; median 203 -> 202; lives 1 -> 0; hits 2 -> 1; rescues 0 -> 0
+   seed 2: shrine pass True 208.3 s lives 0 hits 0 rescues 0 -> shrine pass True 203.5 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 211.4 s lives 0 hits 0 rescues 0 -> shrine pass True 209.8 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 203 s lives 1 hits 1 rescues 0 -> shrine pass True 201 s lives 0 hits 0 rescues 0
+2-5 middle easy: moved PASS 8/8 -> 8/8; median 200.8 -> 200.3; lives 0 -> 0; hits 1 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 201.8 s lives 0 hits 1 rescues 0 -> shrine pass True 206.7 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 191.7 s lives 0 hits 0 rescues 0 -> shrine pass True 198.1 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 200.8 s lives 0 hits 0 rescues 0 -> shrine pass True 200.3 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 198.5 s lives 0 hits 0 rescues 0 -> shrine pass True 198.1 s lives 0 hits 0 rescues 0
+2-5 expert normal: moved PASS 8/8 -> 8/8; median 190.3 -> 190.1; lives 0 -> 0; hits 0 -> 2; rescues 0 -> 0
+   seed 1: shrine pass True 190.3 s lives 0 hits 0 rescues 0 -> shrine pass True 190.1 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 193.7 s lives 0 hits 0 rescues 0 -> shrine pass True 192 s lives 0 hits 1 rescues 0
+   seed 5: shrine pass True 191.4 s lives 0 hits 0 rescues 0 -> shrine pass True 192.7 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 181.1 s lives 0 hits 0 rescues 0 -> shrine pass True 175.6 s lives 0 hits 1 rescues 0
+2-7 child normal: moved PASS 6/8 -> 6/8; median 463.3 -> 448.5; lives 14 -> 13; hits 0 -> 0; rescues 2 -> 2
+   seed 4: shrine pass True 475.2 s lives 4 hits 0 rescues 0 -> shrine pass True 448.5 s lives 1 hits 0 rescues 0
+   seed 7: shrine pass False 404.2 s lives 1 hits 0 rescues 1 -> shrine pass False 425.8 s lives 3 hits 0 rescues 1
+2-7 child easy: moved PASS 8/8 -> 8/8; median 261.4 -> 263; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 8: shrine pass True 256.8 s lives 0 hits 0 rescues 0 -> shrine pass True 270.5 s lives 0 hits 0 rescues 0
+2-7 middle normal: moved PASS 8/8 -> 8/8; median 203.8 -> 204.9; lives 8 -> 7; hits 0 -> 0; rescues 0 -> 0
+   seed 6: shrine pass True 203.1 s lives 2 hits 0 rescues 0 -> shrine pass True 206.1 s lives 1 hits 0 rescues 0
+2-8 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 20 -> 27; hits 3 -> 3; rescues 1 -> 2
+   seed 1: sealed door pass False 119.8 s lives 4 hits 0 rescues 0 -> sealed door pass False 118.5 s lives 2 hits 0 rescues 0
+   seed 2: sealed door pass False 105.7 s lives 2 hits 3 rescues 0 -> sealed door pass False 103.4 s lives 0 hits 3 rescues 0
+   seed 3: sealed door pass False 116.9 s lives 1 hits 0 rescues 0 -> sealed door pass False 126.3 s lives 3 hits 0 rescues 0
+   seed 4: sealed door pass False 119.4 s lives 1 hits 0 rescues 0 -> sealed door pass False 116.6 s lives 1 hits 0 rescues 0
+   seed 5: sealed door pass False 131.6 s lives 4 hits 0 rescues 1 -> sealed door pass False 132.6 s lives 9 hits 0 rescues 2
+   seed 7: sealed door pass False 107.7 s lives 4 hits 0 rescues 0 -> sealed door pass False 111.5 s lives 6 hits 0 rescues 0
+   seed 8: sealed door pass False 116.3 s lives 0 hits 0 rescues 0 -> sealed door pass False 125.4 s lives 2 hits 0 rescues 0
+2-8 kid easy: moved PASS 0/8 -> 0/8; median None -> None; lives 5 -> 3; hits 1 -> 1; rescues 0 -> 0
+   seed 2: sealed door pass False 98.5 s lives 2 hits 1 rescues 0 -> sealed door pass False 98.9 s lives 1 hits 1 rescues 0
+   seed 4: sealed door pass False 110.7 s lives 1 hits 0 rescues 0 -> sealed door pass False 109.9 s lives 1 hits 0 rescues 0
+   seed 7: sealed door pass False 102.5 s lives 1 hits 0 rescues 0 -> sealed door pass False 101 s lives 0 hits 0 rescues 0
+2-8 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 77 -> 90; hits 4 -> 3; rescues 0 -> 1
+   seed 1: sealed door pass False 256 s lives 9 hits 0 rescues 0 -> sealed door pass False 261.8 s lives 13 hits 0 rescues 1
+   seed 2: sealed door pass False 235.3 s lives 11 hits 4 rescues 0 -> sealed door pass False 216.5 s lives 9 hits 3 rescues 0
+   seed 3: sealed door pass False 281.3 s lives 12 hits 0 rescues 0 -> sealed door pass False 267.4 s lives 13 hits 0 rescues 0
+   seed 4: sealed door pass False 223.8 s lives 4 hits 0 rescues 0 -> sealed door pass False 263.9 s lives 9 hits 0 rescues 0
+   seed 6: sealed door pass False 271.2 s lives 13 hits 0 rescues 0 -> sealed door pass False 322.5 s lives 17 hits 0 rescues 0
+   seed 7: sealed door pass False 250.6 s lives 7 hits 0 rescues 0 -> sealed door pass False 268.5 s lives 12 hits 0 rescues 0
+   seed 8: sealed door pass False 353.2 s lives 12 hits 0 rescues 0 -> sealed door pass False 264.3 s lives 8 hits 0 rescues 0
+2-8 child easy: moved PASS 0/8 -> 0/8; median None -> None; lives 49 -> 48; hits 2 -> 2; rescues 0 -> 0
+   seed 4: sealed door pass False 186.5 s lives 8 hits 0 rescues 0 -> sealed door pass False 183.3 s lives 7 hits 0 rescues 0
+   seed 7: sealed door pass False 211.5 s lives 10 hits 0 rescues 0 -> sealed door pass False 216.7 s lives 10 hits 0 rescues 0
+2-8 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 46 -> 51; hits 2 -> 2; rescues 0 -> 0
+   seed 2: sealed door pass False 147.1 s lives 6 hits 2 rescues 0 -> sealed door pass False 141.2 s lives 9 hits 2 rescues 0
+   seed 6: sealed door pass False 164.1 s lives 2 hits 0 rescues 0 -> sealed door pass False 170.7 s lives 4 hits 0 rescues 0
+   seed 8: sealed door pass False 159.9 s lives 5 hits 0 rescues 0 -> sealed door pass False 159.2 s lives 5 hits 0 rescues 0
+2-8 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 20 -> 19; hits 1 -> 1; rescues 0 -> 0
+   seed 4: sealed door pass False 138.3 s lives 4 hits 0 rescues 0 -> sealed door pass False 129.7 s lives 3 hits 0 rescues 0
+2-8 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 35 -> 35; hits 1 -> 1; rescues 0 -> 0
+   seed 4: sealed door pass False 155.2 s lives 6 hits 0 rescues 0 -> sealed door pass False 152.6 s lives 6 hits 0 rescues 0
+2-9 adult normal: moved PASS 8/8 -> 8/8; median 170.4 -> 170.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 5: shrine pass True 176.1 s lives 0 hits 0 rescues 0 -> shrine pass True 170.4 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 176.4 s lives 0 hits 0 rescues 0 -> shrine pass True 176.1 s lives 0 hits 0 rescues 0
+2-9 adult easy: moved PASS 8/8 -> 8/8; median 182.9 -> 182.9; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 182.9 s lives 0 hits 0 rescues 0 -> shrine pass True 183 s lives 0 hits 0 rescues 0
+2-9 child normal: moved PASS 8/8 -> 8/8; median 371.6 -> 369.5; lives 2 -> 3; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 380.1 s lives 0 hits 0 rescues 0 -> shrine pass True 381.9 s lives 1 hits 0 rescues 0
+   seed 4: shrine pass True 377.4 s lives 0 hits 0 rescues 0 -> shrine pass True 379 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 358.1 s lives 0 hits 0 rescues 0 -> shrine pass True 356.7 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 371.6 s lives 0 hits 0 rescues 0 -> shrine pass True 369.5 s lives 0 hits 0 rescues 0
+2-9 child easy: moved PASS 8/8 -> 8/8; median 303.8 -> 299.2; lives 9 -> 8; hits 1 -> 1; rescues 0 -> 0
+   seed 5: shrine pass True 321 s lives 1 hits 0 rescues 0 -> shrine pass True 291.8 s lives 0 hits 0 rescues 0
+2-9 middle normal: moved PASS 8/8 -> 8/8; median 201.7 -> 200.6; lives 2 -> 1; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 202.6 s lives 1 hits 0 rescues 0 -> shrine pass True 201.3 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 196.9 s lives 0 hits 0 rescues 0 -> shrine pass True 189.1 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 201.7 s lives 0 hits 0 rescues 0 -> shrine pass True 194.9 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 207.5 s lives 1 hits 0 rescues 0 -> shrine pass True 209.8 s lives 1 hits 0 rescues 0
+2-9 middle easy: moved PASS 8/8 -> 8/8; median 206.6 -> 205.5; lives 1 -> 1; hits 1 -> 1; rescues 0 -> 0
+   seed 8: shrine pass True 211.7 s lives 0 hits 0 rescues 0 -> shrine pass True 205.3 s lives 0 hits 0 rescues 0
+2-9 expert normal: moved PASS 8/8 -> 8/8; median 183.8 -> 182.8; lives 1 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 183.8 s lives 1 hits 0 rescues 0 -> shrine pass True 177.7 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 189.1 s lives 0 hits 0 rescues 0 -> shrine pass True 188.5 s lives 0 hits 0 rescues 0
+3-1 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 8 -> 8; hits 0 -> 0; rescues 36 -> 31
+   seed 1: shrine pass False 198.6 s lives 1 hits 0 rescues 5 -> shrine pass False 179.1 s lives 1 hits 0 rescues 4
+   seed 3: shrine pass False 219.1 s lives 1 hits 0 rescues 4 -> shrine pass False 219.8 s lives 1 hits 0 rescues 4
+   seed 4: shrine pass False 198.3 s lives 1 hits 0 rescues 4 -> shrine pass False 193.5 s lives 1 hits 0 rescues 3
+   seed 6: shrine pass False 252.3 s lives 1 hits 0 rescues 8 -> shrine pass False 208.6 s lives 1 hits 0 rescues 5
+3-1 kid easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 0 -> 0; rescues 53 -> 52
+   seed 1: shrine pass False 291 s lives 0 hits 0 rescues 9 -> shrine pass False 271.7 s lives 0 hits 0 rescues 8
+   seed 2: shrine pass False 276.2 s lives 0 hits 0 rescues 6 -> shrine pass False 237.5 s lives 0 hits 0 rescues 5
+   seed 4: shrine pass False 186.9 s lives 0 hits 0 rescues 2 -> shrine pass False 199.9 s lives 0 hits 0 rescues 4
+   seed 5: shrine pass False 253.1 s lives 0 hits 0 rescues 11 -> shrine pass False 215 s lives 0 hits 0 rescues 9
+   seed 6: shrine pass False 204.3 s lives 0 hits 0 rescues 3 -> shrine pass False 210.3 s lives 0 hits 0 rescues 4
+3-1 adult normal: moved PASS 0/8 -> 0/8; median None -> None; lives 8 -> 8; hits 0 -> 0; rescues 35 -> 29
+   seed 1: shrine pass False 205.8 s lives 1 hits 0 rescues 5 -> shrine pass False 183.7 s lives 1 hits 0 rescues 4
+   seed 3: shrine pass False 232.6 s lives 1 hits 0 rescues 5 -> shrine pass False 213.7 s lives 1 hits 0 rescues 4
+   seed 5: shrine pass False 233.3 s lives 1 hits 0 rescues 6 -> shrine pass False 203.8 s lives 1 hits 0 rescues 5
+   seed 6: shrine pass False 214 s lives 1 hits 0 rescues 6 -> shrine pass False 163.5 s lives 1 hits 0 rescues 3
+3-1 adult easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 0 -> 0; rescues 52 -> 47
+   seed 2: shrine pass False 276.9 s lives 0 hits 0 rescues 5 -> shrine pass False 236.2 s lives 0 hits 0 rescues 5
+   seed 3: shrine pass False 215 s lives 0 hits 0 rescues 5 -> shrine pass False 195.9 s lives 0 hits 0 rescues 4
+   seed 4: shrine pass False 242 s lives 0 hits 0 rescues 6 -> shrine pass False 219.8 s lives 0 hits 0 rescues 5
+   seed 5: shrine pass False 309.1 s lives 0 hits 0 rescues 14 -> shrine pass False 251.3 s lives 0 hits 0 rescues 11
+3-1 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 16 -> 16; hits 0 -> 0; rescues 21 -> 19
+   seed 1: shrine pass False 428.8 s lives 2 hits 0 rescues 1 -> shrine pass False 431.7 s lives 2 hits 0 rescues 1
+   seed 3: shrine pass False 372.7 s lives 2 hits 0 rescues 2 -> shrine pass False 392.3 s lives 2 hits 0 rescues 1
+   seed 4: shrine pass False 422.4 s lives 2 hits 0 rescues 3 -> shrine pass False 392.5 s lives 2 hits 0 rescues 3
+   seed 5: shrine pass False 388.3 s lives 2 hits 0 rescues 3 -> shrine pass False 374.3 s lives 2 hits 0 rescues 2
+   seed 6: shrine pass False 351 s lives 2 hits 0 rescues 3 -> shrine pass False 327.8 s lives 2 hits 0 rescues 3
+   seed 7: shrine pass False 406.3 s lives 2 hits 0 rescues 3 -> shrine pass False 390.2 s lives 2 hits 0 rescues 3
+   seed 8: shrine pass False 372.1 s lives 2 hits 0 rescues 3 -> shrine pass False 365.3 s lives 2 hits 0 rescues 3
+3-1 child easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 0 -> 0; rescues 30 -> 30
+   seed 1: shrine pass False 232.6 s lives 0 hits 0 rescues 2 -> shrine pass False 232.2 s lives 0 hits 0 rescues 2
+   seed 4: shrine pass False 247.7 s lives 0 hits 0 rescues 2 -> shrine pass False 260.5 s lives 0 hits 0 rescues 2
+   seed 5: shrine pass False 346.9 s lives 0 hits 0 rescues 8 -> shrine pass False 335.2 s lives 0 hits 0 rescues 8
+   seed 6: shrine pass False 263.4 s lives 0 hits 0 rescues 2 -> shrine pass False 260.7 s lives 0 hits 0 rescues 2
+3-1 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 18 -> 18; hits 0 -> 0; rescues 24 -> 24
+   seed 2: shrine pass False 255.4 s lives 2 hits 0 rescues 3 -> shrine pass False 257.2 s lives 2 hits 0 rescues 3
+   seed 3: shrine pass False 286.7 s lives 3 hits 0 rescues 3 -> shrine pass False 284.2 s lives 3 hits 0 rescues 3
+   seed 4: shrine pass False 236.8 s lives 2 hits 0 rescues 2 -> shrine pass False 255.3 s lives 2 hits 0 rescues 2
+   seed 5: shrine pass False 266.2 s lives 2 hits 0 rescues 4 -> shrine pass False 266.3 s lives 2 hits 0 rescues 4
+   seed 6: shrine pass False 238.7 s lives 2 hits 0 rescues 3 -> shrine pass False 225.2 s lives 2 hits 0 rescues 3
+   seed 7: shrine pass False 254.3 s lives 2 hits 0 rescues 3 -> shrine pass False 269.1 s lives 2 hits 0 rescues 3
+   seed 8: shrine pass False 406.5 s lives 3 hits 0 rescues 3 -> shrine pass False 394.8 s lives 3 hits 0 rescues 3
+3-1 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 0 -> 0; rescues 33 -> 32
+   seed 1: shrine pass False 226.8 s lives 0 hits 0 rescues 2 -> shrine pass False 196.7 s lives 0 hits 0 rescues 2
+   seed 2: shrine pass False 287.8 s lives 0 hits 0 rescues 4 -> shrine pass False 244.4 s lives 0 hits 0 rescues 3
+   seed 4: shrine pass False 232.7 s lives 0 hits 0 rescues 2 -> shrine pass False 225.6 s lives 0 hits 0 rescues 2
+   seed 6: shrine pass False 232.9 s lives 0 hits 0 rescues 2 -> shrine pass False 217.5 s lives 0 hits 0 rescues 2
+3-1 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 19 -> 19; hits 0 -> 0; rescues 28 -> 32
+   seed 1: shrine pass False 358.4 s lives 4 hits 0 rescues 6 -> shrine pass False 361.8 s lives 4 hits 0 rescues 6
+   seed 3: shrine pass False 270 s lives 3 hits 0 rescues 3 -> shrine pass False 260.7 s lives 3 hits 0 rescues 3
+   seed 4: shrine pass False 230.4 s lives 2 hits 0 rescues 3 -> shrine pass False 249.1 s lives 2 hits 0 rescues 4
+   seed 5: shrine pass False 259.1 s lives 2 hits 0 rescues 4 -> shrine pass False 250 s lives 2 hits 0 rescues 4
+   seed 6: shrine pass False 232.3 s lives 2 hits 0 rescues 3 -> shrine pass False 257.7 s lives 2 hits 0 rescues 5
+   seed 7: shrine pass False 240.1 s lives 2 hits 0 rescues 3 -> shrine pass False 246.9 s lives 2 hits 0 rescues 4
+   seed 8: shrine pass False 242.9 s lives 2 hits 0 rescues 3 -> shrine pass False 249.8 s lives 2 hits 0 rescues 3
+3-2 child normal: moved PASS 8/8 -> 8/8; median 224.6 -> 223.9; lives 0 -> 0; hits 11 -> 9; rescues 0 -> 0
+   seed 1: shrine pass True 216 s lives 0 hits 1 rescues 0 -> shrine pass True 205.1 s lives 0 hits 2 rescues 0
+   seed 6: shrine pass True 226.1 s lives 0 hits 4 rescues 0 -> shrine pass True 214.8 s lives 0 hits 1 rescues 0
+3-4 child normal: moved PASS 8/8 -> 8/8; median 287.9 -> 285.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 292.1 s lives 0 hits 0 rescues 0 -> shrine pass True 279 s lives 0 hits 0 rescues 0
+3-4 middle normal: moved PASS 8/8 -> 8/8; median 178.7 -> 178.7; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 6: shrine pass True 176.3 s lives 0 hits 0 rescues 0 -> shrine pass True 178.7 s lives 0 hits 0 rescues 0
+3-6 adult normal: moved PASS 8/8 -> 8/8; median 152.1 -> 152; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 152.1 s lives 0 hits 0 rescues 0 -> shrine pass True 150.1 s lives 0 hits 0 rescues 0
+3-6 child normal: moved PASS 8/8 -> 8/8; median 429.7 -> 431.3; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 429.9 s lives 0 hits 0 rescues 0 -> shrine pass True 427.8 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 426.5 s lives 0 hits 0 rescues 0 -> shrine pass True 431.3 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 450.2 s lives 0 hits 0 rescues 0 -> shrine pass True 433.3 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 411.4 s lives 0 hits 0 rescues 0 -> shrine pass True 440.4 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 429.7 s lives 0 hits 0 rescues 0 -> shrine pass True 413.1 s lives 0 hits 0 rescues 0
+3-6 middle normal: moved PASS 8/8 -> 8/8; median 209 -> 211.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 201 s lives 0 hits 0 rescues 0 -> shrine pass True 205.9 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 216.2 s lives 0 hits 0 rescues 0 -> shrine pass True 213 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 203.5 s lives 0 hits 0 rescues 0 -> shrine pass True 211.5 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 202.3 s lives 0 hits 0 rescues 0 -> shrine pass True 215.7 s lives 0 hits 0 rescues 0
+3-6 expert normal: moved PASS 8/8 -> 8/8; median 178.5 -> 178.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 184.2 s lives 0 hits 0 rescues 0 -> shrine pass True 183.3 s lives 0 hits 0 rescues 0
+3-8 child normal: moved PASS 8/8 -> 8/8; median 379.9 -> 379.9; lives 0 -> 1; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 381.4 s lives 0 hits 0 rescues 0 -> shrine pass True 409.2 s lives 1 hits 0 rescues 0
+3-9 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 42 -> 43; hits 159 -> 159; rescues 10 -> 10
+   seed 1: sealed door pass False 216.7 s lives 4 hits 5 rescues 2 -> sealed door pass False 232.2 s lives 5 hits 5 rescues 2
+   seed 6: sealed door pass False 214 s lives 5 hits 24 rescues 1 -> sealed door pass False 212.9 s lives 5 hits 24 rescues 1
+3-9 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 91 -> 102; hits 326 -> 313; rescues 9 -> 9
+   seed 1: sealed door pass False 551.7 s lives 5 hits 20 rescues 1 -> sealed door pass False 714.2 s lives 12 hits 21 rescues 2
+   seed 2: sealed door pass False 796.4 s lives 14 hits 47 rescues 1 -> sealed door pass False 858.9 s lives 18 hits 64 rescues 1
+   seed 3: sealed door pass False 602.3 s lives 9 hits 8 rescues 2 -> sealed door pass False 618.7 s lives 8 hits 13 rescues 1
+   seed 4: sealed door pass False 843.1 s lives 14 hits 58 rescues 1 -> sealed door pass False 859.7 s lives 14 hits 55 rescues 1
+   seed 5: sealed door pass False 810.4 s lives 12 hits 56 rescues 1 -> sealed door pass False 821.6 s lives 12 hits 45 rescues 1
+   seed 6: sealed door pass False 671.4 s lives 14 hits 56 rescues 1 -> sealed door pass False 679.3 s lives 17 hits 44 rescues 1
+   seed 8: sealed door pass False 708.1 s lives 10 hits 44 rescues 1 -> sealed door pass False 617.4 s lives 8 hits 34 rescues 1
+3-9 child easy: moved PASS 0/8 -> 0/8; median None -> None; lives 16 -> 17; hits 98 -> 99; rescues 8 -> 8
+   seed 8: sealed door pass False 376.6 s lives 2 hits 13 rescues 1 -> sealed door pass False 378.6 s lives 3 hits 14 rescues 1
+3-9 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 37 -> 38; hits 37 -> 37; rescues 10 -> 10
+   seed 3: sealed door pass False 330.6 s lives 9 hits 2 rescues 2 -> sealed door pass False 337.8 s lives 10 hits 2 rescues 2
+3-9 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 7 -> 6; hits 25 -> 24; rescues 8 -> 8
+   seed 4: shrine pass False 286.5 s lives 4 hits 5 rescues 1 -> shrine pass False 293.2 s lives 3 hits 4 rescues 1
+   seed 6: shrine pass False 243.7 s lives 0 hits 1 rescues 1 -> shrine pass False 246.1 s lives 0 hits 1 rescues 1
+3-9 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 27 -> 31; hits 24 -> 22; rescues 9 -> 9
+   seed 2: sealed door pass False 244.4 s lives 3 hits 2 rescues 1 -> sealed door pass False 234.6 s lives 3 hits 2 rescues 1
+   seed 3: sealed door pass False 311.8 s lives 10 hits 0 rescues 2 -> sealed door pass False 340.7 s lives 14 hits 0 rescues 2
+   seed 5: sealed door pass False 252.7 s lives 1 hits 6 rescues 1 -> sealed door pass False 256.1 s lives 1 hits 4 rescues 1
+4-2 kid normal: moved PASS 3/8 -> 3/8; median 169.6 -> 170; lives 31 -> 31; hits 0 -> 0; rescues 5 -> 5
+   seed 2: shrine pass True 141.3 s lives 0 hits 0 rescues 0 -> shrine pass True 147.1 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass False 230.8 s lives 9 hits 0 rescues 1 -> shrine pass False 230.7 s lives 9 hits 0 rescues 1
+   seed 7: shrine pass True 169.6 s lives 0 hits 0 rescues 0 -> shrine pass True 170 s lives 0 hits 0 rescues 0
+4-2 kid easy: moved PASS 5/8 -> 5/8; median 149.2 -> 149.2; lives 39 -> 39; hits 0 -> 0; rescues 10 -> 10
+   seed 7: shrine pass True 170.2 s lives 0 hits 0 rescues 0 -> shrine pass True 169.4 s lives 0 hits 0 rescues 0
+4-2 adult normal: moved PASS 4/8 -> 4/8; median 154 -> 154; lives 37 -> 40; hits 0 -> 0; rescues 10 -> 10
+   seed 2: shrine pass False 139.1 s lives 0 hits 0 rescues 1 -> shrine pass False 142.2 s lives 0 hits 0 rescues 1
+   seed 8: shrine pass False 209.9 s lives 9 hits 0 rescues 2 -> shrine pass False 226.3 s lives 12 hits 0 rescues 2
+4-2 child normal: better PASS 6/8 -> 7/8; median 355.7 -> 377.5; lives 13 -> 20; hits 0 -> 0; rescues 2 -> 1
+   seed 2: shrine pass False 368.6 s lives 0 hits 0 rescues 1 -> shrine pass False 359.8 s lives 0 hits 0 rescues 1
+   seed 3: shrine pass True 335.5 s lives 0 hits 0 rescues 0 -> shrine pass True 377.5 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 289.8 s lives 1 hits 0 rescues 0 -> shrine pass True 315.8 s lives 3 hits 0 rescues 0
+   seed 5: shrine pass True 355.7 s lives 9 hits 0 rescues 0 -> shrine pass True 377.8 s lives 8 hits 0 rescues 0
+   seed 6: shrine pass False 352.5 s lives 0 hits 0 rescues 1 -> shrine pass True 346.9 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 286.2 s lives 3 hits 0 rescues 0 -> shrine pass True 382.2 s lives 9 hits 0 rescues 0
+4-2 child easy: moved PASS 8/8 -> 8/8; median 270.7 -> 268.6; lives 22 -> 16; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 251 s lives 0 hits 0 rescues 0 -> shrine pass True 241.2 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 270.7 s lives 4 hits 0 rescues 0 -> shrine pass True 268.6 s lives 4 hits 0 rescues 0
+   seed 5: shrine pass True 382.8 s lives 14 hits 0 rescues 0 -> shrine pass True 280.9 s lives 6 hits 0 rescues 0
+   seed 8: shrine pass True 281 s lives 4 hits 0 rescues 0 -> shrine pass True 290.7 s lives 6 hits 0 rescues 0
+4-2 middle normal: WORSE PASS 7/8 -> 6/8; median 201.1 -> 194.5; lives 17 -> 25; hits 0 -> 0; rescues 1 -> 2
+   seed 1: shrine pass False 204.8 s lives 0 hits 0 rescues 1 -> shrine pass False 213.2 s lives 0 hits 0 rescues 1
+   seed 2: shrine pass True 201.1 s lives 0 hits 0 rescues 0 -> shrine pass True 194.5 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 187.4 s lives 0 hits 0 rescues 0 -> shrine pass True 190.9 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 242.3 s lives 6 hits 0 rescues 0 -> shrine pass False 324.9 s lives 17 hits 0 rescues 1
+   seed 5: shrine pass True 268 s lives 9 hits 0 rescues 0 -> shrine pass True 235.7 s lives 4 hits 0 rescues 0
+   seed 6: shrine pass True 184.9 s lives 0 hits 0 rescues 0 -> shrine pass True 174.4 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 233.7 s lives 0 hits 0 rescues 0 -> shrine pass True 231.1 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 183 s lives 2 hits 0 rescues 0 -> shrine pass True 194.4 s lives 4 hits 0 rescues 0
+4-2 expert normal: moved PASS 8/8 -> 8/8; median 189.2 -> 189.2; lives 18 -> 18; hits 0 -> 0; rescues 0 -> 0
+   seed 2: shrine pass True 150.3 s lives 0 hits 0 rescues 0 -> shrine pass True 148.1 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 156.9 s lives 0 hits 0 rescues 0 -> shrine pass True 167.2 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 145.6 s lives 0 hits 0 rescues 0 -> shrine pass True 150.7 s lives 0 hits 0 rescues 0
+4-3 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 1 -> 2; hits 20 -> 18; rescues 318 -> 320
+   seed 1: time pass False 1200 s lives 0 hits 2 rescues 41 -> time pass False 1200 s lives 0 hits 0 rescues 39
+   seed 4: time pass False 1200 s lives 0 hits 3 rescues 40 -> time pass False 1200 s lives 1 hits 5 rescues 41
+   seed 7: time pass False 1200 s lives 0 hits 2 rescues 37 -> time pass False 1200 s lives 0 hits 0 rescues 40
+4-3 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 1 -> 0; hits 19 -> 17; rescues 279 -> 278
+   seed 1: shrine pass False 1045.8 s lives 1 hits 5 rescues 36 -> shrine pass False 1073.6 s lives 0 hits 3 rescues 34
+   seed 5: shrine pass False 1016.8 s lives 0 hits 2 rescues 33 -> shrine pass False 1020.5 s lives 0 hits 2 rescues 34
+4-3 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 13 -> 13; rescues 259 -> 261
+   seed 7: shrine pass False 939.4 s lives 0 hits 1 rescues 31 -> shrine pass False 983.2 s lives 0 hits 1 rescues 33
+4-4 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 199 -> 195; hits 0 -> 0; rescues 50 -> 51
+   seed 1: shrine pass False 251.7 s lives 28 hits 0 rescues 6 -> shrine pass False 266.8 s lives 29 hits 0 rescues 6
+   seed 3: shrine pass False 167.7 s lives 30 hits 0 rescues 9 -> shrine pass False 169.8 s lives 30 hits 0 rescues 9
+   seed 4: shrine pass False 224.3 s lives 20 hits 0 rescues 4 -> shrine pass False 237.7 s lives 23 hits 0 rescues 4
+   seed 5: shrine pass False 217.1 s lives 12 hits 0 rescues 4 -> shrine pass False 215.2 s lives 9 hits 0 rescues 2
+   seed 6: shrine pass False 266 s lives 27 hits 0 rescues 5 -> shrine pass False 223.7 s lives 24 hits 0 rescues 6
+   seed 7: shrine pass False 176.6 s lives 32 hits 0 rescues 10 -> shrine pass False 166.3 s lives 30 hits 0 rescues 10
+   seed 8: shrine pass False 251.6 s lives 26 hits 0 rescues 6 -> shrine pass False 236.1 s lives 26 hits 0 rescues 8
+4-4 kid easy: moved PASS 0/8 -> 0/8; median None -> None; lives 152 -> 149; hits 0 -> 0; rescues 35 -> 34
+   seed 5: shrine pass False 192.6 s lives 8 hits 0 rescues 2 -> shrine pass False 184.6 s lives 7 hits 0 rescues 2
+   seed 8: shrine pass False 211 s lives 19 hits 0 rescues 4 -> shrine pass False 211.2 s lives 17 hits 0 rescues 3
+4-4 adult normal: moved PASS 0/8 -> 0/8; median None -> None; lives 164 -> 173; hits 0 -> 0; rescues 42 -> 43
+   seed 4: shrine pass False 241.1 s lives 22 hits 0 rescues 4 -> shrine pass False 235.5 s lives 23 hits 0 rescues 4
+   seed 5: shrine pass False 185.4 s lives 7 hits 0 rescues 2 -> shrine pass False 182 s lives 7 hits 0 rescues 2
+   seed 6: shrine pass False 220.7 s lives 19 hits 0 rescues 4 -> shrine pass False 263.3 s lives 22 hits 0 rescues 3
+   seed 7: shrine pass False 152.8 s lives 28 hits 0 rescues 9 -> shrine pass False 153.8 s lives 28 hits 0 rescues 9
+   seed 8: shrine pass False 196.2 s lives 19 hits 0 rescues 4 -> shrine pass False 187.5 s lives 24 hits 0 rescues 6
+4-4 child normal: better PASS 1/8 -> 3/8; median 482.2 -> 469.4; lives 303 -> 259; hits 2 -> 2; rescues 17 -> 15
+   seed 1: shrine pass False 603.7 s lives 43 hits 0 rescues 1 -> shrine pass False 524.7 s lives 33 hits 0 rescues 1
+   seed 2: shrine pass False 507.6 s lives 30 hits 0 rescues 2 -> shrine pass False 432.6 s lives 24 hits 0 rescues 2
+   seed 3: shrine pass False 675.6 s lives 65 hits 0 rescues 4 -> shrine pass False 664.1 s lives 56 hits 0 rescues 5
+   seed 4: shrine pass False 625.1 s lives 39 hits 0 rescues 3 -> shrine pass True 455.6 s lives 14 hits 0 rescues 0
+   seed 5: shrine pass False 694.6 s lives 21 hits 0 rescues 2 -> shrine pass True 588.3 s lives 13 hits 0 rescues 0
+   seed 6: shrine pass False 616.6 s lives 39 hits 0 rescues 2 -> shrine pass False 628.7 s lives 41 hits 1 rescues 3
+   seed 7: shrine pass False 637.1 s lives 47 hits 1 rescues 3 -> shrine pass False 707 s lives 59 hits 1 rescues 4
+   seed 8: shrine pass True 482.2 s lives 19 hits 1 rescues 0 -> shrine pass True 469.4 s lives 19 hits 0 rescues 0
+4-4 child easy: moved PASS 4/8 -> 4/8; median 421.1 -> 421.1; lives 172 -> 172; hits 2 -> 2; rescues 7 -> 7
+   seed 5: shrine pass False 339.1 s lives 16 hits 0 rescues 1 -> shrine pass False 344.3 s lives 16 hits 0 rescues 1
+4-4 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 303 -> 281; hits 2 -> 3; rescues 26 -> 22
+   seed 1: shrine pass False 400.3 s lives 31 hits 0 rescues 2 -> shrine pass False 401 s lives 31 hits 0 rescues 2
+   seed 2: shrine pass False 267.2 s lives 23 hits 0 rescues 2 -> shrine pass False 265.9 s lives 23 hits 0 rescues 2
+   seed 3: shrine pass False 396.6 s lives 78 hits 0 rescues 9 -> shrine pass False 367.2 s lives 56 hits 0 rescues 4
+   seed 5: shrine pass False 318.3 s lives 15 hits 0 rescues 1 -> shrine pass False 328.3 s lives 18 hits 0 rescues 1
+   seed 6: shrine pass False 425.8 s lives 31 hits 0 rescues 2 -> shrine pass False 267.4 s lives 14 hits 2 rescues 1
+   seed 8: shrine pass False 324.1 s lives 26 hits 1 rescues 2 -> shrine pass False 411.2 s lives 40 hits 0 rescues 4
+4-4 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 263 -> 272; hits 2 -> 2; rescues 27 -> 27
+   seed 2: shrine pass False 276 s lives 20 hits 0 rescues 2 -> shrine pass False 252.9 s lives 18 hits 0 rescues 2
+   seed 3: shrine pass False 385 s lives 75 hits 0 rescues 9 -> shrine pass False 394.4 s lives 77 hits 0 rescues 9
+   seed 4: shrine pass False 353.1 s lives 22 hits 0 rescues 2 -> shrine pass False 553.4 s lives 33 hits 0 rescues 2
+   seed 5: shrine pass False 230.6 s lives 16 hits 0 rescues 2 -> shrine pass False 231.4 s lives 16 hits 0 rescues 2
+   seed 7: shrine pass False 480.8 s lives 80 hits 0 rescues 8 -> shrine pass False 479.4 s lives 78 hits 0 rescues 8
+4-4 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 301 -> 301; hits 2 -> 2; rescues 29 -> 29
+   seed 5: shrine pass False 306.6 s lives 19 hits 1 rescues 2 -> shrine pass False 305 s lives 19 hits 1 rescues 2
+4-5 kid normal: WORSE PASS 8/8 -> 7/8; median 188.7 -> 187.1; lives 9 -> 17; hits 14 -> 13; rescues 0 -> 1
+   seed 1: shrine pass True 179 s lives 0 hits 2 rescues 0 -> shrine pass True 181 s lives 0 hits 0 rescues 0
+   seed 2: shrine pass True 222.4 s lives 5 hits 1 rescues 0 -> shrine pass False 255.8 s lives 14 hits 1 rescues 1
+   seed 3: shrine pass True 178.4 s lives 0 hits 2 rescues 0 -> shrine pass True 177.9 s lives 0 hits 0 rescues 0
+   seed 4: shrine pass True 200.8 s lives 4 hits 2 rescues 0 -> shrine pass True 193.4 s lives 3 hits 2 rescues 0
+   seed 5: shrine pass True 186 s lives 0 hits 1 rescues 0 -> shrine pass True 187.1 s lives 0 hits 2 rescues 0
+   seed 6: shrine pass True 181.8 s lives 0 hits 4 rescues 0 -> shrine pass True 187.3 s lives 0 hits 4 rescues 0
+   seed 7: shrine pass True 188.7 s lives 0 hits 0 rescues 0 -> shrine pass True 184.6 s lives 0 hits 2 rescues 0
+   seed 8: shrine pass True 194.2 s lives 0 hits 2 rescues 0 -> shrine pass True 203.5 s lives 0 hits 2 rescues 0
+4-5 adult normal: moved PASS 8/8 -> 8/8; median 192.5 -> 185.4; lives 13 -> 12; hits 8 -> 7; rescues 0 -> 0
+   seed 1: shrine pass True 182 s lives 0 hits 2 rescues 0 -> shrine pass True 173.8 s lives 0 hits 1 rescues 0
+   seed 2: shrine pass True 229.9 s lives 7 hits 0 rescues 0 -> shrine pass True 227.2 s lives 6 hits 1 rescues 0
+   seed 3: shrine pass True 181.1 s lives 0 hits 0 rescues 0 -> shrine pass True 176.8 s lives 0 hits 1 rescues 0
+   seed 5: shrine pass True 186.7 s lives 0 hits 0 rescues 0 -> shrine pass True 176 s lives 0 hits 1 rescues 0
+   seed 6: shrine pass True 174.2 s lives 0 hits 3 rescues 0 -> shrine pass True 175.5 s lives 0 hits 2 rescues 0
+   seed 7: shrine pass True 192.5 s lives 0 hits 2 rescues 0 -> shrine pass True 185.4 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 197.9 s lives 0 hits 1 rescues 0 -> shrine pass True 193.7 s lives 0 hits 1 rescues 0
+4-5 child normal: moved PASS 8/8 -> 8/8; median 483.8 -> 488.5; lives 13 -> 11; hits 67 -> 63; rescues 0 -> 0
+   seed 1: shrine pass True 457.4 s lives 1 hits 9 rescues 0 -> shrine pass True 477.9 s lives 1 hits 10 rescues 0
+   seed 2: shrine pass True 448.9 s lives 1 hits 8 rescues 0 -> shrine pass True 446.7 s lives 1 hits 7 rescues 0
+   seed 3: shrine pass True 483.8 s lives 2 hits 11 rescues 0 -> shrine pass True 492.5 s lives 1 hits 6 rescues 0
+   seed 4: shrine pass True 410.6 s lives 5 hits 8 rescues 0 -> shrine pass True 395.6 s lives 2 hits 5 rescues 0
+   seed 5: shrine pass True 484.9 s lives 1 hits 8 rescues 0 -> shrine pass True 567.6 s lives 1 hits 5 rescues 0
+   seed 6: shrine pass True 427.2 s lives 1 hits 5 rescues 0 -> shrine pass True 451.9 s lives 2 hits 11 rescues 0
+   seed 7: shrine pass True 507.6 s lives 1 hits 9 rescues 0 -> shrine pass True 566.7 s lives 1 hits 9 rescues 0
+   seed 8: shrine pass True 527.1 s lives 1 hits 9 rescues 0 -> shrine pass True 488.5 s lives 2 hits 10 rescues 0
+4-5 child easy: moved PASS 8/8 -> 8/8; median 318.5 -> 318.5; lives 4 -> 5; hits 37 -> 37; rescues 0 -> 0
+   seed 2: shrine pass True 298.7 s lives 2 hits 2 rescues 0 -> shrine pass True 318.5 s lives 3 hits 2 rescues 0
+4-5 middle normal: moved PASS 8/8 -> 8/8; median 247.7 -> 247.7; lives 2 -> 1; hits 19 -> 21; rescues 0 -> 0
+   seed 2: shrine pass True 233.4 s lives 0 hits 2 rescues 0 -> shrine pass True 235.3 s lives 0 hits 3 rescues 0
+   seed 3: shrine pass True 231.3 s lives 0 hits 1 rescues 0 -> shrine pass True 230 s lives 0 hits 3 rescues 0
+   seed 5: shrine pass True 259.2 s lives 0 hits 4 rescues 0 -> shrine pass True 256.3 s lives 0 hits 4 rescues 0
+   seed 8: shrine pass True 251.5 s lives 1 hits 5 rescues 0 -> shrine pass True 255.4 s lives 0 hits 4 rescues 0
+4-5 expert normal: moved PASS 8/8 -> 8/8; median 214.4 -> 213.5; lives 3 -> 5; hits 12 -> 12; rescues 0 -> 0
+   seed 2: shrine pass True 214.6 s lives 0 hits 1 rescues 0 -> shrine pass True 229 s lives 2 hits 1 rescues 0
+   seed 4: shrine pass True 214.4 s lives 3 hits 0 rescues 0 -> shrine pass True 213.5 s lives 3 hits 0 rescues 0
+   seed 8: shrine pass True 224.1 s lives 0 hits 4 rescues 0 -> shrine pass True 225.3 s lives 0 hits 4 rescues 0
+4-6 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 1 -> 1; hits 16 -> 14; rescues 40 -> 40
+   seed 2: time pass False 1200 s lives 0 hits 0 rescues 5 -> time pass False 1200 s lives 0 hits 0 rescues 6
+   seed 4: shrine pass False 328.8 s lives 0 hits 0 rescues 9 -> shrine pass False 384.6 s lives 0 hits 0 rescues 8
+   seed 5: shrine pass False 721.8 s lives 0 hits 0 rescues 2 -> time pass False 1200 s lives 0 hits 0 rescues 2
+   seed 8: time pass False 1200 s lives 0 hits 3 rescues 7 -> time pass False 1200 s lives 0 hits 1 rescues 7
+4-6 adult normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 6 -> 6; rescues 46 -> 46
+   seed 6: time pass False 1200 s lives 0 hits 2 rescues 6 -> time pass False 1200 s lives 0 hits 0 rescues 6
+   seed 8: time pass False 1200 s lives 0 hits 0 rescues 3 -> time pass False 1200 s lives 0 hits 2 rescues 3
+4-6 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 13 -> 13; rescues 19 -> 21
+   seed 1: time pass False 1200 s lives 0 hits 2 rescues 1 -> time pass False 1200 s lives 0 hits 1 rescues 3
+   seed 3: time pass False 1200 s lives 0 hits 2 rescues 3 -> time pass False 1200 s lives 0 hits 3 rescues 3
+4-6 middle normal: moved PASS 2/8 -> 2/8; median 654.3 -> 654.3; lives 4 -> 8; hits 30 -> 49; rescues 9 -> 9
+   seed 3: shrine pass False 981.7 s lives 1 hits 6 rescues 1 -> time pass False 1200 s lives 5 hits 25 rescues 1
+4-6 expert normal: moved PASS 1/8 -> 1/8; median 564.1 -> 564.1; lives 0 -> 0; hits 16 -> 12; rescues 10 -> 10
+   seed 1: time pass False 1200 s lives 0 hits 3 rescues 2 -> time pass False 1200 s lives 0 hits 2 rescues 2
+   seed 7: shrine pass False 1021.4 s lives 0 hits 5 rescues 3 -> shrine pass False 1176.4 s lives 0 hits 2 rescues 3
+4-8 kid normal: moved PASS 0/8 -> 0/8; median None -> None; lives 31 -> 28; hits 0 -> 0; rescues 41 -> 41
+   seed 2: sealed door pass False 269.3 s lives 0 hits 0 rescues 6 -> sealed door pass False 270.8 s lives 0 hits 0 rescues 6
+   seed 3: sealed door pass False 218.3 s lives 0 hits 0 rescues 4 -> sealed door pass False 217.8 s lives 0 hits 0 rescues 4
+   seed 4: sealed door pass False 379.4 s lives 19 hits 0 rescues 6 -> sealed door pass False 362.6 s lives 16 hits 0 rescues 6
+   seed 7: sealed door pass False 267.9 s lives 0 hits 0 rescues 6 -> sealed door pass False 271 s lives 0 hits 0 rescues 6
+   seed 8: sealed door pass False 219.9 s lives 0 hits 0 rescues 4 -> sealed door pass False 219 s lives 0 hits 0 rescues 4
+4-8 adult normal: moved PASS 0/8 -> 0/8; median None -> None; lives 20 -> 22; hits 0 -> 0; rescues 38 -> 39
+   seed 2: sealed door pass False 267.1 s lives 0 hits 0 rescues 6 -> sealed door pass False 265 s lives 0 hits 0 rescues 6
+   seed 3: sealed door pass False 215.5 s lives 0 hits 0 rescues 4 -> sealed door pass False 214.1 s lives 0 hits 0 rescues 4
+   seed 4: sealed door pass False 344.3 s lives 11 hits 0 rescues 4 -> sealed door pass False 352.8 s lives 13 hits 0 rescues 5
+   seed 6: sealed door pass False 264.8 s lives 0 hits 0 rescues 6 -> sealed door pass False 264.2 s lives 0 hits 0 rescues 6
+   seed 8: sealed door pass False 214.3 s lives 0 hits 0 rescues 4 -> sealed door pass False 214.8 s lives 0 hits 0 rescues 4
+4-8 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 15 -> 14; hits 0 -> 0; rescues 38 -> 38
+   seed 2: sealed door pass False 557.1 s lives 0 hits 0 rescues 6 -> sealed door pass False 553.2 s lives 0 hits 0 rescues 6
+   seed 3: sealed door pass False 490.1 s lives 0 hits 0 rescues 4 -> sealed door pass False 493.8 s lives 0 hits 0 rescues 4
+   seed 4: sealed door pass False 581.2 s lives 9 hits 0 rescues 4 -> sealed door pass False 570.8 s lives 7 hits 0 rescues 4
+   seed 5: sealed door pass False 577.7 s lives 6 hits 0 rescues 4 -> sealed door pass False 571.5 s lives 7 hits 0 rescues 4
+   seed 6: sealed door pass False 582 s lives 0 hits 0 rescues 6 -> sealed door pass False 536.7 s lives 0 hits 0 rescues 6
+   seed 7: sealed door pass False 577.6 s lives 0 hits 0 rescues 6 -> sealed door pass False 602.6 s lives 0 hits 0 rescues 6
+   seed 8: sealed door pass False 499.8 s lives 0 hits 0 rescues 4 -> sealed door pass False 473.9 s lives 0 hits 0 rescues 4
+4-8 child easy: moved PASS 0/8 -> 0/8; median None -> None; lives 26 -> 26; hits 0 -> 0; rescues 38 -> 38
+   seed 3: sealed door pass False 340.9 s lives 0 hits 0 rescues 4 -> sealed door pass False 339.5 s lives 0 hits 0 rescues 4
+   seed 4: sealed door pass False 494.6 s lives 16 hits 0 rescues 4 -> sealed door pass False 480.4 s lives 16 hits 0 rescues 4
+4-8 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 3 -> 0; hits 0 -> 0; rescues 38 -> 38
+   seed 3: sealed door pass False 276.9 s lives 0 hits 0 rescues 4 -> sealed door pass False 277.1 s lives 0 hits 0 rescues 4
+   seed 5: sealed door pass False 376.7 s lives 3 hits 0 rescues 4 -> sealed door pass False 361.8 s lives 0 hits 0 rescues 4
+   seed 6: sealed door pass False 332.8 s lives 0 hits 0 rescues 6 -> sealed door pass False 339 s lives 0 hits 0 rescues 6
+4-8 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 6 -> 6; hits 0 -> 0; rescues 38 -> 38
+   seed 1: sealed door pass False 256 s lives 0 hits 0 rescues 4 -> sealed door pass False 255.9 s lives 0 hits 0 rescues 4
+   seed 5: sealed door pass False 407.5 s lives 5 hits 0 rescues 4 -> sealed door pass False 405.7 s lives 5 hits 0 rescues 4
+   seed 8: sealed door pass False 256.1 s lives 0 hits 0 rescues 4 -> sealed door pass False 259 s lives 0 hits 0 rescues 4
+4-8 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 5 -> 6; hits 0 -> 0; rescues 38 -> 38
+   seed 5: sealed door pass False 335.3 s lives 1 hits 0 rescues 4 -> sealed door pass False 337.8 s lives 2 hits 0 rescues 4
+   seed 6: sealed door pass False 295.4 s lives 0 hits 0 rescues 6 -> sealed door pass False 299.5 s lives 0 hits 0 rescues 6
+   seed 8: sealed door pass False 236.7 s lives 0 hits 0 rescues 4 -> sealed door pass False 236.8 s lives 0 hits 0 rescues 4
+4-9 kid easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 13 -> 13; rescues 101 -> 104
+   seed 5: shrine pass False 753.7 s lives 0 hits 5 rescues 13 -> shrine pass False 718.3 s lives 0 hits 5 rescues 16
+4-9 adult normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 17 -> 18; rescues 158 -> 158
+   seed 1: shrine pass False 429.4 s lives 0 hits 0 rescues 12 -> shrine pass False 414.9 s lives 0 hits 2 rescues 12
+   seed 4: shrine pass False 427.2 s lives 0 hits 3 rescues 13 -> shrine pass False 415.7 s lives 0 hits 2 rescues 13
+4-9 adult easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 20 -> 19; rescues 161 -> 161
+   seed 1: shrine pass False 423.6 s lives 0 hits 1 rescues 12 -> shrine pass False 456 s lives 0 hits 1 rescues 12
+   seed 3: shrine pass False 456.4 s lives 0 hits 4 rescues 13 -> shrine pass False 450.8 s lives 0 hits 3 rescues 13
+4-9 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 22 -> 23; rescues 106 -> 106
+   seed 1: shrine pass False 778.6 s lives 0 hits 3 rescues 9 -> shrine pass False 775.1 s lives 0 hits 2 rescues 9
+   seed 2: time pass False 1200 s lives 0 hits 2 rescues 21 -> shrine pass False 1165.1 s lives 0 hits 2 rescues 22
+   seed 3: shrine pass False 853.8 s lives 0 hits 2 rescues 8 -> shrine pass False 885.9 s lives 0 hits 1 rescues 10
+   seed 5: shrine pass False 846.4 s lives 0 hits 3 rescues 8 -> shrine pass False 761.5 s lives 0 hits 5 rescues 7
+   seed 7: shrine pass False 754.9 s lives 0 hits 3 rescues 7 -> shrine pass False 742 s lives 0 hits 4 rescues 6
+   seed 8: shrine pass False 1127.8 s lives 0 hits 1 rescues 24 -> shrine pass False 1162.1 s lives 0 hits 1 rescues 23
+4-9 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 15 -> 16; rescues 124 -> 125
+   seed 1: shrine pass False 431.4 s lives 0 hits 0 rescues 9 -> shrine pass False 436.7 s lives 0 hits 1 rescues 10
+   seed 6: shrine pass False 902.6 s lives 0 hits 5 rescues 25 -> shrine pass False 902.9 s lives 0 hits 5 rescues 25
+   seed 7: shrine pass False 426.9 s lives 0 hits 1 rescues 8 -> shrine pass False 420 s lives 0 hits 1 rescues 8
+4-9 middle easy: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 14 -> 16; rescues 128 -> 128
+   seed 6: shrine pass False 1087.2 s lives 0 hits 3 rescues 27 -> shrine pass False 1099.6 s lives 0 hits 5 rescues 27
+4-9 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 19 -> 19; rescues 109 -> 109
+   seed 8: shrine pass False 1179.6 s lives 0 hits 1 rescues 24 -> shrine pass False 1180.7 s lives 0 hits 1 rescues 24
+5-1 child normal: WORSE PASS 8/8 -> 7/8; median 535.9 -> 525; lives 4 -> 6; hits 32 -> 42; rescues 0 -> 1
+   seed 1: shrine pass True 502.6 s lives 1 hits 7 rescues 0 -> shrine pass True 505.9 s lives 1 hits 7 rescues 0
+   seed 3: shrine pass True 512.8 s lives 0 hits 1 rescues 0 -> shrine pass True 516.4 s lives 0 hits 4 rescues 0
+   seed 4: shrine pass True 550.1 s lives 0 hits 0 rescues 0 -> shrine pass True 546.1 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 585.7 s lives 0 hits 3 rescues 0 -> shrine pass False 657.2 s lives 2 hits 10 rescues 1
+   seed 6: shrine pass True 548 s lives 2 hits 11 rescues 0 -> shrine pass True 545.5 s lives 2 hits 11 rescues 0
+5-1 child easy: moved PASS 8/8 -> 8/8; median 331 -> 331; lives 0 -> 1; hits 24 -> 26; rescues 0 -> 0
+   seed 1: shrine pass True 304.1 s lives 0 hits 5 rescues 0 -> shrine pass True 315.9 s lives 1 hits 7 rescues 0
+   seed 5: shrine pass True 350.1 s lives 0 hits 0 rescues 0 -> shrine pass True 346.7 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 327.7 s lives 0 hits 3 rescues 0 -> shrine pass True 321.5 s lives 0 hits 3 rescues 0
+5-1 middle normal: moved PASS 8/8 -> 8/8; median 236.8 -> 236.8; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 241.4 s lives 0 hits 0 rescues 0 -> shrine pass True 249.1 s lives 0 hits 0 rescues 0
+5-1 expert normal: moved PASS 8/8 -> 8/8; median 195.5 -> 195.5; lives 0 -> 0; hits 1 -> 1; rescues 0 -> 0
+   seed 2: shrine pass True 194.6 s lives 0 hits 0 rescues 0 -> shrine pass True 192.8 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 202.4 s lives 0 hits 0 rescues 0 -> shrine pass True 199.5 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 194.1 s lives 0 hits 0 rescues 0 -> shrine pass True 193.8 s lives 0 hits 0 rescues 0
+5-2 kid normal: moved PASS 8/8 -> 8/8; median 248.2 -> 248; lives 0 -> 0; hits 38 -> 39; rescues 0 -> 0
+   seed 4: shrine pass True 242.8 s lives 0 hits 6 rescues 0 -> shrine pass True 238.3 s lives 0 hits 6 rescues 0
+   seed 5: shrine pass True 244.5 s lives 0 hits 2 rescues 0 -> shrine pass True 243.8 s lives 0 hits 3 rescues 0
+   seed 7: shrine pass True 248.2 s lives 0 hits 3 rescues 0 -> shrine pass True 248 s lives 0 hits 3 rescues 0
+5-2 kid easy: moved PASS 8/8 -> 8/8; median 240.5 -> 240.5; lives 0 -> 0; hits 21 -> 23; rescues 0 -> 0
+   seed 7: shrine pass True 241.7 s lives 0 hits 3 rescues 0 -> shrine pass True 243.3 s lives 0 hits 5 rescues 0
+5-2 child normal: moved PASS 8/8 -> 8/8; median 676.5 -> 676.9; lives 0 -> 0; hits 22 -> 10; rescues 0 -> 0
+   seed 1: shrine pass True 637.2 s lives 0 hits 3 rescues 0 -> shrine pass True 652.7 s lives 0 hits 1 rescues 0
+   seed 4: shrine pass True 676.5 s lives 0 hits 3 rescues 0 -> shrine pass True 676.9 s lives 0 hits 1 rescues 0
+   seed 5: shrine pass True 653.3 s lives 0 hits 4 rescues 0 -> shrine pass True 612.3 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 639 s lives 0 hits 4 rescues 0 -> shrine pass True 635.2 s lives 0 hits 0 rescues 0
+   seed 7: shrine pass True 640.9 s lives 0 hits 0 rescues 0 -> shrine pass True 652.6 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 697.7 s lives 0 hits 0 rescues 0 -> shrine pass True 696.7 s lives 0 hits 0 rescues 0
+5-2 child easy: moved PASS 8/8 -> 8/8; median 436 -> 434.2; lives 0 -> 0; hits 12 -> 15; rescues 0 -> 0
+   seed 7: shrine pass True 441.9 s lives 0 hits 1 rescues 0 -> shrine pass True 419.4 s lives 0 hits 4 rescues 0
+5-2 middle normal: moved PASS 8/8 -> 8/8; median 310.6 -> 315.6; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 5: shrine pass True 305.5 s lives 0 hits 0 rescues 0 -> shrine pass True 303.8 s lives 0 hits 0 rescues 0
+   seed 6: shrine pass True 310.6 s lives 0 hits 0 rescues 0 -> shrine pass True 315.6 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 331.6 s lives 0 hits 0 rescues 0 -> shrine pass True 359.6 s lives 0 hits 0 rescues 0
+5-2 middle easy: moved PASS 8/8 -> 8/8; median 293.5 -> 293.5; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 7: shrine pass True 298.1 s lives 0 hits 0 rescues 0 -> shrine pass True 299 s lives 0 hits 0 rescues 0
+   seed 8: shrine pass True 304.6 s lives 0 hits 0 rescues 0 -> shrine pass True 310.8 s lives 0 hits 0 rescues 0
+5-2 expert normal: moved PASS 8/8 -> 8/8; median 274.4 -> 274.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: shrine pass True 260.8 s lives 0 hits 0 rescues 0 -> shrine pass True 255.9 s lives 0 hits 0 rescues 0
+   seed 3: shrine pass True 275.3 s lives 0 hits 0 rescues 0 -> shrine pass True 275.8 s lives 0 hits 0 rescues 0
+   seed 5: shrine pass True 258.5 s lives 0 hits 0 rescues 0 -> shrine pass True 263.5 s lives 0 hits 0 rescues 0
+5-3 child normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 4 -> 7; rescues 0 -> 0
+   seed 2: sealed door pass False 446 s lives 0 hits 1 rescues 0 -> sealed door pass False 453 s lives 0 hits 1 rescues 0
+   seed 3: sealed door pass False 528.4 s lives 0 hits 0 rescues 0 -> sealed door pass False 539.8 s lives 0 hits 0 rescues 0
+   seed 6: sealed door pass False 461.7 s lives 0 hits 1 rescues 0 -> sealed door pass False 477.5 s lives 0 hits 3 rescues 0
+   seed 8: sealed door pass False 542.1 s lives 0 hits 0 rescues 0 -> sealed door pass False 516.4 s lives 0 hits 1 rescues 0
+5-3 child easy: moved PASS 2/8 -> 2/8; median 329.1 -> 316.6; lives 1 -> 0; hits 17 -> 12; rescues 0 -> 0
+   seed 7: shrine pass True 329.1 s lives 1 hits 6 rescues 0 -> shrine pass True 316.6 s lives 0 hits 1 rescues 0
+5-3 middle normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 1: sealed door pass False 242.4 s lives 0 hits 0 rescues 0 -> sealed door pass False 240.5 s lives 0 hits 0 rescues 0
+   seed 2: sealed door pass False 211.3 s lives 0 hits 0 rescues 0 -> sealed door pass False 223.1 s lives 0 hits 0 rescues 0
+   seed 4: sealed door pass False 227.7 s lives 0 hits 0 rescues 0 -> sealed door pass False 226.8 s lives 0 hits 0 rescues 0
+   seed 6: sealed door pass False 239.2 s lives 0 hits 0 rescues 0 -> sealed door pass False 235.6 s lives 0 hits 0 rescues 0
+   seed 8: sealed door pass False 242.1 s lives 0 hits 0 rescues 0 -> sealed door pass False 243.6 s lives 0 hits 0 rescues 0
+5-3 middle easy: moved PASS 4/8 -> 4/8; median 211.4 -> 211.4; lives 0 -> 0; hits 0 -> 0; rescues 0 -> 0
+   seed 4: shrine pass True 206.4 s lives 0 hits 0 rescues 0 -> shrine pass True 209.8 s lives 0 hits 0 rescues 0
+5-3 expert normal: moved PASS 0/8 -> 0/8; median None -> None; lives 0 -> 0; hits 3 -> 3; rescues 0 -> 0
+   seed 1: sealed door pass False 206.7 s lives 0 hits 0 rescues 0 -> sealed door pass False 205.9 s lives 0 hits 0 rescues 0
+   seed 4: sealed door pass False 198.4 s lives 0 hits 0 rescues 0 -> sealed door pass False 198.3 s lives 0 hits 0 rescues 0
+# lines: 232 unchanged, 173 moved (3 with fewer passes, 2 with more); runs moved 518

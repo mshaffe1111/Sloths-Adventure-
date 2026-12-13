@@ -1,0 +1,313 @@
+== cast:child:normal:4-2:6
+  base: shrine pass false time 352.5 rescues 1 lives 0 stuck [{"x":2247,"what":"a trunk beside him, the way on is 268 px down"}]
+  head: shrine pass true time 346.9 rescues 0 lives 0 stuck []
+  part t 8.467 (row 403); refused hoists in head run: 4 at x 777, 778, 15394, 25846
+  REFUSED [[8.467,777],[8.5,778],[172.733,15394],[282.3,25846]]
+  PART {"t":8.467,"x":776.6,"y":546.3,"vx":41,"vy":166.7,"side":"R","plat":7,"px":667.7436579833739,"pw":95,"py":538,"ph":132,"left":7,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"6:solid 465..668 y580 h90 | 7:solid 668..763 y538 h132 | 9:solid 763..1211 y580 h90"}
+  base next: lands t 8.5 x 768.7 on #7 solid y538 | head next: lands t 9.033 x 897.2 on #9 solid y580
+PLACE {"case":"cast:child:normal:4-2:6","stage":"4-2","variant":6,"setting":"normal","block":7,"top":538,"side":"R","partT":8.467,"base":"lands t 8.5 x 768.7 on #7 solid y538","head":"lands t 9.033 x 897.2 on #9 solid y580","rows":[{"t":8.367,"x":768.7,"y":538,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":8.4,"x":773.9,"y":540.8,"vx":154.3,"vy":83.3,"g":true,"on":7,"L":false,"R":false,"J":false,"JH":false},{"t":8.433,"x":775.3,"y":540.8,"vx":41,"vy":83.3,"g":true,"on":7,"L":false,"R":false,"J":false,"JH":false},{"t":8.467,"x":768.7,"y":538,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:middle:normal:4-2:4
+  base: shrine pass true time 242.3 rescues 0 lives 6 stuck []
+  head: shrine pass false time 324.9 rescues 1 lives 17 stuck [{"x":25921,"what":"set down here 8 times"}]
+  part t 123.7 (row 3860); refused hoists in head run: 1 at x 17379
+  REFUSED [[123.7,17379]]
+  PART {"t":123.7,"x":17379.1,"y":496.3,"vx":56.7,"vy":166.7,"side":"R","plat":101,"px":17105.384050061926,"pw":255,"py":488,"ph":232,"left":101,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"101:solid 17105..17360 y488 h232 | 102:solid 17467..17715 y498 h222 | 108:solid 16859..17233 y680 h90 | 109:solid 17233..17591 y710 h90 | 115:solid 17360..17467 y598 h122"}
+  base next: lands t 123.733 x 17373.2 on #101 solid y488 | head next: lands t 124.733 x 17467.3 on #102 solid y498
+PLACE {"case":"cast:middle:normal:4-2:4","stage":"4-2","variant":4,"setting":"normal","block":101,"top":488,"side":"R","partT":123.7,"base":"lands t 123.733 x 17373.2 on #101 solid y488","head":"lands t 124.733 x 17467.3 on #102 solid y498","rows":[{"t":123.6,"x":17368.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.633,"x":17370.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.667,"x":17372.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.7,"x":17366.4,"y":488,"vx":56.7,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:4-4:4
+  base: shrine pass false time 625.1 rescues 3 lives 39 stuck [{"x":31620,"what":"set down here 8 times"}]
+  head: shrine pass true time 455.6 rescues 0 lives 14 stuck []
+  part t 154.767 (row 4792); refused hoists in head run: 2 at x 7126, 29076
+  REFUSED [[154.767,7126],[411.7,29076]]
+  PART {"t":154.767,"x":7126.4,"y":588.3,"vx":-105,"vy":166.7,"side":"L","plat":38,"px":7142,"pw":617.4837148934603,"py":580,"ph":90,"left":38,"leftVx":0,"thumb":-1,"refused":true,"room":true,"near":"33:solid 6859..7065 y580 h90 | 34:solid 7005..7065 y670 h44 | 35:solid 7142..7202 y670 h44 | 36:solid 7005..7202 y710 h90 | 37:solid 7065..7142 y655 h55 | 38:solid 7142..7759 y580 h90"}
+  base next: lands t 154.8 x 7136 on #38 solid y580 | head next: lands t 155.133 x 7140.8 on #38 solid y580
+PLACE {"case":"cast:child:normal:4-4:4","stage":"4-4","variant":4,"setting":"normal","block":38,"top":580,"side":"L","partT":154.767,"base":"lands t 154.8 x 7136 on #38 solid y580","head":"lands t 155.133 x 7140.8 on #38 solid y580","rows":[{"t":154.667,"x":7126.5,"y":564.7,"vx":198.3,"vy":440,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":154.7,"x":7130.2,"y":582.1,"vx":111.7,"vy":523.3,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":154.733,"x":7129.9,"y":582.8,"vx":-48.3,"vy":83.3,"g":true,"on":38,"L":true,"R":false,"J":false,"JH":false},{"t":154.767,"x":7136,"y":580,"vx":-105,"vy":0,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:4-4:5
+  base: shrine pass false time 694.6 rescues 2 lives 21 stuck []
+  head: shrine pass true time 588.3 rescues 0 lives 13 stuck []
+  part t 3.133 (row 243); refused hoists in head run: 11 at x 466, 5676, 9533, 9429, 9430, 9433, 10530, 13977, 25044, 25045, 30340
+  REFUSED [[3.133,466],[85.433,5676],[200.967,9533],[229.233,9429],[229.267,9430],[277.3,9433],[289.267,10530],[355.767,13977],[495.033,25044],[495.067,25045],[540.5,30340]]
+  PART {"t":3.133,"x":465.7,"y":554.3,"vx":115,"vy":166.7,"side":"R","plat":2,"px":361.0384780401364,"pw":88,"py":546,"ph":124,"left":2,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"1:solid 0..361 y580 h90 | 2:solid 361..449 y546 h124 | 3:solid 449..659 y580 h90 | 4:solid 599..659 y670 h44 | 6:solid 599..795 y710 h90 | 7:solid 659..735 y655 h55"}
+  base next: lands t 3.167 x 461.8 on #2 solid y546 | head next: lands t 3.267 x 497.4 on #3 solid y580
+PLACE {"case":"cast:child:normal:4-4:5","stage":"4-4","variant":5,"setting":"normal","block":2,"top":546,"side":"R","partT":3.133,"base":"lands t 3.167 x 461.8 on #2 solid y546","head":"lands t 3.267 x 497.4 on #3 solid y580","rows":[{"t":3.033,"x":454.2,"y":548.8,"vx":285,"vy":83.3,"g":true,"on":2,"L":false,"R":true,"J":false,"JH":false},{"t":3.067,"x":459.9,"y":548.8,"vx":171.7,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":3.1,"x":461.8,"y":548.8,"vx":58.3,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":3.133,"x":455,"y":546,"vx":115,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:4-5:2
+  base: shrine pass true time 222.4 rescues 0 lives 5 stuck []
+  head: shrine pass false time 255.8 rescues 1 lives 14 stuck [{"x":24241,"what":"set down here 3 times"}]
+  part t 35.167 (row 1204); refused hoists in head run: 9 at x 5923, 5925, 6604, 6605, 14067, 14069, 14890, 31748, 31749
+  REFUSED [[35.167,5923],[35.2,5925],[41.033,6604],[41.067,6605],[94.267,14067],[94.3,14069],[97.4,14890],[252.867,31748],[252.9,31749]]
+  PART {"t":35.167,"x":5923.1,"y":550.3,"vx":41,"vy":166.7,"side":"R","plat":27,"px":5824.258026516996,"pw":85,"py":542,"ph":128,"left":27,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"26:solid 5524..5824 y580 h90 | 27:solid 5824..5909 y542 h128 | 28:solid 5909..6497 y580 h90"}
+  base next: lands t 35.2 x 5915.3 on #27 solid y542 | head next: lands t 35.3 x 5935.3 on #28 solid y580
+PLACE {"case":"cast:kid:normal:4-5:2","stage":"4-5","variant":2,"setting":"normal","block":27,"top":542,"side":"R","partT":35.167,"base":"lands t 35.2 x 5915.3 on #27 solid y542","head":"lands t 35.3 x 5935.3 on #28 solid y580","rows":[{"t":35.067,"x":5915.3,"y":542,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":35.1,"x":5920.4,"y":544.8,"vx":154.3,"vy":83.3,"g":true,"on":27,"L":false,"R":false,"J":false,"JH":false},{"t":35.133,"x":5921.8,"y":544.8,"vx":41,"vy":83.3,"g":true,"on":27,"L":false,"R":false,"J":false,"JH":false},{"t":35.167,"x":5915.3,"y":542,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:5-1:5
+  base: shrine pass true time 585.7 rescues 0 lives 0 stuck [{"x":17991,"what":"nothing in the way the bot can see"}]
+  head: shrine pass false time 657.2 rescues 1 lives 2 stuck [{"x":17988,"what":"nothing in the way the bot can see"},{"x":34901,"what":"nothing in the way the bot can see"}]
+  part t 14.2 (row 575); refused hoists in head run: 1 at x 1481
+  REFUSED [[14.2,1481]]
+  PART {"t":14.2,"x":1480.7,"y":518.3,"vx":115,"vy":166.7,"side":"R","plat":2,"px":1310,"pw":154,"py":510,"ph":70,"left":2,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"2:solid 1310..1464 y510 h70 | 3:solid 0..2054 y580 h90"}
+  base next: lands t 14.233 x 1476.7 on #2 solid y510 | head next: lands t 14.4 x 1530.9 on #3 solid y580
+PLACE {"case":"cast:child:normal:5-1:5","stage":"5-1","variant":5,"setting":"normal","block":2,"top":510,"side":"R","partT":14.2,"base":"lands t 14.233 x 1476.7 on #2 solid y510","head":"lands t 14.4 x 1530.9 on #3 solid y580","rows":[{"t":14.1,"x":1469.2,"y":512.8,"vx":285,"vy":83.3,"g":true,"on":2,"L":false,"R":true,"J":false,"JH":false},{"t":14.133,"x":1474.9,"y":512.8,"vx":171.7,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":14.167,"x":1476.9,"y":512.8,"vx":58.3,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":14.2,"x":1470,"y":510,"vx":115,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:5-4:2
+  base: shrine pass false time 493.2 rescues 1 lives 0 stuck [{"x":33106,"what":"on a vine at 33106,326 with no way on"}]
+  head: shrine pass true time 509 rescues 0 lives 0 stuck []
+  part t 17.867 (row 685); refused hoists in head run: 3 at x 1503, 12805, 12805
+  REFUSED [[17.867,1503],[144.6,12805],[147.8,12805]]
+  PART {"t":17.867,"x":1503.2,"y":589.4,"vx":285,"vy":606.7,"side":"R","plat":7,"px":816,"pw":678,"py":580,"ph":90,"left":7,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"7:solid 816..1494 y580 h90 | 8:solid 1434..1494 y670 h44 | 9:solid 1627..1687 y670 h44 | 10:solid 1434..1687 y710 h90 | 11:solid 1494..1627 y655 h55 | 13:solid 1627..3449 y580 h90"}
+  base next: lands t 17.9 x 1505.7 on #7 solid y580 | head next: lands t 17.9 x 1508.9 on #7 solid y580
+PLACE {"case":"cast:child:normal:5-4:2","stage":"5-4","variant":2,"setting":"normal","block":7,"top":580,"side":"R","partT":17.867,"base":"lands t 17.9 x 1505.7 on #7 solid y580","head":"lands t 17.9 x 1508.9 on #7 solid y580","rows":[{"t":17.3,"x":1436.9,"y":582.8,"vx":0,"vy":83.3,"g":true,"on":7,"L":false,"R":false,"J":false,"JH":false},{"t":17.333,"x":1436.9,"y":582.8,"vx":0,"vy":83.3,"g":true,"on":7,"L":false,"R":false,"J":false,"JH":false},{"t":17.367,"x":1436.9,"y":582.8,"vx":0,"vy":83.3,"g":true,"on":7,"L":false,"R":false,"J":false,"JH":false},{"t":17.4,"x":1436.9,"y":560.8,"vx":0,"vy":-576.7,"g":false,"on":7,"L":false,"R":false,"J":true,"JH":true},{"t":17.433,"x":1436.9,"y":543.7,"vx":0,"vy":-513.3,"g":false,"on":-1,"L":false,"R":false,"J":true,"JH":true},{"t":17.467,"x":1436.9,"y":528.7,"vx":0,"vy":-450,"g":false,"on":-1,"L":false,"R":false,"J":true,"JH":true},{"t":17.5,"x":1436.9,"y":515.8,"vx":0,"vy":-386.7,"g":false,"on":-1,"L":false,"R":false,"J":true,"JH":true},{"t":17.533,"x":1436.9,"y":510.2,"vx":0,"vy":-166.7,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":17.567,"x":1436.9,"y":506.8,"vx":0,"vy":-103.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":17.6,"x":1438.8,"y":505.4,"vx":56.7,"vy":-40,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.633,"x":1442.5,"y":506.2,"vx":113.3,"vy":23.3,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.667,"x":1448.2,"y":509.8,"vx":170,"vy":106.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.7,"x":1455.8,"y":516.1,"vx":226.7,"vy":190,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.733,"x":1465.2,"y":525.2,"vx":283.3,"vy":273.3,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.767,"x":1474.7,"y":537.1,"vx":285,"vy":356.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":17.8,"x":1484.2,"y":551.8,"vx":285,"vy":440,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":17.833,"x":1493.7,"y":569.2,"vx":285,"vy":523.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":17.867,"x":1500,"y":580,"vx":285,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:middle:normal:5-4:6
+  base: shrine pass true time 272.3 rescues 0 lives 0 stuck [{"x":22079,"what":"on a vine at 22079,242 with no way on"}]
+  head: shrine pass false time 313.8 rescues 1 lives 0 stuck [{"x":22090,"what":"on a vine at 22090,252 with no way on"},{"x":24284,"what":"on a vine at 24284,315 with no way on"},{"x":28456,"what":"on a vine at 28456,238 with no way on"},{"x":35478,"what":"on a vine at 35478,313 with no way on"}]
+  part t 25.633 (row 918); refused hoists in head run: 1 at x 4338
+  REFUSED [[25.633,4338]]
+  PART {"t":25.633,"x":4338,"y":589.4,"vx":285,"vy":606.7,"side":"R","plat":14,"px":3760,"pw":559,"py":580,"ph":90,"left":14,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"14:solid 3760..4319 y580 h90 | 15:solid 4259..4319 y670 h44 | 16:solid 4459..4519 y670 h44 | 17:solid 4259..4519 y710 h90 | 18:solid 4319..4459 y655 h55 | 23:solid 4459..7478 y580 h90"}
+  base next: lands t 25.667 x 4330.7 on #14 solid y580 | head next: lands t 25.767 x 4370.6 on #18 solid y655
+PLACE {"case":"cast:middle:normal:5-4:6","stage":"5-4","variant":6,"setting":"normal","block":14,"top":580,"side":"R","partT":25.633,"base":"lands t 25.667 x 4330.7 on #14 solid y580","head":"lands t 25.767 x 4370.6 on #18 solid y655","rows":[{"t":25.067,"x":4201.3,"y":582.8,"vx":267.7,"vy":83.3,"g":true,"on":14,"L":false,"R":true,"J":false,"JH":false},{"t":25.1,"x":4206.5,"y":582.8,"vx":154.3,"vy":83.3,"g":true,"on":14,"L":false,"R":false,"J":false,"JH":false},{"t":25.133,"x":4207.9,"y":582.8,"vx":41,"vy":83.3,"g":true,"on":14,"L":false,"R":false,"J":false,"JH":false},{"t":25.167,"x":4212.1,"y":560.8,"vx":127.7,"vy":-576.7,"g":false,"on":14,"L":false,"R":true,"J":true,"JH":true},{"t":25.2,"x":4218.3,"y":543.7,"vx":184.3,"vy":-513.3,"g":false,"on":-1,"L":false,"R":true,"J":true,"JH":true},{"t":25.233,"x":4226.3,"y":528.7,"vx":241,"vy":-450,"g":false,"on":-1,"L":false,"R":true,"J":true,"JH":true},{"t":25.267,"x":4235.8,"y":515.8,"vx":285,"vy":-386.7,"g":false,"on":-1,"L":false,"R":true,"J":true,"JH":true},{"t":25.3,"x":4244.7,"y":510.2,"vx":267.7,"vy":-166.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.333,"x":4254.2,"y":506.8,"vx":285,"vy":-103.3,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.367,"x":4263.1,"y":505.4,"vx":267.7,"vy":-40,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.4,"x":4272.6,"y":506.2,"vx":285,"vy":23.3,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.433,"x":4281.6,"y":509.8,"vx":267.7,"vy":106.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.467,"x":4291.1,"y":516.1,"vx":285,"vy":190,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.5,"x":4300,"y":525.2,"vx":267.7,"vy":273.3,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.533,"x":4309.5,"y":537.1,"vx":285,"vy":356.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":25.567,"x":4319,"y":551.8,"vx":285,"vy":440,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":25.6,"x":4328.5,"y":569.2,"vx":285,"vy":523.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":25.633,"x":4325,"y":580,"vx":285,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:5-7:3
+  base: shrine pass true time 454 rescues 0 lives 0 stuck [{"x":16798,"what":"nothing in the way the bot can see"}]
+  head: shrine pass false time 450.6 rescues 1 lives 0 stuck [{"x":17760,"what":"a 56 px waist-high step ahead"}]
+  part t 225.567 (row 6916); refused hoists in head run: 2 at x 15507, 23534
+  REFUSED [[225.567,15507],[341,23534]]
+  PART {"t":225.567,"x":15506.9,"y":561.3,"vx":125.2,"vy":166.7,"side":"R","plat":36,"px":14890,"pw":599,"py":553,"ph":197,"left":36,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"36:solid 14890..15489 y553 h197 | 38:solid 15613..16364 y553 h197 | 39:solid 15489..15613 y628 h90"}
+  base next: lands t 225.6 x 15499.8 on #36 solid y553 | head next: lands t 225.767 x 15530.5 on #39 solid y628
+PLACE {"case":"cast:child:normal:5-7:3","stage":"5-7","variant":3,"setting":"normal","block":36,"top":553,"side":"R","partT":225.567,"base":"lands t 225.6 x 15499.8 on #36 solid y553","head":"lands t 225.767 x 15530.5 on #39 solid y628","rows":[{"t":225.467,"x":15493.8,"y":562.4,"vx":142.5,"vy":606.7,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false},{"t":225.5,"x":15498,"y":555.8,"vx":125.2,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":225.533,"x":15502.7,"y":555.8,"vx":142.5,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":225.567,"x":15495,"y":553,"vx":125.2,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:5-7:7
+  base: shrine pass true time 426.3 rescues 0 lives 0 stuck []
+  head: shrine pass false time 477.9 rescues 1 lives 1 stuck [{"x":19007,"what":"a 57 px waist-high step ahead"}]
+  part t 213.267 (row 6547); refused hoists in head run: 2 at x 16665, 24093
+  REFUSED [[213.267,16665],[337.033,24093]]
+  PART {"t":213.267,"x":16665.1,"y":543.3,"vx":115,"vy":166.7,"side":"R","plat":38,"px":16511,"pw":138,"py":535,"ph":69,"left":38,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"35:solid 15831..16811 y604 h146 | 38:solid 16511..16649 y535 h69 | 39:solid 16811..17725 y604 h146"}
+  base next: lands t 213.3 x 16661.7 on #38 solid y535 | head next: lands t 213.467 x 16715.2 on #35 solid y604
+PLACE {"case":"cast:child:normal:5-7:7","stage":"5-7","variant":7,"setting":"normal","block":38,"top":535,"side":"R","partT":213.267,"base":"lands t 213.3 x 16661.7 on #38 solid y535","head":"lands t 213.467 x 16715.2 on #35 solid y604","rows":[{"t":213.167,"x":16653.6,"y":537.8,"vx":285,"vy":83.3,"g":true,"on":38,"L":false,"R":true,"J":false,"JH":false},{"t":213.2,"x":16659.3,"y":537.8,"vx":171.7,"vy":83.3,"g":true,"on":38,"L":false,"R":false,"J":false,"JH":false},{"t":213.233,"x":16661.2,"y":537.8,"vx":58.3,"vy":83.3,"g":true,"on":38,"L":false,"R":false,"J":false,"JH":false},{"t":213.267,"x":16655,"y":535,"vx":115,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:5-9:4
+  base: shrine pass true time 405 rescues 0 lives 1 stuck []
+  head: shrine pass false time 393.9 rescues 1 lives 0 stuck [{"x":12918,"what":"a spider near"},{"x":25796,"what":"nothing in the way the bot can see"}]
+  part t 80.967 (row 2578); refused hoists in head run: 1 at x 6053
+  REFUSED [[80.967,6053]]
+  PART {"t":80.967,"x":6052.5,"y":660.3,"vx":-191.7,"vy":166.7,"side":"L","plat":16,"px":6071,"pw":386,"py":652,"ph":165.12926315789468,"left":16,"leftVx":0,"thumb":-1,"refused":true,"room":true,"near":"16:solid 6071..6457 y652 h165.12926315789468 | 17:solid 5553..5993 y652 h165.12926315789468 | 20:solid 5993..6071 y727 h90 | 90:solid 6200..6308 y558 h22"}
+  base next: lands t 81 x 6062.4 on #16 solid y652 | head next: lands t 81.167 x 6017.9 on #20 solid y727
+PLACE {"case":"cast:child:normal:5-9:4","stage":"5-9","variant":4,"setting":"normal","block":16,"top":652,"side":"L","partT":80.967,"base":"lands t 81 x 6062.4 on #16 solid y652","head":"lands t 81.167 x 6017.9 on #20 solid y727","rows":[{"t":80.867,"x":6065,"y":652,"vx":111.7,"vy":0,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":80.9,"x":6063.4,"y":654.8,"vx":-48.3,"vy":83.3,"g":true,"on":16,"L":true,"R":false,"J":false,"JH":false},{"t":80.933,"x":6058.9,"y":654.8,"vx":-135,"vy":83.3,"g":true,"on":16,"L":true,"R":false,"J":false,"JH":false},{"t":80.967,"x":6065,"y":652,"vx":-191.7,"vy":0,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:5-9:5
+  base: shrine pass false time 411.1 rescues 2 lives 1 stuck [{"x":2963,"what":"nothing in the way the bot can see"},{"x":5343,"what":"a spider near"},{"x":6877,"what":"a 54 px waist-high step ahead"},{"x":12296,"what":"nothing in the way the bot can see"}]
+  head: shrine pass true time 414.9 rescues 0 lives 2 stuck [{"x":3006,"what":"nothing in the way the bot can see"},{"x":5386,"what":"a spider near"},{"x":6875,"what":"a 54 px waist-high step ahead"},{"x":12367,"what":"a 50 px waist-high step ahead"}]
+  part t 30.233 (row 1056); refused hoists in head run: 2 at x 1857, 7479
+  REFUSED [[30.233,1857],[136.967,7479]]
+  PART {"t":30.233,"x":1856.8,"y":629.3,"vx":142.5,"vy":166.7,"side":"R","plat":5,"px":1436,"pw":404,"py":621,"ph":165.12926315789468,"left":5,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"5:solid 1436..1840 y621 h165.12926315789468 | 6:solid 1912..2311 y621 h165.12926315789468 | 8:solid 1840..1912 y696 h90"}
+  base next: lands t 30.267 x 1850.2 on #5 solid y621 | head next: lands t 30.7 x 1913.2 on #6 solid y621
+PLACE {"case":"cast:child:normal:5-9:5","stage":"5-9","variant":5,"setting":"normal","block":5,"top":621,"side":"R","partT":30.233,"base":"lands t 30.267 x 1850.2 on #5 solid y621","head":"lands t 30.7 x 1913.2 on #6 solid y621","rows":[{"t":30.133,"x":1843.2,"y":623.8,"vx":125.2,"vy":83.3,"g":true,"on":5,"L":false,"R":true,"J":false,"JH":false},{"t":30.167,"x":1847.9,"y":623.8,"vx":142.5,"vy":83.3,"g":true,"on":5,"L":false,"R":true,"J":false,"JH":false},{"t":30.2,"x":1852.1,"y":623.8,"vx":125.2,"vy":83.3,"g":true,"on":5,"L":false,"R":true,"J":false,"JH":false},{"t":30.233,"x":1846,"y":621,"vx":142.5,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:6-1:2
+  base: shrine pass false time 171 rescues 1 lives 6 stuck [{"x":23741,"what":"set down here 3 times"}]
+  head: shrine pass true time 166.7 rescues 0 lives 3 stuck []
+  part t 111.333 (row 3489); refused hoists in head run: 1 at x 19351
+  REFUSED [[111.333,19351]]
+  PART {"t":111.333,"x":19350.9,"y":542.3,"vx":154.3,"vy":166.7,"side":"R","plat":82,"px":19177,"pw":155,"py":534,"ph":216,"left":82,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"81:solid 19040..19177 y474 h276 | 82:solid 19177..19332 y534 h216 | 83:solid 19392..19669 y534 h216 | 84:solid 19332..19392 y609 h90"}
+  base next: lands t 111.367 x 19339.4 on #82 solid y534 | head next: lands t 111.533 x 19373 on #84 solid y609
+PLACE {"case":"cast:kid:normal:6-1:2","stage":"6-1","variant":2,"setting":"normal","block":82,"top":534,"side":"R","partT":111.333,"base":"lands t 111.367 x 19339.4 on #82 solid y534","head":"lands t 111.533 x 19373 on #84 solid y609","rows":[{"t":111.233,"x":19331.6,"y":532.2,"vx":267.7,"vy":773.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":111.267,"x":19340.6,"y":560.8,"vx":267.7,"vy":856.7,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":111.3,"x":19345.7,"y":536.8,"vx":154.3,"vy":83.3,"g":true,"on":82,"L":false,"R":false,"J":false,"JH":false},{"t":111.333,"x":19338,"y":534,"vx":154.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:kid:normal:6-1:4
+  base: shrine pass false time 273.2 rescues 1 lives 14 stuck [{"x":9286,"what":"set down here 3 times"}]
+  head: shrine pass true time 230.3 rescues 0 lives 8 stuck []
+  part t 22.933 (row 837); refused hoists in head run: 1 at x 4403
+  REFUSED [[22.933,4403]]
+  PART {"t":22.933,"x":4403.4,"y":463.3,"vx":143.3,"vy":166.7,"side":"R","plat":21,"px":4248,"pw":137,"py":455,"ph":295,"left":21,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"19:solid 4579..4704 y465 h285 | 20:solid 4385..4579 y515 h235 | 21:solid 4248..4385 y455 h295 | 22:solid 4081..4248 y515 h235"}
+  base next: lands t 22.967 x 4398.7 on #21 solid y455 | head next: lands t 23.133 x 4455.4 on #20 solid y515
+PLACE {"case":"cast:kid:normal:6-1:4","stage":"6-1","variant":4,"setting":"normal","block":21,"top":455,"side":"R","partT":22.933,"base":"lands t 22.967 x 4398.7 on #21 solid y455","head":"lands t 23.133 x 4455.4 on #20 solid y515","rows":[{"t":22.833,"x":4395.7,"y":457.8,"vx":0,"vy":83.3,"g":true,"on":21,"L":false,"R":false,"J":false,"JH":false},{"t":22.867,"x":4395.7,"y":457.8,"vx":0,"vy":83.3,"g":true,"on":21,"L":false,"R":false,"J":false,"JH":false},{"t":22.9,"x":4398.6,"y":457.8,"vx":86.7,"vy":83.3,"g":true,"on":21,"L":false,"R":true,"J":false,"JH":false},{"t":22.933,"x":4391,"y":455,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:6-1:7
+  base: shrine pass false time 213.3 rescues 3 lives 12 stuck [{"x":10916,"what":"set down here 3 times"},{"x":28820,"what":"set down here 3 times"}]
+  head: shrine pass true time 204.9 rescues 0 lives 5 stuck []
+  part t 67.767 (row 2182); refused hoists in head run: 1 at x 10532
+  REFUSED [[67.767,10532]]
+  PART {"t":67.767,"x":10532.4,"y":510.3,"vx":171.7,"vy":166.7,"side":"R","plat":43,"px":10353,"pw":162,"py":502,"ph":248,"left":43,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"43:solid 10353..10515 y502 h248 | 44:solid 10213..10353 y452 h298 | 50:solid 10515..10708 y528 h222"}
+  base next: lands t 67.8 x 10522.9 on #43 solid y502 | head next: lands t 67.867 x 10545.8 on #50 solid y528
+PLACE {"case":"cast:kid:normal:6-1:7","stage":"6-1","variant":7,"setting":"normal","block":43,"top":502,"side":"R","partT":67.767,"base":"lands t 67.8 x 10522.9 on #43 solid y502","head":"lands t 67.867 x 10545.8 on #50 solid y528","rows":[{"t":67.667,"x":10524.3,"y":499.4,"vx":285,"vy":773.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":67.7,"x":10521,"y":502,"vx":285,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":67.733,"x":10526.7,"y":504.8,"vx":171.7,"vy":83.3,"g":true,"on":43,"L":false,"R":false,"J":false,"JH":false},{"t":67.767,"x":10521,"y":502,"vx":171.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:middle:normal:6-1:3
+  base: shrine pass false time 253 rescues 3 lives 0 stuck [{"x":9350,"what":"fell back down from here 8 times"},{"x":9746,"what":"fell back down from here 8 times"},{"x":9935,"what":"fell back down from here 8 times"}]
+  head: shrine pass true time 210.6 rescues 0 lives 1 stuck []
+  part t 13.7 (row 560); refused hoists in head run: 2 at x 2247, 30011
+  REFUSED [[13.7,2247],[193.633,30011]]
+  PART {"t":13.7,"x":2246.6,"y":528.3,"vx":143.3,"vy":166.7,"side":"R","plat":11,"px":2117,"pw":111,"py":520,"ph":230,"left":11,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"10:solid 1952..2117 y580 h170 | 11:solid 2117..2228 y520 h230 | 12:solid 2228..2395 y580 h170 | 14:solid 2395..2459 y655 h90"}
+  base next: lands t 13.733 x 2241.7 on #11 solid y520 | head next: lands t 13.9 x 2294.3 on #12 solid y580
+PLACE {"case":"cast:middle:normal:6-1:3","stage":"6-1","variant":3,"setting":"normal","block":11,"top":520,"side":"R","partT":13.7,"base":"lands t 13.733 x 2241.7 on #11 solid y520","head":"lands t 13.9 x 2294.3 on #12 solid y580","rows":[{"t":13.6,"x":2238.9,"y":522.8,"vx":0,"vy":83.3,"g":true,"on":11,"L":false,"R":false,"J":false,"JH":false},{"t":13.633,"x":2238.9,"y":522.8,"vx":0,"vy":83.3,"g":true,"on":11,"L":false,"R":false,"J":false,"JH":false},{"t":13.667,"x":2241.8,"y":522.8,"vx":86.7,"vy":83.3,"g":true,"on":11,"L":false,"R":true,"J":false,"JH":false},{"t":13.7,"x":2234,"y":520,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:6-3:8
+  base: shrine pass false time 203.5 rescues 1 lives 7 stuck []
+  head: shrine pass true time 208.4 rescues 0 lives 6 stuck []
+  part t 43.567 (row 1456); refused hoists in head run: 2 at x 2729, 8812
+  REFUSED [[43.567,2729],[74.7,8812]]
+  PART {"t":43.567,"x":2729.1,"y":468.3,"vx":143.3,"vy":166.7,"side":"R","plat":10,"px":2600,"pw":112,"py":460,"ph":290,"left":10,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"9:solid 2342..2600 y500 h250 | 10:solid 2600..2712 y460 h290 | 11:solid 2712..2899 y580 h170 | 12:solid 2899..3107 y580 h170"}
+  base next: lands t 43.6 x 2725.7 on #10 solid y460 | head next: lands t 43.833 x 2799.6 on #11 solid y580
+PLACE {"case":"cast:kid:normal:6-3:8","stage":"6-3","variant":8,"setting":"normal","block":10,"top":460,"side":"R","partT":43.567,"base":"lands t 43.6 x 2725.7 on #10 solid y460","head":"lands t 43.833 x 2799.6 on #11 solid y580","rows":[{"t":43.467,"x":2721.5,"y":462.8,"vx":0,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":43.5,"x":2721.5,"y":462.8,"vx":0,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":43.533,"x":2724.4,"y":462.8,"vx":86.7,"vy":83.3,"g":true,"on":10,"L":false,"R":true,"J":false,"JH":false},{"t":43.567,"x":2718,"y":460,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:adult:normal:6-3:2
+  base: shrine pass true time 205.3 rescues 0 lives 7 stuck []
+  head: shrine pass false time 182.7 rescues 3 lives 12 stuck [{"x":9065,"what":"set down here 3 times"},{"x":25632,"what":"set down here 3 times"}]
+  part t 5.2 (row 305); refused hoists in head run: 1 at x 1415
+  REFUSED [[5.2,1415]]
+  PART {"t":5.2,"x":1415.3,"y":548.3,"vx":143.3,"vy":166.7,"side":"R","plat":5,"px":1280,"pw":119,"py":540,"ph":210,"left":5,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"4:solid 1035..1280 y580 h170 | 5:solid 1280..1399 y540 h210 | 6:solid 1399..1577 y580 h170 | 7:solid 1577..1782 y580 h170"}
+  base next: lands t 5.233 x 1412.7 on #5 solid y540 | head next: lands t 5.333 x 1448.9 on #6 solid y580
+PLACE {"case":"cast:adult:normal:6-3:2","stage":"6-3","variant":2,"setting":"normal","block":5,"top":540,"side":"R","partT":5.2,"base":"lands t 5.233 x 1412.7 on #5 solid y540","head":"lands t 5.333 x 1448.9 on #6 solid y580","rows":[{"t":5.1,"x":1407.6,"y":542.8,"vx":0,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.133,"x":1407.6,"y":542.8,"vx":0,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.167,"x":1410.5,"y":542.8,"vx":86.7,"vy":83.3,"g":true,"on":5,"L":false,"R":true,"J":false,"JH":false},{"t":5.2,"x":1405,"y":540,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:adult:normal:6-3:8
+  base: shrine pass true time 194.5 rescues 0 lives 6 stuck []
+  head: shrine pass false time 192 rescues 1 lives 7 stuck []
+  part t 11.867 (row 505); refused hoists in head run: 3 at x 2726, 2727, 8813
+  REFUSED [[11.867,2726],[11.9,2727],[57.267,8813]]
+  PART {"t":11.867,"x":2725.9,"y":468.3,"vx":41,"vy":166.7,"side":"R","plat":10,"px":2600,"pw":112,"py":460,"ph":290,"left":10,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"9:solid 2342..2600 y500 h250 | 10:solid 2600..2712 y460 h290 | 11:solid 2712..2899 y580 h170 | 12:solid 2899..3107 y580 h170"}
+  base next: lands t 11.9 x 2718 on #10 solid y460 | head next: lands t 12.133 x 2775.2 on #11 solid y580
+PLACE {"case":"cast:adult:normal:6-3:8","stage":"6-3","variant":8,"setting":"normal","block":10,"top":460,"side":"R","partT":11.867,"base":"lands t 11.9 x 2718 on #10 solid y460","head":"lands t 12.133 x 2775.2 on #11 solid y580","rows":[{"t":11.767,"x":2718,"y":460,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":11.8,"x":2723.1,"y":462.8,"vx":154.3,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":11.833,"x":2724.5,"y":462.8,"vx":41,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":11.867,"x":2718,"y":460,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:6-3:1
+  base: shrine pass false time 414.5 rescues 1 lives 2 stuck [{"x":7386,"what":"the way on is 221 px down"},{"x":7356,"what":"the puzzle \"s6-seesaw\", the way on is 228 px down"}]
+  head: shrine pass true time 389.3 rescues 0 lives 2 stuck []
+  part t 16.7 (row 650); refused hoists in head run: 9 at x 1420, 2677, 8737, 13406, 17590, 29151, 32899, 33675, 33676
+  REFUSED [[16.7,1420],[28.533,2677],[110.733,8737],[161.067,13406],[198.333,17590],[318.067,29151],[370.7,32899],[383.067,33675],[383.1,33676]]
+  PART {"t":16.7,"x":1420.1,"y":492.3,"vx":143.3,"vy":166.7,"side":"R","plat":3,"px":1232,"pw":170,"py":484,"ph":266,"left":3,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"2:solid 1402..1617 y524 h226 | 3:solid 1232..1402 y484 h266 | 4:solid 960..1232 y524 h226 | 7:solid 1617..1826 y524 h226"}
+  base next: lands t 16.733 x 1415.7 on #3 solid y484 | head next: lands t 16.833 x 1453.8 on #2 solid y524
+PLACE {"case":"cast:child:normal:6-3:1","stage":"6-3","variant":1,"setting":"normal","block":3,"top":484,"side":"R","partT":16.7,"base":"lands t 16.733 x 1415.7 on #3 solid y484","head":"lands t 16.833 x 1453.8 on #2 solid y524","rows":[{"t":16.6,"x":1412.5,"y":486.8,"vx":0,"vy":83.3,"g":true,"on":3,"L":false,"R":false,"J":false,"JH":false},{"t":16.633,"x":1412.5,"y":486.8,"vx":0,"vy":83.3,"g":true,"on":3,"L":false,"R":false,"J":false,"JH":false},{"t":16.667,"x":1415.3,"y":486.8,"vx":86.7,"vy":83.3,"g":true,"on":3,"L":false,"R":true,"J":false,"JH":false},{"t":16.7,"x":1408,"y":484,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:middle:normal:6-3:1
+  base: shrine pass false time 256.8 rescues 1 lives 0 stuck [{"x":7413,"what":"the way on is 221 px down"},{"x":7448,"what":"the way on is 221 px down"}]
+  head: shrine pass true time 230.4 rescues 0 lives 0 stuck [{"x":7405,"what":"the way on is 228 px down"}]
+  part t 24.533 (row 885); refused hoists in head run: 1 at x 3784
+  REFUSED [[24.533,3784]]
+  PART {"t":24.533,"x":3784.2,"y":586.3,"vx":-192.3,"vy":166.7,"side":"L","plat":16,"px":3803,"pw":286,"py":578,"ph":172,"left":16,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"14:solid 3444..3590 y518 h232 | 15:solid 3590..3743 y578 h172 | 16:solid 3803..4089 y578 h172 | 17:solid 3743..3803 y653 h90"}
+  base next: lands t 24.567 x 3794.4 on #16 solid y578 | head next: lands t 24.733 x 3762 on #17 solid y653
+PLACE {"case":"cast:middle:normal:6-3:1","stage":"6-3","variant":1,"setting":"normal","block":16,"top":578,"side":"L","partT":24.533,"base":"lands t 24.567 x 3794.4 on #16 solid y578","head":"lands t 24.733 x 3762 on #17 solid y653","rows":[{"t":24.433,"x":3791.5,"y":577.7,"vx":-49,"vy":440,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":24.467,"x":3797,"y":578,"vx":-105.7,"vy":0,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":24.5,"x":3790.6,"y":580.8,"vx":-192.3,"vy":83.3,"g":true,"on":16,"L":true,"R":false,"J":false,"JH":false},{"t":24.533,"x":3797,"y":578,"vx":-192.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:expert:normal:6-3:1
+  base: shrine pass true time 222.6 rescues 0 lives 1 stuck [{"x":7447,"what":"the way on is 221 px down"}]
+  head: shrine pass false time 218.6 rescues 1 lives 0 stuck [{"x":7452,"what":"the way on is 228 px down"}]
+  part t 19.533 (row 735); refused hoists in head run: 4 at x 3238, 3237, 20493, 23453
+  REFUSED [[19.533,3238],[19.567,3237],[144.867,20493],[159.8,23453]]
+  PART {"t":19.533,"x":3238.4,"y":466.3,"vx":-39,"vy":166.7,"side":"L","plat":13,"px":3252,"pw":192,"py":458,"ph":292,"left":13,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"11:solid 2880..3074 y578 h172 | 12:solid 3074..3252 y518 h232 | 13:solid 3252..3444 y458 h292"}
+  base next: lands t 19.567 x 3246 on #13 solid y458 | head next: lands t 19.733 x 3231.7 on #12 solid y518
+PLACE {"case":"cast:expert:normal:6-3:1","stage":"6-3","variant":1,"setting":"normal","block":13,"top":458,"side":"L","partT":19.533,"base":"lands t 19.567 x 3246 on #13 solid y458","head":"lands t 19.733 x 3231.7 on #12 solid y518","rows":[{"t":19.433,"x":3246,"y":460.8,"vx":-65.7,"vy":83.3,"g":true,"on":13,"L":true,"R":false,"J":false,"JH":false},{"t":19.467,"x":3241,"y":460.8,"vx":-152.3,"vy":83.3,"g":true,"on":13,"L":true,"R":false,"J":false,"JH":false},{"t":19.5,"x":3239.7,"y":460.8,"vx":-39,"vy":83.3,"g":true,"on":13,"L":false,"R":false,"J":false,"JH":false},{"t":19.533,"x":3246,"y":458,"vx":-39,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:6-4:2
+  base: shrine pass false time 397.7 rescues 1 lives 0 stuck [{"x":23005,"what":"nothing in the way the bot can see"}]
+  head: shrine pass true time 378.2 rescues 0 lives 0 stuck []
+  part t 72.467 (row 2323); refused hoists in head run: 3 at x 5386, 11005, 16833
+  REFUSED [[72.467,5386],[146.933,11005],[224.633,16833]]
+  PART {"t":72.467,"x":5385.7,"y":488.3,"vx":143.3,"vy":166.7,"side":"R","plat":24,"px":5223,"pw":145,"py":480,"ph":270,"left":24,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"23:solid 5042..5223 y512 h238 | 24:solid 5223..5368 y480 h270 | 25:solid 5368..5688 y512 h238"}
+  base next: lands t 72.5 x 5381.7 on #24 solid y480 | head next: lands t 72.6 x 5419.3 on #25 solid y512
+PLACE {"case":"cast:child:normal:6-4:2","stage":"6-4","variant":2,"setting":"normal","block":24,"top":480,"side":"R","partT":72.467,"base":"lands t 72.5 x 5381.7 on #24 solid y480","head":"lands t 72.6 x 5419.3 on #25 solid y512","rows":[{"t":72.367,"x":5378,"y":482.8,"vx":0,"vy":83.3,"g":true,"on":24,"L":false,"R":false,"J":false,"JH":false},{"t":72.4,"x":5378,"y":482.8,"vx":0,"vy":83.3,"g":true,"on":24,"L":false,"R":false,"J":false,"JH":false},{"t":72.433,"x":5380.9,"y":482.8,"vx":86.7,"vy":83.3,"g":true,"on":24,"L":false,"R":true,"J":false,"JH":false},{"t":72.467,"x":5374,"y":480,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:6-6:6
+  base: shrine pass false time 178.5 rescues 1 lives 0 stuck [{"x":7341,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 171.9 rescues 0 lives 0 stuck []
+  part t 43.933 (row 1467); refused hoists in head run: 2 at x 7355, 7357
+  REFUSED [[43.933,7355],[43.967,7357]]
+  PART {"t":43.933,"x":7354.7,"y":318.3,"vx":58.3,"vy":166.7,"side":"R","plat":36,"px":6921,"pw":420,"py":310,"ph":440,"left":36,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"36:solid 6921..7341 y310 h440 | 37:solid 7341..7639 y560 h190"}
+  base next: lands t 43.967 x 7347 on #36 solid y310 | head next: lands t 44.367 x 7360 on #37 solid y560
+PLACE {"case":"cast:kid:normal:6-6:6","stage":"6-6","variant":6,"setting":"normal","block":36,"top":310,"side":"R","partT":43.933,"base":"lands t 43.967 x 7347 on #36 solid y310","head":"lands t 44.367 x 7360 on #37 solid y560","rows":[{"t":43.833,"x":7345.1,"y":312.8,"vx":285,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":43.867,"x":7350.8,"y":312.8,"vx":171.7,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":43.9,"x":7352.8,"y":312.8,"vx":58.3,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":43.933,"x":7347,"y":310,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:kid:normal:6-6:7
+  base: shrine pass false time 185.4 rescues 1 lives 4 stuck [{"x":7224,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 225.3 rescues 0 lives 7 stuck []
+  part t 11.933 (row 507); refused hoists in head run: 3 at x 2752, 7238, 7240
+  REFUSED [[11.933,2752],[40.967,7238],[41,7240]]
+  PART {"t":11.933,"x":2752.4,"y":468.3,"vx":171.7,"vy":166.7,"side":"R","plat":10,"px":2621,"pw":114,"py":460,"ph":290,"left":10,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"9:solid 2353..2621 y500 h250 | 10:solid 2621..2735 y460 h290 | 11:solid 2735..2936 y580 h170 | 12:solid 2936..3083 y538 h212"}
+  base next: lands t 11.967 x 2742.9 on #10 solid y460 | head next: lands t 12.2 x 2806.5 on #11 solid y580
+PLACE {"case":"cast:kid:normal:6-6:7","stage":"6-6","variant":7,"setting":"normal","block":10,"top":460,"side":"R","partT":11.933,"base":"lands t 11.967 x 2742.9 on #10 solid y460","head":"lands t 12.2 x 2806.5 on #11 solid y580","rows":[{"t":11.833,"x":2739.5,"y":455.8,"vx":285,"vy":473.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":11.867,"x":2741,"y":460,"vx":285,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":11.9,"x":2746.7,"y":462.8,"vx":171.7,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":11.933,"x":2741,"y":460,"vx":171.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:2
+  base: shrine pass false time 190.9 rescues 1 lives 1 stuck [{"x":7162,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 202.8 rescues 0 lives 6 stuck []
+  part t 40.8 (row 1373); refused hoists in head run: 3 at x 7176, 7178, 20718
+  REFUSED [[40.8,7176],[40.833,7178],[128.667,20718]]
+  PART {"t":40.8,"x":7175.7,"y":308.3,"vx":58.3,"vy":166.7,"side":"R","plat":35,"px":6742,"pw":420,"py":300,"ph":450,"left":35,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"35:solid 6742..7162 y300 h450 | 36:solid 7162..7443 y550 h200"}
+  base next: lands t 40.833 x 7168 on #35 solid y300 | head next: lands t 41.233 x 7181 on #36 solid y550
+PLACE {"case":"cast:adult:normal:6-6:2","stage":"6-6","variant":2,"setting":"normal","block":35,"top":300,"side":"R","partT":40.8,"base":"lands t 40.833 x 7168 on #35 solid y300","head":"lands t 41.233 x 7181 on #36 solid y550","rows":[{"t":40.7,"x":7166.1,"y":302.8,"vx":285,"vy":83.3,"g":true,"on":35,"L":false,"R":true,"J":false,"JH":false},{"t":40.733,"x":7171.8,"y":302.8,"vx":171.7,"vy":83.3,"g":true,"on":35,"L":false,"R":false,"J":false,"JH":false},{"t":40.767,"x":7173.8,"y":302.8,"vx":58.3,"vy":83.3,"g":true,"on":35,"L":false,"R":false,"J":false,"JH":false},{"t":40.8,"x":7168,"y":300,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:3
+  base: shrine pass false time 190.2 rescues 1 lives 3 stuck [{"x":7228,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 207.2 rescues 0 lives 8 stuck []
+  part t 11.133 (row 483); refused hoists in head run: 6 at x 925, 926, 928, 7242, 7244, 24805
+  REFUSED [[11.133,925],[11.167,926],[19.233,928],[57.367,7242],[57.4,7244],[155.8,24805]]
+  PART {"t":11.133,"x":924.9,"y":548.3,"vx":41,"vy":166.7,"side":"R","plat":5,"px":801,"pw":110,"py":540,"ph":210,"left":5,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"4:solid 911..1171 y580 h170 | 5:solid 801..911 y540 h210 | 6:solid 640..801 y580 h170"}
+  base next: lands t 11.167 x 917 on #5 solid y540 | head next: lands t 11.267 x 942.7 on #4 solid y580
+PLACE {"case":"cast:adult:normal:6-6:3","stage":"6-6","variant":3,"setting":"normal","block":5,"top":540,"side":"R","partT":11.133,"base":"lands t 11.167 x 917 on #5 solid y540","head":"lands t 11.267 x 942.7 on #4 solid y580","rows":[{"t":11.033,"x":917,"y":540,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":11.067,"x":922.1,"y":542.8,"vx":154.3,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":11.1,"x":923.5,"y":542.8,"vx":41,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":11.133,"x":917,"y":540,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:5
+  base: shrine pass false time 223.9 rescues 1 lives 6 stuck [{"x":7209,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 203.9 rescues 0 lives 5 stuck []
+  part t 40.5 (row 1364); refused hoists in head run: 2 at x 7223, 7225
+  REFUSED [[40.5,7223],[40.533,7225]]
+  PART {"t":40.5,"x":7222.7,"y":292.3,"vx":58.3,"vy":166.7,"side":"R","plat":36,"px":6789,"pw":420,"py":284,"ph":466,"left":36,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"36:solid 6789..7209 y284 h466 | 37:solid 7209..7490 y534 h216"}
+  base next: lands t 40.533 x 7215 on #36 solid y284 | head next: lands t 40.933 x 7228 on #37 solid y534
+PLACE {"case":"cast:adult:normal:6-6:5","stage":"6-6","variant":5,"setting":"normal","block":36,"top":284,"side":"R","partT":40.5,"base":"lands t 40.533 x 7215 on #36 solid y284","head":"lands t 40.933 x 7228 on #37 solid y534","rows":[{"t":40.4,"x":7213.1,"y":286.8,"vx":285,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":40.433,"x":7218.8,"y":286.8,"vx":171.7,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":40.467,"x":7220.8,"y":286.8,"vx":58.3,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":40.5,"x":7215,"y":284,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:6
+  base: shrine pass false time 201.4 rescues 2 lives 4 stuck [{"x":7341,"what":"fell back down from here 3 times"},{"x":14727,"what":"set down here 3 times"}]
+  head: shrine pass true time 183.3 rescues 0 lives 2 stuck []
+  part t 5.7 (row 320); refused hoists in head run: 4 at x 1379, 1381, 7355, 7357
+  REFUSED [[5.7,1379],[5.733,1381],[42.967,7355],[43,7357]]
+  PART {"t":5.7,"x":1379,"y":492.3,"vx":58.3,"vy":166.7,"side":"R","plat":5,"px":1242,"pw":123,"py":484,"ph":266,"left":5,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"4:solid 993..1242 y524 h226 | 5:solid 1242..1365 y484 h266 | 6:solid 1365..1538 y524 h226 | 12:solid 1538..1820 y524 h226"}
+  base next: lands t 5.733 x 1371 on #5 solid y484 | head next: lands t 5.833 x 1392.4 on #6 solid y524
+PLACE {"case":"cast:adult:normal:6-6:6","stage":"6-6","variant":6,"setting":"normal","block":5,"top":484,"side":"R","partT":5.7,"base":"lands t 5.733 x 1371 on #5 solid y484","head":"lands t 5.833 x 1392.4 on #6 solid y524","rows":[{"t":5.6,"x":1369.4,"y":498.3,"vx":285,"vy":556.7,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":5.633,"x":1375.1,"y":486.8,"vx":171.7,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.667,"x":1377,"y":486.8,"vx":58.3,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.7,"x":1371,"y":484,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:7
+  base: shrine pass false time 197.4 rescues 1 lives 4 stuck [{"x":7224,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 168.3 rescues 0 lives 1 stuck []
+  part t 41.667 (row 1399); refused hoists in head run: 2 at x 7238, 7240
+  REFUSED [[41.667,7238],[41.7,7240]]
+  PART {"t":41.667,"x":7237.7,"y":346.3,"vx":58.3,"vy":166.7,"side":"R","plat":36,"px":6804,"pw":420,"py":338,"ph":412,"left":36,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"36:solid 6804..7224 y338 h412 | 37:solid 7224..7500 y588 h162"}
+  base next: lands t 41.7 x 7230 on #36 solid y338 | head next: lands t 42.1 x 7243 on #37 solid y588
+PLACE {"case":"cast:adult:normal:6-6:7","stage":"6-6","variant":7,"setting":"normal","block":36,"top":338,"side":"R","partT":41.667,"base":"lands t 41.7 x 7230 on #36 solid y338","head":"lands t 42.1 x 7243 on #37 solid y588","rows":[{"t":41.567,"x":7228.1,"y":340.8,"vx":285,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":41.6,"x":7233.8,"y":340.8,"vx":171.7,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":41.633,"x":7235.8,"y":340.8,"vx":58.3,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":41.667,"x":7230,"y":338,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-6:8
+  base: shrine pass false time 200.8 rescues 2 lives 6 stuck [{"x":7251,"what":"fell back down from here 3 times"}]
+  head: shrine pass true time 184.2 rescues 0 lives 4 stuck []
+  part t 40.8 (row 1373); refused hoists in head run: 3 at x 7265, 7267, 20199
+  REFUSED [[40.8,7265],[40.833,7267],[111.733,20199]]
+  PART {"t":40.8,"x":7264.7,"y":272.3,"vx":58.3,"vy":166.7,"side":"R","plat":36,"px":6831,"pw":420,"py":264,"ph":486,"left":36,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"36:solid 6831..7251 y264 h486 | 37:solid 7251..7539 y514 h236"}
+  base next: lands t 40.833 x 7257 on #36 solid y264 | head next: lands t 41.233 x 7270 on #37 solid y514
+PLACE {"case":"cast:adult:normal:6-6:8","stage":"6-6","variant":8,"setting":"normal","block":36,"top":264,"side":"R","partT":40.8,"base":"lands t 40.833 x 7257 on #36 solid y264","head":"lands t 41.233 x 7270 on #37 solid y514","rows":[{"t":40.7,"x":7255.1,"y":266.8,"vx":285,"vy":83.3,"g":true,"on":36,"L":false,"R":true,"J":false,"JH":false},{"t":40.733,"x":7260.8,"y":266.8,"vx":171.7,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":40.767,"x":7262.8,"y":266.8,"vx":58.3,"vy":83.3,"g":true,"on":36,"L":false,"R":false,"J":false,"JH":false},{"t":40.8,"x":7257,"y":264,"vx":58.3,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:6-6:1
+  base: shrine pass true time 346.4 rescues 0 lives 1 stuck []
+  head: shrine pass false time 388.4 rescues 1 lives 4 stuck [{"x":6984,"what":"the puzzle \"s6-dark\", the way on is 226 px down"}]
+  part t 42 (row 1409); refused hoists in head run: 2 at x 3251, 24015
+  REFUSED [[42,3251],[268.667,24015]]
+  PART {"t":42,"x":3250.7,"y":496.3,"vx":143.3,"vy":166.7,"side":"R","plat":17,"px":3122,"pw":111,"py":488,"ph":262,"left":17,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"16:solid 2957..3122 y548 h202 | 17:solid 3122..3233 y488 h262 | 18:solid 3233..3378 y548 h202 | 19:solid 3438..3716 y548 h202 | 20:solid 3378..3438 y623 h90"}
+  base next: lands t 42.033 x 3246.7 on #17 solid y488 | head next: lands t 42.2 x 3299.6 on #18 solid y548
+PLACE {"case":"cast:child:normal:6-6:1","stage":"6-6","variant":1,"setting":"normal","block":17,"top":488,"side":"R","partT":42,"base":"lands t 42.033 x 3246.7 on #17 solid y488","head":"lands t 42.2 x 3299.6 on #18 solid y548","rows":[{"t":41.9,"x":3243,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":17,"L":false,"R":false,"J":false,"JH":false},{"t":41.933,"x":3243,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":17,"L":false,"R":false,"J":false,"JH":false},{"t":41.967,"x":3245.9,"y":490.8,"vx":86.7,"vy":83.3,"g":true,"on":17,"L":false,"R":true,"J":false,"JH":false},{"t":42,"x":3239,"y":488,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:6-6:2
+  base: shrine pass false time 345 rescues 1 lives 2 stuck [{"x":7070,"what":"the puzzle \"s6-dark\", the way on is 226 px down"}]
+  head: shrine pass true time 311.2 rescues 0 lives 3 stuck [{"x":7157,"what":"a drop of 250 px ahead, the way on is 250 px down"}]
+  part t 15.8 (row 623); refused hoists in head run: 6 at x 1616, 19333, 19336, 27049, 28725, 30483
+  REFUSED [[15.8,1616],[196.067,19333],[196.1,19336],[270.233,27049],[290.867,28725],[302.633,30483]]
+  PART {"t":15.8,"x":1615.6,"y":523.3,"vx":143.3,"vy":166.7,"side":"R","plat":2,"px":1364,"pw":235,"py":515,"ph":235,"left":2,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"2:solid 1364..1599 y515 h235 | 7:solid 1599..1814 y550 h200"}
+  base next: lands t 15.833 x 1612.7 on #2 solid y515 | head next: lands t 15.933 x 1649.2 on #7 solid y550
+PLACE {"case":"cast:child:normal:6-6:2","stage":"6-6","variant":2,"setting":"normal","block":2,"top":515,"side":"R","partT":15.8,"base":"lands t 15.833 x 1612.7 on #2 solid y515","head":"lands t 15.933 x 1649.2 on #7 solid y550","rows":[{"t":15.7,"x":1607.9,"y":517.8,"vx":0,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":15.733,"x":1607.9,"y":517.8,"vx":0,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":15.767,"x":1610.8,"y":517.8,"vx":86.7,"vy":83.3,"g":true,"on":2,"L":false,"R":true,"J":false,"JH":false},{"t":15.8,"x":1605,"y":515,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:middle:normal:6-6:2
+  base: shrine pass false time 209.9 rescues 1 lives 0 stuck [{"x":7130,"what":"the way on is 221 px down"}]
+  head: shrine pass true time 208 rescues 0 lives 0 stuck [{"x":7064,"what":"the puzzle \"s6-dark\", the way on is 221 px down"}]
+  part t 19.633 (row 738); refused hoists in head run: 1 at x 3219
+  REFUSED [[19.633,3219]]
+  PART {"t":19.633,"x":3218.5,"y":558.3,"vx":-135,"vy":166.7,"side":"L","plat":15,"px":3236,"pw":153,"py":550,"ph":200,"left":15,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"14:solid 3389..3512 y490 h260 | 15:solid 3236..3389 y550 h200 | 16:solid 2882..3176 y550 h200 | 17:solid 3176..3236 y625 h90"}
+  base next: lands t 19.667 x 3229.3 on #15 solid y550 | head next: lands t 19.833 x 3195.2 on #17 solid y625
+PLACE {"case":"cast:middle:normal:6-6:2","stage":"6-6","variant":2,"setting":"normal","block":15,"top":550,"side":"L","partT":19.633,"base":"lands t 19.667 x 3229.3 on #15 solid y550","head":"lands t 19.833 x 3195.2 on #17 solid y625","rows":[{"t":19.533,"x":3226.6,"y":534.7,"vx":111.7,"vy":440,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":19.567,"x":3227.5,"y":552.1,"vx":25,"vy":523.3,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":19.6,"x":3223,"y":552.8,"vx":-135,"vy":83.3,"g":true,"on":15,"L":true,"R":false,"J":false,"JH":false},{"t":19.633,"x":3230,"y":550,"vx":-135,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-7:3
+  base: shrine pass true time 208.7 rescues 0 lives 8 stuck []
+  head: shrine pass false time 197.5 rescues 1 lives 7 stuck [{"x":14688,"what":"set down here 3 times"}]
+  part t 26.267 (row 937); refused hoists in head run: 3 at x 2776, 2777, 31278
+  REFUSED [[26.267,2776],[26.3,2777],[191.433,31278]]
+  PART {"t":26.267,"x":2775.9,"y":468.3,"vx":41,"vy":166.7,"side":"R","plat":10,"px":2648,"pw":114,"py":460,"ph":290,"left":10,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"9:solid 2380..2648 y500 h250 | 10:solid 2648..2762 y460 h290 | 11:solid 2762..2963 y580 h170 | 12:solid 2963..3188 y538 h212"}
+  base next: lands t 26.3 x 2768 on #10 solid y460 | head next: lands t 26.533 x 2829.5 on #11 solid y580
+PLACE {"case":"cast:adult:normal:6-7:3","stage":"6-7","variant":3,"setting":"normal","block":10,"top":460,"side":"R","partT":26.267,"base":"lands t 26.3 x 2768 on #10 solid y460","head":"lands t 26.533 x 2829.5 on #11 solid y580","rows":[{"t":26.167,"x":2768,"y":460,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":26.2,"x":2773.1,"y":462.8,"vx":154.3,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":26.233,"x":2774.5,"y":462.8,"vx":41,"vy":83.3,"g":true,"on":10,"L":false,"R":false,"J":false,"JH":false},{"t":26.267,"x":2768,"y":460,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-7:4
+  base: shrine pass true time 215.6 rescues 0 lives 7 stuck []
+  head: shrine pass false time 230 rescues 1 lives 9 stuck []
+  part t 12.267 (row 517); refused hoists in head run: 2 at x 958, 29635
+  REFUSED [[12.267,958],[198.767,29635]]
+  PART {"t":12.267,"x":958.4,"y":491.3,"vx":171.7,"vy":166.7,"side":"R","plat":5,"px":830,"pw":111,"py":483,"ph":267,"left":5,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"4:solid 941..1218 y523 h227 | 5:solid 830..941 y483 h267 | 6:solid 640..830 y523 h227"}
+  base next: lands t 12.3 x 948.9 on #5 solid y483 | head next: lands t 12.4 x 987 on #4 solid y523
+PLACE {"case":"cast:adult:normal:6-7:4","stage":"6-7","variant":4,"setting":"normal","block":5,"top":483,"side":"R","partT":12.267,"base":"lands t 12.3 x 948.9 on #5 solid y483","head":"lands t 12.4 x 987 on #4 solid y523","rows":[{"t":12.167,"x":941.7,"y":478.8,"vx":285,"vy":473.3,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":12.2,"x":947,"y":483,"vx":285,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":12.233,"x":952.7,"y":485.8,"vx":171.7,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":12.267,"x":947,"y":483,"vx":171.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:adult:normal:6-7:8
+  base: shrine pass false time 295.5 rescues 4 lives 18 stuck []
+  head: shrine pass true time 234.9 rescues 0 lives 7 stuck []
+  part t 5.2 (row 305); refused hoists in head run: 3 at x 1402, 3653, 3654
+  REFUSED [[5.2,1402],[14.967,3653],[15,3654]]
+  PART {"t":5.2,"x":1402.2,"y":548.3,"vx":143.3,"vy":166.7,"side":"R","plat":5,"px":1260,"pw":125,"py":540,"ph":210,"left":5,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"4:solid 1007..1260 y580 h170 | 5:solid 1260..1385 y540 h210 | 6:solid 1385..1553 y580 h170 | 7:solid 1553..1749 y535 h215"}
+  base next: lands t 5.233 x 1398.7 on #5 solid y540 | head next: lands t 5.333 x 1435.9 on #6 solid y580
+PLACE {"case":"cast:adult:normal:6-7:8","stage":"6-7","variant":8,"setting":"normal","block":5,"top":540,"side":"R","partT":5.2,"base":"lands t 5.233 x 1398.7 on #5 solid y540","head":"lands t 5.333 x 1435.9 on #6 solid y580","rows":[{"t":5.1,"x":1394.6,"y":542.8,"vx":0,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.133,"x":1394.6,"y":542.8,"vx":0,"vy":83.3,"g":true,"on":5,"L":false,"R":false,"J":false,"JH":false},{"t":5.167,"x":1397.4,"y":542.8,"vx":86.7,"vy":83.3,"g":true,"on":5,"L":false,"R":true,"J":false,"JH":false},{"t":5.2,"x":1391,"y":540,"vx":143.3,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:child:normal:6-7:5
+  base: shrine pass true time 320.6 rescues 0 lives 2 stuck []
+  head: shrine pass false time 319.3 rescues 1 lives 0 stuck [{"x":19367,"what":"a 310 px wall ahead, an open drop ahead, the way on is 80 px up"}]
+  part t 153.567 (row 4756); refused hoists in head run: 5 at x 17615, 20428, 20429, 32461, 32464
+  REFUSED [[153.567,17615],[193.067,20428],[193.1,20429],[305.633,32461],[305.667,32464]]
+  PART {"t":153.567,"x":17615.1,"y":511.3,"vx":-222.3,"vy":166.7,"side":"L","plat":64,"px":17634,"pw":190,"py":503,"ph":247,"left":64,"leftVx":0,"thumb":-1,"refused":true,"room":true,"near":"63:solid 17090..17574 y503 h247 | 64:solid 17634..17824 y503 h247 | 66:solid 17574..17634 y578 h90"}
+  base next: lands t 153.6 x 17618.5 on #64 solid y503 | head next: lands t 153.767 x 17593 on #66 solid y578
+PLACE {"case":"cast:child:normal:6-7:5","stage":"6-7","variant":5,"setting":"normal","block":64,"top":503,"side":"L","partT":153.567,"base":"lands t 153.6 x 17618.5 on #64 solid y503","head":"lands t 153.767 x 17593 on #66 solid y578","rows":[{"t":153.467,"x":17630.7,"y":520.1,"vx":7.7,"vy":523.3,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false},{"t":153.5,"x":17628.1,"y":505.8,"vx":-79,"vy":83.3,"g":true,"on":64,"L":true,"R":false,"J":false,"JH":false},{"t":153.533,"x":17622.5,"y":505.8,"vx":-165.7,"vy":83.3,"g":true,"on":64,"L":true,"R":false,"J":false,"JH":false},{"t":153.567,"x":17628,"y":503,"vx":-222.3,"vy":0,"g":false,"on":-1,"L":true,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:6-7:6
+  base: shrine pass true time 286.2 rescues 0 lives 0 stuck []
+  head: shrine pass false time 334.6 rescues 1 lives 3 stuck [{"x":29404,"what":"fell back down from here 8 times"}]
+  part t 125.767 (row 3922); refused hoists in head run: 2 at x 15844, 31644
+  REFUSED [[125.767,15844],[291.867,31644]]
+  PART {"t":125.767,"x":15843.9,"y":470.3,"vx":211,"vy":166.7,"side":"R","plat":63,"px":15628,"pw":197,"py":462,"ph":288,"left":63,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"63:solid 15628..15825 y462 h288 | 64:solid 15825..16012 y542 h208 | 66:solid 16012..16124 y617 h90"}
+  base next: lands t 125.8 x 15840.5 on #63 solid y462 | head next: lands t 126 x 15908 on #64 solid y542
+PLACE {"case":"cast:child:normal:6-7:6","stage":"6-7","variant":6,"setting":"normal","block":63,"top":462,"side":"R","partT":125.767,"base":"lands t 125.8 x 15840.5 on #63 solid y462","head":"lands t 126 x 15908 on #64 solid y542","rows":[{"t":125.667,"x":15822.8,"y":464.8,"vx":285,"vy":83.3,"g":true,"on":63,"L":false,"R":true,"J":false,"JH":false},{"t":125.7,"x":15831.7,"y":464.8,"vx":267.7,"vy":83.3,"g":true,"on":63,"L":false,"R":true,"J":false,"JH":false},{"t":125.733,"x":15836.8,"y":464.8,"vx":154.3,"vy":83.3,"g":true,"on":63,"L":false,"R":false,"J":false,"JH":false},{"t":125.767,"x":15831,"y":462,"vx":211,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+EXIT 0

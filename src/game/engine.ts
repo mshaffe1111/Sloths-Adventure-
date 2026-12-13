@@ -1053,6 +1053,10 @@ export class GameEngine {
   /** px/s: the sideways speed of what carried him this step (a drifting log, a swaying or riding platform; 0 on still ground), which a jump
    *  off it keeps by RIDE.keep (the one carry rule for every carrier and any rider, the lead's ruling 11:36 AM ET 11-15) */
   private carryVx = 0;
+  /** the floor he last stood on (platform id, -1 none) and its carryVx then: once he has left it, its lip hoist never takes him back while
+   *  he goes on away from it (the solid ground blocks' lipL / lipR; ENG-LIP) */
+  private leftFloorId = -1;
+  private leftFloorVx = 0;
   /** each drifting log's clock reading last step (by platform id), for its knock as it slides out from under its bank (river.ts logKnocks) */
   private logClocks = new Map<number, number>();
   /** the stage's pickups that ride a carrier (Collectible.rides), found once per pickup and platform list (ridePickups.ts) */
@@ -3046,6 +3050,8 @@ export class GameEngine {
       if (!p.climbing && !p.isVineSwinging && !p.hanging) {
         const half = 19;
         const prevX = p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
+        // (which way his thumb presses, for the lip of the floor he has just left, below)
+        const thumb = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
         for (const plat of this.platforms) {
           if (plat.broken || plat.type !== 'solid' || plat.height < WALL_H) continue;
           // (not when he stands on it or above its top, nor when he is wholly under it: a boulder up on a shelf, World 4, is no wall to him
@@ -3056,8 +3062,14 @@ export class GameEngine {
           const fromRight = prevX - half >= plat.x + plat.width - 2;
           // World 5: a body a little way over the edge already (he came over the corner in the air, a foot short of standing) with his
           // feet just under the top is at the lip too. He used to slide down inside the face to the foot of it
-          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2;
-          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2;
+          // (never the floor he has just left by that end while he goes on away from it: walked or hopped off its end, his feet are just
+          //  under its top with his body still over the corner for a frame or two, and the hoist put him back on the lip, every other frame
+          //  for as long as he went on; ENG-39B, 40 s at the bank's lip on the lane toy carrying the pup, ENG-LIP. Away is his own speed
+          //  against that floor (p.vx less the carry it gave him as he left: a floor that moves on under a still sloth is not him going),
+          //  and a thumb pressed back toward it still takes the lip: he slid a pixel off its end, turning back)
+          const rel = this.leftFloorId === plat.id ? p.vx - this.leftFloorVx : 0;
+          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2 && !(rel < 0 && thumb !== 1);
+          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2 && !(rel > 0 && thumb !== -1);
           if (!fromLeft && !fromRight && !lipL && !lipR) continue;
           // (only a lip with room above it to stand: a gate's door has its wall standing on it, and hoisted onto the door's top she was
           // pushed back off by the wall, dropped and hoisted again, frame after frame, held in the air beside the Butler's arch in 5-M's
@@ -3101,7 +3113,7 @@ export class GameEngine {
           // in the air below the lip: he cannot hold on, so he is drawn a little off the face (wallOff), not with a paw on it
           if (!p.grounded) wallSide = fromLeft ? 1 : -1;
         }
-      }
+      } else this.leftFloorId = -1; // (a climb, a hang or a swing: he has not just left a floor)
       // World 5, by touch: jumping into a face carries him on into it until he is over its top, unless the thumb steers away. One thumb
       // steers to the face, lifts and flicks: the face stopped him dead, and with the thumb off the glass he rose past its top and came
       // straight back down beside it (QA v198: the same flick worked one try and not the next, by whether the thumb was still on).
@@ -3131,6 +3143,8 @@ export class GameEngine {
       }
 
       // --- Platform Collisions (with generous edge forgiveness) ---
+      // (the floor he stood on until now, and its carry: once he leaves it, its lip never takes him back while he goes on away, above)
+      if (p.grounded && this.standingOnId >= 0) { this.leftFloorId = this.standingOnId; this.leftFloorVx = this.carryVx; }
       p.grounded = false;
       this.standingOnId = -1;
       const assist = this.assistNow();

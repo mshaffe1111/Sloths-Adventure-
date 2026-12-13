@@ -4980,6 +4980,24 @@ export class FirstTimerRun {
             // (c26, the front stand: nothing in reach, he stands at the log's front, where a hop lands when the next log comes round, not
             //  where his look stopped him: 2-7 c25 middle Easy 11 stood on #19 37 px from its rear (x 9,379), handed back to #16, rescued)
             if (!next && !bank && dir * (edgeX - p.x) > c26StandPx(who)) return side(dir);
+            // (ENG-BAT job 6, a refused hop leaves a WAY ON (ENG-PLANT-c) here too: at the front of a log running back at him, the next log
+            //  and the far bank out of his MEAN hop's reach (who.hold[0], `next` and `bank` above), the hop of his own table that the gate
+            //  lands on one of them (tablePick: the next log as it slides out from under the bank, or the bank's step) is pressed; none,
+            //  he stands, and the log hands him back. With the stand alone, 2-1 child Normal 11 stood at #88's front 43 px back from it
+            //  (x 19,842, t 233.4) while the log behind slid out 80 px off, its mean hop never landing, rode back 5.9 s to the near bank,
+            //  five times, rescued (riverRide.test 'against the flow' and 'never runs off the front'; ENG-LIP's trace))
+            if (!next && !bank && SKILLS.floatSure) {
+              const cv = Math.abs(carry) < 400 ? carry : 0, vx = p.vx + cv;
+              const on = this.sim.platforms.filter((q) => q !== here && !q.broken && Math.abs(q.y - p.y) < 70 && (q.type === 'drift' ? Math.abs(q.x - here.x) < 600
+                : dir > 0 ? q.x >= edgeX - 2 && q.x - edgeX < 200 : q.x + q.width <= edgeX + 2 && edgeX - (q.x + q.width) < 200));
+              const alt = this.tablePick(on, dir as -1 | 1, vx, 24, cv);
+              if (alt) {
+                if (HOP_TRACE.on) { this.judged = null; this.judge('upstream', on, [0], dir as -1 | 1, alt.hold, vx, carry, 24, alt); }
+                this.gateHop = alt;
+                this.aim.end();
+                return this.startJump(dir, alt.kind, false);
+              }
+            }
             return next || bank ? this.startJump(dir, this.jumpFor(p, dir, here), false) : {};
           }
           if (!bank && !next) {
@@ -8218,8 +8236,15 @@ export class FirstTimerRun {
         if (j) {
           // (a jump that took him on along the way but dropped him far under where he set off is a miss: he fell past the ledge,
           // round 5 2026-10-29; counted a success, the bot never tried the jump another way)
-          const ok = held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60);
+          // (a landing the GAME made, a put-back with no life lost (a soft water's or a teaching river's splash-back: moved 100 px or more
+          //  in one frame, the set-down test below), is no landing: the jump FAILED, and is remembered as a soft fall's is (the ground
+          //  he left, mem.died: its window makes the next take-off there a double). Judged by height it read as a success when the
+          //  set-down spot lay over a take-off pressed late off the lip: 3-9's kid Normal 29 at the chimney's lit ledge pressed the same
+          //  short single three times, set down 3 times, put past (ENG-BAT job 5, the lead's verdict 12-12))
+          const putBack = !this.placed && this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100;
+          const ok = !putBack && (held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60));
           this.mem.result(j.x, j.y, j.kind, ok);
+          if (putBack) this.mem.died(this.ground.x, this.ground.y);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;
@@ -8227,7 +8252,7 @@ export class FirstTimerRun {
             const d = this.describe(j.dir === -1 ? -1 : 1);
             this.whatAt.push({ x: j.x, y: j.y, ...d });
           }
-          if (TRACE) process.stderr.write(`  ${t.toFixed(2)} ${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)} up ${j.upOnly.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} -> ${Math.round(p.x)},${Math.round(p.y)} ${ok ? 'ok' : 'FELL BACK'}\n`);
+          if (TRACE) process.stderr.write(`  ${t.toFixed(2)} ${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)} up ${j.upOnly.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} -> ${Math.round(p.x)},${Math.round(p.y)} ${ok ? 'ok' : putBack ? 'SET DOWN' : 'FELL BACK'}\n`);
         }
       }
       this.airFrom = null;

@@ -1,0 +1,5 @@
+{"stage":"2-1","bot":"child","setting":"normal","seed":6,"skill":"upstream","on":"shrine lives 1 t 368.6","off":"shrine lives 13 t 552.5","onClean":true,"offClean":true,"moreLives":12}
+{"stage":"2-1","bot":"child","setting":"normal","seed":15,"skill":"upstream","on":"shrine lives 0 t 371.4","off":"shrine lives 11 t 545.1","onClean":true,"offClean":true,"moreLives":11}
+{"stage":"2-1","bot":"child","setting":"normal","seed":16,"skill":"upstream","on":"shrine lives 0 t 357.7","off":"shrine lives 6 t 457.7","onClean":true,"offClean":true,"moreLives":6}
+{"stage":"2-1","bot":"child","setting":"normal","seed":39,"skill":"upstream","on":"shrine lives 0 t 351.6","off":"shrine lives 10 t 501.2","onClean":true,"offClean":true,"moreLives":10}
+EXIT 0
