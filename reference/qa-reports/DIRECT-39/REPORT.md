@@ -12,7 +12,11 @@ at checkpoint (a); every shape is a flown toy moved (3-81 bat, 3-79 pangolin, 3-
 changes after GO, both accepted by the lead: (1) from the stills, the mum's post at her lane's FAR end (x 5650, facing him): at 5000 her
 1,400 px engage spent the free first roll while he was still at the bat, off screen; (2) from the real-page trace, the pair cards spaced
 ~950 px (her queue holds a card ~3 s): beats 7-10 moved 1,200 px east (width 22,800), one more flag before the cub (flags 2200, 4300,
-6300, 7500, 9780, 11900, 13300, 15300, 17100, 18500, 20500; the widest gap 2,280).
+6300, 7500, 9780, 11900, 13700, 15800, 17000, 18200, 19600, 21600; the widest gap 2,280). Measured on the real page, her queue holds a card
+~5.6 s (~1,500 px at the bots' pace), so the spacing came in two steps (beats 7-8 +2,000 in all, 9-10 +2,300; width 23,900). **The one
+placement change against the brief, ruled by the lead (12-12):** Dot's "Can we hurry? Just a little?" is said at x 11450, as he leads
+the slow sibling home (the end of beat 5, before the breather's flag and heart); Pokey's answer at 12500, past its wall: so the cub's
+teach card shows before its arena.
 
 Shared lists that shrank because of the level (shrink-only lists, entries off): `artUse.allow.json` puzzleAtlasData b4, b9 (3-9 draws
 them now); `paintcheck.known.json` `3-9|moss_stone|h52|pillar` (the old ring's). Tests that held the OLD 3-9, replaced: castEngine.test.ts
@@ -71,7 +75,14 @@ and its eyes, walking in; 11 the end card (the clue 'Claw Marks' kept).
 - src/game/fonts.test.ts:17 red on salamanderArt.ts:80/:88 (bare sans-serif), red on the base too: ENG-BAT job 2.
 - The friends' framing sideways (above): ENG-BAT job 3.
 - ENG-LIP: the three adult-normal misses (above).
-When ENG-BAT's hash comes: merge by hash, re-run drawcheck 3-9 alone and re-shoot beat 9 sideways.
+- **kid N seed 29: put past at the chimney's well (x 19310), deterministic, the piece's, OPEN -> ENG-BAT job 5** (the lead's ruling: 3-77's
+  chimney copied exactly, +11,150; from the far ledge's lip the kid short-hops, vy -450, into the top's face at x 19311 with feet at y 777,
+  under the lit ledge's top 725, into the soft-water well, three times; trace29.mts). Open against the bar (0 put-pasts) until ENG-BAT's
+  hash is merged; not loosened, not listed around.
+- The want kit's lines are sent bare (engine.ts ~5228/5232 `guide(say..., 4)`), so Tips (Normal's default) drops them: "Look! It's
+  copying you." never shows on the real page though the bat is calmed: ENG-BAT job 4.
+When ENG-BAT's hash comes: merge by hash, copy any new chimney numbers from 3-77, re-run castBots 3-9 seeds 1-40 both settings,
+drawcheck 3-9 alone, and re-shoot every beat (beat 9 sideways and every card frame showing its card, both settings).
 
 ## Learned
 - Shoot the stills BEFORE the full bot run: the first stills showed the mum's free roll spent off screen (her engage 1,400 px reached back
