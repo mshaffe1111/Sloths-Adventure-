@@ -4,6 +4,17 @@
  * wears the rim ONLY while its act can hurt him, its tell into a hurting act (state 'rear', then 'strike'), never standing, held by its
  * want ('held'), winded ('recover'), calmed ('calm'), nor on a free run (core.ts sparedPass: it cannot hurt). The lead's ruling 12-12.
  */
+import { AURA_RING } from './readable.ts';
+
+/** the rim is drawn round an animal at this share of its size, each way (engine.ts: drawAura's half-size is its width and height times it) */
+export const RIM_SIZE = 0.8;
+
+/** the box an animal's rim is drawn in, round its middle (x, y): what a camera frame keeps whole (engine.ts, a wanting animal near him) */
+export function rimBox(e: { x: number; y: number; width: number; height: number }): { x0: number; x1: number; y0: number; y1: number } {
+  const rx = e.width * RIM_SIZE * AURA_RING, ry = e.height * RIM_SIZE * AURA_RING;
+  return { x0: e.x - rx, x1: e.x + rx, y0: e.y - ry, y1: e.y + ry };
+}
+
 export interface RimBody {
   defeated: boolean;
   glide?: number;

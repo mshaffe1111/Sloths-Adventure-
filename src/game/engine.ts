@@ -138,11 +138,11 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn } from './wantPlay.ts';
-import { drawWantBody, drawWantsBack, drawWantsFront } from './wantArt.ts';
+import { drawWantBody, drawWantsBack, drawWantsFront, wantBox } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
-import { wearsDangerRim } from './dangerRim.ts';
+import { RIM_SIZE, wearsDangerRim } from './dangerRim.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
@@ -182,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -5231,6 +5231,17 @@ export class GameEngine {
     //  Walking into one never is: walking up to her is how he brings her the pup (the lead's ruling 12-12, ENG-BAT job 4b)
     for (const run of this.wants!.runs) if (run.body && run.s.phase !== 'calm' && landsOn(p, hurtRect(run.body), dt)) this.wants!.wrong(run.row.id, 'stomp');
     const r = this.wants!.step(h, dt, this.gameTime, this.easy, this.cast, this.wantFacts);
+    // (a wanting animal near him across, its want not met: its box (wantArt.ts wantBox: the cub's rim, the hanging bat) framed with him,
+    //  between the HUD band and the view's foot, both settings, by the engine's own framing rule (camFrame, cleared before the pieces
+    //  step: a frame a piece asked for this step is kept and grown). By HEIGHT only: across, the view follows him as anywhere. DIRECT-39:
+    //  sideways, 3-9's cub on its high ledge and the bat on its root drew under the meter while he stood on the ground)
+    for (const run of this.wants!.runs) {
+      if (run.s.phase === 'calm') continue;
+      const b = wantBox(run);
+      if (!b || !nearAcross(p.x, b)) continue;
+      const me = this.camFrame ?? focusHero(p.x, p.y);
+      this.camFrame = { x0: me.x0, x1: me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
+    }
     // (a 'delivered' want's trader stands where its body is, on its floor: his offer within the kit's trade reach of HER counts)
     if (this.kit) for (const run of this.wants!.runs) {
       if (run.def.test.kind !== 'delivered' || !run.body?.kit) continue;
@@ -8796,7 +8807,7 @@ export class GameEngine {
         // the ember rim (see readable.ts): everything that can hurt you wears it (a calmed one can no longer hurt: no rim)
         ctx.save();
         ctx.translate(enemy.x, enemy.y);
-        drawAura(ctx, 'danger', world.id, enemy.width * 0.8, enemy.height * 0.8, this.gameTime, enemy.id * 1.7);
+        drawAura(ctx, 'danger', world.id, enemy.width * RIM_SIZE, enemy.height * RIM_SIZE, this.gameTime, enemy.id * 1.7);
         ctx.restore();
       }
       const draw = (ctx: CanvasRenderingContext2D) => {

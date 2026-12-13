@@ -9,7 +9,8 @@
  *     over it. Until a picture loads: code-drawn STAND-INS (a plain bar; the engine's jaguar with a code-drawn iron collar).
  * Every piece is drawn where the runner says it is; nothing here decides anything.
  */
-import { drawHangBat } from './batArt.ts';
+import { drawHangBat, hangBatBox } from './batArt.ts';
+import { rimBox } from './dangerRim.ts';
 import { cubArtReady, drawCub, drawPost, type CubPose } from './cubArt.ts';
 import type { Enemy } from './types.ts';
 import { drawKitArt } from './puzzleArt.ts';
@@ -148,11 +149,25 @@ function drawFruit(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   ctx.restore();
 }
 
+/** the y a bodyless hanging want (the bat) grips its stub of root at: its hook's height over its floor */
+const batGripY = (r: WantRun): number => r.row.floor - (r.row.hook?.up ?? 160);
+
+/**
+ * The box a want's creature is drawn in, for the camera (engine.ts: a wanting animal near him is framed with him): its BODY's rim (an
+ * animal laid under it: the rim its tell shows, round the painted body: dangerRim.ts rimBox), or the hanging bat (a bodyless 'hangNear'
+ * want, drawBat). Null for a want with nothing drawn at its post (a led one walks with him: lead.ts)
+ */
+export function wantBox(r: WantRun): { x0: number; x1: number; y0: number; y1: number } | null {
+  if (r.body) return rimBox(r.body);
+  if (r.def.test.kind === 'hangNear') return hangBatBox(r.row.x, batGripY(r));
+  return null;
+}
+
 /** the bat: its roost frames, looking at the hook in its tell, flapping on a not-that, the right way up calmed */
 function drawBat(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
   if (r.body || r.def.test.kind !== 'hangNear') return;
   const hook = r.row.hook;
-  const y = r.row.floor - (hook?.up ?? 160);
+  const y = batGripY(r);
   const toHook: 1 | -1 = hook && (hook.x0 + hook.x1) / 2 < r.row.x ? -1 : 1;
   const calm = r.s.phase === 'calm';
   const flap = !calm && r.bumpAt >= 0 && t - r.bumpAt < 0.7;
