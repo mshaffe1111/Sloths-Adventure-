@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -510,3 +510,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 9:55 PM ENG-LIP (REPORTED): castBots W1-2 base vs head seeds 1-8: 180 lines, 0 pass counts changed, 91 moved in time/hits/lives;
   all 242 moved runs traced, each parts at a refused walk-off hoist. W5-10 ~40 min. Added the 61 CI rolled test files on head (not
   on touched.ts's list: a touched.ts gap, Next). Pictures where lives moved 2+ or hits 3+, at most 2 a stage (lead ruled).
+- 9:56 PM ENG-BAT plan (a) read: GO on all five (glow baked once into an offscreen picture, counted-gradient test; FONT_UI 700;
+  PieceHost.focus on him + the coming root, no new camera path; sayLaid for both want lines; job 5 traced first). Holds: the 4x
+  before/after still; friendsBots 3-77 1-12 line for line after job 3 alone; job 5's verdict (layout or bot) to the lead before any change.
