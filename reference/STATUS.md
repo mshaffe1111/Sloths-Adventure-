@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -479,3 +479,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   100 listed kept, 134 unlisted (old staleness and new, unknown which); RULED (i): add only 5 and 7 (certainly new: libstage passed
   on base) after the 100, the rest named in its REPORT; '3-1 list vs its keep rule' -> Next. ENG-LIP: castBots running (fee74e33e).
   ENG-42A: bar running on 4ac040af3. Look 35 armed.
+- 9:29 PM DIRECT-39 (9f846f762) RULED. (1) ACCEPTED: Dot's 'Can we hurry? Just a little?' moves to x 11450 (end of beat 5, as he
+  leads the slow sibling home) and Pokey's answer to 12500, so the cub's teach card shows before its arena (her queue holds a card
+  ~5.6 s, REPORTED). (2) kid Normal seed 29 put past at the chimney's well (x 19310; short hop under the lit ledge into the top's face,
+  3 times, deterministic). CHECKED: the level's chimney is 3-77's exactly, moved +11,150. So it is THE PIECE'S: ENG-BAT job 5 (the
+  layout or the kid bot's repeated press; toy numbers or bot skill, never level-only; planted RED); ENG-BAT budget 2 h 15, hard stop
+  3 h 30. OPEN against DIRECT-39's bar (0 put-pasts) until ENG-BAT's hash is merged; not loosened.

@@ -1,6 +1,6 @@
-ENG-BAT: FOUR PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE), THE SALAMANDER'S BARE FONT,
-THE FRIENDS' ROOT ARRIVING UNDER THE HUD SIDEWAYS, THE WANT KIT'S LINES DROPPED ON NORMAL. Engine line, Opus 5.5 high.
-Budget 1 h 45 from GO, hard stop 3 h.
+ENG-BAT: FIVE PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE), THE SALAMANDER'S BARE FONT,
+THE FRIENDS' ROOT ARRIVING UNDER THE HUD SIDEWAYS, THE WANT KIT'S LINES DROPPED ON NORMAL, THE CHIMNEY'S LIT LEDGE VS A KID'S SHORT HOP. Engine line, Opus 5.5 high.
+Budget 2 h 15 from GO, hard stop 3 h 30 (job 5 added 12-12 evening).
 The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
 
 READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
@@ -37,6 +37,15 @@ lead CHECKED at 1c3043be7). A bare guide line is engine story chatter that Tips,
 helpAllows; the note at sayLaid, ~10900). DIRECT-39's real-page trace: on Normal the bat was calmed and 'Look! It's copying you.'
 was never said. Fix: both through sayLaid(text, s, 'Dot') (the level's own laid line), as 3-6's crouch lines were (ENG-36K). A
 planted RED: on Normal with Tips, a want's point and calmed lines reach her queue; bare, they do not.
+JOB 5: the chimney's lit ledge vs a kid's short hop. DIRECT-39's castBots 3-9 at eacd3aa00 (t-direct-39): kid Normal seed 29 is
+put past once at the well under the lit ledge (level x 19310 = 3-77 x 8160): from the far ledge's lip it short-hops (vy -450) under
+the ledge (top 725) into the top's face, feet at y 777, drops into the soft-water well, three times the same, then is put past.
+Deterministic; no heart lost. The level's chimney is 3-77's exactly, moved +11,150 (the lead CHECKED every number), so the fault is
+the piece's. Trace it (3-9 seed 29, then 3-77 with the same approach) and say with the frames which it is: the layout (a ledge 95 over
+the far ledge, flush against the top's face, that a short hop passes under), or the kid bot repeating a press that just failed. Fix
+that one at its cause: the toy's numbers in friendsHarness.ts (DIRECT-39 then copies them) or the bot skill; never a level-only change.
+A planted RED (3-9 seed 29 kid Normal put past at the well, or the toy case that reproduces it) and 3-77 kid seeds 1-40 both
+settings with no put-past. Every moved bot line classed, as ENG-LIP's: leaned on the fault, or the fix is wrong here.
 NOT YOURS: level data (t-direct-39 is DIRECT-39's), the parade's runner rows, the crowd's size, art files.
 
 CHECKPOINT (a) within 15 min: the change in a few lines and the test; then build (no wait needed for so small a job unless
