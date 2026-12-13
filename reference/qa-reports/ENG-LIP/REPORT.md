@@ -207,12 +207,12 @@ The lead opened the base/fix pictures of 3-79 v1, 2-1 v16 upright and 1-1 v10, 2
 | tierBots (the 1-1 calibration replay) | PENDING (rolled units) | head-rolled-units-*.txt |
 | castBots base vs head, no line worse unless ruled | 918 lines: 23 with fewer passes, each by 1 or 2; ruled E (within 2 the fix stands) | logs/castBots-base-vs-head-all.txt |
 | touched run (accept.ts's list at b70dfd33d: 33 files, plus pupCarry) | `# touched 15b77e5b4... base e04569e28`, 34 files: `# tests 166 # pass 164 # fail 2` `EXIT 1`; the 2 are riverRide #44 and #48 (ruling D). validate.test and stumps.test (the inherited 5 + 1) are not on this list | logs/touched-15b77e5b4.txt |
-| lock vs db2b3351a, --layouts 16 | PENDING | logs/lock-check-15b77e5b4.txt (base file: logs/lock-db2b3351a.json.gz) |
+| lock vs db2b3351a, --layouts 16 | `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-check-15b77e5b4.txt (base file: logs/lock-db2b3351a.json.gz) |
 | the CI rolled units that step the engine (61 files) | PENDING | logs/head-rolled-units-1.txt, -2.txt |
 | helpBots 3-79 / 3-78 seeds 1-12 | every line 12/12, base and head (fee74e33e) | logs/helpBots-*.txt |
 | KID_RUNS_59 | unchanged: the case GREEN on fee74e33e, `# tests 1 # pass 1` | logs/head-kidruns59.txt |
 | text-readers (gates.md: any engine.ts edit) | 15 files `# tests 227 # pass 227 # fail 0` (fee74e33e; engine.ts unchanged since) | logs/head-textreaders.txt |
-| accept.ts t-eng-lip 15b77e5b4 --kind engine | PENDING | below |
+| accept.ts t-eng-lip 15b77e5b4 --kind engine (t-eng-accept b70dfd33d) | `accept: FAIL ENG-LIP engine head 15b77e5b4: RED touched logs/touched-15b77e5b4.txt does not end green: `# fail 2`; lock logs/lock-check-15b77e5b4.txt (lock: 102/102 stages unchanged)` `EXIT 1`: the one red is ruling D's two riverRide cases; the touched log covers its whole list | logs/accept-15b77e5b4.txt |
 
 ## Found, not mine
 - **2-1's back river, the child bot (tools/inspect/firsttimer.ts SKILLS.upstream / bankUp; ENG-TOOLS' and ENG-39C's file).** On head, child
