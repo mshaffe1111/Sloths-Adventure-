@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -339,3 +339,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   free roll, winded, held, calmed; but no frame shows the ring ON, and Pokey is drawn faded in 4 of 6: asked. RELEASE NOTE:
   8c62fb354 added ~40 MB of PNG to t-eng-39b, and ENG-39C's merge carries it: 3-9's release takes t-eng-39a, -39b and -39c by
   SQUASH only. Look 32 armed.
+- 7:09 PM ENG-CI (c) 7:10 PM, code head 9649a7bfd (REPORTED: tsc 0, generality PASS, the 14 + ciTests 69/69, knowncheck 2 entries,
+  lock 102/102 unchanged, 4 planted REDs, roadmapcheck's 11 reds inherited). The lead RAN accept.ts: lock OK, touched FAIL
+  ('misses 5 of 5 files'): its log is a hand-built run, not touched.ts's own output. Asked: touched.ts verbatim (it will end
+  with the 9 known fails, validate 4 + world1 5, accepted by hand against the known list). ENG-39B (REPORTED): the faded Pokey
+  was its stills script (invincibleTimer 99, the hurt blink); fixed; stills now JPG (0ba277aff, 39 -> 3.5 MB in the tree).
