@@ -37,3 +37,22 @@ The bat's subject box is ±76 world across its grip (generous). Pass = the card 
 What moved: on the base, sideways, Dot's card sits LOW (y 252..326, over the rock under the ground). With the fix the view puts him
 lower (feet 223 → 290..323 of 390), and the card is placed HIGH instead (y 112..192), in the playfield above him, where the hook is.
 The cub is cut by the right edge at this spot in both (x 782..890 / 793..904 in an 844 view): across, not this change.
+
+## Job 2: Dot's card keeps off the want and her answer (code 4352103bc), 3-9, card SHOWING, base vs fix
+
+Base de2589f1e; fix the scratch merge 7dd69d14c = de2589f1e + 4352103bc (never pushed). logs/cards-4352103bc.txt ( both). The answer: her point ring at its widest and the hook end to end. Pass = the card covers none of him, the subject, the answer. Stills: cards2/.
+
+| card | shape | base card | fix card | fix: him / subject / answer | base | fix |
+|---|---|---|---|---|---|---|
+| 02-bat-teach | upright | 34..374 x 150..247 | 34..374 x 150..247 | 90..144 x 459..562 / 560..695 x 351..431 / none | PASS | **PASS** |
+| 02-bat-point | upright | 16..333 x 150..202 | 16..333 x 150..202 | 90..144 x 459..562 / 100..235 x 351..431 / 22..88 x 381..438 | PASS | **PASS** |
+| 03-mum-point | upright | 16..349 x 150..202 | 16..349 x 150..202 | 322..358 x 587..656 / -30..44 x 615..663 / none | PASS | **PASS** |
+| 07-cub-teach | upright | 34..374 x 150..223 | 34..374 x 150..223 | 206..260 x 459..562 / 661..797 x 304..385 / none | PASS | **PASS** |
+| 07-cub-point | upright | 16..336 x 227..279 | 16..336 x 227..279 | 90..144 x 459..562 / 457..593 x 304..385 / 399..456 x 310..367 | PASS | **PASS** |
+| 02-bat-teach | sideways | 256..617 x 256..326 | 16..377 x 112..182 | 293..336 x 206..290 / 676..786 x 118..183 / none | PASS | **PASS** |
+| 02-bat-point | sideways | 256..543 x 256..303 | 256..543 x 328..375 | 293..336 x 206..290 / 301..411 x 118..183 / 237..291 x 143..189 | PASS | **PASS** |
+| 03-mum-point | sideways | 110..411 x 98..144 | 110..411 x 98..144 | 535..579 x 159..242 / 106..196 x 192..251 / none | PASS | **PASS** |
+| 07-cub-teach | sideways | 110..441 x 252..298 | 400..732 x 88..135 | 421..463 x 241..323 / 782..890 x 118..182 / none | PASS | **PASS** |
+| 07-cub-point | sideways | 256..545 x 256..303 | 16..305 x 160..207 | 295..338 x 241..323 / 586..694 x 118..182 / 540..585 x 123..168 | PASS | **PASS** |
+
+The bat point card sideways (named): base 256..543 x 256..303, below him over the rock; with 658132a23 (avoid only) it still sat over the hook (16..303 x 160..206; logs/cards-658132a23.txt); with 4352103bc 256..543 x 328..375, below him over the rock, clear of him, the bat and the hook with her ring.
