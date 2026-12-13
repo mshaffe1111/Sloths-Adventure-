@@ -177,13 +177,11 @@ const W4_ACT = chapter({ name: 'ACT II · THE COST', w: 4, m: 'day', cue: 'dread
   N('She had hold of one of his claws and was pulling with everything she had. The vine didn\'t notice.', '', { p: { plate: 'gorge', ...pan(1.08, 0.5, 0.45, 1.0, 0.5, 0.3, 6) } }),
 ]);
 
+// (the falls scene is PLAYED on 4-2: the feather's line where it lands and the Sovereign's three are its story panels, storyStage.ts
+//  'falls.*', taken out of here so none is said twice; ENG-42A, World 4's mix ruling 3)
 const W4 = chapter({ name: C4, w: 4, m: 'day', cue: 'journey', i: 0.5, base: { particles: 'sparkles' } }, [
   N('Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.',
     'P:idle@.3 D@.64^.35', { cue: 'journey', i: 0.5, p: pan(1.2, 0.5, 0.7, 1.1, 0.5, 0.2, 6) }),
-  N('A feather drifted down out of the mist, as long as Pokey\'s whole arm.', 'P:surprised@.3 D@.64^.35'),
-  D('That\'s Her Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive.', 'P:idle@.3 D@.64^.35 B4~@.82<'),
-  P('I\'ll wait till she\'s done.', 'P:happy@.3 D@.64^.35 B4~@.82<'),
-  D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
 ]);
 
 const W4_MID = chapter({ name: MID[4], w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'petals' } }, [

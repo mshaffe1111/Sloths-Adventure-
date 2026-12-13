@@ -45,8 +45,11 @@ test('a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, a
 });
 
 test('the panels are the act card lines, in its order, with the pictures it gave them', () => {
-  assert.deepEqual(Object.keys(STAGE_PANELS), ['cost.hang', 'cost.ledge', 'cost.top', 'cost.sorry', 'cost.horn']);
-  const all = stagePanelLines();
+  // (the act card's panels, 4-1's; the falls' panels, 4-2's, are held by their own test below)
+  const cost = Object.keys(STAGE_PANELS).filter((k) => k.startsWith('cost.'));
+  assert.deepEqual(cost, ['cost.hang', 'cost.ledge', 'cost.top', 'cost.sorry', 'cost.horn']);
+  assert.deepEqual(Object.keys(STAGE_PANELS).filter((k) => !k.startsWith('cost.')), ['falls.feather', 'falls.sovereign']);
+  const all = cost.flatMap((k) => STAGE_PANELS[k]);
   assert.equal(all.length, 10);
   assert.equal(all[0].text, 'I\'m looking down.');
   assert.equal(all[0].scene.plate, 'gorge', 'the hang is drawn on the gorge plate, as the chapter drew it');
@@ -60,4 +63,21 @@ test('the act card keeps the fall and her grip: the chapter opens World 4, its c
     'The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.',
     'She had hold of one of his claws and was pulling with everything she had. The vine didn\'t notice.',
   ]);
+});
+
+// (ENG-42A P5, World 4's mix 4-2 and ruling 3: the falls scene is PLAYED on 4-2: the feather's line where it lands, then the Sovereign's
+//  three, each word for word as the World 4 card had them (storyWorlds.ts, Matt's story review), and the card keeps only the falls' first line)
+test('the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card', () => {
+  const texts = (id: string) => (STAGE_PANELS[id] ?? []).map((l) => [l.speaker, l.text]);
+  assert.deepEqual(texts('falls.feather'), [['Narrator', 'A feather drifted down out of the mist, as long as Pokey\'s whole arm.']]);
+  assert.deepEqual(texts('falls.sovereign'), [
+    ['Dot', 'That\'s Her Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive.'],
+    ['Pokey', 'I\'ll wait till she\'s done.'],
+    ['Dot', 'She started it this morning. It\'s a very long way down.'],
+  ]);
+  const sov = STAGE_PANELS['falls.sovereign'];
+  assert.ok(sov[0].scene.actors.some((a) => a.kind === 'boss'), 'the far dive: the Sovereign in the picture, as the card drew her');
+  assert.equal(sov[2].sting, 'laugh', 'the last line keeps its sting');
+  const card = WORLD_STORIES[4].panels.filter((p) => p.chapter === 'WORLD 4 · MIST CASCADES').map((p) => p.text);
+  assert.deepEqual(card, ['Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.']);
 });

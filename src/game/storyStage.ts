@@ -30,6 +30,14 @@ const COST = chapter({ name: 'ACT II · THE COST', w: 4, m: 'day', cue: 'dread',
   D('It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is.', 'P:duck@.3 D:perch@.64^.45', { cue: 'tender', i: 0.35 }),
 ]);
 
+// ── WORLD 4 · the falls (4-2 The Falls; its card keeps only the falls' first line: storyWorlds.ts W4). The beats as the card wrote them ──
+const FALLS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'journey', i: 0.5, base: { particles: 'sparkles' } }, [
+  N('A feather drifted down out of the mist, as long as Pokey\'s whole arm.', 'P:surprised@.3 D@.64^.35'),
+  D('That\'s Her Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive.', 'P:idle@.3 D@.64^.35 B4~@.82<'),
+  P('I\'ll wait till she\'s done.', 'P:happy@.3 D@.64^.35 B4~@.82<'),
+  D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -42,6 +50,10 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'cost.sorry': COST.slice(7, 8),
   /** the top: the horn */
   'cost.horn': COST.slice(8, 10),
+  /** 4-2: where the drifting feather lands (no how-to: the feather shows the way without words, the mix's ruling 7) */
+  'falls.feather': FALLS.slice(0, 1),
+  /** 4-2: the Sovereign far off down her falls, mid-dive */
+  'falls.sovereign': FALLS.slice(1, 4),
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */
