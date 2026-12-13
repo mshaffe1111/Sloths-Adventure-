@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -331,3 +331,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ACCEPTED (REPORTED): the 54 step, cliff 215, seeds 1-12 all 9 lines 12/12; never-steps 0/12 on all 9; never-root and
   never-light FAIL; the 'used' detector reads the engine's contact (standingOnId, new engine.landedOn); SHUT over = DOUBLE_RISE +
   FORGIVE.mantle + 15 with its RED; no toy wall failed (3-81's top 256 over its nearest reach vs 225.5).
+- 7:08 PM LANE LOOK 31 (the lead opened each branch). ENG-39C: merged ENG-39B's e04569e28 as 1c3043be7 (one conflict, firsttimer.ts's
+  SKILLS line, both kept); the step on want:mum, root on want:bat, light on want:sal; toy 3-77 now lays the mum and the salamander
+  too; seed 1 all 9 lines PASS (REPORTED); its bar running. ENG-CI 9649a7bfd: 14 files onto deploy.yml's and candidate.yml's
+  test lines (the lead READ the diff), known list 16 -> 2 (validate, world1), whys naming each fail. ENG-TOOLS: touched on
+  db26fe4ae running. ENG-39B: the lead LOOKED at its 3-79 stills (8c62fb354), cropped round the mum: no ring standing, on the
+  free roll, winded, held, calmed; but no frame shows the ring ON, and Pokey is drawn faded in 4 of 6: asked. RELEASE NOTE:
+  8c62fb354 added ~40 MB of PNG to t-eng-39b, and ENG-39C's merge carries it: 3-9's release takes t-eng-39a, -39b and -39c by
+  SQUASH only. Look 32 armed.
