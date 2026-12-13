@@ -44,7 +44,11 @@ stranger's roller, all the kit's).
 - drawcheck 3-9 alone (drawcheck-3-9.txt): port PASS; **land FAIL: gradients 2.50/frame at spot 0 (x 2925, the crowd) > 2**, from
   batArt.ts:156 drawBatSweep's per-bat per-frame eye-glow gradient: found, not mine; ENG-BAT job 1 (the lead). Also shrunkOver2_5x 3.00 at
   x 2925 (reported only).
-- Unit suite once, in the background (all the CLAUDE.md test globs): __UNIT__
+- Unit suite once, in the background (all the CLAUDE.md test globs), started on the first laid head 814d43d0b (REPORTED partial, still
+  running at 2,994 results): not ok #391 artUse allow-list (3-9 now draws puzzle atlas b4, b9: taken off, green), #647 castEngine's no-cast
+  stage was the old 3-9 (moved to 5-8, the new 3-9's cast held: green), #1100 the old wayside text (replaced, then the lead's first-person
+  wording: green), #1449 fonts.test on salamanderArt.ts (base red, ENG-BAT job 2), #2842 R-165.312 (a known TODO). Every fix re-run green
+  by file (directLevel39 10/10 and 21/21 with castEngine, dotLines + wayside 28/28). It runs once more on the final head after the merges.
 - Lines trace on the real page (trace/final-b646571c2/, the lead's pagebot + trace.py, says39.mts): **4/4 BAR PASS**: adult Normal upright
   fresh / lessons off to the shrine in 281.6 / 280.1 s, kid Easy sideways fresh / lessons off in 170.2 / 169.7 s; 0 rescues, 0 lost, 0 page
   errors; all 11 laid lines ok on each (adult fresh: the widest lag 480 px; the cub's teach card at x 14539, before its arena). Earlier runs,
