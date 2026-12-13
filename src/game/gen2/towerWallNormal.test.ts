@@ -2,9 +2,11 @@
  * Rule 4d (tower.ts toWall, R-165.668) is EASY's run-on (the lead's ruling, 12-03, ENG-EASY31-d). It was laid by towerCatches, which took
  * no setting, so Normal's own lay ran it too and moved Normal rolls on the World 3 kit (ENG-EASY31-c's probe: 3-1 Normal 1's lay ran it
  * twice). towerCatches now takes the setting the lay is for (pipeline.ts passes the budget's), and toWall lays only on Easy.
- * The fixture is the REAL input of towerCatches in a Normal build (3-1's list entry 3, t-eng-31fix d2f285f59: the built stage's own
+ * The fixture is the REAL input of towerCatches in a Normal build (3-1's list entry 30, t-eng-fall db26fe4ae: the built stage's own
  * call, clean on both settings), dumped by reference/qa-reports/ENG-31FIX/probes/find4dNormal.mts, which found it by this file's own
- * shape. The run-on is found by its SHAPE, never by an x, a y or a roll number (D151): a catch level with an end of wood, from that end
+ * shape. (Re-dumped 12-12, ENG-TOOLS: entry 3's mirrored Easy lay had a catch 16 px over its neighbour across a 34 px crack, a walk-under
+ * joint the down tower now refuses (tower.ts slotted, walkBand.ts); its re-lay no longer needs rule 4d there, so entry 3 no longer had
+ * this file's shape on both sides. The assertions are unchanged.) The run-on is found by its SHAPE, never by an x, a y or a roll number (D151): a catch level with an end of wood, from that end
  * into the wall, longer than rule 1's reach (TOWER.wall + 40) and no longer than a catch (TOWER.catchW), which is what only rule 4d lays.
  * Mirrored, it is the same tower on the other side.
  *
@@ -23,7 +25,7 @@ import type { Platform, Vine } from '../types.ts';
 import { openEnds, TOWER, TowerRefusal, towerCatches, type Catch } from './tower.ts';
 
 interface Fix { platforms: Platform[]; vines: Vine[]; floorY: number; width: number; gaps: Array<{ x0: number; x1: number; y: number }>; levels: number[]; sealed: number[]; keepOut: Array<{ x0: number; x1: number; y0: number; y1: number }>; turns: Array<{ id: number; from: number; to: number }> }
-const FIX: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.entry3.fixture.json', import.meta.url), 'utf8'));
+const FIX: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.entry30.fixture.json', import.meta.url), 'utf8'));
 /** the old walled thorn storey (this file's header) */
 const OLD: Fix = JSON.parse(readFileSync(new URL('./towerWallNormal.fixture.json', import.meta.url), 'utf8'));
 const mirror = (d: Fix): Fix => ({
