@@ -127,7 +127,7 @@ while (Date.now() - t0 < 1800 * 1000) {
     said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`);
     // (PB_CARDS: every new card on screen, shot as a player sees it, real play: DIRECT-39's card frames)
     const cardKey = st.bub.replace(/^(Dot|Pokey)(\+\d+)?/, '').slice(0, 60);
-    if (process.env.PB_CARDS && cardKey !== lastCard) { lastCard = cardKey; cardN = (cardN ?? 0) + 1; await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); }
+    if (process.env.PB_CARDS && cardKey !== lastCard) { lastCard = cardKey; cardN = (cardN ?? 0) + 1; await sleep(800); await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); }
     lastBub = st.bub;
   }
   if (st.bub && st.bub.includes("I'll wait")) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
