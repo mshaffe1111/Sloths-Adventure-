@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -127,3 +127,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   CONFIRMED. Cause (its reading, not proven): placeBubble keeps clear of him, HUD, thumbs, animals, not a want's answer or a bodyless
   want. Job 2 to ENG-CAM39 (the placer, by rule). DIRECT-39: steps 1-5 on 35045c1b2 now, the re-shoot held for job 2's hash.
   3-9's "push" estimate holds at ~10:30-11 PM (the card fix runs beside DIRECT-39's checks).
+- 5:38 PM LANE LOOK 3. DIRECT-39 steps 1-5 on efa2a6a7b (35045c1b2 merged), pushed 28b08abaf; logs READ (first lines name efa2a6a7b):
+  castBots 3-9 seeds 1-12 both, every line 12/12, 0 under 120 s; drawcheck PASS both, EXIT 0; want lines 6/6 SAID. ENG-CAM39 job 2:
+  658132a23 (keep-outs as animals) did NOT move the card on the real page (its own re-shoot): REPLACED by 4352103bc (the want boxes and
+  Dot's answer also in lawRects, which any clear spot beats; the lead READ the diff); placer test red on 35045c1b2 and 658132a23 (14/15),
+  green 15/15 (REPORTED). DIRECT-39 told to merge 4352103bc and re-shoot on it (hard stop 6:55 PM). ENG-FALL2: touched vs 0a859a10
+  running on 87b913b61 (154/557 at 5:09, 0 non-zero). REL-1213 waits at 59ad5f335. ENG-BAT done.
