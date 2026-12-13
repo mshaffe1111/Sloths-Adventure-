@@ -189,3 +189,4 @@ the falls and the spray (falls.webp's bodies and plume, reused), the moss hollow
 Spec reference/art/hf42/spec-42a.json: 4 takes, style 0.8, tools/art/w6to10/stillsgpu.py. Sandbox limit 20 min. Balance before: ~$21.74.
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
+| 12-13 4:11 PM | sandbox 6b1f0a2483f78225c4a32d66 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 20 min): spec-42a 4 takes; cut in the sandbox (cut42.py, keyed off mint); TERMINATED 4:18 PM (~7 min). 12-12's three tries had stalled on the tool's approval pop-up; Matt tapped it 12-13 | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$0.32 (ESTIMATED from ~7 min at ~$2.75/hour; not read from the bill) | reference/art/hf42/cut/feather.webp (s11), README there; balance ~$21.42 ESTIMATED |
