@@ -127,7 +127,15 @@ try {
     for (let i = 0; i < 80; i++) { await step(50); const s = await W('cub', 'return { part: r.part, risen: r.risen };'); if (s.part === 'lift' && s.risen > 30) break; }
     await stand(15300, F, 1);
     await step(6000);
-    for (let i = 0; i < 40; i++) { await read(() => { const p = window.__engine().player; if (p.x < 15480) { p.x += 6; p.facing = 1; } }); await step(34); }
+    // (walked on at a walk's pace, as the cub walks him across, until her collar card shows (the real-play bot saw it at x 15710))
+    let seenAt = null;
+    for (let i = 0; i < 200 && seenAt === null; i++) {
+      await read(() => { const p = window.__engine().player; if (p.x < 15760) { p.x += 5; p.facing = 1; } });
+      await step(34);
+      if (await page.getByText("He's wearing one", { exact: false }).first().isVisible().catch(() => false)) seenAt = await read(() => Math.round(window.__engine().player.x));
+      else if (i % 30 === 29) { const b = page.locator('.dg-bub').first(); if (await b.isVisible().catch(() => false)) await b.click({ force: true }).catch(() => {}); }
+    }
+    console.log('SEEN', seenAt, JSON.stringify(await read(() => [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.slice(0, 60)))));
     await cardShot('08-collar', 'cub', "He's wearing one");
     console.log('VIEW', JSON.stringify(await read(() => { const e = window.__engine(); const r = e.wants.runs.find((q) => q.row.id === 'cub'); const b = r.body; return { view: [Math.round(e.camera.x), Math.round(e.camera.x + e.camera.viewportWidth)], cub: b ? { x: Math.round(b.x), y: Math.round(b.y), part: r.part, phase: r.s.phase } : null, px: Math.round(e.player.x) }; })));
     await ctx.close();
