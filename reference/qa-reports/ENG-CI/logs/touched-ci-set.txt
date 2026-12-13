@@ -1,0 +1,429 @@
+# touched 9649a7bfd base db2b3351a (Sat Dec 12 18:49:29 EST 2026): touched.ts's 5 files less the 2 on ciTests.known.json (no CI runs them; their own logs: validate-head.txt, world1-after.txt), plus ciTests.test.ts and the 14 files now in CI
+# files: src/game/mixer/stumps.test.ts
+src/game/mixer/support.test.ts
+src/game/requiredMove.test.ts src/game/ciTests.test.ts
+TAP version 13
+# Subtest: CI's commands run the four tools tests the t-int-engine merge added
+ok 1 - CI's commands run the four tools tests the t-int-engine merge added
+  ---
+  duration_ms: 2.061595
+  type: 'test'
+  ...
+# Subtest: CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 2 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+  ---
+  duration_ms: 3.310439
+  type: 'test'
+  ...
+# Subtest: every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 3 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+  ---
+  duration_ms: 11.383311
+  type: 'test'
+  ...
+# Subtest: the glob reader matches bash without globstar
+ok 4 - the glob reader matches bash without globstar
+  ---
+  duration_ms: 0.105405
+  type: 'test'
+  ...
+# Subtest: code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+ok 5 - code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+  ---
+  duration_ms: 0.664231
+  type: 'test'
+  ...
+# Subtest: V18: a ground node on the floor road with stones passes; a stone in the air, a pad off water, and an r node in 1-1 are caught
+ok 6 - V18: a ground node on the floor road with stones passes; a stone in the air, a pad off water, and an r node in 1-1 are caught
+  ---
+  duration_ms: 3.593036
+  type: 'test'
+  ...
+# Subtest: V18: a bounce node needs a seated mushroom, a floating node a floating platform, a climb node rising landings
+ok 7 - V18: a bounce node needs a seated mushroom, a floating node a floating platform, a climb node rising landings
+  ---
+  duration_ms: 1.074683
+  type: 'test'
+  ...
+# Subtest: V19: a late descent made good before the exit passes; one that leaves him lower, or sits straight before the exit, is caught
+ok 8 - V19: a late descent made good before the exit passes; one that leaves him lower, or sits straight before the exit, is caught
+  ---
+  duration_ms: 0.481553
+  type: 'test'
+  ...
+# Subtest: V18 and the element reader read a bouncy piece by its TYPE: gen2's mushroom (style moss_stone) passes; no mushroom, a breaking stone, a springy limb in World 1 still FAIL (planted)
+ok 9 - V18 and the element reader read a bouncy piece by its TYPE: gen2's mushroom (style moss_stone) passes; no mushroom, a breaking stone, a springy limb in World 1 still FAIL (planted)
+  ---
+  duration_ms: 0.668503
+  type: 'test'
+  ...
+# Subtest: a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+ok 10 - a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+  ---
+  duration_ms: 177.012497
+  type: 'test'
+  ...
+# Subtest: nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+ok 11 - nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+  ---
+  duration_ms: 94.952329
+  type: 'test'
+  ...
+# Subtest: a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+ok 12 - a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+  ---
+  duration_ms: 0.581668
+  type: 'test'
+  ...
+# Subtest: nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+ok 13 - nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+  ---
+  duration_ms: 0.52781
+  type: 'test'
+  ...
+# Subtest: a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+ok 14 - a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+  ---
+  duration_ms: 1.010286
+  type: 'test'
+  ...
+# Subtest: stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+ok 15 - stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, the seed and the end log
+  ---
+  duration_ms: 1.05856
+  type: 'test'
+  ...
+# Subtest: a log on a stump is thin and its stump meets its underside (conditions 1)
+ok 16 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  ---
+  duration_ms: 9244.732907
+  type: 'test'
+  ...
+# Subtest: every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 17 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+  ---
+  duration_ms: 20.414392
+  type: 'test'
+  ...
+# Subtest: every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 18 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+  ---
+  duration_ms: 16.676363
+  type: 'test'
+  ...
+# Subtest: every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 19 - every engine-built stage stands up: 16 layouts, Normal and Easy
+  ---
+  duration_ms: 2280.543547
+  type: 'test'
+  ...
+# Subtest: a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted)
+ok 20 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted)
+  ---
+  duration_ms: 1.093938
+  type: 'test'
+  ...
+# Subtest: the limited bot: without the double (no second jump made) or the bounce, it stops short on 1-2, where the full bot finishes
+ok 21 - the limited bot: without the double (no second jump made) or the bounce, it stops short on 1-2, where the full bot finishes
+  ---
+  duration_ms: 2286.272168
+  type: 'test'
+  ...
+# Subtest: required move: a limited run that got past the node only by rescues fails the gate (planted: Roll A, 4 rescues)
+ok 22 - required move: a limited run that got past the node only by rescues fails the gate (planted: Roll A, 4 rescues)
+  ---
+  duration_ms: 0.987628
+  type: 'test'
+  ...
+# Subtest: required move: a soft fall inside the node counts as carried; one outside it does not
+ok 23 - required move: a soft fall inside the node counts as carried; one outside it does not
+  ---
+  duration_ms: 0.115634
+  type: 'test'
+  ...
+# Subtest: required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not
+ok 24 - required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not
+  ---
+  duration_ms: 0.076108
+  type: 'test'
+  ...
+# Subtest: required move: the full bot stopping inside the node fails
+ok 25 - required move: the full bot stopping inside the node fails
+  ---
+  duration_ms: 0.062125
+  type: 'test'
+  ...
+# Subtest: reachable splits: a deck he cannot reach is not a split (planted: a high deck over the floor)
+ok 26 - reachable splits: a deck he cannot reach is not a split (planted: a high deck over the floor)
+  ---
+  duration_ms: 0.451924
+  type: 'test'
+  ...
+# Subtest: against old: old's own rolls judged as new fail (planted: old against itself)
+ok 27 - against old: old's own rolls judged as new fail (planted: old against itself)
+  ---
+  duration_ms: 0.523973
+  type: 'test'
+  ...
+# Subtest: against old: a roll built of other pieces passes
+ok 28 - against old: a roll built of other pieces passes
+  ---
+  duration_ms: 0.132672
+  type: 'test'
+  ...
+# Subtest: length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a long one has no cap
+ok 29 - length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a long one has no cap
+  ---
+  duration_ms: 0.129497
+  type: 'test'
+  ...
+# Subtest: dead time: gaps over the threshold, the start and the walk to the shrine count
+ok 30 - dead time: gaps over the threshold, the start and the walk to the shrine count
+  ---
+  duration_ms: 1.242315
+  type: 'test'
+  ...
+# Subtest: weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+ok 31 - weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight
+  ---
+  duration_ms: 0.222119
+  type: 'test'
+  ...
+# Subtest: profile cosine ignores walking
+ok 32 - profile cosine ignores walking
+  ---
+  duration_ms: 0.352369
+  type: 'test'
+  ...
+# Subtest: score: a gentle stage is 0, a brutal one 100, on fixed anchors
+ok 33 - score: a gentle stage is 0, a brutal one 100, on fixed anchors
+  ---
+  duration_ms: 0.982078
+  type: 'test'
+  ...
+# Subtest: score: each part moves it the right way
+ok 34 - score: each part moves it the right way
+  ---
+  duration_ms: 0.279714
+  type: 'test'
+  ...
+# Subtest: score: the hardest jumps are the mean miss of the worst three
+ok 35 - score: the hardest jumps are the mean miss of the worst three
+  ---
+  duration_ms: 0.143955
+  type: 'test'
+  ...
+# Subtest: score: without the first-timer, only the inspector parts count (weights spread over them)
+ok 36 - score: without the first-timer, only the inspector parts count (weights spread over them)
+  ---
+  duration_ms: 0.549392
+  type: 'test'
+  ...
+# Subtest: bands: each world is the spread of its stages, the middle its median
+ok 37 - bands: each world is the spread of its stages, the middle its median
+  ---
+  duration_ms: 0.26928
+  type: 'test'
+  ...
+# Subtest: flags: a world whose band sits below the one before
+ok 38 - flags: a world whose band sits below the one before
+  ---
+  duration_ms: 0.356713
+  type: 'test'
+  ...
+# Subtest: flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+ok 39 - flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below the world before's middle
+  ---
+  duration_ms: 0.327257
+  type: 'test'
+  ...
+# Subtest: flags: Easy and Normal bands are judged apart
+ok 40 - flags: Easy and Normal bands are judged apart
+  ---
+  duration_ms: 0.152602
+  type: 'test'
+  ...
+# Subtest: Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+ok 41 - Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere
+  ---
+  duration_ms: 0.318149
+  type: 'test'
+  ...
+# Subtest: chart: one column per world, a dot per stage and setting, out-of-band stages named
+ok 42 - chart: one column per world, a dot per stage and setting, out-of-band stages named
+  ---
+  duration_ms: 0.821891
+  type: 'test'
+  ...
+# Subtest: score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+ok 43 - score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder, and counts only when measured
+  ---
+  duration_ms: 0.220594
+  type: 'test'
+  ...
+# Subtest: gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+ok 44 - gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is not gated
+  ---
+  duration_ms: 0.175788
+  type: 'test'
+  ...
+# Subtest: refuses the failed bots and a checkout without the passed ones; runs on one that has them
+ok 45 - refuses the failed bots and a checkout without the passed ones; runs on one that has them
+  ---
+  duration_ms: 0.601152
+  type: 'test'
+  ...
+# Subtest: a good expert Normal row passes every check; each planted miss fails its own check by name
+ok 46 - a good expert Normal row passes every check; each planted miss fails its own check by name
+  ---
+  duration_ms: 1.192132
+  type: 'test'
+  ...
+# Subtest: the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+ok 47 - the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+  ---
+  duration_ms: 0.217882
+  type: 'test'
+  ...
+# Subtest: put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+ok 48 - put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+  ---
+  duration_ms: 0.159942
+  type: 'test'
+  ...
+# Subtest: no puzzle room gives the answer on entry: a name, a nudge and the move, each under 10 words (Worlds 1-6)
+ok 49 - no puzzle room gives the answer on entry: a name, a nudge and the move, each under 10 words (Worlds 1-6)
+  ---
+  duration_ms: 42714.280582
+  type: 'test'
+  ...
+# Subtest: the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+ok 50 - the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+  ---
+  duration_ms: 1.615845
+  type: 'test'
+  ...
+# Subtest: the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+ok 51 - the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+  ---
+  duration_ms: 1.053771
+  type: 'test'
+  ...
+# Subtest: swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+ok 52 - swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+  ---
+  duration_ms: 3.464806
+  type: 'test'
+  ...
+# Subtest: what a player feels costs more than what they do not
+ok 53 - what a player feels costs more than what they do not
+  ---
+  duration_ms: 0.137834
+  type: 'test'
+  ...
+# Subtest: the closest pair: the bound and the early stop agree with a full search
+ok 54 - the closest pair: the bound and the early stop agree with a full search
+  ---
+  duration_ms: 150.873122
+  type: 'test'
+  ...
+# Subtest: a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+ok 55 - a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+  ---
+  duration_ms: 0.516419
+  type: 'test'
+  ...
+# Subtest: a move's kind: its size, its height and what is under it
+ok 56 - a move's kind: its size, its height and what is under it
+  ---
+  duration_ms: 8.535547
+  type: 'test'
+  ...
+# Subtest: windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+ok 57 - windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+  ---
+  duration_ms: 0.865507
+  type: 'test'
+  ...
+# Subtest: rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while it lasts
+ok 58 - rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while it lasts
+  ---
+  duration_ms: 1.248447
+  type: 'test'
+  ...
+# Subtest: beat risk: a jump counts more the more often the bot misses it; other beats keep their weight
+ok 59 - beat risk: a jump counts more the more often the bot misses it; other beats keep their weight
+  ---
+  duration_ms: 0.133113
+  type: 'test'
+  ...
+# Subtest: tension: risk a second in 9 parts, capped at 1
+ok 60 - tension: risk a second in 9 parts, capped at 1
+  ---
+  duration_ms: 0.251899
+  type: 'test'
+  ...
+# Subtest: correlation: the sawtooth matches itself, a flat line matches nothing
+ok 61 - correlation: the sawtooth matches itself, a flat line matches nothing
+  ---
+  duration_ms: 0.204903
+  type: 'test'
+  ...
+# Subtest: a chase on Normal is held to the chase column; Easy keeps its own
+ok 62 - a chase on Normal is held to the chase column; Easy keeps its own
+  ---
+  duration_ms: 0.076882
+  type: 'test'
+  ...
+# Subtest: pacing: a stage built to the table has no density, rest or idle flags
+ok 63 - pacing: a stage built to the table has no density, rest or idle flags
+  ---
+  duration_ms: 0.909202
+  type: 'test'
+  ...
+# Subtest: pacing: sparse beats and long walks are flagged with the rule they break, in plain words
+ok 64 - pacing: sparse beats and long walks are flagged with the rule they break, in plain words
+  ---
+  duration_ms: 0.350796
+  type: 'test'
+  ...
+# Subtest: pacing: one long burst with no rest is flagged; Easy is held to its own table
+ok 65 - pacing: one long burst with no rest is flagged; Easy is held to its own table
+  ---
+  duration_ms: 0.296614
+  type: 'test'
+  ...
+# Subtest: pacing: a front-loaded tension curve with no climax is flagged
+ok 66 - pacing: a front-loaded tension curve with no climax is flagged
+  ---
+  duration_ms: 0.354758
+  type: 'test'
+  ...
+# Subtest: pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack rests are flagged
+ok 67 - pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack rests are flagged
+  ---
+  duration_ms: 0.502838
+  type: 'test'
+  ...
+# Subtest: a 60 px wall standing on a floor is hopped onto, never walked through
+ok 68 - a 60 px wall standing on a floor is hopped onto, never walked through
+  ---
+  duration_ms: 435.047706
+  type: 'test'
+  ...
+# Subtest: a 40 px stump on a floor is walked through, as the game lets him
+ok 69 - a 40 px stump on a floor is walked through, as the game lets him
+  ---
+  duration_ms: 239.054618
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 49510.282398
+EXIT 0

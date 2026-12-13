@@ -45,7 +45,8 @@ Base logs: logs/base-*.txt, logs/base-summary.txt. Bisects: logs/bisect.txt (the
 | generalitycheck | `PASS` (97 engine files, 26 literals, 26 known) | logs/generality.txt |
 | the 14 in CI pass | `# tests 69` `# pass 69` `# fail 0` (with the touched files and ciTests.test.ts) | logs/touched.txt |
 | ciTests.test.ts, known list 2 | `# pass 4` `# fail 0`; knowncheck `ciTests.known.json: 2 entries, 14 fewer than the base`, `PASS` | logs/touched.txt |
-| touched run | first line `# touched 9649a7bfd base db2b3351a`, `# fail 0` (touched.ts's 5 files less the 2 on the known list, which no CI runs: logs/validate-head.txt `# pass 39 # fail 4`, logs/world1-after.txt `# pass 2 # fail 5`) | logs/touched.txt |
+| touched run (touched.ts's own list, the accept.ts form) | first line `# touched 9649a7bfd... base db2b3351a`, 5 `# file` lines; `# tests 56 # pass 47 # fail 9`: exactly the known fails, validate.test 40-43 and world1.test's 5 (the lead accepts those 9 by hand against the known list, 12-12) | logs/touched.txt |
+| the CI set (the 14 + touched's 3 CI-run files + ciTests.test.ts) | `# tests 69 # pass 69 # fail 0` | logs/touched-ci-set.txt |
 | planted reds | chase: the new test on the base reader fails 'the laid chase is read'; stumps: stumpLog + 1 px, 549 breaches; support: the seated rule removed, the seated half fails; eagle: world1 test 7 on the base reader fails 'no eagle stretch read on 1-7' | logs/red-*.txt |
 | lock vs db2b3351a, 16 layouts | `lock: wrote 3264 builds of 102 stages` (base, EXIT 0); `lock: 102/102 stages unchanged` (head 9649a7bfd, EXIT 0) | logs/lock-base.txt, logs/lock-check.txt |
 | accept.ts | not run: tools/team/accept.ts is on no branch I can see (main, the lead's ccr-30301e37-pzupmq, history) | - |
