@@ -91,7 +91,12 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     assert.ok(at('bat').x < X.hook[0] && X.hook[0] - at('bat').x >= 300, "the bat's teach line well before its hook");
     assert.ok(at('hurry').x > X.sal2 && at('hurry').x < X.sal2Wall + 100 && at('hurryPokey').x > X.sal2Wall && at('hurryPokey').x < X.sayCub, 'the hurry pair at the end of beat 5: hers as he brings the sibling home, his past its wall');
     assert.ok(at('cub').x < X.vine && at('cub').x < X.teachAt - 300, "the cub's teach line before its arena");
-    assert.ok(at('collar').x > X.bar && at('collarPokey').x > at('collar').x, 'the collar pair past the bar');
+    assert.ok(at('collar').on === 'want:cub:collar' && at('collarPokey').on === 'want:cub:collar', 'the collar pair waits on the cub showing its collar');
+    assert.ok(at('collar').x >= X.bough[0] && at('collar').x <= X.seat[0] && at('collarPokey').x === at('collar').x, "its floor at the bough, before his seat");
+    assert.ok(said.indexOf(at('collar')) < said.indexOf(at('collarPokey')), "hers, then his");
+    assert.deepEqual(at('bat').about, ['bat']);
+    assert.deepEqual(at('cub').about, ['cub']);
+    for (const k of ['start', 'startPokey', 'hurry', 'hurryPokey', 'collar', 'collarPokey', 'friends', 'out', 'outPokey'] as const) assert.equal(at(k).about, undefined, `${k} is about no animal`);
     assert.equal(at('friends').x, X.foot, "the friends' line at the foot");
     assert.ok(at('out').x > X.top && at('outPokey').x > at('out').x && at('outPokey').x < X.exit, 'the last pair on the top');
   }
@@ -170,8 +175,11 @@ test("played: each of 3-9's says lines is said once, where the file put it, on b
     for (const s of SETTINGS) {
       setDifficulty(s);
       const sim = new RealPlay('3-9', 1, cfg());
-      for (const l of all(s, 'says').sort((a, b) => a.x - b.x)) { sim.stand(l.x - 20, pathY(l.x - 20)); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
-      for (const l of all(s, 'says')) {
+      // (a line laid on a moment (the collar pair, on the cub's collar: Say.on) waits for it: walked past, it is not said; tested below)
+      const byX = all(s, 'says').filter((l) => !l.on);
+      for (const l of byX.sort((a, b) => a.x - b.x)) { sim.stand(l.x - 20, pathY(l.x - 20)); for (let i = 0; i < 45; i++) sim.frame({ right: true }); }
+      for (const l of all(s, 'says').filter((q) => q.on)) assert.equal(sim.said.filter((q) => q.text === l.text).length, 0, `${s}: "${l.text}" waits for ${l.on}`);
+      for (const l of byX) {
         const said = sim.said.filter((q) => q.text === l.text);
         assert.equal(said.length, 1, `${s}: "${l.text}" was said ${said.length} times`);
         assert.ok(Math.abs(said[0].x - l.x) < 30, `${s}: "${l.text}" said at x ${Math.round(said[0].x)}, laid at ${l.x}`);

@@ -63,8 +63,9 @@ export const X = {
   /** beat 7: the cub on the bridge (3-80's arena): her teach line; its bough, the vine up, its post, the seat beside it; its taught drop
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
-  /** beat 8: the collar pair, said as the cub walks him across, past the bar */
-  sayCollar: 15460, sayCollarPokey: 16860,
+  /** beat 8: the collar pair, said on the cub's COLLAR moment (want:cub:collar: calmed, it sits up and shows its iron collar, him seated
+   *  beside it on the bough: both on screen), not on his x; x is its floor (the bough's start, before his seat). Hers, then his */
+  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:collar',
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
@@ -132,7 +133,7 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '2 the bat that wants company', x0: BEATS.b2[0], x1: BEATS.b2[1],
-      says: [{ x: X.sayBat, text: LINES_39.bat, story: 'Dot' }],
+      says: [{ x: X.sayBat, text: LINES_39.bat, story: 'Dot', about: ['bat'] }],
       wants: [{
         id: 'bat', kind: 'fruitBat', x: X.bat, floor: Y.ground, facing: -1, hook: { x0: X.hook[0], x1: X.hook[1], up: X.hookUp },
         opens: wall(X.batWall), say: { point: LINES_39.batPoint, calmed: LINES_39.batCalmed },
@@ -174,7 +175,7 @@ function layout(s: Setting): DirectLayout {
       name: '7 the cub on the bridge', x0: BEATS.b7[0], x1: BEATS.b7[1],
       floors: [fl(X.bough[0], X.bough[1], X.boughY, { style: 'branch', thin: 30 })],
       climbs: [{ x: X.vine, top: X.boughY, bottom: Y.ground }],
-      says: [{ x: X.sayCub, text: LINES_39.cub, story: 'Dot' }],
+      says: [{ x: X.sayCub, text: LINES_39.cub, story: 'Dot', about: ['cub'] }],
       wants: [{
         id: 'cub', kind: 'jaguarCub', x: X.cub, floor: X.boughY, facing: -1,
         seat: { x0: X.seat[0], x1: X.seat[1], y: X.boughY }, teach: { at: X.teachAt, fruit: X.cub }, opens: wall(X.bar),
@@ -183,7 +184,7 @@ function layout(s: Setting): DirectLayout {
     },
     {
       name: '8 the collar', x0: BEATS.b8[0], x1: BEATS.b8[1],
-      says: [{ x: X.sayCollar, text: LINES_39.collar, story: 'Dot' }, { x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey' }],
+      says: [{ x: X.sayCollar, text: LINES_39.collar, story: 'Dot', on: X.collarOn }, { x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey', on: X.collarOn }],
     },
     {
       name: '9 the friends\' chimney', x0: BEATS.b9[0], x1: BEATS.b9[1],
