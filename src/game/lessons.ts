@@ -318,7 +318,7 @@ export interface LessonScene {
   py: number;
   /** the part of the world on screen */
   view: { x0: number; x1: number; y0: number; y1: number };
-  enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean }[];
+  enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean; kitWant?: string }[];
   collectibles: { type: string; x: number; y: number; collected: boolean; hidden?: boolean }[];
   vines: { x: number; topY: number; bottomY: number; vineType?: string }[];
   platforms: { x: number; y: number; width: number; type: string; broken?: boolean }[];
@@ -419,6 +419,10 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   for (const e of s.enemies) {
     if (e.defeated || e.type === 'boss' || !near(e.x, e.y, NEAR.foe)) continue;
     if (s.ownTeach?.(e)) continue;
+    // (an animal laid under a WANT (Enemy.kitWant: 3-9's jaguar cub, the pangolin mum) is someone to calm, never to fight: no fight lesson
+    //  is about it, calmed or not. ENG-CAM39 job 5: "Big ones take several hits" came 2-3 times on the cub's vine and held her collar
+    //  line ~7 s, the cub off screen by then)
+    if (e.kitWant) continue;
     if (want('foe')) return 'foe';
     if (e.type === 'eagle' && want('eagle')) return 'eagle';
     // (not World 5's ground spiders, which a stomp does beat: Dot had just said "or stomp it" when this said "Don't stomp this one")

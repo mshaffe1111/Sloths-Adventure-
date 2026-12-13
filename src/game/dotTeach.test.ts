@@ -122,3 +122,14 @@ test('a stage teach line passes Dot\'s setting on Tips (Normal\'s default) and H
   assert.equal(helpAllows(tip, 'quiet', new Set()), false, 'Quiet: not');
   assert.equal(helpAllows(plain, 'reminders', new Set()), false, 'the same words as a plain stage line stay chatter on Tips');
 });
+
+test("no fight lesson is about an animal laid under a want (Enemy.kitWant), calmed or not; the same animal bare still gets its lesson (ENG-CAM39 job 5)", () => {
+  // (3-9's cub: a jaguar (lessons.ts TOUGH) under its want, on its bough ahead of him)
+  const scene = (kitWant?: string): LessonScene => ({
+    px: 14770, py: 860, view: { x0: 14350, x1: 15520, y0: 400, y1: 1100 },
+    enemies: [{ type: 'jaguar', x: 14880, y: 836, defeated: false, ...(kitWant ? { kitWant } : {}) }], collectibles: [], vines: [], platforms: [], checkpoints: [], rivers: [],
+  });
+  assert.equal(pickLesson(scene('cub'), new Set(['foe'])), null, 'the cub under its want: not "Big ones take several hits"');
+  assert.equal(pickLesson(scene('cub'), new Set()), null, 'nor the first foe lesson');
+  assert.equal(pickLesson(scene(), new Set(['foe'])), 'tough', 'a bare jaguar: its lesson as before');
+});
