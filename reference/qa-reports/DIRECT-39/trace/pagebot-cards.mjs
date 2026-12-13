@@ -130,7 +130,8 @@ while (Date.now() - t0 < 1800 * 1000) {
     if (process.env.PB_CARDS && cardKey !== lastCard) { lastCard = cardKey; cardN = (cardN ?? 0) + 1; await sleep(800); await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x}.jpg`, type: 'jpeg', quality: 85 }).catch(() => {}); }
     lastBub = st.bub;
   }
-  if (st.bub && st.bub.includes("I'll wait")) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
+  // (a card that waits for a tap, or one with others queued behind it ('+N'): tapped after 2 s on screen, as a reader moving on)
+  if (st.bub && (st.bub.includes("I'll wait") || /^(Dot|Pokey)\+\d/.test(st.bub))) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
