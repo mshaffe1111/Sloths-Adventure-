@@ -87,6 +87,9 @@ export interface KitHost {
   stuck?(room: string): void;
   /** a hanging reed cage came all the way up and its floor dropped open: the little one in it is free (World 2) */
   freeCage?(c: Collectible): void;
+  /** a tap a trader took with his hands EMPTY (nothing to give it), by its id: a want's trader hears it as the wrong kind of try
+   *  (3-9's pangolin mum: the want kit's not-that 'punch'; wantPlay.ts WantPlay.wrong; ENG-BAT job 4b) */
+  askedEmpty?(id: string): void;
 }
 export type KitSfx = 'pick' | 'drop' | 'throw' | 'land' | 'press' | 'gate' | 'lever' | 'munch' | 'lift' | 'reset' | 'lost' | 'ring' | 'tilt' | 'trade' | 'noise'
   | 'sink' | 'wiggle' | 'pop' | 'stick' | 'snap' | 'unroll' | 'bend' | 'tip' | 'pour' | 'bloom' | 'sip';
@@ -815,7 +818,10 @@ export class KitPlay {
       // (a trader asked with empty hands: Dot says what it wants)
       room.traders.forEach((t) => {
         // (what it wants is the room's nudge, in Dot's bubble: no words floating in the world)
-        if (!t.done) consider(t.x, t.y, () => h.float('?', t.x, t.y - 120, '#fde68a'));
+        if (!t.done) consider(t.x, t.y, () => {
+          h.float('?', t.x, t.y - 120, '#fde68a');
+          h.askedEmpty?.(t.spec.id);
+        });
       });
       room.resets.forEach((r) => consider(r.x, r.y, () => this.resetRoom(room, h)));
       // a teapot: a tap by it tips it over (rude), for good

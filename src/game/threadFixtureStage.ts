@@ -11,6 +11,7 @@
  *                  an eye pair far back at the top that opens as he comes and slides away when he is near.
  */
 import { WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
+import { FRIENDS_TOY, friendsToyLayout } from './direct/friendsHarness.ts';
 import type { LevelConfig } from './types.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { ClockDef } from './stageKit.types.ts';
@@ -259,6 +260,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   // (the want kit's toys, ENG-39A: the bat that wants company, the cub's endure arena; no asides, their own pieces only)
   bat: { id: WANT_BAT_TOY, layout: batToyLayout, cfg: { asides: false } },
   cub: { id: WANT_CUB_TOY, layout: cubToyLayout, cfg: { asides: false } },
+  // (3-9's last two pieces, ENG-39C: the outflow parade and the friends' chimney, on the bat's want)
+  friends: { id: FRIENDS_TOY, layout: friendsToyLayout, cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

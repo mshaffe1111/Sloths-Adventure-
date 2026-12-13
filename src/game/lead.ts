@@ -203,3 +203,7 @@ export function leadFaults(row: LeadRow, floorAt: (x: number, near: number) => n
   }
   return bad;
 }
+
+/** the led one's body as a blow or a landing reads it (world px: its 71 px body, LEAD.gap's note, its x its middle, its feet at y; about 24
+ *  tall with its gills): a punch on it or a landing on it is its want's wrong try (engine.ts; ENG-BAT job 4b) */
+export const ledBox = (l: Pick<Led, 'x' | 'y'>): { x: number; y: number; w: number; h: number } => ({ x: l.x - 36, y: l.y - 24, w: 72, h: 24 });

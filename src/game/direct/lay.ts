@@ -43,6 +43,8 @@ import type { WantRow } from '../wants/types.ts';
 import { WANT_KINDS } from '../wants/kinds.ts';
 import { wantFaults } from '../wants/check.ts';
 import type { WantLaid } from '../wantPlay.ts';
+import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
+import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -234,6 +236,20 @@ export interface Beat {
    * a kind with a body (the jaguar cub) as that animal, laid under its want (Enemy.kitWant). Checked: wantFaults (every calm test reachable)
    */
   wants?: WantRow[];
+  /**
+   * THE OUTFLOW PARADE (parade.ts ParadeRow; ENG-39C, 3-9 beats 1 and 10): little animals that run past him the other way, once he passes
+   * the row's trigger (and, with `on`, only while that Wire is on: `want:<id>`, only the calmed ones). Scenery: no hit box, nothing
+   * reads it. Checked: paradeFaults (its run inside the world, a speed, runners)
+   */
+  parades?: Array<Omit<ParadeRow, 'id'>>;
+  /** THE PROWLER'S HALL MOUTH far back (parade.ts HallRow): the dark he walks into at the end; the level lays its eye pair (`eyes`) in it */
+  halls?: HallRow[];
+  /**
+   * THE FRIENDS' CHIMNEY (friends.ts FriendsRow; ENG-39C, 3-9 beat 9): the shaft's rock, floors and climbs are the beat's own rows; this
+   * row is what the friends lend when he reaches its `foot`, bottom to top: the pangolins' step, the bats' root, the salamander's light
+   * and the ledge it makes. Checked: friendsFaults, THE SOFTLOCK GUARD (each piece's want is one the way requires before the foot)
+   */
+  friends?: FriendsRow;
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -291,6 +307,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
   const wantRows: Array<WantLaid & { beat: string }> = [];
+  const parades: ParadeRow[] = [], halls: HallRow[] = [];
+  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [];
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -333,6 +351,19 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
+    for (const q of b.parades ?? []) {
+      const bad = paradeFaults(q, L.width);
+      if (bad.length) throw new Error(`direct level ${config.id}: parade in beat '${b.name}': ${bad.join('; ')}`);
+      parades.push({ ...q, runners: q.runners.map((r) => ({ ...r })), id: parades.length + 1 });
+    }
+    for (const h of b.halls ?? []) halls.push({ ...h });
+    if (b.friends) {
+      // (its steps and its light's ledge laid now, broken: not there until each friend lands, friends.ts)
+      const { laid, platforms: fp } = friendPlatforms(b.friends, () => pid++);
+      platforms.push(...fp);
+      friendRows.push({ ...b.friends, beat: b.name });
+      friends.push({ foot: b.friends.foot, dir: b.friends.foot >= L.spawn.x ? 1 : -1, pieces: laid });
+    }
     for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
     for (const w of b.walkers ?? []) walkers.push({ ...w });
     for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
@@ -547,6 +578,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = wantFaults(wantRows, { platforms, ropes, vines, enemies, width: L.width, world: config.worldIndex, traders, followers });
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (THE SOFTLOCK GUARD on the friends' chimneys: every piece on a want the way requires before its foot, friends.ts)
+  for (const f of friendRows) {
+    const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   const proto = {
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
@@ -559,7 +595,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),

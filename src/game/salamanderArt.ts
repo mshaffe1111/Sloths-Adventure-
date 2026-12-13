@@ -7,6 +7,7 @@
  */
 import type { Led } from './lead.ts';
 import { draw39, has39 } from './w39Art.ts';
+import { FONT_UI } from './fonts.ts';
 
 /** the crack's size and the light it gives once its little one is home (engine.ts lights the dark with it) */
 export const CRACK = { w: 75, h: 108, light: 150 } as const;
@@ -77,7 +78,7 @@ function marks(ctx: CanvasRenderingContext2D, l: Led, t: number): void {
   if (l.phase === 'doze') {
     // (dozing in the spores: a slow "z" drifts up)
     ctx.fillStyle = 'rgba(253, 230, 138, 0.9)';
-    ctx.font = 'bold 14px sans-serif';
+    ctx.font = `700 14px ${FONT_UI}`;
     const u = (t * 0.6) % 1;
     ctx.globalAlpha = 1 - u;
     ctx.fillText('z', l.x + 6, l.y - 22 - u * 18);
@@ -85,7 +86,7 @@ function marks(ctx: CanvasRenderingContext2D, l: Led, t: number): void {
   } else if (l.phase === 'back' || l.phase === 'wait') {
     // (it has lost him, or listens for him: a small "?" over it)
     ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
-    ctx.font = 'bold 15px sans-serif';
+    ctx.font = `700 15px ${FONT_UI}`;
     ctx.fillText('?', l.x - 4, l.y - 26 + Math.sin(t * 4) * 2);
   }
 }

@@ -1,0 +1,6 @@
+# RED on base db2b3351a: friendsRow.test.ts copied onto the base
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/188919810255/scratchpad/wt-base/src/game/direct/friendsHarness.ts' imported from /tmp/claude-0/s/188919810255/scratchpad/wt-base/src/game/friendsRow.test.ts
+#   code: 'ERR_MODULE_NOT_FOUND',
+not ok 1 - src/game/friendsRow.test.ts
+# pass 0
