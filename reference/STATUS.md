@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -35,7 +35,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-LIP (starting), Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. Budget 3 h from GO, hard stop 4 h.
+- ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv, Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. GO 8:13 PM;
+  budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
@@ -390,3 +391,16 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   inherited line -> Next. ENG-42A (b) 7:39 REPORTED: P5, P3, P4, P2, P7 pushed (392061262), then P1 + P8 (8b16f2061), each
   GREEN with a planted RED. Two rough spots named from the old kit (4-86's falls seam between two painted bodies; World 4's blue
   pillar behind a climb vine reads as more ledge on 4-85): no stills on the branch yet, asked for, ruled only after the lead sees them.
+- 8:13 PM ENG-LIP (a) 8:10 PM read against its brief: GO 8:13. Its trace (REPORTED; the lead read engine.ts:3047-3064): the hoist bites
+  on his 2nd air frame after a slow walk-off, inside LIP_IN 13 px. Its design: refuse the hoist only on the block he walked off
+  AND only when his own speed against that block carries him away (a jump off a drifting log keeps the log's speed, engine.ts:8266,
+  so the tried fix's world p.vx read took a hoist he needs: a hypothesis until it traces riverRide's frames). Ruled: castBots on
+  ALL ten worlds, base vs head (ENG-39B checked only W3 and W5). ENG-42A stills at 3a148dd2b: the lead OPENED all 34 (contact
+  sheets, both settings). Good: leaf, spray, gust, chimes, Dot's show, the way back. Sent back as P9-P11, drawing only, in the
+  kit: P9 the flat pale-blue box behind every free-standing World 4 climb vine (a placeholder look; level with a ledge it reads
+  as ledge): drawn from the painted gorge face with a broken top, live World 4 before/after if it shows there; P10 the falls
+  seam (two bodies' inner splash edges down the middle of a wide fall, live 4-3 too) fixed once in drawFallBodies; P11 the
+  in-stage Dot draws over 4-1's panel card (4-84 'fall', over its text upright). THE FEATHER IS NOT PAINTED: the HF sandbox
+  create waited on an approval three times (7:3x, 7:5x, 8:0x) and the session's worker restarted under it each time; the lead
+  stopped trying. bossFx 'feather' stays the stand-in; Matt is told; it paints when the approval can be given (4-2's level is
+  days off, so nothing waits on it tonight).
