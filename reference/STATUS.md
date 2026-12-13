@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -551,3 +551,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the mum's kind becomes notThat ['punch','stomp'] (the lead changes ENG-39B's kind). Planted RED + a GREEN case that delivering never
   counts; helpBots 3-79/3-78 1-12 and friendsBots 3-77 1-12 vs 7552dfd2e. ALSO (REPORTED): drawcheck 3-9 base 2.50 FAIL -> merged
   0.00 PASS both settings; touched 7552dfd2e 35 files 142/142 (fonts.test added by hand).
+- 10:18 PM ENG-BAT job 4b CODE e9ad5b76e (on 7552dfd2e). CHECKED by the lead (diff read): a blow or landing on a led want's box
+  (lead.ts ledBox) and a landing on a want body report 'punch'/'stomp'; puzzlePlay's empty-handed trader tap calls askedEmpty -> the
+  mum's 'punch'; kinds.ts mum notThat ['punch','stomp']. REPORTED: wantTries.test RED 6 on 7552dfd2e, GREEN 8/8 incl. walk-ins and the
+  delivery never counting; tsc 0; helpBots/friendsBots and touched running. DIRECT-39 merges it provisionally and re-traces its lines.
