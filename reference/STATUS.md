@@ -311,3 +311,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (physics.ts:49-50 mantle 26) takes his real reach to DOUBLE_RISE + 26: a free-standing want wall was shut by 4 px. Sent to
   ENG-39C (it holds the kit's branch): over = DOUBLE_RISE + FORGIVE.mantle + 15, read from physics.ts, a planted RED, the want-wall
   toys re-run; no live stage lays a want wall (the lock proves it).
+- 6:59 PM ENG-39C numbers (REPORTED): the two pictures stacked (mum-curl 38.2 + pup-curl 16.0) make a 54 step: window 28 px, so 14
+  each way (cliff 215). RULED (a), 54 at 14/14, no paint. Its seeds 1-12 at 963bce336: 8/9 lines PASS; the one FAIL (child E s7)
+  was its own 'step used' detector (the never-steps plant on that seed fails, so the step WAS used). It proposed a 10 px band:
+  REFUSED as a loosened check; the detector reads the engine's ground contact (grounded ON the step), with the frame in the log.
