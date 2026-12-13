@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -325,3 +325,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   with this evidence. Cost to 3-9: carrying the pup off a 60 px bank can stall at the lip, so DIRECT-39 lays the mum's lane
   without a carry off a bare ledge end. The 5:23 PM 'THE LIP FIX STANDS' is withdrawn: that proof looked at World 5 only (the
   lead's rule missed Worlds 1-2's bot tests). ENG-39C merges the post-revert hash at once; hard stop 8:30 PM.
+- 7:02 PM ENG-39B post-revert CODE head e04569e283c6886342646ddb2a24ed4ba5c242a8: the lead CHECKED engine.ts's lip lines and
+  gen2/game.ts are identical to main db2b3351a (0 lipL/lipR/LIP_IN lines differ). 3-79 without the lip fix (REPORTED): helpBots
+  seeds 1-12 every line 12/12. Sent to ENG-39C to merge (acceptance pending its touched run, ~8:00). ENG-39C (b) at 762377fa2
+  ACCEPTED (REPORTED): the 54 step, cliff 215, seeds 1-12 all 9 lines 12/12; never-steps 0/12 on all 9; never-root and
+  never-light FAIL; the 'used' detector reads the engine's contact (standingOnId, new engine.landedOn); SHUT over = DOUBLE_RISE +
+  FORGIVE.mantle + 15 with its RED; no toy wall failed (3-81's top 256 over its nearest reach vs 225.5).
