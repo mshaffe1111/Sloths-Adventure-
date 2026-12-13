@@ -11,11 +11,12 @@
  */
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
-import { FRIENDS, comeU, friendOn, friendRope, friendsRespawn, friendsStep, newFriendsRun, type FriendLaid, type FriendsLaid, type FriendsRun } from '../friends.ts';
+import { FRIENDS, comeU, friendOn, friendRope, friendsFocus, friendsRespawn, friendsStep, newFriendsRun, type FriendLaid, type FriendsLaid, type FriendsRun } from '../friends.ts';
 import { addDarkLight, darkZoneAt, darkZones, type DarkLight } from './darkLights.ts';
 import { drawBatsRoot, drawLitLedge, drawPangolinStep, drawSalamanderHome, warmFriendsArt } from '../friendsArt.ts';
 import type { Wire } from '../puzzleKit.ts';
 import type { Rope } from '../types.ts';
+import { focusHero } from '../cameraFollow.ts';
 
 /** the lights this piece put in a stage's dark (taken out again when the stage starts again: darkLights.ts) */
 const OURS = new WeakSet<object>();
@@ -84,6 +85,16 @@ export class FriendsPiece implements StagePiece {
         const q = c.run.pieces[i];
         l.r = q.phase === 'away' ? 0 : q.phase === 'coming' ? FRIENDS.climbGlow : FRIENDS.climbGlow + (p.r - FRIENDS.climbGlow) * Math.min(1, (host.t - q.landed) / FRIENDS.glow);
       });
+      // (the coming friend and its piece kept in the view with him, between the HUD band and the view's foot, both settings: the
+      //  engine's own framing rule, PieceHost.frame (a walking giant's: the view eases wider as far as a readable Pokey allows, then
+      //  back); friends.ts friendsFocus. Sideways the root hangs 311 over the step he stands on, more than the usual view holds under
+      //  the HUD: the bats brought it along the top edge, under the HUD (DIRECT-39; ENG-BAT). Framed by its HEIGHT only: across, the
+      //  view follows him as anywhere (the root's near end is ahead of him in the usual lead), so it never widens for the bats' path)
+      const fb = friendsFocus(c.f, c.run, host.t, host.player.x, host.player.y);
+      if (fb) {
+        const me = focusHero(host.player.x, host.player.y);
+        host.frame({ x0: me.x0, y0: Math.min(me.y0, fb.y0), x1: me.x1, y1: Math.max(me.y1, fb.y1) });
+      }
     }
   }
 

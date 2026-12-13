@@ -72,6 +72,15 @@ export const FRIENDS = {
   /** its light opens over this long once it is home (s), and glows this far round it while it walks in (px) */
   glow: 0.6,
   climbGlow: 46,
+  /** THE FRAMING (ENG-BAT): a coming piece, and a landed one until he has reached it, is kept in the view with him (PieceHost.focus)
+   *  for at most `hold` s after it lands, while he is within `near` px of it across. The carried bats reach `batsUp` px over the root's
+   *  line (it lifts 40 as they fly in, the bats ride 16 over it, the flying cycle's frames reach 43 over that: batArt.ts FLY_K), its sag
+   *  hangs ~20 under; the crack stands 108 (w3-39/crack.webp) */
+  hold: 4,
+  near: 240,
+  batsUp: 100,
+  rootSag: 20,
+  crackH: 108,
 } as const;
 
 export type FriendPhase = 'away' | 'coming' | 'landed';
@@ -81,6 +90,8 @@ export interface FriendRun {
   /** game time it began coming, and landed */
   begin: number;
   landed: number;
+  /** landed at once on a respawn (nothing arrived: not framed, friendsFocus) */
+  snap?: boolean;
 }
 
 export interface FriendsRun {
@@ -137,12 +148,56 @@ export function friendsRespawn(f: FriendsLaid, run: FriendsRun, t: number, on: (
     q.phase = 'landed';
     if (q.begin < 0) q.begin = t - FRIENDS.come;
     q.landed = t;
+    q.snap = true;
     landed.push(i);
   }
 }
 
 /** how far a coming piece is (0 just begun .. 1 landed) */
 export const comeU = (q: FriendRun, t: number): number => (q.phase === 'landed' ? 1 : q.phase === 'away' ? 0 : Math.max(0, Math.min(1, (t - q.begin) / FRIENDS.come)));
+
+/** the box a piece fills as it comes and once landed (world px): its whole path in, its friend's art and the hold it makes */
+export function friendBox(p: FriendRow, dir: 1 | -1): { x0: number; y0: number; x1: number; y1: number; top: number } {
+  if (p.kind === 'steps') {
+    const off = p.x + p.from * FRIENDS.roll;
+    return { x0: Math.min(p.x, off) - FRIENDS.step.w / 2, x1: Math.max(p.x, off) + FRIENDS.step.w / 2, y0: p.floor - FRIENDS.step.h, y1: p.floor, top: p.floor - FRIENDS.step.h };
+  }
+  if (p.kind === 'root') {
+    // (the bats fly in from his side: drawn from -dir, friendsPiece.ts)
+    const dx = -dir * FRIENDS.fly, y = p.floor - p.up;
+    return { x0: Math.min(p.x0, p.x0 + dx), x1: Math.max(p.x1, p.x1 + dx), y0: y - FRIENDS.batsUp, y1: y + FRIENDS.rootSag, top: y };
+  }
+  const off = p.x + (p.from ?? -1) * FRIENDS.walk;
+  const b = { x0: Math.min(p.x, off) - 30, x1: Math.max(p.x, off) + 30, y0: p.floor - FRIENDS.crackH, y1: p.floor, top: p.floor - FRIENDS.crackH };
+  if (p.ledge) {
+    b.x0 = Math.min(b.x0, p.ledge.x - p.ledge.w / 2);
+    b.x1 = Math.max(b.x1, p.ledge.x + p.ledge.w / 2);
+    b.y0 = Math.min(b.y0, p.ledge.y);
+    b.y1 = Math.max(b.y1, p.ledge.y + FRIENDS.ledgeH);
+    b.top = p.ledge.y;
+  }
+  return b;
+}
+
+/**
+ * THE FRAMING (ENG-BAT): the box the view keeps in with him this step, or null. A piece COMING, and a landed one until he has reached it
+ * (his feet at or over the hold it makes) or FRIENDS.hold s have passed, while he is within FRIENDS.near px of it across: sideways the bats
+ * brought the root along the top edge, under the HUD, while he stood at the foot (DIRECT-39). Respawned pieces (landed at once) are not
+ * framed: nothing arrives. The engine places it between the HUD band and the view's foot (PieceHost.focus, cameraFollow.ts focusY)
+ */
+export function friendsFocus(f: FriendsLaid, run: FriendsRun, t: number, hx: number, hy: number): { x0: number; y0: number; x1: number; y1: number } | null {
+  let out: { x0: number; y0: number; x1: number; y1: number } | null = null;
+  for (let i = 0; i < f.pieces.length; i++) {
+    const q = run.pieces[i];
+    if (q.phase === 'away') continue;
+    if (q.phase === 'landed' && (q.snap || t - q.landed > FRIENDS.hold)) continue;
+    const b = friendBox(f.pieces[i], f.dir);
+    if (q.phase === 'landed' && hy <= b.top) continue;
+    if (hx < b.x0 - FRIENDS.near || hx > b.x1 + FRIENDS.near) continue;
+    out = out ? { x0: Math.min(out.x0, b.x0), y0: Math.min(out.y0, b.y0), x1: Math.max(out.x1, b.x1), y1: Math.max(out.y1, b.y1) } : { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 };
+  }
+  return out;
+}
 
 /** the root a 'root' piece hangs (a lay.ts Root: bare ends, the bats at them), with its id */
 export function friendRope(p: Extract<FriendRow, { kind: 'root' }>, id: number): Rope {
