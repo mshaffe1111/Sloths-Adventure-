@@ -92,7 +92,7 @@ for (const s of ['normal', 'easy'] as const) {
         t.diagnostic(`${s}: let go at ${piece.at[0].toFixed(2)} s; panels ${JSON.stringify(panels)}; he ended at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`);
         assert.ok(piece.at[0] >= 0, 'it let go');
         assert.deepEqual(panels.map((p) => p.id), ['falls.feather', 'falls.sovereign']);
-        assert.ok(panels[0].lying && Math.abs(panels[0].x - row.to.x) < 80, 'its line plays where it lies, he beside it');
+        assert.ok(panels[0].lying && Math.abs(panels[0].x - row.to.x) < 160 && Math.abs(panels[0].x - row.to.x) > FEATHER.w / 2, 'its line plays where it lies, he beside it (not on it)');
         assert.deepEqual(piece.where(0), { x: row.to.x, y: row.to.floor - FEATHER.lie, rot: FEATHER.rest, lying: true });
       });
     } finally {

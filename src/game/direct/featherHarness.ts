@@ -22,6 +22,8 @@ export const FEATHER_ROW = {
   edge: 1300, farEdge: 1660, vineIn: 30,
   /** the feather: let go as he passes `let`, from `up` px over the near floor at the near edge, landing `land` px past the far edge */
   let: 220, up: 330, land: 90,
+  /** the narrator's panel this far past where the feather lies: he stands beside it, not on it */
+  beside: 130,
   /** the Sovereign's panel on the far ledge (the narrator's is where the feather lies) */
   sovereignAt: 2300,
   /** the fall behind the far ledge */
@@ -48,8 +50,8 @@ export function featherToyLayout(_setting: Setting): DirectLayout {
         name: 'C the far ledge', x0: T.farEdge, x1: T.width,
         floors: [{ x0: T.farEdge, x1: T.width, y: T.far, style: 'moss_stone' }],
         flags: [{ x: T.farEdge + 260, floor: T.far }],
-        // (the narrator's line where the feather lies, the lead's ruling 12-12; the Sovereign's further on)
-        panels: [{ id: 'falls.feather', x: T.farEdge + T.land, floor: T.far }, { id: 'falls.sovereign', x: T.sovereignAt, floor: T.far }],
+        // (the narrator's line where the feather lies, he beside it: the lead's ruling 12-12; the Sovereign's further on)
+        panels: [{ id: 'falls.feather', x: T.farEdge + T.land + T.beside, floor: T.far }, { id: 'falls.sovereign', x: T.sovereignAt, floor: T.far }],
         cascades: [{ x0: T.fall0, x1: T.fall1, top: 0, floor: T.far }],
       },
     ],

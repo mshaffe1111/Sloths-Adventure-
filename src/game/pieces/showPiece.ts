@@ -18,9 +18,9 @@ export interface ShowSpot { x: number; floor: number; to: { x: number; floor: nu
 /**
  * the flight's numbers: out to the landing (s), hovering over it (s), back to him (s); how near his spot counts as there (px across, px of
  * his feet over its floor); her height over his feet by his head and over the landing's floor (px); the arc's rise over the straight line
- * (px); her drawn size (dotSprite.ts scale, as the knot flight's)
+ * (px); her drawn size (dotSprite.ts scale, as the knot flight's); the room the view keeps round him and the landing while she is out (px)
  */
-export const SHOW = { out: 1.2, hover: 0.8, back: 1.0, near: 60, feet: 30, head: 92, over: 70, arc: 70, k: 0.6 } as const;
+export const SHOW = { out: 1.2, hover: 0.8, back: 1.0, near: 60, feet: 30, head: 92, over: 70, arc: 70, k: 0.6, room: 60 } as const;
 
 const smooth = (u: number) => u * u * (3 - 2 * u);
 
@@ -62,6 +62,12 @@ class ShowPiece implements StagePiece {
     }
     this.dot = dot;
     if (dot) this.trail = [{ x: dot.x, y: dot.y }, ...this.trail].slice(0, 5);
+    // (the view takes in him and her landing while she is out: upright, a landing 430 px ahead was off the screen and her flight showed
+    //  nothing, ENG-42A's stills. The engine eases wider as far as a readable Pokey allows, and back once she is home)
+    if (dot) {
+      const s = this.spots.find((q, i) => !Number.isNaN(this.at[i]) && host.t - this.at[i] < SHOW.out + SHOW.hover + SHOW.back);
+      if (s) host.frame({ x0: Math.min(p.x, s.to.x) - SHOW.room, x1: Math.max(p.x, s.to.x) + SHOW.room, y0: Math.min(p.y, s.to.floor) - SHOW.head - SHOW.room, y1: Math.max(p.y, s.to.floor) + 10 });
+    }
     else this.trail = [];
   }
 
