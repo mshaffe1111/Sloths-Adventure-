@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+ok 1 - a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+  ---
+  duration_ms: 1.716484
+  type: 'test'
+  ...
+# Subtest: a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first
+ok 2 - a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first
+  ---
+  duration_ms: 0.230135
+  type: 'test'
+  ...
+# Subtest: a calmed want with no calmed line of its own: its lines are done, nothing else is said
+ok 3 - a calmed want with no calmed line of its own: its lines are done, nothing else is said
+  ---
+  duration_ms: 0.172289
+  type: 'test'
+  ...
+# Subtest: a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+ok 4 - a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+  ---
+  duration_ms: 10.201019
+  type: 'test'
+  ...
+# Subtest: the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+ok 5 - the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+  ---
+  duration_ms: 625.042809
+  type: 'test'
+  ...
+# Subtest: a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing
+ok 6 - a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing
+  ---
+  duration_ms: 0.934819
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 807.821051
+EXIT 0
