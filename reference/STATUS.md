@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -535,3 +535,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   joints it showed in RealPlay are real walk-under falls on Normal, so the rule is right). The fix is the test's own way (re-point to a
   roll with a walkable seam, assertions unchanged), but a new head means touched + castBots again, ~2:30 AM. RULED (B): ENG-FALL
   rides the NEXT release (4-1's); tonight the touched run finishes as information only, every red named; stop at its end or 1:30 AM.
+- 10:13 PM LANE LOOK 36 (the lead opened each branch). DIRECT-39 (provisional merge of ENG-BAT 7552dfd2e at 900a8dc4b): drawcheck
+  3-9 alone PASS both ways, the gradient breach gone (130cd6665, REPORTED); want lines on Normal (f1212bf26, its trace READ): the bat's
+  point and calmed and the cub's point SAID; the mum's and the salamander's points NEVER said (their tries leave wrong 0). The lead
+  read the kit: wrong tries reach it only by a want's block (wantPlay.ts:137-141), a failed blow on a cast body (engine.ts:5449) or
+  wantPlay.strike. -> ENG-BAT JOB 4b: prove with real tries on 3-79/3-78; a piece fault is fixed in the piece (planted RED), a tool
+  fault goes back to DIRECT-39; +30 min. ENG-BAT: tsc 0, generalitycheck PASS on 7552dfd2e; job 5 on scratch: 3-9 seed 29 kid N
+  reaches the shrine, rescues 0 (REPORTED). ENG-LIP a3d6b0108: castBots base W1-10, head W1-4 logged; no pictures pushed yet.
+  ENG-TOOLS ced07a0d8: EXACT NEXT STEP at the top of its REPORT (READ). Look 37 armed.
