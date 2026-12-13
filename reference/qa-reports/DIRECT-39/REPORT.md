@@ -1,21 +1,14 @@
 # DIRECT-39: 3-9 "Everyone Who Hurried", the whole level as data
 
-**EXACT NEXT STEP (tomorrow, on the lead's word):** on `t-direct-39`, `git fetch origin <hash> && git merge --no-edit <hash>` for
-ENG-LIP's final hash and ENG-BAT's final hash (ENG-BAT jobs 1-4 + 4b, e9ad5b76e, are ALREADY merged here; job 5, the chimney's lit ledge
-vs the kid's short hop, is not), copy any new chimney numbers from `src/game/direct/friendsHarness.ts` (3-77) into `level39.ts` X (3-77's
-chimney is laid +11,150 along), then, in order: `npx tsc --noEmit -p .`; `npx tsx --test src/game/directLevel39.test.ts
-src/game/castEngine.test.ts`; `npx tsx tools/inspect/castBots.ts --stage 3-9 --seeds 1-40 --setting both --par 6 --rows <scratch>/rows.jsonl`
-(the bar: every line 40/40, 0 under 120 s, 0 rescues; today's open misses: adult N seeds 8, 16, 39 = ENG-LIP; kid N seed 29 = ENG-BAT
-job 5); `DRAWCHECK_SCENARIOS=3-9 node tools/perf/drawcheck.mjs`; `bash reference/qa-reports/DIRECT-39/trace/traces39.sh <scratch>/traces
-<port>` (4 runs, each must print BAR PASS); `npx tsx reference/qa-reports/DIRECT-39/wantlines39.mts normal` (6/6 SAID); the re-shoot:
-`node reference/qa-reports/DIRECT-39/shoot39.mjs <scratch>/pics` (beats, both screens) and `PB_CARDS=1 node
-reference/qa-reports/DIRECT-39/trace/pagebot-cards.mjs 3-9 adult normal upright|sideways <out> <port>` (every card frame, real play,
-both screens); then the whole unit suite once on the final head; then fill the times and close this REPORT and send (c).
+**DONE on the lead's GO (Sun 12-13 4:05 PM ET):** merged the ONE hash ee47a6465 (t-eng-bat-56: ENG-LIP's accepted 15b77e5b4, ENG-BAT's
+accepted e9ad5b76e, and ENG-BAT jobs 5 + 6, PROVISIONAL until ENG-BAT's checks pass) as 10d8d2fe1; friendsHarness.ts (3-77) unchanged, so
+no chimney number moved. Every check below on 10d8d2fe1 (each log's first line names it). The whole unit suite skipped on the lead's word
+(the release runs the full set once on the exact head). If ENG-BAT's code hash changes, the lead sends the new one: merge it and re-run.
 
 Branch `t-direct-39`, from ENG-39C's accepted head 1c3043be713538a5637ce0a7e6995729c9314f04 (no merge, no conflict). Branch made 8:18 PM ET,
-GO 8:20 PM ET; wrapped 11:04 PM ET tonight (from `date`) on the lead's word, NOT closed. 164 min from GO against the 2 h budget, of which
+GO 8:20 PM ET; wrapped 11:04 PM ET (from `date`) on the lead's word; resumed Sun 4:05 PM, the closing checks done 4:23 PM. 164 min from GO against the 2 h budget, of which
 9:52-10:08 idle waiting on ENG-BAT; the level was laid and playable by ~8:26 (checkpoint b), and most of the rest was the real-page line
-spacing (three rounds) and the faults found for the engine line. Cost so far: $43.77 (get_session usage.cost_usd, 11:04 PM). Head: see the
+spacing (three rounds) and the faults found for the engine line. Cost: $52.91 in all (get_session usage.cost_usd, Sun 4:23 PM; $43.77 at the wrap). Head: see the
 last line of this file's commit (`git log -1 t-direct-39`).
 
 ## What is laid
@@ -41,14 +34,12 @@ stranger's roller, all the kit's).
 ## Counts (each copied from its log in this folder)
 - tsc: clean. registrycheck 3-9: "a hand-made level, its sheets registered (its preload row covers both settings' builds)".
 - layDirect's checks (wantFaults, friendsFaults' softlock guard, the gate rule): clean both settings; validateStage + pickupCheck: [] both.
-- castBots 3-9 seeds 1-40, both settings (bots.txt; floor 120 s; 0 under it; 0 rescues = 0 put-pasts; every pass: wants 5/5, leads 2/2,
-  pup given, friends landed 3 used 3):
-  kid N 39/40 median 207.2 (min 174.0) | kid E 40/40 166.9 (163.3) | adult N 37/40 223.5 (168.6) | adult E 40/40 156.5 (155.6) |
-  child N 40/40 428.3 (392.0) | child E 40/40 290.7 (254.8) | middle N 40/40 221.2 (206.2) | middle E 40/40 196.1 (180.2) |
-  expert N 40/40 195.1 (183.8). Quick median (expert) 195.1 s >= 140. kid N's miss: seed 29, the chimney piece's (below, OPEN). 0 strands from the level.
-  **The 3 adult-normal misses are ENG-LIP's (the lead's ruling: keep the 60 px steps):** seeds 8 and 39 carry the pup to the 890 step's
-  west lip and are held there, airborne every frame, x 6138 y 893, from t 28 s to the 1200 s cap; seed 16 is held there ~460 s, then at
-  the 1010 step's lip x 5838, gives the pup and runs out of time at the salamander. Same fault as the known pupCarry '(normal)' red.
+- castBots 3-9 seeds 1-40, both settings, par 6, on 10d8d2fe1 (bots.txt; floor 120 s): **every line 40/40, 0 under the floor, 0 rescues
+  (0 put-pasts), 360/360 runs pass, every run wants 5/5 calmed, leads 2/2, pup given, friends landed 3 used 3:**
+  kid N 40/40 median 181.6 (min 172.1) | kid E 40/40 166.9 (163.3) | adult N 40/40 170.8 (168.6) | adult E 40/40 156.5 (155.6) |
+  child N 40/40 429.5 (390.3) | child E 40/40 291.0 (254.8) | middle N 40/40 220.9 (206.9) | middle E 40/40 196.1 (180.2) |
+  expert N 40/40 191.7 (183.8). Quick median (expert) 191.7 s >= 140. The misses on the level's own head (adult N seeds 8, 16, 39 at the
+  pup's 890 lip, ENG-LIP; kid N seed 29 at the chimney's well, ENG-BAT job 5) are all gone with the merge.
 - Plants (plant-*.txt, seeds 1-2, every bot/setting): want off (hang and sit) 9/9 FAIL, deliver off 9/9 FAIL, lead off 9/9 FAIL,
   never:steps 9/9 FAIL, never:root 9/9 FAIL, never:light 9/9 FAIL: every withheld act or friend stops every bot at its wall (want off:
   stuck at the bat's gap x 3847 and the cub's bar x 13368). Not on the brief's list, for information: friends off and jumpRoll off pass
@@ -56,10 +47,10 @@ stranger's roller, all the kit's).
 - seedlist --check: not applicable to a direct level ("seedlist: no listed stage 3-9", the same as 3-8).
 - paintcheck --stages 3-9 --known: PASS, 0 known ids seen (the old id taken off).
 - The lock vs the base 1c3043be7, 4 layouts x both settings (lock-check.txt): "lock: 101/102 stages unchanged", only 3-9 moved, EXIT 0.
-- drawcheck 3-9 alone: on the level's own head (drawcheck-3-9.txt) port PASS, land FAIL (gradients 2.50/frame at the crowd > 2, batArt.ts's
+- drawcheck 3-9 alone on 10d8d2fe1 (drawcheck-3-9-final.txt): **PASS both ways**. Before: on the level's own head (drawcheck-3-9.txt) port PASS, land FAIL (gradients 2.50/frame at the crowd > 2, batArt.ts's
   per-frame eye-glow gradient: found, not mine, ENG-BAT job 1); **on ENG-BAT's head merged (drawcheck-3-9-engbat.txt): PASS both ways**
   (the glow baked once). shrunkOver2_5x 5.38 at x 2925, reported only (fails over 32).
-- Want lines, the real engine, Normal with Tips (wantlines39.mts; wantlines-normal-job4b.txt): with ENG-BAT jobs 4 + 4b merged, 6/6 SAID,
+- Want lines, the real engine, Normal with Tips (wantlines39.mts; wantlines-normal-final.txt on 10d8d2fe1, as on wantlines-normal-job4b.txt): with ENG-BAT jobs 4 + 4b merged, 6/6 SAID,
   laid by Dot, shows on reminders and teach: bat point (x 3850), bat calmed (3773), mum point (4842), salamander point (7610), sibling's
   point (9960), cub point (14830). Before job 4b the mum's and the salamanders' points could never be reached (no wrong try counted).
 - Unit suite once, in the background (all the CLAUDE.md test globs), started on the first laid head 814d43d0b (REPORTED partial, still
@@ -67,7 +58,8 @@ stranger's roller, all the kit's).
   stage was the old 3-9 (moved to 5-8, the new 3-9's cast held: green), #1100 the old wayside text (replaced, then the lead's first-person
   wording: green), #1449 fonts.test on salamanderArt.ts (base red, ENG-BAT job 2), #2842 R-165.312 (a known TODO). Every fix re-run green
   by file (directLevel39 10/10 and 21/21 with castEngine, dotLines + wayside 28/28). It runs once more on the final head after the merges.
-- Lines trace on the real page (trace/final-b646571c2/, the lead's pagebot + trace.py, says39.mts): **4/4 BAR PASS**: adult Normal upright
+- Lines trace on the real page, on 10d8d2fe1 (trace/final-10d8d2fe1/): **4/4 BAR PASS** (adult N upright fresh/loff to the shrine in 173.3 /
+  174.1 s, kid E sideways fresh/loff 169.9 / 169.8 s; the collar line ok in all four, lags 148-314). Before the merge (trace/final-b646571c2/, the lead's pagebot + trace.py, says39.mts): **4/4 BAR PASS**: adult Normal upright
   fresh / lessons off to the shrine in 281.6 / 280.1 s, kid Easy sideways fresh / lessons off in 170.2 / 169.7 s; 0 rescues, 0 lost, 0 page
   errors; all 11 laid lines ok on each (adult fresh: the widest lag 480 px; the cub's teach card at x 14539, before its arena). Earlier runs,
   kept: run1 (pairs 120 px apart: 3 LATE + 1 MISSING), run2 (1,500 px spacing: tight), run3 (hurry answer 713 late). Not on the bar but seen:
@@ -75,8 +67,7 @@ stranger's roller, all the kit's).
   rope, trunk, 'Big ones take several hits'), as every stage does for a profile that has not met them; a player arriving from 3-8 has.
 
 ## Stills and card frames
-- stills/ (130: 65 frames x 390x844 and 844x390, 2x JPEG, Normal, no page errors; shoot39.mjs) on ENG-BAT's head 7552dfd2e merged (the
-  framing fix in): 00 the card; 01 the start pair, the crowd passing (bats, frogs, beetles); 02 the bat's want, tell, not-that, Dot pointing,
+- stills/ (130: 65 frames x 390x844 and 844x390, 2x JPEG, Normal, no page errors; shoot39.mjs; stills/shoot-log.txt) on 10d8d2fe1: 00 the card; 01 the start pair, the crowd passing (bats, frogs, beetles); 02 the bat's want, tell, not-that, Dot pointing,
   him hanging, it flipping and the gap opening; 03 the mum's free first roll and its end, the pup on the bank, carried down the steps, her
   held sniffing, calmed curled, her wall open; 04 the salamander waiting, following, dozing in the spores, turned back, home and lit; 05 the
   two at once (the sibling behind him, the stranger's ball under its danger rim), the sibling home; 06 the breather; 07 the cub's arena, its
@@ -86,7 +77,7 @@ stranger's roller, all the kit's).
   walking in; 11 the end card (the clue 'Claw Marks' kept; its time 1:50 is the stills tool's jumps, not play: the bots' floor is the proof).
   **Beat 9 sideways now PASSES:** the view takes in him and the coming root, and the root and its bats sit wholly under the HUD band
   (09-pangolins-roll-in, 09-step-curled, 09-bats-bring-root, 09-root-hung, 09-mid-climb-hanging-root, sideways).
-- cards/: every card frame from REAL PLAY (pagebot-cards.mjs, adult Normal, fresh save, to the shrine both screens), named by its line:
+- cards/: every card frame from REAL PLAY on 10d8d2fe1 (pagebot-cards.mjs, adult Normal, fresh save, to the shrine both screens), named by its line:
   01-start, 01-start-pokey, 02-bat-teach, 02-bat-calmed, 05-hurry, 06-hurry-pokey, 07-cub-teach, 08-collar, 08-collar-pokey,
   09-first-friend, 10-out, 10-out-pokey, each -upright and -sideways; said-*.json lists every card in order with its x. All 12 lines show their card on both screens
   (the frame taken 0.8 s after the card first appears: Dot's bubble fades in beside her). Two generic first-meeting lessons a fresh save gets
@@ -122,7 +113,7 @@ stranger's roller, all the kit's).
 - src/game/fonts.test.ts:17 red on salamanderArt.ts:80/:88 (bare sans-serif), red on the base too: ENG-BAT job 2.
 - The friends' framing sideways (above): ENG-BAT job 3.
 - ENG-LIP: the three adult-normal misses (above).
-- **kid N seed 29: put past at the chimney's well (x 19310), deterministic, the piece's, OPEN -> ENG-BAT job 5** (the lead's ruling: 3-77's
+- **kid N seed 29: put past at the chimney's well (x 19310), deterministic, the piece's -> ENG-BAT job 5; CLOSED on 10d8d2fe1 (40/40)** (the lead's ruling: 3-77's
   chimney copied exactly, +11,150; from the far ledge's lip the kid short-hops, vy -450, into the top's face at x 19311 with feet at y 777,
   under the lit ledge's top 725, into the soft-water well, three times; trace29.mts). Open against the bar (0 put-pasts) until ENG-BAT's
   hash is merged; not loosened, not listed around.

@@ -1,0 +1,15 @@
+# 3-9-kid-easy-sideways-fresh on 10d8d2fe1 (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-9","bot":"kid","setting":"easy","orient":"sideways","wall":178,"end":"shrine","g":169.9,"x":23411,"exitX":23450,"lost":[],"hits":1,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"STAGE CLEARED! Stage 3-9 · Everyone Who Hurried Easy NEW MEDALS Green thumb! TIME 0:35 SCORE 1,147 BEST – PETALS 6/27 FOES 0 HITS TAKEN 1 Meeca's trail: Claw Ma"}
+EXIT 0
+ok          400 -> x666    lag   266 @   2.5s  Dot    Everybody's going the other way.
+ok         1350 -> x1532   lag   182 @   5.7s  Pokey  More room for us.
+ok         3300 -> x3521   lag   221 @  12.9s  Dot    That bat's all on its own. I think it wa
+ok        11250 -> x11335  lag    85 @  75.3s  Dot    Can we hurry? Just a little?
+ok        12000 -> x12292  lag   292 @  81.4s  Pokey  They're hurrying enough for all of us.
+ok        14300 -> x14558  lag   258 @  89.6s  Dot    It's scared of us. Let's show it we're n
+ok        15460 -> x15774  lag   314 @ 131.4s  Dot    Pokey. He's wearing one. He's only littl
+ok        16860 -> x17349  lag   489 @ 137.1s  Pokey  Meeca said be kind to them.
+ok        18300 -> x18389  lag    89 @ 142.2s  Dot    They came back. For us!
+ok        21600 -> x21633  lag    33 @ 163.2s  Dot    They're all running from where we're goi
+ok        22950 -> x23328  lag   378 @ 169.4s  Pokey  Then somebody should go.
+BAR PASS
