@@ -5,7 +5,7 @@ big = {}; cur = None
 for l in open(cmpf):
     m = re.match(r'^(\S+) (\w+) (\w+): ', l)
     if m: cur = m.groups(); continue
-    m = re.match(r'^\s+seed (\d+): (\w+) pass (\w+) ([\d.]+) s lives (\d+) hits (\d+) rescues (\d+) -> (\w+) pass (\w+) ([\d.]+) s lives (\d+) hits (\d+) rescues (\d+)', l)
+    m = re.match(r'^\s+seed (\d+): (.+?) pass (\w+) ([\d.]+) s lives (\d+) hits (\d+) rescues (\d+) -> (.+?) pass (\w+) ([\d.]+) s lives (\d+) hits (\d+) rescues (\d+)', l)
     if m and cur:
         g = m.groups()
         if abs(int(g[10]) - int(g[4])) >= 2 or abs(int(g[11]) - int(g[5])) >= 3 or g[2] != g[8] or g[6] != g[12]:
