@@ -25,9 +25,9 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids), an
 ## Proof (each log's first line names its hash)
 | bar | counts line | log |
 |---|---|---|
-| tsc | EXIT 0 | logs/touched.txt (head) |
+| tsc | `# tsc EXIT 0` | logs/touched.txt |
 | generalitycheck | `PASS` (26 literals, 26 known) | logs/touched.txt |
-| touched run | see logs/touched.txt `# fail` line | logs/touched.txt |
+| touched run (243 files, tools/team/touched.ts as on t-eng-accept; tierBots.test included, so 1-1's calibration is unmoved) | `# tests 1977`, `# pass 1974`, `# fail 2`. The 2 are the inherited mixer/stumps.test.ts and mixer/support.test.ts ENG-41A named; run alone on 66498fe03 they are red the same way (`# fail 2`) | logs/touched.txt, logs/inherited-base.txt |
 | castBots, every bot, seeds 1-12, both settings (at 4ac040af3) | 4-84, 4-85, 4-86, 4-87, 4-89: each `fallsBots seeds 1-12: 108/108 PASS`, EXIT 0 (540 runs) | logs/bots-4-8*.txt |
 | validateStage | every toy, both settings: `[]`. Judged without the leaf, the leaf toys FAIL (as they must) | logs/validate.txt |
 | paintcheck's judge on the toys | 0 breaches on all 10 | logs/validate.txt |
@@ -37,7 +37,7 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids), an
 | lock vs 66498fe03 (its record: ENG-41A's lock at 66498fe03, logs/lock-base-66498fe03.json) | `lock: 102/102 stages unchanged`, EXIT 0. No live layout moved; the toys aren't stages, and the story is not in the lock | logs/lock-head.txt |
 | drawcheck on the toys and live 4-1, 4-2, 4-3 (P9/P10 draw there) | `PASS (339 s)`, `played 16 of 16 asked` | logs/drawcheck.txt |
 | stills | the toys at 8b16f2061 (stills/, 22 shots); P9-P11 before (66498fe03: live 4-2, 4-3) and after (4ac040af3: live 4-2, 4-3, 4-84, 4-85, 4-86, 4-89), upright 390x844 and sideways 844x390, JPG at 2x, every run EXIT 0 | stills/, logs/stills*.txt |
-| accept.ts | see the bottom line | logs/accept.txt |
+| accept.ts (t-eng-accept b70dfd33d) | `accept: FAIL ... touched ... # fail 2; lock ... 102/102 stages unchanged`. Its ONLY red is those 2 inherited fails; accept.ts has no list of allowed inherited reds. The lead decides | logs/accept.txt |
 
 ## Polish check (I looked at every still)
 - **4-85 show-upright:** the view widens. Dot hovers over his landing by its flag, and he and she are both on the screen. FIXED: before the frame request, her landing was off the screen.
@@ -56,4 +56,4 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids), an
 - In a hand-made level, put the leaf's lesson where it is on screen for at least a second before the first gap. The first-timer bots (and players) heed a line only after about 1 s. 4-85's first cut put the gap 0.2 s after the line.
 - The bots' jump read (`jumpFor`) looked only at ledges within 40 px of his height. Any 4-2 gap whose far side is lower needed LEAF_LOW. Lay leaf gaps with the far side lower, as 4-2 does: the bots now read them.
 
-Hours: about 1 h 50 from GO (7:22 PM) to the bar, 2 h 45 with the plan. Cost: see the final message (get_session).
+Hours: plan 7:16 to 7:21 PM ET; GO 7:22 PM; P1-P8 pushed 7:59 PM; P9-P11 (the lead's look 32) 8:18 to 8:47 PM; bar done 9:51 PM. About 2 h 35 from start, inside the 3 h 30 budget. Cost: $40.73 (get_session, 9:51 PM ET).

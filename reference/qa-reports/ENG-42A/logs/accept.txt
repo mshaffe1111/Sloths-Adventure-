@@ -1,0 +1,4 @@
+# ENG-42A accept.ts (origin/t-eng-accept b70dfd33d) on t-eng-42a 4ac040af3 --base 66498fe03, Sat Dec 12 21:51:06 EST 2026
+accept: FAIL ENG-42A engine head 4ac040af3: RED touched logs/touched.txt does not end green: `# fail 2`; lock logs/lock-head.txt (lock: 102/102 stages unchanged)
+EXIT 1
+# its only red is the touched run's '# fail 2': mixer/stumps.test.ts and mixer/support.test.ts, the two inherited reds ENG-41A named, red alone on 66498fe03 (logs/inherited-base.txt). The brief allows them; accept.ts has no list for inherited reds
