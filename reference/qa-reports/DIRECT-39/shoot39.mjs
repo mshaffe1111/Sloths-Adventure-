@@ -90,6 +90,7 @@ try {
         await step(100);
       }
       console.log(seen ? `card ${name}: "${text}"` : `NO CARD ${name}: "${text}" never shown`);
+      if (!seen) console.log('  (what is up:', JSON.stringify(await read(() => { const e = window.__engine(); return { hint: e.stageHint, hud: document.documentElement.dataset.hudCard ?? null, bubs: [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.slice(0, 80)), said: (e.hints ?? []).length }; })), ')');
       await shot(name, true);
     };
     const shot = async (name, keepCard = false) => {
