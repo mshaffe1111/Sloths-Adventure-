@@ -1,0 +1,4 @@
+# generalitycheck on 9649a7bfd Sat Dec 12 18:49:22 EST 2026
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
