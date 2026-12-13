@@ -89,7 +89,7 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     //  the cub walks him across; the friends' line at the foot; the last pair on the top before the door)
     assert.ok(at('start').x < X.crowd.x0 && at('startPokey').x > at('start').x, 'the start pair in the crowd');
     assert.ok(at('bat').x < X.hook[0] && X.hook[0] - at('bat').x >= 300, "the bat's teach line well before its hook");
-    assert.ok(at('hurry').x > X.sal2Wall && at('hurry').x < X.sayCub && at('hurryPokey').x > at('hurry').x, 'the hurry pair at the breather');
+    assert.ok(at('hurry').x > X.sal2 && at('hurry').x < X.sal2Wall + 100 && at('hurryPokey').x > X.sal2Wall && at('hurryPokey').x < X.sayCub, 'the hurry pair at the end of beat 5: hers as he brings the sibling home, his past its wall');
     assert.ok(at('cub').x < X.vine && at('cub').x < X.teachAt - 300, "the cub's teach line before its arena");
     assert.ok(at('collar').x > X.bar && at('collarPokey').x > at('collar').x, 'the collar pair past the bar');
     assert.equal(at('friends').x, X.foot, "the friends' line at the foot");

@@ -59,12 +59,12 @@ export const X = {
   /** beat 5: its sibling, led across a stranger's rolling lane (a lane roller, never calmed, only jumped); its home; its wall */
   sal2: 10000, roller: [10400, 11200] as const, sal2Home: 11500, sal2Wall: 11700,
   /** beat 6: the breather: a flag, a heart, Dot's hurry pair */
-  heart: 11980, sayHurry: 11760, sayHurryPokey: 12850,
+  heart: 11980, sayHurry: 11450, sayHurryPokey: 12500,
   /** beat 7: the cub on the bridge (3-80's arena): her teach line; its bough, the vine up, its post, the seat beside it; its taught drop
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
   /** beat 8: the collar pair, said as the cub walks him across, past the bar */
-  sayCollar: 15460, sayCollarPokey: 16760,
+  sayCollar: 15460, sayCollarPokey: 16860,
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
@@ -73,7 +73,7 @@ export const X = {
   ledge: { x: 19290, y: 725, w: 80 }, top: 19330,
   /** beat 10: everyone he helped runs out past him on the top, each looking at him once, wearing its bloom; the hall mouth far back
    *  with its eye pair; Dot's last pair; the door inside the hall mouth's span */
-  out: { x0: 23500, x1: 19500, trigger: 19800 }, hall: { x: 23450, w: 260, depth: 0.6 }, sayOut: 21600, sayOutPokey: 22850,
+  out: { x0: 23500, x1: 19500, trigger: 19800 }, hall: { x: 23450, w: 260, depth: 0.6 }, sayOut: 21600, sayOutPokey: 22950,
   flags: [2200, 4300, 6300, 7500, 9780, 11900, 13700, 15800, 17000, 18200, 19600, 21600] as const,
   easyHearts: [2320, 4420, 6200, 7380, 9900, 11980, 13580, 15920, 17120, 18080, 19720, 21480] as const,
   petals: [[700, 3], [1500, 3], [2600, 1], [4560, 1], [6050, 1], [6850, 2], [13050, 1], [16200, 3], [17300, 3],
@@ -161,11 +161,14 @@ function layout(s: Setting): DirectLayout {
       // (a stranger still hurrying: a lane roller across the sibling's way, never calmed, only jumped; its rolls were taught in beat 3)
       animals: [{ kind: 'pangolinMum', x: X.roller[0] + 50, floor: Y.ground, min: X.roller[0], max: X.roller[1], facing: 1 }],
       wants: [{ id: 'sal2', kind: 'blindSalamander', x: X.sal2Home, floor: Y.ground, opens: wall(X.sal2Wall), say: { point: LINES_39.salPoint } }],
+      // (Dot's hurry pair as he brings the slow little one home: the end of beat 5, before the breather's flag and heart. Her card is
+      //  held ~5.6 s, so his answer is laid ~1,000 px on, and the cub's teach line past that still shows before its arena)
+      says: [{ x: X.sayHurry, text: LINES_39.hurry, story: 'Dot' }],
     },
     {
       name: '6 breather', x0: BEATS.b6[0], x1: BEATS.b6[1],
       hearts: [{ x: X.heart, floor: Y.ground }],
-      says: [{ x: X.sayHurry, text: LINES_39.hurry, story: 'Dot' }, { x: X.sayHurryPokey, text: LINES_39.hurryPokey, story: 'Pokey' }],
+      says: [{ x: X.sayHurryPokey, text: LINES_39.hurryPokey, story: 'Pokey' }],
     },
     {
       name: '7 the cub on the bridge', x0: BEATS.b7[0], x1: BEATS.b7[1],
