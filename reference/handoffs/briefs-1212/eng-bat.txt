@@ -1,4 +1,5 @@
-ENG-BAT: THE FLYING BAT'S EYE GLOW, BAKED ONCE. Engine line, Opus 5.5 high. Small (S): budget 45 min from GO, hard stop 1 h 30.
+ENG-BAT: TWO PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE) AND THE SALAMANDER'S BARE FONT.
+Engine line, Opus 5.5 high. Small (S): budget 1 h from GO, hard stop 2 h.
 The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
 
 READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
@@ -15,11 +16,17 @@ THE JOB: the glow is made once (a small offscreen picture of the same glow, buil
 'lighter' blend, size and place), so a flying bat costs no gradient per frame. It must look the same: a still of one bat
 before and after, side by side, at 4x. A planted RED: a test that fails if drawBatSweep builds a gradient per call (count the
 context's createRadialGradient calls over many draws) and passes after.
+JOB 2: src/game/fonts.test.ts:17 'no fourth family anywhere' is RED on the base (the lead CHECKED): src/game/salamanderArt.ts:80
+and :88 set ctx.font 'bold 14px sans-serif' / 'bold 15px sans-serif' (the dozing 'z' and the lost '?'). Use the game's own face
+from src/game/fonts.ts (FONT_UI or FONT_DISPLAY, your call by what reads best at that size; a still of each mark). fonts.test GREEN.
+The touched run missed this test (it reads every source file as text): say in the REPORT how touched.ts picks such whole-tree
+text readers, and what would make it pick fonts.test when a new src file is added (a finding for the lead's Next list, not a
+change you make).
 NOT YOURS: level data (t-direct-39 is DIRECT-39's), the parade's runner rows, the crowd's size, art files.
 
 CHECKPOINT (a) within 15 min: the change in a few lines and the test; then build (no wait needed for so small a job unless
 you find it is not small). (c) the final head.
-THE BAR: tsc EXIT 0; generalitycheck PASS; the new test RED on the base, GREEN on the head; drawcheck on 3-77 (the parade's
+THE BAR: tsc EXIT 0; generalitycheck PASS; the new test RED on the base, GREEN on the head; fonts.test.ts GREEN; drawcheck on 3-77 (the parade's
 toy) with its crowd on screen, both settings, no gradient breach; drawcheck on one live World 8 stage with a flying bat, PASS;
 the lock vs db2b3351a with `lockall.ts --layouts 16 --check` (`lock: 102/102 stages unchanged`); the touched run
 (`npx tsx tools/team/touched.ts 1c3043be7`, first line `# touched <hash> base 1c3043be7`), every red read and named (the known

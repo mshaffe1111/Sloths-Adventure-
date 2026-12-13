@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -60,6 +60,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
    beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
+   touched.ts misses whole-tree text readers (fonts.test) when a new src file is added (12-12: ENG-39B's bare font got past two runs);
    accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); accept.ts reads an inherited red against a
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
@@ -448,3 +449,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ACCEPTED: the pale-blue box is now a dark gorge-rock column with cracks, outlined sides and a broken top (live 4-2's perch-topped
   climb stays level). P11 ASKED: in 4-84 'fall' upright the card moved to the bottom and the in-stage Pokey is not on screen.
   ENG-BAT brief written (briefs-1212/eng-bat.txt). Its bar runs to ~10:15 PM.
+- 8:55 PM SECOND PIECE FAULT from DIRECT-39: fonts.test.ts:17 'no fourth family anywhere' RED on 1c3043be7: the lead CHECKED
+  salamanderArt.ts:80/:88 set ctx.font 'bold 14px sans-serif' / 'bold 15px sans-serif' (ENG-39B's dozing 'z' and lost '?').
+  fonts.test is on deploy.yml's line, so it blocks the release. Neither ENG-39B's nor ENG-39C's touched run listed it: touched.ts
+  did not pick a test that reads every source file as text when a new src file was added (a TOOL GAP -> Next). Folded into ENG-BAT
+  as job 2 (brief updated). ENG-LIP 8:54 (REPORTED): plants 6/6, helpBots 3-79/3-78 12/12 base and head (13 runs faster: the stuck
+  lip itself), tierBots 34 of 200 calibration runs moved, each traced to a refused walk-off hoist, none hurt; castBots ~50 min more.
