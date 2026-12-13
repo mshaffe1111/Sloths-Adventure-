@@ -96,7 +96,14 @@ const LIPS: readonly Piece[] = ['lip1', 'lip2', 'lip3'];
 const SPLASH_H = 62;
 const SPLASH_DROP = 14;
 
-interface Body { n: Piece; cx: number; w: number; k: number; flip: boolean }
+interface Body { n: Piece; cx: number; w: number; k: number; flip: boolean; /** its own slot across the fall (x0..x1) */ x0: number; x1: number }
+/**
+ * how much of a body picture, at each side, is its ragged spray edge (a share of its width: the falls set's bodies, w4FallsData.ts). A
+ * fall's two OUTER sides keep theirs; where two bodies meet inside a fall, each is drawn wider by INNER_SPREAD on that side and cut at
+ * their shared slot edge, so the edges' spray is never inside the fall (it read as a pale twisted rope down the middle: ENG-42A P10)
+ */
+export const FALL_EDGE = 0.16;
+const INNER_SPREAD = 0.3;
 /** the bodies across a fall, the same every frame (from its place): mixed widths, never the same piece twice in a row */
 function bodies(x0: number, width: number): Body[] {
   const picks: Array<{ n: Piece; e: number; flip: boolean }> = [];
@@ -119,11 +126,26 @@ function bodies(x0: number, width: number): Body[] {
   return picks.map((p, k) => {
     const cx = at + (p.e * s) / 2;
     at += p.e * s;
-    return { n: p.n, cx, w: (p.e * s) / (1 - BODY_OVERLAP), k, flip: p.flip };
+    return { n: p.n, cx, w: (p.e * s) / (1 - BODY_OVERLAP), k, flip: p.flip, x0: at - p.e * s, x1: at };
   });
 }
 
 export interface FallBox { x: number; width: number; top: number; bottom: number }
+
+/**
+ * where one body of a fall draws (x0..x1) and what of it shows (clip0..clip1), `bw` its width now: a fall's outer sides as the body
+ * draws them, its spray past the fall's edge; an inner side spread by INNER_SPREAD and cut at the body's own slot edge, so the spray
+ * edge (FALL_EDGE) lies outside what shows (P10)
+ */
+export function fallBodyRect(b: Pick<Body, 'cx' | 'k' | 'x0' | 'x1'>, bw: number, n: number): { x0: number; x1: number; clip0: number; clip1: number } {
+  const firstK = b.k === 0, lastK = b.k === n - 1;
+  const x0 = b.cx - bw / 2 - (firstK ? 0 : bw * INNER_SPREAD);
+  const x1 = b.cx + bw / 2 + (lastK ? 0 : bw * INNER_SPREAD);
+  return { x0, x1, clip0: firstK ? x0 - 1 : b.x0, clip1: lastK ? x1 + 1 : b.x1 };
+}
+
+/** the bodies of a fall (TEST: P10 reads each one's rect, fallBodyRect) */
+export const fallBodies = (x0: number, width: number) => bodies(x0, width);
 
 /**
  * The falling water of a fall: its bodies scrolling down from its top edge to its foot. `flow` 0..1 (a fall easing off thins and fades),
@@ -138,14 +160,21 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
   ctx.rect(w.x - 80, w.top, w.width + 160, w.bottom - w.top);
   ctx.clip();
   ctx.globalAlpha = alpha * Math.min(1, flow * 1.4);
-  for (const b of bodies(w.x, w.width)) {
+  const all = bodies(w.x, w.width);
+  for (const b of all) {
     const f = FALL_FRAMES[b.n];
     const bw = b.w * (0.35 + 0.65 * flow);
     const th = (b.w * f.h) / f.w;
     const speed = FALL_SPEED * (0.85 + 0.3 * hash(b.k * 7.3 + w.x * 0.01));
     const off = (t * speed + hash(b.k * 2.9 + w.x * 0.02) * th) % th;
+    const r = fallBodyRect(b, bw, all.length);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(r.clip0, w.top, r.clip1 - r.clip0, w.bottom - w.top);
+    ctx.clip();
     // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it)
-    for (let y = w.top - th + off; y < w.bottom; y += th) blit(ctx, b.n, b.cx - bw / 2, y, bw, th, b.flip);
+    for (let y = w.top - th + off; y < w.bottom; y += th) blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip);
+    ctx.restore();
   }
   ctx.restore();
   return true;

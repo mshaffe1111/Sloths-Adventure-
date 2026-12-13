@@ -20,6 +20,7 @@ import { drawW7Face } from './w7FaceArt.ts';
 import { drawW810Face } from './w810FaceArt.ts';
 import { shakeOffset } from './spanArt.ts';
 import { drawFallsPillar } from './w4FallsArt.ts';
+import { GORGE_ART, gorgePic, warmGorgeArt } from './gorgeArt.ts';
 import type { Collectible, Platform } from './types.ts';
 import { sheetEpoch, trackAtlas } from './atlasLoader.ts';
 import { PROTO_FRAMES, type ProtoFrame } from './protoAtlasData.ts';
@@ -1666,6 +1667,114 @@ function pitShade(ctx: CanvasRenderingContext2D, o: { x0: number; x1: number; to
  * taken out, cut once (per kit world) so it can climb the waterfall set's pillar instead (ProtoSceneState.pillars)
  */
 const vines = new Map<number, HTMLCanvasElement | null>();
+
+/**
+ * THE ROCK CLIMB (ENG-42A P9, the lead's look 32): in these worlds a free-standing climb is a column of the painted cliff (the gorge face,
+ * gorgeArt.ts 'face', the same picture as 4-1's face) with its sides in shade and a broken, uneven top, and the kit's vine over it. The
+ * kit's own trunk there was a flat pale-blue box: it read as a placeholder and, level with a ledge, as more ledge (4-85, 4-86, 4-89, and
+ * every generated World 4 stage's climbs). Until the face picture loads, the kit's trunk as before.
+ */
+const ROCK_CLIMBS = new Set([4]);
+/** the column's broken top: its depth (px) under the climb's top, the points across it, and the side shade's width (a share) and depth */
+export const ROCK_CLIMB = { cap: 46, teeth: 7, shade: 0.24, dark: 0.55 } as const;
+/** each column's broken top (by its strip of the face picture), baked once: the face picture cut to the jagged edge, shaded, outlined */
+const rockCaps = new Map<string, HTMLCanvasElement | null>();
+const rockHash = (n: number) => { const v = Math.sin(n * 91.7 + 13.1) * 43758.5453; return v - Math.floor(v); };
+/** the jagged top of a column `w` wide (shares across, depth under its top in px): never flat, its highest points under its sides' tops */
+export function rockTop(w: number, seed: number): Array<[number, number]> {
+  const pts: Array<[number, number]> = [];
+  const n = ROCK_CLIMB.teeth;
+  for (let i = 0; i <= n; i++) {
+    const h = rockHash(seed * 7 + i);
+    // (the two sides lowest, then teeth and notches by turns between them: no two neighbours level, so no step of it is a floor)
+    const d = i === 0 || i === n ? ROCK_CLIMB.cap - 3 - h * 3 : i % 2 ? 6 + h * 10 : 22 + h * 12;
+    pts.push([(i / n) * w, Math.round(d * 10) / 10]);
+  }
+  return pts;
+}
+/** the side shade, one strip baked once a width (dark at both sides, clear in the middle) */
+const rockShades = new Map<number, HTMLCanvasElement | null>();
+function rockShade(w: number): HTMLCanvasElement | null {
+  if (rockShades.has(w)) return rockShades.get(w)!;
+  let cv: HTMLCanvasElement | null = null;
+  if (typeof document !== 'undefined') {
+    cv = document.createElement('canvas');
+    cv.width = Math.round(w);
+    cv.height = 4;
+    const g = cv.getContext('2d');
+    if (g) {
+      const gr = g.createLinearGradient(0, 0, cv.width, 0);
+      gr.addColorStop(0, `rgba(10,18,28,${ROCK_CLIMB.dark})`);
+      gr.addColorStop(ROCK_CLIMB.shade, 'rgba(10,18,28,0)');
+      gr.addColorStop(1 - ROCK_CLIMB.shade, 'rgba(10,18,28,0)');
+      gr.addColorStop(1, `rgba(10,18,28,${ROCK_CLIMB.dark})`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, cv.width, cv.height);
+    } else cv = null;
+  }
+  rockShades.set(w, cv);
+  return cv;
+}
+/** a strip of the face picture `w` wide (world px), from `sx` across it (world px of the face tile), drawn from y0 to y1 at x */
+function faceStrip(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, sx: number, x: number, y0: number, y1: number, w: number) {
+  const T = GORGE_ART.face;
+  const kx = pic.naturalWidth / T.w, ky = pic.naturalHeight / T.h;
+  for (let ty = Math.floor(y0 / T.h) * T.h; ty < y1; ty += T.h) {
+    const a = Math.max(y0, ty), b = Math.min(y1, ty + T.h);
+    if (b <= a) continue;
+    ctx.drawImage(pic, sx * kx, (a - ty) * ky, w * kx, (b - a) * ky, x, a, w, b - a);
+  }
+}
+/** the column's broken top, baked once a strip (null until the picture is in or with no canvas) */
+function rockCap(pic: HTMLImageElement, sx: number, w: number, seed: number): HTMLCanvasElement | null {
+  const key = `${sx}:${w}:${seed}`;
+  if (rockCaps.has(key)) return rockCaps.get(key)!;
+  if (typeof document === 'undefined') return null;
+  const k = 2;
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(w * k);
+  cv.height = Math.round((ROCK_CLIMB.cap + 24) * k);
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  g.scale(k, k);
+  faceStrip(g, pic, sx, 0, 0, ROCK_CLIMB.cap + 24, w);
+  const sh = rockShade(w);
+  if (sh) g.drawImage(sh, 0, 0, w, ROCK_CLIMB.cap + 24);
+  const pts = rockTop(w, seed);
+  // (cut to the broken edge, then its dark outline: the rock's own line, as the gorge's lips are drawn)
+  g.globalCompositeOperation = 'destination-in';
+  g.beginPath();
+  g.moveTo(0, ROCK_CLIMB.cap + 24);
+  for (const [x, y] of pts) g.lineTo(x, y);
+  g.lineTo(w, ROCK_CLIMB.cap + 24);
+  g.closePath();
+  g.fill();
+  g.globalCompositeOperation = 'source-over';
+  g.strokeStyle = 'rgba(16,24,34,0.85)';
+  g.lineWidth = 2.2;
+  g.lineJoin = 'round';
+  g.beginPath();
+  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.stroke();
+  rockCaps.set(key, cv);
+  return cv;
+}
+/** a climb's rock column from `top` (its broken top's highest point) down to `bottom`, `w` wide about cx; false until the face is in */
+function drawRockColumn(ctx: CanvasRenderingContext2D, cx: number, w: number, top: number, bottom: number): boolean {
+  warmGorgeArt();
+  const pic = gorgePic('face');
+  if (!pic || bottom <= top) return false;
+  const seed = Math.round(cx);
+  const sx = Math.floor(rockHash(seed) * (GORGE_ART.face.w - w));
+  const cap = rockCap(pic, sx, w, seed);
+  if (!cap) return false;
+  const x = cx - w / 2;
+  faceStrip(ctx, pic, sx, x, top + ROCK_CLIMB.cap, bottom, w);
+  const sh = rockShade(w);
+  if (sh) ctx.drawImage(sh, x, top + ROCK_CLIMB.cap, w, bottom - top - ROCK_CLIMB.cap);
+  ctx.drawImage(cap, x, top, w, ROCK_CLIMB.cap + 24);
+  return true;
+}
 function trunkVine(): HTMLCanvasElement | null {
   if (vines.has(kitWorld)) return vines.get(kitWorld)!;
   const { img, f } = frameOf('trunk');
@@ -2417,7 +2526,9 @@ export function drawProtoScene(
     ctx.rect(v.x - tw, top, tw * 2, end - top);
     ctx.clip();
     const onFace = !!st.faces?.some((f) => v.x >= f.x0 && v.x <= f.x1 && top >= f.top && bottom <= f.bottom);
-    const vine = onFace ? trunkVine() : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
+    const vine = onFace ? trunkVine()
+      : st.pillars && drawFallsPillar(ctx, v.x, tw, top, bottom + 14) ? trunkVine()
+      : ROCK_CLIMBS.has(kitWorld) && drawRockColumn(ctx, v.x, tw, top, bottom + 14) ? trunkVine() : null;
     // (on a face and its vine not cut yet: nothing this frame, never the slab)
     if (onFace && !vine) {
       ctx.restore();
