@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -50,6 +50,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
+1b. ENG-BAT (the bat's eye glow baked once; DIRECT-39 merges it) in the first free lane.
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
@@ -436,3 +437,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   and stays. DIRECT-39 moved the mum's post to her lane's far end (her free first roll came off screen while he was at the bat):
   accepted; castBots re-run (REPORTED) 8 of 9 lines 40/40, adult normal 37/40 (seeds 8, 16, 39: all held at a step's west lip
   carrying the pup = ENG-LIP).
+- 8:43 PM PIECE FAULT from DIRECT-39 (REPORTED; its drawcheck 3-9 alone): sideways FAIL, gradients 2.50/frame > 2 at x 2925 (beat 1's
+  crowd). The lead CHECKED batArt.ts:146-166 at 1c3043be7: drawBatSweep builds a NEW radial gradient for each flying bat's eye
+  glow every frame; the parade (friendsArt.ts:168) draws its bat runners through it; live World 8 bats use it too (engine.ts:10255).
+  DIRECT-39 refused to thin the crowd (right). ENG-BAT (the glow baked once, drawcheck 3-9 green, a planted RED) goes to the first
+  lane that frees (~10:15 PM, ENG-42A's or ENG-TOOLS'), in ENG-39C's session (it knows friendsArt); DIRECT-39 merges by hash and
+  re-runs drawcheck. Costs the release nothing: it waits on ENG-LIP to ~midnight. Four lanes kept.
