@@ -132,4 +132,80 @@ ok 95 - in the real engine her hoarse head after a screech can be hit from the g
 ok 96 - in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
 ok 97 - in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
 ok 98 - World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
-ok 99 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the
+ok 99 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 100 - THE FAR CAP is the camera's own: every press that sees the perch under SWING_SEEN has it whole in view beside him at the full ease
+ok 101 - gen2 lays a dialled liana's perch only where its landing presses see it whole: 1-6.md's old FAR (540 px, a 240 px bough) is gone
+ok 102 - a swing's landing is the WHOLE perch, end to end (at most SWING_CAM.perch of a long one); off a ledge it is still the lip
+ok 103 - SWING_CAM.body holds ALL of his drawn swing pose: measured from the poses' own frames through every swing (heroVine drawVineHang)
+ok 104 - the swing ease: upright only, out to at most SWING_CAM.out in ~0.67 s, back in ~1 s; settles exactly
+ok 105 - the real engine, upright: swinging toward a FAR perch, the view eases out past the level's height (sky over it), shows the WHOLE perch at every frame gen2 counts as seeing it, and eases back in once he is down
+ok 106 - the real engine, sideways: a swing never widens the view
+ok 107 - the court's lianas keep the bar after a flag resume, on the toy's real row; RED with the liana clock shifted 0.3 s
+ok 108 - PLANTED: the old bare press (state.jumpPressed set by hand) is LOST on the real input: no lift, no grab, the clip stops
+ok 109 - the touch pad press lifts him on the next frame (vy < 0, a jump spent), and the clip reads it as a real press
+ok 110 - 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 111 - 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 112 - the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 113 - keep: middle, normal crosses the pads and reaches the shrine
+ok 114 - keep: middle, easy crosses the pads and reaches the shrine
+ok 115 - keep: child, normal crosses the pads and reaches the shrine
+ok 116 - keep: child, easy crosses the pads and reaches the shrine
+ok 117 - planted: with keepHopping off, the keep pond takes a bot the skill carries across
+ok 118 - the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 119 - rise: middle, normal crosses the pads and reaches the shrine
+ok 120 - rise: middle, easy crosses the pads and reaches the shrine
+ok 121 - rise: child, normal crosses the pads and reaches the shrine
+ok 122 - rise: child, easy crosses the pads and reaches the shrine
+ok 123 - the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 124 - breath: middle, normal crosses the pads and reaches the shrine
+ok 125 - breath: middle, easy crosses the pads and reaches the shrine
+ok 126 - breath: child, normal crosses the pads and reaches the shrine
+ok 127 - breath: child, easy crosses the pads and reaches the shrine
+ok 128 - planted: with breath off, the breath pond takes a bot the skill carries across
+ok 129 - the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 130 - spur: middle, normal crosses the pads and reaches the shrine
+ok 131 - spur: middle, easy crosses the pads and reaches the shrine
+ok 132 - spur: child, normal crosses the pads and reaches the shrine
+ok 133 - spur: child, easy crosses the pads and reaches the shrine
+ok 134 - planted: with outBack off, the spur pond takes a bot the skill carries across
+ok 135 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+ok 136 - OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+ok 137 - OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+ok 138 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+ok 139 - the fixture: one deep log river, rolled clean
+ok 140 - middle, normal: rides the logs across the river and reaches the shrine
+ok 141 - middle, easy: rides the logs across the river and reaches the shrine
+ok 142 - child, normal: rides the logs across the river and reaches the shrine
+ok 143 - child, easy: rides the logs across the river and reaches the shrine
+ok 144 - the ride plant's roll: one deep log river, rolled clean
+ok 145 - planted: with the ride skill off, the middle and child bots drown in the river
+ok 146 - middle, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 147 - middle, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 148 - middle, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 149 - middle, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 150 - child, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 151 - child, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 152 - child, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 153 - child, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 154 - planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar
+not ok 155 - 2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean
+ok 156 - 2-1, a refused hop leaves a way on: the child on Normal (1) is never stood at the far bank until a rescue
+ok 157 - 2-4, a bot that refuses a hop is never ridden into a rescue: the adult on Normal (30) is never carried under on a log he stands on
+ok 158 - 2-4, every hop off a log is judged: the adult on Normal (6) is never sent back onto a log going under
+not ok 159 - 2-1, he never runs off the front of the log he just landed on: the child on Normal (11) stops on it
+ok 160 - planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)
+ok 161 - in the real engine: on a log flowing AT him, a held hop the upstream gate refuses is aimed again after his reaction, never held for the whole ride back (SKILLS.reAim; RED with it off)
+ok 162 - SKILLS.reAim keeps the honest aim (D121, the lead's two conditions): on a log a re-draw never comes inside his stopReact, and the press is decided on the aimed hop alone, never its drawn thumb noise
+ok 163 - SKILLS.reAim is the CHILD bot's alone (ENG-BOT27b, the lead's ruling 11-23): with it on, every other cast bot holds the refused aim exactly as with it off, frame for frame (RED if the switch leaks past FirstTimer.reAim)
+ok 164 - 2-7 middle Easy 11: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 165 - 2-7 expert Normal 29: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 166 - on the race leg, a log running his way: every tier walks to its front and stands there, never off it, never into the water (the front stand)
+# tests 166
+# suites 0
+# pass 164
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356814.975839
+EXIT 1
