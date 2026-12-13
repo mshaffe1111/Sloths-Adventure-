@@ -4980,6 +4980,24 @@ export class FirstTimerRun {
             // (c26, the front stand: nothing in reach, he stands at the log's front, where a hop lands when the next log comes round, not
             //  where his look stopped him: 2-7 c25 middle Easy 11 stood on #19 37 px from its rear (x 9,379), handed back to #16, rescued)
             if (!next && !bank && dir * (edgeX - p.x) > c26StandPx(who)) return side(dir);
+            // (ENG-BAT job 6, a refused hop leaves a WAY ON (ENG-PLANT-c) here too: at the front of a log running back at him, the next log
+            //  and the far bank out of his MEAN hop's reach (who.hold[0], `next` and `bank` above), the hop of his own table that the gate
+            //  lands on one of them (tablePick: the next log as it slides out from under the bank, or the bank's step) is pressed; none,
+            //  he stands, and the log hands him back. With the stand alone, 2-1 child Normal 11 stood at #88's front 43 px back from it
+            //  (x 19,842, t 233.4) while the log behind slid out 80 px off, its mean hop never landing, rode back 5.9 s to the near bank,
+            //  five times, rescued (riverRide.test 'against the flow' and 'never runs off the front'; ENG-LIP's trace))
+            if (!next && !bank && SKILLS.floatSure) {
+              const cv = Math.abs(carry) < 400 ? carry : 0, vx = p.vx + cv;
+              const on = this.sim.platforms.filter((q) => q !== here && !q.broken && Math.abs(q.y - p.y) < 70 && (q.type === 'drift' ? Math.abs(q.x - here.x) < 600
+                : dir > 0 ? q.x >= edgeX - 2 && q.x - edgeX < 200 : q.x + q.width <= edgeX + 2 && edgeX - (q.x + q.width) < 200));
+              const alt = this.tablePick(on, dir as -1 | 1, vx, 24, cv);
+              if (alt) {
+                if (HOP_TRACE.on) { this.judged = null; this.judge('upstream', on, [0], dir as -1 | 1, alt.hold, vx, carry, 24, alt); }
+                this.gateHop = alt;
+                this.aim.end();
+                return this.startJump(dir, alt.kind, false);
+              }
+            }
             return next || bank ? this.startJump(dir, this.jumpFor(p, dir, here), false) : {};
           }
           if (!bank && !next) {
