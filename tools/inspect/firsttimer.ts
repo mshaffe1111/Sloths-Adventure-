@@ -8218,8 +8218,15 @@ export class FirstTimerRun {
         if (j) {
           // (a jump that took him on along the way but dropped him far under where he set off is a miss: he fell past the ledge,
           // round 5 2026-10-29; counted a success, the bot never tried the jump another way)
-          const ok = held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60);
+          // (a landing the GAME made, a put-back with no life lost (a soft water's or a teaching river's splash-back: moved 100 px or more
+          //  in one frame, the set-down test below), is no landing: the jump FAILED, and is remembered as a soft fall's is (the ground
+          //  he left, mem.died: its window makes the next take-off there a double). Judged by height it read as a success when the
+          //  set-down spot lay over a take-off pressed late off the lip: 3-9's kid Normal 29 at the chimney's lit ledge pressed the same
+          //  short single three times, set down 3 times, put past (ENG-BAT job 5, the lead's verdict 12-12))
+          const putBack = !this.placed && this.frames > 1 && Math.hypot(p.x - this.lastX, p.y - this.lastY) >= 100;
+          const ok = !putBack && (held || p.y < j.y - 6 || (this.prog.cur > j.cur + 2 && p.y < j.y + 60));
           this.mem.result(j.x, j.y, j.kind, ok);
+          if (putBack) this.mem.died(this.ground.x, this.ground.y);
           const hurt = this.harms.length > j.harms;
           this.tries.push({ x: j.x, y: j.y, dir: j.dir, t0: j.t0, t1: t, kind: j.kind, ok: ok && !hurt, hurt, running: j.running, land: ok && p.grounded ? { id: this.e.standingOnId, x: p.x, y: p.y } : undefined, hold: j.hold });
           if (j.stop !== undefined && this.stops[j.stop].ok === undefined) this.stops[j.stop].ok = ok;
@@ -8227,7 +8234,7 @@ export class FirstTimerRun {
             const d = this.describe(j.dir === -1 ? -1 : 1);
             this.whatAt.push({ x: j.x, y: j.y, ...d });
           }
-          if (TRACE) process.stderr.write(`  ${t.toFixed(2)} ${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)} up ${j.upOnly.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} -> ${Math.round(p.x)},${Math.round(p.y)} ${ok ? 'ok' : 'FELL BACK'}\n`);
+          if (TRACE) process.stderr.write(`  ${t.toFixed(2)} ${j.kind} from ${Math.round(j.x)},${Math.round(j.y)} hold ${j.hold.toFixed(2)} up ${j.upOnly.toFixed(2)}${j.d2 >= 0 ? ` d2 ${j.d2.toFixed(2)} 2nd ${j.pressed2}` : ''} -> ${Math.round(p.x)},${Math.round(p.y)} ${ok ? 'ok' : putBack ? 'SET DOWN' : 'FELL BACK'}\n`);
         }
       }
       this.airFrom = null;
