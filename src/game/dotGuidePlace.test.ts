@@ -281,7 +281,7 @@ test("1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delt
 });
 
 test("her card keeps off a want's drawn box and the answer she points at (ENG-CAM39: sideways, 3-9's \"The empty hook!\" sat over the hook)", async () => {
-  const { dangerRects } = await import('./dotGuidePerch.ts');
+  const { dangerRects, lawRects } = await import('./dotGuidePerch.ts');
   // (3-9 beat 2 sideways at zoom 1, as the real page had it: he on the ground at screen x 300, his feet at 290; the bat hanging up and to
   //  his right; the empty hook and Dot's ring over it up and to his LEFT, where the card went once the view sat him lower)
   const v = view(844, 390, 300);
@@ -293,10 +293,15 @@ test("her card keeps off a want's drawn box and the answer she points at (ENG-CA
   for (const [name, b] of [['the bat', bat], ['the answer (the hook, her ring)', answer]] as const) {
     assert.ok(rects.some((r) => r.x0 <= b.x0 && r.x1 >= b.x1 && r.y0 <= b.y0 && r.y1 >= b.y1), `${name} is kept out: ${JSON.stringify(rects)}`);
   }
-  // (and the card, placed by the placer beside her as she hovers by him, covers neither, nor him)
-  const s = hoverSpot(v);
+  // (and in the law, which every clear spot beats: as one of the animals alone the card still lost to a spot near her over them)
+  const law = lawRects(v, [], 24);
+  for (const [name, b] of [['the bat', bat], ['the answer', answer]] as const) {
+    assert.ok(law.some((r) => r.x0 <= b.x0 && r.x1 >= b.x1 && r.y0 <= b.y0 && r.y1 >= b.y1), `${name} is in the law`);
+  }
+  // (the card, placed as DotGuide places her hovering card (her spot where the real page had her, behind him near the hook; the law),
+  //  covers neither, nor him)
   const safe = fallbackSafeArea(844, 390);
-  const b = placeBubble(s.x, s.y, 290, 47, safe, [...rects, pokeyRect(v)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 4)], 26, pokeyRect(v, 12));
+  const b = placeBubble(255, 233, 290, 47, safe, [...rects, pokeyRect(v, 12)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 24)], 26, pokeyRect(v, 24), law);
   const card: Rect = { x0: b.x, y0: b.y - BUBBLE_TAG_H, x1: b.x + 290, y1: b.y + 47 };
   assert.ok(!overlaps(card, bat), `the card ${JSON.stringify(card)} is off the bat`);
   assert.ok(!overlaps(card, answer), `the card ${JSON.stringify(card)} is off the answer`);
