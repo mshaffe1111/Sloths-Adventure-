@@ -1,0 +1,47 @@
+ENG-LIP: THE LIP HOIST CATCHES A SLOTH WALKING OFF A LEDGE'S END (a live engine fault). Engine line, Opus 5.5 xhigh.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
+reference/methods/gates.md. Then the ENG-LIP page at the end of `git show origin/t-eng-39b:reference/qa-reports/ENG-39B/REPORT.md`
+and its logs (cmp-base*, cmp-head*, cmp-nolip, wide-*) in that folder. Nothing else unless named.
+
+BASE t-eng-39b e04569e283c6886342646ddb2a24ed4ba5c242a8 (ENG-39B's accepted code head: 3-9's pangolin and salamander, the lip
+fix taken out). Branch t-eng-lip (checked free). Budget 3 h from GO, hard stop 4 h.
+
+WHY: engine.ts's lip hoist (lipL/lipR, ~3047-3064, only where stepHelp is on) lifts a body that is a little way past a ledge's
+corner with its feet just under the top onto the ledge. It also catches a sloth WALKING OFF the end, so he sticks at the lip.
+src/game/pupCarry.test.ts "he carries the pup down and gives it at her spot ... (normal)" is RED at the base for exactly this:
+it is your planted RED and must end GREEN, its walk and its assertion unchanged. It sits on deploy.yml's suite line, so 3-9's
+release waits on this job. The fix ENG-39B tried (25193ec42: lipL needs p.vx >= 0, lipR p.vx <= 0; its test
+src/game/lipWalkOff.test.ts is in git there) moved: riverRide.test (2-1) 3 RED, padRide.test (2-2) 1 RED, tierBots.test's 1-1
+calibration replay RED, KID_RUNS_59 one trial (14,13,17,18,5,5 -> 14,13,17,17,5,5), World 5 castBots 8 lines worse and 4 better
+(5-7 child N 15 -> 12 at the 56/57 px steps near x 17760 and 19007; a spider over a 64 px drop on 5-9).
+
+THE JOB:
+ 1. The fix, with lipWalkOff's RED on the base and GREEN after. Your design: a log or pad that moves away under a still sloth is
+    NOT him walking away (think about his speed against what he stands on, and his input), but decide from the frames.
+ 2. Every line it moves (tests, castBots on every live world, seeds 1-8, base vs head; helpBots 3-79/3-78 seeds 1-12) traced to
+    the frame where the runs part, and put in one of two kinds, named in the log:
+    LEANED ON THE FAULT: a walk-off hoist rescued the bot or test where a player would fall. The bot or the test changes to what
+    the game truly is, with this job named. Never loosened, never skipped, never a todo.
+    THE FIX IS WRONG HERE: the hoist he needs (riding, a moving platform, a real climb onto a ledge) was taken: refine the fix
+    until that line is back where it was.
+ 3. Pictures of each moved place, base and head, upright 390x844 and sideways 844x390, JPG.
+ 4. The 1-1 calibration is recommitted (tierBots.ts's own recommit steps) and KID_RUNS_59 re-measured ONLY after the lead
+    rules on the feel at checkpoint (b).
+NOT YOURS: t-eng-fall (ENG-TOOLS) changes tools/inspect/firsttimer.ts, tools/inspect/eraRoll.ts and tools/engine/rolled.units.json;
+t-eng-39c (ENG-39C) changes firsttimer.ts's SKILLS too. If you must touch any of those, ask the lead first. No level data, no art,
+no seed lists, no stage's layout (the lock must stay 102/102 unchanged).
+
+CHECKPOINT (a), within 25 min, then WAIT FOR GO: the fix's lines, its planted RED, your plan for runs and their minutes, your hours.
+(b) the moved-lines table (each line: base, head, kind, the frame) and the pictures; WAIT for the lead's ruling before step 4.
+One line every 30 min between. (c) the final head.
+THE BAR: tsc EXIT 0; generalitycheck PASS; pupCarry.test all GREEN; lipWalkOff RED on base, GREEN on head; riverRide, padRide,
+tierBots GREEN; castBots base vs head no line worse unless the lead ruled it; the touched run (npx tsx tools/team/touched.ts
+e04569e28, log first line `# touched <hash> base e04569e28`) whose only fails are the inherited ones (validate.test's 5 and
+stumps.test's 1; already fixed on other lanes), each read by you and named; the lock vs db2b3351a with
+`lockall.ts --layouts 16 --check` (`lock: 102/102 stages unchanged`); tools/team/accept.ts t-eng-lip <head> --kind engine run and
+its output copied.
+REPORT: reference/qa-reports/ENG-LIP/REPORT.md (the fault, the fix, each moved line with its kind and frame, the lead's ruling),
+logs in logs/, pictures in pics/ (JPG). Long runs in the background with a log ending `EXIT n`, each with its own timeout under 30
+minutes or split; never two long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.

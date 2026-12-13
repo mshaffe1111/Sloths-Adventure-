@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -26,16 +26,16 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Today, Sat 12-12: what reaches Matt, and by when
 - 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
-  ENG-39B finishing checks (pangolin, salamander, danger rim; its lip fix OUT), hard stop 8:30 PM; ENG-39C (parade, chimney)
-  merged ENG-39B at 1c3043be7, its bar running, hard stop 9:14 PM. ENG-CI ACCEPTED (rides the release).
-  Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
+  ENG-39B ACCEPTED 8:03 PM (pangolin, salamander, danger rim; lip fix OUT); ENG-39C (parade, chimney) merged ENG-39B at
+  1c3043be7, its bar running, hard stop 9:14 PM. ENG-CI ACCEPTED (rides the release). NEW ON THE PATH: ENG-LIP (the lip hoist
+  catches a sloth walking off a ledge end; pupCarry.test is RED on it and sits on deploy.yml's suite line), ~3-4 h from GO.
+  Then DIRECT-39 (brief ready, words decided), 2-3 h, beside ENG-LIP; then the release. Honest read for Matt: 'push' tomorrow morning.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. The lip fix taken OUT; touched again, rim stills, drawcheck; hard stop
-  8:30 PM, checks only.
+- ENG-LIP (starting), Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. Budget 3 h from GO, hard stop 4 h.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
@@ -44,13 +44,13 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
-  release). All idle. Next lane: DIRECT-39 when ENG-39C is accepted.
+  release); ENG-39B (session_01FhBbYLdedt1Af1ymqaNRDw), accepted at e04569e28 (code). All idle. Next lane: DIRECT-39 when
+  ENG-39C is accepted.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
-3. Carried engine items: ENG-LIP (the lip hoist catches a sloth walking off a ledge end, live; ENG-39B's fix moved 2-1's
-   river-log and 2-2's pad bots and the 1-1 calibration: trace every world's bots, judge the feel, recommit the calibration);
+3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
    verdicts are unsound: ENG-39C 12-12); Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
    sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
@@ -58,7 +58,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
    beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
-   accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); accept.ts reads an inherited red against a
+   base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
@@ -375,3 +376,17 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   re-dump the fixture the test's own way (find4dNormal.mts), the assertion unchanged, in a separate worktree; the current run
   finishes first so every fix batches into ONE rerun; then touched on the new head (per-file timeout 60 min for darkBots),
   then castBots whole. Hard stop 11:30 PM (off the critical path: 3-9's release is tomorrow morning).
+- 8:03 PM LANE LOOK 32 (fired 7:39; the lead read it 7:59: the session's worker restarted twice under an HF sandbox create, the
+  feather not yet painted). ENG-39B ACCEPTED BY HAND at code e04569e283c6886342646ddb2a24ed4ba5c242a8: accept.ts FAIL only on
+  tools/engine/helpshoot.mjs after the hash (the lead READ the diff: stills as JPG, no invincibility; a picture tool). Its touched
+  log F3 (413 files, 3452 tests, 7 fail): the lead READ the not-ok lines: validate 3425 + 3449-3452 (the known list), stumps
+  1994 (inherited; fixed by ENG-CI 9649a7bfd), pupCarry 2254 (normal) = the lip trap. Rim stills at beabecec8 REPORTED (ring ON
+  in the tell into a roll and the roll; OFF standing, winded, held, calmed). RULED on pupCarry (b): RED unchanged, no todo (the
+  lead's first ruling (a), a todo, was stopped by this session's safety check as a skipped check; it was right: a failing check
+  is fixed, never skipped). pupCarry sits on deploy.yml's suite line, so ENG-LIP lands BEFORE 3-9's release: brief
+  briefs-1212/eng-lip.txt (xhigh, from e04569e28), in ENG-39B's slot. ENG-TOOLS (b) 8:00 REPORTED touched 517/557: 509 pass;
+  stumps + support red are inherited and fixed on ENG-CI's 9649a7bfd (the lead CHECKED the diff stat: stumps.test, support.test,
+  support.ts): ruled, not fixed on t-eng-fall; the lead accepts inherited reds by hand against a base log; accept.ts reading an
+  inherited line -> Next. ENG-42A (b) 7:39 REPORTED: P5, P3, P4, P2, P7 pushed (392061262), then P1 + P8 (8b16f2061), each
+  GREEN with a planted RED. Two rough spots named from the old kit (4-86's falls seam between two painted bodies; World 4's blue
+  pillar behind a climb vine reads as more ledge on 4-85): no stills on the branch yet, asked for, ruled only after the lead sees them.
