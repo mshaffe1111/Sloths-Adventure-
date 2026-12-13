@@ -63,8 +63,8 @@ Dot unless marked; a want's point and calmed lines go in its row's `say`):
  the chimney, the first friend: "They came back. For us!"
  out (beat 10): "They're all running from where we're going." + Pokey: "Then somebody should go."
  REPLACED (old 3-9 "The Prowler's Ring"): stagePlan.ts world 3 row 9 -> S('sprint', 'Everyone Who Hurried', 'Every creature here wants
- something. Find out what, and help.') with a comment like 3-8's; the wayside line way.3-9 (dotLinesData.ts) -> Pokey: "Slow is how you
- notice who needs you." (both columns, as way.3-8's row). KEPT: the clue 'Claw Marks' (src/components/stageClue.ts:47). The old 3-9's
+ something. Find out what, and help.') with a comment like 3-8's; the wayside line way.3-9 (dotLinesData.ts) -> Pokey: "Slow is how I
+ notice who needs me." (12-12 evening: first person, wayside.test.ts:55) (both columns, as way.3-8's row). KEPT: the clue 'Claw Marks' (src/components/stageClue.ts:47). The old 3-9's
  hint rows go dead as 3-8's did: not yours to delete, but NONE may show in a still. A test that holds the OLD 3-9 is replaced by what the
  new 3-9 is, named in your report; a check that reads every stage is never loosened.
 

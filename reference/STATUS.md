@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -149,8 +149,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   company.' / point 'The empty hook! Hang there next to it.' / calmed 'Look! It's copying you.'; mum point 'Her baby's up there!
   Bring it down to her.'; salamander point 'Too fast! It can't see. It follows your footsteps.'; cub teach 'It's scared of us. Let's
   show it we're not scary.' / point 'Climb back up and sit by it. Every time.'; chimney 'They came back. For us!'. Map row: 'Everyone
-  Who Hurried' / 'Every creature here wants something. Find out what, and help.'; wayside (Pokey) 'Slow is how you notice who needs
-  you.'; the clue 'Claw Marks' kept.
+  Who Hurried' / 'Every creature here wants something. Find out what, and help.'; wayside (Pokey) 'Slow is how I notice who needs
+  me.' (corrected 12-12 evening: first person); the clue 'Claw Marks' kept.
 - 4:57 PM THREE RULINGS. (1) ENG-41A found a LIVE World 4 fault: w4Grit.ts:285 reads W4_PEBBLES at cycle -1 (CHECKED in main's
   code); the throw freezes the canvas while a rock sits in its first idle in view (REPORTED from a real run, base too). Fixed at
   31a3eaac8; the fix goes ALONE to t-eng-w4grit from main and rides 3-9's release; ENG-41A names the live stages it bites. Lips: no
@@ -431,3 +431,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the 100, no index moves; the lock must show no 3-1 layout moved). ENG-42A faedab4b0 (REPORTED): P11 Dot not drawn while a story
   card holds play; P10 no seam (live 4-3 changes); P9 World 4 climbs = gorge-face columns with a broken top (every live World 4
   climb changes); before/after stills shooting; bar to ~10:15 PM. Look 34 armed.
+- 8:37 PM WORDS CORRECTION (the lead's miss, caught by wayside.test.ts:55, 'Pokey's own thought is in the first person'): 3-9's
+  wayside line is Pokey's 'Slow is how I notice who needs me.' (was 'Slow is how you notice who needs you.'); the test is right
+  and stays. DIRECT-39 moved the mum's post to her lane's far end (her free first roll came off screen while he was at the bat):
+  accepted; castBots re-run (REPORTED) 8 of 9 lines 40/40, adult normal 37/40 (seeds 8, 16, 39: all held at a step's west lip
+  carrying the pup = ENG-LIP).
