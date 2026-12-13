@@ -1,6 +1,6 @@
-# ENG-42A: 4-2's pieces (The Falls). Code head 8b16f2061, base 66498fe03, branch t-eng-42a
+# ENG-42A: 4-2's pieces (The Falls), plus P9-P11 from the lead's look 32. Code head 4ac040af3, base 66498fe03, branch t-eng-42a
 
-All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids). Each has a test that is RED with the piece removed and GREEN with it. The whole bar is below. P2's leaf move (skills.ts '4-7' to '4-2') and P6's keepsake move are NOT made. Each moves live stages: the leaf moves 4-3 and 4-6 (CHECKED, lock in a scratch tree); the keepsake moves 4-3. Both go with the 4-2 level (the lead's ruling).
+All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids), and the lead's three kit fixes P9-P11. Each has a test that is RED with the piece removed and GREEN with it. The whole bar is below. P2's leaf move (skills.ts '4-7' to '4-2') and P6's keepsake move are NOT made. Each moves live stages: the leaf moves 4-3 and 4-6 (CHECKED, lock in a scratch tree); the keepsake moves 4-3. Both go with the 4-2 level (the lead's ruling).
 
 ## What changed (file:line on 8b16f2061)
 - **P5, the falls panel.** storyStage.ts: a FALLS chapter and STAGE_PANELS 'falls.feather' (the narrator's feather line) and 'falls.sovereign' (Dot's, Pokey's and Dot's three lines). These are the card's lines, word for word, with its pictures, and they are out of storyWorlds.ts W4; the card keeps "Waterfalls as tall as the sky...". storyNoTwice.test.ts holds all four. story.test.ts "arrival is more than a line or two" now counts a world's played panels; the 3-line card failed it. This is a test change: the lead should read it.
@@ -16,6 +16,9 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids). Ea
   - A far side up to 200 px lower is read for a double (LEAF_LOW).
   - In warm air he holds and rides it up (liftHold).
   - Down in a soft pit he climbs back out by the climb beside it (backOutStep).
+- **P11, Dot over the story card.** engine.ts guideView: while a card holds play, the guide's Dot is not drawn (DotLight.held). She is in the card's own picture. featherRow.test.ts checks every hold frame, and that she is back after.
+- **P10, the falls seam.** w4FallsArt.ts drawFallBodies: where two bodies meet inside a fall, each is spread (INNER_SPREAD) and baked faded over its spray edge. The fade's middle sits on their shared slot edge (fallFade), so the two cross-fade. A first cut-based fix left a hard vertical line on live 4-3 (CHECKED in the stills); the cross-fade replaced it. w4FallsSeam.test.ts. This changes live 4-3's falls too.
+- **P9, the vine's blue pillar.** protoArt.ts: in World 4 (ROCK_CLIMBS, a kit table beside LIANA_FIT) a free-standing climb is a strip of the gorge-face picture. It is drawn at 0.45 scale (across the face's cracks), with shaded, outlined sides, a dim, a baked broken top (rockTop, never flat) and the kit's vine over it. A climb topped by a perch he stands on is cut level (live 4-2). The bake adds no clip per frame. This changes every live World 4 stage's climbs.
 - **Tools.** fallsBots.ts (the sweep), toyValidate42.ts, toyPaint42.ts (paintcheck's own judge on the toys), toys42.ts (the list).
 - **Toys.** featherHarness.ts 4-84, leafHarness.ts 4-85, sprayHarness.ts 4-86, gustHarness.ts 4-87, backHarness.ts 4-89, all in threadFixtureStage.ts TOYS.
 
@@ -43,13 +46,13 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids). Ea
 - **4-85 hollows:** painted World 4 ground, 250 px deep.
 
 ## Found, not mine (named, not fixed)
-- A fall wider than one painted body shows the bodies' seam mid-fall (w4FallsArt.ts drawFallBodies, 4-3's drawing).
-- World 4's climb vine is drawn on a blue stone pillar. At a ledge's edge its top reads as more ledge (4-85, 4-89).
-- 4-84 sideways: the guide's Dot hovers over the right edge of the story card (ENG-41A's panel side and Dot's place).
+- (Fixed after the lead's look: the falls seam is P10, the blue pillar P9, Dot over the card P11.)
 - World 4's painted backdrop already has a big drifting feather in it, which sits beside ours.
-- The stand-in feather is the gold boss dart, small at 64 px. The lead is painting the harpy feather.
+- **The one stand-in left: the feather.** It is bossFx 'feather' (the gold boss dart, small at 64 px). The lead's harpy-feather painting is blocked on the lead's side.
+- The stills tool (tools/direct/shoot.mjs) fixes its port at 5197, and its dev server can outlive the run. The base worktree's server stayed up and served my first "after" shots (CHECKED: PID 15608 in the base tree). Those shots were discarded and reshot on their own ports. Pass PORT, and check `pgrep -f "vite --port"` after.
 
 ## Learned
+- A shoot run's dev server can stay up and serve the next run from another tree: give each run its own PORT and stop the server after.
 - In a hand-made level, put the leaf's lesson where it is on screen for at least a second before the first gap. The first-timer bots (and players) heed a line only after about 1 s. 4-85's first cut put the gap 0.2 s after the line.
 - The bots' jump read (`jumpFor`) looked only at ledges within 40 px of his height. Any 4-2 gap whose far side is lower needed LEAF_LOW. Lay leaf gaps with the far side lower, as 4-2 does: the bots now read them.
 
