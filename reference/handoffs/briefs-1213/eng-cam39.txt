@@ -1,0 +1,34 @@
+ENG-CAM39: A WANTING ANIMAL KEPT UNDER THE HUD, SIDEWAYS (3-9's release). Engine line, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always). Sun 12-13.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md. Nothing else unless named.
+
+BRANCH: make t-eng-cam39 from ee47a646550e447a50f19157ed42db7649eba53e (t-eng-bat-56: ENG-LIP + ENG-BAT, the base 3-9 is laid on).
+THE FAULT (the lead, from DIRECT-39's real-page stills on t-direct-39 de2589f1e, 844x390 sideways, Pokey standing on the ground):
+ - beat 7, the scared jaguar cub on its high arena ledge (the toy 3-80 shape): its red tell ring and the teach card's subject sit UNDER the
+   HUD band (the progress meter). Stills: reference/qa-reports/DIRECT-39/cards/07-cub-teach-card-sideways.jpg, stills 07-cub-tell-sideways,
+   07-cub-arena-sideways (on origin/t-direct-39).
+ - beat 2, the bat hanging from its root (the toy 3-81 shape): its top touches the meter's bottom edge (02-bat-tell-sideways).
+ - Upright (390x844) both are fine; once he climbs to the ledge, fine.
+THE FIX (one rule, the engine's own): an animal laid under a want (Enemy.kitWant, want not yet met) whose body is near him ACROSS hands its
+body's box to the camera's existing framing rule, exactly as friendsPiece.ts:87-97 does for the coming friend (PieceHost.frame / engine.ts
+camFrame; focusHero; framed by HEIGHT only, across the view follows him as anywhere). Find the right place in engine.ts's step (camFrame is
+cleared before the pieces step, engine.ts:2164). "Near" is ONE named number in cameraFollow.ts with its reason (reuse the want kit's own
+reach/teach distance if one fits). Every wanting animal on every stage gets it, by rule, never by stage or id. No new camera code, no switch,
+no change to focusY/keepInView/GIANT_FRAME. If the frame cannot fit the cub and him sideways at GIANT_FRAME.max, STOP and send the numbers
+(the cub's top, his feet, the view height, the band) before changing anything else.
+THE BAR:
+ 1. Numbers + pictures: toys 3-80 and 3-81 (the flown toys, direct/*Harness) and the same two places in 3-9 (on a SCRATCH merge of
+    origin/t-direct-39 de2589f1e, stills only, never pushed), upright 390x844 and sideways 844x390, base vs fix: the subject's top in css px
+    vs the HUD band's bottom, his feet vs the view's foot. Pass: the subject's top below the band in both shapes, him whole. Commit the
+    sheet + a numbers table under reference/qa-reports/ENG-CAM39/.
+ 2. drawcheck 3-9 alone (on the scratch merge) PASS both ways.
+ 3. tsc EXIT 0; generalitycheck PASS.
+ 4. The touched set vs ee47a6465, one file a process, the log the accept.ts way (first line `# touched <hash> base ee47a6465...`). Any red:
+    trace it on the base first; an inherited red is named with its base log; a new red is fixed at its cause, never loosened (no skip, todo).
+ 5. The lock vs db2b3351a: 102/102 unmoved, or STOP with the moved stage and why (a camera change moves no level's layout).
+ 6. accept.ts on the code head (--kind engine); its line verbatim.
+BUDGET 1 h 30 from GO, hard stop 2 h 30. CHECKPOINTS (priority now): the code hash when pushed; every 30 minutes one line; the final head +
+accept.ts line verbatim + the numbers table. Long runs in the background with a log ending `EXIT n`; never two long runs side by side (the
+disk is shared: clear your own caches). Every time you write comes from `TZ=America/New_York date`, never typed. Pushes to t-eng-cam39 only,
+`[skip ci]` on every commit. Then stop.
