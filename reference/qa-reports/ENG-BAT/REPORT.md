@@ -1,4 +1,19 @@
-# ENG-BAT: five piece faults in 3-9's pieces (+ job 4b)
+# ENG-BAT: five piece faults in 3-9's pieces (+ job 4b, job 6)
+
+## EXACT NEXT STEP (wrapped for the night on the lead's word, 11:04 PM ET 12/12)
+- **Accepted: jobs 1-4 + 4b at code e9ad5b76e** (t-eng-bat; accept.ts PASS: touched 373/373, lock 102/102). Nothing to do there.
+- **Jobs 5 + 6 are NOT accepted**: kept on branch **t-eng-bat-56** (ee47a6465 = job 6, 59d20268c = job 5, on eea70dbce = ENG-LIP's
+  15b77e5b4 merged with e9ad5b76e). No marker or env switch in them.
+- Tomorrow, on the lead's word: (1) merge ENG-LIP's ACCEPTED hash with e9ad5b76e (if it is not 15b77e5b4, start from it, not from
+  eea70dbce); (2) commit jobs 5 + 6 on it (cherry-pick 59d20268c and ee47a6465); (3) the job 5/6 bar as ruled: castBots base (the merge)
+  vs head PLAIN, on the stages a scratch marker run names (a put-back judged as a landing, job 5; job 6's tablePick at the log front),
+  plus a named plain sample of unmarked stages; firstTimerBot.test; tierBots.test (recommit 1-1 only if committed runs no longer replay);
+  riverRide.test 28/28; the CI rolled files that step the engine through firsttimer.ts (tools/engine/rolled.units.json); touched from
+  1c3043be7 (`# touched <hash> base 1c3043be7`); lock --check vs db2b3351a with the hash on its first line; accept.ts --kind engine.
+- Known from tonight's scratch (on 15b77e5b4 + e9ad5b76e): job 5 clears none of ENG-LIP's six named loops (life respawns and short
+  nudges, the lead's Next list); job 5 alone does not turn riverRide green; job 6 turns it 28/28 and 2-1 child N 11 shrine, 0 rescues.
+  Job 5's W1-W3 dry run (vs 7552dfd): 56 of 2160 rows moved, none pass->fail, 2-7 child N 5 and 7 fail->pass
+  (logs/job5-dryrun-W1-W3-vs-7552dfd.txt). The all-worlds marker run was stopped unfinished (not used).
 
 Base 1c3043be7. Branch t-eng-bat. Code heads: **7552dfd2e** (jobs 1-4), **e9ad5b76e** (job 4b on top). Job 5 is on scratch only
 (the lead's order: it lands after ENG-LIP's merge, the calibration recommitted once). Times from `TZ=America/New_York date`.
@@ -20,8 +35,11 @@ Base 1c3043be7. Branch t-eng-bat. Code heads: **7552dfd2e** (jobs 1-4), **e9ad5b
   Walking into a body never counts. **The lead changed ENG-39B's kind**: `wants/kinds.ts` PANGOLIN_MUM_WANT notThat.on is now
   ['punch','stomp'] (was touch/punch/stomp): walking up to her is how he brings her the pup, a push for it would punish the right try and
   could wall him off her lane, and nothing reported a touch anyway.
-- **Job 5** (scratch, not pushed): `tools/inspect/firsttimer.ts` after(): a landing the GAME made (a put-back, moved >=100 px in one frame,
-  the set-down test) is a FAILED jump, remembered as a soft fall's (mem.died at the ground he left). Test in `hopJudged.test.ts`.
+- **Job 5** (t-eng-bat-56, not accepted): `tools/inspect/firsttimer.ts` after(): a landing the GAME made (a put-back, moved >=100 px in
+  one frame, the set-down test) is a FAILED jump, remembered as a soft fall's (mem.died at the ground he left). Test in `hopJudged.test.ts`.
+- **Job 6** (t-eng-bat-56, not accepted): `firsttimer.ts`, the stand at the front of a log running back at him with no next log and no
+  bank in his mean hop's reach (`return next || bank ? ... : {}`): tablePick over the logs ahead and the bank within 200 px of the front
+  (ENG-PLANT-c's 'a refused hop leaves a way on'). riverRide.test 26/2 -> 28/28 on scratch.
 
 ## Job 5 verdict: the bot, not the layout (the lead accepted)
 3-9 kid Normal seed 29 (eacd3aa00), FT_TRACE, ledge whole every frame (logs/trace-3-9-kid-normal-29-*.txt):
@@ -70,4 +88,4 @@ the ledge, shrine, 0 rescues. Toy repro: 3-77 kid Easy 147 (scan of 41-200): bas
   end" must treat a >=100 px one-frame move as no landing.
 
 ## Hours and cost
-FILL
+Session 9:52 PM to 11:05 PM ET 12/12 (get_session created 02:52 UTC), about 1 h 15 of the 2 h 15 budget (+30 min for 4b); one Opus 5.5 session at high, no helpers, no Hugging Face. Cost: not shown by get_session.
