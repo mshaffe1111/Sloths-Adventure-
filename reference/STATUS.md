@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 11:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 11:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -12,6 +12,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - WORDS: Matt 12-11 10:28 AM: "Going forward you can make these decisions." The LEAD decides each level's new Dot and Pokey lines (12-word
   cap per card; from the board's or raters' pitches; in character) and names them to Matt in a line when the level ships. Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
+- ART IS THE LEAD'S CALL (Matt 12-12 11:42 PM: "regarding art and feathers and things like that, that's your job to decide. So if
+  things are waiting for me, you can go in there and make the decisions."). Nothing waits on Matt but "push" and the app's tool pop-ups.
 - Painted art only (HF first); a code-drawn stand-in for a major look never ships. HF balance ~$21.74 ESTIMATED (keep ~$10 in reserve).
 - 3-9 (Matt 12-04 2:11 PM): the board's mix, beat 9 = THE FRIENDS' CHIMNEY, the cub's thorn collar KEPT. Page:
   `git show origin/t-board-39:reference/design/v2/3-9.md` section 6.
@@ -27,7 +29,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 ## Night end, Sat 12-12 (Matt 11:03 PM: "let's start wrapping up for tonight"). Nothing new live tonight; World 3 still 8 of 9.
 - DONE today (accepted by the lead, CHECKED): 3-9's pieces ENG-39A, ENG-39B, ENG-39C; ENG-CI; ENG-BAT jobs 1-4 + 4b (e9ad5b76e);
   ENG-LIP (15b77e5b4, by hand: its only reds are the two 2-1 river cases ENG-BAT's job 6 fixes); 4-1's pieces (ENG-41A) and its
-  art painted; 4-2's pieces (ENG-42A; the feather still a stand-in, painting waits on Matt's approval prompt); the accept tool.
+  art painted; 4-2's pieces (ENG-42A; the feather still a stand-in: the lead's call is made, the painting tool's pop-up needs a tap while Matt is on); the accept tool.
 - 3-9's level is LAID (DIRECT-39 e34eb5f1d): traces 4/4, every want line said on Normal and drawcheck PASS (both CHECKED earlier);
   all 12 card frames from real play both screens, beat 9 sideways under the HUD band, the collar card shows in real play (REPORTED).
 - OPEN for 3-9: ENG-BAT jobs 5 + 6 (t-eng-bat-56 ee47a6465; checks not run, not accepted); DIRECT-39's castBots 3-9 on them;
@@ -612,3 +614,5 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   path holds Dot, so no card there; REPORTED). Heads CHECKED by ls-remote. ENG-TOOLS archived. All lanes idle; wrap trigger deleted.
   Costs (get_session): ENG-LIP $48.16, ENG-BAT $23.01, DIRECT-39 $45.34, ENG-TOOLS $32.01, ENG-39A $50.35, ENG-39B $47.23,
   ENG-39C $28.09, ENG-41A $45.67, ENG-CI $10.99, ENG-42A $42.83 = $373.68; HF ~$2.76 est.
+- 11:42 PM Matt: art and the feather are the lead's to decide (ruling above). The feather was already the lead's call (HF-SPEND 12-12);
+  only the HF sandbox's pop-up stopped it. It paints tomorrow while Matt is on to tap it. Matt gave no A/B on overnight checks: stopped (A).
