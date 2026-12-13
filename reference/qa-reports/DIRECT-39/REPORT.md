@@ -28,9 +28,9 @@ stranger's roller, all the kit's).
 - layDirect's checks (wantFaults, friendsFaults' softlock guard, the gate rule): clean both settings; validateStage + pickupCheck: [] both.
 - castBots 3-9 seeds 1-40, both settings (bots.txt; floor 120 s; 0 under it; 0 rescues = 0 put-pasts; every pass: wants 5/5, leads 2/2,
   pup given, friends landed 3 used 3):
-  kid N 40/40 median 204.5 (min 168.0) | kid E 40/40 163.3 (159.1) | adult N 37/40 219.9 (165.7) | adult E 40/40 152.4 (151.2) |
-  child N 40/40 414.6 (371.5) | child E 40/40 276.1 (248.9) | middle N 40/40 213.4 (202.7) | middle E 40/40 193.9 (176.3) |
-  expert N 40/40 188.8 (178.2). Quick median (expert) 188.8 s >= 140. 0 strands from the level.
+  kid N 39/40 median 207.2 (min 174.0) | kid E 40/40 166.9 (163.3) | adult N 37/40 223.5 (168.6) | adult E 40/40 156.5 (155.6) |
+  child N 40/40 428.3 (392.0) | child E 40/40 290.7 (254.8) | middle N 40/40 221.2 (206.2) | middle E 40/40 196.1 (180.2) |
+  expert N 40/40 195.1 (183.8). Quick median (expert) 195.1 s >= 140. kid N's miss: seed 29, the chimney piece's (below, OPEN). 0 strands from the level.
   **The 3 adult-normal misses are ENG-LIP's (the lead's ruling: keep the 60 px steps):** seeds 8 and 39 carry the pup to the 890 step's
   west lip and are held there, airborne every frame, x 6138 y 893, from t 28 s to the 1200 s cap; seed 16 is held there ~460 s, then at
   the 1010 step's lip x 5838, gives the pup and runs out of time at the salamander. Same fault as the known pupCarry '(normal)' red.

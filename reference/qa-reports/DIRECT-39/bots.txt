@@ -3,7 +3,7 @@ kid    normal PASS 39/40; under the floor 0; time median 207.2 s (min 174); hits
         fail 1: shrine rescued x1  (seeds 29)
 kid    easy   PASS 40/40; under the floor 0; time median 166.9 s (min 163.3); hits 52 lives 0 (foe:pangolinMum 52); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
 adult  normal PASS 37/40; under the floor 0; time median 223.5 s (min 168.6); hits 69 lives 0 (foe:pangolinMum 69); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
-        fail 3: time goal 0/1  (seeds 16,8,39)
+        fail 3: time goal 0/1  (seeds 39,16,8)
 adult  easy   PASS 40/40; under the floor 0; time median 156.5 s (min 155.6); hits 40 lives 0 (foe:pangolinMum 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
 child  normal PASS 40/40; under the floor 0; time median 428.3 s (min 392); hits 30 lives 0 (foe:jaguar 23, foe:pangolinMum 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
 child  easy   PASS 40/40; under the floor 0; time median 290.7 s (min 254.8); hits 65 lives 5 (foe:pangolinMum 67, foe:jaguar 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
