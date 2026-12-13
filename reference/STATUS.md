@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -507,3 +507,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   drawcheck 16/16, planted REDs, 2 h 35, $40.73. The feather is still the bossFx stand-in (painting waits on Matt's approval prompt).
   Ships only with the 4-2 level. ENG-BAT STARTED in its slot (session_01FhBbYN2cnt2tBmqV6xi9Dj). DIRECT-39 traces 4/4 BAR PASS on
   b646571c2 (REPORTED; head a368550af); it waits idle on ENG-LIP and ENG-BAT.
+- 9:55 PM ENG-LIP (REPORTED): castBots W1-2 base vs head seeds 1-8: 180 lines, 0 pass counts changed, 91 moved in time/hits/lives;
+  all 242 moved runs traced, each parts at a refused walk-off hoist. W5-10 ~40 min. Added the 61 CI rolled test files on head (not
+  on touched.ts's list: a touched.ts gap, Next). Pictures where lives moved 2+ or hits 3+, at most 2 a stage (lead ruled).
