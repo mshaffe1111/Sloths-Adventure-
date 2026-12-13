@@ -1,0 +1,11 @@
+castBots 3-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 207.1 s (min 170.7); hits 105 lives 0 (foe:pangolinMum 105); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+kid    easy   PASS 40/40; under the floor 0; time median 158.8 s (min 154.1); hits 55 lives 0 (foe:pangolinMum 55); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+adult  normal PASS 38/40; under the floor 0; time median 266.9 s (min 160); hits 71 lives 0 (foe:pangolinMum 71); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+        fail 2: time goal 0/1  (seeds 39,8)
+adult  easy   PASS 40/40; under the floor 0; time median 148 s (min 147); hits 40 lives 0 (foe:pangolinMum 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  normal PASS 40/40; under the floor 0; time median 398.3 s (min 365.2); hits 29 lives 0 (foe:pangolinMum 11, foe:jaguar 18); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  easy   PASS 40/40; under the floor 0; time median 263.3 s (min 237.7); hits 53 lives 3 (foe:pangolinMum 55, foe:jaguar 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle normal PASS 40/40; under the floor 0; time median 208.3 s (min 189.1); hits 47 lives 0 (foe:pangolinMum 45, foe:jaguar 2); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle easy   PASS 40/40; under the floor 0; time median 187.9 s (min 172.3); hits 48 lives 1 (foe:pangolinMum 49); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+expert normal PASS 40/40; under the floor 0; time median 186 s (min 175.1); hits 59 lives 0 (foe:pangolinMum 59); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
