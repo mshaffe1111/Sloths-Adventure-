@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -417,3 +417,17 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   flag; every line one dotLinesData row by id. Ruled: beat 5's roller a plain pangolin lane roller (never calmed; if it rolls
   through the salamander on screen, named rough, an engine item); sal2 shares the point line; the cub runs out in parade B; the
   pup's three 60 px steps stand (ENG-LIP lands before release; bots re-run on the release head).
+- 8:35 PM LANE LOOK 33 (the lead opened each branch). ENG-LIP fee74e33e: the lead READ engine.ts's diff: leftFloorId/leftFloorVx (the floor
+  he last stood on, its carry then), lipL/lipR refused only on that floor while his speed against it is away AND his thumb is not
+  pressed back; cleared on a climb, hang or swing. Its frames (REPORTED): the tried fix's 2-1 partings were a run off a higher step
+  over block 10's corner, not a log's carry; 4 of 7 never part now; 4 riverRide/padRide lines remain, each a walk-off the hoist
+  had rescued: ruled only at (b). DIRECT-39 (b) 8:26 PM, 6 min after GO (REPORTED): 3-9 playable; castBots seeds 1-40 both
+  settings: 8 of 9 lines 40/40, adult normal 38/40 (seeds 8, 39 held at the 890 step's west lip carrying the pup = ENG-LIP),
+  no run under 120 s, wants calmed 5/5, leads 2/2, pup 1/1, friends 3/3, put-pasts 0. The steps stay (ruled). The lead READ its
+  code diff (1c3043be7..3f4ae791e): level39.ts, its test, registry, dotLinesData, stagePlan, stageSheets; artUse.allow -12 and
+  paintcheck.known -1 (lists shrink); castEngine.test's no-cast case moved 3-9 -> 5-8 (a STALE test: 3-9 now has a cast, the
+  assertion unchanged) with a new case holding 3-9's cast. ENG-TOOLS (b) 8:36 REPORTED: touched 557 done, 551 pass; libstage.test
+  RED is ITS rebuild (3-1 seed 5 now clean but unlisted): ruled yes to seed-list.md step 3 (sweep 1-292, ADD new clean seeds after
+  the 100, no index moves; the lock must show no 3-1 layout moved). ENG-42A faedab4b0 (REPORTED): P11 Dot not drawn while a story
+  card holds play; P10 no seam (live 4-3 changes); P9 World 4 climbs = gorge-face columns with a broken top (every live World 4
+  climb changes); before/after stills shooting; bar to ~10:15 PM. Look 34 armed.
