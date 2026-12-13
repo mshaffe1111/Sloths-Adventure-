@@ -27,11 +27,11 @@ Code head **35045c1b2** on t-eng-cam39 (base ee47a6465). Brief: reference/handof
 |---|---|---|
 | test first | base ee47a6465 `# tests 12 # pass 4 # fail 8` (every sideways case red; upright green); fix `# tests 12 # pass 12 # fail 0` | logs/wantCamera-on-base-ee47a6465.txt, logs/wantCamera-on-fix.txt |
 | 1 numbers + pictures | sideways base→fix, subject top in css px vs band 112: toy bat 60→118, toy cub 22→118, 3-9 bat 51→118, 3-9 cub 13→118; him whole in every still; upright identical to base. The STOP case did not arise: the widest view was zoom 0.704 against 0.722 usual (about 1.03 wide; GIANT_FRAME.max is 1.65) | NUMBERS.md, sheet-sideways.jpg, sheet-upright.jpg, pics/, logs/shoot.txt (`no page errors` x4) |
-| 2 drawcheck 3-9 alone (scratch merge 9d3bc27f1) | DRAWCHECK | logs/drawcheck-3-9.txt |
+| 2 drawcheck 3-9 alone (scratch merge 9d3bc27f1) | `[land] 3-9 land 37s 4 spots, 32 counted frames, 126 sites`, `[port] 3-9 port 37s 4 spots, 32 counted frames, 133 sites`, `PASS (54 s)`, EXIT 0 | logs/drawcheck-3-9.txt |
 | 3 tsc / generalitycheck | `EXIT 0` / `generality check: 97 engine files ..., 26 literals, 26 known` PASS | logs/tsc-35045c1b2.txt, logs/generality-35045c1b2.txt |
 | 4 touched set vs ee47a6465 (45 files, one a process) | `# tests 234 # pass 234 # fail 0`, EXIT 0; no red | logs/touched-35045c1b2.txt |
-| 5 lock vs db2b3351a | LOCK | logs/lock-35045c1b2.txt (record: logs/lock-record-db2b3351a.txt) |
-| 6 accept.ts --kind engine | ACCEPT | (run from t-eng-accept's tools/team/accept.ts: it is not in this base) |
+| 5 lock vs db2b3351a | `lock: 102/102 stages unchanged` on both checks (EXIT 0 each); recorded on db2b3351a, `lock: wrote 3264 builds of 102 stages`. A camera change moved no level | logs/lock-35045c1b2.txt (record: logs/lock-record-db2b3351a.txt) |
+| 6 accept.ts --kind engine | `accept: PASS ENG-CAM39 engine head 35045c1b2: touched logs/touched-35045c1b2.txt (45 files, # tests 234 # pass 234 # fail 0); lock logs/lock-35045c1b2.txt (lock: 102/102 stages unchanged)` | (run from t-eng-accept's tools/team/accept.ts: it is not in this base) |
 
 ## Polish check (looked at on the phone-size stills)
 - 3-9 sideways, the cub (sheet-sideways.jpg, row 4): base shows the cub and its ledge under the meter. After: the cub, its ledge and
@@ -52,4 +52,4 @@ Code head **35045c1b2** on t-eng-cam39 (base ee47a6465). Brief: reference/handof
   work the box out independently of the fix.
 
 ## Hours and cost
-HOURS
+About 0.8 h (16:28 to 17:18 ET; time from GO 16:30). Cost $9.62 (get_session, 17:18 ET). No Hugging Face spend.
