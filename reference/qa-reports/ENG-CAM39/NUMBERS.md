@@ -40,7 +40,7 @@ The cub is cut by the right edge at this spot in both (x 782..890 / 793..904 in 
 
 ## Job 2: Dot's card keeps off the want and her answer (code 4352103bc), 3-9, card SHOWING, base vs fix
 
-Base de2589f1e; fix the scratch merge 7dd69d14c = de2589f1e + 4352103bc (never pushed). logs/cards-4352103bc.txt ( both). The answer: her point ring at its widest and the hook end to end. Pass = the card covers none of him, the subject, the answer. Stills: cards2/.
+Base de2589f1e; fix the scratch merge 7dd69d14c = de2589f1e + 4352103bc (never pushed). logs/cards-4352103bc.txt ("no page errors" in both runs). The answer: her point ring at its widest and the hook end to end. Pass = the card covers none of him, the subject, the answer. Stills: cards2/.
 
 | card | shape | base card | fix card | fix: him / subject / answer | base | fix |
 |---|---|---|---|---|---|---|
