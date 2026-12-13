@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -27,8 +27,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 10:30-11 PM tonight (moved from 9-10 PM at
-  4:35 PM: the cub/bat sideways framing fault below needs an engine fix first):
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 11:30 PM tonight (moved from 9-10 PM at
+  4:35 PM for the cub/bat framing, then from 10:30-11 at 6:20 PM for two Dot cards whose subject is off screen):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
   2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
      ways, traces 4/4, want lines 6/6: REPORTED, the table read by the lead). FAULT (the lead, CHECKED from its pictures): sideways the
@@ -146,3 +146,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   subject that is not on screen: 08 collar (the cub) and 02 bat calmed ("Look! It's copying you.": he mid-air, the bat out of view; on
   de2589f1e the same card showed late, him running on). Both pre-existing. Job 3 to ENG-CAM39: measure both, propose the fix and its
   owner (card queue/placer vs the level's laid line) before code. ENG-FALL2 touched still running (87b913b61). REL-1213 waits.
+- 6:15 PM ENG-CAM39 job 3 FINDINGS (pushed b855efad7, numbers from a logged real-page run): collar: the cub is OUT OF VIEW (left at
+  the bar, 'done' at 15365; the pair fires on his x 15460 and he outruns it); calmed bat: queued 4.7 s behind the bat's wait-for-tap
+  teach card. RULED: job 4 (engine) = a want going calm ends its own cards so its calmed line shows at once + story moments
+  `want:<id>:calm` and per calm-walk part (no change to the walk); DIRECT-39 (level) re-lays the collar pair on a cub moment where the
+  cub is on screen, its card bot's tap rule ignores the '+N' counter, then re-shoots. Hard stops: ENG-CAM39 7:15 PM, DIRECT-39 8:15 PM.
+  3-9's "push" estimate now ~11:30 PM; Matt told.
