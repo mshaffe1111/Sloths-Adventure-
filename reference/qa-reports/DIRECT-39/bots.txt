@@ -1,0 +1,11 @@
+castBots 3-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 199.3 s (min 163.9); hits 99 lives 0 (foe:pangolinMum 99); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+kid    easy   PASS 40/40; under the floor 0; time median 159.2 s (min 154.8); hits 52 lives 0 (foe:pangolinMum 52); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+adult  normal PASS 37/40; under the floor 0; time median 217 s (min 160.7); hits 69 lives 0 (foe:pangolinMum 69); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+        fail 3: time goal 0/1  (seeds 39,16,8)
+adult  easy   PASS 40/40; under the floor 0; time median 148.4 s (min 147.3); hits 40 lives 0 (foe:pangolinMum 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  normal PASS 40/40; under the floor 0; time median 397.8 s (min 358.7); hits 21 lives 0 (foe:jaguar 14, foe:pangolinMum 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  easy   PASS 40/40; under the floor 0; time median 269.5 s (min 239.6); hits 65 lives 5 (foe:pangolinMum 67, foe:jaguar 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle normal PASS 40/40; under the floor 0; time median 208.5 s (min 196.3); hits 42 lives 0 (foe:pangolinMum 42); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle easy   PASS 40/40; under the floor 0; time median 185.3 s (min 171.5); hits 55 lives 2 (foe:pangolinMum 57); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+expert normal PASS 40/40; under the floor 0; time median 183.5 s (min 170.8); hits 62 lives 0 (foe:pangolinMum 62); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
