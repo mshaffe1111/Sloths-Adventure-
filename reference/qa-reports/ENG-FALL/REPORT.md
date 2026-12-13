@@ -7,7 +7,7 @@ FINAL CODE HEAD: 8ee4c43f5c00c39b46d65af39935d931e09d9119 (later commits add onl
 [skip ci], the final included (the lead's rule tonight).
 
 ## 12-12 (ENG-TOOLS, brief briefs-1212/eng-tools.txt job 2): made mergeable
-Start 3:27 PM ET (job 1's push). CODE HEAD **db26fe4ae58a7bbd15ab175af3cb9b652cbcb745** (2858ab855's fix plus the rebuilt 3-1 list; later commits: logs and this report only). Logs: `logs/1212/`.
+Start 3:27 PM ET (job 1's push). CODE HEAD **5292ced978231581ab7490f471be4749937c6ba1** (2858ab855's fix, the rebuilt 3-1 list db26fe4ae, the towerWallNormal fixture a3873cd05, 3-1's seeds 5 and 7 appended 5292ced97; later commits: logs and this report only). Logs: `logs/1212/`.
 
 ### What changed (on top of ENG-FALL's 80045379f)
 - **a. main db2b3351a merged** (5f27161e0): clean, no conflict. The one code file both sides changed, src/game/levelCheck.ts: main's bead-room
@@ -27,6 +27,27 @@ Start 3:27 PM ET (job 1's push). CODE HEAD **db26fe4ae58a7bbd15ab175af3cb9b652cb
     105060ce1 FAIL. fallJoints lowered catch 520-700 @6943 to 6964 beside a stone, then CASCADED along the storey (56-520, 0-56) and closed the
     way down; moving only the first bough left a new slot. A post-lay pass cannot see the tower's vines and invariant (logs/1212/finishprobe-3-1-s87.txt).
 - **walkUnderSlot.known.json**: 32 (main) -> 0 (ENG-FALL's emptying kept through the merge); it never grew.
+
+### The touched run on db26fe4ae (557 files, 30 min per file): what it found, and what was done
+`touched: 551 of 557 PASS` (tout logs per file; the final run on 5292ced97 is the one accept.ts reads). The six not green:
+- **src/game/gen2/towerWallNormal.test.ts** `not ok 2 ... Easy runs an end on into the right (mirrored) wall by rule 4d: []` — MINE (passes on
+  e2151c7aa). Entry 3's mirrored Easy lay held a catch 526-697 @10590 16 px over its neighbour 312-492 @10606 across a 34 px crack: a
+  walk-under joint the band rule now refuses; the re-lay no longer needs rule 4d there, so the test's CONTROL lost its shape. Fixed the test's
+  own way (the lead's (a)): reference/qa-reports/ENG-31FIX/probes/find4dNormal.mts on db26fe4ae with the TEMP __towerDump hook (never committed):
+  `entry 30 seed 164: as dumped: easy 4d 1, normal 4d 0; mirrored: easy 4d 1, normal 4d 0  <== FITS`; fixture
+  towerWallNormal.entry30.fixture.json, ASSERTIONS UNCHANGED, `# pass 5 # fail 0` (a3873cd05; logs/1212/find4d-db26fe4ae.txt).
+- **tools/engine/libstage.test.ts** `not ok 4 ... 3-1 seed 5: clean on both = listed / true !== false` — MINE (green on base): the in-order rebuild
+  did not re-search, and on the new tower seed 5 (and 7) are clean but were unlisted. Swept 1-292 on db26fe4ae with the list's own keep rule
+  (4 workers): **kept 234 of 292** (the finish probe refused 57); every one of the 100 listed seeds kept. Seeds 5 and 7 (the only ones in
+  libstage's range 1-12) ADDED after the 100, index 100 and 101, no index moved (the lead's (i)): `combined 102 of 102 ordered seeds`
+  (5292ced97). Lock 3-1 vs db26fe4ae, layouts 16: `lock: 1/1 stages unchanged`. **Named plainly: 132 more kept seeds in 1-292 are unlisted** —
+  some stale from before ENG-FALL (the list was written when its search kept 100 by seed 292), some new on this tower; which is which is
+  unknown without a base sweep. On the lead's STATUS Next ('3-1's list against its keep rule: list size, CI minutes, who owns it').
+- **src/game/mixer/stumps.test.ts, src/game/mixer/support.test.ts** — INHERITED: red on main db2b3351a alone, `# pass 3 # fail 2`
+  (logs/1212/mixer-base-db2b3351a.txt); on ciTests.known.json (not in CI); fixed on ENG-CI's 9649a7bfd, which rides 3-9 with this (the lead).
+- **tools/validate/validate.test.ts** `# pass 38 # fail 5` — INHERITED: the same 5 on main alone (logs/1212/validate-base-db2b3351a.txt); on
+  ciTests.known.json.
+- **src/game/gen2/darkBots.test.ts** — my per-file timeout (1800 s) under load; the final run gives it 3600 s.
 
 ### Step c: the trace (logs/1212/trace/)
 4-1 expert Normal seed 10, head 5f27161e0 vs base db2b3351a, FT_TRACE + FT_FRAMES, and the stuck list with y:
