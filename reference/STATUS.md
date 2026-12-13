@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -50,7 +50,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
-1b. ENG-BAT (the bat's glow baked once, the salamander's font, the friends' root framing; DIRECT-39 merges it) in the first free lane.
+1b. ENG-BAT (the bat's glow, the salamander's font, the friends' root framing, the want lines on Normal; DIRECT-39 merges it) in the first free lane.
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
@@ -465,3 +465,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ends ~0:30-1:00 AM. It offered to break the one-hash and one-long-run rules; RULED (C): rules as set, new hard stop 1:30 AM
   (3-9's release can't start before ~1 AM anyway); not done by then = ENG-FALL rides the next release. Its 10 PM reminder trigger
   could not be found to move (not this session's); the new stop went by message.
+- 9:06 PM FOURTH PIECE FAULT from DIRECT-39's real-page trace (adult Normal, fresh save): the bat was calmed and its line never said.
+  The lead CHECKED engine.ts at 1c3043be7: ~5228/5232 send the want's point and calmed lines through a BARE guide(), which Tips
+  (Normal's default) drops; sayLaid(text, s, 'Dot') is the engine's own door for a level's laid line (the ENG-36K note, ~10900).
+  ENG-BAT job 4 (brief updated; 1 h 45, hard stop 3 h). DIRECT-39's OWN fault, fixing in data: its pair cards laid 100-120 px apart
+  queue ~3 s each, so Pokey's halves came 680-1770 px late; each second card ~950 px after its first, beats 7-10 move 1,200 px east,
+  one more flag; width 22,800; bots, trace and stills again.

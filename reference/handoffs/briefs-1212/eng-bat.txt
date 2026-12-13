@@ -1,5 +1,6 @@
-ENG-BAT: THREE PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE), THE SALAMANDER'S BARE FONT,
-AND THE FRIENDS' ROOT ARRIVING UNDER THE HUD SIDEWAYS. Engine line, Opus 5.5 high. Budget 1 h 30 from GO, hard stop 3 h.
+ENG-BAT: FOUR PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE), THE SALAMANDER'S BARE FONT,
+THE FRIENDS' ROOT ARRIVING UNDER THE HUD SIDEWAYS, THE WANT KIT'S LINES DROPPED ON NORMAL. Engine line, Opus 5.5 high.
+Budget 1 h 45 from GO, hard stop 3 h.
 The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
 
 READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
@@ -31,6 +32,11 @@ coming piece (the root and its bats) below the HUD band (cameraFollow.ts HUD_BAN
 follow. The game already does this for a latched cradle (ENG-38B) and a thrown bead (ENG-38A): reuse that way, no second camera
 rule. Proof: stills of 3-77 at the same moments sideways and upright, base and head; a planted RED (the framing line out: the root's
 drawn top is under HUD_BAND at the bats' arrival). Every level that lays a root meets this, so it is the piece's, not the level's.
+JOB 4: the want kit's lines are sent BARE: engine.ts ~5228 `this.guide(say.point, 4)` and ~5232 `this.guide(say.calmed, 4)` (the
+lead CHECKED at 1c3043be7). A bare guide line is engine story chatter that Tips, Normal's default, drops (dotGuideHelp.ts
+helpAllows; the note at sayLaid, ~10900). DIRECT-39's real-page trace: on Normal the bat was calmed and 'Look! It's copying you.'
+was never said. Fix: both through sayLaid(text, s, 'Dot') (the level's own laid line), as 3-6's crouch lines were (ENG-36K). A
+planted RED: on Normal with Tips, a want's point and calmed lines reach her queue; bare, they do not.
 NOT YOURS: level data (t-direct-39 is DIRECT-39's), the parade's runner rows, the crowd's size, art files.
 
 CHECKPOINT (a) within 15 min: the change in a few lines and the test; then build (no wait needed for so small a job unless
