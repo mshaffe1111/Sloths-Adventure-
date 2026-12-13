@@ -1,0 +1,38 @@
+{"stage":"2-1","bot":"child","setting":"normal","seed":1,"skill":"upstream","on":"shrine lives 0 t 353.2","off":"shrine lives 3 t 407","onClean":true,"offClean":true,"moreLives":3}
+{"stage":"2-1","bot":"child","setting":"normal","seed":2,"skill":"upstream","on":"shrine lives 1 t 365.2","off":"shrine lives 1 t 374","onClean":true,"offClean":true,"moreLives":0}
+{"stage":"2-1","bot":"child","setting":"normal","seed":3,"skill":"upstream","on":"shrine lives 3 t 404.4","off":"shrine lives 9 t 474.2","onClean":true,"offClean":true,"moreLives":6}
+{"stage":"2-1","bot":"child","setting":"normal","seed":4,"skill":"upstream","on":"shrine lives 2 t 372.1","off":"shrine lives 10 t 552.8","onClean":true,"offClean":true,"moreLives":8}
+{"stage":"2-1","bot":"child","setting":"normal","seed":5,"skill":"upstream","on":"shrine lives 1 t 377.5","off":"shrine rescued lives 8 t 428.7","onClean":true,"offClean":false,"moreLives":7}
+{"stage":"2-1","bot":"child","setting":"normal","seed":7,"skill":"upstream","on":"shrine lives 0 t 362.3","off":"shrine rescued lives 1 t 379.4","onClean":true,"offClean":false,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":8,"skill":"upstream","on":"shrine lives 0 t 379.6","off":"shrine rescued lives 1 t 461.3","onClean":true,"offClean":false,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":9,"skill":"upstream","on":"shrine lives 5 t 451.8","off":"shrine lives 8 t 503.4","onClean":true,"offClean":true,"moreLives":3}
+{"stage":"2-1","bot":"child","setting":"normal","seed":10,"skill":"upstream","on":"shrine lives 0 t 355.7","off":"shrine lives 1 t 399.3","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":11,"skill":"upstream","on":"shrine rescued lives 0 t 404","off":"shrine rescued lives 9 t 531.9","onClean":false,"offClean":false,"moreLives":9}
+{"stage":"2-1","bot":"child","setting":"normal","seed":12,"skill":"upstream","on":"shrine lives 0 t 366.4","off":"shrine lives 15 t 648.3","onClean":true,"offClean":true,"moreLives":15}
+{"stage":"2-1","bot":"child","setting":"normal","seed":13,"skill":"upstream","on":"shrine lives 0 t 380.6","off":"shrine lives 6 t 502.3","onClean":true,"offClean":true,"moreLives":6}
+{"stage":"2-1","bot":"child","setting":"normal","seed":14,"skill":"upstream","on":"shrine lives 1 t 379.7","off":"shrine lives 9 t 545","onClean":true,"offClean":true,"moreLives":8}
+{"stage":"2-1","bot":"child","setting":"normal","seed":17,"skill":"upstream","on":"shrine lives 0 t 331.9","off":"shrine rescued lives 12 t 425.1","onClean":true,"offClean":false,"moreLives":12}
+{"stage":"2-1","bot":"child","setting":"normal","seed":18,"skill":"upstream","on":"shrine lives 0 t 350","off":"shrine lives 1 t 356.9","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":19,"skill":"upstream","on":"shrine lives 0 t 365.1","off":"shrine rescued lives 10 t 494","onClean":true,"offClean":false,"moreLives":10}
+{"stage":"2-1","bot":"child","setting":"normal","seed":20,"skill":"upstream","on":"shrine lives 1 t 368","off":"shrine lives 0 t 358.9","onClean":true,"offClean":true,"moreLives":-1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":21,"skill":"upstream","on":"shrine lives 0 t 364.4","off":"shrine lives 1 t 393","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":22,"skill":"upstream","on":"shrine lives 1 t 361","off":"shrine lives 7 t 424.2","onClean":true,"offClean":true,"moreLives":6}
+{"stage":"2-1","bot":"child","setting":"normal","seed":23,"skill":"upstream","on":"shrine lives 0 t 345.6","off":"shrine lives 0 t 357.4","onClean":true,"offClean":true,"moreLives":0}
+{"stage":"2-1","bot":"child","setting":"normal","seed":24,"skill":"upstream","on":"shrine lives 0 t 361.5","off":"shrine rescued lives 0 t 386.8","onClean":true,"offClean":false,"moreLives":0}
+{"stage":"2-1","bot":"child","setting":"normal","seed":25,"skill":"upstream","on":"shrine lives 0 t 368.4","off":"shrine lives 3 t 410.9","onClean":true,"offClean":true,"moreLives":3}
+{"stage":"2-1","bot":"child","setting":"normal","seed":26,"skill":"upstream","on":"shrine lives 0 t 366.6","off":"shrine rescued lives 11 t 524","onClean":true,"offClean":false,"moreLives":11}
+{"stage":"2-1","bot":"child","setting":"normal","seed":27,"skill":"upstream","on":"shrine lives 0 t 357.4","off":"shrine lives 8 t 467.8","onClean":true,"offClean":true,"moreLives":8}
+{"stage":"2-1","bot":"child","setting":"normal","seed":28,"skill":"upstream","on":"shrine lives 1 t 351.6","off":"shrine lives 1 t 368.2","onClean":true,"offClean":true,"moreLives":0}
+{"stage":"2-1","bot":"child","setting":"normal","seed":29,"skill":"upstream","on":"shrine lives 0 t 361.6","off":"shrine lives 4 t 423.1","onClean":true,"offClean":true,"moreLives":4}
+{"stage":"2-1","bot":"child","setting":"normal","seed":30,"skill":"upstream","on":"shrine lives 0 t 346.7","off":"shrine lives 3 t 436.6","onClean":true,"offClean":true,"moreLives":3}
+{"stage":"2-1","bot":"child","setting":"normal","seed":31,"skill":"upstream","on":"shrine lives 1 t 362.5","off":"shrine lives 2 t 403.9","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":32,"skill":"upstream","on":"shrine lives 1 t 360.7","off":"shrine lives 12 t 492.1","onClean":true,"offClean":true,"moreLives":11}
+{"stage":"2-1","bot":"child","setting":"normal","seed":33,"skill":"upstream","on":"shrine lives 0 t 359.6","off":"shrine lives 3 t 399.9","onClean":true,"offClean":true,"moreLives":3}
+{"stage":"2-1","bot":"child","setting":"normal","seed":34,"skill":"upstream","on":"shrine lives 0 t 342","off":"shrine lives 11 t 484.7","onClean":true,"offClean":true,"moreLives":11}
+{"stage":"2-1","bot":"child","setting":"normal","seed":35,"skill":"upstream","on":"shrine lives 1 t 376.6","off":"shrine rescued lives 9 t 496.4","onClean":true,"offClean":false,"moreLives":8}
+{"stage":"2-1","bot":"child","setting":"normal","seed":36,"skill":"upstream","on":"shrine lives 1 t 358.4","off":"shrine lives 1 t 368.5","onClean":true,"offClean":true,"moreLives":0}
+{"stage":"2-1","bot":"child","setting":"normal","seed":37,"skill":"upstream","on":"shrine lives 2 t 362.7","off":"shrine lives 3 t 413.8","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":38,"skill":"upstream","on":"shrine lives 1 t 373","off":"shrine lives 2 t 380.7","onClean":true,"offClean":true,"moreLives":1}
+{"stage":"2-1","bot":"child","setting":"normal","seed":40,"skill":"upstream","on":"shrine lives 0 t 371.1","off":"shrine lives 9 t 492.6","onClean":true,"offClean":true,"moreLives":9}
+EXIT 0
+EXIT 0

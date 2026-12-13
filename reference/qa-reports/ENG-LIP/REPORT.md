@@ -1,0 +1,107 @@
+# ENG-LIP: the lip hoist caught a sloth walking off a ledge's end (engine line)
+
+Branch t-eng-lip, base e04569e28 (ENG-39B's accepted head). Brief: reference/handoffs/briefs-1212/eng-lip.txt (lead branch).
+STATUS: DRAFT, filled as the runs land. Checkpoint (b) pending.
+
+## The fault (CHECKED in code and in frames)
+engine.ts's solid-block loop, the lip hoist (`lipL` / `lipR`, only where `stepHelp` is on): a body a little way over a block's corner
+(within LIP_IN, 13 px) with its feet just under the top (more than 6 px, `blockBeside`; up to `forgive.mantle`) is lifted onto the top.
+It never asked which way he was going. A sloth walking (or hopping) OFF a block's end is in exactly that spot on his second frame in the
+air, so he was put back on the lip; walking on, again, every other frame. Slow walks (the pup carry on 3-79) stick for 40 s; at full
+speed the hoist still catches him once on many steps (a one-frame hitch back up the step he is walking down).
+
+## The fix (engine.ts, fee74e33e)
+- `leftFloorId` / `leftFloorVx` (engine.ts:1046-1049): the floor he last stood on and its carry then, set at the platform-collision
+  reset (engine.ts:3134-3135), cleared by a climb, hang or swing (engine.ts:3104).
+- `lipL` / `lipR` (engine.ts:3053-3060) refuse that floor's lip only when (a) it is the floor he has just left, (b) his speed against it
+  (p.vx less its carry when he left) is away from it, and (c) his thumb is not pressed back toward it.
+- Kept as before (each from the frames, below): a jump off a log or pad (not a solid block, never in this loop); coming over ANOTHER
+  block's corner in the air; a slip a pixel off an end with the thumb turned back (2-2 child N 1, t 110.4).
+- Tests: src/game/lipWalkOff.test.ts, from 25193ec42 unchanged (2 cases), plus one Normal case: the thumb turned back still takes the
+  lip (RED with (c) left out: "at 2931, 580").
+
+## Why the tried fix (25193ec42, world p.vx) was wrong, and the lead's hint (CHECKED in frames)
+The tried fix refused every hoist with p.vx away from the block. Traced on e04569e28 with it (scratch, `__LIPMODE` 1; logs/part-river.txt):
+every 2-1 riverRide case parts at the SAME place, 2-1 x ~3,386, seconds into the stage (adult N 16 t 15.9; child N 16, 15, 39, 6, 11 at
+t 25-39). He runs off a higher step (block 11, top 696, sitting on block 10) and flies over block 10's far corner moving right at 268 px/s,
+carry 0, and the base hoists him 8 px back up onto block 10; either way he ends on block 12 just past it. Not a log's carried speed (the
+lead's hint): a fly-over of ANOTHER block's corner, which re-timed every 2-1 run before the river. Refusing only the floor he has just left,
+4 of those 7 runs never part from the base at all. One refinement came from the frames: 2-2 child N 1, t 110.4, slides 1 px off block 40's
+left end while pressing back right; the base caught him (right), the walked-off rule alone dropped him in the water (3 -> 6 lives): the
+thumb turned back keeps the hoist (c).
+
+## The moved lines (each traced to the frame where base and head part; logs/trace-*.txt, the tracer reference/qa-reports/ENG-LIP/tools/)
+How a line is traced: the same run on e04569e28's physics (`__LIPMODE` 0) and on the fix (3), frame by frame (x, y, speed, footing,
+thumb), on one instrumented copy of the fixed engine.ts (tools/trace-engine.diff); the first frame they differ is printed with the
+refused hoist there and where each lands next (tools/lipPart2.mts). Every parting found is a refused hoist on the floor he had just
+left, going away, thumb not turned back; none is a hoist he needed (no log, pad, carrier or climb: those are never refused).
+
+### The tests (CHECKED; logs/head-ride-tier.txt, trace-*.txt, plant-*.txt)
+| line | base | head | kind | the frame where they part |
+|---|---|---|---|---|
+| pupCarry.test (normal), planted RED | RED: "at 2938, 523", 40 s at the lip | GREEN 3/3 | the fault | 3-79's bank, x 2,944: walking left off its end with the pup, put back every other frame |
+| lipWalkOff.test (2 + 1 new) | RED (normal) | GREEN 3/3 | the fault | as above; the new case: thumb turned back still takes the lip (RED without (c)) |
+| riverRide #44 + #48: 2-1 child N 11 crosses clean | shrine, 0 rescues, 1 life | rescued at x 19,465 (back river), 0 lives | LEANED ON THE FAULT | t 80.03, x 8,057: hops straight up from block 37, thumb right 3 frames in the air, lets go; comes down past 37's right corner going away (170 px/s, no thumb); base put him back on 37, the fix lets him down to block 36 (50 px below). 130 s later at 2-1's back river the child bot boards the logs running back at him, is carried back to the bank, re-boards, for 40 s, and is rescued: no lip event there; the base met that river at another log phase |
+| riverRide #49: upstream plant, child N 16 'rescued' off | rescued (set down 8 times at x 25,836) | shrine, 0 rescues, +6 lives | LEANED ON THE FAULT | t 364.17, x 25,429: off bank 106's right end coasting (58 px/s, no thumb) toward the river; base put him back on the bank, again and again, until the stuck rule rescued him. The other three: +12, +11, +10 more lives (bar 5+) |
+| padRide #24: waitRise plant, seeds 1,4,6,7,20,26,39 | each loses more without it | 7 and 26 run the same on and off | LEANED ON THE FAULT | seed 7: t 83.13, x 8,605, walking off block 32 to block 33 (53 px below), thumb right (away); seed 26: t 41.10, x 3,635, off block 10's end over a 113 px gap: base put him back on 10, the fix drops him in (set back, no life) and the run finishes on 0 lives, not 3. On head 1, 4, 6, 20, 39 still separate, 15 (+4) and 19 (+2) newly do, net +14 lives over 40 |
+| tierBots 'every committed run replays' (1-1 calibration) | 200/200 | 34 moved | LEANED ON THE FAULT | each below |
+| KID_RUNS_59 (firstTimerBot.test) | 14,13,17,18,5,5 | the same | none | no run parts |
+| helpBots 3-79 / 3-78, seeds 1-12 | every line 12/12 | every line 12/12 | none (13 runs on 3-79 faster: kid N 1 34.4 -> 20 s, the fault itself; 3 runs on 3-78 within 0.2 s) | logs/helpBots-*.txt |
+
+### The 1-1 calibration: 34 of 200 runs moved (all LEANED ON THE FAULT; logs/trace-calibration-34.txt)
+Each walks or runs off a step's end going away; the base put him back on it for a frame or more; on head he goes down to the step below,
+or lands on the same floor by the early stages' wider landing (engine.ts assistNow: Easy, and World 1 fading out), as a player would. None is hurt at the parting.
+
+| line | base | head | kind | the frame where they part |
+|---|---|---|---|---|
+| 1-1 child easy v2 | 274.4 s, lives 0, put-backs 0 | 293.8 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 53.367, x 5726: off #20's left end, 39 px/s away, thumb none, carry 0; base back on #20 (top 1297); fix on #25 (top 1350) (the step below) |
+| 1-1 child easy v4 | 308.8 s, lives 0, put-backs 0 | 314.8 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 125.967, x 14374: off #57's right end, 267.7 px/s away, thumb right, carry 0; base back on #57 (top 637); fix on #57 (top 637) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child easy v12 | 306.5 s, lives 0, put-backs 0 | 294 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 173.9, x 19450: off #81's right end, 58.3 px/s away, thumb none, carry 0; base back on #81 (top 1033); fix on #84 (top 1087) (the step below) |
+| 1-1 child easy v19 | 293.7 s, lives 0, put-backs 0 | 289.5 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 31.733, x 4384: off #17's right end, 267.7 px/s away, thumb right, carry 0; base back on #17 (top 1479); fix on #22 (top 1533) (the step below) |
+| 1-1 child normal v3 | 402.6 s, lives 0, put-backs 5 | 396.5 s, lives 0, put-backs 4 | LEANED ON THE FAULT | t 64.533, x 5889: off #24's right end, 285 px/s away, thumb right, carry 0; base back on #24 (top 1336); fix on #24 (top 1336) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v10 | 401.3 s, lives 0, put-backs 2 | 377 s, lives 0, put-backs 3 | LEANED ON THE FAULT | t 21.8, x 1735: off #7's left end, 60 px/s away, thumb none, carry 0; base back on #7 (top 1488); fix on #13 (top 1556) (the step below) |
+| 1-1 child normal v13 | 387.8 s, lives 0, put-backs 1 | 433.9 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 90, x 7361: off #27's right end, 267.7 px/s away, thumb right, carry 0; base back on #27 (top 1370); fix on #27 (top 1370) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v14 | 367.6 s, lives 0, put-backs 1 | 367.4 s, lives 0, put-backs 4 | LEANED ON THE FAULT | t 39.367, x 3635: off #15's left end, 52.3 px/s away, thumb none, carry 0; base back on #15 (top 1418); fix on #19 (top 1486) (the step below) |
+| 1-1 child normal v19 | 396.7 s, lives 0, put-backs 4 | 428.8 s, lives 0, put-backs 5 | LEANED ON THE FAULT | t 38.7, x 3677: off #16's right end, 285 px/s away, thumb none, carry 0; base back on #16 (top 1487); fix on #15 (top 1541) (the step below) |
+| 1-1 child normal v20 | 408.3 s, lives 0, put-backs 0 | 394.4 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 63.167, x 5186: off #22's right end, 267.7 px/s away, thumb right, carry 0; base back on #22 (top 1398); fix on #22 (top 1398) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v22 | 405.8 s, lives 0, put-backs 6 | 408.6 s, lives 0, put-backs 7 | LEANED ON THE FAULT | t 175.767, x 11866: off #49's right end, 267.7 px/s away, thumb right, carry 0; base back on #49 (top 943); fix on #49 (top 943) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v24 | 416.5 s, lives 0, put-backs 4 | 442.1 s, lives 0, put-backs 4 | LEANED ON THE FAULT | t 145.3, x 10111: off #42's right end, 267.7 px/s away, thumb none, carry 0; base back on #42 (top 1028); fix on #42 (top 1028) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v27 | 385.5 s, lives 0, put-backs 5 | 384.9 s, lives 0, put-backs 5 | LEANED ON THE FAULT | t 168.633, x 13365: off #55's right end, 267.7 px/s away, thumb right, carry 0; base back on #55 (top 1141); fix on #59 (top 1209) (the step below) |
+| 1-1 child normal v30 | 441.8 s, lives 0, put-backs 4 | 441.1 s, lives 0, put-backs 4 | LEANED ON THE FAULT | t 77.067, x 6094: off #26's right end, 285 px/s away, thumb right, carry 0; base back on #26 (top 1334); fix on #37 (top 1404) (the step below) |
+| 1-1 child normal v34 | 402.9 s, lives 0, put-backs 4 | 397 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 311.8, x 25831: off #120's right end, 285 px/s away, thumb none, carry 0; base back on #120 (top 755); fix on #120 (top 755) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 child normal v36 | 409 s, lives 0, put-backs 2 | 415.2 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 159.067, x 12811: off #57's left end, 60 px/s away, thumb none, carry 0; base back on #57 (top 1081); fix on #56 (top 1134) (the step below) |
+| 1-1 child normal v38 | 388.6 s, lives 0, put-backs 2 | 419 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 101.633, x 6803: off #23's right end, 285 px/s away, thumb right, carry 0; base back on #23 (top 1349); fix on #29 (top 1417) (the step below) |
+| 1-1 child normal v40 | 423.4 s, lives 0, put-backs 6 | 427.3 s, lives 0, put-backs 5 | LEANED ON THE FAULT | t 238.767, x 18896: off #82's left end, 52.3 px/s away, thumb none, carry 0; base back on #82 (top 965); fix on #90 (top 1033) (the step below) |
+| 1-1 middle easy v7 | 192 s, lives 0, put-backs 1 | 197.7 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 21.967, x 3984: off #15's left end, 60 px/s away, thumb none, carry 0; base back on #15 (top 1196); fix on #19 (top 1250) (the step below) |
+| 1-1 middle easy v9 | 193.6 s, lives 0, put-backs 0 | 191.1 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 71.667, x 11906: off #50's left end, 91.7 px/s away, thumb none, carry 0; base back on #50 (top 1031); fix on #49 (top 1085) (the step below) |
+| 1-1 middle easy v11 | 215 s, lives 0, put-backs 0 | 208.1 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 87.5, x 16094: off #66's right end, 267.7 px/s away, thumb right, carry 0; base back on #66 (top 700); fix on #72 (top 755) (the step below) |
+| 1-1 middle easy v21 | 194.3 s, lives 0, put-backs 0 | 194.7 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 149.633, x 26812: off #115's right end, 285 px/s away, thumb right, carry 0; base back on #115 (top 654); fix on #114 (top 706) (the step below) |
+| 1-1 middle easy v27 | 194.8 s, lives 0, put-backs 0 | 194.6 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 170.767, x 30389: off #132's right end, 267.7 px/s away, thumb right, carry 0; base back on #132 (top 766); fix on #132 (top 766) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 middle normal v3 | 206.4 s, lives 0, put-backs 1 | 213.5 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 36.1, x 5558: off #23's right end, 267.7 px/s away, thumb right, carry 0; base back on #23 (top 1336); fix on #23 (top 1336) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 middle normal v8 | 199.2 s, lives 0, put-backs 0 | 197.5 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 23.867, x 3764: off #16's left end, 48.3 px/s away, thumb none, carry 0; base back on #16 (top 1425); fix on #20 (top 1493) (the step below) |
+| 1-1 middle normal v16 | 214.4 s, lives 0, put-backs 0 | 220.9 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 135.567, x 21006: off #96's right end, 285 px/s away, thumb right, carry 0; base back on #96 (top 1166); fix on #96 (top 1166) (the same floor: the early stages' wider landing, assistNow, catches him; not the hoist) |
+| 1-1 middle normal v17 | 198.1 s, lives 0, put-backs 1 | 194 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 94.4, x 15518: off #69's left end, 48.3 px/s away, thumb none, carry 0; base back on #69 (top 1001); fix on #76 (top 1069) (the step below) |
+| 1-1 middle normal v24 | 200.8 s, lives 0, put-backs 0 | 197.7 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 26.2, x 5244: off #19's right end, 285 px/s away, thumb right, carry 0; base back on #19 (top 1334); fix on #23 (top 1402) (the step below) |
+| 1-1 middle normal v33 | 214.8 s, lives 0, put-backs 1 | 202.1 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 46.6, x 7517: off #30's left end, 60 px/s away, thumb none, carry 0; base back on #30 (top 1112); fix on #34 (top 1180) (the step below) |
+| 1-1 expert normal v3 | 176.1 s, lives 0, put-backs 1 | 169.3 s, lives 0, put-backs 1 | LEANED ON THE FAULT | t 55.667, x 10251: off #45's right end, 94.3 px/s away, thumb none, carry 0; base back on #45 (top 1039); fix on #46 (top 1064) (the step below) |
+| 1-1 expert normal v6 | 163.8 s, lives 0, put-backs 1 | 169.1 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 88.5, x 16477: off #73's right end, 94.3 px/s away, thumb none, carry 0; base back on #73 (top 990); fix on #75 (top 1019) (the step below) |
+| 1-1 expert normal v13 | 172.6 s, lives 0, put-backs 0 | 173.6 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 152.7, x 29501: off #132's right end, 94.3 px/s away, thumb none, carry 0; base back on #132 (top 757); fix on #133 (top 785) (the step below) |
+| 1-1 expert normal v29 | 161.2 s, lives 0, put-backs 0 | 169.6 s, lives 0, put-backs 0 | LEANED ON THE FAULT | t 38.233, x 7261: off #27's right end, 285 px/s away, thumb right, carry 0; base back on #27 (top 1244); fix on #33 (top 1312) (the step below) |
+| 1-1 expert normal v36 | 180.7 s, lives 0, put-backs 0 | 177.7 s, lives 0, put-backs 2 | LEANED ON THE FAULT | t 14.367, x 2573: off #5's right end, 267.7 px/s away, thumb right, carry 0; base back on #5 (top 1557); fix on #3 (top 1557) (the step below) |
+
+
+### castBots, all ten worlds, seeds 1-8, base vs head
+PENDING.
+
+
+## Proof table
+...
+
+## Found, not mine
+...
+
+## Learned
+...
+
+## Hours and cost
+...

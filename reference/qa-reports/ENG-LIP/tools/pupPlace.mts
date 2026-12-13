@@ -1,0 +1,33 @@
+// the lipWalkOff scenario (Normal) on the instrumented engine, base (mode 0) and fix (mode 3): prints a PLACE line for lipshoot (pup held)
+const wt = process.argv[2];
+await import(`${wt}/src/game/headlessDom.ts`);
+const { setDifficulty } = await import(`${wt}/src/game/difficulty.ts`);
+const { RealPlay, withFixtureConfig } = await import(`${wt}/src/game/realPlay.ts`);
+const { DIRECT_LEVELS } = await import(`${wt}/src/game/direct/registry.ts`);
+const { threadFixtureLevel } = await import(`${wt}/src/game/threadFixtureStage.ts`);
+const { PANGOLIN_ROW, PANGOLIN_TOY, pangolinToyLayout } = await import(`${wt}/src/game/direct/pangolinHarness.ts`);
+const { LIP_IN } = await import(`${wt}/src/game/engine.ts`);
+const go = (mode: number) => {
+  (globalThis as any).__LIPMODE = mode;
+  (globalThis as any).__lip = [];
+  setDifficulty('normal');
+  const noMum = (L: any) => ({ ...L, beats: L.beats.map(({ wants: _w, ...b }: any) => b) });
+  DIRECT_LEVELS[PANGOLIN_TOY] = { id: PANGOLIN_TOY, layouts: [{ normal: noMum(pangolinToyLayout('normal')), easy: noMum(pangolinToyLayout('easy')) }] };
+  const r = withFixtureConfig(threadFixtureLevel(PANGOLIN_TOY), () => new RealPlay(PANGOLIN_TOY, 1));
+  const e = r.e as any; const p = e.player;
+  for (let i = 0; i < 900 && !(p.grounded && p.y === PANGOLIN_ROW.bank.y && p.x >= PANGOLIN_ROW.pup - 10); i++) r.frame(p.x > PANGOLIN_ROW.bank.x - 60 && p.x < PANGOLIN_ROW.bank.x && p.grounded ? { right: true, press: true, jump: true } : { right: true, jump: !p.grounded });
+  for (let i = 0; i < 15; i++) r.frame();
+  r.frame({ punch: true });
+  for (let i = 0; i < 10; i++) r.frame();
+  for (let i = 0; i < 120 && p.x > PANGOLIN_ROW.bank.x - p.width / 2 + LIP_IN - 6; i++) r.frame({ left: true });
+  (globalThis as any).__fw = { t0: 0, t1: 1e9, rows: [] };
+  for (let i = 0; i < 20; i++) r.frame({ left: true });
+  return { rows: (globalThis as any).__fw.rows, lip: (globalThis as any).__lip, block: e.platforms.find((z: any) => z.x === PANGOLIN_ROW.bank.x && z.y === PANGOLIN_ROW.bank.y) };
+};
+const a = go(0), b = go(3);
+const key = (q: any) => q && `${q.t} ${q.x} ${q.y} ${q.vx} ${q.vy} ${q.g}`;
+let i = 0; while (i < a.rows.length && key(a.rows[i]) === key(b.rows[i])) i++;
+const ev = b.lip.filter((x: any) => x.refused)[0];
+console.log(`part row ${i} t ${a.rows[i]?.t}; refused ${JSON.stringify(ev)}`);
+console.log(`base after: ${JSON.stringify(a.rows[a.rows.length - 1])}\nfix after: ${JSON.stringify(b.rows[b.rows.length - 1])}`);
+console.log('PLACE ' + JSON.stringify({ case: 'pupCarry 3-79 normal (lipWalkOff)', stage: '3-79', variant: 1, setting: 'normal', pup: true, block: ev?.plat, top: ev?.py, side: 'L', partT: a.rows[i]?.t, base: 'put back on the bank lip', head: 'down to the floor', rows: a.rows.slice(0, i + 1).map((r: any) => ({ t: r.t, x: r.x, y: r.y, vx: r.vx, vy: r.vy, g: r.g, on: r.on, L: r.L, R: r.R, J: r.J, JH: r.JH })) }));
