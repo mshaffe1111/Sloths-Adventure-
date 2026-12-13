@@ -10,7 +10,7 @@
  * A miss lands soft on the hollow's moss, deep under the far side, and a vine on the near wall climbs him back up (never a life).
  * Easy: each gap narrower (the mix: Easy softens, never removes).
  *
- * Read by leafRow.test.ts (validateStage with and without the leaf, both settings) and tools/inspect/fallsBots.ts (castBots' bots on it).
+ * Read by dotShow.test.ts (P7: her flight, the real engine), leafRow.test.ts (validateStage with and without the leaf, both settings) and tools/inspect/fallsBots.ts (castBots' bots on it).
  */
 import type { Beat, DirectLayout, Setting } from './lay.ts';
 
@@ -26,6 +26,8 @@ export const LEAF_ROW = {
   /** a hollow's moss floor this far under its far side (past a double jump up: 190 px, physics.ts reachJump), and the vine on its near
    *  wall this far in from the near edge */
   deep: 250, vineIn: 30,
+  /** Dot's show (P7): from this far before the step-off's edge, to this far past its far edge (where a leaf from the edge lands) */
+  showBack: 80, showLand: 90,
 } as const;
 
 /** the gaps as laid on a setting: near edge, far edge, the near and far floors and the hollow's floor */
@@ -53,6 +55,8 @@ export function leafToyLayout(setting: Setting): DirectLayout {
       ],
       climbs: [{ x: g.x0 + T.vineIn, top: g.near, bottom: g.hollow }],
       ...(i === 0 ? { says: [{ x: g.x0 - 220, text: 'I\'ve got you.', story: 'Dot' as const }, { x: g.x0 - 420, text: 'Your leaf! Hold Jump as you fall', teach: true as const }] } : {}),
+      // (P7: at the step-off, once, she flies over first to where he will land, and back)
+      ...(i === 0 ? { shows: [{ x: g.x0 - T.showBack, floor: g.near, to: { x: g.x1 + T.showLand, floor: g.far } }] } : {}),
       ...(i > 0 ? { flags: [{ x: x + 120, floor: g.near }] } : {}),
     });
     x = g.x1;

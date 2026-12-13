@@ -40,6 +40,7 @@ import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
+import type { ShowSpot } from '../pieces/showPiece.ts';
 import { GORGE_ART } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { beadFaults } from '../beadCheck.ts';
@@ -233,6 +234,10 @@ export interface Beat {
    *  then `active` s of gust; defaults GUST), and a chime post at each x of `chimes` on that floor, swinging before every gust and leaning
    *  with it. Checked (gustFaults): at least one chime, each on a floor and at or before the lane in the wind's way, the cycle with a warn
    *  and a quiet spell */
+  /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts, ENG-42A P7): the first time he stands at `x` on its `floor` (each visit), she flies
+   *  across to where he will land (`to`: x, and its floor), hovers there, and flies back. No words, no hold. Checked (showFaults): both
+   *  ends on a floor, the landing in view of him (SHOW_REACH) */
+  shows?: ShowSpot[];
   gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
@@ -326,7 +331,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
-  const cascades: FallsBox[] = [], sprays: FallsBox[] = [];
+  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [];
   const chimes: Array<{ x: number; y: number; zone: number }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
@@ -378,6 +383,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       gustRows.push({ zone: z, chimes: g.chimes, beat: b.name });
       for (const x of g.chimes) chimes.push({ x, y: g.floor, zone: zones.length - 1 });
     }
+    for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
@@ -521,6 +527,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the falls and the spray lifts: inside the world, a spray on a floor with its column clear, sprayFaults)
   const badFalls = sprayFaults(cascades, sprays, platforms, { width: L.width, height: L.height });
   if (badFalls.length) throw new Error(`direct level ${config.id}: ${badFalls.join('; ')}`);
+  // (Dot's shows: both ends on a floor, the landing in view, showFaults)
+  const badShows = showFaults(shows, platforms);
+  if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
@@ -570,7 +579,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -835,6 +844,22 @@ export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period
     if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY}`);
     const lo = z.dir > 0 ? z.x0 - CHIME_BEFORE : z.x0, hi = z.dir > 0 ? z.x1 : z.x1 + CHIME_BEFORE;
     if (x < lo || x > hi) out.push(`${at}: the chime at x ${x} is not in the lane or just before it in the wind's way`);
+  }
+  return out;
+}
+
+/** Dot flies at most this far across to show a landing (px: about a sideways screen, so where she hovers is in view of him) */
+export const SHOW_REACH = 900;
+/** Dot's shows' faults, in words (none: they may be laid): where he stands and where he will land each on a floor at its x, the landing
+ *  within SHOW_REACH of him */
+export function showFaults(shows: readonly ShowSpot[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const on = (x: number, y: number) => platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 1);
+  const out: string[] = [];
+  for (const s of shows) {
+    const at = `Dot's show at x ${s.x}`;
+    if (!on(s.x, s.floor)) out.push(`${at}: he stands on no floor at y ${s.floor}`);
+    if (!on(s.to.x, s.to.floor)) out.push(`${at}: its landing (x ${s.to.x}) is on no floor at y ${s.to.floor}`);
+    if (Math.abs(s.to.x - s.x) > SHOW_REACH) out.push(`${at}: its landing is ${Math.abs(s.to.x - s.x)} px off, over ${SHOW_REACH} (out of his view)`);
   }
   return out;
 }
