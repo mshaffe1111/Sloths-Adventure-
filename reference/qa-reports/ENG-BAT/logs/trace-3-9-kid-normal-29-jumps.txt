@@ -1,0 +1,14 @@
+  20.90 single from 5167,1070 hold 0.07 up 0.00 -> 5278,1070 ok
+  23.87 single from 5963,1010 hold 0.18 up 0.15 -> 6045,950 ok
+  25.13 single from 6131,950 hold 0.12 up 0.00 -> 6180,890 ok
+  33.37 single from 5800,1070 hold 0.10 up 0.00 -> 5874,1010 ok
+  34.63 single from 5981,1010 hold 0.16 up 0.00 -> 6056,950 ok
+  35.50 single from 6099,950 hold 0.13 up 0.00 -> 6201,890 ok
+  62.43 single from 10367,1070 hold 0.25 up 0.13 -> 10543,1070 ok
+  133.37 single from 15368,1070 hold 0.07 up 0.00 -> 15498,1070 ok
+  145.83 single from 18389,1070 hold 0.12 up 0.00 -> 18431,1016 ok
+  147.03 single from 18431,1016 hold 0.22 up 0.00 -> 18431,1016 FELL BACK
+  148.13 double from 18431,1016 hold 0.55 up 0.00 -> 18442,855 ok
+  156.03 single from 19275,828 hold 0.09 up 0.10 -> 19200,820 ok
+  157.53 single from 19250,820 hold 0.10 up 0.00 -> 19200,820 FELL BACK
+  159.00 single from 19211,820 hold 0.12 up 0.09 -> 19200,820 FELL BACK
