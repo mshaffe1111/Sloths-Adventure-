@@ -78,11 +78,11 @@ try {
       });
       const shot = async (name) => {
         await clear();
-        const file = path.join(outDir, `${toy}-${name}-${orient.id}.png`);
-        await page.screenshot({ path: file });
+        const file = path.join(outDir, `${toy}-${name}-${orient.id}.jpg`);
+        await page.screenshot({ path: file, type: 'jpeg', quality: 82 });
         console.log('shot', path.basename(file), JSON.stringify(await state()));
       };
-      const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.facing = f; e.lives = 9; p.invincibleTimer = 99; }, [x, y, facing]);
+      const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hurtTimer = 0; }, [x, y, facing]);
       await step(6000);
       await clear();
       if (toy === '3-79') {
