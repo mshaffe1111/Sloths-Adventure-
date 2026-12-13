@@ -36,7 +36,7 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 |---|---|---|
 | tsc | `EXIT 0` (tsc and generalitycheck re-run at 25193ec42 before its commit: 0 errors, PASS) | logs/F-tsc.txt |
 | generalitycheck | `26 literals, 26 known` `PASS` | logs/F-generality.txt |
-| touched run (413 files) | at e04569e28: `# tests 3452` `# pass 3441` `# fail 7` `# todo 4`. tierBots GREEN. The 7: validate.test 5 and stumps.test 1, all INHERITED (fail on the base db2b3351a too); pupCarry.test (normal) 1, ENG-LIP's own fault (the scripted walk off the bank sticks at the lip with the fix out; it passed at 25193ec42 with it, and the code between the two heads is the two lip lines). The lead's call on it: see the last line of this report | logs/F3-touched.txt |
+| touched run (413 files) | at e04569e28: `# tests 3452` `# pass 3441` `# fail 7` `# todo 4`. tierBots GREEN. The 7: validate.test 5 and stumps.test 1, all INHERITED (fail on the base db2b3351a too); pupCarry.test (normal) 1, ENG-LIP's own fault (the scripted walk off the bank sticks at the lip with the fix out; it passed at 25193ec42 with it, and the code between the two heads is the two lip lines). The lead's ruling 8:01 PM: (b), left RED unchanged as ENG-LIP's planted RED; ENG-LIP lands before 3-9's release | logs/F3-touched.txt |
 | castBots 3-79, seeds 1-12, all bots, both settings (at d59cb7840: the later code changes are the rim, which draws, and the watch line, which acts only on follow stages) | `want toy 3-79, every skill on: 0 bot/setting lines FAIL` (9 lines, each 12/12; every run's pup given and mum calmed) | logs/F-bots79-on.txt |
 | castBots 3-78, seeds 1-12, all bots, both settings | `want toy 3-78, every skill on: 0 bot/setting lines FAIL` (each 12/12; every run led home and calmed) | logs/F-bots78-on.txt |
 | planted B1: jumpRoll off | `skill jumpRoll OFF (planted): 9 bot/setting lines FAIL` | logs/F-bots79-off-jumpRoll.txt |
@@ -67,7 +67,7 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 - Old World 5 hazards the lip fix's shifted timing tripped (for the lead's engine list, also on the ENG-LIP page): the 5-7 child bot at its ~56 px waist-high steps (x ~17760, ~19007), and a spider over a 64 px drop on 5-9 (x ~18550).
 - 3-1 passes 0/8 on every bot on the base too (castBots seeds 1-8), so it is not this change.
 - stumps.test.ts "a log on a stump is thin and its stump meets its underside" fails on the base too (inherited).
-- Stray branch `t-eng-39b-kit` (4ce4ac9ee, also on t-eng-39b): my delete fails ("remote end hung up"). Please delete it.
+- Stray branch `t-eng-39b-kit` (4ce4ac9ee, also on t-eng-39b): my delete fails ("remote end hung up"). Left alone on the lead's word; it goes on Matt's list.
 
 ## Learned
 - Inserting a line into engine.ts's update, read the line after it: an `else if` hangs off whatever comes before it. The lock (layouts) and bots on your own world cannot see it; only the touched run did.
@@ -88,3 +88,5 @@ get_session reports `cost_usd 1.97` with 2.9 M cache-read tokens (REPORTED by ge
 - riverRide.test (2-1) 3 RED: against the flow child N 16,15,39,6,40,11 and adult N 16 no longer cross clean; child N 11 runs off the log front; the planted skill-off case no longer separates. padRide.test (2-2) 1 RED: the planted waitRise-off case. Base 55/55, with the fix 51/55, without 55/55.
 - tierBots.test "every committed run (all 200) replays exactly" (the 1-1 calibration) RED in the touched run with the fix; see Proof for its state after the revert.
 **For the job:** decide whether the walk-away hoist is part of riding (logs, pads) or a fault. Then fix the bots that leaned on it (2-1, 2-2) and re-run and recommit the 1-1 calibration (BOTS.md). 3-9 does not need it today: 3-79's bots pass without it, every line 12/12 at seeds 1-12.
+
+**The lead's ruling on pupCarry (8:01 PM ET): (b).** The case stays RED, unchanged: ENG-LIP's planted RED. ENG-LIP lands before 3-9's release. ENG-39B stops at e04569e28 + this report.
