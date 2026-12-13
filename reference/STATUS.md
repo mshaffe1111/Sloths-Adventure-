@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -523,3 +523,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   RULED: jobs 1-4 as one code head now (DIRECT-39 merges it); job 5 (a put-back landing is a FAIL) dry-run sized on scratch, then
   committed on top of ENG-LIP's accepted hash so the 1-1 calibration is recommitted once; job 5's bar = ENG-LIP's for a bot-wide
   change; 2 h from the merge. ENG-LIP's seed 11 (2-1 back river, the same file) is ruled at its (b).
+- 10:08 PM ENG-BAT jobs 1-4 CODE HEAD 7552dfd2e (stills 99f0b418f). CHECKED by the lead: the batArt.ts and engine.ts diff (the glow
+  baked once into a 72 px canvas, drawn 'lighter' at the same eye and size; both want lines through sayLaid); the 4x glow still before
+  and after reads identical (REPORTED max 2/255 per channel); the salamander's z and ? in Outfit 700. friendsBots 3-77 1-12 identical
+  (REPORTED). Its bar is running. DIRECT-39 merges 7552dfd2e PROVISIONALLY now for what does not depend on the bots: drawcheck 3-9,
+  the lines trace on Normal with Tips, beat 9 and every card frame re-shot; castBots 3-9 waits for ENG-LIP + job 5.
