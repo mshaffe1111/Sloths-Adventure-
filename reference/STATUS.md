@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -75,6 +75,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
    touched.ts misses whole-tree text readers (fonts.test) when a new src file is added (12-12: ENG-39B's bare font got past two runs);
    accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); accept.ts reads an inherited red against a
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   the engine's hint loop says only the LAST of several laid lines due in one frame, silently (engine.ts ~3614; DIRECT-39 12-13: two
+   lines on one moment); the 3-9 collar card was missed by the lead's 4:20 PM look (checked the line, not its subject);
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); the bots' set-down and fall-back loops on
@@ -152,3 +154,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   `want:<id>:calm` and per calm-walk part (no change to the walk); DIRECT-39 (level) re-lays the collar pair on a cub moment where the
   cub is on screen, its card bot's tap rule ignores the '+N' counter, then re-shoots. Hard stops: ENG-CAM39 7:15 PM, DIRECT-39 8:15 PM.
   3-9's "push" estimate now ~11:30 PM; Matt told.
+- 6:28 PM ENG-CAM39 job 4 (fdc498cc5: a want going calm closes its own cards; story moments want:<id>:calm/lie/collar/go/lift/beside/
+  done) + 4b (6993f9743: Say.on, a laid line waits on a moment, x a floor, checked at lay; Say.about EXPLICIT, the beat inference gone
+  after DIRECT-39 caught "Can we hurry?" tagged to sal2). DIRECT-39 re-lay 56f3226c1 (about bat/cub on the teach lines; the collar pair
+  on want:cub:collar): tests 55/55, castBots 1-12 every line 12/12, drawcheck PASS, want lines 6/6 (REPORTED); Dot's collar line LOST
+  (both lines due in one frame; the engine says only the last): Pokey's reply moves to want:cub:go; cards re-run.
