@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -489,3 +489,13 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   head 39/40: seed 11 never takes a 28 px hop up at the back river (x ~19,437-19,977; firsttimer.ts gate/tablePick, ENG-PLANT-c's
   class), a bot fault the base dodged by log phase. Owner ruled at (b); ENG-LIP names any full-set check that reads it. Timeline
   ACCEPTED: (b) ~10:45-11:00, final ~11:45 (past the 3 h budget, inside the 12:13 hard stop); no check cut.
+- 9:40 PM LANE LOOK 35 (the lead opened each branch). ENG-LIP 06e5ff7e6: REPORT draft READ; the moved-lines table names each
+  parting frame (34 calibration runs, riverRide #44/#48/#49, padRide #24), every one a refused hoist on the floor he just left, going
+  away; pictures (lipshoot) not pushed yet. Its 'found, not mine': the dev page's 1-1 after another world's stage builds a stand-in
+  layout (seed 9652), not checked on the release flow -> Next. DIRECT-39 b646571c2: the hurry pair tuned inside the ruling (Dot 11250
+  past the lane, Pokey 12000 past the wall; his answer was 713 px late), REPORT carries the rulings (89d7e5815). ENG-TOOLS 5292ced97:
+  lock16 98/102, moved only 1-1, 3-1, 4-1, 4-6 (REPORTED, as before); touched 163/167 started pass, 0 fail. ENG-42A 2c9c566b6:
+  bar table READ (bots 540/540, drawcheck 16/16 PASS, lock 102/102, planted REDs; REPORTED); touched so far: only stumps + support
+  (the known two, CHECKED in its log). Its story.test change READ: 'arrival >= 5' now counts the world's played stage panels (4-2's
+  falls lines move from the card into the stage, the story as long as before); storyNoTwice is stricter. ACCEPTED, not a loosening.
+  Look 36 armed.
