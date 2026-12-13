@@ -1,4 +1,4 @@
-# touched 9649a7bfd base db2b3351a (Sat Dec 12 18:49:29 EST 2026): touched.ts's 5 files less the 2 on ciTests.known.json (no CI runs them; their own logs: validate-head.txt, world1-after.txt), plus ciTests.test.ts and the 14 files now in CI
+# ci-set 9649a7bfd base db2b3351a (was labelled `# touched`; relabelled so accept.ts reads touched.txt, the touched.ts-form log) (Sat Dec 12 18:49:29 EST 2026): touched.ts's 5 files less the 2 on ciTests.known.json (no CI runs them; their own logs: validate-head.txt, world1-after.txt), plus ciTests.test.ts and the 14 files now in CI
 # files: src/game/mixer/stumps.test.ts
 src/game/mixer/support.test.ts
 src/game/requiredMove.test.ts src/game/ciTests.test.ts
