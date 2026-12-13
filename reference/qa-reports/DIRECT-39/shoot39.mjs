@@ -291,7 +291,9 @@ try {
     for (let i = 0; i < 80; i++) { await step(50); const s = await W('cub', 'return { part: r.part, risen: r.risen };'); if (s.part === 'lift' && s.risen > 30) break; }
     await shot('08-cub-lifts-bar');
     await stand(15300, F, 1);
-    await step(1200);
+    // (time, as a player has it: he climbs down from the bough and walks to the bar while it lifts; the stills jumped him there in a
+    //  blink, and the collar card never came)
+    await step(6000);
     // (the collar card: every bubble seen while he walks up to its line and after, logged, so a card that comes and goes is named)
     await read(() => { const e = window.__engine(); const cb = e.callbacks; if (!cb.__wrapped) { const og = cb.onGuide; window.__g = []; cb.onGuide = (...a) => { window.__g.push(JSON.stringify([a[0]?.slice?.(0, 40), a[1], a[2], a[3]]).slice(0, 220)); return og?.(...a); }; cb.__wrapped = true; } });
     const bubLog = new Set();
