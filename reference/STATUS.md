@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -443,3 +443,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   DIRECT-39 refused to thin the crowd (right). ENG-BAT (the glow baked once, drawcheck 3-9 green, a planted RED) goes to the first
   lane that frees (~10:15 PM, ENG-42A's or ENG-TOOLS'), in ENG-39C's session (it knows friendsArt); DIRECT-39 merges by hash and
   re-runs drawcheck. Costs the release nothing: it waits on ENG-LIP to ~midnight. Four lanes kept.
+- 8:51 PM ENG-42A P9-P11 at code 4ac040af3, stills bd5438769: the lead OPENED before/after (live 4-2 climb, live 4-3 fall, both
+  settings) and the toys after. P10 ACCEPTED: live 4-3's wide fall had 2 twisted ropes upright and 4 sideways; none now. P9
+  ACCEPTED: the pale-blue box is now a dark gorge-rock column with cracks, outlined sides and a broken top (live 4-2's perch-topped
+  climb stays level). P11 ASKED: in 4-84 'fall' upright the card moved to the bottom and the in-stage Pokey is not on screen.
+  ENG-BAT brief written (briefs-1212/eng-bat.txt). Its bar runs to ~10:15 PM.
