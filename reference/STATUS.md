@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -31,15 +31,15 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
 - 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
-- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~9:30 PM; rides 3-9's release with t-eng-w4grit.
+- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~11:30 PM; rides 3-9's release with t-eng-w4grit.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. The lip fix taken OUT; touched again, rim stills, drawcheck; hard stop
   8:30 PM, checks only.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
-- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
-  10:00 PM, checks only.
+- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
+  new head, castBots whole; hard stop 11:30 PM, checks only.
 - ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
   keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
@@ -369,3 +369,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 7:23 PM 4-2's ART (the lead): the feather is ONE painting (a harpy eagle's flight feather, the Sky Sovereign is a harpy, bossDefs.ts:618),
   tilted in code; spec ready at reference/art/hf42/spec-42a.json (4 seeds, pale mint ground so the grey feather keys). Painted in
   ONE sandbox with the moss-hollow tile if ENG-42A's paintcheck on 4-85 needs it, about 8:45 PM (before DIRECT-39 starts).
+- 7:28 PM ENG-TOOLS (b) (REPORTED, touched 295 of 557 on db26fe4ae, ~7 files/min): towerWallNormal.test FAILS on its band rule:
+  the mirrored fixture's Easy lay no longer lays rule 4d (the re-laid storey doesn't need it), passes on e2151c7aa; its trace:
+  the rule is right, the test's CONTROL lost its shape. darkBots.test hit its 1800 s per-file timeout under load. RULED (a):
+  re-dump the fixture the test's own way (find4dNormal.mts), the assertion unchanged, in a separate worktree; the current run
+  finishes first so every fix batches into ONE rerun; then touched on the new head (per-file timeout 60 min for darkBots),
+  then castBots whole. Hard stop 11:30 PM (off the critical path: 3-9's release is tomorrow morning).
