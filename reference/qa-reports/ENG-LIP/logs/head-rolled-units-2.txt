@@ -1,0 +1,63 @@
+# rolled units part 2/2 (30 files) at head 15b77e5b4 10:57 PM ET
+# file tools/engine/seedlist.test.ts
+# file tools/engine/yield.test.ts
+# file tools/inspect/sweeper.test.ts
+# file tools/inspect/boaBots.test.ts
+# file tools/inspect/padRide.test.ts
+# file tools/inspect/letGoBeat.test.ts
+# file tools/difficulty/rideChannel.test.ts
+# file tools/engine/library13.test.ts
+# file tools/inspect/firsttimer.test.ts
+# file tools/inspect/clip.test.ts
+# file tools/inspect/routeFalls.test.ts
+# file tools/engine/tipwalk.test.ts
+# file tools/engine/teachFirstScan.test.ts
+# file tools/testlink/build.test.ts
+# file tools/engine/paintFall.test.ts
+# file tools/roadmapcheck.test.mjs
+# file tools/perf/drawcheck.test.mjs
+# file tools/inspect/snapRide.test.ts
+# file tools/difficulty/snapChannel.test.ts
+# file tools/inspect/wheelRide.test.ts
+# file tools/difficulty/wheelChannel.test.ts
+# file tools/inspect/posted.test.ts
+# file tools/inspect/snapperTaught.test.ts
+# file tools/inspect/wheelBoard.test.ts
+# file tools/inspect/hopJudged.test.ts
+# file tools/difficulty/cageChannel.test.ts
+# file tools/inspect/tempoToys.test.ts
+# file tools/inspect/gaitLearn.test.ts
+# file tools/inspect/barBots.test.ts
+# file tools/inspect/tierBots.test.ts
+ok 1 - cageVine: a cage beside a climbing vine, in his airKick reach, hangs up it; one at his height, out of reach, or by a swing does not
+ok 2 - cageChallenges: a punch at his height, the climb plus a punch up a vine; a retry, never a heart; only beat:cages
+ok 3 - 2-3 end to end (seed 1, both settings): its five cages priced by the cage channel, the mooring post's one up its vine; beat:cages a piece
+ok 4 - a hop onto a drifting log is a moving jump: its board window (feet on the log, once a log spacing), not nothing (planted: the old meter priced it 0)
+ok 5 - the step-off is a forced deadline: a single jump's reach over the log's speed, or half the ride, the shorter; Easy no harder
+ok 6 - a miss into the water costs what the water costs: a teaching river splashes him back (soft), a deep one is a life
+ok 7 - a ride on a stage beat (ride.ts): board while it stands at the near end, once in two periods, plus the still jump; Easy stretches it
+ok 8 - a moving floor on no clock the meter reads is refused, never priced as nothing
+ok 9 - on a real river stage (the hand-built 2-1): every hop onto or off a log is priced, and its river beat is no flat 2
+ok 10 - a weight pad is priced from its count: always up when he boards, off before it goes under (its hold, Easy x1.5); never refused
+ok 11 - a beat pad is priced from its row's breath: board while it is up or shivering, once a breath (RW), off before it goes under (FB)
+ok 12 - a pad whose clock the stage does not list is refused, never priced as nothing
+ok 13 - 2-2's spur (FIX-22): its rope shimmy is priced as the self-paced climb it is (METER-COVERAGE \#7), the stage scored, never refused
+ok 14 - the step toy: its pond is ONE snap run, priced on the engine's window (snapWindow), a heart, both settings; the piece is pad:snap
+ok 15 - the wave toy: its pond is ONE snap run, priced on the engine's window (snapWindow), a heart, both settings; the piece is pad:snap
+ok 16 - the in-step row reads harder than the wave of 3 on Normal (its window is shorter: 1.37 s vs 1.60 s, 2-5.md's flight 1.40 vs 1.63)
+ok 17 - planted: a run of snap stones on a clock the stage does not list is refused (UnpricedPiece pad:snap), never priced as nothing
+ok 18 - planted: the coverage table without the snap channel is a coveragecheck fault on a stage that lays snap stones
+ok 19 - 2-5.md's rows on the channel (its bars, snapClock): the teach and the wave of 5 where the design put them; Easy's beat never over Normal's
+ok 20 - THE ROUTE rides a wheel as ONE move, the jetty to the street: never a hop onto a bucket (PLANTED: the old route hopped on and off them)
+ok 21 - THE CHANNEL prices the board and the step-off from the flown table, the easiest way; an in-street asks no step-off; both settings
+ok 22 - PLANTED: a wheel whose row was never flown is refused by the channel, never priced from a guess
+ok 23 - PLANTED: without its channel a stage laying a wheel is refused by the meter and failed by the coverage gate
+ok 24 - in World 1's SHIPPED kit 1-3's pool is its own, every piece: its eight beats, its arrival, its four rests and its exit, and nothing of World 1's library; 1-1's pool is as it was
+ok 25 - the cast rows are w1Cast.ts's, plus the short-patch rows and the top-up tag; a pair's sockets stand 85-130 px apart
+ok 26 - every roll is the designed level, on both settings: no throw, no error, the arc beat for beat, a purge laid to its quota, three minutes
+ok 27 - the stage carries its cast: proto.cast.kinds is ['snake'], and Dot says the story keeper's line once
+ok 28 - the first snake of the stage is asleep on both settings, under the lesson hive
+ok 29 - every trap has its handle and a snake under it, at the phone's numbers
+ok 30 - arming: a load is a trap only when an animal of the cast stands under it; the trap is hung over the middle of that animal's patch
+ok 31 - Easy keeps every trap: the snake under a load stays on Easy, softened (Socket.easy stay), and Easy is still never the harder
+ok 32 - Dot's trap line is a TEACH line, and she says it three seconds of walking before the first vine, on both settings

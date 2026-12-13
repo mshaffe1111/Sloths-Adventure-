@@ -65,4 +65,258 @@ ok 32 - on the real World 1 stages: one swing a liana the route hangs on, and no
 ok 33 - a release is a timed press in the window the engine flies for that perch: bits = windowBits(period, heldLandings window)
 ok 34 - a route link that leaps a chain's middle liana is flown liana by liana (chainOf), never through a false one
 ok 35 - the catch off a bank: a liana every running jump catches is the whole swing (free); one out of reach is none
-ok 36 
+ok 36 - a vine snake is a creature in reach by its own warn (its tell), a threat at its liana's release, costing what the swing costs
+ok 37 - a chase is one challenge a stretch, the front's share of his run, and the front overlaps every move inside its stretch
+ok 38 - a rolling nut is a hop timed to its roll; a fruit is read in its tell; a teach only bumps; each height its own move
+ok 39 - a watched stretch: each pass the run to the worst spot's nearest cover plus the calm-in, of the warn; its eye over the stretch
+ok 40 - a creature beat finds its member on the member's own ground, not only within 200 px of where it perches (1-7's eagles)
+ok 41 - on the real World 1 stages: a hand-built chase is scored by its stretches, never as a two-bit hazard a beat
+ok 42 - a falling pod's window is its quiet less the time the route keeps him in its column; a crossing as long as the quiet is split
+ok 43 - the anchor is 1-1 on its fixed layouts (anchor11.ts): a relist of 1-1 that moves every position never moves the scale
+ok 44 - PREDATOR READ: the boa is read by its freeze window, flown on the real engine; a shorter rear narrows it; Easy never narrower
+ok 45 - PREDATOR READ on a real stage: on 1-9, every awake boa of its cast is a 'predator-read' at creatureBits(freezeWindow), none a plain creature
+ok 46 - the probe judges a down tower only
+ok 47 - RED: a 3-1 roll (normal) with no way to the exit, even with the climb down, found by that property: refused by name
+ok 48 - RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+ok 49 - RED (the introduce, the view): the green roll on the real kit with his landing on that storey moved 400 px from the trunk: its top is off the upright view
+ok 50 - in ONE process each setting is the setting played (Normal, Easy, Normal)
+ok 51 - GREEN: the green 3-1 roll (normal) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 52 - GREEN: the green 3-1 roll (easy) finishes with the climb down, is not refused, and its first closed floor is reported
+ok 53 - 1-2's pool is its own: its seven beats, its arrival, its five rests, its exit; no World 1 library section
+ok 54 - every roll is this level: the fourteen beats in the designed order on both settings, a different rest each time
+ok 55 - every roll is clean on its own setting's verdicts (Matt's chain.mount, landing.dead-zone, bounce.no-purpose; hazard.untaught; the flags)
+ok 56 - the thorn bed lies only under the chain beats: never in the twist, the arrival or a rest, and none within 1,300 px of the spawn
+ok 57 - every chain inside chain.md §3's bands: cap to cap by the step, stumps 110 | 160 (the lesson and again 160 on both), the pit between pillars 75-110 | 35-70, caps per chain 2-5 | 2-3
+ok 58 - the caps are his only footing over the thorns from the petals going up on, Normal (each cap its stump's width); the lesson, again and Easy keep their wood
+ok 59 - PLANTED: a pit between pillars out of chain.md's band (Easy's stair, its last pillar slid 12 px in) is caught
+ok 60 - PLANTED: a 70 px cap left on a 110 px stump in the long chain (Normal) is bare wood a plain jump could use, and is caught
+ok 61 - petals low on bark the whole way: no petal arc over a gap, every petal within 110 px over a standable top
+ok 62 - the story keeper's lines, verbatim, said where the design says: the lesson's two; the roots line held until the note is in the hollow; main's cut "The petals go up" never laid
+ok 63 - Dot's thorn lines are 1-2's TEACH lines on every roll, both settings (the kit's teachTips: the lead's blocker 11-12)
+ok 64 - PLANTED: the thorn lines laid as ordinary hints are caught (and out of teachTips alone they stay teach lines, TEACH-11)
+ok 65 - Meeca's note lies in the twist's hollow, low against its root, on every roll, both settings (the find's spot: FX's findSpot)
+ok 66 - PLANTED: the twist without its findSpot has no note spot, and that is caught
+ok 67 - the length: at least 2 minutes for a quick player on every roll, under 4 for a first-timer (the time model)
+ok 68 - Easy is never harder than Normal: no more caps, no narrower stump, no thorn that costs a heart
+ok 69 - the quiet line (the seed list binds 4 s on Normal) holds on these rolls
+ok 70 - PLANTED: a beat missing from the pool fails the roll by name (the arc cannot be dealt round it)
+ok 71 - PLANTED: a line with no words in the kit fails the roll (the tip is never shown)
+ok 72 - PLANTED: a thorn hollow laid in the twist is caught (a chain brick in the hollow beat's place)
+ok 73 - the exit is the stage's own, the last section on every roll
+ok 74 - a part out of range fails (parts are 0-based: 3/3 is no part)
+ok 75 - a --stages id that is no stage fails: checked nothing
+ok 76 - a stage with 0 builds fails (an unlisted stage on 0 layouts)
+ok 77 - the real units: the plan runs every unit exactly once across all shards, each part of a test file in parts once, and no shard of several lines is over ROLLED_SHARD_MINUTES
+ok 78 - planted: a plan that drops a unit, drops a part, runs a line twice or holds an empty shard is refused by name; so is a units file with a name twice, a command in parts, or no minutes
+ok 79 - for 1..60 planted units of any minutes the plan runs every one once, a slow file that runs in parts in the fewest parts that fit, and no shard of several lines is over the line
+ok 80 - --run runs EVERY command of its shard even after one fails, and names each that failed (planted failures)
+ok 81 - the tool: --shards is [1..n]; --shard i/n prints that shard's lines; a stale n, an i out of range and no flag exit non-zero by name; gates.yml plans and runs its rolled matrix through it and names no engine tools test itself
+ok 82 - a test file in parts makes every one of its rolls in exactly one part: libstage.test.ts under each TEST_PART the plan gives it (union = every roll, no overlap); a TEST_PART that is not p/k, or a part with no roll, fails
+ok 83 - a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+ok 84 - 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+ok 85 - 2-1 on Normal: the water warning is laid as a warning (a must) and every laid line is said on Tips
+ok 86 - planted: the marks taken off (the warning laid as plain words), the gate fails by name, the warning as info
+ok 87 - the bank cage: every bot stops at it, punches it open, and the little one joins his line (2-3 gen2 row, seeds 1-3)
+ok 88 - the bank cage, skill off (the plant): he walks past it and the run ends at the sealed door with nobody home
+ok 89 - the mooring post: he climbs the post, punches its cage open from the vine, and the pup joins the line (seeds 1-3)
+ok 90 - the mooring post, skill off (the plant): the post cage stays shut
+ok 91 - told of traps, he uses one whose load hangs over an animal: he walks to the handle, punches it, the snake glides off, no hit
+ok 92 - a trap over no animal he passes (it is not worth using)
+ok 93 - never told of traps, he does not use one (he knows nothing the stage has not told him)
+ok 94 - coming the other way along the branch he meets the animal before the handle: the trap is not the safe way, and he leaves it
+ok 95 - his thumb carried him past the handle he meant to punch: he walks back to it and springs it (W1C's trace, 1-3 seed 1)
+ok 96 - (behaviour check, not a planted test: the stall needs the real roll, A/B in REPORT) a tier bot at a bank's 51 px face on a cast stage hops it
+ok 97 - the tower route goes down to a sunk vine's foot before it climbs (a down-then-up leg)
+ok 98 - a way down: the route turns straight down a turn vine, and drops ledge by ledge off each ledge's end
+ok 99 - a way down: wood split by a seam narrower than his body is one run (the drop leaves off its far end, never through the seam)
+ok 100 - a way down: at a turn vine whose top stands at his ledge's end, he presses down onto it and climbs down to the storey on
+ok 101 - a way down: on wood over the way on, he walks off its end where the way comes out from under it
+ok 102 - a way down: off the catch of a stopped vine onto a storey that runs on under it, he goes for its far end and on down
+ok 103 - the tower route goes on from a turn's top along the leg, never back to an entry beside the vine
+ok 104 - the tower route takes a turn's vine a hand's reach past the arrival straight, never out to the exit and back
+ok 105 - under a raised row on a tower, KID stops (one late lift-off), hops up and never runs off the floor under it
+ok 106 - the length floor is the stage rule's: a climb at 105 s holds, a run stage at 105 s does not (STAGE-RULES.md:77)
+ok 107 - told how to hide, on the kit eagle's screech the bot goes still in the nearest cover (a moss carpet) and is never taken
+ok 108 - never told how to hide, the bot walks on in the open under the kit eagle and is taken (the stage must teach it)
+ok 109 - the cover a bot heads for: the nearest ground cover at his level, never hanging moss or a hollow's dressing
+ok 110 - castBots --input: touch drives the touch layer (its minimum hold), pad the Jump button (PAD_HOP_MS), fake stays the default (FIX-284)
+ok 111 - a tower takes its own laid route even when the inspector traces it; a stage that is no tower keeps its trace
+ok 112 - at a climbing vine's foot, come in going away from it, the tier bot jumps for the vine and climbs: never off the ledge's end
+ok 113 - fallen from a leg to the floor 379 px under it, Progress rewinds to the way up: he walks to the vine and climbs, never hops under the leg (BUILD-26f, 2-6 adult N 26)
+ok 114 - at a lip where the floor goes on a hop UP with no face (a thin bough starting at the lip), a late press is made on the run: he jumps, never walks off under it (BUILD-26j, 1-4 child Easy 37)
+ok 115 - knocked off a vine field to its floor, the rewind takes the way he can reach (his floor, or up the vine at his feet), never a leg under that floor; with none, the points under him (BUILD-26k, 1-4 child N 8 and 14)
+ok 116 - a vine field's work that gets nowhere (no fig freed, no gate opened, no step on) runs the no-progress clock: a stall on a vine ends in a rescue and a stuck spot, never a silent cap (BUILD-26l, 1-4 adult N 39)
+ok 117 - a pod's tell on the vine he holds, a free vine on both sides: he steps toward the fig he is going for, never away from it (BUILD-26l, 1-4 adult N 32, middle N 14)
+ok 118 - a fig whose vine stands far over his row (out of his hands' reach): FigPush lets it go and hands back his own climb, never a push left and right under it holding the clock (BUILD-26n, 1-4 adult N 9, expert N 20 at x 871; child N 38)
+ok 119 - a sleeping roof-rail head over his leaves is waited out, never crept into; with the wait off (the old policy) the hunt-and-hide loop comes back to a rescue (ENG-RAIL, 3-5 roll 26, middle Easy)
+ok 120 - chase bots: the CHILD bot on normal on a laid stretch, three seeds: the front never catches him
+ok 121 - chase bots: the MIDDLE bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 122 - chase bots: the EXPERT bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 123 - chase bots: the MIDDLE bot on easy on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+ok 124 - chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds # TODO measured 1 of 3 (ENG-B4): every miss a fall at a 120 px gap, never a catch
+ok 125 - chase bots, PLANTED (rule 21): a player who stops at every edge past the stop budget is caught without the skill and safe with it
+ok 126 - chase bots read the nut and the fruit: the MIDDLE bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 127 - chase bots read the nut and the fruit: the EXPERT bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 128 - chase bots read the nut and the fruit: the MIDDLE bot on easy, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+ok 129 - chase bots, PLANTED (rule 21): with the nut and fruit reading removed the same player is touched; with it he is not
+ok 130 - chase bots at the still fork: the MIDDLE bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 131 - chase bots at the still fork: the EXPERT bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 132 - chase bots at the still fork: the MIDDLE bot on easy, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+ok 133 - chase bots, PLANTED (rule 21): at the still fork a player without the hide runs on into the eagle's pass and is dived on; with it he is not
+ok 134 - chase bots and the runner liana: the MIDDLE STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 135 - chase bots and the runner liana: the EXPERT STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 136 - chase bots and the runner liana: the MIDDLE STRIDER bot on easy, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+ok 137 - chase bots, PLANTED (rule 21): the runner liana's held thumb removed (noRunnerHold), the MIDDLE strider lifts his thumb on the run in by his rhythm and stands at the lip from some moments; with it, from none
+ok 138 - chase bots, PLANTED (rule 21): the liana not phased (the piece off the hook), the same strider stands at the lip to wait for it from some moments; phased, from none
+ok 139 - chase bots on EASY: the CHILD bot clears every chase gap Easy's lay allows (CHASE_LAY.easyGap 50 px) on 3 of 3 seeds: no fall, no catch, through
+ok 140 - chase bots on EASY, PLANTED (rule 21): 10 px past Easy's chase gap the same CHILD drops a seed (the number is the edge of what he clears)
+ok 141 - the clock-read skill: every tier boards the ride on a beat while it stands, rides it still and steps off at the far bank (3 seeds)
+ok 142 - planted: with the skill off, the bot walks off the moving ride into the pit (the plant is RED without the skill)
+ok 143 - THE NOSE TOY ROW, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-4: the closing comes to him wherever he is, and he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s)
+ok 144 - THE NOSE TOY ROW, one who STOPS anywhere on the closing's floor (from its `from` to the wall's face, every 24 px), and stands until he sees the wall broken: it comes to him there, no foot ever comes down on him, and he finishes (ADULT Normal, CHILD Easy, upright and sideways)
+ok 145 - 3-3, the bare new player: every tier, Normal and Easy, upright and sideways, seeds 1-16: he reaches the shrine on his own feet (no rescue, no harm, never stuck over 15 s), the closing having come to him
+ok 146 - 3-3, one who STOPS early (between the closing's `from` and its old mark) and one who stops AGAINST THE WALL: every tier, Normal and Easy, upright and sideways: it comes to him, no foot on him, and he finishes
+ok 147 - THE PLANT: the old closing (its stand fixed at its old mark, GAIT_PLANT.fixedNose, this test only): the bare new player runs on to the wall and it never comes to him; no tier finishes clean, on the toy row or on 3-3
+ok 148 - 3-3, THE QUICK BARE PLAYER (ENG-33V: no stretch can be skipped), Normal and Easy, upright and sideways: every giant run is met walking while he is on its stretch, the half-step is played on Normal, he reaches the shrine clean, and it takes him at least 2 minutes
+ok 149 - 3-3, A THUMB HELD DOWN ALL THE WAY (ENG-33V): held behind a hind leg, a thumb pressed on into it through a stop is heard as a walk is (missed, then stamped back), Normal and Easy, upright and sideways: being held is never a way through its stops
+ok 150 - 3-3, ONE WHO OBEYS IS NEVER TROD (ENG-33V): the bare new player, every tier, Normal and Easy, upright and sideways, seeds 1-4: no foot of a giant walking toward him comes down on him after a stop he stood still through, he having set off after it lifted (on 2cc9209a, the hold alone, 3 feet put the adult back to the under stretch's entry 3 times, Easy upright seed 1)
+ok 151 - with the skill every bot steps when it steps, follows behind it and stops on the prints it has left, passes under the one that comes toward him, and holds still through the closing: no miss, no stamp, NO FOOT ON HIM, no rescue, out through the broken wall (Easy and Normal, sideways and upright)
+ok 152 - over the seeds (the toy row, seeds 1-16, every bot): NO FOOT comes down on any bot, following it or under the one that walks toward him; none is heard, none is stamped; every run ends at the shrine
+ok 153 - standing clear of a print a foot may yet come down on removed (noPrintGap: he comes to a stand wherever he is, on a print as well, and waits out the shadow's own reaction there): on the base (115ed27b1) feet came down on the child (the plant, under the one that walks toward him as it marked time or half-stepped); since ENG-33R A FOOT THAT GAINS NO GROUND NEVER COMES DOWN ON HIM (ENG-33U: it does not lift where he could come under it, gait.ts GaitState.still; gaitKeep.test.ts), so with the skill removed none does, on Normal over seeds 1-16
+ok 154 - the listening skill removed (the plant): every bot is stamped back
+ok 155 - keeping off a shadowed print removed (the plant: he ignores the shadow and walks into the next landing): following the one that walks his way NO foot comes down on any bot, since ENG-33V (he keeps a pace behind its hind foot, gaitPiece.ts keepBehind; on the base bdd0b772 6 feet came down on 4 of 7 tiers following it); under the one that walks toward him the skill still bears the weight: feet come down there
+ok 156 - ACROSS A REST AND A WAKE: every bot follows the one body to its path's end, comes on as it lies down, keeps behind it as it gets up, follows it again and holds still through its closing: no miss, no stamp, no foot on him, no rescue, never stuck, out through the wall (Easy and Normal, sideways and upright)
+ok 157 - across the rest and the wake with the listening skill removed (the plant): every bot is heard and none gets through clean; all but one tier is stamped back
+ok 158 - OUT OF THE DARK AND INTO IT: every bot follows the first body and lets it walk off into the dark, passes under the second that comes back out of it, and holds still through the third's closing: never two giants in his view, none appears or goes in it, no miss, no stamp, no foot on him, no rescue, never stuck, out through the broken wall (Easy and Normal, sideways and upright)
+ok 159 - out of the dark with the listening skill removed (the plant): every bot is heard, and none gets through clean
+ok 160 - NOSE TO NOSE: every bot stands where he is once it is on its way, and it comes to him; he holds still under its nose through its stand and its sniff, stays as it walks on over him and follows its prints out through the wall its last stamp broke: no miss, no stamp, no foot on him, no rescue, never stuck (Easy and Normal, sideways and upright)
+ok 161 - nose to nose with waiting for it removed (noNoseWait; ENG-33R, on the base the plant: no bot got through clean): he runs on to its wall and is still only where its sign shows, and it comes to him there: every bot gets through clean
+ok 162 - THE CAREFUL PLAYER on 3-3 (he moves only while it walks, stands when it stops, keeps a pace behind the hind foot of one walking his way): Normal and Easy, sideways and upright, seeds 1-16: he reaches the exit; no foot on him, no put-back, no heart or life lost; never stuck (no span over the guard's bound in which neither he nor a giant near him changed)
+ok 163 - the harness drives the engine through the real InputEngine: a Pad tap at a run is the real hop (0.43 s, 2-4.md R-165.284), never FakeInput's
+ok 164 - DROP ON A LOG: on gap280 the middle bot lets go onto a log and loses no life; PLANTED: without the skill he drowns
+ok 165 - A VINE FROM A LOG: on the catch toy the middle bot jumps from the moving log to the liana; PLANTED: without the skill, never
+ok 166 - A VINE OVER THE TAIL (ENG-24g, rule 21): on the tail toy the judge's own reach holds and child, middle and expert jump from the moving log to the liana past the logs' end, every run; PLANTED: looking only over the logs' window, he rides into the tail until rescued
+ok 167 - the bot aims its presses at the frame they reach the engine (ENG-285, R-165.294: the drop aim read the vine and the logs one frame early): every decided press of the middle bot over the gap280 drop, both settings, lands on the game time it aimed at
+ok 168 - the bot's liana hop aims (lianaWait, vineFromLog) name the engine's take-off and catch, to the frame: hopAim + hopCatches vs the real engine, every lag, spot and moment (R-165.297)
+ok 169 - wait-for-the-tail: the bot crosses clump to clump under the heron with nobody spooked and brings all three home
+ok 170 - planted: with wait-for-the-tail off the heron catches the line out on the mud (a run the skill crossed clean spooks)
+ok 171 - fetch-the-spooked: one spooked back to the stretch start, the bot goes back for it and brings all three home
+ok 172 - planted: with fetch-the-spooked off the spooked one is left at its reed and the door stays sealed
+ok 173 - lead-the-line, time enough (the clock started as he sets off): the bot leads the line through the low road, nobody set back
+ok 174 - planted: with keep-the-road off the edge press hops the porch off the wall-step on the low road, and time enough goes high
+ok 175 - lead-the-line, too late for the line (he dawdled 19 s): the bot reads the water and leads them round by the high road, nobody set back
+ok 176 - planted: with the read removed the bot takes the low road late and the close splits the line (one or more set on the near bank)
+ok 177 - hop-back (2-3 gen2 row, seed 5): the line spooked back past the boulder, he hops it on his way back and fetches them, no rescue
+ok 178 - planted: with hop-back off he stands against the boulder until he is rescued past it
+ok 179 - fetch-clock (2-3 gen2 row, seed 5, beat 7: three clumps, the longest walk back): the child, at his own slow pace, fetches the whole line back with no rescue: the way back is not stuck
+ok 180 - planted: with the fetch clock off the child is rescued while he is still walking back for them
+ok 181 - no-line-go: nobody in his line (the cages left shut), he walks through the reeds that start before the stretch and on to the sealed door, no wait for a look
+ok 182 - planted: with no-line-go off the middle stands in the clump before the stretch waiting for a look that never comes, until the clock runs out
+ok 183 - 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 184 - 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 185 - in the pit under the far wall, he climbs the stair back to the bank he left from, then goes on over the ledge: no rescue
+ok 186 - he climbs back only out of a pit: on the route he goes on as before, and a pit he can jump out of forward is left forward
+ok 187 - off a lip he stands, watches and catches a swinging liana at every phase of its swing (the engine's own catch)
+ok 188 - the hop model: a hop off the lip as the liana swings toward him is caught; as it swings away, not
+ok 189 - in a shallow pit whose route is inside a double but whose far wall is over one (1-7's SHORT liana pit), he climbs back: no rescue
+ok 190 - a vine snake on his liana: up from the foot -> he climbs high; down from the anchor -> he slides low; past him or none -> neither
+ok 191 - caught by a liana while he climbs back out of a pit, the climb back is over: the route steers him on, never back
+ok 192 - on a liana 7 s, the let-go comes as it carries him out in front, never at the back of the swing: he lands on the far bank
+ok 193 - on a liana the steer is the way on past it: a route point on its swing behind him never turns him back, and he lands on the far bank
+ok 194 - on a liana after a climb back, a stale way back never turns him round: from every place in the swing he lands on the far bank
+ok 195 - out of a pit under a liana, the climb ends on the stair step the liana is caught from most often (the top), not the nearest
+ok 196 - in a pit under a swinging liana, its foot within a double's rise is no ledge: he climbs back out by the stair
+ok 197 - a tier bot at a plain step's face jumps it though his thumb lifts now and then (no cast on the stage)
+ok 198 - in the pit past a crumbled creaky limb, the stair top under the NEXT liana beats the walk back to the first: he climbs to it
+ok 199 - in the pit past a crumbled creaky limb he climbs the stair, takes the next liana and lands on the far bank: no rescue
+ok 200 - set down by the game, he finds his place where he stands and a stale climb back is dropped: he goes on, never back
+ok 201 - THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 202 - THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 203 - THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 204 - THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 205 - PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+ok 206 - the fixture: one deep log river, rolled clean
+ok 207 - middle, normal: rides the logs across the river and reaches the shrine
+ok 208 - middle, easy: rides the logs across the river and reaches the shrine
+ok 209 - child, normal: rides the logs across the river and reaches the shrine
+ok 210 - child, easy: rides the logs across the river and reaches the shrine
+ok 211 - the ride plant's roll: one deep log river, rolled clean
+ok 212 - planted: with the ride skill off, the middle and child bots drown in the river
+ok 213 - middle, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 214 - middle, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 215 - middle, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 216 - middle, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 217 - child, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 218 - child, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 219 - child, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 220 - child, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 221 - planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar
+not ok 222 - 2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean
+ok 223 - 2-1, a refused hop leaves a way on: the child on Normal (1) is never stood at the far bank until a rescue
+ok 224 - 2-4, a bot that refuses a hop is never ridden into a rescue: the adult on Normal (30) is never carried under on a log he stands on
+ok 225 - 2-4, every hop off a log is judged: the adult on Normal (6) is never sent back onto a log going under
+not ok 226 - 2-1, he never runs off the front of the log he just landed on: the child on Normal (11) stops on it
+ok 227 - planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)
+ok 228 - in the real engine: on a log flowing AT him, a held hop the upstream gate refuses is aimed again after his reaction, never held for the whole ride back (SKILLS.reAim; RED with it off)
+ok 229 - SKILLS.reAim keeps the honest aim (D121, the lead's two conditions): on a log a re-draw never comes inside his stopReact, and the press is decided on the aimed hop alone, never its drawn thumb noise
+ok 230 - SKILLS.reAim is the CHILD bot's alone (ENG-BOT27b, the lead's ruling 11-23): with it on, every other cast bot holds the refused aim exactly as with it off, frame for frame (RED if the switch leaks past FirstTimer.reAim)
+ok 231 - 2-7 middle Easy 11: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 232 - 2-7 expert Normal 29: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 233 - on the race leg, a log running his way: every tier walks to its front and stands there, never off it, never into the water (the front stand)
+ok 234 - no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+ok 235 - inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+ok 236 - the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+ok 237 - the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+ok 238 - rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+ok 239 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+ok 240 - the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+ok 241 - the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+ok 242 - PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+ok 243 - the snapper-asleep fixture: one snapper laid by gen2 on its stones' clock, in the cast, asleep (both settings)
+ok 244 - snapper-asleep: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 245 - snapper-asleep: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 246 - snapper-asleep: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 247 - snapper-asleep: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 248 - planted: with bonkAfterSnap off, the snapper-asleep is never chased off (the runs the skill cleared)
+ok 249 - the snapper fixture: one snapper laid by gen2 on its stones' clock, in the cast, awake (both settings)
+ok 250 - snapper: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 251 - snapper: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 252 - snapper: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 253 - snapper: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 254 - planted: with bonkAfterSnap off, the snapper is never chased off (the runs the skill cleared)
+ok 255 - along and reached: the travel axis and its direction
+ok 256 - the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+ok 257 - the first-timer on a run (1-1): furthest on is still the furthest right
+ok 258 - the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+ok 259 - stepOff ON, way +1 (2-6 adult Easy seed 39): it refuses the short hop off a way +1 bucket, then the shrine, no rescue
+ok 260 - stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39): the step-off off a way +1 bucket falls short, a rescue (RED)
+ok 261 - (control) an entry added to a list FAILs
+ok 262 - (new list) a list the base does not have is a new list, and passes with a note
+ok 263 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+ok 264 - a pad packs to letters and back, every control the tape carries
+ok 265 - ?layout=N plays variant |N| + 1, as rollLayoutVariant reads it
+ok 266 - the track is every 30th frame and the last
+ok 267 - drift is the larger axis
+ok 268 - a stamp 10 minutes ahead of its commit fails, with file:line, the stamp and the commit
+ok 269 - on the minute passes; the 2-minute grace holds; 3 minutes ahead fails
+ok 270 - a stamp from an earlier day passes, including a dateless late-night time in an after-midnight commit
+ok 271 - the shapes the repo uses are read, the day taken from the date next to the time or earlier on the line
+ok 272 - weekdays, wrapped lines, colons and the one-hour dateless window (shapes met on the lead branch, 11-08..11-18)
+ok 273 - quotes of the future fail like any stamp; another zone and plans/deadlines are not stamps
+ok 274 - a line only moved or re-indented is not judged again; a stamp corrected later is judged against the later commit and clears
+ok 275 - only the judged files are read: packets, handoffs, qa REPORT.md, STATE, LESSONS; nothing else
+ok 276 - the default range is the merge base with main; --since judges by ET day; bad arguments exit 2
+ok 277 - the ET clock: November is UTC-5, July UTC-4
+ok 278 - a stage id before a time is no date: "1-2 at 2:10 PM" committed 11-18 3:00 PM is not a 64,749-minute breach
+ok 279 - a real stamp still fails: "11-18 3:15 PM ET" committed at 3:09 PM
+ok 280 - "10-10 boss" with no time is ignored; a real "11-17 9:00 PM ET" committed 11-18 passes
+ok 281 - the window's edges: 7 days before and 1 day after are dates; a real day outside it is not judged
+# tests 281
+# suites 0
+# pass 278
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 531764.509221
+EXIT 1
