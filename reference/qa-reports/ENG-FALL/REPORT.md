@@ -79,6 +79,14 @@ accept.ts format; one file a process, 4 at a time, 3600 s a file; started 9:17 P
 - src/game/mixer/stumps.test.ts, src/game/mixer/support.test.ts — INHERITED: base db2b3351a `# pass 3 # fail 2` (mixer-base-db2b3351a.txt).
 - tools/validate/validate.test.ts `# pass 38 # fail 5` — INHERITED: base the same 5 (validate-base-db2b3351a.txt).
 Lock on 5292ced97 vs db2b3351a: `lock: 98/102 stages unchanged` (1-1, 3-1, 4-1, 4-6; lock16-5292ced97.txt). castBots: NOT run (ruled).
+accept.ts on it (t-eng-accept b70dfd33d, no flag), as expected while darkBots is red: `accept: FAIL ENG-FALL engine head 5292ced97: RED touched
+logs/1212/touched-5292ced978231581ab7490f471be4749937c6ba1.txt does not end green: `# fail 1`; lock logs/1212/lock16-5292ced97.txt (lock: 98/102
+stages unchanged)` EXIT 1 (it found the log covering all 557 files and the lock line; it stops at the first `# fail 1`).
+
+Hours: job 2 from 3:27 PM to 10:52 PM ET (date), against a 2 h budget; the lead moved the stop three times (7:45, 10:00, 11:30, 1:30) and
+ruled (B) at 10:09 PM. Where the time went: the 3-1 tower fix and its two tries (~1 h), seedlist 3-1 checks and the list rebuild (~2 h, the
+check is 70 min in one process: run it in 4 parts), the touched set three times (~3 h: the first on 105060ce1 stopped, then 557 files twice).
+Cost: get_session gives no cost field; the lead reads it from its view.
 
 ### Step c: the trace (logs/1212/trace/)
 4-1 expert Normal seed 10, head 5f27161e0 vs base db2b3351a, FT_TRACE + FT_FRAMES, and the stuck list with y:
