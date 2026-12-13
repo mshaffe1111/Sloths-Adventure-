@@ -30,6 +30,14 @@ lead's hint): a fly-over of ANOTHER block's corner, which re-timed every 2-1 run
 left end while pressing back right; the base caught him (right), the walked-off rule alone dropped him in the water (3 -> 6 lives): the
 thumb turned back keeps the hoist (c).
 
+## The feel (for the lead's ruling at (b))
+- Walking or running off a step's end, he was snapped back up onto the lip he was leaving, for a frame on most steps (a hitch, then off
+  again), and for as long as he walked at a slow walk (the pup carry: 40 s). Now he goes on down the step, as his thumb says.
+- Unchanged: jumping up at a ledge and coming over its near corner a foot short (the hoist's purpose, World 5), coming over ANOTHER block's
+  corner in the air, riding logs and pads, and a slip a pixel off an end with the thumb turned back toward it (still caught).
+- What a player sees: no snap-back at step ends; the first stages' wider landing (assistNow) still lands him on the same floor where it
+  reaches. Pictures: pics/ (base and fix, upright and sideways, on the frame the base build put him back).
+
 ## The moved lines (each traced to the frame where base and head part; logs/trace-*.txt, the tracer reference/qa-reports/ENG-LIP/tools/)
 How a line is traced: the same run on e04569e28's physics (`__LIPMODE` 0) and on the fix (3), frame by frame (x, y, speed, footing,
 thumb), on one instrumented copy of the fixed engine.ts (tools/trace-engine.diff); the first frame they differ is printed with the
@@ -98,10 +106,20 @@ PENDING.
 ...
 
 ## Found, not mine
-...
+- **2-1's back river, the child bot (tools/inspect/firsttimer.ts SKILLS.upstream / bankUp; ENG-TOOLS' and ENG-39C's file).** On head, child
+  N 11 boards the logs running back at him (x 19,437-19,977), comes within 116-170 px of the far bank five times, never takes the 28 px hop
+  up (the gate refuses, tablePick finds none) and is carried back each time until rescued at t 252.5. The same class as ENG-PLANT-c's
+  (riverRide #45). The base met that river at another log phase on this seed. 2-1 child Normal seeds 1-40: base 40/40 clean, head 39/40.
+- **The dev page's 1-1 after another world's stage** builds its stand-in (seed 9652), not the listed seed for the layout asked: seen with
+  `__play` on a development build (lipshoot.mjs works round it by playing World 1 first and reloading on a mismatch). Not checked on the
+  release flow (world map -> 1-1 after a 2-x stage): if the same, a player gets 1-1's one stand-in layout there. For the lead's list.
 
 ## Learned
-...
+- A hoist (any catch) that asks 'which way is he going' must read his own speed against the floor he left, and his thumb: world p.vx
+  carries a log's speed and a jump's kept carry, and a rule on it alone also refused fly-overs of ANOTHER block (every 2-1 run parted at
+  x 3,386) and a slip with the thumb turned back.
+- To trace what a physics fix moves, one instrumented copy of the fixed engine with a mode switch (old rule / new rule) runs the same run
+  both ways in one process and prints the first frame they differ (tools/lipPart2.mts): the 34 calibration runs were traced in about 5 minutes.
 
 ## Hours and cost
 ...
