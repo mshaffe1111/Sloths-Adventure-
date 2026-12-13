@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -485,3 +485,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   3 times, deterministic). CHECKED: the level's chimney is 3-77's exactly, moved +11,150. So it is THE PIECE'S: ENG-BAT job 5 (the
   layout or the kid bot's repeated press; toy numbers or bot skill, never level-only; planted RED); ENG-BAT budget 2 h 15, hard stop
   3 h 30. OPEN against DIRECT-39's bar (0 put-pasts) until ENG-BAT's hash is merged; not loosened.
+- 9:32 PM ENG-LIP (REPORTED): 1-1 calibration on head, every tier's verdict unchanged (scratch). 2-1 child N castBots base 40/40,
+  head 39/40: seed 11 never takes a 28 px hop up at the back river (x ~19,437-19,977; firsttimer.ts gate/tablePick, ENG-PLANT-c's
+  class), a bot fault the base dodged by log phase. Owner ruled at (b); ENG-LIP names any full-set check that reads it. Timeline
+  ACCEPTED: (b) ~10:45-11:00, final ~11:45 (past the 3 h budget, inside the 12:13 hard stop); no check cut.
