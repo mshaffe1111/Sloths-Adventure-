@@ -1,0 +1,14 @@
+head 779ff101afc0d16f2f2e88ea76a5fb7815bcab91 files 16 start 16:41:16
+  duration_ms: 272.737627
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61007.45714
+EXIT 0
