@@ -45,7 +45,7 @@ the ledge, shrine, 0 rescues. Toy repro: 3-77 kid Easy 147 (scan of 41-200): bas
 | drawcheck 3-9 (the parade, crowd on screen at spot 0 x 2925) | base eacd3aa00 land `gradients 2.50 (limit 2)` FAIL (batArt.ts:156 0.59/frame); merged t-direct-39+7552dfd `gradients 0.00` both, PASS | logs/drawcheck-3-9-*.txt |
 | drawcheck 3-77 + 8-4 | `PASS`, gradients 0.00 all four; but its fixed spots put neither the crowd nor a flying bat on screen (see Found) | logs/drawcheck-3-77-8-4-7552dfd.txt |
 | touched run | 7552dfd: 35 files `# pass 142 # fail 0`; e9ad5b7: 56 files + fonts.test `# pass 375 # fail 0`, EXIT 0. The brief's inherited reds are not in the touched set; pupCarry run by hand: `not ok 19 ... (normal)` on BOTH 7552dfd and e9ad5b7 = ENG-LIP's inherited 1 | logs/touched-run-*.txt, want-tests-*.txt |
-| lock vs db2b3351a | LOCK | logs/lock-*.txt |
+| lock vs db2b3351a | record on db2b3351a `lock: wrote 3264 builds of 102 stages`; `--check` on e9ad5b7: `lock: 102/102 stages unchanged`, EXIT 0 | logs/lock-record-db2b3351a.txt, lock-check-e9ad5b7-vs-db2b3351a.txt |
 | job 5 (scratch) | 3-9 seed 29 kid Normal: rescues 1 -> 0; hopJudged.test toy (3-77 kid Easy 147): base RED `8160: set down here 3 times`, fix GREEN | logs/trace-3-9-*.txt |
 
 ## Pictures (pics/)
