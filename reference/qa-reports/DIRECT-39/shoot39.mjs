@@ -78,6 +78,13 @@ try {
       const f = e.pieces?.find((q) => q.kind === 'friends')?.chimneys?.[0];
       return { px: Math.round(e.player.x), py: Math.round(e.player.y), hanging: !!e.player.hanging, wants, leads, cast, chimney: f ? f.run.pieces.map((q) => q.phase).join(',') : null };
     });
+    // (a card frame waits for ITS line on screen, then shoots; it says loudly when the line never came)
+    const cardShot = async (name, text) => {
+      let seen = false;
+      for (let i = 0; i < 80 && !seen; i++) { seen = await page.getByText(text, { exact: false }).first().isVisible().catch(() => false); if (!seen) await step(100); }
+      console.log(seen ? `card ${name}: "${text}"` : `NO CARD ${name}: "${text}" never shown`);
+      await shot(name, true);
+    };
     const shot = async (name, keepCard = false) => {
       if (!keepCard) await clear();
       const file = path.join(outDir, `${name}-${orient.id}.jpg`);
@@ -105,7 +112,7 @@ try {
     await step(300);
     await walk(430, F);
     await step(600);
-    await shot('01-start-card', true);
+    await cardShot('01-start-card', "Everybody's going the other way");
     await clear();
     // (he walks on into them: the crowd left x 2900 as he passed 260; walking toward it they meet near x 1300)
     await walk(1150, F);
@@ -113,11 +120,15 @@ try {
     await shot('01-crowd-passing');
     await step(1200);
     await shot('01-crowd-passing-2');
+    await clear();
+    await walk(1380, F);
+    await cardShot('01-start-pokey-card', 'More room for us');
+    await clear();
 
     // ---- beat 2: the bat
     await walk(3330, F);
     await step(400);
-    await shot('02-bat-teach-card', true);
+    await cardShot('02-bat-teach-card', "That bat's all on its own");
     await clear();
     await stand(3700, F);
     await step(600);
@@ -213,43 +224,46 @@ try {
     await shot('05-sal2-home');
 
     // ---- beat 6: the breather: flag, heart, Dot's hurry pair
-    await stand(11800, F);
-    await walk(12070, F);
+    await stand(11650, F);
+    await walk(11790, F);
     await step(400);
-    await shot('06-breather-card', true);
+    await cardShot('06-breather-card', 'Can we hurry?');
+    await clear();
+    await walk(12730, F);
+    await cardShot('06-breather-pokey-card', "They're hurrying enough");
     await clear();
     await step(400);
     await shot('06-breather');
 
     // ---- beat 7: the cub on the bridge (3-80's moves, +11120 along, +300 down)
-    await walk(12320, F);
+    await walk(13520, F);
     await step(400);
-    await shot('07-cub-teach-card', true);
+    await cardShot('07-cub-teach-card', "It's scared of us");
     await clear();
-    await stand(12420, F);
+    await stand(13620, F);
     await step(500);
     await shot('07-cub-arena');
-    await stand(12695, F);
+    await stand(13895, F);
     for (let i = 0; i < 40; i++) { await step(50); const s = await read(() => { const r = window.__engine().wants.runs.find((q) => q.row.id === 'cub'); const b = r.body.kit; return b ? { phase: b.phase, y: b.y } : null; }); if (s && s.phase === 'act' && s.y > 1000) break; }
     await shot('07-cub-first-drop-on-fruit');
     await step(1500);
     await shot('07-cub-fruit-squashed');
     await step(4000);
-    await stand(12810, F, 1);
+    await stand(14010, F, 1);
     for (let i = 0; i < 60; i++) {
-      await read(() => { const p = window.__engine().player; if (p.x < 12905) { p.x += 6; p.vx = 180; p.facing = 1; } else p.vx = 0; });
+      await read(() => { const p = window.__engine().player; if (p.x < 14105) { p.x += 6; p.vx = 180; p.facing = 1; } else p.vx = 0; });
       await step(34);
       const ph = await read(() => window.__engine().wants.runs.find((q) => q.row.id === 'cub').body.kit?.phase);
       if (ph === 'tell') break;
     }
     await step(250);
     await shot('07-cub-tell');
-    await stand(12740, F, -1);
+    await stand(13940, F, -1);
     await step(900);
     await shot('07-cub-drop-dodged');
     await step(3500);
     await W('cub', 'r.s.rounds = 1; r.s.progress = 0.25; r.s.acts = r.acts;');
-    await stand(12770, 860, 1);
+    await stand(13970, 860, 1);
     await step(800);
     await shot('07-cub-seated-quarter-ring');
     await W('cub', 'r.s.rounds = 2; r.s.progress = 0.5; r.s.acts = r.acts;');
@@ -259,7 +273,7 @@ try {
     await step(300);
     await shot('07-cub-seated-three-quarters');
     await W('cub', 'const need = r.def.test.rounds[e.easy ? "easy" : "normal"]; r.s.rounds = need - 1; r.s.progress = (need - 1) / need; r.acts = r.s.acts + 1;');
-    await stand(12770, 860, 1);
+    await stand(13970, 860, 1);
     await step(1900);
     await shot('07-cub-lies-down-dot-beside');
 
@@ -268,54 +282,54 @@ try {
     await shot('08-cub-shows-collar');
     for (let i = 0; i < 80; i++) { await step(50); const s = await W('cub', 'return { part: r.part, risen: r.risen };'); if (s.part === 'lift' && s.risen > 30) break; }
     await shot('08-cub-lifts-bar');
-    await stand(13300, F, 1);
+    await stand(14500, F, 1);
     await step(1200);
-    await walk(13480, F, 6);
+    await walk(14680, F, 6);
     await step(300);
-    await shot('08-collar-card', true);
+    await cardShot('08-collar-card', "He's wearing one");
     await clear();
-    await walk(13600, F, 6);
+    await walk(15650, F, 6);
     await step(300);
-    await shot('08-collar-pokey-card', true);
+    await cardShot('08-collar-pokey-card', 'Meeca said be kind');
     await clear();
     await step(800);
     await shot('08-walked-across');
 
     // ---- beat 9: the friends' chimney (every want calmed by now; 3-77's moves, +8850 along)
     await calm(['bat', 'mum', 'sal', 'sal2', 'cub']);
-    await stand(15910, F);
+    await stand(17110, F);
     await step(400);
     await shot('09-chimney-from-below');
-    await stand(15930, F);
+    await stand(17130, F);
     await step(400);
-    await stand(16020, F);
+    await stand(17220, F);
     await step(500);
-    await shot('09-first-friend-card', true);
+    await cardShot('09-first-friend-card', 'They came back');
     await clear();
     await shot('09-pangolins-roll-in');
     await step(700);
     await shot('09-step-curled');
-    await stand(16129, 1016);
+    await stand(17329, 1016);
     await step(250);
     await shot('09-bats-bring-root');
     await step(900);
     await shot('09-root-hung');
-    await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.look === 'root' && q.x0 === 16270); const p = e.player; p.x = 16490; p.y = r.y + 86; p.vx = 0; p.vy = 0; p.grounded = false; p.hanging = true; p.facing = 1; e.ropeId = r.id; });
+    await read(() => { const e = window.__engine(); const r = e.ropes.find((q) => q.look === 'root' && q.x0 === 17470); const p = e.player; p.x = 17690; p.y = r.y + 86; p.vx = 0; p.vy = 0; p.grounded = false; p.hanging = true; p.facing = 1; e.ropeId = r.id; });
     await step(400);
     await shot('09-mid-climb-hanging-root');
-    await stand(16780, 820);
+    await stand(17980, 820);
     await step(600);
     await shot('09-salamander-lights');
     await step(1200);
     await shot('09-ledge-lit');
-    await stand(17000, 725);
+    await stand(18200, 725);
     await step(500);
     await shot('09-on-lit-ledge');
 
     // ---- beat 10: against the flow
-    await stand(17450, 590);
+    await stand(18650, 590);
     await step(300);
-    await stand(17560, 590);
+    await stand(18760, 590);
     await settle(600);
     // (he walks on toward the dark; they meet him on the way out, each looking at him once)
     const met = () => read(() => { const e = window.__engine(); const pa = e.pieces.find((q) => q.kind === 'parade'); const run = pa.runs[pa.runs.length - 1]; return run.runners.filter((q) => (q.phase === 'run' || q.phase === 'look') && Math.abs(q.x - e.player.x) < 360).length; });
@@ -325,21 +339,21 @@ try {
     await shot('10-friends-look-back');
     await step(1800);
     await shot('10-friends-more');
-    await walk(19530, 590);
+    await walk(20530, 590);
     await step(400);
-    await shot('10-out-card', true);
+    await cardShot('10-out-card', "They're all running from");
     await clear();
-    await walk(19650, 590);
+    await walk(21480, 590);
     await step(400);
-    await shot('10-out-pokey-card', true);
+    await cardShot('10-out-pokey-card', 'Then somebody should go');
     await clear();
-    await stand(20700, 590);
+    await stand(21900, 590);
     await step(1500);
     await shot('10-hall-mouth-eyes');
-    await stand(21000, 590);
+    await stand(22200, 590);
     await step(800);
     await shot('10-walks-in');
-    await walk(21160, 590, 6);
+    await walk(22360, 590, 6);
     await step(3000);
     await shot('11-end-card', true);
     await ctx.close();
