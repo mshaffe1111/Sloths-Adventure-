@@ -45,6 +45,16 @@ function rnd(a: number, b: number, c = 0): number {
   return s - Math.floor(s);
 }
 
+/**
+ * a frame from a grit list by any whole number, the list repeating both ways (ENG-41A: the first cycle's idle is cycle -1, sinceWarn, and
+ * `(k * 5 + cycle) % n` read frame -1: undefined, so drawRockFx threw every frame a rock stood in view before its first fall: on a sideways
+ * screen, which sees one from the start, the engine's frame guard swallowed it and the picture froze)
+ */
+export function gritOf<T>(list: readonly T[], i: number): T {
+  const n = list.length;
+  return list[((Math.trunc(i) % n) + n) % n];
+}
+
 function piece(ctx: CanvasRenderingContext2D, f: GritFrame, x: number, y: number, size: number, rot: number, alpha: number, sy = 1) {
   if (alpha <= 0.01) return;
   const k = size / Math.max(f.w, f.h);
@@ -223,7 +233,7 @@ export function drawRockFx(ctx: CanvasRenderingContext2D, r: RockDrop, t: number
         if (ee < 0 || ee > 0.6) continue;
         const y = r.top + 40 * ee + 0.5 * G * ee * ee;
         const a = Math.min(1, ee / 0.1) * Math.max(0, 1 - (y - r.top) / 140);
-        piece(ctx, W4_CHIPS[k % W4_CHIPS.length], r.x - 10 + 20 * rnd(seed, 1), y, 6 + 4 * rnd(seed, 2), seed + ee * 9, a);
+        piece(ctx, gritOf(W4_CHIPS, k), r.x - 10 + 20 * rnd(seed, 1), y, 6 + 4 * rnd(seed, 2), seed + ee * 9, a);
       }
       dust(ctx, r.x, r.top + 14, 46, (t * 1.1) % 1, 0.25 + 0.3 * s.u);
     }
@@ -238,7 +248,7 @@ export function drawRockFx(ctx: CanvasRenderingContext2D, r: RockDrop, t: number
         const end = Math.min(1, (gy - r.top) / 60, (r.land - gy) / 60);
         if (end <= 0) continue;
         const gx = r.x + Math.sin(k * 2.3) * 11;
-        piece(ctx, k % 3 ? W4_CHIPS[k % W4_CHIPS.length] : W4_PEBBLES[k % W4_PEBBLES.length], gx, gy, 6 + 6 * rnd(seed, 1), seed + t * (k % 2 ? 7 : -6), end);
+        piece(ctx, k % 3 ? gritOf(W4_CHIPS, k) : gritOf(W4_PEBBLES, k), gx, gy, 6 + 6 * rnd(seed, 1), seed + t * (k % 2 ? 7 : -6), end);
       }
     }
   }
@@ -282,7 +292,7 @@ export function drawRockFx(ctx: CanvasRenderingContext2D, r: RockDrop, t: number
         const vy = -(170 + 120 * rnd(k, cycle, 22));
         const x = r.x + (k - 1.5) * 8 + vx * a;
         const y = Math.min(r.land - 8, r.land - 10 + vy * a + 0.5 * G * a * a);
-        piece(ctx, W4_PEBBLES[(k * 5 + cycle) % W4_PEBBLES.length], x, y, 18 + 5 * rnd(k, cycle, 23), dir * a * (6 + k), 1 - u * u);
+        piece(ctx, gritOf(W4_PEBBLES, (k * 5 + cycle)), x, y, 18 + 5 * rnd(k, cycle, 23), dir * a * (6 + k), 1 - u * u);
       }
       for (let k = 0; k < 7; k++) {
         const seed = k * 9.1 + cycle * 2.3 + 70;
@@ -291,7 +301,7 @@ export function drawRockFx(ctx: CanvasRenderingContext2D, r: RockDrop, t: number
         const vy = -(110 + 200 * rnd(seed, 2));
         const x = r.x + vx * a;
         const y = Math.min(r.land - 2, r.land - 4 + vy * a + 0.5 * G * a * a);
-        piece(ctx, k % 3 === 0 ? W4_PEBBLES[(k + cycle) % W4_PEBBLES.length] : W4_CHIPS[(k + cycle) % W4_CHIPS.length], x, y, 7 + 7 * rnd(seed, 3), seed + a * dir * 12, 1 - u * u);
+        piece(ctx, k % 3 === 0 ? gritOf(W4_PEBBLES, (k + cycle)) : gritOf(W4_CHIPS, (k + cycle)), x, y, 7 + 7 * rnd(seed, 3), seed + a * dir * 12, 1 - u * u);
       }
     }
   }
@@ -302,7 +312,7 @@ export function drawRockFx(ctx: CanvasRenderingContext2D, r: RockDrop, t: number
 function drawGrain(ctx: CanvasRenderingContext2D, seed: number, g: Grain, k: number) {
   // (one in three is a whole pebble, the rest chips; sizes from a speck to a small stone)
   const peb = k % 3 === 0;
-  const f = peb ? W4_PEBBLES[Math.floor(rnd(seed, 13) * W4_PEBBLES.length)] : W4_CHIPS[Math.floor(rnd(seed, 13) * W4_CHIPS.length)];
+  const f = peb ? gritOf(W4_PEBBLES, Math.floor(rnd(seed, 13) * W4_PEBBLES.length)) : gritOf(W4_CHIPS, Math.floor(rnd(seed, 13) * W4_CHIPS.length));
   const size = peb ? 8 + 6 * rnd(seed, 14) : 5 + 6 * rnd(seed, 14);
   piece(ctx, f, g.x, g.y - size * 0.35, size, g.rot, g.alpha * (0.85 + 0.15 * rnd(seed, 15)));
 }
@@ -420,7 +430,7 @@ export function drawGritBit(ctx: CanvasRenderingContext2D, c: number, x: number,
   const src = gritSheet(tint);
   if (!src) return false;
   const n = Math.floor(Math.abs(c) * 1000);
-  const f = n % 4 === 0 ? W4_PEBBLES[n % W4_PEBBLES.length] : W4_CHIPS[n % W4_CHIPS.length];
+  const f = n % 4 === 0 ? gritOf(W4_PEBBLES, n) : gritOf(W4_CHIPS, n);
   const k = size / Math.max(f.w, f.h);
   ctx.save();
   ctx.globalAlpha *= Math.max(0, Math.min(1, alpha));
