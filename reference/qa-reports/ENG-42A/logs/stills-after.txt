@@ -47,3 +47,4 @@ BUILT sideways {"stage":"4-89","easy":false,"roots":0,"animals":0,"width":3400}
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-4ac040af3/4-89-normal-vine-sideways.jpg {"x":3030,"y":900,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-4ac040af3/4-89-normal-shelfA-sideways.jpg {"x":2700,"y":500,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 EXIT after 4-89 0
+# (the 4-84 'fall' shots are removed: the tool pinned him to x 2700 during the 'falls.sovereign' hold, with the camera frozen; not a game frame. Lead's question 12-12 8:56 PM)

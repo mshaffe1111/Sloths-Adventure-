@@ -1,16 +1,26 @@
-# ENG-42A drawcheck on the toys 4-84,4-85,4-86,4-87,4-89 (DRAWCHECK_SCENARIOS), head 8b16f2061, clean worktree, Sat Dec 12 20:03:32 EST 2026
-draw check: 4-84, 4-85, 4-86, 4-87, 4-89 at q0, upright and sideways, 4 spots each
-[port 01:04:31] 4-84 port 41s 4 spots, 32 counted frames, 72 sites 
-[land 01:04:31] 4-84 land 41s 4 spots, 34 counted frames, 95 sites 
-[land 01:05:12] 4-85 land 41s 4 spots, 32 counted frames, 86 sites 
-[port 01:05:13] 4-85 port 42s 4 spots, 32 counted frames, 86 sites 
-[land 01:05:52] 4-86 land 40s 4 spots, 32 counted frames, 101 sites 
-[port 01:05:54] 4-86 port 41s 4 spots, 32 counted frames, 101 sites 
-[land 01:06:34] 4-87 land 42s 4 spots, 34 counted frames, 74 sites 
-[port 01:06:36] 4-87 port 42s 4 spots, 34 counted frames, 63 sites 
-[land 01:07:15] 4-89 land 41s 4 spots, 32 counted frames, 84 sites 
-[port 01:07:18] 4-89 port 42s 4 spots, 34 counted frames, 84 sites 
+# ENG-42A drawcheck on the toys and live World 4 (4-84,4-85,4-86,4-87,4-89,4-1,4-2,4-3; DRAWCHECK_SCENARIOS), head 4ac040af3, clean worktree, Sat Dec 12 20:50:38 EST 2026
+draw check: 4-84, 4-85, 4-86, 4-87, 4-89, 4-1, 4-2, 4-3 at q0, upright and sideways, 4 spots each
+[port 01:51:34] 4-1 port 39s 4 spots, 32 counted frames, 128 sites 
+[land 01:51:35] 4-1 land 39s 4 spots, 32 counted frames, 133 sites 
+[port 01:52:14] 4-84 port 40s 4 spots, 32 counted frames, 76 sites 
+[land 01:52:14] 4-84 land 39s 4 spots, 32 counted frames, 99 sites 
+[land 01:52:54] 4-85 land 40s 4 spots, 32 counted frames, 89 sites 
+[port 01:52:56] 4-85 port 42s 4 spots, 32 counted frames, 89 sites 
+[land 01:53:33] 4-86 land 38s 4 spots, 32 counted frames, 105 sites 
+[port 01:53:38] 4-86 port 41s 4 spots, 32 counted frames, 105 sites 
+[land 01:54:11] 4-87 land 38s 4 spots, 32 counted frames, 74 sites 
+[port 01:54:16] 4-87 port 38s 4 spots, 34 counted frames, 63 sites 
+[land 01:54:49] 4-89 land 39s 4 spots, 34 counted frames, 87 sites 
+[port 01:54:56] 4-89 port 40s 4 spots, 32 counted frames, 87 sites 
+[land 01:55:31] 4-2 land 42s 4 spots, 32 counted frames, 109 sites 
+[port 01:55:36] 4-2 port 40s 4 spots, 33 counted frames, 92 sites 
+[land 01:56:12] 4-3 land 41s 4 spots, 32 counted frames, 126 sites 
+[port 01:56:16] 4-3 port 40s 4 spots, 32 counted frames, 124 sites 
 
+✓ 4-1 port
+  note shrunkOver2_5x 7.50 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 1.34/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.59/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
 ✓ 4-84 port
 ✓ 4-85 port
 ✓ 4-86 port
@@ -18,9 +28,16 @@ draw check: 4-84, 4-85, 4-86, 4-87, 4-89 at q0, upright and sideways, 4 spots ea
   note shrunkOver2_5x 9.22 at spot 0 (x 1400) (reported; fails over 32)
       src/game/sheetBake.ts:125 (drawSheet) 2.97/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
 ✓ 4-89 port
+✓ 4-2 port
+✓ 4-3 port
+✓ 4-1 land
+  note shrunkOver2_5x 18.63 at spot 1 (x 2962) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 4.97/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.69/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.19/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
 ✓ 4-84 land
   note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
-      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.26/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.28/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 ✓ 4-85 land
   note shrunkOver2_5x 1.00 at spot 0 (x 700) (reported; fails over 32)
       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
@@ -28,13 +45,22 @@ draw check: 4-84, 4-85, 4-86, 4-87, 4-89 at q0, upright and sideways, 4 spots ea
   note shrunkOver2_5x 1.00 at spot 0 (x 550) (reported; fails over 32)
       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 ✓ 4-87 land
-  note shrunkOver2_5x 16.00 at spot 0 (x 1400) (reported; fails over 32)
-      src/game/sheetBake.ts:125 (drawSheet) 6.32/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+  note shrunkOver2_5x 16.78 at spot 0 (x 1400) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 6.44/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
 ✓ 4-89 land
   note shrunkOver2_5x 1.00 at spot 1 (x 540) (reported; fails over 32)
-      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.26/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-2 land
+  note shrunkOver2_5x 3.00 at spot 3 (x 35484) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 4-3 land
+  note shrunkOver2_5x 3.00 at spot 1 (x 10152) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
 
-played 10 of 10 asked (scenario x orientation)
+played 16 of 16 asked (scenario x orientation)
 
-PASS (227 s; raw results in /tmp/drawcheck-eb1EU3)
+PASS (339 s; raw results in /tmp/drawcheck-vzYVfq)
 EXIT 0

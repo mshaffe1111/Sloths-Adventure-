@@ -28,15 +28,15 @@ All eight pieces are built, each on a toy row (4-84 to 4-89, the lead's ids), an
 | tsc | EXIT 0 | logs/touched.txt (head) |
 | generalitycheck | `PASS` (26 literals, 26 known) | logs/touched.txt |
 | touched run | see logs/touched.txt `# fail` line | logs/touched.txt |
-| castBots, every bot, seeds 1-12, both settings | 4-84, 4-85, 4-86, 4-87, 4-89: each `108/108 PASS`, EXIT 0 | logs/bots-4-8*.txt |
+| castBots, every bot, seeds 1-12, both settings (at 4ac040af3) | 4-84, 4-85, 4-86, 4-87, 4-89: each `fallsBots seeds 1-12: 108/108 PASS`, EXIT 0 (540 runs) | logs/bots-4-8*.txt |
 | validateStage | every toy, both settings: `[]`. Judged without the leaf, the leaf toys FAIL (as they must) | logs/validate.txt |
 | paintcheck's judge on the toys | 0 breaches on all 10 | logs/validate.txt |
-| planted faults | P1, P2, P3, P4, P7: each RED; P8: RED with the base bot | logs/p1-planted.txt, p2-planted.txt, p3-planted.txt, p4-planted.txt, p7-planted.txt, p8-red-base-bot.txt |
+| planted faults | P1, P2, P3, P4, P7, P9, P10, P11: each RED; P8: RED with the base bot | logs/p*-planted.txt, p8-red-base-bot.txt |
 | green runs | P1+P5 10/10, P3 7/7, P4 5/5, P7 9/9, P8 8/8 | logs/p*-green.txt |
 | real flights | spray: his feet rise 127 px over the high ledge on both settings. Gust: chimes ring at frame 84, he is carried at frame 155. Dot hovers within 10 px of his landing | logs/p3-green.txt, p4-green.txt |
-| lock vs 66498fe03 | see logs/lock-head.txt | logs/lock-head.txt |
-| drawcheck on the toys | `PASS (227 s)`, 10 of 10 played | logs/drawcheck.txt |
-| stills | 22 shots, upright 390x844 and sideways 844x390 (JPG, 2x), EXIT 0 per toy | stills/, logs/stills.txt |
+| lock vs 66498fe03 (its record: ENG-41A's lock at 66498fe03, logs/lock-base-66498fe03.json) | `lock: 102/102 stages unchanged`, EXIT 0. No live layout moved; the toys aren't stages, and the story is not in the lock | logs/lock-head.txt |
+| drawcheck on the toys and live 4-1, 4-2, 4-3 (P9/P10 draw there) | `PASS (339 s)`, `played 16 of 16 asked` | logs/drawcheck.txt |
+| stills | the toys at 8b16f2061 (stills/, 22 shots); P9-P11 before (66498fe03: live 4-2, 4-3) and after (4ac040af3: live 4-2, 4-3, 4-84, 4-85, 4-86, 4-89), upright 390x844 and sideways 844x390, JPG at 2x, every run EXIT 0 | stills/, logs/stills*.txt |
 | accept.ts | see the bottom line | logs/accept.txt |
 
 ## Polish check (I looked at every still)

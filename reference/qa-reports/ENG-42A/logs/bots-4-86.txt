@@ -1,4 +1,4 @@
-# ENG-42A castBots (fallsBots.ts: castRun, every bot) on toy 4-86, seeds 1-12, both settings, head 8b16f2061, clean worktree, Sat Dec 12 20:07:44 EST 2026
+# ENG-42A castBots (fallsBots.ts: castRun, every bot) on toy 4-86, seeds 1-12, both settings, head 4ac040af3, clean worktree, Sat Dec 12 20:56:31 EST 2026
 {"toy":"4-86","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":10,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
 {"toy":"4-86","bot":"kid","setting":"normal","seed":2,"end":"shrine","time":10,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
 {"toy":"4-86","bot":"kid","setting":"normal","seed":3,"end":"shrine","time":10,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
