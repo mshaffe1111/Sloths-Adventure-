@@ -36,7 +36,7 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 |---|---|---|
 | tsc | `EXIT 0` (tsc and generalitycheck re-run at 25193ec42 before its commit: 0 errors, PASS) | logs/F-tsc.txt |
 | generalitycheck | `26 literals, 26 known` `PASS` | logs/F-generality.txt |
-| touched run | TOUCHED | logs/F2-touched.txt |
+| touched run (413 files) | at e04569e28: `# tests 3452` `# pass 3441` `# fail 7` `# todo 4`. tierBots GREEN. The 7: validate.test 5 and stumps.test 1, all INHERITED (fail on the base db2b3351a too); pupCarry.test (normal) 1, ENG-LIP's own fault (the scripted walk off the bank sticks at the lip with the fix out; it passed at 25193ec42 with it, and the code between the two heads is the two lip lines). The lead's call on it: see the last line of this report | logs/F3-touched.txt |
 | castBots 3-79, seeds 1-12, all bots, both settings (at d59cb7840: the later code changes are the rim, which draws, and the watch line, which acts only on follow stages) | `want toy 3-79, every skill on: 0 bot/setting lines FAIL` (9 lines, each 12/12; every run's pup given and mum calmed) | logs/F-bots79-on.txt |
 | castBots 3-78, seeds 1-12, all bots, both settings | `want toy 3-78, every skill on: 0 bot/setting lines FAIL` (each 12/12; every run led home and calmed) | logs/F-bots78-on.txt |
 | planted B1: jumpRoll off | `skill jumpRoll OFF (planted): 9 bot/setting lines FAIL` | logs/F-bots79-off-jumpRoll.txt |
@@ -45,12 +45,22 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 | test RED on base, GREEN after | pangolinLane, lead, pupCarry, dangerRim: none exists on the base (RED). Planted inside pupCarry: a reset undoing a kept trade, RED (`a reset never undoes it`) | in session |
 | validateStage on each toy, both settings | `3-79 normal []`, `3-79 easy []`, `3-78 normal []`, `3-78 easy []` | in session |
 | lock vs db2b3351a (8 layouts, both settings) | `lock: 102/102 stages unchanged` | logs/F-lock.txt |
-| drawcheck on the toys | DRAW2 | logs/F2-draw-toys.txt |
+| drawcheck on the toys | at e04569e28: `PASS (92 s)` | logs/F4-draw.txt |
 | the lip fix (now OUT; for ENG-LIP), castBots World 3 and 5 | base vs head, seeds 1-8, 21 stages: World 3 no pass count moved. World 5: 8 lines worse, 4 better. ISOLATED: head minus the 2 lip lines = base (99 lines, 0 changes). Widened to seeds 1-24 on 5-1/5-4/5-6/5-7/5-9: every line within 2 except 5-7 child N 15->12. Its two new misses, traced: rescued at "a 56/57 px waist-high step ahead" (x 17760, x 19007), not at a lip. The base bots rode the bug (5-9 seed 1: 8 walk-away hoists, 4 at one lip). Later the touched run found World 1-2 breaks (see ENG-LIP) and the fix came out | logs/cmp-*.txt, wide-*.txt |
 
 
 ## Pictures
-`reference/qa-reports/ENG-39B/pics/`: each toy state, upright 390x844 and sideways 844x390. FILL the polish read.
+`reference/qa-reports/ENG-39B/pics/` (JPG): each toy state, upright 390x844 and sideways 844x390.
+- **The rim set at e04569e28 (`3-79-rim-*`):**
+  - Ring ON: her tell into a hurting roll (rim-2) and the roll (rim-3).
+  - Ring OFF: standing (rim-1), winded (rim-4), held and sniffing up (rim-5), and calmed, curled round her pup in the warm calmed bloom (rim-6).
+  - Each shot's state is in logs/F4-rim.txt; Pokey is solid in every frame.
+- **The earlier stills** (25193ec42) show Pokey half see-through in some frames. My stills script set his invincibility, which draws the hurt blink; that is fixed in helpshoot.mjs. Those frames are the script's fault, not the game's.
+- **Polish read (CHECKED by me on the frames):**
+  - The painted mum, ball and pup sit on their floor at their sizes.
+  - The salamander trails 80 px behind him and dozes in the puff.
+  - The crack glows once it is home.
+  - Rough, named: the mum's tell frame shows her already curled (her curl takes 0.45 s of a 0.7 s tell).
 
 ## Found, not mine
 - ENG-39A's wantPlay walkCalm walked every bodied want to its wall. It is fixed by ENG-39A (WantDef.calm, 21724b52a).

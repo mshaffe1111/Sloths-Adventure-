@@ -1,0 +1,15 @@
+# rim stills at e04569e28 (7:40 PM)
+shot 3-79-rim-1-standing-no-ring-upright.jpg {"px":1650,"py":580,"mum":"rest x1900 rolls 1 e.state patrol spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-2-tell-into-roll-ring-upright.jpg {"px":1650,"py":580,"mum":"tell x1900 rolls 1 e.state rear spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-3-rolling-ring-upright.jpg {"px":2300,"py":580,"mum":"act x2130 rolls 1 e.state strike spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-4-winded-no-ring-upright.jpg {"px":2650,"py":580,"mum":"recover x2800 rolls 2 e.state recover spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-5-held-no-ring-upright.jpg {"px":2420,"py":580,"mum":"tell x2300 rolls 2 e.state held spared false","pup":"held given false","sal":null}
+shot 3-79-rim-6-calmed-no-ring-upright.jpg {"px":2400,"py":580,"mum":"calm x2300 rolls 2 e.state calm spared false","pup":"gone given true","sal":null}
+shot 3-79-rim-1-standing-no-ring-sideways.jpg {"px":1650,"py":580,"mum":"rest x1900 rolls 1 e.state patrol spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-2-tell-into-roll-ring-sideways.jpg {"px":1650,"py":580,"mum":"tell x1900 rolls 1 e.state rear spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-3-rolling-ring-sideways.jpg {"px":2300,"py":580,"mum":"act x2130 rolls 1 e.state strike spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-4-winded-no-ring-sideways.jpg {"px":2650,"py":580,"mum":"recover x2800 rolls 2 e.state recover spared false","pup":"rest given false","sal":null}
+shot 3-79-rim-5-held-no-ring-sideways.jpg {"px":2420,"py":580,"mum":"tell x2300 rolls 2 e.state held spared false","pup":"held given false","sal":null}
+shot 3-79-rim-6-calmed-no-ring-sideways.jpg {"px":2400,"py":580,"mum":"calm x2300 rolls 2 e.state calm spared false","pup":"gone given true","sal":null}
+no page errors
+EXIT 0
