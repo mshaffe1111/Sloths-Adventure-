@@ -77,11 +77,17 @@ try {
       let s;
       if (r.body) { const b = r.body, rx = b.width * 1.2, ry = b.height * 1.2; s = { x0: cx(b.x - rx), x1: cx(b.x + rx), y0: cy(b.y - ry), y1: cy(b.y + ry) }; }
       else { const gy = r.row.floor - (r.row.hook?.up ?? 160); s = { x0: cx(r.row.x - 76), x1: cx(r.row.x + 76), y0: cy(gy + 4 - 214 * 0.33), y1: cy(gy + 4 + 60 * 0.33) }; }
+      // (the answer while her point ring shows: the ring (r 26, its pulse 4, its line) and the hook it is on, as wantArt.ts draws them)
+      let a = null;
+      if (r.pointAt >= 0 && e.gameTime - r.pointAt <= 5 && r.s.phase !== 'calm') {
+        const k = r.row.hook ? { x: (r.row.hook.x0 + r.row.hook.x1) / 2, y: r.row.floor - r.row.hook.up } : r.row.seat ? { x: (r.row.seat.x0 + r.row.seat.x1) / 2, y: r.row.seat.y - 30 } : null;
+        if (k) { const rr = 32; a = { x0: cx(Math.min(k.x - rr, r.row.hook?.x0 ?? Infinity)), x1: cx(Math.max(k.x + rr, r.row.hook?.x1 ?? -Infinity)), y0: cy(k.y - rr), y1: cy(k.y + rr) }; }
+      }
       const el = [...document.querySelectorAll('.dg-bub')].find((q) => q.getBoundingClientRect().height > 0);
       const c = el ? el.getBoundingClientRect() : null;
       const card = c ? { x0: Math.round(c.left), x1: Math.round(c.right), y0: Math.round(c.top), y1: Math.round(c.bottom) } : null;
       const hit = (a, b) => !!a && !!b && a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-      return { card, me, s, onHim: hit(card, me), onIt: hit(card, s), text: el ? el.textContent.slice(0, 60) : null, px: Math.round(p.x), zoom: +e.zoom.toFixed(3) };
+      return { card, me, s, a, onHim: hit(card, me), onIt: hit(card, s), onAns: hit(card, a), text: el ? el.textContent.slice(0, 60) : null, px: Math.round(p.x), zoom: +e.zoom.toFixed(3) };
     }, [id]);
     const fmt = (b) => (b ? `${b.x0}..${b.x1} x ${b.y0}..${b.y1}` : 'none');
     const cardShot = async (name, id, text) => {
@@ -98,8 +104,8 @@ try {
       const file = path.join(outDir, `card-${name}-${orient.id}-${label}.jpg`);
       await page.screenshot({ path: file, type: 'jpeg', quality: 85 });
       const n = await boxes(id);
-      const ok = seen && n.card && !n.onHim && !n.onIt;
-      console.log(`CARD ${label} ${name} ${orient.id}: ${seen ? '' : 'NOT SHOWN '}card ${fmt(n.card)} "${n.text ?? ''}"; him ${fmt(n.me)}; subject ${fmt(n.s)}; card over him ${n.onHim ? 'YES' : 'no'}, over it ${n.onIt ? 'YES' : 'no'} -> ${ok ? 'PASS' : 'FAIL'}; he at ${n.px}, zoom ${n.zoom}`);
+      const ok = seen && n.card && !n.onHim && !n.onIt && !n.onAns;
+      console.log(`CARD ${label} ${name} ${orient.id}: ${seen ? '' : 'NOT SHOWN '}card ${fmt(n.card)} "${n.text ?? ''}"; him ${fmt(n.me)}; subject ${fmt(n.s)}; answer ${fmt(n.a)}; card over him ${n.onHim ? 'YES' : 'no'}, over it ${n.onIt ? 'YES' : 'no'}, over the answer ${n.onAns ? 'YES' : 'no'} -> ${ok ? 'PASS' : 'FAIL'}; he at ${n.px}, zoom ${n.zoom}`);
     };
     for (let tries = 0; tries < 3; tries++) {
       await page.evaluate(() => window.__play('3-9'));
@@ -126,6 +132,18 @@ try {
     await step(300);
     if (point) await cardShot('02-bat-point', 'bat', point.slice(0, 24));
     await clear();
+    // (job 2) Dot's point at the pangolin mum: two wrong tries (a punch, 0.8 s apart: BUMP_GAP), he standing back from her on the ground
+    const pointOf = (id) => read((id) => window.__engine().wants.runs.find((q) => q.row.id === id)?.row.say?.point ?? null, id);
+    const twoWrong = async (id) => { for (let i = 0; i < 2; i++) { await read((id) => window.__engine().wants.wrong(id, 'punch'), id); await step(1000); } };
+    const mumPoint = await pointOf('mum');
+    const mumX = await read(() => Math.round(window.__engine().wants.runs.find((q) => q.row.id === 'mum').body.x));
+    await read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ['bat']);
+    await stand(mumX - 260, F);
+    await step(800);
+    await clear();
+    await twoWrong('mum');
+    if (mumPoint) await cardShot('03-mum-point', 'mum', mumPoint.slice(0, 24));
+    await clear();
     // the cub's teach card: the earlier wants calmed (DIRECT-39's play had calmed them), walked in to it
     await read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ['bat', 'mum', 'sal', 'sal2']);
     await stand(13600, F);
@@ -134,6 +152,13 @@ try {
     await walk(14320, F);
     await step(400);
     await cardShot('07-cub-teach', 'cub', "It's scared of us");
+    await clear();
+    // (job 2) Dot's point at the cub: two wrong tries, he on the ground short of its teach line
+    const cubPoint = await pointOf('cub');
+    await stand(14420, F);
+    await step(600);
+    await twoWrong('cub');
+    if (cubPoint) await cardShot('07-cub-point', 'cub', cubPoint.slice(0, 24));
     await ctx.close();
   }
 } finally {
