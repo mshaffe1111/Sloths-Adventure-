@@ -138,7 +138,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn } from './wantPlay.ts';
-import { drawWantBody, drawWantsBack, drawWantsFront, wantBox } from './wantArt.ts';
+import { drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
@@ -7356,6 +7356,8 @@ export class GameEngine {
   /** a piece's frame this step (PieceHost.frame: a giant and him; cleared before the pieces step, so it holds only while a piece asks),
    *  and how much wider than usual the view is open for it now (1 = the usual view; eased: bossCamera.ts frameWide) */
   private camFrame: Box | null = null;
+  /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
+  private readonly guideWants: Box[] = [];
   private frameWide = 1;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
@@ -7985,6 +7987,8 @@ export class GameEngine {
     out.bushes = this.proto?.bushes ?? out.bushes;
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
+    // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
+    out.wants = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;

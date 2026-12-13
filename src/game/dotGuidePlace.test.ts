@@ -279,3 +279,29 @@ test("1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delt
     setGrownSteps([]);
   }
 });
+
+test("her card keeps off a want's drawn box and the answer she points at (ENG-CAM39: sideways, 3-9's \"The empty hook!\" sat over the hook)", async () => {
+  const { dangerRects } = await import('./dotGuidePerch.ts');
+  // (3-9 beat 2 sideways at zoom 1, as the real page had it: he on the ground at screen x 300, his feet at 290; the bat hanging up and to
+  //  his right; the empty hook and Dot's ring over it up and to his LEFT, where the card went once the view sat him lower)
+  const v = view(844, 390, 300);
+  v.py = 290;
+  const bat = { x0: 300, x1: 410, y0: 118, y1: 183 };
+  const answer = { x0: 150, x1: 270, y0: 136, y1: 196 };
+  (v as unknown as { wants: Rect[] }).wants = [bat, answer];
+  const rects = dangerRects(v, []);
+  for (const [name, b] of [['the bat', bat], ['the answer (the hook, her ring)', answer]] as const) {
+    assert.ok(rects.some((r) => r.x0 <= b.x0 && r.x1 >= b.x1 && r.y0 <= b.y0 && r.y1 >= b.y1), `${name} is kept out: ${JSON.stringify(rects)}`);
+  }
+  // (and the card, placed by the placer beside her as she hovers by him, covers neither, nor him)
+  const s = hoverSpot(v);
+  const safe = fallbackSafeArea(844, 390);
+  const b = placeBubble(s.x, s.y, 290, 47, safe, [...rects, pokeyRect(v)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 4)], 26, pokeyRect(v, 12));
+  const card: Rect = { x0: b.x, y0: b.y - BUBBLE_TAG_H, x1: b.x + 290, y1: b.y + 47 };
+  assert.ok(!overlaps(card, bat), `the card ${JSON.stringify(card)} is off the bat`);
+  assert.ok(!overlaps(card, answer), `the card ${JSON.stringify(card)} is off the answer`);
+  assert.ok(!overlaps(card, pokeyRect(v)), `the card ${JSON.stringify(card)} is off him`);
+  // (nothing laid: nothing kept out, the list as it was)
+  (v as unknown as { wants: Rect[] }).wants = [];
+  assert.equal(dangerRects(v, []).length, 0);
+});

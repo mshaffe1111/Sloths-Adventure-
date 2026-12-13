@@ -490,8 +490,18 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
     const y = toScreenY(v, h.y);
     out.push({ x0: x - 40, y0: y - 40, x1: x + 40, y1: y + 40 });
   }
+  // (the want kit: each wanting animal's drawn box, the hanging bat's too (it is no Enemy), and the answer her point ring shows (the
+  //  hook, the seat): her card is about them and never covers them. ENG-CAM39: sideways, 3-9's "The empty hook!" card sat over the hook
+  //  and her ring once the view held the bat under the HUD)
+  for (const b of v.wants) {
+    const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
+    if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
+    out.push({ x0: x0 - WANT_CLEAR, y0: y0 - WANT_CLEAR, x1: x1 + WANT_CLEAR, y1: y1 + WANT_CLEAR });
+  }
   return out;
 }
+/** how far (css px) her card keeps off a want's box (dangerRects): a hair of air, so its edge never touches the art */
+export const WANT_CLEAR = 8;
 
 /** how far in front of him his punch reaches (world px), so she never hovers there */
 export const PUNCH_REACH = 90;
