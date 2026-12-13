@@ -1,0 +1,20 @@
+# draw 3-77 at 1c3043be7 (7:17 PM)
+draw check: 3-77 at q0, upright and sideways, 4 spots each
+[port 00:18:22] 3-77 port 38s 4 spots, 32 counted frames, 118 sites 
+[land 00:18:22] 3-77 land 38s 4 spots, 32 counted frames, 141 sites 
+
+✓ 3-77 port
+  note shrunkOver2_5x 4.00 at spot 1 (x 4625) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 3-77 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 4625) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (56 s; raw results in /tmp/drawcheck-PZ5zpm)
+EXIT 0

@@ -1,7 +1,7 @@
 # ENG-39C: 3-9's last two pieces, the outflow parade (B4) and the friends' chimney (B5). Toy 3-77.
 
 Branch t-eng-39c. Base 21724b52 (ENG-39A's accepted head); ENG-39B's post-revert head e04569e28 merged by hash (the lead's, 7:02 PM) as
-1c3043be7. FINAL HEAD: see the last section. Every log's first line names its code hash.
+1c3043be7, the code head every check below ran on. Every log's first line names its code hash.
 
 ## What changed (file:line by name)
 - **B4 the outflow parade** `src/game/parade.ts` (pure: ParadeRow, a fixed pool of runners, paradeStep, paradeFaults; HallRow),
@@ -25,8 +25,31 @@ Branch t-eng-39c. Base 21724b52 (ENG-39A's accepted head); ENG-39B's post-revert
   chimney (step / root over soft water / lit ledge over a soft-water well); beat 10's parade; the hall mouth with its eyes.
   Stills: `tools/engine/friendsshoot.mjs`.
 
-## The proof (counts lines copied from the logs; logs beside this file)
-(filled at the final head)
+## The proof (counts lines copied from the logs; logs in `logs/`, each log's first line names its code hash)
+Code head **1c3043be7** (the merge of e04569e28; every later commit on t-eng-39c is report only).
+| check | result (copied) | log |
+|---|---|---|
+| tsc | `EXIT 0` | logs/tsc.txt |
+| generalitycheck | `97 engine files ... 26 literals, 26 known` `PASS` | logs/generality.txt |
+| friendsBots 3-77 seeds 1-12, both settings (castRun) | every line 12/12 PASS: kid/adult/child/middle normal+easy, expert normal; `0 bot/setting lines FAIL` `EXIT 0` | logs/bots.txt |
+| never-comes plants (bots) | `never:steps` seeds 1-12, `never:root` and `never:light` seeds 1-3: every line FAIL (`9 bot/setting lines FAIL` each) | logs/bots.txt |
+| validateStage [] on 3-77, both settings | friendsRow.test `lays CLEAN (validateStage [])` normal and easy: ok (in the touched run) | logs/touched.txt |
+| planted faults (unit) | PLANTS_LINE | logs/plants.txt |
+| the SHUT plant | the hoist plant RED on the old rule (DOUBLE_RISE + 30), green on the new | shut-red.txt |
+| the test RED on main | friendsRow.test on db2b3351a: module not found | red-base.txt |
+| lock vs main db2b3351a | `lock: 102/102 stages unchanged` `EXIT 0` (the 3-9 toys are not in the lock's list: nothing live moved) | logs/lock.txt |
+| drawcheck 3-77 | upright and sideways, 4 spots each: `PASS (56 s)` `EXIT 0` | logs/draw.txt |
+| touched run from 21724b52 (463 files) | `# tests 3754` `# pass 3742` `# fail 8` `# todo 4` | logs/touched.txt |
+| stills | STILLS_LINE | pics/ |
+
+**The touched run's 8 failures, none mine:**
+- 6 inherited from main, as the brief named: tools/validate/validate.test.ts 5 (chase, route x3, beats) and src/game/mixer/stumps.test.ts 1.
+- src/game/mixer/support.test.ts 1 ("a stone step seated on a deep bank"): it also fails on main db2b3351a, so it is inherited too
+  (the brief did not name it).
+- src/game/pupCarry.test.ts 1 (normal): ENG-39B's file. It fails the same way on e04569e28 alone. The lead's ruling at 8:01 PM was (b):
+  it stays RED, ENG-LIP's planted case.
+
+**Hours and cost:** session started 6:07 PM ET, GO 6:14 PM, final head HEAD_TIME. HOURS. Cost COST (get_session).
 
 ## Found, not mine
 - **validateStage does not credit the lip's 26 px hoist** (physics.ts FORGIVE.mantle): it under-credits his reach, so its "not reachable
