@@ -100,7 +100,10 @@ try {
           // (a place carrying the pup: it is in his hands, as the kit holds it, so he walks at the carry pace)
           if (q.pup && e.kit) { const k = e.kit; const ri = k.rooms.findIndex((r) => r.traders.some((t) => t.spec.keep)); if (ri >= 0) { k.held = { room: ri, item: 0 }; k.rooms[ri].items[0].mode = 'held'; } }
           let dx = 0;
-          const set = () => { p.x = r0.x + dx; p.y = block.y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.isVineSwinging = false; p.invincibleTimer = 0; e.lives = 9; e.standingOnId = block.id; };
+          // (facing the way the run goes: the camera looks ahead of him, so both builds frame the place alike)
+          const goes = q.rows.find((r) => r.L || r.R || Math.abs(r.vx) > 1);
+          const face = goes ? (goes.L || (!goes.R && goes.vx < 0) ? -1 : 1) : 1;
+          const set = () => { p.facing = face; p.x = r0.x + dx; p.y = block.y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.isVineSwinging = false; p.invincibleTimer = 0; e.lives = 9; e.standingOnId = block.id; };
           const inp = e.input.state;
           const press = (r) => { inp.left = !!r.L; inp.right = !!r.R; inp.up = !!r.J; inp.jumpHeld = !!(r.JH ?? r.J); };
           const play = (stopAt) => {
