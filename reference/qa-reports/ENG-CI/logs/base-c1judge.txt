@@ -1,0 +1,37 @@
+# tools/inspect/c1judge.test.ts on db2b3351a Sat Dec 12 18:25:44 EST 2026
+TAP version 13
+# Subtest: refuses the failed bots and a checkout without the passed ones; runs on one that has them
+ok 1 - refuses the failed bots and a checkout without the passed ones; runs on one that has them
+  ---
+  duration_ms: 0.612657
+  type: 'test'
+  ...
+# Subtest: a good expert Normal row passes every check; each planted miss fails its own check by name
+ok 2 - a good expert Normal row passes every check; each planted miss fails its own check by name
+  ---
+  duration_ms: 1.155882
+  type: 'test'
+  ...
+# Subtest: the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+ok 3 - the child keeps its rescues printed, Easy has no lives check, and the piece table sets candidate against baseline
+  ---
+  duration_ms: 0.254316
+  type: 'test'
+  ...
+# Subtest: put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+ok 4 - put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): the excess at the designed test is not counted, any other is
+  ---
+  duration_ms: 0.180118
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 768.019639
+# seconds 1
+EXIT 0
