@@ -235,10 +235,44 @@ function drawCollar(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void 
   ctx.restore();
 }
 
+/** where Dot's point ring is over the answer (the hook's middle, the seat's middle) while it shows, or null */
+function pointSpot(r: WantRun, t: number): { x: number; y: number } | null {
+  if (r.pointAt < 0 || t - r.pointAt > POINT.secs || r.s.phase === 'calm') return null;
+  return r.row.hook ? { x: (r.row.hook.x0 + r.row.hook.x1) / 2, y: r.row.floor - r.row.hook.up } : r.row.seat ? { x: (r.row.seat.x0 + r.row.seat.x1) / 2, y: r.row.seat.y - 30 } : null;
+}
+
+/** the hook's root is drawn about this far either side of its line (px; the answer's box keeps it whole) */
+const HOOK_HALF = 12;
+
+/**
+ * What Dot's card keeps clear of (dotGuidePerch.ts dangerRects, through GuideView.wants; engine.ts guideView): every want not yet calmed,
+ * its drawn box (wantBox: the cub's rim, the hanging bat), and while her point ring shows, the answer it rings: the ring at its widest
+ * (POINT.r and its pulse and line) and the hook it is on, end to end. Written into `out` (cleared first): nothing is made per frame
+ */
+export function wantKeepOuts(w: WantPlay, t: number, out: Array<{ x0: number; x1: number; y0: number; y1: number }>): typeof out {
+  let n = 0;
+  const put = (x0: number, x1: number, y0: number, y1: number) => {
+    const b = out[n] ?? (out[n] = { x0: 0, x1: 0, y0: 0, y1: 0 });
+    b.x0 = x0; b.x1 = x1; b.y0 = y0; b.y1 = y1;
+    n++;
+  };
+  for (const r of w.runs) {
+    if (r.s.phase === 'calm') continue;
+    const b = wantBox(r);
+    if (b) put(b.x0, b.x1, b.y0, b.y1);
+    const k = pointSpot(r, t);
+    if (!k) continue;
+    const rr = POINT.r + 4 + 2;
+    const hook = r.row.hook;
+    put(Math.min(k.x - rr, hook?.x0 ?? Infinity), Math.max(k.x + rr, hook?.x1 ?? -Infinity), k.y - Math.max(rr, HOOK_HALF), k.y + Math.max(rr, HOOK_HALF));
+  }
+  out.length = n;
+  return out;
+}
+
 /** Dot's point: a soft pulsing ring over the answer (the hook's middle, the seat's middle) for a few seconds */
 function drawPoint(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void {
-  if (r.pointAt < 0 || t - r.pointAt > POINT.secs || r.s.phase === 'calm') return;
-  const k = r.row.hook ? { x: (r.row.hook.x0 + r.row.hook.x1) / 2, y: r.row.floor - r.row.hook.up } : r.row.seat ? { x: (r.row.seat.x0 + r.row.seat.x1) / 2, y: r.row.seat.y - 30 } : null;
+  const k = pointSpot(r, t);
   if (!k) return;
   const p = (t - r.pointAt) * 3;
   ctx.save();
