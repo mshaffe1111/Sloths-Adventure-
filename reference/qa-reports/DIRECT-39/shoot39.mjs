@@ -84,7 +84,8 @@ try {
       await page.screenshot({ path: file, type: 'jpeg', quality: 85 });
       console.log('shot', path.basename(file), JSON.stringify(await state()));
     };
-    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hp = p.maxHp; const c = e.camera; c.x = x - c.viewportWidth * 0.4; c.y = y - c.viewportHeight * 0.62; }, [x, y, facing]);
+    const stand = (x, y, facing = 1) => read(([x, y, f]) => { const e = window.__engine(); const p = e.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.grounded = true; p.climbing = false; p.hanging = false; p.facing = f; e.lives = 9; p.invincibleTimer = 0; p.hp = p.maxHp; }, [x, y, facing]);
+    const settle = (ms = 1600) => step(ms);
     const walk = async (to, y, px = 24) => { for (let i = 0; i < 400; i++) { const done = await read(([to, y, px]) => { const p = window.__engine().player; if (Math.abs(p.x - to) < px) return true; p.x += Math.sign(to - p.x) * px; p.y = y; p.vx = 0; p.facing = to > p.x ? 1 : -1; return false; }, [to, y, px]); if (done) break; await step(34); } };
     const W = (id, fn) => read(([id, src]) => { const e = window.__engine(); const r = e.wants.runs.find((q) => q.row.id === id); return new Function('e', 'r', src)(e, r); }, [id, fn]);
     const calm = (ids) => read((ids) => { const e = window.__engine(); for (const w of e.wants.runs) if (ids.includes(w.row.id) && w.s.phase !== 'calm') { w.s.phase = 'calm'; w.calmAt = e.gameTime; if (w.wall) w.wall.broken = true; } }, ids);
@@ -157,8 +158,11 @@ try {
     await stand(6080, 950, -1);
     await step(600);
     await shot('03-pup-carried-down');
-    await stand(5400, F, -1);
-    await step(800);
+    await stand(5330, F, -1);
+    await settle();
+    // (carried into her lane she holds: up on her hind legs, sniffing (wants/core.ts hold), as the bots' runs show it)
+    await read(() => { const m = window.__engine().cast.members.find((q) => q.e.kitWant === 'mum'); Object.assign(m.s, { phase: 'tell', t: 0.2, x: 5150, facing: 1, held: true, cool: 99 }); });
+    await step(300);
     await shot('03-mum-held-sniffing');
     await read(() => { const e = window.__engine(); const k = e.kit; const ri = k.rooms.findIndex((r) => r.traders.some((t) => t.spec.keep)); k.held = null; const it = k.rooms[ri].items[0]; it.mode = 'gone'; it.taken = true; k.rooms[ri].traders[0].done = true; });
     await step(1500);
@@ -168,16 +172,19 @@ try {
     await shot('03-mum-wall-open');
 
     // ---- beat 4: the blind salamander
-    await stand(7420, F);
-    await step(600);
+    await stand(7470, F);
+    await settle();
     await shot('04-sal-waits');
-    await walk(7900, F, 8);
+    // (he walks up within its hearing and on slowly, under its 110 px/s: it follows behind him)
+    await walk(7720, F, 3);
+    await walk(8000, F, 3);
+    await step(300);
     await shot('04-sal-following');
-    await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'doze'; q.l.was = 'follow'; q.l.x = 8200; q.l.y = 1070; e.player.x = 8340; const z = e.currentStage.zones.find((z) => z.kind === 'spore'); const c = z.period; e.gameTime = Math.ceil(e.gameTime / c) * c - z.active * 0.5; });
+    await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'doze'; q.l.was = 'follow'; q.l.x = 8200; q.l.y = 1070; e.player.x = 8290; const z = e.currentStage.zones.find((z) => z.kind === 'spore'); const c = z.period; e.gameTime = Math.ceil(e.gameTime / c) * c - z.active * 0.5; });
     await step(200);
     await shot('04-sal-dozing');
-    await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'back'; q.l.facing = -1; q.l.x = 8500; q.l.y = 1070; e.player.x = 8850; });
-    await step(300);
+    await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'back'; q.l.facing = -1; q.l.x = 8560; q.l.y = 1070; e.player.x = 8880; });
+    await settle(900);
     await shot('04-sal-turned-back');
     await read(() => { const e = window.__engine(); const q = e.leads[0]; q.l.phase = 'home'; q.l.x = 9450; e.player.x = 9330; e.player.y = 1070; });
     await step(1500);
@@ -188,14 +195,19 @@ try {
     await shot('04-sal-wall-open');
 
     // ---- beat 5: two at once: the sibling across the stranger's lane
-    await stand(9900, F);
-    await step(500);
-    await walk(10300, F, 8);
+    await stand(9850, F);
+    await settle();
+    // (he leads the sibling slowly toward the stranger's lane; shot as its ball comes at him with the little one behind him)
+    await walk(10080, F, 3);
+    for (let i = 0; i < 160; i++) {
+      await read(() => { const p = window.__engine().player; if (p.x < 10500) { p.x += 3; p.facing = 1; } });
+      await step(34);
+      const z = await read(() => { const e = window.__engine(); const r = e.cast.members.find((q) => !q.e.kitWant && q.e.type === 'pangolinMum'); const l = e.leads[1].l; return { rx: r.s.x ?? r.e.x, ph: r.s.phase, lx: l.x, lph: l.phase, px: e.player.x }; });
+      if (z.ph === 'act' && Math.abs(z.rx - z.px) < 330 && z.lph === 'follow' && z.px - z.lx < 200) break;
+    }
     await shot('05-two-at-once-1');
-    await walk(10560, F, 8);
+    await step(500);
     await shot('05-two-at-once-2');
-    await step(800);
-    await shot('05-two-at-once-3');
     await read(() => { const e = window.__engine(); const q = e.leads[1]; q.l.phase = 'home'; q.l.x = 11500; e.player.x = 11400; e.player.y = 1070; });
     await step(1500);
     await shot('05-sal2-home');
@@ -304,11 +316,14 @@ try {
     await stand(17450, 590);
     await step(300);
     await stand(17560, 590);
-    await step(3200);
+    await settle(600);
+    // (he walks on toward the dark; they meet him on the way out, each looking at him once)
+    const met = () => read(() => { const e = window.__engine(); const pa = e.pieces.find((q) => q.kind === 'parade'); const run = pa.runs[pa.runs.length - 1]; return run.runners.filter((q) => (q.phase === 'run' || q.phase === 'look') && Math.abs(q.x - e.player.x) < 360).length; });
+    for (let i = 0; i < 300; i++) { await read(() => { const p = window.__engine().player; p.x += 6; p.facing = 1; }); await step(34); if ((await met()) >= 2) break; }
     await shot('10-friends-run-out');
-    await step(2600);
+    await step(900);
     await shot('10-friends-look-back');
-    await step(3000);
+    await step(1800);
     await shot('10-friends-more');
     await walk(19530, 590);
     await step(400);
