@@ -29,6 +29,21 @@ export const WALL_LIFT = 150;
 const HALF_W = 14, TALL = 44;
 
 export type CalmPart = 'lie' | 'collar' | 'go' | 'lift' | 'beside' | 'done';
+/** the parts of a calm, in order (CalmPart) */
+const CALM_PARTS: readonly CalmPart[] = ['lie', 'collar', 'go', 'lift', 'beside', 'done'];
+
+/**
+ * A calmed want's moments so far (engine.ts adds each to its moments once: a story line can wait on one, wayside.ts StageWay.on):
+ * `want:<id>:calm`, then `want:<id>:<part>` for every part of its calm up to the one it is in (a part it passed between two steps is
+ * still had). A want that does not walk after its calm (WantDef.calm 'stay': the bat, the pangolin mum) has `calm` and `done`. Empty
+ * before it is calmed
+ */
+export function wantMoments(r: Pick<WantRun, 'row' | 's' | 'part' | 'def'>): string[] {
+  if (r.s.phase !== 'calm') return [];
+  if ((r.def.calm ?? 'stay') !== 'walk') return [`want:${r.row.id}:calm`, ...(r.part === 'done' ? [`want:${r.row.id}:done`] : [])];
+  const upTo = CALM_PARTS.indexOf(r.part);
+  return [`want:${r.row.id}:calm`, ...CALM_PARTS.slice(0, upTo + 1).map((p) => `want:${r.row.id}:${p}`)];
+}
 
 export interface WantRun {
   row: WantLaid;

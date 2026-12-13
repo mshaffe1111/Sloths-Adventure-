@@ -481,7 +481,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const s of b.says ?? []) {
       if (s.beforeX !== undefined && !(s.beforeX >= s.x)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its beforeX ${s.beforeX} is under its x ${s.x} (it could never be said)`);
     }
-    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
+    // (a line laid in a beat that lays wants is about them: it is done when one of them is calmed, GuideLine.about)
+    const about = (b.wants ?? []).map((w) => w.id);
+    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(about.length ? { about } : {}) });
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
       const { floor, closing, then, ...row } = g;

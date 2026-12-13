@@ -1,0 +1,153 @@
+/**
+ * A WANT'S LINES AND ITS MOMENTS (ENG-CAM39 job 4; dotGuide.ts GuideQueue.closeAbout, GuideLine.about; engine.ts stepWants GuideOpts
+ * `about` / `closes`; direct/lay.ts StageHint.about; wantPlay.ts wantMoments). DIRECT-39's real play, 3-9 sideways: the bat calmed at
+ * g 16.5 while its own teach card ("That bat's all on its own ... I'll wait!") was still up, and "Look! It's copying you." waited behind
+ * it until g 21.2, the bat off the screen. And a story line could not wait on the calmed cub's steps (the collar pair, laid at an x,
+ * came with the cub far behind him).
+ *  (a) when a want is calmed every line about it, up or waiting (a card that waits to be tapped too), is done at once and its calmed
+ *      line is said at once; a line about something else is left as it is.
+ *  (b) a calmed want publishes `want:<id>:calm` and `want:<id>:<part>` for each part of its calm walk (lie, collar, go, lift, beside,
+ *      done); one that does not walk, `calm` and `done`.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { GuideQueue, type GuideLine } from './dotGuide.ts';
+import type { wantMoments as WantMoments } from './wantPlay.ts';
+import { JAGUAR_CUB, FRUIT_BAT } from './wants/kinds.ts';
+
+const ENV = { danger: false, moveCount: () => 0 };
+/** tick until a line is up (the queue's own gap rules) */
+const upBy = (q: GuideQueue, t0: number) => { let t = t0; for (; t < t0 + 20000 && !q.cur; t += 100) q.tick(t, ENV); return t; };
+const line = (text: string, about?: string[], o: Partial<GuideLine> = {}): GuideLine => ({ key: `engine:${text}`, text, kind: 'story', who: 'Dot', source: 'story', laid: true, waitMs: 30000, ...(about ? { about } : {}), ...o });
+
+test('a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once', () => {
+  const q = new GuideQueue(true);
+  q.readDone = true;
+  const teach = line("That bat's all on its own. I think it wants company.", ['bat']);
+  const point = line('The empty hook! Hang there next to it.', ['bat']);
+  const other = line('More room for us.', undefined, { who: 'Pokey' });
+  q.push(teach, 0);
+  const t = upBy(q, 0);
+  assert.equal(q.cur?.line.key, teach.key, 'the teach card is up');
+  q.push(point, t + 2000);
+  q.push(other, t + 2100);
+  const calmed = line("Look! It's copying you.", ['bat']);
+  q.closeAbout('bat', calmed, t + 3000);
+  assert.equal(q.cur?.line.key, calmed.key, 'the calmed line is up at once');
+  assert.equal(q.cur?.startedAt, t + 3000, 'at the step it was calmed');
+  const waiting = (q as unknown as { waiting: Array<{ line: GuideLine }> }).waiting.map((w) => w.line.key);
+  assert.ok(!waiting.includes(teach.key) && !waiting.includes(point.key), `nothing about the bat waits: ${waiting.join(', ')}`);
+  assert.ok(waiting.includes(other.key), 'a line about something else still waits');
+});
+
+test("a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first", () => {
+  const q = new GuideQueue(true);
+  q.readDone = true;
+  const other = line('Can we hurry? Just a little?');
+  const teach = line("It's scared of us. Let's show it we're not scary.", ['cub']);
+  const later = line('Then somebody should go.');
+  q.push(other, 0);
+  const t = upBy(q, 0);
+  q.push(later, t + 200);
+  q.push(teach, t + 300);
+  const calmed = line('There. Brave cub.', ['cub']);
+  q.closeAbout('cub', calmed, t + 1000);
+  assert.equal(q.cur?.line.key, other.key, 'the line up about something else stays');
+  const waiting = (q as unknown as { waiting: Array<{ line: GuideLine; seq: number }> }).waiting.slice().sort((a, b) => a.seq - b.seq).map((w) => w.line.key);
+  assert.ok(!waiting.includes(teach.key), 'its teach line is gone');
+  assert.equal(waiting[0], calmed.key, `its calmed line goes first: ${waiting.join(', ')}`);
+});
+
+test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {
+  const q = new GuideQueue(true);
+  const teach = line('Her baby is up there.', ['mum']);
+  q.push(teach, 0);
+  const t = upBy(q, 0);
+  assert.equal(q.cur?.line.key, teach.key);
+  q.closeAbout('mum', null, t + 5000);
+  assert.equal(q.cur, null);
+});
+
+test('a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done', async () => {
+  const { wantMoments } = (await import('./wantPlay.ts')) as unknown as { wantMoments: typeof WantMoments };
+  assert.equal(typeof wantMoments, 'function', 'wantPlay.ts publishes a want\'s moments (wantMoments)');
+  const cub = { row: { id: 'cub' }, def: JAGUAR_CUB, s: { phase: 'calm' }, part: 'lie' } as unknown as Parameters<typeof WantMoments>[0];
+  assert.deepEqual(wantMoments(cub), ['want:cub:calm', 'want:cub:lie']);
+  (cub as { part: string }).part = 'lift';
+  assert.deepEqual(wantMoments(cub), ['want:cub:calm', 'want:cub:lie', 'want:cub:collar', 'want:cub:go', 'want:cub:lift']);
+  (cub as { part: string }).part = 'done';
+  assert.deepEqual(wantMoments(cub).slice(-2), ['want:cub:beside', 'want:cub:done']);
+  const bat = { row: { id: 'bat' }, def: FRUIT_BAT, s: { phase: 'calm' }, part: 'done' } as unknown as Parameters<typeof WantMoments>[0];
+  assert.deepEqual(wantMoments(bat), ['want:bat:calm', 'want:bat:done']);
+  assert.deepEqual(wantMoments({ ...bat, s: { phase: 'want' } } as never), [], 'nothing before it is calmed');
+});
+
+test("the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done", async () => {
+  const { RealPlay, withFixtureConfig } = await import('./realPlay.ts');
+  const { DIRECT_LEVELS } = await import('./direct/registry.ts');
+  const { threadFixtureLevel } = await import('./threadFixtureStage.ts');
+  const { CUB_ROW, WANT_CUB_TOY, WANT_BAT_TOY, BAT_ROW, cubToyLayout, batToyLayout } = await import('./direct/wantHarness.ts');
+  type Eng = { moments: string[]; wants: { runs: Array<{ row: { id: string; hook?: { x0: number; x1: number; up: number } }; s: { phase: string; rounds: number; progress: number; acts: number; taught: boolean }; acts: number; part: string; def: { test: { rounds?: { normal: number } } } }> }; player: { x: number; y: number; vx: number; vy: number; grounded: boolean; hanging: boolean; climbing: boolean }; ropes: Array<{ id: number; x0: number; x1: number; y: number }>; ropeId: number; callbacks: { onGuide?: (...a: unknown[]) => void }; stop(): void };
+  DIRECT_LEVELS[WANT_CUB_TOY] = { id: WANT_CUB_TOY, layouts: [{ normal: cubToyLayout('normal'), easy: cubToyLayout('easy') }] };
+  DIRECT_LEVELS[WANT_BAT_TOY] = { id: WANT_BAT_TOY, layouts: [{ normal: batToyLayout('normal'), easy: batToyLayout('easy') }] };
+  try {
+    {
+      const r = withFixtureConfig(threadFixtureLevel(WANT_CUB_TOY), () => new RealPlay(WANT_CUB_TOY, 1));
+      const e = r.e as unknown as Eng;
+      try {
+        const run = e.wants.runs[0];
+        // (its last round owed: he sits beside it, still, on the seat)
+        run.s.taught = true;
+        const need = run.def.test.rounds!.normal;
+        run.s.rounds = need - 1;
+        run.s.progress = (need - 1) / need;
+        run.acts = run.s.acts + 1;
+        r.stand((CUB_ROW.seat[0] + CUB_ROW.seat[1]) / 2, CUB_ROW.boughY);
+        for (let i = 0; i < 30 * 12 && run.part !== 'lift'; i++) r.frame();
+        const mine = e.moments.filter((m) => m.startsWith('want:cub:'));
+        assert.deepEqual(mine, ['want:cub:calm', 'want:cub:lie', 'want:cub:collar', 'want:cub:go', 'want:cub:lift'], `the cub's moments: ${mine.join(', ')}`);
+      } finally {
+        e.stop();
+      }
+    }
+    {
+      const r = withFixtureConfig(threadFixtureLevel(WANT_BAT_TOY), () => new RealPlay(WANT_BAT_TOY, 1));
+      const e = r.e as unknown as Eng;
+      try {
+        const sent: unknown[][] = [];
+        const og = e.callbacks.onGuide;
+        e.callbacks.onGuide = (...a: unknown[]) => { sent.push(a); og?.(...a); };
+        // (hung on its hook, still, past its 2 s)
+        const k = e.wants.runs[0].row.hook!;
+        const rope = e.ropes.find((q) => q.x0 === k.x0 && q.x1 === k.x1)!;
+        for (let i = 0; i < 30 * 3; i++) {
+          Object.assign(e.player, { x: (k.x0 + k.x1) / 2, y: rope.y + 86, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true });
+          e.ropeId = rope.id;
+          r.frame();
+        }
+        assert.equal(e.wants.runs[0].s.phase, 'calm', `the bat calmed (he at ${Math.round(e.player.x)}, ${Math.round(e.player.y)}; floor ${BAT_ROW.floor})`);
+        assert.ok(sent.some((a) => (a[3] as { closes?: string } | undefined)?.closes === 'bat'), `its lines are closed: ${JSON.stringify(sent.map((a) => [a[0], a[3]]))}`);
+        const mine = e.moments.filter((m) => m.startsWith('want:bat:'));
+        assert.deepEqual(mine, ['want:bat:calm', 'want:bat:done']);
+      } finally {
+        e.stop();
+      }
+    }
+  } finally {
+    delete DIRECT_LEVELS[WANT_CUB_TOY];
+    delete DIRECT_LEVELS[WANT_BAT_TOY];
+  }
+});
+
+test("a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing", async () => {
+  const { layDirect } = await import('./direct/lay.ts');
+  const { batToyLayout } = await import('./direct/wantHarness.ts');
+  const L = batToyLayout('normal');
+  L.beats[1].says = [{ x: 900, text: "That bat's all on its own.", story: 'Dot' }];
+  L.beats[0].says = [{ x: 300, text: 'A walk in.', story: 'Dot' }];
+  const st = layDirect({ id: '3-81', name: 'toy', world: 3 } as never, L, 'normal');
+  const hints = (st as unknown as { proto: { hints: Array<{ text: string; about?: readonly string[] }> } }).proto.hints;
+  assert.deepEqual(hints.find((h) => h.text.startsWith('That bat'))?.about, ['bat']);
+  assert.equal(hints.find((h) => h.text === 'A walk in.')?.about, undefined);
+});

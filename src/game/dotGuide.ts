@@ -74,6 +74,9 @@ export interface GuideLine {
    * breath, not a story aside's long wait, so the people in it talk to each other
    */
   scene?: boolean;
+  /** the wants this line is about (their ids: a want's own point line, the lines its level lays in its beat): when one is calmed the
+   *  line is done, up or waiting (GuideQueue.closeAbout; engine.ts GuideOpts `about`, `closes`) */
+  about?: readonly string[];
   /**
    * it names how many of the goal are still to get ("Still 65 flowers to collect!"): the number is put in as it is when the line is on
    * screen (countedText), not as it was when the engine sent it. The line can wait its turn a while, and he picks more up meanwhile:
@@ -545,6 +548,19 @@ export class GuideQueue {
       this.cur = null;
       this.endedAt = now;
     }
+  }
+
+  /**
+   * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
+   * tapped too, is done at once, and its calmed line (`line`, when it has one) is said at once, while the animal is in view, unless a
+   * line about something else is up: then it goes in front of what waits. ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s
+   * behind the bat's own teach card, and came with the bat off the screen
+   */
+  closeAbout(id: string, line: GuideLine | null, now: number): void {
+    this.clear((l) => !!l.about?.includes(id), now, true);
+    if (!line || !line.text || this.has(line.key, line.text)) return;
+    if (!this.cur) this.begin(line, now, 0);
+    else this.waiting.push({ line, until: now + waitFor(line), seq: -++this.seq });
   }
 
   /** drop the waiting lines that match (the line up stays) */

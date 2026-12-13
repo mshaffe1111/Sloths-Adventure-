@@ -98,7 +98,11 @@ export interface GuideFeed {
   pastX?: number;
   /** Dot's help when he is lost (engine.ts GuideOpts `lost`; lostWatch.ts): its key, and where she flies at rung 2 */
   lost?: LostLine;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine }>;
+  /** the wants (ids) the line is about (engine.ts GuideOpts `about`): done when one is calmed, GuideLine.about */
+  about?: readonly string[];
+  /** this want (id) is calmed (engine.ts GuideOpts `closes`): its lines are done and this line is said at once, GuideQueue.closeAbout */
+  closes?: string;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -352,7 +356,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -361,7 +365,14 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
+    const l0 = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
+    // (a want calmed: its lines are done, and its calmed line is said at once if her settings say it, GuideQueue.closeAbout)
+    if (closes) {
+      this.dotSay.storyOn = this.storyOn;
+      this.queue.closeAbout(closes, l0 && this.dotSay.allows(l0) ? { ...l0, about: [closes] } : null, this.clock);
+      return;
+    }
+    const l = l0 && about?.length ? { ...l0, about } : l0;
     if (!l) return;
     // (a replay of a stage already cleared, its goal met in full: no "Still N to collect!", DOT-17)
     if (l.counted && this.replay) return;
@@ -594,9 +605,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       run.lastGuide = g.n;
       // (a move tip about a spot he is now past: it goes, up or waiting, done or not)
       if (g.passed) run.passedLine(g.text);
+      // (a want calmed with no calmed line of its own: its lines are done, up or waiting, GuideQueue.closeAbout)
+      else if (!g.text && g.closes) run.queue.closeAbout(g.closes, null, run.clock);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
