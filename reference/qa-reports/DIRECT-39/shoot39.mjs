@@ -90,7 +90,7 @@ try {
         await step(100);
       }
       console.log(seen ? `card ${name}: "${text}"` : `NO CARD ${name}: "${text}" never shown`);
-      if (!seen) console.log('  (what is up:', JSON.stringify(await read(() => { const e = window.__engine(); return { hint: e.stageHint, hud: document.documentElement.dataset.hudCard ?? null, bubs: [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.slice(0, 80)), said: (e.hints ?? []).length }; })), ')');
+      if (!seen) console.log('  (what is up:', JSON.stringify(await read(() => { const e = window.__engine(); const hs = (e.proto?.hints ?? []).filter((h) => h.x > e.player.x - 2500 && h.x < e.player.x + 300).map((h) => ({ x: h.x, shown: h.shown, t: h.text.slice(0, 24), story: h.story })); return { hint: e.stageHint, hud: document.documentElement.dataset.hudCard ?? null, bubs: [...document.querySelectorAll('.dg-bub')].map((b) => b.textContent.slice(0, 80)), px: Math.round(e.player.x), grounded: e.player.grounded, hs }; })), ')');
       await shot(name, true);
     };
     const shot = async (name, keepCard = false) => {
