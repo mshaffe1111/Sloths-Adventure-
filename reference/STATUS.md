@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -543,3 +543,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   fault goes back to DIRECT-39; +30 min. ENG-BAT: tsc 0, generalitycheck PASS on 7552dfd2e; job 5 on scratch: 3-9 seed 29 kid N
   reaches the shrine, rescues 0 (REPORTED). ENG-LIP a3d6b0108: castBots base W1-10, head W1-4 logged; no pictures pushed yet.
   ENG-TOOLS ced07a0d8: EXACT NEXT STEP at the top of its REPORT (READ). Look 37 armed.
+- 10:15 PM ENG-BAT JOB 4b VERDICT (REPORTED, RealPlay with real presses, logs/job4b-probe-7552dfd.txt): THE PIECES never report a
+  wrong try; the trace tool is right. The mum: every tap near her is taken by the kit (the pup's trader), so no punch is thrown; her
+  body has no block, so a walk-in or stomp reports nothing. The salamander (a led follower) has no cast body and no block: punches that
+  connect report nothing. RULED: a blow or a stomp on a Led want counts; a tap her take zone takes with nothing to give is the mum's
+  'punch'; a stomp on a want body counts; a WALK-IN NEVER counts (walking up to her is the right try and how he brings the pup), so
+  the mum's kind becomes notThat ['punch','stomp'] (the lead changes ENG-39B's kind). Planted RED + a GREEN case that delivering never
+  counts; helpBots 3-79/3-78 1-12 and friendsBots 3-77 1-12 vs 7552dfd2e. ALSO (REPORTED): drawcheck 3-9 base 2.50 FAIL -> merged
+  0.00 PASS both settings; touched 7552dfd2e 35 files 142/142 (fonts.test added by hand).
