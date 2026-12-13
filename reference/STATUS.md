@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -358,3 +358,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   leaf's requiredFromStage is '4-7' (skills.ts:52): moving it to '4-2' waits on whether it moves live generated stages.
 - 7:14 PM ENG-42A STARTED: session_01FhBbYMe4xUYAfnjANuEBM7 from 66498fe03; plan (a) due in 25 min. Lanes: ENG-39B, ENG-39C,
   ENG-TOOLS, ENG-42A (four).
+- 7:22 PM ENG-42A PLAN (a) 7:20 PM, GO from the lead. P2 (REPORTED, its lock run): moving the leaf's requiredFromStage '4-7' ->
+  '4-2' MOVES live 4-3 and 4-6 (w4Normal decides by validateStage; levelCheck allowGlide reads the mission): RULED it stays '4-7'
+  here and moves with the 4-2 level, with 4-3/4-6's proof. P1 the feather drifts along his leaf's line and settles on the far
+  ledge (an arm-long feather can't lie across a 320-540 px gap). P5 the falls lines (storyWorlds.ts:184-186) AND the feather's
+  narration (:183) come out of the W4 card into panels. P6 World 4's keepsake stays in live 4-3 (finds.ts:47); moving it is the
+  level's decision. ART: only the feather is painted (64x16 drawn, two tilts, the lead); the falls and the spray reuse falls.webp
+  (bodies, plume); moss hollows only if paintcheck fails. Toys 4-84..4-89. Its honest size 3 h 30: budget 3 h 30 from GO, hard
+  stop 4 h 15, order P5, P3, P4, P2+P7, P1, P8; at 2 h 30 it says whether P8 (the bot skill, M, the risk) fits, else ENG-42B.
