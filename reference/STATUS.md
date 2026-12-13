@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -40,7 +40,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
   10:00 PM, checks only.
-- ENG-42A (starting): 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
+- ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
   keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -356,3 +356,5 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   3-9's is laid. Base t-eng-41a 66498fe03 (4-2 uses 4-1's in-stage panel). The lead CHECKED what exists at 66498fe03: ventLift
   (zones.ts, glide.ts), w4FallsArt.ts, chimes (chimeArt.ts), keepsakes in direct levels (level35.ts), the ribbon (finds.ts); the
   leaf's requiredFromStage is '4-7' (skills.ts:52): moving it to '4-2' waits on whether it moves live generated stages.
+- 7:14 PM ENG-42A STARTED: session_01FhBbYMe4xUYAfnjANuEBM7 from 66498fe03; plan (a) due in 25 min. Lanes: ENG-39B, ENG-39C,
+  ENG-TOOLS, ENG-42A (four).
