@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -37,12 +37,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   8:30 PM, checks only.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
   Merges ENG-39B's final hash when the lead accepts it.
-- ENG-CI session_01FhBbYMM7VRpWuy81ehCR19, Opus high: every test file run by CI, the known list (16) to empty, the 7 fails on live fixed at the cause.
-  Brief briefs-1212/eng-ci.txt; base main db2b3351a, t-eng-ci; plan (a) in 25 min, then GO.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
   10:00 PM, checks only.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
-  accepted at 66498fe03 (ships only with 4-1). Both idle. Next lane: DIRECT-39 when ENG-39C is accepted.
+  accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
+  release). All idle. Next lane: DIRECT-39 when ENG-39C is accepted.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
@@ -56,7 +55,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
    beats.ts's rot hop; validate.test 40-43 green, then into CI; the fun validator's dead readers on gen2 (padding, ENG-CI's list); it moves the meter, bot plans, seed lists, calibration: plan first);
-   seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
 5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
@@ -344,3 +343,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   ('misses 5 of 5 files'): its log is a hand-built run, not touched.ts's own output. Asked: touched.ts verbatim (it will end
   with the 9 known fails, validate 4 + world1 5, accepted by hand against the known list). ENG-39B (REPORTED): the faded Pokey
   was its stills script (invincibleTimer 99, the hurt blink); fixed; stills now JPG (0ba277aff, 39 -> 3.5 MB in the tree).
+- 7:11 PM ENG-CI ACCEPTED, final code head 9649a7bfd854178395c40fc085a1e6e26d8e57d2. touched.ts verbatim: 5 files, 56 tests, 47 pass,
+  9 fail; the lead READ the not-ok lines: exactly validate 46-49 (route x3, rot) and world1 51-55, the known list's 9. accept.ts
+  says FAIL on those alone, lock 102/102 unchanged; nothing but reference/ after the code head (CHECKED). 0.75 h, $2.96. Rides
+  3-9's release. ENG-TOOLS list: accept.ts reads the alphabetically first log naming the tag + hash (two logs, wrong one read).
+  Lanes: ENG-39B, ENG-39C, ENG-TOOLS (three).
