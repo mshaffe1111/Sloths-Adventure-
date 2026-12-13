@@ -102,6 +102,23 @@ or lands on the same floor by the early stages' wider landing (engine.ts assistN
 PENDING.
 
 
+## For the lead's ruling at (b) (my proposals; nothing below is applied yet)
+- **A. The feel** (above): accept. Then the 1-1 calibration is re-run and recommitted (tierBots.ts --calibrate, all tiers, both settings,
+  variants 1-40): 34 of 200 runs move; every tier's verdict is unchanged (logs/calibration-head-scratch.jsonl). KID_RUNS_59 does not move.
+- **B. riverRide #49, the upstream plant (riverRide.test.ts:221-224):** re-plant at the SAME bar, as ENG-PLANT and ENG-THUMB did when
+  the engine moved it. Child N 16's 'rescued off' came only from the hoist holding him on bank 106; the head search (2-1 child N 1-40, skill
+  on and off, logs/plant-upstream-head*.txt) has 8 live 'rescued off, clean on' cases (5, 7, 8, 17, 19, 24, 26, 35): UPSTREAM_CASES 16 ->
+  17 (0 lives on, rescued off with 12). UPSTREAM_LIVES 15, 39, 6 stay (+11, +10, +12; bar 5).
+- **C. padRide #24, the waitRise plant (padRide.test.ts:82):** the same: RISE_LIVES 7 and 26 (now the same run on and off) -> 15 (+4)
+  and 19 (+2); 1, 4, 6, 20 and 39 stay (+3, +1, +5, +6, +3). Net over 2-2 child N 1-40: +14 lives without the skill (logs/plant-waitrise-head.txt).
+- **D. riverRide #44 and #48, 2-1 child N 11:** a bot fault (firsttimer.ts, not mine). The only checks that read it are riverRide.test.ts:246
+  and :282 (a CI rolled unit, tools/engine/rolled.units.json:12); seedlist --check, rollGuard, funcheck, the deploy suite and the lock do
+  not run it. The lead rules its owner.
+- **E. castBots lines with fewer passes:** each is down 1 or 2 (the lead's rule: within 2 the fix stands). Every flipped run is traced
+  (below); the set-down loops (4-2 middle N 4, 4-5 kid N 2, 6-3 adult N 2, 6-7 adult N 3) are ENG-BAT's class (a put-back taken as a
+  landing, the same jump again: logs/putbacks-setdown-loops-head.txt); 7-7 child N 7's loop is AT block 105's right lip (he walks off it
+  without a jump, 6+ times; one of those walk-offs the base would have caught, t 360.2), named for the lead.
+
 ## Proof table
 ...
 
