@@ -81,7 +81,14 @@ try {
     // (a card frame waits for ITS line on screen, then shoots; it says loudly when the line never came)
     const cardShot = async (name, text) => {
       let seen = false;
-      for (let i = 0; i < 80 && !seen; i++) { seen = await page.getByText(text, { exact: false }).first().isVisible().catch(() => false); if (!seen) await step(100); }
+      for (let i = 0; i < 120 && !seen; i++) {
+        seen = await page.getByText(text, { exact: false }).first().isVisible().catch(() => false);
+        if (seen) break;
+        // (another card in front of it in her queue: tapped away, as a reader would, so this one comes up)
+        const b = page.locator('.dg-bub').first();
+        if (i % 10 === 9 && (await b.isVisible().catch(() => false))) await b.click({ force: true }).catch(() => {});
+        await step(100);
+      }
       console.log(seen ? `card ${name}: "${text}"` : `NO CARD ${name}: "${text}" never shown`);
       await shot(name, true);
     };
@@ -219,13 +226,13 @@ try {
     await shot('05-two-at-once-1');
     await step(500);
     await shot('05-two-at-once-2');
-    await read(() => { const e = window.__engine(); const q = e.leads[1]; q.l.phase = 'home'; q.l.x = 11500; e.player.x = 11400; e.player.y = 1070; });
+    await read(() => { const e = window.__engine(); const q = e.leads[1]; q.l.phase = 'home'; q.l.x = 11500; e.player.x = 11200; e.player.y = 1070; });
     await step(1500);
     await shot('05-sal2-home');
 
     // ---- beat 6: the breather: flag, heart, Dot's hurry pair
-    await stand(11650, F);
-    await walk(11790, F);
+    await stand(11180, F);
+    await walk(11290, F);
     await step(400);
     await cardShot('06-breather-card', 'Can we hurry?');
     await clear();
@@ -288,7 +295,7 @@ try {
     await step(300);
     await cardShot('08-collar-card', "He's wearing one");
     await clear();
-    await walk(16790, F, 6);
+    await walk(16890, F, 6);
     await step(300);
     await cardShot('08-collar-pokey-card', 'Meeca said be kind');
     await clear();
@@ -343,7 +350,7 @@ try {
     await step(400);
     await cardShot('10-out-card', "They're all running from");
     await clear();
-    await walk(22880, 590);
+    await walk(22980, 590);
     await step(400);
     await cardShot('10-out-pokey-card', 'Then somebody should go');
     await clear();
