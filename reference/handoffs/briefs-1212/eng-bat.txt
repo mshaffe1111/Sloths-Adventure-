@@ -1,0 +1,28 @@
+ENG-BAT: THE FLYING BAT'S EYE GLOW, BAKED ONCE. Engine line, Opus 5.5 high. Small (S): budget 45 min from GO, hard stop 1 h 30.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
+reference/methods/gates.md (drawcheck's gradient count). Nothing else unless named.
+
+BASE t-eng-39c 1c3043be713538a5637ce0a7e6995729c9314f04 (ENG-39C's accepted code head). Branch t-eng-bat (check it is free).
+
+WHY: src/game/batArt.ts:146-166 drawBatSweep builds a NEW radial gradient for each flying bat's eye glow every frame
+(createRadialGradient + fill, 'lighter'). 3-9's opening parade draws several bat runners through it (friendsArt.ts:168), so
+DIRECT-39's drawcheck on 3-9 FAILS sideways: gradients 2.50 per frame against a limit of 2, at x 2925 (sites batArt.ts:156 and
+:163; scenery.ts:2406 vignettePic is the rest). Live World 8's flying bats draw through it too (engine.ts:10255).
+
+THE JOB: the glow is made once (a small offscreen picture of the same glow, built on first use and drawn with the same
+'lighter' blend, size and place), so a flying bat costs no gradient per frame. It must look the same: a still of one bat
+before and after, side by side, at 4x. A planted RED: a test that fails if drawBatSweep builds a gradient per call (count the
+context's createRadialGradient calls over many draws) and passes after.
+NOT YOURS: level data (t-direct-39 is DIRECT-39's), the parade's runner rows, the crowd's size, art files.
+
+CHECKPOINT (a) within 15 min: the change in a few lines and the test; then build (no wait needed for so small a job unless
+you find it is not small). (c) the final head.
+THE BAR: tsc EXIT 0; generalitycheck PASS; the new test RED on the base, GREEN on the head; drawcheck on 3-77 (the parade's
+toy) with its crowd on screen, both settings, no gradient breach; drawcheck on one live World 8 stage with a flying bat, PASS;
+the lock vs db2b3351a with `lockall.ts --layouts 16 --check` (`lock: 102/102 stages unchanged`); the touched run
+(`npx tsx tools/team/touched.ts 1c3043be7`, first line `# touched <hash> base 1c3043be7`), every red read and named (the known
+inherited ones: validate.test 5, stumps 1, support 1, pupCarry (normal) 1 = ENG-LIP).
+REPORT: reference/qa-reports/ENG-BAT/REPORT.md (one page), logs in logs/, the before/after still in pics/ (JPG). Every time
+you write comes from `TZ=America/New_York date`, never typed.
