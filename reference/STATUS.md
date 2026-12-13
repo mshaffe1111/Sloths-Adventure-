@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 11:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -24,28 +24,32 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   CHECKED: publish 48922322099 SUCCESS, pages 48926978369 SUCCESS, gh-pages cf29f26f9 loads a 0.10.10 bundle. World 3 live: 8 of 9.
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
-## Today, Sat 12-12: what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
-  ENG-39B ACCEPTED 8:03 PM (pangolin, salamander, danger rim; lip fix OUT); ENG-39C ACCEPTED 8:16 PM at 1c3043be7 (parade,
-  chimney, ENG-39B merged). ENG-CI ACCEPTED (rides the release). NEW ON THE PATH: ENG-LIP (the lip hoist
-  catches a sloth walking off a ledge end; pupCarry.test is RED on it and sits on deploy.yml's suite line), ~3-4 h from GO.
-  DIRECT-39 laid and traced (4/4); it waits on ENG-LIP (final ~11:45 PM) and ENG-BAT (jobs 1-4 ~11:30 PM; job 5, the kid bot's
-  put-back, ~2 h after ENG-LIP lands). Then DIRECT-39's re-runs (~1 h), the release's full set (~2-3 h), the lead's play.
-  Honest read for Matt: 'push' tomorrow morning, more likely mid-morning than early.
-- 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
-  starts after 3-9).
-- ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): MOVED to the NEXT release (4-1's), ruled 12-12 evening: one test plant
-  (darkBots noSeamWalk) lost its toy's seam to the fix and is re-pointed tomorrow first thing. t-eng-w4grit still rides 3-9's release.
+## Night end, Sat 12-12 (Matt 11:03 PM: "let's start wrapping up for tonight"). Nothing new live tonight; World 3 still 8 of 9.
+- DONE today (accepted by the lead, CHECKED): 3-9's pieces ENG-39A, ENG-39B, ENG-39C; ENG-CI; ENG-BAT jobs 1-4 + 4b (e9ad5b76e);
+  ENG-LIP (15b77e5b4, by hand: its only reds are the two 2-1 river cases ENG-BAT's job 6 fixes); 4-1's pieces (ENG-41A) and its
+  art painted; 4-2's pieces (ENG-42A; the feather still a stand-in, painting waits on Matt's approval prompt); the accept tool.
+- 3-9's level is LAID (DIRECT-39 e34eb5f1d): traces 4/4, every want line said on Normal and drawcheck PASS (both CHECKED earlier);
+  all 12 card frames from real play both screens, beat 9 sideways under the HUD band, the collar card shows in real play (REPORTED).
+- OPEN for 3-9: ENG-BAT jobs 5 + 6 (t-eng-bat-56 ee47a6465; checks not run, not accepted); DIRECT-39's castBots 3-9 on them;
+  the release's full set; the lead's play; Matt's link; pictures; "push".
+- Cost today (get_session): ten helper lanes $373.68 + HF painting ~$2.76 ESTIMATED = ~$376. The lead's own session is not split by day.
 
-## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv, Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. GO 8:13 PM;
-  budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
-  15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
-- ENG-TOOLS STOPPED (ruled B): ENG-FALL's code head 5292ced97 not accepted; its EXACT NEXT STEP opens tomorrow's first job (4-1's release).
-- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat from 1c3043be7. Brief briefs-1212/eng-bat.txt (five jobs:
-  the bat glow baked once, the salamander's font, the friends' root framing sideways, the want lines on Normal, the chimney's lit
-  ledge vs a kid's short hop). STARTED 9:52 PM; budget 2 h 15, hard stop 3 h 30. DIRECT-39 merges its hash.
+## Tomorrow on Matt's "start" (times from start; honest read: 3-9 ready for "push" about 5-6 h after start)
+1. ENG-BAT (resume session_01FhBbYN2cnt2tBmqV6xi9Dj; EXACT NEXT STEP at the top of t-eng-bat 70545a5aa's REPORT): touched, lock,
+   rolled and castBots W1-W3 on ee47a6465, hash-named logs, accept.ts. ~1.5-2 h. The lead accepts by hand if reds are only inherited.
+2. DIRECT-39 (resume session_01FhBbYN71TgqnXyt77syozg; EXACT NEXT STEP atop its REPORT): merge 15b77e5b4 (accepted) and ee47a6465
+   (provisional) at once; castBots 3-9, line trace, drawcheck, beat 9 stills. ~1 h, beside step 1.
+3. Release session (xhigh): the full set once on the exact head (3-9 + ENG-39A/B/C + ENG-CI + ENG-BAT + ENG-LIP + t-eng-w4grit). ~2-3 h.
+4. The lead plays 3-9 to the exit both ways; rebuilds and republishes Matt's link; pictures to Matt; his "push"; PR (not a draft).
+5. Beside it: DIRECT-41 (4-1's level; pieces ready, art painted) once 3-9 is in release; ENG-FALL's next step (re-point the darkBots
+   noSeamWalk plant; t-eng-fall cfbacc3c8) for 4-1's release. First rewrite tomorrow saves this page to archive/status/2026-12-12.md.
+
+## Lanes (at most 4 active; the lead opens each every 30 minutes): NONE RUNNING since the night's wrap; no trigger armed.
+- ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, ACCEPTED at 15b77e5b4 (report c747b95f4). Idle; archive once DIRECT-39 merges it.
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: jobs 1-4 + 4b accepted (e9ad5b76e); jobs 5 + 6 on t-eng-bat-56 ee47a6465 (job 6 on job 5 on
+  15b77e5b4 + e9ad5b76e, no marker code; REPORTED); report t-eng-bat 70545a5aa. Its unpushed work is the scratch sizing markers, kept out on purpose.
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: t-direct-39 e34eb5f1d; waits on steps 1-2 above.
+- ENG-TOOLS ARCHIVED (final $32.01); ENG-FALL's code 5292ced97 not accepted; its EXACT NEXT STEP is at t-eng-fall cfbacc3c8.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
   release); ENG-39B (session_01FhBbYLdedt1Af1ymqaNRDw), accepted at e04569e28 (code); ENG-39C
@@ -53,7 +57,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (ENG-FALL now rides 4-1's) -> Matt's "push".
-1b. ENG-BAT (the bat's glow, the salamander's font, the friends' root framing, the want lines on Normal; DIRECT-39 merges it) in the first free lane.
+1b. ENG-BAT jobs 5 + 6 (the kid bot's put-back; the bot's stand at a log's front): checks + acceptance, tomorrow's first job.
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
@@ -600,3 +604,11 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the next log (judged with his mean hold) nor the bank (92 px, past its 80) qualifies, and rides back five times. Fix on scratch: in
   that stand, tablePick over the logs and bank within 200 px (ENG-PLANT-c's rule); riverRide 28/28 on scratch, N 11 to the shrine.
   ACCEPTED in kind; its sizing markers stay scratch-only (no switch in committed code). Commits on ENG-LIP's accepted hash.
+- 11:07 PM NIGHT END (Matt 11:03 PM: wrap up). ENG-LIP ACCEPTED by hand at 15b77e5b4 (CHECKED: accept.ts FAIL only on touched
+  '# fail 2' = not ok 155 + 159, 2-1 against the flow / never runs off the log front, the child on Normal seed 11 = ruling D, cleared by
+  ENG-BAT job 6; lock 102/102; rolled part 1 278/281 with the same two + the chaseBots todo that is also on the base; part 2 262/262;
+  nothing after 15b77e5b4 but reference/; every log names the hash on line 1). ENG-BAT pushed t-eng-bat-56 ee47a6465 and report
+  70545a5aa; DIRECT-39 pushed e34eb5f1d (collar card on time in real play at x 15645/15737 every run; the stills tool's forced-calm
+  path holds Dot, so no card there; REPORTED). Heads CHECKED by ls-remote. ENG-TOOLS archived. All lanes idle; wrap trigger deleted.
+  Costs (get_session): ENG-LIP $48.16, ENG-BAT $23.01, DIRECT-39 $45.34, ENG-TOOLS $32.01, ENG-39A $50.35, ENG-39B $47.23,
+  ENG-39C $28.09, ENG-41A $45.67, ENG-CI $10.99, ENG-42A $42.83 = $373.68; HF ~$2.76 est.
