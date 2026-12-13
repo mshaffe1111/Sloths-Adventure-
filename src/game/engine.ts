@@ -7944,6 +7944,10 @@ export class GameEngine {
     // (3-4's hum: what Dot reads of the light he makes, dotLight.ts; off on every other stage: she is as she always was)
     out.light ??= offLight();
     piecesLight(this.pieces, this.pieceHost, out.light);
+    // (a story panel holding play: the guide's Dot is not drawn while its card is up, so she is never over the card, whatever side it
+    //  takes or wherever she was. She is in the card's own picture, as the chapter drew her: ENG-42A P11, 4-84 'fall', where she flew
+    //  ahead of him and the card came up over her. Her words come from her place, and she says none in a hold)
+    if (this.panelHold) { out.light.on = true; out.light.held = true; }
     // (3-5's lanterns: Dot will not come into the dark, she waits at the last lantern behind him, by the hum's own place rule)
     if (!out.light.on && this.lanternLit.length) {
       const at = placeOf(this.lanternLit, this.player.x, this.mode.travel === 'left' ? -1 : 1);

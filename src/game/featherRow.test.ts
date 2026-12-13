@@ -5,6 +5,7 @@
  *   - scenery only: the stage's ground is the same with it or without it (no hit box, never blocks);
  *   - in the REAL engine, both settings: it lands where he will land; he glides over to it, the falls' first panel plays beside it
  *     ('falls.feather', P5), then the Sovereign's further on;
+ *   - while a card is up the guide's Dot is not drawn (P11: she is in the card's picture), so she is never over the card;
  *   - the builder's check refuses a feather landing on no floor, letting go too low, or let go past where it starts.
  */
 import test from 'node:test';
@@ -79,19 +80,26 @@ for (const s of ['normal', 'easy'] as const) {
         const piece = e.pieces.find((p) => p.kind === 'feather')!;
         assert.ok(piece && piece.respawn === undefined, 'on the stage; a respawn leaves it lying');
         const panels: Array<{ id: string; x: number; lying: boolean }> = [];
-        let was: string | null = null, pressed = false;
+        let was: string | null = null, pressed = false, heldInHold = 0, framesInHold = 0;
+        const shownAfter: boolean[] = [];
         for (let i = 0; i < 30 * 40 && r.p.x < T.sovereignAt + 100; i++) {
           // (he walks; at the edge he presses Jump and holds it: the leaf carries him over; a panel's lines are hurried along)
           const atEdge = r.p.x > T.edge - 40 && r.p.grounded && r.p.y < T.far;
           r.frame({ right: true, ...(atEdge && !pressed ? { press: true, jump: true } : pressed ? { jump: true } : {}) });
           if (atEdge) pressed = true;
           if (e.panelHolding && e.panelHolding !== was) panels.push({ id: e.panelHolding, x: Math.round(r.p.x), lying: !!piece.where(0)?.lying });
+          // (P11: while a card is up the guide's Dot is not drawn, so she is never over it; once it goes, she is back)
+          const light = (r.e as unknown as { guideView(o: object): { light: { held?: boolean } } }).guideView({}).light;
+          if (e.panelHolding) heldInHold += light.held ? 1 : 0, framesInHold++;
+          else if (was && !e.panelHolding) shownAfter.push(!light.held);
           was = e.panelHolding;
           if (e.panelHolding) e.hurryPanel();
         }
         t.diagnostic(`${s}: let go at ${piece.at[0].toFixed(2)} s; panels ${JSON.stringify(panels)}; he ended at ${Math.round(r.p.x)}, ${Math.round(r.p.y)}`);
         assert.ok(piece.at[0] >= 0, 'it let go');
         assert.deepEqual(panels.map((p) => p.id), ['falls.feather', 'falls.sovereign']);
+        assert.ok(framesInHold > 0 && heldInHold === framesInHold, `the guide's Dot hidden on every frame a card is up (${heldInHold}/${framesInHold})`);
+        assert.ok(shownAfter.length === 2 && shownAfter.every(Boolean), `and back once each card goes (${JSON.stringify(shownAfter)})`);
         assert.ok(panels[0].lying && Math.abs(panels[0].x - row.to.x) < 160 && Math.abs(panels[0].x - row.to.x) > FEATHER.w / 2, 'its line plays where it lies, he beside it (not on it)');
         assert.deepEqual(piece.where(0), { x: row.to.x, y: row.to.floor - FEATHER.lie, rot: FEATHER.rest, lying: true });
       });
