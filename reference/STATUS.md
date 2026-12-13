@@ -43,7 +43,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
   15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. The 3-1 sweep + fixture into one new head, touched on it,
-  castBots whole; hard stop 1:30 AM (ruled 9:05 PM), checks only.
+  castBots whole; hard stop 1:30 AM (ruled 9:05 PM), checks only. Ruled (B): touched runs on as information; ENG-FALL -> 4-1's release.
 - ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat from 1c3043be7. Brief briefs-1212/eng-bat.txt (five jobs:
   the bat glow baked once, the salamander's font, the friends' root framing sideways, the want lines on Normal, the chimney's lit
   ledge vs a kid's short hop). STARTED 9:52 PM; budget 2 h 15, hard stop 3 h 30. DIRECT-39 merges its hash.
@@ -53,7 +53,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (session_01FhBbYLZAWU9LNEjZ7Z7oeW), accepted at 1c3043be7. All idle. Next lane: DIRECT-41 after 3-9's level is laid.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
-1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
+1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (ENG-FALL now rides 4-1's) -> Matt's "push".
 1b. ENG-BAT (the bat's glow, the salamander's font, the friends' root framing, the want lines on Normal; DIRECT-39 merges it) in the first free lane.
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
