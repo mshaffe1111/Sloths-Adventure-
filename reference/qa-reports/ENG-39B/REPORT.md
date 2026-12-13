@@ -1,6 +1,6 @@
 # ENG-39B: 3-9's second half (the pangolin mum, her pup, the blind salamander) on the want kit
 
-Engine line, Opus 5.5 high. Base main db2b3351a, branch t-eng-39b. GO 3:52 PM ET 12-12. Final code head: 25193ec42 (later commits add only logs, pictures and this report).
+Engine line, Opus 5.5 high. Base main db2b3351a, branch t-eng-39b. GO 3:52 PM ET 12-12. Final code head: e04569e28 (the lip fix taken out, the lead's call A at 7:02 PM; later commits add only logs, pictures and this report).
 Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all merged by hash.
 
 ## What changed (file:line on the final head)
@@ -22,13 +22,12 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
   - `engine.ts`: the leads' step (:9999), set-back, drawing, the crack's light, ledHome(id) (:9994).
   - `wants/kinds.ts:60` BLIND_SALAMANDER: 'ledHome'.
   - Bot skill `lead` (firsttimer.ts:6598 leadPlan).
-- **Engine fault found on the way (RULES 3).** `engine.ts:3049` lip hoist (lipL/lipR): it put a sloth walking OFF a ledge's end back on the lip every other frame. Carrying the pup, the kid sat 40 s at the bank's lip. The hoist now never takes one moving away.
+- **The lip fix: built, proven, then TAKEN OUT** (e04569e28, the lead's call A). It moved how Pokey rides 2-1's logs and 2-2's pads and broke the 1-1 calibration's replay. It is now its own job, ENG-LIP: see the page at the end. engine.ts's lip lines, gen2/game.ts and the test list are the base's again.
 - **Art.** `w39Art.ts`: the lead's 11 painted pieces, each baked once at 2x. The ball is never spun: it rocks a few degrees, squashes on each bounce and leaves dust. The crack cross-fades to crack-lit. mum-curl shows when calmed and mum-sniff when held. Catalog rows w3-39#..., inventory emitted. `pangolinArt.ts` and `salamanderArt.ts` keep code stand-ins only until a picture loads.
 - **The danger rim (the lead's ruling 12-12).** `dangerRim.ts` wearsDangerRim, used by engine.ts's ember rim: a want's body (Enemy.kitWant) wears it only on its tell into a hurting act and the act itself. Never standing, held, winded, calmed, or on a free roll. For every want body, the cub included. `dangerRim.test.ts`.
 - **My own faults, caught by the touched run and fixed (25193ec42).**
   - engine.ts: my `updateLeads` line sat between `if (this.follow) updateFollow` and its `else if (proto.watch) updateWatch`. On every follow stage (2-3) the eagle watcher also ran and read him (follow.test toy 4 RED since 9492d6972); it is now its own line.
   - lureLay.test's cast count is 12.
-  - KID_RUNS_59 re-recorded (gen2/game.ts): the lip fix moves one run 18 -> 17; without the lip lines, the old record. The goal stays 5.
   - The misplaced line changed nothing on a stage with no followers (updateWatch ran there as before), so the toy bot runs, the lock and the World 3/5 castBots comparison taken before the fix stand.
 - **Tools.** `tools/inspect/helpBots.ts` (the toy bots, `--off <skill>`), `tools/engine/helpshoot.mjs` (the stills).
 
@@ -43,11 +42,11 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 | planted B1: jumpRoll off | `skill jumpRoll OFF (planted): 9 bot/setting lines FAIL` | logs/F-bots79-off-jumpRoll.txt |
 | planted B2: deliver off | `skill deliver OFF (planted): 9 bot/setting lines FAIL` (0/12 on every line) | logs/F-bots79-off-deliver.txt |
 | planted B3: lead off | `skill lead OFF (planted): 9 bot/setting lines FAIL`. Lines `child normal: 10/12`, `child easy: 2/12`: the slow child often leads it home without the skill | logs/F-bots78-off-lead.txt |
-| test RED on base, GREEN after | pangolinLane, lead, pupCarry, lipWalkOff: none exists on the base (RED). Planted inside them: reset undoing a kept trade, and the lip lines reverted: each RED (`a reset never undoes it`; `he walked off ... (at 2938, 523)`) | in session |
+| test RED on base, GREEN after | pangolinLane, lead, pupCarry, dangerRim: none exists on the base (RED). Planted inside pupCarry: a reset undoing a kept trade, RED (`a reset never undoes it`) | in session |
 | validateStage on each toy, both settings | `3-79 normal []`, `3-79 easy []`, `3-78 normal []`, `3-78 easy []` | in session |
 | lock vs db2b3351a (8 layouts, both settings) | `lock: 102/102 stages unchanged` | logs/F-lock.txt |
 | drawcheck on the toys | DRAW2 | logs/F2-draw-toys.txt |
-| the lip fix, castBots World 3 and 5 | base vs head, seeds 1-8, 21 stages: World 3 no pass count moved. World 5: 8 lines worse, 4 better. ISOLATED: head minus the 2 lip lines = base (99 lines, 0 changes). Widened to seeds 1-24 on 5-1/5-4/5-6/5-7/5-9: every line within 2 except 5-7 child N 15->12. Its two new misses, traced: rescued at "a 56/57 px waist-high step ahead" (x 17760, x 19007), not at a lip. The base bots rode the bug (5-9 seed 1: 8 walk-away hoists, 4 at one lip). The lead's ruling: the fix stands | logs/cmp-*.txt, wide-*.txt |
+| the lip fix (now OUT; for ENG-LIP), castBots World 3 and 5 | base vs head, seeds 1-8, 21 stages: World 3 no pass count moved. World 5: 8 lines worse, 4 better. ISOLATED: head minus the 2 lip lines = base (99 lines, 0 changes). Widened to seeds 1-24 on 5-1/5-4/5-6/5-7/5-9: every line within 2 except 5-7 child N 15->12. Its two new misses, traced: rescued at "a 56/57 px waist-high step ahead" (x 17760, x 19007), not at a lip. The base bots rode the bug (5-9 seed 1: 8 walk-away hoists, 4 at one lip). Later the touched run found World 1-2 breaks (see ENG-LIP) and the fix came out | logs/cmp-*.txt, wide-*.txt |
 
 
 ## Pictures
@@ -55,7 +54,7 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 
 ## Found, not mine
 - ENG-39A's wantPlay walkCalm walked every bodied want to its wall. It is fixed by ENG-39A (WantDef.calm, 21724b52a).
-- The old World 5 hazards that the lip fix's shifted timing now trips (for the lead's engine list): the 5-7 child bot at its ~56 px waist-high steps (x ~17760, ~19007), and a spider over a 64 px drop on 5-9 (x ~18550).
+- Old World 5 hazards the lip fix's shifted timing tripped (for the lead's engine list, also on the ENG-LIP page): the 5-7 child bot at its ~56 px waist-high steps (x ~17760, ~19007), and a spider over a 64 px drop on 5-9 (x ~18550).
 - 3-1 passes 0/8 on every bot on the base too (castBots seeds 1-8), so it is not this change.
 - stumps.test.ts "a log on a stump is thin and its stump meets its underside" fails on the base too (inherited).
 - Stray branch `t-eng-39b-kit` (4ce4ac9ee, also on t-eng-39b): my delete fails ("remote end hung up"). Please delete it.
@@ -68,3 +67,14 @@ Builds on ENG-39A's want kit: 236d10512, c31012696, 65ed7c6a9, 21724b52a, all me
 ## Hours and cost
 GO 3:52 PM to report at about 6:1x PM ET: about 2 h 20 of the 2 h 45 budget (plan 3:45-3:49 before it).
 get_session reports `cost_usd 1.97` with 2.9 M cache-read tokens (REPORTED by get_session; it may not count everything).
+
+## ENG-LIP: the starting page for the engine job (the lip hoist catches a sloth walking OFF a ledge's end)
+**The fault.** engine.ts collision, the lip hoist (`lipL`/`lipR`, only where `stepHelp` is on). A body a little way over a ledge's corner with its feet just under the top is hoisted onto it. A sloth WALKING OFF the end is caught on its first air frame: feet 3 px under the top, body still over the corner. It is put back on the lip, and that repeats every other frame for as long as he walks away. Seen: the kid carrying the pup off a 60 px bank (toy 3-79) sat 40 s at the lip, x 2944/2938 alternating, then was rescued. The slower carry walk makes it likely; at full run speed the first air frame often clears LIP_IN.
+**The fix that was tried** (9492d6972..e04569e28 history): lipL needs `p.vx >= 0`, lipR `p.vx <= 0` (never take one moving away). Test (deleted with the revert; in git at 25193ec42 as src/game/lipWalkOff.test.ts): on the bank's left lip, walking left with the pup, he reaches the floor; RED without the fix ("at 2938, 523"), GREEN with it.
+**What it moved (each isolated: the tree minus the two lines equals the base):**
+- World 3 castBots, seeds 1-8: no pass count moved.
+- World 5 castBots, seeds 1-8: 8 lines worse, 4 better. Widened to 1-24 on 5-1/4/6/7/9: every line within 2 except 5-7 child N 15->12. Its two new misses traced: rescued at "a 56/57 px waist-high step ahead" (x 17760, 19007), not at a lip. On 5-9 seed 1 the base bot rode the bug (8 walk-away hoists, 4 at one lip, x 6700). Logs: logs/cmp-*.txt, wide-*.txt.
+- KID_RUNS_59: 14,13,17,18,5,5 -> 14,13,17,17,5,5 (seed 2 trial 1).
+- riverRide.test (2-1) 3 RED: against the flow child N 16,15,39,6,40,11 and adult N 16 no longer cross clean; child N 11 runs off the log front; the planted skill-off case no longer separates. padRide.test (2-2) 1 RED: the planted waitRise-off case. Base 55/55, with the fix 51/55, without 55/55.
+- tierBots.test "every committed run (all 200) replays exactly" (the 1-1 calibration) RED in the touched run with the fix; see Proof for its state after the revert.
+**For the job:** decide whether the walk-away hoist is part of riding (logs, pads) or a fault. Then fix the bots that leaned on it (2-1, 2-2) and re-run and recommit the 1-1 calibration (BOTS.md). 3-9 does not need it today: 3-79's bots pass without it, every line 12/12 at seeds 1-12.
