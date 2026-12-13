@@ -34,13 +34,13 @@ Code head **1c3043be7** (the merge of e04569e28; every later commit on t-eng-39c
 | friendsBots 3-77 seeds 1-12, both settings (castRun) | every line 12/12 PASS: kid/adult/child/middle normal+easy, expert normal; `0 bot/setting lines FAIL` `EXIT 0` | logs/bots.txt |
 | never-comes plants (bots) | `never:steps` seeds 1-12, `never:root` and `never:light` seeds 1-3: every line FAIL (`9 bot/setting lines FAIL` each) | logs/bots.txt |
 | validateStage [] on 3-77, both settings | friendsRow.test `lays CLEAN (validateStage [])` normal and easy: ok (in the touched run) | logs/touched.txt |
-| planted faults (unit) | PLANTS_LINE | logs/plants.txt |
+| planted faults (unit) | on 1c3043be7, each RED in friendsRow.test, the clean head `# pass 10` `# fail 0`: the parade that hurts (not ok 9, 10); the guard off (not ok 3); the root into the stage's ropes (not ok 5, 6); the step never whole (not ok 5, 6) | logs/plants.txt |
 | the SHUT plant | the hoist plant RED on the old rule (DOUBLE_RISE + 30), green on the new | shut-red.txt |
 | the test RED on main | friendsRow.test on db2b3351a: module not found | red-base.txt |
 | lock vs main db2b3351a | `lock: 102/102 stages unchanged` `EXIT 0` (the 3-9 toys are not in the lock's list: nothing live moved) | logs/lock.txt |
 | drawcheck 3-77 | upright and sideways, 4 spots each: `PASS (56 s)` `EXIT 0` | logs/draw.txt |
 | touched run from 21724b52 (463 files) | `# tests 3754` `# pass 3742` `# fail 8` `# todo 4` | logs/touched.txt |
-| stills | STILLS_LINE | pics/ |
+| stills | 30 JPG q85 on 1c3043be7, 15 upright 390x844 and 15 sideways 844x390, Pokey in every frame, `no page errors` `EXIT 0` (logs/shoot.txt); the parade and wrong way, the crowd, the chimney alone and each friend coming, on the lit ledge, the helped ones out, the look back, the hall mouth | pics/ |
 
 **The touched run's 8 failures, none mine:**
 - 6 inherited from main, as the brief named: tools/validate/validate.test.ts 5 (chase, route x3, beats) and src/game/mixer/stumps.test.ts 1.
@@ -49,7 +49,7 @@ Code head **1c3043be7** (the merge of e04569e28; every later commit on t-eng-39c
 - src/game/pupCarry.test.ts 1 (normal): ENG-39B's file. It fails the same way on e04569e28 alone. The lead's ruling at 8:01 PM was (b):
   it stays RED, ENG-LIP's planted case.
 
-**Hours and cost:** session started 6:07 PM ET, GO 6:14 PM, final head HEAD_TIME. HOURS. Cost COST (get_session).
+**Hours and cost:** session started 6:07 PM ET, GO 6:14 PM, final head 1c3043be7 at 7:04 PM, the bar and report done at 8:14 PM. About 2 h 10 from GO, inside the 2 h 30 budget. Cost about $27 (get_session).
 
 ## Found, not mine
 - **validateStage does not credit the lip's 26 px hoist** (physics.ts FORGIVE.mantle): it under-credits his reach, so its "not reachable
@@ -60,3 +60,8 @@ Code head **1c3043be7** (the merge of e04569e28; every later commit on t-eng-39c
 ## Learned
 - A boost of S px gives a window exactly S px wide between "out of reach alone" and "the check credits it": size a step-piece from that.
 - A bot's "used" must read the engine's own contact; a buffered jump leaves standingOnId -1 by the step's end (engine.landedOn).
+
+## Lessons applied
+Each check ran on the final code head in a clean worktree, one long run at a time, each log naming its hash. Every failure was traced to
+the head that owns it before being called not mine. A bot's "used" reads the engine's contact, not a px window (the lead's send-back).
+Looked at every still at phone size before reporting.

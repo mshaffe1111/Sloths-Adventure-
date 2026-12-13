@@ -1,0 +1,35 @@
+# shoot 1c3043be7 (8:11 PM)
+upright {"stage":"3-77","pieces":["eyes","parade","friends"]}
+shot parade-1-wrong-way-upright.jpg {"chimney":"away,away,away","parades":"rrrrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":330,"py":1070,"hanging":false}
+shot parade-2-crowd-passing-upright.jpg {"chimney":"away,away,away","parades":"rrdrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":330,"py":1070,"hanging":false}
+shot chimney-0-alone-upright.jpg {"chimney":"away,away,away","parades":"rddrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":7060,"py":1070,"hanging":false}
+shot chimney-1-pangolins-roll-in-upright.jpg {"chimney":"coming,away,away","parades":"dddrrddrdrrrrrrrrr|wwwwww","roots":1,"px":7170,"py":1070,"hanging":false}
+shot chimney-2-step-curled-upright.jpg {"chimney":"landed,away,away","parades":"dddrdddrdrrrrrrrrr|wwwwww","roots":1,"px":7170,"py":1070,"hanging":false}
+shot chimney-3-bats-bring-root-upright.jpg {"chimney":"landed,coming,away","parades":"dddrdddddrrrdrrrrr|wwwwww","roots":1,"px":7279,"py":1016,"hanging":false}
+shot chimney-4-hanging-the-root-upright.jpg {"chimney":"landed,landed,coming","parades":"dddddddddddddrddrr|wwwwww","roots":2,"px":7640,"py":803,"hanging":true}
+shot chimney-5-salamander-lights-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":7930,"py":820,"hanging":false}
+shot chimney-6-ledge-lit-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":7930,"py":820,"hanging":false}
+shot chimney-7-on-lit-ledge-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":8150,"py":725,"hanging":false}
+shot parade-3-helped-ones-out-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rrrrww","roots":2,"px":8420,"py":590,"hanging":false}
+shot parade-4-looks-back-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rrrrrr","roots":2,"px":8420,"py":590,"hanging":false}
+shot parade-5-more-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rlrrrr","roots":2,"px":8420,"py":590,"hanging":false}
+shot hall-1-mouth-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|dddrrr","roots":2,"px":8900,"py":590,"hanging":false}
+shot hall-2-walks-in-upright.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|ddddrr","roots":2,"px":9250,"py":590,"hanging":false}
+sideways {"stage":"3-77","pieces":["eyes","parade","friends"]}
+shot parade-1-wrong-way-sideways.jpg {"chimney":"away,away,away","parades":"rrrrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":330,"py":1070,"hanging":false}
+shot parade-2-crowd-passing-sideways.jpg {"chimney":"away,away,away","parades":"rrdrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":330,"py":1070,"hanging":false}
+shot chimney-0-alone-sideways.jpg {"chimney":"away,away,away","parades":"rddrrrrrrrrrrrrrrr|wwwwww","roots":1,"px":7060,"py":1070,"hanging":false}
+shot chimney-1-pangolins-roll-in-sideways.jpg {"chimney":"coming,away,away","parades":"dddrrddrdrrrrrrrrr|wwwwww","roots":1,"px":7170,"py":1070,"hanging":false}
+shot chimney-2-step-curled-sideways.jpg {"chimney":"landed,away,away","parades":"dddrdddrdrrrrrrrrr|wwwwww","roots":1,"px":7170,"py":1070,"hanging":false}
+shot chimney-3-bats-bring-root-sideways.jpg {"chimney":"landed,coming,away","parades":"dddrdddddrrrdrrrrr|wwwwww","roots":1,"px":7279,"py":1016,"hanging":false}
+shot chimney-4-hanging-the-root-sideways.jpg {"chimney":"landed,landed,coming","parades":"dddddddddddddrddrr|wwwwww","roots":2,"px":7640,"py":803,"hanging":true}
+shot chimney-5-salamander-lights-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":7930,"py":820,"hanging":false}
+shot chimney-6-ledge-lit-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":7930,"py":820,"hanging":false}
+shot chimney-7-on-lit-ledge-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|wwwwww","roots":2,"px":8150,"py":725,"hanging":false}
+shot parade-3-helped-ones-out-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rrrrww","roots":2,"px":8420,"py":590,"hanging":false}
+shot parade-4-looks-back-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rrrrrr","roots":2,"px":8420,"py":590,"hanging":false}
+shot parade-5-more-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|rlrrrr","roots":2,"px":8420,"py":590,"hanging":false}
+shot hall-1-mouth-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|dddrrr","roots":2,"px":8900,"py":590,"hanging":false}
+shot hall-2-walks-in-sideways.jpg {"chimney":"landed,landed,landed","parades":"dddddddddddddddddd|ddddrr","roots":2,"px":9250,"py":590,"hanging":false}
+no page errors
+EXIT 0
