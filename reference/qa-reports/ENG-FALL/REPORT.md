@@ -72,6 +72,14 @@ Start 3:27 PM ET (job 1's push). CODE HEAD **5292ced978231581ab7490f471be4749937
   ciTests.known.json.
 - **src/game/gen2/darkBots.test.ts** — my per-file timeout (1800 s) under load; the final run gives it 3600 s.
 
+### The touched run on 5292ced97 (INFORMATION, the lead's (B): not an accept run)
+`touched: 553 passed, 4 failed, 0 not run (of 557 files)`, all files `tests 4241 pass 4229 fail 8` EXIT 1 (logs/1212/touched-5292ced97...txt, the
+accept.ts format; one file a process, 4 at a time, 3600 s a file; started 9:17 PM, ended 10:49 PM ET). The 4 red, each with its base result:
+- src/game/gen2/darkBots.test.ts `# tests 42 # pass 41 # fail 1` (not ok 10, the noSeamWalk plant) — MINE, passes on e2151c7aa: the EXACT NEXT STEP 1.
+- src/game/mixer/stumps.test.ts, src/game/mixer/support.test.ts — INHERITED: base db2b3351a `# pass 3 # fail 2` (mixer-base-db2b3351a.txt).
+- tools/validate/validate.test.ts `# pass 38 # fail 5` — INHERITED: base the same 5 (validate-base-db2b3351a.txt).
+Lock on 5292ced97 vs db2b3351a: `lock: 98/102 stages unchanged` (1-1, 3-1, 4-1, 4-6; lock16-5292ced97.txt). castBots: NOT run (ruled).
+
 ### Step c: the trace (logs/1212/trace/)
 4-1 expert Normal seed 10, head 5f27161e0 vs base db2b3351a, FT_TRACE + FT_FRAMES, and the stuck list with y:
 - He crosses the halfway step (2208-2276 @4712) and the plank (2005-2208 @4699) cleanly on EVERY pass (frames: 33.13, 230.33, 311.97, 362.73 s).
