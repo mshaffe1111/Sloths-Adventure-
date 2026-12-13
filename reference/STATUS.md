@@ -66,7 +66,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
-5. Small/old: World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
+5. Small/old: the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
+   (ENG-LIP 12-12; check the release flow: world map -> 1-1 after a 2-x stage); World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
    lines behind cards; rail lantern snap; deploy.yml test time limits; Candidate CI runs the full set on docs-only lane pushes (paths filter).
 
 ## Scoreboard (levels live / hours per level / dollars per level)
