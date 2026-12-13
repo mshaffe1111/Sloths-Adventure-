@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -159,3 +159,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   after DIRECT-39 caught "Can we hurry?" tagged to sal2). DIRECT-39 re-lay 56f3226c1 (about bat/cub on the teach lines; the collar pair
   on want:cub:collar): tests 55/55, castBots 1-12 every line 12/12, drawcheck PASS, want lines 6/6 (REPORTED); Dot's collar line LOST
   (both lines due in one frame; the engine says only the last): Pokey's reply moves to want:cub:go; cards re-run.
+- 6:38 PM LANE LOOK 5. ENG-CAM39 job 4 real page (pushed 60e00adea): the calmed bat card up <=0.2 s after the calm, bat on screen, both
+  shapes (was 4.7 / 4.4 s late) (REPORTED); touched/lock/accept on 6993f9743 running. DIRECT-39: on a33c3af5a all 24 cards SAID, but
+  her collar card (on want:cub:collar) came 1.6 s after the calm with him walked on, cub off screen: RULED hers on want:cub:calm (him
+  seated beside it), his on want:cub:collar; pushed 5101e2b90 (level39.ts + its test only after 56f3226c1, the lead CHECKED by diff);
+  cards re-shooting. ENG-FALL2 touched still running on 87b913b61. REL-1213 waits. On track for ~11-11:30 PM: M3 ~7 PM, freeze
+  ~7:40, the report ~10:10, the lead's play + link ~11.
