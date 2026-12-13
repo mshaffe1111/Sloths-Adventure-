@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 5:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -106,3 +106,12 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   in a dip at x 527-550, t 71.5); roll 81 fails green. RULED: finish to 120; a clean roll wins; else roll 29, assertions unchanged, the
   rescue named in the test and REPORT (carried item). ENG-BAT: marker run 81/100 + touched (108 files) in the background (its own
   events read). REL-1213: merging M2 (no push yet). Lane look 2 at 5:08 PM.
+- 5:09 PM LANE LOOK 2. ENG-CAM39 (t-eng-cam39 59aa7a8df, code 35045c1b2): touched 45 files 234/234 (log read, per-file lines), tsc 0,
+  generality PASS; NUMBERS.md read: sideways subject top vs band 112, base -> fix: toy bat 60->118, toy cub 22->118, 3-9 bat 51->118,
+  3-9 cub 13->118; zoom 0.722 -> 0.704 at most; he whole; upright identical. The lead LOOKED at the 3-9 base/fix sideways pictures (cub
+  and bat whole under the meter, Pokey whole): sent to Matt. Lock + drawcheck 3-9 + accept running. ENG-FALL2: code head 87b913b61 (the
+  lead READ the diff: darkBots.test.ts re-pointed 6 -> 29, assertions unchanged, the rescue named in the comment); pair 2/2, planted red
+  (REPORTED); now touched vs 0a859a10. ENG-BAT on ee47a6465: touched 108 files 961/962 + todo 1 (chaseBots, on base too), extra 10/10,
+  lock 102/102 (REPORTED); marker run named 27 stages (job 5: 26, job 6: 2-1, 2-7) + 10 sampled; castBots base vs head 44/74. REL-1213:
+  M1 18184d814, M2 779ff101a, lock 102/102 byte-identical (log READ: `lock: 102/102 stages unchanged`), pushed 59ad5f335; waits for M3.
+  OWNED by REL: a safe-keeping push without [skip ci] started candidate run 49167752185, cancelled within a minute; a push guard added.
