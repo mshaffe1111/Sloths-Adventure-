@@ -1,0 +1,21 @@
+ENG-FALL2: ENG-FALL TO ACCEPTED (4-1's release). Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now always). Sun 12-13.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md and reference/cards/engine.md; then
+`git show origin/t-eng-fall:reference/qa-reports/ENG-FALL/REPORT.md` (the top: EXACT NEXT STEP, steps 1-6). Nothing else unless named.
+
+BRANCH t-eng-fall, head cfbacc3c8512c40fa95db4bed9782d0a4dba9e27 (code head 5292ced97, NOT accepted; base 0a859a10, main db2b3351a merged).
+ENG-FALL fixed the live walk-under slots (1-1's finale, 4-1, 4-6); it ships with 4-1's level. Do the REPORT's EXACT NEXT STEP 1-6
+exactly as written, on this branch, no merge of anything else (4-1's release merges it with 3-9's work and runs the full set):
+ 1. Re-point darkBots' seam plant to a draft 3-1 roll whose seam is a WALKABLE step (seamscan.mts), assertions UNCHANGED; the GREEN test
+    green, the plant RED with noSeamWalk. The lead accepted this in kind (12-12 10:09 PM). 2. Commit it as the ONE new code head; push.
+ 3. The touched set vs 0a859a10, one file a process, the log the accept.ts way (first line `# touched <hash> base 0a859a10...`).
+    Expected reds, INHERITED: mixer/stumps.test.ts, mixer/support.test.ts, validate/validate.test.ts (their base logs are named in the
+    REPORT). Any other red: trace it (base, e2151c7aa, head) and STOP to send the lead the not-ok line before changing code.
+ 4. The lock vs db2b3351a: expect 98/102, moved 1-1, 3-1, 4-1, 4-6 only. 5. castBots base vs head, 1-1, 4-1, 4-6, seeds 1-12, both
+    settings, every bot; any stage worse on the head -> STOP and send the stage and seed first. 6. accept.ts on the head; its line.
+THE BAR: tsc EXIT 0; generalitycheck PASS; touched all PASS but the three inherited (each read against its base log); lock as above;
+castBots no worse than base; a failing check is fixed at its cause, never loosened (no skip, no todo).
+BUDGET 3 h from GO, hard stop 4 h. CHECKPOINTS (priority now): step 2's code hash; every 30 minutes one line; the final head + accept.ts
+line verbatim. Long runs in the background with a log ending `EXIT n`, never two long runs side by side. Every time you write comes from
+`TZ=America/New_York date`, never typed. Pushes to t-eng-fall only, `[skip ci]` on every commit.
