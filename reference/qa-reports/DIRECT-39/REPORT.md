@@ -45,7 +45,12 @@ stranger's roller, all the kit's).
   batArt.ts:156 drawBatSweep's per-bat per-frame eye-glow gradient: found, not mine; ENG-BAT job 1 (the lead). Also shrunkOver2_5x 3.00 at
   x 2925 (reported only).
 - Unit suite once, in the background (all the CLAUDE.md test globs): __UNIT__
-- Lines trace on the real page (trace/, the lead's pagebot + trace.py, says39.mts): __TRACE__
+- Lines trace on the real page (trace/final-b646571c2/, the lead's pagebot + trace.py, says39.mts): **4/4 BAR PASS**: adult Normal upright
+  fresh / lessons off to the shrine in 281.6 / 280.1 s, kid Easy sideways fresh / lessons off in 170.2 / 169.7 s; 0 rescues, 0 lost, 0 page
+  errors; all 11 laid lines ok on each (adult fresh: the widest lag 480 px; the cub's teach card at x 14539, before its arena). Earlier runs,
+  kept: run1 (pairs 120 px apart: 3 LATE + 1 MISSING), run2 (1,500 px spacing: tight), run3 (hurry answer 713 late). Not on the bar but seen:
+  the want kit's point/calmed lines never show (ENG-BAT job 4); a fresh save started AT 3-9 gets the generic first-meeting move tips (punch,
+  rope, trunk, 'Big ones take several hits'), as every stage does for a profile that has not met them; a player arriving from 3-8 has.
 
 ## Stills (stills/, 126: 63 beats x 390x844 and 844x390, 2x JPEG, Normal, no page errors; shoot39.mjs)
 00 the card; 01 the start pair, the crowd passing (bats, frogs, beetles); 02 the bat's teach card, the want, its tell, the not-that, Dot
