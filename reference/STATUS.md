@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -27,10 +27,15 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 9-10 PM tonight (honest read, 5-6 h from start):
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 10:30-11 PM tonight (moved from 9-10 PM at
+  4:35 PM: the cub/bat sideways framing fault below needs an engine fix first):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
-  2. DIRECT-39: merges ee47a6465 (provisional), castBots 3-9, drawcheck, traces, want lines, the re-shoot, ~5:35 PM.
-  3. REL-1213 (xhigh): the full set once on the exact head (3-9 + ENG-39A/B/C + ENG-CI + ENG-BAT + ENG-LIP + t-eng-w4grit), ~6-9 PM.
+  2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
+     ways, traces 4/4, want lines 6/6: REPORTED, the table read by the lead). FAULT (the lead, CHECKED from its pictures): sideways the
+     cub on its high ledge (beat 7) sits under the HUD meter and the hanging bat (beat 2) touches it -> ENG-CAM39 (an engine fix, the
+     friends' own framing rule), then DIRECT-39 resumes: merges it, re-shoots beats 2 and 7, ~7:30 PM.
+  3. REL-1213 (xhigh): M1 ENG-CI + M2 w4grit now; M3 = t-direct-39's final head by SQUASH when the lead sends it; the full set once on
+     the exact head, ~7:30-10 PM.
   4. The lead plays 3-9 to the exit both ways, republishes Matt's link, pictures to Matt, his "push", the PR (not a draft).
 - Beside it: ENG-FALL to mergeable (the darkBots plant re-pointed) for 4-1's release; the feather PAINTED 4:17 PM (hf42/cut/feather.webp;
   wiring it is an engine job before 4-2's level); DIRECT-41 (4-1's level) once DIRECT-39 closes.
@@ -40,8 +45,12 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat-56 ee47a6465. GO 4:05 PM: its EXACT NEXT STEP (3), the job 5/6 bar,
   accept.ts. Budget 2 h (6:05 PM), hard stop 7:05 PM.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 e34eb5f1d. GO 4:05 PM: merge ee47a6465, its EXACT NEXT STEP minus
-  the whole unit suite (the release runs it). Budget 1 h 30 (5:35 PM), hard stop 6:35 PM.
+- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf, Opus high, t-eng-fall cfbacc3c8. GO 4:08 PM (briefs-1213/eng-fall2.txt). Budget 3 h, hard stop 8:08 PM.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, new branch t-eng-cam39 from ee47a6465. GO 4:29 PM (briefs-1213/eng-cam39.txt):
+  a wanting animal near him across hands its box to PieceHost.frame's rule. Budget 1 h 30 (6:00 PM), hard stop 7:00 PM.
+- REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
+  M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: STOPPED at de2589f1e ($52.91); resumes after ENG-CAM39 is accepted (not a lane while idle).
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -87,3 +96,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   the REPORT's EXACT NEXT STEP 1-6 on its own base; budget 3 h, hard stop 4 h). REL-1213 brief written (briefs-1213/rel-1213.txt; M3 =
   t-direct-39 by SQUASH). FEATHER PAINTED (the lead): sandbox 4:11-4:17 PM, 4 takes, s11 kept and cut to 256x64 (LOOKED at the takes and
   the cut at 3x: clean edge, no mint fringe); ~$0.32 est.; HF-SPEND row; not wired yet.
+- 4:30 PM DIRECT-39 DONE at de2589f1e: bots.txt read (9 lines 40/40, 0 under 120 s). The lead LOOKED at all 24 card frames (every line
+  shows) and the sideways sheets: cub (beat 7) under the HUD meter, bat (beat 2) touching it, upright fine. ENG-CAM39 started (brief
+  eng-cam39.txt, f7f037f69); REL-1213 started (M1+M2 now; hard stop now 4 h 30 from the M3 hash, 5cac039cb). 3-9's "push" moves to
+  ~10:30-11 PM; Matt told.
