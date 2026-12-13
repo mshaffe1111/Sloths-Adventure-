@@ -63,10 +63,11 @@ export const X = {
   /** beat 7: the cub on the bridge (3-80's arena): her teach line; its bough, the vine up, its post, the seat beside it; its taught drop
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
-  /** beat 8: the collar pair, said on the cub's COLLAR moment (want:cub:collar: calmed, it sits up and shows its iron collar, him seated
-   *  beside it on the bough: both on screen), not on his x; x is its floor (the bough's start, before his seat). Hers, then his on the
-   *  next moment (want:cub:go, 1.4 s on: two lines due in ONE frame say only the last, engine.ts's hint loop) */
-  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:collar', collarPokeyOn: 'want:cub:go',
+  /** beat 8: the collar pair on the cub's calm, not on his x (the lead's ruling 12-13: a player who moves on at once must still see the
+   *  cub when she names it): hers on want:cub:calm (round 4, him SEATED beside it as it lies down, its iron collar on its neck: both on
+   *  screen), his on want:cub:collar (1.6 s on, as it sits up and shows the collar; two lines due in ONE frame say only the last, the
+   *  engine's hint loop). x is their floor (the bough's start, before his seat) */
+  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:calm', collarPokeyOn: 'want:cub:collar',
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
