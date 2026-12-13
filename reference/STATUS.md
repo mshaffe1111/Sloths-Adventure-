@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -27,8 +27,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 11:30 PM tonight (moved from 9-10 PM at
-  4:35 PM for the cub/bat framing, then from 10:30-11 at 6:20 PM for two Dot cards whose subject is off screen):
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about midnight (or Matt's morning) (moved from 9-10 PM at
+  4:35 PM for the cub/bat framing, from 10:30-11 at 6:20 PM for two Dot cards, from 11:30 at 7:00 PM for the fight lesson at the cub):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
   2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
      ways, traces 4/4, want lines 6/6: REPORTED, the table read by the lead). FAULT (the lead, CHECKED from its pictures): sideways the
@@ -165,3 +165,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   seated beside it), his on want:cub:collar; pushed 5101e2b90 (level39.ts + its test only after 56f3226c1, the lead CHECKED by diff);
   cards re-shooting. ENG-FALL2 touched still running on 87b913b61. REL-1213 waits. On track for ~11-11:30 PM: M3 ~7 PM, freeze
   ~7:40, the report ~10:10, the lead's play + link ~11.
+- 6:58 PM DIRECT-39 on the re-lay (45c5ed95b): all 12 story lines SAID both shapes, but her collar card still shows with no cub (130.5 s,
+  he at 15063): Dot's queue is full: the FIGHT LESSON "Big ones take several hits. Step back when it rears." (lessons.ts tough, TOUGH has
+  the jaguar) is said 2-3 times while he is on the CUB's vine (a want creature he must calm, not hit): lessons.ts:421 skips only
+  ownTeach, wired to the trap animals alone. A real teaching fault. Job 5 to ENG-CAM39 (the lesson loop never teaches a fight lesson
+  about an animal under a want), hard stop 7:45 PM; DIRECT-39 merges it and re-shoots (hard stop 8:30 PM). 3-9's "push" ~midnight.
