@@ -1,0 +1,33 @@
+draw check: 3-9 at q0, upright and sideways, 4 spots each
+[land 03:14:02] 3-9 land 67s 4 spots, 34 counted frames, 127 sites 
+[port 03:14:07] 3-9 port 73s 4 spots, 33 counted frames, 134 sites 
+
+✓ 3-9 port
+    gradients 1.56 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.68 (limit 7.5)
+    drawImageCalls 102.63 (limit 400)
+    fillStrokeCalls 680.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✗ 3-9 land
+    gradients 2.50 (limit 2)
+  ✗ gradients 2.50 at spot 0 (x 2925) > limit 2
+      src/game/batArt.ts:156 (drawBatSweep) 0.59/frame  | const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 9);
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.42 (limit 7.5)
+    drawImageCalls 131.11 (limit 400)
+    fillStrokeCalls 1040.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.79/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.71/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.53/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 1 breach(es) (104 s; raw results in /tmp/drawcheck-bsoudb)
+EXIT 1

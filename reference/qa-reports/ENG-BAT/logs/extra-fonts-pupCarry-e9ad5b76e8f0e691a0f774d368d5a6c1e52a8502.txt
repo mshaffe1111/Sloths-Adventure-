@@ -1,0 +1,58 @@
+# extra e9ad5b76e8f0e691a0f774d368d5a6c1e52a8502 (fonts.test reads src as text; pupCarry imports neither changed file directly)
+# file src/game/fonts.test.ts
+# file src/game/pupCarry.test.ts
+TAP version 13
+# Subtest: canvas text uses the same three faces as the stylesheet (UI-13)
+ok 1 - canvas text uses the same three faces as the stylesheet (UI-13)
+  ---
+  duration_ms: 0.844627
+  type: 'test'
+  ...
+# Subtest: no fourth family anywhere: no Fredoka, Baloo, Georgia or bare sans-serif in canvas text or the stylesheets
+ok 2 - no fourth family anywhere: no Fredoka, Baloo, Georgia or bare sans-serif in canvas text or the stylesheets
+  ---
+  duration_ms: 118.510449
+  type: 'test'
+  ...
+# Subtest: he carries the pup down and gives it at her spot; the trade is kept through a room reset (normal)
+not ok 3 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (normal)
+  ---
+  duration_ms: 131.932715
+  type: 'test'
+  location: '/tmp/claude-0/s/557943995628/scratchpad/wt-4b/src/game/pupCarry.test.ts:20:3'
+  failureType: 'testCodeFailure'
+  error: 'given: her want is met'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/557943995628/scratchpad/wt-4b/src/game/pupCarry.test.ts:46:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: he carries the pup down and gives it at her spot; the trade is kept through a room reset (easy)
+ok 4 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (easy)
+  ---
+  duration_ms: 24.438973
+  type: 'test'
+  ...
+# Subtest: a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carryable
+ok 5 - a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carryable
+  ---
+  duration_ms: 3.008154
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1520.068787
+EXIT 1
