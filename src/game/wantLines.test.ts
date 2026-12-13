@@ -140,14 +140,57 @@ test("the engine: the cub calmed on the toy (3-80) publishes its moments as it w
   }
 });
 
-test("a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing", async () => {
+test("a laid line is about a want, or waits on a moment, only when its level says so (Say.about, Say.on), each checked; nothing from its beat", async () => {
   const { layDirect } = await import('./direct/lay.ts');
   const { batToyLayout } = await import('./direct/wantHarness.ts');
+  const lay = (says: Array<Record<string, unknown>>) => {
+    const L = batToyLayout('normal');
+    L.beats[1].says = says as never;
+    return (layDirect({ id: '3-81', name: 'toy', world: 3 } as never, L, 'normal') as unknown as { proto: { hints: Array<{ text: string; about?: readonly string[]; on?: string }> } }).proto.hints;
+  };
+  // (in the bat's beat, saying nothing of it: about nothing (job 4: inferred from the beat, 3-9's "Can we hurry?" closed with the salamander)
+  assert.equal(lay([{ x: 900, text: 'Can we hurry?', story: 'Dot' }])[0].about, undefined, 'no inference from the beat');
+  assert.deepEqual(lay([{ x: 900, text: "That bat's all on its own.", story: 'Dot', about: ['bat'] }])[0].about, ['bat']);
+  assert.equal(lay([{ x: 300, text: "Look! It's copying you.", story: 'Dot', on: 'want:bat:calm' }])[0].on, 'want:bat:calm');
+  assert.throws(() => lay([{ x: 900, text: 'x', story: 'Dot', about: ['cub'] }]), /about 'cub', no want of this level/);
+  assert.throws(() => lay([{ x: 900, text: 'x', story: 'Dot', on: 'want:bat:lift' }]), /waits on 'want:bat:lift', no moment this level's wants publish/);
+  assert.throws(() => lay([{ x: 900, text: 'x', story: 'Dot', on: 'want:cub:collar' }]), /no moment/);
+});
+
+test("the engine: a laid line that waits on a moment is not said before it, and is said once it is had (its x a floor)", async () => {
+  const { RealPlay, withFixtureConfig } = await import('./realPlay.ts');
+  const { DIRECT_LEVELS } = await import('./direct/registry.ts');
+  const { threadFixtureLevel } = await import('./threadFixtureStage.ts');
+  const { WANT_BAT_TOY, batToyLayout } = await import('./direct/wantHarness.ts');
   const L = batToyLayout('normal');
-  L.beats[1].says = [{ x: 900, text: "That bat's all on its own.", story: 'Dot' }];
-  L.beats[0].says = [{ x: 300, text: 'A walk in.', story: 'Dot' }];
-  const st = layDirect({ id: '3-81', name: 'toy', world: 3 } as never, L, 'normal');
-  const hints = (st as unknown as { proto: { hints: Array<{ text: string; about?: readonly string[] }> } }).proto.hints;
-  assert.deepEqual(hints.find((h) => h.text.startsWith('That bat'))?.about, ['bat']);
-  assert.equal(hints.find((h) => h.text === 'A walk in.')?.about, undefined);
+  L.beats[0].says = [{ x: 300, text: "ENG-CAM39 test: it's copying you.", story: 'Dot', on: 'want:bat:calm' } as never];
+  DIRECT_LEVELS[WANT_BAT_TOY] = { id: WANT_BAT_TOY, layouts: [{ normal: L, easy: L }] };
+  type Eng = { moments: string[]; wants: { runs: Array<{ row: { hook?: { x0: number; x1: number } }; s: { phase: string } }> }; player: Record<string, unknown>; ropes: Array<{ id: number; x0: number; x1: number; y: number }>; ropeId: number; callbacks: { onGuide?: (...a: unknown[]) => void }; stop(): void };
+  try {
+    const r = withFixtureConfig(threadFixtureLevel(WANT_BAT_TOY), () => new RealPlay(WANT_BAT_TOY, 1));
+    const e = r.e as unknown as Eng;
+    try {
+      const said: string[] = [];
+      const og = e.callbacks.onGuide;
+      e.callbacks.onGuide = (...a: unknown[]) => { said.push(String(a[0])); og?.(...a); };
+      const k = e.wants.runs[0].row.hook!;
+      const rope = e.ropes.find((q) => q.x0 === k.x0 && q.x1 === k.x1)!;
+      // (past its x, not yet calmed: not said)
+      r.stand(600, 770);
+      for (let i = 0; i < 30; i++) r.frame();
+      assert.ok(!said.some((t) => t.startsWith('ENG-CAM39 test')), `not said before its moment: ${said.join(' | ')}`);
+      for (let i = 0; i < 30 * 3; i++) {
+        Object.assign(e.player, { x: (k.x0 + k.x1) / 2, y: rope.y + 86, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true });
+        e.ropeId = rope.id;
+        r.frame();
+      }
+      assert.equal(e.wants.runs[0].s.phase, 'calm');
+      for (let i = 0; i < 10; i++) r.frame();
+      assert.ok(said.some((t) => t.startsWith('ENG-CAM39 test')), `said once had (${e.moments.join(', ')}): ${said.join(' | ')}`);
+    } finally {
+      e.stop();
+    }
+  } finally {
+    delete DIRECT_LEVELS[WANT_BAT_TOY];
+  }
 });

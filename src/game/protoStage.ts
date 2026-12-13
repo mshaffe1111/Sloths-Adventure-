@@ -123,8 +123,11 @@ export interface StageHint {
    * is chatter to Tips, Normal's default, and is dropped there (dotGuideHelp.ts helpAllows; ENG-JETTY's scan). The data says so
    */
   story?: 'Dot' | 'Pokey';
-  /** the wants (ids) its beat lays (direct/lay.ts): the line is about them, and is done when one is calmed (GuideLine.about) */
+  /** the wants (ids) the line is about, as its level says (direct/lay.ts Say.about): done, up or waiting, when one is calmed
+   *  (GuideLine.about) */
   about?: readonly string[];
+  /** it waits for this moment too (engine.ts `moments`: a calmed want's `want:<id>:<part>`, wantPlay.ts wantMoments); its x a floor */
+  on?: string;
   /**
    * a stage's WARNING before what costs a life (the pipeline's water line before the first deep river): Dot says it as a must, on every
    * help setting (engine.ts GuideOpts `warn`; dotLines.ts engineGuideLine). Without it the words decide, and "This river's deep. Don't

@@ -32,6 +32,12 @@ export type CalmPart = 'lie' | 'collar' | 'go' | 'lift' | 'beside' | 'done';
 /** the parts of a calm, in order (CalmPart) */
 const CALM_PARTS: readonly CalmPart[] = ['lie', 'collar', 'go', 'lift', 'beside', 'done'];
 
+/** every moment a want can publish (wantMoments over its whole calm; and `want:<kind>`, engine.ts's moment on its calm) */
+export function wantMomentNames(row: Pick<WantRow, 'id' | 'kind'>, def: Pick<WantDef, 'calm'>): string[] {
+  const parts: readonly CalmPart[] = (def.calm ?? 'stay') === 'walk' ? CALM_PARTS : ['done'];
+  return [`want:${row.kind}`, `want:${row.id}:calm`, ...parts.map((p) => `want:${row.id}:${p}`)];
+}
+
 /**
  * A calmed want's moments so far (engine.ts adds each to its moments once: a story line can wait on one, wayside.ts StageWay.on):
  * `want:<id>:calm`, then `want:<id>:<part>` for every part of its calm up to the one it is in (a part it passed between two steps is
