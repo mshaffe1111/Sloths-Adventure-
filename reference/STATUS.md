@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -589,3 +589,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (each 1 or 2), 29 more; all 79 flips traced to a refused walk-off hoist; no new failure within 613 px of one (7-7's loop excepted,
   on Next). 9-5 child N 2 and 8 added to ENG-BAT job 5's re-checks. Touched, lock, 61 rolled files, accept running; (c) ~11:40.
   ENG-42A archived (final cost $42.83, get_session).
+- 10:51 PM ENG-BAT jobs 1-4 + 4b ACCEPTED at code e9ad5b76e. CHECKED by the lead: accept.ts PASS (touched 373/373, lock 102/102 vs
+  db2b3351a), both logs name e9ad5b76e on their first line, nothing after it outside the report folder; the extra log's one red is
+  pupCarry (normal) = ENG-LIP's. Jobs 5 + 6 wait for ENG-LIP's accepted hash (~11:40).
