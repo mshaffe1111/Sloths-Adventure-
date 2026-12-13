@@ -1,0 +1,62 @@
+REL-1213: THE RELEASE FOR 3-9 "EVERYONE WHO HURRIED" (World 3's last level), version 0.10.11. Release work, Opus 5.5 xhigh. You make the
+candidate head and run the full set once on it. You open no PR: the lead does, only on Matt's word "push". The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b) and reference/methods/gates.md. They win over older files.
+`git fetch --unshallow origin` if the clone is shallow. Your model is the last release: reference/qa-reports/REL-1211/REPORT.md and
+PR-BODY.md on origin/release-0.10.10. Read its report before you start: it names every trap it met.
+
+FACTS (CHECKED by the lead): main is db2b3351a66747d12f98b99d6ea5dae50279aa42 (0.10.10, live). Every branch below has main as its merge
+base. NEVER dispatch deploy.yml: its publish job has no main-only guard. candidate.yml runs the full set on every release-* push: push
+[skip ci] until the freeze, and the freeze push WITHOUT it (that is the one CI run). ENG-41A, ENG-42A and ENG-FALL do NOT ride (they
+ship with their own levels).
+
+THE CANDIDATE: new branch release-0.10.11 from db2b3351a. `npx tsc --noEmit -p .` after each merge. In order:
+  M1 (now): ENG-CI 9649a7bfd854178395c40fc085a1e6e26d8e57d2 (`git merge --no-ff`, by hash): 14 test files onto CI's lines; the known
+     list down to 2 entries (validate, world1).
+  M2 (now): ENG-W4GRIT 4f2b1f74e (full hash from `git rev-parse origin/t-eng-w4grit`; --no-ff): World 4's rock grit never reads past
+     its frame list (w4Grit.ts gritOf; w4GritFrames.test.ts).
+  M3 (ONLY when the lead sends the hash): t-direct-39 at the lead's hash, by SQUASH (`git merge --squash <hash>` then one commit naming
+     the hash): its history carries ~40 MB of PNG from t-eng-39b (8c62fb354) that must never reach main. Its tree holds 3-9 (level39.ts
+     and its rows), ENG-39A/B/C (the want kit, bat, cub, gate, pangolin, salamander, danger rim, parade, chimney), ENG-LIP (the lip
+     hoist refuses a walk-off), ENG-BAT (bat glow, salamander font, chimney framing, want lines on Normal, wrong tries; the kid bot's
+     put-back and log-front stand). After it: no file over 1 MB added outside public/ (`git diff --stat` + a size scan), say so.
+CONFLICTS: none expected (three disjoint changes; CI lists may touch .github/workflows: keep both sides, run that list's own test).
+Any conflict you cannot explain: STOP and tell the lead.
+
+THE JOB, in order:
+1. After M1 + M2: registrycheck, tsc; checkpoint 1. 2. LOCK vs main db2b3351a (release.md's way): EXPECTED after M1 + M2: nothing moves;
+   after M3: 3-9 moves, NOTHING ELSE (ENG-LIP and ENG-BAT each proved 102/102). Anything else: STOP, tell the lead.
+3. After M3: `npx tsx tools/engine/seedlist.ts 3-9 --check` (and any stage the merge touches); registrycheck; directLevel39.test.ts.
+4. VERSION AND WHAT'S NEW: package.json 0.10.11; a new 0.10.11 entry in src/game/whatsNew.ts in the same voice (Pokey's "I", short,
+   plain): one line for 3-9 and at most two for the fixes a player feels (the ledge-end grab; the bat and salamander looks), each checked
+   against the code (file:line). SEND the lead the whole entry and WAIT for his word.
+5. FREEZE: commit and push WITHOUT [skip ci]; send the lead the head and the candidate.yml run id. Every check below runs on that head.
+6. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run on the freeze push: head_sha IS the frozen head; every job's result; each shard's '# tests / # pass / # fail';
+      the total and a name-by-name diff against REL-1211's count: every added or removed test named, each in a file a merge changed.
+      The known list (knowncheck) names the only allowed fails; anything else is red. pupCarry and riverRide must be GREEN.
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b). Never cut it with a timeout.
+   c. release.md step 6's pinned-roll list and the files CI does not run; castBots 3-9 seeds 1-40 both settings, every tier (no rescues,
+      0 under 120 s; name every miss with its seed and cause); castBots 2-1 and 2-7 seeds 1-12 both (ENG-LIP + ENG-BAT moved them).
+   d. `node tools/engine/sayspage.mjs 3-9` and `all` (if it cannot run a stage, say so and why: not a pass).
+   e. `node tools/perf/drawcheck.mjs` ALONE (nothing else running).
+   f. clipcheck; `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6,
+      each line: checked how, or not touched by this release and why.
+7. A red: fix it at its root on the candidate if it is small and yours (then step 5's rule); otherwise stop and tell the lead with the
+   log. Never loosen, skip, todo or re-pin.
+8. The test page: `python3 tools/testlink/build.py "0.10.11 candidate: 3-9"`, `node tools/testlink/smoke.mjs` ('smoke: OK'). Then the
+   page player (reference/qa-reports/DIRECT-36/trace/pagebot.mjs) on vite dev at the frozen head, 3-9 in four shapes: adult Normal
+   upright, adult Normal sideways, kid Easy upright, middle Easy sideways, fresh saves. Each reaches the shrine with 0 rescues, 0 page
+   errors, 0 console errors; lives, hits and the lines said reported; a still each. Do NOT publish the test page: the lead does.
+9. PR-BODY: reference/qa-reports/REL-1213/PR-BODY.md in REL-1211's shape (what is new for a player in plain words; the check table).
+
+CHECKPOINTS to the lead (priority now always): after step 1, after step 2, M3 merged, step 4 (the entry; wait), step 5 (head + run id),
+every 30 minutes one line of counts, and the end. READ YOUR MESSAGE QUEUE between steps. REPORT: reference/qa-reports/REL-1213/REPORT.md
+on release-0.10.11, one page, the exact next step at the top: the check table (each check, its counts line, EXIT n or the job's result),
+the head, the stills. Every log's first line names the exact head it ran on. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+CLOCK: M1 + M2 + steps 1-2 within 45 minutes; the frozen head within 40 minutes of the M3 hash (after the lead's word on step 4); the
+report within 2 h 30 of the freeze; hard stop 6 hours from your start. No foreground wait over 4 minutes: long runs go in the background
+with a log ending `EXIT n` (set the background limit longer than 30 minutes when needed), never two long runs side by side. Every time
+you write comes from `TZ=America/New_York date`, never typed. Every hash you write is pasted from git, never typed.
