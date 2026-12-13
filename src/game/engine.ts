@@ -5225,11 +5225,12 @@ export class GameEngine {
     for (const { run, ev } of r.events) {
       const say = run.row.say;
       if (ev.notThat) sound.playWhoosh();
-      if (ev.point && say?.point) this.guide(say.point, 4);
+      // (the level's own words, laid by Dot (sayLaid): sent bare they were story chatter Tips, Normal's default, drops; ENG-BAT)
+      if (ev.point && say?.point) this.sayLaid(say.point, 4);
       if (ev.progress) sound.playWindChime();
       if (ev.calmed) {
         sound.playWindChime();
-        if (say?.calmed) this.guide(say.calmed, 4);
+        if (say?.calmed) this.sayLaid(say.calmed, 4);
         if (!this.moments.includes(`want:${run.row.kind}`)) this.moments.push(`want:${run.row.kind}`);
         recorder.event('calmed', run.row.kind);
       }

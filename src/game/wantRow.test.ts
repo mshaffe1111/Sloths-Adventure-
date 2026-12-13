@@ -326,3 +326,36 @@ test("a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's)
     done();
   }
 });
+
+// THE WANT'S LINES ON NORMAL (ENG-BAT job 4): engine.ts stepWants sent a want's point and calmed lines BARE (this.guide): engine story
+// chatter that Tips, Normal's default, drops (dotGuideHelp.ts helpAllows), so on Normal the bat was calmed and its line never shown
+// (DIRECT-39's real-page trace). They are the level's own laid lines now (sayLaid, by Dot), as 3-6's crouch lines (ENG-36K).
+// (the toy row has no words: two made-up lines are put on its row here, never a level's)
+for (const setting of ['normal', 'easy'] as const) {
+  test(`3-81 ${setting}: a want's point and calmed lines are said as the level's laid lines (Dot), and her queue lets them up on Tips and Help`, () => {
+    const { r, e, n, go, done } = play(WANT_BAT_TOY, setting);
+    try {
+      const run = e.wants.runs[0] as unknown as { row: { say?: { point?: string; calmed?: string } }; s: { phase: string } };
+      const words = { point: 'Toy point line.', calmed: 'Toy calmed line.' };
+      run.row.say = words;
+      for (let k = 0; k < 4; k++) {
+        for (let i = 0; i < 90; i++) r.frame({ right: true });
+        n(30);
+      }
+      go((BAT_ROW.hook[0] + BAT_ROW.hook[1]) / 2);
+      r.frame({ press: true, jump: true, up: true });
+      for (let i = 0; i < 30 && !e.player.hanging; i++) r.frame({ jump: true, up: true });
+      n(80);
+      assert.equal(run.s.phase, 'calm', 'calmed');
+      for (const [k, text] of Object.entries(words)) {
+        const line = r.said.find((l) => l.text === text);
+        assert.ok(line, `${setting}: the ${k} line was said`);
+        assert.equal(line!.o?.laid, true, `${setting}: the ${k} line is laid (the level's own words)`);
+        assert.equal(line!.o?.who, 'Dot', `${setting}: by Dot`);
+        for (const help of ['reminders', 'teach'] as const) assert.ok(r.shows(line!, help), `${setting}: the ${k} line shows on ${help}`);
+      }
+    } finally {
+      done();
+    }
+  });
+}
