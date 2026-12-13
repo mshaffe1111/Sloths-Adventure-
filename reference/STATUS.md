@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -41,9 +41,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. The 3-1 sweep + fixture into one new head, touched on it,
   castBots whole; hard stop 1:30 AM (ruled 9:05 PM), checks only.
-- ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
-  keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
-- Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj, Opus high, t-eng-bat from 1c3043be7. Brief briefs-1212/eng-bat.txt (five jobs:
+  the bat glow baked once, the salamander's font, the friends' root framing sideways, the want lines on Normal, the chimney's lit
+  ledge vs a kid's short hop). STARTED 9:52 PM; budget 2 h 15, hard stop 3 h 30. DIRECT-39 merges its hash.
+- Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
   release); ENG-39B (session_01FhBbYLdedt1Af1ymqaNRDw), accepted at e04569e28 (code); ENG-39C
   (session_01FhBbYLZAWU9LNEjZ7Z7oeW), accepted at 1c3043be7. All idle. Next lane: DIRECT-41 after 3-9's level is laid.
@@ -500,3 +501,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   (the known two, CHECKED in its log). Its story.test change READ: 'arrival >= 5' now counts the world's played stage panels (4-2's
   falls lines move from the card into the stage, the story as long as before); storyNoTwice is stricter. ACCEPTED, not a loosening.
   Look 36 armed.
+- 9:52 PM ENG-42A ACCEPTED at code 4ac040af3 (final report 5dffab2c3). CHECKED by the lead: accept.ts (wt-accept b70dfd33d) FAIL only
+  on touched '# fail 2' = mixer/stumps + mixer/support (its touched log and inherited-base log read: the same two red alone on
+  66498fe03; fixed on ENG-CI 9649a7bfd); lock 102/102; nothing after 4ac040af3 outside its report folder. REPORTED: bots 540/540,
+  drawcheck 16/16, planted REDs, 2 h 35, $40.73. The feather is still the bossFx stand-in (painting waits on Matt's approval prompt).
+  Ships only with the 4-2 level. ENG-BAT STARTED in its slot (session_01FhBbYN2cnt2tBmqV6xi9Dj). DIRECT-39 traces 4/4 BAR PASS on
+  b646571c2 (REPORTED; head a368550af); it waits idle on ENG-LIP and ENG-BAT.
