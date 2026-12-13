@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 9:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -39,8 +39,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
   15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
-- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
-  new head, castBots whole; hard stop 11:30 PM, checks only.
+- ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. The 3-1 sweep + fixture into one new head, touched on it,
+  castBots whole; hard stop 1:30 AM (ruled 9:05 PM), checks only.
 - ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
   keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
@@ -461,3 +461,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   the foot or on the step, the bats bring the root at ~device y 95 of 780, under the HUD band; data can give ~20 px, it needs ~85.
   RULED (a): the piece's framing (the view takes in him and the coming root below HUD_BAND, as the latched cradle and the thrown
   bead already do); ENG-BAT job 3 (brief updated; budget 1 h 30, hard stop 3 h). DIRECT-39 keeps 3-77's geometry exactly.
+- 9:04 PM ENG-TOOLS honest timeline (REPORTED): the 3-1 sweep 30 min in, then the one new head, touched (~1.5 h), castBots (~1.5-2 h):
+  ends ~0:30-1:00 AM. It offered to break the one-hash and one-long-run rules; RULED (C): rules as set, new hard stop 1:30 AM
+  (3-9's release can't start before ~1 AM anyway); not done by then = ENG-FALL rides the next release. Its 10 PM reminder trigger
+  could not be found to move (not this session's); the new stop went by message.
