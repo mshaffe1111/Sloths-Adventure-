@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -40,6 +40,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
   10:00 PM, checks only.
+- ENG-42A (starting): 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
+  keepsake, Dot shows the gap, the bot skill). Brief briefs-1212/eng-42a.txt; base t-eng-41a 66498fe03; plan (a) in 25 min.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
   release). All idle. Next lane: DIRECT-39 when ENG-39C is accepted.
@@ -349,3 +351,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   says FAIL on those alone, lock 102/102 unchanged; nothing but reference/ after the code head (CHECKED). 0.75 h, $2.96. Rides
   3-9's release. ENG-TOOLS list: accept.ts reads the alphabetically first log naming the tag + hash (two logs, wrong one read).
   Lanes: ENG-39B, ENG-39C, ENG-TOOLS (three).
+- 7:13 PM THE FREE SLOT -> 4-2's PIECES (ENG-42A), the flow's next step: the next level's pieces may run beside the current
+  level (12-11). NOT DIRECT-41 now: Matt's 'one level at a time' and 'World 4 starts after 3-9' keep 4-1's level after
+  3-9's is laid. Base t-eng-41a 66498fe03 (4-2 uses 4-1's in-stage panel). The lead CHECKED what exists at 66498fe03: ventLift
+  (zones.ts, glide.ts), w4FallsArt.ts, chimes (chimeArt.ts), keepsakes in direct levels (level35.ts), the ribbon (finds.ts); the
+  leaf's requiredFromStage is '4-7' (skills.ts:52): moving it to '4-2' waits on whether it moves live generated stages.

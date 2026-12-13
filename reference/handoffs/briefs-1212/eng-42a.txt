@@ -1,0 +1,48 @@
+ENG-42A: 4-2'S PIECES (THE FALLS), PLAN FIRST, THEN BUILD. Engine line, Opus 5.5 high.
+Base t-eng-41a's final code head 66498fe03 (4-1's pieces, accepted 12-12; 4-2 uses its in-stage story panel), branch t-eng-42a
+(checked free). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always). Matt 12-12 3:08 PM: "Lets begin
+and get through a few levels." 4-2's pieces run BESIDE 3-9's level and 4-1's, so 4-2's level can start the moment 4-1's is laid.
+Speed matters: build the smallest thing that is right, prove it once. Reuse before new.
+
+READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
+reference/design/v2/w4-mix.md: "Rulings across the world" and "4-2 The Falls" only. Nothing else unless named.
+
+WHAT 4-2 IS: you walk the low path past three gaps too wide to cross; a feather drifts down and lands across one; the leaf is taught
+over moss hollows; the low road ends, a vine up, and the way on is BACK along the high path over the same gaps, now doors. A hand-made
+level (direct/, like level38.ts); the generated 4-2 stays live until it is laid. Glides follow ruling 5: no long single glide
+(glide.ts: 1.35 s a flight unless a lift refills it).
+
+THE PIECES (your plan corrects the list with file:line):
+ P1 THE DRIFTING FEATHER (S; 4-6 reuses it): at a laid trigger a feather drifts down, rocking, and lands across a gap, showing the
+    way over without words; scenery only, no hit box, never blocks; it stays where it lands. One painted feather, two tilts (the lead).
+ P2 THE LEAF IN A HAND-MADE LEVEL: what a direct level needs to lay leaf gaps, moss hollows (soft landings: a step-off, a wider one,
+    a real gap over moss) and the beatability check that allows the leaf there. skills.ts requiredFromStage for the leaf is '4-7';
+    the mix moves it to '4-2'. FIND whether moving it changes what the generator lays on the live generated 4-2..4-6 (the lock tells):
+    if it moves any live stage, it does NOT move in this job; it goes with the 4-2 level and the lead decides. Say which.
+ P3 SPRAY LIFT, World 4's look (S; 4-7 reuses it): glide.ts / zones.ts ventLift already lifts a held leaf; a spray column at a fall's
+    foot drawn in World 4's paint (the lead paints it), its lift tuned so the high ledge is reached with margin, never a long glide.
+ P4 THE FIRST GUST, CHECK: a tailwind zone on flat moss, the chimes swing first, no gap yet (w4Kit.ts chimes, zones.ts). Say what a
+    direct level lays to use it, file:line; build only what is missing.
+ P5 THE FALLS PANEL (S): ENG-41A's in-stage panel plays the falls scene, the CODE's lines word for word (ruling 12; quote them from
+    storyWorlds.ts / the story data, never STORY-REWRITE.md), and those lines come OUT of their chapter (ruling 3; the no-line-twice
+    test ENG-41A wrote covers it).
+ P6 THE KEEPSAKE, CHECK: half a pink ribbon with a knot (finds.ts; level35.ts lays a keepsake): what a direct level lays, file:line.
+ P7 DOT SHOWS THE FIRST GAP, once (S): she flies across ahead of him to where he will land, then back.
+ P8 THE BOT SKILL: a bot that glides a gap, catches a spray lift and turns back for the high path, on toys, both settings.
+ Each piece on a toy row (free ids only, say which), a test RED on the base and GREEN after, stills.
+
+CHECKPOINT (a), within 25 minutes, BEFORE code: for P1-P8: what exists (file:line), what is new, size, toy row id; P2's answer on
+requiredFromStage; the exact lines P5 moves (quoted from the code); the PAINTED ART list (the feather, the falls backdrop: check
+w4FallsArt.ts first, moss hollows, spray columns, the half-ribbon keepsake), each with its drawn size against Pokey, upright and
+sideways. The lead paints on Hugging Face; you never do. Then WAIT for GO.
+
+THE BAR, on your final head, every log's first line naming it: tsc EXIT 0; generalitycheck PASS; the touched run (npx tsx
+tools/team/touched.ts 66498fe03, its own output, log first line `# touched <hash> base 66498fe03`, ending `# fail 0` except the
+inherited fails named in ENG-41A's report: mixer/stumps, mixer/support); castBots on each toy, seeds 1-12, both settings, every line
+PASS; validateStage [] on each toy both settings; a planted fault per piece RED; the lock with `lockall.ts --layouts 16 --check` vs
+66498fe03: only your toys and the chapter lines move, nothing else live; drawcheck on your toys; stills upright 390x844 and sideways
+844x390 as JPG (the lead looks at every one); tools/team/accept.ts (origin/t-eng-accept) on your head.
+CHECKPOINTS (priority now): (a) above; (b) every 30 minutes one line; (c) the final head and the bar.
+REPORT: reference/qa-reports/ENG-42A/REPORT.md, one page. Push t-eng-42a after each piece.
+CLOCK: plan 25 min; build budget 2 h from GO, hard stop 3 h from GO. Long runs in the background with a log ending `EXIT n`, each
+under 30 minutes or split; never two long runs side by side. Every time you write comes from `TZ=America/New_York date`, never typed.
