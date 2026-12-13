@@ -584,3 +584,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   Job 1 (accept.ts) accepted earlier at b70dfd33d. Cost ~$31.19 (get_session); archived when idle. ENG-BAT (REPORTED): hash-named
   touched on e9ad5b76e 373/373, extra fonts.test + pupCarry 4/5 (pupCarry (normal) = ENG-LIP's); lock --check running. Job 5 dry run
   W1-W3 (2160 rows): 56 moved, none pass->fail, 2-7 child N 5 and 7 FAIL->PASS (8 set-downs -> 0), the rest time/lives.
+- 10:50 PM ENG-LIP FINAL CODE HEAD 15b77e5b4 (REPORTED): A-C applied (1-1 calibration recommitted, 34/200 moved, every verdict kept;
+  UPSTREAM_CASES 16->17; RISE_LIVES 7/26 -> 15/19); D stays RED, named. castBots all ten worlds, 918 lines: 418 moved, 23 fewer passes
+  (each 1 or 2), 29 more; all 79 flips traced to a refused walk-off hoist; no new failure within 613 px of one (7-7's loop excepted,
+  on Next). 9-5 child N 2 and 8 added to ENG-BAT job 5's re-checks. Touched, lock, 61 rolled files, accept running; (c) ~11:40.
+  ENG-42A archived (final cost $42.83, get_session).
