@@ -1,0 +1,62 @@
+draw check: 3-77, 8-4 at q0, upright and sideways, 4 spots each
+[port 03:09:23] 3-77 port 59s 4 spots, 32 counted frames, 118 sites 
+[land 03:09:26] 3-77 land 61s 4 spots, 32 counted frames, 141 sites 
+[land 03:10:26] 8-4 land 60s 4 spots, 34 counted frames, 135 sites 
+[port 03:10:28] 8-4 port 65s 4 spots, 32 counted frames, 112 sites 
+
+✓ 3-77 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.69 (limit 7.5)
+    drawImageCalls 68.50 (limit 400)
+    fillStrokeCalls 644.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 1 (x 4625) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 8-4 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.03 (limit 7.5)
+    drawImageCalls 190.75 (limit 400)
+    fillStrokeCalls 737.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 3 (x 34963) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 1.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+✓ 3-77 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.34 (limit 7.5)
+    drawImageCalls 93.75 (limit 400)
+    fillStrokeCalls 948.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 1 (x 4625) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w3Art.ts:68 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+✓ 8-4 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.59 (limit 7.5)
+    drawImageCalls 216.00 (limit 400)
+    fillStrokeCalls 876.00 (limit 1800)
+    clips 0.00 (limit 19)
+    shrunkOver2_5x 7.00 (limit 32)
+  note shrunkOver2_5x 7.00 at spot 2 (x 23450) (reported; fails over 32)
+      src/game/w810FaceArt.ts:75 (drawW8Stones) 3.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.76/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (147 s; raw results in /tmp/drawcheck-cuk2m2)
+EXIT 0

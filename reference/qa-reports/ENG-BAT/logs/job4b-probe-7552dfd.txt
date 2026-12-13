@@ -1,0 +1,72 @@
+TAP version 13
+# mum enemy { x: 1900, y: 563, type: 'pangolinMum' }
+# after walk-in 0 wrong 0 hp 5 px 2184 mum x 2068
+# after walk-in 1 wrong 0 hp 5 px 2532 mum x 2548
+# after walk-in 2 wrong 0 hp 5 px 2931 mum x 2800
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# atk null dbg null
+# after punch 0 wrong 0 pointed false mum x 2480 he 2530
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 1 wrong 0 pointed false mum x 2340 he 2390
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 2 wrong 0 pointed false mum x 2200 he 2250
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 3 wrong 0 pointed false mum x 2060 he 2110
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 4 wrong 0 pointed false mum x 1920 he 1970
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 5 wrong 0 pointed false mum x 1800 he 1830
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 6 wrong 0 pointed false mum x 1800 he 1730
+# kit control tap -> took {"tap":true,"up":false,"side":false,"sideDir":0}
+# after punch 7 wrong 0 pointed false mum x 1800 he 1730
+# after stomp 0 wrong 0 pointed false
+# after stomp 1 wrong 0 pointed false
+# after stomp 2 wrong 0 pointed false
+# led {"id":"salamander","x":900,"y":580,"phase":"wait","facing":1,"t":0,"trail":null,"s":0,"start":{"x":900,"y":580}}
+# sal atk "punch" strike null
+# sal atk+3 "punch" strike {"x":868,"y":526,"w":49.5,"h":46}
+# after punch on it 0 wrong 0 at 900 wait
+# sal atk "punch" strike {"x":868,"y":526,"w":55.999999995937515,"h":46}
+# sal atk+3 "punch" strike {"x":868,"y":526,"w":49.5,"h":46}
+# after punch on it 1 wrong 0 at 900 wait
+# sal atk "punch" strike {"x":868,"y":526,"w":55.999999995937515,"h":46}
+# sal atk+3 "punch" strike {"x":868,"y":526,"w":49.5,"h":46}
+# after punch on it 2 wrong 0 at 900 wait
+# sal atk "punch" strike {"x":868,"y":526,"w":55.999999995937515,"h":46}
+# sal atk+3 "punch" strike {"x":868,"y":526,"w":49.5,"h":46}
+# after punch on it 3 wrong 0 at 900 wait
+# after stomp on it 0 wrong 0
+# after stomp on it 1 wrong 0
+# after stomp on it 2 wrong 0
+# after punch at home 0 wrong 0 pointed false
+# after punch at home 1 wrong 0 pointed false
+# after punch at home 2 wrong 0 pointed false
+# Subtest: probe mum
+ok 1 - probe mum
+  ---
+  duration_ms: 121.019435
+  type: 'test'
+  ...
+# Subtest: probe salamander
+ok 2 - probe salamander
+  ---
+  duration_ms: 22.963657
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1196.568401
