@@ -14,8 +14,8 @@ changes after GO, both accepted by the lead: (1) from the stills, the mum's post
 ~950 px (her queue holds a card ~3 s): beats 7-10 moved 1,200 px east (width 22,800), one more flag before the cub (flags 2200, 4300,
 6300, 7500, 9780, 11900, 13700, 15800, 17000, 18200, 19600, 21600; the widest gap 2,280). Measured on the real page, her queue holds a card
 ~5.6 s (~1,500 px at the bots' pace), so the spacing came in two steps (beats 7-8 +2,000 in all, 9-10 +2,300; width 23,900). **The one
-placement change against the brief, ruled by the lead (12-12):** Dot's "Can we hurry? Just a little?" is said at x 11450, as he leads
-the slow sibling home (the end of beat 5, before the breather's flag and heart); Pokey's answer at 12500, past its wall: so the cub's
+placement change against the brief, ruled by the lead (12-12):** Dot's "Can we hurry? Just a little?" is said at x 11250, as he leads
+the slow sibling home (the end of beat 5, before the breather's flag and heart); Pokey's answer at 12000, past its wall: so the cub's
 teach card shows before its arena.
 
 Shared lists that shrank because of the level (shrink-only lists, entries off): `artUse.allow.json` puzzleAtlasData b4, b9 (3-9 draws

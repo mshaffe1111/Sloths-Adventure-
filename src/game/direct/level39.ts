@@ -59,7 +59,7 @@ export const X = {
   /** beat 5: its sibling, led across a stranger's rolling lane (a lane roller, never calmed, only jumped); its home; its wall */
   sal2: 10000, roller: [10400, 11200] as const, sal2Home: 11500, sal2Wall: 11700,
   /** beat 6: the breather: a flag, a heart, Dot's hurry pair */
-  heart: 11980, sayHurry: 11450, sayHurryPokey: 12500,
+  heart: 11980, sayHurry: 11250, sayHurryPokey: 12000,
   /** beat 7: the cub on the bridge (3-80's arena): her teach line; its bough, the vine up, its post, the seat beside it; its taught drop
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
