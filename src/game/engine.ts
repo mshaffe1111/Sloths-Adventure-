@@ -708,6 +708,9 @@ export class GameEngine {
   }
   private set gameTime(t: number) { this.clock.seek(t); }
   private standingOnId: number = -1;
+  /** the last platform he LANDED on this stage, and the game time (kept until the next landing: a jump buffered to fire as he lands
+   *  leaves standingOnId -1 by the step's end, so a reader of "did he stand on it" reads this; the bots, ENG-39C) */
+  private landedOn = { id: -1, t: -1 };
   private riverHinted = false;
   /** World 3: how drowsy the spore cloud makes him right now, 0 (awake) to 1 (in the thick of it); it follows the cloud and ends with it. And how strongly the screen shows it */
   private drowsy = 0;
@@ -1312,6 +1315,8 @@ export class GameEngine {
     if (this.currentStage.hush || this.proto?.bushes?.some((b) => b.kind === 'curtain')) warmHushArt();
     this.glowStill = 0;
     this.glowWake.clear();
+    this.landedOn.id = -1;
+    this.landedOn.t = -1;
     this.skyWoke.clear();
     this.skyZ = 1;
     this.frameWide = 1;
@@ -3174,6 +3179,8 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         this.standingOnId = plat.id;
+        this.landedOn.id = plat.id;
+        this.landedOn.t = this.gameTime;
         p.jumpsLeft = 2; // Restore double jump capability on landing
         p.isDoubleJumping = false;
         p.somersaultAngle = 0;

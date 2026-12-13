@@ -1303,7 +1303,7 @@ export interface FTRun {
   wants?: { hangs: number; sits: number; dodges: number; calmed: number };
   /** the friends' chimney (SKILLS.friends): pieces landed, pieces he used (stood on a step or the lit ledge, hung on the root), and his
    *  longest stand at a piece not yet come (s); absent: none */
-  friends?: { landed: number; used: number; longest: number; /** which pieces he used, 'chimney:piece' */ which?: string[] };
+  friends?: { landed: number; used: number; longest: number; /** which pieces he used, 'chimney:piece' */ which?: string[]; /** the frame each was first used: the engine's contact */ on?: Array<{ piece: string; t: number; how: 'grounded' | 'landed' | 'hanging' }> };
   /** each toss and throw of the bead: where he stood (his middle, his feet), which, and the way he faced; absent: none */
   beadThrows?: Array<{ x: number; y: number; kind: ThrowKind; facing: -1 | 1 }>;
   rescues: number;
@@ -2002,9 +2002,11 @@ export class FirstTimerRun {
   readonly beads = { fetch: 0, refetch: 0, set: 0, toss: 0, throw: 0, cradle: 0 };
   /** the want kit's moves (wantPlan) */
   readonly wants = { hangs: 0, sits: 0, dodges: 0, calmed: 0 };
-  readonly friends: { landed: number; used: number; longest: number; which?: string[] } = { landed: 0, used: 0, longest: 0 };
+  readonly friends: NonNullable<FTRun['friends']> = { landed: 0, used: 0, longest: 0 };
   private readonly friendsUsed = new Set<string>();
   private friendsSince = -1;
+  /** the game time friendsSeen last read (a landing after it is this frame's) */
+  private friendsLastT = -1;
   /** wantPlan: what he did last frame (each move counted once as it starts), and the wants he has seen calmed */
   private wantDoing = '';
   private readonly wantsCalmed = new Set<string>();
@@ -6116,18 +6118,20 @@ export class FirstTimerRun {
   private friendsSeen(): void {
     const cs = this.chimneys();
     if (!cs.length) return;
-    const p = this.sim.p, e = this.e as unknown as { standingOnId: number; ropeId: number };
+    const p = this.sim.p, e = this.e as unknown as { standingOnId: number; ropeId: number; landedOn: { id: number; t: number }; gameTime: number };
     let landed = 0;
     for (const [ci, c] of cs.entries()) c.f.pieces.forEach((q, i) => {
       if (c.run.pieces[i].phase !== 'landed') return;
       landed++;
-      // (a step is used when he stands on it, or his feet touch its top: a jump pressed in the air fires the frame he lands on it, Easy's
-      //  buffer, and that frame he is already off it again)
-      const pl = q.plat !== undefined ? this.sim.platforms.find((r) => r.id === q.plat) : undefined;
-      const onTop = !!pl && !pl.broken && p.y >= pl.y - 10 && p.y <= pl.y + 3 && p.x >= pl.x - 14 && p.x <= pl.x + pl.width + 14;
-      const used = (q.plat !== undefined && e.standingOnId === q.plat) || onTop || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
+      // (a step or a ledge is used when the ENGINE grounded him on it: he stands on it now (standingOnId), or it is the platform he last
+      //  landed on and that landing came since the last frame (landedOn: a jump buffered to fire as he lands leaves him off it by the
+      //  frame's end, Easy's buffer); the root when he hangs on it)
+      const justLanded = q.plat !== undefined && e.landedOn.id === q.plat && e.landedOn.t > this.friendsLastT;
+      const used = (q.plat !== undefined && p.grounded && e.standingOnId === q.plat) || justLanded || (q.kind === 'root' && p.hanging && c.ropes[i]?.id === e.ropeId);
+      if (used && !this.friendsUsed.has(`${ci}:${i}`)) (this.friends.on ??= []).push({ piece: `${ci}:${i}`, t: +e.gameTime.toFixed(2), how: q.kind === 'root' ? 'hanging' : p.grounded && e.standingOnId === q.plat ? 'grounded' : 'landed' });
       if (used) this.friendsUsed.add(`${ci}:${i}`);
     });
+    this.friendsLastT = e.gameTime;
     this.friends.landed = Math.max(this.friends.landed, landed);
     this.friends.used = this.friendsUsed.size;
     this.friends.which = [...this.friendsUsed];
