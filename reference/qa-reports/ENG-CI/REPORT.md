@@ -69,6 +69,8 @@ Base logs: logs/base-*.txt, logs/base-summary.txt. Bisects: logs/bisect.txt (the
   only; not checked whether a cast eagle's hurt carries another cause). Fixed here: the chase reader, botRun's chase meter, the eagle reader.
 - The route draws moves the game cannot make (validate.test 40-42): ENG-ROUTE, after 3-9's release.
 - Correction to my checkpoint (a): no file under src/ imports tools/inspect/route.ts (git grep at db2b3351a: none); it is tools-only.
+- roadmapcheck: `FAIL (11)` here, the SAME 11 lines on db2b3351a (inherited: 'commit ... is not in this history or on any branch', e.g. R-165.167
+  f9cafecc, R-165.204 be4085a1; likely this container's clone lacks those branches). Not mine; not fixed.
 - My first commit (e8aacea10) carries the lead's session in its Claude-Session line, not mine; pushed, not rewritten (no force-push).
 
 ## Learned
