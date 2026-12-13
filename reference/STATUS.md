@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 10:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -69,7 +69,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
-5. Small/old: the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
+5. Small/old: the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); the bots' set-down and fall-back loops on
+   4-2 middle N 4, 4-5 kid N 2, 6-3 adult N 2, 6-7 adult N 3, 9-5 child N 2 and 8 (on ENG-LIP's head; life respawns and short nudges); walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
    refuses walkable joints on Easy (ENG-TOOLS 12-12); the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
    (ENG-LIP 12-12; check the release flow: world map -> 1-1 after a 2-x stage); World 8 fungusTrunks after validation; RealPlay room hush; Dot's pointing card perch; sleeping thorn vine scenery; reaction
    lines behind cards; rail lantern snap; deploy.yml test time limits; Candidate CI runs the full set on docs-only lane pushes (paths filter).
@@ -592,3 +593,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - 10:51 PM ENG-BAT jobs 1-4 + 4b ACCEPTED at code e9ad5b76e. CHECKED by the lead: accept.ts PASS (touched 373/373, lock 102/102 vs
   db2b3351a), both logs name e9ad5b76e on their first line, nothing after it outside the report folder; the extra log's one red is
   pupCarry (normal) = ENG-LIP's. Jobs 5 + 6 wait for ENG-LIP's accepted hash (~11:40).
+- 10:53 PM ENG-BAT scratch pre-check (REPORTED): ENG-LIP 15b77e5b4 + e9ad5b76e merge clean; job 5 leaves the six named loops and 2-1
+  child N 11 byte-identical: they are life-loss respawns and short nudges, not a splash-back judged a landing. RULED: not job 5's and
+  not ENG-BAT's -> Next (bot line); within ENG-LIP's 'down 2 or less'. riverRide #17/#21 (child N 11) red with or without job 5: job 6.
