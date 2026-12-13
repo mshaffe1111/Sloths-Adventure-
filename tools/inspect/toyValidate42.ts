@@ -8,10 +8,10 @@ import { layDirect } from '../../src/game/direct/lay.ts';
 import { threadFixtureLevel } from '../../src/game/threadFixtureStage.ts';
 import { validateStage } from '../../src/game/levelCheck.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
-import { LEAF_TOY, leafToyLayout } from '../../src/game/direct/leafHarness.ts';
+import { TOYS_42 } from './toys42.ts';
 const without = process.argv.includes('--without-leaf');
 let bad = 0;
-for (const [id, lay] of [[LEAF_TOY, leafToyLayout]] as const) for (const s of ['normal', 'easy'] as const) {
+for (const [id, lay] of TOYS_42) for (const s of ['normal', 'easy'] as const) {
   setDifficulty(s);
   const cfg = { ...threadFixtureLevel(id), ...(without ? { miniIndex: 6 } : {}) };
   const st = layDirect(cfg, lay(s), s);
