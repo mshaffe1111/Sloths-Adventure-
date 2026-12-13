@@ -1,0 +1,47 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "feather-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game prop, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one single long harpy eagle flight feather lying flat horizontally, quill on the left and tip on the right, soft slate grey vanes with broad dark charcoal bands across them, a pale downy white base near the quill, a gently curved shaft, light and soft, full feather, isolated on a flat plain pale mint green background",
+   "seed": 11,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, cast shadow, scenery, background objects, cropped, cut off, two feathers, many feathers, bird, wing, quill pen, ink, inkwell, arrow, leaf, plant, hand"
+  },
+  {
+   "name": "feather-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game prop, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one single long harpy eagle flight feather lying flat horizontally, quill on the left and tip on the right, soft slate grey vanes with broad dark charcoal bands across them, a pale downy white base near the quill, a gently curved shaft, light and soft, full feather, isolated on a flat plain pale mint green background",
+   "seed": 23,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, cast shadow, scenery, background objects, cropped, cut off, two feathers, many feathers, bird, wing, quill pen, ink, inkwell, arrow, leaf, plant, hand"
+  },
+  {
+   "name": "feather-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game prop, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one single long harpy eagle flight feather lying flat horizontally, quill on the left and tip on the right, soft slate grey vanes with broad dark charcoal bands across them, a pale downy white base near the quill, a gently curved shaft, light and soft, full feather, isolated on a flat plain pale mint green background",
+   "seed": 37,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, cast shadow, scenery, background objects, cropped, cut off, two feathers, many feathers, bird, wing, quill pen, ink, inkwell, arrow, leaf, plant, hand"
+  },
+  {
+   "name": "feather-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game prop, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one single long harpy eagle flight feather lying flat horizontally, quill on the left and tip on the right, soft slate grey vanes with broad dark charcoal bands across them, a pale downy white base near the quill, a gently curved shaft, light and soft, full feather, isolated on a flat plain pale mint green background",
+   "seed": 53,
+   "w": 1344,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, floor, ground, cast shadow, scenery, background objects, cropped, cut off, two feathers, many feathers, bird, wing, quill pen, ink, inkwell, arrow, leaf, plant, hand"
+  }
+ ]
+}

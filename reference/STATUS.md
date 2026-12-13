@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 7:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -366,3 +366,6 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   level's decision. ART: only the feather is painted (64x16 drawn, two tilts, the lead); the falls and the spray reuse falls.webp
   (bodies, plume); moss hollows only if paintcheck fails. Toys 4-84..4-89. Its honest size 3 h 30: budget 3 h 30 from GO, hard
   stop 4 h 15, order P5, P3, P4, P2+P7, P1, P8; at 2 h 30 it says whether P8 (the bot skill, M, the risk) fits, else ENG-42B.
+- 7:23 PM 4-2's ART (the lead): the feather is ONE painting (a harpy eagle's flight feather, the Sky Sovereign is a harpy, bossDefs.ts:618),
+  tilted in code; spec ready at reference/art/hf42/spec-42a.json (4 seeds, pale mint ground so the grey feather keys). Painted in
+  ONE sandbox with the moss-hollow tile if ENG-42A's paintcheck on 4-85 needs it, about 8:45 PM (before DIRECT-39 starts).
