@@ -26,9 +26,10 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Today, Sat 12-12: what reaches Matt, and by when
 - 3-9 "Everyone Who Hurried" (World 3's last level). Pieces: ENG-39A ACCEPTED 6:07 PM (the want kit, the bat, the cub, the gate);
-  ENG-39B finishing (pangolin, salamander, danger rim), (c) ~7:00 PM; ENG-39C building (parade, chimney), GO 6:14 PM, ~8:45 PM.
+  ENG-39B finishing checks (pangolin, salamander, danger rim; its lip fix OUT), hard stop 8:30 PM; ENG-39C (parade, chimney)
+  merged ENG-39B at 1c3043be7, its bar running, hard stop 9:14 PM. ENG-CI ACCEPTED (rides the release).
   Then DIRECT-39 (brief ready, words decided), 2-3 h; then the release. Honest read for Matt: 'push' tomorrow morning.
-- 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
+- 4-1 "Out of the Gorge": pieces READY (ENG-41A accepted 6:20 PM); art PAINTED; DIRECT-41 after 3-9's level is laid (World 4
   starts after 3-9).
 - ENG-FALL (the live walk-under slots on 1-1, 4-1, 4-6): ENG-TOOLS, checks to ~9:30 PM; rides 3-9's release with t-eng-w4grit.
 
@@ -36,7 +37,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - ENG-39B session_01FhBbYLdedt1Af1ymqaNRDw, t-eng-39b. The lip fix taken OUT; touched again, rim stills, drawcheck; hard stop
   8:30 PM, checks only.
 - ENG-39C session_01FhBbYLZAWU9LNEjZ7Z7oeW, t-eng-39c from 21724b52a. Brief briefs-1212/eng-39c.txt. GO 6:14 PM; hard stop 9:14 PM.
-  Merges ENG-39B's final hash when the lead accepts it.
+  Merged ENG-39B's post-revert e04569e28 (1c3043be7); re-merges if ENG-39B's runs change it.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched ~7:35, then castBots whole (~9:00-9:30); hard stop
   10:00 PM, checks only.
 - Done: ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
