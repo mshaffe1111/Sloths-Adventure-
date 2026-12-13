@@ -1,0 +1,18 @@
+## 3-9 cards base (de2589f1e)
+CARD base 02-bat-teach upright: card 34..374 x 150..247 "DotThat bat's all on its own. I think it wants company.Tap h"; him 90..144 x 459..562; subject 560..695 x 351..431; card over him no, over it no -> PASS; he at 3324, zoom 0.886
+CARD base 02-bat-point upright: card 16..333 x 150..202 "DotThe empty hook! Hang there next to it."; him 90..144 x 459..562; subject 100..235 x 351..431; card over him no, over it no -> PASS; he at 3843, zoom 0.886
+CARD base 07-cub-teach upright: card 34..374 x 150..223 "Dot+1It's scared of us. Let's show it we're not scary."; him 206..260 x 459..562; subject 661..797 x 304..385; card over him no, over it no -> PASS; he at 14320, zoom 0.886
+CARD base 02-bat-teach sideways: card 256..617 x 256..326 "DotThat bat's all on its own. I think it wants company.Tap h"; him 293..336 x 139..223; subject 676..786 x 51..116; card over him no, over it no -> PASS; he at 3324, zoom 0.722
+CARD base 02-bat-point sideways: card 256..543 x 256..303 "DotThe empty hook! Hang there next to it."; him 293..336 x 139..223; subject 301..411 x 51..116; card over him no, over it no -> PASS; he at 3843, zoom 0.722
+CARD base 07-cub-teach sideways: card 110..441 x 252..298 "Dot+1It's scared of us. Let's show it we're not scary."; him 422..465 x 139..223; subject 793..904 x 13..78; card over him no, over it no -> PASS; he at 14320, zoom 0.722
+no page errors
+EXIT 0
+## 3-9 cards fix (scratch merge cef106527, tree 3f7346a8e = 9d3bc27f1's)
+CARD fix 02-bat-teach upright: card 34..374 x 150..247 "DotThat bat's all on its own. I think it wants company.Tap h"; him 90..144 x 459..562; subject 560..695 x 351..431; card over him no, over it no -> PASS; he at 3324, zoom 0.886
+CARD fix 02-bat-point upright: card 16..333 x 150..202 "DotThe empty hook! Hang there next to it."; him 90..144 x 459..562; subject 100..235 x 351..431; card over him no, over it no -> PASS; he at 3843, zoom 0.886
+CARD fix 07-cub-teach upright: card 34..374 x 150..223 "Dot+1It's scared of us. Let's show it we're not scary."; him 206..260 x 459..562; subject 661..797 x 304..385; card over him no, over it no -> PASS; he at 14320, zoom 0.886
+CARD fix 02-bat-teach sideways: card 16..377 x 112..182 "DotThat bat's all on its own. I think it wants company.Tap h"; him 293..336 x 206..290; subject 676..786 x 118..183; card over him no, over it no -> PASS; he at 3324, zoom 0.722
+CARD fix 02-bat-point sideways: card 16..303 x 145..192 "DotThe empty hook! Hang there next to it."; him 293..336 x 206..290; subject 301..411 x 118..183; card over him no, over it YES -> FAIL; he at 3843, zoom 0.722
+CARD fix 07-cub-teach sideways: card 424..756 x 144..191 "Dot+1It's scared of us. Let's show it we're not scary."; him 421..463 x 241..323; subject 782..890 x 118..182; card over him no, over it no -> PASS; he at 14320, zoom 0.704
+no page errors
+EXIT 0
