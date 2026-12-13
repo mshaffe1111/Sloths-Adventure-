@@ -1,0 +1,88 @@
+# DIRECT-39: 3-9 "Everyone Who Hurried", the whole level as data
+
+Branch `t-direct-39`, from ENG-39C's accepted head 1c3043be713538a5637ce0a7e6995729c9314f04 (no merge, no conflict). Branch made 8:18 PM ET,
+GO 8:20 PM ET, this report __END__ (from `date`). __MINUTES__ against the 2 h budget. Cost: __COST__. Head: __HEAD__.
+
+## What is laid
+`src/game/direct/level39.ts` (the level), its line in `direct/registry.ts`, `src/game/directLevel39.test.ts`, the 16 lines as one row each in
+`dotLinesData.ts` (`say.3-9.*`), the wayside `way.3-9` and `wayside.ts` 3-9 (the lead's wording: Pokey, "Slow is how I notice who needs
+me."), `stagePlan.ts` world 3 row 9 (sprint, "Everyone Who Hurried", "Every creature here wants something. Find out what, and help."),
+`stageSheets.ts` 3-9's preload row (the old ring's ocelots out, the beat-5 roller's `foe:pangolinMum` in). 21,600 px; ten beats as planned
+at checkpoint (a); every shape is a flown toy moved (3-81 bat, 3-79 pangolin, 3-78 salamander, 3-80 cub, 3-77 chimney and parades). One
+change after GO, from the stills, accepted by the lead: the mum's post at her lane's FAR end (x 5650, facing him); at 5000 her 1,400 px
+engage spent the free first roll while he was still at the bat, off screen.
+
+Shared lists that shrank because of the level (shrink-only lists, entries off): `artUse.allow.json` puzzleAtlasData b4, b9 (3-9 draws
+them now); `paintcheck.known.json` `3-9|moss_stone|h52|pillar` (the old ring's). Tests that held the OLD 3-9, replaced: castEngine.test.ts
+"a stage that names no cast" moves to 5-8 (no cast, animals on predatorAI), and a new test holds the new 3-9's cast (the mum, the cub, the
+stranger's roller, all the kit's).
+
+## Counts (each copied from its log in this folder)
+- tsc: clean. registrycheck 3-9: "a hand-made level, its sheets registered (its preload row covers both settings' builds)".
+- layDirect's checks (wantFaults, friendsFaults' softlock guard, the gate rule): clean both settings; validateStage + pickupCheck: [] both.
+- castBots 3-9 seeds 1-40, both settings (bots.txt; floor 120 s; 0 under it; 0 rescues = 0 put-pasts; every pass: wants 5/5, leads 2/2,
+  pup given, friends landed 3 used 3):
+  kid N 40/40 median 199.3 (min 163.9) | kid E 40/40 159.2 (154.8) | adult N 37/40 217.0 (160.7) | adult E 40/40 148.4 (147.3) |
+  child N 40/40 397.8 (358.7) | child E 40/40 269.5 (239.6) | middle N 40/40 208.5 (196.3) | middle E 40/40 185.3 (171.5) |
+  expert N 40/40 183.5 (170.8). Quick median (expert) 183.5 s >= 140. 0 strands from the level.
+  **The 3 adult-normal misses are ENG-LIP's (the lead's ruling: keep the 60 px steps):** seeds 8 and 39 carry the pup to the 890 step's
+  west lip and are held there, airborne every frame, x 6138 y 893, from t 28 s to the 1200 s cap; seed 16 is held there ~460 s, then at
+  the 1010 step's lip x 5838, gives the pup and runs out of time at the salamander. Same fault as the known pupCarry '(normal)' red.
+- Plants (plant-*.txt, seeds 1-2, every bot/setting): want off (hang and sit) 9/9 FAIL, deliver off 9/9 FAIL, lead off 9/9 FAIL,
+  never:steps 9/9 FAIL, never:root 9/9 FAIL, never:light 9/9 FAIL: every withheld act or friend stops every bot at its wall (want off:
+  stuck at the bat's gap x 3847 and the cub's bar x 13368). Not on the brief's list, for information: friends off and jumpRoll off pass
+  (the pieces land in time; the roller's hits cost hearts, never a life on these seeds).
+- seedlist --check: not applicable to a direct level ("seedlist: no listed stage 3-9", the same as 3-8).
+- paintcheck --stages 3-9 --known: PASS, 0 known ids seen (the old id taken off).
+- The lock vs the base 1c3043be7, 4 layouts x both settings (lock-check.txt): "lock: 101/102 stages unchanged", only 3-9 moved, EXIT 0.
+- drawcheck 3-9 alone (drawcheck-3-9.txt): port PASS; **land FAIL: gradients 2.50/frame at spot 0 (x 2925, the crowd) > 2**, from
+  batArt.ts:156 drawBatSweep's per-bat per-frame eye-glow gradient: found, not mine; ENG-BAT job 1 (the lead). Also shrunkOver2_5x 3.00 at
+  x 2925 (reported only).
+- Unit suite once, in the background (all the CLAUDE.md test globs): __UNIT__
+- Lines trace on the real page (trace/, the lead's pagebot + trace.py, says39.mts): __TRACE__
+
+## Stills (stills/, 126: 63 beats x 390x844 and 844x390, 2x JPEG, Normal, no page errors; shoot39.mjs)
+00 the card; 01 the start pair, the crowd passing (bats, frogs, beetles); 02 the bat's teach card, the want, its tell, the not-that, Dot
+pointing, him hanging, it flipping and the gap opening, past the gap; 03 the mum's free first roll and its end, the pup on the bank, carried
+down the steps, her held sniffing, calmed curled, her wall open; 04 the salamander waiting, following, dozing in the spores, turned back,
+home and lit, its wall open; 05 the two at once (the sibling behind him, the stranger's ball coming under its danger rim), the sibling home;
+06 the breather; 07 the cub's teach card, its arena, its first drop on the fruit, the fruit squashed, its tell, a drop dodged, him seated
+by quarters, it lying down; 08 it shows its collar, lifts the bar, the collar pair as it walks him across; 09 the chimney from below, the
+first friend's card, the pangolins rolling in and curled, the bats bringing the root, the root hung, mid-climb on it, the salamander lighting
+the crack, the lit ledge, him on it; 10 the friends running out past him with their blooms and looking back, Dot's last pair, the hall mouth
+and its eyes, walking in; 11 the end card (the clue 'Claw Marks' kept).
+
+## What looks rough (plainly)
+- **Beat 9 sideways:** while he stands at the foot or on the step, the bats' root and the bats arriving along it are in the HUD band at the
+  top (09-bats-bring-root, 09-step-curled, 09-root-hung, sideways). Upright is fine with room. Found, not mine: the friends piece's framing,
+  ENG-BAT job 3 (the lead's ruling (a): 3-77's geometry kept exactly). Re-shoot beat 9 sideways after the merge.
+- **The door:** the engine's bright green exit door stands inside the dark hall mouth's span (10-walks-in): he walks into the dark, but
+  toward a lit door. The door's look is the engine's.
+- **"Dot sits with it":** when the cub lies down Dot is not staged beside it (07-cub-lies-down-dot-beside); the want kit's calm has no Dot
+  move. Named, not laid around.
+- Dot's cards in the stills lag a card or two behind (my harness jumps him between beats in seconds); the real-page trace is the proof of
+  where each line is said.
+- The mum is small on the upright screen by her bank: her painted size against Pokey's, and the engine's view zooms out there.
+
+## Found, not mine
+- batArt.ts:156 per-frame gradient (drawcheck land breach): ENG-BAT job 1.
+- src/game/fonts.test.ts:17 red on salamanderArt.ts:80/:88 (bare sans-serif), red on the base too: ENG-BAT job 2.
+- The friends' framing sideways (above): ENG-BAT job 3.
+- ENG-LIP: the three adult-normal misses (above).
+When ENG-BAT's hash comes: merge by hash, re-run drawcheck 3-9 alone and re-shoot beat 9 sideways.
+
+## Learned
+- Shoot the stills BEFORE the full bot run: the first stills showed the mum's free roll spent off screen (her engage 1,400 px reached back
+  to the bat), a data fix that then cost a second 40-seed run. A teach-the-first-time creature with a long engage needs its post checked
+  against where the player is standing at the beat before.
+- A level that reuses a toy's numbers still needs its own drawcheck early: the toy's crowd (5 bats) breaches sideways in a real level and no
+  drawcheck list held the toy.
+- Write long runs' logs to the scratchpad and copy them in when done (the stop hook asks for every half-written log to be committed).
+- The stills harness: settle the camera (1.6 s) after every teleport; walk a led creature's leader under its pace (3 px a frame); meet a
+  parade by walking into it, never by waiting for it.
+Proposed rule for level.md: "a creature's FIRST act that is taught must be seen: from where the player stands at the beat before, the
+creature is out of its engage reach" (check: the stills of the first act show both).
+
+Lessons applied (LESSONS.md): D30 (every time from `date`), D51 (drawcheck run on the new stage alone the day it is laid), D62 (stills
+labelled by what the game built: Normal), D70 (no engine file in this diff: the three engine faults went to the lead), D79 (judged the
+whole screen: the door and the HUD band), "never change a rule to get around a defect" (the crowd not thinned, the root not moved).
