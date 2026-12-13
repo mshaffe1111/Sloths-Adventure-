@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -50,7 +50,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 1. 3-9: pieces -> the lead's art -> DIRECT-39 (the lead decides 3-9's words in its brief) -> its release (with ENG-FALL) -> Matt's "push".
-1b. ENG-BAT (the bat's eye glow baked once; DIRECT-39 merges it) in the first free lane.
+1b. ENG-BAT (the bat's glow baked once, the salamander's font, the friends' root framing; DIRECT-39 merges it) in the first free lane.
 2. 4-1: pieces (ENG-41A) -> art -> DIRECT-41 -> release. Then 4-2's pieces (the feather, spray lift, skills.ts requiredFromStage '4-2').
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
@@ -455,3 +455,9 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   did not pick a test that reads every source file as text when a new src file was added (a TOOL GAP -> Next). Folded into ENG-BAT
   as job 2 (brief updated). ENG-LIP 8:54 (REPORTED): plants 6/6, helpBots 3-79/3-78 12/12 base and head (13 runs faster: the stuck
   lip itself), tierBots 34 of 200 calibration runs moved, each traced to a refused walk-off hoist, none hurt; castBots ~50 min more.
+- 8:59 PM ENG-42A P11 ACCEPTED: the 'fall' frame was its stills tool pinning Pokey off screen inside a hold; the lead OPENED the hold's
+  own frame (4-84-normal-sovereign-upright at 4ac040af3): Pokey whole at right, the card at the bottom clear of him, no Dot over it.
+  THIRD PIECE FAULT from DIRECT-39 (REPORTED with its stills; the lead's 3-77 look had seen the same): sideways, while he stands at
+  the foot or on the step, the bats bring the root at ~device y 95 of 780, under the HUD band; data can give ~20 px, it needs ~85.
+  RULED (a): the piece's framing (the view takes in him and the coming root below HUD_BAND, as the latched cradle and the thrown
+  bead already do); ENG-BAT job 3 (brief updated; budget 1 h 30, hard stop 3 h). DIRECT-39 keeps 3-77's geometry exactly.

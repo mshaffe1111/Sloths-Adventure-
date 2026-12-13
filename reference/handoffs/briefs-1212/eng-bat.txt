@@ -1,5 +1,5 @@
-ENG-BAT: TWO PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE) AND THE SALAMANDER'S BARE FONT.
-Engine line, Opus 5.5 high. Small (S): budget 1 h from GO, hard stop 2 h.
+ENG-BAT: THREE PIECE FAULTS DIRECT-39 FOUND IN 3-9'S PIECES: THE BAT'S EYE GLOW (BAKED ONCE), THE SALAMANDER'S BARE FONT,
+AND THE FRIENDS' ROOT ARRIVING UNDER THE HUD SIDEWAYS. Engine line, Opus 5.5 high. Budget 1 h 30 from GO, hard stop 3 h.
 The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
 
 READ: `git fetch origin ccr-30301e37-pzupmq`, then from FETCH_HEAD reference/RULES.md, reference/cards/engine.md and
@@ -22,11 +22,20 @@ from src/game/fonts.ts (FONT_UI or FONT_DISPLAY, your call by what reads best at
 The touched run missed this test (it reads every source file as text): say in the REPORT how touched.ts picks such whole-tree
 text readers, and what would make it pick fonts.test when a new src file is added (a finding for the lead's Next list, not a
 change you make).
+JOB 3: the friends' chimney (friends.ts / pieces/friendsPiece.ts), SIDEWAYS: while he stands at the foot or on the step, which is
+when the bats bring the root (FRIENDS.gap 1.2 s after the step), the root draws at about device y 95 of 780 and the bats fly in
+along the top edge, under the HUD band (ends ~y 150). DIRECT-39's stills 09-bats-bring-root-sideways, 09-step-curled-sideways,
+09-root-hung-sideways on t-direct-39 show it; upright passes. Data can't fix it: the root is 311 px over the step he stands on and
+can only drop ~20. The fix is the piece's framing: while a friend is arriving or its piece is in use, the view takes in him AND the
+coming piece (the root and its bats) below the HUD band (cameraFollow.ts HUD_BAND), both settings; then lets go to the normal
+follow. The game already does this for a latched cradle (ENG-38B) and a thrown bead (ENG-38A): reuse that way, no second camera
+rule. Proof: stills of 3-77 at the same moments sideways and upright, base and head; a planted RED (the framing line out: the root's
+drawn top is under HUD_BAND at the bats' arrival). Every level that lays a root meets this, so it is the piece's, not the level's.
 NOT YOURS: level data (t-direct-39 is DIRECT-39's), the parade's runner rows, the crowd's size, art files.
 
 CHECKPOINT (a) within 15 min: the change in a few lines and the test; then build (no wait needed for so small a job unless
 you find it is not small). (c) the final head.
-THE BAR: tsc EXIT 0; generalitycheck PASS; the new test RED on the base, GREEN on the head; fonts.test.ts GREEN; drawcheck on 3-77 (the parade's
+THE BAR: friendsBots 3-77 seeds 1-12 (every line as before: a camera move must not change a run); tsc EXIT 0; generalitycheck PASS; the new test RED on the base, GREEN on the head; fonts.test.ts GREEN; drawcheck on 3-77 (the parade's
 toy) with its crowd on screen, both settings, no gradient breach; drawcheck on one live World 8 stage with a flying bat, PASS;
 the lock vs db2b3351a with `lockall.ts --layouts 16 --check` (`lock: 102/102 stages unchanged`); the touched run
 (`npx tsx tools/team/touched.ts 1c3043be7`, first line `# touched <hash> base 1c3043be7`), every red read and named (the known
