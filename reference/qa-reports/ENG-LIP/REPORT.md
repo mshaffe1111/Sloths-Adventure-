@@ -196,8 +196,23 @@ The lead opened the base/fix pictures of 3-79 v1, 2-1 v16 upright and 1-1 v10, 2
   landing, the same jump again: logs/putbacks-setdown-loops-head.txt); 7-7 child N 7's loop is AT block 105's right lip (he walks off it
   without a jump, 6+ times; one of those walk-offs the base would have caught, t 360.2), named for the lead.
 
-## Proof table
-...
+## Proof table (final code head 15b77e5b4 unless named; every count copied from its log)
+| bar item | result | log |
+|---|---|---|
+| tsc | `EXIT 0` | logs/tsc-15b77e5b4.txt |
+| generalitycheck | `generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known` `PASS` | logs/generality-15b77e5b4.txt |
+| pupCarry.test all GREEN | base e04569e28: `# tests 3 # pass 2 # fail 1` (normal RED); head: 3/3 in the touched run | logs/base-pupCarry.txt, touched-15b77e5b4.txt |
+| lipWalkOff RED on base, GREEN on head | base: `# tests 3 # pass 2 # fail 1` (normal: "he walked off down to the floor (at 2938, 523)"); head 3/3; with the thumb not read (scratch): `# fail 1` (the thumb-back case, "at 2931, 580") | logs/base-lipWalkOff.txt, touched-15b77e5b4.txt, nothumb-lipWalkOff.txt |
+| riverRide, padRide | padRide all GREEN (#24 re-planted, ruling C); riverRide #49 GREEN (re-planted, ruling B); riverRide #44 and #48 RED by ruling D (2-1 child N 11; base: shrine, 0 rescues, 1 life) | touched-15b77e5b4.txt, head-rolled-units-*.txt |
+| tierBots (the 1-1 calibration replay) | PENDING (rolled units) | head-rolled-units-*.txt |
+| castBots base vs head, no line worse unless ruled | 918 lines: 23 with fewer passes, each by 1 or 2; ruled E (within 2 the fix stands) | logs/castBots-base-vs-head-all.txt |
+| touched run (accept.ts's list at b70dfd33d: 33 files, plus pupCarry) | `# touched 15b77e5b4... base e04569e28`, 34 files: `# tests 166 # pass 164 # fail 2` `EXIT 1`; the 2 are riverRide #44 and #48 (ruling D). validate.test and stumps.test (the inherited 5 + 1) are not on this list | logs/touched-15b77e5b4.txt |
+| lock vs db2b3351a, --layouts 16 | PENDING | logs/lock-check-15b77e5b4.txt (base file: logs/lock-db2b3351a.json.gz) |
+| the CI rolled units that step the engine (61 files) | PENDING | logs/head-rolled-units-1.txt, -2.txt |
+| helpBots 3-79 / 3-78 seeds 1-12 | every line 12/12, base and head (fee74e33e) | logs/helpBots-*.txt |
+| KID_RUNS_59 | unchanged: the case GREEN on fee74e33e, `# tests 1 # pass 1` | logs/head-kidruns59.txt |
+| text-readers (gates.md: any engine.ts edit) | 15 files `# tests 227 # pass 227 # fail 0` (fee74e33e; engine.ts unchanged since) | logs/head-textreaders.txt |
+| accept.ts t-eng-lip 15b77e5b4 --kind engine | PENDING | below |
 
 ## Found, not mine
 - **2-1's back river, the child bot (tools/inspect/firsttimer.ts SKILLS.upstream / bankUp; ENG-TOOLS' and ENG-39C's file).** On head, child

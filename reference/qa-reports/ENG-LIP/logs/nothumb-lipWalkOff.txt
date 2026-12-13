@@ -1,0 +1,9 @@
+# lipWalkOff.test.ts (15b77e5b4) on the fix with the thumb NOT read (scratch engine, __LIPMODE 2: (c) taken out) 10:54 PM ET
+ok 1 - walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+ok 2 - walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+not ok 3 - one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+  error: 'turning back, he took the lip and stands on the bank (at 2931, 580)'
+# tests 3
+# pass 2
+# fail 1
+EXIT 1

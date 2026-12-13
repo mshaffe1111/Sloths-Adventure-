@@ -1,0 +1,9 @@
+# lipWalkOff.test.ts (from 15b77e5b4) on the base engine e04569e28 10:54 PM ET
+not ok 1 - walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+  error: 'he walked off down to the floor (at 2938, 523)'
+ok 2 - walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+ok 3 - one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+# tests 3
+# pass 2
+# fail 1
+EXIT 1
