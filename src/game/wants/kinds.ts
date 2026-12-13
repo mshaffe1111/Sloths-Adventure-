@@ -47,7 +47,9 @@ export const PANGOLIN_MUM_WANT: WantDef = {
   kind: 'pangolinMum',
   test: { kind: 'delivered', item: 'pup' },
   tell: { every: 3, seconds: 1.2 },
-  notThat: { push: 60, on: ['touch', 'punch', 'stomp'] },
+  // (a punch (a tap she takes with nothing to give her: puzzlePlay.ts askedEmpty) or a landing on her is the wrong kind of try; walking up
+  //  to her never is: it is how he brings her the pup, and a push for it would punish the right try (the lead's ruling 12-12, ENG-BAT 4b))
+  notThat: { push: 60, on: ['punch', 'stomp'] },
   dotAfter: { normal: 2, easy: 1 },
   body: 'pangolinMum',
 };

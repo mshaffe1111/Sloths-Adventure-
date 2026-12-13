@@ -72,6 +72,16 @@ export function blockBox(r: Pick<WantRun, 'row' | 'def'>): { x: number; y: numbe
   return b ? { x: r.row.x - b.w / 2, y: r.row.floor - b.h, w: b.w, h: b.h } : null;
 }
 
+/**
+ * Is he coming DOWN ONTO this box this step (falling, his feet crossing its top from over it, within his half width across)? A landing on
+ * a want's body or a led one is its wrong try 'stomp' (engine.ts; ENG-BAT job 4b). `dt` the step: where his feet were a step ago
+ */
+export function landsOn(p: { x: number; y: number; vy: number }, b: { x: number; y: number; w: number; h: number }, dt: number): boolean {
+  if (!(p.vy > 0)) return false;
+  const was = p.y - p.vy * dt;
+  return was <= b.y + 6 && p.y >= b.y && p.x + HALF_W > b.x && p.x - HALF_W < b.x + b.w;
+}
+
 const overlaps = (a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
