@@ -105,7 +105,8 @@ try {
           const press = (r) => { inp.left = !!r.L; inp.right = !!r.R; inp.up = !!r.J; inp.jumpHeld = !!(r.JH ?? r.J); };
           const play = (stopAt) => {
             press({});
-            for (let i = 0; i < 40; i++) { set(); e.update(1 / 30); }
+            // (5 s held there: the camera eases to him the same way in both builds, whatever ran before)
+            for (let i = 0; i < 150; i++) { set(); e.update(1 / 30); }
             set(); p.vx = r0.vx;
             let left = false, back = 0;
             // (a jump is a press, not a held key: the frame his run left the ground going up fast is the frame it was pressed)
