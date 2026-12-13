@@ -490,9 +490,18 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
     const y = toScreenY(v, h.y);
     out.push({ x0: x - 40, y0: y - 40, x1: x + 40, y1: y + 40 });
   }
-  // (the want kit: each wanting animal's drawn box, the hanging bat's too (it is no Enemy), and the answer her point ring shows (the
-  //  hook, the seat): her card is about them and never covers them. ENG-CAM39: sideways, 3-9's "The empty hook!" card sat over the hook
-  //  and her ring once the view held the bat under the HUD)
+  return wantRects(v, out);
+}
+/** how far (css px) her card keeps off a want's box (wantRects): a hair of air, so its edge never touches the art */
+export const WANT_CLEAR = 8;
+/**
+ * The want kit on screen (GuideView.wants: wantArt.ts wantKeepOuts): each wanting animal's drawn box, the hanging bat's too (it is no
+ * Enemy), and the answer her point ring shows (the hook, the seat). Her card is about them, so it never covers them: they are in the
+ * animals (dangerRects) AND in the law (lawRects: the spot he acts on next), which every clear spot beats, the screen swept for one.
+ * ENG-CAM39: sideways, 3-9's "The empty hook!" card sat over the hook and her ring once the view held the bat under the HUD; as one of
+ * the animals alone it still lost to a spot near her (an overlap there cost less than the distance to a clear one)
+ */
+export function wantRects(v: GuideView, out: Rect[]): Rect[] {
   for (const b of v.wants) {
     const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
     if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
@@ -500,8 +509,6 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
   }
   return out;
 }
-/** how far (css px) her card keeps off a want's box (dangerRects): a hair of air, so its edge never touches the art */
-export const WANT_CLEAR = 8;
 
 /** how far in front of him his punch reaches (world px), so she never hovers there */
 export const PUNCH_REACH = 90;
@@ -757,6 +764,8 @@ export function lawRects(v: GuideView, out: Rect[], room = 24, move: AheadMove =
   // (the way ahead up to a single jump's reach; the high arc of a double jump above it is softAhead: it gives way first when no spot
   // on the screen is clear of everything)
   out.push(aheadZone(v, undefined, JUMP_RISE_1, move));
+  // (a want and the answer Dot points at: what the line is about, and what he does next, wantRects)
+  wantRects(v, out);
   return actionRects(v, out);
 }
 /** the high arc of the way ahead (a double jump's, above a single jump's reach): the first thing to give way on a cramped screen */
