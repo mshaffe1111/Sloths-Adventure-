@@ -7,10 +7,12 @@ GO 8:20 PM ET, this report __END__ (from `date`). __MINUTES__ against the 2 h bu
 `src/game/direct/level39.ts` (the level), its line in `direct/registry.ts`, `src/game/directLevel39.test.ts`, the 16 lines as one row each in
 `dotLinesData.ts` (`say.3-9.*`), the wayside `way.3-9` and `wayside.ts` 3-9 (the lead's wording: Pokey, "Slow is how I notice who needs
 me."), `stagePlan.ts` world 3 row 9 (sprint, "Everyone Who Hurried", "Every creature here wants something. Find out what, and help."),
-`stageSheets.ts` 3-9's preload row (the old ring's ocelots out, the beat-5 roller's `foe:pangolinMum` in). 21,600 px; ten beats as planned
-at checkpoint (a); every shape is a flown toy moved (3-81 bat, 3-79 pangolin, 3-78 salamander, 3-80 cub, 3-77 chimney and parades). One
-change after GO, from the stills, accepted by the lead: the mum's post at her lane's FAR end (x 5650, facing him); at 5000 her 1,400 px
-engage spent the free first roll while he was still at the bat, off screen.
+`stageSheets.ts` 3-9's preload row (the old ring's ocelots out, the beat-5 roller's `foe:pangolinMum` in). 22,800 px; ten beats as planned
+at checkpoint (a); every shape is a flown toy moved (3-81 bat, 3-79 pangolin, 3-78 salamander, 3-80 cub, 3-77 chimney and parades). Two
+changes after GO, both accepted by the lead: (1) from the stills, the mum's post at her lane's FAR end (x 5650, facing him): at 5000 her
+1,400 px engage spent the free first roll while he was still at the bat, off screen; (2) from the real-page trace, the pair cards spaced
+~950 px (her queue holds a card ~3 s): beats 7-10 moved 1,200 px east (width 22,800), one more flag before the cub (flags 2200, 4300,
+6300, 7500, 9780, 11900, 13300, 15300, 17100, 18500, 20500; the widest gap 2,280).
 
 Shared lists that shrank because of the level (shrink-only lists, entries off): `artUse.allow.json` puzzleAtlasData b4, b9 (3-9 draws
 them now); `paintcheck.known.json` `3-9|moss_stone|h52|pillar` (the old ring's). Tests that held the OLD 3-9, replaced: castEngine.test.ts
@@ -22,9 +24,9 @@ stranger's roller, all the kit's).
 - layDirect's checks (wantFaults, friendsFaults' softlock guard, the gate rule): clean both settings; validateStage + pickupCheck: [] both.
 - castBots 3-9 seeds 1-40, both settings (bots.txt; floor 120 s; 0 under it; 0 rescues = 0 put-pasts; every pass: wants 5/5, leads 2/2,
   pup given, friends landed 3 used 3):
-  kid N 40/40 median 199.3 (min 163.9) | kid E 40/40 159.2 (154.8) | adult N 37/40 217.0 (160.7) | adult E 40/40 148.4 (147.3) |
-  child N 40/40 397.8 (358.7) | child E 40/40 269.5 (239.6) | middle N 40/40 208.5 (196.3) | middle E 40/40 185.3 (171.5) |
-  expert N 40/40 183.5 (170.8). Quick median (expert) 183.5 s >= 140. 0 strands from the level.
+  kid N 40/40 median 204.5 (min 168.0) | kid E 40/40 163.3 (159.1) | adult N 37/40 219.9 (165.7) | adult E 40/40 152.4 (151.2) |
+  child N 40/40 414.6 (371.5) | child E 40/40 276.1 (248.9) | middle N 40/40 213.4 (202.7) | middle E 40/40 193.9 (176.3) |
+  expert N 40/40 188.8 (178.2). Quick median (expert) 188.8 s >= 140. 0 strands from the level.
   **The 3 adult-normal misses are ENG-LIP's (the lead's ruling: keep the 60 px steps):** seeds 8 and 39 carry the pup to the 890 step's
   west lip and are held there, airborne every frame, x 6138 y 893, from t 28 s to the 1200 s cap; seed 16 is held there ~460 s, then at
   the 1010 step's lip x 5838, gives the pup and runs out of time at the salamander. Same fault as the known pupCarry '(normal)' red.
