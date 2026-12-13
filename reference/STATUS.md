@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-12, updated 8:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix): `reference/archive/status/2026-12-11.md`.
@@ -38,7 +38,7 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv, Opus xhigh, t-eng-lip from e04569e28. Brief briefs-1212/eng-lip.txt. GO 8:13 PM;
   budget 3 h, hard stop 4 h (12:13 AM). (b) = the moved-lines table + pictures, then the lead rules on the feel.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, Opus high, t-direct-39 from 1c3043be7. Brief briefs-1212/direct39.txt. Plan (a) in
-  15 min, WAIT for GO; budget 2 h from GO, the lead re-decides at 3 h.
+  15 min. GO 8:20 PM; budget 2 h, the lead re-decides at 3 h.
 - ENG-TOOLS session_01FhBbYN3Mvmb1RqBQrKe6hQ, t-eng-fall db26fe4ae. touched (557) ~8:15, one fixture fix, touched again on the
   new head, castBots whole; hard stop 11:30 PM, checks only.
 - ENG-42A session_01FhBbYMe4xUYAfnjANuEBM7, Opus high, t-eng-42a: 4-2's pieces (the drifting feather, the leaf in a hand-made level, the spray lift, the falls panel, the
@@ -412,3 +412,8 @@ Yesterday in full (3-6/3-7/3-8 built and released, World 4's raters and the mix)
   sideways the bats still cross the HUD's ends in the toy (DIRECT-39 hangs the root lower: in its brief). ~2 h, ~$27 (REPORTED).
   DIRECT-39 STARTED 8:16 PM (session_01FhBbYN71TgqnXyt77syozg, Opus high, role tag content) from 1c3043be7, the known reds named in
   its start prompt. Lanes: ENG-LIP, ENG-TOOLS, ENG-42A, DIRECT-39 (four).
+- 8:20 PM DIRECT-39 plan (a) 8:20 PM read against direct39.txt: GO. World 21,600 x 1400; ten beats in order, each piece's geometry
+  the flown toys' moved (3-81, 3-79, 3-78, 3-80, 3-77); exit 21150 inside the hall mouth; flags max 2250 apart; Easy hearts by each
+  flag; every line one dotLinesData row by id. Ruled: beat 5's roller a plain pangolin lane roller (never calmed; if it rolls
+  through the salamander on screen, named rough, an engine item); sal2 shares the point line; the cub runs out in parade B; the
+  pup's three 60 px steps stand (ENG-LIP lands before release; bots re-run on the release head).
