@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 4:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -100,3 +100,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   shows) and the sideways sheets: cub (beat 7) under the HUD meter, bat (beat 2) touching it, upright fine. ENG-CAM39 started (brief
   eng-cam39.txt, f7f037f69); REL-1213 started (M1+M2 now; hard stop now 4 h 30 from the M3 hash, 5cac039cb). 3-9's "push" moves to
   ~10:30-11 PM; Matt told.
+- 4:38 PM LANE LOOK 1. ENG-CAM39: code 35045c1b2 pushed (the lead READ the diff: engine.ts stepWants hands a not-yet-calmed want's box,
+  wantArt.ts wantBox, to camFrame when within cameraFollow.ts WANT_NEAR 640 across, height only, by rule; wantCamera.test.ts base 4/12
+  (every sideways case red), fix 12/12: REPORTED). ENG-FALL2: seam scan rolls 1-83: roll 29 bites but its unplanted run is RESCUED (stuck
+  in a dip at x 527-550, t 71.5); roll 81 fails green. RULED: finish to 120; a clean roll wins; else roll 29, assertions unchanged, the
+  rescue named in the test and REPORT (carried item). ENG-BAT: marker run 81/100 + touched (108 files) in the background (its own
+  events read). REL-1213: merging M2 (no push yet). Lane look 2 at 5:08 PM.
