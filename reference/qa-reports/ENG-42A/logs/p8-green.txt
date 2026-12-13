@@ -1,0 +1,11 @@
+# ENG-42A P8 fallsBots.test.ts GREEN at the P8 tree, Sat Dec 12 19:53:23 EST 2026
+ok 1 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 2 - 4-85: the expert on normal plays it through with no rescue
+ok 3 - 4-85: the kid on easy plays it through with no rescue
+ok 4 - 4-85: the middle on normal plays it through with no rescue
+ok 5 - 4-86: the kid on normal plays it through with no rescue
+ok 6 - 4-86: the middle on easy plays it through with no rescue
+ok 7 - 4-89: the adult on normal plays it through with no rescue
+ok 8 - 4-89: the child on easy plays it through with no rescue
+# pass 8
+# fail 0

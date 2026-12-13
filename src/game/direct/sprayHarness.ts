@@ -12,6 +12,7 @@
  * Read by sprayRow.test.ts (the level check, a real flight on both settings) and tools/inspect/fallsBots.ts.
  */
 import type { DirectLayout, Setting } from './lay.ts';
+import { LEAF_TEACH } from './leafHarness.ts';
 
 export const SPRAY_TOY = '4-86';
 /** where everything stands (x, and the floors' y): the tests, the bots and the stills read them here */
@@ -33,7 +34,7 @@ export function sprayToyLayout(_setting: Setting): DirectLayout {
   return {
     width: T.width, height: 1300, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.high },
     beats: [
-      { name: 'A the low path', x0: 0, x1: T.basin0, floors: [{ x0: 0, x1: T.basin0, y: T.low, style: 'moss_stone' }] },
+      { name: 'A the low path', x0: 0, x1: T.basin0, floors: [{ x0: 0, x1: T.basin0, y: T.low, style: 'moss_stone' }], says: [{ x: T.spawn + 140, text: LEAF_TEACH, teach: true }] },
       {
         name: 'B the foot', x0: T.basin0, x1: T.basin1,
         floors: [{ x0: T.basin0, x1: T.basin1, y: T.basin, style: 'moss_stone' }],

@@ -12,6 +12,7 @@
  * Read by featherRow.test.ts (the real engine, both settings) and tools/inspect/fallsBots.ts.
  */
 import type { DirectLayout, Setting } from './lay.ts';
+import { LEAF_TEACH } from './leafHarness.ts';
 
 export const FEATHER_TOY = '4-84';
 export const FEATHER_ROW = {
@@ -35,6 +36,7 @@ export function featherToyLayout(_setting: Setting): DirectLayout {
       {
         name: 'A the low path', x0: 0, x1: T.edge,
         floors: [{ x0: 0, x1: T.edge, y: T.near, style: 'moss_stone' }],
+        says: [{ x: T.spawn + 140, text: LEAF_TEACH, teach: true }],
         feathers: [{ x: T.let, from: { x: T.edge, y: T.near - T.up }, to: { x: T.farEdge + T.land, floor: T.far } }],
       },
       {

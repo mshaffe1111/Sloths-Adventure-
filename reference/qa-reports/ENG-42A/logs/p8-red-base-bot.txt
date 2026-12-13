@@ -1,0 +1,9 @@
+# ENG-42A P8 RED: the toys and this test with firsttimer.ts as on base 66498fe03 (no leaf skills), Sat Dec 12 19:53:05 EST 2026
+not ok 1 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+not ok 2 - 4-85: the expert on normal plays it through with no rescue
+not ok 3 - 4-85: the kid on easy plays it through with no rescue
+not ok 4 - 4-85: the middle on normal plays it through with no rescue
+not ok 5 - 4-86: the kid on normal plays it through with no rescue
+not ok 6 - 4-86: the middle on easy plays it through with no rescue
+# pass 2
+# fail 6
