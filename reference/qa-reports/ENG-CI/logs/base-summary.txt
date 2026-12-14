@@ -1,0 +1,17 @@
+tools/validate/validate.test.ts # pass 38 # fail 5  # seconds 13 EXIT 1 
+src/game/mixer/stumps.test.ts # pass 2 # fail 1  # seconds 2 EXIT 1 
+src/game/mixer/support.test.ts # pass 1 # fail 1  # seconds 10 EXIT 1 
+src/game/mixer/codeVariety.test.ts # pass 1 # fail 0  # seconds 0 EXIT 0 
+src/game/mixer/nodePieces.test.ts # pass 4 # fail 0  # seconds 1 EXIT 0 
+src/game/mixer/propSupport.test.ts # pass 5 # fail 0  # seconds 1 EXIT 0 
+src/game/mixer/stillSpots.test.ts # pass 1 # fail 0  # seconds 1 EXIT 0 
+tools/engine/rulers.test.ts # pass 8 # fail 0  # seconds 0 EXIT 0 
+tools/inspect/analyze.test.ts # pass 3 # fail 0  # seconds 1 EXIT 0 
+tools/inspect/bands.test.ts # pass 12 # fail 0  # seconds 0 EXIT 0 
+tools/inspect/c1judge.test.ts # pass 4 # fail 0  # seconds 1 EXIT 0 
+tools/inspect/dotRooms.test.ts # pass 1 # fail 0  # seconds 44 EXIT 0 
+tools/inspect/lookalike.test.ts # pass 8 # fail 0  # seconds 0 EXIT 0 
+tools/inspect/pacing.test.ts # pass 10 # fail 0  # seconds 1 EXIT 0 
+tools/inspect/routeWalls.test.ts # pass 2 # fail 0  # seconds 1 EXIT 0 
+tools/validate/world1.test.ts # pass 0 # fail 7  # seconds 6 EXIT 1 
+DONE

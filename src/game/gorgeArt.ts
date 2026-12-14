@@ -10,8 +10,9 @@
  *                       world px (the lip's depth) over a lip's ROOT end where no rock face holds it (lipRootCaps), its CENTRE on the end,
  *                       LIP_CAP.mid under the lip's top: its top ~5 over the lip's grass, part of the ledge; art only (no solid, no walk
  *                       surface, no hit box)
- *   - 'mist'            THE WHITE MIST: white with alpha from its brightness, drawn 1100 x 320 world px, repeating across; dense at its
- *                       foot, and solid white is filled under it (the long white nothing)
+ *   - 'mist'            THE WHITE MIST: white with alpha from its brightness, drawn 1100 x 320 world px, repeating across; dense in its
+ *                       body with a soft fade at its foot; solid white is filled under it from its last dense row, in that row's own
+ *                       white, read from the picture (mistFootOf; ENG-W4 1b: the long white nothing)
  * Each is drawn from its own picture at its world size (never a shape, never a tint). A piece that fails to load stays undrawn. Pure of
  * stages: what is drawn where is the stage's data (direct/lay.ts Beat.face, Beat.lips, Beat.mist; pieces/gorgePiece.ts).
  */
@@ -26,13 +27,66 @@ const URLS: Record<GorgePiece, string> = { face: U('gorge-face.webp'), lip: U('l
 const pics: Partial<Record<GorgePiece, HTMLImageElement>> = {};
 let started = false;
 
+/** where the mist band is solid, read from its own picture (ENG-W4 1b): `y` the band's lowest DENSE row (world px from its top: every
+ *  row above it down from the dense body is opaque white, the rows under it the band's soft fade-out foot), and `colour` that row's own
+ *  white. The fill under the band starts there, in that colour, so the band's fade is drawn over the fill: no rock between, no edge */
+export interface MistFoot { y: number; colour: string }
+/** a row is dense when its mean alpha is at least this share of opaque (the band's body reads 0.98-1.0; its fade drops fast below it) */
+export const MIST_DENSE = 0.98;
+/** the band's dense foot from its pixels (RGBA rows, `w` x `h`), drawn `drawnH` world px tall: the lowest row of the run of dense rows
+ *  that holds the most of them (the body), and that row's alpha-weighted colour. Null when no row is dense */
+export function mistFootOf(px: Uint8ClampedArray, w: number, h: number, drawnH: number): MistFoot | null {
+  const dense: boolean[] = [];
+  for (let y = 0; y < h; y++) {
+    let a = 0;
+    for (let x = 0; x < w; x++) a += px[(y * w + x) * 4 + 3];
+    dense.push(a / w >= MIST_DENSE * 255);
+  }
+  let best: [number, number] | null = null;
+  for (let y = 0; y < h; ) {
+    if (!dense[y]) { y++; continue; }
+    let e = y;
+    while (e + 1 < h && dense[e + 1]) e++;
+    if (!best || e - y > best[1] - best[0]) best = [y, e];
+    y = e + 1;
+  }
+  if (!best) return null;
+  const row = best[1];
+  let r = 0, g = 0, b = 0, a = 0;
+  for (let x = 0; x < w; x++) {
+    const i = (row * w + x) * 4, k = px[i + 3];
+    r += px[i] * k; g += px[i + 1] * k; b += px[i + 2] * k; a += k;
+  }
+  const hex = (v: number) => Math.round(v / a).toString(16).padStart(2, '0');
+  return { y: ((row + 1) * drawnH) / h, colour: `#${hex(r)}${hex(g)}${hex(b)}` };
+}
+let mistFoot: MistFoot | null = null;
+/** the mist band's dense foot once its picture has loaded and been read, else null */
+export function gorgeMistFoot(): MistFoot | null {
+  return mistFoot;
+}
+const readMistFoot = (img: HTMLImageElement): void => {
+  try {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const cx = c.getContext('2d', { willReadFrequently: true });
+    if (!cx) return;
+    cx.drawImage(img, 0, 0);
+    mistFoot = mistFootOf(cx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, GORGE_ART.mist.h);
+  } catch { /* unreadable: the band draws alone, with no fill under it */ }
+};
+
 /** load every piece (once a page) */
 export function warmGorgeArt(): void {
   if (started || typeof Image === 'undefined') return;
   started = true;
   for (const [k, url] of Object.entries(URLS) as Array<[GorgePiece, string]>) {
     const img = new Image();
-    img.onload = () => { pics[k] = img; };
+    img.onload = () => {
+      // (the mist's dense foot is read once, before it is drawn: the fill waits for it)
+      if (k === 'mist') readMistFoot(img);
+      pics[k] = img;
+    };
     img.src = url;
   }
 }

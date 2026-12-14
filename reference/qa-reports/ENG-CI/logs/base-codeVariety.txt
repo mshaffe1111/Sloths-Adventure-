@@ -1,0 +1,19 @@
+# src/game/mixer/codeVariety.test.ts on db2b3351a Sat Dec 12 18:25:40 EST 2026
+TAP version 13
+# Subtest: code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+ok 1 - code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls 1 and 2 is low
+  ---
+  duration_ms: 1.325487
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 206.999711
+# seconds 0
+EXIT 0

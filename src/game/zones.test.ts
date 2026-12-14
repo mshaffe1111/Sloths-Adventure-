@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, listedRoll } from './stageGenerator.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
@@ -75,6 +76,28 @@ test('stages teach in order: first a harmless zone on open ground, then gaps, th
   assert.ok(windRecipes(4).some((p) => p.dir === -1), 'headwinds arrive by stage 4');
 });
 
+/** a built-directly level's zone rows (direct/lay.ts Beat): the row, and the kind of zone lay.ts lays from it. A level declares the kinds
+ *  its own beats lay, nothing else (ENG-CAM39 job 11c, 12-14: the reader counted only `dark`, so 3-9's spore puffs, beat 4's own data,
+ *  read as undeclared). The test under this one holds this list to lay.ts itself, so a new zone row cannot be missed here */
+const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spores: 'spore', dark: 'dark' };
+
+test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
+  const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
+  // (each `for (const x of b.<row> ?? [])` loop whose body pushes a zone, before the next such loop: of `kind: '<kind>'` written in the
+  //  push, or, where the zone is built first and pushed by name (4-2's gusts: `const z = { kind: 'wind' as const, ... }; zones.push(z)`),
+  //  of the `kind: '<kind>' as const` the body builds)
+  const laid: Record<string, string> = {};
+  const loops = [...src.matchAll(/for \(const \w+ of b\.(\w+) \?\? \[\]\)/g)];
+  loops.forEach((m, i) => {
+    const body = src.slice(m.index!, loops[i + 1]?.index ?? src.length);
+    if (!/zones\.push\(/.test(body)) return;
+    const z = /zones\.push\(\{\s*kind: '(\w+)'/.exec(body) ?? /kind: '(\w+)' as const/.exec(body);
+    if (z) laid[m[1]] = z[1];
+  });
+  assert.equal(Object.keys(laid).length, (src.match(/zones\.push\(/g) ?? []).length, 'every zones.push in lay.ts is inside a beat row loop');
+  assert.deepEqual(laid, DIRECT_ZONE_ROWS);
+});
+
 /** each world's own kind of zone (the old generator lays this one kind a world) */
 const WORLD_KIND: Record<number, string> = { 3: 'spore', 4: 'wind', 5: 'web', 6: 'tide', 7: 'crumble', 8: 'dark', 9: 'geyser', 10: 'bolt' };
 
@@ -105,7 +128,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       if (row) for (const t of row.kit().manifest.sections) {
         for (const z of t.zones ?? []) declared.add(z.kind);
         if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
-      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) if (lay[d].beats.some((b) => b.dark?.length)) declared.add('dark');
+      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of Object.entries(DIRECT_ZONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = s.zones!.filter((z) => !declared.has(z.kind)).map((z) => z.kind);

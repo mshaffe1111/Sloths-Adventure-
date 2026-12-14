@@ -1,0 +1,12 @@
+ENG-W4GRIT proof, base db2b3351a: tsc, the test GREEN, the planted RED (the raw index back), w4Grit's other importers' tests
+tsc EXIT 0
+# pass 2
+# fail 0
+== PLANT the raw index back
+not ok 2 - w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past the list for a negative cycle)
+# pass 1
+# fail 1
+importers' tests: src/game/w4GritFrames.test.ts 
+# tests 2
+# pass 2
+# fail 0

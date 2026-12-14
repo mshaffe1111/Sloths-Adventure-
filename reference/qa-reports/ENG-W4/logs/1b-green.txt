@@ -1,0 +1,11 @@
+mistFoot 4-88 GREEN on the fix (working tree over 764d498af) Mon Dec 14 20:51:51 UTC 2026
+upright: camera y 3076 zoom 0.886; the band's body from screen y 1258 (device px), its last dense row (252.5 world px down it) at 1270, view foot 1687
+  x 40: body 173, darkest 163
+  x 440: body 172, darkest 169
+  upright: 5/5 columns white with no edge from the band's body to the view's foot
+sideways: camera y 3303 zoom 0.722; the band's body from screen y 695 (device px), its last dense row (252.5 world px down it) at 707, view foot 779
+  x 40: body 192, darkest 188
+  x 120: body 202, darkest 190
+  sideways: 17/17 columns white with no edge from the band's body to the view's foot
+mistFoot 4-88: PASS
+EXIT 0

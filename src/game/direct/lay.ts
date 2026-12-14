@@ -354,7 +354,22 @@ export interface DirectLayout {
   flagsMet?: true;
 }
 /** a direct level: its stage id and its hand-made layouts (today one; another is one more block), each on both settings */
-export interface DirectLevel { id: string; layouts: Array<Record<Setting, DirectLayout>> }
+export interface DirectLevel {
+  id: string;
+  layouts: Array<Record<Setting, DirectLayout>>;
+  /** a TOY's own kit rooms, laid on its floors after everything its rows lay (a room no row lays: the lift toy's, direct/liftHarness.ts,
+   *  ENG-W4 1d). Never a level's: a level lays only rows */
+  rooms?: (platforms: readonly Platform[]) => RoomSpec[];
+}
+
+/** a stage with a toy's own kit rooms added after the rooms its rows laid (theirs keep their indices, and so their kit platforms' ids) */
+export function withRooms(st: GeneratedStage, make: (platforms: readonly Platform[]) => RoomSpec[]): GeneratedStage {
+  const had = st.kit?.rooms ?? [], rooms = make(st.platforms);
+  const kit = { ...(st.kit ?? {}), rooms: [...had, ...rooms] };
+  addKitPlatforms(st.platforms, { rooms: kit.rooms.map((r, i) => (i < had.length ? { ...r, pieces: [] } : r)) });
+  st.kit = kit;
+  return st;
+}
 
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */

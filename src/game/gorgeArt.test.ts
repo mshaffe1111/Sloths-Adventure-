@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import './headlessDom.ts';
-import { GORGE_ART } from './gorgeArt.ts';
+import { GORGE_ART, MIST_DENSE, mistFootOf } from './gorgeArt.ts';
 import { gorgeFaults, layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
@@ -65,4 +65,23 @@ test('the toys lay the gorge, the lip just over the creep\'s root, and the engin
     const p2 = layDirect(threadFixtureLevel(PANEL_TOY), panelToyLayout(s), s);
     assert.ok(p2.gorge?.faces.length && p2.gorge.mists.length);
   }
+});
+
+test("the mist's foot is read from its picture: its body's last dense row and that row's own white (ENG-W4 1b; the drawn check is tools/inspect/mistFoot.mjs)", () => {
+  // (a band 4 wide and 10 tall: clear rows, a fade in, a dense body of rows 3-6 greying to its foot, a fade out under it)
+  const w = 4, h = 10, alpha = [0, 0, 120, 255, 255, 255, 255, 140, 40, 0], grey = [255, 255, 250, 245, 240, 230, 216, 230, 250, 255];
+  const px = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) px.set([grey[y], grey[y] + 0, Math.min(255, grey[y] + 12), alpha[y]], (y * w + x) * 4);
+  const foot = mistFootOf(px, w, h, 320)!;
+  assert.equal(foot.y, (7 * 320) / 10, 'the fill starts under row 6, the body\'s last dense row, drawn 320 tall');
+  assert.equal(foot.colour, '#d8d8e4', 'in row 6\'s own colour');
+  // (a single dense row far from the body is not the body: the longest run of dense rows is)
+  const lone = new Uint8ClampedArray(px);
+  for (let x = 0; x < w; x++) lone[(9 * w + x) * 4 + 3] = 255;
+  assert.equal(mistFootOf(lone, w, h, 320)!.y, (7 * 320) / 10);
+  // (dense is MIST_DENSE of opaque: a row just under it is not dense)
+  const thin = new Uint8ClampedArray(px);
+  for (let x = 0; x < w; x++) thin[(6 * w + x) * 4 + 3] = Math.floor(MIST_DENSE * 255) - 1;
+  assert.equal(mistFootOf(thin, w, h, 320)!.y, (6 * 320) / 10);
+  assert.equal(mistFootOf(new Uint8ClampedArray(w * h * 4), w, h, 320), null, 'no dense row: no fill');
 });

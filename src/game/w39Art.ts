@@ -34,6 +34,14 @@ export const ART39: Record<string, { w: number; h: number }> = {
   'crack-lit': { w: 75, h: 108 },
 };
 
+/** every picture's address (the preload's 'w39' key, stagePreload.ts: loaded before the stage starts, so no stand-in shows) */
+export const W39_URLS: readonly string[] = Object.values(URLS);
+/**
+ * the creature types whose BODY is drawn from these pictures, never from a sprite sheet (engine.ts drawEnemy -> pangolinArt.ts
+ * drawPangolinMum -> draw39): sheetWarm.ts stageAnims names no sheet for them, and a stage that lays one asks for 'w39' instead
+ */
+export const W39_BODIES: ReadonlySet<string> = new Set(['pangolinMum']);
+
 const baked = new Map<string, HTMLCanvasElement>();
 const started = new Set<string>();
 
@@ -50,6 +58,11 @@ function warm(name: string): void {
     baked.set(name, c);
   };
   img.src = URLS[name];
+}
+
+/** start every picture loading (the preload's 'w39' key) */
+export function warm39All(): void {
+  for (const n of Object.keys(URLS)) warm(n);
 }
 
 /** is this pose painted and loaded (asking starts the load) */

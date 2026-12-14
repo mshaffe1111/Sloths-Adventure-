@@ -1,0 +1,23 @@
+# 1-7 layout 1 Normal: Pokey stood still at x 6700 under the eagle of 6187-7222, its kit phase and his hp per change Sat Dec 12 18:44:46 EST 2026
+grounds at 6700 819:moss_stone 871:moss_stone
+0.0 rest saw=false x 6700 hp 5
+3.3 hunt saw=false x 6700 hp 5
+6.7 tell saw=true x 6700 hp 5
+7.4 act saw=true x 6700 hp 5
+7.5 recover saw=true x 6700 hp 4
+7.5 HP 5 -> 4 lives 3 x 6700
+8.1 rest saw=true x 6687 hp 4
+15.3 hunt saw=false x 6687 hp 4
+18.8 tell saw=true x 6687 hp 4
+19.5 act saw=true x 6687 hp 4
+19.6 recover saw=true x 6687 hp 3
+19.6 HP 4 -> 3 lives 3 x 6687
+20.2 rest saw=true x 6673 hp 3
+25.6 hunt saw=false x 6673 hp 3
+29.1 tell saw=true x 6673 hp 3
+29.8 act saw=true x 6673 hp 3
+29.9 recover saw=true x 6673 hp 2
+29.9 HP 3 -> 2 lives 3 x 6673
+30.5 rest saw=true x 6660 hp 2
+35.9 hunt saw=false x 6660 hp 2
+EXIT 0

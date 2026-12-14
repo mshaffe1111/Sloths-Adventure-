@@ -1,9 +1,12 @@
 /**
- * The measuring stick, proven on today's World 1 (fun-validator; PLAN-TO-80 A.1: "it must score today's World 1 badly before we trust
- * it"). Each assertion is something Matt felt playing it (STATUS 2026-11-02 "everything feels the same"; 2026-11-04 rating 55, "branches
- * and eagles can be outrun") or the quality supervisor saw in the real-game clips (2026-11-04). Calls the real stage builders through the
- * engine (D19: RealPlay, generateStage). When World 1 is rebuilt this file is expected to fail: it then becomes the before, and the
- * rebuild is judged by the same checks passing the other way.
+ * The measuring stick on today's World 1 (fun-validator; PLAN-TO-80 A.1). Until ENG-CI (12-12) this file was the BEFORE: each check was
+ * something Matt felt playing the old World 1 (STATUS 2026-11-02 "everything feels the same"; 2026-11-04 rating 55, "branches and eagles
+ * can be outrun") or the quality supervisor saw in its clips (2026-11-04), asserted as found, and it said: "When World 1 is rebuilt this
+ * file is expected to fail: it then becomes the before, and the rebuild is judged by the same checks passing the other way." World 1 is
+ * rebuilt (gen2), so each check is now the AFTER: the same measure, passing the other way.
+ * Five of them FAIL today, honestly (the lead's ruling, 12-12): what they read is a level finding for the lead to weigh, or a reader that
+ * judges nothing on a gen2 stage (padding), and the file stays on src/game/ciTests.known.json with each named. Never loosened to pass.
+ * Calls the real stage builders through the engine (D19: RealPlay, generateStage).
  *   npx tsx --test tools/validate/world1.test.ts
  */
 import '../../src/game/headlessDom.ts';
@@ -16,43 +19,47 @@ import { branchOutrun, eagleOutrun } from './play.ts';
 const w = world(1, 'normal');
 const by = Object.fromEntries(w.map((e) => [e.id, e]));
 const has = (id: string, rule: string) => by[id].flags.some((f) => f.rule === rule);
+const costs = (id: string) => `${by[id].costs.nothing} free, ${by[id].costs.setback} setback, ${by[id].costs.life} life`;
 
-test('"everything feels the same": 1-1, 1-2, 1-5 and 1-6 read over 80% alike in their moves', () => {
+test('not "everything feels the same": 1-1, 1-2, 1-5 and 1-6 read 80% alike or less in their moves', () => {
   for (const [a, b] of [['1-1', '1-2'], ['1-1', '1-5'], ['1-2', '1-5'], ['1-5', '1-6']]) {
     const c = cosine(grams(by[a].str), grams(by[b].str));
-    assert.ok(c > 0.8, `${a} vs ${b}: ${c.toFixed(2)}`);
+    assert.ok(c <= 0.8, `${a} vs ${b}: ${c.toFixed(2)}`);
   }
 });
 
-test('nothing bites: on 1-1, 1-2 and 1-7 a miss costs nothing on over 80% of the beats after the first 30 s (the old rule, as found)', () => {
-  for (const id of ['1-1', '1-2', '1-7']) assert.ok((by[id].oldFlags ?? []).some((f) => f.rule === 'nothing bites'), id);
+test('something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s', () => {
+  for (const id of ['1-1', '1-2', '1-7']) assert.ok(!(by[id].oldFlags ?? []).some((f) => f.rule === 'nothing bites'), `${id}: ${costs(id)}`);
 });
 
-test('nothing bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 still cost nothing; 1-1\'s high branches bite', () => {
-  for (const id of ['1-2', '1-7']) assert.ok(has(id, 'nothing bites'), `${id}: ${by[id].costs.nothing} free of ${by[id].costs.nothing + by[id].costs.setback + by[id].costs.life}`);
-  // (1-1's finish runs its double jumps along branches at y 335, about 245 px over the ground: a miss there drops him to it)
-  assert.ok(!has('1-1', 'nothing bites') && by['1-1'].costs.setback >= 20, JSON.stringify(by['1-1'].costs.setback));
+test('something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1\'s high branches bite', () => {
+  for (const id of ['1-2', '1-7']) assert.ok(!has(id, 'nothing bites'), `${id}: ${costs(id)}`);
+  assert.ok(!has('1-1', 'nothing bites') && by['1-1'].costs.setback >= 20, `1-1: ${costs('1-1')}`);
 });
 
-test('padding: 1-1\'s finish is over half the stage, its piece laid again and again (the supervisor\'s clip: about 10 times)', () => {
-  assert.ok(by['1-1'].padding && by['1-1'].padding.finishShare >= 0.5, JSON.stringify(by['1-1'].padding));
-  assert.ok((by['1-1'].padding?.repeats ?? []).some((r) => r.n >= 5));
+test('no padding: 1-1\'s finish, measured, is under half the stage and lays no piece 5 times', () => {
+  const pad = by['1-1'].padding;
+  assert.ok(pad, 'the finish is not measured: padding() reads the mixer\'s Finish beat (mechanics.ts), which a gen2 stage does not lay');
+  assert.ok(pad.finishShare < 0.5, JSON.stringify(pad));
+  assert.ok(!pad.repeats.some((r) => r.n >= 5), JSON.stringify(pad.repeats));
 });
 
-test('one tempo and flat pacing: no World 1 stage asks both to hurry and to wait; most never get tight', () => {
-  assert.ok(w.every((e) => !(e.tempo.hurry && e.tempo.patience)), w.map((e) => `${e.id} ${e.tempo.hurry}/${e.tempo.patience}`).join(' '));
-  // (most never got tight on the old rule, a 5 s window over 1.15 moves a second, as found 11-04; the truer rule reads a burst as the
-  // research defines it per setting (the lead, 2026-11-05), and the rebuilt stages have one)
-  assert.ok(w.filter((e) => (e.oldFlags ?? e.flags).some((f) => /never tight/.test(f.what))).length >= 6);
+test('two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight', () => {
+  assert.ok(w.some((e) => e.tempo.hurry && e.tempo.patience), w.map((e) => `${e.id} ${e.tempo.hurry}/${e.tempo.patience}`).join(' '));
+  const flat = w.filter((e) => (e.oldFlags ?? e.flags).some((f) => /never tight/.test(f.what))).map((e) => e.id);
+  assert.ok(flat.length < 6, `${flat.length} of ${w.length} never get tight: ${flat.join(', ')}`);
 });
 
-test('branches can be outrun: 1-5\'s breaking branch runs are crossed by just holding right, none giving way under him', () => {
+test('branches cannot be outrun: none of 1-5\'s breaking branch runs is crossed by just holding right with none giving way under him', () => {
   const v = branchOutrun('1-5', 1, 'normal');
-  assert.ok(v.length >= 1 && v.every((r) => r.outrun), JSON.stringify(v.map((r) => [r.run.x0, r.underHim, r.fell])));
+  assert.ok(v.length >= 1, 'no breaking branch run on 1-5');
+  const out = v.filter((r) => r.outrun);
+  assert.equal(out.length, 0, `${out.length} of ${v.length} runs outrun: ${JSON.stringify(v.map((r) => [r.run.x0, r.underHim, r.fell, r.verdict]))}`);
 });
 
-test('eagles can be outrun: most of 1-7\'s watched stretches are crossed unhurt by just holding right, never hiding', () => {
-  const v = eagleOutrun('1-7', 1, 'normal', false)!;
-  const out = v.zones.filter((z) => z.outrun).length;
-  assert.ok(out * 2 >= v.zones.length, `${out} of ${v.zones.length} stretches outrun`);
+test('eagles cannot be outrun: most of 1-7\'s stretches that holding right reaches hurt him, never hiding', () => {
+  const v = eagleOutrun('1-7', 1, 'normal', false);
+  assert.ok(v, 'no eagle stretch read on 1-7');
+  const ran = v.zones.filter((z) => z.ran > 0), out = ran.filter((z) => z.outrun).length;
+  assert.ok(ran.length >= 1 && out * 2 < ran.length, `${out} of ${ran.length} stretches reached are outrun: ${JSON.stringify(v.zones.map((z) => [z.x0, z.ran, z.unhurt, z.hits]))}`);
 });

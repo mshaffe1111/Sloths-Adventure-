@@ -10,7 +10,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { GORGE_ART, LIP_CAP, gorgePic, lipRootCaps, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_CAP, gorgeMistFoot, gorgePic, lipRootCaps, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
 
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
@@ -19,9 +19,6 @@ export interface GorgeRow {
   lips: Array<{ x: number; y: number; w?: number; flip?: boolean }>;
   mists: Array<{ x0: number; x1: number; top: number; bottom: number }>;
 }
-
-/** the solid white under the mist: its band's own foot colour */
-export const MIST_FILL = '#ffffff';
 
 class GorgePiece implements StagePiece {
   readonly kind = 'gorge';
@@ -89,14 +86,15 @@ class GorgePiece implements StagePiece {
         } else ctx.drawImage(cap, x0, y0, C.w, C.h);
       }
     } else if (layer === 'front') {
-      const pic = gorgePic('mist');
+      const pic = gorgePic('mist'), foot = gorgeMistFoot();
       const M = GORGE_ART.mist;
       for (const m of this.row.mists) {
         if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) continue;
-        // (solid white under the band, from just inside its dense foot to the world's foot)
-        const fy = m.top + M.h - 2;
-        if (fy < Math.min(m.bottom, vy1)) {
-          ctx.fillStyle = MIST_FILL;
+        // (the band's own white under it, from its last DENSE row to the world's foot, read from its picture (gorgeArt.ts mistFootOf):
+        //  the band's soft fade is drawn over the fill, so no rock shows between them and the fill has no edge of its own)
+        const fy = foot ? m.top + foot.y : Infinity;
+        if (foot && fy < Math.min(m.bottom, vy1)) {
+          ctx.fillStyle = foot.colour;
           ctx.fillRect(Math.max(m.x0, vx0), Math.max(fy, vy0), Math.min(m.x1, vx1) - Math.max(m.x0, vx0), Math.min(m.bottom, vy1) - Math.max(fy, vy0));
         }
         if (!pic || m.top + M.h < vy0) continue;

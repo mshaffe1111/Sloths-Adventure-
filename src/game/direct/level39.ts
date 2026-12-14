@@ -66,22 +66,26 @@ export const X = {
   /** beat 8: the collar pair on the cub's calm, not on his x (the lead's rulings 12-13: a player who moves on at once must still see the
    *  cub when she names it). Hers is the cub's own CALMED line (its want row's say.calmed, as the bat's): said at once on the calm, him
    *  SEATED beside it as it lies down, its iron collar on its neck, both on screen (a says line on want:cub:calm came 3 s late, at the
-   *  cub's 'go', by when he had climbed down and run on). His is a says line on want:cub:collar (1.6 s on, as it sits up and shows the
-   *  collar), x its floor (the bough's start, before his seat) */
-  sayCollarPokey: 14600, collarPokeyOn: 'want:cub:collar',
+   *  cub's 'go', by when he had climbed down and run on). His is a says line on want:cub:beside, the cub's walk's end (it has lifted the
+   *  bar and stands beside it; every time, both settings), x its floor where that fires for a player who walks on (15800, past the bar
+   *  at 15420): on want:cub:collar it waited ~3 s behind her card while the walk carried him on, said 768 px past its floor (REL-1213 #8;
+   *  the lead's ruling 12-14) */
+  sayCollarPokey: 15800, collarPokeyOn: 'want:cub:beside',
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
   sayFriends: 18300, foot: 18300, step: 18429, cliff: [18450, 18650] as const, root: [18570, 19110] as const, rootUp: 150,
-  far: [19050, 19250] as const, well: [19250, 19330] as const, dark: [19000, 19450] as const, crack: 19190, crackR: 170,
+  far: [19050, 19250] as const, well: [19250, 19330] as const, dark: [19000, 19450] as const, crack: 19190, crackR: 170, darkPool: 19215,
   ledge: { x: 19290, y: 725, w: 80 }, top: 19330,
   /** beat 10: everyone he helped runs out past him on the top, each looking at him once, wearing its bloom; the hall mouth far back
    *  with its eye pair; Dot's last pair; the door inside the hall mouth's span */
   out: { x0: 23500, x1: 19500, trigger: 19800 }, hall: { x: 23450, w: 260, depth: 0.6 }, sayOut: 21600, sayOutPokey: 22950,
   flags: [2200, 4300, 6300, 7500, 9780, 11900, 13700, 15800, 17000, 18200, 19600, 21600] as const,
   easyHearts: [2320, 4420, 6200, 7380, 9900, 11980, 13580, 15920, 17120, 18080, 19720, 21480] as const,
-  petals: [[700, 3], [1500, 3], [2600, 1], [4560, 1], [6050, 1], [6850, 2], [13050, 1], [16200, 3], [17300, 3],
-    [19900, 3], [20800, 3], [22200, 3]] as const,
+  /** (no stretch of the route over 2 screens + 400 px without a petal, petals.test; single, skippable petals clear of the spore puffs,
+   *  the roller's lane, the wants' seats, hooks and walls and the cub's arena: 8600, 10200, 11350, 14200, 15700, 18300; DIRECT-39 job 5) */
+  petals: [[700, 3], [1500, 3], [2600, 1], [4560, 1], [6050, 1], [6850, 2], [8600, 1], [10200, 1], [11350, 1], [13050, 1], [14200, 1],
+    [15700, 1], [16200, 3], [17300, 3], [18300, 1], [19900, 3], [20800, 3], [22200, 3]] as const,
 } as const;
 
 /** the chimney's beats start here and end at the top's lip */
@@ -194,7 +198,9 @@ function layout(s: Setting): DirectLayout {
       floors: [fl(X.cliff[0], X.cliff[1], Y.cliff), fl(X.far[0], X.far[1], Y.far)],
       // (the gap under the root and the well under the lit ledge: soft water, a splash and back on the ledge before it, never a heart)
       softWater: [{ x0: X.cliff[1], x1: X.far[0], back: { x: X.cliff[1] - 50, floor: Y.cliff } }, { x0: X.well[0], x1: X.well[1], back: { x: X.far[1] - 50, floor: Y.far } }],
-      dark: [{ x0: X.dark[0], x1: X.dark[1], floor: Y.far }],
+      // (a glow pool on the far ledge under the lit ledge's left rim: a drop off that rim lands lit, every setting. The dark held no
+      //  light of its own (the crack's is the friends' piece), so castBots named it a dark landing: expert N 16, middle N 23; REL-1213 #7)
+      dark: [{ x0: X.dark[0], x1: X.dark[1], floor: Y.far, pools: [X.darkPool] }],
       friends: chimney(),
       says: [{ x: X.sayFriends, text: LINES_39.friends, story: 'Dot' }],
     },
