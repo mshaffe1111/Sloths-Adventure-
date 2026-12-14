@@ -9,15 +9,30 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RealPlay } from './realPlay.ts';
-import type { Enemy } from './types.ts';
+import { RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
+import { HAND_STAGES } from './protoStage.ts';
+import type { Enemy, LevelConfig } from './types.ts';
 
-// (3-9 The Prowler's Ring: 1-9's ring was this test's until 1-9 rolled on gen2 with no ring, BUILD-19 11-18)
-test("3-9: the ring's animals he beats are in the stage's count of predators beaten", () => {
-  const r = new RealPlay('3-9', 1);
+/**
+ * The ring is a built piece no stage of the game lays today (ENG-CAM39 job 11d, the lead's ruling 12-14: keep it, test it on a fixture).
+ * 1-9's ring went when 1-9 rolled on gen2 (BUILD-19 11-18), and 3-9's "Prowler's Ring" plan (protoStage.ts prowlerRing) when 3-9 became
+ * the direct level. So the test builds its stage from that plan under a fixture name: a hand-built stage of World 3 named RING_FIXTURE,
+ * laid by protoStage.ts's ring plan, flown in the real engine. No stage of the game is pinned.
+ */
+const RING_FIXTURE = 'ring-fixture';
+const RING_PLAN = '3-9';
+function withRingStage<T>(fn: () => T): T {
+  const cfg: LevelConfig = { ...levelConfig('3-9'), id: RING_FIXTURE, name: 'The ring (a test fixture)' };
+  const had = HAND_STAGES[RING_FIXTURE];
+  HAND_STAGES[RING_FIXTURE] = RING_PLAN;
+  try { return withFixtureConfig(cfg, fn); } finally { if (had === undefined) delete HAND_STAGES[RING_FIXTURE]; else HAND_STAGES[RING_FIXTURE] = had; }
+}
+
+test("the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)", () => withRingStage(() => {
+  const r = new RealPlay(RING_FIXTURE, 1);
   const e = r.e;
   const ring = e.proto?.ring as { x0: number; x1: number; waves: unknown[][] } | undefined;
-  assert.ok(ring, '3-9 has its ring');
+  assert.ok(ring, 'the fixture lays its ring');
   const floor = r.platforms.filter((p) => ring.x0 + 300 >= p.x && ring.x0 + 300 <= p.x + p.width).sort((a, b) => a.y - b.y)[0];
   r.stand(ring.x0 + 300, floor?.y ?? r.p.y);
   // the first wave drops and lands
@@ -35,7 +50,7 @@ test("3-9: the ring's animals he beats are in the stage's count of predators bea
   assert.equal(beaten, wave.length, 'each one counts toward the goal');
   const kills = Object.values(e.liveStats().kills as Record<string, number>).reduce((a, b) => a + b, 0);
   assert.equal(kills, beaten, `the goal counted ${beaten} beaten, the stage's report (medals, cards, journal) counts ${kills}`);
-});
+}));
 
 test("a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)", () => {
   const r = new RealPlay('1-10', 1);
