@@ -316,7 +316,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   foot (1b) and the missing sideways shelf (camera job) are both already owned.
 - 4:18 PM: 3-9 FROZEN. REL-1213 pushed e0b7ba89a on release-0.10.11 without [skip ci]: M4 974b23dfb (7d034fe98..303b8e1ed, applied clean)
   + M5 (7d034fe98..5f75e81d8, the one ruled stageSheets hunk; the file == 5f75e81d8's). The carry line: `git diff --stat b2ffa2c67 e0b7ba89a
-  -- src tools scripts package*` EMPTY (REPORTED; the lead's own diff of the release head vs b2ffa2c67's code also shows 0 lines). CI
+  -- src tools scripts package*` EMPTY (REPORTED; b2ffa2c67 was never pushed, so the lead cannot diff it: a first claim here that he had was WRONG, his command
+  had failed). CHECKED instead, file by file: every src/tools file the two lanes changed is byte-identical in e0b7ba89a to its lane's final
+  (route39 5f75e81d8: 11 files; DIRECT-39 303b8e1ed: level39, directLevel39/groundwork/thread tests), and stageSheets.ts is route39's (the ruled side). CI
   49394878716 queued on e0b7ba89a (CHECKED). Then dea03d052 = REL's logs [skip ci], reference/ only (CHECKED). Re-run list started: drawcheck
   48 alone, drawcheck 3-9, castBots 3-9 1-40 / 2-1 / 2-7 both, validate+world1, the builds + chunkcheck, build:store, clipcheck,
   sayspage, then the test link + smoke and 4 page plays.
