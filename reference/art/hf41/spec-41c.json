@@ -1,0 +1,83 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "knot-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one chunky knuckle of grey-green slate rock, a thick rough block about as tall as it is wide, cracked broken edges all around, a little pale moss on its top, its dark rough underside, a few loose crumbs, isolated on a flat plain mint green background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, long ledge"
+  },
+  {
+   "name": "knot-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one chunky knuckle of grey-green slate rock, a thick rough block about as tall as it is wide, cracked broken edges all around, a little pale moss on its top, its dark rough underside, a few loose crumbs, isolated on a flat plain mint green background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, long ledge"
+  },
+  {
+   "name": "knot-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one chunky knuckle of grey-green slate rock, a thick rough block about as tall as it is wide, cracked broken edges all around, a little pale moss on its top, its dark rough underside, a few loose crumbs, isolated on a flat plain mint green background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, long ledge"
+  },
+  {
+   "name": "knot-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one chunky knuckle of grey-green slate rock, a thick rough block about as tall as it is wide, cracked broken edges all around, a little pale moss on its top, its dark rough underside, a few loose crumbs, isolated on a flat plain mint green background",
+   "seed": 53,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, long ledge"
+  },
+  {
+   "name": "slab-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one short thick slab of grey-green slate rock broken off at BOTH ends, a jagged freshly broken edge on the left and a jagged freshly broken edge on the right, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at both breaks, isolated on a flat plain mint green background",
+   "seed": 11,
+   "w": 1344,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, cliff, wall"
+  },
+  {
+   "name": "slab-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one short thick slab of grey-green slate rock broken off at BOTH ends, a jagged freshly broken edge on the left and a jagged freshly broken edge on the right, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at both breaks, isolated on a flat plain mint green background",
+   "seed": 23,
+   "w": 1344,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, cliff, wall"
+  },
+  {
+   "name": "slab-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one short thick slab of grey-green slate rock broken off at BOTH ends, a jagged freshly broken edge on the left and a jagged freshly broken edge on the right, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at both breaks, isolated on a flat plain mint green background",
+   "seed": 37,
+   "w": 1344,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, cliff, wall"
+  },
+  {
+   "name": "slab-s53",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one short thick slab of grey-green slate rock broken off at BOTH ends, a jagged freshly broken edge on the left and a jagged freshly broken edge on the right, its dark rough underside overhanging, a little pale moss along its top, a few loose crumbs at both breaks, isolated on a flat plain mint green background",
+   "seed": 53,
+   "w": 1344,
+   "h": 448,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, scenery behind, waterfall, tree, sloth, animal, people, cropped, cut off, grey background, white background, cliff, wall"
+  }
+ ]
+}
