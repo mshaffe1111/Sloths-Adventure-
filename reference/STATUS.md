@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -174,3 +174,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   is the mum + pup (10.9 vs 30.0), the two leads (8.9 vs 18.2, 6.8 vs 16.9), the cub (4.4 vs 39.4), the root (~8). STEP 2 APPROVED:
   each want whose opens-wall the route crosses adds its kind's minimum (hangNear s, the carry, the lead's span at its pace less the
   route's own, endured rounds + calm walk), generic; a FLOOR never above a real quick run; RED first; every other stage diffed.
+- 2:31 PM: Matt 2:29 PM "Where r we with world 4 levels" ANSWERED: no new World 4 level built yet (old ones live); 4-1's and 4-2's pieces
+  accepted, 4-1's art and the feather painted; DIRECT-41 starts once 3-9 is in release; 4-1 tomorrow, not tonight; the risks named (no bot
+  patience skill, the 4-3 wall check, 4-6's bot times). Job 11 (t-eng-route39 f49a2ddc3) diff READ: wantTime.ts is imported only by
+  tools/inspect/eraRoll.ts (git grep), so the game build is unchanged; its touched set running (ENG-CAM39).
