@@ -138,6 +138,16 @@ try {
       await step(1500);
       await shot('08-ledge-panel');
       await holdThrough();
+      // 4 the curb at the cut ledge's end, from the walk-up; then him hanging from the root's start, the curb under him
+      await stand(L.X.pit[0] - 320, L.Y.r2, 1400);
+      await shot('09a-curb-walkup');
+      await read((px) => {
+        const e = window.__engine(); const p = e.player; const r = e.ropes.find((q) => q.look === 'root');
+        e.ropeId = r.id; e.ropeGrace = 0.25;
+        Object.assign(p, { x: px, y: r.y + 86, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true, isVineSwinging: false, facing: 1, invincibleTimer: 0 });
+      }, L.X.pit[0] - 20);
+      await step(1000);
+      await shot('09b-root-start-over-curb');
       // 4 the creep under the lip
       await read((px) => {
         const e = window.__engine(); const p = e.player; const r = e.ropes.find((q) => q.look === 'root');
@@ -154,9 +164,16 @@ try {
       await read((mx) => { const e = window.__engine(); e.player.x = mx; }, (L.X.pit[0] + L.X.pit[1]) / 2);
       await step(400);
       await shot('10-creep-broken-lip');
-      // 4 the creep's catch ledge, and the stair back
-      await stand(L.X.pit[0] + 400, L.Y.r2 + 230, 1400);
-      await shot('11-creep-catch');
+      // 4 a MISS at the creep: let go of the root mid-creep, the fall into the white, him on the catch ledge, the stair back
+      await read(() => { const e = window.__engine(); const p = e.player; e.ropeId = null; Object.assign(p, { hanging: false, grounded: false, vy: 0, vx: 0 }); });
+      await step(250);
+      await shot('11a-creep-miss-falling');
+      for (let i = 0; i < 30 && !(await read(() => window.__engine().player.grounded)); i++) await step(100);
+      await step(600);
+      await shot('11b-creep-miss-on-catch');
+      await walk('ArrowLeft', () => window.__engine().player.y <= window.__engine().currentStage.platforms.reduce((m, q) => m, 1e9) && false, 14);
+      await step(300);
+      await shot('11c-creep-miss-stair-back');
       // 5 a hop gap's catch ledge (stood in it)
       const h0 = L.LEDGES.hops[0];
       await stand(h0.x0 - 60, h0.y + 100, 1400);
