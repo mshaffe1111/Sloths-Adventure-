@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -308,3 +308,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   RULED: a laid line is sent once and said once, one key (its id); find the second sender (and say plainly if two GuideQueues are alive);
   test red/green; real page both shapes; hard stop 10:15 PM; the 1-1 lesson check after (by 10:45 PM). DIRECT-39 stops pass 1 after
   its card runs; pass 2 on + aa185a720 (full: cards, castBots, drawcheck); pass 3 cards only if the hurry fix lands.
+- 9:16 PM ENG-CAM39 real page on 2662bb056 (1c4400b4b + aa185a720; pushed 8211397c7), REPORTED: vs base, said on base not fix: NONE,
+  both shapes; nothing said twice. The rope lesson + creep step now at x 18675/18669, the NEXT real rope (the friends' root); ITS OWN
+  CORRECTION: there is no rope at 5900-6400 (base said it at 5151 near no rope at all). "A flag!" now said at x 6697/6632 (flag 6300):
+  dropped unseen at flag 2200, handed back, taught at the next flag. The calmed bat card clear of the (now correct) bat box every sample
+  g 16.6-19.2, both shapes. Final checks on aa185a720 running; the hurry trace queued.
