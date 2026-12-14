@@ -10,6 +10,7 @@ import { GestureGlyph, type GlyphKind } from './GestureGlyph.tsx';
 import { lessonInputMode, type InputMode } from '../game/lessons.ts';
 import type { SkillId } from '../game/skills.ts';
 import { dotText } from '../game/dotLines.ts';
+import { ClrRibbon } from './ClrParts.tsx';
 
 /**
  * The controls the card shows, for the way this player is controlling the game. The skill's own list (skills.ts) names buttons and arrow
@@ -61,15 +62,7 @@ export const SkillLearned: React.FC<{ skill: SkillDef; onContinue: () => void }>
     <div className="clr-scrim sk-scrim select-none">
       <GhostOnExit />
       <div className="clr-card sk-card" role="dialog" aria-label={`New skill: ${skill.name}`}>
-        <div className="clr-ribbon">
-          <svg viewBox="0 0 420 68" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 14h40v46H0l16-23z" fill="#b45309" />
-            <path d="M420 14h-40v46h40l-16-23z" fill="#b45309" />
-            <path d="M30 4h360v56H30z" fill="#fbbf24" stroke="#92400e" strokeWidth="3" strokeLinejoin="round" />
-            <path d="M30 14h360" stroke="#fde68a" strokeWidth="3" opacity=".8" />
-          </svg>
-          <h2>NEW SKILL!</h2>
-        </div>
+        <ClrRibbon title="NEW SKILL!" />
 
         <div className="clr-hero sk-hero">
           <svg className="sk-rope" viewBox="0 0 230 40" preserveAspectRatio="none" aria-hidden="true">

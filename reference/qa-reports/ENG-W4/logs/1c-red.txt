@@ -1,0 +1,7 @@
+skillCardRibbon.test.ts RED on the old card (SkillLearned.tsx as at 764d498af) Mon Dec 14 20:40:23 UTC 2026
+not ok 1 - every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+  error: 'shimmy: no SVG banner beside the words in the ribbon: <svg viewBox="0 0 420 68" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14h40v46H0l16-23z" fill="#b45309"></path><path d="M420 14h-40v46h40l-16-23z"'
+ok 2 - the words stay "NEW SKILL!"
+# tests 2
+# pass 1
+# fail 1
