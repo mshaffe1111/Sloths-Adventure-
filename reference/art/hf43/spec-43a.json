@@ -1,0 +1,200 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "bud-closed-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant squat closed flower bud of a rainforest plant, wide and low like a cushion, broad flat top, plump overlapping green sepals tightly closed with a blush of soft pink petal tips peeking at the top seam, a ring of broad green leaves at its base, sitting on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-closed-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant squat closed flower bud of a rainforest plant, wide and low like a cushion, broad flat top, plump overlapping green sepals tightly closed with a blush of soft pink petal tips peeking at the top seam, a ring of broad green leaves at its base, sitting on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-closed-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant squat closed flower bud of a rainforest plant, wide and low like a cushion, broad flat top, plump overlapping green sepals tightly closed with a blush of soft pink petal tips peeking at the top seam, a ring of broad green leaves at its base, sitting on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-open-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant rainforest flower fully open, its broad pink and cream petals spread out flat to both sides like a wide platform, a flat broad golden centre on top, a ring of broad green leaves under the petals, on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-open-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant rainforest flower fully open, its broad pink and cream petals spread out flat to both sides like a wide platform, a flat broad golden centre on top, a ring of broad green leaves under the petals, on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-open-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one giant rainforest flower fully open, its broad pink and cream petals spread out flat to both sides like a wide platform, a flat broad golden centre on top, a ring of broad green leaves under the petals, on a short thick green stem, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-stalk-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one straight thick upright green plant stalk, a single smooth vertical stem of even width from top to bottom, fine pale vertical veins, a couple of small leaf nodes, both ends cut straight, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 512,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-stalk-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one straight thick upright green plant stalk, a single smooth vertical stem of even width from top to bottom, fine pale vertical veins, a couple of small leaf nodes, both ends cut straight, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 512,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "bud-stalk-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one straight thick upright green plant stalk, a single smooth vertical stem of even width from top to bottom, fine pale vertical veins, a couple of small leaf nodes, both ends cut straight, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 512,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-closed-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge tall closed flower bud, three times as tall as it is wide, its long pale pink and white petals wrapped tightly closed to a soft point, faint golden glow at the seams, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 896,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-closed-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge tall closed flower bud, three times as tall as it is wide, its long pale pink and white petals wrapped tightly closed to a soft point, faint golden glow at the seams, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 896,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-closed-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge tall closed flower bud, three times as tall as it is wide, its long pale pink and white petals wrapped tightly closed to a soft point, faint golden glow at the seams, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 896,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-open-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge flower fully open, long pale pink and white petals spread wide in a big star, a soft glowing golden heart, a few loose petals drifting down, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1152,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-open-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge flower fully open, long pale pink and white petals spread wide in a big star, a soft glowing golden heart, a few loose petals drifting down, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1152,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "great-open-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one huge flower fully open, long pale pink and white petals spread wide in a big star, a soft glowing golden heart, a few loose petals drifting down, cradled in a ring of large dark green leaves at its base, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1152,
+   "h": 1152,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-closed-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf rolled up tight like a green scroll, standing on a short curved stem, its glossy green surface with pale veins, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-closed-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf rolled up tight like a green scroll, standing on a short curved stem, its glossy green surface with pale veins, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-closed-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf rolled up tight like a green scroll, standing on a short curved stem, its glossy green surface with pale veins, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-open-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf unrolled and open flat, tilted up to face the viewer on a short curved stem, glossy green with pale veins, a small folded square of old paper tucked on its middle, tied with a thin grass stalk, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-open-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf unrolled and open flat, tilted up to face the viewer on a short curved stem, glossy green with pale veins, a small folded square of old paper tucked on its middle, tied with a thin grass stalk, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "leaf-open-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one very broad tropical leaf unrolled and open flat, tilted up to face the viewer on a short curved stem, glossy green with pale veins, a small folded square of old paper tucked on its middle, tied with a thin grass stalk, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  }
+ ]
+}
