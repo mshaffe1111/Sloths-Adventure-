@@ -1,7 +1,7 @@
 # ENG-CAM39 job 13b: soft mist band ends (plus the 6:04 PM order: swap, merge, 12c)
 
 Branch t-eng-cam41. Final code head **2e2f92cc63185dae3d44e2b0dc686f8905ebda03**, accept vs base **ae51d398c**.
-Started 6:06 PM ET, final run started 6:38 PM ET, report finished 6:54 PM ET (budget 40 min, hard stop 1 h: 48 min).
+Started 6:06 PM ET, final run started 6:38 PM ET, report finished 6:52 PM ET (budget 40 min, hard stop 1 h: 46 min, 6 over budget, inside the hard stop).
 
 ## What changed, in order on the branch
 | commit | what |
