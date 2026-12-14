@@ -10,7 +10,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { GORGE_ART, LIP_CAP, gorgeMistFoot, gorgePic, lipRootCaps, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_CAP, MIST_END, gorgeMistFoot, gorgePic, lipRootCaps, mistEnd, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
 
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
@@ -101,6 +101,23 @@ class GorgePiece implements StagePiece {
         for (let i = Math.floor((Math.max(m.x0, vx0) - m.x0) / M.w); m.x0 + i * M.w < Math.min(m.x1, vx1); i++) {
           const tx = m.x0 + i * M.w, w = Math.min(M.w, m.x1 - tx);
           ctx.drawImage(pic, 0, 0, (pic.naturalWidth * w) / M.w, pic.naturalHeight, tx, m.top, w, M.h);
+        }
+        // (its soft ends, job 13b: past each end the band goes on over the rock for MIST_END.reach and fades out along an uneven edge,
+        //  its own columns continuing as the tiling would (gorgeArt.ts mistEnd); the fill under it the same. Inside x0..x1 nothing changes)
+        const R = MIST_END.reach, last = (m.x1 - m.x0) % M.w || M.w;
+        for (const side of [-1, 1] as const) {
+          const ex = side < 0 ? m.x0 - R : m.x1;
+          if (ex + R < vx0 || ex > vx1) continue;
+          const band = mistEnd('band', side, side < 0 ? 0 : Math.round((pic.naturalWidth * last) / M.w) % pic.naturalWidth);
+          if (band) ctx.drawImage(band, ex, m.top, R, M.h);
+          const fill = foot ? mistEnd('fill', side, 0) : null;
+          if (fill && fy < Math.min(m.bottom, vy1)) {
+            for (let y = fy; y < Math.min(m.bottom, vy1); y += M.h) {
+              if (y + M.h < vy0) continue;
+              const hh = Math.min(M.h, m.bottom - y);
+              ctx.drawImage(fill, 0, 0, fill.width, (fill.height * hh) / M.h, ex, y, R, hh);
+            }
+          }
         }
       }
     }

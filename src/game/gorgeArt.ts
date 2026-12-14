@@ -128,3 +128,70 @@ export function lipRootCaps(lips: ReadonlyArray<{ x: number; y: number; w?: numb
   }
   return out;
 }
+
+/**
+ * THE MIST BAND's SOFT ENDS (ENG-CAM39 job 13b; DIRECT-41's 11c still: the creep's band started at a hard straight vertical line). The
+ * band is drawn in front of everything, so nothing covers its ends. Its middle and the white under it stay exactly as they are over the
+ * pit (no fade where he can fall); past each end it CONTINUES over the rock for MIST_END.reach world px, its own painted columns going on
+ * as the tiling would, and fades out along an uneven edge: in each row the fade runs out at its own distance (MIST_END.min..1 of the
+ * reach, a smooth noise down the band), so no column is a straight line. The fill under the band fades the same way.
+ *   mistEndAlpha(dx, y): the share of the band kept `dx` world px past an end, in row `y` (world px from the band's top): 1 at the end,
+ *   falling smoothly (smoothstep) to 0 where that row's fade runs out
+ */
+export const MIST_END = { reach: 180, min: 0.45 } as const;
+/** where row `y`'s fade runs out (world px past the end): smooth, uneven, the same on every draw */
+export function mistEndRun(y: number): number {
+  const n = 0.5 + 0.25 * Math.sin(y * 0.021 + 0.7) + 0.15 * Math.sin(y * 0.047 + 2.1) + 0.08 * Math.sin(y * 0.083 + 4.4);
+  return MIST_END.reach * (MIST_END.min + (1 - MIST_END.min) * Math.max(0, Math.min(1, n)));
+}
+export function mistEndAlpha(dx: number, y: number): number {
+  if (dx <= 0) return 1;
+  const t = Math.min(1, dx / mistEndRun(y));
+  return 1 - t * t * (3 - 2 * t);
+}
+
+/** a baked end: the band's own columns from `col` (picture px, wrapping) for MIST_END.reach, faded by mistEndAlpha; or the fill's colour */
+const mistEnds = new Map<string, HTMLCanvasElement | null>();
+/** px per world px the ends are baked at */
+const END_K = 2;
+export function mistEnd(kind: 'band' | 'fill', side: -1 | 1, col: number): HTMLCanvasElement | null {
+  const key = `${kind}:${side}:${col}`;
+  if (mistEnds.has(key)) return mistEnds.get(key)!;
+  const pic = pics.mist, foot = mistFoot;
+  if (!pic || typeof document === 'undefined' || (kind === 'fill' && !foot)) return null;
+  const M = GORGE_ART.mist, R = MIST_END.reach;
+  const c = document.createElement('canvas');
+  c.width = Math.round(R * END_K);
+  c.height = Math.round(M.h * END_K);
+  const g = c.getContext('2d');
+  if (!g) { mistEnds.set(key, null); return null; }
+  if (kind === 'band') {
+    // (its columns on past the end, as the tiling would draw them: right of the band from `col`, left of it up to `col`, wrapping)
+    const pw = pic.naturalWidth, k = pw / M.w, span = R * k;
+    const start = side > 0 ? col : col - span;
+    for (let x = Math.floor(start / pw) * pw; x < start + span; x += pw) {
+      const s0 = Math.max(start, x), s1 = Math.min(start + span, x + pw);
+      if (s1 > s0) g.drawImage(pic, s0 - x, 0, s1 - s0, pic.naturalHeight, ((s0 - start) / k) * END_K, 0, ((s1 - s0) / k) * END_K, c.height);
+    }
+  } else {
+    g.fillStyle = foot!.colour;
+    g.fillRect(0, 0, c.width, c.height);
+  }
+  // (the fade: each row kept by mistEndAlpha, from the band's end outward; a canvas whose pixels cannot be read draws no end)
+  try {
+    const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
+    for (let py = 0; py < c.height; py++) {
+      const y = py / END_K;
+      for (let px = 0; px < c.width; px++) {
+        const dx = (side > 0 ? px + 0.5 : c.width - px - 0.5) / END_K;
+        d[(py * c.width + px) * 4 + 3] = Math.round(d[(py * c.width + px) * 4 + 3] * mistEndAlpha(dx, y));
+      }
+    }
+    g.putImageData(img, 0, 0);
+  } catch {
+    mistEnds.set(key, null);
+    return null;
+  }
+  mistEnds.set(key, c);
+  return c;
+}
