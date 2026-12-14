@@ -150,3 +150,33 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
     }
   });
 }
+
+for (const [w, h] of [[390, 844], [844, 390]] as const) {
+  test(`job 10, 3-81 ${w}x${h}: the engine says whether a want is in the camera's view (wantInView): the calmed bat in view by it, out once he has walked far on`, () => {
+    const L = batToyLayout('normal');
+    DIRECT_LEVELS[WANT_BAT_TOY] = { id: WANT_BAT_TOY, layouts: [{ normal: L, easy: L }] };
+    try {
+      const r = withFixtureConfig(threadFixtureLevel(WANT_BAT_TOY), () => new RealPlay(WANT_BAT_TOY, 1));
+      const e = r.e as unknown as Eng & { wantInView?: (id: string) => boolean; wants: { runs: Array<{ s: { phase: string } }> } };
+      e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+      e.viewCssW = w;
+      e.viewCssH = h;
+      e.introT = 99;
+      e.applyZoom();
+      try {
+        assert.equal(typeof e.wantInView, 'function', 'engine.ts wantInView');
+        r.stand(BAT_ROW.bat - 150, BAT_ROW.floor);
+        for (let i = 0; i < 60; i++) r.frame();
+        assert.equal(e.wantInView!('bat'), true, 'by the bat: in view');
+        r.stand(BAT_ROW.exit, BAT_ROW.floor);
+        for (let i = 0; i < 90; i++) r.frame();
+        assert.equal(e.wantInView!('bat'), false, `far on (he at ${Math.round(e.player.x)}, view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + e.camera.viewportWidth)}): out of view`);
+        assert.equal(e.wantInView!('nobody'), true, 'an id no want has: not out (nothing to end)');
+      } finally {
+        e.stop();
+      }
+    } finally {
+      delete DIRECT_LEVELS[WANT_BAT_TOY];
+    }
+  });
+}
