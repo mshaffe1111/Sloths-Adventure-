@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -282,3 +282,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   start/end and why) for 8b(ii): its first read of job 7's log says the hurry card holds steady from g 80.4 and only the +N badge comes
   and goes (so maybe no real restart). Final touched/lock on a9f320002 running. DIRECT-39 idle at 1c4400b4b. ENG-BAT done.
   REL-1213 waits. Lane look 10 armed 9:08 PM.
+- 8:50 PM ENG-CAM39 said a scope cut at once: the adult bot did not finish 1-1 in 15 min (EXIT 124, no log), so the 8 lesson runs cannot fit
+  by 9:30. By 9:30: 3-9 lesson comparison base vs fix both shapes, the 8b(i) sideways frame, 8b(ii) queue events upright, final
+  touched (193 files EXIT 0, REPORTED)/tsc/lock/drawcheck + accept on a9f320002. RULED: 1-1 not dropped, MOVED: base vs fix after
+  9:30 with a 30-min timeout (or the earliest live stage the bot finishes that teaches the flag + another place-bound lesson), upright,
+  beside the release, report by 10:30 PM; a lesson lost for any reason but 500 px past its thing = STOP.
