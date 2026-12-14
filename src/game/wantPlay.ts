@@ -10,7 +10,8 @@
  *
  * No stage ids, no world numbers: everything is the row's.
  */
-import { beat, tellAt } from './predators/core.ts';
+import { beat, speedOf, tellAt } from './predators/core.ts';
+import type { PredatorDef } from './predators/types.ts';
 import { newWant, stepWant } from './wants/core.ts';
 import { WANT_KINDS } from './wants/kinds.ts';
 import type { WantDef, WantEvents, WantFacts, WantHero, WantRow, WantState, WrongTry } from './wants/types.ts';
@@ -47,6 +48,8 @@ export function wantMomentNames(row: Pick<WantRow, 'id' | 'kind'>, def: Pick<Wan
 export function wantMoments(r: Pick<WantRun, 'row' | 's' | 'part' | 'def'>): string[] {
   if (r.s.phase !== 'calm') return [];
   if ((r.def.calm ?? 'stay') !== 'walk') return [`want:${r.row.id}:calm`, ...(r.part === 'done' ? [`want:${r.row.id}:done`] : [])];
+  // (calmed off its floor and still on its way back to its post: calmed, not yet lying)
+  if ((r as { homing?: boolean }).homing) return [`want:${r.row.id}:calm`];
   const upTo = CALM_PARTS.indexOf(r.part);
   return [`want:${r.row.id}:calm`, ...CALM_PARTS.slice(0, upTo + 1).map((p) => `want:${r.row.id}:${p}`)];
 }
@@ -77,6 +80,11 @@ export interface WantRun {
   /** its body moved this step in its calm (the art: striding or standing), or is jumping down from its post to its bar's floor */
   walking: boolean;
   dropping: boolean;
+  /** calmed OFF its floor (mid-act: climbing back to its post, dropping): it gets back to its post first (CALM_HOME), then lies down
+   *  (ENG-BAT job 7) */
+  homing: boolean;
+  /** when its calm walk's clock starts: the step it was calmed on its post, or the step it got back to it (-1 before) */
+  homeAt: number;
 }
 
 /** what a step hands back to the engine */
@@ -122,7 +130,7 @@ export class WantPlay {
       const body = def.body ? enemies.find((e) => e.kitWant === row.id) : undefined;
       // (the fallen fruit lies on the first floor under its body's post: its taught act comes straight down onto it)
       const fruit = row.teach ? { x: row.teach.fruit, y: floorUnder(platforms, row.teach.fruit, row.floor + 1), hit: -1 } : undefined;
-      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1, walking: false, dropping: false });
+      this.runs.push({ row, def, s: newWant(row), wall, risen: 0, body, acts: 0, was: '', teaching: false, fruit, part: 'lie', calmAt: -1, toldAt: -1, bumpAt: -1, pointAt: -1, walking: false, dropping: false, homing: false, homeAt: -1 });
     }
   }
 
@@ -197,16 +205,21 @@ export class WantPlay {
       if (ev.calmed) {
         r.calmAt = t;
         if (m) beat(m.def, m.s, 'want', t);
+        // (a body calmed off its post (the cub won on a round while it still climbs back up its trunk from the fruit) never lies, shows
+        //  its collar or stands its calm off its floor: it gets back to its post first, at its own way back's pace, and its calm walk
+        //  starts there. The calm itself (its moment, its line) is now. ENG-BAT job 7: 3-9's cub lay down 56 px under the bough top)
+        r.homing = !!m && offFloor(m.s);
+        r.homeAt = r.homing ? -1 : t;
         // (only a body that walks after its calm walks: every other want's wall lifts at once, its body keeping its calm where it is)
         if (!m || (def.calm ?? 'stay') !== 'walk') r.part = 'done';
       }
       if (s.phase === 'calm') {
-        this.walkCalm(r, h, dt, t, m?.s);
+        this.walkCalm(r, h, dt, t, m?.s, m ? homeSpeed(m.def, easy) : 0);
         // (lying down is drawn as its sleeping pose: head on its paws; walking after, as it walks)
         if (r.body && m && def.calm === 'walk') {
           // (lying down, and sitting once he is past: its settled crouch, the landing clip held at its end; showing its collar and
           //  walking: up on its feet)
-          const down = r.part === 'lie' || r.part === 'done';
+          const down = !r.homing && (r.part === 'lie' || r.part === 'done');
           r.body.state = down ? 'recover' : 'patrol';
           if (down) r.body.stateT = 5;
           r.body.x = m.s.x;
@@ -221,10 +234,20 @@ export class WantPlay {
   }
 
   /** after the calm: a body lies down, shows its collar, goes to its bar and lifts it, then walks beside him past it; a wall rises */
-  private walkCalm(r: WantRun, h: WantHero, dt: number, t: number, body?: { x: number; y: number; facing: 1 | -1; homeX: number; homeY: number }): void {
-    const since = t - r.calmAt;
+  private walkCalm(r: WantRun, h: WantHero, dt: number, t: number, body?: { x: number; y: number; facing: 1 | -1; homeX: number; homeY: number }, home = 0): void {
     const wall = r.wall;
-    if (body && r.part !== 'done') {
+    // (calmed off its floor: back to its post first, as it was going (its kind's own way back, core.ts 'rest'), then the walk's clock)
+    if (body && r.homing) {
+      const v = Math.max(1, home) * dt;
+      body.x = toward(body.x, body.homeX, v);
+      body.y = toward(body.y, body.homeY, v);
+      if (!offPost(body)) {
+        r.homing = false;
+        r.homeAt = t;
+      }
+    }
+    const since = r.homing ? 0 : t - r.homeAt;
+    if (body && r.part !== 'done' && !r.homing) {
       if (since < CALM_WALK.collar) r.part = 'lie';
       else if (since < CALM_WALK.go) r.part = 'collar';
       else if (r.part === 'lie' || r.part === 'collar') r.part = 'go';
@@ -264,6 +287,15 @@ export class WantPlay {
     }
   }
 }
+
+/** a body is off its FLOOR: above or under its post's height by more than a pixel (climbing, dropping). Along its floor it is on it: a lane
+ *  roller (the pangolin mum) calmed mid-lane stays where it is calmed */
+const offFloor = (b: { y: number; homeY: number }): boolean => Math.abs(b.y - b.homeY) > 1;
+/** a body is off its post (PredatorState.homeX/homeY) by more than a pixel */
+const offPost = (b: { x: number; y: number; homeX: number; homeY: number }): boolean => Math.abs(b.x - b.homeX) > 1 || Math.abs(b.y - b.homeY) > 1;
+/** a body's way back to its post (px/s): its kind's own (core.ts 'rest': speed.rest, else half its act's, on the setting's speed) */
+const homeSpeed = (def: PredatorDef, easy: boolean): number => (def.speed.rest || def.act.speed * 0.5) * speedOf(def, easy);
+const toward = (v: number, to: number, step: number): number => (Math.abs(to - v) <= step ? to : v + Math.sign(to - v) * step);
 
 /** the top of the first floor at x at or under y (px): where a thing dropped from y lands */
 export function floorUnder(platforms: readonly Platform[], x: number, y: number): number {
