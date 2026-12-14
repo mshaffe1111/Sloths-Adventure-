@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -200,3 +200,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 7:41 PM ENG-CAM39 job 6b code a352cc8b3 (closeAbout puts the stepped-aside line back as 'again', not 'back', so env.stale and
   a done move drop it; wantLines.test 7/8 -> 8/8, REPORTED; the lead READ the diff and the queue's back/again rules, dotGuide.ts 414/631/643).
   Forwarded to DIRECT-39 at once (merge, re-shoot both shapes, list every move tip with his x and its spot); ENG-CAM39's own checks run beside.
+- 7:43 PM ENG-CAM39 job 5 logs at 2d39bee2b READ by the lead: touched 193 files EXIT 0 (not-ok only the 4-3 boulder TODOs), tsc 0, generality
+  PASS, lock 102/102 vs db2b3351a, drawcheck 3-9 PASS (scratch f0a0bf53c). accept.ts FAILs at it only because jobs 6/6b sit after it;
+  the lead runs accept.ts on the final tip a352cc8b3 (covers jobs 1-6b) when its logs land (~8:15 PM).
