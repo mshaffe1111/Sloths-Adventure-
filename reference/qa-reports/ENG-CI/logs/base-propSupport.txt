@@ -1,0 +1,43 @@
+# src/game/mixer/propSupport.test.ts on db2b3351a Sat Dec 12 18:25:41 EST 2026
+TAP version 13
+# Subtest: a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+ok 1 - a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing under it
+  ---
+  duration_ms: 145.323209
+  type: 'test'
+  ...
+# Subtest: nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+ok 2 - nothing dressed over the exit door: a planted fern on the door is caught, one well clear of it is not
+  ---
+  duration_ms: 64.993161
+  type: 'test'
+  ...
+# Subtest: a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+ok 3 - a prop hung UNDER a floating log is caught (its foot at the log underside), one standing on its top is not
+  ---
+  duration_ms: 0.180318
+  type: 'test'
+  ...
+# Subtest: nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+ok 4 - nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a floating log is caught, one beside it is not
+  ---
+  duration_ms: 0.403732
+  type: 'test'
+  ...
+# Subtest: a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+ok 5 - a dressing piece on the exit door is moved off it along its surface, away from the door (planted); one clear of it stays
+  ---
+  duration_ms: 1.022243
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 809.520461
+# seconds 1
+EXIT 0

@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.11',
+    date: '2026-12-14',
+    title: 'Everyone wants something',
+    items: [
+      'New stage: Everyone Who Hurried. Every animal wants something, and I help.',
+      "I hang by a lonely bat, carry a pup to its mum, and walk slow for one who can't see.",
+      "When I walk off the end of a ledge, I step down. I don't get pulled back up.",
+    ],
+  },
+  {
     version: '0.10.10',
     date: '2026-12-11',
     title: 'Deeper into the dark',

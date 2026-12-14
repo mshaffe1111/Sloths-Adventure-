@@ -6,7 +6,7 @@
  * A water piece (a lily pad, a drift log) must sit on a drawn water zone.
  */
 import type { Platform } from '../types.ts';
-import { footingsFor } from '../terrain.ts';
+import { footingsFor, type Footing } from '../terrain.ts';
 import { mayFloatIn, landingKind, LANDINGS } from './catalog.ts';
 
 /** a piece this check cannot judge from the landings: one drawn by its own art or a set piece, which draws its own supports */
@@ -25,9 +25,10 @@ export function supportCheck(st: StageIn, world: number): { breaches: SupportBre
   const breaches = supportBreaches(st, world, unjudged);
   return { breaches, unjudged };
 }
-export function supportBreaches(st: StageIn, world: number, unjudged: SupportUnjudged[] = []): SupportBreach[] {
+/** `feet`: every piece's footing, terrain's own (footingsFor) unless given: a test plants a drawn body the stage-wide look plan would not
+ *  pick on a small stage (support.test.ts) */
+export function supportBreaches(st: StageIn, world: number, unjudged: SupportUnjudged[] = [], feet: Map<number, Footing> = footingsFor(st as never, world)): SupportBreach[] {
   const P = st.platforms.filter((p) => !p.broken);
-  const feet = footingsFor(st as never, world);
   const water = [...(st.rivers ?? []).map((r) => ({ x0: r.x0, x1: r.x1, y: r.surfaceY })), ...(st.proto?.water ?? [])];
   // (a tree piece stands on a trunk: one within 220 px of it that reaches its height, the designer's label for boughs and creaky limbs)
   const trunks: Trunk[] = [...(st.proto?.trunks ?? []), ...(st.trees ?? []).map((t) => ({ x: t.x, topY: t.topY, bottomY: t.groundY }))];

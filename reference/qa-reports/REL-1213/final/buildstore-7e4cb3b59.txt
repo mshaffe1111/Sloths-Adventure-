@@ -1,0 +1,19 @@
+# npm run build:store on 7e4cb3b59921ec4aff8d2823cc6415c7ebf5643b
+Mon Dec 14 14:22:16 EST 2026
+dist/assets/story-DYvLwVKq.js                                             289.69 kB │ gzip: 100.58 kB
+dist/assets/world-1-parts-Blh4G46Y.js                                     292.39 kB │ gzip:  90.27 kB
+dist/assets/sheets-BRmLDaih.js                                            404.44 kB │ gzip: 131.77 kB
+dist/assets/index-xwBBnzyH.js                                             888.77 kB │ gzip: 302.80 kB
+dist/assets/stagekit-D6Y9SWmE.js                                          952.88 kB │ gzip: 324.70 kB
+dist/assets/oldgen-Bh37242A.js                                          1,018.41 kB │ gzip: 332.39 kB
+dist/assets/cast-DFQXsPVE.js                                            1,809.27 kB │ gzip: 106.13 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.52s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+Mon Dec 14 14:22:21 EST 2026

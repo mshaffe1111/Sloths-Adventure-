@@ -1,0 +1,17 @@
+# drawcheck 3-9 alone on 7850e64ff (code b606334b0 + stageSheets row)
+draw check: 3-9 at q0, upright and sideways, 4 spots each
+[port 20:06:33] 3-9 port 48s 4 spots, 33 counted frames, 133 sites 
+[land 20:06:34] 3-9 land 49s 4 spots, 32 counted frames, 126 sites 
+
+✓ 3-9 port
+✓ 3-9 land
+  note shrunkOver2_5x 5.38 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.75/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/batArt.ts:185 (drawBatSweep) 0.59/frame  | ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.06/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (71 s; raw results in /tmp/drawcheck-eXGj7h)

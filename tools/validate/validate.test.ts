@@ -8,7 +8,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from '../../src/game/realPlay.ts';
 import { newWatch } from '../../src/game/watcher.ts';
-import { newChase } from '../../src/game/chase.ts';
 import type { Platform } from '../../src/game/types.ts';
 import { cosine, deadWalks, fromStage, grams, moveOf, moveString, pacing, paceFlags, repeats, SIMILAR_MAX, type Step } from './core.ts';
 import { branchOutrunWith, cameraOn, chaseOutrunWith, eagleOutrunWith, towardShrine } from './play.ts';
@@ -213,18 +212,21 @@ test('eagle: a hit after the 2 s screech reads as warned; a 0.1 s screech (no ha
 });
 
 // ---- the chase ----
+// (the LAID chase, stage.chase run by its piece (pieces/chasePiece.ts), as every chase stage lays it: until ENG-CI 12-12 this fixture set
+// the engine's own one-plan collapse, proto.chase / e.chase, deleted by 7e40e1988 (ENG-LOOK, 11-15), and the reader judged nothing)
+const laidChase = (e: Record<string, any>) => {
+  e.currentStage.chase = { stretches: [{ start: 600, end: 4500 }, { start: 4500, end: 5000, last: true }] };
+  e.startPieces();
+};
 test('chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him', () => {
-  const plan = { start: 600, end: 5000, finalFrom: 4500 };
-  const open = chaseOutrunWith(() => bare([floor(0, 6000)], 5800, (e) => {
-    e.proto = { chase: plan, hints: [], covers: [], beats: [] };
-    e.chase = newChase(plan);
-  }));
+  const open = chaseOutrunWith(() => bare([floor(0, 6000)], 5800, laidChase));
+  assert.ok(open, 'the laid chase is read');
   assert.equal(open!.outrun, true, JSON.stringify(open));
-  const walled = chaseOutrunWith(() => bare([floor(0, 6000), { id: 2, x: 2000, y: G - 400, width: 60, height: 400, type: 'solid', style: 'moss_stone' } as Platform], 5800, (e) => {
-    e.proto = { chase: plan, hints: [], covers: [], beats: [] };
-    e.chase = newChase(plan);
-  }));
+  const walled = chaseOutrunWith(() => bare([floor(0, 6000), { id: 2, x: 2000, y: G - 400, width: 60, height: 400, type: 'solid', style: 'moss_stone' } as Platform], 5800, laidChase));
   assert.equal(walled!.outrun, false, JSON.stringify(walled));
+  assert.ok(walled!.caught >= 1, JSON.stringify(walled));
+  // (and a stage with no chase is not judged: null, never a verdict)
+  assert.equal(chaseOutrunWith(() => bare([floor(0, 6000)], 5800)), null);
 });
 
 // ---- the camera, for the landing-in-view check ----
