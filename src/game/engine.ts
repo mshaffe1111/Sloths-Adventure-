@@ -1048,6 +1048,15 @@ export class GameEngine {
   private lessonSeen: Set<LessonId> | null = null;
   /** a lesson that came due while stopping was not safe (mid-air, mid-swing, a foe at hand): it opens once he is safe (cardSafe) */
   private lessonWaiting: { id: LessonId; at: number; x?: number } | null = null;
+  /**
+   * A lesson the guide dropped before it was ever shown (DotGuide: its queue's takeDropped) was not taught: it is not seen this run any
+   * more, so the next thing of its kind teaches it. Never one still waiting here to be sent. ENG-CAM39 job 8 ('taught' means SHOWN):
+   * 3-9's rope lesson, sent at the bat's hook and dropped 500 px on, was never taught at the real rope
+   */
+  lessonUntaught(id: LessonId): void {
+    if (this.lessonWaiting?.id === id) return;
+    this.lessonSeen?.delete(id);
+  }
   /** finds picked up while stopping was not safe: the reader opens once he is (the same rule as the lesson cards) */
   private findsWaiting: string[] = [];
   private coyoteTimer: number = 0;

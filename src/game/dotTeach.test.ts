@@ -165,3 +165,57 @@ test('job 8: a lesson about a thing with a place carries its x (the flag); queue
     assert.equal(said, walked === 0, walked ? 'walked 1,000 px past the flag: never said' : 'still near the flag: said');
   }
 });
+
+test("job 8, 'taught' means SHOWN: the rope lesson picked at a hook while a card is up, dropped unseen as he walks 500 px on, is handed back; the next rope teaches it", async () => {
+  const { thingBehind } = await import('./dotBehind.ts');
+  const { GameEngine } = await import('./engine.ts');
+  const { lessonOfLine } = await import('./lessons.ts');
+  const hook = 3760;
+  const q = new GuideQueue(true) as GuideQueue & { takeDropped?: () => GuideLine[] };
+  q.readDone = true;
+  const card: GuideLine = { key: "engine:Look! It's copying you.", text: "Look! It's copying you. And so on, and so on, and so on, and so on.", kind: 'story', who: 'Dot', source: 'story', laid: true, waitMs: 30000 };
+  q.push(card, 0);
+  let t = 0;
+  for (; t < 20000 && !q.cur; t += 100) q.tick(t, { danger: false, moveCount: () => 0 });
+  const rope = { ...lessonDotLine('rope')!, pastX: hook };
+  q.push(rope, t + 100);
+  const view = { px: hook, pw: 56, travel: 'right' as const };
+  let said = false;
+  const dropped: GuideLine[] = [];
+  for (let u = t + 200; u < t + 20000; u += 100) {
+    view.px = hook + Math.min(1500, ((u - t - 200) / 1000) * 280);
+    const sh = q.tick(u, { danger: false, moveCount: () => 0, behind: (g: GuideLine) => g.pastX !== undefined && thingBehind(g.pastX, view) });
+    if (sh?.line.key === rope.key || q.cur?.line.key === rope.key) said = true;
+    assert.equal(typeof q.takeDropped, 'function', 'the queue hands over the lines it dropped unseen (takeDropped)');
+    dropped.push(...q.takeDropped!());
+  }
+  assert.equal(said, false, 'past the hook before the card was done: never shown');
+  assert.deepEqual(dropped.map((l) => lessonOfLine(l)), ['rope'], 'handed back: the rope lesson, untaught');
+  // (the engine: not seen any more, so the next rope teaches it)
+  const eng = { lessonSeen: new Set(['rope']), lessonWaiting: null } as unknown as { lessonSeen: Set<string> };
+  (GameEngine.prototype as unknown as { lessonUntaught(this: unknown, id: string): void }).lessonUntaught.call(eng, 'rope');
+  const scene: LessonScene = {
+    px: 5800, py: 1070, view: { x0: 5400, x1: 6600, y0: 600, y1: 1200 }, enemies: [], collectibles: [], vines: [], platforms: [], checkpoints: [], rivers: [],
+    ropes: [{ x0: 5900, g0: 1070, x1: 6400, g1: 890 }] as never,
+  };
+  assert.equal(pickLesson(scene, eng.lessonSeen as never), 'rope', 'at the real rope it is picked again');
+});
+
+test("job 8: a lesson SHOWN is never handed back, even if it is cut and then dropped as he walks on: it was taught", () => {
+  const q = new GuideQueue(true) as GuideQueue & { takeDropped?: () => GuideLine[] };
+  q.readDone = true;
+  const rope = { ...lessonDotLine('rope')!, pastX: 3760 };
+  q.push(rope, 0);
+  let t = 0;
+  for (; t < 20000 && !q.cur; t += 100) q.tick(t, { danger: false, moveCount: () => 0 });
+  assert.equal(q.cur?.line.key, rope.key, 'shown');
+  // (a warning cuts in over it; it waits to be said again; he walks far on: dropped)
+  q.push({ key: 'warn', text: 'Watch out!', kind: 'danger', who: 'Dot', source: 'engine' }, t + 2000);
+  const dropped: GuideLine[] = [];
+  for (let u = t + 2100; u < t + 30000; u += 100) {
+    q.tick(u, { danger: false, moveCount: () => 0, behind: () => true });
+    assert.equal(typeof q.takeDropped, 'function');
+    dropped.push(...q.takeDropped!());
+  }
+  assert.ok(!dropped.some((l) => l.key === rope.key), 'a lesson already shown is never handed back');
+});

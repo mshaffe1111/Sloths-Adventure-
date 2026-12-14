@@ -160,7 +160,7 @@ const batGripY = (r: WantRun): number => r.row.floor - (r.row.hook?.up ?? 160);
  */
 export function wantBox(r: WantRun): { x0: number; x1: number; y0: number; y1: number } | null {
   if (r.body) return rimBox(r.body);
-  if (r.def.test.kind === 'hangNear') return hangBatBox(r.row.x, batGripY(r));
+  if (r.def.test.kind === 'hangNear') return hangBatBox(r.row.x, batGripY(r), r.s.phase === 'calm');
   return null;
 }
 
