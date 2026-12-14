@@ -316,6 +316,8 @@ export interface LessonScene {
   /** the hero */
   px: number;
   py: number;
+  /** he hangs on a rope now (the rope lesson's move is being done: it is not picked, and one waiting is stale) */
+  hanging?: boolean;
   /** the part of the world on screen */
   view: { x0: number; x1: number; y0: number; y1: number };
   enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean; kitWant?: string }[];
@@ -342,7 +344,7 @@ export interface LessonScene {
 }
 
 /** what a lesson's done-check reads: the stage's things (their collected and defeated flags) and his hearts */
-export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp'> {
+export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp' | 'hanging'> {
   enemies: readonly { type: string; defeated: boolean }[];
   collectibles: readonly { type: string; collected: boolean }[];
 }
@@ -381,7 +383,9 @@ export function lessonDone(id: LessonId, s: LessonState): boolean {
 
 /** a lesson picked (or queued) a moment ago is no longer wanted: its thing has been done, or (the heart's) he is not hurt now */
 export function lessonStale(id: LessonId, s: LessonState): boolean {
-  return lessonDone(id, s) || (id === 'heart' && !lessonHurt(s));
+  // (a move he is doing now is not taught: the rope's while he hangs (job 9b: 'Flick up by the post to grab on.' came up with him
+  //  already hanging on 3-9's root))
+  return lessonDone(id, s) || (id === 'heart' && !lessonHurt(s)) || (id === 'rope' && !!s.hanging);
 }
 
 /** the lesson a guide line belongs to (its key is `lesson:<id>:<step>`), or null for any other line */
@@ -408,6 +412,14 @@ export const SWING_SPAN = { grabX: 60, below: 30 } as const;
  *  where it is the one move that takes him on (dotGuide.ts GuideLine.wayOn, R-165.664) */
 export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
+
+/**
+ * The ropes the rope lesson may be taught at: not one he has hung on this run (he has done its move there: taught late at the same
+ * rope it would be old news; it stays untaught for the next rope). Job 9b
+ */
+export function ropesToTeach<R extends { id: number }>(ropes: readonly R[], hung: ReadonlySet<number>): R[] {
+  return hung.size ? ropes.filter((r) => !hung.has(r.id)) : (ropes as R[]);
+}
 
 /** where the thing the last picked lesson is about stands (world x), or undefined (a lesson with no one place): pickLesson writes it */
 let pickedAt: number | undefined;
@@ -468,7 +480,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   { const cl = want('climb') ? s.vines.find((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v)) : undefined;
     if (cl) return pin('climb', cl.x); }
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
-  { const rp = want('rope') ? (s.ropes ?? []).find((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60)) : undefined;
+  { const rp = want('rope') && !s.hanging ? (s.ropes ?? []).find((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60)) : undefined;
     if (rp) return pin('rope', near(rp.x0, rp.g0, NEAR.climb + 60) ? rp.x0 : rp.x1); }
   for (const p of s.platforms) {
     if (p.broken) continue;

@@ -455,6 +455,15 @@ export function placeBubble(
  * him (DotGuide.tsx). His box 4 px out at his sides and feet; over his head, 12 px out: his painted head and ears (R-165.634, the same
  * reach placeBubble keeps clear)
  */
+/** Has a want's box (wantRects: its animal, the answer she points at) come under a card that is up (at bx, by, size bw x bh, screen px)?
+ *  Then it is placed again (DotGuide.tsx), as for Pokey. Job 9a */
+export function cardOnWant(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  if (!v.wants.length) return false;
+  const c = { x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh };
+  return wantRects(v, WANT_CARD).some((b) => c.x0 < b.x1 && c.x1 > b.x0 && c.y0 < b.y1 && c.y1 > b.y0);
+}
+const WANT_CARD: Rect[] = [];
+
 export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
   const pr = pokeyRect(v, 4);
   return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
@@ -503,7 +512,7 @@ export const WANT_CLEAR = 8;
  * the animals alone it still lost to a spot near her (an overlap there cost less than the distance to a clear one)
  */
 export function wantRects(v: GuideView, out: Rect[]): Rect[] {
-  if (out === WANT_SPOT) out.length = 0;
+  if (out === WANT_SPOT || out === WANT_CARD) out.length = 0;
   for (const b of v.wants) {
     const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
     if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
