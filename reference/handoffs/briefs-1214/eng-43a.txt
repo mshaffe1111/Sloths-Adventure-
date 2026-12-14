@@ -1,0 +1,51 @@
+ENG-43A: 4-3 "NOT IN A HURRY"'S ENGINE PIECES. Engine line, Opus 5.5 xhigh (two are core-engine fixes). The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Why: Matt 12-14 6:15 PM, "Let push harder". 4-1 and 4-2 are in
+build; 4-3's pieces must be READY (RULES flow step 1) before its level starts, so they are built now, beside the others, on the shared base.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-3 Not in a Hurry" (lines 77-97) plus "What World 4 needs".
+
+BASE: ae51d398c0b65bbc8b778af9b23a509eb3f858a5 (t-eng-w4base: World 4's base = 3-9's release + 4-1's and 4-2's pieces + ENG-FALL).
+BRANCH: t-eng-43a (free at 6:20 PM; check again). Never force-push. Touch nothing 4-1's or 4-2's camera/gorge/feather lanes own
+(gorgeArt.ts, gorgePiece.ts, cameraFollow.ts, featherPiece.ts): a conflict there means STOP and tell the lead.
+
+THE PIECES (each: confirm in the code first with file:line; a test RED on the base and GREEN after; a plant that proves the test bites;
+no stage id, world number, seed or x in engine code: tools/engine/generalitycheck.ts):
+ 1. THE WALL CHECK'S BOTTOM (core engine, first). Today every block 50+ tall is a wall all the way down, so a boulder on a ledge is a wall
+    on the floor below and walking there pushes it. Two todos on main name it: src/game/w4Runtime.test.ts:392 and
+    src/game/w4RealReach.test.ts OPEN['4-3']. Fix the engine; both become plain passing tests (the todo flag and the OPEN entry removed,
+    the test text not weakened). Prove by real flight/RealPlay, Easy and Normal. Lock: 4-3 and 4-8 may move (boulders); name every stage
+    that moves and why; any other: STOP.
+ 2. THE BUD (patience.ts, a third kind 'bud' beside frond and mist): while he stands still on its spot it fills; full, it lifts him one
+    storey (a platform that rises with him, the same "slow is not stopped" rule: moving stops it where it is, it never sinks under him).
+    The great bud at the exit is the same kind (opens while he stands before it, under 4 s at Normal). Engine + its draw hooks + the
+    stage builder's row shape (what a direct level lays).
+ 3. THE SHADE: growing one spot's frond can shade another spot's bud (the shaded bud no longer fills), so order matters (B before A).
+    Data on the spot (which spots it shades), honoured by the engine and by the level check.
+ 4. NO SOFT LOCK: puzzleCheck.ts (or the level check) proves, for a stage's patience spots and shades, that no order of growing leaves
+    him unable to reach the exit (the low road). Planted soft lock: RED. The 4-3 design says the low road is always there.
+ 5. THE BOTS' PATIENCE SKILL (castBots and the page bot, tools/inspect/firsttimer.ts ~3544 already names "a still spot"): a bot that needs
+    a frond, a bud or the mist stops on the spot and stands until it is full, then goes on. Today the bots have none (4-1 0/40 bot passes
+    on main, ENG-TOOLS 12-12). Proven on a toy row with all three kinds, both shapes, every bot.
+ 6. MEECA'S LEAF (the note): a broad leaf that opens only if he stands before it; Dot reads it word for word. If a patience kind fits,
+    reuse it; say which.
+ Toys: one toy row per piece (as 4-1's and 4-2's pieces have, e.g. toy 4-84), played in the real game.
+
+ART: the lead paints 4-3's new art tonight on Hugging Face (the bud closed and open, the great bud, frond stages, the broad leaf) into
+reference/art/hf43/cut/ with sizes.json (sized against Pokey's 89 px). Build the logic first; wire each painting when it lands (asset under
+src/assets/w4-43/, its catalog row as w4-41's were added). Until a painting lands, a piece is NOT ready: say so, never ship a stand-in.
+
+THE BAR (accept form; the lead runs tools/team/accept.ts t-eng-43a <code hash> --kind engine --lane ENG-43A --base ae51d398c):
+- ONE touched run on the code head: first line `# touched <hash> base ae51d398c...`, `# file` lines for touched.ts's whole list, ending
+  `# fail 0`. ONE runner, in the background, no watcher that kills children (ENG-W4 12-14 lost 2 hours that way). Logs under
+  reference/qa-reports/ENG-43A/.
+- ONE lock run (tools/engine/lockall.ts) on that head vs ae51d398c, first line naming the hash, `lock: N/M stages unchanged`, every mover named.
+- tsc 0; generality PASS; drawcheck on each toy both ways; stills of each toy from the real game at 390x844 and 844x390; look at each
+  and say plainly what looks rough.
+- Nothing outside reference/ changes after the code hash.
+
+CHECKPOINTS (message the lead each time, with counts lines): (a) 6:45 PM the plan: file:line for each piece, the order, the risks.
+(b) piece 1 green + its lock movers. (c) pieces 2-3. (d) piece 4. (e) piece 5. (f) art wired. (g) the accept-form logs.
+BUDGET 3 h from GO, hard stop 5 h. This runs overnight: if you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: 4-3's level (DIRECT-43 builds it after your accept), its words (the lead), the art (the lead).
