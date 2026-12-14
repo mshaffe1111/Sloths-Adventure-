@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -366,3 +366,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   which holds its level files byte-for-byte, CHECKED 4:18 PM) when all shards are green; logged that way, as ENG-FALL was by hand.
   CARRIED tool item: accept.ts cannot pass a level whose own reds are fixed on an engine lane (accept such a level on the combined head).
   REL 4:48 PM REPORTED: CI 21/21 success so far (test 6 991/992 + 1 TODO, the 4-3 boulder; #10 GREEN); clipcheck PASS (83 known).
+- 4:53 PM: DIRECT-39 DONE, idle (run 2 stopped; run 1's cut log pushed as a reference note 18c9d5bbc, no `# unit` line). 4-1 LIP JOINT: the
+  lead LOOKED at DIRECT-41's compare sheets (joint/compare-*-now-ii-i.jpg, 299d6eaa3): NOW and (ii) show the lip root's hard vertical
+  cut + dark rectangle; (i) is a short blue box, worse. NEITHER ships. The lead opened ledge-lip.webp: its root end is painted to sit
+  against a face (gorgeFaults). ONE more data try (iv): the roots in a TALL gorge-face column rising out of the view (a rock outcrop, not a
+  floating slab), ~120-190 wide, both shapes + the overhang joint. If it fails, the lead paints (iii) a lip root cap (HF, logged in
+  HF-SPEND). DIRECT-41's full stills and lock carry on meanwhile.
