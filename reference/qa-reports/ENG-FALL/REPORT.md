@@ -1,6 +1,44 @@
 # ENG-FALL: no walk-under slot is laid (1-1's finale, 4-1, 4-6), fixed where each is made
 
-## EXACT NEXT STEP (12-12, ENG-TOOLS stopped on the lead's ruling (B), 10:09 PM ET: ENG-FALL rides the NEXT release, 4-1's, not 3-9's)
+## EXACT NEXT STEP (12-13, ENG-FALL2 stopped at the 8:09 PM ET hard stop, the lead's plan approved 7:29 PM)
+Code head **87b913b618d346151aaaf3e984ec9aabed533134** (one test file on 5292ced97). Steps 1-4 and 6 of the 12-12 list below are DONE (section
+"12-13 (ENG-FALL2)"). LEFT, the 12-12 step 5 unchanged: **castBots base db2b3351a and head 87b913b61, 1-1, 4-1, 4-6, seeds 1-12, both settings,
+every bot** (`npx tsx tools/inspect/castBots.ts --stage <s> --seeds 1-12 --setting both --par 4 --rows <file>` in a clean worktree of each,
+one run at a time), then `python3 logs/1212/castcmp.py <base rows> <head rows>`: any stage worse on the head -> STOP and send the lead the stage
+and seed first. Worktrees used tonight: /home/user/wt-base (db2b3351a), /home/user/wt-head (87b913b61), node_modules symlinked; a new
+container re-makes them. Then the head is accepted by hand against the inherited base logs (accept.ts FAILs on their `# fail` lines by design).
+
+## 12-13 (ENG-FALL2, brief briefs-1213/eng-fall2.txt): steps 1-4 and 6
+Start 4:09 PM ET (date). Opus 5.5, high. Logs: `logs/1213/`.
+- **Step 1, what changed:** src/game/gen2/darkBots.test.ts `seamRun` (:240-254): roll 6 -> **roll 29**, its comment and the GREEN test's name
+  (roll 29's 25 px seam, an 11 px step); ASSERTIONS UNCHANGED. seamscan.mts could not run (readyDraft throws: 3-1 has no draft row since
+  READY-31-a), so its twin on the dark toy as the test plays it: `probes/seamscanToy.mts` (onDarkToy, adult Normal, the plant, then the unplanted
+  run against the GREEN bar, and the planted worst rim's piece and the piece past it). Rolls 1-120 (`EXIT 0`, seamscanToy-cfbacc3c-1-120.txt):
+  only two bite. **29**: `planted worst 33 | rim 593,5857 dir 1 on 413-593@5857 x33; past: 618-834@5868 gap 25 rise -11 | unplanted crossed
+  29 unlit 0 loop 1 end shrine GREEN-OK` (the way on, 386-948 @6016, under the seam). **81**: rise -14 across 1 px, planted 27, unplanted
+  loop 10: fails the GREEN bar. The lead ruled (4:42 PM): a clean one, else 29 with its rescue named.
+- **CARRIED (the lead's list; named in the test comment, no assertion reads it):** roll 29 UNPLANTED, the adult on Normal stands turning at
+  x 527-550 on 413-593 (y 5857) from t 71.5 for 20 s and is RESCUED: stuck `in a dip 173 px deep, the way on is 96 px down` (FT_FRAMES 71-74:
+  meant right/left flips every ~0.3 s on piece 165). The GREEN bar (crossed, unlit, loop) passes; the run is not clean.
+
+| bar item | counts line | log |
+|---|---|---|
+| tsc | `EXIT 0` | tsc-head.txt |
+| generalitycheck | `generality check: 97 engine files (310 exempt under the engine folders), 26 literals, 26 known` `PASS` EXIT 0 | generality-head.txt |
+| the seam pair on the head | `ok 1 ... roll 29's 25 px seam` `ok 2 ... (noSeamWalk, the plant)` `# pass 2 # fail 0` EXIT 0 | darkBots-seampair-head.txt |
+| PLANTED: the GREEN test with noSeamWalk on | `not ok 1 ...` `'no rim gone over again and again (the most over one rim: 33)'` `# fail 1` EXIT 1 | darkBots-seampair-planted.txt |
+| step 2: the ONE new code head | 87b913b618d346151aaaf3e984ec9aabed533134, pushed [skip ci] 4:48 PM | — |
+| step 3: touched vs 0a859a10, 557 files (the same list as 12-12), one file a process, 4 at a time, 3600 s a file, clean worktree, 4:48:57-7:12:19 PM | `touched: 554 passed, 3 failed, 0 not run (of 557 files)` `# all files: tests 4241 pass 4230 fail 7` EXIT 1. darkBots.test.ts `# pass 42 # fail 0` | touched-87b913b618d346151aaaf3e984ec9aabed533134.txt (order: touched-order-87b913b61.txt) |
+| the 3 FAILED, INHERITED, each against its base log | stumps `not ok 1 - a log on a stump is thin...` `# pass 2 # fail 1` + support `not ok 2 - a stone step seated on a deep bank...` `# pass 1 # fail 1` = base's `not ok 1`, `not ok 5`, `# pass 3 # fail 2` (logs/1212/mixer-base-db2b3351a.txt); validate `# pass 38 # fail 5`, not ok 16, 40, 41, 42, 43 = logs/1212/validate-base-db2b3351a.txt line for line | (in the touched log) |
+| step 4: lock vs db2b3351a (base record re-made tonight, `lock: wrote 3264 builds of 102 stages` EXIT 0) | `lock: 98/102 stages unchanged` EXIT 1 (by design: it lists what moved): 1-1 (platforms, collectibles, proto.dress), 3-1 (platforms, zones, gen2, proto.gen2, vines), 4-1 (platforms, proto.catches, proto.kitDecor, proto.dress), 4-6 (platforms, proto.catches) ONLY = as expected and = 5292ced97's | lock16-87b913b61.txt, lock16-base-db2b3351a.txt |
+| step 5: castBots | **NOT RUN** (the hard stop; the lead's plan, 7:29 PM): the EXACT NEXT STEP | — |
+| step 6: accept.ts (t-eng-accept b70dfd33d) | ACCEPTLINE | — |
+
+Learned: a planted test pinned to a roll loses its case whenever a lay rule moves that roll; find the roll by property with a probe on the toy
+the test plays (seamscanToy.mts), and read the unplanted run's stuck list, not only the test's own bar (roll 29's rescue passes the bar).
+Hours: 4:09 PM to STOPTIME ET (date), against 3 h; the touched set took 2 h 23 min of it, the lock 2 x ~13 min. Cost: get_session gives none.
+
+## 12-12 EXACT NEXT STEP (ENG-TOOLS stopped on the lead's ruling (B), 10:09 PM ET; steps 1-4 and 6 DONE 12-13 above, step 5 is the next step)
 Code head **5292ced978231581ab7490f471be4749937c6ba1** is NOT accepted: one red of its own is left, and castBots has not run on it.
 1. **Re-point darkBots' seam plant** (src/game/gen2/darkBots.test.ts, `seamRun` and the two tests on it: "a seam he walks over is no way down"
    GREEN and "a seam read as a way down (noSeamWalk, the plant)" RED, assertions UNCHANGED). Its toy, draft 3-1 roll 6's seam, was a
