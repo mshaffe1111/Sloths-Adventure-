@@ -1,0 +1,22 @@
+# rows of castBots 2-1 s1-12 on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2
+2-1 adult  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 168.3 median 168.4 unlit-rows 0
+2-1 adult  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 164.0 median 164.2 unlit-rows 0
+2-1 child  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 246.1 median 271.3 unlit-rows 0
+2-1 child  normal runs 12 shrine 12 pass 12 rescues 0 lives 10 hits 0 under-120s 0 time min 353.2 median 365.8 unlit-rows 0
+2-1 expert normal runs 12 shrine 12 pass 12 rescues 0 lives 3 hits 0 under-120s 0 time min 173.2 median 179.7 unlit-rows 0
+2-1 kid    easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 168.3 median 172.3 unlit-rows 0
+2-1 kid    normal runs 12 shrine 12 pass 12 rescues 0 lives 1 hits 0 under-120s 0 time min 164.0 median 168.0 unlit-rows 0
+2-1 middle easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 187.0 median 197.7 unlit-rows 0
+2-1 middle normal runs 12 shrine 12 pass 12 rescues 0 lives 3 hits 0 under-120s 0 time min 188.3 median 204.4 unlit-rows 0
+# rows 108; lives rows 10; RED rows 0
+  LIVES (('2-1', 'expert', 'normal'), 12, 2, {'water': 2}, [])
+  LIVES (('2-1', 'child', 'normal'), 2, 1, {'water': 1}, [])
+  LIVES (('2-1', 'child', 'normal'), 6, 1, {'water': 1}, [])
+  LIVES (('2-1', 'middle', 'normal'), 10, 1, {'water': 1}, [])
+  LIVES (('2-1', 'child', 'normal'), 3, 3, {'water': 3}, [])
+  LIVES (('2-1', 'middle', 'normal'), 7, 1, {'water': 1}, [])
+  LIVES (('2-1', 'expert', 'normal'), 11, 1, {'water': 1}, [])
+  LIVES (('2-1', 'kid', 'normal'), 9, 1, {'water': 1}, [])
+  LIVES (('2-1', 'child', 'normal'), 9, 5, {'water': 5}, [])
+  LIVES (('2-1', 'middle', 'normal'), 1, 1, {'water': 1}, [])
+EXIT 0
