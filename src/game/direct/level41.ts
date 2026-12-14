@@ -285,7 +285,7 @@ function layout(s: Setting): DirectLayout {
         ],
         lips: right.lips,
         // (one band from the creep's pit to the world's end: two bands side by side showed a seam where their clouds restart)
-        mist: { x0: p0, x1: X.width, top: Y.r2 + 100 },
+        mist: { x0: p0, x1: X.width, top: Y.r2 + 50 },
       },
       {
         name: '5 pitch 3, the hop gaps and the crumble', x0: FAR_END, x1: FOOT.x1,
