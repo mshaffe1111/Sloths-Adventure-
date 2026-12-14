@@ -10,7 +10,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_CAP, gorgePic, lipRootCaps, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
 
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
@@ -27,8 +27,12 @@ class GorgePiece implements StagePiece {
   readonly kind = 'gorge';
   readonly layers: readonly PieceLayer[];
 
-  constructor(private readonly row: GorgeRow) {
+  /** the root caps over the lips' bare roots (gorgeArt.ts lipRootCaps): worked out once from what the stage lays */
+  readonly caps: readonly LipCap[];
+
+  constructor(private readonly row: GorgeRow, platforms: GeneratedStage['platforms'] = []) {
     warmGorgeArt();
+    this.caps = lipRootCaps(row.lips, platforms);
     this.layers = [...(row.faces.length ? ['under' as const] : []), ...(row.lips.length ? ['world' as const] : []), ...(row.mists.length ? ['front' as const] : [])];
   }
 
@@ -69,6 +73,21 @@ class GorgePiece implements StagePiece {
           ctx.restore();
         } else ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
       }
+      // (over each bare root, its cap: centred on the end, its foot LIP_CAP.foot under the lip's top, mirrored with its lip)
+      const cap = gorgePic('root');
+      if (!cap) return;
+      const C = GORGE_ART.root;
+      for (const c of this.caps) {
+        const x0 = c.x - C.w / 2, y0 = c.y + LIP_CAP.foot - C.h;
+        if (x0 + C.w < vx0 || x0 > vx1 || y0 + C.h < vy0 || y0 > vy1) continue;
+        if (c.flip) {
+          ctx.save();
+          ctx.translate(c.x + C.w / 2, y0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(cap, 0, 0, C.w, C.h);
+          ctx.restore();
+        } else ctx.drawImage(cap, x0, y0, C.w, C.h);
+      }
     } else if (layer === 'front') {
       const pic = gorgePic('mist');
       const M = GORGE_ART.mist;
@@ -94,6 +113,6 @@ export const GORGE_PIECE: PieceKind = {
   id: 'gorge',
   start(stage: GeneratedStage): StagePiece | null {
     const g = stage.gorge;
-    return g && (g.faces.length || g.lips.length || g.mists.length) ? new GorgePiece(g) : null;
+    return g && (g.faces.length || g.lips.length || g.mists.length) ? new GorgePiece(g, stage.platforms) : null;
   },
 };

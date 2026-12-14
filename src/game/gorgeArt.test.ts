@@ -16,7 +16,7 @@ import { GORGE_PIECE } from './pieces/gorgePiece.ts';
 
 test('each piece is drawn at the world size the cut gives, and its file is in the build', () => {
   const sizes = JSON.parse(fs.readFileSync(new URL('../../reference/art/hf41/cut/sizes.json', import.meta.url), 'utf8')) as Record<string, { world: [number, number] }>;
-  const name: Record<keyof typeof GORGE_ART, string> = { face: 'gorge-face', lip: 'ledge-lip', mist: 'mist-band' };
+  const name: Record<keyof typeof GORGE_ART, string> = { face: 'gorge-face', lip: 'ledge-lip', mist: 'mist-band', root: 'lip-root' };
   for (const [k, n] of Object.entries(name) as Array<[keyof typeof GORGE_ART, string]>) {
     assert.deepEqual([GORGE_ART[k].w, GORGE_ART[k].h], sizes[n].world, `${k}: ${n}'s world size`);
     assert.ok(fs.existsSync(new URL(`../assets/w4-41/${n}.webp`, import.meta.url)), `${n}.webp in src/assets/w4-41`);

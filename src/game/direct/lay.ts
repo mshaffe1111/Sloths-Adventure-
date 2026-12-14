@@ -42,7 +42,7 @@ import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
-import { GORGE_ART } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_ROOT } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
@@ -943,10 +943,8 @@ export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArr
   return out;
 }
 
-/** a lip's ROOT END (the end away from its break) sits in rock: a solid within this far of it across, standing from at most `top` px
- *  under the lip's top to at least `foot` px over its underside (the lead, 12-12: "the level line lays each lip with its root end against
- *  rock at its height", never floating in air) */
-export const LIP_ROOT = { across: 12, top: 24, foot: 24 } as const;
+/** a lip's ROOT END rule (gorgeArt.ts LIP_ROOT, where the root cap reads it too) */
+export { LIP_ROOT };
 
 /** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span), and each lip's
  *  root end in rock at its height (`platforms` given) */
