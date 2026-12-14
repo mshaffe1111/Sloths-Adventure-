@@ -199,5 +199,5 @@ chunky rock KNUCKLE the lips tuck into, and a short SLAB broken at both ends (on
 style 0.8, stillsgpu.py at 7e4628832, mint ground). Sandbox limit 25 min. Balance before: ~$21.42 (ESTIMATED).
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 5:00 PM | sandbox 6b2066ef83f78225c4a7a207 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min): spec-41c 8 takes; RUNNING | the lead (Matt 12-12 11:42 PM: art is the lead's call) | pending | pending |
+| 5:00 PM | sandbox 6b2066ef83f78225c4a7a207 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min): spec-41c 8 takes; cut and both sheets made in the sandbox; TERMINATED 5:07 PM (~8 min) | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$0.37 (ESTIMATED from ~8 min at ~$2.75/hour; not read from the bill) | reference/art/hf41/cut/lip-root.webp (knot-s37), takes-41c.jpg, check-41c.jpg; balance ~$21.05 ESTIMATED |
 

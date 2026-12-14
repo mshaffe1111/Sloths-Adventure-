@@ -1,0 +1,34 @@
+ENG-CAM39 JOB 13: THE LEDGE LIP'S ROOT GETS ITS PAINTED END-CAP (4-1's cut ledge and its overhangs; one rule for every World 4 lip).
+Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+START only after job 12b's accept is logged.
+
+WHY. World 4's painted lip (reference/art/hf41/cut/ledge-lip.webp, ~738x140 in the world) is painted with its ROOT end against a rock
+face. Where a lip's root has NO face behind it (two lips back to back over 4-1's cut ledge, and the overhang shelters), the root shows as
+a straight cut edge and a dark rectangle. The lead LOOKED at DIRECT-41's joint stills: three data tries failed. The lead painted the
+piece that closes it: reference/art/hf41/cut/lip-root.webp (knot-s37; keyed, 409x400 file, ~194x190 in the world; sizes.json row
+"lip-root" says where it sits; check-41c.jpg shows it on a bare root, takes-41c.jpg shows every take).
+
+THE RESULT TO REACH (how is yours):
+- The asset ships: it goes where World 4's other painted pieces go, with its catalog row made the way the catalog is made
+  (reference/art/CATALOG-MASTER.csv and tools/art/catalog_master.py; never hand-edit the emitted json). Sized against Pokey.
+- The World 4 piece that draws the lip draws lip-root.webp over a lip's ROOT end wherever no rock face is drawn behind that end
+  (both ends of a lip that floats, one end of a lip whose other end meets a face). Back-to-back lips get ONE cap over the joint.
+  Mirror it to match the lip. It is drawn art only: it adds NO solid, NO walk surface, NO hit box; the lock must not move.
+- It is decided from what the level already lays (no new level field; DIRECT-41 lays nothing for it). Every lip whose root sits
+  against a face draws exactly as today.
+
+BRANCH: t-eng-cam41 at job 12b's accepted head.
+
+THE BAR (logs in reference/qa-reports/ENG-CAM39/job13/, each log's first line names it and the hash):
+- A test RED on 12b's head and GREEN on yours: on 4-1's laid lips (or a toy that lays a floating lip, back-to-back lips and a lip
+  against a face), the cap is drawn at each bare root, once at a joint, and never at a root against a face. Plant a fault (drop the
+  rule) and show it goes red.
+- tsc EXIT 0; generality PASS; touched set vs 12b's head; the lock (lockall --layouts 16): no layout moves.
+- drawcheck 4-1 (or the toy), both ways. clipcheck, chunkcheck (the new file is in the right chunk).
+- Stills from the real game at 844x390 and 390x844 of every bare root on 4-1 and each overhang shelter: LOOK at each and say plainly
+  what looks rough (a seam, a halo, a cap floating off the lip, a cap over Pokey's path that reads as something to stand on).
+- REPORT: one page, reference/qa-reports/ENG-CAM39/job13/REPORT.md (start and end from date, minutes against budget, every counts
+  line, Found).
+BUDGET 1 h from GO, hard stop 1 h 30. A fix that needs a level's data or a new painting: STOP and tell the lead.
+NOT YOURS: any level's data (4-1 is DIRECT-41's), the painted file itself (the lead's), release-0.10.11, main.

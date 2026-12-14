@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 5:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -380,3 +380,5 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   ledge, quick!" over shelter 1's left half; the trunk card over shelter 2's end) -> JOB 12b GO: the guide's keep-outs take the shelter
   box (as job 2 did for wants), RED/GREEN + plant + the bar; 40 min, hard stop 1 h. The upright still also shows DIRECT-41's lip joint
   (in hand). DIRECT-41: lip joint try (iv) running. Lane look 7 armed.
+- 5:08 PM: LEAD paint 4-1 lip root DONE: kept knot-s37 as reference/art/hf41/cut/lip-root.webp (LOOKED at takes-41c.jpg and check-41c.jpg on a bare root; slabs float, other knots read as pillars). Sandbox 6b2066ef TERMINATED, ~8 min, ~$0.37 ESTIMATED, balance ~$21.05. Wiring is ENGINE: brief briefs-1214/eng-cam41-j13.txt for ENG-CAM39 after 12b's accept (drawn art only, decided from what the level lays; DIRECT-41 lays nothing).
+- 5:08 PM: REL-1213 (REPORTED 5:05): CI 27/27 green so far, 4 running; test link built + smoke OK, not published; page plays 1-3 SHRINE ~170-174 s, 0 lost, 0 rescues, 0 errors, BAR PASS; play 4 running. sayspage CANNOT RUN (not a pass; see REL). ENG-CAM39 12b (REPORTED 5:02): fd96a953f, her keep-out is the shelter's ROOF not the whole box (reason given), test 4/6 -> 6/6, plant 4/6; checks running.

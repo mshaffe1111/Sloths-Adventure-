@@ -25,3 +25,8 @@ is new: no other game's art.
 Fix (the lead, 12-12 ~4:50 PM, found by ENG-41A in its stills): ledge-lip.webp carried a one-pixel white sticker rim along its top
 edge (the first row near-white at alpha ~236). Re-cut: light neutral pixels touching the clear area are cleared (3-9's cut39.py rule),
 1.3% of the opaque pixels; the top edge is now the dark outline. Same file, same size.
+
+Kept (the lead, 5:07 PM ET, LOOKED at takes-41c.jpg and check-41c.jpg): **knot-s37** as `cut/lip-root.webp` (~194x190 in the world).
+It sits on a bare lip root and hides the straight cut and its dark rectangle; its moss matches the lip's grass. Rejected: knot-s11, s23
+and s53 (tall standing stones, they read as pillars, not a ledge's end); every slab (on a lone root it sticks out into open air like a
+floating shelf). Drawing it is an ENGINE job (an asset, its catalog row, and the gorge piece drawing it where a lip root has no face).
