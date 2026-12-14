@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -37,7 +37,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   3. DIRECT-39 merges 6d5cf7b7a (--no-ff) on 2a8be62c1, pushes that merge ALONE = M3; then pass 4 (cards both shapes, bat-* every 0.5 s,
      card-18, cub calm, collar, drawcheck, castBots 1-12 both). The lead LOOKS at the frames.
   4. REL-1213: M3 by SQUASH at that hash; lock: 3-9 moves only; the full set ~2.5-4.5 h (hard stop 4 h 30 from the hash).
-  5. Matt's TEST LINK with 3-9 playable, early: the lead builds it from the M3 code (`python3 tools/testlink/build.py`), plays 3-9 to the
+  5. DONE 2:00 PM. Matt's TEST LINK with 3-9 playable, early: the lead builds it from the M3 code (`python3 tools/testlink/build.py`), plays 3-9 to the
      exit both ways, republishes in place, pictures to Matt, ~3:30-4 PM, while REL runs.
   6. REL green -> the lead plays the release head, the PR (not a draft) on Matt's "push"; the deploy + the APK on Releases checked.
 
@@ -139,3 +139,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   "Flick up by the post to grab on." comes up as he is already jumping for the root (s10, mid-air) and is gone within ~0.5 s: for a
   bot that jumps at once it flashes; a player who pauses at the post reads it. Next item 3: pick the rope lesson when the root comes
   into view, not at its post. Test link building from 7d034fe98 now.
+- 2:00 PM MATT'S TEST LINK REPUBLISHED with 3-9 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb, version 1797274830-dc3e, 429
+  files): built from the lead's worktree at 7d034fe98 (build.py: 14 new/changed, 13 removed vs dist-published, which matched the live
+  artifact's 428 files by sha256 before the publish: CHECKED); smoke.mjs OK (title, 1-1, 2-5: 0 problems); 3-9 opened on the built dist
+  both ways, 0 errors, still LOOKED at; build.py --published run, dist-published copied back to the lead repo. Pictures sent to Matt
+  (two sheets: the bat card, the scared cub, the collar, the root, cleared).
