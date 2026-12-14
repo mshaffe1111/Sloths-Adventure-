@@ -309,7 +309,12 @@ test("a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's)
   try {
     const run = e.wants.runs[0];
     const m = e.cast.member(run.body!)!;
-    // (calmed on its post: the last round's sit, as the bots earn it)
+    // (calmed on its post: the last round's sit, as the bots earn it; given once its body is back on its post (ENG-BAT job 7: given at
+    //  once it was calmed at y 767.7, down at the fruit 207 px under its post, the case a body is now taken home from first))
+    for (let i = 0; i < 30 * 10 && Math.abs(m.s.y - m.s.homeY) > 0.5; i++) r.frame();
+    assert.ok(Math.abs(m.s.y - m.s.homeY) <= 0.5, `on its post before the last round (y ${m.s.y.toFixed(1)}, its post ${m.s.homeY})`);
+    // (and resting through the sit, so the round is won with it there: its next act held off by its own cool-down)
+    m.s.cool = 99;
     run.s.rounds = 3;
     run.acts = run.s.acts + 1;
     Object.assign(e.player, { x: (CUB_ROW.seat[0] + CUB_ROW.seat[1]) / 2, y: CUB_ROW.boughY, vx: 0, vy: 0, grounded: true });

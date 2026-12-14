@@ -199,7 +199,7 @@ function drawCollar(ctx: CanvasRenderingContext2D, r: WantRun, t: number): void 
   const nx = e.x + e.facing * e.width * 0.55;
   const ny = e.y - e.height * 0.02;
   // (shown: it lifts its chin, the collar drawn bigger for the moment, and the thorns pressing in catch the light)
-  const k = r.part === 'collar' ? Math.sin(Math.min(1, Math.max(0, (t - r.calmAt - 1.6) / 1.4)) * Math.PI) : 0;
+  const k = r.part === 'collar' ? Math.sin(Math.min(1, Math.max(0, (t - r.homeAt - 1.6) / 1.4)) * Math.PI) : 0;
   const show = 1 + 0.25 * k;
   ctx.save();
   ctx.translate(nx, ny);
@@ -326,6 +326,8 @@ const CUB_PUSH_TIP = 0.16;
 export function cubPose(r: WantRun, t: number): { pose: CubPose; tip: number } {
   const e = r.body!;
   const walk = (): CubPose => (Math.floor(t / CUB_STEP) % 2 ? 'stride' : 'stand');
+  // (calmed off its floor: climbing back to its post first, on its way, as before its calm; wantPlay.ts homing)
+  if (r.s.phase === 'calm' && r.homing) return { pose: walk(), tip: 0 };
   if (r.s.phase === 'calm') {
     switch (r.part) {
       case 'lie': return { pose: 'lie', tip: 0 };
