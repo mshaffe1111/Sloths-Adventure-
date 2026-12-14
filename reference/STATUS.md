@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -55,6 +55,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   M3 hash from the lead.
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: DONE, ENG-FALL ACCEPTED 87b913b61 (rides 4-1). Was: GO 1:38 PM, its step 5 only: castBots base db2b3351a vs head 87b913b61 on 1-1, 3-1, 4-1, 4-6,
   seeds 1-12 both, castcmp; worse than base = STOP (budget 1 h 30, hard stop 2 h 30). For 4-1's release (the next push).
+- ENG-W4 session_01FhBbYLYCDMv8FSpUYk35ms (NEW, Opus high, engine): GO 2:39 PM on job 1, World 4's base t-eng-w4base from b0b5e3613 + 4ac040af3
+  + 87b913b61 (budget 1 h 15, hard stop 2 h); job 2 the painted feather after the lead's GO. Brief briefs-1214/eng-w4.txt.
+- DIRECT-41 session_01FhBbYN56cQhum1mkrxKsbi (NEW, Opus high, level): READ AND PLAN from 2:39 PM on 4ac040af3; checkpoint (a) then WAIT;
+  lays on ENG-W4's accepted hash (budget 2 h from GO). Brief briefs-1214/direct41.txt.
 - Idle, done: ENG-BAT (job 7 accepted 881e5fc87), ENG-LIP (15b77e5b4), ENG-CI, ENG-39A/B/C, ENG-41A, ENG-42A (archive after 3-9 ships).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -190,3 +194,5 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   and plans now, lays on ENG-W4's accepted hash; DIRECT-42 when a lane frees (after ENG-CAM39 closes). Briefs: reference/handoffs/
   briefs-1214/eng-w4.txt, direct41.txt. 4-1's words decided: the 5 'cost.*' panels by id; Dot before the first rock "Grit falling
   means a rock's coming. Under the ledge, quick!"; the name 'Out of the Gorge', its line kept.
+- 2:39 PM: STARTED ENG-W4 and DIRECT-41 (4 lanes: REL-1213, ENG-CAM39 closing on 11b, ENG-W4, DIRECT-41). DIRECT-42 takes ENG-CAM39's lane.
+  RULES.md v4, CLAUDE.md and the release card now say Matt 12-14 (more than one level at a time, side-by-side levels on one base).

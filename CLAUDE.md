@@ -11,7 +11,7 @@ Matt's phone-first side-scrolling sloth platformer.
   Nothing else unless the brief names it.
 
 ## The flow
-1. **Pieces ready** (engine line): one level at a time (Matt 12-04): a level's own new pieces are finished and proven before it
+1. **Pieces ready** (engine line): more than one level at a time (Matt 12-14), each on a shared base: a level's own new pieces are finished and proven before it
    starts; then they are frozen. A piece is built once and reused.
 2. **Levels** (level line): a level is data only, one builder, one sitting, clock running. An engine fault stops the level and
    goes to the engine line. It is never patched inside the level.

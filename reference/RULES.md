@@ -1,4 +1,4 @@
-# How we work (version 3, 2026-12-05: the flow is one level at a time, Matt 12-04). One page.
+# How we work (version 4, 2026-12-14: more than one level at a time, Matt 12-14). One page.
 
 Matt, 12-03: "Everything that's been established to this point, consider it broken. It doesn't work." This page replaces every
 law, lesson list, playbook, role card and lead manual written before it. If an older file disagrees with this page, this page wins.
@@ -17,7 +17,7 @@ Levels in players' hands, at a steady pace, at Matt's polish bar. Three numbers,
 **levels live on the new maker / hours per level / dollars per level.** Target: a level build is one sitting of about 2 hours.
 
 ## The flow: three steps, always in this order
-1. **PIECES READY (engine line).** Matt, 12-04: one level at a time, each released when ready. Before a level starts, ITS new
+1. **PIECES READY (engine line).** Matt, 12-14: more than one level at a time, each released when ready; side-by-side levels share one base. Before a level starts, ITS new
    pieces are finished and proven on toy rows: every section, creature, mechanic and bot skill it needs, the art at its drawn
    size, the jumps test-flown, the speed check. A piece is built once and reused by later levels. Then those pieces are FROZEN
    while the level is built, except a fix for a fault that stops it.
