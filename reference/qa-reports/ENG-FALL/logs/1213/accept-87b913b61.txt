@@ -1,0 +1,2 @@
+accept: FAIL ENG-FALL engine head 87b913b61: RED touched logs/1213/touched-87b913b618d346151aaaf3e984ec9aabed533134.txt does not end green: `# fail 1`; lock logs/1213/lock16-87b913b61.txt (lock: 98/102 stages unchanged)
+EXIT 1

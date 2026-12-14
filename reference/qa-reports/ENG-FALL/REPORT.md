@@ -32,11 +32,11 @@ Start 4:09 PM ET (date). Opus 5.5, high. Logs: `logs/1213/`.
 | the 3 FAILED, INHERITED, each against its base log | stumps `not ok 1 - a log on a stump is thin...` `# pass 2 # fail 1` + support `not ok 2 - a stone step seated on a deep bank...` `# pass 1 # fail 1` = base's `not ok 1`, `not ok 5`, `# pass 3 # fail 2` (logs/1212/mixer-base-db2b3351a.txt); validate `# pass 38 # fail 5`, not ok 16, 40, 41, 42, 43 = logs/1212/validate-base-db2b3351a.txt line for line | (in the touched log) |
 | step 4: lock vs db2b3351a (base record re-made tonight, `lock: wrote 3264 builds of 102 stages` EXIT 0) | `lock: 98/102 stages unchanged` EXIT 1 (by design: it lists what moved): 1-1 (platforms, collectibles, proto.dress), 3-1 (platforms, zones, gen2, proto.gen2, vines), 4-1 (platforms, proto.catches, proto.kitDecor, proto.dress), 4-6 (platforms, proto.catches) ONLY = as expected and = 5292ced97's | lock16-87b913b61.txt, lock16-base-db2b3351a.txt |
 | step 5: castBots | **NOT RUN** (the hard stop; the lead's plan, 7:29 PM): the EXACT NEXT STEP | — |
-| step 6: accept.ts (t-eng-accept b70dfd33d) | ACCEPTLINE | — |
+| step 6: accept.ts (t-eng-accept b70dfd33d) | `accept: FAIL ENG-FALL engine head 87b913b61: RED touched logs/1213/touched-87b913b618d346151aaaf3e984ec9aabed533134.txt does not end green: `# fail 1`; lock logs/1213/lock16-87b913b61.txt (lock: 98/102 stages unchanged)` EXIT 1 (7:42 PM). As expected, by design: it found the touched log covering all 557 files and the lock line, and stops at the first inherited `# fail 1` (stumps); it reads no inherited line yet (STATUS Next, tools). The lead accepts the three by hand against the base logs above | accept-87b913b61.txt | — |
 
 Learned: a planted test pinned to a roll loses its case whenever a lay rule moves that roll; find the roll by property with a probe on the toy
 the test plays (seamscanToy.mts), and read the unplanted run's stuck list, not only the test's own bar (roll 29's rescue passes the bar).
-Hours: 4:09 PM to STOPTIME ET (date), against 3 h; the touched set took 2 h 23 min of it, the lock 2 x ~13 min. Cost: get_session gives none.
+Hours: 4:09 PM to 7:44 PM ET (date), against 3 h; the touched set took 2 h 23 min of it, the lock 2 x ~13 min. Cost: get_session gives none.
 
 ## 12-12 EXACT NEXT STEP (ENG-TOOLS stopped on the lead's ruling (B), 10:09 PM ET; steps 1-4 and 6 DONE 12-13 above, step 5 is the next step)
 Code head **5292ced978231581ab7490f471be4749937c6ba1** is NOT accepted: one red of its own is left, and castBots has not run on it.
