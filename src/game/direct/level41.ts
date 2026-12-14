@@ -160,6 +160,8 @@ const LIP_CLEAR = 18;
 /** the creep catch's stair back to the near lip: two steps, a third of the drop each (under a single jump's safe rise, SAFE.rise1:
  *  the child's short hop missed one step of 115 and was rescued, castBots seed 14), each this wide, against the near face */
 const CREEP_STEP = 120;
+/** the curb at the cut ledge's end (px): under a single jump's safe rise, under his feet as he hangs from the root (170 - 86) */
+const CURB = { w: 40, h: 50 } as const;
 /** the first rock's cycle (its long first warning) */
 const ROCK_A_CYCLE = { every: 6.5, warn: 2.4 } as const;
 
@@ -264,7 +266,9 @@ function layout(s: Setting): DirectLayout {
       },
       {
         name: '3 the first ledge', x0: R2_X, x1: p0,
-        floors: [ground(R2_X, p0, Y.r2), ...left.floors],
+        // (a low rock CURB at the cut ledge's broken end, under the root's start: a walk ends at it, so the way on is up onto the root,
+        //  never a walk off down the catch's stair)
+        floors: [ground(R2_X, p0, Y.r2), { x0: p0 - CURB.w, x1: p0, y: Y.r2 - CURB.h, style: 'moss_stone' }, ...left.floors],
         climbs: [climbTo({ x0: R2_X, x1: p0, y: Y.r2 }, crackLedges[crackLedges.length - 1].y)],
         lips: left.lips,
         panels: [{ id: 'cost.ledge', x: X.ledgePanel, floor: Y.r2 }],
