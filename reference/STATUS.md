@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -47,8 +47,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): t-eng-route39 jobs 11-11e, the 3-9 release reds. 34f8b6955 = job 11d GREEN (diff
-  OPENED). Final accept logs ~4:10 PM. Next: the sideways overhang camera for 4-1, on its own branch from ENG-W4's job 1 hash.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 11-11e ACCEPTED (accept.ts PASS on 34f8b6955). JOB 12 GO 4:21 PM: the sideways
+  camera shows a shelter over him (briefs-1214/eng-cam41.txt), t-eng-cam41 from 764d498af; budget 1 h 15, hard stop 2 h.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5 (release, xhigh): release-0.10.11, tools at b545925fe; pre-applying both deltas in scratch.
 - ENG-W4 session_01FhBbYLYCDMv8FSpUYk35ms (engine): job 1 = the World 4 base t-eng-w4base 764d498af (merges e8a379844 + 764d498af). Touched
   set + drawcheck running (budget 1 h 15 from 2:39 PM ran out at 3:54 PM; hard stop 4:39 PM). Then 1b (the mist's foot), 1c (the skill
@@ -322,3 +322,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   49394878716 queued on e0b7ba89a (CHECKED). Then dea03d052 = REL's logs [skip ci], reference/ only (CHECKED). Re-run list started: drawcheck
   48 alone, drawcheck 3-9, castBots 3-9 1-40 / 2-1 / 2-7 both, validate+world1, the builds + chunkcheck, build:store, clipcheck,
   sayspage, then the test link + smoke and 4 page plays.
+- 4:20 PM: ENG-CAM39 ACCEPTED: `accept.ts t-eng-route39 34f8b6955 --kind engine --base 7d034fe98` PASS (touched 30 files 296/296; lock
+  102/102); the tip e26902c62 is logs only (code diff 0 lines, CHECKED). JOB 12 GO (the 4-1 sideways shelter camera). DIRECT-41 CLASSIFIED
+  child Easy seed 8 (REPORTED, traced): the CREEP, not the master (x 6632-7234 = the creep's pit). The child walks down the catch's stair
+  into the catch and heads for the far side, never back up to the root. (a) the stair invites a walk-off; (b) the bot never heads back to a
+  root's start from a dip (firsttimer.ts:2918). RULED (2): the creep uses Beat.softWater (3-2's proven soft catch: a miss splashes him back
+  onto the near lip, no life); the hops and the crumble keep their ledges. Bar: stills of a miss both shapes that SHOW what caught him;
+  castBots 1-40 both 360/360, 0 rescues. CARRIED engine item: the bots' go-back skill (a catch stair is fair design elsewhere).
