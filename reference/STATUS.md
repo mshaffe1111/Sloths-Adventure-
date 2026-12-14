@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -351,3 +351,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   for (i) a ~190 rock mass (the claw toy 4-82's proven use) and (ii) an 80 px lip overlap; (iii) a new painted piece only if neither reads
   as one broken ledge. Also in data: the creep mist's top up 50 px (the catch steps sit in the white); the stills script's MISS frames now
   let go.
+- 4:41 PM: 3-9 RELEASE (e0b7ba89a): CI 49394878716 at 15 success, 0 red, 15 running (CHECKED by job list). REL REPORTED: test (5)
+  914/914 (#5 petals, #6 ring GREEN), test (2) 896/896 (#1-#3 GREEN), the gates job green (coveragecheck PASS = #4, clipcheck, knowncheck,
+  generality 26/26, chunkcheck), gates/drawcheck green. Local: drawcheck 48 alone PASS, drawcheck 3-9 PASS, castBots 3-9 1-40 both 360/360,
+  0 rescues, 0 under 120 s, 0 dark.unlit (#7 GREEN; vs freeze 1 only the two unlit rows differ), castBots 2-1 + 2-7 216/216 row-for-row
+  identical to freeze 1; validate+world1 41/50, the same 9 known fails as freeze 1 (validate.test is not in CI; carried under Next 4,
+  ENG-ROUTE); BASE_PATH build + chunkcheck PASS; build:store PASS. Running: clipcheck, sayspage, then step 8 (test link + page plays).
