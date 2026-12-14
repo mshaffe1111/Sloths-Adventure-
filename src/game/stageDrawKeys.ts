@@ -5,7 +5,7 @@
  * gate judges what the test judges (ENG-36R: registrycheck read only foe: and props2, and 3-6's missing row passed it).
  */
 import type { GeneratedStage } from './stageGenerator.ts';
-import { stageAnims, stageExtras, stageRails } from './sheetWarm.ts';
+import { stageAnims, stageExtras, stageFriends, stagePainted39, stageRails } from './sheetWarm.ts';
 import { throughFloor } from './w3CapsArt.ts';
 
 export function stageDrawKeys(st: GeneratedStage): string[] {
@@ -27,6 +27,8 @@ export function stageDrawKeys(st: GeneratedStage): string[] {
     ...(w2New ? ['w2-new'] : []),
     ...(st.gaits?.length ? ['giant'] : []),
     ...(stageRails(st as never) ? ['rail'] : []),
+    ...(stagePainted39(st as never) ? ['w39'] : []),
+    ...(stageFriends(st as never) ? ['friends'] : []),
     ...hum,
   ];
 }
