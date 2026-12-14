@@ -1,5 +1,21 @@
 # DIRECT-39: 3-9 "Everyone Who Hurried", the whole level as data
 
+**EXACT NEXT STEP (Sun 12-13, written 9:35 PM ET; head 88e159c66, code 36b3dd521):** the level's lay is final; what is left is the
+engine's. When ENG-CAM39 sends the hash for the three frames below: merge it by hash (--no-ff) on t-direct-39, tsc + the touched tests,
+then `PB_MOMENTS=1 PB_CARDS=1 node reference/qa-reports/DIRECT-39/trace/pagebot-cards.mjs 3-9 adult normal <upright|sideways> <out> <port>`
+on a fresh vite port, both shapes; LOOK at the bat-*.jpg (the bat card, every poll), calm-*.jpg (the cub) and card-*.jpg frames; drawcheck
+3-9 both; castBots 3-9 1-12 both if it touches the camera or the lessons. Files go in cam39c/final-<head>/.
+
+**Pass 3 on 36b3dd521 (all engine hashes of 12-13 merged: ENG-CAM39 jobs 5, 6, 6b, 7, 8, 8a, 8b(i), the upright bat box, 9; ENG-BAT job
+7):** tsc clean; tests 126/126; drawcheck 3-9 PASS both ways; castBots 1-12 both every line 12/12, 108/108 shrine, 0 rescues, min 157.3 s.
+PASS on the real page, both shapes: the collar card is the cub's calmed line, up at the calm with the cub on the bough beside him
+(calm-*/); the cub's whole calm on the bough top (and calmed mid-climb it homes up its post first: cubhome.mts); the fight lesson gone;
+the aside after the cub's walk; no move tip away from its spot; the bat card off the bat when it comes up. STILL FAILING (engine, sent):
+(1) the bat's calmed card stays up ~12 s, to x~6,300, the bat long off screen (bat-upright/bat-12, bat-sideways/bat-03); (2) sideways
+that card is placed again and JUMPS (bottom, then mid, then top) while up (bat-sideways/bat-04..07); (3) "Flick up by the post to grab
+on." is up while he already hangs on the root (cards-*/card-18). Lay changes tonight, each on the lead's ruling: her collar line is the
+cub's `say.calmed`; his reply on `want:cub:collar`; the 3-9 aside on `want:cub:done` (wayside.ts).
+
 **DONE on the lead's GO (Sun 12-13 4:05 PM ET):** merged the ONE hash ee47a6465 (t-eng-bat-56: ENG-LIP's accepted 15b77e5b4, ENG-BAT's
 accepted e9ad5b76e, and ENG-BAT jobs 5 + 6, PROVISIONAL until ENG-BAT's checks pass) as 10d8d2fe1; friendsHarness.ts (3-77) unchanged, so
 no chimney number moved. Every check below on 10d8d2fe1 (each log's first line names it). The whole unit suite skipped on the lead's word
