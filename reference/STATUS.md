@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -50,8 +50,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
   Job 5 2d39bee2b read; job 6 ce4a92363 + 6b a352cc8b3 checks finishing. JOB 7 (7:55 PM): 7a a line that stepped aside is dropped once
   he has walked past the spot it was up at; 7b a calmed want stays framed ACROSS while its calmed card is up; 7c measure "A flag!" late.
-  JOB 8 code a70ceb641 (lessons carry their thing's x), its bar by ~8:45 PM; then JOB 8b (Dot's perch clear of the want her line is
-  about; measure the "Can we hurry?" restarts). Hard stop 9:30 PM.
+  Jobs 8 a70ceb641, 8b(i) a9f320002, (a) 928fc7eff 'taught means shown', aa185a720 the calmed bat's box (all READ by the lead). 8b(ii)
+  closed: one queue, the hurry line said once (the +N badge). JOB 9: (a) the sideways bat card's end on the bat's head; (b) a lesson
+  whose move he is already doing is stale. Hard stop 10:30 PM; the 1-1 lesson check by 11:00 PM beside the release.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, t-direct-39: FINAL so far be7da629a (code dd636c7a6 = ce4a92363 merged). Waits for 6b's
@@ -313,3 +314,12 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   CORRECTION: there is no rope at 5900-6400 (base said it at 5151 near no rope at all). "A flag!" now said at x 6697/6632 (flag 6300):
   dropped unseen at flag 2200, handed back, taught at the next flag. The calmed bat card clear of the (now correct) bat box every sample
   g 16.6-19.2, both shapes. Final checks on aa185a720 running; the hurry trace queued.
+- 9:23 PM DIRECT-39 pass 2 on a40ae600c (code f073cee07 = aa185a720 merged), REPORTED: tsc, tests 124/124, drawcheck PASS both, castBots
+  1-12 both every line 12/12, 108/108 shrine, 0 rescues, min 157.3 s (adult/middle medians +0.4-3 s, the cub's calm clock). The cub's
+  whole calm PASS both shapes (y 836 on the bough; the homing case forced headless, cubhome.mts: straight up its post x14880, lies at 836);
+  the upright bat card PASS. The lead LOOKED, CONFIRMED two: (1) sideways card-04-x3834: the bat card's right end touches the bat's head
+  and an eye; (2) sideways card-18-x18614: "Flick up by the post to grab on." up while he already hangs on the root. The lead CHECKED
+  level39.ts: 3-9's only ropes are the bat's hook 3735-3810 and the root 18570-19110 (ENG-CAM39's correction right; the earlier
+  "rope at 5900-6400" was wrong, the lead's and DIRECT-39's). DIRECT-39's "restarts" come from its bot's Dot shadow (keys by id) and the
+  +N badge: one queue, each line started once (ENG-CAM39's trace, accepted). JOB 9 to ENG-CAM39 (hard stop 10:30 PM); DIRECT-39 pass 3
+  (cards both shapes; hard stop 11:15 PM). M3 ~11:15 PM; REL then; "push" Matt's morning.
