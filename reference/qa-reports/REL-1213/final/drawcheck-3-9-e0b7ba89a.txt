@@ -1,3 +1,20 @@
 # drawcheck-3-9 on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2
 Mon Dec 14 16:35:20 EST 2026
 draw check: 3-9 at q0, upright and sideways, 4 spots each
+[port 21:36:17] 3-9 port 39s 4 spots, 32 counted frames, 133 sites 
+[land 21:36:19] 3-9 land 39s 4 spots, 32 counted frames, 126 sites 
+
+✓ 3-9 port
+✓ 3-9 land
+  note shrunkOver2_5x 5.38 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.75/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/batArt.ts:185 (drawBatSweep) 0.59/frame  | ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (59 s; raw results in /tmp/drawcheck-zmsRvP)
+EXIT 0
+Mon Dec 14 16:36:19 EST 2026
