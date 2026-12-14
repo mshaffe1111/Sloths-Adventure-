@@ -1,0 +1,11 @@
+castBots 4-1, seeds 1-40; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 40/40; under the floor 0; time median 124.9 s (min 118.4); hits 44 lives 0 (rock 44); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 116.8 s (min 114.5); hits 27 lives 0 (rock 27); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 118.2 s (min 116.5); hits 64 lives 0 (rock 64); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 114.6 s (min 112.9); hits 51 lives 0 (rock 51); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 37/40; under the floor 0; time median 278.3 s (min 254.2); hits 205 lives 14 (rock 219); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 35,14,4)
+child  easy   PASS 40/40; under the floor 0; time median 193.5 s (min 181.3); hits 54 lives 0 (rock 54); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 151.5 s (min 144.8); hits 55 lives 0 (rock 55); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 142.2 s (min 134.6); hits 29 lives 0 (rock 29); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 134.4 s (min 128.8); hits 47 lives 0 (rock 47); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
