@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -196,3 +196,12 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   means a rock's coming. Under the ledge, quick!"; the name 'Out of the Gorge', its line kept.
 - 2:39 PM: STARTED ENG-W4 and DIRECT-41 (4 lanes: REL-1213, ENG-CAM39 closing on 11b, ENG-W4, DIRECT-41). DIRECT-42 takes ENG-CAM39's lane.
   RULES.md v4, CLAUDE.md and the release card now say Matt 12-14 (more than one level at a time, side-by-side levels on one base).
+- 2:41 PM: REL REPORTED reds #5 petals.test:71 ('3-9: 6030 px from 7020', limit 2080) and #6 ringKillsCounted.test:20 (pinned to the OLD
+  3-9's ring), CI test (5) 151930357206; and local miss #7 castBots 3-9 dark.unlit at the x 19250 rim (expert N s16, middle N s23).
+  REL's local set otherwise green (REPORTED): drawcheck 48/48 PASS, castBots 3-9 360/360 shrine 0 rescues 0 under 120 s, 2-1 and 2-7
+  108/108, validate+world1 only ENG-CI's named 9, builds + chunkcheck + store build PASS, clipcheck PASS; sayspage 3-9 CANNOT RUN.
+  #5 #6 #7 -> DIRECT-39 JOB 5 on t-direct-39 after b0b5e3613 (petals in data; the ring test by property, or back to the lead if no
+  stage lays a ring; the landing lit or the drop gone), budget 1 h. ENG-CAM39 11b IN: t-eng-route39 76bb75341 (pangolinMum entry, bot
+  FirstTimerRun.ballPlan, channel null; coveragecheck PASS; touched f49a2ddc3 144/144; REPORTED); its accept logs ~3:00 PM.
+  #5 and #7 change 3-9's game data: REL's 3-9 runs re-run on the new head; other stages' runs may carry by identity diff. 3-9's push
+  window holds at 6:30-8:30 PM, now likely its later half.
