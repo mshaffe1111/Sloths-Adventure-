@@ -157,6 +157,9 @@ const ROOT = { over: 160, up: { normal: 170, easy: 170 } } as const;
 const CATCH = { hop: { normal: 100, easy: 80 }, crumble: { normal: 120, easy: 100 }, creep: { normal: 230, easy: 210 } } as const;
 /** a chunk's rock stands this far past the root's end (px: 4-82's cut ledge, 18) */
 const LIP_CLEAR = 18;
+/** the white's top under the creep and on (px under the first ledge's line): his body shows over it when he stands on the creep's
+ *  catch (its feet in the white: a player sees what caught him), and the stair back shows (50 hid him in the catch, the round-6 stills) */
+const MIST_DOWN = 150;
 /** the creep catch's stair back to the near lip: two steps, a third of the drop each (under a single jump's safe rise, SAFE.rise1:
  *  the child's short hop missed one step of 115 and was rescued, castBots seed 14), each this wide, against the near face */
 const CREEP_STEP = 120;
@@ -285,7 +288,7 @@ function layout(s: Setting): DirectLayout {
         ],
         lips: right.lips,
         // (one band from the creep's pit to the world's end: two bands side by side showed a seam where their clouds restart)
-        mist: { x0: p0, x1: X.width, top: Y.r2 + 50 },
+        mist: { x0: p0, x1: X.width, top: Y.r2 + MIST_DOWN },
       },
       {
         name: '5 pitch 3, the hop gaps and the crumble', x0: FAR_END, x1: FOOT.x1,
