@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -233,3 +233,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   DIRECT-41 REPORTED: laid locally, layDirect clean both, castBots s1-4 every tier to the shrine, but PLAY time ~1:00 (holds excluded).
   RULED its length bar = STAGE-RULES.md:84 (climbs 20 s short): no run under 100 s on any roll, quick median >= 1:50 of play; grow
   real pitch content only. (Its time stamp read 3:16 PM against the lead's 2:52 PM: told to use date and say if its clock is off.)
+- 2:56 PM: REL's merge method APPROVED (delta since M3 by diff|apply --3way, identity check, quick sight, lock --intended 3-9; ruling A
+  for every added report picture over 1 MiB: 0 so far). DIRECT-39 #10 STOPPED, REPORTED with proof: nothing preloads w39Art or
+  friendsArt (load on first ask / at piece start: the stand-in can show in the first frames), and sheetWarm.ts:63 stageAnims claims a
+  sprite sheet for every enemy. Its row is now ['foe:jaguar']. ENGINE JOB 11e to ENG-CAM39 (order 11c, 11e, 11d): stageAnims skips
+  creatures w39Art/the want kit draw (by property); a preload key for w39Art and friendsArt read from what a stage lays; fresh-load
+  stills (no stand-in) + a planted removal caught; 50 min. 11e touches shared engine files, so the carry narrows: drawcheck 48 re-runs.
+  DIRECT-39 #5 #7 #8 done (castBots 1-40 green, 0 dark.unlit: REPORTED); its FINAL bar running.
