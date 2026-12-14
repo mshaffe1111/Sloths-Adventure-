@@ -1,0 +1,13 @@
+{"stage":"1-2","bot":"adult","setting":"normal","orient":"upright","wall":135,"end":"stranded","g":127.5,"x":19413,"exitX":29719,"lost":[],"hits":0,"rescues":3,"rescueWhy":[{"t":35,"x":3480,"y":535,"stuck":"{\"x\":3791,\"y\":616,\"t\":35,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":80.6,"x":12366,"y":516,"stuck":"{\"x\":12456,\"y\":570,\"t\":60.6,\"dur\":20,\"what\":\"the way on is 73 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":127.2,"x":19502,"y":527,"stuck":"{\"x\":12456,\"y\":570,\"t\":60.6,\"dur\":20,\"what\":\"the way on is 73 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[177,177],"endText":"×3 36 /43"}
+  SAID 4.8s x143: DotShe said don't stop to smell the flowers. Picking's different.Tap here when you've read it. I'll wait!
+  SAID 6.5s x591: Dot+1She said don't stop to smell the flowers. Picking's different.Tap here when you've read it. I'll wait!
+  SAID 8.1s x1003: DotFlick up to hop up or over.Skip tips
+  SAID 16.8s x2661: DotOoh, thorns. Don't touch those, not even a little.
+  SAID 19.3s x3124: Dot+2Ooh, thorns. Don't touch those, not even a little.
+  SAID 20.3s x3400: Dot+3Ooh, thorns. Don't touch those, not even a little.
+  SAID 30.1s x3648: DotHop on and let the mushrooms do the jumping!
+  SAID 31.6s x3723: Dot+2Hop on and let the mushrooms do the jumping!
+  SAID 32.6s x3543: Dot+1Hop on and let the mushrooms do the jumping!
+  SAID 35.2s x7001: DotRun first, then flick up and forward!
+  SAID 89.3s x15801: DotThere's something down by the roots...
+EXIT 0

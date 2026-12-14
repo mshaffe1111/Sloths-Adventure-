@@ -1,6 +1,6 @@
-# ENG-CAM39: wants kept in view and clear of Dot; Dot's lines about them on time; lessons taught where they belong (jobs 1–9)
+# ENG-CAM39: wants kept in view and clear of Dot; Dot's lines about them on time; lessons taught where they belong (jobs 1–10)
 
-Branch t-eng-cam39, base ee47a6465. Final code head **61f9fbdac**. Briefs: reference/handoffs/briefs-1213/eng-cam39.txt, then the
+Branch t-eng-cam39, base ee47a6465. Final code head **61f9fbdac**; job 10 on its own branch t-eng-cam39-j10 @ **6d5cf7b7a** (cut from 61f9fbdac; unit-tested, page run below, not yet locked or accepted). Briefs: reference/handoffs/briefs-1213/eng-cam39.txt, then the
 lead's messages for jobs 2–9 (12-13, 17:18 → 21:34 ET). Every fix is by rule: no stage id, world or x (generalitycheck PASS).
 
 ## What changed, by job (code hash: the rule; test RED on the hash before, GREEN after)
@@ -20,6 +20,7 @@ lead's messages for jobs 2–9 (12-13, 17:18 → 21:34 ET). Every fix is by rule
 | fix | aa185a720 | A calmed bat's box is where it is drawn: turned the right way up, under its grip (hangBatBox upright) | wantLines 9/10 → 10/10 |
 | 9 | f6ea5573f | (a) a card that comes to cover a want is placed again (cardOnWant); (b) the rope lesson is stale while he hangs, not picked then, not taught at a rope he has used (ropesToTeach) | dotGuidePlace 16/17 → 17/17; dotTeach 11/12 → 12/12 |
 | 9b | 61f9fbdac | A lesson card up whose move he is now doing ends at once; under its minimum time it is handed back unseen | dotTeach 12/13 → 13/13 |
+| 10 | 6d5cf7b7a (branch t-eng-cam39-j10) | A want's line is about its want: once every want it is about has been out of the camera's view for 1 s (WANT_AWAY_MS), the line ends (under its minimum time: dropped unseen), a waiting one is dropped; a card whose subject is out of view is ended, never re-placed (engine wantInView, TickEnv.away) | wantLines 10/11 → 11/11; wantCamera 14/16 → 16/16 (both shapes) |
 
 Measured, no code: 3 (the collar card's cub was off screen, not covered: the level re-laid it), 7c (the flag lesson waited behind a
 story line: became job 8), 8b(ii) (ONE GuideQueue in the game; the second queue in traces is the test bot's own DotShadow,
@@ -35,13 +36,44 @@ tools/inspect/firsttimer.ts:1266; "Can we hurry?" is sent and started once; the 
 - Job 9 (job9/): see the final page run below.
 
 ## Final checks on 61f9fbdac
-FINAL
+Run on 61f9fbdac in scratch trees, 12-13 21:35–22:1x ET (logs/):
+- drawcheck 3-9 alone on scratch 9744b54d7 (t-direct-39 a40ae600c + 61f9fbdac): **PASS** both ways (land 126 sites, port 133), EXIT 0
+  (logs/drawcheck-3-9-61f9fbdac.txt).
+- Touched set / tsc / generalitycheck / lock (16 layouts vs the db2b3351a record): still running at 21:52 ET (1144 tests so far, 0 failing); the result goes in the next commit.
+- Real page, 3-9, both shapes (logs/page-3-9-61f9fbdac-*.txt): cleared, pageErrors 0. **Root rope card** "Flick up by the post to grab on."
+  (upright g151.1 x18672, sideways g150.7 x18689): NOT shown while he hangs. At its only sample its box is 0 wide (coming in), at the
+  next it is gone, and the still 0.8 s later shows him hanging with no card (job10/61f-*-root-hanging-no-card.jpg). PASS both shapes.
+  The calmed bat's card stays up 16.4–28.8 s upright and 16.7–29.5 s sideways, and moves six times sideways after the bat leaves the
+  view at 20.1 s. That is the lead's job 10 FAIL 1/2, fixed below.
+- Disclosure: the touched/lock run and the drawcheck/page runs went side by side (two long runs at once, against the brief).
+  drawcheck counts canvas calls, not time; the page runs read lines and boxes, not frame times.
+
+### Job 10 (t-eng-cam39-j10 @ 6d5cf7b7a): real page, 3-9 both shapes, vs the 61f9fbdac run
+Scratch 0bafd387b = 9744b54d7 + 6d5cf7b7a, never pushed; logs/job10-page-3-9.txt.
+| shape | bat leaves view | bat card 61f9fbdac | bat card j10 | card moves after the bat leaves |
+|---|---|---|---|---|
+| upright | g 19.6 | 16.4 → 28.8 | 16.6 → seen 20.1, gone 20.6 | 61f: none; j10: none |
+| sideways | g 19.8 | 16.7 → 29.5 | 16.7 → seen 20.3, gone 20.8 | 61f: 6 (22.1 → 29.5); j10: **none** |
+Nothing else lost: the same 18 (upright) / 19 (sideways) lines in both. The flag lesson, "Can we hurry?", the cub's calm and collar
+lines, and the trunk and root cards keep their spans within sampling (±0.5 s). Both cleared, pageErrors 0. Unit tests: wantLines 11/11,
+wantCamera 16/16, dotGuide 24, dotGuidePlace 17, dotTeach 13, helpLadder* 36, climbDownLesson 2, lessonResume 2; tsc EXIT 0.
+NOT yet run on 6d5cf7b7a: the touched set, generality, the lock, drawcheck, accept.
 
 ## 1-1 / 1-2 lesson check
-ONEONE
+- 1-1: cannot measure lessons with the adult bot. It falls back 3 times at x 283, and its rescue puts it ~26,000 px on (see "Found, not mine").
+- 1-2 upright, adult bot, real page (logs/page-1-2-*.txt). Base: scratch t-direct-39 27f4722f9 + eba45cbb1 (job 7, before jobs 8–9b).
+  Fix: a40ae600c + 61f9fbdac. Both end "stranded" at x ~19,450, g ~127 (the bot, the same place both times), pageErrors 0.
+  Base says 6 lines; 61f9fbdac says the same 6 at the same places, **plus** "Flick up onto the mushroom to bounce." (g42.7 x8556) and
+  "A flag! Fall, and you start again here." (g74.8 x12475), which the base never taught. Nothing lost.
 
 ## Not done / exact next steps
-NEXT
+1. t-eng-cam39-j10 (6d5cf7b7a), Monday: the touched set + tsc + generality, the lock (`lockall.ts --layouts 16 --check lock-db2b.json`),
+   `DRAWCHECK_SCENARIOS=3-9 node tools/perf/drawcheck.mjs` on a40ae600c + 6d5cf7b7a, then
+   `npx tsx accept.ts t-eng-cam39-j10 6d5cf7b7a --kind engine --base ee47a6465` (needs logs/touched-6d5cf7b7a.txt + logs/lock-6d5cf7b7a.txt).
+2. What moved the card sideways is named from the code, not pinned on the page. With the old rule, the job 7b across-frame ends once
+   he passes WANT_NEAR, the view returns to him, and he comes under the card, so `cardOnHim` re-places it. A page trace of
+   cardOnHim/cardOnWant on 61f9fbdac would pin it; job 10 removes the move either way (an out-of-view subject's card ends).
+3. 1-1 lessons need a bot that does not skip the stage (or a seeded start past x 283).
 
 ## Found, not mine
 - tools/inspect/firsttimer.ts:8310 reads `process.env.FT_BROKEN` with no `typeof process` guard: on the real page the bot throws
@@ -56,6 +88,9 @@ NEXT
 - A keep-out box must be what is DRAWN in every state (the calmed bat is drawn upside down from the hanging one); test the box
   against the art's own numbers, not against the fix.
 - 'Seen' must mean SHOWN: marking a lesson seen when it is sent lost it for good once the queue dropped it.
+- A line about a thing lives only while that thing is on screen: a card that re-places itself to stay clear can still be talking about
+  nothing. End it; do not move it (job 10).
+- A bot's per-line row count is not a line's length: it counts badge changes. Compare spans (first and last sample), never rows.
 
 ## Hours and cost
-HOURS
+Started 16:28 ET (12-13); this commit 21:52 ET. Cost so far: $61.57 (session usage at 21:44 ET). Final line at the stop.

@@ -1,0 +1,23 @@
+# job 10 page run: 3-9 adult normal, PB_CARDS, on scratch 0bafd387b = t-direct-39 a40ae600c + 61f9fbdac merge 9744b54d7 + 6d5cf7b7a (never pushed), vs the 61f9fbdac run (scratch 9744b54d7). Bot: pagebot-cam39.mjs (DIRECT-39's pagebot-cards.mjs + wants/card/view log). Run 2026-12-13 21:44-21:50 ET.
+# bat out of view = first sample with the bat's x 120 px or more outside the camera view (view x .. x + css width / zoom)
+=== upright: 61f9fbdac 18 lines, j10 18 lines; end61 175.4 j10 end 175.2 done='shrine'
+  61f bat card first 16.4 last seen 28.8; bat out of view from g 19.4; moves after out: []
+  j10 bat card first 16.6 last seen 20.1; bat out of view from g 19.6; moves after out: []
+=== sideways: 61f9fbdac 19 lines, j10 19 lines; end61 174.7 j10 end 174.5 done='shrine'
+  61f bat card first 16.7 last seen 29.5; bat out of view from g 20.1; moves after out: [(22.1, (247, 425, 99, 145)), (22.6, (242, 420, 88, 135)), (27.9, (116, 294, 88, 135)), (28.5, (110, 288, 88, 135)), (29, (63, 241, 128, 175)), (29.5, (27, 205, 128, 175))]
+  j10 bat card first 16.7 last seen 20.3; bat out of view from g 19.8; moves after out: []
+
+# full SAID log diff (distinct lines; row counts differ only by the bot's +N badge sampling, checked: More room / Can we hurry / They came back keep the same span)
+== upright: distinct 61f 18 / j10 18; SAID rows 61f 43 / j10 38
+  rows 3->1 first (6.7, 1808)->(6.8, 1798) last (10.2, 2775)->(6.8, 1798): More room for us.
+  rows 4->3 first (16.4, 3898)->(16.6, 3935) last (26.6, 6399)->(20.1, 4902): Look! It's copying you.
+  rows 5->4 first (82.0, 11306)->(82.2, 11321) last (87.0, 12036)->(87.2, 12144): Can we hurry? Just a little?
+  rows 3->2 first (146.6, 18332)->(146.2, 18332) last (148.5, 18431)->(147.8, 18431): They came back. For us!
+== sideways: distinct 61f 19 / j10 19; SAID rows 61f 48 / j10 45
+  rows 4->3 first (16.7, 3811)->(16.7, 3898) last (27.3, 6405)->(20.3, 4912): Look! It's copying you.
+  rows 4->2 first (146.0, 18343)->(145.8, 18343) last (150.2, 18604)->(147.6, 18431): They came back. For us!
+/tmp/claude-0/s/666852615356/scratchpad/pb22-sideways.txt:"pageErrors":0
+/tmp/claude-0/s/666852615356/scratchpad/pb22-upright.txt:"pageErrors":0
+# bat card end, j10: last sample with the card vs first sample without it
+  upright: card seen at g 20.1 (box [16, 214, 150, 202]), gone at g 20.6 (bub '', card None)
+  sideways: card seen at g 20.3 (box [333, 511, 288, 334]), gone at g 20.8 (bub '', card None)
