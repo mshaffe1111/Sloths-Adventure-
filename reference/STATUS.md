@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -267,3 +267,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   collar reads homeAt, wantRow.test.ts:304 setup waits for the post + cool = 99 for the sit, assertion untouched). Want tests 58/58,
   wantCalmHome RED 3 on base / GREEN (REPORTED). The lead READ the diff and ran a trial merge onto t-direct-39 f64b5de94: clean.
   Sent to DIRECT-39 (merge; re-shoot LOOKS at the homing path: a straight line to the post, never through the slab or trunk).
+- 8:21 PM DIRECT-39 merged 881e5fc87 (1c4400b4b; tsc, tests 122/122, REPORTED); re-shoot waits for 8b(ii) or 9:35 PM. ENG-BAT checks on
+  881e5fc87 (REPORTED): touched vs eba45cbb1 6 files 60/60; castBots 3-9 1-12 base 4f7a65ba2 vs +fix: every line 12/12 both, 0 under the
+  floor, medians +1-3 s; real page: the cub calmed on its post this run (lie/collar at y 836 on the bough, go/lift/done at 1046), so the
+  mid-climb case stands on the unit test only (its own note). Lock + drawcheck + accept.ts (base eba45cbb1) by 9:00 PM.
