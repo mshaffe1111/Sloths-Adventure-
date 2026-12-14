@@ -1,0 +1,24 @@
+ENG-CAM39 JOB 13b: THE MIST BAND'S ENDS ARE SOFT (4-1's creep; every World 4 mist band). Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Times from `TZ=America/New_York date '+%-I:%M %p'`.
+START only after job 13's accept is logged. Branch: t-eng-cam41 at job 13's accepted head.
+
+WHY. DIRECT-41's pics-r7 11c sideways (t-direct-41 aef01a826): the creep's white mist band starts at a hard straight vertical line at
+the pit's near edge. The band draws in front of every platform, so nothing covers its end; moving it in the data only puts white over
+rock. The lead LOOKED: it reads as a cut, not mist.
+
+THE RESULT TO REACH (how is yours):
+- A mist band's left and right ends fade out over a soft, uneven edge (no straight vertical line at either end), both shapes, using the
+  painted mist-band.webp (no new painting, no code-drawn stand-in for the mist's look).
+- Where the band meets a wall it still reads as mist against rock, and the white over the pit itself is as dense as today, so the
+  danger reads the same (no fade where he can fall).
+- No solid, no hurt zone, no camera change; the lock must not move. Every band's middle draws as today.
+
+THE BAR (logs in reference/qa-reports/ENG-CAM39/job13b/, first line names the hash):
+- A test RED on job 13's head and GREEN on yours: a band's end columns are not a hard step in alpha (say the measure), and its middle
+  over the pit keeps today's alpha. Plant a fault; show it red.
+- tsc EXIT 0; generality PASS; touched set vs job 13's head; lock (lockall --layouts 16) unchanged; drawcheck 4-1 both ways.
+- Stills from the real game at 844x390 and 390x844 at each band end on 4-1 (the creep's both ends), before and after side by side.
+  LOOK at each and say plainly what looks rough.
+- REPORT one page: reference/qa-reports/ENG-CAM39/job13b/REPORT.md.
+BUDGET 40 min from GO, hard stop 1 h. A fix that needs level data or a new painting: STOP and tell the lead.
+NOT YOURS: any level's data, the painted files, release-0.10.11, main.
