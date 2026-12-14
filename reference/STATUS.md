@@ -86,6 +86,10 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
    lines on one moment); the 3-9 collar card was missed by the lead's 4:20 PM look (checked the line, not its subject);
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
+   The page bot (tools/inspect/firsttimer.ts:8310) reads process.env.FT_BROKEN without the typeof-process guard: it crashes on the real
+   page when 1-1's opening falls back from a jump 3 times (ENG-CAM39 12-13; patched in its scratch only); the bot's Dot shadow keys laid
+   lines by id while the game keys them by words, so its 'said' list misleads (12-13); a card stays up ~3x its read time untapped and
+   lessons wait behind it (3-9's bat card ~10 s).
 5. Small/old: the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); the bots' set-down and fall-back loops on
    4-2 middle N 4, 4-5 kid N 2, 6-3 adult N 2, 6-7 adult N 3, 9-5 child N 2 and 8 (on ENG-LIP's head; life respawns and short nudges); walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
    refuses walkable joints on Easy (ENG-TOOLS 12-12); the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
@@ -329,3 +333,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   (b) lessons.ts: lessonStale('rope') while he hangs, pickLesson never picks it while he hangs, engine ropesToTeach leaves out ropes
   he has hung on this run. dotGuidePlace 16/17 -> 17/17, dotTeach 11/12 -> 12/12 (REPORTED). The lead READ the diff; trial merge onto
   t-direct-39 a40ae600c clean. DIRECT-39 PASS 3 now (cards both, drawcheck, watch for a jumping card; hard stop 11:15 PM).
+- 9:26 PM ENG-CAM39: the 1-1 lesson check had not run because the page bot CRASHES on 1-1 (firsttimer.ts:8310, process.env without its guard;
+  a harness bug, base and fix alike; the earlier timeout: 1-1's prologue). Patched in its scratch only; 1-1 upright base vs fix rerunning,
+  report by 11 PM. Carried to Next item 3 (the bot guard, the shadow's keys, the long untapped card).
