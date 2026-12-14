@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -240,3 +240,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   creatures w39Art/the want kit draw (by property); a preload key for w39Art and friendsArt read from what a stage lays; fresh-load
   stills (no stand-in) + a planted removal caught; 50 min. 11e touches shared engine files, so the carry narrows: drawcheck 48 re-runs.
   DIRECT-39 #5 #7 #8 done (castBots 1-40 green, 0 dark.unlit: REPORTED); its FINAL bar running.
+- 3:14 PM: ENG-CAM39 11c f700e5ee0 diff OPENED by the lead: zones.test reader counts DIRECT_ZONE_ROWS {spores, dark} + a test holding that
+  list to lay.ts's own zones.push loops (REPORTED: base 19/20 -> 21/21; planted 'wind' leak caught). Its 76bb75341 accept logs in
+  (touched 183/183, lock 102/102 vs its 7d034fe98 record). 11e (preload) running, then 11d. DIRECT-41 REPORTED two PIECE faults in its
+  first 4-1 stills: the mist band's foot (gorgePiece.ts:80: bare rock between the band and the fill, the fill's hard grey top) and the
+  leaf skill card's 'NEW SKILL!' header over its ribbon -> ENG-W4 jobs 1b and 1c after job 1. DIRECT-41 bases on job 1's hash, merges
+  1b/1c before its final stills. Its own fixes: rock A's overhang closer (one upright screen), band tops equal, rock stills re-shot.
