@@ -1,0 +1,6 @@
+# tsc 61f9fbdac0140573a49262685194ab29e18f9b34
+EXIT 0
+# generalitycheck 61f9fbdac0140573a49262685194ab29e18f9b34
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0

@@ -39,7 +39,10 @@ tools/inspect/firsttimer.ts:1266; "Can we hurry?" is sent and started once; the 
 Run on 61f9fbdac in scratch trees, 12-13 21:35–22:1x ET (logs/):
 - drawcheck 3-9 alone on scratch 9744b54d7 (t-direct-39 a40ae600c + 61f9fbdac): **PASS** both ways (land 126 sites, port 133), EXIT 0
   (logs/drawcheck-3-9-61f9fbdac.txt).
-- Touched set / tsc / generalitycheck / lock (16 layouts vs the db2b3351a record): still running at 21:52 ET (1144 tests so far, 0 failing); the result goes in the next commit.
+- Touched set (193 files): **1616 tests, 1614 pass, 2 todo (pre-existing), 0 fail**, EXIT 0 (logs/touched-61f9fbdac.txt). tsc EXIT 0;
+  generalitycheck PASS (logs/tscgen-61f9fbdac.txt). Lock, 16 layouts vs the db2b3351a record: **102/102 stages unchanged**, EXIT 0
+  (logs/lock-61f9fbdac.txt). Finished 22:12 ET. accept.ts NOT run on 61f9fbdac (the lead's call: Monday's accept on
+  t-eng-cam39-j10 @ 6d5cf7b7a, which holds 61f9fbdac, covers it).
 - Real page, 3-9, both shapes (logs/page-3-9-61f9fbdac-*.txt): cleared, pageErrors 0. **Root rope card** "Flick up by the post to grab on."
   (upright g151.1 x18672, sideways g150.7 x18689): NOT shown while he hangs. At its only sample its box is 0 wide (coming in), at the
   next it is gone, and the still 0.8 s later shows him hanging with no card (job10/61f-*-root-hanging-no-card.jpg). PASS both shapes.
@@ -93,4 +96,5 @@ NOT yet run on 6d5cf7b7a: the touched set, generality, the lock, drawcheck, acce
 - A bot's per-line row count is not a line's length: it counts badge changes. Compare spans (first and last sample), never rows.
 
 ## Hours and cost
-Started 16:28 ET (12-13); this commit 21:52 ET. Cost so far: $61.57 (session usage at 21:44 ET). Final line at the stop.
+Started 16:28 ET (12-13), stopped 22:13 ET: about 5 h 45 min. Cost: $61.57 by the session's usage figure (last updated by
+21:44 ET, so the true total is a little higher).
