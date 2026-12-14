@@ -557,16 +557,22 @@ export class GuideQueue {
    * front of what waits, behind the calmed line, to be said again in full: never lost while it still matters, but it waits as any line
    * does (`again`, not `back`): a lesson he has passed (env.stale), a move tip whose move he has done, a tip about a thing behind him
    * is dropped, never said again (job 6b: 3-9's "Slide your thumb down to climb down." came back with him 1,600 px past the vine); a
-   * stage's move tip still ends by its own passing rule (clear). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
+   * stage's move tip still ends by its own passing rule (clear); one with no place of its own keeps `at`, his x as it steps aside, as
+   * its place, so walking on past it drops it too (job 7a). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
    * behind a move tip he could not pass while seated on its bough (job 6)
    */
-  closeAbout(id: string, line: GuideLine | null, now: number): void {
+  closeAbout(id: string, line: GuideLine | null, now: number, at?: number): void {
     this.clear((l) => !!l.about?.includes(id), now, true);
     if (!line || !line.text || this.has(line.key, line.text)) return;
     const cur = this.cur;
     if (cur) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
-      this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
+      // (`at`: his world x as it steps aside. A line with no place of its own keeps that spot as its place (GuideLine.pastX): once he
+      //  has walked on past it (dotBehind.ts BEHIND_PX) it is old news and dropped, never said again; still there, it comes back.
+      //  Job 7a: 3-9's "Slide your thumb down to climb down." came back 1,373 px past the vine: he left the bough on the cub's walk,
+      //  never climbing down, so its lesson never went stale)
+      const back = cur.line.pastX === undefined && at !== undefined && Number.isFinite(at) ? { ...cur.line, pastX: at } : cur.line;
+      this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
       this.cur = null;
     }
     this.begin(line, now, 0);

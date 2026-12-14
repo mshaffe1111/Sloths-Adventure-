@@ -138,6 +138,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
+import { readMs } from './dotGuide.ts';
 import { drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
@@ -5235,12 +5236,18 @@ export class GameEngine {
     //  between the HUD band and the view's foot, both settings, by the engine's own framing rule (camFrame, cleared before the pieces
     //  step: a frame a piece asked for this step is kept and grown). By HEIGHT only: across, the view follows him as anywhere. DIRECT-39:
     //  sideways, 3-9's cub on its high ledge and the bat on its root drew under the meter while he stood on the ground)
+    // (and while a calmed want's own calmed line is up (the engine cannot see the card: for that line's read time after the calm,
+    //  dotGuide.ts readMs), its box is framed ACROSS as well: the line is about it. When both cannot fit, his end is kept (updateCamera:
+    //  a box wider than the view keeps HIS end), the HUD rule as ever. Job 7b: upright, 3-9's "Look! It's copying you." showed with the
+    //  bat off the left edge: he had dropped off the hook and walked on, the view leading him)
     for (const run of this.wants!.runs) {
-      if (run.s.phase === 'calm') continue;
+      const calmed = run.row.say?.calmed;
+      const said = run.s.phase === 'calm' && !!calmed && run.calmAt >= 0 && this.gameTime - run.calmAt < readMs(calmed) / 1000;
+      if (run.s.phase === 'calm' && !said) continue;
       const b = wantBox(run);
       if (!b || !nearAcross(p.x, b)) continue;
       const me = this.camFrame ?? focusHero(p.x, p.y);
-      this.camFrame = { x0: me.x0, x1: me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
+      this.camFrame = { x0: said ? Math.min(me.x0, b.x0) : me.x0, x1: said ? Math.max(me.x1, b.x1) : me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
     }
     // (a 'delivered' want's trader stands where its body is, on its floor: his offer within the kit's trade reach of HER counts)
     if (this.kit) for (const run of this.wants!.runs) {
