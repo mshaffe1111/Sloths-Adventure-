@@ -14,6 +14,20 @@ git diff --binary $M3 $H > $S/delta-${H:0:9}.patch
 git apply --index --3way $S/delta-${H:0:9}.patch; e=$?; echo "git apply EXIT $e"
 git status --short | grep -E '^(UU|AA|DU|UD|AU|UA|DD) ' && { echo "CONFLICTS: STOP"; exit 3; }
 [ $e -eq 0 ] || exit 3
+echo "== ruling A (the lead 12-14 2:54 PM): every report picture over 1 MiB this change ADDS stays out, named in its folder's STILLS-OFF-MAIN.md"
+OUT=0
+while IFS=$'\t' read st f; do
+  s=$(git cat-file -s :0:"$f"); [ $s -gt 1048576 ] || continue
+  case "$f" in
+    reference/qa-reports/*.png|reference/qa-reports/*.jpg|reference/qa-reports/*.jpeg|reference/qa-reports/*.webp)
+      src=$(git log -1 --format=%H $H -- "$f"); d=$(dirname "$f"); note="$d/STILLS-OFF-MAIN.md"
+      git rm -q --cached "$f"; rm -f "$f"
+      if [ ! -f "$note" ]; then { echo "# Stills kept off main (REL-1213, $(TZ=America/New_York date '+%Y-%m-%d %-I:%M %p ET'))"; echo; echo "Each is over 1 MiB, so it was left out when this branch's change came into release-0.10.11 (the lead's ruling A)."; echo "Each stays, unchanged, in the history of the branch that made it: \`git show <hash>:<path>\`."; echo; } > "$note"; fi
+      echo "- \`$(basename "$f")\` ($s B), \`$src\`" >> "$note"; git add "$note"; OUT=$((OUT+1)); echo "  OUT $s $f (from $src)";;
+    *) [ "$st" = A ] && { echo "  ADDED over 1 MiB, not a report picture: $s $f: STOP"; exit 4; };;
+  esac
+done < <(git diff --cached --name-status --diff-filter=AM | grep -v $'\tpublic/')
+echo "  left out: $OUT"
 echo "== size scan (staged vs $B): added/modified over 1 MiB outside public/"
 git diff --cached --name-status --diff-filter=AM | grep -v $'\tpublic/' | while IFS=$'\t' read st f; do s=$(git cat-file -s :0:"$f"); [ $s -gt 1048576 ] && echo "  $st $s $f"; done; echo "  (end)"
 msg="REL-1213 $LBL: apply $M3..$H"; [ "$3" = noskip ] || msg="$msg [skip ci]"
