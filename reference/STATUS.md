@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -329,3 +329,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   root's start from a dip (firsttimer.ts:2918). RULED (2): the creep uses Beat.softWater (3-2's proven soft catch: a miss splashes him back
   onto the near lip, no life); the hops and the crumble keep their ledges. Bar: stills of a miss both shapes that SHOW what caught him;
   castBots 1-40 both 360/360, 0 rescues. CARRIED engine item: the bots' go-back skill (a catch stair is fair design elsewhere).
+- 4:21 PM: LANE LOOK 5 (most of it done in the last half hour, above). ENG-CAM39: accepted; job 12 started 4:20 PM (budget to 5:35 PM).
+  DIRECT-39: its whole-suite log not yet pushed (the run started 3:18 PM, timeout 90 min); its accept follows, beside the release. REL-1213:
+  frozen e0b7ba89a; CI 49394878716 running (CHECKED: test 5-6 and paintcheck started, the rest queued); local re-runs running. ENG-W4:
+  764d498af, touched set to ~5:00 PM, hash ~5:15 PM (ruled). DIRECT-41: opened at 4:15 PM; the soft-water creep is in hand. 3-9's time
+  holds. Lane look 6 armed for 30 min.
