@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -144,3 +144,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   artifact's 428 files by sha256 before the publish: CHECKED); smoke.mjs OK (title, 1-1, 2-5: 0 problems); 3-9 opened on the built dist
   both ways, 0 errors, still LOOKED at; build.py --published run, dist-published copied back to the lead repo. Pictures sent to Matt
   (two sheets: the bat card, the scared cub, the collar, the root, cleared).
+- 2:01 PM REL-1213 FROZEN HEAD 7e4cb3b59 (package.json 0.10.11 + whatsNew.ts, the approved entry), candidate run 49367300156 queued.
+  Before it (REPORTED): lock 101/102 vs db2b3351a, only 3-9 moves; registrycheck PASS; directLevel39 10/10; seedlist 3-9 --check cannot
+  run (hand-made, no list: NOT a pass, the sheet is registrycheck's); tsc 0; whatsNew + playerText 86/86. Local set (drawcheck first)
+  running. Its step 8 uses DIRECT-39's taps-on pagebot (approved: the pup is picked up with a tap).
