@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -79,6 +79,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
    lines on one moment); the 3-9 collar card was missed by the lead's 4:20 PM look (checked the line, not its subject);
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
    accept.ts's lane folder for t-eng-accept (logs under ENG-TOOLS).
+   The engine's wall check has no bottom (a boulder on a ledge is a wall on the floor below): two todo tests on main,
+   w4RealReach.test.ts:27 (4-3) and w4Runtime.test.ts:392; fix before 4-3, then the todos become plain tests.
    The page bot (tools/inspect/firsttimer.ts:8310) reads process.env.FT_BROKEN without the typeof-process guard: it crashes on the real
    page when 1-1's opening falls back from a jump 3 times (ENG-CAM39 12-13; patched in its scratch only); the bot's Dot shadow keys laid
    lines by id while the game keys them by words, so its 'said' list misleads (12-13); a card stays up ~3x its read time untapped and
@@ -101,3 +103,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   the tips fetched now (t-eng-cam39-j10 05b0723f1, t-direct-39 2a8be62c1, main db2b3351a); triggers: only Matt's Morning brief + Heartbeat.
   Yesterday's page saved to archive/status/2026-12-13.md. 6d5cf7b7a into t-direct-39: merge-tree CLEAN (the lead). GO sent to ENG-CAM39,
   DIRECT-39, REL-1213 (ready), ENG-FALL2. Matt told: 3-9 on his test link ~3:30-4 PM, ready for "push" ~5:30-7:30 PM.
+- 1:41 PM REL-1213 READY at 59ad5f335 (M1 18184d814 + M2 779ff101a, clean), waiting for M3. ENG-FALL2 castBots running (1:38 PM).
+  ENG-CAM39 checks on 6d5cf7b7a running (one script: touched 193 files -> tsc + generality -> lock -> drawcheck). The 2 todos NAMED
+  (REPORTED, both pre-existing on main, files identical to main): w4RealReach.test.ts:27 (4-3 todo OPEN[id], 5ac28f48e) and
+  w4Runtime.test.ts:392 (since a89564f75, PR #64): both "the engine's wall check has no bottom" (a boulder on a ledge is a wall
+  below it). Not 3-9's; carried to Next item 3 as a World 4 engine fault (4-3's boulders), to be fixed, not left as todo.
