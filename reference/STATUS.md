@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -227,3 +227,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   to the shrine 170.2 s, 0 errors, same #8 line; #10 CI test (6) stageSheets.test:148 'foe:pangolinMum' (3-9's preload row from
   DIRECT-39 27b20a1c5; she draws from w39Art, not SPRITES) -> DIRECT-39 job 5 (the row out + PROVE w39Art is preloaded, else STOP: engine).
   CI 49367300156 ENDED failure. Totals: CI 8, trace 1, castBots 1. REL told to list its carry candidates.
+- 2:53 PM: REL's ONE LIST (10 reds, owners as named) + CARRY CANDIDATES (CARRY-CANDIDATES.md @ 5096bacc1): RULED: drawcheck 48 gate list,
+  castBots 2-1/2-7, validate+world1, clipcheck CARRY iff the final diff touches only 3-9's rows + lock 101/102 + no other non-reference
+  file (the lead's identity diff); every 3-9 run, the builds, the test link, the page plays re-run; CI whole on the frozen head.
+  DIRECT-41 REPORTED: laid locally, layDirect clean both, castBots s1-4 every tier to the shrine, but PLAY time ~1:00 (holds excluded).
+  RULED its length bar = STAGE-RULES.md:84 (climbs 20 s short): no run under 100 s on any roll, quick median >= 1:50 of play; grow
+  real pitch content only. (Its time stamp read 3:16 PM against the lead's 2:52 PM: told to use date and say if its clock is off.)
