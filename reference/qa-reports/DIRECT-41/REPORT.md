@@ -33,7 +33,7 @@ every Normal flag and heart, a flag by every panel, a heart by every flag. The r
 - Unit suite (local): reds 3, all holding the OLD 4-1: two replaced (above), one left red and named (ENG-W4 1d).
 - Lines trace (pagebot + trace.py, lessons off, fresh save): adult Normal upright SHRINE 119.8 s, 0 lives, 1 hit, 0 rescues, 0 page
   errors: the teach line laid at 400, on screen at x 536: BAR PASS. kid Easy sideways SHRINE 115.1 s, 0 lives, 2 rock hits (Dot's "Ouch!
-  Lift your thumb before the shadow." after each), 0 rescues, 0 page errors: BAR PASS. No old 4-1 hint line shown in either play. Logs: logs/.
+  Lift your thumb before the shadow." after each), 0 rescues, 0 page errors: BAR PASS. No old 4-1 hint line shown in either play. Logs: logs/ (.txt: *.log is ignored by the repo).
 
 ## Rough, named
 - Sideways, the overhang's slab top sits behind the progress bar; its underside and lower edge show (camera fix (c), engine line).
