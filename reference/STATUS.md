@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -30,17 +30,16 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
 ## Today, Mon 12-14: what reaches Matt, and by when
 - Matt 1:34 PM: "Go ahead and begin. Tell me what I'm going to be able to see completed today. It's been a couple days where nothing's
   been pushed." (0.10.10 went live 12-11 evening; nothing since.)
-- 3-9 "Everyone Who Hurried" (World 3's last level) ready for Matt's "push" TODAY, about 6:30-8:30 PM (moved 2:13 PM: 3 CI reds; first said 5:30-7:30 PM to Matt 1:38 PM). Run SIDE BY SIDE
-  to save ~1 h: REL-1213 starts its full set on DIRECT-39's merge of 6d5cf7b7a while ENG-CAM39's checks and DIRECT-39's pictures run;
-  a red in either stops REL at once (a restart costs ~1-2 h).
-  1. ENG-CAM39 on t-eng-cam39-j10 6d5cf7b7a: touched + tsc + generality, lock vs lock-db2b.json, drawcheck 3-9; the 2 todo tests named.
-  2. DONE 2:05 PM, PASS. The lead runs `npx tsx tools/team/accept.ts t-eng-cam39-j10 6d5cf7b7a --kind engine --base ee47a6465`.
-  3. DIRECT-39 merges 6d5cf7b7a (--no-ff) on 2a8be62c1, pushes that merge ALONE = M3; then pass 4 (cards both shapes, bat-* every 0.5 s,
-     card-18, cub calm, collar, drawcheck, castBots 1-12 both). The lead LOOKS at the frames.
-  4. REL-1213: M3 by SQUASH at that hash; lock: 3-9 moves only; the full set ~2.5-4.5 h (hard stop 4 h 30 from the hash).
-  5. DONE 2:00 PM. Matt's TEST LINK with 3-9 playable, early: the lead builds it from the M3 code (`python3 tools/testlink/build.py`), plays 3-9 to the
-     exit both ways, republishes in place, pictures to Matt, ~3:30-4 PM, while REL runs.
-  6. REL green -> the lead plays the release head, the PR (not a draft) on Matt's "push"; the deploy + the APK on Releases checked.
+- 3-9 "Everyone Who Hurried" (World 3's last level) ready for Matt's "push" TODAY. Matt was told a 6:30-8:30 PM window, most likely its
+  later half (first said 5:30-7:30 PM at 1:38 PM; moved 2:13 PM). REL's first full run on 7e4cb3b59 (CI 49367300156) ended red with
+  ten reds, one list. All ten are fixed on two branches; the last (#6, the ring count) went green at 3:48 PM (REPORTED).
+  1. ENG-CAM39: final accept logs on t-eng-route39 (34f8b6955 + logs only) -> the lead's accept.ts (--base 7d034fe98).
+  2. DIRECT-39 final 303b8e1ed: its whole unit suite log (`# unit 303b8e1ed...`) -> the lead's accept.ts (--base b0b5e3613).
+  3. REL-1213: both deltas pre-applied in scratch on 34f8b6955 + 303b8e1ed with a quick sight. The quick sight carries to the finals only
+     if the src/tools diff is empty. Then lock --intended 3-9, the freeze push, CI, and the re-run list (~40 min for the four that no
+     longer carry, plus drawcheck 3-9, castBots 3-9 1-40 both, page plays, builds, test link).
+  4. REL green -> the lead plays the release head, rebuilds Matt's test link, sends pictures -> Matt's "push" -> the PR (not a draft);
+     the deploy and the APK on Releases are checked.
 
 - Beside it: ENG-FALL to mergeable (the darkBots plant re-pointed) for 4-1's release; the feather PAINTED 4:17 PM (hf42/cut/feather.webp;
   wiring it is an engine job before 4-2's level); DIRECT-41 (4-1's level) once DIRECT-39 closes.
@@ -48,17 +47,18 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: DONE, job 10 ACCEPTED 2:05 PM (accept.ts PASS). Was: GO 1:38 PM, step 1 above on 6d5cf7b7a (budget 45 min). Jobs 1-10 done 12-13
-  (archive); 61f9fbdac's checks green 12-13 (REPORTED); job 10 page PASS CHECKED 12-13.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: DONE (pass 4 PASS CHECKED, 3ef394dd2). Was: GO 1:38 PM, step 3 above (budget 1 h, hard stop 1 h 30).
-- REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 at 59ad5f335 (M1 ENG-CI + M2 w4grit in): told 1:38 PM to be ready;
-  M3 hash from the lead.
-- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: DONE, ENG-FALL ACCEPTED 87b913b61 (rides 4-1). Was: GO 1:38 PM, its step 5 only: castBots base db2b3351a vs head 87b913b61 on 1-1, 3-1, 4-1, 4-6,
-  seeds 1-12 both, castcmp; worse than base = STOP (budget 1 h 30, hard stop 2 h 30). For 4-1's release (the next push).
-- ENG-W4 session_01FhBbYLYCDMv8FSpUYk35ms (NEW, Opus high, engine): GO 2:39 PM on job 1, World 4's base t-eng-w4base from b0b5e3613 + 4ac040af3
-  + 87b913b61 (budget 1 h 15, hard stop 2 h); job 2 the painted feather after the lead's GO. Brief briefs-1214/eng-w4.txt.
-- DIRECT-41 session_01FhBbYN56cQhum1mkrxKsbi (NEW, Opus high, level): plan (a) ACCEPTED, GO 2:46 PM (2 h clock): lays and tunes on a LOCAL
-  branch from 4ac040af3 now; t-direct-41 from ENG-W4's accepted hash; every bar run on t-direct-41. Brief briefs-1214/direct41.txt.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): t-eng-route39 jobs 11-11e, the 3-9 release reds. 34f8b6955 = job 11d GREEN (diff
+  OPENED). Final accept logs ~4:10 PM. Next: the sideways overhang camera for 4-1, on its own branch from ENG-W4's job 1 hash.
+- REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5 (release, xhigh): release-0.10.11, tools at b545925fe; pre-applying both deltas in scratch.
+- ENG-W4 session_01FhBbYLYCDMv8FSpUYk35ms (engine): job 1 = the World 4 base t-eng-w4base 764d498af (merges e8a379844 + 764d498af). Touched
+  set + drawcheck running (budget 1 h 15 from 2:39 PM ran out at 3:54 PM; hard stop 4:39 PM). Then 1b (the mist's foot), 1c (the skill
+  card header), 1d (the lift-room toy), merge (3) route39 with the gusts reader, job 2 the feather. Brief briefs-1214/eng-w4.txt.
+- DIRECT-41 session_01FhBbYN56cQhum1mkrxKsbi (level): 4-1 "Out of the Gorge", GO 2:46 PM (2 h clock), laying locally from 4ac040af3.
+  t-direct-41 starts from ENG-W4's accepted job 1 hash. Its final sideways overhang stills wait for the camera job, so its clock will run
+  past 4:46 PM; that is named, not hidden. Brief briefs-1214/direct41.txt.
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: CLOSING (only the unit-suite log for accept.ts; no code). Until it lands it is a fifth
+  session running.
+- ENG-FALL2: DONE, ENG-FALL ACCEPTED 87b913b61 (rides 4-1; it is in t-eng-w4base).
 - Idle, done: ENG-BAT (job 7 accepted 881e5fc87), ENG-LIP (15b77e5b4), ENG-CI, ENG-39A/B/C, ENG-41A, ENG-42A (archive after 3-9 ships).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -276,3 +276,12 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   9/9 (plant 8/9), preload tests 53/53, registrycheck PASS, fresh-page: 0 of 11 w39 pictures missing after the card both shapes. Honest
   limit: the page check could not catch the plant (the title card outlasts the load); stageSheets.test is the guard. REL told: take
   route39's stageSheets row over DIRECT-39's; drawcheck 48 now RE-RUNS (shared preload files changed).
+- 3:50 PM: LANE LOOK 4. ENG-CAM39 11e fresh-load stills LOOKED AT: no stand-in in either shape. The dark shape at the lower left of the
+  after-card still is the painted cave wall at the world's left edge, not a stand-in. JSON: w39 not yet baked under the title card,
+  then 0 missing after the card. 11d GREEN at 34f8b6955: diff OPENED (the ring test builds its stage from protoStage's ring plan under
+  RING_FIXTURE, restored after; same assertion; no skip). REPORTED: base 1/2 -> 2/2; plant (knockOut counts id < 9000) 1/2, reverted 2/2.
+  Its engine.ts plant was live ~30 s while 11e's touched set ran in the same tree: green stands, red re-runs. REL-1213's import walk
+  (CHECKED by its report, not by the lead): castBots, firsttimer, validate and world1 reach sheetWarm/w39Art/friendsArt, and clipcheck
+  serves the whole app. So none of the four carries; all re-run (~40 min). Its dry run of both deltas: one conflict, stageSheets '3-9',
+  resolved to route39's side whole (byte-identical to 7e5c04475), tsc 0. RULED: pre-apply 303b8e1ed + 34f8b6955 in scratch and run
+  the quick sight now; it carries to the finals only on an empty src/tools diff. 3-9's time holds (6:30-8:30 PM, likely the later half).
