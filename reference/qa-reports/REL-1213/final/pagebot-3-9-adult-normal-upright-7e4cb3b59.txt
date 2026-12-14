@@ -1,0 +1,2 @@
+# pagebot 3-9-adult-normal-upright on 7e4cb3b59921ec4aff8d2823cc6415c7ebf5643b (vite dev, DIRECT-39/trace/pagebot.mjs: DIRECT-36's with taps on, fresh save)
+Mon Dec 14 14:37:28 EST 2026

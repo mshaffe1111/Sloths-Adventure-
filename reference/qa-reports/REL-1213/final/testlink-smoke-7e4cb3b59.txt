@@ -1,3 +1,8 @@
 # testlink smoke on 7e4cb3b59921ec4aff8d2823cc6415c7ebf5643b
 Mon Dec 14 14:36:43 EST 2026
 title: load 787 ms, 34 requests, 49.7 MB by load, 54.1 MB in all, 11 <img> decoded, 0 problems
+1-1: load 674 ms, 80 requests, 49.7 MB by load, 84.5 MB in all, 7 <img> decoded, 0 problems
+2-5: load 754 ms, 61 requests, 60.1 MB by load, 76.9 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /tmp/claude-0/s/045477364771/scratchpad/wt-freeze/tools/testlink/smoke-out)
+EXIT 0
+Mon Dec 14 14:37:27 EST 2026
