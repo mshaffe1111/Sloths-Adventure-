@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -49,11 +49,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
   Job 5 2d39bee2b read; job 6 ce4a92363 + 6b a352cc8b3 checks finishing. JOB 7 (7:55 PM): 7a a line that stepped aside is dropped once
   he has walked past the spot it was up at; 7b a calmed want stays framed ACROSS while its calmed card is up; 7c measure "A flag!" late.
-  Budget 40 min, hard stop 9:00 PM.
+  JOB 8 (8:04 PM): a lesson about a thing with a place carries its x as pastX (dropped 500 px past it). Hard stop 8:45 PM.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, t-direct-39: FINAL so far be7da629a (code dd636c7a6 = ce4a92363 merged). Waits for 6b's
-  hash -> 27f4722f9 (a352cc8b3 merged): 2 frames FAIL (below). Waits idle for job 7's hash: merge, re-shoot both shapes. Hard stop 9:45 PM.
+  hash -> 27f4722f9 (a352cc8b3 merged): 2 frames FAIL (below). Re-shooting on eba45cbb1 (job 7); then job 8's hash, one more re-shoot. Hard stop 10:00 PM.
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -226,3 +226,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   calm, he within WANT_NEAR; his end kept when both don't fit). Tests REPORTED: wantLines 8/9 -> 9/9, wantCamera 12/14 -> 14/14. The lead
   READ the diff. Forwarded to DIRECT-39 at once (hard stop 9:45 PM); ENG-CAM39's real page, 7c and checks run beside.
   (Correction: the 7:55 PM entries' "8:05 PM" was typed by hand; the job 7 ruling was at 7:55 PM by the clock.)
+- 8:04 PM ENG-CAM39 job 7 REAL PAGE (scratch 31a00e76d = 27f4722f9 + eba45cbb1; pushed 32a073ce9), READ by the lead: 7b the bat calmed
+  card: upright calm g 16.0, at 16.3 the bat in view (view 3720-4160, he 3871), partly cut from 17.8 s as he runs 376+ px on (his end
+  kept, by rule), off at 19.3 (800 px on); sideways in view to 19.3. ACCEPTED as it stands (the card comes up with the bat whole).
+  Collar card 0.2-0.3 s after the calm, cub on, both. 7a: every tip listed with his x, none after a calm, none past its spot. 7c: a
+  lesson carries NO pastX (the flag lesson waited behind "More room for us." and was said at x3217 in DIRECT-39's run, dropped unseen in
+  its own). RULED: JOB 8 (a lesson about a thing with a place carries its x as pastX), with a base-vs-fix list of every lesson said on
+  3-9 and on the first stage that teaches the flag, both shapes (anything lost for another reason = STOP). DIRECT-39 reports eba45cbb1
+  first, then merges job 8 and re-shoots once more (hard stop 10:00 PM).
