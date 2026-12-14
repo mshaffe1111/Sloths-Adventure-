@@ -41,6 +41,7 @@ import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
+import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -274,6 +275,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
+  // (the mist's foot seen from above in a tall world, ENG-W4 1b)
+  mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
   // (the want kit's toys, ENG-39A: the bat that wants company, the cub's endure arena; no asides, their own pieces only)
   bat: { id: WANT_BAT_TOY, layout: batToyLayout, cfg: { asides: false } },
