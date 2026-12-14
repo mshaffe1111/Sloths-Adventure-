@@ -68,7 +68,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -1048,6 +1048,10 @@ export class GameEngine {
   private lessonSeen: Set<LessonId> | null = null;
   /** a lesson that came due while stopping was not safe (mid-air, mid-swing, a foe at hand): it opens once he is safe (cardSafe) */
   private lessonWaiting: { id: LessonId; at: number; x?: number } | null = null;
+  /** the ropes he has hung on this run, and the ropes left to teach the rope lesson at (lessons.ts ropesToTeach; rebuilt when one is added) */
+  private readonly ropesHung = new Set<number>();
+  private ropesTaught: Rope[] | null = null;
+  private ropesTaughtOf = -1;
   /**
    * A lesson the guide dropped before it was ever shown (DotGuide: its queue's takeDropped) was not taught: it is not seen this run any
    * more, so the next thing of its kind teaches it. Never one still waiting here to be sent. ENG-CAM39 job 8 ('taught' means SHOWN):
@@ -1281,6 +1285,8 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    this.ropesHung.clear();
+    this.ropesTaught = null;
     this.ropeLoad = { id: -1, x: 0, amt: 0 };
     this.skills = learnedSkills(config.id);
     this.enemies = this.currentStage.enemies;
@@ -7838,7 +7844,12 @@ export class GameEngine {
     const p = this.player;
     // a lesson whose thing he has already done (a petal picked, a foe beaten) is learned: it is not said, now or later (lessons.ts
     // lessonDone); a waiting heart's lesson goes once he is back to full health
-    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp };
+    // (a rope he hangs on is one he has used: the rope lesson is not taught at it, lessons.ts ropesToTeach; job 9b)
+    if (p.hanging && this.ropeId >= 0 && !this.ropesHung.has(this.ropeId)) { this.ropesHung.add(this.ropeId); this.ropesTaught = null; }
+    // (a rope the stage hung since (a friend's root, PieceHost.addRope): the list again)
+    if (this.ropesTaught && this.ropesTaughtOf !== this.ropes.length) this.ropesTaught = null;
+    this.ropesTaughtOf = this.ropes.length;
+    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp, hanging: !!p.hanging };
     for (const d of DONE_LESSONS) {
       if (!seen.has(d) && lessonDone(d, state)) {
         seen.add(d);
@@ -7860,7 +7871,8 @@ export class GameEngine {
         platforms: this.platforms,
         checkpoints: st.checkpoints ?? [],
         rivers: st.rivers ?? [],
-        ropes: this.skills.has('shimmy') ? this.ropes : [],
+        ropes: this.skills.has('shimmy') ? (this.ropesTaught ??= ropesToTeach(this.ropes, this.ropesHung)) : [],
+        hanging: !!p.hanging,
         hp: p.hp,
         maxHp: p.maxHp,
         rooms: this.kit?.roomSpans,

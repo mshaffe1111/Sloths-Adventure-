@@ -1,0 +1,61 @@
+== sideways "pageErrors":0 "end":"shrine"
+== upright "pageErrors":0 "end":"shrine"
+===== sideways
+  fix Everybody's going the other way.                               first g2.6 x564
+  fix More room for us.                                              first g7 x1762
+  fix That bat's all on its own. I think it wants company.           first g13.6 x3585
+  fix Look! It's copying you.                                        first g16.6 x3843
+  fix A flag! Fall, and you start again here.                        first g46.9 x6697
+  fix Sleepy spores puff out here.                                   first g53.2 x8044
+  fix Tap to punch it when it's close.                               first g71.2 x10367
+  fix Can we hurry? Just a little?                                   first g80 x11292
+  fix They're hurrying enough for all of us.                         first g87.1 x12234
+  fix It's scared of us. Let's show it we're not scary.              first g95.4 x14518
+  fix Flick up into the trunk to grab it.                            first g102.6 x14581
+  fix Flick up to hop up or over.                                    first g106.1 x14621
+  fix Slide your thumb down to climb down.                           first g120.1 x14475
+  fix Pokey. He's wearing one. He's only little.                     first g127.7 x14786
+  fix Meeca said be kind to them.                                    first g135.4 x15654
+  fix They came back. For us!                                        first g145.7 x18343
+  fix Flick up by the post to grab on.                               first g150.4 x18675
+  fix Slide your thumb to creep along.                               first g154 x18978
+  fix They're all running from where we're going.                    first g166.9 x21679
+  fix Then somebody should go.                                       first g172.6 x23213
+ ON BASE NOT FIX: []
+ ON FIX NOT BASE: ['A flag! Fall, and you start again here.']
+  bat-card g 16.6 card [0, 179, 0, 47] calmed bat css [284, 456, 141, 206] clear
+  bat-card g 18.1 card [417, 596, 286, 332] calmed bat css [34, 206, 118, 183] clear
+  bat-card g 18.6 card [262, 440, 288, 335] calmed bat css [30, 201, 118, 183] clear
+  bat-card g 19.1 card [256, 435, 288, 335] calmed bat css [29, 201, 118, 183] clear
+===== upright
+  fix Everybody's going the other way.                               first g2.6 x546
+  fix More room for us.                                              first g6.8 x1716
+  fix That bat's all on its own. I think it wants company.           first g13.6 x3595
+  fix Look! It's copying you.                                        first g16.6 x3834
+  fix A flag! Fall, and you start again here.                        first g46.7 x6632
+  fix Sleepy spores puff out here.                                   first g53.3 x8044
+  fix Tap to punch it when it's close.                               first g71.3 x10394
+  fix Can we hurry? Just a little?                                   first g80.1 x11292
+  fix They're hurrying enough for all of us.                         first g87.2 x12252
+  fix It's scared of us. Let's show it we're not scary.              first g95.4 x14518
+  fix Flick up into the trunk to grab it.                            first g102.4 x14636
+  fix Slide your thumb down to climb down.                           first g106 x14649
+  fix Flick up to hop up or over.                                    first g126.5 x14784
+  fix Pokey. He's wearing one. He's only little.                     first g128 x14786
+  fix Meeca said be kind to them.                                    first g135 x15553
+  fix They came back. For us!                                        first g145.8 x18343
+  fix Flick up by the post to grab on.                               first g150.3 x18669
+  fix Slide your thumb to creep along.                               first g153.3 x18919
+  fix They're all running from where we're going.                    first g166.9 x21670
+  fix Then somebody should go.                                       first g172.4 x23168
+ ON BASE NOT FIX: []
+ ON FIX NOT BASE: ['A flag! Fall, and you start again here.', 'Flick up to hop up or over.']
+  bat-card g 16.6 card [0, 198, 0, 52] calmed bat css [80, 291, 396, 476] clear
+  bat-card g 18.1 card [16, 214, 150, 202] calmed bat css [-7, 175, 459, 527] clear
+  bat-card g 18.6 card [16, 214, 150, 202] calmed bat css [-20, 128, 529, 585] clear
+  bat-card g 19.2 card [16, 214, 150, 202] calmed bat css [-62, 72, 562, 612] clear
+card-03-x3585.jpg
+card-04-x3843.jpg
+card-05-x6697.jpg
+
+[exited with code 0]

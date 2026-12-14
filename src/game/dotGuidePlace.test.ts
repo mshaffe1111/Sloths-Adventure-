@@ -326,3 +326,19 @@ test("job 8b: Dot herself keeps off a want's drawn box (the calmed bat her line 
     assert.ok(!overlaps(spotBox(s), reach), `facing ${f}: not in his punch`);
   }
 });
+
+test("job 9a: a card that is up and comes to cover a want (the view moved the calmed bat under it) is seen (cardOnWant) and placed again clear of it", async () => {
+  const perch = (await import('./dotGuidePerch.ts')) as unknown as { cardOnWant?: (v: GuideView, bx: number, by: number, bw: number, bh: number) => boolean; lawRects: (v: GuideView, out: Rect[], room?: number) => Rect[] };
+  const v = view(844, 390, 420);
+  v.py = 290;
+  // (DIRECT-39's frame: the card (18,103)-(192,158), the calmed bat about (185,125)-(225,180))
+  (v as unknown as { wants: Rect[] }).wants = [{ x0: 185, x1: 225, y0: 125, y1: 180 }];
+  assert.equal(typeof perch.cardOnWant, 'function', 'dotGuidePerch.ts sees a want come under a card (cardOnWant)');
+  assert.equal(perch.cardOnWant!(v, 18, 103 + BUBBLE_TAG_H, 174, 55 - BUBBLE_TAG_H), true, 'the card over the bat');
+  assert.equal(perch.cardOnWant!(v, 18, 300, 174, 40), false, 'a card low on the screen is clear');
+  // (placed again over the whole safe area, the want boxes in its law: off the bat and off him)
+  const safe = fallbackSafeArea(844, 390);
+  const law = perch.lawRects(v, [], 24);
+  const b = placeBubble((safe.rect.x0 + safe.rect.x1) / 2, (safe.rect.y0 + safe.rect.y1) / 2, 174, 40, safe, [], ['above', 'below', 'left', 'right'], 0, [pokeyRect(v, 4)], 0, pokeyRect(v, 4), law);
+  assert.equal(perch.cardOnWant!(v, b.x, b.y, 174, 40), false, `placed again clear of the bat: ${Math.round(b.x)}, ${Math.round(b.y)}`);
+});

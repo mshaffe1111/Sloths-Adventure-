@@ -219,3 +219,21 @@ test("job 8: a lesson SHOWN is never handed back, even if it is cut and then dro
   }
   assert.ok(!dropped.some((l) => l.key === rope.key), 'a lesson already shown is never handed back');
 });
+
+test("job 9b, in this order: hanging on the root, the rope lesson is not picked and one waiting is stale (dropped unseen); the rope he hung on is not taught at; the next rope is", async () => {
+  const lessons = (await import('./lessons.ts')) as unknown as { ropesToTeach?: <R extends { id: number }>(r: readonly R[], hung: ReadonlySet<number>) => R[]; lessonStale: (id: string, s: unknown) => boolean };
+  const root = { id: 7, x0: 18570, g0: 1070, x1: 19110, g1: 1070 };
+  const next = { id: 8, x0: 21000, g0: 1070, x1: 21400, g1: 1070 };
+  const at = (px: number, hanging: boolean, ropes: unknown[]): LessonScene => ({
+    px, py: 1070, hanging, view: { x0: px - 400, x1: px + 800, y0: 600, y1: 1200 }, enemies: [], collectibles: [], vines: [], platforms: [], checkpoints: [], rivers: [], ropes: ropes as never,
+  } as LessonScene);
+  // (1) he hangs on the root: not picked, and a rope lesson waiting is stale
+  assert.notEqual(pickLesson(at(18620, true, [root]), new Set()), 'rope', 'hanging on it: not picked');
+  assert.equal(lessons.lessonStale('rope', { enemies: [], collectibles: [], hp: 5, maxHp: 5, hanging: true }), true, 'a waiting rope lesson is stale while he hangs');
+  // (2) he let go by the same root: it is one he has used, not taught at
+  assert.equal(typeof lessons.ropesToTeach, 'function', 'lessons.ts leaves out the ropes he has hung on (ropesToTeach)');
+  const left = lessons.ropesToTeach!([root, next], new Set([7]));
+  assert.notEqual(pickLesson(at(18620, false, left), new Set()), 'rope', 'off the root he used: not taught there');
+  // (3) the next rope teaches it
+  assert.equal(pickLesson(at(20900, false, left), new Set()), 'rope', 'at the next rope: taught');
+});

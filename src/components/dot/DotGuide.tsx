@@ -40,6 +40,7 @@ import {
   perchPoseFor,
   placeBubble,
   cardOnHim,
+  cardOnWant,
   popupRects,
   weakSpotRect,
   cornerBubble,
@@ -1449,9 +1450,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // never on Pokey (the lead, 2026-10-29: a story box sat on him at 6-8's crown): if he has come under it, or the camera has
         // carried him there, it moves to the half of the screen away from him (at most twice a second)
         const pr = pokeyRect(v, 4);
-        if (cardOnHim(v, bx, by, run.bw, run.bh) && now - run.awayAt > 500) {
+        // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
+        //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
+        const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
+        if ((onWant || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500) {
           run.awayAt = now;
-          const far = awayHalf(v, safeNow(), pr);
+          const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();
           const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
           // (its new place: it glides there from the next frame, ENG-36K)
