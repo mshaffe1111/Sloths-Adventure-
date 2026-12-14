@@ -1,0 +1,24 @@
+# REVERTED: ringKillsCounted.test.ts whole
+TAP version 13
+# Subtest: the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+ok 1 - the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+  ---
+  duration_ms: 242.011129
+  type: 'test'
+  ...
+# Subtest: a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)
+ok 2 - a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)
+  ---
+  duration_ms: 5.647919
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1114.115747
+EXIT 0

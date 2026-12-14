@@ -304,6 +304,14 @@
     "4"
    ]
   },
+  "creature:pangolinMum": {
+   "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.ballPlan",
+   "channel": null,
+   "rows": [
+    "4"
+   ],
+   "note": "3-9's pangolin mum (predators/world3.ts PANGOLIN_MUM, a lane roller: her ball jumped, never beaten; ENG-39B 9492d6972). Played by the cast bots' jumpRoll skill (FirstTimerRun.ballPlan: the ball jumped when its near edge is ROLL_JUMP_AT s off; castBots on 3-9). No channel prices her today: score.ts refuses 3-9 before its creature beats (unpriced zone:dark, its glowworm dark). 3-9 is no built stage here (not in stageTable, World 3 not shipped), so null passes (b). ENG-CAM39 job 11b, 12-14"
+  },
   "creature:snake": {
    "bot": "tools/inspect/firsttimer.ts#FirstTimerRun.intend",
    "channel": "tools/difficulty/score.ts#creatureBits",
