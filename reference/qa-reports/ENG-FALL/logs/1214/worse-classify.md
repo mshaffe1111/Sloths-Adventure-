@@ -1,0 +1,26 @@
+# The 6 castBots seeds worse on the head (87b913b61) than on base (db2b3351a), classified (ENG-FALL2, 12-14, the lead's ruling after the STOP)
+
+How: each run replayed exactly as castBots plays it (probes/worseSeeds.mts: CAST_BOTS[bot][setting], cap 1200, dotSetting; every replay
+reproduces its castBots row's end, time and rescues), every frame's position binned in 100 px cells (worse-runs/*.json: time per cell, the
+first time in each, the stuck list, the first frame's platforms). The slot is the piece the layout diff names (base vs head, the same seed).
+"Passed" = the first time he stood on the slot's cells / the first time well above it (the stages are climbs: the shrine is at y 400).
+
+| stage bot setting seed | base -> head | the slot ENG-FALL changed (base -> head) | passed the slot: base / head (s) | head: where he ends / spends most time, and the piece there | the same spot on base | class |
+|---|---|---|---|---|---|---|
+| 4-1 middle Normal 8 | shrine 470.1 (4 rescues) -> stranded 527.7 (3) | 2316-2586 @5018 -> 2316-2507 @5018 + 2507-2586 @5030 (end lowered 12) | on 24.6 / 24.6, above 26.3 / 26.5; 5.1 / 3.7 s on it | stranded at the cliff top: `fell back down from here 8 times` x 2155 (410 s) and 2225 (527.7 s), y 400, the shrine ledge 1779-2202 / 2202-2502 @400; most time cell 2200,2000 (11 s, the knot-pulley plank 2237-2549 @2018) | the same: fell back 8 times at 2061,400 at 469.6 s, then the shrine at 470.1; 15.9 s in cell 2200,2000. Pieces unchanged | ELSEWHERE |
+| 4-1 middle Normal 11 | shrine 571.6 (3) -> stranded 448.7 (2) | two: 154-524 @2895 -> 154-458 + 458-524 @2907; 624-989 @1688 -> 624-909 + 909-989 @1701 (ends lowered 12, 13) | 2895: above 174.9 / 123.1. 1688: above 267.2 / 154.2 (head past both EARLIER) | stranded at 2746,768: `on a vine at 2767,826 with no way on` (173.9 s, 298.6 s) and `fell back down 8 times` 2733/2803 @400; most time cell 2700,700 23.9 s (2727-3031 @768) | the same vine stuck (`on a vine at 2767,943 with no way on` at 345 s), 15.8 s in cell 2700,700; it got out and on. Pieces unchanged | ELSEWHERE |
+| 4-6 adult Easy 1 | shrine 1052.8 (8) -> time 1200 (3) | 1938-2255 @7456 -> 1938-2022 @7469 + 2022-2255 @7456 (start lowered 13) | on 124.9 / 124.9, above 127.5 / 127.5; 3.2 / 3.1 s on it | most time cells 2300-2400 x, 5700-5900 y (171 + 133 + 98 + 74 s, 168-894 s: the run 2134-2694 @5731 and its steps 2399-2529 @5873, 2549-2679 @5802); fell back 3 times at 2403,5197 (895 s); out of time at 413,4085 | 115.8 s in cell 2300,5700 (169-417 s) and fell back 3 times at 2399,5544; the base finished 147 s from the cap, 8 rescues. Pieces unchanged | CLOCK (and the time sink ELSEWHERE) |
+| 4-6 kid Easy 8 | shrine 921.6 (6) -> time 1200 (6) | 1231-1542 @8275 -> 1231-1458 @8275 + 1458-1542 @8285 (end lowered 10) | on 26.7 / 26.7, above 28.4 / 28.4; 1.2 / 1.2 s on it | most time cell 1900,3700 118.6 s (the step 1944-2074 @3663 over 1429-2551 @3745), cell 1100,4400 86.6 s; fell back 3 times at 1789,3318 (793.8 s, 1729-2289 @3318) and at 659,1973; out of time at 506,1716 (484-614 @1716) | cell 1900,3700 87.2 s, cell 1100,4400 109.4 s; fell back at 1944,3594 (793.5 s); no fall-back at 1789,3318. Pieces unchanged | ELSEWHERE |
+| 4-6 kid Normal 12 | shrine 1018 (14) -> time 1200 (9) | 407-697 @8834 -> 407-617 @8834 + 617-697 @8847 (end lowered 13) | on 107 / 107, above 108.8 / 109.1; 1.3 / 1.6 s on it | most time cell 900,4300 151.4 s (the run 634-1456 @4379); the last 120 s in cell 500,2000 (141-781 @2092), out of time at 549,2092 | cell 900,4300 159.9 s, the same run; the base finished 182 s from the cap, 14 rescues. Pieces unchanged | ELSEWHERE (the base near the clock, 182 s) |
+| 4-6 middle Normal 3 | shrine 981.7 (1) -> time 1200 (0) | 1127-1410 @6843 -> 1127-1341 @6843 + 1341-1410 @6854 (end lowered 11) | on 60 / 60, above **90 / 63.4**: the BASE fell back 8 times ON this slot (1316,6843 at 85 s); the head did not | most time cells 400,1700 62.7 s and 400,1600 54.7 s (the steps 259-389 @1688, 409-539 @1754 / @1820), 2300,4000 54.5 s, 2100,2300 54.4 s; out of time at 901,980 (770-900 @980) | 42.7 s in cell 400,1600, 54.8 s in 500,2300. Pieces unchanged | ELSEWHERE |
+
+Every worse seed passes its changed slot at the same time as the base, to within 0.3 s, or EARLIER (4-1 middle Normal 11: 52 and 113 s
+earlier; 4-6 middle Normal 3: 27 s earlier, the base falling back there 8 times). Each gets stuck later, on pieces identical on both trees,
+at spots where the base also lost time. None is SLOT.
+
+## What moved, 4-1 and 4-6, seeds 1-12, both settings (the first frame's platforms, base vs head; laydiff-4-1-4-6-s1-12-db2b3351a-87b913b61.txt)
+Only the slots, no wider re-lay: on every one of the 48 layouts the head's platforms = the base's, except each changed slot piece, which is
+the same piece SPLIT at the joint, its short end (64-90 px, 62 pieces) lowered 10-13 px, the total width the same (`ONLY-SLOT-SPLITS`, or `IDENTICAL`).
+4-1: 1-5 pieces a layout (seed 2 identical), the same on both settings. 4-6: 1 piece a layout on 7 of 12 seeds (2, 6, 7, 10, 11 identical), the same on both settings.
+Beyond the platforms, the lock also names 4-1's proto.catches, proto.kitDecor, proto.dress and 4-6's proto.catches (logs/1213/lock16-87b913b61.txt):
+data placed on those platforms (catches, decor, dress), not compared here piece by piece.

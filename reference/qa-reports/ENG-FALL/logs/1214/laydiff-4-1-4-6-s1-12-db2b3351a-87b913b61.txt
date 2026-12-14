@@ -1,0 +1,48 @@
+4-1 normal 1 base 65 head 68 gone 3 new 6 ['split-end-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 2 base 66 head 66 gone 0 new 0 [] IDENTICAL
+4-1 normal 3 base 61 head 64 gone 3 new 6 ['split-end-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 4 base 49 head 51 gone 2 new 4 ['split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 5 base 62 head 67 gone 5 new 10 ['split-start-lowered', 'split-start-lowered', 'split-end-lowered', 'split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 6 base 61 head 64 gone 3 new 6 ['split-start-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 7 base 63 head 65 gone 2 new 4 ['split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 8 base 50 head 51 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 9 base 57 head 58 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 10 base 51 head 52 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 11 base 50 head 52 gone 2 new 4 ['split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 normal 12 base 49 head 50 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 1 base 65 head 68 gone 3 new 6 ['split-end-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 2 base 66 head 66 gone 0 new 0 [] IDENTICAL
+4-1 easy 3 base 61 head 64 gone 3 new 6 ['split-end-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 4 base 49 head 51 gone 2 new 4 ['split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 5 base 62 head 67 gone 5 new 10 ['split-start-lowered', 'split-start-lowered', 'split-end-lowered', 'split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 6 base 61 head 64 gone 3 new 6 ['split-start-lowered', 'split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 7 base 63 head 65 gone 2 new 4 ['split-start-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 8 base 50 head 51 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 9 base 57 head 58 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 10 base 51 head 52 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 11 base 50 head 52 gone 2 new 4 ['split-end-lowered', 'split-end-lowered'] ONLY-SLOT-SPLITS
+4-1 easy 12 base 49 head 50 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 1 base 133 head 134 gone 1 new 2 ['split-start-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 2 base 135 head 135 gone 0 new 0 [] IDENTICAL
+4-6 normal 3 base 136 head 137 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 4 base 126 head 127 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 5 base 129 head 130 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 6 base 129 head 129 gone 0 new 0 [] IDENTICAL
+4-6 normal 7 base 132 head 132 gone 0 new 0 [] IDENTICAL
+4-6 normal 8 base 127 head 128 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 9 base 139 head 140 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 normal 10 base 132 head 132 gone 0 new 0 [] IDENTICAL
+4-6 normal 11 base 131 head 131 gone 0 new 0 [] IDENTICAL
+4-6 normal 12 base 133 head 134 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 1 base 133 head 134 gone 1 new 2 ['split-start-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 2 base 135 head 135 gone 0 new 0 [] IDENTICAL
+4-6 easy 3 base 136 head 137 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 4 base 126 head 127 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 5 base 129 head 130 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 6 base 129 head 129 gone 0 new 0 [] IDENTICAL
+4-6 easy 7 base 132 head 132 gone 0 new 0 [] IDENTICAL
+4-6 easy 8 base 127 head 128 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 9 base 139 head 140 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
+4-6 easy 10 base 132 head 132 gone 0 new 0 [] IDENTICAL
+4-6 easy 11 base 131 head 131 gone 0 new 0 [] IDENTICAL
+4-6 easy 12 base 133 head 134 gone 1 new 2 ['split-end-lowered'] ONLY-SLOT-SPLITS
