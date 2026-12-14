@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -209,3 +209,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   0 errors, but the lines trace LATE: Pokey "Meeca said be kind to them." spot 14600 said at x15368 (lag 768 > 600); -> DIRECT-39 job 5
   (data; STOP if the card queue is the cause). #9 CI test (3) zones.test:111 '3-9: ... (dark)' actual ['spore','spore']: the reader
   counts only beats' dark for a direct level -> ENG-CAM39 job 11c (reader fix + planted leak case). Totals: 7 CI, 1 trace, 1 castBots.
+- 2:44 PM: RULED #6: no live stage lays a ring (DIRECT-39's scan, REPORTED); the ring code KEPT and tested on a fixture from protoStage's ring plan
+  (ENG-CAM39 job 11d, planted RED; 'dead ring path' carried: reuse or remove later). RULED #8 (a): the cause is the card queue
+  (REPORTED: his line due 129.5 s at his seat, waited 3.1 s behind her card while the cub walked him 580 px); his line moves to
+  want:cub:beside (or done), the words unchanged; (b) re-referencing the trace to pass 579 < 600 REFUSED as loosening. Traces both shapes.
