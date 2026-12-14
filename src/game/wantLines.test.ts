@@ -114,6 +114,10 @@ test("job 8b: a calmed want's box is kept clear (her card, Dot) while its own ca
   const run = { row: { id: 'bat', kind: 'fruitBat', x: 3900, floor: 1070, hook: { x0: 3720, x1: 3800, up: 160 }, say: { calmed: CALMED } }, def: FRUIT_BAT, s: { phase: 'calm' }, calmAt: 16.5, pointAt: -1, part: 'done' };
   const w = { runs: [run] } as never;
   assert.equal(wantKeepOuts(w, 16.6, []).length, 1, 'just calmed: the bat is kept clear');
+  // (calmed it is drawn the right way up, under its grip (batArt.ts drawHangBat `upright`): its box is there, not over the grip)
+  const grip = run.row.floor - run.row.hook.up;
+  const b = wantKeepOuts(w, 16.6, [])[0];
+  assert.ok(b.y1 >= grip + 60 && b.y0 >= grip - 30, `the calmed bat's box under its grip ${grip}: ${Math.round(b.y0)}..${Math.round(b.y1)}`);
   assert.equal(wantKeepOuts(w, 16.5 + readMs(CALMED) / 1000 + 0.1, []).length, 0, 'its line read: not any more');
   const quiet = { runs: [{ ...run, row: { ...run.row, say: undefined } }] } as never;
   assert.equal(wantKeepOuts(quiet, 16.6, []).length, 0, 'a calmed want with no calmed line: nothing');

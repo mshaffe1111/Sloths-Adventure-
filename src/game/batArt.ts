@@ -205,9 +205,10 @@ export function drawW8Hide(ctx: CanvasRenderingContext2D, b: { x: number; w: num
 
 /** the hanging bat is drawn this far under its grip (px) */
 const HANG_DOWN = 4;
-/** the box a hanging bat (drawHangBat, hanging or flapping, either way it faces) is drawn in, its grip at (x, y), from its frames at
- *  ROOST_K: what a camera frame keeps whole (engine.ts, a wanting animal near him). Its frames hang mostly over their anchor */
-export function hangBatBox(x: number, y: number): { x0: number; x1: number; y0: number; y1: number } {
+/** the box a hanging bat (drawHangBat, hanging or flapping, either way it faces; `upright`: calmed, turned the right way up) is drawn
+ *  in, its grip at (x, y), from its frames at ROOST_K: what a camera frame and Dot's card keep whole. Its frames hang mostly over their
+ *  anchor; turned upright, under it */
+export function hangBatBox(x: number, y: number, upright = false): { x0: number; x1: number; y0: number; y1: number } {
   let up = 0, down = 0, half = 0;
   for (const n of [...FLAP, ...HANG]) {
     const f = (FRUITBAT_ANIM as Record<string, { w: number; h: number; ax: number; ay: number } | undefined>)[n];
@@ -217,7 +218,10 @@ export function hangBatBox(x: number, y: number): { x0: number; x1: number; y0: 
     half = Math.max(half, f.ax, f.w - f.ax);
   }
   const k = ROOST_K / FRUITBAT_ANIM_UP;
-  return { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - up * k, y1: y + HANG_DOWN + down * k };
+  // (calmed, drawHangBat's `upright`: the same frame turned the right way up about (x, y + HANG_DOWN): its box mirrored, under the grip)
+  return upright
+    ? { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - down * k, y1: y + HANG_DOWN + up * k }
+    : { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - up * k, y1: y + HANG_DOWN + down * k };
 }
 
 /**
