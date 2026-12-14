@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -303,3 +303,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   frame) was the hanging box over the grip, not where the calmed bat is drawn (upright under its grip): batArt.ts hangBatBox(.., upright);
   wantLines 9/10 -> 10/10, wantCamera 14/14 (REPORTED). DIRECT-39: pass 1 on 1c4400b4b running (card runs from 9:05); pass 2 merges
   aa185a720 (brings 928fc7eff) with cards both shapes + castBots + drawcheck (the camera frame moved). Lane look 11 armed 9:38 PM.
+- 9:10 PM ENG-CAM39 8b(ii) MEASURED (queue events, REPORTED): "Can we hurry? Just a little?" STARTED TWICE under two keys
+  (`engine:Can we hurry? Just a little?` g 79.97, `engine:say.3-9.hurry` g 85.0), event numbers interleaving (possibly two queues).
+  RULED: a laid line is sent once and said once, one key (its id); find the second sender (and say plainly if two GuideQueues are alive);
+  test red/green; real page both shapes; hard stop 10:15 PM; the 1-1 lesson check after (by 10:45 PM). DIRECT-39 stops pass 1 after
+  its card runs; pass 2 on + aa185a720 (full: cards, castBots, drawcheck); pass 3 cards only if the hurry fix lands.
