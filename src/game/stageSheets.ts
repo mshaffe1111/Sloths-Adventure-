@@ -48,6 +48,10 @@
  *   giant          the painted walking giant (giantArt.ts): its body frames and legs, lying asleep, its prints, its ring and the mud
  *                  wall its stamp breaks, for a stage that lays one (STAGE_DRAWS; the engine also asks for them for any built stage with
  *                  a giant, sheetWarm.ts)
+ *   w39            3-9's painted creatures (w39Art.ts): the pangolin mum, her ball and pup, the blind salamander and its crack, for a
+ *                  stage that lays one (sheetWarm.ts stagePainted39; her body has no sprite sheet, so no foe: key)
+ *   friends        the parade's runners, the friends' chimney and the hall mouth (friendsArt.ts), for a stage that lays a parade, a hall
+ *                  or a chimney (sheetWarm.ts stageFriends): the crowd is on screen at the spawn
  *   w1-new         World 1's new painted pieces, the squirrels and hollow logs (w1NewArt.ts): 1-1
  *   w2-new         World 2's new painted pieces, the mooring post and the reed isles (w2NewArt.ts): 2-3
  *   pit-art:1      World 1's painted drops (w1Pits.ts): a stage the mixer builds (it marks its drops, pit: 'drop')
@@ -119,11 +123,10 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (3-8 the direct level, direct/level38.ts: the fern its book hides by (props2: a fern is a bush); its bead, cradles, light-only ledges
   //  and shaft wall draw from their own baked pictures, beadArt.ts and beadRoomArt.ts)
   '3-8': ['props2'],
-  // (3-9 the direct level, direct/level39.ts: the cub's body (the jaguar). The stranger's lane roller in beat 5 and the mum are pangolins
-  //  drawn from w39Art.ts's baked pictures, not a sprite sheet (no 'foe:pangolinMum': SPRITES has none, REL-1213 #10); the want kit's
-  //  creatures, the parades, the chimney and the hall mouth draw from w39Art.ts and friendsArt.ts too, which no key here preloads (they
-  //  load as the stage starts); the old hand-built 3-9's ocelots are no longer drawn)
-  '3-9': ['foe:jaguar'],
+  // (3-9 the direct level, direct/level39.ts: the cub's body (the jaguar); its pangolins (the mum and the stranger's lane roller in beat
+  //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
+  //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
+  '3-9': ['foe:jaguar', 'w39', 'friends'],
   '4-1': ['foe:goldsnake', 'props2'],
   '4-5': ['foe:eagle', 'props2'],
   '4-6': ['foe:goldsnake', 'props2'],

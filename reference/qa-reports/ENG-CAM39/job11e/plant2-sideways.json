@@ -1,0 +1,44 @@
+{
+ "orient": "sideways",
+ "delayMs": 5000,
+ "hooked": "render",
+ "firstEngineFrame": {
+  "t": 9121.399999999441,
+  "g": 0,
+  "x": 160,
+  "notBaked": {
+   "w39": [
+    "mum-stand.webp",
+    "ball-curl.webp",
+    "pup-stand.webp",
+    "pup-curl.webp",
+    "sal-walk.webp",
+    "crack.webp",
+    "mum-stride.webp",
+    "mum-sniff.webp",
+    "mum-curl.webp",
+    "sal-doze.webp",
+    "crack-lit.webp"
+   ],
+   "friends": false
+  }
+ },
+ "afterCard": {
+  "g": 1,
+  "notLoadedW39": [],
+  "friendsReady": true
+ },
+ "parade": {
+  "g": 2,
+  "x": 320,
+  "friendsReady": true
+ },
+ "mum": {
+  "g": 2.3,
+  "heroX": 4700,
+  "mumX": 5650,
+  "camX": 4000,
+  "notLoadedW39": []
+ },
+ "errs": []
+}

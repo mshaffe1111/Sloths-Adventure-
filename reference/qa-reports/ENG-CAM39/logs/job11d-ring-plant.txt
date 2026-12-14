@@ -1,0 +1,47 @@
+# PLANT (scratch, never committed): engine.ts knockOut (:5807) counts a kill only for id < 9000 (the old fault: the ring's drop-ins from 9500 read as minions)
+-    if (!e.minion && e.type !== 'boss' && e.type !== 'ant_hazard') this.statKills[e.type] = (this.statKills[e.type] ?? 0) + 1;
++    if (!e.minion && e.id < 9000 && e.type !== 'boss' && e.type !== 'ant_hazard') this.statKills[e.type] = (this.statKills[e.type] ?? 0) + 1; // PLANT job 11d
+TAP version 13
+# Subtest: the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+not ok 1 - the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+  ---
+  duration_ms: 307.495157
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/ringKillsCounted.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the goal counted 2 beaten, the stage's report (medals, cards, journal) counts 0
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/ringKillsCounted.test.ts:52:10)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
+    withRingStage (/home/user/Sloths-Adventure-/src/game/ringKillsCounted.test.ts:28:16)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/ringKillsCounted.test.ts:31:125)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)
+ok 2 - a guardian's summoned animals are still not predators beaten (the rule the ring was caught by)
+  ---
+  duration_ms: 15.174256
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1837.072398
+EXIT 1

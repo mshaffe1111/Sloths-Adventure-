@@ -63,6 +63,17 @@ function pic(name: string): Baked | null {
 /** the pictures the friends use */
 const FRIEND_PICS = ['mum-stand', 'mum-stride', 'mum-curl', 'ball-curl', 'pup-stand', 'pup-curl', 'sal-walk', 'cub-stand', 'cub-stride', 'crack', 'crack-lit'] as const;
 
+/** every address the parade, the chimney and the hall draw from (the preload's 'friends' key, stagePreload.ts: loaded before the stage
+ *  starts, so the parade at the spawn is painted from its first frame); the frog line's atlas is its own module's */
+export function friendsArtUrls(): string[] {
+  return [...FRIEND_PICS.map((n) => files[`../assets/w3-39/${n}.webp`]).filter((u): u is string => !!u), HALL_URL];
+}
+
+/** is every picture the parade, the chimney and the hall draw baked (else a piece draws its code stand-in that frame)? */
+export function friendsArtReady(): boolean {
+  return FRIEND_PICS.every((n) => baked.has(n)) && !!hallBaked;
+}
+
 /** start loading every picture the parade, the chimney and the hall draw (as the stage starts: nothing loads on first sight) */
 export function warmFriendsArt(): void {
   for (const n of FRIEND_PICS) pic(n);
