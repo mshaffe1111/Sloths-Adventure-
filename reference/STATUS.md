@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -35,9 +35,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   ten reds, one list. All ten are fixed on two branches; the last (#6, the ring count) went green at 3:48 PM (REPORTED).
   1. ENG-CAM39: final accept logs on t-eng-route39 (34f8b6955 + logs only) -> the lead's accept.ts (--base 7d034fe98).
   2. DIRECT-39 final 303b8e1ed: its whole unit suite log (`# unit 303b8e1ed...`) -> the lead's accept.ts (--base b0b5e3613).
-  3. REL-1213: both deltas pre-applied in scratch on 34f8b6955 + 303b8e1ed with a quick sight. The quick sight carries to the finals only
-     if the src/tools diff is empty. Then lock --intended 3-9, the freeze push, CI, and the re-run list (~40 min for the four that no
-     longer carry, plus drawcheck 3-9, castBots 3-9 1-40 both, page plays, builds, test link).
+  3. REL-1213 FROZEN 4:16 PM: release-0.10.11 e0b7ba89a (M4 974b23dfb = DIRECT-39's final, M5 = route39 to 5f75e81d8), CI candidate
+     run 49394878716 (CHECKED: queued, head_sha e0b7ba89a). Its local re-run list is running now (~1 h 30). The PR head must
+     equal e0b7ba89a outside reference/ (REL's report commits on top are [skip ci]); the lead checks that diff before the PR.
   4. REL green -> the lead plays the release head, rebuilds Matt's test link, sends pictures -> Matt's "push" -> the PR (not a draft);
      the deploy and the APK on Releases are checked.
 
@@ -314,3 +314,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   the master climb (fell back 8x at x6632, vine 7234 no way on, 2 rock hits) = a RED; sent back to classify (level data vs engine/bot).
   Times hold the 4-1 bar: 0 runs under 100 s, adult E median 113.3 s, adult N 117.5 s. Round-1 stills looked at: the mist's hard grey
   foot (1b) and the missing sideways shelf (camera job) are both already owned.
+- 4:18 PM: 3-9 FROZEN. REL-1213 pushed e0b7ba89a on release-0.10.11 without [skip ci]: M4 974b23dfb (7d034fe98..303b8e1ed, applied clean)
+  + M5 (7d034fe98..5f75e81d8, the one ruled stageSheets hunk; the file == 5f75e81d8's). The carry line: `git diff --stat b2ffa2c67 e0b7ba89a
+  -- src tools scripts package*` EMPTY (REPORTED; the lead's own diff of the release head vs b2ffa2c67's code also shows 0 lines). CI
+  49394878716 queued on e0b7ba89a (CHECKED). Then dea03d052 = REL's logs [skip ci], reference/ only (CHECKED). Re-run list started: drawcheck
+  48 alone, drawcheck 3-9, castBots 3-9 1-40 / 2-1 / 2-7 both, validate+world1, the builds + chunkcheck, build:store, clipcheck,
+  sayspage, then the test link + smoke and 4 page plays.
