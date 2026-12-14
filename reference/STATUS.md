@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -285,3 +285,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   serves the whole app. So none of the four carries; all re-run (~40 min). Its dry run of both deltas: one conflict, stageSheets '3-9',
   resolved to route39's side whole (byte-identical to 7e5c04475), tsc 0. RULED: pre-apply 303b8e1ed + 34f8b6955 in scratch and run
   the quick sight now; it carries to the finals only on an empty src/tools diff. 3-9's time holds (6:30-8:30 PM, likely the later half).
+- 3:53 PM: REL-1213 SCRATCH b2ffa2c67 (nothing pushed): on b545925fe, 7d034fe98..303b8e1ed applied clean, then 7d034fe98..34f8b6955 with
+  the one ruled hunk (stageSheets '3-9', route39's side whole, asserted by script; resolved file == 34f8b6955's). Its src/tools change
+  list matches the lead's own diff of 7d034fe98..34f8b6955 (CHECKED). Running there: tsc, the quick sight (18 files), coveragecheck,
+  registrycheck, and lock --intended 3-9. RULED: the lock carries to the finals on the same empty src/tools/scripts/package diff as
+  the quick sight; then the freeze push at once. Brief for ENG-CAM39 job 12 (the sideways shelter camera) committed: briefs-1214/eng-cam41.txt.
