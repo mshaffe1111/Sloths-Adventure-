@@ -106,7 +106,7 @@ const R1_END = ROCK_A + 700;
   for (const c of CRACKS) { y -= RISE.crack; crackLedges.push({ x0: x, x1: x + c.w, y }); x += c.w; }
 }
 const R2_X = crackLedges[crackLedges.length - 1].x1;
-const PIT: readonly [number, number] = [R2_X + 1100, R2_X + 2300];
+const PIT: readonly [number, number] = [R2_X + 1100, R2_X + 2160];
 const FAR_END = PIT[1] + 420;
 const hopLedges: Ledge[] = [];
 {
@@ -152,8 +152,8 @@ export const MASTER = {
 /** 7: the top's panels (two at one spot, then the horn's) */
 export const TOP = { flag: TOP_X + 100, panel: TOP_X + 350, horn: TOP_X + 850 } as const;
 
-/** the root of the creep (3-2's numbers: Normal 190 over the ledge's line, Easy 170; 44 past each lip) and the catch ledges' depths */
-const ROOT = { over: 90, up: { normal: 170, easy: 170 } } as const;
+/** the root of the creep (170 over the ledge's line on both: the child's short hop missed 180 and 190 from the edge; 160 over each ledge, room to stand under it and hop straight up) and the catch ledges' depths */
+const ROOT = { over: 160, up: { normal: 170, easy: 170 } } as const;
 const CATCH = { hop: { normal: 100, easy: 80 }, crumble: { normal: 120, easy: 100 }, creep: { normal: 230, easy: 210 } } as const;
 /** a chunk's rock stands this far past the root's end (px: 4-82's cut ledge, 18) */
 const LIP_CLEAR = 18;
