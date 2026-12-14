@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -263,3 +263,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   till the body is on its post (as its comment says), assertion untouched, and the off-floor STAY case covered in wantCalmHome.test.ts
   (goes home, then keeps still there). Not loosening: the old setup tested the case the new rule changes. (ENG-BAT's message said
   8:36 PM; the clock said 8:13: told to use `date`.)
+- 8:15 PM ENG-BAT job 7 code 881e5fc87 on t-eng-cub-calm (eba45cbb1 + b2f9963ee + 881e5fc87; wantPlay.ts homing + homeAt, wantArt.ts
+  collar reads homeAt, wantRow.test.ts:304 setup waits for the post + cool = 99 for the sit, assertion untouched). Want tests 58/58,
+  wantCalmHome RED 3 on base / GREEN (REPORTED). The lead READ the diff and ran a trial merge onto t-direct-39 f64b5de94: clean.
+  Sent to DIRECT-39 (merge; re-shoot LOOKS at the homing path: a straight line to the post, never through the slab or trunk).
