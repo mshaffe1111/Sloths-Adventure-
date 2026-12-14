@@ -49,7 +49,7 @@ const WORDS = {
 /** the lines laid as `says`, and who says each (the rest are the wants' own: point and calmed) */
 const SAYS: Array<[keyof typeof WORDS, 'Dot' | 'Pokey']> = [
   ['start', 'Dot'], ['startPokey', 'Pokey'], ['bat', 'Dot'], ['hurry', 'Dot'], ['hurryPokey', 'Pokey'], ['cub', 'Dot'],
-  ['collar', 'Dot'], ['collarPokey', 'Pokey'], ['friends', 'Dot'], ['out', 'Dot'], ['outPokey', 'Pokey'],
+  ['collarPokey', 'Pokey'], ['friends', 'Dot'], ['out', 'Dot'], ['outPokey', 'Pokey'],
 ];
 
 test('the registry: 3-9 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-9', () => {
@@ -84,19 +84,20 @@ test("the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once whe
     assert.deepEqual(w.mum.say, { point: WORDS.mumPoint });
     assert.deepEqual(w.sal.say, { point: WORDS.salPoint });
     assert.deepEqual(w.sal2.say, { point: WORDS.salPoint });
-    assert.deepEqual(w.cub.say, { point: WORDS.cubPoint });
+    // (her collar line is the cub's own calmed line: said at once on the calm, him seated beside it; the lead's ruling 12-13)
+    assert.deepEqual(w.cub.say, { point: WORDS.cubPoint, calmed: WORDS.collar });
     // (each teach line before its creature with time to read; each pair's second card after its first; the collar's past the bar, as
     //  the cub walks him across; the friends' line at the foot; the last pair on the top before the door)
     assert.ok(at('start').x < X.crowd.x0 && at('startPokey').x > at('start').x, 'the start pair in the crowd');
     assert.ok(at('bat').x < X.hook[0] && X.hook[0] - at('bat').x >= 300, "the bat's teach line well before its hook");
     assert.ok(at('hurry').x > X.sal2 && at('hurry').x < X.sal2Wall + 100 && at('hurryPokey').x > X.sal2Wall && at('hurryPokey').x < X.sayCub, 'the hurry pair at the end of beat 5: hers as he brings the sibling home, his past its wall');
     assert.ok(at('cub').x < X.vine && at('cub').x < X.teachAt - 300, "the cub's teach line before its arena");
-    assert.ok(at('collar').on === 'want:cub:calm' && at('collarPokey').on === 'want:cub:collar', 'hers waits on the cub calmed (him seated beside it), his on it showing its collar (two lines due in one frame say only the last)');
-    assert.ok(at('collar').x >= X.bough[0] && at('collar').x <= X.seat[0] && at('collarPokey').x === at('collar').x, "its floor at the bough, before his seat");
-    assert.ok(said.indexOf(at('collar')) < said.indexOf(at('collarPokey')), "hers, then his");
+    assert.ok(!said.some((x) => x.text === WORDS.collar), "hers is the cub's calmed line, not a says line");
+    assert.equal(at('collarPokey').on, 'want:cub:collar', 'his waits on the cub showing its collar, 1.6 s after her calmed line');
+    assert.ok(at('collarPokey').x >= X.bough[0] && at('collarPokey').x <= X.seat[0], "its floor at the bough, before his seat");
     assert.deepEqual(at('bat').about, ['bat']);
     assert.deepEqual(at('cub').about, ['cub']);
-    for (const k of ['start', 'startPokey', 'hurry', 'hurryPokey', 'collar', 'collarPokey', 'friends', 'out', 'outPokey'] as const) assert.equal(at(k).about, undefined, `${k} is about no animal`);
+    for (const k of ['start', 'startPokey', 'hurry', 'hurryPokey', 'collarPokey', 'friends', 'out', 'outPokey'] as const) assert.equal(at(k).about, undefined, `${k} is about no animal`);
     assert.equal(at('friends').x, X.foot, "the friends' line at the foot");
     assert.ok(at('out').x > X.top && at('outPokey').x > at('out').x && at('outPokey').x < X.exit, 'the last pair on the top');
   }

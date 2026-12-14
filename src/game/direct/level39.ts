@@ -63,11 +63,12 @@ export const X = {
   /** beat 7: the cub on the bridge (3-80's arena): her teach line; its bough, the vine up, its post, the seat beside it; its taught drop
    *  (he crosses `teachAt`, it drops on the fruit under its post); the bar across the bridge */
   sayCub: 14300, bough: [14600, 14910] as const, boughY: 860, vine: 14576, cub: 14880, seat: [14740, 14800] as const, teachAt: 14680, bar: 15420,
-  /** beat 8: the collar pair on the cub's calm, not on his x (the lead's ruling 12-13: a player who moves on at once must still see the
-   *  cub when she names it): hers on want:cub:calm (round 4, him SEATED beside it as it lies down, its iron collar on its neck: both on
-   *  screen), his on want:cub:collar (1.6 s on, as it sits up and shows the collar; two lines due in ONE frame say only the last, the
-   *  engine's hint loop). x is their floor (the bough's start, before his seat) */
-  sayCollar: 14600, sayCollarPokey: 14600, collarOn: 'want:cub:calm', collarPokeyOn: 'want:cub:collar',
+  /** beat 8: the collar pair on the cub's calm, not on his x (the lead's rulings 12-13: a player who moves on at once must still see the
+   *  cub when she names it). Hers is the cub's own CALMED line (its want row's say.calmed, as the bat's): said at once on the calm, him
+   *  SEATED beside it as it lies down, its iron collar on its neck, both on screen (a says line on want:cub:calm came 3 s late, at the
+   *  cub's 'go', by when he had climbed down and run on). His is a says line on want:cub:collar (1.6 s on, as it sits up and shows the
+   *  collar), x its floor (the bough's start, before his seat) */
+  sayCollarPokey: 14600, collarPokeyOn: 'want:cub:collar',
   /** beat 9: the friends' chimney (3-77's, moved): the foot (her line as the first friend comes); the step at the cliff's foot; the
    *  cliff; the gap under the root (soft water); the root; the far ledge; the well under the lit ledge (soft water); the dark; the crack
    *  and its lit ledge; the top */
@@ -181,12 +182,12 @@ function layout(s: Setting): DirectLayout {
       wants: [{
         id: 'cub', kind: 'jaguarCub', x: X.cub, floor: X.boughY, facing: -1,
         seat: { x0: X.seat[0], x1: X.seat[1], y: X.boughY }, teach: { at: X.teachAt, fruit: X.cub }, opens: wall(X.bar),
-        say: { point: LINES_39.cubPoint },
+        say: { point: LINES_39.cubPoint, calmed: LINES_39.collar },
       }],
     },
     {
       name: '8 the collar', x0: BEATS.b8[0], x1: BEATS.b8[1],
-      says: [{ x: X.sayCollar, text: LINES_39.collar, story: 'Dot', on: X.collarOn }, { x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey', on: X.collarPokeyOn }],
+      says: [{ x: X.sayCollarPokey, text: LINES_39.collarPokey, story: 'Pokey', on: X.collarPokeyOn }],
     },
     {
       name: '9 the friends\' chimney', x0: BEATS.b9[0], x1: BEATS.b9[1],

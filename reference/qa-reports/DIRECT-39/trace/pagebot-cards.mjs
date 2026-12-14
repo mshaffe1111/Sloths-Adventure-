@@ -111,6 +111,7 @@ const cerrs = [];
 page.on('console', (m) => { if (m.type() === 'error') { cerrs.push(m.text().slice(0, 600)); if (cerrs.length < 6) console.log('CONSOLE.ERROR', m.text().slice(0, 600)); } });
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}${process.env.PB_Q ?? ""}`, { timeout: 300000 });
 const t0 = Date.now();
+let lastMo = '', lastCub = '';
 let cardN = 0, lastCard = '', shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0;
 const log = [];
 while (Date.now() - t0 < 1800 * 1000) {
@@ -121,7 +122,9 @@ while (Date.now() - t0 < 1800 * 1000) {
     if (!e) return { none: true, hooked: PB?.hooked, bub };
     return { x: Math.round(e.player.x), y: Math.round(e.player.y), g: +(e.gameTime ?? 0).toFixed(1), hp: e.player.hp, livesLeft: e.lives, started: PB.started,
       frames: PB.frames, done: PB.done, err: PB.err, lost: PB.lives.length, hits: PB.hits.length, rescues: PB.rescues, why: PB.rescueWhy, livesAt: PB.lives, plats: PB.plats, bub,
-      exitX: e.currentStage?.exitTotemX };
+      exitX: e.currentStage?.exitTotemX,
+      // (PB_MOMENTS: the want moments and the cub's calm, for the card timing: DIRECT-39)
+      mo: (e.moments ?? []).filter((m) => m.startsWith('want:')).join(','), cub: (() => { const r = e.wants?.runs?.find((q) => q.row.id === 'cub'); return r ? `${r.s.phase}/${r.part}/${Math.round(r.body?.x ?? 0)},${Math.round(r.body?.y ?? 0)}/r${r.s.rounds}` : ''; })() };
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) {
     said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`);
@@ -135,6 +138,7 @@ while (Date.now() - t0 < 1800 * 1000) {
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
+  if (process.env.PB_MOMENTS && (st.mo !== lastMo || st.cub !== lastCub)) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'},${st.y ?? '?'}: MOMENTS ${st.mo} CUB ${st.cub}`); lastMo = st.mo; lastCub = st.cub; }
   log.push(st);
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
