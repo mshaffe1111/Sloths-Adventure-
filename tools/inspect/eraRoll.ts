@@ -17,6 +17,7 @@ import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
 import { beadRoomSeconds, MODEL_FAST } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
+import { wantFloor, type WantTimeStage } from '../../src/game/wantTime.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
 import type { LeafStrip } from '../../src/game/hush.ts';
 import { along, stretchLen, type GaitDef } from '../../src/game/gait.ts';
@@ -199,7 +200,10 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   const ownX = (x0: number, x1: number) => { const a = at(x0), b = at(x1); return a && b ? Math.max(0, b.base - a.base) : NaN; };
   // (and a bead room's work, which the route does not walk: each light-only ledge and cradle at the measured TIME.beadPiece, scaled for
   //  the QUICK player, stageTime.ts beadRoomSeconds, the same count the time model reads; ENG-QUICK, 3-8)
-  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST);
+  // (and at each wall a want opens, the least its own test holds him there, wantTime.ts: the route walks through a shut wall that lifts
+  //  only once its want is calmed; ENG-CAM39 job 11, 3-9)
+  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST)
+    + wantFloor(st as unknown as WantTimeStage, ownX);
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
