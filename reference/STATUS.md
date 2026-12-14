@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -27,7 +27,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 12:30 AM (or Matt's morning) (moved from 9-10 PM at
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" in Matt's MORNING, Mon 12-14 (8:05 PM: job 7) (moved from 9-10 PM at
   4:35 PM for the cub/bat framing, from 10:30-11 at 6:20 PM for two Dot cards, from 11:30 at 7:00 PM for the fight lesson at the cub):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
   2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
@@ -47,12 +47,13 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: STOPPED (idle), code head 87b913b61, tip e9d499ee9. Left: castBots base db2b3351a vs head
   on 1-1, 3-1, 4-1, 4-6 seeds 1-12 both settings (3-1 ADDED by the lead: its layout moves too), then acceptance by hand; in 4-1's release prep.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
-  Job 5 2d39bee2b + job 6 ce4a92363 checks running; JOB 6b (7:40 PM): a waiting move tip is dropped once he has passed its spot
-  (passTips' rule on the queue). Hard stop 8:15 PM.
+  Job 5 2d39bee2b read; job 6 ce4a92363 + 6b a352cc8b3 checks finishing. JOB 7 (8:05 PM): 7a a line that stepped aside is dropped once
+  he has walked past the spot it was up at; 7b a calmed want stays framed ACROSS while its calmed card is up; 7c measure "A flag!" late.
+  Budget 40 min, hard stop 9:00 PM.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, t-direct-39: FINAL so far be7da629a (code dd636c7a6 = ce4a92363 merged). Waits for 6b's
-  hash: merge by hash, tests, re-shoot the cards both shapes, drawcheck. Hard stop 9:00 PM.
+  hash -> 27f4722f9 (a352cc8b3 merged): 2 frames FAIL (below). Waits idle for job 7's hash: merge, re-shoot both shapes. Hard stop 9:45 PM.
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -212,3 +213,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   and LOOKED at both collar stills: the collar card 0.4 s after the calm both shapes, the cub lying beside him on the bough, nothing
   covered; "Big ones" 0 times; every tip said listed with his x: none after the calm, none away from its spot (the last, upright
   "Slide your thumb down" at 122.2 s x14767, he still on the bough before the calm). Its checks on a352cc8b3 + accept line by 8:15 PM.
+- 7:53 PM DIRECT-39 on 27f4722f9 (a352cc8b3 merged as a7bfa6946): tsc clean, tests 81/81, drawcheck PASS both, collar card PASS both
+  (REPORTED). TWO FRAMES FAIL; the lead LOOKED at both: CONFIRMED. (1) sideways card-20-x15949: "Slide your thumb down to climb down."
+  said again at 137.0 s on the ground, 1,373 px past the vine: 6b's drop misses it (DotGuide.tsx stale = lessonStale, 'thing done' only;
+  he never climbed down, the cub's walk took him off; no pastX, so `behind` never fires). (2) upright card-04-x3871: "Look! It's copying
+  you." with NO bat on screen: he calms it hanging at ~x3805, drops and walks on; the camera leads him, the bat (~x3720) off the left edge
+  (sideways passes; DIRECT-39's a33c3af5a frame showed the same; it and the lead missed it then). RULED: JOB 7 to ENG-CAM39 (7a, 7b,
+  7c above; hard stop 9:00 PM); DIRECT-39 merges and re-shoots (hard stop 9:45 PM). M3 ~9:45 PM, REL ~2.5-4.5 h: 3-9's "push" moves to
+  Matt's MORNING; Matt told.
