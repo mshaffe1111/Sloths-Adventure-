@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 6:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -170,3 +170,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   the jaguar) is said 2-3 times while he is on the CUB's vine (a want creature he must calm, not hit): lessons.ts:421 skips only
   ownTeach, wired to the trap animals alone. A real teaching fault. Job 5 to ENG-CAM39 (the lesson loop never teaches a fight lesson
   about an animal under a want), hard stop 7:45 PM; DIRECT-39 merges it and re-shoots (hard stop 8:30 PM). 3-9's "push" ~midnight.
+- 7:08 PM LANE LOOK 6. ENG-CAM39 jobs 4 + 4b ACCEPTED BY HAND at 6993f9743 (accept.ts FAILs only because job 5's code now sits after it on
+  the branch; its logs at 6993f9743: touched 186 files 1528 pass, 0 fail, 2 todo = the 4-3 boulder TODOs, pre-existing; lock 102/102;
+  drawcheck PASS). Job 5 code 2d39bee2b (lessons.ts pickLesson skips an enemy with kitWant: the lead READ it); real page: "Big ones"
+  0 times both shapes; her collar card still ~3 s after the calm, cub off screen for a quick adult. RULED: her collar line becomes the
+  cub's own calmed line (shown at once on the calm, job 4's path); DIRECT-39 re-lays (hard stop 8:30 PM). ENG-FALL2 at its 3 h: touched
+  556/557, reds = the three inherited, line for line; lock then castBots; it pushes the exact next step at 8:09 if cut.
