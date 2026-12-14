@@ -14,12 +14,12 @@ import type { DirectLayout, Setting } from './lay.ts';
 
 export const SHADE_TOY = '4-31';
 export const SHADE_ROW = {
-  width: 2700, height: 1300, spawn: 160, exit: 2450,
+  width: 2900, height: 1300, spawn: 160, exit: 2650,
   low: 900, high: 660,
   /** the bud's pad, and the shelf it lifts him to */
   pad0: 520, pad1: 640, shelf1: 1000,
   /** the frond's stand at the gap's edge, the gap, the far floor */
-  edge: 1300, stand: 120, gap: 420,
+  edge: 1300, stand: 120, gap: 600,
   /** the petals on the shelf */
   petals: 3,
 } as const;
