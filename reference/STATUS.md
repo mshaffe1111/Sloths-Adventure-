@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -27,7 +27,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about midnight (or Matt's morning) (moved from 9-10 PM at
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" about 12:30 AM (or Matt's morning) (moved from 9-10 PM at
   4:35 PM for the cub/bat framing, from 10:30-11 at 6:20 PM for two Dot cards, from 11:30 at 7:00 PM for the fight lesson at the cub):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
   2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
@@ -182,3 +182,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   UPRIGHT FAIL: Pokey's wayside aside (at 'half') slipped in 2 s before the calm and held 5 s. RULED: the aside on want:cub:done
   (after "Meeca said be kind to them."). Two engine behaviours to the list (moment lines held while seated; a calmed line waits behind
   an aside). ENG-FALL2 touched DONE: 554/557, the 3 reds = base line for line (REPORTED); lock running.
+- 7:28 PM DIRECT-39 on afb5876a2 (aside on want:cub:done, as ruled): the collar card still ~3 s late both shapes: a MOVE TIP ("Flick up
+  to hop up or over." / "Slide your thumb down to climb down.") stays up while he sits on the bough (passTips ends it only once he is
+  on the ground past its spot), and the calmed line waits behind it. RULED: job 6 to ENG-CAM39: a want's calmed line shows at once;
+  any card up not about the want steps back behind it, never lost (hard stop 8:15 PM); DIRECT-39 re-shoots (hard stop 9:00 PM).
+  3-9's "push" ~12:30 AM or the morning; Matt told.
