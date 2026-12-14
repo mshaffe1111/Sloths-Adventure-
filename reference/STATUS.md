@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 10:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -31,14 +31,16 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
 - 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" MONDAY 12-14, about 5-6 h after the day's start (9:37 PM: ENG-CAM39 job 10 first, the bat card's long life; then DIRECT-39 pass 4, then REL) (Matt 9:33 PM: "Lets stop at 1030p"; the release's full set runs watched, tomorrow) (moved 7:55 PM for job 7) (moved from 9-10 PM at
   4:35 PM for the cub/bat framing, from 10:30-11 at 6:20 PM for two Dot cards, from 11:30 at 7:00 PM for the fight lesson at the cub):
-  1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
-  2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
-     ways, traces 4/4, want lines 6/6: REPORTED, the table read by the lead). FAULT (the lead, CHECKED from its pictures): sideways the
-     cub on its high ledge (beat 7) sits under the HUD meter and the hanging bat (beat 2) touches it -> ENG-CAM39 (an engine fix, the
-     friends' own framing rule), then DIRECT-39 resumes: merges it, re-shoots beats 2 and 7, ~7:30 PM.
-  3. REL-1213 (xhigh): M1 ENG-CI + M2 w4grit now; M3 = t-direct-39's final head by SQUASH when the lead sends it; the full set once on
-     the exact head, ~7:30-10 PM.
-  4. The lead plays 3-9 to the exit both ways, republishes Matt's link, pictures to Matt, his "push", the PR (not a draft).
+  MONDAY'S FIRST STEPS, in order (written at tonight's 10:14 PM stop):
+  1. ENG-CAM39 (session_01FhBbYJkAFWPzip7kowdzCK) on t-eng-cam39-j10, code 6d5cf7b7a: touched + tsc + generality; the lock
+     (lockall.ts --layouts 16 --check lock-db2b.json); DRAWCHECK_SCENARIOS=3-9 on a40ae600c + 6d5cf7b7a. ~45 min.
+  2. The lead runs `npx tsx tools/team/accept.ts t-eng-cam39-j10 6d5cf7b7a --kind engine --base ee47a6465` (holds 61f9fbdac).
+  3. DIRECT-39 (session_01FhBbYN71TgqnXyt77syozg) pass 4: merge 6d5cf7b7a into t-direct-39 (a40ae600c); cards both shapes with
+     bat-* every 0.5 s, the root (card-18), the cub calm, the collar card, drawcheck, castBots 1-12 both. The lead LOOKS at the frames.
+  4. M3 = DIRECT-39's final head to REL-1213 (session_01FhBbYKGMhEiSFyTNh8tAy5, idle at 59ad5f335) by SQUASH (the 40 MB PNG rule);
+     lock expectation: 3-9 moves only. REL's full set ~2.5-4.5 h; its 4 h 30 counts from the M3 hash.
+  5. The lead plays 3-9 to the exit both ways; `python3 tools/testlink/build.py` + republish Matt's link; pictures; his "push"; the PR
+     (not a draft); the deploy + the APK on the Releases page checked.
 - Beside it: ENG-FALL to mergeable (the darkBots plant re-pointed) for 4-1's release; the feather PAINTED 4:17 PM (hf42/cut/feather.webp;
   wiring it is an engine job before 4-2's level); DIRECT-41 (4-1's level) once DIRECT-39 closes.
 - Done before today (accepted, CHECKED): 3-9's pieces ENG-39A/B/C, ENG-CI, ENG-BAT jobs 1-4 + 4b, ENG-LIP; 4-1's pieces + art;
@@ -368,3 +370,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   61f9fbdac: same 6 lines + the bounce and flag lessons the base never taught (REPORTED). The lead skips accept.ts on 61f9fbdac:
   MONDAY's accept on t-eng-cam39-j10 6d5cf7b7a (--base ee47a6465) covers it. Monday for ENG-CAM39: touched + tsc + generality, lock
   (lock-db2b.json), drawcheck 3-9, then the lead's accept.ts; then DIRECT-39 pass 4 (a40ae600c + 6d5cf7b7a), then M3 to REL.
+- 10:14 PM WRAP-UP (Matt's 10:30 PM stop). ENG-CAM39 STOPPED: 61f9fbdac touched 193 files 1616 tests 1614 pass 2 todo (pre-existing;
+  which tests carry them is owed Monday, a todo counts as loosening) 0 fail, tsc 0, generality PASS, lock 102/102 vs db2b3351a
+  (REPORTED; logs on t-eng-cam39 8787aa47e, reference only after 61f9fbdac). ~5 h 45, ~$67 by its usage figure. list_sessions read in
+  full (3 pages): NOTHING RUNNING; ENG-CAM39, DIRECT-39, REL-1213, ENG-FALL2, ENG-BAT idle. Lead reminders deleted; Matt's own
+  Morning brief + Heartbeat left alone. Monday's first steps: the scoreboard above. 3-9's "push": Monday ~5-6 h after the start.
