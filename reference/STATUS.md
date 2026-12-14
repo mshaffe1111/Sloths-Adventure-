@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -205,3 +205,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   FirstTimerRun.ballPlan, channel null; coveragecheck PASS; touched f49a2ddc3 144/144; REPORTED); its accept logs ~3:00 PM.
   #5 and #7 change 3-9's game data: REL's 3-9 runs re-run on the new head; other stages' runs may carry by identity diff. 3-9's push
   window holds at 6:30-8:30 PM, now likely its later half.
+- 2:42 PM: ENG-W4 started job 1 at 2:41 PM (plan matches the brief). REL REPORTED #8: page play 1 (adult N upright) to the shrine 173.6 s,
+  0 errors, but the lines trace LATE: Pokey "Meeca said be kind to them." spot 14600 said at x15368 (lag 768 > 600); -> DIRECT-39 job 5
+  (data; STOP if the card queue is the cause). #9 CI test (3) zones.test:111 '3-9: ... (dark)' actual ['spore','spore']: the reader
+  counts only beats' dark for a direct level -> ENG-CAM39 job 11c (reader fix + planted leak case). Totals: 7 CI, 1 trace, 1 castBots.
