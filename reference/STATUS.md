@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -351,3 +351,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   a card never moves while its subject is out of view; RED test first; 10:20 PM stop + EXACT NEXT STEP); t-eng-cam39 stays at
   61f9fbdac for the lead's accept.ts. DIRECT-39 stays stopped; Monday pass 4 = 61f9fbdac + job 10. 3-9's "push" -> Monday ~5-6 h
   after the start; Matt told.
+- 9:38 PM LANE LOOK 11 (the trigger; its text predates pass 3). ENG-CAM39 (its events READ): took job 10 on t-eng-cam39-j10 from
+  61f9fbdac, t-eng-cam39 code untouched (report draft 8b50ca7d1 only); 61f9fbdac final checks + page run + the 1-1 pair running (1-1 base
+  reached the shrine at g45.6). DIRECT-39 stopped, nothing running. Lane look 12 armed 10:08 PM, wrap-up 10:21 PM.
