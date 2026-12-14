@@ -690,6 +690,16 @@ export class GuideQueue {
         this.push(w.line, now);
       }
     }
+    // (a lesson card up whose move he is now doing (env.stale: the rope's as he grabs it) ends at once; up less than its minimum time it
+    //  was not seen: handed to the guide as dropped unseen, untaught (takeDropped). Job 9b: 3-9's 'Flick up by the post to grab on.'
+    //  came up as he grabbed the root and stayed 2.5 s while he hung)
+    if (this.cur && this.cur.line.source === 'lesson' && env.stale?.(this.cur.line)) {
+      const c = this.cur;
+      this.events.push({ type: 'end', show: c, why: 'cleared' });
+      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      this.cur = null;
+      this.endedAt = now;
+    }
     // (ENG-DQ: the level's own line comes in over a general card that has had its minimum time)
     if (this.ownCutIn(now, env)) return this.cur;
     const cur = this.cur;
