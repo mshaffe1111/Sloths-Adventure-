@@ -46,3 +46,17 @@ footing none, pokey_scale 2.13), status **ready**, file_kb 35.9; `catalog_master
   area's corners too. Not done here.
 - Sideways beside cap 1 (he past the shelter, x 2216, no rock between): the card covers the shelter (sideways-beside-cap1): the roof
   keep-out applies only under a shelter or coming to one.
+
+## The fix (the lead's corrected placement, d35ad1675): code a4255b204
+The cap 153 x 150 (the lip's depth), its CENTRE on the root's end 70 under the lip's top: its top ~5 over the lip's grass. Row: on_screen
+153x150, pokey_scale 1.68 (the catalog tool's add_scale), scale_ok y, ready.
+| check | result |
+|---|---|
+| lipRootCap.test + gorgeArt.test | **7/7** (lipRootCap-green-a4255b204.txt); PLANT 1/3 (lipRootCap-plant-a4255b204.txt) |
+| touched vs fd96a953f | **555/555**, EXIT 0 (touched-a4255b204.txt) |
+| lock vs 764d498af | **102/102 unchanged** (lock-a4255b204.txt) |
+| tsc / generality | EXIT 0 / PASS |
+Stills (stills-fix/, all 4 caps, both shapes), looked at: the knuckle's top now sits at the lip's grass and it reads as the ledge's end,
+no column over the shelf; no rock stands over a walkable top (risk 2 closed). ROUGH: the painted lip's slab is thinner than its 140 box,
+so the knuckle's rubble foot hangs ~60 world px under the slab's drawn underside, in the air over him (upright-under-cap1); and at each
+joint it still covers most of the short lip.
