@@ -241,7 +241,7 @@ export class WantPlay {
       const v = Math.max(1, home) * dt;
       body.x = toward(body.x, body.homeX, v);
       body.y = toward(body.y, body.homeY, v);
-      if (!offPost(body)) {
+      if (body.x === body.homeX && body.y === body.homeY) {
         r.homing = false;
         r.homeAt = t;
       }
@@ -291,8 +291,6 @@ export class WantPlay {
 /** a body is off its FLOOR: above or under its post's height by more than a pixel (climbing, dropping). Along its floor it is on it: a lane
  *  roller (the pangolin mum) calmed mid-lane stays where it is calmed */
 const offFloor = (b: { y: number; homeY: number }): boolean => Math.abs(b.y - b.homeY) > 1;
-/** a body is off its post (PredatorState.homeX/homeY) by more than a pixel */
-const offPost = (b: { x: number; y: number; homeX: number; homeY: number }): boolean => Math.abs(b.x - b.homeX) > 1 || Math.abs(b.y - b.homeY) > 1;
 /** a body's way back to its post (px/s): its kind's own (core.ts 'rest': speed.rest, else half its act's, on the setting's speed) */
 const homeSpeed = (def: PredatorDef, easy: boolean): number => (def.speed.rest || def.act.speed * 0.5) * speedOf(def, easy);
 const toward = (v: number, to: number, step: number): number => (Math.abs(to - v) <= step ? to : v + Math.sign(to - v) * step);

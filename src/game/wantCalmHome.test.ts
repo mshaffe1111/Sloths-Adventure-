@@ -65,3 +65,38 @@ for (const setting of ['normal', 'easy'] as const) {
     }
   });
 }
+
+test("3-80: a STAY body calmed off its floor goes home first, then keeps still THERE, and its wall lifts at once as before", async () => {
+  const { JAGUAR_CUB } = await import('./wants/kinds.ts');
+  const was = JAGUAR_CUB.calm;
+  (JAGUAR_CUB as { calm?: 'walk' | 'stay' }).calm = undefined;
+  setDifficulty('normal');
+  DIRECT_LEVELS[WANT_CUB_TOY] = { id: WANT_CUB_TOY, layouts: [{ normal: cubToyLayout('normal'), easy: cubToyLayout('easy') }] };
+  const r = withFixtureConfig(threadFixtureLevel(WANT_CUB_TOY), () => new RealPlay(WANT_CUB_TOY, 1));
+  const e = r.e as unknown as { wants: WantPlay; cast: CastPlay; stop(): void };
+  try {
+    const run = e.wants.runs[0];
+    const m = e.cast.member(run.body!)!;
+    const post = { x: m.s.homeX, y: m.s.homeY };
+    run.s.rounds = roundsOf(run.def, false) - 1;
+    run.acts = run.s.acts + 1;
+    r.stand((CUB_ROW.seat[0] + CUB_ROW.seat[1]) / 2, CUB_ROW.boughY);
+    for (let i = 0; i < 3; i++) r.frame();
+    m.s.y = post.y + 150;
+    m.s.phase = 'rest';
+    for (let i = 0; i < 90 && run.s.phase !== 'calm'; i++) r.frame();
+    assert.equal(run.s.phase, 'calm');
+    assert.ok(m.s.y > post.y + 60, `calmed off its floor (y ${m.s.y.toFixed(0)})`);
+    for (let i = 0; i < 10; i++) r.frame();
+    assert.equal(run.wall!.broken, true, 'its wall lifted at once');
+    for (let i = 0; i < 30 * 6; i++) r.frame();
+    assert.deepEqual({ x: m.s.x, y: m.s.y }, post, 'home on its post');
+    for (let i = 0; i < 150; i++) r.frame();
+    assert.deepEqual({ x: m.s.x, y: m.s.y }, post, 'and it keeps still there');
+    assert.equal(run.part, 'done');
+  } finally {
+    (JAGUAR_CUB as { calm?: 'walk' | 'stay' }).calm = was;
+    e.stop();
+    delete DIRECT_LEVELS[WANT_CUB_TOY];
+  }
+});
