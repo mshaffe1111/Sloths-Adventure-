@@ -165,13 +165,16 @@ try {
       await step(400);
       await shot('10-creep-broken-lip');
       // 4 a MISS at the creep: let go of the root mid-creep, the fall into the white, him on the catch ledge, the stair back
-      await read(() => { const e = window.__engine(); const p = e.player; e.ropeId = null; Object.assign(p, { hanging: false, grounded: false, vy: 0, vx: 0 }); });
-      await step(250);
+      // (Down drops him from a root: engine.ts updateRope)
+      await page.keyboard.down('ArrowDown');
+      await step(200);
+      await page.keyboard.up('ArrowDown');
+      await step(150);
       await shot('11a-creep-miss-falling');
       for (let i = 0; i < 30 && !(await read(() => window.__engine().player.grounded)); i++) await step(100);
       await step(600);
       await shot('11b-creep-miss-on-catch');
-      await walk('ArrowLeft', () => window.__engine().player.y <= window.__engine().currentStage.platforms.reduce((m, q) => m, 1e9) && false, 14);
+      await walk('ArrowLeft', () => false, 12);
       await step(300);
       await shot('11c-creep-miss-stair-back');
       // 5 a hop gap's catch ledge (stood in it)
