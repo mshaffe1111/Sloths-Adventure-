@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -243,3 +243,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   card-05: Dot (the hummingbird) hovers over the calmed bat's head, half hiding it -> ENG-CAM39 job 8b (her perch keeps clear of the
   want her card is about); (3) upright "Can we hurry? Just a little?" restarts fresh 3 times (80.7/83.8/85.9 s) -> ENG-CAM39 8b, measured
   first. DIRECT-39 merges each hash and re-shoots ONCE when all land or at 9:15 PM (hard stop 10:00 PM).
+- 8:08 PM ENG-CAM39 job 8 code a70ceb641: lessons.ts pickLesson pins each place-bound lesson's thing (foe at the animal, climb/climbdown at
+  the vine, gap at the edge, checkpoint at the flag, water at the river's start ...); engine onLesson(id, x) -> App LessonFeed.x ->
+  DotGuide sets the line's pastX; lessons with no one place unchanged. dotTeach 8/9 -> 9/9 (REPORTED); the lead READ the diff. Sent to
+  DIRECT-39 to merge (no re-shoot yet). Base-vs-fix lesson lists (3-9 + the first flag stage, both shapes) running. Lane look 9 armed 8:38 PM.
