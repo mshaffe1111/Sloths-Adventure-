@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -299,3 +299,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   lesson not seen on this phone to GameEngine.lessonUntaught(id) (out of the run's seen set, never the one still waiting). dotTeach
   9/11 -> 11/11 (the hook-then-rope order + a shown lesson never handed back; REPORTED). The lead READ the diff. Sent to DIRECT-39 (one
   pass on it if its card runs had not started). Its 3-9 said-list vs base and final checks + accept on 928fc7eff next.
+- 9:09 PM LANE LOOK 10. ENG-CAM39 pushed aa185a720 unasked (its own catch, the lead READ it): the calmed bat's box (Dot's keep-out, 7b's
+  frame) was the hanging box over the grip, not where the calmed bat is drawn (upright under its grip): batArt.ts hangBatBox(.., upright);
+  wantLines 9/10 -> 10/10, wantCamera 14/14 (REPORTED). DIRECT-39: pass 1 on 1c4400b4b running (card runs from 9:05); pass 2 merges
+  aa185a720 (brings 928fc7eff) with cards both shapes + castBots + drawcheck (the camera frame moved). Lane look 11 armed 9:38 PM.
