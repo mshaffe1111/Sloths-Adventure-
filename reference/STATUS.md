@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -334,3 +334,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   frozen e0b7ba89a; CI 49394878716 running (CHECKED: test 5-6 and paintcheck started, the rest queued); local re-runs running. ENG-W4:
   764d498af, touched set to ~5:00 PM, hash ~5:15 PM (ruled). DIRECT-41: opened at 4:15 PM; the soft-water creep is in hand. 3-9's time
   holds. Lane look 6 armed for 30 min.
+- 4:23 PM: DIRECT-41: softWater NOT laid (REPORTED: the engine's waterY is one world-wide line, engine.ts:3375/3340; 4-1's start lies 2,900
+  px below the creep, so a miss would fall ~3,400 px through the white: the vanish-and-pop). A soft pool at its own height is NOT
+  ordered. Instead, in data: a low rock CURB (40x50) at the cut ledge's broken end, under the root's start (a walk ends at it; the root
+  is the way on); the catch ledge and its stair stay. REPORTED on 874686450: castBots 1-40 both 360/360, 0 rescues, child E 8 passes,
+  adult min 112.9 s. CURB ACCEPTED on two conditions shown in stills: it is a PAINTED catalog piece (named), and it reads as the ledge's
+  broken end, not a box set on top.
