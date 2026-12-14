@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -33,7 +33,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   to save ~1 h: REL-1213 starts its full set on DIRECT-39's merge of 6d5cf7b7a while ENG-CAM39's checks and DIRECT-39's pictures run;
   a red in either stops REL at once (a restart costs ~1-2 h).
   1. ENG-CAM39 on t-eng-cam39-j10 6d5cf7b7a: touched + tsc + generality, lock vs lock-db2b.json, drawcheck 3-9; the 2 todo tests named.
-  2. The lead runs `npx tsx tools/team/accept.ts t-eng-cam39-j10 6d5cf7b7a --kind engine --base ee47a6465`.
+  2. DONE 2:05 PM, PASS. The lead runs `npx tsx tools/team/accept.ts t-eng-cam39-j10 6d5cf7b7a --kind engine --base ee47a6465`.
   3. DIRECT-39 merges 6d5cf7b7a (--no-ff) on 2a8be62c1, pushes that merge ALONE = M3; then pass 4 (cards both shapes, bat-* every 0.5 s,
      card-18, cub calm, collar, drawcheck, castBots 1-12 both). The lead LOOKS at the frames.
   4. REL-1213: M3 by SQUASH at that hash; lock: 3-9 moves only; the full set ~2.5-4.5 h (hard stop 4 h 30 from the hash).
@@ -47,7 +47,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high: GO 1:38 PM, step 1 above on 6d5cf7b7a (budget 45 min). Jobs 1-10 done 12-13
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: DONE, job 10 ACCEPTED 2:05 PM (accept.ts PASS). Was: GO 1:38 PM, step 1 above on 6d5cf7b7a (budget 45 min). Jobs 1-10 done 12-13
   (archive); 61f9fbdac's checks green 12-13 (REPORTED); job 10 page PASS CHECKED 12-13.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: DONE (pass 4 PASS CHECKED, 3ef394dd2). Was: GO 1:38 PM, step 3 above (budget 1 h, hard stop 1 h 30).
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 at 59ad5f335 (M1 ENG-CI + M2 w4grit in): told 1:38 PM to be ready;
@@ -148,3 +148,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   Before it (REPORTED): lock 101/102 vs db2b3351a, only 3-9 moves; registrycheck PASS; directLevel39 10/10; seedlist 3-9 --check cannot
   run (hand-made, no list: NOT a pass, the sheet is registrycheck's); tsc 0; whatsNew + playerText 86/86. Local set (drawcheck first)
   running. Its step 8 uses DIRECT-39's taps-on pagebot (approved: the pup is picked up with a tap).
+- 2:05 PM ENG-CAM39 JOB 10 ACCEPTED (holds jobs 1-9). ALL its checks green on 6d5cf7b7a (logs t-eng-cam39-j10 f82d614e1): touched 193
+  files 1619 tests 0 fail 2 todo (main's), tsc, generality, lock 102/102, drawcheck 3-9 PASS both. The lead RAN accept.ts (wt-accept
+  b70dfd33d): `accept: PASS ENG-CAM39 engine head 6d5cf7b7a: touched logs/touched-6d5cf7b7a.txt (193 files, # tests 1619 # pass 1617
+  # fail 0); lock logs/lock-6d5cf7b7a.txt (lock: 102/102 stages unchanged)` EXIT 0. ENG-CAM39 DONE, idle. Only REL-1213 runs now.
