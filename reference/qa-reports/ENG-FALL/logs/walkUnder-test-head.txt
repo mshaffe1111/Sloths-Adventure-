@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+ok 1 - STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+  ---
+  duration_ms: 2.845874
+  type: 'test'
+  ...
+# Subtest: walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+ok 2 - walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+  ---
+  duration_ms: 1.579142
+  type: 'test'
+  ...
+# Subtest: World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+ok 3 - World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+  ---
+  duration_ms: 5959.825674
+  type: 'test'
+  ...
+# Subtest: 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4)
+ok 4 - 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4)
+  ---
+  duration_ms: 358.622108
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7096.716727
+EXIT 0

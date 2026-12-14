@@ -8282,6 +8282,10 @@ export class FirstTimerRun {
     this.blockedT = 0;
     this.prog.relocate(sim.p);
     this.placed = true;
+    // (a put-somewhere ends a puzzle room's wait still pending: a rescue 0.2 s after he dropped into a room's box set him at the shrine's
+    //  ledge, and the stale wait put him back past the room 3 s later, 3,700 px down, then stranded him: 4-1 expert Normal seed 10,
+    //  ENG-TOOLS 12-12, tools/inspect/rescueWait.test.ts. The room's own put-past clears the wait before it calls this)
+    this.puzzleWait = null;
     // (a put-back is no crossing of the rim he was put away from: gen2/dark.ts RimWatch.put)
     this.rimWatch?.put();
   }

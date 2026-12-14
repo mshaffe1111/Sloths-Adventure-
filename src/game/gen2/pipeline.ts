@@ -28,7 +28,7 @@ import { rollLook } from '../artRoll.ts';
 import { hollowLogSize } from '../w1NewArt.ts';
 import { FLAG_H } from '../stageArt.ts';
 import { STAGE_ART_FRAMES } from '../stageArtData.ts';
-import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, swingLandings, validateStage } from '../levelCheck.ts';
+import { chainLines, doubleAllowed, gripsOf, heldLandings, jumpOK, SAFE_APPROACH, SLOT, STEP_WALK, swingLandings, validateStage, walkUnder } from '../levelCheck.ts';
 import { JUMP_CLEAR, jumpEdges } from '../stageMetrics.ts';
 import { APEX, BANDS, bounceLipOverCap, CAP_UP, dropArc, gapEnvelope, judgedOnArcs, linkArcs, lesserArcs, riseEnvelope, BLOCK_H, LEVEL_DROP, SPARE } from './reach.ts';
 import { classify, fallHazard, headroomOf, judgeRoll, mustTakeVerdicts, NOT_JUDGED_ALL, TAUGHT, verdictLines, type Judged11, type RouteAsk } from './verdicts.ts';
@@ -2038,6 +2038,52 @@ export function pitHoleFill(floor: Platform, side: 1 | -1, platforms: readonly P
 }
 
 /**
+ * ENG-FALL (the lead 12-11): no soft pit floor and no catch bough meets a piece's side in the band where he can neither walk up onto the
+ * higher of the two nor meet it as a wall (levelCheck walkUnder); walking along the lower one he passed under the higher and fell (1-1's
+ * finale: a seam's floor, too narrow for a stair, a hop under the far lip, lay level with the near lip's thin log, ~750-1100 px; a catch
+ * bough cut at a chain's low log 1 px over it, or run out past its gap to a low log 24 px under it, ~690 px). Run on the FINISHED stage
+ * (stageGenerator, after the gen2 path's finish), so every piece beside them is there: a part run out past its gap, or a seam's far lip,
+ * belongs to a later section, and a world's finish stands its own pieces (World 8's fungusTrunks: a 24 px step's column, a wall) after
+ * the lay; the lead's ruling A, 12-11. layStage marks what it may move (FALL_MARKS):
+ * - a pit floor beside such a thin piece is LIFTED to a step he walks up onto it (STEP_WALK - 2 under its top), and only where it stays
+ *   under every lip beside it (it still catches a fall); lowering it would only move it out of the band, and he would still walk off
+ *   its end into the hole under the piece;
+ * - a catch bough part that meets such a piece is laid level with it, if that is still a catch for its gap (under the lip it hangs a
+ *   catchDrop under, and no more than 60 px past the catch: catchUnder's own reach).
+ * Returns how many it moved. Pure but for the pieces it moves.
+ */
+export function fallJoints(platforms: Platform[]): number {
+  let moved = 0;
+  /** q's side at `low`'s end (+1 its right end, -1 its left) */
+  const at = (low: Platform, q: Platform, end: 1 | -1) => q !== low && q.type === 'solid' && !q.broken && (end > 0 ? Math.abs(q.x - (low.x + low.width)) <= SLOT.joint : Math.abs(q.x + q.width - low.x) <= SLOT.joint);
+  /** walking along `low` out of its `end`, something else there holds him (levelCheck walkUnderSlotsAll's held cases): a piece whose top
+   *  he walks up onto or across (STEP_WALK over his feet at most, a floor carrying on), or a wall at his height (WALL_H or more) */
+  const held = (low: Platform, end: 1 | -1, but: Platform) => platforms.some((r) => r !== but && at(low, r, end)
+    && ((low.y - r.y <= STEP_WALK && r.y - low.y <= SLOT.level) || (r.height >= WALL_H && r.y < low.y && r.y + r.height > low.y)));
+  /** the end of `low` a thin piece meets in the band, nothing holding him there */
+  const fault = (low: Platform, q: Platform) => ([1, -1] as const).some((end) => at(low, q, end) && walkUnder(q, low.y) && !held(low, end, q));
+  for (const f of platforms) {
+    if (!FALL_MARKS.floors.has(f)) continue;
+    const thin = platforms.filter((q) => fault(f, q));
+    if (!thin.length) continue;
+    const lifted = Math.min(...thin.map((q) => q.y)) + STEP_WALK - 2;
+    const side = platforms.filter((q) => q !== f && q.type === 'solid' && !q.broken && q.y < f.y && (at(f, q, 1) || at(f, q, -1)));
+    if (side.every((q) => lifted > q.y)) { f.y = lifted; moved++; }
+  }
+  for (const c of platforms) {
+    const drop = FALL_MARKS.catches.get(c);
+    if (drop === undefined) continue;
+    const lip = c.y - drop;
+    const q = platforms.find((q) => q.y > lip && q.y <= c.y + 60 && (fault(q, c) || fault(c, q)));
+    if (q) { c.y = q.y; moved++; }
+  }
+  return moved;
+}
+/** the soft pits' floors and the catch boughs (with their catchDrop) layStage laid, for fallJoints on the finished stage; weak, so nothing
+ *  is written onto the stage (no lock part changes from the marking) and a stage dropped is forgotten */
+export const FALL_MARKS = { floors: new WeakSet<Platform>(), catches: new WeakMap<Platform, number>() };
+
+/**
  * The soft pits' floors once the stage is laid, each reaching the next earth beside it (R-165.246, ENG-16H: no floor ends at a hole under a
  * perch, pitHoleFill), as ONE piece (INT-10b 11-15, every stage): a fill laid as its own piece left a floor END inside a continuous floor,
  * and a pit's stair stood on its own floor flush against that end (1-6's creaky landing and gorge, every Normal roll: the later pit's way
@@ -2282,12 +2328,14 @@ export function layStage(budget: StageBudget, graph: MissionGraph, kit: WorldKit
     for (const [a, b] of own.length ? parts.filter(([a, b]) => b - a >= 32) : parts) {
       const c = mk(a, lowerLip + FR.catchDrop, b - a, 'branch', 24, styles[catches++ % styles.length]);
       (c as Platform & { catch?: boolean }).catch = true;
+      FALL_MARKS.catches.set(c, FR.catchDrop);
     }
   };
   // (the soft pits' floors, for the fill under a perch beside them once the stage is laid: pitHoleFill)
   const pitFloors: Platform[] = [];
   const floorPit = (fp: Platform, _hop: number) => {
     pitFloors.push(fp);
+    FALL_MARKS.floors.add(fp);
   };
   const pitUnder = (x0: number, x1: number, lipY: number, farY: number, back = false, soft = false, shallow = false) => {
     if ((budget.pit !== 'soft' && !soft) || x1 - x0 < 20) return;

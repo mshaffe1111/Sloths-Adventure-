@@ -1,0 +1,468 @@
+RULE normal L3 1-1|x28670|left|shelf 28042-28670 y584
+BAND 1-1 normal L3 x28670 left floor y606 shelf 28042-28670 y584
+RULE normal L18 1-1|x28615|left|shelf 28195-28615 y723
+BAND 1-1 normal L18 x28615 left floor y746 shelf 28195-28615 y723
+BAND 1-1 normal L19 x25216 right floor y984 shelf 25216-25276 y963
+RULE normal L28 1-1|x25195|right|shelf 25195-25248 y849
+BAND 1-1 normal L28 x25195 right floor y874 shelf 25195-25248 y849
+RULE normal L29 1-1|x30405|left|shelf 30110-30405 y566
+BAND 1-1 normal L29 x30405 left floor y591 shelf 30110-30405 y566
+RULE normal L33 1-1|x29616|left|shelf 29173-29616 y601
+BAND 1-1 normal L33 x29616 left floor y626 shelf 29173-29616 y601
+RULE normal L34 1-1|x29084|left|shelf 28465-29084 y749
+BAND 1-1 normal L34 x29084 left floor y775 shelf 28465-29084 y749
+BAND 1-1 normal L38 x28048 left floor y786 shelf 27625-28048 y765
+RULE normal L39 1-1|x32630|left|shelf 32332-32630 y766
+BAND 1-1 normal L39 x32630 left floor y789 shelf 32332-32630 y766
+BAND 1-1 easy L3 x30547 left floor y621 shelf 29871-30547 y603
+RULE easy L4 1-1|x28602|left|shelf 28118-28602 y737
+RULE easy L4 1-1|x28065|right|shelf 28065-28167 y804
+BAND 1-1 easy L4 x28602 left floor y761 shelf 28118-28602 y737
+BAND 1-1 easy L4 x28065 right floor y827 shelf 28065-28167 y804
+BAND 1-1 easy L11 x30464 right floor y898 shelf 30464-30571 y880
+BAND 1-1 easy L14 x25523 right floor y916 shelf 25523-25625 y895
+BAND 1-1 easy L18 x30630 left floor y767 shelf 30162-30630 y748
+BAND 1-1 easy L19 x27014 right floor y957 shelf 27014-27122 y936
+RULE easy L21 1-1|x30872|left|shelf 30388-30872 y608
+BAND 1-1 easy L21 x30872 left floor y631 shelf 30388-30872 y608
+BAND 1-1 easy L24 x26729 right floor y721 shelf 26729-26833 y700
+BAND 1-1 easy L26 x32135 left floor y694 shelf 31636-32135 y677
+RULE easy L28 1-1|x27372|right|shelf 27372-27473 y840
+BAND 1-1 easy L28 x27372 right floor y865 shelf 27372-27473 y840
+BAND 1-1 easy L29 x32423 left floor y625 shelf 32128-32423 y604
+BAND 1-1 easy L33 x31659 left floor y654 shelf 31168-31659 y633
+RULE easy L34 1-1|x31321|left|shelf 30654-31321 y784
+BAND 1-1 easy L34 x31321 left floor y806 shelf 30654-31321 y784
+BAND 1-1 easy L36 x31361 left floor y718 shelf 30739-31361 y698
+RULE easy L37 1-1|x26725|right|shelf 26725-26823 y908
+BAND 1-1 easy L37 x26725 right floor y933 shelf 26725-26823 y908
+RULE easy L38 1-1|x33281|left|shelf 32844-33281 y756
+BAND 1-1 easy L38 x30192 left floor y804 shelf 29721-30192 y786
+BAND 1-1 easy L38 x33281 left floor y781 shelf 32844-33281 y756
+BAND 1-1 easy L39 x34965 left floor y816 shelf 34667-34965 y797
+RULE easy L40 1-1|x34181|left|shelf 33904-34181 y647
+BAND 1-1 easy L40 x34181 left floor y672 shelf 33904-34181 y647
+stage 1-1: 15 rule slots, 29 band joints
+stage 1-2: 0 rule slots, 0 band joints
+stage 1-3: 0 rule slots, 0 band joints
+stage 1-4: 0 rule slots, 0 band joints
+stage 1-5: 0 rule slots, 0 band joints
+stage 1-6: 0 rule slots, 0 band joints
+stage 1-7: 0 rule slots, 0 band joints
+stage 1-8: 0 rule slots, 0 band joints
+stage 1-9: 0 rule slots, 0 band joints
+stage 1-10: 0 rule slots, 0 band joints
+stage 2-1: 0 rule slots, 0 band joints
+stage 2-2: 0 rule slots, 0 band joints
+stage 2-3: 0 rule slots, 0 band joints
+stage 2-4: 0 rule slots, 0 band joints
+stage 2-5: 0 rule slots, 0 band joints
+stage 2-6: 0 rule slots, 0 band joints
+stage 2-7: 0 rule slots, 0 band joints
+stage 2-8: 0 rule slots, 0 band joints
+stage 2-9: 0 rule slots, 0 band joints
+stage 2-10: 0 rule slots, 0 band joints
+BAND 3-1 normal L9 x685 left floor y9541 shelf 505-685 y9523
+BAND 3-1 normal L11 x772 right floor y8812 shelf 772-952 y8795
+BAND 3-1 normal L13 x502 left floor y8047 shelf 322-502 y8032
+BAND 3-1 normal L14 x600 left floor y7994 shelf 420-600 y7975
+BAND 3-1 normal L14 x512 left floor y10485 shelf 332-512 y10465
+BAND 3-1 normal L19 x893 left floor y9375 shelf 713-893 y9354
+BAND 3-1 normal L21 x395 right floor y10012 shelf 395-575 y9996
+RULE normal L25 3-1|x504|left|shelf 324-504 y8070
+BAND 3-1 normal L25 x504 left floor y8095 shelf 324-504 y8070
+RULE normal L26 3-1|x397|right|shelf 397-577 y7582
+BAND 3-1 normal L26 x397 right floor y7605 shelf 397-577 y7582
+BAND 3-1 normal L26 x518 right floor y10115 shelf 518-698 y10095
+RULE normal L31 3-1|x906|left|shelf 726-906 y9504
+BAND 3-1 normal L31 x906 left floor y9529 shelf 726-906 y9504
+RULE normal L32 3-1|x842|left|shelf 662-842 y9072
+BAND 3-1 normal L32 x842 left floor y9097 shelf 662-842 y9072
+RULE normal L34 3-1|x698|left|shelf 518-698 y8020
+BAND 3-1 normal L34 x698 left floor y8044 shelf 518-698 y8020
+BAND 3-1 normal L38 x891 right floor y8681 shelf 891-1071 y8661
+BAND 3-1 normal L38 x609 left floor y9332 shelf 429-609 y9316
+BAND 3-1 easy L11 x676 right floor y8755 shelf 676-856 y8738
+BAND 3-1 easy L13 x598 left floor y8056 shelf 418-598 y8041
+BAND 3-1 easy L14 x600 left floor y7982 shelf 420-600 y7963
+BAND 3-1 easy L17 x700 left floor y6964 shelf 520-700 y6943
+BAND 3-1 easy L21 x539 right floor y10000 shelf 539-719 y9984
+RULE easy L23 3-1|x854|left|shelf 674-854 y2229
+BAND 3-1 easy L23 x854 left floor y2254 shelf 674-854 y2229
+RULE easy L25 3-1|x600|left|shelf 420-600 y8079
+BAND 3-1 easy L25 x600 left floor y8104 shelf 420-600 y8079
+RULE easy L26 3-1|x541|right|shelf 541-721 y7591
+BAND 3-1 easy L26 x541 right floor y7614 shelf 541-721 y7591
+RULE easy L32 3-1|x890|left|shelf 710-890 y9060
+BAND 3-1 easy L32 x890 left floor y9085 shelf 710-890 y9060
+RULE easy L38 3-1|x1003|left|shelf 823-1003 y9414
+BAND 3-1 easy L38 x1003 left floor y9438 shelf 823-1003 y9414
+stage 3-1: 10 rule slots, 25 band joints
+stage 3-2: 0 rule slots, 0 band joints
+stage 3-3: 0 rule slots, 0 band joints
+stage 3-4: 0 rule slots, 0 band joints
+stage 3-5: 0 rule slots, 0 band joints
+stage 3-6: 0 rule slots, 0 band joints
+stage 3-7: 0 rule slots, 0 band joints
+stage 3-8: 0 rule slots, 0 band joints
+stage 3-9: 0 rule slots, 0 band joints
+stage 3-10: 0 rule slots, 0 band joints
+RULE normal L1 4-1|x2044|left|shelf 1677-2044 y4545
+RULE normal L1 4-1|x928|right|shelf 928-1341 y1687
+BAND 4-1 normal L1 x2044 left floor y4569 shelf 1677-2044 y4545
+BAND 4-1 normal L1 x928 right floor y1709 shelf 928-1341 y1687
+BAND 4-1 normal L1 x1224 left floor y764 shelf 864-1224 y744
+RULE normal L3 4-1|x2582|left|shelf 2275-2582 y5508
+RULE normal L3 4-1|x1552|left|shelf 1138-1552 y739
+BAND 4-1 normal L3 x1153 right floor y6485 shelf 1153-1523 y6465
+BAND 4-1 normal L3 x2582 left floor y5534 shelf 2275-2582 y5508
+BAND 4-1 normal L3 x1552 left floor y761 shelf 1138-1552 y739
+RULE normal L4 4-1|x2850|left|shelf 2587-2850 y5079
+RULE normal L4 4-1|x2302|left|shelf 1985-2302 y4707
+BAND 4-1 normal L4 x2850 left floor y5102 shelf 2587-2850 y5079
+BAND 4-1 normal L4 x2302 left floor y4733 shelf 1985-2302 y4707
+RULE normal L5 4-1|x2850|left|shelf 2556-2850 y5714
+RULE normal L5 4-1|x1036|right|shelf 1036-1413 y2007
+BAND 4-1 normal L5 x1156 right floor y6703 shelf 1156-1516 y6683
+BAND 4-1 normal L5 x2850 left floor y5737 shelf 2556-2850 y5714
+BAND 4-1 normal L5 x2556 left floor y5714 shelf 2260-2556 y5694
+BAND 4-1 normal L5 x2028 left floor y5386 shelf 1730-2028 y5365
+BAND 4-1 normal L5 x1036 right floor y2032 shelf 1036-1413 y2007
+RULE normal L6 4-1|x1132|right|shelf 1132-1527 y6221
+RULE normal L6 4-1|x2593|left|shelf 2345-2593 y5235
+BAND 4-1 normal L6 x1132 right floor y6245 shelf 1132-1527 y6221
+BAND 4-1 normal L6 x2593 left floor y5257 shelf 2345-2593 y5235
+BAND 4-1 normal L6 x1399 right floor y2789 shelf 1399-1778 y2769
+BAND 4-1 normal L7 x1116 right floor y6787 shelf 1116-1506 y6766
+BAND 4-1 normal L7 x2571 left floor y5831 shelf 2263-2571 y5810
+RULE normal L8 4-1|x2586|left|shelf 2316-2586 y5018
+BAND 4-1 normal L8 x2586 left floor y5042 shelf 2316-2586 y5018
+RULE normal L9 4-1|x2329|left|shelf 2041-2329 y5186
+BAND 4-1 normal L9 x2329 left floor y5210 shelf 2041-2329 y5186
+RULE normal L10 4-1|x2276|left|shelf 2005-2276 y4699
+BAND 4-1 normal L10 x2276 left floor y4724 shelf 2005-2276 y4699
+RULE normal L11 4-1|x524|left|shelf 154-524 y2895
+RULE normal L11 4-1|x989|left|shelf 624-989 y1688
+BAND 4-1 normal L11 x524 left floor y2918 shelf 154-524 y2895
+BAND 4-1 normal L11 x989 left floor y1713 shelf 624-989 y1688
+BAND 4-1 normal L12 x2850 left floor y5215 shelf 2561-2850 y5195
+RULE normal L14 4-1|x2566|left|shelf 2255-2566 y5828
+RULE normal L14 4-1|x1978|left|shelf 1696-1978 y5495
+RULE normal L14 4-1|x1979|left|shelf 1604-1979 y2482
+BAND 4-1 normal L14 x2566 left floor y5853 shelf 2255-2566 y5828
+BAND 4-1 normal L14 x1978 left floor y5517 shelf 1696-1978 y5495
+BAND 4-1 normal L14 x1979 left floor y2508 shelf 1604-1979 y2482
+RULE normal L16 4-1|x1158|right|shelf 1158-1538 y6834
+RULE normal L16 4-1|x1983|left|shelf 1601-1983 y4579
+RULE normal L16 4-1|x430|right|shelf 430-827 y3605
+BAND 4-1 normal L16 x1158 right floor y6860 shelf 1158-1538 y6834
+BAND 4-1 normal L16 x2365 left floor y4625 shelf 1983-2365 y4604
+BAND 4-1 normal L16 x1983 left floor y4604 shelf 1601-1983 y4579
+BAND 4-1 normal L16 x430 right floor y3630 shelf 430-827 y3605
+RULE normal L17 4-1|x1550|left|shelf 1157-1550 y2338
+BAND 4-1 normal L17 x1550 left floor y2361 shelf 1157-1550 y2338
+RULE normal L18 4-1|x1200|right|shelf 1200-1598 y6709
+RULE normal L18 4-1|x2044|left|shelf 1769-2044 y5446
+RULE normal L18 4-1|x502|right|shelf 502-888 y3526
+BAND 4-1 normal L18 x1200 right floor y6733 shelf 1200-1598 y6709
+BAND 4-1 normal L18 x2044 left floor y5472 shelf 1769-2044 y5446
+BAND 4-1 normal L18 x502 right floor y3552 shelf 502-888 y3526
+RULE normal L19 4-1|x2850|left|shelf 2598-2850 y5109
+RULE normal L19 4-1|x1303|left|shelf 909-1303 y1744
+BAND 4-1 normal L19 x2850 left floor y5135 shelf 2598-2850 y5109
+BAND 4-1 normal L19 x1303 left floor y1768 shelf 909-1303 y1744
+RULE normal L21 4-1|x2305|left|shelf 1988-2305 y4589
+BAND 4-1 normal L21 x2305 left floor y4615 shelf 1988-2305 y4589
+BAND 4-1 normal L21 x2467 left floor y1702 shelf 2077-2467 y1681
+BAND 4-1 normal L21 x2129 left floor y720 shelf 1755-2129 y700
+RULE normal L22 4-1|x1200|right|shelf 1200-1596 y6418
+BAND 4-1 normal L22 x1200 right floor y6441 shelf 1200-1596 y6418
+BAND 4-1 normal L22 x2587 left floor y5542 shelf 2310-2587 y5522
+RULE normal L23 4-1|x1159|right|shelf 1159-1538 y6401
+RULE normal L23 4-1|x2850|left|shelf 2523-2850 y5466
+RULE normal L23 4-1|x1907|right|shelf 1907-2268 y2849
+RULE normal L23 4-1|x2268|right|shelf 2268-2631 y2825
+BAND 4-1 normal L23 x1159 right floor y6425 shelf 1159-1538 y6401
+BAND 4-1 normal L23 x2850 left floor y5490 shelf 2523-2850 y5466
+BAND 4-1 normal L23 x1907 right floor y2871 shelf 1907-2268 y2849
+BAND 4-1 normal L23 x2268 right floor y2849 shelf 2268-2631 y2825
+RULE normal L24 4-1|x2850|left|shelf 2534-2850 y5705
+RULE normal L24 4-1|x462|left|shelf 96-462 y3460
+RULE normal L24 4-1|x814|right|shelf 814-1183 y3112
+RULE normal L24 4-1|x669|left|shelf 284-669 y1707
+BAND 4-1 normal L24 x2850 left floor y5729 shelf 2534-2850 y5705
+BAND 4-1 normal L24 x462 left floor y3483 shelf 96-462 y3460
+BAND 4-1 normal L24 x814 right floor y3136 shelf 814-1183 y3112
+BAND 4-1 normal L24 x669 left floor y1731 shelf 284-669 y1707
+RULE normal L25 4-1|x1179|right|shelf 1179-1567 y6891
+RULE normal L25 4-1|x2393|left|shelf 2017-2393 y4679
+RULE normal L25 4-1|x1513|right|shelf 1513-1904 y3247
+BAND 4-1 normal L25 x1179 right floor y6916 shelf 1179-1567 y6891
+BAND 4-1 normal L25 x2393 left floor y4702 shelf 2017-2393 y4679
+BAND 4-1 normal L25 x1513 right floor y3271 shelf 1513-1904 y3247
+RULE normal L26 4-1|x1134|right|shelf 1134-1535 y6939
+BAND 4-1 normal L26 x1134 right floor y6962 shelf 1134-1535 y6939
+RULE normal L27 4-1|x2850|left|shelf 2585-2850 y5011
+RULE normal L27 4-1|x2585|left|shelf 2317-2585 y4985
+BAND 4-1 normal L27 x2850 left floor y5035 shelf 2585-2850 y5011
+BAND 4-1 normal L27 x2585 left floor y5011 shelf 2317-2585 y4985
+RULE normal L28 4-1|x2041|left|shelf 1788-2041 y5499
+RULE normal L28 4-1|x1019|right|shelf 1019-1388 y1719
+BAND 4-1 normal L28 x2041 left floor y5521 shelf 1788-2041 y5499
+BAND 4-1 normal L28 x1019 right floor y1741 shelf 1019-1388 y1719
+RULE normal L29 4-1|x2850|left|shelf 2539-2850 y5301
+RULE normal L29 4-1|x2539|left|shelf 2231-2539 y5275
+RULE normal L29 4-1|x2524|left|shelf 2165-2524 y3996
+BAND 4-1 normal L29 x2850 left floor y5324 shelf 2539-2850 y5301
+BAND 4-1 normal L29 x2539 left floor y5301 shelf 2231-2539 y5275
+BAND 4-1 normal L29 x2524 left floor y4020 shelf 2165-2524 y3996
+RULE normal L30 4-1|x1150|right|shelf 1150-1528 y5960
+RULE normal L30 4-1|x2850|left|shelf 2580-2850 y5031
+RULE normal L30 4-1|x2580|left|shelf 2272-2580 y5007
+RULE normal L30 4-1|x1124|left|shelf 759-1124 y1678
+BAND 4-1 normal L30 x1150 right floor y5983 shelf 1150-1528 y5960
+BAND 4-1 normal L30 x2850 left floor y5056 shelf 2580-2850 y5031
+BAND 4-1 normal L30 x2580 left floor y5031 shelf 2272-2580 y5007
+BAND 4-1 normal L30 x1124 left floor y1701 shelf 759-1124 y1678
+RULE normal L31 4-1|x2078|left|shelf 1785-2078 y4613
+RULE normal L31 4-1|x644|right|shelf 644-1031 y741
+BAND 4-1 normal L31 x2078 left floor y4635 shelf 1785-2078 y4613
+BAND 4-1 normal L31 x644 right floor y766 shelf 644-1031 y741
+RULE normal L33 4-1|x2377|left|shelf 1991-2377 y4227
+BAND 4-1 normal L33 x2850 left floor y5549 shelf 2544-2850 y5528
+BAND 4-1 normal L33 x2377 left floor y4253 shelf 1991-2377 y4227
+BAND 4-1 normal L33 x1318 left floor y744 shelf 924-1318 y723
+BAND 4-1 normal L34 x2313 left floor y4671 shelf 2000-2313 y4651
+BAND 4-1 normal L35 x2254 right floor y3071 shelf 2254-2629 y3050
+RULE normal L36 4-1|x1154|right|shelf 1154-1512 y6056
+BAND 4-1 normal L36 x1154 right floor y6080 shelf 1154-1512 y6056
+RULE normal L38 4-1|x2266|left|shelf 1973-2266 y4955
+RULE normal L38 4-1|x1973|left|shelf 1693-1973 y4931
+BAND 4-1 normal L38 x2266 left floor y4981 shelf 1973-2266 y4955
+BAND 4-1 normal L38 x1973 left floor y4955 shelf 1693-1973 y4931
+RULE normal L39 4-1|x2583|right|shelf 2583-2988 y4350
+BAND 4-1 normal L39 x2583 right floor y4375 shelf 2583-2988 y4350
+RULE normal L40 4-1|x917|right|shelf 917-1321 y3542
+BAND 4-1 normal L40 x917 right floor y3566 shelf 917-1321 y3542
+BAND 4-1 normal L40 x1411 left floor y2525 shelf 1014-1411 y2504
+RULE easy L1 4-1|x2044|left|shelf 1677-2044 y4545
+RULE easy L1 4-1|x928|right|shelf 928-1341 y1687
+BAND 4-1 easy L1 x2044 left floor y4569 shelf 1677-2044 y4545
+BAND 4-1 easy L1 x928 right floor y1709 shelf 928-1341 y1687
+BAND 4-1 easy L1 x1224 left floor y764 shelf 864-1224 y744
+RULE easy L3 4-1|x2582|left|shelf 2275-2582 y5508
+RULE easy L3 4-1|x1552|left|shelf 1138-1552 y739
+BAND 4-1 easy L3 x1153 right floor y6485 shelf 1153-1523 y6465
+BAND 4-1 easy L3 x2582 left floor y5534 shelf 2275-2582 y5508
+BAND 4-1 easy L3 x1552 left floor y761 shelf 1138-1552 y739
+RULE easy L4 4-1|x2850|left|shelf 2587-2850 y5079
+RULE easy L4 4-1|x2302|left|shelf 1985-2302 y4707
+BAND 4-1 easy L4 x2850 left floor y5102 shelf 2587-2850 y5079
+BAND 4-1 easy L4 x2302 left floor y4733 shelf 1985-2302 y4707
+RULE easy L5 4-1|x2850|left|shelf 2556-2850 y5714
+RULE easy L5 4-1|x1036|right|shelf 1036-1413 y2007
+BAND 4-1 easy L5 x1156 right floor y6703 shelf 1156-1516 y6683
+BAND 4-1 easy L5 x2850 left floor y5737 shelf 2556-2850 y5714
+BAND 4-1 easy L5 x2556 left floor y5714 shelf 2260-2556 y5694
+BAND 4-1 easy L5 x2028 left floor y5386 shelf 1730-2028 y5365
+BAND 4-1 easy L5 x1036 right floor y2032 shelf 1036-1413 y2007
+RULE easy L6 4-1|x1132|right|shelf 1132-1527 y6221
+RULE easy L6 4-1|x2593|left|shelf 2345-2593 y5235
+BAND 4-1 easy L6 x1132 right floor y6245 shelf 1132-1527 y6221
+BAND 4-1 easy L6 x2593 left floor y5257 shelf 2345-2593 y5235
+BAND 4-1 easy L6 x1399 right floor y2789 shelf 1399-1778 y2769
+BAND 4-1 easy L7 x1116 right floor y6787 shelf 1116-1506 y6766
+BAND 4-1 easy L7 x2571 left floor y5831 shelf 2263-2571 y5810
+RULE easy L8 4-1|x2586|left|shelf 2316-2586 y5018
+BAND 4-1 easy L8 x2586 left floor y5042 shelf 2316-2586 y5018
+RULE easy L9 4-1|x2329|left|shelf 2041-2329 y5186
+BAND 4-1 easy L9 x2329 left floor y5210 shelf 2041-2329 y5186
+RULE easy L10 4-1|x2276|left|shelf 2005-2276 y4699
+BAND 4-1 easy L10 x2276 left floor y4724 shelf 2005-2276 y4699
+RULE easy L11 4-1|x524|left|shelf 154-524 y2895
+RULE easy L11 4-1|x989|left|shelf 624-989 y1688
+BAND 4-1 easy L11 x524 left floor y2918 shelf 154-524 y2895
+BAND 4-1 easy L11 x989 left floor y1713 shelf 624-989 y1688
+BAND 4-1 easy L12 x2850 left floor y5215 shelf 2561-2850 y5195
+RULE easy L14 4-1|x2566|left|shelf 2255-2566 y5828
+RULE easy L14 4-1|x1978|left|shelf 1696-1978 y5495
+RULE easy L14 4-1|x1979|left|shelf 1604-1979 y2482
+BAND 4-1 easy L14 x2566 left floor y5853 shelf 2255-2566 y5828
+BAND 4-1 easy L14 x1978 left floor y5517 shelf 1696-1978 y5495
+BAND 4-1 easy L14 x1979 left floor y2508 shelf 1604-1979 y2482
+RULE easy L16 4-1|x1158|right|shelf 1158-1538 y6834
+RULE easy L16 4-1|x1983|left|shelf 1601-1983 y4579
+RULE easy L16 4-1|x430|right|shelf 430-827 y3605
+BAND 4-1 easy L16 x1158 right floor y6860 shelf 1158-1538 y6834
+BAND 4-1 easy L16 x2365 left floor y4625 shelf 1983-2365 y4604
+BAND 4-1 easy L16 x1983 left floor y4604 shelf 1601-1983 y4579
+BAND 4-1 easy L16 x430 right floor y3630 shelf 430-827 y3605
+RULE easy L17 4-1|x1550|left|shelf 1157-1550 y2338
+BAND 4-1 easy L17 x1550 left floor y2361 shelf 1157-1550 y2338
+RULE easy L18 4-1|x1200|right|shelf 1200-1598 y6709
+RULE easy L18 4-1|x2044|left|shelf 1769-2044 y5446
+RULE easy L18 4-1|x502|right|shelf 502-888 y3526
+BAND 4-1 easy L18 x1200 right floor y6733 shelf 1200-1598 y6709
+BAND 4-1 easy L18 x2044 left floor y5472 shelf 1769-2044 y5446
+BAND 4-1 easy L18 x502 right floor y3552 shelf 502-888 y3526
+RULE easy L19 4-1|x2850|left|shelf 2598-2850 y5109
+RULE easy L19 4-1|x1303|left|shelf 909-1303 y1744
+BAND 4-1 easy L19 x2850 left floor y5135 shelf 2598-2850 y5109
+BAND 4-1 easy L19 x1303 left floor y1768 shelf 909-1303 y1744
+RULE easy L21 4-1|x2305|left|shelf 1988-2305 y4589
+BAND 4-1 easy L21 x2305 left floor y4615 shelf 1988-2305 y4589
+BAND 4-1 easy L21 x2467 left floor y1702 shelf 2077-2467 y1681
+BAND 4-1 easy L21 x2129 left floor y720 shelf 1755-2129 y700
+RULE easy L22 4-1|x1200|right|shelf 1200-1596 y6418
+BAND 4-1 easy L22 x1200 right floor y6441 shelf 1200-1596 y6418
+BAND 4-1 easy L22 x2587 left floor y5542 shelf 2310-2587 y5522
+RULE easy L23 4-1|x1159|right|shelf 1159-1538 y6401
+RULE easy L23 4-1|x2850|left|shelf 2523-2850 y5466
+RULE easy L23 4-1|x1907|right|shelf 1907-2268 y2849
+RULE easy L23 4-1|x2268|right|shelf 2268-2631 y2825
+BAND 4-1 easy L23 x1159 right floor y6425 shelf 1159-1538 y6401
+BAND 4-1 easy L23 x2850 left floor y5490 shelf 2523-2850 y5466
+BAND 4-1 easy L23 x1907 right floor y2871 shelf 1907-2268 y2849
+BAND 4-1 easy L23 x2268 right floor y2849 shelf 2268-2631 y2825
+RULE easy L24 4-1|x2850|left|shelf 2534-2850 y5705
+RULE easy L24 4-1|x462|left|shelf 96-462 y3460
+RULE easy L24 4-1|x814|right|shelf 814-1183 y3112
+RULE easy L24 4-1|x669|left|shelf 284-669 y1707
+BAND 4-1 easy L24 x2850 left floor y5729 shelf 2534-2850 y5705
+BAND 4-1 easy L24 x462 left floor y3483 shelf 96-462 y3460
+BAND 4-1 easy L24 x814 right floor y3136 shelf 814-1183 y3112
+BAND 4-1 easy L24 x669 left floor y1731 shelf 284-669 y1707
+RULE easy L25 4-1|x1179|right|shelf 1179-1567 y6891
+RULE easy L25 4-1|x2393|left|shelf 2017-2393 y4679
+RULE easy L25 4-1|x1513|right|shelf 1513-1904 y3247
+BAND 4-1 easy L25 x1179 right floor y6916 shelf 1179-1567 y6891
+BAND 4-1 easy L25 x2393 left floor y4702 shelf 2017-2393 y4679
+BAND 4-1 easy L25 x1513 right floor y3271 shelf 1513-1904 y3247
+RULE easy L26 4-1|x1134|right|shelf 1134-1535 y6939
+BAND 4-1 easy L26 x1134 right floor y6962 shelf 1134-1535 y6939
+RULE easy L27 4-1|x2850|left|shelf 2585-2850 y5011
+RULE easy L27 4-1|x2585|left|shelf 2317-2585 y4985
+BAND 4-1 easy L27 x2850 left floor y5035 shelf 2585-2850 y5011
+BAND 4-1 easy L27 x2585 left floor y5011 shelf 2317-2585 y4985
+RULE easy L28 4-1|x2041|left|shelf 1788-2041 y5499
+RULE easy L28 4-1|x1019|right|shelf 1019-1388 y1719
+BAND 4-1 easy L28 x2041 left floor y5521 shelf 1788-2041 y5499
+BAND 4-1 easy L28 x1019 right floor y1741 shelf 1019-1388 y1719
+RULE easy L29 4-1|x2850|left|shelf 2539-2850 y5301
+RULE easy L29 4-1|x2539|left|shelf 2231-2539 y5275
+RULE easy L29 4-1|x2524|left|shelf 2165-2524 y3996
+BAND 4-1 easy L29 x2850 left floor y5324 shelf 2539-2850 y5301
+BAND 4-1 easy L29 x2539 left floor y5301 shelf 2231-2539 y5275
+BAND 4-1 easy L29 x2524 left floor y4020 shelf 2165-2524 y3996
+RULE easy L30 4-1|x1150|right|shelf 1150-1528 y5960
+RULE easy L30 4-1|x2850|left|shelf 2580-2850 y5031
+RULE easy L30 4-1|x2580|left|shelf 2272-2580 y5007
+RULE easy L30 4-1|x1124|left|shelf 759-1124 y1678
+BAND 4-1 easy L30 x1150 right floor y5983 shelf 1150-1528 y5960
+BAND 4-1 easy L30 x2850 left floor y5056 shelf 2580-2850 y5031
+BAND 4-1 easy L30 x2580 left floor y5031 shelf 2272-2580 y5007
+BAND 4-1 easy L30 x1124 left floor y1701 shelf 759-1124 y1678
+RULE easy L31 4-1|x2078|left|shelf 1785-2078 y4613
+RULE easy L31 4-1|x644|right|shelf 644-1031 y741
+BAND 4-1 easy L31 x2078 left floor y4635 shelf 1785-2078 y4613
+BAND 4-1 easy L31 x644 right floor y766 shelf 644-1031 y741
+RULE easy L33 4-1|x2377|left|shelf 1991-2377 y4227
+BAND 4-1 easy L33 x2850 left floor y5549 shelf 2544-2850 y5528
+BAND 4-1 easy L33 x2377 left floor y4253 shelf 1991-2377 y4227
+BAND 4-1 easy L33 x1318 left floor y744 shelf 924-1318 y723
+BAND 4-1 easy L34 x2313 left floor y4671 shelf 2000-2313 y4651
+BAND 4-1 easy L35 x2254 right floor y3071 shelf 2254-2629 y3050
+RULE easy L36 4-1|x1154|right|shelf 1154-1512 y6056
+BAND 4-1 easy L36 x1154 right floor y6080 shelf 1154-1512 y6056
+RULE easy L38 4-1|x2266|left|shelf 1973-2266 y4955
+RULE easy L38 4-1|x1973|left|shelf 1693-1973 y4931
+BAND 4-1 easy L38 x2266 left floor y4981 shelf 1973-2266 y4955
+BAND 4-1 easy L38 x1973 left floor y4955 shelf 1693-1973 y4931
+RULE easy L39 4-1|x2583|right|shelf 2583-2988 y4350
+BAND 4-1 easy L39 x2583 right floor y4375 shelf 2583-2988 y4350
+RULE easy L40 4-1|x917|right|shelf 917-1321 y3542
+BAND 4-1 easy L40 x917 right floor y3566 shelf 917-1321 y3542
+BAND 4-1 easy L40 x1411 left floor y2525 shelf 1014-1411 y2504
+stage 4-1: 120 rule slots, 156 band joints
+stage 4-2: 0 rule slots, 0 band joints
+stage 4-3: 0 rule slots, 0 band joints
+stage 4-4: 0 rule slots, 0 band joints
+stage 4-5: 0 rule slots, 0 band joints
+stage 4-D: 0 rule slots, 0 band joints
+RULE normal L1 4-6|x1938|right|shelf 1938-2255 y7456
+BAND 4-6 normal L1 x1938 right floor y7482 shelf 1938-2255 y7456
+RULE normal L3 4-6|x1410|left|shelf 1127-1410 y6843
+BAND 4-6 normal L3 x1410 left floor y6865 shelf 1127-1410 y6843
+RULE normal L4 4-6|x1504|left|shelf 1190-1504 y7957
+BAND 4-6 normal L4 x1504 left floor y7979 shelf 1190-1504 y7957
+RULE normal L5 4-6|x1406|left|shelf 1125-1406 y7980
+BAND 4-6 normal L5 x1406 left floor y8005 shelf 1125-1406 y7980
+BAND 4-6 normal L8 x1542 left floor y8295 shelf 1231-1542 y8275
+RULE normal L9 4-6|x2212|left|shelf 1906-2212 y7154
+BAND 4-6 normal L9 x2212 left floor y7176 shelf 1906-2212 y7154
+RULE normal L12 4-6|x697|left|shelf 407-697 y8834
+BAND 4-6 normal L12 x697 left floor y8859 shelf 407-697 y8834
+RULE normal L14 4-6|x2038|left|shelf 1741-2038 y7061
+BAND 4-6 normal L14 x2038 left floor y7085 shelf 1741-2038 y7061
+RULE normal L15 4-6|x1862|right|shelf 1862-2178 y7650
+BAND 4-6 normal L15 x1862 right floor y7672 shelf 1862-2178 y7650
+RULE normal L18 4-6|x1501|left|shelf 1195-1501 y9095
+RULE normal L18 4-6|x2275|left|shelf 2017-2275 y7050
+BAND 4-6 normal L18 x1501 left floor y9118 shelf 1195-1501 y9095
+BAND 4-6 normal L18 x2275 left floor y7076 shelf 2017-2275 y7050
+RULE normal L22 4-6|x717|left|shelf 437-717 y8928
+RULE normal L22 4-6|x2212|left|shelf 1941-2212 y7157
+BAND 4-6 normal L22 x717 left floor y8953 shelf 437-717 y8928
+BAND 4-6 normal L22 x2212 left floor y7179 shelf 1941-2212 y7157
+RULE normal L23 4-6|x1501|right|shelf 1501-1786 y8031
+BAND 4-6 normal L23 x1501 right floor y8054 shelf 1501-1786 y8031
+RULE normal L24 4-6|x1967|left|shelf 1709-1967 y6754
+BAND 4-6 normal L24 x1967 left floor y6779 shelf 1709-1967 y6754
+RULE normal L27 4-6|x1987|left|shelf 1686-1987 y6766
+BAND 4-6 normal L27 x1987 left floor y6790 shelf 1686-1987 y6766
+RULE normal L28 4-6|x972|left|shelf 689-972 y8651
+BAND 4-6 normal L28 x972 left floor y8676 shelf 689-972 y8651
+RULE normal L29 4-6|x2085|right|shelf 2085-2334 y7508
+BAND 4-6 normal L29 x2085 right floor y7532 shelf 2085-2334 y7508
+RULE easy L1 4-6|x1938|right|shelf 1938-2255 y7456
+BAND 4-6 easy L1 x1938 right floor y7482 shelf 1938-2255 y7456
+RULE easy L3 4-6|x1410|left|shelf 1127-1410 y6843
+BAND 4-6 easy L3 x1410 left floor y6865 shelf 1127-1410 y6843
+RULE easy L4 4-6|x1504|left|shelf 1190-1504 y7957
+BAND 4-6 easy L4 x1504 left floor y7979 shelf 1190-1504 y7957
+RULE easy L5 4-6|x1406|left|shelf 1125-1406 y7980
+BAND 4-6 easy L5 x1406 left floor y8005 shelf 1125-1406 y7980
+BAND 4-6 easy L8 x1542 left floor y8295 shelf 1231-1542 y8275
+RULE easy L9 4-6|x2212|left|shelf 1906-2212 y7154
+BAND 4-6 easy L9 x2212 left floor y7176 shelf 1906-2212 y7154
+RULE easy L12 4-6|x697|left|shelf 407-697 y8834
+BAND 4-6 easy L12 x697 left floor y8859 shelf 407-697 y8834
+RULE easy L14 4-6|x2038|left|shelf 1741-2038 y7061
+BAND 4-6 easy L14 x2038 left floor y7085 shelf 1741-2038 y7061
+RULE easy L15 4-6|x1862|right|shelf 1862-2178 y7650
+BAND 4-6 easy L15 x1862 right floor y7672 shelf 1862-2178 y7650
+RULE easy L18 4-6|x1501|left|shelf 1195-1501 y9095
+RULE easy L18 4-6|x2275|left|shelf 2017-2275 y7050
+BAND 4-6 easy L18 x1501 left floor y9118 shelf 1195-1501 y9095
+BAND 4-6 easy L18 x2275 left floor y7076 shelf 2017-2275 y7050
+RULE easy L22 4-6|x717|left|shelf 437-717 y8928
+RULE easy L22 4-6|x2212|left|shelf 1941-2212 y7157
+BAND 4-6 easy L22 x717 left floor y8953 shelf 437-717 y8928
+BAND 4-6 easy L22 x2212 left floor y7179 shelf 1941-2212 y7157
+RULE easy L23 4-6|x1501|right|shelf 1501-1786 y8031
+BAND 4-6 easy L23 x1501 right floor y8054 shelf 1501-1786 y8031
+RULE easy L24 4-6|x1967|left|shelf 1709-1967 y6754
+BAND 4-6 easy L24 x1967 left floor y6779 shelf 1709-1967 y6754
+RULE easy L27 4-6|x1987|left|shelf 1686-1987 y6766
+BAND 4-6 easy L27 x1987 left floor y6790 shelf 1686-1987 y6766
+RULE easy L28 4-6|x972|left|shelf 689-972 y8651
+BAND 4-6 easy L28 x972 left floor y8676 shelf 689-972 y8651
+RULE easy L29 4-6|x2085|right|shelf 2085-2334 y7508
+BAND 4-6 easy L29 x2085 right floor y7532 shelf 2085-2334 y7508
+stage 4-6: 34 rule slots, 36 band joints
+stage 4-7: 0 rule slots, 0 band joints
+stage 4-8: 0 rule slots, 0 band joints
+stage 4-9: 0 rule slots, 0 band joints
+stage 4-10: 0 rule slots, 0 band joints
+fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1025 s; 179 rule slots, 246 band joints, 0 errors
+EXIT 1

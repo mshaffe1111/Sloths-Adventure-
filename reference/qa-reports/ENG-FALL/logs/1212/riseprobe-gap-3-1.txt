@@ -1,0 +1,50 @@
+# riseProbe (ENG-FALL's, plus a gap G between the planks; scratch copy, not committed) STAGE=3-1 rises 14 15 16 20, gaps 0 9 20, on 5292ced97, Sat Dec 12 22:09:32 EST 2026
+3-1 normal rise 14 gap 0 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 normal rise 14 gap 0 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 normal rise 15 gap 0 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 normal rise 15 gap 0 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 normal rise 16 gap 0 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 16 gap 0 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 normal rise 20 gap 0 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 20 gap 0 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 easy rise 14 gap 0 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 easy rise 14 gap 0 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 easy rise 15 gap 0 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 easy rise 15 gap 0 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 easy rise 16 gap 0 walking right: stepped up max drop 0 | end x1611 y984 on 2
+3-1 easy rise 16 gap 0 walking left: stepped up max drop 0 | end x789 y984 on 2
+3-1 easy rise 20 gap 0 walking right: stepped up max drop 0 | end x1611 y980 on 2
+3-1 easy rise 20 gap 0 walking left: stepped up max drop 0 | end x789 y980 on 2
+3-1 normal rise 14 gap 9 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 normal rise 14 gap 9 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 normal rise 15 gap 9 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 normal rise 15 gap 9 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 normal rise 16 gap 9 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 16 gap 9 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 normal rise 20 gap 9 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 20 gap 9 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 easy rise 14 gap 9 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 easy rise 14 gap 9 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 easy rise 15 gap 9 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 easy rise 15 gap 9 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 easy rise 16 gap 9 walking right: stepped up max drop 0 | end x1611 y984 on 2
+3-1 easy rise 16 gap 9 walking left: stepped up max drop 0 | end x789 y984 on 2
+3-1 easy rise 20 gap 9 walking right: stepped up max drop 0 | end x1611 y980 on 2
+3-1 easy rise 20 gap 9 walking left: stepped up max drop 0 | end x789 y980 on 2
+3-1 normal rise 14 gap 20 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 normal rise 14 gap 20 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 normal rise 15 gap 20 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 normal rise 15 gap 20 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 normal rise 16 gap 20 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 16 gap 20 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 normal rise 20 gap 20 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+3-1 normal rise 20 gap 20 walking left: FELL max drop 1007 | end x641 y2007 on -1
+3-1 easy rise 14 gap 20 walking right: stepped up max drop 0 | end x1611 y986 on 2
+3-1 easy rise 14 gap 20 walking left: stepped up max drop 0 | end x789 y986 on 2
+3-1 easy rise 15 gap 20 walking right: stepped up max drop 0 | end x1611 y985 on 2
+3-1 easy rise 15 gap 20 walking left: stepped up max drop 0 | end x789 y985 on 2
+3-1 easy rise 16 gap 20 walking right: stepped up max drop 0 | end x1611 y984 on 2
+3-1 easy rise 16 gap 20 walking left: stepped up max drop 0 | end x789 y984 on 2
+3-1 easy rise 20 gap 20 walking right: stepped up max drop 0 | end x1611 y980 on 2
+3-1 easy rise 20 gap 20 walking left: stepped up max drop 0 | end x789 y980 on 2
+EXIT 0

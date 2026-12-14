@@ -59,6 +59,7 @@ import {
   type AirBody,
 } from './physics.ts';
 import SLOT_KNOWN_JSON from './walkUnderSlot.known.json' with { type: 'json' };
+import { SLOT, STEP_WALK, walkUnder } from './walkBand.ts';
 
 type BeadRoomLight = NonNullable<ReturnType<typeof beadLight>>;
 /** a stage's bead rooms, each with where its bead can light (none: no kit, or no bead in any room) */
@@ -552,25 +553,9 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
 }
 
 // ───────────── WALK-UNDER SLOTS (ENG-SLOT, the lead 12-11; 3-7's roof walk) ─────────────
-/**
- * A "walk-under slot": a solid shelf too shallow to be his wall (under WALL_H, physics.ts: engine.ts's side-wall pass skips a solid
- * lower than that) whose BOTTOM is level (within 2 px) with the top of a floor that runs up to its side. Walking along that floor into
- * the shelf, his feet are at its bottom: the shelf is no wall, nothing is under it, so he walks out under it and falls (3-7's roof walk:
- * shelves 40 thick cut by ditches 40 deep, ~750 px down to the crawl; CHECKED by the lead in RealPlay). Nothing holds him past the
- * joint unless another floor's top at the same height starts within SLOT.walk of it (1-3's and 1-5's 25 px bumps stand on the floor they
- * sit on; a short block over a short gap is walked across: no slot), or a wall at his height stands at the joint (a shallow shelf
- * that caps a taller column is the column's top: he stops at its face). A shelf 50 deep or more is a wall: he stops in the ditch and hops out. Pure: reads the stage's platforms only.
- */
-export const SLOT = {
-  /** his floor's top and the shelf's bottom count as level within this (px) */
-  level: 2,
-  /** the floor ends at the shelf's side within this (px) */
-  joint: 6,
-  /** a gap under the shelf he walks across with no jump (px): another floor at his height starting this near past the joint holds him.
-   *  MEASURED in RealPlay (ENG-SLOT, 1-1 layout 4's shelf widened, Normal, from rest and from a run): <= 60 walked across (a dip of up to
-   *  17 px), >= 70 fell. (STAND_SIDE keeps a foot on ~11 px past an end; his speed and the landing carry him the rest) */
-  walk: 60,
-} as const;
+// (SLOT, STEP_WALK and walkUnder live in walkBand.ts, so the gen2 tower's own lay reads them with no tower <-> levelCheck import loop;
+//  ENG-TOOLS 12-12)
+export { SLOT, STEP_WALK, walkUnder } from './walkBand.ts';
 /** the live slots found the day the rule landed (ENG-SLOT, the lead 12-11: World 4's, real in RealPlay; on the next list to fix) */
 export const SLOT_KNOWN: ReadonlySet<string> = new Set((SLOT_KNOWN_JSON as { known: Array<{ id: string }> }).known.map((k) => k.id));
 /** a walk-under slot: its id (stage, joint, the way he walks, the shelf) and what the check says */

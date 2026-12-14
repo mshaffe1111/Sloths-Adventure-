@@ -374,10 +374,9 @@ export function measureRoll(cfg: LevelConfig, variant: number, opt: RollOptions 
  */
 export function guardRoll(cfg: LevelConfig, variant: number): { quick: number; floor: number; ok: boolean; errors: string[] } {
   const st = buildRoll(cfg, variant);
-  // (the level check judges as on main, `slots: false`: ENG-SLOT's walk-under slot rule found sampled LIVE rolls outside layouts 1-16 that
-  //  carry one (3-1 layout 217225 x397, 4-1 x8, 4-6 x3), a known live fault, R-165.698: ENG-FALL fixes them where they are laid, next
-  //  release; tools/engine/slotcheck.ts (layouts 1-16) is the rule's live gate)
-  const check = checkRoll(st, { slots: false });
+  // (every rule on, the walk-under slot rule included: ENG-QUICK's `slots: false` hold came off with ENG-FALL, which fixed the slots
+  //  where they are laid; ENG-TOOLS 12-12)
+  const check = checkRoll(st);
   const quick = variantRoute(st, goalTargets(cfg.objectiveType, st)).time;
   return { quick, floor: RULES.minSeconds - (isClimb(cfg, st) ? RULES.climbShort : 0), ok: check.ok, errors: check.errors };
 }
