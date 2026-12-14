@@ -168,3 +168,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   27b20a1c5, no count; counted hand stages now 2-8, 4-8, 4-9). tsc, thread 18/18, groundwork 5/5, directLevel39 10/10 (REPORTED).
   GATING ANSWER (DIRECT-39, code lines): each of the 5 wants opens a SOLID 330 px wall across the only path (level39.ts:128, 142, 152,
   160, 167, 184; lay.ts:419-424); no exit lock. Sent to ENG-CAM39: the beats gate, so job 11 is the generic route-model fix.
+- 2:15 PM ENG-CAM39 JOB 11 STEP 1 (its own check, REPORTED): the 5 walls are SHUT by rule (wants/check.ts:118-133; lay.ts:588 throws),
+  lifted only on the calm (wantPlay.ts:236-243); parades, the roller, flags, petals skippable; NOT a level fault. The model's 97.1 s =
+  85.3 s walk + 11.8 s findBeats, walking THROUGH the walls (variantRoute adds only giants, rail heads, bead rooms); the missing ~80 s
+  is the mum + pup (10.9 vs 30.0), the two leads (8.9 vs 18.2, 6.8 vs 16.9), the cub (4.4 vs 39.4), the root (~8). STEP 2 APPROVED:
+  each want whose opens-wall the route crosses adds its kind's minimum (hangNear s, the carry, the lead's span at its pace less the
+  route's own, endured rounds + calm walk), generic; a FLOOR never above a real quick run; RED first; every other stage diffed.
