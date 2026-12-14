@@ -1,0 +1,19 @@
+# npm run build:store on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2
+Mon Dec 14 16:39:02 EST 2026
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.68s
+[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 3.0s of this 3.7s build (83%).
+4 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (945 calls)
+  - plugin vite:asset-import-meta-url transform (158 calls)
+  - plugin vite:css transform (10 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+Mon Dec 14 16:39:06 EST 2026
