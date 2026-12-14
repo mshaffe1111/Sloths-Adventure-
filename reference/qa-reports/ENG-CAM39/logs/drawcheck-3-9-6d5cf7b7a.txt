@@ -1,0 +1,17 @@
+# drawcheck 3-9 alone on scratch merge 12b7b4aee = t-direct-39 a40ae600c + 6d5cf7b7a09ce4ac850e056c5142fe881dafe295 (never pushed)
+draw check: 3-9 at q0, upright and sideways, 4 spots each
+[port 19:04:38] 3-9 port 40s 4 spots, 32 counted frames, 133 sites 
+[land 19:04:39] 3-9 land 40s 4 spots, 32 counted frames, 126 sites 
+
+✓ 3-9 port
+✓ 3-9 land
+  note shrunkOver2_5x 5.38 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.75/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/batArt.ts:185 (drawBatSweep) 0.59/frame  | ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (62 s; raw results in /tmp/drawcheck-izrBQ4)
+EXIT 0
