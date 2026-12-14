@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -187,3 +187,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   on the ground past its spot), and the calmed line waits behind it. RULED: job 6 to ENG-CAM39: a want's calmed line shows at once;
   any card up not about the want steps back behind it, never lost (hard stop 8:15 PM); DIRECT-39 re-shoots (hard stop 9:00 PM).
   3-9's "push" ~12:30 AM or the morning; Matt told.
+- 7:38 PM LANE LOOK 7. ENG-CAM39 job 6 code ce4a92363 (GuideQueue.closeAbout: the calmed line begins at once; any other card up goes
+  back to the front behind it, said again in full; wantLines.test 6/7 -> 7/7, REPORTED); job 5's checks finishing; job 6's real page
+  next. DIRECT-39 merging ce4a92363 + re-shoot (hard stop 9:00 PM). ENG-FALL2 lock running, stops 8:09 PM with castBots as next step.
+  REL-1213 waits at 59ad5f335.
