@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -295,3 +295,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   EXIT 0, tsc, generality, lock 102/102, drawcheck PASS; REPORTED); accept held. RULED (a): 'taught' means SHOWN: a lesson dropped
   before it is shown goes back to the engine as untaught (the next thing of its kind teaches it); never re-sent while waiting/showing.
   Hard stop 9:50 PM. DIRECT-39 RE-SHOOTS NOW on 1c4400b4b (everything else), then cards only on the (a) hash (hard stop 10:30 PM).
+- 9:07 PM ENG-CAM39 (a) code 928fc7eff: GuideQueue.tick records lines its rules drop unsaid; takeDropped(); DotGuide hands a dropped
+  lesson not seen on this phone to GameEngine.lessonUntaught(id) (out of the run's seen set, never the one still waiting). dotTeach
+  9/11 -> 11/11 (the hook-then-rope order + a shown lesson never handed back; REPORTED). The lead READ the diff. Sent to DIRECT-39 (one
+  pass on it if its card runs had not started). Its 3-9 said-list vs base and final checks + accept on 928fc7eff next.
