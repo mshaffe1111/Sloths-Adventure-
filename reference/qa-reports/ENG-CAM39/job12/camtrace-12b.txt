@@ -1,0 +1,19 @@
+# camera trace (camTrace12.mts) on fd96a953f (12b)
+== base 764d498af vs fd96a953f
+1-1 390x844: 600 frames, 0 differ -- identical
+1-1 844x390: 600 frames, 0 differ -- identical
+3-9 390x844: 600 frames, 0 differ -- identical
+3-9 844x390: 600 frames, 0 differ -- identical
+4-82@950 390x844: 600 frames, 0 differ -- identical
+4-82@950 844x390: 600 frames, 219 differ (frames 0..219)
+4-83 390x844: 600 frames, 0 differ -- identical
+4-83 844x390: 600 frames, 0 differ -- identical
+== 497352194 (job 12) vs fd96a953f: 12b moves no camera
+1-1 390x844: 600 frames, 0 differ -- identical
+1-1 844x390: 600 frames, 0 differ -- identical
+3-9 390x844: 600 frames, 0 differ -- identical
+3-9 844x390: 600 frames, 0 differ -- identical
+4-82@950 390x844: 600 frames, 0 differ -- identical
+4-82@950 844x390: 600 frames, 0 differ -- identical
+4-83 390x844: 600 frames, 0 differ -- identical
+4-83 844x390: 600 frames, 0 differ -- identical

@@ -47,3 +47,19 @@ shelter. The trace above stands in for it, with the step sizes.
 
 ## Cost
 Session usage at the report: see the lead's ledger (the session's figure lags; job 12 ran 4:20-4:53 PM ET).
+
+## Job 12b: Dot's card keeps off the shelter's roof (code fd96a953f; 4:54 -> 5:12 PM ET, 18 min of 40)
+The guide's keep-outs (engine.ts guideView -> GuideView.wants, both shapes) take the shelter's ROOF (cameraFollow.ts shelterRoof: its lip's
+top to its underside, across its span), so it is in dangerRects and lawRects and cardOnWant re-places a card over it (job 9a). The lead's
+ruling 5:09 PM: the roof, not shelterFrame's whole box (down to his feet, the claw toy's widened 844x390 view left her card no clear spot:
+it fell back onto the roof). shelterOf is the one rule both read.
+| check | result |
+|---|---|
+| shelterCamera.test (12b: the real guide view on 4-82, both shapes, teach spot and under: the roof in danger and law, a card over it seen) | on 497352194's code **4/6** -> **6/6**; PLANT (no roof keep-out) 4/6; reverted |
+| tsc / generality | EXIT 0 / PASS |
+| touched vs 764d498af (45 files) | **259/259**, EXIT 0 |
+| lock vs 764d498af | **102/102 unchanged** |
+| camera trace | vs 764d498af as job 12; vs 497352194 **identical everywhere** (12b moves no camera) |
+| stills re-shot (stills12b/) | sideways the card is OFF the roof and off him in every still under both shelters (bottom-right at 1, bottom-left at 2); upright as before |
+Rough, plainly: sideways at shelter 1, stepping out right, the card goes bottom-right -> top (out-0 -> out-1): the guide's existing
+off-him rule, as the card now sits where he walks (the lead: fine).
