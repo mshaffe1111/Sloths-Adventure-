@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -309,3 +309,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   accept.ts (started 3:18 PM) still running. RULED: FREEZE NOW, side by side as with M3 this morning: b2ffa2c67 + route39's 11e logs, the
   freeze push without [skip ci], CI and the re-run list start now. The lead's two accepts run beside it; either failing, or either
   final adding code, stops REL at once. Later accept logs stay on the lane branches. Saves ~30-45 min.
+- 4:17 PM: DIRECT-41 t-direct-41 OPENED: 9 commits past 764d498af; code = level41.ts (+317), directLevel41.test, registry, dotLinesData +1
+  row, stagePlan, climbTime/directLevel32 test swaps. d724a7860's castBots 1-40 rows READ (CHECKED): 359/360, child Easy seed 8 RESCUED at
+  the master climb (fell back 8x at x6632, vine 7234 no way on, 2 rock hits) = a RED; sent back to classify (level data vs engine/bot).
+  Times hold the 4-1 bar: 0 runs under 100 s, adult E median 113.3 s, adult N 117.5 s. Round-1 stills looked at: the mist's hard grey
+  foot (1b) and the missing sideways shelf (camera job) are both already owned.
