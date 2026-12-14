@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -372,3 +372,11 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   against a face (gorgeFaults). ONE more data try (iv): the roots in a TALL gorge-face column rising out of the view (a rock outcrop, not a
   floating slab), ~120-190 wide, both shapes + the overhang joint. If it fails, the lead paints (iii) a lip root cap (HF, logged in
   HF-SPEND). DIRECT-41's full stills and lock carry on meanwhile.
+- 4:54 PM: LANE LOOK 6. REL: CI 49394878716 23 success, 0 red, 7 running (test 1, seedlists 1-3, 5-7) (CHECKED). DIRECT-39: by hand on CI
+  (ruled 4:51 PM). ENG-W4: hash ~5:15 PM. ENG-CAM39 JOB 12 DONE in 33 min (t-eng-cam41 440b8fe2d, code 497352194; REPORTED: test 0/4 -> 4/4,
+  plant 0/4, touched 45 files 257/257, lock 102/102, camera trace identical on 1-1, 3-9, 4-83 both and 4-82 upright; 4-1 sideways y step
+  <= 11, no zoom change; drawcheck 4-1 + 3-9 PASS). Shape gate KEPT (upright moves up to 322 px without it). The lead LOOKED at side-sheet
+  (48 frames) and up-s1-under-03: the roof is under the band, him whole. FAULT seen: Dot's card hides the shelf it names ("Under the
+  ledge, quick!" over shelter 1's left half; the trunk card over shelter 2's end) -> JOB 12b GO: the guide's keep-outs take the shelter
+  box (as job 2 did for wants), RED/GREEN + plant + the bar; 40 min, hard stop 1 h. The upright still also shows DIRECT-41's lip joint
+  (in hand). DIRECT-41: lip joint try (iv) running. Lane look 7 armed.
