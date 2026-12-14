@@ -1,0 +1,7 @@
+# lockdiff main db2b3351a vs b2ffa2c67effcace41de3dfafe290c61ae2f810a
+lockdiff main db2b3351a vs b2ffa2c67
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 101/102
+  3-9: 32 builds moved; parts: checkpoints, collectibles, direct, easyGoal, easyToday, enemies, exitTotemX, exitTotemY, eyes, friends, halls, kit, normalGoal, parades, platforms, proto.beats, proto.cast, proto.dress, proto.hints, proto.kitDecor, proto.leads, proto.movedPickups, proto.ownPetals, proto.ring, proto.thorns, proto.w3decor, proto.wants, ropes, safeWater, size, spawnX, spawnY, trees, vines, waterSigns, waterY, zones
+    e.g. 3-9 easy 1
+EXIT 0
