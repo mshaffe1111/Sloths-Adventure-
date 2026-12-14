@@ -157,8 +157,9 @@ const ROOT = { over: 90, up: { normal: 170, easy: 170 } } as const;
 const CATCH = { hop: { normal: 100, easy: 80 }, crumble: { normal: 120, easy: 100 }, creep: { normal: 230, easy: 210 } } as const;
 /** a chunk's rock stands this far past the root's end (px: 4-82's cut ledge, 18) */
 const LIP_CLEAR = 18;
-/** the creep catch's stair back to the near lip: a step half way up, this wide, against the near face */
-const CREEP_STEP = 140;
+/** the creep catch's stair back to the near lip: two steps, a third of the drop each (under a single jump's safe rise, SAFE.rise1:
+ *  the child's short hop missed one step of 115 and was rescued, castBots seed 14), each this wide, against the near face */
+const CREEP_STEP = 120;
 /** the first rock's cycle (its long first warning) */
 const ROCK_A_CYCLE = { every: 6.5, warn: 2.4 } as const;
 
@@ -272,9 +273,12 @@ function layout(s: Setting): DirectLayout {
       {
         name: '4 pitch 2, the creep', x0: p0, x1: FAR_END,
         roots: [{ x0: p0 - ROOT.over, x1: p1 + ROOT.over, floor: Y.r2, up: rootUp, required: true, bare: true }],
-        // (the catch ledge in the white under the whole pit, out of a double jump's reach of the far side; a step half way up against the
-        //  near face: the stair back to the near lip)
-        floors: [ground(p0, p0 + CREEP_STEP, Y.r2 + Math.round(creepDown / 2)), ground(p0 + CREEP_STEP, p1, Y.r2 + creepDown), ground(p1, FAR_END, Y.r2), ...right.floors],
+        // (the catch ledge in the white under the whole pit, out of a double jump's reach of the far side; two steps against the near
+        //  face: the stair back to the near lip)
+        floors: [
+          ground(p0, p0 + CREEP_STEP, Y.r2 + Math.round(creepDown / 3)), ground(p0 + CREEP_STEP, p0 + 2 * CREEP_STEP, Y.r2 + Math.round((2 * creepDown) / 3)),
+          ground(p0 + 2 * CREEP_STEP, p1, Y.r2 + creepDown), ground(p1, FAR_END, Y.r2), ...right.floors,
+        ],
         lips: right.lips,
         // (one band from the creep's pit to the world's end: two bands side by side showed a seam where their clouds restart)
         mist: { x0: p0, x1: X.width, top: Y.r2 + 100 },
