@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -45,13 +45,13 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: DONE, jobs 5 + 6 ACCEPTED at ee47a6465 (5:24 PM; branch tip eb01924ed, reference/ only after).
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf, Opus high, t-eng-fall cfbacc3c8. GO 4:08 PM (briefs-1213/eng-fall2.txt). Budget 3 h, hard stop 8:08 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Job 1 (the camera frame) accepted in code at 35045c1b2. JOB 2
-  (5:30 PM): the card placer keeps clear of Dot's point target and every not-calmed want's box (dotGuidePerch.ts placeBubble); new
-  code hash to DIRECT-39. Budget 45 min, hard stop 6:45 PM.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
+  Job 5 2d39bee2b + job 6 ce4a92363 checks running; JOB 6b (7:40 PM): a waiting move tip is dropped once he has passed its spot
+  (passTips' rule on the queue). Hard stop 8:15 PM.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: RESUMED 5:25 PM on t-direct-39 de2589f1e: merge 35045c1b2 (ENG-CAM39), tsc + tests,
-  castBots 3-9 seeds 1-12, drawcheck, want lines, the re-shoot of every want beat + 24 card frames with cards showing. Budget 1 h, hard stop 1 h 30.
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, t-direct-39: FINAL so far be7da629a (code dd636c7a6 = ce4a92363 merged). Waits for 6b's
+  hash: merge by hash, tests, re-shoot the cards both shapes, drawcheck. Hard stop 9:00 PM.
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -191,3 +191,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   back to the front behind it, said again in full; wantLines.test 6/7 -> 7/7, REPORTED); job 5's checks finishing; job 6's real page
   next. DIRECT-39 merging ce4a92363 + re-shoot (hard stop 9:00 PM). ENG-FALL2 lock running, stops 8:09 PM with castBots as next step.
   REL-1213 waits at 59ad5f335.
+- 7:41 PM DIRECT-39 FINAL be7da629a (ce4a92363 merged as dd636c7a6): tsc clean, tests 80/80, castBots 3-9 seeds 1-12 both settings
+  every line 12/12, 0 under 120 s (min 155.7), 0 rescues, drawcheck PASS both, want lines 7/7 SAID (REPORTED). The lead LOOKED at the
+  collar card both shapes (card-15/16-x14786): "Pokey. He's wearing one. He's only little." with the cub beside him, card under the
+  ledge, nothing covered: FIXED. ONE FLAW (REPORTED, sideways card-18): job 6's re-queued "Slide your thumb down to climb down." tip
+  is said again at 137.4 s, ~1,600 px past the vine. Not shipped: JOB 6b to ENG-CAM39 (a waiting move tip is dropped once he has passed
+  its spot; hard stop 8:15 PM); DIRECT-39 merges it and re-shoots (hard stop 9:00 PM). 3-9's "push" still ~12:30 AM or the morning.
