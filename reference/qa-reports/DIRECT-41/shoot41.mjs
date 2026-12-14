@@ -106,6 +106,10 @@ try {
       await page.keyboard.up('ArrowUp');
       await step(600);
       await shot('03-teach-line');
+      // (read, then tapped away, as a player does: the card waits for a tap)
+      await step(2500);
+      await page.getByText('Tap here when', { exact: false }).first().click({ timeout: 3000 }).catch(() => console.log('no teach card to tap'));
+      await step(400);
       // 3 the first rock: its shadow as he reaches the tug
       await stand(L.X.tug - 200, L.Y.r1, 800);
       await read((rx) => { const e = window.__engine(); const r = e.proto.w4.rocks.find((q) => q.x === rx); const fallT = (r.land - r.top) / 620; const warnAt = r.every - r.warn - fallT - 0.5; r.offset = ((warnAt - e.gameTime - 0.4) % r.every + r.every) % r.every; }, L.X.rockA);

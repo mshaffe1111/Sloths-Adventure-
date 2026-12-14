@@ -15,7 +15,7 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { typedSecs, PANEL } from './stagePanel.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { FLAG_SPAN, LEDGES, LEVEL_41, LINES_41, LINE_IDS_41, MASTER, TEACH, TOP, X, Y } from './direct/level41.ts';
+import { FLAG_SPAN, LEDGES, OVER_UP, LEVEL_41, LINES_41, LINE_IDS_41, MASTER, TEACH, TOP, X, Y } from './direct/level41.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
 import { RealPlay } from './realPlay.ts';
@@ -89,10 +89,12 @@ test('the first loose rock, taught safe: the line read in full before its warnin
     const tugs = L(s).beats.flatMap((b) => (b.tug ? [b.tug] : []));
     assert.equal(tugs.length, 1);
     assert.ok(tugs[0].x < X.rockA && tugs[0].toward > X.over1[0] && tugs[0].toward < X.over1[1], `${s}: the tug, short of the rock, toward the overhang`);
-    // (both overhangs 300 over their floors: out of a double jump, so no bot reads one as the way on; ENG-41A's Learned)
+    // (both overhangs OVER_UP over their floors: over a double jump's flown climb (214), so no bot reads one as the way on (ENG-41A's
+    //  Learned), and under the HUD band's foot on a sideways screen)
+    assert.ok(OVER_UP > 214 + 20);
     const shelves = all(s, 'floors').filter((f) => f.thin === 30 && !f.crumble);
     assert.deepEqual(shelves.map((f) => f.x0), [X.over1[0], MASTER.over[0]]);
-    assert.deepEqual(shelves.map((f) => f.y), [Y.r1 - 300, LEDGES.master.find((l) => l.x0 <= MASTER.over[0] && l.x1 >= MASTER.over[1])!.y - 300]);
+    assert.deepEqual(shelves.map((f) => f.y), [Y.r1 - OVER_UP, LEDGES.master.find((l) => l.x0 <= MASTER.over[0] && l.x1 >= MASTER.over[1])!.y - OVER_UP]);
   }
 });
 

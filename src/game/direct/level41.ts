@@ -178,11 +178,14 @@ function chunk(mid: number, top: number, left: number, right: number): { floors:
     lips: [{ x: mid - left, y: top, w: left, flip: true }, { x: mid, y: top, w: right }],
   };
 }
-/** an OVERHANG: the thin shelf (300 over `floor`: out of every jump's reach) x0..x1 and its chunk at x1, lipped over the whole shelf
+/** an overhang's shelf stands this far over its floor (px): over a double jump's flown climb (214: physics.ts DOUBLE_RISE's note), so no bot
+ *  reads it as the way on, and low enough that its lip shows under the HUD band on a sideways screen (300 hid it there) */
+export const OVER_UP = 240;
+/** an OVERHANG: the thin shelf (OVER_UP over `floor`: out of every jump's reach) x0..x1 and its chunk at x1, lipped over the whole shelf
  *  (`past` beyond its open end: the painted break starts about 110 inside the picture; never over a rock's column) and a little past the
  *  chunk */
 function overhang(x0: number, x1: number, floor: number, past = 110): { floors: Floor[]; lips: NonNullable<Beat['lips']> } {
-  const y = floor - 300;
+  const y = floor - OVER_UP;
   const c = chunk(x1 + 30, y - 12, x1 + 30 - x0 + past, 120);
   return { floors: [{ x0, x1, y, thin: 30, style: 'moss_stone' }, ...c.floors], lips: c.lips };
 }

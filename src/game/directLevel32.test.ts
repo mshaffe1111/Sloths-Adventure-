@@ -44,7 +44,8 @@ test('the registry: 3-2 is its hand-made file on both settings, the same stage o
 });
 
 test('a stage that is not in the registry gets exactly the stage it got before (three samples, compared whole, both settings)', () => {
-  const SAMPLES = ['1-2', '4-1', '6-3'];
+  // (4-1 became a direct level, DIRECT-41: 4-6 samples World 4's old climb builder in its place)
+  const SAMPLES = ['1-2', '4-6', '6-3'];
   for (const id of SAMPLES) assert.equal(DIRECT_LEVELS[id], undefined, `${id} is a direct level: pick another sample`);
   const withIt = SAMPLES.map((id) => SETTINGS.map((s) => whole(id, s)));
   // (the registry emptied: the loader as it was before any direct level)
