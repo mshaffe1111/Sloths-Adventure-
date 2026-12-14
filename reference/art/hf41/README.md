@@ -30,3 +30,10 @@ Kept (the lead, 5:07 PM ET, LOOKED at takes-41c.jpg and check-41c.jpg): **knot-s
 It sits on a bare lip root and hides the straight cut and its dark rectangle; its moss matches the lip's grass. Rejected: knot-s11, s23
 and s53 (tall standing stones, they read as pillars, not a ledge's end); every slab (on a lone root it sticks out into open air like a
 floating shelf). Drawing it is an ENGINE job (an asset, its catalog row, and the gorge piece drawing it where a lip root has no face).
+
+Re-cut (the lead, 6:02 PM ET, LOOKED at ENG-CAM39's job 13 stills on a4255b204 and check-41c-v3.jpg): set into the lip at 153x150 world,
+knot-s37's dark rubble mound and loose pebbles hung in the air under the shelf. Same file size and box (409x400, so no placement
+change): the rubble below row 300 is cleared, rows 262-300 fade out (the rock's foot dissolves into the lip's dark underside), the left
+pebble is cleared, and the rock (not the moss) is graded toward the lip's rock (saturation x0.67, brightness x0.875: mean HSV
+0.408/0.182/0.447 against the lip's 0.416/0.181/0.445). A cut and a grade of the painted take, no new painting.
+
