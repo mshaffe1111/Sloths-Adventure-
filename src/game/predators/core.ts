@@ -51,8 +51,13 @@ export const engageOf = (def: PredatorDef, easy: boolean): number => def.engage 
 /** the beat between attacks on a setting (s) */
 export const coolOf = (def: PredatorDef, easy: boolean, own?: number): number => (own ?? def.cool) * (easy ? Math.max(1, def.easy.cool) : 1);
 
-/** a sweeper's pass over him that cannot hurt: its first over its stretch when it was laid free, and on Easy always (watcher.ts freeFirst) */
-export const sparedPass = (def: PredatorDef, s: PredatorState, easy: boolean): boolean => def.habit === 'sweep' && s.passes === 0 && (s.free || easy);
+/** a sweeper's pass over him that cannot hurt: its first over its stretch when it was laid free, and on Easy always (watcher.ts freeFirst).
+ *  A charger laid free (Post.free), and every lane roller (PredatorDef.lane; 3-9's pangolin mum, ENG-39B B1): its first run, on both
+ *  settings, slow (FREE_RUN) and harmless; a charger neither is unchanged (World 6's tayra) */
+export const sparedPass = (def: PredatorDef, s: PredatorState, easy: boolean): boolean =>
+  s.passes === 0 && ((def.habit === 'sweep' && (s.free || easy)) || (def.habit === 'charge' && (s.free || !!def.lane)));
+/** a charger's free first run goes at this share of its speed: it shows the lane, and there is time to watch it pass */
+export const FREE_RUN = 0.6;
 /** every speed's multiple on a setting: 1 on Normal, never over 1 on Easy */
 export const speedOf = (def: PredatorDef, easy: boolean): number => (easy ? Math.min(1, def.easy.speed) : 1);
 /** Easy has fewer: the posts a setting uses */
@@ -68,7 +73,12 @@ export function checkPredator(def: PredatorDef): string[] {
   if (!(def.tell >= TELL_MIN) || !Number.isFinite(def.tell)) say(`its tell is ${def.tell} s; no tell is under ${TELL_MIN} s`);
   const ways = Object.keys(def.beatenBy) as Way[];
   // the noise lure (`hears`) is a way too, but it never stands in for a way that ends the fight
-  if (ways.length + (def.hears ? 1 : 0) < 2) say('it needs two ways or more to beat it');
+  // (a WANT-ONLY kind (the want kit, ENG-39A: 3-9's pangolin mum, the cub) is beaten by nothing: helped, its want met is its one way,
+  //  and that way is never a hit. Every other kind still needs two ways or more)
+  const wantOnly = ways.length === 1 && ways[0] === 'want';
+  if (!wantOnly && ways.length + (def.hears ? 1 : 0) < 2) say('it needs two ways or more to beat it');
+  if (def.beatenBy.want && def.beatenBy.want.ends !== 'calmed') say("its want met ends it calmed, never another way ('want' ends 'calmed')");
+  for (const w of ways) if (w !== 'want' && (def.beatenBy[w] as Outcome).ends === 'calmed') say(`only its want calms it (${w} ends 'calmed')`);
   if (ways.every((w) => w === 'stomp')) say('it is beaten by only the stomp');
   if (!def.beatenBy[def.first]) say(`the first way its world teaches (${def.first}) is not on its list`);
   for (const w of ways) {
@@ -96,6 +106,7 @@ export function checkPredator(def: PredatorDef): string[] {
   if (def.habit === 'guard' && (def.beatenBy.stomp || def.beatenBy.punch)) say('a guard cannot be stomped or punched: give it a tool of its world');
   if (def.habit === 'sweep' && (!real(def.warn ?? 0) || !real(def.speed.rest))) say('a sweeper needs a warn before its eye starts across, and an eye speed');
   if (def.habit === 'drop' && def.act.aim !== 'below') say("a dropper's act aims 'below'");
+  if (def.lane && (def.habit !== 'charge' || def.act.aim !== 'ahead')) say("a lane roller is a charger whose act aims 'ahead'");
   if ((def.habit === 'stalk' || def.habit === 'seek') && !real(def.speed.hunt)) say(`a ${def.habit} kind needs a hunt speed`);
   if (def.habit === 'seek' && !real(def.hears ?? 0)) say('a seek kind needs hears: the seconds it looks at a noise');
   if (def.gait && !(real(def.gait.go) && real(def.gait.pause))) say('its gait needs go and pause above 0');
@@ -303,7 +314,8 @@ export function reachBox(def: PredatorDef, s: PredatorState): Box {
 
 /** the box that hurts this frame: its strike's while it acts; its coil's (PredatorDef.coil) while it watches or rears */
 export function hurt(def: PredatorDef, s: PredatorState): Box | null {
-  if (s.phase === 'act') return reachBox(def, s);
+  // (the want kit's taught act hurts nobody: tellAt)
+  if (s.phase === 'act') return s.taught ? null : reachBox(def, s);
   const c = def.coil;
   return c && !s.leaving && (s.phase === 'rest' || s.phase === 'hunt' || s.phase === 'tell') ? { x: s.x, y: s.y - c.tall, w: c.w, h: c.tall } : null;
 }
@@ -334,7 +346,7 @@ const open = (def: PredatorDef, s: PredatorState): boolean => s.asleep || s.phas
  */
 export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fromX?: number): boolean {
   const o = def.beatenBy[way];
-  if (!o || s.phase === 'gone' || s.leaving) return false;
+  if (!o || s.phase === 'gone' || s.phase === 'calm' || s.leaving) return false;
   if (o.when === 'open' && !open(def, s)) return false;
   if (o.when === 'behind' && !(fromX !== undefined && (fromX - s.x) * s.facing < 0)) return false;
   s.beatenBy = way;
@@ -361,6 +373,9 @@ export function beat(def: PredatorDef, s: PredatorState, way: Way, t: number, fr
   } else if (o.ends === 'dozes') {
     s.asleep = true;
     enter(s, 'rest');
+  } else if (o.ends === 'calmed') {
+    // (the want kit: it stays where it is, for good; wantPlay.ts moves it from here)
+    enter(s, 'calm');
   } else {
     s.leaving = true;
     s.facing = fromX === undefined || fromX === s.x ? (s.facing > 0 ? -1 : 1) : fromX < s.x ? 1 : -1;
@@ -430,7 +445,9 @@ const posted = (def: PredatorDef): boolean =>
   (def.speed.rest === 0 && def.speed.hunt === 0 && def.act.speed === 0 && def.shy === undefined);
 
 function startTell(def: PredatorDef, s: PredatorState, hero: Prey, ev: PredatorEvents): void {
-  if (def.habit !== 'sweep') s.facing = hero.x >= s.x ? 1 : -1;
+  // (a lane roller rolls to the end of its lane it is farther from, whichever side he is on: PredatorDef.lane)
+  if (def.lane) s.facing = s.x - s.minX < s.maxX - s.x ? 1 : -1;
+  else if (def.habit !== 'sweep') s.facing = hero.x >= s.x ? 1 : -1;
   // (a sloth hanging over a kind with a leap gets the leap: decided here, once, for this tell and its act)
   s.leaping = !!def.leap && !!hero.hanging;
   const a = actOf(def, s);
@@ -439,6 +456,22 @@ function startTell(def: PredatorDef, s: PredatorState, hero: Prey, ev: PredatorE
   s.aimY = a.aim === 'up' ? s.y : hero.y;
   enter(s, 'tell');
   ev.tell = true;
+}
+
+/**
+ * Its tell starts NOW, aimed at (aimX, aimY), whoever is there (the want kit's taught act, wantPlay.ts WantRow.teach: the jaguar cub's
+ * first drop lands on a fallen fruit before he is in reach). Through the one door all the same: the tell runs its full length before the
+ * act, and that act hurts nobody (PredatorState.taught: it is there to be seen). Only from rest, at home, cool; false otherwise
+ */
+export function tellAt(def: PredatorDef, s: PredatorState, aimX: number, aimY: number): boolean {
+  if (s.phase !== 'rest' || s.asleep || s.cool > 0 || Math.abs(s.x - s.homeX) > AT || Math.abs(s.y - s.homeY) > AT) return false;
+  s.leaping = false;
+  s.taught = true;
+  s.facing = aimX >= s.x ? 1 : -1;
+  s.aimX = def.act.aim === 'below' ? s.x : aimX;
+  s.aimY = aimY;
+  enter(s, 'tell');
+  return true;
 }
 
 /** a beaten animal on its way: home for a while, or out of the stage */
@@ -523,7 +556,7 @@ function endPass(def: PredatorDef, s: PredatorState, sc: Scene, ev: PredatorEven
  */
 export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): PredatorEvents {
   const ev: PredatorEvents = {};
-  if (s.phase === 'gone') return ev;
+  if (s.phase === 'gone' || s.phase === 'calm') return ev;
   const { dt, hero, easy } = sc;
   s.t += dt;
   s.cool = Math.max(0, s.cool - dt);
@@ -697,6 +730,12 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
         enter(s, sweep || (!posted(def) && (def.speed.hunt > 0 || def.shy !== undefined)) ? 'hunt' : 'rest');
         break;
       }
+      // (held by its want, wants/core.ts: the tell ran, and it stands down instead of acting)
+      if (s.held) {
+        enter(s, 'rest');
+        s.cool = coolOf(def, easy, s.ownCool);
+        break;
+      }
       // THE ONE DOOR into the phase that hurts
       enter(s, 'act');
       ev.act = true;
@@ -708,7 +747,8 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
       let done = s.t >= a.seconds;
       if (a.aim === 'ahead') {
         if (a.speed > 0) {
-          const nx = clamp(s.x + s.facing * a.speed * k * dt, s.minX, s.maxX);
+          const free = def.habit === 'charge' && sparedPass(def, s, easy) ? FREE_RUN : 1;
+          const nx = clamp(s.x + s.facing * a.speed * free * k * dt, s.minX, s.maxX);
           if (nx === s.x) done = true; // the end of its ground: a charge stops here
           s.x = nx;
         }
@@ -729,7 +769,12 @@ export function stepPredator(def: PredatorDef, s: PredatorState, sc: Scene): Pre
           s.y += ((s.aimY - s.y) / gap) * step;
         }
       }
-      if (done) enter(s, 'recover');
+      if (done) {
+        // (a charger's runs are counted as they end: the first is the free one, Post.free, sparedPass)
+        if (def.habit === 'charge') s.passes++;
+        enter(s, 'recover');
+        s.taught = false;
+      }
       break;
     }
 

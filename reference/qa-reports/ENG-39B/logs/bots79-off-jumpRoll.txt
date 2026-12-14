@@ -1,0 +1,120 @@
+# bots79-off-jumpRoll at 101b1dc4b base db2b3351a (4:53 PM)
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":3,"end":"shrine","pass":false,"time":33.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":4,"end":"shrine","pass":true,"time":25.3,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":5,"end":"shrine","pass":true,"time":24.6,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":6,"end":"shrine","pass":false,"time":33.7,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"kid","setting":"normal","seed":7,"end":"shrine","pass":false,"time":33.9,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"kid","setting":"normal","seed":8,"end":"shrine","pass":false,"time":33.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":9,"end":"shrine","pass":false,"time":33.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":10,"end":"shrine","pass":false,"time":26.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"normal","seed":11,"end":"shrine","pass":false,"time":33.9,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"kid","setting":"normal","seed":12,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+kid normal: 2/12 FAIL
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":true,"time":33.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":true,"time":33.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":3,"end":"shrine","pass":true,"time":33.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":4,"end":"shrine","pass":true,"time":34.4,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"kid","setting":"easy","seed":5,"end":"shrine","pass":true,"time":33.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":6,"end":"shrine","pass":true,"time":33.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":7,"end":"shrine","pass":false,"time":35.8,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":8,"end":"shrine","pass":true,"time":34,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":9,"end":"shrine","pass":false,"time":36,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":10,"end":"shrine","pass":true,"time":33.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"kid","setting":"easy","seed":11,"end":"stranded","pass":false,"time":34.2,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"kid","setting":"easy","seed":12,"end":"shrine","pass":true,"time":33.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+kid easy: 9/12 FAIL
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":true,"time":24.5,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":false,"time":33.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":3,"end":"shrine","pass":false,"time":33.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":4,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":5,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":6,"end":"shrine","pass":false,"time":33.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":7,"end":"shrine","pass":false,"time":33.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":8,"end":"shrine","pass":true,"time":24.9,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":9,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":10,"end":"shrine","pass":true,"time":24.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":11,"end":"shrine","pass":false,"time":33.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"normal","seed":12,"end":"shrine","pass":false,"time":33.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+adult normal: 3/12 FAIL
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":false,"time":36.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":false,"time":36.1,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":3,"end":"shrine","pass":false,"time":36.1,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":4,"end":"shrine","pass":false,"time":36.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":5,"end":"shrine","pass":false,"time":36.5,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":6,"end":"shrine","pass":false,"time":36.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":7,"end":"shrine","pass":false,"time":36.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"adult","setting":"easy","seed":8,"end":"shrine","pass":false,"time":36.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":9,"end":"shrine","pass":false,"time":36.5,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":10,"end":"shrine","pass":false,"time":36.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":11,"end":"shrine","pass":false,"time":36.3,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+{"bot":"adult","setting":"easy","seed":12,"end":"shrine","pass":false,"time":36.1,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3350,"what":"the puzzle \"give-mum\", a 110 px chest-high step ahead"}]}
+adult easy: 0/12 FAIL
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":false,"time":77,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":false,"time":73.4,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":3,"end":"shrine","pass":false,"time":63.8,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":4,"end":"shrine","pass":false,"time":96.9,"lives":0,"hits":4,"hitBy":{"foe:pangolinMum":4},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":5,"end":"shrine","pass":false,"time":108,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":6,"end":"shrine","pass":false,"time":57.9,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":7,"end":"shrine","pass":false,"time":67.5,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":8,"end":"shrine","pass":false,"time":94.6,"lives":0,"hits":4,"hitBy":{"foe:pangolinMum":4},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":9,"end":"shrine","pass":false,"time":105.8,"lives":1,"hits":8,"hitBy":{"foe:pangolinMum":9},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":10,"end":"shrine","pass":false,"time":78.1,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":11,"end":"shrine","pass":false,"time":69.3,"lives":0,"hits":4,"hitBy":{"foe:pangolinMum":4},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"normal","seed":12,"end":"shrine","pass":false,"time":75.9,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+child normal: 0/12 FAIL
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":false,"time":40.7,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":false,"time":57.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":3,"end":"shrine","pass":false,"time":64.6,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":4,"end":"shrine","pass":false,"time":41.1,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":5,"end":"shrine","pass":false,"time":38.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":6,"end":"shrine","pass":false,"time":36.8,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":7,"end":"shrine","pass":false,"time":56.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":8,"end":"shrine","pass":false,"time":65.3,"lives":0,"hits":3,"hitBy":{"foe:pangolinMum":3},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":9,"end":"shrine","pass":false,"time":36.8,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":10,"end":"shrine","pass":false,"time":60.7,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"child","setting":"easy","seed":11,"end":"shrine","pass":false,"time":45.5,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[{"x":3295,"what":"the puzzle \"give-mum\", a pangolinMum near"}]}
+{"bot":"child","setting":"easy","seed":12,"end":"shrine","pass":false,"time":57.1,"lives":0,"hits":2,"hitBy":{"foe:pangolinMum":2},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+child easy: 0/12 FAIL
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":false,"time":42.7,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":true,"time":35.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":3,"end":"shrine","pass":false,"time":26.9,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":4,"end":"shrine","pass":false,"time":34.8,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":5,"end":"shrine","pass":true,"time":43.2,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":6,"end":"shrine","pass":true,"time":45.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":7,"end":"shrine","pass":true,"time":45.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":8,"end":"shrine","pass":false,"time":32.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":9,"end":"shrine","pass":true,"time":25,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":10,"end":"shrine","pass":false,"time":50.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":11,"end":"shrine","pass":true,"time":55.2,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"normal","seed":12,"end":"shrine","pass":false,"time":31.8,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+middle normal: 6/12 FAIL
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":false,"time":31.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":false,"time":37.4,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":3,"end":"shrine","pass":false,"time":30.2,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":4,"end":"shrine","pass":false,"time":30.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":5,"end":"shrine","pass":true,"time":27.6,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":6,"end":"shrine","pass":true,"time":27.8,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":7,"end":"shrine","pass":false,"time":31.5,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":8,"end":"shrine","pass":true,"time":48.5,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":9,"end":"shrine","pass":false,"time":29.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":10,"end":"shrine","pass":false,"time":29.8,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":11,"end":"shrine","pass":false,"time":37.7,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"middle","setting":"easy","seed":12,"end":"shrine","pass":true,"time":29.1,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+middle easy: 4/12 FAIL
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":true,"time":45,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":true,"time":25,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":3,"end":"shrine","pass":true,"time":27.5,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":4,"end":"shrine","pass":true,"time":25.3,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":5,"end":"shrine","pass":true,"time":25.7,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":6,"end":"shrine","pass":true,"time":34.9,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":7,"end":"shrine","pass":false,"time":26.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":8,"end":"shrine","pass":false,"time":27,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":9,"end":"shrine","pass":false,"time":45.6,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":10,"end":"shrine","pass":false,"time":27.5,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":11,"end":"shrine","pass":false,"time":27,"lives":0,"hits":1,"hitBy":{"foe:pangolinMum":1},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+{"bot":"expert","setting":"normal","seed":12,"end":"shrine","pass":true,"time":44,"lives":0,"hits":0,"hitBy":{},"rescues":0,"putPast":0,"gives":{"met":1,"done":1},"calmed":1,"stuck":[]}
+expert normal: 7/12 FAIL
+want toy 3-79, skill jumpRoll OFF (planted): 9 bot/setting lines FAIL
+EXIT 1

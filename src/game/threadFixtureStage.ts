@@ -10,6 +10,8 @@
  *                  point and runs out along two hanging threads to the climb at a set speed, so he arrives before the light and waits;
  *                  an eye pair far back at the top that opens as he comes and slides away when he is near.
  */
+import { WANT_BAT_TOY, WANT_CUB_TOY, batToyLayout, cubToyLayout } from './direct/wantHarness.ts';
+import { FRIENDS_TOY, friendsToyLayout } from './direct/friendsHarness.ts';
 import type { LevelConfig } from './types.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { ClockDef } from './stageKit.types.ts';
@@ -29,6 +31,8 @@ import { LAMP_TOY, lampToyLayout } from './direct/lampHarness.ts';
 import { LOOP_TOY, loopToyLayout } from './direct/loopHarness.ts';
 import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
+import { PANGOLIN_TOY, pangolinToyLayout } from './direct/pangolinHarness.ts';
+import { SALAMANDER_TOY, salamanderToyLayout } from './direct/salamanderHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -250,7 +254,14 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   loop: { id: LOOP_TOY, layout: loopToyLayout, cfg: { asides: false } },
   liana: { id: LIANA_TOY, layout: lianaToyLayout },
   beads: { id: BEAD_TOY, layout: beadToyLayout },
+  pangolin: { id: PANGOLIN_TOY, layout: pangolinToyLayout },
+  salamander: { id: SALAMANDER_TOY, layout: salamanderToyLayout },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
+  // (the want kit's toys, ENG-39A: the bat that wants company, the cub's endure arena; no asides, their own pieces only)
+  bat: { id: WANT_BAT_TOY, layout: batToyLayout, cfg: { asides: false } },
+  cub: { id: WANT_CUB_TOY, layout: cubToyLayout, cfg: { asides: false } },
+  // (3-9's last two pieces, ENG-39C: the outflow parade and the friends' chimney, on the bat's want)
+  friends: { id: FRIENDS_TOY, layout: friendsToyLayout, cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

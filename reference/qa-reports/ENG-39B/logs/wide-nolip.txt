@@ -1,0 +1,52 @@
+# castBots 5-1 5-4 5-6 5-7 5-9 seeds 1-24 at nolip (101b1dc4b; nolip = minus the two lip lines) 5:12 PM
+## 5-1
+kid    normal PASS 23/24; under the floor 0; time median 182.6 s (min 166.6); hits 16 live
+kid    easy   PASS 23/24; under the floor 0; time median 175.5 s (min 160.8); hits 14 live
+adult  normal PASS 23/24; under the floor 0; time median 169.8 s (min 158.1); hits 7 lives
+adult  easy   PASS 23/24; under the floor 0; time median 164.2 s (min 152.2); hits 6 lives
+child  normal PASS 24/24; under the floor 0; time median 535.9 s (min 491.6); hits 68 live
+child  easy   PASS 24/24; under the floor 0; time median 333.1 s (min 304.1); hits 64 live
+middle normal PASS 24/24; under the floor 0; time median 243.8 s (min 219.2); hits 1 lives
+middle easy   PASS 24/24; under the floor 0; time median 215.3 s (min 197.5); hits 4 lives
+expert normal PASS 24/24; under the floor 0; time median 203.6 s (min 192.7); hits 5 lives
+## 5-4
+kid    normal PASS 9/24; under the floor 0; time median 216.8 s (min 188.1); hits 32 lives
+kid    easy   PASS 7/24; under the floor 0; time median 217.5 s (min 193.5); hits 28 lives
+adult  normal PASS 7/24; under the floor 0; time median 224.5 s (min 187.5); hits 4 lives 
+adult  easy   PASS 5/24; under the floor 0; time median 200.9 s (min 180.1); hits 4 lives 
+child  normal PASS 20/24; under the floor 0; time median 499.8 s (min 471.1); hits 27 live
+child  easy   PASS 13/24; under the floor 0; time median 328.6 s (min 299.2); hits 26 live
+middle normal PASS 22/24; under the floor 0; time median 254.6 s (min 220.1); hits 3 lives
+middle easy   PASS 11/24; under the floor 0; time median 234.1 s (min 199.1); hits 3 lives
+expert normal PASS 20/24; under the floor 0; time median 227.9 s (min 202.3); hits 3 lives
+## 5-6
+kid    normal PASS 0/24; under the floor 0; time median - s (min -); hits 221 lives 51 (wa
+kid    easy   PASS 0/24; under the floor 0; time median - s (min -); hits 126 lives 22 (fo
+adult  normal PASS 0/24; under the floor 0; time median - s (min -); hits 153 lives 43 (wa
+adult  easy   PASS 2/24; under the floor 2; time median 91.1 s (min 89.2); hits 98 lives 1
+child  normal PASS 17/24; under the floor 0; time median 289.4 s (min 244.5); hits 403 liv
+child  easy   PASS 20/24; under the floor 0; time median 174 s (min 153); hits 179 lives 1
+middle normal PASS 20/24; under the floor 4; time median 129 s (min 110); hits 191 lives 3
+middle easy   PASS 21/24; under the floor 14; time median 116 s (min 105.6); hits 114 live
+expert normal PASS 18/24; under the floor 12; time median 117 s (min 91.1); hits 172 lives
+## 5-7
+kid    normal PASS 24/24; under the floor 0; time median 148.7 s (min 128.9); hits 61 live
+kid    easy   PASS 24/24; under the floor 0; time median 140 s (min 123); hits 39 lives 0 
+adult  normal PASS 24/24; under the floor 0; time median 141.5 s (min 125.4); hits 17 live
+adult  easy   PASS 24/24; under the floor 0; time median 137.7 s (min 120.3); hits 9 lives
+child  normal PASS 15/24; under the floor 0; time median 454 s (min 414.5); hits 90 lives 
+child  easy   PASS 24/24; under the floor 0; time median 261 s (min 224.3); hits 66 lives 
+middle normal PASS 24/24; under the floor 0; time median 194.7 s (min 171.8); hits 18 live
+middle easy   PASS 24/24; under the floor 0; time median 175.7 s (min 156.6); hits 11 live
+expert normal PASS 24/24; under the floor 0; time median 166.2 s (min 145.6); hits 13 live
+## 5-9
+kid    normal PASS 12/24; under the floor 0; time median 143.1 s (min 120.5); hits 78 live
+kid    easy   PASS 22/24; under the floor 8; time median 125 s (min 112.1); hits 46 lives 
+adult  normal PASS 15/24; under the floor 1; time median 136.9 s (min 113.8); hits 21 live
+adult  easy   PASS 19/24; under the floor 9; time median 120.3 s (min 107.4); hits 21 live
+child  normal PASS 16/24; under the floor 0; time median 411.5 s (min 340); hits 257 lives
+child  easy   PASS 21/24; under the floor 0; time median 241 s (min 172.3); hits 91 lives 
+middle normal PASS 13/24; under the floor 0; time median 183.2 s (min 151.9); hits 38 live
+middle easy   PASS 23/24; under the floor 0; time median 154.9 s (min 130); hits 20 lives 
+expert normal PASS 12/24; under the floor 0; time median 155.7 s (min 134); hits 27 lives 
+EXIT 0

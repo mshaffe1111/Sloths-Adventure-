@@ -548,6 +548,17 @@ export function settledView(w: number, h: number, levelH: number, widen = 1): { 
 /** his body as the focus keeps it whole, feet at (px, py) */
 export const focusHero = (px: number, py: number): Box => ({ x0: px - 30, x1: px + 30, y0: py - HERO_HEAD, y1: py + 12 });
 
+/**
+ * A WANTING ANIMAL (the want kit: one laid under a want not yet met, or the bat it hangs as; wantArt.ts wantBox) whose box is this near
+ * him ACROSS (px, between his x and the box's nearer side) is framed with him by its HEIGHT (engine.ts stepWants -> the frame rule, as the
+ * coming friend's: friendsPiece.ts). The reason for the number: it is the most a sideways phone shows ahead of him (he stands about 0.4
+ * into its view, ~1170 of world wide: ~700 ahead), less the animal's own half-width, so an animal he can see is never cut by the HUD band
+ * (DIRECT-39: 3-9's cub on its high ledge, ~460 ahead, under the meter), and one off the screen never moves the view.
+ */
+export const WANT_NEAR = 640;
+/** is this box near him across (WANT_NEAR)? */
+export const nearAcross = (px: number, b: Box): boolean => Math.max(b.x0 - px, px - b.x1, 0) <= WANT_NEAR;
+
 /** the clear view sideways on a screen `cssH` px tall: its top (the HUD band) and its foot (where his feet are kept above), px of world */
 export function sideClear(cssH: number): { top: number; foot: number } {
   const zoom = Math.max(ZOOM_RANGE.min, Math.min(ZOOM_RANGE.max, cssH / WORLD_VIEW_H));

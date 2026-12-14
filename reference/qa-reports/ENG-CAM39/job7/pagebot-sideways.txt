@@ -1,0 +1,43 @@
+{"stage":"3-9","bot":"adult","setting":"normal","orient":"sideways","wall":182,"end":"shrine","g":174.5,"x":23416,"exitX":23450,"lost":[],"hits":2,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"STAGE CLEARED! Stage 3-9 · Everyone Who Hurried Normal NEW MEDALS Green thumb! TIME 2:53 SCORE 5,550 BEST New! PETALS 27/27 FOES 0 HITS TAKEN 2 Meeca's trail: C"}
+  SAID 2.6s x537: DotEverybody's going the other way.Tap here when you've read it. I'll wait!
+  SAID 5.9s x1440: Dot+1Everybody's going the other way.Tap here when you've read it. I'll wait!
+  SAID 7.1s x1780: PokeyMore room for us.
+  SAID 9.3s x2379: Pokey+1More room for us.
+  SAID 13.3s x3484: DotThat bat's all on its own. I think it wants company.
+  SAID 14.8s x3805: Dot+2That bat's all on its own. I think it wants company.
+  SAID 16.8s x3871: DotLook! It's copying you.
+  SAID 18.2s x4257: Dot+1Look! It's copying you.
+  SAID 21.3s x5114: DotFlick up by the post to grab on.Skip tips
+  SAID 24.4s x5906: DotSlide your thumb to creep along.
+  SAID 51.2s x7727: DotSleepy spores puff out here.
+  SAID 71.7s x10401: DotTap to punch it when it's close.
+  SAID 75.3s x10781: Dot+1Tap to punch it when it's close.
+  SAID 79.9s x11284: DotCan we hurry? Just a little?
+  SAID 81.4s x11292: Dot+1Can we hurry? Just a little?
+  SAID 84.4s x11599: DotCan we hurry? Just a little?
+  SAID 85.5s x11755: Dot+1Can we hurry? Just a little?
+  SAID 86.5s x12040: DotCan we hurry? Just a little?
+  SAID 87s x12179: PokeyThey're hurrying enough for all of us.
+  SAID 95.7s x14592: DotIt's scared of us. Let's show it we're not scary.
+  SAID 97.2s x14700: Dot+1It's scared of us. Let's show it we're not scary.
+  SAID 103s x14576: DotFlick up into the trunk to grab it.
+  SAID 104.4s x14760: Dot+1Flick up into the trunk to grab it.
+  SAID 106.4s x14556: DotFlick up to hop up or over.
+  SAID 107.9s x14755: Dot+1Flick up to hop up or over.
+  SAID 111s x14705: Dot+2Flick up to hop up or over.
+  SAID 114s x14585: Dot+1Flick up to hop up or over.
+  SAID 120.4s x14502: DotSlide your thumb down to climb down.
+  SAID 128s x14786: DotPokey. He's wearing one. He's only little.
+  SAID 129s x14787: Dot+1Pokey. He's wearing one. He's only little.
+  SAID 129.4s x14789: Dot+2Pokey. He's wearing one. He's only little.
+  SAID 131.8s x15368: Dot+1Pokey. He's wearing one. He's only little.
+  SAID 135.1s x15535: PokeyMeeca said be kind to them.
+  SAID 137s x16078: Pokey+1Meeca said be kind to them.
+  SAID 145.8s x18343: DotThey came back. For us!
+  SAID 147.4s x18431: Dot+1They came back. For us!
+  SAID 150.5s x18672: Dot+2They came back. For us!
+  SAID 167s x21688: DotThey're all running from where we're going.
+  SAID 168.4s x22075: Dot+1They're all running from where we're going.
+  SAID 172s x23039: Dot+2They're all running from where we're going.
+  SAID 173s x23315: Pokey+2Then somebody should go.
+EXIT 0

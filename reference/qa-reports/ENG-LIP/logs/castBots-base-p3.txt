@@ -1,0 +1,255 @@
+# castBots seeds 1-8 at base (e04569e28) 8:51 PM ET stages: 5-M 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-9 5-10 6-1 6-2 6-3 6-4 6-5 6-6 6-7 6-8 6-9 6-10
+## 5-M
+castBots 5-M, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-1
+castBots 5-1, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 181.9 s (min 166.6); hits 5 lives 0 (foe:spider 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 0; time median 175.5 s (min 160.8); hits 5 lives 0 (foe:spider 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 0; time median 165.3 s (min 158.1); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 0; time median 161.9 s (min 152.2); hits 2 lives 0 (foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 0; time median 535.9 s (min 502.6); hits 32 lives 4 (foe:spider 36); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 331 s (min 304.1); hits 24 lives 0 (foe:spider 24); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 0; time median 236.8 s (min 219.2); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 210.4 s (min 197.5); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 0; time median 195.5 s (min 192.7); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-2
+castBots 5-2, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 248.2 s (min 228.7); hits 38 lives 0 (foe:spider 38); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 0; time median 240.5 s (min 221); hits 21 lives 0 (foe:spider 21); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 0; time median 237.8 s (min 221); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 0; time median 232.9 s (min 217); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 0; time median 676.5 s (min 637.2); hits 22 lives 0 (foe:spider 22); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 436 s (min 410.8); hits 12 lives 0 (foe:spider 12); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 0; time median 310.6 s (min 302.2); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 293.5 s (min 278.2); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 0; time median 274.4 s (min 258.5); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-3
+castBots 5-3, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 6 lives 0 (foe:spider 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 3/8; under the floor 0; time median 182.2 s (min 174.1); hits 7 lives 0 (foe:spider 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 5/8; under the floor 0; time median 179.3 s (min 167); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 2/8; under the floor 0; time median 329.1 s (min 313.7); hits 17 lives 1 (foe:spider 18); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 4/8; under the floor 0; time median 211.4 s (min 191.7); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-4
+castBots 5-4, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/8; under the floor 0; time median 245.3 s (min 188.1); hits 14 lives 0 (foe:spider 14); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 3/8; under the floor 0; time median 200.4 s (min 193.5); hits 9 lives 0 (foe:spider 9); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 1/8; under the floor 0; time median 194.5 s (min 194.5); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 3/8; under the floor 0; time median 221.9 s (min 180.1); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 6/8; under the floor 0; time median 484.4 s (min 471.1); hits 11 lives 0 (foe:spider 11); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 5/8; under the floor 0; time median 332.2 s (min 299.2); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 7/8; under the floor 0; time median 253.1 s (min 241); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 3/8; under the floor 0; time median 234.1 s (min 225.4); hits 1 lives 0 (foe:spider 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 5/8; under the floor 0; time median 227.4 s (min 220.4); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-5
+castBots 5-5, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 0 (foe:spider 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 0 (foe:spider 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 1 (foe:spider 8); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 6 lives 0 (foe:spider 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-6
+castBots 5-6, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 65 lives 15 (water 15, foe:eagle 29, foe:snake 11, foe:boa 9, foe:tayra 11, foe:ocelot 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 43 lives 6 (foe:eagle 21, foe:snake 6, foe:tayra 10, water 6, foe:boa 4, foe:ocelot 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 50 lives 15 (water 15, foe:eagle 25, foe:snake 12, foe:tayra 4, foe:ocelot 3, foe:boa 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 1/8; under the floor 1; time median 91.1 s (min 91.1); hits 30 lives 3 (foe:eagle 17, foe:tayra 4, water 3, foe:snake 4, foe:boa 4, foe:ocelot 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 7/8; under the floor 0; time median 289.4 s (min 271.3); hits 137 lives 36 (water 25, foe:eagle 69, foe:snake 14, foe:ocelot 14, foe:tayra 36, foe:boa 15); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 6/8; under the floor 0; time median 176.2 s (min 158.9); hits 50 lives 3 (foe:eagle 27, foe:tayra 11, foe:snake 7, water 3, foe:ocelot 3, foe:boa 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 6/8; under the floor 2; time median 129 s (min 112.1); hits 62 lives 18 (water 18, foe:eagle 42, foe:tayra 6, foe:snake 3, foe:boa 7, foe:ocelot 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 7/8; under the floor 5; time median 112.6 s (min 105.6); hits 38 lives 1 (foe:eagle 23, foe:tayra 3, foe:boa 4, foe:snake 6, foe:ocelot 2, water 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/8; under the floor 4; time median 117 s (min 91.1); hits 55 lives 3 (foe:eagle 36, foe:tayra 1, foe:snake 7, foe:boa 8, foe:ocelot 3, water 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-7
+castBots 5-7, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 147.7 s (min 132.3); hits 23 lives 0 (foe:spider 23); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 0; time median 139.5 s (min 123); hits 12 lives 0 (foe:spider 12); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 0; time median 141.1 s (min 127.6); hits 3 lives 0 (foe:spider 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 0; time median 132.9 s (min 120.3); hits 2 lives 0 (foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 5/8; under the floor 0; time median 477.5 s (min 426.3); hits 43 lives 3 (foe:spider 46); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 264.8 s (min 236.7); hits 20 lives 0 (foe:spider 20); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 0; time median 192.4 s (min 175.4); hits 12 lives 0 (foe:spider 12); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 175.7 s (min 156.6); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 0; time median 161.9 s (min 152.9); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-8
+castBots 5-8, seeds 1-8; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 80 lives 13 (foe:eagle 57, foe:tayra 12, foe:snake 8, foe:boa 3, foe:ocelot 13); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 66 lives 3 (foe:eagle 49, foe:tayra 8, foe:snake 7, foe:ocelot 3, foe:boa 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 44 lives 5 (foe:ocelot 6, foe:eagle 29, foe:snake 6, foe:tayra 7, foe:boa 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 32 lives 0 (foe:eagle 25, foe:snake 2, foe:boa 2, foe:ocelot 2, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 93 lives 17 (foe:ocelot 41, foe:eagle 35, foe:tayra 11, foe:snake 13, foe:boa 10); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 98 lives 10 (foe:eagle 85, foe:tayra 3, foe:snake 8, foe:boa 6, foe:ocelot 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 1/8; under the floor 0; time median 446.9 s (min 446.9); hits 101 lives 18 (foe:eagle 71, foe:snake 10, foe:ocelot 10, foe:tayra 5, foe:boa 23); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 2/8; under the floor 0; time median 143.5 s (min 134.5); hits 52 lives 1 (foe:eagle 36, foe:ocelot 7, foe:snake 3, foe:tayra 5, foe:boa 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 1/8; under the floor 0; time median 184.5 s (min 184.5); hits 79 lives 13 (foe:ocelot 13, foe:eagle 62, foe:snake 5, foe:boa 1, foe:tayra 11); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-9
+castBots 5-9, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 6/8; under the floor 0; time median 143.1 s (min 128.6); hits 25 lives 1 (foe:spider 26); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 3; time median 125 s (min 112.1); hits 14 lives 0 (foe:spider 14); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 6/8; under the floor 1; time median 136.6 s (min 113.8); hits 6 lives 0 (foe:spider 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 6/8; under the floor 3; time median 120.3 s (min 108.3); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 5/8; under the floor 0; time median 411.7 s (min 361.8); hits 69 lives 9 (foe:spider 78); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 6/8; under the floor 0; time median 228.1 s (min 172.3); hits 30 lives 0 (foe:spider 30); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 7/8; under the floor 0; time median 183.2 s (min 151.9); hits 7 lives 0 (foe:spider 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 161 s (min 130); hits 4 lives 0 (foe:spider 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 5/8; under the floor 0; time median 153.3 s (min 134); hits 8 lives 0 (foe:spider 8); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 5-10
+castBots 5-10, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 8; time median 8.4 s (min 7.1); hits 11 lives 0 (foe:spider 8, hazard:thing 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 8; time median 7.1 s (min 6.9); hits 9 lives 0 (foe:spider 8, hazard:thing 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 8; time median 8.4 s (min 8.3); hits 9 lives 0 (other 3, foe:spider 3, hazard:thing 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 8; time median 6.9 s (min 6.9); hits 3 lives 0 (hazard:thing 1, foe:spider 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 7; time median 17.2 s (min 16.2); hits 99 lives 15 (foe:spider 96, other 13, hazard:thing 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 8; time median 13.6 s (min 11.2); hits 22 lives 0 (foe:spider 17, other 2, hazard:thing 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 8; time median 10.4 s (min 8.1); hits 10 lives 0 (foe:spider 5, other 4, hazard:thing 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 8; time median 9.8 s (min 7.5); hits 8 lives 0 (foe:spider 5, other 2, hazard:thing 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/8; under the floor 6; time median 8.8 s (min 7.7); hits 17 lives 1 (foe:spider 11, hazard:thing 4, other 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-1
+castBots 6-1, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/8; under the floor 0; time median 286.3 s (min 180.1); hits 5 lives 79 (water 79, foe:frog 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 6/8; under the floor 0; time median 192 s (min 150.2); hits 5 lives 44 (water 44, foe:frog 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 74 (water 74, foe:frog 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 5/8; under the floor 0; time median 186.9 s (min 172.3); hits 4 lives 42 (water 42, foe:frog 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 6/8; under the floor 0; time median 316.8 s (min 281); hits 3 lives 21 (foe:frog 3, water 21); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 261.4 s (min 236.4); hits 2 lives 10 (foe:frog 2, water 10); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 7/8; under the floor 0; time median 200.9 s (min 174.5); hits 2 lives 2 (foe:frog 2, water 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 206.2 s (min 176.9); hits 2 lives 4 (water 4, foe:frog 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/8; under the floor 0; time median 207 s (min 173.5); hits 4 lives 13 (water 13, foe:frog 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-2
+castBots 6-2, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 152.3 s (min 139.8); hits 29 lives 2 (foe:frog 25, watcher 4, water 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 0; time median 149 s (min 137.5); hits 16 lives 2 (foe:frog 14, water 2, watcher 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 0; time median 151.4 s (min 132.2); hits 17 lives 0 (foe:frog 14, watcher 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 0; time median 146.5 s (min 130); hits 7 lives 1 (foe:frog 6, watcher 1, water 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 0; time median 497.1 s (min 443.5); hits 24 lives 27 (water 27, foe:frog 11, watcher 13); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 317.4 s (min 286.6); hits 17 lives 23 (watcher 6, water 23, foe:frog 11); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 0; time median 238.2 s (min 213.6); hits 11 lives 34 (foe:frog 7, water 34, watcher 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 206.7 s (min 167.6); hits 5 lives 16 (water 16, foe:frog 4, watcher 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 0; time median 203.4 s (min 161.6); hits 15 lives 13 (foe:frog 13, water 13, watcher 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-3
+castBots 6-3, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 1/8; under the floor 0; time median 187 s (min 187); hits 16 lives 72 (water 72, watcher 12, foe:frog 1, foe:ocelot 1, foe:tayra 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 4/8; under the floor 0; time median 192 s (min 154.5); hits 11 lives 38 (water 38, watcher 6, foe:ocelot 1, foe:frog 3, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 3/8; under the floor 0; time median 200.4 s (min 194.5); hits 12 lives 65 (water 65, watcher 11, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 3/8; under the floor 0; time median 172.6 s (min 153.8); hits 9 lives 30 (water 30, watcher 8, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 5/8; under the floor 0; time median 335.3 s (min 313.8); hits 14 lives 18 (foe:ocelot 7, water 18, watcher 3, foe:frog 2, foe:tayra 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 3/8; under the floor 0; time median 272.4 s (min 240.9); hits 7 lives 11 (water 11, foe:ocelot 2, watcher 3, foe:frog 1, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 5/8; under the floor 0; time median 210 s (min 187.8); hits 8 lives 1 (foe:ocelot 2, watcher 5, foe:tayra 1, water 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 3/8; under the floor 0; time median 208.8 s (min 200.4); hits 4 lives 6 (water 6, watcher 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/8; under the floor 0; time median 209.8 s (min 169.5); hits 8 lives 10 (foe:ocelot 3, watcher 4, water 10, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-4
+castBots 6-4, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 1; time median 160.3 s (min 119.5); hits 15 lives 0 (foe:frog 14, foe:caiman 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 2; time median 154.4 s (min 112.7); hits 9 lives 0 (foe:frog 8, foe:caiman 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 2; time median 151.1 s (min 104.3); hits 6 lives 0 (foe:frog 5, foe:caiman 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 2; time median 154.5 s (min 102.8); hits 3 lives 0 (foe:frog 2, foe:caiman 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 7/8; under the floor 0; time median 328.4 s (min 262.9); hits 12 lives 0 (foe:frog 10, foe:caiman 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 253 s (min 181.8); hits 5 lives 0 (foe:tayra 1, foe:frog 2, foe:caiman 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 0; time median 202 s (min 145); hits 6 lives 0 (foe:frog 3, foe:caiman 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 173.2 s (min 122.6); hits 1 lives 0 (foe:caiman 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 0; time median 186.6 s (min 123); hits 2 lives 0 (foe:caiman 1, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-5
+castBots 6-5, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 92 lives 7 (foe:ocelot 49, foe:frog 17, foe:caiman 14, foe:tayra 19); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 1/8; under the floor 0; time median 121.1 s (min 121.1); hits 62 lives 0 (foe:ocelot 30, foe:frog 9, foe:caiman 8, foe:tayra 15); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 33 lives 2 (foe:ocelot 9, foe:frog 10, foe:caiman 9, foe:tayra 6, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 4/8; under the floor 2; time median 120.9 s (min 114.7); hits 26 lives 0 (foe:caiman 8, foe:frog 8, foe:tayra 4, foe:ocelot 5, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 109 lives 16 (foe:ocelot 76, foe:caiman 18, foe:frog 1, foe:tayra 27, water 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 53 lives 3 (foe:caiman 8, foe:ocelot 27, foe:tayra 14, foe:frog 3, water 3, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 1/8; under the floor 0; time median 185.5 s (min 185.5); hits 47 lives 5 (foe:ocelot 16, foe:caiman 15, foe:frog 8, foe:tayra 11, water 1, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 2/8; under the floor 0; time median 141.4 s (min 126.4); hits 28 lives 2 (foe:ocelot 11, foe:caiman 10, foe:tayra 5, water 2, foe:frog 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 37 lives 2 (foe:ocelot 17, foe:caiman 7, foe:frog 6, foe:tayra 6, water 2, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-6
+castBots 6-6, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 11 lives 34 (foe:frog 9, foe:ocelot 1, water 34, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 1/8; under the floor 0; time median 207.2 s (min 207.2); hits 7 lives 31 (water 31, foe:frog 4, foe:ocelot 2, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 8 lives 32 (water 32, foe:frog 7, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 31 (water 31, foe:ocelot 1, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 5/8; under the floor 0; time median 315.9 s (min 298); hits 7 lives 15 (foe:ocelot 2, water 15, foe:frog 4, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 3/8; under the floor 0; time median 260.6 s (min 240.9); hits 1 lives 4 (water 4, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 3/8; under the floor 0; time median 212.2 s (min 206.8); hits 2 lives 3 (foe:frog 2, water 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 2/8; under the floor 0; time median 213.6 s (min 185.6); hits 2 lives 1 (foe:frog 2, water 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 2/8; under the floor 0; time median 194.9 s (min 185.9); hits 3 lives 1 (foe:frog 3, water 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-7
+castBots 6-7, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 3/8; under the floor 0; time median 193.8 s (min 189.9); hits 24 lives 54 (water 54, watcher 17, foe:frog 6, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 6/8; under the floor 0; time median 188.8 s (min 174.3); hits 19 lives 47 (water 47, watcher 15, foe:tayra 1, foe:frog 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 3/8; under the floor 0; time median 208.7 s (min 198.1); hits 19 lives 70 (water 70, watcher 17, foe:tayra 1, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 5/8; under the floor 0; time median 191.1 s (min 174.4); hits 13 lives 48 (water 48, watcher 12, foe:frog 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 6/8; under the floor 0; time median 336.5 s (min 286.2); hits 13 lives 16 (watcher 7, water 16, foe:frog 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 0; time median 279.9 s (min 253.5); hits 10 lives 15 (water 15, foe:frog 4, watcher 5, foe:tayra 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 7/8; under the floor 0; time median 219.4 s (min 201.3); hits 9 lives 3 (watcher 7, foe:frog 2, water 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 212.8 s (min 197.2); hits 6 lives 5 (watcher 4, water 5, foe:frog 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 7/8; under the floor 0; time median 196.7 s (min 178.2); hits 14 lives 3 (watcher 8, water 3, foe:frog 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-8
+castBots 6-8, seeds 1-8; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 79 lives 87 (water 78, foe:frog 19, foe:tayra 69); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 33 lives 33 (foe:frog 8, water 30, foe:tayra 28); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 23 lives 45 (water 42, foe:frog 5, foe:tayra 21); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 8 lives 16 (water 16, foe:tayra 5, foe:frog 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 1/8; under the floor 0; time median 312.8 s (min 312.8); hits 23 lives 50 (water 50, foe:frog 9, foe:tayra 14); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 6/8; under the floor 0; time median 216.3 s (min 191); hits 14 lives 2 (foe:tayra 7, water 2, foe:frog 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 4/8; under the floor 0; time median 238.2 s (min 184.2); hits 17 lives 17 (water 16, foe:frog 4, foe:tayra 14); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 0; time median 172.8 s (min 135.8); hits 8 lives 0 (foe:tayra 4, foe:frog 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 7/8; under the floor 0; time median 168 s (min 148.6); hits 16 lives 9 (water 8, foe:frog 6, foe:tayra 11); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-9
+castBots 6-9, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 120 lives 14 (foe:caiman 31, foe:frog 20, foe:ocelot 57, foe:tayra 24, foe:harpy 1, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 70 lives 0 (foe:caiman 16, foe:frog 8, foe:ocelot 33, foe:tayra 12, foe:harpy 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 1/8; under the floor 1; time median 113.4 s (min 113.4); hits 50 lives 1 (foe:caiman 14, foe:frog 10, foe:ocelot 16, foe:tayra 10, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 2/8; under the floor 2; time median 114.7 s (min 107.9); hits 43 lives 0 (foe:caiman 11, foe:ocelot 18, foe:frog 4, foe:tayra 8, foe:harpy 1, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 1/8; under the floor 0; time median 359.7 s (min 359.7); hits 157 lives 28 (foe:caiman 40, foe:frog 12, foe:ocelot 109, foe:tayra 9, water 8, foe:harpy 4, foe:jaguar 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 60 lives 3 (foe:frog 7, foe:caiman 15, foe:ocelot 22, foe:tayra 11, water 3, foe:jaguar 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 1/8; under the floor 0; time median 168.1 s (min 168.1); hits 56 lives 5 (foe:ocelot 19, foe:caiman 18, foe:frog 12, foe:tayra 8, water 2, foe:harpy 1, foe:jaguar 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 4/8; under the floor 1; time median 132.9 s (min 117); hits 36 lives 2 (foe:caiman 13, foe:ocelot 9, foe:tayra 7, water 2, foe:frog 5, foe:jaguar 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 1/8; under the floor 0; time median 148.5 s (min 148.5); hits 59 lives 9 (foe:tayra 12, foe:caiman 21, foe:frog 5, foe:ocelot 23, water 3, foe:harpy 1, foe:jaguar 2, pit 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 6-10
+castBots 6-10, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 8; time median 7.1 s (min 6.9); hits 13 lives 0 (hazard:thing 9, other 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 8; time median 7.1 s (min 6.9); hits 7 lives 0 (hazard:thing 6, other 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 8; time median 6.9 s (min 6.9); hits 9 lives 0 (hazard:thing 8, other 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 8; time median 6.9 s (min 6.9); hits 2 lives 0 (hazard:thing 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 8; time median 21.8 s (min 16.1); hits 26 lives 0 (other 12, hazard:thing 14); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 8; time median 16.2 s (min 8.6); hits 13 lives 0 (hazard:thing 8, other 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 8; time median 9.5 s (min 8); hits 9 lives 0 (hazard:thing 6, other 3); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 8; time median 8.4 s (min 7.3); hits 12 lives 0 (hazard:thing 10, other 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 8; time median 8.3 s (min 7.1); hits 15 lives 0 (hazard:thing 11, other 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+# end 9:02 PM ET
+EXIT 0

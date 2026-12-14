@@ -1,0 +1,194 @@
+f4597 t153.23 x19002 y799 vx85 vy0 g0 j1 H {"right":true}
+f4598 t153.27 x19005 y799 vx85 vy0 g0 j1 H {"right":true}
+f4599 t153.30 x19007 y798 vx85 vy0 g0 j1 H {"right":true}
+f4600 t153.33 x19010 y798 vx85 vy0 g0 j1 H {"right":true}
+f4601 t153.37 x19013 y798 vx85 vy0 g0 j1 H {"right":true}
+f4602 t153.40 x19016 y798 vx85 vy0 g0 j1 H {"right":true}
+f4603 t153.43 x19019 y798 vx85 vy0 g0 j1 H {"right":true}
+f4604 t153.47 x19022 y798 vx85 vy0 g0 j1 H {"right":true}
+f4605 t153.50 x19024 y797 vx85 vy0 g0 j1 H {"right":true}
+f4606 t153.53 x19027 y797 vx85 vy0 g0 j1 H {"right":true}
+f4607 t153.57 x19030 y797 vx85 vy0 g0 j1 H {"right":true}
+f4608 t153.60 x19033 y797 vx85 vy0 g0 j1 H {"right":true}
+f4609 t153.63 x19036 y797 vx85 vy0 g0 j1 H {"right":true}
+f4610 t153.67 x19039 y797 vx85 vy0 g0 j1 H {"right":true}
+f4611 t153.70 x19041 y796 vx85 vy0 g0 j1 H {"right":true}
+f4612 t153.73 x19044 y796 vx85 vy0 g0 j1 H {"right":true}
+f4613 t153.77 x19047 y796 vx85 vy0 g0 j1 H {"right":true}
+f4614 t153.80 x19050 y796 vx85 vy0 g0 j1 H {"right":true}
+f4615 t153.83 x19053 y796 vx85 vy0 g0 j1 H {"right":true}
+f4616 t153.87 x19056 y795 vx85 vy0 g0 j1 H {"right":true}
+f4617 t153.90 x19058 y795 vx85 vy0 g0 j1 H {"right":true}
+f4618 t153.93 x19061 y795 vx85 vy0 g0 j1 H {"right":true}
+f4619 t153.97 x19064 y795 vx85 vy0 g0 j1 H {"right":true}
+f4620 t154.00 x19067 y795 vx85 vy0 g0 j1 H {"right":true}
+f4621 t154.03 x19070 y794 vx85 vy0 g0 j1 H {"right":true}
+f4622 t154.07 x19073 y794 vx85 vy0 g0 j1 H {"right":true}
+f4623 t154.10 x19075 y794 vx85 vy0 g0 j1 H {"right":true}
+f4624 t154.13 x19078 y794 vx85 vy0 g0 j1 H {"right":true}
+f4625 t154.17 x19081 y793 vx85 vy0 g0 j1 H {"right":true}
+f4626 t154.20 x19084 y793 vx85 vy0 g0 j1 H {"right":true}
+f4627 t154.23 x19087 y793 vx85 vy0 g0 j1 H {"right":true}
+f4628 t154.27 x19090 y793 vx85 vy0 g0 j1 H {"right":true}
+f4629 t154.30 x19092 y793 vx85 vy0 g0 j1 H {"right":true}
+f4630 t154.33 x19095 y792 vx85 vy0 g0 j1 H {"right":true}
+f4631 t154.37 x19098 y792 vx85 vy0 g0 j1 H {"right":true}
+f4632 t154.40 x19098 y797 vx0 vy143 g0 j1 {"down":true}
+f4633 t154.43 x19100 y804 vx57 vy227 g0 j1 {"right":true}
+f4634 t154.47 x19104 y815 vx113 vy310 g0 j1 {"right":true}
+f4635 t154.50 x19109 y820 vx170 vy0 g1 j2 {"right":true}
+f4636 t154.53 x19118 y820 vx257 vy0 g1 j2 {"right":true}
+f4637 t154.57 x19128 y820 vx285 vy0 g1 j2 {"right":true}
+f4638 t154.60 x19136 y820 vx268 vy0 g1 j2 {"right":true}
+f4639 t154.63 x19146 y820 vx285 vy0 g1 j2 {"right":true}
+f4640 t154.67 x19155 y820 vx268 vy0 g1 j2 {"right":true}
+f4641 t154.70 x19164 y820 vx285 vy0 g1 j2 {"right":true}
+f4642 t154.73 x19173 y820 vx268 vy0 g1 j2 {"right":true}
+f4643 t154.77 x19183 y820 vx285 vy0 g1 j2 {"right":true}
+f4644 t154.80 x19192 y820 vx268 vy0 g1 j2 {"right":true}
+f4645 t154.83 x19201 y820 vx285 vy0 g1 j2 {"right":true}
+f4646 t154.87 x19210 y820 vx268 vy0 g1 j2 {"right":true}
+f4647 t154.90 x19220 y820 vx285 vy0 g1 j2 {"right":true}
+f4648 t154.93 x19229 y820 vx268 vy0 g1 j2 {"right":true}
+f4649 t154.97 x19238 y820 vx285 vy0 g1 j2 {"right":true}
+f4650 t155.00 x19247 y820 vx268 vy0 g1 j2 {"right":true}
+f4651 t155.03 x19256 y820 vx285 vy0 g1 j2 {"right":true}
+f4652 t155.07 x19265 y823 vx268 vy83 g0 j2 {"right":true}
+f4653 t155.10 x19275 y828 vx285 vy167 g0 j2 {"right":true}
+f4654 t155.13 x19284 y809 vx285 vy-577 g0 j1 {"press":true,"jump":true}
+f4655 t155.17 x19294 y792 vx285 vy-513 g0 j1 {"jump":true}
+f4656 t155.20 x19303 y777 vx285 vy-450 g0 j1 {"jump":true}
+f4657 t155.23 x19311 y771 vx0 vy-167 g0 j1 {}
+f4658 t155.27 x19311 y768 vx0 vy-103 g0 j1 {"right":true}
+f4659 t155.30 x19311 y767 vx0 vy-40 g0 j1 {"right":true}
+f4660 t155.33 x19311 y767 vx0 vy23 g0 j1 {"right":true}
+f4661 t155.37 x19311 y771 vx0 vy107 g0 j1 {"right":true}
+f4662 t155.40 x19311 y777 vx0 vy190 g0 j1 {"right":true}
+f4663 t155.43 x19311 y786 vx0 vy273 g0 j1 {"right":true}
+f4664 t155.47 x19311 y798 vx0 vy357 g0 j1 {"right":true}
+f4665 t155.50 x19311 y813 vx0 vy440 g0 j1 {"right":true}
+f4666 t155.53 x19311 y830 vx0 vy523 g0 j1 {"right":true}
+f4667 t155.57 x19311 y851 vx0 vy607 g0 j1 {"right":true}
+f4668 t155.60 x19311 y874 vx0 vy690 g0 j1 {"right":true}
+f4669 t155.63 x19311 y899 vx0 vy773 g0 j1 {"right":true}
+f4670 t155.67 x19311 y928 vx0 vy857 g0 j1 {"right":true}
+f4671 t155.70 x19311 y959 vx0 vy940 g0 j1 {"right":true}
+f4672 t155.73 x19311 y991 vx0 vy950 g0 j1 {"right":true}
+f4673 t155.77 x19311 y1023 vx0 vy950 g0 j1 {"right":true}
+f4674 t155.80 x19311 y1054 vx0 vy950 g0 j1 {"right":true}
+f4675 t155.83 x19311 y1086 vx0 vy950 g0 j1 {"right":true}
+f4676 t155.87 x19311 y1118 vx0 vy950 g0 j1 {"right":true}
+f4677 t155.90 x19311 y1149 vx0 vy950 g0 j1 {"right":true}
+f4678 t155.93 x19311 y1181 vx0 vy950 g0 j1 {"right":true}
+f4679 t155.97 x19311 y1213 vx0 vy950 g0 j1 {"right":true}
+f4680 t156.00 x19311 y1244 vx0 vy950 g0 j1 {"right":true}
+f4681 t156.03 x19200 y820 vx0 vy0 g1 j1 {"right":true}
+f4682 t156.07 x19203 y820 vx87 vy0 g1 j2 {"right":true}
+f4683 t156.10 x19209 y820 vx173 vy0 g1 j2 {"right":true}
+f4684 t156.13 x19217 y820 vx260 vy0 g1 j2 {"right":true}
+f4685 t156.17 x19222 y820 vx147 vy0 g1 j2 {}
+f4686 t156.20 x19223 y820 vx33 vy0 g1 j2 {}
+f4687 t156.23 x19223 y820 vx0 vy0 g1 j2 {}
+f4688 t156.27 x19223 y820 vx0 vy0 g1 j2 {}
+f4689 t156.30 x19223 y820 vx0 vy0 g1 j2 {}
+f4690 t156.33 x19223 y820 vx0 vy0 g1 j2 {}
+f4691 t156.37 x19223 y820 vx0 vy0 g1 j2 {}
+f4692 t156.40 x19223 y820 vx0 vy0 g1 j2 {}
+f4693 t156.43 x19226 y820 vx87 vy0 g1 j2 {"right":true}
+f4694 t156.47 x19232 y820 vx173 vy0 g1 j2 {"right":true}
+f4695 t156.50 x19241 y820 vx260 vy0 g1 j2 {"right":true}
+f4696 t156.53 x19250 y820 vx285 vy0 g1 j2 {"right":true}
+f4697 t156.57 x19259 y801 vx268 vy-577 g0 j1 {"right":true,"press":true,"jump":true}
+f4698 t156.60 x19269 y784 vx285 vy-513 g0 j1 {"right":true,"jump":true}
+f4699 t156.63 x19278 y769 vx268 vy-450 g0 j1 {"right":true,"jump":true}
+f4700 t156.67 x19287 y756 vx285 vy-387 g0 j1 {"right":true,"jump":true}
+f4701 t156.70 x19296 y750 vx268 vy-167 g0 j1 {"right":true}
+f4702 t156.73 x19305 y747 vx285 vy-103 g0 j1 {"right":true}
+f4703 t156.77 x19311 y745 vx0 vy-40 g0 j1 {"right":true}
+f4704 t156.80 x19311 y746 vx0 vy23 g0 j1 {"right":true}
+f4705 t156.83 x19311 y750 vx0 vy107 g0 j1 {"right":true}
+f4706 t156.87 x19311 y756 vx0 vy190 g0 j1 {"right":true}
+f4707 t156.90 x19311 y765 vx0 vy273 g0 j1 {"right":true}
+f4708 t156.93 x19311 y777 vx0 vy357 g0 j1 {"right":true}
+f4709 t156.97 x19311 y792 vx0 vy440 g0 j1 {"right":true}
+f4710 t157.00 x19311 y809 vx0 vy523 g0 j1 {"right":true}
+f4711 t157.03 x19311 y829 vx0 vy607 g0 j1 {"right":true}
+f4712 t157.07 x19311 y852 vx0 vy690 g0 j1 {"right":true}
+f4713 t157.10 x19311 y878 vx0 vy773 g0 j1 {"right":true}
+f4714 t157.13 x19311 y907 vx0 vy857 g0 j1 {"right":true}
+f4715 t157.17 x19311 y938 vx0 vy940 g0 j1 {"right":true}
+f4716 t157.20 x19311 y970 vx0 vy950 g0 j1 {"right":true}
+f4717 t157.23 x19311 y1001 vx0 vy950 g0 j1 {"right":true}
+f4718 t157.27 x19311 y1033 vx0 vy950 g0 j1 {"right":true}
+f4719 t157.30 x19311 y1065 vx0 vy950 g0 j1 {"right":true}
+f4720 t157.33 x19311 y1096 vx0 vy950 g0 j1 {"right":true}
+f4721 t157.37 x19311 y1128 vx0 vy950 g0 j1 {"right":true}
+f4722 t157.40 x19311 y1160 vx0 vy950 g0 j1 {"right":true}
+f4723 t157.43 x19311 y1191 vx0 vy950 g0 j1 {"right":true}
+f4724 t157.47 x19311 y1223 vx0 vy950 g0 j1 {"right":true}
+f4725 t157.50 x19311 y1255 vx0 vy950 g0 j1 {"right":true}
+f4726 t157.53 x19200 y820 vx0 vy0 g1 j1 {"right":true}
+f4727 t157.57 x19203 y820 vx87 vy0 g1 j2 {"right":true}
+f4728 t157.60 x19209 y820 vx173 vy0 g1 j2 {"right":true}
+f4729 t157.63 x19211 y820 vx60 vy0 g1 j2 {}
+f4730 t157.67 x19211 y820 vx0 vy0 g1 j2 {}
+f4731 t157.70 x19211 y820 vx0 vy0 g1 j2 {}
+f4732 t157.73 x19211 y820 vx0 vy0 g1 j2 {}
+f4733 t157.77 x19211 y820 vx0 vy0 g1 j2 {}
+f4734 t157.80 x19211 y820 vx0 vy0 g1 j2 {}
+f4735 t157.83 x19211 y820 vx0 vy0 g1 j2 {}
+f4736 t157.87 x19211 y820 vx0 vy0 g1 j2 {}
+f4737 t157.90 x19211 y820 vx0 vy0 g1 j2 {}
+f4738 t157.93 x19211 y820 vx0 vy0 g1 j2 {}
+f4739 t157.97 x19211 y820 vx0 vy0 g1 j2 {}
+f4740 t158.00 x19211 y820 vx0 vy0 g1 j2 {}
+f4741 t158.03 x19211 y801 vx0 vy-577 g0 j1 {"press":true,"jump":true}
+f4742 t158.07 x19211 y784 vx0 vy-513 g0 j1 {"jump":true}
+f4743 t158.10 x19211 y769 vx0 vy-450 g0 j1 {"jump":true}
+f4744 t158.13 x19213 y756 vx57 vy-387 g0 j1 {"right":true,"jump":true}
+f4745 t158.17 x19216 y750 vx113 vy-167 g0 j1 {"right":true}
+f4746 t158.20 x19222 y747 vx170 vy-103 g0 j1 {"right":true}
+f4747 t158.23 x19230 y745 vx227 vy-40 g0 j1 {"right":true}
+f4748 t158.27 x19237 y746 vx227 vy23 g0 j1 {}
+f4749 t158.30 x19245 y750 vx227 vy107 g0 j1 {}
+f4750 t158.33 x19252 y756 vx227 vy190 g0 j1 {}
+f4751 t158.37 x19260 y765 vx227 vy273 g0 j1 {}
+f4752 t158.40 x19267 y777 vx227 vy357 g0 j1 {}
+f4753 t158.43 x19275 y792 vx227 vy440 g0 j1 {}
+f4754 t158.47 x19282 y809 vx227 vy523 g0 j1 {}
+f4755 t158.50 x19290 y829 vx227 vy607 g0 j1 {}
+f4756 t158.53 x19298 y852 vx227 vy690 g0 j1 {}
+f4757 t158.57 x19307 y878 vx283 vy773 g0 j1 {"right":true}
+f4758 t158.60 x19311 y907 vx0 vy857 g0 j1 {"right":true}
+f4759 t158.63 x19311 y938 vx0 vy940 g0 j1 {"right":true}
+f4760 t158.67 x19311 y970 vx0 vy950 g0 j1 {"right":true}
+f4761 t158.70 x19311 y1001 vx0 vy950 g0 j1 {"right":true}
+f4762 t158.73 x19311 y1033 vx0 vy950 g0 j1 {"right":true}
+f4763 t158.77 x19311 y1065 vx0 vy950 g0 j1 {"right":true}
+f4764 t158.80 x19311 y1096 vx0 vy950 g0 j1 {"right":true}
+f4765 t158.83 x19311 y1128 vx0 vy950 g0 j1 {"right":true}
+f4766 t158.87 x19311 y1160 vx0 vy950 g0 j1 {"right":true}
+f4767 t158.90 x19311 y1191 vx0 vy950 g0 j1 {"right":true}
+f4768 t158.93 x19311 y1223 vx0 vy950 g0 j1 {"right":true}
+f4769 t158.97 x19311 y1255 vx0 vy950 g0 j1 {"right":true}
+f4770 t159.00 x19200 y820 vx0 vy0 g1 j1 {"right":true}
+f4771 t159.03 x19333 y590 vx87 vy0 g1 j2 {"right":true}
+f4772 t159.07 x19339 y590 vx173 vy0 g1 j2 {"right":true}
+f4773 t159.10 x19347 y590 vx260 vy0 g1 j2 {"right":true}
+f4774 t159.13 x19357 y590 vx285 vy0 g1 j2 {"right":true}
+f4775 t159.17 x19366 y590 vx268 vy0 g1 j2 {"right":true}
+f4776 t159.20 x19375 y590 vx285 vy0 g1 j2 {"right":true}
+f4777 t159.23 x19384 y590 vx268 vy0 g1 j2 {"right":true}
+f4778 t159.27 x19394 y590 vx285 vy0 g1 j2 {"right":true}
+f4779 t159.30 x19403 y590 vx268 vy0 g1 j2 {"right":true}
+f4780 t159.33 x19412 y590 vx285 vy0 g1 j2 {"right":true}
+f4781 t159.37 x19421 y590 vx268 vy0 g1 j2 {"right":true}
+f4782 t159.40 x19431 y590 vx285 vy0 g1 j2 {"right":true}
+f4783 t159.43 x19439 y590 vx268 vy0 g1 j2 {"right":true}
+f4784 t159.47 x19449 y590 vx285 vy0 g1 j2 {"right":true}
+f4785 t159.50 x19458 y590 vx268 vy0 g1 j2 {"right":true}
+f4786 t159.53 x19467 y590 vx285 vy0 g1 j2 {"right":true}
+f4787 t159.57 x19476 y590 vx268 vy0 g1 j2 {"right":true}
+f4788 t159.60 x19486 y590 vx285 vy0 g1 j2 {"right":true}
+f4789 t159.63 x19495 y590 vx268 vy0 g1 j2 {"right":true}
+{"end":"shrine","rescues":1,"stuck":[{"x":19310,"y":725,"t":159,"dur":0,"what":"set down here 3 times","step":null,"dip":null,"puzzle":false,"rescued":false}],"time":173.9}

@@ -104,7 +104,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('sprint', 'The Hidden Door', 'Follow the hum. The way on is the long way round.'),
     // (3-8 is a direct level (direct/level38.ts): the glow-bead, thrown up and followed)
     S('sprint', 'Throw the Light', 'Throw the glow-bead up. Then follow the light.'),
-    S('gauntlet', "The Prowler's Ring", "Break out of the Prowler's ring and reach the shrine."),
+    // (3-9 is a direct level (direct/level39.ts): every creature wants something, and Pokey gives it with one of his own moves)
+    S('sprint', 'Everyone Who Hurried', 'Every creature here wants something. Find out what, and help.'),
   ],
   // ACT II · THE COST
   4: [

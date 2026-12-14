@@ -891,7 +891,7 @@ export default function App() {
           // (the last few ride along: two lines in one frame are both said, DotGuide.tsx GuideFeed)
           onGuide: (text, seconds, passed, o) =>
             setGuideLine((g) => {
-              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}) };
+              const line = { text, ms: seconds * 1000, n: (g?.n ?? 0) + 1, ...(passed ? { passed } : {}), ...(o?.teach ? { teach: true as const } : {}), ...(o?.lock ? { lock: true as const } : {}), ...(o?.who ? { who: o.who } : {}), ...(o?.warn ? { warn: true as const } : {}), ...(o?.laid ? { laid: true as const } : {}), ...(o?.pastX !== undefined ? { pastX: o.pastX } : {}), ...(o?.lost ? { lost: o.lost } : {}), ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}) };
               return { ...line, recent: [...(g?.recent ?? []).slice(-5), line] };
             }),
           onStageStats: (s) => {
@@ -916,7 +916,7 @@ export default function App() {
           onBossUpdate: (info) => setBossInfo((prev) => info ?? (prev ? { ...prev, hp: 0, entering: false } : null)),
           onCinematic: (on) => setCinematic(on),
           onCoach: (st) => setCoachStep(st),
-          onLesson: (id) => setLesson((l) => ({ id, n: (l?.n ?? 0) + 1 })),
+          onLesson: (id, x) => setLesson((l) => ({ id, n: (l?.n ?? 0) + 1, ...(x !== undefined ? { x } : {}) })),
           onHelpOffer: (on) => setHelpOffer(on),
           onFind: (id) => {
             // a new note, book or keepsake: kept at the touch, however the run then ends. One already in the Library just gives its line

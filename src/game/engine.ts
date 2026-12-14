@@ -68,7 +68,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -130,13 +130,19 @@ import { mayRegrow, regrowDelay } from './regrow.ts';
 import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
+import { zoneState } from './zones.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
+import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
+import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
+import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
+import { drawPangolinMum } from './pangolinArt.ts';
+import { RIM_SIZE, wearsDangerRim } from './dangerRim.ts';
 import { tellOf } from './predators/core.ts';
 import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
@@ -176,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -263,6 +269,8 @@ import { FieldPlay, type FieldHost } from './fieldPlay.ts';
 import { beatClock } from './beat.ts';
 import { FollowPlay } from './followPlay.ts';
 import { drawFollowers, drawHerons } from './followArt.ts';
+import { ledBox, newLed, setBackLed, stepLed, type Led, type LeadRow } from './lead.ts';
+import { drawCrack, drawSalamander, CRACK } from './salamanderArt.ts';
 import { W2_FRAMES } from './w2PropsData.ts';
 import { drawEdgeMarks, edgeMarks, safeInsets, stillMarks, type EdgeMark, type MarkView } from './edgeMarker.ts';
 import { lineFaces, type Face } from './followFaces.ts';
@@ -354,7 +362,8 @@ export interface GameEngineCallbacks {
   /** the first-stage lesson moved to a new step (or ended): the app shows or clears the hint */
   onCoach?: (step: CoachStep) => void;
   /** a first-time lesson is due: Dot says it as one of her lines, in play (DotGuide.tsx; the stage does not stop for it) */
-  onLesson?: (id: LessonId) => void;
+  /** `x`: where the thing it is about stands (world), when it has one place (lessons.ts lessonPickedAt): her line's place, GuideLine.pastX */
+  onLesson?: (id: LessonId, x?: number) => void;
   /** 1-1's help offer holds the stage (true) or has let go of it (false): the app lets the phone sleep behind it */
   onHelpOffer?: (up: boolean) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
@@ -512,7 +521,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -705,6 +714,9 @@ export class GameEngine {
   }
   private set gameTime(t: number) { this.clock.seek(t); }
   private standingOnId: number = -1;
+  /** the last platform he LANDED on this stage, and the game time (kept until the next landing: a jump buffered to fire as he lands
+   *  leaves standingOnId -1 by the step's end, so a reader of "did he stand on it" reads this; the bots, ENG-39C) */
+  private landedOn = { id: -1, t: -1 };
   private riverHinted = false;
   /** World 3: how drowsy the spore cloud makes him right now, 0 (awake) to 1 (in the thick of it); it follows the cloud and ends with it. And how strongly the screen shows it */
   private drowsy = 0;
@@ -813,6 +825,8 @@ export class GameEngine {
    */
   /** the stage's cast on the creature kit and its drop traps, when its brief names a cast (castPlay.ts); null on every other stage */
   private cast: CastPlay | null = null;
+  /** the stage's wants (the want kit, wantPlay.ts; ENG-39A), when its layout lays any; null on every other stage */
+  private wants: WantPlay | null = null;
   private readonly castHero: CastHero = { x: 0, y: 0, vx: 0, vy: 0, facing: 1, grounded: false, holding: false };
   /** the cast's sweepers as drawn (sweepPose.ts): the eased pose and the painted body it is drawn with, by the animal's id (never the
    *  kit's own animal: its x and y are the kit's, which the blows and stomps read) */
@@ -872,6 +886,13 @@ export class GameEngine {
     },
     lightAt: (x, y) => e.lightAt(x, y),
     kitLights: () => e.kit?.lights() ?? [],
+    wantOut: (id) => !!e.wants?.output(id),
+    addRope: (r) => {
+      // (onto the engine's own list: a stage laid with no ropes has a list of the engine's own, never the stage's)
+      const rope = { ...r, id: e.ropes.reduce((m, q) => Math.max(m, q.id), 0) + 1 } as Rope;
+      e.ropes.push(rope);
+      return rope;
+    },
     view: {
       get x() { return e.camera.x; },
       get y() { return e.camera.y; },
@@ -979,6 +1000,8 @@ export class GameEngine {
   private watch: WatchState = newWatch();
   /** the little ones that follow him home and the herons that watch them (2-3: proto.follow, followPlay.ts); null on every other stage */
   follow: FollowPlay | null = null;
+  /** the little ones he leads home at their own pace (3-9's salamander: proto.leads, lead.ts); empty on every other stage */
+  leads: Array<{ row: LeadRow; l: Led }> = [];
   /** a laid flood's clock (flood.ts, gen2/floodLay.ts; 2-8): started by its start cage, never reset by a respawn (nothing drains) */
   floodClock: FloodClock | null = null;
   private watchEagle: Enemy | null = null;
@@ -1024,13 +1047,42 @@ export class GameEngine {
   private lessonLast: LessonId | null = null;
   private lessonSeen: Set<LessonId> | null = null;
   /** a lesson that came due while stopping was not safe (mid-air, mid-swing, a foe at hand): it opens once he is safe (cardSafe) */
-  private lessonWaiting: { id: LessonId; at: number } | null = null;
+  private lessonWaiting: { id: LessonId; at: number; x?: number } | null = null;
+  /** the ropes he has hung on this run, and the ropes left to teach the rope lesson at (lessons.ts ropesToTeach; rebuilt when one is added) */
+  private readonly ropesHung = new Set<number>();
+  private ropesTaught: Rope[] | null = null;
+  private ropesTaughtOf = -1;
+  /**
+   * A lesson the guide dropped before it was ever shown (DotGuide: its queue's takeDropped) was not taught: it is not seen this run any
+   * more, so the next thing of its kind teaches it. Never one still waiting here to be sent. ENG-CAM39 job 8 ('taught' means SHOWN):
+   * 3-9's rope lesson, sent at the bat's hook and dropped 500 px on, was never taught at the real rope
+   */
+  /**
+   * Is the want with this id in the camera's view now (its drawn box, wantArt.ts wantBox, touching the view)? An id no want has, or a
+   * want with nothing drawn at its post, is never 'out': nothing to end. Dot's guide ends a line about a want once it is out (job 10)
+   */
+  wantInView(id: string): boolean {
+    const run = this.wants?.runs.find((q) => q.row.id === id);
+    const b = run ? wantBox(run) : null;
+    if (!b) return true;
+    const c = this.camera;
+    return b.x1 >= c.x && b.x0 <= c.x + c.viewportWidth && b.y1 >= c.y && b.y0 <= c.y + c.viewportHeight;
+  }
+
+  lessonUntaught(id: LessonId): void {
+    if (this.lessonWaiting?.id === id) return;
+    this.lessonSeen?.delete(id);
+  }
   /** finds picked up while stopping was not safe: the reader opens once he is (the same rule as the lesson cards) */
   private findsWaiting: string[] = [];
   private coyoteTimer: number = 0;
   /** px/s: the sideways speed of what carried him this step (a drifting log, a swaying or riding platform; 0 on still ground), which a jump
    *  off it keeps by RIDE.keep (the one carry rule for every carrier and any rider, the lead's ruling 11:36 AM ET 11-15) */
   private carryVx = 0;
+  /** the floor he last stood on (platform id, -1 none) and its carryVx then: once he has left it, its lip hoist never takes him back while
+   *  he goes on away from it (the solid ground blocks' lipL / lipR; ENG-LIP) */
+  private leftFloorId = -1;
+  private leftFloorVx = 0;
   /** each drifting log's clock reading last step (by platform id), for its knock as it slides out from under its bank (river.ts logKnocks) */
   private logClocks = new Map<number, number>();
   /** the stage's pickups that ride a carrier (Collectible.rides), found once per pickup and platform list (ridePickups.ts) */
@@ -1245,6 +1297,8 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    this.ropesHung.clear();
+    this.ropesTaught = null;
     this.ropeLoad = { id: -1, x: 0, amt: 0 };
     this.skills = learnedSkills(config.id);
     this.enemies = this.currentStage.enemies;
@@ -1300,6 +1354,8 @@ export class GameEngine {
     if (this.currentStage.hush || this.proto?.bushes?.some((b) => b.kind === 'curtain')) warmHushArt();
     this.glowStill = 0;
     this.glowWake.clear();
+    this.landedOn.id = -1;
+    this.landedOn.t = -1;
     this.skyWoke.clear();
     this.skyZ = 1;
     this.frameWide = 1;
@@ -1318,7 +1374,7 @@ export class GameEngine {
     // every sheet this stage can draw starts loading now (its creatures' clips: a snake's is the golden snake's; the eagle over a
     // watched stretch, a ring's drop-ins, Pokey on a liana, the bushes), not as each first comes on screen; and each is drawn once the
     // frame it arrives, not when he meets it (sheetWarm.ts: QA's 'blank wait' lines and the freezes after a sheet)
-    this.arrivals = new ArrivalWarm(warmStageSheets({ enemies: this.enemies, vines: this.vines, proto: this.proto, ropes: this.ropes }));
+    this.arrivals = new ArrivalWarm(warmStageSheets({ enemies: this.enemies, vines: this.vines, proto: this.proto, ropes: this.ropes, friends: this.currentStage.friends }));
     if (this.proto) for (const h of this.proto.hints) h.shown = false;
     // (1-1: since R-165.86 every fall there is soft, so Dot's "No soft moss up here!" (gen2 w1.ts's hint.1-1.noMoss socket) is false: never
     // said, R-165.62. Marked heard, not taken out of the stage the next roll reads)
@@ -1334,6 +1390,11 @@ export class GameEngine {
     this.stepHelp = !!this.w5 || (!this.proto?.meeca && !this.currentStage.arena && !this.currentStage.dot);
     // (Meeca's stage: her night look, and Easy's stuck watch without a clock, Matt's research rule)
     this.kit = this.currentStage.kit ? new KitPlay(this.currentStage.kit, this.platforms, { zones: this.currentStage.zones, rivers: this.currentStage.rivers, collectibles: this.collectibles, world: config.worldIndex, stage: config.miniIndex, vines: this.vines, ...(this.proto?.meeca ? { noClock: true, night: true } : {}) }) : null;
+    // (the want kit, after the cast and the kit: its bodies are cast animals, and a kit Wire reads its calm as `want:<id>`)
+    this.wants = this.proto?.wants?.length ? new WantPlay(this.proto.wants, this.platforms, this.enemies) : null;
+    // (its painted pieces load with the stage, so the first frame has them: cubArt.ts)
+    if (this.wants) warmCubArt();
+    if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
     this.drawnVines = this.vines.filter((v) => !isFalseLiana(v));
@@ -1438,6 +1499,7 @@ export class GameEngine {
     // (the little ones that follow him start behind him: so once he stands at the start (BUILD-23: called before the player was made, every
     //  real stage carrying proto.follow threw in the constructor; ENG-23's toys started it again after, on a made engine)
     this.startFollow();
+    this.leads = (this.proto?.leads ?? []).map((row) => ({ row, l: newLed(row) }));
 
     // Initialize Camera
     this.camera = {
@@ -3016,6 +3078,8 @@ export class GameEngine {
       if (!p.climbing && !p.isVineSwinging && !p.hanging) {
         const half = 19;
         const prevX = p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
+        // (which way his thumb presses, for the lip of the floor he has just left, below)
+        const thumb = this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
         for (const plat of this.platforms) {
           if (plat.broken || plat.type !== 'solid' || plat.height < WALL_H) continue;
           // (not when he stands on it or above its top, nor when he is wholly under it: a boulder up on a shelf, World 4, is no wall to him
@@ -3026,8 +3090,14 @@ export class GameEngine {
           const fromRight = prevX - half >= plat.x + plat.width - 2;
           // World 5: a body a little way over the edge already (he came over the corner in the air, a foot short of standing) with his
           // feet just under the top is at the lip too. He used to slide down inside the face to the foot of it
-          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2;
-          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2;
+          // (never the floor he has just left by that end while he goes on away from it: walked or hopped off its end, his feet are just
+          //  under its top with his body still over the corner for a frame or two, and the hoist put him back on the lip, every other frame
+          //  for as long as he went on; ENG-39B, 40 s at the bank's lip on the lane toy carrying the pup, ENG-LIP. Away is his own speed
+          //  against that floor (p.vx less the carry it gave him as he left: a floor that moves on under a still sloth is not him going),
+          //  and a thumb pressed back toward it still takes the lip: he slid a pixel off its end, turning back)
+          const rel = this.leftFloorId === plat.id ? p.vx - this.leftFloorVx : 0;
+          const lipL = this.stepHelp && !fromLeft && !fromRight && p.x + half - plat.x <= LIP_IN && p.x < plat.x + plat.width / 2 && !(rel < 0 && thumb !== 1);
+          const lipR = this.stepHelp && !fromLeft && !fromRight && plat.x + plat.width - (p.x - half) <= LIP_IN && p.x >= plat.x + plat.width / 2 && !(rel > 0 && thumb !== -1);
           if (!fromLeft && !fromRight && !lipL && !lipR) continue;
           // (only a lip with room above it to stand: a gate's door has its wall standing on it, and hoisted onto the door's top she was
           // pushed back off by the wall, dropped and hoisted again, frame after frame, held in the air beside the Butler's arch in 5-M's
@@ -3071,7 +3141,7 @@ export class GameEngine {
           // in the air below the lip: he cannot hold on, so he is drawn a little off the face (wallOff), not with a paw on it
           if (!p.grounded) wallSide = fromLeft ? 1 : -1;
         }
-      }
+      } else this.leftFloorId = -1; // (a climb, a hang or a swing: he has not just left a floor)
       // World 5, by touch: jumping into a face carries him on into it until he is over its top, unless the thumb steers away. One thumb
       // steers to the face, lifts and flicks: the face stopped him dead, and with the thumb off the glass he rose past its top and came
       // straight back down beside it (QA v198: the same flick worked one try and not the next, by whether the thumb was still on).
@@ -3101,6 +3171,8 @@ export class GameEngine {
       }
 
       // --- Platform Collisions (with generous edge forgiveness) ---
+      // (the floor he stood on until now, and its carry: once he leaves it, its lip never takes him back while he goes on away, above)
+      if (p.grounded && this.standingOnId >= 0) { this.leftFloorId = this.standingOnId; this.leftFloorVx = this.carryVx; }
       p.grounded = false;
       this.standingOnId = -1;
       const assist = this.assistNow();
@@ -3157,6 +3229,8 @@ export class GameEngine {
         p.vy = 0;
         p.grounded = true;
         this.standingOnId = plat.id;
+        this.landedOn.id = plat.id;
+        this.landedOn.t = this.gameTime;
         p.jumpsLeft = 2; // Restore double jump capability on landing
         p.isDoubleJumping = false;
         p.somersaultAngle = 0;
@@ -3336,6 +3410,8 @@ export class GameEngine {
     // --- Enemy Behavior & AI ---
     // (a stage that names a cast: those animals are the creature kit's, stepped here with his stillness and his noise)
     if (this.cast) this.stepCast(dt);
+    // (the wants after the cast: a want's body has just acted, or not, this step)
+    if (this.wants) this.stepWants(dt);
     // (a runtime piece that hurts him: through the one damagePlayer, its safe time and its knock away from the piece)
     if (this.pieces.length) {
       const hurt = piecesHurt(this.pieces, this.pieceHost);
@@ -3576,7 +3652,7 @@ export class GameEngine {
       // line nobody saw is not lost for good)
       // (a rolled stage's tip waits for his feet inside its section's height band, in the air or not: StageHint.band, R-165.236)
       const feet = p.y + p.height;
-      const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1]))));
+      const due = p.swim ? [] : this.proto.hints.filter((h) => !(h.shown || p.x < h.x || (h.belowY !== undefined && (p.y < h.belowY || !p.grounded)) || (h.aboveY !== undefined && p.y > h.aboveY) || (h.beforeX !== undefined && p.x > h.beforeX) || (h.band !== undefined && (feet < h.band[0] || feet > h.band[1])) || (h.on !== undefined && !this.moments.includes(h.on))));
       for (const h of due) {
         h.shown = true;
         if (h !== due[due.length - 1]) continue;
@@ -3589,7 +3665,7 @@ export class GameEngine {
         if (h.firstOf) markTipHeard(FIRST_OF_STAGE, h.firstOf);
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
-        if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story);
+        if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, h.about ? { about: h.about } : undefined);
         else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
@@ -3612,6 +3688,9 @@ export class GameEngine {
     // (a stage whose little ones follow him home: its watchers read THEM, never him, followPlay.ts)
     if (this.follow) this.updateFollow(dt);
     else if (this.proto?.watch) this.updateWatch(dt);
+    // (the little ones he leads home at their pace, lead.ts; ENG-39B. Its own line: put between the two above it made every follow
+    //  stage's watcher read him too, follow.test.ts toy 4)
+    if (this.leads.length) this.updateLeads(dt);
     if (this.tide) this.updateTide(dt);
     if (this.proto?.reveal) this.updateReveal(dt);
     if (this.ringDrops.length) this.stepDrops(dt);
@@ -4927,6 +5006,14 @@ export class GameEngine {
       this.hitEnemy(e, m, box, hr, a);
     }
 
+    // a blow on a led little one that is a want's (3-9's blind salamander: lead.ts; its want is its id): the want's wrong try, never a
+    // hurt (ENG-BAT job 4b: a led one has no cast body and no block, so no blow on it ever reached its want)
+    if (this.wants) for (const q of this.leads) if (q.l.phase !== 'home' && rectsOverlap(box, ledBox(q.l))) this.wants.wrong(q.row.id, 'punch');
+    // a blow on a want's block (the bat in its gap): the not-that, never a hurt (wantPlay.ts)
+    if (this.wants?.strike(box)) {
+      a.connected = true;
+      sound.playWhoosh();
+    }
     // a blow on a drop trap's handle lets its load go (castPlay.ts): shake the vine, cut the tendril
     const sprung = this.cast?.strike(box);
     if (sprung) {
@@ -5145,6 +5232,87 @@ export class GameEngine {
     if (this.cast?.railers.length) railArtReady();
   }
 
+  /** the want kit's facts (wants/types.ts WantFacts): the kit's trade and carry; the led one's homecoming (ENG-39B's ledHome: until it
+   *  lands, nobody is led, so nobody is home) */
+  private readonly wantFacts = {
+    traded: (id: string): boolean => !!this.kit?.traded(id),
+    home: (id: string): boolean => !!(this as unknown as { ledHome?: (id: string) => boolean }).ledHome?.(id),
+    carrying: (item: import('./puzzleKit.ts').ItemVariant): boolean => !!this.kit?.carrying(item),
+  };
+  private readonly wantHero = { x: 0, y: 0, vx: 0, vy: 0, grounded: false, still: false, hanging: false, rope: undefined as number | undefined };
+
+  /**
+   * One fixed step of the stage's wants (wantPlay.ts; ENG-39A): each want's tell, its calm test over him, the not-that's push (never a
+   * heart), Dot's point and her line when it is calmed (the level's own words, WantRow.say), the calm's sound
+   */
+  private stepWants(dt: number) {
+    const p = this.player;
+    const h = this.wantHero;
+    h.x = p.x;
+    h.y = p.y;
+    h.vx = p.vx;
+    h.vy = p.vy;
+    h.grounded = p.grounded;
+    h.hanging = !!p.hanging;
+    h.rope = p.hanging ? this.ropeId : undefined;
+    // (coming down onto a want's BODY (the pangolin mum, the cub): its wrong try 'stomp' (the kind's notThat.on decides if it counts).
+    //  Walking into one never is: walking up to her is how he brings her the pup (the lead's ruling 12-12, ENG-BAT job 4b)
+    for (const run of this.wants!.runs) if (run.body && run.s.phase !== 'calm' && landsOn(p, hurtRect(run.body), dt)) this.wants!.wrong(run.row.id, 'stomp');
+    const r = this.wants!.step(h, dt, this.gameTime, this.easy, this.cast, this.wantFacts);
+    // (a wanting animal near him across, its want not met: its box (wantArt.ts wantBox: the cub's rim, the hanging bat) framed with him,
+    //  between the HUD band and the view's foot, both settings, by the engine's own framing rule (camFrame, cleared before the pieces
+    //  step: a frame a piece asked for this step is kept and grown). By HEIGHT only: across, the view follows him as anywhere. DIRECT-39:
+    //  sideways, 3-9's cub on its high ledge and the bat on its root drew under the meter while he stood on the ground)
+    // (and while a calmed want's own calmed line is up (the engine cannot see the card: for that line's read time after the calm,
+    //  dotGuide.ts readMs), its box is framed ACROSS as well: the line is about it. When both cannot fit, his end is kept (updateCamera:
+    //  a box wider than the view keeps HIS end), the HUD rule as ever. Job 7b: upright, 3-9's "Look! It's copying you." showed with the
+    //  bat off the left edge: he had dropped off the hook and walked on, the view leading him)
+    for (const run of this.wants!.runs) {
+      const said = calmedLineUp(run, this.gameTime);
+      if (run.s.phase === 'calm' && !said) continue;
+      const b = wantBox(run);
+      if (!b || !nearAcross(p.x, b)) continue;
+      const me = this.camFrame ?? focusHero(p.x, p.y);
+      this.camFrame = { x0: said ? Math.min(me.x0, b.x0) : me.x0, x1: said ? Math.max(me.x1, b.x1) : me.x1, y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
+    }
+    // (a 'delivered' want's trader stands where its body is, on its floor: his offer within the kit's trade reach of HER counts)
+    if (this.kit) for (const run of this.wants!.runs) {
+      if (run.def.test.kind !== 'delivered' || !run.body?.kit) continue;
+      this.kit.moveTrader(run.row.id, run.body.kit.x, run.body.kit.y);
+    }
+    if (r.push) {
+      // (the soft push back out of its gap: he is put just clear of it and shoved a little further; off a rope he lets go)
+      p.x = r.push.x;
+      p.vx = r.push.vx;
+      if (p.hanging) p.hanging = false;
+    }
+    // (a calmed want's steps, as moments a story line can wait on (wayside.ts StageWay.on), each once: `want:<id>:calm`, then
+    //  `want:<id>:<part>` for each part of its calm it reaches (wantPlay.ts CalmPart: lie, collar, go, lift, beside, done; a want that
+    //  does not walk is 'done' the step it is calmed). By the want's id: two wants of one kind are two (ENG-CAM39)
+    for (const run of this.wants!.runs) {
+      if (run.s.phase !== 'calm' || this.wantPartSeen.get(run) === run.part) continue;
+      this.wantPartSeen.set(run, run.part);
+      for (const m of wantMoments(run)) if (!this.moments.includes(m)) this.moments.push(m);
+    }
+    for (const { run, ev } of r.events) {
+      const say = run.row.say;
+      if (ev.notThat) sound.playWhoosh();
+      // (the level's own words, laid by Dot (sayLaid): sent bare they were story chatter Tips, Normal's default, drops; ENG-BAT)
+      // (her point is ABOUT the want: done when it is calmed, GuideLine.about)
+      if (ev.point && say?.point) this.sayLaid(say.point, 4, 'Dot', { about: [run.row.id] });
+      if (ev.progress) sound.playWindChime();
+      if (ev.calmed) {
+        sound.playWindChime();
+        // (calmed: every line about it, up or waiting, is done at once, and its calmed line is said at once, while it is in view;
+        //  a want with no calmed line still closes its lines: GuideQueue.closeAbout. ENG-CAM39)
+        if (say?.calmed) this.sayLaid(say.calmed, 4, 'Dot', { closes: run.row.id });
+        else this.callbacks.onGuide?.('', 0, undefined, { closes: run.row.id });
+        if (!this.moments.includes(`want:${run.row.kind}`)) this.moments.push(`want:${run.row.kind}`);
+        recorder.event('calmed', run.row.kind);
+      }
+    }
+  }
+
   /**
    * One fixed step of the stage's cast (castPlay.ts): the kit moves every cast animal, with Pokey as stillness reads him and the
    * noise of his landings; this turns what happened into the sounds, the cues, the hurt and the count
@@ -5353,6 +5521,8 @@ export class GameEngine {
     else this.statPunches++;
     this.hitstopTimer = Math.max(this.hitstopTimer, m.hitstop);
     if (!worked) {
+      // (an animal laid under a want: a blow is the wrong kind of try, the want's not-that; wantPlay.ts)
+      if (e.kitWant) this.wants?.wrong(e.kitWant, kick ? 'touch' : 'punch');
       // not a way that works on it now: the blow glances off, as off a shell
       sound.playHitImpact(false, 'armor');
       this.spawnSparkBurst(cp.x, cp.y, '#e2e8f0');
@@ -6662,6 +6832,8 @@ export class GameEngine {
   private crumbledWhole() {
     // (every set-back re-forms the little ones' line behind him where he comes back, followPlay.ts)
     this.follow?.setBack();
+    // (and a led little one not yet home waits where it is for him to come back, lead.ts)
+    for (const q of this.leads) setBackLed(q.l);
     for (const pl of this.platforms) {
       if (pl.type === 'fragile') {
         pl.broken = false;
@@ -7229,6 +7401,10 @@ export class GameEngine {
   /** a piece's frame this step (PieceHost.frame: a giant and him; cleared before the pieces step, so it holds only while a piece asks),
    *  and how much wider than usual the view is open for it now (1 = the usual view; eased: bossCamera.ts frameWide) */
   private camFrame: Box | null = null;
+  /** each calmed want's calm part its moments were last published for (stepWants: wantMoments, only when its part changes) */
+  private readonly wantPartSeen = new WeakMap<object, string>();
+  /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
+  private readonly guideWants: Box[] = [];
   private frameWide = 1;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
@@ -7680,7 +7856,12 @@ export class GameEngine {
     const p = this.player;
     // a lesson whose thing he has already done (a petal picked, a foe beaten) is learned: it is not said, now or later (lessons.ts
     // lessonDone); a waiting heart's lesson goes once he is back to full health
-    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp };
+    // (a rope he hangs on is one he has used: the rope lesson is not taught at it, lessons.ts ropesToTeach; job 9b)
+    if (p.hanging && this.ropeId >= 0 && !this.ropesHung.has(this.ropeId)) { this.ropesHung.add(this.ropeId); this.ropesTaught = null; }
+    // (a rope the stage hung since (a friend's root, PieceHost.addRope): the list again)
+    if (this.ropesTaught && this.ropesTaughtOf !== this.ropes.length) this.ropesTaught = null;
+    this.ropesTaughtOf = this.ropes.length;
+    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp, hanging: !!p.hanging };
     for (const d of DONE_LESSONS) {
       if (!seen.has(d) && lessonDone(d, state)) {
         seen.add(d);
@@ -7702,7 +7883,8 @@ export class GameEngine {
         platforms: this.platforms,
         checkpoints: st.checkpoints ?? [],
         rivers: st.rivers ?? [],
-        ropes: this.skills.has('shimmy') ? this.ropes : [],
+        ropes: this.skills.has('shimmy') ? (this.ropesTaught ??= ropesToTeach(this.ropes, this.ropesHung)) : [],
+        hanging: !!p.hanging,
         hp: p.hp,
         maxHp: p.maxHp,
         rooms: this.kit?.roomSpans,
@@ -7714,6 +7896,8 @@ export class GameEngine {
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
     const id = picked === 'swing' ? picked : this.lessonWaiting?.id ?? picked;
+    // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
+    const thingX = id === picked && !(picked !== 'swing' && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
     if (!id || (quiet && id !== 'swing' && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
@@ -7721,7 +7905,7 @@ export class GameEngine {
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
     if (!this.safeToStop(id === 'swing')) {
-      this.lessonWaiting ??= { id, at: this.gameTime };
+      this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
       return;
     }
     this.lessonWaiting = null;
@@ -7731,7 +7915,7 @@ export class GameEngine {
     this.lessonQuietUntil = this.gameTime + 6;
     this.lessonAt = this.gameTime;
     this.lessonLast = id;
-    this.callbacks.onLesson?.(id);
+    this.callbacks.onLesson?.(id, thingX);
   }
 
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */
@@ -7858,6 +8042,8 @@ export class GameEngine {
     out.bushes = this.proto?.bushes ?? out.bushes;
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
+    // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
+    out.wants = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
@@ -7938,6 +8124,8 @@ export class GameEngine {
         // (and its top on the floor, where a down tower draws the snapped trunk top: its teal-lit hollow shows in the dark, w3CapsArt.ts)
         if (this.mode.travel === 'down' && throughFloor(v, this.platforms)) lights.push({ x: v.x - cx0, y: trunkTopBox(v.x, v.topY).holeY - cy0, r: 46 + 6 * b, a: 0.6 + 0.25 * b });
       }
+      // (a led little one's crack, once it is home: its light comes on and shows the way on, lead.ts / salamanderArt.ts CRACK)
+      for (const q of this.leads) if (q.l.phase === 'home') lights.push({ x: q.row.home - cx0, y: q.row.floor - CRACK.h * 0.5 - cy0, r: CRACK.light });
       // the puzzle kit's glowing things (World 3's mushroom), carried or set down
       for (const l of [...(this.kit?.lights() ?? []), ...(this.kit?.decorLights() ?? [])]) lights.push({ x: l.x - cx0, y: l.y - cy0, r: l.r });
       // every flower and leaf glows a little, so a reward is never lost in the dark
@@ -8661,6 +8849,8 @@ export class GameEngine {
       const view = { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth };
       for (const m of this.cast.railers) drawRailHunter(ctx, m.def, m.s, this.gameTime, tellOf(m.def, this.easy), view, groundUnder(this.platforms, { x: m.s.x, y: m.s.y + 2, height: 0 }));
     }
+    // the wants behind the animals: the roof ring, the calmed bloom, the fruit, the wall, the bat, Dot's point (wantArt.ts)
+    if (this.wants) drawWantsBack(ctx, this.wants, this.gameTime, (x, y) => this.onScreen(x, y, 500));
     // Render Enemies
     this.enemies.forEach((enemy) => {
       if (enemy.defeated && enemy.koTimer > (enemy.koLife ?? 0)) return;
@@ -8670,14 +8860,18 @@ export class GameEngine {
       // (a cast sweeper is drawn from its eye, in the sky: drawCastSky)
       if (enemy.kit && this.isSweeper(enemy)) return;
       // (a cast animal gliding off for good wears no rim: it can no longer hurt)
-      if (!enemy.defeated && enemy.glide === undefined) {
-        // the ember rim (see readable.ts): everything that can hurt you wears it
+      // (a want's body wears it only while its act can hurt him: dangerRim.ts; ENG-39B, the lead's ruling 12-12)
+      const castM = enemy.kitWant ? this.cast?.members.find((m) => m.e === enemy) : undefined;
+      if (wearsDangerRim(enemy, !!castM && this.cast!.spares(castM, this.easy))) {
+        // the ember rim (see readable.ts): everything that can hurt you wears it (a calmed one can no longer hurt: no rim)
         ctx.save();
         ctx.translate(enemy.x, enemy.y);
-        drawAura(ctx, 'danger', world.id, enemy.width * 0.8, enemy.height * 0.8, this.gameTime, enemy.id * 1.7);
+        drawAura(ctx, 'danger', world.id, enemy.width * RIM_SIZE, enemy.height * RIM_SIZE, this.gameTime, enemy.id * 1.7);
         ctx.restore();
       }
       const draw = (ctx: CanvasRenderingContext2D) => {
+        // (a want's body, in its own painted pictures: the cub in its iron collar, wantArt.ts; its kind's sprite while they load)
+        if (enemy.kitWant && this.wants && drawWantBody(ctx, enemy, this.wants, this.gameTime)) return;
         if (enemy.type === 'snake') {
           if (!drawGoldSnake(ctx, enemy, this.gameTime) && !drawSnakeSprite(ctx, enemy, this.gameTime)) drawTreeSnake(ctx, enemy, this.gameTime);
           if (enemy.state === 'sleep') this.drawSleepZ(ctx, enemy);
@@ -8697,6 +8891,8 @@ export class GameEngine {
           if (!drawCaimanSprite(ctx, enemy, this.gameTime)) drawCaiman(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'tayra') {
           if (!drawTayraSprite(ctx, enemy, this.gameTime)) drawTayra(ctx, enemy, this.gameTime);
+        } else if (enemy.type === 'pangolinMum') {
+          drawPangolinMum(ctx, enemy, this.gameTime);
         } else if (enemy.type === 'turtle') {
           if (enemy.royal) {
             if (!drawGuardSprite(ctx, enemy, this.gameTime)) drawTurtle(ctx, enemy, this.gameTime);
@@ -8724,6 +8920,8 @@ export class GameEngine {
         ctx.restore();
       } else this.drawWithReaction(ctx, enemy, draw);
     });
+    // (the wants in front of the animals: the cub's collar, wantArt.ts)
+    if (this.wants) drawWantsFront(ctx, this.wants, this.gameTime, (x, y) => this.onScreen(x, y, 400));
 
     // Render Boss
     if (this.skyPillars && this.currentStage.arena) {
@@ -8792,6 +8990,14 @@ export class GameEngine {
     const mossWash = moss > 0 ? `rgba(${MOSS_TINT.rgb}, ${(MOSS_TINT.alpha * moss).toFixed(3)})` : null;
     // (the little ones walk behind him, under the reeds: the bushes are drawn over them, so in a clump they are hidden)
     if (this.follow) drawFollowers(ctx, this.follow, this.gameTime, this.camera.x, this.camera.x + this.camera.viewportWidth);
+    // (the led little ones and their cracks, code-drawn stand-ins: salamanderArt.ts)
+    if (this.leads.length) {
+      const x0 = this.camera.x - 200, x1 = this.camera.x + this.camera.viewportWidth + 200;
+      for (const q of this.leads) {
+        if (q.row.home > x0 && q.row.home < x1) drawCrack(ctx, q.row.home, q.row.floor, q.l.phase === 'home' ? Math.min(1, q.l.t / 0.8) : 0, this.gameTime);
+        if (q.l.phase !== 'home' && q.l.x > x0 && q.l.x < x1) drawSalamander(ctx, q.l, this.gameTime);
+      }
+    }
     // (qaHideHero: the visibility check draws a frame without her to compare, tools/qa/meecaVisible.cjs)
     if (this.mc && !this.qaHideHero) drawMeecaHero(ctx, this.player, this.mc, this.kit, this.gameTime);
     else if (kitPose) { /* drawn */ }
@@ -9891,6 +10097,29 @@ export class GameEngine {
    * A stage whose little ones follow him home (proto.follow, 2-3): the line and its herons (followPlay.ts), started from the stage's own
    * data. Every other stage: none. (Public: a toy test sets a bare stage's proto and starts it again, follow.test.ts.)
    */
+  /** has the led little one with this id come home (lead.ts; WantFacts.home: its want is 'ledHome')? */
+  ledHome(id: string): boolean {
+    return this.leads.some((q) => q.row.id === id && q.l.phase === 'home');
+  }
+
+  /** the led little ones, once a frame after he has moved (lead.ts): each dozes in an active spore cloud where it stands */
+  private updateLeads(dt: number) {
+    const p = this.player;
+    const hero = { x: p.x, y: p.y, grounded: p.grounded, held: !!(p.climbing || p.hanging || p.isVineSwinging) };
+    const zones = this.currentStage.zones ?? [];
+    for (const q of this.leads) {
+      // (coming down onto it: the want's wrong try 'stomp', never a hurt; he passes through it as ever. ENG-BAT job 4b)
+      if (this.wants && q.l.phase !== 'home' && landsOn(p, ledBox(q.l), dt)) this.wants.wrong(q.row.id, 'stomp');
+      const doze = zones.some((z) => z.kind === 'spore' && inZone(z, q.l.x, q.l.y - 10) && zoneState(z, this.gameTime).phase === 'active');
+      const ev = stepLed(q.l, q.row, hero, dt, this.easy, doze);
+      if (ev.home) {
+        // (it slips into its crack, and the crack's light comes on: the warm chime of a thing put right)
+        sound.playRelicFound();
+        this.spawnSparkBurst(q.row.home, q.row.floor - CRACK.h * 0.5, '#fde68a');
+      }
+    }
+  }
+
   startFollow() {
     const row = this.proto?.follow;
     if (!row) {
@@ -10459,6 +10688,9 @@ export class GameEngine {
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       passTip: (text) => this.callbacks.onGuide?.(text, 0, true),
       freeCage: (c) => this.freeCritter(c),
+      // (a want's trader tapped with nothing to give: the want's wrong try, as a blow on a body is (castBlow); any other trader's id is
+      //  no want's and is never read)
+      askedEmpty: (tid) => this.wants?.wrong(tid, 'punch'),
       stuck: (room) => this.mc?.stuck(room),
       glowAt: () => this.mc?.flickerAt() ?? null,
       sfx: (kind) => {
@@ -10768,8 +11000,8 @@ export class GameEngine {
    * story on (dotLines.ts engineGuideLine `who`/`laid`). Sent bare, its switchboard row made it story chatter from the engine, which
    * Tips (Normal's default) drops: 3-6's two crouch lines were called and never shown (ENG-36K, dotGuideHelp.ts helpAllows)
    */
-  private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot') {
-    this.guide(text, seconds, { who, laid: true });
+  private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot', o?: { about?: readonly string[]; closes?: string }) {
+    this.guide(text, seconds, { who, laid: true, ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}) });
   }
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */

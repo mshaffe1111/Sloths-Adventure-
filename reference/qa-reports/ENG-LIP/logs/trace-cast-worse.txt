@@ -1,0 +1,21 @@
+== cast:middle:normal:4-2:4
+  base: shrine pass true time 242.3 rescues 0 lives 6 stuck []
+  head: shrine pass false time 324.9 rescues 1 lives 17 stuck [{"x":25921,"what":"set down here 8 times"}]
+  part t 123.7 (row 3860); refused hoists in head run: 1 at x 17379
+  PART {"t":123.7,"x":17379.1,"y":496.3,"vx":56.7,"vy":166.7,"side":"R","plat":101,"px":17105.384050061926,"pw":255,"py":488,"ph":232,"left":101,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"101:solid 17105..17360 y488 h232 | 102:solid 17467..17715 y498 h222 | 108:solid 16859..17233 y680 h90 | 109:solid 17233..17591 y710 h90 | 115:solid 17360..17467 y598 h122"}
+  base next: lands t 123.733 x 17373.2 on #101 solid y488 | head next: lands t 124.733 x 17467.3 on #102 solid y498
+PLACE {"case":"cast:middle:normal:4-2:4","stage":"4-2","variant":4,"setting":"normal","block":101,"top":488,"side":"R","partT":123.7,"base":"lands t 123.733 x 17373.2 on #101 solid y488","head":"lands t 124.733 x 17467.3 on #102 solid y498","rows":[{"t":123.6,"x":17368.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.633,"x":17370.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.667,"x":17372.2,"y":490.8,"vx":0,"vy":83.3,"g":true,"on":101,"L":false,"R":false,"J":false,"JH":false},{"t":123.7,"x":17366.4,"y":488,"vx":56.7,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}
+== cast:kid:normal:4-5:2
+  base: shrine pass true time 222.4 rescues 0 lives 5 stuck []
+  head: shrine pass false time 255.8 rescues 1 lives 14 stuck [{"x":24241,"what":"set down here 3 times"}]
+  part t 35.167 (row 1204); refused hoists in head run: 9 at x 5923, 5925, 6604, 6605, 14067, 14069, 14890, 31748
+  PART {"t":35.167,"x":5923.1,"y":550.3,"vx":41,"vy":166.7,"side":"R","plat":27,"px":5824.258026516996,"pw":85,"py":542,"ph":128,"left":27,"leftVx":0,"thumb":0,"refused":true,"room":true,"near":"26:solid 5524..5824 y580 h90 | 27:solid 5824..5909 y542 h128 | 28:solid 5909..6497 y580 h90"}
+  base next: lands t 35.2 x 5915.3 on #27 solid y542 | head next: lands t 35.3 x 5935.3 on #28 solid y580
+PLACE {"case":"cast:kid:normal:4-5:2","stage":"4-5","variant":2,"setting":"normal","block":27,"top":542,"side":"R","partT":35.167,"base":"lands t 35.2 x 5915.3 on #27 solid y542","head":"lands t 35.3 x 5935.3 on #28 solid y580","rows":[{"t":35.067,"x":5915.3,"y":542,"vx":267.7,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false},{"t":35.1,"x":5920.4,"y":544.8,"vx":154.3,"vy":83.3,"g":true,"on":27,"L":false,"R":false,"J":false,"JH":false},{"t":35.133,"x":5921.8,"y":544.8,"vx":41,"vy":83.3,"g":true,"on":27,"L":false,"R":false,"J":false,"JH":false},{"t":35.167,"x":5915.3,"y":542,"vx":41,"vy":0,"g":false,"on":-1,"L":false,"R":false,"J":false,"JH":false}]}
+== cast:child:normal:5-1:5
+  base: shrine pass true time 585.7 rescues 0 lives 0 stuck [{"x":17991,"what":"nothing in the way the bot can see"}]
+  head: shrine pass false time 657.2 rescues 1 lives 2 stuck [{"x":17988,"what":"nothing in the way the bot can see"},{"x":34901,"what":"nothing in the way the bot can see"}]
+  part t 14.2 (row 575); refused hoists in head run: 1 at x 1481
+  PART {"t":14.2,"x":1480.7,"y":518.3,"vx":115,"vy":166.7,"side":"R","plat":2,"px":1310,"pw":154,"py":510,"ph":70,"left":2,"leftVx":0,"thumb":1,"refused":true,"room":true,"near":"2:solid 1310..1464 y510 h70 | 3:solid 0..2054 y580 h90"}
+  base next: lands t 14.233 x 1476.7 on #2 solid y510 | head next: lands t 14.4 x 1530.9 on #3 solid y580
+PLACE {"case":"cast:child:normal:5-1:5","stage":"5-1","variant":5,"setting":"normal","block":2,"top":510,"side":"R","partT":14.2,"base":"lands t 14.233 x 1476.7 on #2 solid y510","head":"lands t 14.4 x 1530.9 on #3 solid y580","rows":[{"t":14.1,"x":1469.2,"y":512.8,"vx":285,"vy":83.3,"g":true,"on":2,"L":false,"R":true,"J":false,"JH":false},{"t":14.133,"x":1474.9,"y":512.8,"vx":171.7,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":14.167,"x":1476.9,"y":512.8,"vx":58.3,"vy":83.3,"g":true,"on":2,"L":false,"R":false,"J":false,"JH":false},{"t":14.2,"x":1470,"y":510,"vx":115,"vy":0,"g":false,"on":-1,"L":false,"R":true,"J":false,"JH":false}]}

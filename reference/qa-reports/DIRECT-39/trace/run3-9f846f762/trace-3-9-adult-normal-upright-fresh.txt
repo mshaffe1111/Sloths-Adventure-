@@ -1,0 +1,15 @@
+# 3-9-adult-normal-upright-fresh on 9f846f762 (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-9","bot":"adult","setting":"normal","orient":"upright","wall":291,"end":"shrine","g":282,"x":23410,"exitX":23450,"lost":[],"hits":1,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"STAGE CLEARED! Stage 3-9 · Everyone Who Hurried Normal NEW MEDALS Green thumb! Every last flower, gathered. TIME 3:14 SCORE 3,809 BEST – PETALS 19/27 FOES 0 HIT"}
+EXIT 0
+ok          400 -> x518    lag   118 @   2.5s  Dot    Everybody's going the other way.
+ok         1350 -> x1485   lag   135 @   6.0s  Pokey  More room for us.
+ok         3300 -> x3595   lag   295 @  13.7s  Dot    That bat's all on its own. I think it wa
+ok        11450 -> x11651  lag   201 @ 193.5s  Dot    Can we hurry? Just a little?
+LATE      12500 -> x13213  lag   713 @ 199.2s  Pokey  They're hurrying enough for all of us.
+ok        14300 -> x14622  lag   322 @ 204.3s  Dot    It's scared of us. Let's show it we're n
+ok        15460 -> x15645  lag   185 @ 243.3s  Dot    Pokey. He's wearing one. He's only littl
+ok        16860 -> x17340  lag   480 @ 249.5s  Pokey  Meeca said be kind to them.
+ok        18300 -> x18368  lag    68 @ 254.2s  Dot    They came back. For us!
+ok        21600 -> x21697  lag    97 @ 275.8s  Dot    They're all running from where we're goi
+ok        22950 -> x23410  lag   460 @ 282.0s  Pokey  Then somebody should go.
+BAR FAIL (1)

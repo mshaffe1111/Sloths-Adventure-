@@ -275,8 +275,9 @@ export function choosePerch(v: GuideView, t: Target, safe: SafeArea): Perch | nu
     // not on the target itself
     const d = Math.hypot(sx - tx, sy - ty);
     if (d < Math.max(PERCH_NEAR.min, Math.min(t.r * z, 50) + 24) || d > maxD) return Infinity;
-    // clear of animals and hazards
+    // clear of animals and hazards, and of a want's drawn box (the animal her line may be about: she sits by it, never on it, job 8b)
     for (const e of v.enemies) if (!e.defeated && Math.hypot(e.x - x, e.y - y) < 110) return Infinity;
+    for (const b of v.wants) if (x > b.x0 - 30 && x < b.x1 + 30 && y > b.y0 - 30 && y < b.y1 + 40) return Infinity;
     for (const h of v.hazards) if (Math.hypot(h.x - x, h.y - y) < 140) return Infinity;
     // closer to the best distance is better; above the target a little better (she looks down at it)
     return Math.abs(d - PERCH_NEAR.best) + (sy < ty ? -25 : 0);
@@ -454,6 +455,15 @@ export function placeBubble(
  * him (DotGuide.tsx). His box 4 px out at his sides and feet; over his head, 12 px out: his painted head and ears (R-165.634, the same
  * reach placeBubble keeps clear)
  */
+/** Has a want's box (wantRects: its animal, the answer she points at) come under a card that is up (at bx, by, size bw x bh, screen px)?
+ *  Then it is placed again (DotGuide.tsx), as for Pokey. Job 9a */
+export function cardOnWant(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
+  if (!v.wants.length) return false;
+  const c = { x0: bx, y0: by - BUBBLE_TAG_H, x1: bx + bw, y1: by + bh };
+  return wantRects(v, WANT_CARD).some((b) => c.x0 < b.x1 && c.x1 > b.x0 && c.y0 < b.y1 && c.y1 > b.y0);
+}
+const WANT_CARD: Rect[] = [];
+
 export function cardOnHim(v: GuideView, bx: number, by: number, bw: number, bh: number): boolean {
   const pr = pokeyRect(v, 4);
   return bx < pr.x1 && bx + bw > pr.x0 && by - BUBBLE_TAG_H < pr.y1 && by + bh > pr.y0 - 8;
@@ -489,6 +499,24 @@ export function dangerRects(v: GuideView, out: Rect[]): Rect[] {
     const x = toScreenX(v, h.x);
     const y = toScreenY(v, h.y);
     out.push({ x0: x - 40, y0: y - 40, x1: x + 40, y1: y + 40 });
+  }
+  return wantRects(v, out);
+}
+/** how far (css px) her card keeps off a want's box (wantRects): a hair of air, so its edge never touches the art */
+export const WANT_CLEAR = 8;
+/**
+ * The want kit on screen (GuideView.wants: wantArt.ts wantKeepOuts): each wanting animal's drawn box, the hanging bat's too (it is no
+ * Enemy), and the answer her point ring shows (the hook, the seat). Her card is about them, so it never covers them: they are in the
+ * animals (dangerRects) AND in the law (lawRects: the spot he acts on next), which every clear spot beats, the screen swept for one.
+ * ENG-CAM39: sideways, 3-9's "The empty hook!" card sat over the hook and her ring once the view held the bat under the HUD; as one of
+ * the animals alone it still lost to a spot near her (an overlap there cost less than the distance to a clear one)
+ */
+export function wantRects(v: GuideView, out: Rect[]): Rect[] {
+  if (out === WANT_SPOT || out === WANT_CARD) out.length = 0;
+  for (const b of v.wants) {
+    const x0 = toScreenX(v, b.x0), x1 = toScreenX(v, b.x1), y0 = toScreenY(v, b.y0), y1 = toScreenY(v, b.y1);
+    if (x1 < -60 || x0 > v.cssW + 60 || y1 < -60 || y0 > v.cssH + 60) continue;
+    out.push({ x0: x0 - WANT_CLEAR, y0: y0 - WANT_CLEAR, x1: x1 + WANT_CLEAR, y1: y1 + WANT_CLEAR });
   }
   return out;
 }
@@ -528,8 +556,21 @@ export function hoverSpot(v: GuideView): { x: number; y: number } {
     const sy = toScreenY(v, q.y);
     if (Math.abs(sx - x) < 70 && Math.abs(sy - y) < 44) y = Math.max(top, sy - 48);
   }
+  // and off a want's drawn box (wantRects: the animal her line may be about, the answer she points at): she is about it, never on it.
+  // The other side of him first, then just over the box. ENG-CAM39 job 8b: sideways she hovered on the calmed bat's head while
+  // "Look! It's copying you." was up
+  const onWant = (sx: number, sy: number) => wantRects(v, WANT_SPOT).some((b) => sx + 26 > b.x0 && sx - 26 < b.x1 && sy + 20 > b.y0 && sy - 20 < b.y1);
+  if (onWant(x, y)) {
+    const ox = Math.max(28, Math.min(v.cssW - 28, cx + v.facing * off));
+    const oy = Math.max(top, p.y0 - 14);
+    const ahead = { x0: v.facing > 0 ? p.x1 : p.x0 - reach, x1: v.facing > 0 ? p.x1 + reach : p.x0 };
+    if (!onWant(ox, oy) && !(ox + 26 > ahead.x0 && ox - 26 < ahead.x1 && oy + 20 > no.y0)) return { x: ox, y: oy };
+    for (const b of wantRects(v, WANT_SPOT)) if (x + 26 > b.x0 && x - 26 < b.x1 && y + 20 > b.y0 && y - 20 < b.y1) y = Math.max(top, b.y0 - 22);
+  }
   return { x, y };
 }
+/** (reused for her spot's want check: nothing made per call beyond the list's fill) */
+const WANT_SPOT: Rect[] = [];
 
 /**
  * The landings ahead of him (screen px): the near part of each platform ahead that he will jump onto, and the air just above it where
@@ -747,6 +788,8 @@ export function lawRects(v: GuideView, out: Rect[], room = 24, move: AheadMove =
   // (the way ahead up to a single jump's reach; the high arc of a double jump above it is softAhead: it gives way first when no spot
   // on the screen is clear of everything)
   out.push(aheadZone(v, undefined, JUMP_RISE_1, move));
+  // (a want and the answer Dot points at: what the line is about, and what he does next, wantRects)
+  wantRects(v, out);
   return actionRects(v, out);
 }
 /** the high arc of the way ahead (a double jump's, above a single jump's reach): the first thing to give way on a cramped screen */

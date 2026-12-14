@@ -63,6 +63,9 @@ export function poolDepth(world: number): number {
   return 0.2 + 0.34 * t;
 }
 
+/** the aura's rim picture is drawn this many times the half-size it is given, each way (drawAura; a camera frame reads its reach) */
+export const AURA_RING = 1.5;
+
 /**
  * The aura behind something, centred on (0,0) of the current transform. `rx`/`ry` are the object's half-size; the pool reaches about 1.5x that
  * and the rim sits at about 1.15x. `strength` scales both (1 = the standard look).
@@ -87,6 +90,6 @@ export function drawAura(
     ctx.drawImage(poolPic(kind), -rx * 1.65, -ry * 1.65, rx * 3.3, ry * 3.3);
   }
   ctx.globalAlpha = prev * Math.min(1, (kind === 'take' ? 1 : 0.62) * strength * (0.82 + 0.18 * pulse));
-  ctx.drawImage(ring, -rx * 1.5, -ry * 1.5, rx * 3, ry * 3);
+  ctx.drawImage(ring, -rx * AURA_RING, -ry * AURA_RING, rx * 2 * AURA_RING, ry * 2 * AURA_RING);
   ctx.globalAlpha = prev;
 }

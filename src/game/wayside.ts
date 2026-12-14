@@ -57,6 +57,8 @@ const petal = (at: WayAt, text: string): StageWay => ({ at, who: 'Petal', text }
 const flicker = (at: WayAt, text: string): StageWay => ({ at, who: 'Flicker', text });
 /** Dot's line on a moment of play (StageWay.on) */
 const dotOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Dot', text });
+/** Pokey's line on a moment of play (StageWay.on) */
+const pokeyOn = (on: string, text: string): StageWay => ({ at: 'on', on, who: 'Pokey', text });
 /** a stage line and the replies that follow it */
 const talk = (first: StageWay, ...more: [WayWho, string][]): StageWay => ({ ...first, more: more.map(([who, text]) => ({ who, text })) });
 const hDot = (text: string, from?: number, to?: number): HurtWay => ({ who: 'Dot', text, from, to });
@@ -109,7 +111,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
     ],
   },
   // the dark: glowworms, footprints in a circle, and something that can stand as still as he can
-  // 2 Glowworm Path · 3 Footprints in a Circle · 4 The Sinkhole · 5 Sleeping Vines · 6 Grandma's Things · 7 The Hidden Door · 8 Throw the Light · 9 The Prowler's Ring
+  // 2 Glowworm Path · 3 Footprints in a Circle · 4 The Sinkhole · 5 Sleeping Vines · 6 Grandma's Things · 7 The Hidden Door · 8 Throw the Light · 9 Everyone Who Hurried
   3: {
     stages: {
       2: dot('start', 'Can\'t see you. Stay where I can hear you.'),
@@ -120,7 +122,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       6: pokey('start', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
       7: dot('half', 'I can still hear it humming. It\'s being very patient with us.'),
       8: pokey('half', 'It goes the speed it goes. So do I.'),
-      9: pokey('half', 'Seems to me a ring is just a road that forgot where it was going.'),
+      // (3-9's aside waits for the cub's walk to end (want:cub:done), after his "Meeca said be kind to them.": on 'half' it took the free
+      //  queue just before the cub's calm and held her collar line (its calmed line) 5 s, the cub off screen upright. DIRECT-39, the lead's GO)
+      9: pokeyOn('want:cub:done', 'Slow is how I notice who needs me.'),
     },
     hurt: [
       hDot('That was the dark\'s fault. I\'ll keep saying so until we\'re out.'),

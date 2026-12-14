@@ -1,0 +1,13 @@
+# wantlines39 normal on efa2a6a7b
+3-9 normal want lines (Tips/Help, laid by Dot):
+SAID  bat point: "The empty hook! Hang there next to it." at x 3850
+SAID  bat calmed: "Look! It's copying you." at x 3773
+SAID  salamander point (punching the waiting salamander): "Too fast! It can't see. It follows your footsteps." at x 7610
+  (salamander point said 2 times: 7610, 9960)
+  (sal2 want: wrong 4, pointed true)
+SAID  salamander point (punching at its home crack, the want row post): "Too fast! It can't see. It follows your footsteps." at x 7610
+  (sal want: wrong 4, pointed true)
+SAID  mum point: "Her baby's up there! Bring it down to her." at x 4842
+  (mum want: wrong 4, pointed true)
+SAID  cub point: "Climb back up and sit by it. Every time." at x 14830
+  (cub want: wrong 2, pointed true)

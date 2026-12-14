@@ -11,6 +11,7 @@
  *   the hides   the watcher's bushes in World 8's dress: the tree hollow and the leaf curtain (drawW8Hide)
  * Everything draws false while its sheet loads (the eagle stands in for the sweep; the roost is scenery; the bush art for the hides).
  */
+import { canvasLost } from './canvasLost.ts';
 import { makeCreatureAnim } from './creatureAnim.ts';
 import { FRUITBAT_ANIM, FRUITBAT_ANIM_UP, FRUITBAT_ANIM_URL, FRUITBAT_FLY, FRUITBAT_FLY_SEQ, FRUITBAT_FLY_URL, FRUITBAT_SEQ, W8C, W8C_URL, W8ROOST, W8ROOST_URL } from './fruitbatAnimData.ts';
 import { W8ROOST_B, W8ROOST_B_URL } from './w8DecorData.ts';
@@ -31,6 +32,33 @@ const FLY_K = 0.4;
 export const ROOST = { up: 185, apart: 72, branch: 340 } as const;
 /** the flying bat's eye in its frame (px from the anchor, before scaling): where the faint glow sits */
 const EYE = { x: 70, y: -22 } as const;
+
+/**
+ * The flying bat's eye glow (a small code touch): a soft warm dot, `r` world px round the eye, full at its middle and gone at its edge,
+ * drawn 'lighter'. Built ONCE into a small picture `px` device px a world px across (crisp at the game's zooms, a phone's pixel ratio
+ * included) and stamped each frame (ENG-BAT): a radial gradient built per bat per frame was 3-9's parade's drawcheck breach
+ * (PERFORMANCE-RULES §8, gradients a frame) and live World 8's flying bats paid it too
+ */
+const GLOW = { r: 9, px: 4, core: 'rgba(255, 240, 170, 0.75)', edge: 'rgba(255, 240, 170, 0)' } as const;
+let glowCv: HTMLCanvasElement | null = null;
+function eyeGlow(): HTMLCanvasElement | null {
+  if (glowCv && canvasLost(glowCv, 'bat eye glow')) glowCv = null;
+  if (glowCv || typeof document === 'undefined') return glowCv;
+  const n = GLOW.r * 2 * GLOW.px;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = n;
+  const g = cv.getContext('2d');
+  if (!g) return null;
+  const grad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  grad.addColorStop(0, GLOW.core);
+  grad.addColorStop(1, GLOW.edge);
+  g.fillStyle = grad;
+  g.beginPath();
+  g.arc(n / 2, n / 2, n / 2, 0, Math.PI * 2);
+  g.fill();
+  glowCv = cv;
+  return cv;
+}
 
 const hash01 = (x: number, salt: number): number => {
   const s = Math.sin(x * 12.9898 + salt * 78.233) * 43758.5453;
@@ -150,17 +178,12 @@ export function drawBatSweep(ctx: CanvasRenderingContext2D, x: number, y: number
   ctx.translate(x, y);
   ctx.scale(dir < 0 ? -1 : 1, 1);
   FLY.draw(ctx, name, FLY_K);
-  // (a faint glow on its eye, so it reads in the dark)
-  const ex = EYE.x * FLY_K;
-  const ey = EYE.y * FLY_K;
-  const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 9);
-  g.addColorStop(0, 'rgba(255, 240, 170, 0.75)');
-  g.addColorStop(1, 'rgba(255, 240, 170, 0)');
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(ex, ey, 9, 0, Math.PI * 2);
-  ctx.fill();
+  // (a faint glow on its eye, so it reads in the dark: the same glow baked once, ENG-BAT; never a gradient a frame)
+  const glow = eyeGlow();
+  if (glow) {
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2);
+  }
   ctx.restore();
   return true;
 }
@@ -176,6 +199,45 @@ export function drawW8Hide(ctx: CanvasRenderingContext2D, b: { x: number; w: num
   ctx.globalAlpha = inside ? 0.6 : 1;
   ctx.translate(b.x + b.w / 2, b.y + 6);
   DRESS.draw(ctx, look, (b.w * 1.25) / f.w);
+  ctx.restore();
+  return true;
+}
+
+/** the hanging bat is drawn this far under its grip (px) */
+const HANG_DOWN = 4;
+/** the box a hanging bat (drawHangBat, hanging or flapping, either way it faces; `upright`: calmed, turned the right way up) is drawn
+ *  in, its grip at (x, y), from its frames at ROOST_K: what a camera frame and Dot's card keep whole. Its frames hang mostly over their
+ *  anchor; turned upright, under it */
+export function hangBatBox(x: number, y: number, upright = false): { x0: number; x1: number; y0: number; y1: number } {
+  let up = 0, down = 0, half = 0;
+  for (const n of [...FLAP, ...HANG]) {
+    const f = (FRUITBAT_ANIM as Record<string, { w: number; h: number; ax: number; ay: number } | undefined>)[n];
+    if (!f) continue;
+    up = Math.max(up, f.ay);
+    down = Math.max(down, f.h - f.ay);
+    half = Math.max(half, f.ax, f.w - f.ax);
+  }
+  const k = ROOST_K / FRUITBAT_ANIM_UP;
+  // (calmed, drawHangBat's `upright`: the same frame turned the right way up about (x, y + HANG_DOWN): its box mirrored, under the grip)
+  return upright
+    ? { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - down * k, y1: y + HANG_DOWN + up * k }
+    : { x0: x - half * k, x1: x + half * k, y0: y + HANG_DOWN - up * k, y1: y + HANG_DOWN + down * k };
+}
+
+/**
+ * ONE fruit bat hanging at (x, its grip's y): the want kit's bat that wants company (3-9 beat 2; wantArt.ts), from the roost clip's own
+ * frames. `face`: the way it looks (its tell looks at the empty hook); `flap`: its wings open (the not-that, flapping in his face);
+ * `upright`: calmed, the same hang frame turned the right way up, as Pokey hangs (code, not a new painting: the lead's call 12-12).
+ * False while the sheet loads
+ */
+export function drawHangBat(ctx: CanvasRenderingContext2D, x: number, y: number, face: 1 | -1, flap: boolean, upright: boolean, t: number): boolean {
+  if (!ANIM.ready()) return false;
+  const name = flap ? FLAP[Math.floor(t * 12) % FLAP.length] : HANG[Math.floor(t * 4) % HANG.length];
+  ctx.save();
+  ctx.translate(x, y + HANG_DOWN);
+  if (face < 0) ctx.scale(-1, 1);
+  if (upright) ctx.scale(1, -1);
+  ANIM.draw(ctx, name, ROOST_K);
   ctx.restore();
   return true;
 }

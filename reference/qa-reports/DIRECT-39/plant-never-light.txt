@@ -1,0 +1,28 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"kid","setting":"normal","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+kid normal: 0/2 all FAIL
+{"bot":"kid","setting":"easy","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"kid","setting":"easy","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+kid easy: 0/2 all FAIL
+{"bot":"adult","setting":"normal","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"adult","setting":"normal","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+adult normal: 0/2 all FAIL
+{"bot":"adult","setting":"easy","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"adult","setting":"easy","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+adult easy: 0/2 all FAIL
+{"bot":"child","setting":"normal","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"child","setting":"normal","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+child normal: 0/2 all FAIL
+{"bot":"child","setting":"easy","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"child","setting":"easy","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+child easy: 0/2 all FAIL
+{"bot":"middle","setting":"normal","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"middle","setting":"normal","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+middle normal: 0/2 all FAIL
+{"bot":"middle","setting":"easy","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"middle","setting":"easy","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":3,"dodges":4,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+middle easy: 0/2 all FAIL
+{"bot":"expert","setting":"normal","seed":1,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+{"bot":"expert","setting":"normal","seed":2,"end":"time","pass":false,"time":1200,"rescues":0,"wants":{"hangs":1,"sits":4,"dodges":5,"calmed":5},"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":2,"used":2},"stuck":[]}
+expert normal: 0/2 all FAIL
+3-9 plant never:light: 9/9 bot/setting lines FAIL (caught)

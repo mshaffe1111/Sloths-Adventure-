@@ -1,0 +1,20 @@
+# plants on 2602b3973
+## plant: parade runner with a hit box (ParadePiece.hurts)
+not ok 9 - 3-77 normal on the engine: the parade never touches him (no hurt, no push, nothing laid), and runs again after a respawn behind its trigger
+not ok 10 - 3-77 easy on the engine: the parade never touches him (no hurt, no push, nothing laid), and runs again after a respawn behind its trigger
+# pass 8
+# fail 2
+## plant: the softlock guard off (friendsFaults not called in layDirect)
+not ok 3 - THE SOFTLOCK GUARD: a piece on a want the stage does not lay, on a want with no wall on the way, or with its wall past the foot, is refused
+# pass 9
+# fail 1
+## plant: the root pushed into the stage's ropes, not the engine's own
+not ok 5 - 3-77 normal on the engine: the friends come at the foot, bottom to top; the root is in the ENGINE's ropes with its own id (even on a stage laid with none); kept through a respawn; a fresh start has none
+not ok 6 - 3-77 easy on the engine: the friends come at the foot, bottom to top; the root is in the ENGINE's ropes with its own id (even on a stage laid with none); kept through a respawn; a fresh start has none
+# pass 8
+# fail 2
+## plant: a chimney piece that never appears (the step never made whole)
+not ok 5 - 3-77 normal on the engine: the friends come at the foot, bottom to top; the root is in the ENGINE's ropes with its own id (even on a stage laid with none); kept through a respawn; a fresh start has none
+not ok 6 - 3-77 easy on the engine: the friends come at the foot, bottom to top; the root is in the ENGINE's ropes with its own id (even on a stage laid with none); kept through a respawn; a fresh start has none
+# pass 8
+# fail 2

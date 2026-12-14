@@ -74,6 +74,9 @@ export interface GuideLine {
    * breath, not a story aside's long wait, so the people in it talk to each other
    */
   scene?: boolean;
+  /** the wants this line is about (their ids: a want's own point line, the lines its level lays in its beat): when one is calmed the
+   *  line is done, up or waiting (GuideQueue.closeAbout; engine.ts GuideOpts `about`, `closes`) */
+  about?: readonly string[];
   /**
    * it names how many of the goal are still to get ("Still 65 flowers to collect!"): the number is put in as it is when the line is on
    * screen (countedText), not as it was when the engine sent it. The line can wait its turn a while, and he picks more up meanwhile:
@@ -265,6 +268,8 @@ export interface Showing {
 export interface TickEnv {
   /** Pokey is in danger: an animal at hand, falling, hurt */
   danger: boolean;
+  /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
+  away?(l: GuideLine): boolean;
   /** how many times a move has been done in this run of the stage */
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
@@ -547,6 +552,43 @@ export class GuideQueue {
     }
   }
 
+  /**
+   * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
+   * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
+   * about something else (a move tip, a lesson, an aside, a story line) steps aside as a line cut in over does (push): back to the
+   * front of what waits, behind the calmed line, to be said again in full: never lost while it still matters, but it waits as any line
+   * does (`again`, not `back`): a lesson he has passed (env.stale), a move tip whose move he has done, a tip about a thing behind him
+   * is dropped, never said again (job 6b: 3-9's "Slide your thumb down to climb down." came back with him 1,600 px past the vine); a
+   * stage's move tip still ends by its own passing rule (clear); one with no place of its own keeps `at`, his x as it steps aside, as
+   * its place, so walking on past it drops it too (job 7a). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
+   * behind a move tip he could not pass while seated on its bough (job 6)
+   */
+  closeAbout(id: string, line: GuideLine | null, now: number, at?: number): void {
+    this.clear((l) => !!l.about?.includes(id), now, true);
+    if (!line || !line.text || this.has(line.key, line.text)) return;
+    const cur = this.cur;
+    if (cur) {
+      this.events.push({ type: 'end', show: cur, why: 'cut' });
+      // (`at`: his world x as it steps aside. A line with no place of its own keeps that spot as its place (GuideLine.pastX): once he
+      //  has walked on past it (dotBehind.ts BEHIND_PX) it is old news and dropped, never said again; still there, it comes back.
+      //  Job 7a: 3-9's "Slide your thumb down to climb down." came back 1,373 px past the vine: he left the bough on the cub's walk,
+      //  never climbing down, so its lesson never went stale)
+      const back = cur.line.pastX === undefined && at !== undefined && Number.isFinite(at) ? { ...cur.line, pastX: at } : cur.line;
+      this.waiting.push({ line: back, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
+      this.cur = null;
+    }
+    this.begin(line, now, 0);
+  }
+
+  /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */
+  private dropped: GuideLine[] = [];
+  /** take the lines dropped unseen since the last call (DotGuide: a lesson among them is handed back to the engine as untaught) */
+  takeDropped(): GuideLine[] {
+    const d = this.dropped;
+    this.dropped = [];
+    return d;
+  }
+
   /** drop the waiting lines that match (the line up stays) */
   dropWaiting(match: (l: GuideLine) => boolean): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
@@ -601,6 +643,7 @@ export class GuideQueue {
     // had been double jumping)
     // (the next step of a lesson still comes, in its place)
     const skipped: GuideLine[] = [];
+    const before = this.waiting;
     this.waiting = this.waiting.filter((w) => {
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
@@ -609,6 +652,8 @@ export class GuideQueue {
       if (this.calm && w.line.kind === 'danger' && (this.heard.get(norm(w.line.text))?.n ?? 0) >= this.repeatWarn) return false;
       // (nor a warning that says what another said a moment ago, in other words: SAME_TIP's watcher calls)
       if (this.calm && w.line.kind === 'danger' && SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
+      // (job 10: a line about a want that has left the view is over, waiting too)
+      if (w.line.about?.length && env.away?.(w.line)) return false;
       // (ENG-DQ: a general tip about a thing behind him is old news, waiting or cut short: dropped, with its next steps)
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
@@ -637,6 +682,9 @@ export class GuideQueue {
       }
       return env.moveCount(m) <= w.base;
     });
+    // (a line the rules above took out that was never said: handed to the guide as dropped unseen (takeDropped): a lesson among them
+    //  is not taught, and the engine may teach it at the next thing of its kind. ENG-CAM39 job 8: 'taught' means SHOWN)
+    if (this.waiting.length < before.length) for (const w of before) if (!this.waiting.includes(w) && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
     for (const n of skipped) this.push(n, now);
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
@@ -645,6 +693,25 @@ export class GuideQueue {
         this.waiting.splice(this.waiting.indexOf(w), 1);
         this.push(w.line, now);
       }
+    }
+    // (a line about a want whose want has left the view (env.away, about 1 s out) ends; up less than its minimum time it was not seen:
+    //  dropped unseen. Job 10: 3-9's 'Look! It's copying you.' stayed up ~12 s while he walked 2,500 px on, the bat off screen)
+    if (this.cur && this.cur.line.about?.length && env.away?.(this.cur.line)) {
+      const c = this.cur;
+      this.events.push({ type: 'end', show: c, why: 'cleared' });
+      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      this.cur = null;
+      this.endedAt = now;
+    }
+    // (a lesson card up whose move he is now doing (env.stale: the rope's as he grabs it) ends at once; up less than its minimum time it
+    //  was not seen: handed to the guide as dropped unseen, untaught (takeDropped). Job 9b: 3-9's 'Flick up by the post to grab on.'
+    //  came up as he grabbed the root and stayed 2.5 s while he hung)
+    if (this.cur && this.cur.line.source === 'lesson' && env.stale?.(this.cur.line)) {
+      const c = this.cur;
+      this.events.push({ type: 'end', show: c, why: 'cleared' });
+      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      this.cur = null;
+      this.endedAt = now;
     }
     // (ENG-DQ: the level's own line comes in over a general card that has had its minimum time)
     if (this.ownCutIn(now, env)) return this.cur;

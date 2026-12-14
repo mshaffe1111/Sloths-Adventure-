@@ -1,0 +1,27 @@
+# castBots seeds 1-8 at head (fee74e33e) 10:32 PM ET stages: 8-9 8-10
+## 8-9
+castBots 8-9, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 189 lives 51 (foe:boa 167, pit 30, foe:jaguar 43); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 105 lives 1 (foe:boa 81, foe:jaguar 25); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 158 lives 32 (foe:boa 136, foe:jaguar 41, pit 13); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 2/8; under the floor 0; time median 227.6 s (min 151.1); hits 93 lives 1 (foe:boa 76, foe:jaguar 18); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 260 lives 102 (foe:boa 209, foe:jaguar 78, pit 75); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 125 lives 7 (foe:jaguar 42, foe:boa 90); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 163 lives 59 (foe:boa 128, pit 46, foe:jaguar 48); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 92 lives 2 (foe:boa 72, foe:jaguar 22); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 142 lives 44 (foe:jaguar 33, foe:boa 124, pit 29); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+## 8-10
+castBots 8-10, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 8; time median 7.1 s (min 7.1); hits 13 lives 0 (hazard:thing 8, other 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 8/8; under the floor 8; time median 7.1 s (min 7.1); hits 11 lives 0 (hazard:thing 7, other 4); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 8/8; under the floor 8; time median 7.1 s (min 7.1); hits 12 lives 0 (hazard:thing 10, other 2); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 8/8; under the floor 8; time median 7.1 s (min 7.1); hits 11 lives 0 (hazard:thing 10, other 1); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 8/8; under the floor 8; time median 21.8 s (min 16.1); hits 47 lives 4 (hazard:thing 35, other 16); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/8; under the floor 8; time median 14.1 s (min 9.5); hits 21 lives 0 (hazard:thing 15, other 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 8/8; under the floor 8; time median 9.5 s (min 8.2); hits 13 lives 0 (hazard:thing 7, other 6); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 8/8; under the floor 8; time median 8.4 s (min 7.1); hits 13 lives 0 (hazard:thing 8, other 5); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 8/8; under the floor 8; time median 8.1 s (min 7.1); hits 11 lives 0 (hazard:thing 4, other 7); cleared none; told of traps 0/8; first trap sprung 0/8; traps sprung 0/0; turned back 0; left 0
+stage-exit 0
+# end 10:33 PM ET
+EXIT 0

@@ -1,0 +1,51 @@
+== sideways
+"pageErrors":0
+BAT calm 16.5
+  g 16.8 he 3871 bat 3781 4019 view 3408 4577 BAT IN VIEW | he-bat -29
+  g 18.2 he 4257 bat 3781 4019 view 3737 4906 BAT IN VIEW | he-bat 357
+  g 18.8 he 4405 bat 3781 4019 view 3740 4909 BAT IN VIEW | he-bat 505
+  g 19.3 he 4543 bat 3781 4019 view 3741 4910 BAT IN VIEW | he-bat 643
+  g 19.8 he 4681 bat 3781 4019 view 3999 5168 bat partly | he-bat 781
+  g 20.3 he 4828 bat 3781 4019 view 4418 5587 BAT OFF | he-bat 928
+  g 20.8 he 4976 bat 3781 4019 view 4543 5712 BAT OFF | he-bat 1076
+COLLAR calm 127.7 card g 128 delay 0.3 cub lie 14880 ON view 14350 15519
+TIPS SAID:
+   21.3s x5114: DotFlick up by the post to grab on.Skip tips
+   24.4s x5906: DotSlide your thumb to creep along.
+   71.7s x10401: DotTap to punch it when it's close.
+   75.3s x10781: Dot+1Tap to punch it when it's close.
+   103s x14576: DotFlick up into the trunk to grab it.
+   104.4s x14760: Dot+1Flick up into the trunk to grab it.
+   106.4s x14556: DotFlick up to hop up or over.
+   107.9s x14755: Dot+1Flick up to hop up or over.
+   111s x14705: Dot+2Flick up to hop up or over.
+   114s x14585: Dot+1Flick up to hop up or over.
+   120.4s x14502: DotSlide your thumb down to climb down.
+== upright
+"pageErrors":0
+BAT calm 16
+  g 16.3 he 3871 bat 3781 4019 view 3720 4160 BAT IN VIEW | he-bat -29
+  g 17.8 he 4276 bat 3781 4019 view 3795 4320 bat partly | he-bat 376
+  g 18.3 he 4414 bat 3781 4019 view 3818 4458 bat partly | he-bat 514
+  g 18.8 he 4562 bat 3781 4019 view 3905 4605 bat partly | he-bat 662
+  g 19.3 he 4700 bat 3781 4019 view 4138 4793 BAT OFF | he-bat 800
+  g 19.8 he 4838 bat 3781 4019 view 4525 5142 BAT OFF | he-bat 938
+  g 20.3 he 4985 bat 3781 4019 view 4863 5500 BAT OFF | he-bat 1085
+COLLAR calm 126.9 card g 127.1 delay 0.2 cub lie 14880 ON view 14663 15103
+TIPS SAID:
+   20.8s x5123: DotFlick up by the post to grab on.Skip tips
+   22.3s x5520: Dot+1Flick up by the post to grab on.Skip tips
+   23.8s x5896: DotSlide your thumb to creep along.
+   25.2s x6073: Dot+1Slide your thumb to creep along.
+   28.4s x6103: DotSlide your thumb to creep along.
+   74.9s x10761: DotTap to punch it when it's close.
+   76.3s x10761: Dot+1Tap to punch it when it's close.
+   101.8s x14660: DotFlick up into the trunk to grab it.
+   103.5s x14695: Dot+1Flick up into the trunk to grab it.
+   105.5s x14621: DotSlide your thumb down to climb down.
+   107s x14727: Dot+1Slide your thumb down to climb down.
+   112.1s x14621: Dot+2Slide your thumb down to climb down.
+   113.7s x14743: Dot+1Slide your thumb down to climb down.
+   121.5s x14484: DotSlide your thumb down to climb down.
+
+[exited with code 0]

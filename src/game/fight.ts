@@ -230,10 +230,12 @@ export const TRAITS: Record<EnemyType, Traits> = {
   boss: { stomp: false, armor: true, knockResist: 1, stunResist: 1, ko: 'flop', grow: 8 },
   // (the Old Thorn's head on its roof rail: no blow moves it, nothing stomps it; it is lost by hiding and by the light, predators/rail.ts)
   oldThorn: { stomp: false, armor: true, knockResist: 1, stunResist: 1, ko: 'flop', grow: 0 },
+  // (3-9's pangolin mum: nothing beats her, no blow moves her; she is calmed by her want, predators/world3.ts PANGOLIN_MUM)
+  pangolinMum: { stomp: false, armor: true, knockResist: 1, stunResist: 1, ko: 'flop', grow: 0 },
 };
 
 /** distance from an animal's origin down to its feet (the same ground line the drawings use) */
-const FEET: Partial<Record<EnemyType, number>> = { ocelot: 19, jaguar: 24, boa: 16, caiman: 15, tayra: 15, harpy: 16 };
+const FEET: Partial<Record<EnemyType, number>> = { ocelot: 19, jaguar: 24, boa: 16, caiman: 15, tayra: 15, harpy: 16, pangolinMum: 17 };
 
 /** the drawn body, as a rect (no generosity) */
 export function bodyRect(e: Enemy): Rect {

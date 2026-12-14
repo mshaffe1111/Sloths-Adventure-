@@ -1,0 +1,22 @@
+# draw-toys at d59cb7840 base db2b3351a (5:29 PM)
+draw check: 3-79, 3-78 at q0, upright and sideways, 4 spots each
+[land 22:30:36] 3-79 land 37s 4 spots, 32 counted frames, 96 sites 
+[port 22:30:36] 3-79 port 38s 4 spots, 31 counted frames, 136 sites 
+[land 22:31:15] 3-78 land 39s 4 spots, 32 counted frames, 94 sites 
+[port 22:31:16] 3-78 port 41s 4 spots, 32 counted frames, 90 sites 
+
+✓ 3-79 port
+  note shrunkOver2_5x 2.00 at spot 2 (x 3325) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-78 port
+✓ 3-79 land
+  note shrunkOver2_5x 7.00 at spot 3 (x 3325) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 3-78 land
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (96 s; raw results in /tmp/drawcheck-gFJnUa)
+EXIT 0

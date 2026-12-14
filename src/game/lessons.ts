@@ -316,9 +316,11 @@ export interface LessonScene {
   /** the hero */
   px: number;
   py: number;
+  /** he hangs on a rope now (the rope lesson's move is being done: it is not picked, and one waiting is stale) */
+  hanging?: boolean;
   /** the part of the world on screen */
   view: { x0: number; x1: number; y0: number; y1: number };
-  enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean }[];
+  enemies: { type: string; x: number; y: number; defeated: boolean; stompable?: boolean; kitWant?: string }[];
   collectibles: { type: string; x: number; y: number; collected: boolean; hidden?: boolean }[];
   vines: { x: number; topY: number; bottomY: number; vineType?: string }[];
   platforms: { x: number; y: number; width: number; type: string; broken?: boolean }[];
@@ -342,7 +344,7 @@ export interface LessonScene {
 }
 
 /** what a lesson's done-check reads: the stage's things (their collected and defeated flags) and his hearts */
-export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp'> {
+export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp' | 'hanging'> {
   enemies: readonly { type: string; defeated: boolean }[];
   collectibles: readonly { type: string; collected: boolean }[];
 }
@@ -381,7 +383,9 @@ export function lessonDone(id: LessonId, s: LessonState): boolean {
 
 /** a lesson picked (or queued) a moment ago is no longer wanted: its thing has been done, or (the heart's) he is not hurt now */
 export function lessonStale(id: LessonId, s: LessonState): boolean {
-  return lessonDone(id, s) || (id === 'heart' && !lessonHurt(s));
+  // (a move he is doing now is not taught: the rope's while he hangs (job 9b: 'Flick up by the post to grab on.' came up with him
+  //  already hanging on 3-9's root))
+  return lessonDone(id, s) || (id === 'heart' && !lessonHurt(s)) || (id === 'rope' && !!s.hanging);
 }
 
 /** the lesson a guide line belongs to (its key is `lesson:<id>:<step>`), or null for any other line */
@@ -409,8 +413,31 @@ export const SWING_SPAN = { grabX: 60, below: 30 } as const;
 export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
 
+/**
+ * The ropes the rope lesson may be taught at: not one he has hung on this run (he has done its move there: taught late at the same
+ * rope it would be old news; it stays untaught for the next rope). Job 9b
+ */
+export function ropesToTeach<R extends { id: number }>(ropes: readonly R[], hung: ReadonlySet<number>): R[] {
+  return hung.size ? ropes.filter((r) => !hung.has(r.id)) : (ropes as R[]);
+}
+
+/** where the thing the last picked lesson is about stands (world x), or undefined (a lesson with no one place): pickLesson writes it */
+let pickedAt: number | undefined;
+/**
+ * The world x of the thing the lesson pickLesson last returned is about (the foe, the vine, the edge, the flag ...), or undefined.
+ * The engine sends it with the lesson (onLesson), and her line carries it as its place (GuideLine.pastX): once he is BEHIND_PX past
+ * it, the line is old news and dropped (dotBehind.ts), never said late. ENG-CAM39 job 8: 3-9's flag lesson waited behind a story line
+ * and was said ~1,000 px past the flag
+ */
+export const lessonPickedAt = (): number | undefined => pickedAt;
+
 /** the lesson to show now, if something new is close ahead; the foe lesson first, then the rest by how soon they matter */
 export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonId | null {
+  pickedAt = undefined;
+  const pin = (id: LessonId, x: number): LessonId => {
+    pickedAt = x;
+    return id;
+  };
   const onScreen = (x: number, y: number) => x >= s.view.x0 && x <= s.view.x1 && y >= s.view.y0 - 40 && y <= s.view.y1 + 40;
   const near = (x: number, y: number, r: number) => Math.abs(x - s.px) <= r && Math.abs(y - s.py) <= NEAR.dy && onScreen(x, y);
   // (a lesson whose thing he has done already is not wanted: lessonDone)
@@ -419,14 +446,19 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   for (const e of s.enemies) {
     if (e.defeated || e.type === 'boss' || !near(e.x, e.y, NEAR.foe)) continue;
     if (s.ownTeach?.(e)) continue;
-    if (want('foe')) return 'foe';
-    if (e.type === 'eagle' && want('eagle')) return 'eagle';
+    // (an animal laid under a WANT (Enemy.kitWant: 3-9's jaguar cub, the pangolin mum) is someone to calm, never to fight: no fight lesson
+    //  is about it, calmed or not. ENG-CAM39 job 5: "Big ones take several hits" came 2-3 times on the cub's vine and held her collar
+    //  line ~7 s, the cub off screen by then)
+    if (e.kitWant) continue;
+    if (want('foe')) return pin('foe', e.x);
+    if (e.type === 'eagle' && want('eagle')) return pin('eagle', e.x);
     // (not World 5's ground spiders, which a stomp does beat: Dot had just said "or stomp it" when this said "Don't stomp this one")
-    if (NO_STOMP.has(e.type) && !e.stompable && want('nostomp')) return 'nostomp';
-    if (TOUGH.has(e.type) && want('tough')) return 'tough';
+    if (NO_STOMP.has(e.type) && !e.stompable && want('nostomp')) return pin('nostomp', e.x);
+    if (TOUGH.has(e.type) && want('tough')) return pin('tough', e.x);
   }
   // (a swinging vine before the gap: the gap it hangs over is crossed by the vine, and the lesson that crossing needs is the swing's)
-  if (want('swing') && s.vines.some((v) => v.vineType !== 'tree_climb' && near(v.x, Math.max(v.topY, Math.min(v.bottomY + SWING_SPAN.below, s.py)), NEAR.thing + SWING_SPAN.grabX))) return 'swing';
+  { const sv = want('swing') ? s.vines.find((v) => v.vineType !== 'tree_climb' && near(v.x, Math.max(v.topY, Math.min(v.bottomY + SWING_SPAN.below, s.py)), NEAR.thing + SWING_SPAN.grabX)) : undefined;
+    if (sv) return pin('swing', sv.x); }
   if (want('gap')) {
     const ps = s.platforms.filter((p) => !p.broken && p.type !== 'drift' && Math.abs(p.y - s.py) <= 120 && p.x + p.width >= s.px - 60).sort((a, b) => a.x - b.x);
     for (let i = 0; i + 1 < ps.length; i++) {
@@ -435,7 +467,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
       if (s.vines.some((v) => v.vineType !== 'tree_climb' && v.x > edge && v.x < ps[i + 1].x)) continue;
       // (not at a puzzle room's pieces: a jump's lesson there points at the answer)
       if ((s.rooms ?? []).some((r) => edge >= r.x0 - 40 && edge <= r.x1 + 40)) continue;
-      if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return 'gap';
+      if (ps[i + 1].x - edge > 60 && edge >= s.px && edge - s.px <= NEAR.thing && onScreen(edge, s.py)) return pin('gap', edge);
     }
   }
   // (a trunk whose top is a floor, on the floor he stands on: the way on can be down it, and a top flush with the floor reads as a stump;
@@ -443,18 +475,22 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   const atWayDownTop = (v: LessonScene['vines'][number]) => s.py >= v.topY - 12 && s.py <= v.topY + 14 && wayDownTrunk(v, s.platforms);
   // (at such a top the way on is down: the climb down first, and the grab is never asked of that trunk, there is no trunk to flick up
   // into, he stands on it. 3-1 seed 4 Easy sideways: 'Flick up into the trunk to grab it.' held the bubble at the first trunk-down)
-  if (want('climbdown') && s.vines.some((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY))) return 'climbdown';
-  if (want('climb') && s.vines.some((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v))) return 'climb';
+  { const cd = want('climbdown') ? s.vines.find((v) => Math.abs(v.x - s.px) <= NEAR.climb && atWayDownTop(v) && onScreen(v.x, v.topY)) : undefined;
+    if (cd) return pin('climbdown', cd.x); }
+  { const cl = want('climb') ? s.vines.find((v) => v.vineType === 'tree_climb' && Math.abs(v.x - s.px) <= NEAR.climb && s.py >= v.topY - 40 && s.py <= v.bottomY + 90 && onScreen(v.x, s.py) && !atWayDownTop(v)) : undefined;
+    if (cl) return pin('climb', cl.x); }
   // a rope: one of its ends (where its post stands, on a ledge) close by, at about his height
-  if (want('rope') && (s.ropes ?? []).some((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60))) return 'rope';
+  { const rp = want('rope') && !s.hanging ? (s.ropes ?? []).find((r) => near(r.x0, r.g0, NEAR.climb + 60) || near(r.x1, r.g1, NEAR.climb + 60)) : undefined;
+    if (rp) return pin('rope', near(rp.x0, rp.g0, NEAR.climb + 60) ? rp.x0 : rp.x1); }
   for (const p of s.platforms) {
     if (p.broken) continue;
     const cx = p.x + p.width / 2;
-    if (p.type === 'bouncy' && want('bounce') && near(cx, p.y, NEAR.thing)) return 'bounce';
-    if (p.type === 'fragile' && want('crumble') && near(cx, p.y, NEAR.thing)) return 'crumble';
-    if (p.type === 'moving' && want('moving') && near(cx, p.y, NEAR.thing)) return 'moving';
+    if (p.type === 'bouncy' && want('bounce') && near(cx, p.y, NEAR.thing)) return pin('bounce', cx);
+    if (p.type === 'fragile' && want('crumble') && near(cx, p.y, NEAR.thing)) return pin('crumble', cx);
+    if (p.type === 'moving' && want('moving') && near(cx, p.y, NEAR.thing)) return pin('moving', cx);
   }
-  if (want('water') && s.rivers.some((r) => (r.x0 <= s.px + NEAR.thing && r.x1 >= s.px - 40) && s.py >= 0 && Math.abs(r.x0 - s.px) <= 500 && waterNear(r, s.px, s.py, s.platforms))) return 'water';
+  { const rv = want('water') ? s.rivers.find((r) => (r.x0 <= s.px + NEAR.thing && r.x1 >= s.px - 40) && s.py >= 0 && Math.abs(r.x0 - s.px) <= 500 && waterNear(r, s.px, s.py, s.platforms)) : undefined;
+    if (rv) return pin('water', rv.x0); }
   const col = (types: string[]) => s.collectibles.find((c) => !c.collected && types.includes(c.type) && near(c.x, c.y, NEAR.thing));
   if (want('cage') && col(['cage'])) return 'cage';
   if (want('power') && col(POWERS)) return 'power';
@@ -463,7 +499,8 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   // (a relic he can see, up high, as the lesson says: not one hidden in a fern, which 3-6's lesson pointed at, DOT-15)
   if (want('idol') && s.collectibles.some((c) => !c.collected && !c.hidden && c.type === 'relic' && c.y < s.py - 80 && near(c.x, c.y, NEAR.thing + 120))) return 'idol';
   if (want('fruit') && col(FRUIT)) return 'fruit';
-  if (want('checkpoint') && s.checkpoints.some((c) => c.reached && near(c.x, c.y, NEAR.thing))) return 'checkpoint';
+  { const cp = want('checkpoint') ? s.checkpoints.find((c) => c.reached && near(c.x, c.y, NEAR.thing)) : undefined;
+    if (cp) return pin('checkpoint', cp.x); }
   if (want('shrine') && col(['exit_totem'])) return 'shrine';
   return null;
 }

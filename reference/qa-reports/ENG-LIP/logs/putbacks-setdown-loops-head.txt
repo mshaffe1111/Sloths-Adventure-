@@ -1,0 +1,55 @@
+== cast:middle:normal:4-2:4: shrine, rescues 1, lives 17, stuck [{"x":25921,"what":"set down here 8 times"}]
+  t 193.433 put back 24811,497 -> 24867,515 hp 5->5; took off t 192.967 at x 24691 on #164 solid vx 267.7 vy -576.7 R J
+  t 197.467 put back 25913,760 -> 22481,583 hp 5->5; took off t 192.967 at x 24691 on #164 solid vx 267.7 vy -576.7 R J
+  t 199.633 put back 22806,515 -> 22850,522 hp 5->5; took off t 199.033 at x 22663 on #157 solid vx 86.7 vy -576.7 R J
+  t 203.9 put back 23882,757 -> 22481,583 hp 5->5; took off t 199.033 at x 22663 on #157 solid vx 86.7 vy -576.7 R J
+  t 205.4 put back 22793,497 -> 22836,506 hp 5->5; took off t 204.933 at x 22674 on #157 solid vx 267.7 vy -576.7 R J
+  t 209.567 put back 23872,761 -> 22481,583 hp 5->5; took off t 204.933 at x 22674 on #157 solid vx 267.7 vy -576.7 R J
+  t 211.2 put back 22756,489 -> 22811,512 hp 5->5; took off t 210.767 at x 22646 on #157 solid vx 285 vy -576.7 R J
+  t 215.233 put back 23868,754 -> 22481,583 hp 5->5; took off t 210.767 at x 22646 on #157 solid vx 285 vy -576.7 R J
+  t 216.833 put back 22784,502 -> 22826,512 hp 5->5; took off t 216.333 at x 22655 on #157 solid vx 267.7 vy -576.7 R J
+  t 221.033 put back 23886,753 -> 22481,583 hp 5->5; took off t 216.333 at x 22655 on #157 solid vx 267.7 vy -576.7 R J
+  t 222.867 put back 22738,482 -> 22791,502 hp 5->5; took off t 222.5 at x 22646 on #157 solid vx 285 vy -576.7 R J
+  t 226.6 put back 23861,759 -> 26016,583 hp 5->5; took off t 222.5 at x 22646 on #157 solid vx 285 vy -576.7 R J
+  put-backs 60, near the stuck places 12
+== cast:kid:normal:4-5:2: shrine, rescues 1, lives 14, stuck [{"x":24241,"what":"set down here 3 times"}]
+  t 144.167 put back 21522,497 -> 21566,515 hp 5->5; took off t 143.733 at x 21411 on #105 solid vx 267.7 vy -576.7 R J
+  t 147.467 put back 22390,596 -> 22431,572 hp 5->5; took off t 146.833 at x 22224 on #106 solid vx 285 vy -576.7 R J
+  t 154.133 put back 23598,767 -> 21243,583 hp 5->5; took off t 153.3 at x 23434 on #109 solid vx 285 vy 166.7 R
+  t 155.533 put back 21528,485 -> 21577,505 hp 5->5; took off t 155.133 at x 21426 on #105 solid vx 285 vy -576.7 R J
+  t 158.967 put back 22389,761 -> 21243,583 hp 5->5; took off t 158.233 at x 22196 on #106 solid vx 267.7 vy -576.7 R J
+  t 160.8 put back 21647,554 -> 21690,556 hp 5->5; took off t 160.2 at x 21491 on #105 solid vx 267.7 vy -576.7 R J
+  t 164.567 put back 22368,497 -> 22419,485 hp 5->5; took off t 164.033 at x 22228 on #106 solid vx 285 vy 166.7 R
+  t 171.367 put back 23551,442 -> 23602,435 hp 5->5; took off t 170.7 at x 23406 on #109 solid vx 285 vy -576.7 J
+  t 175.567 put back 24247,751 -> 21243,583 hp 5->5; took off t 174.8 at x 24044 on #110 solid vx 285 vy -576.7 R J
+  t 177.767 put back 21750,777 -> 21243,583 hp 5->5; took off t 177.067 at x 21564 on #105 solid vx 285 vy -576.7 J
+  t 180.2 put back 21740,757 -> 24484,583 hp 5->5; took off t 179.267 at x 21564 on #105 solid vx 285 vy -576.7 J
+  put-backs 40, near the stuck places 11
+== cast:adult:normal:6-3:2: shrine, rescues 3, lives 12, stuck [{"x":9065,"what":"set down here 3 times"},{"x":25632,"what":"set down here 3 times"}]
+  t 33.333 put back 5120,559 -> 5160,549 hp 5->5; took off t 33.3 at x 5120 on #25 solid vx 0 vy 0 R J
+  t 34.267 put back 5160,351 -> 5160,324 hp 5->5; took off t 33.3 at x 5120 on #25 solid vx 0 vy 0 R J
+  t 40.267 put back 5939,559 -> 6638,264 hp 5->5; took off t 40.233 at x 5939 on #28 solid vx 0 vy 83.3
+  t 43.533 put back 7477,517 -> 7527,509 hp 5->5; took off t 42.9 at x 7311 on #34 solid vx 285 vy -576.7 R J
+  t 48.667 put back 8158,418 -> 8158,389 hp 5->5; took off t 47.8 at x 8165 on #36 solid vx 0 vy 0 J
+  t 52.6 put back 9061,830 -> 7089,524 hp 5->5; took off t 51.7 at x 8821 on #39 solid vx 267.7 vy -576.7 R J
+  t 54.867 put back 7614,819 -> 7089,524 hp 5->5; took off t 53.9 at x 7355 on #34 solid vx 285 vy -576.7 J
+  t 57.5 put back 7715,836 -> 9270,496 hp 5->5; took off t 56.167 at x 7355 on #34 solid vx 285 vy -576.7 J
+  t 112.067 put back 20439,413 -> 20493,434 hp 5->5; took off t 111.567 at x 20310 on #90 solid vx 285 vy -576.7 R J
+  t 120.867 put back 22399,839 -> 20058,489 hp 5->5; took off t 120 at x 22168 on #96 solid vx 285 vy -576.7 R J
+  t 123.067 put back 20564,442 -> 20620,443 hp 5->5; took off t 122.5 at x 20417 on #90 solid vx 285 vy -576.7 R J
+  t 130.4 put back 22132,391 -> 22177,411 hp 5->5; took off t 130 at x 22031 on #96 solid vx 285 vy -576.7 R J
+  t 134.667 put back 22976,383 -> 22976,354 hp 5->5; took off t 133.8 at x 22983 on #98 solid vx 0 vy 0 R J
+  t 137.067 put back 23628,413 -> 23675,432 hp 5->5; took off t 136.567 at x 23499 on #101 solid vx 267.7 vy -576.7 R J
+  put-backs 38, near the stuck places 17
+== cast:adult:normal:6-7:3: shrine, rescues 1, lives 7, stuck [{"x":14688,"what":"set down here 3 times"}]
+  t 62.433 put back 8585,485 -> 8585,456 hp 5->5; took off t 61.567 at x 8592 on #31 solid vx 0 vy 0 R J
+  t 66.633 put back 9548,608 -> 9587,577 hp 5->5; took off t 65.967 at x 9373 on #35 solid vx 285 vy -576.7 R J
+  t 69.767 put back 10070,511 -> 10109,501 hp 5->5; took off t 69.733 at x 10070 on #36 solid vx 0 vy 0 J
+  t 70.733 put back 10109,295 -> 10109,266 hp 5->5; took off t 69.733 at x 10070 on #36 solid vx 0 vy 0 J
+  t 72.3 put back 10531,620 -> 10540,591 hp 5->5; took off t 71.767 at x 10393 on #37 solid vx 267.7 vy 166.7 R
+  t 85.333 put back 12972,515 -> 13015,532 hp 5->5; took off t 84.833 at x 12843 on #51 solid vx 285 vy -576.7 R J
+  t 90.433 put back 13783,485 -> 13783,456 hp 5->5; took off t 89.567 at x 13790 on #53 solid vx 0 vy 0 R J
+  t 93.933 put back 14681,823 -> 12716,591 hp 5->5; took off t 93.033 at x 14442 on #56 solid vx 285 vy -576.7 R J
+  t 96.133 put back 13222,825 -> 12716,591 hp 5->5; took off t 95.3 at x 13001 on #51 solid vx 267.7 vy -576.7 R J
+  t 98.1 put back 13157,823 -> 14942,511 hp 5->5; took off t 97.2 at x 12918 on #51 solid vx 285 vy -576.7 R J
+  put-backs 43, near the stuck places 10

@@ -1,0 +1,8 @@
+SEEN null []
+CARD ff4404e8e 08-collar upright: NOT SHOWN card none ""; him 90..144 x 459..562; subject -53..83 x 490..571; answer none; card over him no, over it no, over the answer no -> FAIL; he at 15760, zoom 0.886
+VIEW {"view":[15628,16068],"cub":{"x":15645,"y":1046,"part":"done","phase":"calm"},"px":15760}
+SEEN null []
+CARD ff4404e8e 08-collar sideways: NOT SHOWN card none ""; him 293..336 x 139..223; subject 178..289 x 164..230; answer none; card over him no, over it no, over the answer no -> FAIL; he at 15760, zoom 0.722
+VIEW {"view":[15324,16493],"cub":{"x":15648,"y":1046,"part":"done","phase":"calm"},"px":15760}
+no page errors
+EXIT 0
