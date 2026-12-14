@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -75,6 +75,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
    touched.ts misses whole-tree text readers (fonts.test) when a new src file is added (12-12: ENG-39B's bare font got past two runs);
    accept.ts picks the alphabetically first log with the tag + hash (ENG-CI 12-12); accept.ts reads an inherited red against a
    base log (ENG-TOOLS 12-12); the stray branch t-eng-39b-kit (Matt deletes; the lead deletes no branches); seedlist's count line split by refusal reason (it calls every probe refusal 'no way to the exit'); castBots PASS reads dark.unlit; dead-time measure counts World 3's actions; registrycheck fails on a fixed id still known-listed;
+   a laid line on a moment is held while he sits on a want seat (engine hint loop; DIRECT-39 12-13); a want's calmed line waits behind
+   an unrelated card (a wayside aside) instead of going first (job 4's rule 'goes first behind a line about something else');
    the engine's hint loop says only the LAST of several laid lines due in one frame, silently (engine.ts ~3614; DIRECT-39 12-13: two
    lines on one moment); the 3-9 collar card was missed by the lead's 4:20 PM look (checked the line, not its subject);
    the bots have NO frond/patience skill (ENG-TOOLS 12-12: 4-1 0/40 bot passes on main), with 4-3's pieces (the bud is a patience kind);
@@ -176,3 +178,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   0 times both shapes; her collar card still ~3 s after the calm, cub off screen for a quick adult. RULED: her collar line becomes the
   cub's own calmed line (shown at once on the calm, job 4's path); DIRECT-39 re-lays (hard stop 8:30 PM). ENG-FALL2 at its 3 h: touched
   556/557, reds = the three inherited, line for line; lock then castBots; it pushes the exact next step at 8:09 if cut.
+- 7:19 PM DIRECT-39 (c89c225d4; her collar line = the cub's calmed line): SIDEWAYS PASS (her card on the calm, the cub beside him);
+  UPRIGHT FAIL: Pokey's wayside aside (at 'half') slipped in 2 s before the calm and held 5 s. RULED: the aside on want:cub:done
+  (after "Meeca said be kind to them."). Two engine behaviours to the list (moment lines held while seated; a calmed line waits behind
+  an aside). ENG-FALL2 touched DONE: 554/557, the 3 reds = base line for line (REPORTED); lock running.
