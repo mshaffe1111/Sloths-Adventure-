@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -263,3 +263,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   firstTimerBot.test:125 (the old 4-1's knot pulley lift room) RULED (a): ENG-W4 job 1d re-hosts the case on a lift-room toy (planted),
   no live stage moves. CARRIED engine cleanup: delete the dead old-builder paths once their levels are direct (protoStage plan '4-1' cliff,
   plan '3-9' ring, plan '1-9'), re-hosting their pieces on toys (11d's ring fixture then moves to a toy).
+- 3:38 PM: DIRECT-41 REPORTED: upright, rock A's shadow + overhang + Pokey in one screen (its round-3 stills 04-06); SIDEWAYS the overhang
+  slab (240 up, over the 214 flown climb) sits partly behind the progress bar (sideways HUD band ~118 world px over 540 shown). RULED (c):
+  an ENGINE camera job, sideways framing that shows a laid overhang over him (one fix for every overhang level), planned for ENG-CAM39
+  (the 3-9 camera's builder) on its own branch from ENG-W4's job 1 hash once 11e/11d are done; (b) placing the shelter to dodge the HUD
+  REFUSED. DIRECT-41 names it rough until then; its final sideways overhang stills after (c).
