@@ -41,22 +41,28 @@ test('a calmed want: its teach card (up, waiting to be tapped) and its point lin
   assert.ok(waiting.includes(other.key), 'a line about something else still waits');
 });
 
-test("a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first", () => {
+test("a calmed want while a line about something else is up (a move tip): its calmed line is up AT ONCE; the move tip steps aside to the front of what waits and is still said after (job 6)", () => {
   const q = new GuideQueue(true);
   q.readDone = true;
-  const other = line('Can we hurry? Just a little?');
-  const teach = line("It's scared of us. Let's show it we're not scary.", ['cub']);
+  const tip: GuideLine = { key: 'engine:Slide your thumb down to climb down.', text: 'Slide your thumb down to climb down.', kind: 'teach', who: 'Dot', source: 'engine', move: 'climbdown' as never };
   const later = line('Then somebody should go.');
-  q.push(other, 0);
+  const teach = line("It's scared of us. Let's show it we're not scary.", ['cub']);
+  q.push(tip, 0);
   const t = upBy(q, 0);
+  assert.equal(q.cur?.line.key, tip.key, 'the move tip is up');
   q.push(later, t + 200);
   q.push(teach, t + 300);
-  const calmed = line('There. Brave cub.', ['cub']);
+  const calmed = line('Pokey. He is wearing one. He is only little.', ['cub']);
   q.closeAbout('cub', calmed, t + 1000);
-  assert.equal(q.cur?.line.key, other.key, 'the line up about something else stays');
+  assert.equal(q.cur?.line.key, calmed.key, 'the calmed line is up at once');
+  assert.equal(q.cur?.startedAt, t + 1000);
   const waiting = (q as unknown as { waiting: Array<{ line: GuideLine; seq: number }> }).waiting.slice().sort((a, b) => a.seq - b.seq).map((w) => w.line.key);
   assert.ok(!waiting.includes(teach.key), 'its teach line is gone');
-  assert.equal(waiting[0], calmed.key, `its calmed line goes first: ${waiting.join(', ')}`);
+  assert.equal(waiting[0], tip.key, `the move tip waits first, behind the calmed line: ${waiting.join(', ')}`);
+  // (and it is said after: never lost)
+  let back = false;
+  for (let u = t + 1100; u < t + 60000 && !back; u += 100) back = q.tick(u, ENV)?.line.key === tip.key || q.cur?.line.key === tip.key;
+  assert.ok(back, 'the move tip comes back and is said');
 });
 
 test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {

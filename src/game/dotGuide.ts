@@ -552,15 +552,22 @@ export class GuideQueue {
 
   /**
    * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
-   * tapped too, is done at once, and its calmed line (`line`, when it has one) is said at once, while the animal is in view, unless a
-   * line about something else is up: then it goes in front of what waits. ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s
-   * behind the bat's own teach card, and came with the bat off the screen
+   * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
+   * about something else (a move tip, a lesson, an aside, a story line) steps aside as a line cut in over does (push): back to the
+   * front of what waits, behind the calmed line, to be said again in full: never lost, and a move tip still ends by its own passing
+   * rule (clear). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
+   * behind a move tip he could not pass while seated on its bough (job 6)
    */
   closeAbout(id: string, line: GuideLine | null, now: number): void {
     this.clear((l) => !!l.about?.includes(id), now, true);
     if (!line || !line.text || this.has(line.key, line.text)) return;
-    if (!this.cur) this.begin(line, now, 0);
-    else this.waiting.push({ line, until: now + waitFor(line), seq: -++this.seq });
+    const cur = this.cur;
+    if (cur) {
+      this.events.push({ type: 'end', show: cur, why: 'cut' });
+      this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, back: true });
+      this.cur = null;
+    }
+    this.begin(line, now, 0);
   }
 
   /** drop the waiting lines that match (the line up stays) */
