@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -277,3 +277,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 8:29 PM ENG-BAT homing path (3-80 toy, a real act): calmed at x 1760 y 695.3, home (1760, 560) in 1.93 s, x 1760 at every sample:
   straight up its trunk (READ by the lead). It also merged a9f320002 into its branch (481ad1d73: not needed, DIRECT-39 holds both;
   told to stop the re-runs and go idle; no rewrite). Lanes now: ENG-CAM39 (8b(ii), hard stop 9:30 PM), DIRECT-39 (waits), REL-1213 (waits).
+- 8:39 PM LANE LOOK 9. ENG-CAM39 (its own events READ): job 8's 8 lesson runs (1-1 + 3-9, base vs fix, both shapes) in flight, ~40 min
+  from 8:11; then the 8b(i) sideways bat frame + drawcheck 3-9 on a9f320002; then a queue-event trace (GuideQueue.drain hooked: every
+  start/end and why) for 8b(ii): its first read of job 7's log says the hurry card holds steady from g 80.4 and only the +N badge comes
+  and goes (so maybe no real restart). Final touched/lock on a9f320002 running. DIRECT-39 idle at 1c4400b4b. ENG-BAT done.
+  REL-1213 waits. Lane look 10 armed 9:08 PM.
