@@ -197,3 +197,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   ledge, nothing covered: FIXED. ONE FLAW (REPORTED, sideways card-18): job 6's re-queued "Slide your thumb down to climb down." tip
   is said again at 137.4 s, ~1,600 px past the vine. Not shipped: JOB 6b to ENG-CAM39 (a waiting move tip is dropped once he has passed
   its spot; hard stop 8:15 PM); DIRECT-39 merges it and re-shoots (hard stop 9:00 PM). 3-9's "push" still ~12:30 AM or the morning.
+- 7:41 PM ENG-CAM39 job 6b code a352cc8b3 (closeAbout puts the stepped-aside line back as 'again', not 'back', so env.stale and
+  a done move drop it; wantLines.test 7/8 -> 8/8, REPORTED; the lead READ the diff and the queue's back/again rules, dotGuide.ts 414/631/643).
+  Forwarded to DIRECT-39 at once (merge, re-shoot both shapes, list every move tip with his x and its spot); ENG-CAM39's own checks run beside.
