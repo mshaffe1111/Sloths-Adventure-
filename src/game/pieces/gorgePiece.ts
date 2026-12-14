@@ -73,12 +73,12 @@ class GorgePiece implements StagePiece {
           ctx.restore();
         } else ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
       }
-      // (over each bare root, its cap: centred on the end, its foot LIP_CAP.foot under the lip's top, mirrored with its lip)
+      // (over each bare root, its cap: its centre on the end, LIP_CAP.mid under the lip's top, mirrored with its lip)
       const cap = gorgePic('root');
       if (!cap) return;
       const C = GORGE_ART.root;
       for (const c of this.caps) {
-        const x0 = c.x - C.w / 2, y0 = c.y + LIP_CAP.foot - C.h;
+        const x0 = c.x - C.w / 2, y0 = c.y + LIP_CAP.mid - C.h / 2;
         if (x0 + C.w < vx0 || x0 > vx1 || y0 + C.h < vy0 || y0 > vy1) continue;
         if (c.flip) {
           ctx.save();

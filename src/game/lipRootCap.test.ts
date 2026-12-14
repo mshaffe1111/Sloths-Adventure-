@@ -59,8 +59,9 @@ test('the World 4 piece draws the cap over each bare root, once at a joint, at i
   const caps = calls.filter((c) => c.img.src.includes('lip-root'));
   assert.equal(caps.length, 2, `one at the pair's joint, one at the floating lip's root: ${caps.length}`);
   const C = GORGE_ART.root;
-  // (the floating lip's, not mirrored: centred on its root, its foot LIP_CAP.foot under the lip's top, at its world size)
-  assert.ok(caps.some((c) => c.args.length === 4 && c.args[0] === floating.x - C.w / 2 && c.args[1] === floating.y + LIP_CAP.foot - C.h && c.args[2] === C.w && c.args[3] === C.h), JSON.stringify(caps.map((c) => c.args)));
+  // (the floating lip's, not mirrored: its centre on its root, LIP_CAP.mid under the lip's top, at its world size; its top within a few px
+  //  of the lip's top: part of the ledge, never a column on it)
+  assert.ok(caps.some((c) => c.args.length === 4 && c.args[0] === floating.x - C.w / 2 && c.args[1] === floating.y + LIP_CAP.mid - C.h / 2 && Math.abs(c.args[1] - floating.y) <= 10 && c.args[2] === C.w && c.args[3] === C.h), JSON.stringify(caps.map((c) => c.args)));
   // (drawn art only: the stage's platforms are as they were)
   assert.equal(stage.platforms.length, before);
 });
