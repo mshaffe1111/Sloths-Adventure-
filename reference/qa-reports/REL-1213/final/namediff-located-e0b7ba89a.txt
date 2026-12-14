@@ -1,0 +1,203 @@
++ 3-77 easy 390x844: as the bats bring the root, it and its bats are under the HUD band and  -> src/game/friendsCamera.test.ts
++ 3-77 easy 780x360: as the bats bring the root, it and its bats are under the HUD band and  -> src/game/friendsCamera.test.ts
++ 3-77 easy 844x390: as the bats bring the root, it and its bats are under the HUD band and  -> src/game/friendsCamera.test.ts
++ 3-77 easy on the engine: the friends come at the foot, bottom to top; the root is in the E -> src/game/friendsRow.test.ts
++ 3-77 easy on the engine: the parade never touches him (no hurt, no push, nothing laid), an -> src/game/friendsRow.test.ts
++ 3-77 easy: lays CLEAN (validateStage []); its step and lit ledge laid broken, its root not -> src/game/friendsRow.test.ts
++ 3-77 normal 390x844: as the bats bring the root, it and its bats are under the HUD band an -> src/game/friendsCamera.test.ts
++ 3-77 normal 780x360: as the bats bring the root, it and its bats are under the HUD band an -> src/game/friendsCamera.test.ts
++ 3-77 normal 844x390: as the bats bring the root, it and its bats are under the HUD band an -> src/game/friendsCamera.test.ts
++ 3-77 normal on the engine: the friends come at the foot, bottom to top; the root is in the -> src/game/friendsRow.test.ts
++ 3-77 normal on the engine: the parade never touches him (no hurt, no push, nothing laid),  -> src/game/friendsRow.test.ts
++ 3-77 normal: lays CLEAN (validateStage []); its step and lit ledge laid broken, its root n -> src/game/friendsRow.test.ts
++ 3-77 on the engine: a fresh start lays the chimney empty again (its step broken, its root  -> src/game/friendsRow.test.ts
++ 3-78 easy: 1 punches on the salamander are its wrong tries: Dot points, its line said; a l -> src/game/wantTries.test.ts
++ 3-78 normal: 2 punches on the salamander are its wrong tries: Dot points, its line said; a -> src/game/wantTries.test.ts
++ 3-79 easy: 1 taps by the mum with empty hands are her wrong tries: Dot points, her line sa -> src/game/wantTries.test.ts
++ 3-79 easy: coming down onto her is her wrong try 'stomp' -> src/game/wantTries.test.ts
++ 3-79 easy: walking into her again and again, and bringing her the pup, never count (GREEN) -> src/game/wantTries.test.ts
++ 3-79 normal: 2 taps by the mum with empty hands are her wrong tries: Dot points, her line  -> src/game/wantTries.test.ts
++ 3-79 normal: coming down onto her is her wrong try 'stomp' -> src/game/wantTries.test.ts
++ 3-79 normal: walking into her again and again, and bringing her the pup, never count (GREE -> src/game/wantTries.test.ts
++ 3-80 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-80 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-80 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-80 easy: lays CLEAN (validateStage []), its want row laid with its hook, wall and body -> src/game/wantRow.test.ts
++ 3-80 easy: the cub's round won while it climbs back from the fruit: it gets back to its bo -> src/game/wantCalmHome.test.ts
++ 3-80 easy: the shut bar is the way's end: no jump off the bough's end, nor from the bridge -> src/game/wantRow.test.ts
++ 3-80 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-80 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-80 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-80 normal: lays CLEAN (validateStage []), its want row laid with its hook, wall and body -> src/game/wantRow.test.ts
++ 3-80 normal: the cub's round won while it climbs back from the fruit: it gets back to its  -> src/game/wantCalmHome.test.ts
++ 3-80 normal: the shut bar is the way's end: no jump off the bough's end, nor from the brid -> src/game/wantRow.test.ts
++ 3-80: a STAY body calmed off its floor goes home first, then keeps still THERE, and its wa -> src/game/wantCalmHome.test.ts
++ 3-80: the cub is beaten by nothing (a punch glances off), its calm survives a put-back, an -> src/game/wantRow.test.ts
++ 3-81 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-81 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-81 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band a -> src/game/wantCamera.test.ts
++ 3-81 easy: a want's point and calmed lines are said as the level's laid lines (Dot), and h -> src/game/wantRow.test.ts
++ 3-81 easy: lays CLEAN (validateStage []), its want row laid with its hook, wall and body -> src/game/wantRow.test.ts
++ 3-81 easy: the bat's gap holds him with a push that costs no heart; Dot points after the w -> src/game/wantRow.test.ts
++ 3-81 easy: the bat's shut gap: no jump from the floor at it, nor off its hook, gets him pa -> src/game/wantRow.test.ts
++ 3-81 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-81 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-81 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band -> src/game/wantCamera.test.ts
++ 3-81 normal: a want's point and calmed lines are said as the level's laid lines (Dot), and -> src/game/wantRow.test.ts
++ 3-81 normal: lays CLEAN (validateStage []), its want row laid with its hook, wall and body -> src/game/wantRow.test.ts
++ 3-81 normal: the bat's gap holds him with a push that costs no heart; Dot points after the -> src/game/wantRow.test.ts
++ 3-81 normal: the bat's shut gap: no jump from the floor at it, nor off its hook, gets him  -> src/game/wantRow.test.ts
++ 3-9 Everyone Who Hurried (direct/level39.ts): its animals are the kit's, the want bodies ( -> src/game/castEngine.test.ts
++ 3-9: the guard counts its wants, and stays a floor under the fastest real run -> src/game/wantTime.test.ts
+- 3-9: the ring's animals he beats are in the stage's count of predators beaten -> src/game/ringKillsCounted.test.ts
++ Easy is never harder in any number: the same floors, wants, leads, rollers, chimney, flags -> src/game/directLevel39.test.ts
++ Gemini's floors: Normal 70% in Worlds 1-5, 50% in 6-10; Easy 85% everywhere -> tools/inspect/bands.test.ts
++ THE SOFTLOCK GUARD: a piece on a want the stage does not lay, on a want with no wall on th -> src/game/friendsRow.test.ts
++ V18 and the element reader read a bouncy piece by its TYPE: gen2's mushroom (style moss_st -> src/game/mixer/nodePieces.test.ts
++ V18: a bounce node needs a seated mushroom, a floating node a floating platform, a climb n -> src/game/mixer/nodePieces.test.ts
++ V18: a ground node on the floor road with stones passes; a stone in the air, a pad off wat -> src/game/mixer/nodePieces.test.ts
++ V19: a late descent made good before the exit passes; one that leaves him lower, or sits s -> src/game/mixer/nodePieces.test.ts
++ a 40 px stump on a floor is walked through, as the game lets him -> tools/inspect/routeWalls.test.ts
++ a 60 px wall standing on a floor is hopped onto, never walked through -> tools/inspect/routeWalls.test.ts
++ a beat's kind: a move's own, otherwise what it says without the repeats and numbers -> tools/inspect/lookalike.test.ts
++ a body that STAYS after its calm (WantDef.calm absent: the pangolin mum's) keeps still whe -> src/game/wantRow.test.ts
++ a calmed want publishes its calm and every part of its calm walk, by its id; one that does -> src/game/wantLines.test.ts
++ a calmed want while a line about something else is up (a move tip): its calmed line is up  -> src/game/wantLines.test.ts
++ a calmed want with no calmed line of its own: its lines are done, nothing else is said -> src/game/wantLines.test.ts
++ a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are  -> src/game/wantLines.test.ts
++ a charger NOT laid free (World 6's tayra) is unchanged: its first charge hurts on both set -> src/game/pangolinLane.test.ts
++ a chase on Normal is held to the chase column; Easy keeps its own -> tools/inspect/pacing.test.ts
++ a delivered want: an item past its want is carried back to it and he walks that stretch ag -> src/game/wantTime.test.ts
++ a dressing piece on the exit door is moved off it along its surface, away from the door (p -> src/game/mixer/propSupport.test.ts
++ a good expert Normal row passes every check; each planted miss fails its own check by name -> tools/inspect/c1judge.test.ts
++ a grit frame for every whole number, negative ones too, the list repeating both ways -> src/game/w4GritFrames.test.ts
++ a hang want holds him its test seconds at its wall -> src/game/wantTime.test.ts
++ a laid line is about a want, or waits on a moment, only when its level says so (Say.about, -> src/game/wantLines.test.ts
++ a led want holds him while it walks its span at its pace, less his own time from where it  -> src/game/wantTime.test.ts
++ a log on a stump is thin and its stump meets its underside (conditions 1) -> src/game/mixer/stumps.test.ts
++ a move tip that stepped aside for a calmed line is dropped once he has passed its spot (a  -> src/game/wantLines.test.ts
++ a move's kind: its size, its height and what is under it -> tools/inspect/lookalike.test.ts
++ a plain animal always wears it (alive, not leaving, not calmed); a want body only on its h -> src/game/dangerRim.test.ts
++ a planted floating prop is caught: a fern 200 px over open air, and a rock with nothing un -> src/game/mixer/propSupport.test.ts
++ a prop hung UNDER a floating log is caught (its foot at the log underside), one standing o -> src/game/mixer/propSupport.test.ts
++ a stone step seated on a deep bank stands; the same stone moved over air still FAILS (plan -> src/game/mixer/support.test.ts
++ a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carrya -> src/game/pupCarry.test.ts
++ against old: a roll built of other pieces passes -> tools/engine/rulers.test.ts
++ against old: old's own rolls judged as new fail (planted: old against itself) -> tools/engine/rulers.test.ts
++ an endured want: its rounds of sitting, then its calm walk down and along to its bar, less -> src/game/wantTime.test.ts
++ bands: each world is the spread of its stages, the middle its median -> tools/inspect/bands.test.ts
++ beat risk: a jump counts more the more often the bot misses it; other beats keep their wei -> tools/inspect/pacing.test.ts
++ chart: one column per world, a dot per stage and setting, out-of-band stages named -> tools/inspect/bands.test.ts
++ checkPredator: a want-only kind is fair; a kind with one ordinary way still is not (plante -> src/game/predatorWant.test.ts
++ code variety: distinct tokens, 3-gram overlap of identical rolls is 1, of NODES §8.5 rolls -> src/game/mixer/codeVariety.test.ts
++ correlation: the sawtooth matches itself, a flat line matches nothing -> tools/inspect/pacing.test.ts
++ dead time: gaps over the threshold, the start and the walk to the shrine count -> tools/inspect/analyze.test.ts
++ delivered and ledHome: calmed the step the thing it wants has happened; calm is for good -> src/game/wantCore.test.ts
++ delivered's hold: carrying its item inside its lane holds its body (tells, never acts); of -> src/game/wantCore.test.ts
++ endured: a sit with no drop since is no round; a drop then a still sit beside it 1 s is; 4 -> src/game/wantCore.test.ts
++ every creature wants something: five wants, each a different act; every wall between the s -> src/game/directLevel39.test.ts
++ every engine-built stage stands up: 16 layouts, Normal and Easy -> src/game/mixer/support.test.ts
++ every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts) -> src/game/mixer/stumps.test.ts
++ every trunk stands on the first ground under it, inside that surface's drawn body, and Nor -> src/game/mixer/stumps.test.ts
++ every want kind is fair (checkWant), and a planted bad kind is caught -> src/game/wantCore.test.ts
++ flags under 2,300 px apart from the start, one before the cub and one at the chimney's foo -> src/game/directLevel39.test.ts
++ flags: Easy and Normal bands are judged apart -> tools/inspect/bands.test.ts
++ flags: World 2 stage 8 as hard as a World 4 stage is above World 3's middle; a stage below -> tools/inspect/bands.test.ts
++ flags: a world whose band sits below the one before -> tools/inspect/bands.test.ts
++ friendsFocus: a coming piece is framed; a landed one until he reaches its hold or FRIENDS. -> src/game/friendsCamera.test.ts
++ friendsStep: the first lands FRIENDS.come s after he reaches the foot, each next FRIENDS.g -> src/game/friendsRow.test.ts
++ gate (LV-2): a Normal world under its floor, or under the world before it, fails; Easy is  -> tools/inspect/bands.test.ts
++ hangNear: hung still on its hook for 2 s calms it; letting go starts the count again; hang -> src/game/wantCore.test.ts
++ he carries the pup down and gives it at her spot; the trade is kept through a room reset ( -> src/game/pupCarry.test.ts
++ he carries the pup down and gives it at her spot; the trade is kept through a room reset ( -> src/game/pupCarry.test.ts
++ he gets a leash ahead (Easy 450): it turns back toward where it began; he comes back and i -> src/game/lead.test.ts
++ he gets a leash ahead (Normal 300): it turns back toward where it began; he comes back and -> src/game/lead.test.ts
++ her card keeps off a want's drawn box and the answer she points at (ENG-CAM39: sideways, 3 -> src/game/dotGuidePlace.test.ts
++ in an active spore cloud it dozes where it is, and goes on when the cloud is gone -> src/game/lead.test.ts
++ it waits until it hears him, then follows his trail at its pace, never closer than its gap -> src/game/lead.test.ts
++ its want met calms it for good: phase 'calm', no tell, no act, no hurt; no other way beats -> src/game/predatorWant.test.ts
++ job 10, 3-81 390x844: the engine says whether a want is in the camera's view (wantInView): -> src/game/wantCamera.test.ts
++ job 10, 3-81 844x390: the engine says whether a want is in the camera's view (wantInView): -> src/game/wantCamera.test.ts
++ job 10: a line about a want ends once the want is out of view (env.away); under its minimu -> src/game/wantLines.test.ts
++ job 7a, in this order: a move tip up on the bough, the want calmed, he leaves the bough WI -> src/game/wantLines.test.ts
++ job 7b, 3-81 390x844: while the calmed bat's own calmed line is up, he dropped off the hoo -> src/game/wantCamera.test.ts
++ job 7b, 3-81 844x390: while the calmed bat's own calmed line is up, he dropped off the hoo -> src/game/wantCamera.test.ts
++ job 8, 'taught' means SHOWN: the rope lesson picked at a hook while a card is up, dropped  -> src/game/dotTeach.test.ts
++ job 8: a lesson SHOWN is never handed back, even if it is cut and then dropped as he walks -> src/game/dotTeach.test.ts
++ job 8: a lesson about a thing with a place carries its x (the flag); queued behind a story -> src/game/dotTeach.test.ts
++ job 8b: Dot herself keeps off a want's drawn box (the calmed bat her line is about): her h -> src/game/dotGuidePlace.test.ts
++ job 8b: a calmed want's box is kept clear (her card, Dot) while its own calmed line is up, -> src/game/wantLines.test.ts
++ job 9a: a card that is up and comes to cover a want (the view moved the calmed bat under i -> src/game/dotGuidePlace.test.ts
++ job 9b, in this order: hanging on the root, the rope lesson is not picked and one waiting  -> src/game/dotTeach.test.ts
++ job 9b: a rope lesson card that comes up as he grabs the rope ends at once and, up under i -> src/game/dotTeach.test.ts
++ laid free, her first roll is slow and harmless; she rolls end to end whichever side he is  -> src/game/pangolinLane.test.ts
++ laid free, her first roll is slow and harmless; she rolls end to end whichever side he is  -> src/game/pangolinLane.test.ts
++ led to its crack it slips in, home for good; a set-back leaves one not home waiting where  -> src/game/lead.test.ts
++ length: a short roll fails the floors (planted: 100 s typical against a 120 s floor); a lo -> tools/engine/rulers.test.ts
++ no fight lesson is about an animal laid under a want (Enemy.kitWant), calmed or not; the s -> src/game/dotTeach.test.ts
++ no puzzle room gives the answer on entry: a name, a nudge and the move, each under 10 word -> tools/inspect/dotRooms.test.ts
++ nothing dressed over the exit door: a planted fern on the door is caught, one well clear o -> src/game/mixer/propSupport.test.ts
++ nothing dressed through a thin platform: a tall mushroom on the floor drawn up behind a fl -> src/game/mixer/propSupport.test.ts
++ nothing holds him at a wall his route never reaches, or a want that opens nothing -> src/game/wantTime.test.ts
++ one slipping off a ledge's end with his thumb pressed back toward it still takes its lip ( -> src/game/lipWalkOff.test.ts
++ pacing: a front-loaded tension curve with no climax is flagged -> tools/inspect/pacing.test.ts
++ pacing: a stage built to the table has no density, rest or idle flags -> tools/inspect/pacing.test.ts
++ pacing: each setting splits bursts at its own rest pad (1.0 s Normal, 2.0 s Easy); slack r -> tools/inspect/pacing.test.ts
++ pacing: one long burst with no rest is flagged; Easy is held to its own table -> tools/inspect/pacing.test.ts
++ pacing: sparse beats and long walks are flagged with the rule they break, in plain words -> tools/inspect/pacing.test.ts
++ paradeStep: its runners start once he is past the trigger, run against him, each look back -> src/game/friendsRow.test.ts
++ per row: two led ones are data, each its own pace, leash and home -> src/game/lead.test.ts
++ played: each of 3-9's says lines is said once, where the file put it, on both settings -> src/game/directLevel39.test.ts
++ played: every bot reaches the door on its own feet, both settings, no rescue, every want c -> src/game/directLevel39.test.ts
++ profile cosine ignores walking -> tools/inspect/analyze.test.ts
++ put-backs are judged outside the double-test pieces (INT-1-1 item 6, PUSHBACK 2 upheld): t -> tools/inspect/c1judge.test.ts
++ reachable splits: a deck he cannot reach is not a split (planted: a high deck over the flo -> tools/engine/rulers.test.ts
++ refuses the failed bots and a checkout without the passed ones; runs on one that has them -> tools/inspect/c1judge.test.ts
++ required move: a limited run that got past the node only by rescues fails the gate (plante -> tools/engine/rulers.test.ts
++ required move: a soft fall inside the node counts as carried; one outside it does not -> tools/engine/rulers.test.ts
++ required move: the full bot rescued in a TEACH is its own breach; in a TEST it is not -> tools/engine/rulers.test.ts
++ required move: the full bot stopping inside the node fails -> tools/engine/rulers.test.ts
++ rhythm groups: a new burst starts after 0.8 s of quiet; a move keeps the burst going while -> tools/inspect/pacing.test.ts
++ score: a gentle stage is 0, a brutal one 100, on fixed anchors -> tools/inspect/bands.test.ts
++ score: each part moves it the right way -> tools/inspect/bands.test.ts
++ score: the hardest jumps are the mean miss of the worst three -> tools/inspect/bands.test.ts
++ score: timing pressure (round 4, 2026-10-28) makes a safe but demanding stage score harder -> tools/inspect/bands.test.ts
++ score: without the first-timer, only the inspector parts count (weights spread over them) -> tools/inspect/bands.test.ts
++ stills spots: from gen2 meta, the start, both roads of every fork, the double teach block, -> src/game/mixer/stillSpots.test.ts
++ swapping kinds: never less than the weight difference (the search bound), never more than  -> tools/inspect/lookalike.test.ts
++ tellAt (the taught act): only from rest at home, cool; the act comes only after the WHOLE  -> src/game/wantRow.test.ts
++ tension: risk a second in 9 parts, capped at 1 -> tools/inspect/pacing.test.ts
++ the builder's check: it waits on a floor, its home is a walk away, and the walk never clim -> src/game/lead.test.ts
++ the calibration pairs: ten judged alike sit under the threshold, ten judged different over -> tools/inspect/lookalike.test.ts
++ the child keeps its rescues printed, Easy has no lives check, and the piece table sets can -> tools/inspect/c1judge.test.ts
++ the closest pair: the bound and the early stop agree with a full search -> tools/inspect/lookalike.test.ts
++ the direct levels' zone rows are every zone lay.ts lays, by row -> src/game/zones.test.ts
++ the engine: a laid line that waits on a moment is not said before it, and is said once it  -> src/game/wantLines.test.ts
++ the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3 -> src/game/wantLines.test.ts
++ the flying bat's eye glow costs no gradient a frame: 200 draws build at most one, and ever -> src/game/batGlow.test.ts
++ the friends' chimney: the step on the mum's want, the root on the bat's, the light on the  -> src/game/directLevel39.test.ts
++ the game's own checks on the stage as built: the level check finds no fault, and every pic -> src/game/directLevel39.test.ts
++ the lane toy (easy): the mum's rim is off through her free roll and on through her next ro -> src/game/dangerRim.test.ts
++ the lane toy (normal): the mum's rim is off through her free roll and on through her next  -> src/game/dangerRim.test.ts
++ the lane toy in the real engine (easy): a sloth standing in her lane is not hurt by the fr -> src/game/pangolinLane.test.ts
++ the lane toy in the real engine (normal): a sloth standing in her lane is not hurt by the  -> src/game/pangolinLane.test.ts
++ the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts -> src/game/directLevel39.test.ts
++ the not-that: a wrong try held for a while is ONE try; Dot points after 2 on Normal, after -> src/game/wantCore.test.ts
++ the pairs judged different were the old measure's false alarms (its letters alone matched  -> tools/inspect/lookalike.test.ts
++ the pangolin mum is a fair World 3 kind: a lane roller (a charger aiming ahead), her ball  -> src/game/pangolinLane.test.ts
++ the registry: 3-9 is its hand-made file on both settings, the same stage on every build; t -> src/game/directLevel39.test.ts
++ the ring's animals he beats are in the stage's count of predators beaten (a fixture built  -> src/game/ringKillsCounted.test.ts
++ the tell loop: it shows its want every `every` s for `seconds` s, again and again -> src/game/wantCore.test.ts
++ the ten beats in order, end to end with no hole, both settings the same stretches -> src/game/directLevel39.test.ts
++ the walk toy in the real engine (easy): run ahead and it turns back; lead it patiently and -> src/game/lead.test.ts
++ the walk toy in the real engine (normal): run ahead and it turns back; lead it patiently a -> src/game/lead.test.ts
++ w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past t -> src/game/w4GritFrames.test.ts
++ walking off a ledge's end with his hands full is never hoisted back onto its lip (easy) -> src/game/lipWalkOff.test.ts
++ walking off a ledge's end with his hands full is never hoisted back onto its lip (normal) -> src/game/lipWalkOff.test.ts
++ wantFaults: 'delivered' needs its trader and 'ledHome' its follower, each by the want's ow -> src/game/wantRow.test.ts
++ wantFaults: the toys are clean, and a planted fault of every test kind is caught -> src/game/wantRow.test.ts
++ wantHolds names each want it counts, with its kind and seconds (the report reads it) -> src/game/wantTime.test.ts
++ weighted edit distance: same is 0, a creature swapped for a jump costs the mean weight -> tools/inspect/analyze.test.ts
++ what a player feels costs more than what they do not -> tools/inspect/lookalike.test.ts
++ windows: 20 s every 2 s, walks as W, a mostly-walking window left out -> tools/inspect/lookalike.test.ts
+# located 202, not located 0
