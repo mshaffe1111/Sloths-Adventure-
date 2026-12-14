@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -323,3 +323,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   "rope at 5900-6400" was wrong, the lead's and DIRECT-39's). DIRECT-39's "restarts" come from its bot's Dot shadow (keys by id) and the
   +N badge: one queue, each line started once (ENG-CAM39's trace, accepted). JOB 9 to ENG-CAM39 (hard stop 10:30 PM); DIRECT-39 pass 3
   (cards both shapes; hard stop 11:15 PM). M3 ~11:15 PM; REL then; "push" Matt's morning.
+- 9:26 PM ENG-CAM39 job 9 code f6ea5573f (on aa185a720). (a) MEASURED first: the frame was inside the read window and the box covers the
+  bat as drawn; the gap: a card is placed once and moved again only if Pokey comes under it, so the view moving after (7b's pan, his run)
+  carried the bat under it. Fix: dotGuidePerch.ts cardOnWant; DotGuide places a card up again when a want box comes under it (<= 2/s).
+  (b) lessons.ts: lessonStale('rope') while he hangs, pickLesson never picks it while he hangs, engine ropesToTeach leaves out ropes
+  he has hung on this run. dotGuidePlace 16/17 -> 17/17, dotTeach 11/12 -> 12/12 (REPORTED). The lead READ the diff; trial merge onto
+  t-direct-39 a40ae600c clean. DIRECT-39 PASS 3 now (cards both, drawcheck, watch for a jumping card; hard stop 11:15 PM).
