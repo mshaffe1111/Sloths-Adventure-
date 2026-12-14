@@ -111,7 +111,7 @@ const cerrs = [];
 page.on('console', (m) => { if (m.type() === 'error') { cerrs.push(m.text().slice(0, 600)); if (cerrs.length < 6) console.log('CONSOLE.ERROR', m.text().slice(0, 600)); } });
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}${process.env.PB_Q ?? ""}`, { timeout: 300000 });
 const t0 = Date.now();
-let lastMo = '', lastCub = '';
+let lastMo = '', lastCub = '', calmShots = 0;
 let cardN = 0, lastCard = '', shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0;
 const log = [];
 while (Date.now() - t0 < 1800 * 1000) {
@@ -138,6 +138,8 @@ while (Date.now() - t0 < 1800 * 1000) {
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
+  // (PB_MOMENTS: the cub's whole calm, a frame every poll from its calm to its walk's end: homing, lie, collar, go, lift, beside)
+  if (process.env.PB_MOMENTS && /^calm\/(lie|collar|go|lift|beside)/.test(st.cub ?? '') && calmShots < 40) { calmShots++; await page.screenshot({ path: `${out}/calm-${String(calmShots).padStart(2, '0')}-g${st.g}-${(st.cub ?? '').replace(/[\/,]/g, '_')}.jpg`, type: 'jpeg', quality: 80 }).catch(() => {}); }
   if (process.env.PB_MOMENTS && (st.mo !== lastMo || st.cub !== lastCub)) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'},${st.y ?? '?'}: MOMENTS ${st.mo} CUB ${st.cub}`); lastMo = st.mo; lastCub = st.cub; }
   log.push(st);
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
