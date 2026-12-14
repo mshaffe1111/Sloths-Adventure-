@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -256,3 +256,10 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   wantArt.ts calmedLineUp (the calmed line's read time, shared with 7b's camera) puts it back while its line is up; dotGuidePerch.ts
   hoverSpot/choosePerch keep Dot off a want's box. dotGuidePlace 15/16 -> 16/16, wantLines 9/10 -> 10/10 (REPORTED); the lead READ the
   diff. Sent to DIRECT-39 to merge (no re-shoot yet); ENG-BAT told wantArt.ts/stepWants moved under it.
+- 8:13 PM DIRECT-39 merged a9f320002 (f64b5de94; tsc, tests 87/87, REPORTED). ENG-BAT job 7 (not pushed): a body calmed off its floor
+  (|y - post y| > 1) goes 'homing' to its post at its own way-back pace; the calm moment and line fire at once; lie/collar/go from homeAt.
+  New wantCalmHome.test.ts RED on eba45cbb1 both settings, GREEN on the fix (REPORTED). ONE RED it asked about before touching:
+  wantRow.test.ts:304 (a STAY body keeps still where calmed) whose setup calms the body 207 px under its post. RULED: the setup waits
+  till the body is on its post (as its comment says), assertion untouched, and the off-floor STAY case covered in wantCalmHome.test.ts
+  (goes home, then keeps still there). Not loosening: the old setup tested the case the new rule changes. (ENG-BAT's message said
+  8:36 PM; the clock said 8:13: told to use `date`.)
