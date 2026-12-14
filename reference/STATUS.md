@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -253,3 +253,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   both merges pushed (e8a379844, 764d498af), the lay.ts merge kept both sides (CHECKED in the merge diff); its bar running. FOUND by the
   lead: ENG-42A's Beat.gusts pushes a 'wind' zone that 11c's new lay.ts-held test will catch at merge (3): ENG-W4 told to teach the
   reader gusts->'wind' in that merge (test only). Lane look 4 armed for 3:46 PM.
+- 3:17 PM: DIRECT-39 job 5 FINAL 303b8e1ed (code b606334b0 + 5e5f427b7; src diff = level39.ts, directLevel39.test.ts, stageSheets.ts
+  only: REPORTED). REPORTED counts: castBots 3-9 1-40 both 360/360, 0 rescues, 0 dark.unlit, min 157.3 s; lock 101/102; drawcheck 3-9
+  PASS; traces PASS both (reply lag 269/177). The lead LOOKED at the collar card and the reply both ways: the reply now comes ~9.7 s
+  after Dot's card, the cub off screen, reading as his thought on his way: ACCEPTED; carried engine item: a want's 'walk' waits while a
+  card about it is up (then the reply can be instant). accept.ts FAIL: no '# unit 303b8e1ed' log -> DIRECT-39 runs the whole unit suite.
