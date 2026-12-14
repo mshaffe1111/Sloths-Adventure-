@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -108,3 +108,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   (REPORTED, both pre-existing on main, files identical to main): w4RealReach.test.ts:27 (4-3 todo OPEN[id], 5ac28f48e) and
   w4Runtime.test.ts:392 (since a89564f75, PR #64): both "the engine's wall check has no bottom" (a boulder on a ledge is a wall
   below it). Not 3-9's; carried to Next item 3 as a World 4 engine fault (4-3's boulders), to be fixed, not left as todo.
+- 1:49 PM M3 = 7d034fe98 (DIRECT-39: --no-ff merge of 6d5cf7b7a on 2a8be62c1, pushed alone; tsc clean, directLevel39 10/10 REPORTED;
+  parents CHECKED by the lead) sent to REL-1213 1:45 PM (its 4 h 30 hard stop ~6:15 PM). REL squashed it (87b31440c, tsc 0): the size
+  scan found 30 report PNGs over 1 MiB ADDED (ENG-39B pics 3-78/3-79, ENG-39A FOUND-roof-inset x2; 41 MB). RULED A: tree 610356eee
+  leaves them out with STILLS-OFF-MAIN.md naming their commits (8c62fb354 on t-eng-39b, 2d8f12b76); identical to 87b31440c outside
+  those two folders (REPORTED, proof owed in its report). DIRECT-39 pass 4 running on 7d034fe98. The lead's worktree at 7d034fe98
+  checking out (for the play and Matt's link).
