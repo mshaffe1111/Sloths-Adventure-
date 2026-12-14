@@ -12,7 +12,17 @@ B=$(git rev-parse HEAD); echo "pre head $B; apply $M3..$H ($LBL) $(TZ=America/Ne
 echo "== the change: $(git diff --shortstat $M3 $H)"; git diff --name-status $M3 $H | grep -v $'\treference/'
 git diff --binary $M3 $H > $S/delta-${H:0:9}.patch
 git apply --index --3way $S/delta-${H:0:9}.patch; e=$?; echo "git apply EXIT $e"
+RES=""
+if [ $e -ne 0 ] && [ -n "$4" ]; then
+  # (a ruled conflict only: the resolver asserts it is exactly the ruled hunk, else it fails and we STOP)
+  c=$(git status --short | grep -E '^(UU|AA|DU|UD|AU|UA|DD) ' | awk '{print $2}')
+  echo "conflicted: $c; resolver $4"
+  [ "$c" = "src/game/stageSheets.ts" ] || { echo "a conflict other than the ruled one: STOP"; exit 3; }
+  python3 $4 || { echo "resolver refused: STOP"; exit 3; }
+  git add src/game/stageSheets.ts; e=0; RES="Conflict resolved by the lead's ruling (12-14 3:45 PM ET): src/game/stageSheets.ts '3-9' takes route39's side whole, its row and its comment."
+fi
 git status --short | grep -E '^(UU|AA|DU|UD|AU|UA|DD) ' && { echo "CONFLICTS: STOP"; exit 3; }
+grep -lE '^(<<<<<<<|>>>>>>>) ' $(git diff --cached --name-only | grep -v '^reference/') 2>/dev/null && { echo "conflict markers left: STOP"; exit 3; }
 [ $e -eq 0 ] || exit 3
 echo "== ruling A (the lead 12-14 2:54 PM): every report picture over 1 MiB this change ADDS stays out, named in its folder's STILLS-OFF-MAIN.md"
 OUT=0
@@ -36,6 +46,7 @@ $msg
 
 The change of $H since M3 ($M3), applied as one commit (git diff --binary | git apply --index --3way): its branch history never
 comes in (the lead's ruling A: the 30 report stills over 1 MiB stay off main).
+$RES
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01FhBbYKGMhEiSFyTNh8tAy5
