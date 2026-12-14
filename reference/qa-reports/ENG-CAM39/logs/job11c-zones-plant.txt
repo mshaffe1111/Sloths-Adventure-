@@ -1,0 +1,175 @@
+# PLANT (scratch, never committed): lay.ts leaks an undeclared 'wind' zone into every direct level
+diff --git a/src/game/direct/lay.ts b/src/game/direct/lay.ts
+index 7bcbc3413..3a6e27322 100644
+--- a/src/game/direct/lay.ts
++++ b/src/game/direct/lay.ts
+@@ -593,6 +593,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
+     const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
+     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+   }
++  zones[zones.length] = { kind: 'wind', x0: 100, x1: 300, top: 0, bottom: 100, baseY: 100, dir: 1, period: 6, warn: 1, active: 2, offset: 0, force: 120 } as Zone; // PLANT job 11c
+   const proto = {
+     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
+     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
+TAP version 13
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 1 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 1.033627
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 2 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.181239
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 3 - the offset staggers neighbours
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 4 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.214511
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 5 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 0.809457
+  type: 'test'
+  ...
+# Subtest: the direct levels' zone rows are every zone lay.ts lays, by row
+ok 6 - the direct levels' zone rows are every zone lay.ts lays, by row
+  ---
+  duration_ms: 1.114647
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+not ok 7 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 6863.314275
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/zones.test.ts:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    3-2: a zone of a kind its layout does not declare (dark)
+    + actual - expected
+    
+    + [
+    +   'wind'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'wind'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/zones.test.ts:132:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 8 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 13452.039162
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 9 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 26.319095
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 10 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.448575
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 11 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 420.179477
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 12 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.305581
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 13 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.290325
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 14 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 759.336065
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 15 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 1869.803999
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 16 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.254187
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 17 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.14095
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 18 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.067463
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 19 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.060692
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 20 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.044548
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 21 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.408218
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 20
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24095.090735
+EXIT 1

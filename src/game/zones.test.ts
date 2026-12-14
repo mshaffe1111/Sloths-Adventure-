@@ -125,7 +125,7 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
       if (row) for (const t of row.kit().manifest.sections) {
         for (const z of t.zones ?? []) declared.add(z.kind);
         if ((t.sockets ?? []).some((k) => (k.allow ?? []).includes(DARK_PROP.darkFrom))) declared.add('dark');
-      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of Object.entries(DIRECT_ZONE_ROWS)) if ((b as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
+      } else for (const lay of DIRECT_LEVELS[l.id].layouts) for (const d of ['normal', 'easy'] as const) for (const b of lay[d].beats) for (const [row, kind] of Object.entries(DIRECT_ZONE_ROWS)) if ((b as unknown as Record<string, unknown[] | undefined>)[row]?.length) declared.add(kind);
       assert.ok(declared.size > 0, `${l.id}: its ${row ? 'kit' : 'layout'} declares no zone`);
       assert.ok((s.zones?.length ?? 0) >= zoneRecipes(l.worldIndex, l.miniIndex).length, `${l.id} is missing its zones`);
       const other = s.zones!.filter((z) => !declared.has(z.kind)).map((z) => z.kind);
