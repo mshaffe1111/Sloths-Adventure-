@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -268,3 +268,11 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   an ENGINE camera job, sideways framing that shows a laid overhang over him (one fix for every overhang level), planned for ENG-CAM39
   (the 3-9 camera's builder) on its own branch from ENG-W4's job 1 hash once 11e/11d are done; (b) placing the shelter to dodge the HUD
   REFUSED. DIRECT-41 names it rough until then; its final sideways overhang stills after (c).
+- 3:45 PM: ENG-W4 job 1 checkpoint REPORTED on 764d498af: merges both kept (cast.json the exact union; calibration regenerated), tsc,
+  generality, knowncheck PASS, coveragecheck only pangolinMum; lock 98/102, only 1-1/3-1/4-1/4-6 (3-9 identical); castBots 3-9 1-12 base =
+  head; toys 4-81..4-89 PASS, 2 time-only diffs traced to ENG-LIP's lip fix. Touched set + drawcheck running. ENG-CAM39 11e PUSHED
+  7e5c04475 (49 min); diff OPENED by the lead: W39_BODIES skipped in stageAnims; keys 'w39' (stagePainted39: W39 bodies, leads, a kit pup)
+  and 'friends' (parades, halls, chimneys) read from what a stage lays; STAGE_DRAWS['3-9'] = jaguar, w39, friends. REPORTED: stageSheets
+  9/9 (plant 8/9), preload tests 53/53, registrycheck PASS, fresh-page: 0 of 11 w39 pictures missing after the card both shapes. Honest
+  limit: the page check could not catch the plant (the title card outlasts the load); stageSheets.test is the guard. REL told: take
+  route39's stageSheets row over DIRECT-39's; drawcheck 48 now RE-RUNS (shared preload files changed).
