@@ -69,3 +69,51 @@ for (const setting of ['normal', 'easy'] as const) {
     });
   }
 }
+
+/**
+ * JOB 12b (the lead's ruling on job 12's stills: Dot's "Under the ledge, quick!" card hid the ledge it names, the left half of 4-1's first
+ * shelter sideways). Her card keeps off the shelter's ROOF as job 2 made it keep off the wants: the guide's view carries it among its
+ * keep-outs (engine.ts guideView -> GuideView.wants; cameraFollow.ts shelterRoof), so it is in the animals she keeps off (dangerRects) AND
+ * in the law every clear spot beats (lawRects), and a card that covers it is seen (cardOnWant) and placed again (DotGuide.tsx, job 9a).
+ * From the REAL engine's view of the claw toy, both shapes, at the teach moment (a step before the rock) and under the shelf.
+ */
+for (const [w, h] of [[844, 390], [390, 844]] as const) {
+  test(`job 12b, 4-82 ${w}x${h}: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again`, async () => {
+    const { emptyGuideView } = await import('./dotGuideView.ts');
+    const { cardOnWant, dangerRects, lawRects } = await import('./dotGuidePerch.ts');
+    type Rect = { x0: number; y0: number; x1: number; y1: number };
+    const holds = (a: Rect, b: Rect) => a.x0 <= b.x0 && a.x1 >= b.x1 && a.y0 <= b.y0 && a.y1 >= b.y1;
+    setDifficulty('normal');
+    DIRECT_LEVELS[CLAW_TOY] = { id: CLAW_TOY, layouts: [{ normal: clawToyLayout('normal'), easy: clawToyLayout('easy') }] };
+    try {
+      for (const x of [T.rock.x - 150, (T.overhang[0] + T.overhang[1]) / 2]) {
+        const r = withFixtureConfig(threadFixtureLevel(CLAW_TOY), () => new RealPlay(CLAW_TOY, 1));
+        const e = r.e as unknown as Eng & { guideView(out: unknown): unknown };
+        e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+        e.viewCssW = w;
+        e.viewCssH = h;
+        e.introT = 99;
+        e.applyZoom();
+        try {
+          r.stand(x, T.ledge);
+          for (let i = 0; i < 120; i++) r.frame();
+          const v = e.guideView(emptyGuideView()) as ReturnType<typeof emptyGuideView>;
+          // (the roof on the screen: its drawn lip's top to its underside, across its span)
+          const toS = (wx: number, wy: number) => ({ x: (wx - v.camX) * v.zoom, y: (wy - v.camY) * v.zoom });
+          const a = toS(T.overhang[0], lipTop), b = toS(T.overhang[1], shelfFoot);
+          const roof: Rect = { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+          const where = `he at x ${x}: the roof on screen ${JSON.stringify(roof)}`;
+          assert.ok(dangerRects(v, []).some((k) => holds(k, roof)), `${where}: kept out of her card (dangerRects)`);
+          assert.ok(lawRects(v, [], 24).some((k) => holds(k, roof)), `${where}: in the law (lawRects)`);
+          // (a card over its left half, where 4-1's teach card sat on the base: seen, so the guide places it again)
+          const cw = Math.min(360, w - 40);
+          assert.ok(cardOnWant(v, roof.x0 - cw / 2, (roof.y0 + roof.y1) / 2, cw, 86), `${where}: a card over it is seen (cardOnWant)`);
+        } finally {
+          e.stop();
+        }
+      }
+    } finally {
+      delete DIRECT_LEVELS[CLAW_TOY];
+    }
+  });
+}

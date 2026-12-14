@@ -571,9 +571,11 @@ export const nearAcross = (px: number, b: Box): boolean => Math.max(b.x0 - px, p
  *   `lip`  the gorge lip's picture rises this far over the shelf's top (direct/lay.ts lips: 12 over it), and a little more
  */
 export const SHELTER = { up: 360, lip: 16 } as const;
-export function shelterFrame(plats: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>, rocks: ReadonlyArray<{ x: number }>, px: number, py: number, reach: number): Box | null {
+type ShelfLike = { x: number; y: number; width: number; height: number; broken?: boolean };
+/** the overhang he is under or coming to (shelterFrame's rule), or null */
+function shelterOf(plats: ReadonlyArray<ShelfLike>, rocks: ReadonlyArray<{ x: number }>, px: number, py: number, reach: number): { x0: number; x1: number; y: number; foot: number } | null {
   if (!rocks.length) return null;
-  let best: { x0: number; x1: number; y: number; d: number } | null = null;
+  let best: { x0: number; x1: number; y: number; foot: number; d: number } | null = null;
   for (const q of plats) {
     if (q.broken) continue;
     const under = py - (q.y + q.height);
@@ -585,9 +587,22 @@ export function shelterFrame(plats: ReadonlyArray<{ x: number; y: number; width:
     const ok = d === 0
       ? rocks.some((r) => Math.max(x0 - r.x, r.x - x1, 0) <= reach)
       : rocks.some((r) => (px < x0 ? r.x > px && r.x < x0 : r.x < px && r.x > x1));
-    if (ok && (!best || d < best.d)) best = { x0, x1, y: q.y, d };
+    if (ok && (!best || d < best.d)) best = { x0, x1, y: q.y, foot: q.y + q.height, d };
   }
-  return best ? { x0: Math.min(best.x0, px - 30), x1: Math.max(best.x1, px + 30), y0: best.y - SHELTER.lip, y1: py + 12 } : null;
+  return best;
+}
+export function shelterFrame(plats: ReadonlyArray<ShelfLike>, rocks: ReadonlyArray<{ x: number }>, px: number, py: number, reach: number): Box | null {
+  const s = shelterOf(plats, rocks, px, py, reach);
+  return s ? { x0: Math.min(s.x0, px - 30), x1: Math.max(s.x1, px + 30), y0: s.y - SHELTER.lip, y1: py + 12 } : null;
+}
+/**
+ * The ROOF of that shelter alone (its drawn lip to its underside, across its span), for Dot's card to keep off (engine.ts guideView ->
+ * GuideView.wants; job 12b). Not the camera's whole box: he is kept clear by her own rule for him, and the box down to his feet, on a
+ * widened sideways view, left her card no clear spot at all (the claw toy at 844 x 390: it fell back onto the roof)
+ */
+export function shelterRoof(plats: ReadonlyArray<ShelfLike>, rocks: ReadonlyArray<{ x: number }>, px: number, py: number, reach: number): Box | null {
+  const s = shelterOf(plats, rocks, px, py, reach);
+  return s ? { x0: s.x0, x1: s.x1, y0: s.y - SHELTER.lip, y1: s.foot } : null;
 }
 
 /** the clear view sideways on a screen `cssH` px tall: its top (the HUD band) and its foot (where his feet are kept above), px of world */
