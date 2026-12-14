@@ -3954,7 +3954,9 @@ export class GameEngine {
       goalType === 'gauntlet';
 
     const quotaMet = currentProgress >= this.currentStage.config.targetCount;
-    const isExitUnlocked = !isQuotaType || quotaMet;
+    // (World 4: a great bud before the shrine holds it shut until it has opened for him, patience.ts; Dot says why, its own words)
+    const budShut = this.w4?.exitShut() ?? null;
+    const isExitUnlocked = (!isQuotaType || quotaMet) && budShut === null;
 
     // Trigger celebration announcement once quota is fulfilled!
     if (isQuotaType && quotaMet && !this.wasQuotaMet) {
@@ -4033,7 +4035,7 @@ export class GameEngine {
           // (said at once, over any line still up, and marked the locked exit's, whatever its words: the keeper's own door lines read as
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
-          const said = line || 'Finish the goal to open the sanctuary';
+          const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
           if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
           }
         }
@@ -10695,6 +10697,7 @@ export class GameEngine {
         markTipHeard(id, key);
         this.guide(text, seconds);
       },
+      say: (text, seconds) => this.guide(text, seconds),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
         // the monkey's shout brings the Sovereign: her warning starts now (and is as long as ever, so there is time to hide)

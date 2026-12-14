@@ -20,7 +20,7 @@ import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
-import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
+import { checkRooms, kitSolved, patienceLocks, patienceSolved, type KitWall } from './puzzleCheck.ts';
 import { friendsSolved } from './friends.ts';
 import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
@@ -539,8 +539,28 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
+  // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
+  // strands him: puzzleCheck.ts patienceLocks, ENG-43A)
+  const laid = stage;
+  stage = patienceSolved(stage);
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
   const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  if (!opts.walls && opts.rooms !== false) {
+    // (the walk of one growing state: the laid stage with its rooms solved and its spots left out, so this never runs again inside it)
+    let plain: GeneratedStage | null = null;
+    const graphFor = (platforms: GeneratedStage['platforms']) => {
+      plain ??= { ...kitSolved(laid), proto: { ...(laid as { proto?: object }).proto, w4: { ...(laid as { proto?: { w4?: object } }).proto?.w4, patience: undefined } } } as GeneratedStage;
+      let g: CheckGraph | null = null;
+      const run = () => validateStage({ ...plain!, platforms }, { walls: [], slots: false, inspect: (x) => { g = x; } });
+      if (d) withSetting(d, run); else run();
+      return g!;
+    };
+    const locks = patienceLocks(laid, graphFor);
+    if (locks.length) {
+      res.errors.push(...locks);
+      res.ok = false;
+    }
+  }
   // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)
   if (!opts.walls && opts.slots !== false) {
     const slots = walkUnderSlots(stage);

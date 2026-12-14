@@ -6,11 +6,19 @@
  * (the mist rises again). Full, it does its work:
  *   frond  a curled fern frond unrolls into a little leafy bridge (4-1's exit): once unrolled it stays, so nothing is ever undone
  *   mist   the mist settles and the hidden ledges show while it is full (4-6): move and it rises, so the way must be remembered
+ *   bud    a closed bud opens while he waits on it (4-3), and, open, its pad lifts him one storey (`rise`) while he keeps still: the same
+ *          rule, so moving stops it where it is and it never sinks under him; at the top it stays. A bud that only opens (`rise` 0): the
+ *          great bud at the exit (`exit`: the shrine stays shut until it is open, and Dot says why: `say`), Meeca's broad leaf (`say` is
+ *          her note, read word for word as it opens)
+ *
+ * SHADE: growing one spot can shade others (`shades`, their places in the stage's list): once it is full, a spot in its shade no longer
+ * fills, so the order matters (the shaded one first). What a spot has already done stays done. The level check proves no order of
+ * growing leaves him unable to reach the exit (puzzleCheck.ts patienceLocks).
  *
  * Pure (no canvas, no engine): the stage builder, the engine and the tests agree on what a spot is doing.
  */
 
-export type PatienceKind = 'frond' | 'mist';
+export type PatienceKind = 'frond' | 'mist' | 'bud';
 
 export interface PatienceSpot {
   kind: PatienceKind;
@@ -20,7 +28,7 @@ export interface PatienceSpot {
   y: number;
   /** seconds of standing still it takes to fill */
   fill: number;
-  /** frond: the platform it becomes (its id), solid only once unrolled */
+  /** frond: the platform it becomes (its id), solid only once unrolled. bud: its pad (its id), the floor he stands on, which it lifts */
   platformId?: number;
   /** mist: the ledges it hides (platform ids), solid all along but only seen while the mist is down */
   hides?: number[];
@@ -34,6 +42,16 @@ export interface PatienceSpot {
   view?: { x: number; y: number };
   /** frond: which way it unrolls from the spot (+1: across to the right of x1, -1: to the left of x0) */
   dir?: 1 | -1;
+  /** bud: how far its pad lifts him once open (px up: one storey); 0 or unset: it only opens */
+  rise?: number;
+  /** bud: the shrine stays shut until this bud is open (the great bud before the exit) */
+  exit?: true;
+  /** bud: Dot's words: a great bud's, while the shrine is shut; a leaf's note, read word for word as it opens */
+  say?: string;
+  /** bud: how it is drawn ('bud' unset: a bud; 'great': the great bud at the exit; 'leaf': Meeca's broad leaf) */
+  look?: 'bud' | 'great' | 'leaf';
+  /** the spots this one shades once it is full (their places in the stage's patience list): a spot in shade no longer fills */
+  shades?: number[];
 }
 
 export const PATIENCE = {
@@ -45,6 +63,8 @@ export const PATIENCE = {
   ebb: 0.25,
   /** how long he must hold still before it starts (s): a sloth that merely pauses mid-run does not set a frond going */
   settle: 0.35,
+  /** bud: how fast an open bud's pad lifts him while he keeps still (px/s) */
+  lift: 60,
 } as const;
 
 export interface PatienceState {
@@ -52,15 +72,20 @@ export interface PatienceState {
   level: number;
   /** seconds he has been still on the spot in a row */
   stillFor: number;
-  /** frond: it has unrolled (for good) */
+  /** frond: it has unrolled (for good). bud: it is open and its pad is at the top (for good) */
   done: boolean;
+  /** bud: how far its pad has lifted (px, 0 .. rise) */
+  lift: number;
 }
 
-export const newPatience = (): PatienceState => ({ level: 0, stillFor: 0, done: false });
+export const newPatience = (): PatienceState => ({ level: 0, stillFor: 0, done: false, lift: 0 });
 
-/** is he standing on the spot? (his middle x, his feet y) */
-export function onSpot(s: PatienceSpot, px: number, feetY: number): boolean {
-  return px >= s.x0 && px <= s.x1 && Math.abs(feetY - s.y) <= PATIENCE.reach;
+/** where the spot's ground is now: a bud's pad as high as it has lifted (y up is negative) */
+export const spotY = (s: PatienceSpot, st?: PatienceState): number => s.y - (s.kind === 'bud' ? (st?.lift ?? 0) : 0);
+
+/** is he standing on the spot? (his middle x, his feet y; a bud's spot is on its pad, wherever it has lifted to) */
+export function onSpot(s: PatienceSpot, px: number, feetY: number, st?: PatienceState): boolean {
+  return px >= s.x0 && px <= s.x1 && Math.abs(feetY - spotY(s, st)) <= PATIENCE.reach;
 }
 
 /** is he standing still? */
@@ -68,18 +93,36 @@ export function isStill(p: { vx: number; grounded: boolean }): boolean {
   return p.grounded && Math.abs(p.vx) < PATIENCE.still;
 }
 
-/** one frame: returns the new state (the old one is not changed) */
-export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, still: boolean, dt: number): PatienceState {
+/** one frame: returns the new state (the old one is not changed). `shaded`: a spot that has grown shades this one, so it does not fill */
+export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, still: boolean, dt: number, shaded = false): PatienceState {
   if (st.done) return st;
-  const waiting = here && still;
+  const waiting = here && still && !shaded;
   const stillFor = waiting ? st.stillFor + dt : 0;
   let level = st.level;
-  if (waiting && stillFor >= PATIENCE.settle) level = Math.min(1, level + dt / s.fill);
-  else if (s.kind === 'mist' && !waiting) level = Math.max(0, level - dt * PATIENCE.ebb);
-  // (a frond that has started and is left just stops where it is: slow is not stopped)
-  const done = s.kind === 'frond' && level >= 1;
-  return { level, stillFor, done };
+  let lift = st.lift ?? 0;
+  const rise = s.kind === 'bud' ? Math.max(0, s.rise ?? 0) : 0;
+  // (a bud opens first, then its pad lifts; time left over from the frame it opens goes on lifting)
+  if (waiting && stillFor >= PATIENCE.settle) {
+    const open = Math.min(1, level + dt / s.fill);
+    const spare = level + dt / s.fill - open;
+    level = open;
+    if (s.kind === 'bud' && level >= 1 && rise > 0) lift = Math.min(rise, lift + (spare > 0 ? spare * s.fill : dt) * PATIENCE.lift);
+  } else if (s.kind === 'mist' && !waiting) level = Math.max(0, level - dt * PATIENCE.ebb);
+  // (a frond or a bud that has started and is left just stops where it is: slow is not stopped)
+  const done = (s.kind === 'frond' && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
+  return { level, stillFor, done, lift };
 }
+
+/** is spot `i` in shade (a full spot that shades it)? The states are the stage's, in its list's order */
+export function inShade(spots: readonly PatienceSpot[], states: readonly PatienceState[], i: number): boolean {
+  return spots.some((q, j) => j !== i && (q.shades ?? []).includes(i) && !!states[j] && full(q, states[j]));
+}
+
+/** has the spot done its work? (a frond unrolled, a bud open and at its top, the mist settled) */
+export const full = (s: PatienceSpot, st: PatienceState): boolean => (s.kind === 'mist' ? st.level >= 1 : st.done);
+
+/** bud: how open it is (0 shut .. 1 open) */
+export const budOpen = (st: PatienceState): number => Math.max(0, Math.min(1, st.level));
 
 /** frond: is the bridge there to stand on? */
 export const frondSolid = (st: PatienceState): boolean => st.done;

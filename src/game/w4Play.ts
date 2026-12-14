@@ -18,7 +18,7 @@ import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
-import { frondSolid, isStill, mistReveal, newPatience, onSpot, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
+import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
@@ -130,6 +130,8 @@ export interface W4Host {
   hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it) */
   tip(key: string, text: string, seconds: number): void;
+  /** a Dot line, every time (a note she reads aloud) */
+  say?(text: string, seconds: number): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -315,17 +317,35 @@ export class W4Play {
     });
     if (this.rockHit.size > 64) this.rockHit.clear();
 
-    // patience: the fern frond unrolls for a sloth who waits on its spot; the mist settles for one who stands still
+    // patience: the fern frond unrolls for a sloth who waits on its spot; the mist settles for one who stands still; a bud opens and
+    // lifts him; a spot in the shade of one that has grown does not fill (patience.ts)
     const still = isStill(p);
-    (w4.patience ?? []).forEach((s, i) => {
+    const spots = w4.patience ?? [];
+    const shaded = spots.map((_, i) => inShade(spots, this.patience, i));
+    spots.forEach((s, i) => {
       const was = this.patience[i];
-      const here = onSpot(s, p.x, p.y);
-      const now = stepPatience(s, was, here, still, dt);
+      const here = onSpot(s, p.x, p.y, was);
+      const now = stepPatience(s, was, here, still, dt, shaded[i]);
       this.patience[i] = now;
       if (s.kind === 'frond' && now.done && !was.done) {
         const pl = h.platforms.find((q) => q.id === s.platformId);
         if (pl) pl.broken = false;
         h.sfx('frond');
+      }
+      if (s.kind === 'bud') {
+        // its pad goes up as it lifts, and he with it while he stands on it (stepW4 runs before he moves: he is on its new top)
+        const pad = s.platformId !== undefined ? h.platforms.find((q) => q.id === s.platformId) : undefined;
+        const y = spotY(s, now);
+        if (pad && pad.y !== y) {
+          const onPad = p.grounded && Math.abs(p.y - pad.y) < 2 && p.x >= pad.x - 19 && p.x <= pad.x + pad.width + 19;
+          if (onPad) p.y += y - pad.y;
+          pad.y = y;
+        }
+        if (now.level >= 1 && was.level < 1) {
+          h.sfx('frond');
+          // (a leaf's note: Dot reads it, word for word, as it opens)
+          if (s.say && s.look === 'leaf') h.say?.(s.say, Math.max(4, s.say.length / 14));
+        }
       }
       // the mist rising again after it has shown him the way: Dot says to remember it (once)
       if (s.kind === 'mist' && was.level >= 0.99 && now.level < was.level) h.tip('w4:mist', 'The mist is coming back! Remember where the ledges were', 3.2);
@@ -582,6 +602,7 @@ export class W4Play {
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
       if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
+      if (s.kind === 'bud' && near((s.x0 + s.x1) / 2)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
     (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t));
@@ -792,6 +813,28 @@ export class W4Play {
   /** a frond that has unrolled (for the tests and the stage check) */
   frondDone(i: number): boolean {
     return frondSolid(this.patience[i] ?? newPatience());
+  }
+
+  /** a patience spot's state now (for the bots, the tests and the stage check) */
+  spot(i: number): PatienceState {
+    return this.patience[i] ?? newPatience();
+  }
+
+  /** is spot `i` in the shade of one that has grown? */
+  shaded(i: number): boolean {
+    return inShade(this.w4.patience ?? [], this.patience, i);
+  }
+
+  /** has spot `i` done its work (a frond unrolled, a bud open at its top, the mist down)? */
+  spotFull(i: number): boolean {
+    const s = (this.w4.patience ?? [])[i];
+    return !!s && full(s, this.patience[i] ?? newPatience());
+  }
+
+  /** the shrine is held shut by a great bud not open yet: Dot's words for it (null: no great bud holds it) */
+  exitShut(): string | null {
+    const i = (this.w4.patience ?? []).findIndex((s, k) => s.kind === 'bud' && s.exit && budOpen(this.patience[k] ?? newPatience()) < 1);
+    return i < 0 ? null : (this.w4.patience![i].say ?? '');
   }
 }
 
@@ -1225,6 +1268,77 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
     ctx.beginPath();
     ctx.ellipse(x, s.y - 8, 6, 12, -0.5, 0, Math.PI * 2);
     ctx.fill();
+  }
+  ctx.restore();
+}
+
+/**
+ * A bud (patience.ts): its pad (the leaf he stands on, as high as it has lifted, with the stalk under it down to where it grew) and the
+ * bud on it, opening as he waits. The great bud stands over the shrine's way; Meeca's broad leaf unfurls to show her note. In shade, it
+ * is drawn dimmer: it will not open now.
+ * (CODE STAND-IN until the lead's paintings land, reference/art/hf43/cut: the piece is NOT ready while this draws, ENG-43A)
+ */
+function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
+  const u = budOpen(st);
+  const y = spotY(s, st);
+  const cx = (s.x0 + s.x1) / 2;
+  const w = s.x1 - s.x0;
+  const look = s.look ?? 'bud';
+  ctx.save();
+  if (shade && u < 1) ctx.globalAlpha *= 0.55;
+  // the stalk, from where it grew up to the pad
+  if (st.lift > 0) {
+    ctx.strokeStyle = '#3f6212';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(cx, s.y + 6);
+    ctx.lineTo(cx, y + 10);
+    ctx.stroke();
+  }
+  // the pad: a broad leaf he stands on (the great bud's and the note leaf's lie flat on the ground)
+  ctx.fillStyle = '#4d7c0f';
+  ctx.strokeStyle = '#1a2e05';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(cx, y + 6, w / 2 + 10, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // the bud: closed petals that part as it opens (the great bud twice as big; a leaf is a rolled leaf that unrolls into a page)
+  const big = look === 'great' ? 2.2 : 1;
+  const h = (look === 'leaf' ? 70 : 54) * big;
+  const sway = Math.sin(t * 1.3 + cx * 0.01) * 0.04;
+  ctx.translate(look === 'bud' ? cx + w / 2 - 14 : cx, y - 2);
+  ctx.rotate(sway);
+  if (look === 'leaf') {
+    ctx.fillStyle = '#65a30d';
+    ctx.beginPath();
+    ctx.ellipse(0, -h / 2, 10 + 34 * u, h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    if (u > 0.6) {
+      ctx.strokeStyle = `rgba(40, 30, 20, ${(u - 0.6) / 0.4})`;
+      ctx.lineWidth = 2;
+      for (let k = 0; k < 4; k++) {
+        ctx.beginPath();
+        ctx.moveTo(-20, -h + 18 + k * 11);
+        ctx.lineTo(20, -h + 18 + k * 11);
+        ctx.stroke();
+      }
+    }
+  } else {
+    for (const side of [-1, 1]) {
+      ctx.fillStyle = side < 0 ? '#db2777' : '#ec4899';
+      ctx.beginPath();
+      ctx.ellipse(side * (4 + 16 * u) * big, -h / 2, (10 + 6 * u) * big, h / 2, side * u * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    if (u > 0.3) {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(0, -h * 0.45, 7 * big * u, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   ctx.restore();
 }

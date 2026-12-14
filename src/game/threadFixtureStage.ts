@@ -40,6 +40,8 @@ import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
+import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
+import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
@@ -277,6 +279,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-3's toys, ENG-43A: on 4-1's config too)
+  bud: { id: BUD_TOY, layout: budToyLayout, from: '4-1', cfg: { asides: false } },
+  shade: { id: SHADE_TOY, layout: shadeToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
