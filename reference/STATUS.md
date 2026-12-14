@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -354,3 +354,9 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 9:38 PM LANE LOOK 11 (the trigger; its text predates pass 3). ENG-CAM39 (its events READ): took job 10 on t-eng-cam39-j10 from
   61f9fbdac, t-eng-cam39 code untouched (report draft 8b50ca7d1 only); 61f9fbdac final checks + page run + the 1-1 pair running (1-1 base
   reached the shrine at g45.6). DIRECT-39 stopped, nothing running. Lane look 12 armed 10:08 PM, wrap-up 10:21 PM.
+- 9:43 PM ENG-CAM39 JOB 10 code 6d5cf7b7a on t-eng-cam39-j10 (from 61f9fbdac; diff READ by the lead): TickEnv.away (a line whose
+  wants are all out of view ~1 s ends; under min time = dropped unseen; a waiting one is dropped), engine.wantInView, DotGuide ends a
+  card whose subject is out of view instead of re-placing it (its code-read cause of FAIL 2). wantLines 10/11 -> 11/11, wantCamera
+  14/16 -> 16/16, the guide suites green, tsc 0 (REPORTED). 61f9fbdac PAGE: the root card not shown while he hangs, both shapes PASS
+  (REPORTED); the bat card 16.4-26.6 s as expected before job 10. RULED: GO for job 10's page run tonight (3-9 whole, both shapes,
+  said-list vs 61f9fbdac; any want line lost = STOP); touched/lock/drawcheck/accept on 6d5cf7b7a are Monday's.
