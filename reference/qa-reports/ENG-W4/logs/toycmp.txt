@@ -1,0 +1,3 @@
+DIFF ('4-82', 'child', 'normal', 7) time: 47.1 -> 51.3
+DIFF ('4-82', 'child', 'normal', 11) time: 47.7 -> 49.1
+rowcmp: 936 base rows, 936 head rows, 2 differing

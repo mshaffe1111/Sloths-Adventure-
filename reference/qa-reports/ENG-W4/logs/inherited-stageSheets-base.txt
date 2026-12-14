@@ -1,0 +1,15 @@
+stageSheets.test.ts ALONE on BASE b0b5e36132a3d123bbfa587b2f9a8da03d11b8d8 (inherited?) Mon Dec 14 22:04:37 UTC 2026
+ok 1 - 4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else
+ok 2 - every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code
+ok 3 - every stage but Dot's flight gets the painted checkpoint, pickups and finds sheet, its world's gate, and Worlds 1, 3, 4 and 5 their pit water (hf-art-stage)
+ok 4 - Dot's flight gets her own sheets only (it draws no platforms)
+ok 5 - a boss lair and a generated stage get only what they draw
+not ok 6 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  error: 'foe:pangolinMum'
+ok 7 - a stage waits for its sheets, then each is drawn once at its own size into a corner
+ok 8 - waiting gives up after its time
+ok 9 - a 'shaft' backdrop keys no hum-grotto sheet; a 'grotto' backdrop still does
+# tests 9
+# pass 8
+# fail 1
+EXIT 1
