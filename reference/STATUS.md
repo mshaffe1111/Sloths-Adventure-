@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -360,3 +360,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   14/16 -> 16/16, the guide suites green, tsc 0 (REPORTED). 61f9fbdac PAGE: the root card not shown while he hangs, both shapes PASS
   (REPORTED); the bat card 16.4-26.6 s as expected before job 10. RULED: GO for job 10's page run tonight (3-9 whole, both shapes,
   said-list vs 61f9fbdac; any want line lost = STOP); touched/lock/drawcheck/accept on 6d5cf7b7a are Monday's.
+- 9:56 PM ENG-CAM39 JOB 10 PAGE PASS (scratch 0bafd387b = a40ae600c + 61f9fbdac + 6d5cf7b7a; proof 05b0723f1, code head stays
+  6d5cf7b7a): the bat leaves view g19.6 / 19.8, its card gone 20.6 / 20.8 (was 28.8 / 29.5), 0 card moves after (was 6 sideways); no line
+  lost or new, 18/18 upright, 19/19 sideways, spans within ~0.5 s; the root card not shown while he hangs (REPORTED). The lead READ
+  job10-page-sideways.txt (last bat line 20.3 s, next card the flag 46.3 s, shrine, pageErrors 0) and LOOKED at
+  job10/sideways-bat-card-up.jpg (the card off the bat, the bat in view): CHECKED. 61f9fbdac drawcheck 3-9 PASS both; 1-2 base vs
+  61f9fbdac: same 6 lines + the bounce and flag lessons the base never taught (REPORTED). The lead skips accept.ts on 61f9fbdac:
+  MONDAY's accept on t-eng-cam39-j10 6d5cf7b7a (--base ee47a6465) covers it. Monday for ENG-CAM39: touched + tsc + generality, lock
+  (lock-db2b.json), drawcheck 3-9, then the lead's accept.ts; then DIRECT-39 pass 4 (a40ae600c + 6d5cf7b7a), then M3 to REL.
