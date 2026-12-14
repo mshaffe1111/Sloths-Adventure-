@@ -1,0 +1,42 @@
+ENG-W4: WORLD 4'S BASE (job 1), then 4-2's PAINTED FEATHER (job 2). Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every
+checkpoint and before every long run. Why (Matt, 12-14 2:33 PM: "Lets start working on more than just 1 at a time."): 4-1's and 4-2's
+levels are built side by side on ONE World 4 base that already holds 3-9's engine, so nothing has to be merged twice later.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. Then only what
+a conflict needs: the three reports' "what changed" lines (reference/qa-reports/ENG-41A, ENG-42A on t-eng-42a; ENG-FALL on t-eng-fall).
+
+JOB 1, THE BASE (budget 1 h 15 from GO, hard stop 2 h). Branch t-eng-w4base (check it is free) from b0b5e36132a3d123bbfa587b2f9a8da03d11b8d8
+(t-direct-39: 3-9's level head M3 7d034fe98 + DIRECT-39's two test registrations; it holds ENG-39A/B/C, ENG-LIP, ENG-BAT, ENG-CAM39 job 10,
+ENG-CI, the w4grit fix). Merge with --no-ff, in this order:
+ (1) 4ac040af34ae9f992f6b35d88bf22f19d2895a37 (t-eng-42a: ENG-42A's 4-2 pieces, built on ENG-41A's 4-1 pieces 66498fe03; both accepted).
+     The lead's merge-tree shows 6 conflicted files, every one both sides ADDING: reference/art/CATALOG-MASTER.csv, src/game/art/inventory/
+     cast.json, src/game/direct/lay.ts (the imports; the proto's `wants` row beside the `w4` rocks row), src/game/pieces/index.ts,
+     src/game/threadFixtureStage.ts, tools/inspect/firsttimer.ts. Keep BOTH sides; change nothing else.
+ (2) 87b913b618d346151aaaf3e984ec9aabed533134 (t-eng-fall: ENG-FALL, accepted; it splits fall slots and moves 1-1, 3-1, 4-1, 4-6 BY DESIGN).
+     Conflicts only in reference/qa-reports/R-165.59/ (BOTS.md, calibration-main.jsonl): read each file's header; a generated file is
+     regenerated the way its header says, a hand file keeps both.
+ (3) When the lead sends it: t-eng-route39's final head (ENG-CAM39 jobs 11 + 11b: the rollGuard route fix and pangolinMum's meter-coverage
+     entry; test, tool and table files only). Until then coveragecheck's ONE red, creature:pangolinMum, is not yours: name it.
+A conflict that needs a change of BEHAVIOUR, or anything that moves a stage the bar does not name: STOP and tell the lead with the hunk.
+THE BAR (logs in reference/qa-reports/ENG-W4/logs/, each log's first line names it and the hash):
+- tsc EXIT 0; generalitycheck PASS; coveragecheck (only the named red until (3)); knowncheck (`node tools/perf/knowncheck.mjs`) PASS.
+- touched set (tools/team/touched.ts vs b0b5e3613): every red read; a red also red on the base is named with the base's own log line.
+- the lock (tools/engine/lockall.ts --layouts 16) on the base and on your head: ONLY 1-1, 3-1, 4-1, 4-6 move (ENG-FALL's), every other
+  stage identical (3-9 included).
+- castBots seeds 1-12 both settings on 3-9 and on every World 4 toy (4-81 to 4-89): each line as on its own accepted head (ENG-41A's
+  132/132 per toy; ENG-42A's numbers in its report; 3-9's in reference/qa-reports/DIRECT-39), compared line by line (castcmp).
+- drawcheck for 3-9 and the toys 4-81 to 4-89, both ways; directLevel39.test.ts; the story tests (storyNoTwice, story*.test.ts).
+- REPORT one page: reference/qa-reports/ENG-W4/REPORT.md (start/end from date, minutes against budget, cost, every counts line, Found).
+Push, then send the lead the head hash (40 characters) and the counts lines. The lead runs accept.ts on it; DIRECT-41 and DIRECT-42 then
+build on that hash, so after acceptance the branch is FROZEN except for job 2.
+
+JOB 2, THE FEATHER (after the lead's GO on job 1; budget 1 h, hard stop 1 h 45). On t-eng-w4base, its own commits. The one stand-in left
+in 4-2's pieces (ENG-42A Found): pieces/featherPiece.ts draws bossFx 'feather' (the gold boss dart). Replace it outright (no switch) with
+the lead's painting reference/art/hf42/cut/feather.webp (256x64; reference/art/hf42/cut/sizes.json: world 64x16, 4 px a unit), sized
+against Pokey's 89 px as that file says: the asset under src/assets, its catalog row (CATALOG-MASTER.csv + the inventory, as w4-41's rows
+were added), its two tilts by rotation as now. Bar: a test RED with the old dart and GREEN with the painting; the inventory/artUse/
+paintcheck tests; tsc; the touched set; drawcheck 4-84 both ways; stills of toy 4-84 from the real game 390x844 and 844x390: the feather
+letting go, mid-drift tilted both ways, lying on the far ledge, the narrator's card. Look at each still; say plainly what looks rough.
+NOT YOURS: any level's data (4-1 and 4-2 are DIRECT-41's and DIRECT-42's), skills.ts's leaf move and the keepsake move (they ride 4-2's
+level), release-0.10.11, t-direct-39, main.

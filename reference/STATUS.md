@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -7,8 +7,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
 - NO TUNNEL VISION (Matt 11-18; restated 12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead
   gives them the story and the rules, NEVER a game, a pair to choose from or his own picks. Three helpers argue, then write the directions;
   Matt and the lead take only the best parts. Matt 10:15 PM: "make sure they use the list" (PLATFORMER-100-MATT.md).
-- One level at a time, each released when ready: its pieces (engine line), then the level (direct, data only), then its release.
-  The next level's pieces may run beside the current level (worked 12-11).
+- MORE THAN ONE LEVEL AT A TIME (Matt 12-14 2:33 PM: "Lets start working on more than just 1 at a time."; it replaces 12-04's one at a
+  time). Each level still goes pieces (engine line) -> the level (direct, data only) -> its release, and each level's pieces are frozen
+  while it is built; levels built side by side share ONE base (World 4: t-eng-w4base). Four lanes at most.
 - WORDS: Matt 12-11 10:28 AM: "Going forward you can make these decisions." The LEAD decides each level's new Dot and Pokey lines (12-word
   cap per card; from the board's or raters' pitches; in character) and names them to Matt in a line when the level ships. Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
@@ -183,3 +184,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   branch). JOB 11b to ENG-CAM39: the entry on t-eng-route39 after f49a2ddc3, coveragecheck + knowncheck + table readers + tsc, 20 min.
   REL told: 4 reds, 3 fixes, none in game code; keep collecting, no re-freeze until the lead's hashes. The level line's own checks must
   include the CI gates job (coveragecheck) as well as the all-stage sweeps: the one change after 3-9.
+- 2:38 PM: Matt 2:33 PM "Lets start working on more than just 1 at a time." ANSWERED with the plan: 3-9's release runs on; ENG-W4 (new) builds
+  World 4's base t-eng-w4base from b0b5e3613 + t-eng-42a 4ac040af3 (holds 4-1's 66498fe03) + t-eng-fall 87b913b61 (the lead's merge-tree:
+  6 files, every hunk both sides adding; ENG-FALL's only in R-165.59 reports), then the painted feather (job 2); DIRECT-41 (new) reads
+  and plans now, lays on ENG-W4's accepted hash; DIRECT-42 when a lane frees (after ENG-CAM39 closes). Briefs: reference/handoffs/
+  briefs-1214/eng-w4.txt, direct41.txt. 4-1's words decided: the 5 'cost.*' panels by id; Dot before the first rock "Grit falling
+  means a rock's coming. Under the ledge, quick!"; the name 'Out of the Gorge', its line kept.

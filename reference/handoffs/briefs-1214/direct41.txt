@@ -1,0 +1,62 @@
+DIRECT-41: 4-1 "OUT OF THE GORGE", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Matt 12-14: more than one level at a time, so 4-2's level is
+built beside yours on the same base: touch only 4-1's files and rows.
+
+BASE: branch t-direct-41 (check it is free) from ENG-W4's accepted head of t-eng-w4base (World 4's base: 3-9's engine + 4-1's and 4-2's
+pieces + ENG-FALL). The lead sends that hash (40 characters). UNTIL THEN, READ AND PLAN ONLY, on 4ac040af34ae9f992f6b35d88bf22f19d2895a37
+(t-eng-42a, which holds 4-1's pieces 66498fe03): checkpoint (a) needs no base. A merge conflict or a red that is not your data: STOP, tell
+the lead.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf41/README.md (4-1's painted gorge and its sizes). The
+design: `git show 49ed852d6:reference/design/v2/w4-mix.md`, the "Rulings across the world" and the "4-1 Out of the Gorge" section. On
+4ac040af3: reference/qa-reports/ENG-41A/REPORT.md (what changed, Rough, Learned), direct/lay.ts (Beat.panels, claw, tug, rocks, horns,
+face, lips, mist; rockRowFaults, gorgeFaults, LIP_ROOT), storyStage.ts (the five panels), the toys 4-81 panelHarness.ts, 4-82
+clawHarness.ts, 4-83 hornHarness.ts, and level38.ts or level39.ts for how a direct level is written.
+
+THE LEVEL: Pokey climbs out of the gorge with Dot hanging on to his claw, and the story happens on the ledges. Danger comes from above
+(rocks), never from a fall: under every climb lies the white mist with a soft catch ledge, so a miss costs a little, never a life. Lay it
+as a climb that rises pitch by pitch (up and to the right is fine); if the engine cannot hold a pitch you need, STOP and say which.
+About 2.5 minutes quick.
+ 1 the hang: he opens hanging over the white, Dot on his claw; a soft ledge hidden in the mist. Panel 'cost.hang' at the vine's knot,
+   a step after the stage's intro card is gone (ENG-41A: the hold waits for the card).
+ 2 pitch 1: root cracks and rest ledges; THE FIRST LOOSE ROCK, taught and safe (its shadow and grit first, the overhang a step away, Dot's
+   tug toward it, her teach line before it, a long first warning); then two more rocks.
+ 3 the first ledge: panel 'cost.ledge' (he is still over the drop).
+ 4 pitch 2: the one creep, a root under the cut ledge's broken lip, about 15 s.
+ 5 pitch 3: hop gaps between crack lines, a catch ledge under each; one crumbling ledge, whole again on every respawn.
+ 6 pitch 4, the master, 15-20 s: rocks on two rhythms, the overhang only half way up; the horn sounds once, far above (Beat.horns), no words.
+ 7 the top: panels 'cost.top', 'cost.sorry', 'cost.horn', then the leaf's skill card (skills.ts newlyLearned('4-1')); the exit.
+A flag at the start of every pitch (under 2,300 px of climb apart). Panels only where he is safe (the engine holds only when safeToStop:
+never on a rock's column, never mid-jump). EASY (never harder in any number): half the rocks, wider catch ledges, a flag at every panel,
+a heart by every flag, longer rock warnings. UPRIGHT: each rock's shadow, its overhang and Pokey in one screen. ENG-41A's Learned:
+every visible ledge ends in rock or with a lip (never a straight cut in the air); a laid overhang the bots could reach reads to them as
+the way on, so lay it out of their reach and draw it with the lip. RULED OUT: crumbling climb holds (no such piece), a cut-in scene before
+play (the chapter shows the fall), the General or the Sovereign seen, any other game's names, characters, art or layout.
+
+THE WORDS (the lead's, under Matt's hand-over; verbatim; held in ONE place each and in directLevel41.test.ts):
+ the panels: the five STAGE_PANELS 'cost.*' as storyStage.ts holds them. Never retype them; lay them by id.
+ the first rock, before it (teach), Dot: "Grit falling means a rock's coming. Under the ledge, quick!"
+ REPLACED (old 4-1 "The Broken Ledge"): stagePlan.ts world 4 row 1 -> name 'Out of the Gorge', KEEP its line 'The ledge fell away. Climb
+ back up out of the mist.'; the row's kind as a direct level needs (3-9 became 'sprint'; see the bar's sweep tests). The old 4-1's hint
+ rows go dead as 3-8's and 3-9's did; NONE may show in a still. A test holding the OLD 4-1 is replaced by what the new 4-1 is, named in
+ your report; a check that reads every stage is never loosened.
+
+THE JOB (data only): src/game/direct/level41.ts, its line in direct/registry.ts, directLevel41.test.ts, the text rows above. An engine or
+piece fault STOPS you: one line to the lead with the log; never patch it in the level.
+CHECKPOINTS (evidence each): (a) 15 min: the plan (the 7 beats with x and y ranges; each pitch's holds, roots and catch ledges; each rock's
+x, cycle and overhang; the crumble; every panel's spot; each flag and heart; the teach line's spot) and WAIT FOR GO; (b) the whole level
+playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus). 3-9's release found 4 reds no level check ran; so your FIRST full run, right after it is laid, is:
+ the whole unit suite in the background (every red read) AND, by name: rollGuard.test.ts, groundwork.test.ts, thread.test.ts, story
+ tests (storyNoTwice), `npx tsx tools/difficulty/coveragecheck.ts`, `node tools/perf/knowncheck.mjs`,
+ registrycheck. Then: tsc; layDirect's checks clean on 4-1 both settings (panelFaults, rockRowFaults, clawFaults, gorgeFaults);
+ directLevel41.test.ts green; castBots 4-1 seeds 1-40 both settings: every tier to the exit, no run under 2:00, quick median >= 2:20,
+ 0 strands, rescues named; seedlist --check both settings; paintcheck on 4-1 (--known: the old 4-1's ids your level fixed come OFF);
+ the lock vs your base: ONLY 4-1 moved; drawcheck 4-1 ALONE both ways; the lines trace on 4-1 (reference/qa-reports/LEAD-1209/says.mts + trace.py, lessons off and a
+ fresh save): every line ok; stills of every beat from the real game, 390x844 and 844x390 (the hang and its panel; the first rock's
+ shadow, the tug, him under the overhang, the rock landing; the ledge panel; the creep under the lip; a catch ledge; the crumble;
+ the master pitch with two rocks; the top's panels; the leaf card; the exit). Look at each; say plainly what looks rough.
+REPORT: reference/qa-reports/DIRECT-41/REPORT.md, one page: start and end from date, MINUTES AGAINST YOUR 2 h, cost, every counts line,
+the stills, "Learned". CLOCK: budget 2 h from GO; the lead re-decides at 3 h; hard stop 4 h. Done only when the lead has played it.
