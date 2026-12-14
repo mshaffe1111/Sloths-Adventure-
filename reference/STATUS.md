@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -43,7 +43,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: DONE, jobs 5 + 6 ACCEPTED at ee47a6465 (5:24 PM; branch tip eb01924ed, reference/ only after).
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: RE-OPENED 8:07 PM: job 7, a calmed want body never lies off its floor (the cub calmed mid-climb
+  lay on the slab face, upright); new branch t-eng-cub-calm from eba45cbb1. Budget 45 min, hard stop 9:00 PM. (Jobs 5 + 6 accepted at ee47a6465.)
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: STOPPED (idle), code head 87b913b61, tip e9d499ee9. Left: castBots base db2b3351a vs head
   on 1-1, 3-1, 4-1, 4-6 seeds 1-12 both settings (3-1 ADDED by the lead: its layout moves too), then acceptance by hand; in 4-1's release prep.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
@@ -234,3 +235,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   its own). RULED: JOB 8 (a lesson about a thing with a place carries its x as pastX), with a base-vs-fix list of every lesson said on
   3-9 and on the first stage that teaches the flag, both shapes (anything lost for another reason = STOP). DIRECT-39 reports eba45cbb1
   first, then merges job 8 and re-shoots once more (hard stop 10:00 PM).
+- 8:07 PM DIRECT-39 on 4f7a65ba2 (eba45cbb1 merged as 31e1563d8): tsc, tests 84/84, drawcheck PASS both, castBots 1-12 both every line 12/12,
+  108/108 shrine, 0 rescues, min 155.7 s (run because the headless sim runs updateCamera and lessons near() reads onScreen; REPORTED).
+  7a HOLDS (every tip at its spot, both); 7b HOLDS (the lead LOOKED: upright card-04 the bat mid-screen with the card). "A flag!"
+  sideways x3134 (job 8's). NEW, the lead LOOKED, CONFIRMED: (1) upright card-16-x14794: the cub, calmed on round 4 while still climbing
+  back up its trunk (y 892), lies on the slab's face under the bough top through lie and collar -> ENG-BAT job 7 (want kit); (2) sideways
+  card-05: Dot (the hummingbird) hovers over the calmed bat's head, half hiding it -> ENG-CAM39 job 8b (her perch keeps clear of the
+  want her card is about); (3) upright "Can we hurry? Just a little?" restarts fresh 3 times (80.7/83.8/85.9 s) -> ENG-CAM39 8b, measured
+  first. DIRECT-39 merges each hash and re-shoots ONCE when all land or at 9:15 PM (hard stop 10:00 PM).
