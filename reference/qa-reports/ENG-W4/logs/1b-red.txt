@@ -1,0 +1,29 @@
+mistFoot 4-88 RED on the OLD piece (gorgeArt.ts + gorgePiece.ts as at 764d498af; the toy and this check as in the fix) Mon Dec 14 20:50:15 UTC 2026
+upright: camera y 3076 zoom 0.886; the band's body from screen y 1258 (device px), its last dense row (252.5 world px down it) at 1270, view foot 1687
+  x 40: body 173, darkest 43; NOT WHITE at y 1283 rgb 134,143,160; EDGE at y 1283 156 -> 142
+  x 440: body 172, darkest 56; NOT WHITE at y 1287 rgb 141,151,167; EDGE at y 1287 158 -> 150
+  x 520: body 174, darkest 62; NOT WHITE at y 1289 rgb 139,149,164; EDGE at y 1289 157 -> 148
+  x 600: body 176, darkest 62; NOT WHITE at y 1287 rgb 147,155,170; EDGE at y 1288 154 -> 146
+  x 680: body 177, darkest 53; NOT WHITE at y 1285 rgb 145,156,170; EDGE at y 1287 147 -> 132
+  upright: 0/5 columns white with no edge from the band's body to the view's foot
+sideways: camera y 3303 zoom 0.722; the band's body from screen y 695 (device px), its last dense row (252.5 world px down it) at 707, view foot 779
+  x 40: body 193, darkest 45; NOT WHITE at y 725 rgb 164,171,180; EDGE at y 725 178 -> 170
+  x 120: body 203, darkest 53; NOT WHITE at y 721 rgb 177,183,196; EDGE at y 725 179 -> 164
+  x 200: body 207, darkest 53; NOT WHITE at y 716 rgb 179,186,203; EDGE at y 721 173 -> 156
+  x 280: body 219, darkest 49; NOT WHITE at y 712 rgb 192,199,211; EDGE at y 720 190 -> 180
+  x 360: body 224, darkest 49; NOT WHITE at y 707 rgb 196,205,219; EDGE at y 720 190 -> 176
+  x 440: body 222, darkest 54; NOT WHITE at y 716 rgb 195,201,212; EDGE at y 718 195 -> 185
+  x 840: body 225, darkest 55; NOT WHITE at y 721 rgb 197,206,215; EDGE at y 722 204 -> 188
+  x 920: body 228, darkest 55; NOT WHITE at y 721 rgb 195,201,212; EDGE at y 721 209 -> 200
+  x 1000: body 232, darkest 46; NOT WHITE at y 714 rgb 204,210,225; EDGE at y 720 200 -> 190
+  x 1080: body 227, darkest 49; NOT WHITE at y 715 rgb 200,206,222; EDGE at y 722 202 -> 191
+  x 1160: body 227, darkest 52; NOT WHITE at y 713 rgb 200,207,223; EDGE at y 723 197 -> 179
+  x 1240: body 221, darkest 62; NOT WHITE at y 720 rgb 194,201,216; EDGE at y 722 197 -> 181
+  x 1320: body 205, darkest 33; NOT WHITE at y 720 rgb 171,182,192; EDGE at y 720 197 -> 180
+  x 1400: body 200, darkest 48; NOT WHITE at y 722 rgb 155,158,165; EDGE at y 721 193 -> 183
+  x 1480: body 197, darkest 101; NOT WHITE at y 726 rgb 160,172,173; EDGE at y 726 184 -> 169
+  x 1560: body 195, darkest 28; NOT WHITE at y 726 rgb 151,162,165; EDGE at y 725 183 -> 175
+  x 1640: body 198, darkest 78; NOT WHITE at y 726 rgb 171,180,181; EDGE at y 727 177 -> 165
+  sideways: 0/17 columns white with no edge from the band's body to the view's foot
+mistFoot 4-88: FAIL
+EXIT 1

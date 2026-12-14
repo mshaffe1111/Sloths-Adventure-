@@ -1,0 +1,7 @@
+# PLANT 2 (scratch, never committed): 3-9's preload row without 'w39' and 'friends', and no warm of either at stage start
++import { W39_BODIES, W39_URLS, warm39All } from './w39Art.ts';
++import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
++  // PLANT job 11e: no warm of w39 / friends at stage start
++  void W39_URLS; void warm39All; void friendsArtUrls; void warmFriendsArt;
+-  '3-9': ['foe:jaguar', 'foe:pangolinMum'],
++  '3-9': ['foe:jaguar'], // PLANT job 11e

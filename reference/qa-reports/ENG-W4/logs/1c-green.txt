@@ -1,0 +1,6 @@
+skillCardRibbon.test.ts GREEN on the fix (working tree over 764d498af) Mon Dec 14 20:40:21 UTC 2026
+ok 1 - every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+ok 2 - the words stay "NEW SKILL!"
+# tests 2
+# pass 2
+# fail 0

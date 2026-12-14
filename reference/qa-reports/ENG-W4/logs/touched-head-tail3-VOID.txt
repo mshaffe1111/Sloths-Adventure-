@@ -1,0 +1,379 @@
+VOID: this run's test processes were stopped by my own first-runner watcher (tailkill.sh watched wt-head, where I had started this run); its 29 'not ok' are those kills, not test results. Re-run in wt-head3: touched-head-tail3.txt
+touched set THIRD runner (the tail's tools/inspect files, 31 of them) on HEAD 764d498af9fbc4d8f0067de7ab7f394c4374cf52, --test-concurrency=2 Mon Dec 14 21:46:28 UTC 2026
+TAP version 13
+# Subtest: tools/inspect/barBots.test.ts
+not ok 1 - tools/inspect/barBots.test.ts
+  ---
+  duration_ms: 1864.704592
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/barBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/boaBots.test.ts
+not ok 2 - tools/inspect/boaBots.test.ts
+  ---
+  duration_ms: 1881.301347
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/boaBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/cageBot.test.ts
+not ok 3 - tools/inspect/cageBot.test.ts
+  ---
+  duration_ms: 2125.698906
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/cageBot.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/castBots.test.ts
+not ok 4 - tools/inspect/castBots.test.ts
+  ---
+  duration_ms: 2118.002097
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/castBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/chaseBots.test.ts
+not ok 5 - tools/inspect/chaseBots.test.ts
+  ---
+  duration_ms: 2103.651925
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/chaseBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: PLANTED: the old bare press (state.jumpPressed set by hand) is LOST on the real input: no lift, no grab, the clip stops
+ok 6 - PLANTED: the old bare press (state.jumpPressed set by hand) is LOST on the real input: no lift, no grab, the clip stops
+  ---
+  duration_ms: 487.576539
+  type: 'test'
+  ...
+# Subtest: the touch pad press lifts him on the next frame (vy < 0, a jump spent), and the clip reads it as a real press
+ok 7 - the touch pad press lifts him on the next frame (vy < 0, a jump spent), and the clip reads it as a real press
+  ---
+  duration_ms: 242.133367
+  type: 'test'
+  ...
+# Subtest: tools/inspect/clockRide.test.ts
+not ok 7 - tools/inspect/clockRide.test.ts
+  ---
+  duration_ms: 141.758097
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/clockRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/firsttimer.test.ts
+not ok 8 - tools/inspect/firsttimer.test.ts
+  ---
+  duration_ms: 2103.285722
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/firsttimer.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/gaitBare.test.ts
+not ok 9 - tools/inspect/gaitBare.test.ts
+  ---
+  duration_ms: 2109.048734
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/gaitBare.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/gaitBots.test.ts
+not ok 10 - tools/inspect/gaitBots.test.ts
+  ---
+  duration_ms: 2133.360825
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/gaitBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/gaitLearn.test.ts
+not ok 11 - tools/inspect/gaitLearn.test.ts
+  ---
+  duration_ms: 2123.625577
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/gaitLearn.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/hopJudged.test.ts
+not ok 12 - tools/inspect/hopJudged.test.ts
+  ---
+  duration_ms: 2084.366736
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/hopJudged.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/letGoBeat.test.ts
+not ok 13 - tools/inspect/letGoBeat.test.ts
+  ---
+  duration_ms: 2087.915578
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/letGoBeat.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/lianaRide.test.ts
+not ok 14 - tools/inspect/lianaRide.test.ts
+  ---
+  duration_ms: 2100.651571
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/lianaRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/lineBot.test.ts
+not ok 15 - tools/inspect/lineBot.test.ts
+  ---
+  duration_ms: 2104.66623
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/lineBot.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/pacerRespawn.test.ts
+not ok 16 - tools/inspect/pacerRespawn.test.ts
+  ---
+  duration_ms: 2090.161058
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/pacerRespawn.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/padRide.test.ts
+not ok 17 - tools/inspect/padRide.test.ts
+  ---
+  duration_ms: 2085.012653
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/padRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/pitClimb.test.ts
+not ok 18 - tools/inspect/pitClimb.test.ts
+  ---
+  duration_ms: 2088.042313
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/pitClimb.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/plainBots.test.ts
+not ok 19 - tools/inspect/plainBots.test.ts
+  ---
+  duration_ms: 2133.002886
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/plainBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+ok 21 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+  ---
+  duration_ms: 582.054136
+  type: 'test'
+  ...
+# Subtest: tools/inspect/riverRide.test.ts
+not ok 21 - tools/inspect/riverRide.test.ts
+  ---
+  duration_ms: 2126.939067
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/riverRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/routeWalls.test.ts
+not ok 22 - tools/inspect/routeWalls.test.ts
+  ---
+  duration_ms: 510.386831
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/routeWalls.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/rowWheels.test.ts
+not ok 23 - tools/inspect/rowWheels.test.ts
+  ---
+  duration_ms: 2132.18571
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/rowWheels.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/snapRide.test.ts
+not ok 24 - tools/inspect/snapRide.test.ts
+  ---
+  duration_ms: 2138.415831
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/snapRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/snapperBonk.test.ts
+not ok 25 - tools/inspect/snapperBonk.test.ts
+  ---
+  duration_ms: 2070.747992
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/snapperBonk.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/snapperTaught.test.ts
+not ok 26 - tools/inspect/snapperTaught.test.ts
+  ---
+  duration_ms: 2072.051075
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/snapperTaught.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/tierBots.test.ts
+not ok 27 - tools/inspect/tierBots.test.ts
+  ---
+  duration_ms: 2097.982067
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/tierBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/travelBots.test.ts
+not ok 28 - tools/inspect/travelBots.test.ts
+  ---
+  duration_ms: 2091.744193
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/travelBots.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/wheelBoard.test.ts
+not ok 29 - tools/inspect/wheelBoard.test.ts
+  ---
+  duration_ms: 2107.576681
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/wheelBoard.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/wheelRide.test.ts
+not ok 30 - tools/inspect/wheelRide.test.ts
+  ---
+  duration_ms: 2111.600197
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/wheelRide.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tools/inspect/wheelStepOff.test.ts
+not ok 31 - tools/inspect/wheelStepOff.test.ts
+  ---
+  duration_ms: 2056.036628
+  type: 'test'
+  location: '/tmp/claude-0/s/502650965594/scratchpad/wt-head/tools/inspect/wheelStepOff.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGTERM'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 3
+# fail 29
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31341.360878
+EXIT 1

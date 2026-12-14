@@ -1,0 +1,28 @@
+zones.test.ts ALONE on BASE b0b5e36132a3d123bbfa587b2f9a8da03d11b8d8 (inherited?) Mon Dec 14 21:35:38 UTC 2026
+ok 1 - a zone cycles idle, warn, active, then starts over
+ok 2 - the effect ramps in and out so it never snaps on
+ok 3 - the offset staggers neighbours
+ok 4 - wind pushes by direction and force, less on the ground, and only inside the lane
+ok 5 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+not ok 6 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+    3-9: a zone of a kind its layout does not declare (dark)
+    +   'spore',
+    +   'spore'
+ok 7 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 8 - the validator rejects a zone that cannot be waited out
+ok 9 - a firing column burns what stands in it, and only while it is firing
+ok 10 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 11 - webs slow you and the mud slows you more once the tide is up
+ok 12 - the tide stays low long enough to cross, and every mudflat has dry banks
+ok 13 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 14 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 15 - Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 16 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 17 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 18 - drowsiness grows with the cloud and never more than the full spell
+ok 19 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 20 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+# tests 20
+# pass 19
+# fail 1
+EXIT 1

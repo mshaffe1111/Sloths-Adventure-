@@ -54,8 +54,19 @@ animals (`avoid`), but not a want's answer (the hook, her point ring) or a bodyl
 by luck of room under his feet; with less room there it takes the spot above. The likely fix is in the card placer: keep the want's
 answer and its drawn box out. That is the lead's call.
 
+## Jobs 11-11e, the release's reds (t-eng-route39 from M3 7d034fe98, 12-14; logs/job11*, job11e/)
+| job | the red | the fix (generic, no stage pinned) | counts |
+|---|---|---|---|
+| 11 | rollGuard 3-9 "97 s for a quick player (needs 120)" | wantTime.ts: the route model walked THROUGH every want's shut wall; each want whose wall it reaches now adds a FLOOR from its kind's own data (hang seconds; a lead's span at its pace; a carry walked back; an endure's rounds + calm walk) | rollGuard 35/36 -> 36/36; 360 rows diffed, only 3-9's 10 changed (97.1 -> 130.3, under the fastest real run 157.3); wantTime 7/7; touched 14 files 144/144 |
+| 11b | coveragecheck (a) creature:pangolinMum no entry | its entry: bot FirstTimerRun.ballPlan (jumpRoll), channel null (score.ts refuses 3-9: unpriced zone:dark), row 4 | coveragecheck PASS; knowncheck PASS; table tests 39/39 |
+| 11c | zones.test 3-9 "a zone of a kind its layout does not declare" | the reader counts every zone row lay.ts lays (spores, dark), held to lay.ts by a test | 19/20 -> 21/21; plant (an undeclared 'wind') red, reverted green |
+| 11e | stageSheets.test 3-9 | w39Art W39_BODIES (the types it paints): no sheet claimed; preload keys 'w39' and 'friends' read from what a stage lays | 8/9 -> 9/9; plant red naming both keys; preload tests 53/53; registrycheck PASS; page: painted after the card (the page check could NOT catch the plant: job11e/README.md) |
+| 11d | ringKillsCounted 3-9 "has its ring" | the test builds its stage from protoStage's ring plan under a fixture name (withFixtureConfig), the same assertion | 1/2 -> 2/2; plant (kills only for id < 9000) red, reverted green |
+
 ## Found, not mine
 - accept.ts is on t-eng-accept (b70dfd33d), not in this base; I ran it from a scratch copy.
+- dead ring path: no live stage lays a ring; reuse or remove is the lead's call (protoStage.ts prowlerRing, engine.ts updateRing; job 11d tests it on a fixture).
+- 3-9's painted pictures are hidden by the title card on today's page even with no preload (friendsArt loads the same files at stage start; the card outlasts a 5 s delay): the preload key holds it whatever the card's length (job 11e).
 
 ## Learned
 - A want's camera box should be what is DRAWN (the rim, the art's frames), read from the drawing's own constants. Then the test can
