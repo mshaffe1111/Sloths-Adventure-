@@ -47,5 +47,14 @@ const sw = e.wants.runs.find((q: any) => q.row.id === 'sal'); out.push(`  (sal w
 { for (let j = 0; j < 4; j++) { r.stand(X.cub - 50, X.boughY); n(6); r.frame({ punch: true } as any); n(40); }
   check('cub point', LINES_39.cubPoint);
   const cw = e.wants.runs.find((q: any) => q.row.id === 'cub'); out.push(`  (cub want: wrong ${cw.s.wrong}, pointed ${cw.s.pointed})`); }
+// the cub calmed (its calmed line is her collar line, the lead's ruling 12-13): seated beside it, its last round; said at once on the calm
+{ const cub = e.wants.runs.find((q: any) => q.row.id === 'cub');
+  r.stand((X.seat[0] + X.seat[1]) / 2, X.boughY); n(30);
+  const need = cub.def.test.rounds.normal; cub.s.rounds = need - 1; cub.s.progress = (need - 1) / need; cub.acts = cub.s.acts + 1;
+  let f = 0; for (; f < 600 && cub.s.phase !== 'calm'; f++) r.frame();
+  const at = r.e.gameTime; n(3);
+  check('cub calmed (her collar line)', LINES_39.collar);
+  const l = r.said.find((q) => q.text === LINES_39.collar);
+  out.push(`  (cub calmed after ${f} frames, part ${cub.part}; her line said at g ${l ? (l.t ?? '?') : '-'}, calm at g ${at.toFixed(1)}, him at x ${Math.round(e.player.x)})`); }
 console.log(`3-9 ${setting} want lines (Tips/Help, laid by Dot):\n` + out.join('\n'));
 e.stop();
