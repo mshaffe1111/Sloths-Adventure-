@@ -1,13 +1,14 @@
+drawcheck DRAWCHECK_SCENARIOS=4-1 on t-direct-41 398126677/f2d7069f0's code
 draw check: 4-1 at q0, upright and sideways, 4 spots each
-[land 21:12:22] 4-1 land 68s 4 spots, 32 counted frames, 90 sites 
-[port 21:12:26] 4-1 port 73s 4 spots, 32 counted frames, 72 sites 
+[port 23:03:25] 4-1 port 62s 4 spots, 33 counted frames, 72 sites 
+[land 23:03:27] 4-1 land 65s 4 spots, 32 counted frames, 90 sites 
 
 ✓ 4-1 port
 ✓ 4-1 land
-  note shrunkOver2_5x 4.00 at spot 3 (x 21416) (reported; fails over 32)
-      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.13/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
-      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.28/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+  note shrunkOver2_5x 3.00 at spot 2 (x 13506) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 
 played 2 of 2 asked (scenario x orientation)
 
-PASS (107 s; raw results in /tmp/drawcheck-i9fSUz)
+PASS (96 s; raw results in /tmp/drawcheck-6Hq48J)
