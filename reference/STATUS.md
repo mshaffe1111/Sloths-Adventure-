@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -133,3 +133,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   3-1, 4-1, 4-6). Rides 4-1's release. ENG-FALL2 DONE, idle. New item: 4-6's bots run 900-1200 s (near the cap): its pacing, later.
   ENG-CAM39 on 6d5cf7b7a: touched 193 files 1619 tests 1617 pass 0 fail 2 todo (the named two), tsc 0, generality PASS (REPORTED);
   lock + drawcheck running. The lead's play upright: shrine, 0 rescues, 1 hit, 0 page errors, 19 distinct lines; 12 stills LOOKED at.
+- 1:58 PM THE LEAD PLAYED 3-9 on 7d034fe98 (his pagebot on vite dev, fresh saves): adult Normal upright and kid Easy sideways, both to the
+  shrine, 0 rescues, 1 hit each, 0 page/console errors, every line shown (19 / 20 distinct); LOOKED at all 24 stills + the end card
+  (counting up when shot; "Next stage 3-10" = the Prowler, live). CHECKED. Rough spot noted, not a stop: sideways the root lesson
+  "Flick up by the post to grab on." comes up as he is already jumping for the root (s10, mid-air) and is gone within ~0.5 s: for a
+  bot that jumps at once it flashes; a player who pauses at the post reads it. Next item 3: pick the rope lesson when the root comes
+  into view, not at its post. Test link building from 7d034fe98 now.
