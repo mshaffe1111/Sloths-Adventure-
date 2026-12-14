@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -287,3 +287,11 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   touched (193 files EXIT 0, REPORTED)/tsc/lock/drawcheck + accept on a9f320002. RULED: 1-1 not dropped, MOVED: base vs fix after
   9:30 with a 30-min timeout (or the earliest live stage the bot finishes that teaches the flag + another place-bound lesson), upright,
   beside the release, report by 10:30 PM; a lesson lost for any reason but 500 px past its thing = STOP.
+- 9:05 PM ENG-CAM39 STOP (REPORTED, from its traces): job 8 LOSES a lesson where it should be taught. 3-9 base eba45cbb1 vs fix
+  (+a70ceb641+a9f320002), both shapes, all end at the shrine: identical except "Flick up by the post to grab on." and "Slide your thumb
+  to creep along." said on base (x ~5100/5850, before the real rope at ~5900-6400), NOT on the fix. Cause: the rope lesson is picked at
+  the bat's empty hook (a Rope) while the bat card is up; the engine marks a lesson seen when it SENDS it (engine.ts seen.add before
+  onLesson); job 8 drops it 500 px past the hook and it is never picked again for the real rope. The rest of a9f320002 green (touched 193
+  EXIT 0, tsc, generality, lock 102/102, drawcheck PASS; REPORTED); accept held. RULED (a): 'taught' means SHOWN: a lesson dropped
+  before it is shown goes back to the engine as untaught (the next thing of its kind teaches it); never re-sent while waiting/showing.
+  Hard stop 9:50 PM. DIRECT-39 RE-SHOOTS NOW on 1c4400b4b (everything else), then cards only on the (a) hash (hard stop 10:30 PM).
