@@ -65,6 +65,23 @@ test("a calmed want while a line about something else is up (a move tip): its ca
   assert.ok(back, 'the move tip comes back and is said');
 });
 
+test("a move tip that stepped aside for a calmed line is dropped once he has passed its spot (a lesson gone stale, its move done), never said again; still on the spot, it comes back (job 6b)", () => {
+  for (const passed of [true, false]) {
+    const q = new GuideQueue(true);
+    q.readDone = true;
+    const tip: GuideLine = { key: 'lesson:climbdown', text: 'Slide your thumb down to climb down.', kind: 'teach', who: 'Dot', source: 'lesson', move: 'climbdown' as never };
+    q.push(tip, 0);
+    const t = upBy(q, 0);
+    assert.equal(q.cur?.line.key, tip.key);
+    q.closeAbout('cub', line('Pokey. He is wearing one.', ['cub']), t + 1000);
+    // (he climbs down off the bough and walks on: the lesson's spot is passed, env.stale; or he is still up there)
+    const env = { ...ENV, stale: (l: GuideLine) => passed && l.key === tip.key };
+    let said = false;
+    for (let u = t + 1100; u < t + 60000; u += 100) { const s = q.tick(u, env); if (s?.line.key === tip.key || q.cur?.line.key === tip.key) said = true; }
+    assert.equal(said, !passed, passed ? 'passed its spot: never said again' : 'still at its spot: it comes back');
+  }
+});
+
 test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {
   const q = new GuideQueue(true);
   const teach = line('Her baby is up there.', ['mum']);

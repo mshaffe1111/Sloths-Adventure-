@@ -554,8 +554,10 @@ export class GuideQueue {
    * A want is calmed (engine.ts GuideOpts `closes`): every line about it (GuideLine.about), up or waiting, a card that waits to be
    * tapped too, is done at once, and its calmed line (`line`, when it has one) is said AT ONCE, while the animal is in view. A line up
    * about something else (a move tip, a lesson, an aside, a story line) steps aside as a line cut in over does (push): back to the
-   * front of what waits, behind the calmed line, to be said again in full: never lost, and a move tip still ends by its own passing
-   * rule (clear). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
+   * front of what waits, behind the calmed line, to be said again in full: never lost while it still matters, but it waits as any line
+   * does (`again`, not `back`): a lesson he has passed (env.stale), a move tip whose move he has done, a tip about a thing behind him
+   * is dropped, never said again (job 6b: 3-9's "Slide your thumb down to climb down." came back with him 1,600 px past the vine); a
+   * stage's move tip still ends by its own passing rule (clear). ENG-CAM39: 3-9's "Look! It's copying you." waited 4.7 s behind the bat's own teach card; the cub's calmed line ~3 s
    * behind a move tip he could not pass while seated on its bough (job 6)
    */
   closeAbout(id: string, line: GuideLine | null, now: number): void {
@@ -564,7 +566,7 @@ export class GuideQueue {
     const cur = this.cur;
     if (cur) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
-      this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, back: true });
+      this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, again: true });
       this.cur = null;
     }
     this.begin(line, now, 0);
