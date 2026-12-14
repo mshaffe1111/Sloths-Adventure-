@@ -7,3 +7,9 @@ clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a f
   planted never-opening screen (done side): FAILED as it must: never showed: the page went still without it (240 frames in a row, nothing loading, pendin
   planted never-opening screen (old up): FAILED as it must: never showed in 600 frames (the page never went still: a request)
   planted never-opening screen (old side): FAILED as it must: never showed in 600 frames (the page never went still: a request)
+  waits (old side): 145 settled still, 0 met 300 frames, 2904 frames waited
+  waits (old up): 157 settled still, 0 met 300 frames, 3156 frames waited
+  Dot's first tip (fresh side): game frame 1671, x 13661, 1 card tapped: "No vine? Walk him to the end of his branch."
+  Dot's first tip (fresh up): game frame 1703, x 13852, 1 card tapped: "No vine? Walk him to the end of his branch."
+  waits (done side): 192 settled still, 0 met 300 frames, 3924 frames waited
+  waits (done up): 239 settled still, 0 met 300 frames, 5124 frames waited
