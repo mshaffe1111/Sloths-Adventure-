@@ -1,5 +1,14 @@
 # DIRECT-39: 3-9 "Everyone Who Hurried", the whole level as data
 
+**Pass 4 (Mon 12-14, 1:54 PM ET) on M3 = 7d034fe98 (2a8be62c1 + ENG-CAM39 job 10 6d5cf7b7a, which holds 61f9fbdac), files in
+cam39c/final-7d034fe98/:** tsc clean; directLevel39 10/10; drawcheck 3-9 PASS both ways; castBots 1-12 both every line 12/12, 108/108
+shrine, 0 rescues, min 157.3 s. Real page, both shapes: the bat's calmed card ends ~1 s after the bat leaves view (upright: bat gone
+19.1-19.7 s, card gone 20.3-21.0 s; sideways: bat gone 18.7-19.5 s, card up at 20.5 s, then gone) and never moves while the bat is out of
+view (Dot's tag measured every 0.5 s: upright fixed at (32,142); sideways one 20 px step at 16.8-18.7 s with the bat in view, then fixed
+at (348,279)); no "grab on" card while he hangs on the root (cards-*/card-18: the card is gone in the frame, 0.8 s after it was said as he
+reached the root); the cub's calm on the bough top and the collar card with the cub (calm-*/, cards-*/card-15); the same 21 lines said
+per shape as pass 3. The three fails below are FIXED on 7d034fe98.
+
 **EXACT NEXT STEP (Sun 12-13, written 9:35 PM ET; head 88e159c66, code 36b3dd521):** the level's lay is final; what is left is the
 engine's. When ENG-CAM39 sends the hash for the three frames below: merge it by hash (--no-ff) on t-direct-39, tsc + the touched tests,
 then `PB_MOMENTS=1 PB_CARDS=1 node reference/qa-reports/DIRECT-39/trace/pagebot-cards.mjs 3-9 adult normal <upright|sideways> <out> <port>`

@@ -1,0 +1,13 @@
+# 3-9-kid-easy-sideways-fresh on b606334b0 (vite dev, pagebot-cards.mjs taps-on, fresh save)
+{"stage":"3-9","bot":"kid","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":171.4,"x":23411,"exitX":23450,"lost":[],"hits":1,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText
+ok          400 -> x638    lag   238 @   2.7s  Dot    Everybody's going the other way.
+ok         1350 -> x1919   lag   569 @   7.4s  Pokey  More room for us.
+ok         3300 -> x3530   lag   230 @  13.2s  Dot    That bat's all on its own. I think it wa
+ok        11250 -> x11280  lag    30 @  75.4s  Dot    Can we hurry? Just a little?
+ok        12000 -> x12264  lag   264 @  81.6s  Pokey  They're hurrying enough for all of us.
+ok        14300 -> x14567  lag   267 @  89.9s  Dot    It's scared of us. Let's show it we're n
+ok        15800 -> x15977  lag   177 @ 132.5s  Pokey  Meeca said be kind to them.
+ok        18300 -> x18343  lag    43 @ 141.4s  Dot    They came back. For us!
+ok        21600 -> x21697  lag    97 @ 163.8s  Dot    They're all running from where we're goi
+ok        22950 -> x23402  lag   452 @ 169.9s  Pokey  Then somebody should go.
+BAR PASS
