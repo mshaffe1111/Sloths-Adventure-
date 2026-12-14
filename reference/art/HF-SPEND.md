@@ -190,3 +190,14 @@ Spec reference/art/hf42/spec-42a.json: 4 takes, style 0.8, tools/art/w6to10/stil
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
 | 12-13 4:11 PM | sandbox 6b1f0a2483f78225c4a32d66 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 20 min): spec-42a 4 takes; cut in the sandbox (cut42.py, keyed off mint); TERMINATED 4:18 PM (~7 min). 12-12's three tries had stalled on the tool's approval pop-up; Matt tapped it 12-13 | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$0.32 (ESTIMATED from ~7 min at ~$2.75/hour; not read from the bill) | reference/art/hf42/cut/feather.webp (s11), README there; balance ~$21.42 ESTIMATED |
+
+## 2026-12-14 (4-1's lip root: the LEAD, one sandbox, cap $1)
+Decided by the lead (5:00 PM ET) from DIRECT-41's joint stills: the ledge lip's ROOT end is a straight cut with a dark underside, painted to
+sit against a face; where two lips meet back to back over 4-1's cut ledge (and at the overhangs) it shows as a hard edge and a dark
+rectangle. Three data tries failed (the lead LOOKED: an overlap, a 190 block, a tall face column). PAINT the piece that closes it: a
+chunky rock KNUCKLE the lips tuck into, and a short SLAB broken at both ends (one is kept). Spec reference/art/hf41/spec-41c.json (8 takes,
+style 0.8, stillsgpu.py at 7e4628832, mint ground). Sandbox limit 25 min. Balance before: ~$21.42 (ESTIMATED).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 5:00 PM | sandbox 6b2066ef83f78225c4a7a207 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min): spec-41c 8 takes; RUNNING | the lead (Matt 12-12 11:42 PM: art is the lead's call) | pending | pending |
+
