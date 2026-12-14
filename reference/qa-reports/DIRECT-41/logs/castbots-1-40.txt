@@ -1,4 +1,4 @@
-castBots 4-1 --seeds 1-40 --setting both --par 6, on t-direct-41 aaccb5a93 (merged t-eng-w4base 2b566cb93)
+castBots 4-1 --seeds 1-40 --setting both --par 4, on t-direct-41 398126677 (merged t-eng-w4base ae51d398c)
 castBots 4-1, seeds 1-40; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
 kid    normal PASS 40/40; under the floor 0; time median 123.3 s (min 119.8); hits 47 lives 0 (rock 47); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
 kid    easy   PASS 40/40; under the floor 0; time median 116.9 s (min 113.8); hits 22 lives 0 (rock 22); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
