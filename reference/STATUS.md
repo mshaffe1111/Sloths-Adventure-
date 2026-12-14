@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -213,3 +213,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   (ENG-CAM39 job 11d, planted RED; 'dead ring path' carried: reuse or remove later). RULED #8 (a): the cause is the card queue
   (REPORTED: his line due 129.5 s at his seat, waited 3.1 s behind her card while the cub walked him 580 px); his line moves to
   want:cub:beside (or done), the words unchanged; (b) re-referencing the trace to pass 579 < 600 REFUSED as loosening. Traces both shapes.
+- 2:45 PM: LANE LOOK 2. ENG-CAM39 11b 76bb75341 diff OPENED by the lead: one meter-coverage entry only, bot symbol firsttimer.ts:6732
+  ballPlan exists (CHECKED). DIRECT-39 b0b5e3613 READ earlier. REL: CI test (4) GREEN 823/823 (REPORTED); page play 2 adult N sideways to
+  the shrine 174.4 s, 0 errors, the same #8 line late (972 px sideways); the lead LOOKED at its contact sheet (12 frames + the clear card):
+  cards readable, nothing cut off. ENG-W4 and DIRECT-41 just started (nothing to open yet). Lane look 3 armed trig_01ELLSo3ptjzLk5QdQri4SVi
+  for 3:15 PM.
