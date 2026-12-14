@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -258,3 +258,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   PASS; traces PASS both (reply lag 269/177). The lead LOOKED at the collar card and the reply both ways: the reply now comes ~9.7 s
   after Dot's card, the cub off screen, reading as his thought on his way: ACCEPTED; carried engine item: a want's 'walk' waits while a
   card about it is up (then the reply can be instant). accept.ts FAIL: no '# unit 303b8e1ed' log -> DIRECT-39 runs the whole unit suite.
+- 3:26 PM: DIRECT-41 REPORTED: castBots s1-10 both 90/90, 0 rescues, adult min 113.4 s, expert median 136 s (grown); overhangs 240 up (300 hid
+  under the HUD sideways). Its first unit run: 3 reds holding the OLD 4-1; climbTime.test:38 and directLevel32.test:46 replaced (accepted);
+  firstTimerBot.test:125 (the old 4-1's knot pulley lift room) RULED (a): ENG-W4 job 1d re-hosts the case on a lift-room toy (planted),
+  no live stage moves. CARRIED engine cleanup: delete the dead old-builder paths once their levels are direct (protoStage plan '4-1' cliff,
+  plan '3-9' ring, plan '1-9'), re-hosting their pieces on toys (11d's ring fixture then moves to a toy).
