@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -344,3 +344,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   proto.w4.rocks; cameraFollow.ts +31; shelterCamera.test). REPORTED: test base 0/4 -> 4/4, plant 0/4; tsc, generality; touched 45 files
   257/257. 4-1's two shelters (240 up) found in a scratch merge. Asked: try the rule in both shapes; if upright frames are identical, drop the
   sideways-only gate (one rule, no shape test). Running: lock, camera trace (1-1, 3-9, 4-82, 4-83 both ways), drawcheck, 4-1 stills.
+- 4:36 PM: DIRECT-41: curb condition 1 MET (REPORTED + its footingOf scan: the curb is a moss_stone block drawn as World 4's painted bank,
+  w4#lip/fill/end, as every 4-1 ledge; 63 painted-bank, 0 code terrain). It REPORTED its own rough spot: where two lips meet over the cut
+  ledge's end, lip A's root end shows a hard vertical cut with a dark rectangle (the LIP_ROOT chunk is 60 wide, not read as rock); the
+  overhangs' joints are milder (ENG-41A named it in its toy). The lead will pick from PICTURES: 09a/09b pushed, then one joint still each
+  for (i) a ~190 rock mass (the claw toy 4-82's proven use) and (ii) an 80 px lip overlap; (iii) a new painted piece only if neither reads
+  as one broken ledge. Also in data: the creep mist's top up 50 px (the catch steps sit in the white); the stills script's MISS frames now
+  let go.
