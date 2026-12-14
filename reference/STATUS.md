@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -290,3 +290,11 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   list matches the lead's own diff of 7d034fe98..34f8b6955 (CHECKED). Running there: tsc, the quick sight (18 files), coveragecheck,
   registrycheck, and lock --intended 3-9. RULED: the lock carries to the finals on the same empty src/tools/scripts/package diff as
   the quick sight; then the freeze push at once. Brief for ENG-CAM39 job 12 (the sideways shelter camera) committed: briefs-1214/eng-cam41.txt.
+- 4:01 PM: ENG-W4 job 1 CLOCK: its touched set on 764d498af is 490 test files (63 changed sources), 264/490 after 62 min, 0 fails (REPORTED;
+  1 TODO not-ok R-165.312 inherited). It ends ~5:00 PM, past the 4:41 PM hard stop. RULED: let it run (nothing cut from the bar), then
+  drawcheck; the hash ~5:15 PM; the overrun goes in its REPORT. So nobody waits: DIRECT-41 creates t-direct-41 NOW from 764d498af (job 1's final
+  code), and ENG-CAM39 job 12 branches from it too. Any code past 764d498af in the final gets named and merged. ENG-W4 REPORTED in its tree,
+  not yet committed: 1c DONE (SkillLearned.tsx kept the old SVG banner in .clr-ribbon; now ClrRibbon; skillCardRibbon.test RED/GREEN);
+  1b DONE (mist fill from the band's last dense row; tools/inspect/mistFoot.mjs on new toy 4-88 reads real pixels: RED on the old piece
+  (rock 28-62 vs band 175-230), GREEN both ways); 1d IN PROGRESS: toy 4-80 re-hosts the lift-room case GREEN, but the planted fault is
+  not yet red on the toy. Told: not done until it is.

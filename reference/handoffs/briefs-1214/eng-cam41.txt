@@ -18,7 +18,8 @@ pattern the camera already uses to show a box beside him):
   after on 4-1 sideways).
 - Every stage that lays no overhang frames exactly as before.
 
-BRANCH: t-eng-cam41 (check it is free) from ENG-W4's accepted job 1 hash. The lead sends that hash with the GO.
+BRANCH: t-eng-cam41 (check it is free) from 764d498af4 (t-eng-w4base: ENG-W4 job 1's final code; its check logs land ~5:15 PM).
+If ENG-W4's final head adds any code past 764d498af, the lead tells you and you merge it.
 
 THE BAR (logs in reference/qa-reports/ENG-CAM39/job12/, each log's first line names it and the hash):
 - A test RED on the base and GREEN on your head: on 4-1's own laid shelters (DIRECT-41's level, or a toy that lays the same shelf if
