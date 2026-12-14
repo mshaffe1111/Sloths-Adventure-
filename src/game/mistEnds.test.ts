@@ -39,7 +39,7 @@ test("the band's middle draws as today and its soft ends lie wholly past its end
   const doc = (globalThis as unknown as { document: { createElement: unknown } }).document;
   const was = doc.createElement;
   doc.createElement = () => new FakeCanvas();
-  const { GORGE_PIECE } = await import('./pieces/gorgePiece.ts');
+  const { GORGE_PIECE, END_SEAM } = await import('./pieces/gorgePiece.ts');
   const band = { x0: 1000, x1: 3500, top: 400, bottom: 1400 };
   const piece = GORGE_PIECE.start({ gorge: { faces: [], lips: [], mists: [band] }, platforms: [] } as never, {} as never) as unknown as { draw(ctx: unknown, layer: string, host: unknown): void };
   const calls: Array<{ img: unknown; args: number[] }> = [];
@@ -53,7 +53,8 @@ test("the band's middle draws as today and its soft ends lie wholly past its end
   assert.deepEqual(tiles.map((c) => c.args), want, "the band's own tiles are today's");
   // (its ends: drawn wholly outside x0..x1, MIST_END.reach wide, one each side, at the band's top and height)
   const ends = calls.filter((c) => !(c.img instanceof FakeImage) && c.args.length === 4);
-  assert.deepEqual(ends.map((c) => c.args), [[band.x0 - MIST_END.reach, band.top, MIST_END.reach, M.h], [band.x1, band.top, MIST_END.reach, M.h]], 'one soft end past each end, nothing over the pit');
+  // (overlapping the band's end by END_SEAM, where both are whole: no hairline)
+  assert.deepEqual(ends.map((c) => c.args), [[band.x0 - MIST_END.reach + END_SEAM, band.top, MIST_END.reach, M.h], [band.x1 - END_SEAM, band.top, MIST_END.reach, M.h]], 'one soft end past each end, nothing over the pit');
   // (each baked end fades outward: whole at the band's end, gone at its far side)
   const [left, right] = ends.map((c) => c.img as FakeCanvas & { getContext(): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } });
   const a = (cv: typeof left, px: number, py: number) => cv.getContext().getImageData(0, 0, cv.width, cv.height).data[(py * cv.width + px) * 4 + 3];

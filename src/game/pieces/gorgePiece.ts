@@ -12,6 +12,9 @@ import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { GORGE_ART, LIP_CAP, MIST_END, gorgeMistFoot, gorgePic, lipRootCaps, mistEnd, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
 
+/** how far a mist band's soft end overlaps its own end (world px): job 13b's hairline at the join */
+export const END_SEAM = 1;
+
 /** what a stage lays of the gorge (world px) */
 export interface GorgeRow {
   faces: Array<{ x0: number; x1: number; top: number; bottom: number }>;
@@ -104,18 +107,23 @@ class GorgePiece implements StagePiece {
         }
         // (its soft ends, job 13b: past each end the band goes on over the rock for MIST_END.reach and fades out along an uneven edge,
         //  its own columns continuing as the tiling would (gorgeArt.ts mistEnd); the fill under it the same. Inside x0..x1 nothing changes)
-        const R = MIST_END.reach, last = (m.x1 - m.x0) % M.w || M.w;
+        // (each end overlaps the band's own end by END_SEAM world px, where it is whole: two anti-aliased edges meeting at one x left a
+        //  hairline; the fill's end is laid in the band's rows (tiles from the band's top), so its uneven edge is the band's own, row for row)
+        const R = MIST_END.reach, last = (m.x1 - m.x0) % M.w || M.w, SEAM = END_SEAM;
         for (const side of [-1, 1] as const) {
           const ex = side < 0 ? m.x0 - R : m.x1;
           if (ex + R < vx0 || ex > vx1) continue;
+          const dx = side < 0 ? SEAM : -SEAM;
           const band = mistEnd('band', side, side < 0 ? 0 : Math.round((pic.naturalWidth * last) / M.w) % pic.naturalWidth);
-          if (band) ctx.drawImage(band, ex, m.top, R, M.h);
+          if (band) ctx.drawImage(band, ex + dx, m.top, R, M.h);
           const fill = foot ? mistEnd('fill', side, 0) : null;
-          if (fill && fy < Math.min(m.bottom, vy1)) {
-            for (let y = fy; y < Math.min(m.bottom, vy1); y += M.h) {
-              if (y + M.h < vy0) continue;
-              const hh = Math.min(M.h, m.bottom - y);
-              ctx.drawImage(fill, 0, 0, fill.width, (fill.height * hh) / M.h, ex, y, R, hh);
+          const y1 = Math.min(m.bottom, vy1);
+          if (fill && fy < y1) {
+            for (let k = Math.max(0, Math.floor((Math.max(fy, vy0) - m.top) / M.h)); m.top + k * M.h < y1; k++) {
+              const ty = m.top + k * M.h, a = Math.max(ty, fy), b = Math.min(ty + M.h, m.bottom);
+              if (b <= a) continue;
+              const k0 = (fill.height * (a - ty)) / M.h, k1 = (fill.height * (b - ty)) / M.h;
+              ctx.drawImage(fill, 0, k0, fill.width, k1 - k0, ex + dx, a, R, b - a);
             }
           }
         }
