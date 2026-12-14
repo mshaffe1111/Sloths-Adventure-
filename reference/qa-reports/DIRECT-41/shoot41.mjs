@@ -124,7 +124,9 @@ try {
       await step(100);
       await shot('06-rock-landed');
       // the crack climbs (a rest ledge with its rock)
-      const c1 = L.LEDGES.cracks[1];
+      // (the first crack ledge with a rock on this setting: Easy keeps the second of the two)
+      const rockXs = await read(() => window.__engine().proto.w4.rocks.map((r) => r.x));
+      const c1 = L.LEDGES.cracks.find((c) => rockXs.includes(Math.round((c.x0 + c.x1) / 2)));
       const r1 = Math.round((c1.x0 + c1.x1) / 2);
       await stand(c1.x0 + 60, c1.y, 600);
       await waitPhase(r1, 'warn');
@@ -171,7 +173,7 @@ try {
       await shot('15-master-overhang');
       const m1 = L.LEDGES.master[0];
       await stand(m1.x0 + 40, m1.y, 600);
-      await waitPhase(m1.x0 + 150, 'warn');
+      await waitPhase(rockXs.find((x) => x > m1.x0 && x < m1.x1), 'warn');
       await step(300);
       await shot('16-master-two-rocks');
       // 7 the top: its panels

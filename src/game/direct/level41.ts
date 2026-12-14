@@ -114,8 +114,6 @@ const hopLedges: Ledge[] = [];
   for (const h of HOPS) { const gap = h.climb ? 0 : HOP_GAP; y -= h.up; hopLedges.push({ x0: x + gap, x1: x + gap + h.w, y }); x += gap + h.w; }
 }
 const HOP_END = hopLedges[hopLedges.length - 1];
-/** the white under the hops: level with the creep pit's, so the two bands meet with no edge */
-const HOP_LOW_MIST = Y.r2 + 100;
 /** the crumble: its gap past the last hop ledge, its shelf in it (80 from each side), then the master's foot ledge at that height */
 const CRUMBLE_GAP: readonly [number, number] = [HOP_END.x1, HOP_END.x1 + 300];
 const CRUMBLE: readonly [number, number] = [CRUMBLE_GAP[0] + 80, CRUMBLE_GAP[1] - 80];
@@ -278,7 +276,8 @@ function layout(s: Setting): DirectLayout {
         //  near face: the stair back to the near lip)
         floors: [ground(p0, p0 + CREEP_STEP, Y.r2 + Math.round(creepDown / 2)), ground(p0 + CREEP_STEP, p1, Y.r2 + creepDown), ground(p1, FAR_END, Y.r2), ...right.floors],
         lips: right.lips,
-        mist: { x0: p0, x1: FAR_END, top: Y.r2 + 100 },
+        // (one band from the creep's pit to the world's end: two bands side by side showed a seam where their clouds restart)
+        mist: { x0: p0, x1: X.width, top: Y.r2 + 100 },
       },
       {
         name: '5 pitch 3, the hop gaps and the crumble', x0: FAR_END, x1: FOOT.x1,
@@ -289,7 +288,6 @@ function layout(s: Setting): DirectLayout {
           ground(FOOT.x0, FOOT.x1, FOOT.y),
         ],
         climbs: hopLedges.flatMap((l, i) => (HOPS[i].climb ? [climbTo(l, hopLedges[i - 1].y)] : [])),
-        mist: { x0: FAR_END, x1: X.width, top: HOP_LOW_MIST },
         flags: [...flags.hops, flags.master[0]], hearts: [...hearts(flags.hops), ...hearts([flags.master[0]], true)],
       },
       {
