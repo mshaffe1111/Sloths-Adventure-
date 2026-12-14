@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -303,3 +303,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   119.8 s, kid E side 115.1 s, 0 lives. Running on the base: the full unit suite and castBots 1-40 both. NEW END ACCEPTED: the bar ~5:00 PM,
   the final after 1b-1d ~5:45 PM (about 3 h against 2 h; the cause is the base's long check and the camera job), the camera stills
   ~15 min after the camera hash. Upright final now.
+- 4:16 PM: REL-1213 SCRATCH b2ffa2c67 ALL GREEN (REPORTED, logs REL-1213/refreeze/*-b2ffa2c67.txt): tsc 0; quick sight 155/155; coveragecheck PASS;
+  registrycheck PASS (171 s); lock vs main db2b3351a --intended 3-9 101/102, only 3-9. ENG-CAM39 11e logs 5f75e81d8: touched GREEN (14
+  files 90/90), drawcheck 3-9 PASS both ways (REPORTED); 34f8b6955..5f75e81d8 = 2 log files only (CHECKED). DIRECT-39's whole-suite run for
+  accept.ts (started 3:18 PM) still running. RULED: FREEZE NOW, side by side as with M3 this morning: b2ffa2c67 + route39's 11e logs, the
+  freeze push without [skip ci], CI and the re-run list start now. The lead's two accepts run beside it; either failing, or either
+  final adding code, stops REL at once. Later accept logs stay on the lane branches. Saves ~30-45 min.
