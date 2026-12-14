@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -52,7 +52,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: DONE (pass 4 PASS CHECKED, 3ef394dd2). Was: GO 1:38 PM, step 3 above (budget 1 h, hard stop 1 h 30).
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 at 59ad5f335 (M1 ENG-CI + M2 w4grit in): told 1:38 PM to be ready;
   M3 hash from the lead.
-- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: GO 1:38 PM, its step 5 only: castBots base db2b3351a vs head 87b913b61 on 1-1, 3-1, 4-1, 4-6,
+- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: DONE, ENG-FALL ACCEPTED 87b913b61 (rides 4-1). Was: GO 1:38 PM, its step 5 only: castBots base db2b3351a vs head 87b913b61 on 1-1, 3-1, 4-1, 4-6,
   seeds 1-12 both, castcmp; worse than base = STOP (budget 1 h 30, hard stop 2 h 30). For 4-1's release (the next push).
 - Idle, done: ENG-BAT (job 7 accepted 881e5fc87), ENG-LIP (15b77e5b4), ENG-CI, ENG-39A/B/C, ENG-41A, ENG-42A (archive after 3-9 ships).
 
@@ -126,3 +126,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   sideways after 20.5 s); no jumps; he hangs on the root with no card both shapes; the collar card covers neither cub nor Pokey both.
   DIRECT-39 DONE, idle. REL-1213 step 4 (WHATS_NEW 0.10.11 "Everyone wants something", 3 lines) APPROVED by the lead (its pushback on a
   looks line taken: a player cannot see it).
+- 1:56 PM ENG-FALL ACCEPTED at 87b913b61 (by hand; tip a43121445 logs only). The lead READ logs/1214/worse-classify.md: all 6 worse seeds
+  pass their changed slot at the base's time (+-0.3 s) or EARLIER (4-1 middle N 11: 52/113 s earlier; 4-6 middle N 3: the BASE fell back
+  8 times on that slot), then stall later on identical pieces where the base lost time too: 5 ELSEWHERE, 1 CLOCK, 0 SLOT. Layout diff:
+  only slot splits (the short end 64-90 px lowered 10-13 px, 62 pieces). Touched 554/557 (3 inherited from db2b3351a), lock 98/102 (1-1,
+  3-1, 4-1, 4-6). Rides 4-1's release. ENG-FALL2 DONE, idle. New item: 4-6's bots run 900-1200 s (near the cap): its pacing, later.
+  ENG-CAM39 on 6d5cf7b7a: touched 193 files 1619 tests 1617 pass 0 fail 2 todo (the named two), tsc 0, generality PASS (REPORTED);
+  lock + drawcheck running. The lead's play upright: shrine, 0 rescues, 1 hit, 0 page errors, 19 distinct lines; 12 stills LOOKED at.
