@@ -753,10 +753,11 @@ export class RealReach {
   private prepareTime(a: Anchor, target?: Target, m?: MoveSpec) {
     const sim = this.sim;
     const x = a.kind === 'p' ? (a.a! + a.b!) / 2 : a.x ?? sim.p.x;
-    // (a surging fall counts when the move goes through its water: from where he sets off, by his take-off and his aim, to the target,
+    // (a surging fall counts when the move goes through its water: from where he sets off, by his take-off, to where he aims to come down,
     //  his body's half either side; without a move, any within 900 px. Two surges side by side half a beat apart are never quiet together,
-    //  and a player climbs one in its own quiet spell and waits on the dry ledge between: 4-3's last terraces)
-    const span = m && target ? [m.start, m.takeoff ?? undefined, m.aim, target.x0, target.x1].filter((v): v is number => typeof v === 'number') : [];
+    //  and a player climbs one in its own quiet spell and waits on the dry ledge between: 4-3's last terraces. Not the whole target: a
+    //  ledge that runs on into the next fall's water is landed on short of it)
+    const span = m && target ? [m.start, m.takeoff ?? undefined, m.aim].filter((v): v is number => typeof v === 'number') : [];
     const crosses = (w: { x: number; width: number }) => (span.length ? w.x < Math.max(...span) + 19 && w.x + w.width > Math.min(...span) - 19 : Math.abs(w.x - x) < 900);
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
     const nests: Array<{ x: number; every: number; offset: number }> = sim.w4?.w4?.nests?.filter((n: { x: number }) => Math.abs(n.x - x) < 900) ?? [];
