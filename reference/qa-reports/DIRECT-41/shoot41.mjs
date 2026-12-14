@@ -123,6 +123,9 @@ try {
       await waitPhase(L.X.rockA, 'shatter');
       await step(100);
       await shot('06-rock-landed');
+      // shelter 1's middle (x 1996: the lead's card check), standing still under it
+      await stand(Math.round((L.X.over1[0] + L.X.over1[1]) / 2), L.Y.r1, 1500);
+      await shot('06b-shelter1-middle');
       // the crack climbs (a rest ledge with its rock)
       // (the first crack ledge with a rock on this setting: Easy keeps the second of the two)
       const rockXs = await read(() => window.__engine().proto.w4.rocks.map((r) => r.x));
