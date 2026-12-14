@@ -369,7 +369,7 @@ class GuideRun {
     // (a want calmed: its lines are done, and its calmed line is said at once if her settings say it, GuideQueue.closeAbout)
     if (closes) {
       this.dotSay.storyOn = this.storyOn;
-      this.queue.closeAbout(closes, l0 && this.dotSay.allows(l0) ? { ...l0, about: [closes] } : null, this.clock);
+      this.queue.closeAbout(closes, l0 && this.dotSay.allows(l0) ? { ...l0, about: [closes] } : null, this.clock, this.view.px);
       return;
     }
     const l = l0 && about?.length ? { ...l0, about } : l0;

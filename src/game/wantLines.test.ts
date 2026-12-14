@@ -82,6 +82,31 @@ test("a move tip that stepped aside for a calmed line is dropped once he has pas
   }
 });
 
+test("job 7a, in this order: a move tip up on the bough, the want calmed, he leaves the bough WITHOUT climbing down and walks 1,300 px on: the tip is never said again; still at the seat it comes back", async () => {
+  const { thingBehind } = await import('./dotBehind.ts');
+  for (const walked of [1300, 0]) {
+    const q = new GuideQueue(true);
+    q.readDone = true;
+    // (a lesson: no place of its own (no pastX), and its move is never done: he does not climb down)
+    const tip: GuideLine = { key: 'lesson:climbdown', text: 'Slide your thumb down to climb down.', kind: 'teach', who: 'Dot', source: 'lesson', move: 'climbdown' as never };
+    q.push(tip, 0);
+    const t = upBy(q, 0);
+    assert.equal(q.cur?.line.key, tip.key, 'up on the bough');
+    const seat = 14686;
+    q.closeAbout('cub', line('Pokey. He is wearing one.', ['cub']), t + 1000, seat);
+    const view = { px: seat, pw: 56, travel: 'right' as const };
+    const env = { ...ENV, behind: (l: GuideLine) => l.pastX !== undefined && thingBehind(l.pastX, view) };
+    let said = false;
+    for (let u = t + 1100; u < t + 60000; u += 100) {
+      // (the cub's walk takes him off the bough and on along the ground, 280 px/s)
+      view.px = seat + Math.min(walked, ((u - t - 1100) / 1000) * 280);
+      const sh = q.tick(u, env);
+      if (sh?.line.key === tip.key || q.cur?.line.key === tip.key) said = true;
+    }
+    assert.equal(said, walked === 0, walked ? 'walked 1,300 px on: never said again' : 'still at the seat: it comes back');
+  }
+});
+
 test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {
   const q = new GuideQueue(true);
   const teach = line('Her baby is up there.', ['mum']);

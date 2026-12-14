@@ -95,3 +95,58 @@ for (const toy of TOYS) {
     }
   }
 }
+
+for (const [w, h] of [[390, 844], [844, 390]] as const) {
+  test(`job 7b, 3-81 ${w}x${h}: while the calmed bat's own calmed line is up, he dropped off the hook and walking on, the bat stays in view across whenever it fits with him; he whole`, async () => {
+    const { readMs } = await import('./dotGuide.ts');
+    const { HUD_BAND: BAND, WANT_NEAR } = await import('./cameraFollow.ts');
+    const CALMED = "Look! It's copying you.";
+    const L = batToyLayout('normal');
+    (L.beats[1].wants![0] as { say?: unknown }).say = { calmed: CALMED };
+    DIRECT_LEVELS[WANT_BAT_TOY] = { id: WANT_BAT_TOY, layouts: [{ normal: L, easy: L }] };
+    try {
+      const r = withFixtureConfig(threadFixtureLevel(WANT_BAT_TOY), () => new RealPlay(WANT_BAT_TOY, 1));
+      const e = r.e as unknown as Eng & { ropes: Array<{ id: number; x0: number; x1: number; y: number }>; ropeId: number; gameTime: number; wants: { runs: Array<{ calmAt: number; s: { phase: string }; row: { hook?: { x0: number; x1: number } } }> } };
+      e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+      e.viewCssW = w;
+      e.viewCssH = h;
+      e.introT = 99;
+      e.applyZoom();
+      try {
+        const run = e.wants.runs[0];
+        const k = run.row.hook!;
+        const rope = e.ropes.find((q) => q.x0 === k.x0 && q.x1 === k.x1)!;
+        for (let i = 0; i < 30 * 3 && run.s.phase !== 'calm'; i++) {
+          Object.assign(e.player, { x: (k.x0 + k.x1) / 2, y: rope.y + 86, vx: 0, vy: 0, grounded: false, climbing: false, hanging: true });
+          e.ropeId = rope.id;
+          r.frame();
+        }
+        assert.equal(run.s.phase, 'calm');
+        // (he drops at once and walks on)
+        Object.assign(e.player, { hanging: false });
+        const readS = readMs(CALMED) / 1000;
+        const batX0 = BAT_ROW.bat - 80, batX1 = BAT_ROW.bat + 10;
+        let checked = 0;
+        for (let i = 0; i < 30 * 6; i++) {
+          r.frame({ right: true });
+          const since = e.gameTime - run.calmAt;
+          if (since > readS || since < 1.2) continue;
+          const vw = e.camera.viewportWidth, cam = e.camera;
+          // (the rule holds while he is within WANT_NEAR of the bat's drawn box (batArt.ts hangBatBox: its right edge ~119 past its grip))
+          const near = e.player.x - (BAT_ROW.bat + 119) <= WANT_NEAR;
+          const fits = near && (e.player.x + 30) - batX0 + 2 * 40 + 1 <= vw;
+          const band = (h > w ? BAND.port : BAND.land) / e.zoom;
+          assert.ok(e.player.x - 30 >= cam.x - 0.5 && e.player.x + 30 <= cam.x + vw + 0.5 && e.player.y - 104 >= cam.y + band - 0.5, `he is whole (he ${Math.round(e.player.x)}, view ${Math.round(cam.x)}..${Math.round(cam.x + vw)})`);
+          if (!fits) continue;
+          assert.ok(batX0 >= cam.x - 0.5 && batX1 <= cam.x + vw + 0.5, `${since.toFixed(1)} s after the calm, he at ${Math.round(e.player.x)}: the bat ${batX0}..${batX1} in the view ${Math.round(cam.x)}..${Math.round(cam.x + vw)}`);
+          checked++;
+        }
+        assert.ok(checked >= 10, `frames checked: ${checked}`);
+      } finally {
+        e.stop();
+      }
+    } finally {
+      delete DIRECT_LEVELS[WANT_BAT_TOY];
+    }
+  });
+}
