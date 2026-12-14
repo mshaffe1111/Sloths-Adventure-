@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -29,7 +29,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
 ## Today, Mon 12-14: what reaches Matt, and by when
 - Matt 1:34 PM: "Go ahead and begin. Tell me what I'm going to be able to see completed today. It's been a couple days where nothing's
   been pushed." (0.10.10 went live 12-11 evening; nothing since.)
-- 3-9 "Everyone Who Hurried" (World 3's last level) ready for Matt's "push" TODAY, about 5:30-7:30 PM (said to Matt 1:38 PM). Run SIDE BY SIDE
+- 3-9 "Everyone Who Hurried" (World 3's last level) ready for Matt's "push" TODAY, about 6:30-8:30 PM (moved 2:13 PM: 3 CI reds; first said 5:30-7:30 PM to Matt 1:38 PM). Run SIDE BY SIDE
   to save ~1 h: REL-1213 starts its full set on DIRECT-39's merge of 6d5cf7b7a while ENG-CAM39's checks and DIRECT-39's pictures run;
   a red in either stops REL at once (a restart costs ~1-2 h).
   1. ENG-CAM39 on t-eng-cam39-j10 6d5cf7b7a: touched + tsc + generality, lock vs lock-db2b.json, drawcheck 3-9; the 2 todo tests named.
@@ -152,3 +152,14 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   files 1619 tests 0 fail 2 todo (main's), tsc, generality, lock 102/102, drawcheck 3-9 PASS both. The lead RAN accept.ts (wt-accept
   b70dfd33d): `accept: PASS ENG-CAM39 engine head 6d5cf7b7a: touched logs/touched-6d5cf7b7a.txt (193 files, # tests 1619 # pass 1617
   # fail 0); lock logs/lock-6d5cf7b7a.txt (lock: 102/102 stages unchanged)` EXIT 0. ENG-CAM39 DONE, idle. Only REL-1213 runs now.
+- 2:13 PM LANE LOOK 1 (the trigger). CANDIDATE RUN 49367300156 job "test (2)" RED, 3 fails (the lead READ the job log, CHECKED):
+  (1) groundwork.test.ts:71 goals "3 stages checked" (needs >= 4); (2) rollGuard.test.ts:42 3-9 "97 s for a quick player (needs 120)"
+  on all 10 rolls (castBots' fastest real run 157.3 s); (3) thread.test.ts:219 3-9 lays eyes: true (level39.ts:209, the hall mouth's
+  eye pair, on purpose) and has no LAYS line. Nobody ran these all-stage tests on the level branch: ENG-CAM39's touched set ran on the
+  engine branch (no 3-9 data), DIRECT-39 ran its own files. RULED: (1)+(3) = DIRECT-39 (the direct level's registration, test files
+  only; (b) its why before the push; 25 min); (2) = ENG-CAM39 JOB 11 on t-eng-route39 from 7d034fe98: DIAGNOSE first (do the beats
+  gate the way?), then a GENERIC route-model fix (gating beats add their own minimum time) or STOP if 3-9 is truly short (a level
+  call); no KNOWN, no todo; 1 h 15, hard stop 2 h. REL-1213: finish CI + the local set, collect EVERY red, no re-freeze until the fix
+  hashes; its 4 h 30 restarts from the fix hash. If the fixes are test/tool only, its local game results may carry by an identity
+  diff (the lead rules). 3-9's "push" estimate -> ~6:30-8:30 PM; Matt told. The ONE change after this level (RULES: how it gets
+  better): a level's own checks must include the all-stage sweep tests (rollGuard, groundwork, thread...) on the LEVEL branch.
