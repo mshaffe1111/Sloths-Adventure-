@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -208,3 +208,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   4-6 only (REPORT: by design, = 5292ced97's); accept.ts `FAIL ... # fail 1` on the inherited stumps red (the base's, by design; ENG-CI
   fixes it on main). castBots NOT run: the EXACT NEXT STEP at the top of ENG-FALL/REPORT.md lists 1-1, 4-1, 4-6; the lead ADDS 3-1 (its
   platforms, zones and vines move). Runs in 4-1's release prep, not tonight (3-9 first; the lane is past its 3 h budget).
+- 7:50 PM ENG-CAM39 job 6b REAL PAGE (scratch e9963a942 = be7da629a + a352cc8b3; pushed d5194c7e0): the lead READ collar-and-tips.txt
+  and LOOKED at both collar stills: the collar card 0.4 s after the calm both shapes, the cub lying beside him on the bough, nothing
+  covered; "Big ones" 0 times; every tip said listed with his x: none after the calm, none away from its spot (the last, upright
+  "Slide your thumb down" at 122.2 s x14767, he still on the bough before the calm). Its checks on a352cc8b3 + accept line by 8:15 PM.
